@@ -37,6 +37,20 @@ An image sidecar might contain
 
 Provide both files or neither. All top-level fields above except `seed`, `view` and `mode` are required here. Record the seed, display transform, quality settings and other relevant controls whenever possible. All supplied fields must match exactly except top-level text labels `mode` and `label`. Declare a measured intervention with `--vary lights.0.size_m` (may repeat, zero-based). Unlisted differences abort. Resolution and scene cannot vary. Each declared variation should be present on both sides. A missing record produces an explicitly unverified review. Metadata equality only compares what was recorded. Do not discard differences to pass a check.
 
+## Aligned sequences
+
+```sh
+python scripts/temporal.py reference candidate --warmup 9 --mask moving-edge --meta ref.json test.json --per-frame
+```
+
+Use directories of opaque 8-bit RGB PNG frames, one common prefix and contiguous numeric suffixes in each directory. Keep the same IDs and resolution across directories. Write already oriented frames with a shared display transform, no ICC profiles or transparency. Supply an optional grayscale 8-bit PNG mask, or a directory of matching grayscale PNGs. Values from 128 through 255 include the pixel at the **current** time. Empty frames carry zero weight. At least one scored pixel is required. Start with the full image and repeat with a mask derived independently of the candidate.
+
+The JSON files use the still fields above. Replace the single-frame camera record with a path and time origin, record `view`, `seed` and a positive numeric `rate` in frames per second. Use the same sample times. List actual differences with `--vary`, e.g. `--vary filter.weight`. Resolution, scene and rate must stay fixed. Without metadata the comparison is marked unverified. Even matching descriptions cannot prove that a capture, cut, animated pose or exposure really matches.
+
+For estimate E and reference R let e(t) = E(t) − R(t) at each screen pixel and channel. The reported `mae` averages |e(t)|. The `change_mae` averages |e(t) − e(t−1)|. Units are display codes on a 0–255 scale. A constant offset can have zero change error. A correct moving object can have large true motion and zero change error. These are screen-space residuals, with no optical flow or human preference model. Earlier frames provide context. With `--warmup 9` on frames 0–71, scoring begins at 9 and uses frame 8 in the first difference. The default excludes one frame. Score the uncompressed reference against itself as a zero check.
+
+[Run a small lossless example](https://github.com/dlcksghl159/realism-lab/tree/main/studies/motion#try-the-skill-on-real-frames) or inspect [the motion checklist](temporal.md).
+
 ## Surface files
 
 ```sh

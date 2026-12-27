@@ -5,6 +5,7 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
 | [How do three familiar surfaces go wrong?](cycles) | 15 Cycles stills, 12 pairings, 3 matched dollies | Restore just one input, inspect both camera and shadow |
+| [What leaves a trail behind the guard?](motion) | 217 Cycles sources, 4 motion paths and 36,288 rows | Compare the whole frame with only the stationary guard or try another speed |
 | [Is a file worth checking?](intake) | 522 catalog entries, 521 descriptors | Find an intentional non-opaque JPEG fallback |
 | [Does total leaf area protect local shape?](foliage) | 25 masks, 150 levels, a spatial holdout | Move to another UV island and watch a narrow branch |
 | [Is a roughness correction portable?](filter) | 64 map pairs, 2,944 scored cells | Exclude the largest error contributor or a mirror alignment |
@@ -24,6 +25,8 @@ From the repository root, `python tools/check.py` runs the offline suite. The in
 | Inspect the interactive lab | A local HTTP server and a modern browser | Already built under `docs/` |
 | Run image tools or re-evaluate maps | NumPy and Pillow | Your files or the specified group |
 | Rebuild controlled frames | Blender 4.5 LTS, FFmpeg and ffprobe | Desk 74.3, grove 66.0, street 120.6 MiB |
+| Extract a real sequence for the skill | Pillow and NumPy | Included in [the motion example](motion/example.png) |
+| Regenerate the motion experiment | Blender 4.5 LTS, Python, OpenEXR, NumPy, Pillow, OpenCV and FFmpeg | Desk inputs above, additional space for 217 source passes |
 | Rerun GPU study | Playwright Chromium, Node.js, WebGL 2 timers | Fabric021 inside the sweep cohort |
 | Re-evaluate the measured materials | C++17, pinned RGL reader, NumPy for the directional grid search | 53 processed RGB inputs |
 | Render the material spheres | Mitsuba 3.10, CUDA or LLVM, NumPy and FFmpeg | Same 53 inputs and saved fits |
@@ -46,4 +49,4 @@ The three commands preview sizes. Pass `--download` only to the relevant command
 - A numerical reference answers a specified mathematical question. A smaller error can still look worse in a different light. A single fitted coefficient rarely transfers unchanged.
 - A processed measurement is tied to the sensor, sampling, color representation and interpolation. The material and the lighting model can each explain a mismatch.
 - A browser timer measures one workload on one device. Never turn that value into an entire game's FPS.
-- The [field notes](../docs/notebook.json) turn reviewed passages into original test ideas. They include 110 timestamped caption segments, 29 article excerpts, 13 talk overviews, 45 abstracts, 3 book excerpts, 12 paper selections, 8 production reports and 20 technical guides. The separate literature screen has overlapping sources. Do not add the totals together as independent experiments.
+- The [field notes](../docs/notebook.json) turn reviewed passages into original test ideas. Their 300 entries include 110 timestamped caption segments, 34 article excerpts, 16 talk overviews, 50 abstract excerpts, 8 book excerpts, 17 paper selections, 12 production reports and 53 technical guides. The separate literature screen has overlapping sources. Do not add the totals together as independent experiments.

@@ -47,6 +47,7 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 | `scripts/gltf_audit.py` | Descriptor signals, UVs, tangents and anisotropic widths | None |
 | `scripts/alpha_mips.py` | Predict alpha-test area loss and local occupancy error | NumPy, Pillow |
 | `scripts/compare.py` | Inspect two matching captures in an offline wipe, optionally conceal labels | Pillow |
+| `scripts/temporal.py` | Score aligned RGB frames and signed change against a supplied reference, optionally inside masks | NumPy, Pillow |
 | `scripts/frames.py` | Check paired intervals and tails, including frame-budget misses | None |
 | `scripts/contacts.py` | Measure sliding during planted support-relative marker windows | None |
 

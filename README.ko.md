@@ -8,7 +8,7 @@
 
 카메라 손잡이를 확대하고 노멀 맵을 꺼 보세요. 외곽선이 그대로인데 가죽의 결이 사라집니다. 고사리는 색상 파일과 따로 온 마스크를 연결하자 잎 사이로 빛이 통했습니다. 골목은 돌의 높낮이에 따라 물이 보이는 부분이 달라집니다.
 
-[전후 비교 12쌍](https://dlcksghl159.github.io/realism-lab/?lang=ko#compare) · [실시간 3D 조작](https://dlcksghl159.github.io/realism-lab/?lang=ko#live) · [실측 재질 53개](https://dlcksghl159.github.io/realism-lab/?lang=ko#materials) · [결 방향 실험](https://dlcksghl159.github.io/realism-lab/?lang=ko&study=direction#materials) · [연구 노트 240개](https://dlcksghl159.github.io/realism-lab/?lang=ko#library)
+[전후 비교 12쌍](https://dlcksghl159.github.io/realism-lab/?lang=ko#compare) · [실시간 3D 조작](https://dlcksghl159.github.io/realism-lab/?lang=ko#live) · [잔상 실험](https://dlcksghl159.github.io/realism-lab/?lang=ko#motion) · [실측 재질 53개](https://dlcksghl159.github.io/realism-lab/?lang=ko#materials) · [결 방향 실험](https://dlcksghl159.github.io/realism-lab/?lang=ko&study=direction#materials) · [연구 노트 300개](https://dlcksghl159.github.io/realism-lab/?lang=ko#library)
 
 ## 설치와 사용
 
@@ -30,7 +30,7 @@ $realism-lab 가까이 지나갈 때 카메라의 가죽과 금속이 다 플라
 
 처음부터 만들 때는 플레이어가 걸어볼 수 있는 짧은 구간을 요청해 보세요. 실제 크기를 짐작할 물체, 바닥에 닿는 물체, 이동하면서 달라지는 반사, 손으로 건드릴 수 있는 반응 하나를 두면 문제를 찾기 쉽습니다.
 
-설치 파일에는 스킬 지침, 주제별 참고 문서 8개, 개인 작업 파일을 서버에 전송하지 않는 로컬 도구 5개가 들어 있습니다. 도구는 Python 3.10 이상에서 실행됩니다. 이미지 비교에는 Pillow, 마스크 분석에는 Pillow와 NumPy가 필요합니다. 프로젝트를 직접 고치거나 실행하려면 해당 엔진과 파일에 접근할 수 있어야 합니다.
+설치 파일에는 스킬 지침, 주제별 참고 문서 8개, 개인 작업 파일을 서버에 전송하지 않는 로컬 도구 6개가 들어 있습니다. 도구는 Python 3.10 이상에서 실행됩니다. 이미지 비교에는 Pillow, 마스크와 연속 프레임 분석에는 Pillow와 NumPy가 필요합니다. 프로젝트를 직접 고치거나 실행하려면 해당 엔진과 파일에 접근할 수 있어야 합니다.
 
 ## 어떤 문제부터 볼까
 
@@ -45,6 +45,16 @@ $realism-lab 가까이 지나갈 때 카메라의 가죽과 금속이 다 플라
 | 승강기 위에서 발이 미끄러짐 | 발이 닿아 있는 동안 승강기를 기준으로 변위 측정 | [접지와 반응](skills/realism-lab/references/contact.md) |
 
 비교 사진과 영상은 [CC0 에셋](ATTRIBUTION.md)으로 직접 장면을 구성해 Blender Cycles로 렌더했습니다. 원인을 구분하기 위해 일부 입력을 의도적으로 끈 장면이 있습니다. 여러 조건이 함께 바뀌는 영상과 한 가지만 바꾼 비교를 구분했습니다. 카메라를 직접 조작하는 부분은 Three.js로 실시간 렌더하며 조명과 장면 구성이 다릅니다.
+
+## 철망 뒤의 잔상
+
+[![햇빛이 드는 작업대 위에서 선풍기가 회전합니다. 영상을 눌러 비교해 보세요.](docs/media/motion/cover.webp)](https://dlcksghl159.github.io/realism-lab/media/through-the-wires.ko.mp4)
+
+**언제 이전 프레임의 색을 버려야 할까요?** 카메라만 따라가면 날개 뒤에 잔상이 남습니다. 반대로 깊이 차이를 엄격하게 검사하면 움직임이 전혀 없어도 철망이 픽셀 일부를 덮는 곳에서 이전 표본의 약 21%가 버려집니다. 그래서 움직임이 빠르면 이전 색의 비중을 줄이고, 멈추면 검사를 완화해 봤습니다.
+
+미리 남겨 둔 두 조건에서 기존에 깊이와 색을 검사하던 방식과 비교했습니다. 날개만 돌 때 전체 화면의 색 오차는 **30.43%**, 카메라만 움직일 때는 **23.52%** 줄었습니다. 프레임 간 변화 오차도 각각 **1.00%**, **3.68%** 줄었습니다. 철망 부분만 따로 보면 변화 오차는 날개만 돌 때 **22.73%**, 둘 다 움직일 때 **3.49% 커졌습니다**. 한 장면에서 9개 표본의 평균을 기준으로 잰 값입니다.
+
+[영상 보기](https://dlcksghl159.github.io/realism-lab/media/through-the-wires.ko.mp4) · [선풍기 3D로 보기](https://dlcksghl159.github.io/realism-lab/?lang=ko&model=fan#motion) · [애니메이션 GLB 받기](https://dlcksghl159.github.io/realism-lab/media/motion/air-04.glb) · [나빠진 부분 확인](https://dlcksghl159.github.io/realism-lab/?lang=ko&motion=spin&area=guard&methodA=object_both&methodB=joint#motion) · [18프레임 예제 실행](studies/motion#try-the-skill-on-real-frames) · [설계와 측정값](studies/motion)
 
 ## 마루 한 장이 결론을 바꾼 이유
 
@@ -82,6 +92,6 @@ python -m http.server 4178 --bind 127.0.0.1 --directory docs
 
 [로컬 데모 열기](http://127.0.0.1:4178/?lang=ko) · [연구별 재현 절차](studies/README.md) · [새 실험과 반례 제안](CONTRIBUTING.md)
 
-자료실 240개 항목은 출처에서 얻은 아이디어를 직접 확인할 질문으로 바꾼 기록입니다. 자막 일부, 글 일부, 강연 개요, 논문 초록처럼 검토한 범위를 표시했습니다. 이와 별개로 [문헌 탐색 실험](studies/discovery)에서 3,735개 DOI의 제목·초록을 자동 선별했습니다. 이 수치는 읽은 논문 수나 직접 구현한 기법 수를 뜻하지 않습니다.
+자료실 300개 항목은 출처에서 얻은 아이디어를 직접 확인할 질문으로 바꾼 기록입니다. 자막 일부, 글 일부, 강연 개요, 논문 초록처럼 검토한 범위를 표시했습니다. 이와 별개로 [문헌 탐색 실험](studies/discovery)에서 3,735개 DOI의 제목·초록을 자동 선별했습니다. 이 수치는 읽은 논문 수나 직접 구현한 기법 수를 뜻하지 않습니다.
 
 [코드와 스킬 지침 MIT](LICENSE) · [연구 글과 비교 자료 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [에셋·데이터·글꼴·라이브러리 출처](ATTRIBUTION.md)

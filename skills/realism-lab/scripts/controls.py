@@ -74,6 +74,8 @@ def verify(paths, required, vary=(), size=None):
                 or (doc[key] == [] and key != "lights")
             ):
                 raise ValueError(f"missing control: {key}")
+        if "rate" in required and (type(doc["rate"]) not in (int, float) or doc["rate"] <= 0):
+            raise ValueError("rate must be a positive number of frames per second")
         for key in ("width", "height"):
             if type(doc[key]) is not int or doc[key] <= 0:
                 raise ValueError(f"invalid {key}")

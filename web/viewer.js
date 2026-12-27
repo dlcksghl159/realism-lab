@@ -3,6 +3,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js'
 
+export { mountProp } from './prop.js'
+
 const url = (path) => new URL(path, import.meta.url).href
 
 /** On-demand drawing. No loop when still, no external asset URLs, no tracking. */

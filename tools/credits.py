@@ -10,7 +10,7 @@ PREAMBLE = """# Attribution and licenses
 ## Realism Lab
 
 - Original software and agent instructions are under the [MIT license](LICENSE).
-- Original research writing, test prompts, annotations, comparison renders, film and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
+- Original research writing, test prompts, annotations, comparison renders, films, original Air 04 fan geometry and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
 - Suggested credit for the original study material is “Realism Lab contributors, [Realism Lab](https://github.com/dlcksghl159/realism-lab), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).” Indicate changes when adapting.
 - Linked papers, publications, videos, tutorials, trademarks and product names remain with their respective owners. The research index contains links and original testing prompts. We do not include video, audio, transcripts, paper PDFs, full abstracts or third-party source code from those links.
 
@@ -25,6 +25,10 @@ PREAMBLE = """# Attribution and licenses
 | Pretendard | [Kil Hyung-jin](https://github.com/orioncactus/pretendard) | [SIL OFL](docs/fonts/pretendard-license.txt) |
 
 The render generator runs in [Blender](https://www.blender.org/), and video encoding uses [FFmpeg](https://ffmpeg.org/). Neither executable is distributed here. Python and npm development dependencies retain their own licenses.
+
+## Through the wires
+
+The rotating fan is built from [original geometry](studies/motion/fan.py). Its [standalone animated GLB](docs/media/motion/air-04.glb) uses original vertex colors and contains no external textures, files or scene assets. The optional real-time viewer adds the studio environment and wood surface listed under Live viewer. The two lens shots, four comparison sequences and lossless [sample strips](studies/motion/example.png) use the same original workbench layout. Its wood, books, glasses and environment come from the desk group below. The lettering uses Blender’s built-in typeface. Instrument Sans and Barlow Condensed are used for titles. All footage was rendered for the project. The sample strips record displayed RGB and an independently defined coverage mask.
 
 ## Input provenance
 

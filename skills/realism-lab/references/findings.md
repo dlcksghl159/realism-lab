@@ -50,6 +50,14 @@ These are prior studies in [Realism Lab](https://github.com/dlcksghl159/realism-
 
 **Use** — inspect variant, importer, material and rendered silhouette first. Check if the asset actually contains separate maps before spending on denser geometry.
 
+## Motion through a wire guard
+
+**Test.** A procedurally modeled fan splits camera and rotor motion into four paths. A 3 × 3 mean of a displayed Cycles render is the target. One changing sample supplies the input. In the [recorded design and results](https://github.com/dlcksghl159/realism-lab/tree/main/studies/motion), adding rigid motion at rotating edges reduced color and change error by 5.56% and 3.92% when both moved. After depth rejection and a neighborhood color clamp, color error **rose** 1.30% there. Thin wires and rotor transitions can overlap.
+
+**Counterexample.** With everything stopped, a 0.5% depth gate rejected about 21% of old samples where wires only partly covered a pixel. We proposed reducing history at speed and softening checks at rest. Against the two-check baseline the rule lowered both full-frame errors on the two remaining paths. On the guard alone, change error **rose** 22.73% with only rotor motion and 3.49% on the combined path. All paths share a single scene, shutter model, speed and resolution. This is an internal check on reconstructed frames. No engine cost or perceptual improvement follows from it.
+
+**Use.** Compare motion inputs with and without validation. Include the stopped interval, the moving feature and nearby static detail. Inspect the temporal error separately. Treat the speed rule as a candidate only after checking cut resets and lighting changes. [Explore the regression](https://dlcksghl159.github.io/realism-lab/?motion=spin&area=guard&methodA=object_both&methodB=joint#motion).
+
 ## Discovery bias
 
 A seven-venue, four-period comparison of citation-ranked and seeded OpenAlex samples produced 3,735 distinct DOI records. The two routes shared 947. Only 20 of 28 matched strata had different sets. English title and abstract patterns surfaced 285 candidates unique to the sampled route and 271 unique to the ranked route. Neither list is a quality score. [Method and limitations](https://github.com/dlcksghl159/realism-lab/tree/main/studies/discovery).

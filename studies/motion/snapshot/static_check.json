@@ -1,0 +1,65 @@
+{
+  "no_guard": {
+    "pixels": 193682,
+    "rejected_in_cycle": 25372,
+    "fraction": 0.01455536,
+    "current": {
+      "mae": 3.29452934,
+      "change_mae": 5.20118162
+    },
+    "camera": {
+      "mae": 0.38159867,
+      "change_mae": 0.43642891
+    },
+    "camera_z": {
+      "mae": 0.90350391,
+      "change_mae": 0.60926402
+    },
+    "camera_both": {
+      "mae": 0.96663785,
+      "change_mae": 0.65197498
+    }
+  },
+  "mixed_guard": {
+    "pixels": 15868,
+    "rejected_in_cycle": 29953,
+    "fraction": 0.20973728,
+    "current": {
+      "mae": 19.63136981,
+      "change_mae": 31.26569663
+    },
+    "camera": {
+      "mae": 2.18099466,
+      "change_mae": 2.59747669
+    },
+    "camera_z": {
+      "mae": 13.31262943,
+      "change_mae": 7.46303263
+    },
+    "camera_both": {
+      "mae": 12.6117848,
+      "change_mae": 7.94431591
+    }
+  },
+  "only_guard": {
+    "pixels": 20850,
+    "rejected_in_cycle": 15411,
+    "fraction": 0.0821263,
+    "current": {
+      "mae": 13.11608885,
+      "change_mae": 20.85617195
+    },
+    "camera": {
+      "mae": 1.50901483,
+      "change_mae": 1.73493199
+    },
+    "camera_z": {
+      "mae": 6.26300419,
+      "change_mae": 3.12894045
+    },
+    "camera_both": {
+      "mae": 6.19387414,
+      "change_mae": 3.42563095
+    }
+  }
+}

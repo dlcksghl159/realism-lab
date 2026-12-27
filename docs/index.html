@@ -22,6 +22,7 @@
     <link rel="icon" href="mark.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="lab.css" />
+    <link rel="stylesheet" href="motion.css" />
     <script type="module" src="lab.js"></script>
   </head>
   <body>
@@ -55,6 +56,7 @@
         <nav id="jump">
           <a href="#compare" data-ko="전후 비교">Compare</a
           ><a href="#live" data-ko="실시간 3D">Live 3D</a>
+          <a href="#motion" data-ko="잔상 실험">Motion</a>
           <a href="#findings" data-ko="연구 결과">Findings</a
           ><a href="#library" data-ko="자료실">Field notes</a>
         </nav>
@@ -286,6 +288,140 @@
         </div>
       </section>
 
+      <section id="motion" class="section wrap" aria-labelledby="motionTitle">
+        <div class="eyebrow">
+          <i></i
+          ><span data-ko="오프라인 재구성 · 30 FPS · 4가지 움직임"
+            >Offline reconstruction · 30 fps · 4 motion tests</span
+          >
+        </div>
+        <div class="section-heading">
+          <div class="wire-heading">
+            <h2 id="motionTitle" data-ko="철망 뒤의 잔상">Through the wires.</h2>
+            <button id="openProp" class="under" aria-haspopup="dialog">
+              <svg class="ic"><use href="#cube" /></svg
+              ><span data-ko="3D로 돌려 보기">Inspect the fan in 3D</span>
+            </button>
+          </div>
+          <p
+            data-ko="날개가 지나간 자리에 색이 남는지 보세요. 두 화면은 한 영상의 같은 프레임입니다. 한쪽을 누르면 그 위치를 함께 확대합니다."
+          >
+            Watch for color left behind by the blades. Both panels show the same instant from a single
+            video. Pick a detail in either panel to magnify it in both.
+          </p>
+        </div>
+        <div class="motion-setup">
+          <label
+            ><span class="mono" data-ko="움직임">Motion</span>
+            <select id="motionCase">
+              <option value="both" data-ko="카메라와 날개">Camera + rotor</option>
+              <option value="spin" data-ko="날개만 회전">Rotor only</option>
+              <option value="pan" data-ko="카메라만 이동">Camera only</option>
+              <option value="still" data-ko="모두 정지">Both stopped</option>
+            </select></label
+          >
+          <label
+            ><span class="mono" data-ko="채점 영역">Score region</span
+            ><select id="motionRegion">
+              <option value="transition" data-ko="날개가 드나든 부분">Rotor transitions</option>
+              <option value="guard" data-ko="철망과 가드">Wire guard</option>
+              <option value="frame" data-ko="화면 전체">Full frame</option>
+            </select></label
+          >
+          <div class="motion-mode">
+            <button id="motionMask" class="tool" aria-pressed="false" data-ko="영역 표시">
+              Show region
+            </button>
+            <button id="motionZoom" class="tool" aria-pressed="false" data-ko="확대 1×">Zoom 1×</button
+            ><button id="motionReset" class="tool" data-ko="초기화">Reset</button>
+          </div>
+        </div>
+        <div class="motion-pair">
+          <figure>
+            <label
+              ><b>A</b
+              ><select id="methodA" aria-label="Reconstruction A" data-label-ko="A 재구성 방법"></select
+            ></label>
+            <button
+              class="focus-part"
+              type="button"
+              aria-label="Magnify detail in A and B"
+              data-label-ko="A에서 선택한 곳 함께 확대"
+            >
+              <canvas id="frameA" width="640" height="360"></canvas>
+            </button>
+            <figcaption id="errorA"></figcaption>
+          </figure>
+          <figure>
+            <label
+              ><b>B</b
+              ><select id="methodB" aria-label="Reconstruction B" data-label-ko="B 재구성 방법"></select
+            ></label>
+            <button
+              class="focus-part"
+              type="button"
+              aria-label="Magnify detail in B and A"
+              data-label-ko="B에서 선택한 곳 함께 확대"
+            >
+              <canvas id="frameB" width="640" height="360"></canvas>
+            </button>
+            <figcaption id="errorB"></figcaption>
+          </figure>
+        </div>
+        <p id="motionCoverage" class="note" hidden></p>
+        <div class="motion-track">
+          <button id="motionPlay" class="primary" data-ko="재생">Play</button>
+          <div class="jog">
+            <button id="motionBack" aria-label="Previous frame" data-label-ko="이전 프레임">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7z" /></svg>
+            </button>
+            <output class="mono" id="motionTime" for="motionRange">009</output>
+            <button id="motionForward" aria-label="Next frame" data-label-ko="다음 프레임">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7z" /></svg>
+            </button>
+          </div>
+          <input
+            id="motionRange"
+            type="range"
+            min="9"
+            max="71"
+            step="1"
+            value="9"
+            aria-label="Source frame"
+            data-label-ko="원본 프레임"
+          />
+          <select id="motionSpeed" aria-label="Playback rate" data-label-ko="재생 속도">
+            <option value="1">1×</option>
+            <option value="0.5">0.5×</option>
+            <option value="0.25">0.25×</option>
+          </select>
+        </div>
+        <div class="motion-copy">
+          <div>
+            <h3 id="motionTitleResult" role="status"></h3>
+            <p id="motionReading" class="note"></p>
+            <a class="under" id="wireFilm" href="media/through-the-wires.mp4"
+              ><span data-ko="18초 해설 영상">Watch the 18s breakdown</span
+              ><svg class="ic"><use href="#ext" /></svg
+            ></a>
+            <a class="under" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/motion"
+              ><span data-ko="실험 설계와 프레임별 결과">See the design and frame data</span
+              ><svg class="ic"><use href="#ext" /></svg
+            ></a>
+          </div>
+          <div>
+            <p id="motionState" class="note" role="status"></p>
+            <p
+              class="note"
+              data-ko="표본 추출을 세 위치에서 시작해 각각 63프레임을 압축 전에 채점했습니다. 색과 프레임 간 변화량을 각각 3×3 기준과 비교한 평균 절대오차입니다. 낮을수록 가깝습니다. 영상은 첫 시작점만 보여줍니다."
+            >
+              Errors compare displayed RGB and its change between frames against a 3×3 reference. Lower
+              is closer. Scores cover 63 frames and three sampling starts before encoding. Video shows
+              the first start.
+            </p>
+          </div>
+        </div>
+      </section>
       <section id="findings" class="section paper">
         <div class="wrap">
           <div class="eyebrow">
@@ -572,9 +708,9 @@
             </div>
             <h2 data-ko="내 프로젝트에서 실험하기">Try it on your scene.</h2>
             <p
-              data-ko="Codex에서 아래 명령을 요청하고 새 세션에서 스킬을 호출하세요. 스킬에는 소형 로컬 도구 5개와 주제별 지침이 포함돼 있습니다."
+              data-ko="Codex에서 아래 명령을 요청하고 새 세션에서 스킬을 호출하세요. 스킬에는 소형 로컬 도구 6개와 주제별 지침이 포함돼 있습니다."
             >
-              Send this command to Codex, then invoke the skill in a new session. It includes five local
+              Send this command to Codex, then invoke the skill in a new session. It includes six local
               tools and a set of focused guides.
             </p>
           </div>
@@ -620,6 +756,78 @@
         >Credits &amp; licenses</a
       ><a href="https://polyhaven.com/a/Camera_01">Camera 01 · Poly Haven</a>
     </footer>
+    <dialog id="propDialog" aria-labelledby="propHeading">
+      <div class="row">
+        <h3 id="propHeading">
+          Air 04 <span class="mono" data-ko="실시간 3D · 25 RPM">Live 3D · 25 RPM</span>
+        </h3>
+        <button
+          class="square"
+          id="closeProp"
+          aria-label="Close 3D view"
+          data-label-ko="3D 뷰 닫기"
+          autofocus
+        >
+          <svg class="ic"><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="propStage">
+        <canvas
+          id="propGL"
+          aria-label="Rotating enamel desk fan"
+          data-label-ko="회전하는 탁상용 선풍기"
+          hidden
+        ></canvas>
+        <span class="note" id="propState" role="status"></span>
+      </div>
+      <div class="prop-tools">
+        <button class="primary" id="propPlay" disabled data-ko="날개 회전">Spin rotor</button>
+        <button class="tool" id="propGuard" aria-pressed="true" disabled data-ko="철망">Guard</button>
+        <label
+          ><span class="mono" data-ko="조명">Light</span
+          ><input type="range" min="-165" max="165" value="-53" disabled id="propLight"
+        /></label>
+        <button
+          class="square"
+          id="propLeft"
+          disabled
+          aria-label="Turn left"
+          data-label-ko="왼쪽으로 회전"
+        >
+          <svg class="ic"><use href="#arrow" /></svg>
+        </button>
+        <button
+          class="square"
+          id="propRight"
+          disabled
+          aria-label="Turn right"
+          data-label-ko="오른쪽으로 회전"
+        >
+          <svg class="ic"><use href="#arrow" /></svg>
+        </button>
+        <button
+          class="square"
+          id="propReset"
+          disabled
+          aria-label="Reset view"
+          data-label-ko="시점 초기화"
+        >
+          <svg class="ic"><use href="#reset" /></svg>
+        </button>
+        <a class="under" id="propSave" download="air-04.glb" href="media/motion/air-04.glb"
+          ><span data-ko="GLB 받기 · 3.5 MB">Download GLB · 3.5 MB</span></a
+        >
+      </div>
+      <p class="note">
+        <span
+          data-ko="드래그로 회전하고 스크롤이나 두 손가락으로 확대하세요. 실시간 모델은 재질과 조명을 단순화했습니다."
+          >Drag to orbit, pinch or scroll to zoom. Real-time materials and lighting are simplified.</span
+        >
+        <a class="under" href="https://github.com/dlcksghl159/realism-lab/blob/main/ATTRIBUTION.md"
+          >CC BY 4.0</a
+        >
+      </p>
+    </dialog>
     <dialog id="filmDialog">
       <div class="row">
         <span class="mono" data-ko="같은 경로의 두 촬영 · 오프라인 렌더"

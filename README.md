@@ -8,7 +8,7 @@
 
 **Try the grip on the camera.** Switch off its normal map. The leather almost disappears, although its outline stays the same. On the fern, the first fix was a separate alpha file. On the pavement, water sits in the dips. Three plausible surfaces needed three different interventions.
 
-[12 matched comparisons](https://dlcksghl159.github.io/realism-lab/#compare) · [Live 3D](https://dlcksghl159.github.io/realism-lab/#live) · [53 measured materials](https://dlcksghl159.github.io/realism-lab/#materials) · [Brush direction](https://dlcksghl159.github.io/realism-lab/?study=direction#materials) · [240 field notes](https://dlcksghl159.github.io/realism-lab/#library)
+[12 matched comparisons](https://dlcksghl159.github.io/realism-lab/#compare) · [Live 3D](https://dlcksghl159.github.io/realism-lab/#live) · [Motion player](https://dlcksghl159.github.io/realism-lab/#motion) · [53 measured materials](https://dlcksghl159.github.io/realism-lab/#materials) · [Brush direction](https://dlcksghl159.github.io/realism-lab/?study=direction#materials) · [300 field notes](https://dlcksghl159.github.io/realism-lab/#library)
 
 ## Install one skill
 
@@ -30,7 +30,7 @@ Keep the frame budget at 16.67 ms. Tell me where the fix fails.
 
 For a new scene, ask for a small playable route with a scale reference, a grounded prop, a moving highlight and an interaction. For an existing scene, pass the asset, capture, project or replay path that shows the failure. The skill works through the tools available in your project. Access to the engine is needed to edit or run it.
 
-The portable folder contains instructions, eight short reference pages and five local command-line tools. You can use the guidance without downloading scenes or installing a renderer. Python 3.10+ runs the scripts. Image comparisons need Pillow. Alpha tests also need NumPy. The scripts read local files without uploading them.
+The portable folder contains instructions, eight short reference pages and six local command-line tools. You can use the guidance without downloading scenes or installing a renderer. Python 3.10+ runs the scripts. Image comparisons need Pillow. Alpha and sequence tests also need NumPy. The scripts read local files without uploading them.
 
 ## See what changed
 
@@ -45,6 +45,16 @@ The portable folder contains instructions, eight short reference pages and five 
 | Skating feet on a moving lift | Measure a planted point relative to its support | [Contacts and timing](skills/realism-lab/references/contact.md) |
 
 The stills and film are Blender Cycles renders of original layouts with [credited CC0 assets](ATTRIBUTION.md). Some controls deliberately remove information. Use the single-input comparisons before assigning cause. The interactive camera is a smaller Three.js scene. Its lighting and renderer differ. No offline render is presented as gameplay footage.
+
+## Follow a blade through a wire guard
+
+[![An enamel desk fan turns on a sunlit workbench. Watch the matched tests.](docs/media/motion/cover.webp)](https://dlcksghl159.github.io/realism-lab/media/through-the-wires.mp4)
+
+**When should a pixel forget its past?** First, watch a blade leave a trail. Then stop the entire scene. A depth check still throws away 21% of old samples where the wires partly cover a pixel. We tried shortening the memory at speed and relaxing checks at rest.
+
+On the two remaining paths, the rule reduced full-frame color error by **30.43%** with just the rotor moving and **23.52%** with just the camera moving. Frame-to-frame change error fell by **1.00%** and **3.68%**. Look closer at the guard. Its change error rose **22.73%** with rotor motion alone and **3.49%** with both moving. This was a controlled reconstruction of one rendered scene. The scores measure distance to a nine-sample reference.
+
+[Watch the film](https://dlcksghl159.github.io/realism-lab/media/through-the-wires.mp4) · [Orbit the fan](https://dlcksghl159.github.io/realism-lab/?model=fan#motion) · [Get the animated GLB](studies/motion#reuse-the-prop) · [See the failure](https://dlcksghl159.github.io/realism-lab/?motion=spin&area=guard&methodA=object_both&methodB=joint#motion) · [Run the 18-frame example](studies/motion#try-the-skill-on-real-frames) · [Inspect the design and results](studies/motion)
 
 ## One floor changed the result
 

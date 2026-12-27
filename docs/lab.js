@@ -1,4 +1,5 @@
 import { scenes } from './scenes.js'
+import { startMotion, motionLanguage } from './motion.js'
 
 const $ = (q) => document.querySelector(q)
 const $$ = (q) => Array.from(document.querySelectorAll(q))
@@ -78,6 +79,7 @@ function chooseLanguage() {
   studies()
   refreshProbes()
   refreshGrain()
+  motionLanguage()
   explainLive()
 }
 $('#language').onclick = () => {
@@ -274,7 +276,7 @@ function explainLive() {
   const enabled = Object.fromEntries($$('#toggles input').map((el) => [el.value, el.checked]))
   const notes = []
   if (!enabled.normal)
-    notes.push(t('Normal detail is off. Check the grip.', '노멀 맵를 껐습니다. 손잡이를 살펴보세요.'))
+    notes.push(t('Normal detail is off. Check the grip.', '노멀 맵을 껐습니다. 손잡이를 살펴보세요.'))
   if (!enabled.rough) notes.push(t('Roughness is fixed at 0.5.', '거칠기를 0.5로 고정했습니다.'))
   if (!enabled.metal)
     notes.push(t('Mapped parts are dielectric.', '텍스처 부품을 비금속으로 바꿨습니다.'))
@@ -283,7 +285,7 @@ function explainLive() {
       enabled.metal || enabled.rough
         ? t(
             'The packed data is intentionally decoded as sRGB.',
-            '패킹된 맵를 의도적으로 sRGB로 읽었습니다.',
+            '패킹된 맵을 의도적으로 sRGB로 읽었습니다.',
           )
         : t(
             'Enable a packed channel to see the decoding error.',
@@ -513,8 +515,8 @@ const kinds = {
   clip: ['English clip', '영어 자막 구간'],
   article: ['Article excerpt', '기사 문단'],
   talk: ['Talk overview', '강연 개요'],
-  abstract: ['Abstract', '초록 도입부'],
-  book: ['Book excerpt', '기술서 도입부'],
+  abstract: ['Abstract excerpt', '초록 일부'],
+  book: ['Book excerpt', '기술서 일부'],
   guide: ['Technical notes', '기술 자료'],
   paper: ['Paper excerpt', '논문 일부'],
   report: ['Developer report', '개발자 기록'],
@@ -838,6 +840,7 @@ data('direction.json')
   })
 
 chooseLanguage()
+startMotion()
 data('data.json')
   .then((rows) => {
     evidence = rows

@@ -17,6 +17,8 @@ CHECKS = (
     "studies/reflect/offaxis.py",
     "studies/direction/replay.py",
     "studies/runtime/analyze.py",
+    "studies/motion/analyze.py",
+    "studies/motion/masks.py",
 )
 
 
