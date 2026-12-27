@@ -1,0 +1,49 @@
+# Prior evidence and boundaries
+
+These are prior studies in [Realism Lab](https://github.com/dlcksghl159/realism-lab/tree/main/studies). Do not present them as measurements of the current project. Use them to choose a test or a stopping condition.
+
+## A bright outlier can pick the wrong shader
+
+**Empirical scope** — 64 previously unused material map pairs across eight categories from one provider. We held the candidate strength constant. A synthetic isotropic dielectric GGX test compared shaded mean normals to spatially averaged per-texel radiance for 23 view/light combinations and two footprints. The candidate used `min(1, meanRoughness^4 + 2 × (1 − length(meanNormal)))^0.25`. This is a heuristic inspired by filtering research. It ignores metallic response, visibility between texels, full lighting environments and temporal reconstruction.
+
+**Observation** — the mean absolute error averaged over the full set dropped 72.84%. Yet the median material changed by +7.18% and 35 of 64 became worse. One highly reflective parquet accounted for 88.36% of baseline error. Excluding that one input produced about +0.385% mean error. Normal-view tests alone got 4.18% worse. Adding a constant 0.1 to roughness lost on 59 of 64. None of these results measures player preference.
+
+**Use** — compare per material, include a grazing orbit and one nearly diffuse surface, track both pooled and typical error, then test motion on target. Never install this coefficient as a general correction. [Cells and reconstruction](https://github.com/dlcksghl159/realism-lab/tree/main/studies/filter).
+
+## A more accurate sample can still miss a moving highlight
+
+**Empirical scope** — on 48 new normal and roughness pairs from a second source, move the incident light from −65° to −25° at a 45° view. Score brightness and the signed difference between successive brightness samples. There is no display mapping or history here.
+
+**Observation** — four independently shaded quadrant means beat the one-mean baseline on both errors for all 48 materials averaged over two axes and two scales. At 16×16 alone, only 38 won both. Against the previous length adjustment only 17 won both. The illumination paths and inputs changed between studies. [Plan, losses and data](https://github.com/dlcksghl159/realism-lab/tree/main/studies/sweep).
+
+**Use** — test a finer footprint where a highlight matters. Include a roughness adjustment as a cheap challenger. Check both angular change and a real motion clip. Budget the additional fetches, shading work and sampling strategy in the target scene. [Isolated shader measurements](https://github.com/dlcksghl159/realism-lab/tree/main/studies/runtime).
+
+## Test light directions the fit has not seen
+
+**Empirical scope** — 53 processed RGB representations from the [EPFL RGL database](https://rgl.epfl.ch/pages/lab/material-database). We fit an isotropic GGX lobe and diffuse color with the same 24 samples per fit. The initial test averaged six different three-angle layouts per material. Test directions share the original processed reflectance representation. They are neither new photographs nor independent materials.
+
+**Observation** — using three view angles instead of one reduced a scaled error on 42/53, yet the pooled linear absolute error rose 13.49%. A green felt looked wrong under a studio rig. In a subsequent exploration, we compared one fixed three-angle layout to a version with half the samples moved outside the viewing plane. Off-plane scaled error fell for 50/53 materials. Within the original plane just 26/53 improved. The geometry of the light changed in elevation as well as azimuth. The brushed-aluminium reference retains a stretched highlight that all three isotropic fits miss. [Four-way viewer](https://dlcksghl159.github.io/realism-lab/#materials) · [Methods](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reflect).
+
+**Use** — leave a light direction and a different surrounding environment out of tuning. Move a strip light through the mirror direction, to the side, and behind. Score color away from the peak and the peak separately. Check elongated or split highlights before adding more model parameters.
+
+## A mask can pass the area test and fail locally
+
+**Empirical scope** — 25 standalone plant masks, six levels, a linear box filter and a binary cutoff. Local error compares each output texel's 0/1 decision to the fraction of its full-resolution samples that passed.
+
+**Observation** — fitting the cutoff to the whole image reduced mean area error from 0.898 to 0.022 percentage points. That is the fitted objective. Local error increased in 110/150 cells. When fitted on two quadrants and evaluated on the others, mean area error fell from 0.938 to 0.695 points but worsened in 57/150 cases. The split tests spatial transfer within each image, not new species.
+
+**Use** — check near outline, individual stems, far density, actual trilinear sampling and motion. If area improves but a key branch disappears, change representation or use a local strategy. [Measurements](https://github.com/dlcksghl159/realism-lab/tree/main/studies/foliage).
+
+## A missing channel can masquerade as poor geometry
+
+**Empirical scope** — of 522 catalog entries, 521 had the selected 1k glTF variant. 95 descriptors triggered the JPEG/alpha signal. Metadata in 92 of those mentioned an opacity-related key. The signal can coexist with an intentional shader or a file in another format. No defect rate was measured.
+
+**Observation** — in a controlled fern scene, separately supplied masks restored openings between fronds. Changing the cutout affects the geometry visible to camera, lights and shadows. Backlit transmission is a second experiment. See [intake](https://github.com/dlcksghl159/realism-lab/tree/main/studies/intake) and [render recipes](https://github.com/dlcksghl159/realism-lab/tree/main/studies/cycles).
+
+**Use** — inspect variant, importer, material and rendered silhouette first. Check if the asset actually contains separate maps before spending on denser geometry.
+
+## Discovery bias
+
+A seven-venue, four-period comparison of citation-ranked and seeded OpenAlex samples produced 3,735 distinct DOI records. The two routes shared 947. Only 20 of 28 matched strata had different sets. English title and abstract patterns surfaced 285 candidates unique to the sampled route and 271 unique to the ranked route. Neither list is a quality score. [Method and limitations](https://github.com/dlcksghl159/realism-lab/tree/main/studies/discovery).
+
+For a new technique, trace a paper or standard to an implementation, a production constraint and a failure report. Record what each source actually supports, language, version and shared lineage. Translations and retellings of one algorithm are one line of evidence. Try one counterexample. Keep pilot fitting separate from evaluation. A stronger recommendation needs a new material or scene and a target-device run.

@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#151615" />
+    <title>Realism Lab — Interactive 3D studies and an open agent skill</title>
+    <meta
+      name="description"
+      content="Inspect matched 3D renders, relight a camera in your browser, explore experiments and install an open agent skill for 3D realism."
+    />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/" />
+    <meta property="og:title" content="Realism Lab — A field guide to believable 3D" />
+    <meta
+      property="og:description"
+      content="Drag across matched captures. Change the light. Check what the measurements missed."
+    />
+    <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/media/cover.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dlcksghl159.github.io/realism-lab/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="lab.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#compare" data-ko="비교로 건너뛰기">Skip to comparison</a>
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="definitions">
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="ext" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="12" height="13" rx="2" />
+        <path d="M15 6V3H3v12h3" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M6 3v18l15-9z" />
+      </symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M4 5v6h6M5 10a8 8 0 1 1 1 7" /></symbol>
+      <symbol id="wipe" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5" /></symbol>
+      <symbol id="cube" viewBox="0 0 24 24">
+        <path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12l9-5m-9 5L3 7" />
+      </symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15.5 15.5 6 6" />
+      </symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18" /></symbol>
+    </svg>
+    <header class="header" id="top">
+      <div class="wrap nav">
+        <a class="brand" href="#top"><img src="mark.svg" alt="" width="35" height="35" />Realism Lab</a>
+        <nav id="jump">
+          <a href="#compare" data-ko="전후 비교">Compare</a
+          ><a href="#live" data-ko="실시간 3D">Live 3D</a>
+          <a href="#findings" data-ko="연구 결과">Findings</a
+          ><a href="#library" data-ko="자료실">Field notes</a>
+        </nav>
+        <div class="utility">
+          <button id="language" class="textbtn" lang="ko">한국어</button>
+          <a class="repo" href="https://github.com/dlcksghl159/realism-lab"
+            >GitHub <svg class="ic"><use href="#ext" /></svg
+          ></a>
+          <a class="install primary" href="#install"
+            ><span data-ko="스킬 설치">Get the skill</span><svg class="ic"><use href="#arrow" /></svg
+          ></a>
+          <button
+            class="square"
+            id="menuBtn"
+            aria-controls="jump"
+            aria-expanded="false"
+            aria-label="Menu"
+            data-label-ko="메뉴"
+          >
+            <svg class="ic"><use href="#menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <h1 class="sr" data-ko="Realism Lab · 게임과 3D 장면의 사실감을 실험하는 오픈소스 스킬">
+        Realism Lab · An open agent skill for believable 3D
+      </h1>
+      <section id="compare" class="wrap compare">
+        <div class="scene-tabs" id="scenes" role="group" aria-label="Scene" data-label-ko="장면 선택">
+          <button data-scene="desk" aria-pressed="true">
+            <img src="media/desk-mapped-sm.webp" alt="" /><span
+              ><small>01</small><b data-ko="카메라">Camera</b></span
+            >
+          </button>
+          <button data-scene="grove" aria-pressed="false">
+            <img src="media/grove-thin-sm.webp" alt="" /><span
+              ><small>02</small><b data-ko="숲속 고사리">Forest floor</b></span
+            >
+          </button>
+          <button data-scene="street" aria-pressed="false">
+            <img src="media/street-ripples-sm.webp" alt="" /><span
+              ><small>03</small><b data-ko="비 온 골목">Wet street</b></span
+            >
+          </button>
+          <button class="film" id="showFilm">
+            <span class="playicon"
+              ><svg class="ic"><use href="#play" /></svg></span
+            ><span data-ko="영상 재생">Play film</span><span class="film-time mono">00:18</span>
+          </button>
+        </div>
+        <div class="workbench">
+          <div class="viewer" id="stillViewer">
+            <div class="stage" id="stage">
+              <img
+                id="imageB"
+                src="media/desk-mapped-sm.webp"
+                alt="Film camera with textured leather and metal"
+                fetchpriority="high"
+              />
+              <div class="layer">
+                <img
+                  id="imageA"
+                  src="media/desk-flat-sm.webp"
+                  alt="Film camera with simplified material"
+                  fetchpriority="high"
+                />
+              </div>
+              <div class="divider" aria-hidden="true">
+                <span
+                  ><svg class="ic"><use href="#wipe" /></svg
+                ></span>
+              </div>
+              <span id="tagA" class="badge a"></span><span id="tagB" class="badge b"></span>
+              <input
+                id="scrub"
+                type="range"
+                min="0"
+                max="100"
+                value="67"
+                step="0.1"
+                aria-label="Move comparison divider"
+                data-label-ko="비교 분할선 이동"
+              />
+              <div class="loading" role="status" id="imageStatus" hidden></div>
+            </div>
+            <div class="toolbar">
+              <span id="shot" class="mono">CYCLES · 52 MM · 88 SPP</span>
+              <span class="spacer"></span>
+              <button id="blind" class="tool" aria-pressed="false" data-ko="블라인드">Blind test</button>
+              <button id="zoomStill" class="tool" aria-pressed="false">2×</button>
+              <button
+                id="full"
+                class="square"
+                aria-label="Enlarge comparison"
+                data-label-ko="비교 크게 보기"
+              >
+                <svg class="ic"><use href="#expand" /></svg>
+              </button>
+            </div>
+          </div>
+          <aside id="details">
+            <div class="eyebrow"><i></i><span id="studyType"></span></div>
+            <h2 id="studyTitle" aria-live="polite">Leather &amp; brass</h2>
+            <p id="studyPoint"></p>
+            <label for="contrast" class="mono" data-ko="비교할 항목">Compare by</label>
+            <select id="contrast"></select>
+            <dl class="conditions">
+              <dt>A</dt>
+              <dd id="conditionA"></dd>
+              <dt>B</dt>
+              <dd id="conditionB"></dd>
+            </dl>
+            <p class="limit" id="limitation"></p>
+            <a
+              class="under"
+              id="method"
+              href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/cycles"
+              ><span data-ko="렌더 조건과 코드">Capture recipe</span
+              ><svg class="ic"><use href="#ext" /></svg
+            ></a>
+          </aside>
+        </div>
+        <div class="manifest">
+          <div class="insignia">
+            <svg class="ic"><use href="#cube" /></svg>
+          </div>
+          <div>
+            <h3 data-ko="내 장면에서도 같은 실험을 해 보세요.">Run the same checks on your scene.</h3>
+            <p
+              data-ko="오픈소스 에이전트 스킬 하나로 에셋을 검사하고 원인을 좁혀 전후 화면과 비용을 비교하세요."
+            >
+              One open agent skill to inspect assets, isolate a cause and compare the trade-offs.
+            </p>
+          </div>
+          <a href="#install" class="under"
+            ><span data-ko="설치 방법">Install instructions</span
+            ><svg class="ic"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+
+      <section id="live" class="section">
+        <div class="wrap">
+          <div class="eyebrow">
+            <i></i><span data-ko="직접 조작 · WebGL 2">Interactive · WebGL 2</span>
+          </div>
+          <div class="section-heading">
+            <h2 data-ko="빛을 움직여 보세요.">Move the light.</h2>
+            <p
+              data-ko="카메라를 돌리고, 한 번에 하나씩 꺼 보세요. 실시간 화면과 위의 오프라인 렌더는 조명과 렌더러가 다릅니다."
+            >
+              Orbit the camera and switch one input off. This real-time scene uses different lighting and
+              a different renderer from the stills above.
+            </p>
+          </div>
+          <div class="workbench runtime">
+            <div class="viewport">
+              <img id="livePreview" src="media/desk-mapped-sm.webp" alt="" loading="lazy" />
+              <canvas
+                id="gl"
+                tabindex="0"
+                aria-label="Interactive 3D camera. Drag or use left and right arrow keys to rotate."
+                data-label-ko="3D 카메라. 드래그하거나 좌우 방향키로 회전하세요."
+                hidden
+              ></canvas>
+              <div class="load3d">
+                <button class="primary" id="load">
+                  <svg class="ic"><use href="#cube" /></svg
+                  ><span data-ko="3D 실험 시작">Start 3D lab</span>
+                </button>
+                <span class="mono" id="liveStatus" role="status" data-ko="약 11 MB · 기기에서 렌더링"
+                  >≈ 11 MB · rendered on your device</span
+                >
+              </div>
+              <div id="glHint" class="badge" hidden data-ko="드래그 또는 ← → 키로 회전">
+                Drag or use ← → to orbit
+              </div>
+            </div>
+            <fieldset id="rig" disabled>
+              <legend class="sr" data-ko="재질과 조명 조절">Material and light controls</legend>
+              <div class="row">
+                <h3 data-ko="재질과 조명">Shader inputs</h3>
+                <button id="reset3D" class="tool">
+                  <svg class="ic"><use href="#reset" /></svg><span data-ko="초기화">Reset</span>
+                </button>
+              </div>
+              <div id="toggles">
+                <label
+                  ><span data-ko="노멀 맵">Surface normals</span
+                  ><input type="checkbox" value="normal" checked
+                /></label>
+                <label
+                  ><span data-ko="거칠기 맵">Roughness map</span
+                  ><input type="checkbox" value="rough" checked
+                /></label>
+                <label
+                  ><span data-ko="금속성 맵">Metalness map</span
+                  ><input type="checkbox" value="metal" checked
+                /></label>
+                <label
+                  ><span data-ko="선형 데이터로 읽기">Linear data sampling</span
+                  ><input type="checkbox" value="linear" checked
+                /></label>
+                <label
+                  ><span data-ko="탁자 접촉부 차폐">Table contact occlusion</span
+                  ><input type="checkbox" value="contact" checked
+                /></label>
+              </div>
+              <label for="sun" class="row"
+                ><span data-ko="조명 회전">Light rotation</span
+                ><output id="sunAngle">−48°</output></label
+              >
+              <input type="range" id="sun" min="-180" max="180" value="-48" />
+              <label for="magnify" class="row"
+                ><span data-ko="확대">Zoom</span><output id="zoomLevel">1.0×</output></label
+              >
+              <input type="range" id="magnify" min="0.75" max="2" step=".05" value="1" />
+            </fieldset>
+          </div>
+          <p
+            class="note"
+            id="shaderNote"
+            aria-live="polite"
+            data-ko="모델은 고정돼 있습니다. 바닥의 차폐는 미리 계산했고 직접광 그림자는 실시간입니다."
+          >
+            The model stays fixed. The table uses baked ambient occlusion and a real-time direct shadow.
+          </p>
+        </div>
+      </section>
+
+      <section id="findings" class="section paper">
+        <div class="wrap">
+          <div class="eyebrow">
+            <i></i><span data-ko="재현 가능한 실험">Reproducible experiments</span>
+          </div>
+          <div class="section-heading">
+            <h2 data-ko="평균값의 함정">One floor changed the result.</h2>
+            <p
+              data-ko="미세한 반짝임을 줄이려고 거칠기를 보정했습니다. 한 장의 마루가 전체 오차의 88.4%를 차지했습니다."
+            >
+              We tested a roughness adjustment for sparkly highlights. A single parquet texture
+              contributed 88.4% of the baseline error.
+            </p>
+          </div>
+          <div class="result-grid">
+            <div class="readout">
+              <span class="mono" data-ko="평균 절대 오차의 변화">Change in mean absolute error</span>
+              <strong id="change">−72.84%</strong>
+              <p id="changeCopy" aria-live="polite"></p>
+              <label class="filter"
+                ><input id="outlier" type="checkbox" checked /><span data-ko="반사가 강한 마루 포함"
+                  >Include the reflective floor</span
+                ></label
+              >
+              <a class="under" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/filter"
+                ><span data-ko="수식과 전체 측정값">View math and measurements</span
+                ><svg class="ic"><use href="#ext" /></svg
+              ></a>
+            </div>
+            <figure>
+              <figcaption class="row">
+                <b data-ko="재질마다 결과가 달랐습니다.">Each square is one material.</b
+                ><span class="mono" id="nSamples"></span>
+              </figcaption>
+              <div id="matrix"></div>
+              <div class="key"><span id="won"></span><span id="lost"></span></div>
+              <p class="note" id="materialInfo" aria-live="polite"></p>
+            </figure>
+          </div>
+          <p
+            class="note"
+            data-ko="이 실험은 방향광 아래에서 GGX 반사의 선형 밝기 오차를 계산합니다. 사람의 선호나 실제 게임 성능은 별도 검증이 필요합니다."
+          >
+            This numerical test measures linear GGX reflection error under a directional light. Visual
+            preference and game performance require separate tests.
+          </p>
+          <div id="studies"></div>
+        </div>
+      </section>
+
+      <section id="materials" class="section wrap">
+        <div class="eyebrow">
+          <i></i
+          ><span data-ko="실측 자료 · 재질 53개 · 추가 탐색 실험"
+            >Measured inputs · 53 materials · Exploratory follow-up</span
+          >
+        </div>
+        <div class="section-heading">
+          <h2 data-ko="반짝임 밖의 색">Beyond the highlight.</h2>
+          <p
+            data-ko="표본 24개로 실물의 반사를 맞춥니다. 빛과 시선을 한 평면에 둔 채 각도만 바꿀 때와 빛을 옆으로도 옮길 때 무엇이 달라질까요?"
+          >
+            Each fit gets 24 samples of a real material. What changes when half the lights move out of
+            the viewing plane?
+          </p>
+        </div>
+        <div class="probe-tools">
+          <label
+            ><span class="mono" data-ko="재질">Material</span
+            ><select id="probe" disabled></select
+          ></label>
+          <label
+            ><span class="mono" data-ko="평가 방향">Test directions</span
+            ><select id="direction">
+              <option value="side" data-ko="평면 밖 · 384개">Outside the plane · 384</option>
+              <option value="plane" data-ko="같은 평면 · 180개">In the plane · 180</option>
+            </select></label
+          >
+          <label
+            ><span class="mono" data-ko="오차 · 작을수록 좋음">Error · lower is better</span
+            ><select id="metric">
+              <option value="" data-ko="밝기 보정 오차">Scaled RMSE</option>
+              <option value="_mae" data-ko="선형 절대오차">Linear MAE</option>
+            </select></label
+          >
+        </div>
+        <div class="probe-rail" id="probeRail">
+          <figure>
+            <span class="probe-thumb"></span>
+            <figcaption data-ko="실측 기반">Measured RGB</figcaption>
+            <span class="mono">EPFL · RGL</span>
+          </figure>
+          <figure>
+            <span class="probe-thumb"></span>
+            <figcaption data-ko="시선 한 각도">One view angle</figcaption>
+            <span class="mono"></span>
+          </figure>
+          <figure>
+            <span class="probe-thumb"></span>
+            <figcaption data-ko="시선 세 각도">Three angles</figcaption>
+            <span class="mono"></span>
+          </figure>
+          <figure>
+            <span class="probe-thumb"></span>
+            <figcaption data-ko="세 각도와 옆쪽 빛">Angles + side light</figcaption>
+            <span class="mono"></span>
+          </figure>
+        </div>
+        <div class="probe-tally">
+          <div>
+            <h3 id="probeResult" role="status"></h3>
+            <p class="note" id="probeNote"></p>
+          </div>
+          <div>
+            <p
+              class="note"
+              data-ko="구체는 같은 스튜디오 조명으로 계산한 렌더입니다. 원본은 EPFL의 측정값을 가공한 RGB 자료이고, 세 모델은 모두 등방성 GGX입니다. 평가 방향과 오차를 바꾸면 점수만 바뀝니다."
+            >
+              Each sphere is a render in the same studio light. EPFL's processed measurements supply the
+              reference. The three fits use isotropic GGX. Changing the test directions or metric only
+              changes the scores.
+            </p>
+            <a class="under" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reflect"
+              ><span data-ko="실측 자료와 계산법">Inspect the data and method</span
+              ><svg class="ic"><use href="#ext" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <section id="library" class="section wrap">
+        <div class="eyebrow">
+          <i></i><span data-ko="참고 자료와 실험 제안">References and proposed tests</span>
+        </div>
+        <div class="section-heading">
+          <h2 data-ko="연구 노트">Field notes.</h2>
+          <p
+            data-ko="자료에서 얻은 아이디어를 직접 시험할 질문으로 바꿨습니다. 열어 본 범위를 표시했고 영상은 관련 구간으로 연결합니다."
+          >
+            Each source led to a test you can try. Labels show what we reviewed. Video links jump to the
+            relevant moment.
+          </p>
+        </div>
+        <div class="library-controls">
+          <label class="search"
+            ><svg class="ic"><use href="#search" /></svg
+            ><input
+              type="search"
+              id="query"
+              placeholder="Search a technique or creator"
+              aria-label="Search notes"
+              data-label-ko="연구 노트 검색"
+          /></label>
+          <select id="topic" aria-label="Topic" data-label-ko="주제"></select>
+          <select id="kind" aria-label="Review scope" data-label-ko="검토 범위"></select>
+        </div>
+        <div class="row library-label">
+          <span class="mono" role="status" id="count"></span
+          ><button class="textbtn" id="clear" data-ko="검색 초기화">Clear filters</button>
+        </div>
+        <ul id="notes"></ul>
+        <p class="note scope-note">
+          <span
+            data-ko="영상 노트는 지정된 자막 구간을 참고했습니다. 자동 자막에는 오류가 있을 수 있습니다. 논문 노트에는 검토 범위를 적었습니다."
+            >Video notes use selected caption segments, including auto-captions that may contain errors.
+            Paper entries state the review scope.</span
+          >
+          <a
+            href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/discovery"
+            data-ko="문헌 선정 방법"
+            >How papers were selected</a
+          >
+        </p>
+        <div class="row pagebar">
+          <button id="prev" class="outline">
+            <span aria-hidden="true">←</span> <span data-ko="이전">Previous</span>
+          </button>
+          <span class="mono" id="pageNum"></span>
+          <button id="next" class="outline">
+            <span data-ko="다음">Next</span> <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section install-block" id="install">
+        <div class="wrap install-grid">
+          <div>
+            <div class="eyebrow">
+              <i></i><span data-ko="에이전트 스킬 · 오픈소스">Agent skill · open source</span>
+            </div>
+            <h2 data-ko="내 프로젝트에서 실험하기">Try it on your scene.</h2>
+            <p
+              data-ko="Codex에서 아래 명령을 요청하고 새 세션에서 스킬을 호출하세요. 스킬에는 소형 로컬 도구 5개와 주제별 지침이 포함돼 있습니다."
+            >
+              Send this command to Codex, then invoke the skill in a new session. It includes five local
+              tools and a set of focused guides.
+            </p>
+          </div>
+          <div class="commands">
+            <div class="row">
+              <b data-ko="1. 스킬 설치">1. Install the skill</b
+              ><button class="copy tool" data-copy="installCmd">
+                <svg class="ic"><use href="#copy" /></svg><span data-ko="복사">Copy</span>
+              </button>
+            </div>
+            <!-- prettier-ignore -->
+            <code id="installCmd">$skill-installer install https://github.com/dlcksghl159/realism-lab/tree/main/skills/realism-lab</code>
+            <div class="row">
+              <b data-ko="2. 프로젝트에서 실행">2. Run in your project</b
+              ><button class="copy tool" data-copy="sampleCmd">
+                <svg class="ic"><use href="#copy" /></svg><span data-ko="복사">Copy</span>
+              </button>
+            </div>
+            <!-- prettier-ignore -->
+            <code id="sampleCmd" data-ko="$realism-lab 내 3D 장면에서 가장 어색한 부분을 찾아 고치고, 같은 시점의 전후 화면과 성능 차이를 보여줘.">$realism-lab Find the least convincing detail in my 3D scene. Fix it and show matched captures with the performance trade-off.</code>
+            <span class="sr" role="status" id="copied"></span>
+            <div class="install-links">
+              <a
+                href="https://github.com/dlcksghl159/realism-lab/tree/main/skills/realism-lab"
+                class="under"
+                ><span data-ko="스킬 살펴보기">Inspect the skill</span
+                ><svg class="ic"><use href="#ext" /></svg
+              ></a>
+              <a href="https://github.com/dlcksghl159/realism-lab/releases/latest" class="under"
+                ><span data-ko="ZIP 다운로드">Download ZIP</span><svg class="ic"><use href="#ext" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="#top" class="brand"><img src="mark.svg" alt="" width="25" height="25" />Realism Lab</a
+      ><a href="https://github.com/dlcksghl159/realism-lab">GitHub</a
+      ><a
+        href="https://github.com/dlcksghl159/realism-lab/blob/main/ATTRIBUTION.md"
+        data-ko="에셋 출처와 라이선스"
+        >Credits &amp; licenses</a
+      ><a href="https://polyhaven.com/a/Camera_01">Camera 01 · Poly Haven</a>
+    </footer>
+    <dialog id="filmDialog">
+      <div class="row">
+        <span class="mono" data-ko="같은 경로의 두 촬영 · 오프라인 렌더"
+          >Matched motion · offline renders</span
+        ><button class="square" id="closeFilm" aria-label="Close" data-label-ko="닫기">
+          <svg class="ic"><use href="#close" /></svg>
+        </button>
+      </div>
+      <video
+        controls
+        playsinline
+        muted
+        preload="none"
+        poster="media/desk-mapped-sm.webp"
+        id="reel"
+      ></video>
+      <p
+        class="note"
+        data-ko="무음 · 왼쪽이 기준, 오른쪽이 변경 후입니다. 각 6초씩 카메라 재질, 숲의 마스크와 투과, 젖은 노면의 효과를 함께 바꿉니다."
+      >
+        Silent · The control is on the left and the treatment on the right. Each six-second shot combines
+        changes to camera materials, forest masks and transmission, or wet paving.
+      </p>
+    </dialog>
+    <noscript
+      >Enable JavaScript for comparisons.
+      <a href="https://github.com/dlcksghl159/realism-lab">Read the guide on GitHub</a>.</noscript
+    >
+  </body>
+</html>

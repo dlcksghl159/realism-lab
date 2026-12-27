@@ -1,0 +1,320 @@
+{
+  "totals": {
+    "unique": 3735,
+    "sample": 2341,
+    "cited": 2341,
+    "overlap": 947,
+    "distinct_strata": 20,
+    "tagged": 706
+  },
+  "signals": {
+    "any": {
+      "sample": 435,
+      "cited": 421,
+      "only_sample": 285,
+      "only_cited": 271,
+      "shared": 150,
+      "mean_delta_pp": 0.7,
+      "strata_sample_higher": 13,
+      "strata_cited_higher": 5
+    },
+    "reflectance": {
+      "sample": 57,
+      "cited": 40,
+      "only_sample": 39,
+      "only_cited": 22,
+      "shared": 18,
+      "mean_delta_pp": 0.85,
+      "strata_sample_higher": 8,
+      "strata_cited_higher": 1
+    },
+    "light": {
+      "sample": 104,
+      "cited": 71,
+      "only_sample": 75,
+      "only_cited": 42,
+      "shared": 29,
+      "mean_delta_pp": 1.65,
+      "strata_sample_higher": 13,
+      "strata_cited_higher": 1
+    },
+    "temporal": {
+      "sample": 26,
+      "cited": 31,
+      "only_sample": 19,
+      "only_cited": 24,
+      "shared": 7,
+      "mean_delta_pp": -0.25,
+      "strata_sample_higher": 4,
+      "strata_cited_higher": 8
+    },
+    "surfaces": {
+      "sample": 62,
+      "cited": 41,
+      "only_sample": 41,
+      "only_cited": 20,
+      "shared": 21,
+      "mean_delta_pp": 1.05,
+      "strata_sample_higher": 12,
+      "strata_cited_higher": 5
+    },
+    "nature": {
+      "sample": 20,
+      "cited": 17,
+      "only_sample": 11,
+      "only_cited": 8,
+      "shared": 9,
+      "mean_delta_pp": 0.15,
+      "strata_sample_higher": 8,
+      "strata_cited_higher": 4
+    },
+    "contact": {
+      "sample": 62,
+      "cited": 63,
+      "only_sample": 40,
+      "only_cited": 41,
+      "shared": 22,
+      "mean_delta_pp": -0.05,
+      "strata_sample_higher": 10,
+      "strata_cited_higher": 6
+    },
+    "capture": {
+      "sample": 48,
+      "cited": 63,
+      "only_sample": 28,
+      "only_cited": 43,
+      "shared": 20,
+      "mean_delta_pp": -0.75,
+      "strata_sample_higher": 3,
+      "strata_cited_higher": 9
+    },
+    "neural_views": {
+      "sample": 49,
+      "cited": 88,
+      "only_sample": 35,
+      "only_cited": 74,
+      "shared": 14,
+      "mean_delta_pp": -1.95,
+      "strata_sample_higher": 2,
+      "strata_cited_higher": 10
+    },
+    "perception": {
+      "sample": 53,
+      "cited": 65,
+      "only_sample": 29,
+      "only_cited": 41,
+      "shared": 24,
+      "mean_delta_pp": -0.6,
+      "strata_sample_higher": 3,
+      "strata_cited_higher": 11
+    },
+    "runtime": {
+      "sample": 23,
+      "cited": 20,
+      "only_sample": 17,
+      "only_cited": 14,
+      "shared": 6,
+      "mean_delta_pp": 0.15,
+      "strata_sample_higher": 7,
+      "strata_cited_higher": 4
+    }
+  },
+  "strata": [
+    {
+      "group": "CG-2014",
+      "sample": 9,
+      "cited": 9,
+      "overlap": 9,
+      "identical": true
+    },
+    {
+      "group": "CG-2017",
+      "sample": 5,
+      "cited": 5,
+      "overlap": 5,
+      "identical": true
+    },
+    {
+      "group": "CG-2020",
+      "sample": 58,
+      "cited": 58,
+      "overlap": 58,
+      "identical": true
+    },
+    {
+      "group": "CG-2023",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 53,
+      "identical": false
+    },
+    {
+      "group": "TVC-2014",
+      "sample": 10,
+      "cited": 10,
+      "overlap": 10,
+      "identical": true
+    },
+    {
+      "group": "TVC-2017",
+      "sample": 25,
+      "cited": 25,
+      "overlap": 25,
+      "identical": true
+    },
+    {
+      "group": "TVC-2020",
+      "sample": 82,
+      "cited": 82,
+      "overlap": 82,
+      "identical": true
+    },
+    {
+      "group": "TVC-2023",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 45,
+      "identical": false
+    },
+    {
+      "group": "CAVW-2014",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 64,
+      "identical": false
+    },
+    {
+      "group": "CAVW-2017",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 66,
+      "identical": false
+    },
+    {
+      "group": "CAVW-2020",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 51,
+      "identical": false
+    },
+    {
+      "group": "CAVW-2023",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 40,
+      "identical": false
+    },
+    {
+      "group": "TVCG-2014",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 17,
+      "identical": false
+    },
+    {
+      "group": "TVCG-2017",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 9,
+      "identical": false
+    },
+    {
+      "group": "TVCG-2020",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 12,
+      "identical": false
+    },
+    {
+      "group": "TVCG-2023",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 4,
+      "identical": false
+    },
+    {
+      "group": "CVM-2014",
+      "sample": 65,
+      "cited": 65,
+      "overlap": 65,
+      "identical": true
+    },
+    {
+      "group": "CVM-2017",
+      "sample": 87,
+      "cited": 87,
+      "overlap": 87,
+      "identical": true
+    },
+    {
+      "group": "CVM-2020",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 86,
+      "identical": false
+    },
+    {
+      "group": "CVM-2023",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 56,
+      "identical": false
+    },
+    {
+      "group": "CGF-2014",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 14,
+      "identical": false
+    },
+    {
+      "group": "CGF-2017",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 18,
+      "identical": false
+    },
+    {
+      "group": "CGF-2020",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 13,
+      "identical": false
+    },
+    {
+      "group": "CGF-2023",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 11,
+      "identical": false
+    },
+    {
+      "group": "TOG-2014",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 14,
+      "identical": false
+    },
+    {
+      "group": "TOG-2017",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 14,
+      "identical": false
+    },
+    {
+      "group": "TOG-2020",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 6,
+      "identical": false
+    },
+    {
+      "group": "TOG-2023",
+      "sample": 100,
+      "cited": 100,
+      "overlap": 13,
+      "identical": false
+    }
+  ]
+}

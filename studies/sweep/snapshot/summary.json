@@ -1,0 +1,347 @@
+{
+  "planned": 48,
+  "omitted": [],
+  "cells": 576,
+  "variance_vs_mean": {
+    "n": 48,
+    "both": 37,
+    "value": {
+      "before": 0.0337669358,
+      "after": 0.0188852301,
+      "pooled_pct": -44.072,
+      "median_pct": -45.737,
+      "wins": 37,
+      "losses": 11,
+      "ties": 0,
+      "zero_baselines": 0,
+      "largest_relative_increase": "PavingStones135"
+    },
+    "difference": {
+      "before": 0.0221635469,
+      "after": 0.0115731738,
+      "pooled_pct": -47.783,
+      "median_pct": -41.347,
+      "wins": 39,
+      "losses": 9,
+      "ties": 0,
+      "zero_baselines": 0,
+      "largest_relative_increase": "WoodFloor062"
+    }
+  },
+  "four_vs_mean": {
+    "n": 48,
+    "both": 48,
+    "value": {
+      "before": 0.0337669358,
+      "after": 0.0203508272,
+      "pooled_pct": -39.731,
+      "median_pct": -22.883,
+      "wins": 48,
+      "losses": 0,
+      "ties": 0,
+      "zero_baselines": 0,
+      "largest_relative_increase": null
+    },
+    "difference": {
+      "before": 0.0221635469,
+      "after": 0.0147228145,
+      "pooled_pct": -33.572,
+      "median_pct": -22.58,
+      "wins": 48,
+      "losses": 0,
+      "ties": 0,
+      "zero_baselines": 0,
+      "largest_relative_increase": null
+    }
+  },
+  "four_vs_variance": {
+    "n": 48,
+    "both": 17,
+    "value": {
+      "before": 0.0188852301,
+      "after": 0.0203508272,
+      "pooled_pct": 7.761,
+      "median_pct": 49.243,
+      "wins": 18,
+      "losses": 30,
+      "ties": 0,
+      "zero_baselines": 0,
+      "largest_relative_increase": "Wood063"
+    },
+    "difference": {
+      "before": 0.0115731738,
+      "after": 0.0147228145,
+      "pooled_pct": 27.215,
+      "median_pct": 25.489,
+      "wins": 18,
+      "losses": 30,
+      "ties": 0,
+      "zero_baselines": 0,
+      "largest_relative_increase": "Wood063"
+    }
+  },
+  "block": {
+    "16": {
+      "n": 48,
+      "both": 38,
+      "value": {
+        "before": 0.0446794442,
+        "after": 0.0263735215,
+        "pooled_pct": -40.972,
+        "median_pct": -8.127,
+        "wins": 38,
+        "losses": 10,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": "Fabric005"
+      },
+      "difference": {
+        "before": 0.0266573226,
+        "after": 0.018413798,
+        "pooled_pct": -30.924,
+        "median_pct": -8.303,
+        "wins": 42,
+        "losses": 6,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": "Leather006"
+      }
+    },
+    "4": {
+      "n": 48,
+      "both": 48,
+      "value": {
+        "before": 0.0228544273,
+        "after": 0.0143281329,
+        "pooled_pct": -37.307,
+        "median_pct": -37.373,
+        "wins": 48,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      },
+      "difference": {
+        "before": 0.0176697712,
+        "after": 0.011031831,
+        "pooled_pct": -37.567,
+        "median_pct": -38.185,
+        "wins": 48,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      }
+    }
+  },
+  "category": {
+    "Concrete": {
+      "n": 6,
+      "both": 6,
+      "value": {
+        "before": 0.003594934,
+        "after": 0.0022906063,
+        "pooled_pct": -36.282,
+        "median_pct": -20.564,
+        "wins": 6,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      },
+      "difference": {
+        "before": 0.0001391923,
+        "after": 7.84283e-05,
+        "pooled_pct": -43.655,
+        "median_pct": -21.547,
+        "wins": 6,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      }
+    },
+    "Fabric": {
+      "n": 6,
+      "both": 6,
+      "value": {
+        "before": 0.0018813702,
+        "after": 0.001355549,
+        "pooled_pct": -27.949,
+        "median_pct": -29.032,
+        "wins": 6,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      },
+      "difference": {
+        "before": 3.65279e-05,
+        "after": 2.37184e-05,
+        "pooled_pct": -35.068,
+        "median_pct": -21.955,
+        "wins": 6,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      }
+    },
+    "Leather": {
+      "n": 6,
+      "both": 6,
+      "value": {
+        "before": 0.0073887778,
+        "after": 0.0060496365,
+        "pooled_pct": -18.124,
+        "median_pct": -18.782,
+        "wins": 6,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      },
+      "difference": {
+        "before": 0.0003847025,
+        "after": 0.0003062133,
+        "pooled_pct": -20.403,
+        "median_pct": -20.865,
+        "wins": 6,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      }
+    },
+    "Metal": {
+      "n": 6,
+      "both": 6,
+      "value": {
+        "before": 0.0588944969,
+        "after": 0.04755037,
+        "pooled_pct": -19.262,
+        "median_pct": -12.862,
+        "wins": 6,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      },
+      "difference": {
+        "before": 0.0668348679,
+        "after": 0.053561267,
+        "pooled_pct": -19.86,
+        "median_pct": -12.84,
+        "wins": 6,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      }
+    },
+    "PavingStones": {
+      "n": 6,
+      "both": 6,
+      "value": {
+        "before": 0.0038930991,
+        "after": 0.0027454001,
+        "pooled_pct": -29.48,
+        "median_pct": -30.755,
+        "wins": 6,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      },
+      "difference": {
+        "before": 0.0001399841,
+        "after": 9.5021e-05,
+        "pooled_pct": -32.12,
+        "median_pct": -33.749,
+        "wins": 6,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      }
+    },
+    "Tiles": {
+      "n": 6,
+      "both": 6,
+      "value": {
+        "before": 0.1731569236,
+        "after": 0.0862574627,
+        "pooled_pct": -50.185,
+        "median_pct": -43.41,
+        "wins": 6,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      },
+      "difference": {
+        "before": 0.1078022476,
+        "after": 0.0621819653,
+        "pooled_pct": -42.318,
+        "median_pct": -36.092,
+        "wins": 6,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      }
+    },
+    "Wood": {
+      "n": 6,
+      "both": 6,
+      "value": {
+        "before": 0.0077577803,
+        "after": 0.0056706226,
+        "pooled_pct": -26.904,
+        "median_pct": -23.654,
+        "wins": 6,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      },
+      "difference": {
+        "before": 0.0003145624,
+        "after": 0.0002158943,
+        "pooled_pct": -31.367,
+        "median_pct": -23.614,
+        "wins": 6,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      }
+    },
+    "WoodFloor": {
+      "n": 6,
+      "both": 6,
+      "value": {
+        "before": 0.0135681042,
+        "after": 0.0108869706,
+        "pooled_pct": -19.761,
+        "median_pct": -19.549,
+        "wins": 6,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      },
+      "difference": {
+        "before": 0.0016562907,
+        "after": 0.0013200085,
+        "pooled_pct": -20.303,
+        "median_pct": -20.22,
+        "wins": 6,
+        "losses": 0,
+        "ties": 0,
+        "zero_baselines": 0,
+        "largest_relative_increase": null
+      }
+    }
+  }
+}

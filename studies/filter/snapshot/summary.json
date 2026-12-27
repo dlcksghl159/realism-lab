@@ -1,0 +1,365 @@
+{
+  "all": {
+    "materials": 64,
+    "cells": 2944,
+    "before": 0.0194808882,
+    "after": 0.0052912685,
+    "mean_change_pct": -72.839,
+    "median_material_pct": 7.177,
+    "improved": 29,
+    "worse": 35,
+    "ties": 0,
+    "bootstrap_p025_p975": [
+      -81.91,
+      3.002
+    ],
+    "extremes": [
+      {
+        "id": "diagonal_parquet",
+        "pct": -82.481,
+        "base": 1.1016949749
+      },
+      {
+        "id": "coast_sand_05",
+        "pct": -67.104,
+        "base": 0.0005851354
+      },
+      {
+        "id": "worn_shutter",
+        "pct": -64.852,
+        "base": 0.0014957871
+      },
+      {
+        "id": "coast_sand_01",
+        "pct": 169.22,
+        "base": 3.52195e-05
+      },
+      {
+        "id": "moon_track_04",
+        "pct": 216.778,
+        "base": 1.66129e-05
+      },
+      {
+        "id": "chipped_concrete",
+        "pct": 312.811,
+        "base": 1.48173e-05
+      }
+    ]
+  },
+  "constant": {
+    "materials": 64,
+    "cells": 2944,
+    "before": 0.0194808882,
+    "after": 0.0223048257,
+    "mean_change_pct": 14.496,
+    "median_material_pct": 698.412,
+    "improved": 5,
+    "worse": 59,
+    "ties": 0,
+    "bootstrap_p025_p975": [
+      -10.795,
+      456.399
+    ],
+    "extremes": [
+      {
+        "id": "forest_leaves_04",
+        "pct": -46.353,
+        "base": 0.0015121195
+      },
+      {
+        "id": "rocks_ground_01",
+        "pct": -20.076,
+        "base": 0.0011328755
+      },
+      {
+        "id": "diagonal_parquet",
+        "pct": -14.198,
+        "base": 1.1016949749
+      },
+      {
+        "id": "leather_white",
+        "pct": 6761.12,
+        "base": 6.39593e-05
+      },
+      {
+        "id": "worn_cracked_plaster",
+        "pct": 14105.714,
+        "base": 9.8437e-06
+      },
+      {
+        "id": "rusty_metal_03",
+        "pct": 15137.094,
+        "base": 1.18208e-05
+      }
+    ]
+  },
+  "oblique": {
+    "materials": 64,
+    "cells": 2560,
+    "before": 0.0223245971,
+    "after": 0.0060032587,
+    "mean_change_pct": -73.109,
+    "median_material_pct": 6.547,
+    "improved": 29,
+    "worse": 35,
+    "ties": 0,
+    "bootstrap_p025_p975": [
+      -82.081,
+      3.178
+    ],
+    "extremes": [
+      {
+        "id": "diagonal_parquet",
+        "pct": -82.593,
+        "base": 1.2664519444
+      },
+      {
+        "id": "coast_sand_05",
+        "pct": -67.163,
+        "base": 0.0005926999
+      },
+      {
+        "id": "worn_shutter",
+        "pct": -62.827,
+        "base": 0.0015327912
+      },
+      {
+        "id": "coast_sand_01",
+        "pct": 167.082,
+        "base": 3.65124e-05
+      },
+      {
+        "id": "moon_track_04",
+        "pct": 217.679,
+        "base": 1.7035e-05
+      },
+      {
+        "id": "chipped_concrete",
+        "pct": 323.323,
+        "base": 1.48184e-05
+      }
+    ]
+  },
+  "view": {
+    "0": {
+      "materials": 64,
+      "cells": 384,
+      "before": 0.0005228294,
+      "after": 0.0005446668,
+      "mean_change_pct": 4.177,
+      "median_material_pct": 10.036,
+      "improved": 29,
+      "worse": 35,
+      "ties": 0
+    },
+    "25": {
+      "materials": 64,
+      "cells": 1280,
+      "before": 0.0144052774,
+      "after": 0.0039032896,
+      "mean_change_pct": -72.904,
+      "median_material_pct": 3.055,
+      "improved": 27,
+      "worse": 37,
+      "ties": 0
+    },
+    "55": {
+      "materials": 64,
+      "cells": 1280,
+      "before": 0.0302439167,
+      "after": 0.0081032278,
+      "mean_change_pct": -73.207,
+      "median_material_pct": 5.086,
+      "improved": 27,
+      "worse": 37,
+      "ties": 0
+    }
+  },
+  "block": {
+    "16": {
+      "materials": 64,
+      "cells": 1472,
+      "before": 0.02219659,
+      "after": 0.0048909361,
+      "mean_change_pct": -77.965,
+      "median_material_pct": 15.466,
+      "improved": 28,
+      "worse": 36,
+      "ties": 0
+    },
+    "4": {
+      "materials": 64,
+      "cells": 1472,
+      "before": 0.0167651864,
+      "after": 0.0056916008,
+      "mean_change_pct": -66.051,
+      "median_material_pct": -5.126,
+      "improved": 34,
+      "worse": 30,
+      "ties": 0
+    }
+  },
+  "category": {
+    "asphalt": {
+      "materials": 8,
+      "cells": 368,
+      "before": 7.97103e-05,
+      "after": 9.8805e-05,
+      "mean_change_pct": 23.955,
+      "median_material_pct": 38.051,
+      "improved": 3,
+      "worse": 5,
+      "ties": 0
+    },
+    "brick": {
+      "materials": 8,
+      "cells": 368,
+      "before": 0.0003948464,
+      "after": 0.0003379151,
+      "mean_change_pct": -14.419,
+      "median_material_pct": -5.956,
+      "improved": 4,
+      "worse": 4,
+      "ties": 0
+    },
+    "fabric": {
+      "materials": 8,
+      "cells": 368,
+      "before": 0.000732169,
+      "after": 0.0007233209,
+      "mean_change_pct": -1.208,
+      "median_material_pct": 21.837,
+      "improved": 3,
+      "worse": 5,
+      "ties": 0
+    },
+    "metal": {
+      "materials": 8,
+      "cells": 368,
+      "before": 0.0010056816,
+      "after": 0.0007179751,
+      "mean_change_pct": -28.608,
+      "median_material_pct": -17.177,
+      "improved": 6,
+      "worse": 2,
+      "ties": 0
+    },
+    "plaster-concrete": {
+      "materials": 8,
+      "cells": 368,
+      "before": 7.37946e-05,
+      "after": 0.0001043377,
+      "mean_change_pct": 41.389,
+      "median_material_pct": 65.378,
+      "improved": 1,
+      "worse": 7,
+      "ties": 0
+    },
+    "rock": {
+      "materials": 8,
+      "cells": 368,
+      "before": 0.0004645524,
+      "after": 0.0002828898,
+      "mean_change_pct": -39.105,
+      "median_material_pct": -36.005,
+      "improved": 6,
+      "worse": 2,
+      "ties": 0
+    },
+    "terrain": {
+      "materials": 8,
+      "cells": 368,
+      "before": 0.0003866044,
+      "after": 0.0002321664,
+      "mean_change_pct": -39.947,
+      "median_material_pct": -17.426,
+      "improved": 4,
+      "worse": 4,
+      "ties": 0
+    },
+    "wood": {
+      "materials": 8,
+      "cells": 368,
+      "before": 0.152709747,
+      "after": 0.0398327378,
+      "mean_change_pct": -73.916,
+      "median_material_pct": 13.939,
+      "improved": 2,
+      "worse": 6,
+      "ties": 0
+    }
+  },
+  "mirror": {
+    "materials": 64,
+    "cells": 512,
+    "before": 0.1106310849,
+    "after": 0.0292301729,
+    "mean_change_pct": -73.579,
+    "median_material_pct": 13.925,
+    "improved": 26,
+    "worse": 38,
+    "ties": 0,
+    "bootstrap_p025_p975": [
+      -82.309,
+      4.452
+    ],
+    "extremes": [
+      {
+        "id": "diagonal_parquet",
+        "pct": -82.601,
+        "base": 6.3322544431
+      },
+      {
+        "id": "coast_sand_05",
+        "pct": -78.396,
+        "base": 0.0015718206
+      },
+      {
+        "id": "waffle_pique_cotton",
+        "pct": -78.137,
+        "base": 0.0020636877
+      },
+      {
+        "id": "gravel_road",
+        "pct": 193.957,
+        "base": 4.53722e-05
+      },
+      {
+        "id": "moon_track_04",
+        "pct": 261.724,
+        "base": 2.62463e-05
+      },
+      {
+        "id": "chipped_concrete",
+        "pct": 530.807,
+        "base": 1.81359e-05
+      }
+    ]
+  },
+  "influence": {
+    "largest_baseline": "diagonal_parquet",
+    "share_pct": 88.363,
+    "without_largest": {
+      "materials": 63,
+      "cells": 2898,
+      "before": 0.0023028868,
+      "after": 0.0023117456,
+      "mean_change_pct": 0.385,
+      "median_material_pct": 10.065,
+      "improved": 28,
+      "worse": 35,
+      "ties": 0
+    },
+    "no_exact_mirror": {
+      "materials": 64,
+      "cells": 2432,
+      "before": 0.0002913731,
+      "after": 0.0002514991,
+      "mean_change_pct": -13.685,
+      "median_material_pct": -1.123,
+      "improved": 32,
+      "worse": 32,
+      "ties": 0
+    }
+  }
+}

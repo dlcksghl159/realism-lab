@@ -1,0 +1,30 @@
+# Contact, characters and response
+
+## Find the first physically implausible frame
+
+Put a visible marker at the contact, draw its support frame, record timestamps for input, simulation, selected pose, final pose, rendered frame and observable response. Use separate clocks explicitly. A logged event may precede the heard sound or displayed frame. Avoid estimating end-to-end latency from the simulation log alone.
+
+### Sliding or locked feet
+
+1. Inspect a raw cycle on a straight path. Compare displacement of the pelvis or root with the intended support-relative stride. Check units, playback rate, capsule speed, root-motion extraction and animation retargeting before procedural correction.
+2. Mark heel strike, flat stance, pivot, toe-off and swing. Track a fixed physical marker in the coordinate frame of its actual moving support, transformed to orthonormal metres. Switch or release the marker during a pivot. A toe lock and heel lock do not apply for the same interval.
+3. Inspect transitions and foot choice near sudden reversals. If the source motion or search database lacks the needed turn or stop, add it before widening the IK reach. Blend leg correction during the contact window. Bound pelvis offset by both legs' reach and check the knee pole. Release on lost support or a jump.
+4. Compare horizontal travel, vertical separation from the true contact plane, penetration, knee velocity and time to regain control. Run on level ground, a ramp, alternating steps, a stop and a rotating platform. The local tool measures drift and change in height. Constant penetration requires a separate surface-distance test.
+
+### Hand, weight and impact
+
+Use a shared prop-local handle target. Match approach direction and movement range first, then constrain the hand near grasp. Maintain grip while the door hinge rotates. If out of reach, step closer or release. Test different bodies, interruptions, lagged network corrections and closing the door from the other side.
+
+For an impact, align pre-contact acceleration, collision time, impulse direction, support reaction, follow-through and recovery. Compare object displacement against mass and constraints. Do not add camera shake to disguise missing resistance. Check slow motion for tunneling and regular speed for agency. Compare reduced motion and sound off. Respect the user's assets and audio permissions.
+
+### Faces, eyes and silhouettes
+
+- Lock the head pose and move a light. Inspect diffuse color, specular lobes, pore scale, ear transmission and shadow terminators separately. Check scattering length in world units. Waxy skin can arise from lost microcontrast, an oversized scatter radius or a clipped color transform. Test the join to the neck.
+- Inspect a catchlight under a moving source. Separate corneal reflection, iris depth and lid occlusion. Check gaze convergence at near and far targets, eyelid follow and blinks around attention changes. Require a stable target during a short head turn.
+- Test a close groom and card LOD in front light, rim light and motion. Inspect root anchoring, tangent orientation, thin transparency, silhouette change, temporal shadows and pass cost.
+
+### A scene that responds
+
+For a closed metal door compare nearest hand distance to the handle, latch event, door rotation, changing sound obstruction and a nearby character's line of sight. Trigger state changes from the observed world and avoid reactions through sealed walls. Retry across a cancellation and a blocked path. For a heavy backpack, compare shoulder motion against strap lag, clipping and recovery under a quick turn. Test a still frame and a time series separately.
+
+[Footskate cleanup](https://graphics.cs.wisc.edu/Papers/2002/KSG02/), [an IK implementation](https://www.theorangeduck.com/page/inverse-kinematics-foot-locking), [Unreal pose warping](https://dev.epicgames.com/documentation/en-us/unreal-engine/pose-warping-in-unreal-engine), [motion matching](https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-matching-in-unreal-engine), [skin profiles](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-a-subsurface-profile-in-your-unreal-engine-materials) and [a Korean foot placement example](https://www.youtube.com/watch?v=0rjhNtdmgVI&t=40s).

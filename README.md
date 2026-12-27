@@ -1,0 +1,76 @@
+# Realism Lab
+
+**One agent skill for more believable 3D games.** Find the visual cue that breaks a shot, change one thing and see what survives movement.
+
+[**Open the comparison lab ↗**](https://dlcksghl159.github.io/realism-lab/) · [Watch 18 seconds](https://dlcksghl159.github.io/realism-lab/media/realism-lab.mp4) · [한국어](README.ko.md) · [Get the skill](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip)
+
+[![A camera, a forest floor and a wet street change under matched lighting. Click to move the divider yourself.](docs/media/preview.webp)](https://dlcksghl159.github.io/realism-lab/)
+
+**Try the grip on the camera.** Switch off its normal map. The leather almost disappears, although its outline stays the same. On the fern, the first fix was a separate alpha file. On the pavement, water sits in the dips. Three plausible surfaces needed three different interventions.
+
+[12 matched comparisons](https://dlcksghl159.github.io/realism-lab/#compare) · [Live 3D](https://dlcksghl159.github.io/realism-lab/#live) · [53 measured materials](https://dlcksghl159.github.io/realism-lab/#materials) · [240 field notes](https://dlcksghl159.github.io/realism-lab/#library)
+
+## Install one skill
+
+Paste this into [Codex](https://developers.openai.com/codex/skills/).
+
+```text
+$skill-installer install https://github.com/dlcksghl159/realism-lab/tree/main/skills/realism-lab
+```
+
+Or inspect [the source](skills/realism-lab/SKILL.md) and extract the [release ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) into `~/.agents/skills/`. You should have one `realism-lab/SKILL.md`. Pick one installation method. If the new skill is missing, restart Codex.
+
+Open your project and try a specific request.
+
+```text
+$realism-lab The camera looks like plastic when I walk past it.
+Find the cause, make a reversible fix and compare the same moving shot.
+Keep the frame budget at 16.67 ms. Tell me where the fix fails.
+```
+
+For a new scene, ask for a small playable route with a scale reference, a grounded prop, a moving highlight and an interaction. For an existing scene, pass the asset, capture, project or replay path that shows the failure. The skill works through the tools available in your project. Access to the engine is needed to edit or run it.
+
+The portable folder contains instructions, eight short reference pages and five local command-line tools. You can use the guidance without downloading scenes or installing a renderer. Python 3.10+ runs the scripts. Image comparisons need Pillow. Alpha tests also need NumPy. The scripts read local files without uploading them.
+
+## See what changed
+
+| If the failure looks like… | Start with… | Direct evidence |
+| --- | --- | --- |
+| A toy-sized, floating object | Real units, lens, contact and shadow origin | [Build a slice](skills/realism-lab/references/build.md) · [Light and space](skills/realism-lab/references/space.md) |
+| Painted-on leather or flat brass | Separate the normal, roughness and metalness inputs | [Camera test](https://dlcksghl159.github.io/realism-lab/?scene=desk&pair=no-normal_mapped#compare) |
+| Thick, square or vanishing leaves | Trace opacity, then isolate transmission and distance filtering | [Fern test](https://dlcksghl159.github.io/realism-lab/?scene=grove#compare) · [Mask study](studies/foliage) |
+| An evenly glossy road | Separate damp stone, water height and surface normals | [Street test](https://dlcksghl159.github.io/realism-lab/?scene=street#compare) |
+| Shimmer, trails or hitching | Check the moving light, history rejection, and time between frames | [Motion checks](skills/realism-lab/references/temporal.md) · [GPU test](studies/runtime) |
+| Skating feet on a moving lift | Measure a planted point relative to its support | [Contacts and timing](skills/realism-lab/references/contact.md) |
+
+The stills and film are Blender Cycles renders of original layouts with [credited CC0 assets](ATTRIBUTION.md). Some controls deliberately remove information. Use the single-input comparisons before assigning cause. The interactive camera is a smaller Three.js scene. Its lighting and renderer differ. No offline render is presented as gameplay footage.
+
+## One floor changed the result
+
+We tried a common idea for tiny specular highlights. Raise roughness when neighboring normals diverge. Across 64 new material pairs, the **mean error dropped 72.84%**, but **35 materials got worse**. A single parquet accounted for 88.36% of the original error. Remove it and the apparent benefit disappears.
+
+[Remove the floor yourself](https://dlcksghl159.github.io/realism-lab/#findings) · [Inspect the 2,944 measurements](studies/filter/snapshot/measurements.csv) · [Read the assumptions](studies/filter)
+
+## One more camera angle didn't solve it
+
+![Four fits of a real green wrap. The fourth retains the darker color lost in the middle two.](docs/media/probes/cc_green_malachite.webp)
+
+Left to right, the spheres use **processed measured RGB**, a one-angle fit, a three-angle fit and a three-angle fit with side lighting. Each fitted material gets 24 observations. Moving half the lights outside the viewing plane reduced off-plane scaled error for 50 of 53 materials. On the original plane just 26 improved. Try brushed aluminium to see a streak the simplified model still misses.
+
+[Explore the four-way comparison](https://dlcksghl159.github.io/realism-lab/#materials) · [Recalculate the fits](studies/reflect) · [EPFL RGL database](https://rgl.epfl.ch/pages/lab/material-database)
+
+## Reproduce and challenge the results
+
+From a clone, replay the saved studies offline. The standard-library checks do not download assets. Optional image tests run when their libraries are installed.
+
+```sh
+python tools/check.py
+python tools/package_skill.py
+python -m http.server 4178 --bind 127.0.0.1 --directory docs
+```
+
+Open [localhost](http://127.0.0.1:4178/). The web demo is already built. The [study index](studies/README.md) separates source acquisition, controlled renders, analytic tests, measured references and hardware timings. The [contribution guide](CONTRIBUTING.md) explains how to report a result that disagrees.
+
+The bilingual field notes contain original test ideas. Labels distinguish caption segments, article or book excerpts, talk descriptions, technical notes and abstracts. Separately, a [literature discovery study](studies/discovery) screened 3,735 distinct DOI records by title and abstract patterns. A screen, a reading note, a rendered comparison and a validated performance result support different conclusions.
+
+[MIT software and instructions](LICENSE) · [CC BY 4.0 research and comparisons](https://creativecommons.org/licenses/by/4.0/) · [Asset, data, font and library credits](ATTRIBUTION.md)

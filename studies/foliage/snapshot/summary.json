@@ -1,0 +1,244 @@
+{
+  "inputs": 25,
+  "cells": 150,
+  "overall": {
+    "all_area_error_pp": {
+      "before_mean": 0.89755503,
+      "after_mean": 0.02209854,
+      "before_median": 0.1686573,
+      "after_median": 0.00228882,
+      "improved": 143,
+      "worse": 0
+    },
+    "all_local_mae": {
+      "before_mean": 0.04477617,
+      "after_mean": 0.04592144,
+      "before_median": 0.02966452,
+      "after_median": 0.02969599,
+      "improved": 18,
+      "worse": 110
+    },
+    "withheld_area_error_pp": {
+      "before_mean": 0.93848419,
+      "after_mean": 0.69499207,
+      "before_median": 0.14896393,
+      "after_median": 0.15306473,
+      "improved": 70,
+      "worse": 57
+    },
+    "withheld_local_mae": {
+      "before_mean": 0.04773872,
+      "after_mean": 0.0490578,
+      "before_median": 0.03186417,
+      "after_median": 0.0318718,
+      "improved": 6,
+      "worse": 96
+    }
+  },
+  "levels": {
+    "1": {
+      "all_area_error_pp": {
+        "before_mean": 0.02183533,
+        "after_mean": 0.00029755,
+        "before_median": 0.01459122,
+        "after_median": 0.00019073,
+        "improved": 25,
+        "worse": 0
+      },
+      "all_local_mae": {
+        "before_mean": 0.00705307,
+        "after_mean": 0.00705673,
+        "before_median": 0.00595856,
+        "after_median": 0.00599861,
+        "improved": 8,
+        "worse": 8
+      },
+      "withheld_area_error_pp": {
+        "before_mean": 0.02822876,
+        "after_mean": 0.03713989,
+        "before_median": 0.01926422,
+        "after_median": 0.02784729,
+        "improved": 10,
+        "worse": 13
+      },
+      "withheld_local_mae": {
+        "before_mean": 0.00769394,
+        "after_mean": 0.00770462,
+        "before_median": 0.00659943,
+        "after_median": 0.00659943,
+        "improved": 1,
+        "worse": 9
+      }
+    },
+    "2": {
+      "all_area_error_pp": {
+        "before_mean": 0.06244659,
+        "after_mean": 0.00080872,
+        "before_median": 0.04358292,
+        "after_median": 0.00038147,
+        "improved": 22,
+        "worse": 0
+      },
+      "all_local_mae": {
+        "before_mean": 0.01398224,
+        "after_mean": 0.01399399,
+        "before_median": 0.01136208,
+        "after_median": 0.01137543,
+        "improved": 5,
+        "worse": 13
+      },
+      "withheld_area_error_pp": {
+        "before_mean": 0.06733704,
+        "after_mean": 0.07327271,
+        "before_median": 0.02708435,
+        "after_median": 0.05378723,
+        "improved": 11,
+        "worse": 13
+      },
+      "withheld_local_mae": {
+        "before_mean": 0.01529633,
+        "after_mean": 0.01532837,
+        "before_median": 0.01280594,
+        "after_median": 0.01280212,
+        "improved": 2,
+        "worse": 15
+      }
+    },
+    "3": {
+      "all_area_error_pp": {
+        "before_mean": 0.20116425,
+        "after_mean": 0.00158691,
+        "before_median": 0.08106232,
+        "after_median": 0.00162125,
+        "improved": 25,
+        "worse": 0
+      },
+      "all_local_mae": {
+        "before_mean": 0.02561295,
+        "after_mean": 0.02571213,
+        "before_median": 0.02241707,
+        "after_median": 0.02241325,
+        "improved": 2,
+        "worse": 21
+      },
+      "withheld_area_error_pp": {
+        "before_mean": 0.20831299,
+        "after_mean": 0.15621948,
+        "before_median": 0.08449554,
+        "after_median": 0.08811951,
+        "improved": 11,
+        "worse": 10
+      },
+      "withheld_local_mae": {
+        "before_mean": 0.02791733,
+        "after_mean": 0.02810287,
+        "before_median": 0.02485085,
+        "after_median": 0.02500343,
+        "improved": 0,
+        "worse": 17
+      }
+    },
+    "4": {
+      "all_area_error_pp": {
+        "before_mean": 0.65966034,
+        "after_mean": 0.00602722,
+        "before_median": 0.45642853,
+        "after_median": 0.00696182,
+        "improved": 24,
+        "worse": 0
+      },
+      "all_local_mae": {
+        "before_mean": 0.04405357,
+        "after_mean": 0.04456459,
+        "before_median": 0.03971291,
+        "after_median": 0.04034615,
+        "improved": 0,
+        "worse": 24
+      },
+      "withheld_area_error_pp": {
+        "before_mean": 0.74703979,
+        "after_mean": 0.49803162,
+        "before_median": 0.41770935,
+        "after_median": 0.37593842,
+        "improved": 17,
+        "worse": 7
+      },
+      "withheld_local_mae": {
+        "before_mean": 0.04799881,
+        "after_mean": 0.04858429,
+        "before_median": 0.04037857,
+        "after_median": 0.04072571,
+        "improved": 1,
+        "worse": 23
+      }
+    },
+    "5": {
+      "all_area_error_pp": {
+        "before_mean": 1.54573822,
+        "after_mean": 0.04746246,
+        "before_median": 0.90847015,
+        "after_median": 0.02765656,
+        "improved": 23,
+        "worse": 0
+      },
+      "all_local_mae": {
+        "before_mean": 0.07034676,
+        "after_mean": 0.07277702,
+        "before_median": 0.06615639,
+        "after_median": 0.06758595,
+        "improved": 3,
+        "worse": 20
+      },
+      "withheld_area_error_pp": {
+        "before_mean": 1.55328369,
+        "after_mean": 0.76548767,
+        "before_median": 0.82244873,
+        "after_median": 0.71773529,
+        "improved": 13,
+        "worse": 6
+      },
+      "withheld_local_mae": {
+        "before_mean": 0.07478516,
+        "after_mean": 0.07730209,
+        "before_median": 0.06489182,
+        "after_median": 0.06632233,
+        "improved": 1,
+        "worse": 17
+      }
+    },
+    "6": {
+      "all_area_error_pp": {
+        "before_mean": 2.89448547,
+        "after_mean": 0.07640839,
+        "before_median": 2.71987915,
+        "after_median": 0.06523132,
+        "improved": 24,
+        "worse": 0
+      },
+      "all_local_mae": {
+        "before_mean": 0.10760841,
+        "after_mean": 0.11142418,
+        "before_median": 0.10614014,
+        "after_median": 0.11620903,
+        "improved": 0,
+        "worse": 24
+      },
+      "withheld_area_error_pp": {
+        "before_mean": 3.02670288,
+        "after_mean": 2.63980103,
+        "before_median": 2.12669373,
+        "after_median": 2.10723877,
+        "improved": 8,
+        "worse": 8
+      },
+      "withheld_local_mae": {
+        "before_mean": 0.11274078,
+        "after_mean": 0.11732452,
+        "before_median": 0.10639,
+        "after_median": 0.1166935,
+        "improved": 1,
+        "worse": 15
+      }
+    }
+  }
+}

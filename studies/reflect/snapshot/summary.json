@@ -1,0 +1,201 @@
+{
+  "materials": 53,
+  "samples": 14628,
+  "held_out_per_item": 180,
+  "negative_channels": 847,
+  "outcomes": {
+    "test": {
+      "n": 53,
+      "wins": 42,
+      "ties": 0,
+      "losses": 11,
+      "before": 5.99562372,
+      "after": 2.26345772,
+      "change_pct": -62.248,
+      "median_pct": -19.224,
+      "smallest": "colodur_azure_4e",
+      "largest": "cc_green_malachite"
+    },
+    "test_mae": {
+      "n": 53,
+      "wins": 39,
+      "ties": 0,
+      "losses": 14,
+      "before": 15.94550941,
+      "after": 18.09654387,
+      "change_pct": 13.49,
+      "median_pct": -29.48,
+      "smallest": "colodur_azure_4e",
+      "largest": "cc_green_malachite"
+    },
+    "grazing": {
+      "n": 53,
+      "wins": 45,
+      "ties": 0,
+      "losses": 8,
+      "before": 10.31788798,
+      "after": 3.79900634,
+      "change_pct": -63.18,
+      "median_pct": -26.661,
+      "smallest": "colodur_azure_4e",
+      "largest": "cc_green_malachite"
+    },
+    "off_mirror": {
+      "n": 53,
+      "wins": 42,
+      "ties": 0,
+      "losses": 11,
+      "before": 2.56978609,
+      "after": 0.9281363,
+      "change_pct": -63.883,
+      "median_pct": -20.386,
+      "smallest": "colodur_azure_4e",
+      "largest": "cc_green_malachite"
+    }
+  },
+  "front_vs_diffuse": {
+    "n": 53,
+    "wins": 33,
+    "ties": 0,
+    "losses": 20,
+    "before": 0.62749581,
+    "after": 5.99562372,
+    "change_pct": 855.484,
+    "median_pct": -23.222,
+    "smallest": "cm_military_green",
+    "largest": "cc_amber_citrine"
+  },
+  "groups": {
+    "anisotropic": {
+      "n": 8,
+      "wins": 5,
+      "ties": 0,
+      "losses": 3,
+      "before": 0.73796093,
+      "after": 0.70976516,
+      "change_pct": -3.821,
+      "median_pct": -6.035,
+      "smallest": "aniso_sari_silk_2color",
+      "largest": "aniso_brushed_aluminium_1"
+    },
+    "felt": {
+      "n": 6,
+      "wins": 5,
+      "ties": 0,
+      "losses": 1,
+      "before": 0.16885789,
+      "after": 0.12108622,
+      "change_pct": -28.291,
+      "median_pct": -12.194,
+      "smallest": "acrylic_felt_green",
+      "largest": "acrylic_felt_white"
+    },
+    "other": {
+      "n": 15,
+      "wins": 12,
+      "ties": 0,
+      "losses": 3,
+      "before": 2.40619206,
+      "after": 0.14825872,
+      "change_pct": -93.838,
+      "median_pct": -40.666,
+      "smallest": "colodur_azure_4e",
+      "largest": "irid_flake_paint1_fine"
+    },
+    "wrap": {
+      "n": 24,
+      "wins": 20,
+      "ties": 0,
+      "losses": 4,
+      "before": 11.44826422,
+      "after": 4.6389475,
+      "change_pct": -59.479,
+      "median_pct": -23.417,
+      "smallest": "cc_blue_agat",
+      "largest": "cc_green_malachite"
+    }
+  },
+  "phases": [
+    {
+      "n": 53,
+      "wins": 43,
+      "ties": 0,
+      "losses": 10,
+      "before": 5.99562372,
+      "after": 4.76344886,
+      "change_pct": -20.551,
+      "median_pct": -23.395,
+      "smallest": "colodur_azure_4e",
+      "largest": "cc_green_malachite"
+    },
+    {
+      "n": 53,
+      "wins": 44,
+      "ties": 0,
+      "losses": 9,
+      "before": 5.99562372,
+      "after": 0.76759163,
+      "change_pct": -87.197,
+      "median_pct": -26.358,
+      "smallest": "colodur_azure_4e",
+      "largest": "cc_green_malachite"
+    },
+    {
+      "n": 53,
+      "wins": 41,
+      "ties": 0,
+      "losses": 12,
+      "before": 5.99562372,
+      "after": 4.29237931,
+      "change_pct": -28.408,
+      "median_pct": -18.336,
+      "smallest": "colodur_azure_4e",
+      "largest": "cc_green_malachite"
+    },
+    {
+      "n": 53,
+      "wins": 41,
+      "ties": 0,
+      "losses": 12,
+      "before": 5.99562372,
+      "after": 0.7814621,
+      "change_pct": -86.966,
+      "median_pct": -26.157,
+      "smallest": "colodur_azure_4e",
+      "largest": "cc_green_malachite"
+    },
+    {
+      "n": 53,
+      "wins": 42,
+      "ties": 0,
+      "losses": 11,
+      "before": 5.99562372,
+      "after": 1.48546312,
+      "change_pct": -75.224,
+      "median_pct": -18.853,
+      "smallest": "colodur_azure_4e",
+      "largest": "cc_green_malachite"
+    },
+    {
+      "n": 53,
+      "wins": 42,
+      "ties": 0,
+      "losses": 11,
+      "before": 5.99562372,
+      "after": 1.49040133,
+      "change_pct": -75.142,
+      "median_pct": -17.277,
+      "smallest": "colodur_azure_4e",
+      "largest": "cc_green_malachite"
+    }
+  ],
+  "improved_phases": {
+    "0": 4,
+    "1": 2,
+    "2": 4,
+    "3": 1,
+    "4": 5,
+    "5": 2,
+    "6": 35
+  }
+}

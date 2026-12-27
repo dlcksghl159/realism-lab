@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.gif binary
+*.webp binary
+*.png binary
+*.jpg binary
+*.glb binary
+*.mp4 binary
+*.hdr binary
+*.bin binary
+*.gltf binary
+*.woff2 binary
+*.zip binary
+docs/live/viewer.min.js -diff linguist-generated=true
+docs/fonts/*-license.txt -whitespace
+studies/**/snapshot/** linguist-generated=true

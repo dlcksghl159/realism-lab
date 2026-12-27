@@ -1,0 +1,84 @@
+"""Generate the public credit list from the input locks."""
+
+import argparse
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PREAMBLE = """# Attribution and licenses
+
+## Realism Lab
+
+- Original software and agent instructions are under the [MIT license](LICENSE).
+- Original research writing, test prompts, annotations, comparison renders, film and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
+- Suggested credit for the original study material is “Realism Lab contributors, [Realism Lab](https://github.com/dlcksghl159/realism-lab), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).” Indicate changes when adapting.
+- Linked papers, publications, videos, tutorials, trademarks and product names remain with their respective owners. The research index contains links and original testing prompts. We do not include video, audio, transcripts, paper PDFs, full abstracts or third-party source code from those links.
+
+## Third-party software and fonts
+
+[Three.js r180](https://github.com/mrdoob/three.js/releases/tag/r180) is included in the browser bundle under [MIT](docs/live/THREE-LICENSE.txt). Typeface files in the web demo have their own licenses.
+
+| Font | Source | License |
+| --- | --- | --- |
+| Instrument Sans | [Instrument](https://github.com/Instrument/instrument-sans) via Fontsource | [SIL OFL](docs/fonts/instrument-license.txt) |
+| Barlow Condensed | [Jeremy Tribby](https://github.com/jpt/barlow) via Fontsource | [SIL OFL](docs/fonts/barlow-license.txt) |
+| Pretendard | [Kil Hyung-jin](https://github.com/orioncactus/pretendard) | [SIL OFL](docs/fonts/pretendard-license.txt) |
+
+The render generator runs in [Blender](https://www.blender.org/), and video encoding uses [FFmpeg](https://ffmpeg.org/). Neither executable is distributed here. Python and npm development dependencies retain their own licenses.
+
+## Input provenance
+
+[OpenAlex](https://help.openalex.org/data/licenses/) supplies CC0 identifiers and metadata for the [discovery screen](studies/discovery). Article licenses are separate.
+
+[Poly Haven](https://polyhaven.com/license) supplies CC0 models, textures and environment maps. [This manifest](studies/assets.lock.json) records input URLs, author credits, file sizes and SHA-256 values. The browser demo ships the three groups of files listed under Live viewer plus a generated stationary occlusion texture. Filmed and still scenes combine altered material graphs, authored layouts, lighting, cameras and the credited inputs below. The analytic studies publish measurements and input identifiers. The [catalog screen](studies/intake/snapshot/signals.csv) links to source descriptors.
+
+[ambientCG](https://docs.ambientcg.com/license/) supplies the 48 CC0 material map pairs in the [sweep input manifest](studies/sweep/inputs.json). The runtime microbenchmark uses Fabric021 from the same cohort. Archive bytes are excluded.
+
+The [EPFL RGL material database](https://rgl.epfl.ch/pages/lab/material-database) provides the [CC0 measured material data](https://rgl.epfl.ch/materials) evaluated in [the angular study](studies/reflect). The [manifest](studies/reflect/inputs.json) pins 53 processed RGB inputs. Our profiles, numerical fits and studio sphere renders are newly computed. No instrument logs, source previews, or binary measurements are bundled. See [Dupuy and Jakob, 2018](https://rgl.epfl.ch/publications/Dupuy2018Adaptive) and the [Mitsuba measured plugin](https://mitsuba.readthedocs.io/en/latest/src/generated/plugins_bsdfs.html#measured-material-measured).
+
+The installation archive contains only the [skill folder](skills/realism-lab). It has no bundled scenes, fonts, videos, environments or model weights.
+"""
+LABELS = {
+    "viewer": "Live viewer",
+    "desk": "Desk",
+    "grove": "Grove",
+    "street": "Street",
+    "filter": "Filter study",
+    "foliage": "Foliage study",
+}
+
+
+def credits():
+    index = json.loads((ROOT / "studies" / "assets.lock.json").read_bytes())
+    if set(index) != set(LABELS):
+        raise ValueError("Uncredited asset group")
+    chunks = [PREAMBLE.rstrip()]
+    for group, label in LABELS.items():
+        lines = [
+            f"## {label}",
+            "",
+            "| Asset | Artists credited by Poly Haven | Input |",
+            "| --- | --- | --- |",
+        ]
+        for info in index[group].values():
+            artists = ", ".join(info["artists"])
+            if not artists or info["license"] != "CC0-1.0":
+                raise ValueError("Check input provenance")
+            lines.append(
+                f"| [{info['name']}]({info['source']}) | {artists} | {info['resolution']} |"
+            )
+        chunks.append("\n".join(lines))
+    return "\n\n".join(chunks) + "\n"
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--write", action="store_true")
+    args = p.parse_args()
+    path = ROOT / "ATTRIBUTION.md"
+    contents = credits()
+    if args.write:
+        path.write_bytes(contents.encode("utf8"))
+    if path.read_text(encoding="utf8") != contents:
+        raise SystemExit("Credits differ. Review sources and run python tools/credits.py --write")
+    print("Credit list matches the input manifest.")

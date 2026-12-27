@@ -1,0 +1,180 @@
+# Attribution and licenses
+
+## Realism Lab
+
+- Original software and agent instructions are under the [MIT license](LICENSE).
+- Original research writing, test prompts, annotations, comparison renders, film and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
+- Suggested credit for the original study material is “Realism Lab contributors, [Realism Lab](https://github.com/dlcksghl159/realism-lab), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).” Indicate changes when adapting.
+- Linked papers, publications, videos, tutorials, trademarks and product names remain with their respective owners. The research index contains links and original testing prompts. We do not include video, audio, transcripts, paper PDFs, full abstracts or third-party source code from those links.
+
+## Third-party software and fonts
+
+[Three.js r180](https://github.com/mrdoob/three.js/releases/tag/r180) is included in the browser bundle under [MIT](docs/live/THREE-LICENSE.txt). Typeface files in the web demo have their own licenses.
+
+| Font | Source | License |
+| --- | --- | --- |
+| Instrument Sans | [Instrument](https://github.com/Instrument/instrument-sans) via Fontsource | [SIL OFL](docs/fonts/instrument-license.txt) |
+| Barlow Condensed | [Jeremy Tribby](https://github.com/jpt/barlow) via Fontsource | [SIL OFL](docs/fonts/barlow-license.txt) |
+| Pretendard | [Kil Hyung-jin](https://github.com/orioncactus/pretendard) | [SIL OFL](docs/fonts/pretendard-license.txt) |
+
+The render generator runs in [Blender](https://www.blender.org/), and video encoding uses [FFmpeg](https://ffmpeg.org/). Neither executable is distributed here. Python and npm development dependencies retain their own licenses.
+
+## Input provenance
+
+[OpenAlex](https://help.openalex.org/data/licenses/) supplies CC0 identifiers and metadata for the [discovery screen](studies/discovery). Article licenses are separate.
+
+[Poly Haven](https://polyhaven.com/license) supplies CC0 models, textures and environment maps. [This manifest](studies/assets.lock.json) records input URLs, author credits, file sizes and SHA-256 values. The browser demo ships the three groups of files listed under Live viewer plus a generated stationary occlusion texture. Filmed and still scenes combine altered material graphs, authored layouts, lighting, cameras and the credited inputs below. The analytic studies publish measurements and input identifiers. The [catalog screen](studies/intake/snapshot/signals.csv) links to source descriptors.
+
+[ambientCG](https://docs.ambientcg.com/license/) supplies the 48 CC0 material map pairs in the [sweep input manifest](studies/sweep/inputs.json). The runtime microbenchmark uses Fabric021 from the same cohort. Archive bytes are excluded.
+
+The [EPFL RGL material database](https://rgl.epfl.ch/pages/lab/material-database) provides the [CC0 measured material data](https://rgl.epfl.ch/materials) evaluated in [the angular study](studies/reflect). The [manifest](studies/reflect/inputs.json) pins 53 processed RGB inputs. Our profiles, numerical fits and studio sphere renders are newly computed. No instrument logs, source previews, or binary measurements are bundled. See [Dupuy and Jakob, 2018](https://rgl.epfl.ch/publications/Dupuy2018Adaptive) and the [Mitsuba measured plugin](https://mitsuba.readthedocs.io/en/latest/src/generated/plugins_bsdfs.html#measured-material-measured).
+
+The installation archive contains only the [skill folder](skills/realism-lab). It has no bundled scenes, fonts, videos, environments or model weights.
+
+## Live viewer
+
+| Asset | Artists credited by Poly Haven | Input |
+| --- | --- | --- |
+| [Camera 01](https://polyhaven.com/a/Camera_01) | Rajil Jose Macatangay | 2k |
+| [Wood Table Worn](https://polyhaven.com/a/wood_table_worn) | Dimitrios Savva, Rico Cilliers | 1k |
+| [Artist Workshop](https://polyhaven.com/a/artist_workshop) | Oliksiy Yakovlyev | 1k |
+
+## Desk
+
+| Asset | Artists credited by Poly Haven | Input |
+| --- | --- | --- |
+| [Artist Workshop](https://polyhaven.com/a/artist_workshop) | Oliksiy Yakovlyev | 2k |
+| [Wood Table Worn](https://polyhaven.com/a/wood_table_worn) | Dimitrios Savva, Rico Cilliers | 4k |
+| [Camera 01](https://polyhaven.com/a/Camera_01) | Rajil Jose Macatangay | 4k |
+| [Vintage Pocket Watch](https://polyhaven.com/a/vintage_pocket_watch) | Tal Swicegood | 2k |
+| [Round Spectacles](https://polyhaven.com/a/round_spectacles) | Sean Buckley | 2k |
+| [Book Encyclopedia Set 01](https://polyhaven.com/a/book_encyclopedia_set_01) | John Malcolm | 2k |
+
+## Grove
+
+| Asset | Artists credited by Poly Haven | Input |
+| --- | --- | --- |
+| [Forest Grove](https://polyhaven.com/a/forest_grove) | Dimitrios Savva, Jarod Guest | 2k |
+| [Forest Ground 05](https://polyhaven.com/a/forest_ground_05) | Charlotte Baglioni | 4k |
+| [Tree Stump 01](https://polyhaven.com/a/tree_stump_01) | Rob Tuytel | 2k |
+| [Rock Moss Set 01](https://polyhaven.com/a/rock_moss_set_01) | Kless Gyzen | 2k |
+| [Fern 02](https://polyhaven.com/a/fern_02) | Rob Tuytel, Rico Cilliers | 2k |
+| [Grass Medium 01](https://polyhaven.com/a/grass_medium_01) | Rob Tuytel, Rico Cilliers | 1k |
+| [Dandelion 01](https://polyhaven.com/a/dandelion_01) | Rob Tuytel, Rico Cilliers | 1k |
+| [Moss 01](https://polyhaven.com/a/moss_01) | Rob Tuytel | 1k |
+
+## Street
+
+| Asset | Artists credited by Poly Haven | Input |
+| --- | --- | --- |
+| [Courtyard Night](https://polyhaven.com/a/courtyard_night) | Greg Zaal | 2k |
+| [Mossy Cobblestone](https://polyhaven.com/a/mossy_cobblestone) | Sơn Nguyễn | 4k |
+| [Fire Hydrant](https://polyhaven.com/a/fire_hydrant) | Gonçalo Felício | 2k |
+| [Metal Trash Can](https://polyhaven.com/a/metal_trash_can) | GurJas Studios | 1k |
+| [Cardboard Box 01](https://polyhaven.com/a/cardboard_box_01) | Rahul Chaudhary | 1k |
+| [Concrete Road Barrier](https://polyhaven.com/a/concrete_road_barrier) | Amal Kumar | 2k |
+| [Street Lamp 01](https://polyhaven.com/a/street_lamp_01) | Josh Dean | 1k |
+| [Old Tyre](https://polyhaven.com/a/old_tyre) | MP | 1k |
+| [Can Rusted](https://polyhaven.com/a/can_rusted) | Rahul Chaudhary | 1k |
+| [Bark Debris 01](https://polyhaven.com/a/bark_debris_01) | Greg Zaal, Jenelle van Heerden | 1k |
+| [Modular Factory Facade](https://polyhaven.com/a/modular_factory_facade) | James Ray Cock | 1k |
+| [Industrial Wall Lamp](https://polyhaven.com/a/industrial_wall_lamp) | Kuutti Siitonen | 1k |
+
+## Filter study
+
+| Asset | Artists credited by Poly Haven | Input |
+| --- | --- | --- |
+| [Aerial Asphalt 01](https://polyhaven.com/a/aerial_asphalt_01) | Rob Tuytel | 1k |
+| [Aerial Grass Rock](https://polyhaven.com/a/aerial_grass_rock) | Rob Tuytel | 1k |
+| [Asphalt 03](https://polyhaven.com/a/asphalt_03) | Dario Barresi, Charlotte Baglioni | 1k |
+| [Asphalt 05](https://polyhaven.com/a/asphalt_05) | Amal Kumar | 1k |
+| [Asphalt Floor](https://polyhaven.com/a/asphalt_floor) | eye-candy.xyz | 1k |
+| [Bamboo Wall 03](https://polyhaven.com/a/bamboo_wall_03) | Amal Kumar | 1k |
+| [Baseball Playground](https://polyhaven.com/a/baseball_playground) | Guillaume Monsergent | 1k |
+| [Bi Stretch](https://polyhaven.com/a/bi_stretch) | colormass, Rico Cilliers | 1k |
+| [Brick Wall 08](https://polyhaven.com/a/brick_wall_08) | Amal Kumar | 1k |
+| [Chipped Concrete](https://polyhaven.com/a/chipped_concrete) | Amal Kumar | 1k |
+| [Clean Asphalt](https://polyhaven.com/a/clean_asphalt) | Dimitrios Savva | 1k |
+| [Coast Sand 01](https://polyhaven.com/a/coast_sand_01) | Rob Tuytel | 1k |
+| [Coast Sand 05](https://polyhaven.com/a/coast_sand_05) | Rob Tuytel, Dario Barresi | 1k |
+| [Cobblestone Embedded Asphalt](https://polyhaven.com/a/cobblestone_embedded_asphalt) | Amal Kumar | 1k |
+| [Concrete Rock Path](https://polyhaven.com/a/concrete_rock_path) | Amal Kumar | 1k |
+| [Container Side](https://polyhaven.com/a/container_side) | Dimitrios Savva | 1k |
+| [Coral Ground 02](https://polyhaven.com/a/coral_ground_02) | Rob Tuytel | 1k |
+| [Corrugated Iron 02](https://polyhaven.com/a/corrugated_iron_02) | Jenelle van Heerden, Sergej Majboroda | 1k |
+| [Crepe Satin](https://polyhaven.com/a/crepe_satin) | colormass, Rico Cilliers | 1k |
+| [Dark Brick Wall](https://polyhaven.com/a/dark_brick_wall) | Dario Barresi, Dimitrios Savva | 1k |
+| [Dark Rock 02](https://polyhaven.com/a/dark_rock_02) | Amal Kumar | 1k |
+| [Diagonal Parquet](https://polyhaven.com/a/diagonal_parquet) | Jenelle van Heerden, Sergej Majboroda | 1k |
+| [Distressed Painted Planks](https://polyhaven.com/a/distressed_painted_planks) | Rob Tuytel | 1k |
+| [Faux Fur Geometric](https://polyhaven.com/a/faux_fur_geometric) | colormass, Rico Cilliers | 1k |
+| [Floor Klinkers 01](https://polyhaven.com/a/floor_klinkers_01) | Rob Tuytel | 1k |
+| [Floor Pebbles 01](https://polyhaven.com/a/floor_pebbles_01) | Rob Tuytel | 1k |
+| [Forest Leaves 04](https://polyhaven.com/a/forest_leaves_04) | Rob Tuytel | 1k |
+| [Gravel Embedded Concrete 02](https://polyhaven.com/a/gravel_embedded_concrete_02) | Charlotte Baglioni | 1k |
+| [Gravel Road](https://polyhaven.com/a/gravel_road) | Amal Kumar | 1k |
+| [Herringbone Brick 02](https://polyhaven.com/a/herringbone_brick_02) | Charlotte Baglioni | 1k |
+| [Jersey Melange](https://polyhaven.com/a/jersey_melange) | colormass, Rico Cilliers | 1k |
+| [Jogging Melange](https://polyhaven.com/a/jogging_melange) | colormass, Rico Cilliers | 1k |
+| [Leather White](https://polyhaven.com/a/leather_white) | Rob Tuytel | 1k |
+| [Marble Cliff 03](https://polyhaven.com/a/marble_cliff_03) | Amal Kumar | 1k |
+| [Moon Track 04](https://polyhaven.com/a/moon_track_04) | Greg Zaal, Rico Cilliers, Jenelle van Heerden | 1k |
+| [Mossy Brick](https://polyhaven.com/a/mossy_brick) | Amal Kumar | 1k |
+| [Mossy Stone Wall](https://polyhaven.com/a/mossy_stone_wall) | Amal Kumar | 1k |
+| [Preconcrete Wall 001 Long](https://polyhaven.com/a/preconcrete_wall_001_long) | Dimitrios Savva, Rico Cilliers | 1k |
+| [Red Bricks 04](https://polyhaven.com/a/red_bricks_04) | Rob Tuytel | 1k |
+| [Red Sandstone Pavement](https://polyhaven.com/a/red_sandstone_pavement) | Amal Kumar | 1k |
+| [Road Damaged](https://polyhaven.com/a/road_damaged) | Dimitrios Savva | 1k |
+| [Rock Embedded Concrete Wall](https://polyhaven.com/a/rock_embedded_concrete_wall) | Dimitrios Savva | 1k |
+| [Rock Face](https://polyhaven.com/a/rock_face) | Greg Zaal, Dario Barresi | 1k |
+| [Rock Wall 16](https://polyhaven.com/a/rock_wall_16) | Amal Kumar | 1k |
+| [Rocks Ground 01](https://polyhaven.com/a/rocks_ground_01) | Rob Tuytel | 1k |
+| [Rocks Ground 09](https://polyhaven.com/a/rocks_ground_09) | Rob Tuytel | 1k |
+| [Rusted Shutter](https://polyhaven.com/a/rusted_shutter) | Dimitrios Savva | 1k |
+| [Rusty Metal](https://polyhaven.com/a/rusty_metal) | Rob Tuytel | 1k |
+| [Rusty Metal 03](https://polyhaven.com/a/rusty_metal_03) | Amal Kumar | 1k |
+| [Rusty Metal Shutter](https://polyhaven.com/a/rusty_metal_shutter) | Charlotte Baglioni | 1k |
+| [Rusty Painted Metal](https://polyhaven.com/a/rusty_painted_metal) | Amal Kumar | 1k |
+| [Sandstone Blocks 05](https://polyhaven.com/a/sandstone_blocks_05) | Rob Tuytel | 1k |
+| [Waffle Pique Cotton](https://polyhaven.com/a/waffle_pique_cotton) | colormass, Rico Cilliers | 1k |
+| [White Maple Veneer](https://polyhaven.com/a/white_maple_veneer) | Jenelle van Heerden | 1k |
+| [Wood Floor Deck](https://polyhaven.com/a/wood_floor_deck) | Dimitrios Savva | 1k |
+| [Wood Inlaid Concrete Wall](https://polyhaven.com/a/wood_inlaid_concrete_wall) | Amal Kumar | 1k |
+| [Wood Table 001](https://polyhaven.com/a/wood_table_001) | Dimitrios Savva, Rico Cilliers | 1k |
+| [Wooden Floor 02](https://polyhaven.com/a/wooden_floor_02) | Charlotte Baglioni, Rico Cilliers | 1k |
+| [Wooden Rough Planks](https://polyhaven.com/a/wooden_rough_planks) | Rob Tuytel | 1k |
+| [Wool Boucle](https://polyhaven.com/a/wool_boucle) | colormass, Rico Cilliers | 1k |
+| [Worn Cracked Plaster](https://polyhaven.com/a/worn_cracked_plaster) | Amal Kumar | 1k |
+| [Worn Plaster Wall](https://polyhaven.com/a/worn_plaster_wall) | Dimitrios Savva | 1k |
+| [Worn Shutter](https://polyhaven.com/a/worn_shutter) | Dimitrios Savva | 1k |
+| [Yellow Brick](https://polyhaven.com/a/yellow_brick) | Rob Tuytel | 1k |
+
+## Foliage study
+
+| Asset | Artists credited by Poly Haven | Input |
+| --- | --- | --- |
+| [Anthurium Botany 01](https://polyhaven.com/a/anthurium_botany_01) | Rob Tuytel, Rico Cilliers | 1k |
+| [Calathea Orbifolia 01](https://polyhaven.com/a/calathea_orbifolia_01) | Rob Tuytel, Rico Cilliers | 1k |
+| [Celandine 01](https://polyhaven.com/a/celandine_01) | Rob Tuytel, Rico Cilliers | 1k |
+| [Cheiridopsis Succulent](https://polyhaven.com/a/cheiridopsis_succulent) | James Ray Cock, Jenelle van Heerden | 1k |
+| [Crystalline Iceplant](https://polyhaven.com/a/crystalline_iceplant) | James Ray Cock, Jenelle van Heerden | 1k |
+| [Dandelion 01](https://polyhaven.com/a/dandelion_01) | Rob Tuytel, Rico Cilliers | 1k |
+| [Fern 02](https://polyhaven.com/a/fern_02) | Rob Tuytel, Rico Cilliers | 1k |
+| [Flower Empodium](https://polyhaven.com/a/flower_empodium) | Jenelle van Heerden, Rico Cilliers | 1k |
+| [Flower Heliophila](https://polyhaven.com/a/flower_heliophila) | Jenelle van Heerden | 1k |
+| [Flower Stinkkruid](https://polyhaven.com/a/flower_stinkkruid) | Jenelle van Heerden, Rico Cilliers | 1k |
+| [Flower Ursinia](https://polyhaven.com/a/flower_ursinia) | Jenelle van Heerden, Rico Cilliers | 1k |
+| [Grass Medium 01](https://polyhaven.com/a/grass_medium_01) | Rob Tuytel, Rico Cilliers | 1k |
+| [Grass Medium 02](https://polyhaven.com/a/grass_medium_02) | Rico Cilliers | 1k |
+| [Moss 01](https://polyhaven.com/a/moss_01) | Rob Tuytel | 1k |
+| [Nettle Plant](https://polyhaven.com/a/nettle_plant) | Rob Tuytel, Rico Cilliers | 1k |
+| [Othonna Cerarioides](https://polyhaven.com/a/othonna_cerarioides) | James Ray Cock, Jenelle van Heerden | 1k |
+| [Searsia Burchellii](https://polyhaven.com/a/searsia_burchellii) | James Ray Cock, Jenelle van Heerden | 1k |
+| [Searsia Lucida](https://polyhaven.com/a/searsia_lucida) | James Ray Cock, Jenelle van Heerden | 1k |
+| [Shrub 01](https://polyhaven.com/a/shrub_01) | Rico Cilliers | 1k |
+| [Shrub 02](https://polyhaven.com/a/shrub_02) | Rico Cilliers | 1k |
+| [Shrub 03](https://polyhaven.com/a/shrub_03) | Rico Cilliers | 1k |
+| [Shrub 04](https://polyhaven.com/a/shrub_04) | Rico Cilliers | 1k |
+| [Shrub Sorrel 01](https://polyhaven.com/a/shrub_sorrel_01) | Rico Cilliers | 1k |
+| [Weed Plant 02](https://polyhaven.com/a/weed_plant_02) | Rob Tuytel, Rico Cilliers | 1k |
+| [Wild Rooibos Bush](https://polyhaven.com/a/wild_rooibos_bush) | James Ray Cock, Jenelle van Heerden | 1k |

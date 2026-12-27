@@ -1,0 +1,47 @@
+# Study index
+
+Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.md) works on its own. The studies here document where the guidance came from and which assumptions might break it.
+
+| Question | Evidence | Try to disprove it |
+| --- | --- | --- |
+| [How do three familiar surfaces go wrong?](cycles) | 15 Cycles stills, 12 pairings, 3 matched dollies | Restore just one input, inspect both camera and shadow |
+| [Is a file worth checking?](intake) | 522 catalog entries, 521 descriptors | Find an intentional non-opaque JPEG fallback |
+| [Does total leaf area protect local shape?](foliage) | 25 masks, 150 levels, a spatial holdout | Move to another UV island and watch a narrow branch |
+| [Is a roughness correction portable?](filter) | 64 map pairs, 2,944 scored cells | Exclude the largest error contributor or a mirror alignment |
+| [What changes when a light moves?](sweep) | 48 new material pairs, 49 light positions on two arcs | Keep only the coarser footprint or change the baseline |
+| [How expensive is the shader?](runtime) | 1,296 GPU queries in 3 browser sessions | Measure irregular texture use, actual overdraw and another GPU |
+| [Can a fitted lobe reproduce a real surface?](reflect) | 53 processed measured materials, initial test and follow-up | Hold out new light directions and inspect a brushed highlight |
+| [What does a citation ranking miss?](discovery) | 3,735 distinct DOI records across 28 strata | Try other venues, languages or manually labeled abstracts |
+
+## Run only what you need
+
+From the repository root, `python tools/check.py` runs the offline suite. The initial replay reads saved CSV files. It does not redownload the reference inputs, run a GPU, visit linked articles, render 3D or make a new preference measurement. The reflectance checks include fitting the model again. Each study has a separate opt-in route for collecting or regenerating data.
+
+| Goal | Dependencies | Additional inputs |
+| --- | --- | --- |
+| Recompute summaries and verify the package | Python 3.10+ | None |
+| Inspect the interactive lab | A local HTTP server and a modern browser | Already built under `docs/` |
+| Run image tools or re-evaluate maps | NumPy and Pillow | Your files or the specified group |
+| Rebuild controlled frames | Blender 4.5 LTS, FFmpeg and ffprobe | Desk 74.3, grove 66.0, street 120.6 MiB |
+| Rerun GPU study | Playwright Chromium, Node.js, WebGL 2 timers | Fabric021 inside the sweep cohort |
+| Re-evaluate the measured materials | Mitsuba 3.10, optional CUDA or LLVM for the spheres | Only the 53 RGB inputs |
+| Rebuild the real-time viewer | Node.js 22 and npm | 9.6 MiB of CC0 viewer sources |
+
+The analytical map runs used Python 3.10, NumPy 1.26.4 and Pillow 9.5.0. Use an isolated environment and supported versions for your platform. JPEG decoding, library versions and floating-point evaluation can cause small differences. Exact source hashes identify a particular download. When a provider revises an input, preserve the old manifest, report the changed file and treat a recalculation as a new run.
+
+```sh
+python studies/fetch.py desk grove street filter foliage viewer
+python studies/sweep/fetch.py
+python studies/reflect/collect.py
+```
+
+The three commands preview sizes. Pass `--download` only to the relevant command and group. Use `--check` to verify cached hashes. [Poly Haven](https://polyhaven.com/license), [ambientCG](https://docs.ambientcg.com/license/) and [EPFL RGL](https://rgl.epfl.ch/pages/lab/material-database) provide the inputs. See [credits](../ATTRIBUTION.md). Raw inputs go under `.local/`. Commands accepting `--live-cache` write or analyze new results there. The default analysis verifies the committed snapshot. Keep different input or code revisions separate when resuming.
+
+## Read the evidence at the right level
+
+- A file signal tells you **where to inspect**. It might be intentional.
+- A still comparison can isolate a visual intervention. A moving comparison tests different risks. A bundle of changes cannot reveal the contribution of each one.
+- A numerical reference answers a specified mathematical question. A smaller error can still look worse in a different light. A single fitted coefficient rarely transfers unchanged.
+- A processed measurement is tied to the sensor, sampling, color representation and interpolation. The material and the lighting model can each explain a mismatch.
+- A browser timer measures one workload on one device. Never turn that value into an entire game's FPS.
+- The [field notes](../docs/notebook.json) turn reviewed passages into original test ideas. They include 110 timestamped caption segments, 29 article excerpts, 13 talk overviews, 45 abstracts, 3 book excerpts, 12 paper selections, 8 production reports and 20 technical guides. The separate literature screen has overlapping sources. Do not add the totals together as independent experiments.

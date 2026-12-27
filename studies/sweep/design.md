@@ -1,0 +1,12 @@
+# Fixed plan for the moving-light check
+
+Written after the 64-surface transfer experiment, before evaluating the additional maps. This is an internal design record, not an independently timestamped registration.
+
+**Question.** Under the same isotropic GGX lighting, does spending four evaluations inside a coarse footprint preserve both brightness and the change in brightness more consistently than increasing roughness from the mean normal length?
+
+- Use only the new provider's normal and roughness maps. Sample 6 numbered families per prefix for 8 prefixes from the local ambientCG metadata inventory. Within each sampled number choose one variant. Keep the 48 locked IDs, report any unavailable pairs and never replace exclusions after observing scores. Use seed 41892, sorted numeric suffixes, Python random sample then choice, in the prefix order of `cohort.json`.
+- Test unit dielectric response even on metal-named textures. This isolates directional variation from all other material channels. The material name is an input group, not the physical BRDF in the test.
+- Normalize the 1K OpenGL normals. Clamp input roughness to [0.12,1] and use the same GGX function as the previous experiment. Crop to complete 16×16 blocks. View at 45°, incident light from −65° to −25° in 49 evenly spaced positions. Each sweep crosses the mirror direction. Repeat along both tangent axes, with square footprints of 4 and 16 texels per side.
+- Reference the average of every independently shaded texel. Compare a single shaded mean normal, the unchanged k=2 length adjustment and an average of four independently shaded quadrant means. No refitting. Ignore occlusion and masking between texels. No temporal accumulation or display transform.
+- Primary outcomes per material are mean absolute radiance error and mean absolute error in **signed first differences** over consecutive lighting samples. A brighter surface does not receive more votes. Report wins, losses, median percentage change and the pooled result, including exact ties and conditioning on footprint. Preserve raw magnitudes. Percentages near zero baseline are unstable.
+- Reserve a recommendation to try the four-sample approach for cases where a majority of materials improve on both outcomes versus the single mean. Report counterexamples. Even then, test frame cost, coherence in motion, sampling and memory on the target. This computation cannot estimate frame rates, a human flicker threshold or engine behavior.

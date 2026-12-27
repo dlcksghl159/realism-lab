@@ -1,0 +1,201 @@
+{
+  "matched_triples": 432,
+  "blocks": {
+    "4": {
+      "pairs": 216,
+      "mean": {
+        "median_ms": 0.041696,
+        "p95_ms": 0.1808,
+        "median_delta_ms": 0.0,
+        "median_ratio": 1.0,
+        "slower": 0
+      },
+      "variance": {
+        "median_ms": 0.04372,
+        "p95_ms": 0.190208,
+        "median_delta_ms": 0.002072,
+        "median_ratio": 1.0497,
+        "slower": 211
+      },
+      "four": {
+        "median_ms": 0.087992,
+        "p95_ms": 0.38912,
+        "median_delta_ms": 0.046336,
+        "median_ratio": 2.118,
+        "slower": 216
+      },
+      "by_session": [
+        {
+          "pairs": 72,
+          "mean": {
+            "median_ms": 0.041728,
+            "p95_ms": 0.185946,
+            "median_delta_ms": 0.0,
+            "median_ratio": 1.0,
+            "slower": 0
+          },
+          "variance": {
+            "median_ms": 0.043776,
+            "p95_ms": 0.197363,
+            "median_delta_ms": 0.002252,
+            "median_ratio": 1.0502,
+            "slower": 70
+          },
+          "four": {
+            "median_ms": 0.088064,
+            "p95_ms": 0.409459,
+            "median_delta_ms": 0.04654,
+            "median_ratio": 2.1175,
+            "slower": 72
+          }
+        },
+        {
+          "pairs": 72,
+          "mean": {
+            "median_ms": 0.0414,
+            "p95_ms": 0.177805,
+            "median_delta_ms": 0.0,
+            "median_ratio": 1.0,
+            "slower": 0
+          },
+          "variance": {
+            "median_ms": 0.043496,
+            "p95_ms": 0.180339,
+            "median_delta_ms": 0.002076,
+            "median_ratio": 1.0497,
+            "slower": 71
+          },
+          "four": {
+            "median_ms": 0.087296,
+            "p95_ms": 0.387008,
+            "median_delta_ms": 0.04608,
+            "median_ratio": 2.118,
+            "slower": 72
+          }
+        },
+        {
+          "pairs": 72,
+          "mean": {
+            "median_ms": 0.041704,
+            "p95_ms": 0.166771,
+            "median_delta_ms": 0.0,
+            "median_ratio": 1.0,
+            "slower": 0
+          },
+          "variance": {
+            "median_ms": 0.04372,
+            "p95_ms": 0.168602,
+            "median_delta_ms": 0.002048,
+            "median_ratio": 1.0494,
+            "slower": 70
+          },
+          "four": {
+            "median_ms": 0.088012,
+            "p95_ms": 0.362266,
+            "median_delta_ms": 0.046336,
+            "median_ratio": 2.1172,
+            "slower": 72
+          }
+        }
+      ]
+    },
+    "16": {
+      "pairs": 216,
+      "mean": {
+        "median_ms": 0.041216,
+        "p95_ms": 0.181184,
+        "median_delta_ms": 0.0,
+        "median_ratio": 1.0,
+        "slower": 0
+      },
+      "variance": {
+        "median_ms": 0.043432,
+        "p95_ms": 0.190464,
+        "median_delta_ms": 0.002056,
+        "median_ratio": 1.05,
+        "slower": 213
+      },
+      "four": {
+        "median_ms": 0.087552,
+        "p95_ms": 0.386048,
+        "median_delta_ms": 0.0463,
+        "median_ratio": 2.1239,
+        "slower": 215
+      },
+      "by_session": [
+        {
+          "pairs": 72,
+          "mean": {
+            "median_ms": 0.041472,
+            "p95_ms": 0.192,
+            "median_delta_ms": 0.0,
+            "median_ratio": 1.0,
+            "slower": 0
+          },
+          "variance": {
+            "median_ms": 0.043496,
+            "p95_ms": 0.201984,
+            "median_delta_ms": 0.002256,
+            "median_ratio": 1.0508,
+            "slower": 72
+          },
+          "four": {
+            "median_ms": 0.087552,
+            "p95_ms": 0.409344,
+            "median_delta_ms": 0.046336,
+            "median_ratio": 2.1242,
+            "slower": 72
+          }
+        },
+        {
+          "pairs": 72,
+          "mean": {
+            "median_ms": 0.041168,
+            "p95_ms": 0.178342,
+            "median_delta_ms": 0.0,
+            "median_ratio": 1.0,
+            "slower": 0
+          },
+          "variance": {
+            "median_ms": 0.043168,
+            "p95_ms": 0.187366,
+            "median_delta_ms": 0.002048,
+            "median_ratio": 1.05,
+            "slower": 72
+          },
+          "four": {
+            "median_ms": 0.08704,
+            "p95_ms": 0.379968,
+            "median_delta_ms": 0.046012,
+            "median_ratio": 2.1204,
+            "slower": 72
+          }
+        },
+        {
+          "pairs": 72,
+          "mean": {
+            "median_ms": 0.04138,
+            "p95_ms": 0.16663,
+            "median_delta_ms": 0.0,
+            "median_ratio": 1.0,
+            "slower": 0
+          },
+          "variance": {
+            "median_ms": 0.043432,
+            "p95_ms": 0.175104,
+            "median_delta_ms": 0.002048,
+            "median_ratio": 1.0497,
+            "slower": 69
+          },
+          "four": {
+            "median_ms": 0.087552,
+            "p95_ms": 0.355648,
+            "median_delta_ms": 0.046276,
+            "median_ratio": 2.1224,
+            "slower": 71
+          }
+        }
+      ]
+    }
+  }
+}

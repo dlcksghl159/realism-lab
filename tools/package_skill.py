@@ -1,0 +1,67 @@
+"""Produce a single portable skill. No dependencies or network access required."""
+
+import hashlib
+from pathlib import Path
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "skills" / "realism-lab"
+CONTENTS = (
+    "SKILL.md",
+    "LICENSE.txt",
+    "agents/openai.yaml",
+    "references/build.md",
+    "references/contact.md",
+    "references/environment.md",
+    "references/evidence.md",
+    "references/findings.md",
+    "references/space.md",
+    "references/surface.md",
+    "references/temporal.md",
+    "scripts/alpha_mips.py",
+    "scripts/compare.py",
+    "scripts/contacts.py",
+    "scripts/controls.py",
+    "scripts/frames.py",
+    "scripts/gltf_audit.py",
+)
+
+
+def files():
+    sources = {}
+    for name in CONTENTS:
+        p = SOURCE / name
+        if p.is_symlink() or not p.resolve().is_relative_to(SOURCE.resolve()):
+            raise ValueError(f"Untrusted path: {name}")
+        data = p.read_bytes().replace(b"\r\n", b"\n")
+        data.decode("utf8")
+        if not data or b"\0" in data:
+            raise ValueError(f"Expected a text file: {name}")
+        sources["realism-lab/" + name] = data
+    return sources
+
+
+def package(dest):
+    contents = files()
+    dest.mkdir(exist_ok=True, parents=True)
+    target = dest / "realism-lab.zip"
+    with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as z:
+        for name, data in sorted(contents.items()):
+            record = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            record.create_system = 3
+            record.external_attr = 0o100644 << 16
+            z.writestr(record, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+    with zipfile.ZipFile(target) as z:
+        if (
+            z.testzip() is not None
+            or z.namelist() != sorted(contents)
+            or any(z.read(k) != v for k, v in contents.items())
+        ):
+            raise ValueError("Archive differs from sources")
+    sha = hashlib.sha256(target.read_bytes()).hexdigest()
+    (dest / "realism-lab.zip.sha256").write_bytes(f"{sha}  {target.name}\n".encode())
+    return sha
+
+
+if __name__ == "__main__":
+    print(package(ROOT / "dist"), " dist/realism-lab.zip")

@@ -1,0 +1,282 @@
+{
+  "CG-2014-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0097-8493%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2014-01-01%2Cto_publication_date%3A2016-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44127",
+    "count": 9,
+    "sha256": "27ae6a18167a7b823b39eaa40caf85054bdcfc23c140eb7fa65e7d021b9958b4"
+  },
+  "CG-2014-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0097-8493%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2014-01-01%2Cto_publication_date%3A2016-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 9,
+    "sha256": "022aeabe518b1d89ae4aab8c5ddc9d86ad30099a37773b7fe4eed7e4d1980296"
+  },
+  "CG-2017-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0097-8493%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2017-01-01%2Cto_publication_date%3A2019-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44130",
+    "count": 5,
+    "sha256": "a93472394daa97b1924d83491fe130fd296e403b4ef90a0b0434359752b5306b"
+  },
+  "CG-2017-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0097-8493%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2017-01-01%2Cto_publication_date%3A2019-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 5,
+    "sha256": "d697b6d456279b8c64fd4856c38d974420a836d7389cce26926f1731a72b8ed2"
+  },
+  "CG-2020-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0097-8493%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2020-01-01%2Cto_publication_date%3A2022-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44133",
+    "count": 58,
+    "sha256": "1e0685a8ac316b58b20ad64e7902ee316b77650597ac76d43a030d641b6dbeb2"
+  },
+  "CG-2020-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0097-8493%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2020-01-01%2Cto_publication_date%3A2022-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 58,
+    "sha256": "1d566aefcb172bd23ad5c8a10d1ae3760efee32992196f26dc4dd2005d5c1dfb"
+  },
+  "CG-2023-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0097-8493%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44136",
+    "count": 100,
+    "sha256": "b318406fd5e5fc94b263d8f7c91eb21088db805452db39f2f4f655a2aeb80f12"
+  },
+  "CG-2023-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0097-8493%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "1e8b0a90caa809ff4dd7ff8b984a1e1afa3e2568c450154233da5cab775eda4b"
+  },
+  "TVC-2014-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0178-2789%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2014-01-01%2Cto_publication_date%3A2016-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44227",
+    "count": 10,
+    "sha256": "634cbe35c1389a2ad485175064d65c0a71f5592ed9d09214b61560ccec66aa39"
+  },
+  "TVC-2014-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0178-2789%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2014-01-01%2Cto_publication_date%3A2016-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 10,
+    "sha256": "dfc4717f66b07ca51b4bf314461c99200037a1757e1bd64328481a8034c83d15"
+  },
+  "TVC-2017-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0178-2789%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2017-01-01%2Cto_publication_date%3A2019-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44230",
+    "count": 25,
+    "sha256": "28ee91d0b5eee04e416ddfca1fb7287ee656bd9cd50bf79c3525d27cb15d8753"
+  },
+  "TVC-2017-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0178-2789%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2017-01-01%2Cto_publication_date%3A2019-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 25,
+    "sha256": "6b27dbe29e33aaf2adfb435a42c33bba7ab597bdd8e8cd0c6be64623c1d0aadb"
+  },
+  "TVC-2020-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0178-2789%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2020-01-01%2Cto_publication_date%3A2022-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44233",
+    "count": 82,
+    "sha256": "c58e7c6915c94f76b8e6db2f6131a2f7cea303d23ef53b6505246009e632063f"
+  },
+  "TVC-2020-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0178-2789%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2020-01-01%2Cto_publication_date%3A2022-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 82,
+    "sha256": "fee678962d3a098d6f459a33c6111a34c91116dc70fec456a9c107705173b5a0"
+  },
+  "TVC-2023-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0178-2789%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44236",
+    "count": 100,
+    "sha256": "1a5b50084938a8cd2433b7c0e02858e77d387fb1ef636ab00299315f8b1b8310"
+  },
+  "TVC-2023-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0178-2789%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "947ef762d6d6e235a4b383aac2dc03222402f9e43ef8bdec3a4428bcd6df5713"
+  },
+  "CAVW-2014-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A1546-4261%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2014-01-01%2Cto_publication_date%3A2016-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44327",
+    "count": 100,
+    "sha256": "a0f1bbd22f89421728065be02f1628bc12fc00d81153153ee0ecffbf32512083"
+  },
+  "CAVW-2014-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A1546-4261%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2014-01-01%2Cto_publication_date%3A2016-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "602a2e37236f82183b994fa3ff37874c363d1a64c6dd9a5120b60ac45734febc"
+  },
+  "CAVW-2017-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A1546-4261%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2017-01-01%2Cto_publication_date%3A2019-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44330",
+    "count": 100,
+    "sha256": "78499374b595be2e335b0ee6f0a70ce6c9a0b2bbdecc6d7667e8f957e90c1972"
+  },
+  "CAVW-2017-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A1546-4261%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2017-01-01%2Cto_publication_date%3A2019-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "4fb8de98d3fca94df43d0f538fa38138c31ee8d1c0fe17a97b695436b7b46983"
+  },
+  "CAVW-2020-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A1546-4261%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2020-01-01%2Cto_publication_date%3A2022-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44333",
+    "count": 100,
+    "sha256": "7f31d5203283c56eccad05eb97b7c0c12ea37074a42a98e4c458298c1ea2ca83"
+  },
+  "CAVW-2020-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A1546-4261%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2020-01-01%2Cto_publication_date%3A2022-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "bc969d12d94c548f2bbe99c5edc37ba9053063ee43a0f2864d7facdd5e9e44d1"
+  },
+  "CAVW-2023-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A1546-4261%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44336",
+    "count": 100,
+    "sha256": "2fbd3fdc855309bb0fa59d09b502050eefb8fa1489618388f64d06a4224b8c0e"
+  },
+  "CAVW-2023-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A1546-4261%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "84d9998f74542e7f5a8603aacdfe4b0864c2dd713c199071258ec7052acd1c9c"
+  },
+  "TVCG-2014-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A1077-2626%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2014-01-01%2Cto_publication_date%3A2016-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44427",
+    "count": 100,
+    "sha256": "412eb801624913f26bc9e55fb51f7c13965039bc3fba3d794fa0f4c5a11eb3b3"
+  },
+  "TVCG-2014-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A1077-2626%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2014-01-01%2Cto_publication_date%3A2016-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "18a03306ba3210c14e2bc46ecda3fd0c812b4b99fe7272a1df0a8bef16e3510f"
+  },
+  "TVCG-2017-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A1077-2626%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2017-01-01%2Cto_publication_date%3A2019-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44430",
+    "count": 100,
+    "sha256": "2feabc9f023523f1a9e5e106785cee7ebd99bff617be7d9d4d0b2065c01ac111"
+  },
+  "TVCG-2017-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A1077-2626%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2017-01-01%2Cto_publication_date%3A2019-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "340c49c08cc39510e181a92e043b0154fdd307b4d11a710c19851212ac3151d0"
+  },
+  "TVCG-2020-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A1077-2626%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2020-01-01%2Cto_publication_date%3A2022-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44433",
+    "count": 100,
+    "sha256": "e8d2dcc9822945327e99672b5c8d0356c57a1c26cbaa371a6e7e18fc69ffb90d"
+  },
+  "TVCG-2020-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A1077-2626%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2020-01-01%2Cto_publication_date%3A2022-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "f7d091fe7e5338b905d2029c9e6698734fbb52f38355e4aee56dae9e007cb973"
+  },
+  "TVCG-2023-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A1077-2626%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44436",
+    "count": 100,
+    "sha256": "e51b11e3ecc6a0fa973e75d1ecbdda40bf2b78721bd3f642d83d90aab73e4a5f"
+  },
+  "TVCG-2023-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A1077-2626%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "aeb5588eecb8975c773f35ec714f721c30a65a90b3c1ff57a3f3125abadb8e48"
+  },
+  "CVM-2014-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A2096-0433%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2014-01-01%2Cto_publication_date%3A2016-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44527",
+    "count": 65,
+    "sha256": "a4888a5b3ec9a2bd6b9d172275bedbcf1dfc0afdb999ff4aa0eef592e32cb43e"
+  },
+  "CVM-2014-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A2096-0433%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2014-01-01%2Cto_publication_date%3A2016-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 65,
+    "sha256": "959071986196c7966fb34d76560ba81b80e0d6bc0e1c5bc9e56d0dd0de1578bf"
+  },
+  "CVM-2017-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A2096-0433%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2017-01-01%2Cto_publication_date%3A2019-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44530",
+    "count": 87,
+    "sha256": "6e80894463bfda26f3aae1291d237811753a15f19308de62fe36568c8951f745"
+  },
+  "CVM-2017-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A2096-0433%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2017-01-01%2Cto_publication_date%3A2019-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 87,
+    "sha256": "2e44f53b235abef0e6d0675111d6dcff1eaea65c2c4c840b0441be0d845b0c80"
+  },
+  "CVM-2020-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A2096-0433%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2020-01-01%2Cto_publication_date%3A2022-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44533",
+    "count": 100,
+    "sha256": "b29f34b16a4a25907b619f1cf8494ffd7031117fc40853546fda4486b368bf30"
+  },
+  "CVM-2020-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A2096-0433%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2020-01-01%2Cto_publication_date%3A2022-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "849a01e326c10bbb5234fc752b48f08c26828453835868deed271afb72125860"
+  },
+  "CVM-2023-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A2096-0433%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44536",
+    "count": 100,
+    "sha256": "ced26ed100b8d07f14ec3de94d1e47687f60f4973df29b034a67d3bdde97509c"
+  },
+  "CVM-2023-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A2096-0433%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "8a3e79096e0a665689dc8b0eb070b2cd6e539456337d35f192d3888c42a9511b"
+  },
+  "CGF-2014-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0167-7055%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2014-01-01%2Cto_publication_date%3A2016-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44627",
+    "count": 100,
+    "sha256": "0ebbe16e01ff09a00a8a63e0c8960a729812500f370673fad57838f67fb78ef1"
+  },
+  "CGF-2014-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0167-7055%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2014-01-01%2Cto_publication_date%3A2016-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "867bd6f147227bec39f0b69ef1f9a25f15eb6cebf15b874eba261c8125be438c"
+  },
+  "CGF-2017-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0167-7055%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2017-01-01%2Cto_publication_date%3A2019-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44630",
+    "count": 100,
+    "sha256": "d1bb6ce08256ff952421b2ae7eaad5846eb9976d2ecb10d3b11226fa0f3b4b74"
+  },
+  "CGF-2017-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0167-7055%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2017-01-01%2Cto_publication_date%3A2019-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "d776ca145dcc1a2c23f0598a567d0770e038dd50d92037d9c3235630e985f091"
+  },
+  "CGF-2020-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0167-7055%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2020-01-01%2Cto_publication_date%3A2022-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44633",
+    "count": 100,
+    "sha256": "db6e6ad31712612f649f5e5bc7bcd68fc22a3d6576bfda4c31876e4218268b7c"
+  },
+  "CGF-2020-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0167-7055%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2020-01-01%2Cto_publication_date%3A2022-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "ed2a56fad6fc5d097dfd21d2a06c8bde92ebf8e66480c22e64e7dcdfd8ec2d0b"
+  },
+  "CGF-2023-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0167-7055%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44636",
+    "count": 100,
+    "sha256": "895d399a8ce02ec1b51be86a788c73fe3f02a37b6d0dab9627a905f69142d388"
+  },
+  "CGF-2023-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0167-7055%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "58dfebe819824a87d72027982dcea29c9da429bc4a5fb4854c2c590f3914421a"
+  },
+  "TOG-2014-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0730-0301%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2014-01-01%2Cto_publication_date%3A2016-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44727",
+    "count": 100,
+    "sha256": "e24f12c6b1383350e7095ae8d218e3b310f9413d6d82dbbab5c0c7655895ea3c"
+  },
+  "TOG-2014-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0730-0301%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2014-01-01%2Cto_publication_date%3A2016-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "0eecc8d3766ee6b3d9aa5a4463652b7fadea689f9f85b09e614193cf09fdc9ab"
+  },
+  "TOG-2017-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0730-0301%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2017-01-01%2Cto_publication_date%3A2019-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44730",
+    "count": 100,
+    "sha256": "390fcff06b6b3c16b951d35d9709490735f2631cd11f0348203cb4ead495ed91"
+  },
+  "TOG-2017-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0730-0301%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2017-01-01%2Cto_publication_date%3A2019-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "eb7695fba86e0c2e94e5806db59734522cbe7de94856f1be1b5e3c223989115e"
+  },
+  "TOG-2020-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0730-0301%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2020-01-01%2Cto_publication_date%3A2022-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44733",
+    "count": 100,
+    "sha256": "3e689f01e206abea5359227b81bfcb3200d2b90e4adaa252e95ebc750bff361f"
+  },
+  "TOG-2020-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0730-0301%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2020-01-01%2Cto_publication_date%3A2022-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "71684df83310a98fb017f2f2e1c5f29755e5e4539c1d63720ba5419fcd2fc480"
+  },
+  "TOG-2023-sample": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0730-0301%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sample=100&seed=44736",
+    "count": 100,
+    "sha256": "73a3e8f3c2c310f763f077c6da63dbeaca48ab4bac17ef0f2498644a89c0182f"
+  },
+  "TOG-2023-cited": {
+    "url": "https://api.openalex.org/works?filter=primary_location.source.issn%3A0730-0301%2Chas_abstract%3Atrue%2Chas_doi%3Atrue%2Cfrom_publication_date%3A2023-01-01%2Cto_publication_date%3A2025-12-31&per_page=100&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cprimary_location%2Creferenced_works%2Cabstract_inverted_index&sort=cited_by_count%3Adesc",
+    "count": 100,
+    "sha256": "b02c58d8cd35e40d8552dd63e15e272fd98516d63958118ad364aef34e791bca"
+  }
+}
