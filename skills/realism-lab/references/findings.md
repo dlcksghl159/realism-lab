@@ -2,6 +2,20 @@
 
 These are prior studies in [Realism Lab](https://github.com/dlcksghl159/realism-lab/tree/main/studies). Do not present them as measurements of the current project. Use them to choose a test or a stopping condition.
 
+## When a jump goes missing
+
+In a [simulated delivery test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/handling.md), a 20 ms input delay left 3,810 of 28,800 intended jumps on the right tick when the game used receipt time. Original timestamps put 15,620 on target. The simulation had already committed some steps. 260 intended jumps still disappeared and 530 unintended ones fired. Trace both early and late edges before widening a timing window. These results describe clock ownership on a synthetic grid. Time the display and test with players separately.
+
+## When a smooth floor hides a leak
+
+On [three sun angles](https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/lighting.md), smoothing reduced error on the concrete and increased mean error around occluded vertices about fourfold. Limiting diffusion across changes in visibility and brightness reduced the scene mean by about a third. On the east run almost 44% of vertices still got worse than the raw estimate. Check a contact crop, lettering and moving objects against an independent reference before choosing a filter.
+
+## When the camera and guide compete
+
+On a [depot route](https://dlcksghl159.github.io/realism-lab/dispatch.html#camera), an accurate cast still missed fixtures absent from the collision data. Supplementing the boxes removed near-plane hits on 456 frames in 144 paired test runs. During the pan, the extra pull-in averaged 2.76 cm and reached 1.90 m. Compare against decoded geometry and check how far the camera moves.
+
+The [waypoint test](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#marker) counted an arrow as well as its label. Reserving the player and other controls avoided 1,920 overlaps with the player on 12,564 eligible frames. With the revised layout the guide hid on 300 frames. A fast pan produced a one-second gap. Check comprehension and time to reacquire with people.
+
 ## A bright outlier can pick the wrong shader
 
 **Empirical scope** — 64 previously unused material map pairs across eight categories from one provider. We held the candidate strength constant. A synthetic isotropic dielectric GGX test compared shaded mean normals to spatially averaged per-texel radiance for 23 view/light combinations and two footprints. The candidate used `min(1, meanRoughness^4 + 2 × (1 − length(meanNormal)))^0.25`. This is a heuristic inspired by filtering research. It ignores metallic response, visibility between texels, full lighting environments and temporal reconstruction.

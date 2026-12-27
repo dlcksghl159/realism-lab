@@ -28,6 +28,8 @@ npm run serve
 ```
 
 ```sh
+npm run test:controls
+npm run test:route
 npm run test:geometry
 npm run test:web
 npm run test:game
@@ -35,6 +37,8 @@ npm run test:studio
 ```
 
 `tests/browser.mjs` checks comparison modes, material scores, search, device widths, the film, and WebGL state including a rendered pixel change. `tests/motion.mjs` checks synchronized seeking, scoring, overlays and small screens. `tests/prop.mjs` opens the original fan, checks that the guard and rotor change the displayed pixels, then closes and reopens it. Set `LAB_GPU=1` to use the full Chromium hardware path on the tested Windows configuration. Set `LAB_URL` to an existing deployment for a read-only smoke test. Some Linux Chromium builds need H.264 support. If unavailable, document any skipped media test.
+
+The [Last Dispatch guide](studies/route) covers the courier game, input timing, camera coverage, HUD tests and raw light samples. Use `npm run test:controls` without a browser to check the recipes and solvers. `npm run test:route` needs the local server and locked packages. For a new experiment keep its assumptions, resources and failure cases alongside the results.
 
 The [Morning Shift guide](studies/play/rebuild.md) covers changing the renderer, rebuilding the geometry and rescoring the original PNGs. The browser checks exercise moving and settled views, shareable lighting comparisons, the starter game and depth reconstruction on the inspector. Use a hardware WebGL 2 device for the full checks.
 

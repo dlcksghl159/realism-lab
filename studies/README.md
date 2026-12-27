@@ -4,6 +4,10 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [Why did that jump disappear?](route/handling.md) | 24,576 swept paths and 142,080 input episodes per method | Change the press phase or hold time, then add delivery delay |
+| [Can the camera get through?](route/camera.md) | 6,912 projections, decoded geometry and three sets of paired test shots | Turn at a narrow gate and check the near plane and peak contraction separately |
+| [Where can the waypoint go?](route/wayfinding.md) | 12,564 moving frames, 293 viewport sizes and 661 label samples | Reacquire a cue after a gap, change the language or enlarge the font |
+| [Can a cleaner floor hide a leak?](route/lighting.md) | Three pairs of independent bakes, 5,184 GPU intervals and 54 camera and HUD runs | Inspect the sticker with the largest regression and try a moving light |
 | [Which triangles survive?](play/geometry.md) | Two rejected policies, 722 groups, 64 new shots and 12 orbit positions | Change scene or measure a silhouette that matters to the player |
 | [What makes the browser look closer?](play/rendering.md) | Ten cameras, 200 WebGL stills, four tracks and 2,160 GPU queries | Try a different room and an animated light |
 | [When is the nearest light wrong?](light/photos.md) | 750 room captures and 1,500 probe crops, then 168 window renders and 266 visibility controls | Try a second building or preserve the key shadow on a moving receiver |
@@ -28,6 +32,7 @@ From the repository root, `python tools/check.py` runs the offline suite. The in
 | Goal | Dependencies | Additional inputs |
 | --- | --- | --- |
 | Recompute summaries and verify the package | Python 3.10+ | None |
+| Rebuild [Last Dispatch](route) | Node, Python, NumPy, Pillow, SciPy, Numba, embreex, OpenCV and fontTools | Seven CC0 material sets, or [rescore the samples](route/lighting.md#reproduce-the-comparison) with NumPy alone |
 | Inspect the interactive lab | A local HTTP server and a modern browser | Already built under `docs/` |
 | Run image tools or re-evaluate maps | NumPy and Pillow | Your files or the specified group |
 | Rebuild controlled frames | Blender 4.5 LTS, FFmpeg and ffprobe | Desk 74.3, grove 66.0, street 120.6 MiB |

@@ -9,16 +9,32 @@ const lessons = {
     'Can the lens fit through the gap?',
     'A clear line to the camera can still leave a corner of the screen inside a wall. Sweep a volume that covers the near plane, then test how the view recovers when the player turns.',
     'Record an inside corner, a low doorway and a turn beside a wall. Compare a center ray with a camera sweep. Count clipped corners and time the return to normal distance.',
-    guides + 'play.md#camera',
-    'Check a camera rig',
+    'dispatch.html?pan=78#camera',
+    'Inspect the doorway',
   ],
   readability: [
     'Interface',
     'Can you read the target while moving?',
     'Put the smallest label over both the brightest window and the darkest shadow. Try a stable backing, then test color, scale, focus order and large text separately.',
     'Check the HUD over bright and dark gameplay. Keep one action and one goal readable at phone size, 200% text zoom and without color. Preserve keyboard and touch controls.',
-    guides + 'play.md#interface',
-    'Run a HUD review',
+    repo + 'studies/route/wayfinding.md#can-the-words-survive-the-light',
+    'Compare the text samples',
+  ],
+  marker: [
+    'Wayfinding',
+    'Where can the arrow go?',
+    'Reserve the player, the parcel and the controls. Place the whole marker, including the arrow, in the space that remains. Check where it comes back after a gap.',
+    'Replay one jump and a sharp turn. Keep the waypoint off my character and the controls. Count overlaps, hidden frames and abrupt moves, then show the worst transition.',
+    'dispatch.html?mark=130#marker',
+    'Step through the jump',
+  ],
+  bindings: [
+    'Controls',
+    'Which action owns this key?',
+    'Change a binding while paused. Check the conflict notice, the prompt in the HUD and the action after a reload. Then reconnect a controller with a stick held off centre.',
+    'Test binding conflicts, cancellation, reset and reconnect in this project. Update the actual control prompts. Make sure a menu press never triggers a gameplay action.',
+    guides + 'controls.md',
+    'Read the controls guide',
   ],
   contact: [
     'Contact',
@@ -104,8 +120,8 @@ for (const button of $$('[data-look]'))
       $('#showcase').dataset.mode = name
       $('#description').textContent =
         name === 'basic'
-          ? 'One environment for the entire room.'
-          : 'Local reflections, diffuse bounce and occlusion enabled.'
+          ? 'Uniform fill replaces local bounce, reflections and occlusion.'
+          : 'Local light, reflection, occlusion and atmosphere enabled.'
     } catch {
       $('#description').textContent = 'The comparison image could not be loaded.'
     }

@@ -15,11 +15,11 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:description"
-      content="Play Morning Shift, compare two renders and take the techniques into your game."
+      content="Play Last Dispatch, race a ghost and inspect the camera, the waypoints and the light."
     />
     <meta
       property="og:image"
-      content="https://dlcksghl159.github.io/realism-lab/media/play/realism-lab.jpg"
+      content="https://dlcksghl159.github.io/realism-lab/media/route/realism-lab.jpg"
     />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
@@ -66,7 +66,7 @@
     <header class="frame">
       <a class="wordmark" href="#top"><img src="mark.svg" width="37" height="37" alt="" />Realism Lab</a>
       <nav aria-label="Main">
-        <a href="#guide">Field guide</a><a href="lab.html">Experiments</a
+        <a href="#guide">Field guide</a><a href="#experiments">Experiments</a
         ><a href="lab.html#library">Library</a>
       </nav>
       <div class="links">
@@ -78,19 +78,19 @@
       </div>
     </header>
     <main>
-      <section id="showcase" aria-label="Morning Shift interactive lighting comparison">
+      <section id="showcase" aria-label="Last Dispatch interactive lighting comparison">
         <div class="room">
           <img
             id="studio"
-            src="media/play/bar.webp"
+            src="route/dispatch.webp"
             width="1920"
             height="1080"
             fetchpriority="high"
-            alt="Morning light falls across a working espresso machine in a tiled kitchen."
+            alt="A small orange delivery robot waits in a sunlit parcel depot."
           />
           <img
             id="basic"
-            src="media/play/bar-basic.webp"
+            src="media/route/flat.webp"
             width="1920"
             height="1080"
             fetchpriority="low"
@@ -103,23 +103,23 @@
             <p class="eyebrow"><i></i> Open source agent skill</p>
             <h1>Build 3D games<br />that <em>feel real.</em></h1>
             <p class="intro">
-              From the first input to the final frame. Try the controls, compare the lighting and bring
-              the techniques into your own game.
+              Drive a courier through a busy depot. Compare the camera, controls and lighting, then use
+              the same tests in your own game.
             </p>
             <div class="row">
-              <a class="primary btn" href="play/"
-                ><svg><use href="#triangle" /></svg>Play Morning Shift</a
+              <a class="primary btn" href="route/"
+                ><svg><use href="#triangle" /></svg>Play Last Dispatch</a
               >
-              <a class="watch" href="media/play/first-pour.mp4"
-                ><span>Watch gameplay</span><small>0:14</small></a
+              <a class="watch" href="media/route/last-dispatch.mp4"
+                ><span>Watch gameplay</span><small>0:23</small></a
               >
             </div>
           </div>
           <div class="switch" role="group" aria-label="Compare the same frame with different lighting">
             <span>Lighting</span>
             <div>
-              <button data-look="basic" aria-pressed="false">Basic</button
-              ><button data-look="studio" aria-pressed="true">Studio</button>
+              <button data-look="basic" aria-pressed="false">Flat</button
+              ><button data-look="studio" aria-pressed="true">Local</button>
             </div>
           </div>
         </div>
@@ -134,13 +134,19 @@
         <div class="guide-body">
           <div class="directory" role="group" aria-label="Common game development problems">
             <button data-page="controls" aria-pressed="true">
-              My inputs feel late.<svg><use href="#next" /></svg>
+              My jump never happens.<svg><use href="#next" /></svg>
             </button>
             <button data-page="camera" aria-pressed="false">
               The camera clips through walls.<svg><use href="#next" /></svg>
             </button>
             <button data-page="readability" aria-pressed="false">
               The HUD disappears in sunlight.<svg><use href="#next" /></svg>
+            </button>
+            <button data-page="marker" aria-pressed="false">
+              The marker covers my character.<svg><use href="#next" /></svg>
+            </button>
+            <button data-page="bindings" aria-pressed="false">
+              Remapping breaks a control.<svg><use href="#next" /></svg>
             </button>
             <button data-page="contact" aria-pressed="false">
               Objects float above the floor.<svg><use href="#next" /></svg>
@@ -160,17 +166,17 @@
           </div>
           <article aria-live="polite" id="recipe">
             <div class="recipe-title">
-              <span id="chapter">Controls</span><span id="place">01 / 08</span>
+              <span id="chapter">Controls</span><span id="place">01 / 10</span>
             </div>
-            <h3 id="question">Which clock decides the score?</h3>
+            <h3 id="question">Where did the press go?</h3>
             <p id="answer">
-              Replay one start and stop with a delayed handler. Compare the event time with the time your
-              game processes it. Measure the delay until the screen responds separately.
+              Record the press, the frame that received it and the simulation step that consumed it. Try
+              a tap between frames, then just before landing. Count unwanted jumps too.
             </p>
             <div class="snippet">
               <p id="prompt">
-                $realism-lab Replay the same action at 30, 60 and 120 Hz. Delay one input and compare the
-                resulting scores. Keep a record of misses that became wins.
+                $realism-lab Reproduce a missed jump. Test short taps at 30, 60 and 120 Hz, then delay
+                delivery. Show lost, late and unintended jumps before and after one fix.
               </p>
               <button data-copy="prompt">
                 <svg><use href="#duplicate" /></svg><span>Copy prompt</span>
@@ -179,8 +185,8 @@
             <a
               id="more"
               class="text-link"
-              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/play/input.md"
-              >See the timing test <svg><use href="#out" /></svg
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/handling.md"
+              >Inspect the jump tests <svg><use href="#out" /></svg
             ></a>
           </article>
         </div>
@@ -199,6 +205,38 @@
           ></a>
         </div>
         <div class="cases">
+          <a class="feature" href="dispatch.html">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/route/crossing.webp"
+                width="1920"
+                height="1080"
+                alt="A loaded robot jumps across the conveyor toward the dispatch door."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Inside Last Dispatch</h3>
+            <p>
+              Scrub the moment a sign blocks the camera. Follow the arrow over the parcel and compare six
+              lighting setups.
+            </p>
+          </a>
+          <a class="feature" href="play/">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/play/bar.webp"
+                width="1920"
+                height="1080"
+                alt="Sunlight on a working espresso machine, cup and pressure gauge."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Play Morning Shift</h3>
+            <p>
+              Stop the shot at 12 mL. Coffee still in the air counts, so release a little early. Switch
+              cameras to watch the needle or the cup.
+            </p>
+          </a>
           <a href="mesh.html">
             <div class="thumbnail">
               <img
@@ -373,17 +411,20 @@
         >GitHub <svg><use href="#out" /></svg
       ></a>
     </footer>
-    <dialog aria-label="Morning Shift gameplay replay">
-      <div><strong>Morning Shift</strong><button id="dismiss" aria-label="Close film">×</button></div>
+    <dialog aria-label="Last Dispatch gameplay replay">
+      <div><strong>Last Dispatch</strong><button id="dismiss" aria-label="Close film">×</button></div>
       <video
         controls
         playsinline
         preload="none"
-        aria-label="A cup of coffee fills to 11.98 millilitres, inside the target of 12 plus or minus 0.4."
-      ></video>
+        aria-label="A courier jumps the belt, then races the ghost of the first trip across the bridge."
+        poster="media/route/crossing.webp"
+      >
+        <track kind="captions" srclang="en" src="media/route/last-dispatch.vtt" label="English" />
+      </video>
       <div>
-        <span>Silent WebGL replay · 14 seconds</span
-        ><a class="text-link" href="play/"
+        <a class="text-link" href="dispatch.html">Inspect the frames</a
+        ><a class="text-link" href="route/"
           >Play it <svg><use href="#next" /></svg
         ></a>
       </div>

@@ -1,0 +1,57 @@
+# Make a third-person camera fit
+
+Start with a doorway, a low overhang and a manual turn next to a wall. Carry the largest item, change aspect ratio, zoom while backing up, then repeat at a different frame rate. Save the target, desired and actual camera transforms, near distance, field of view, obstruction ID and recovery state. Check manual aim separately from automatic steering.
+
+## Diagnose a bad view
+
+| Symptom | Isolate it |
+| --- | --- |
+| A corner of the screen cuts inside the wall | Draw the eye, the four near corners and the path they sweep. Test near-plane coverage at the final pose. |
+| The math says clear but a light fitting fills the view | Trace the actual rendered solids. Check for missing proxies, child transforms, a moving door, cutouts, camera layers or an unaccounted shoulder offset. |
+| The camera jumps inward or pumps | Graph radius separately from yaw and target position. Mark contact changes and one-frame clearances. Compare peak inward speed, acceleration, time near the player and recovery time. |
+| The player is clear but the goal is hidden | Sample visibility to the head, hips, carried item, reticle and next interaction separately. Try a shoulder change, composition shift or an optional [guide](hud.md). Preserve aim. |
+| A fast turn still cuts through the corner | Check intermediate orientations. More fixed-orientation casts help only at the sampled poses. Consider a continuous engine sweep over a conservative envelope. |
+
+## Fit the projection
+
+First use the active engine's camera rig. Verify layers, exclusion of the player, near plane and update order. In [Godot](https://docs.godotengine.org/en/stable/tutorials/3d/spring_arm.html) the direct camera child and shape settings affect what the arm casts. Check [Cinemachine Third Person Follow](https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineThirdPersonFollow.html) for radius and damping, and [Deoccluder](https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineDeoccluder.html) for line of sight. In [Unreal Spring Arm](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/USpringArmComponent?application_version=5.5) inspect probe channel, size, lag and offsets. Verify the project's installed versions.
+
+For a centered perspective camera the near half-height is `near × tan(verticalFov / 2)`. Multiply by viewport aspect for half-width. Use the actual projection for lens shift, asymmetric stereo, oblique clipping or an orthographic camera. A point cast can miss a surface beside the optical axis. A sphere that encloses the corners may force a narrow camera in too soon.
+
+```js
+import { castBoom, followBoom, gate } from './scripts/boom.mjs'
+const spec = { anchor:[0,0,0], back:[0,0,1], vFov:Math.PI/2, aspect:1, near:0.2, length:4 }
+const post = { min:[0.15,-1,2], max:[0.2,1,2.25] }
+const cast = castBoom(spec, [post], {skin:0.03})
+console.assert(!cast.blocked && Math.abs(cast.distance-2.12) < 1e-8)
+const spring = followBoom({distance:4, velocity:0}, cast, 1/60)
+const eye = spec.anchor.map((x,i) => x + spring.distance * gate(spec).back[i])
+console.assert(eye[2] === cast.distance)
+```
+
+The module holds orientation fixed. It translates the pyramid between the eye and the near rectangle against static, world-axis-aligned boxes. `back` points from anchor to eye. Pass radians and consistent world units. For the example the center ray misses the post. The moving pyramid first touches at 2.15 units and the skin retracts it by 0.03. See [separating axes for moving convex shapes](https://www.geometrictools.com/Documentation/MethodOfSeparatingAxes.pdf).
+
+When `blocked` is true, even the shortest pose failed. Choose another anchor and recast. If the depth budget permits, `resolveBoom(spec, boxes, minimumNear, options)` can try a shorter near plane. Use its returned near value in the renderer that same frame. Set a precision floor, check for depth fighting and handle another failure. A previously valid pose can be inside a moving obstacle now. Supply an explicit close or alternate view when no candidate works.
+
+## Recover without crossing the limit
+
+1. Update the target after movement. Build the desired view including look input, offsets and shake. Remove player collisions and use the current transforms of moving blockers.
+2. Resolve the current clearance. When the radius must shrink, enforce the new limit immediately. For extension, pass the last spring state to `followBoom` with elapsed seconds. Its half-time describes a step from rest. Build the eye from the returned distance. Reset on cuts and respawns.
+3. If inward steps are large, test `anticipate(spec, boxes, cast, previousSpec, previousDistance, dt, options)` from [lead.mjs](../scripts/lead.mjs) before the spring. It extrapolates recent Y-up anchor and angular motion. Pass the whole forecast corridor to the broad phase. Revalidate the actual pose even when the prediction looks safe. Measure the extra time spent close, especially around a reversal. A speed limit on prediction cannot override a real obstruction.
+4. For shoulder swaps, shake or positional smoothing applied later, validate the final lens volume and target sight again. Play the result without debug overlays at normal speed. Check discomfort, orientation and aim with people.
+
+## Cover missing fixtures
+
+Compare the collision layer with the decoded, transformed mesh. For a static scene the optional supplement below subdivides uncovered triangle bounds into grid cells and merges compatible runs. Exclude triggers and transparent cards deliberately. Evaluate animated solids separately at runtime.
+
+```js
+import { coverBounds, staticQuery } from './scripts/cover.mjs'
+const authored = [{min:[-2,0,-3],max:[-1,1,2]}]
+const geometry = [{min:[0.16,1.7,1.4],max:[0.23,1.9,1.6]}]
+const extra = coverBounds(geometry, authored, {cell:0.16})
+const query = staticQuery([...authored,...extra.boxes])
+const found = query({min:[0,0,0],max:[1,2,2]})
+console.assert(extra.missing === 1 && found.length > 0)
+```
+
+Provide a finite bound per triangle and conservative query extents around all eye, near-plane and fallback positions. Leave the static boxes immutable. `maxCells` and `maxVisits` bound work. Split long diagonal triangles before forming bounds or use the native physics mesh. Small grid cells cannot recover detail lost in a large bounding box. Check coverage, false contacts, memory and query cost on a second route. [See an actual failure](https://dlcksghl159.github.io/realism-lab/dispatch.html?pan=78#camera).

@@ -61,6 +61,13 @@ CHECKS = (
     "studies/play/exchange.py",
     "studies/play/triangles.py",
     "studies/play/overlay.py",
+    "studies/route/delivery.py",
+    "studies/route/filter_scores.py",
+    "studies/route/shot_scores.py",
+    "studies/route/layout.py",
+    "studies/route/contrast.py",
+    "studies/route/gallery.py",
+    "studies/route/cost_scores.py",
 )
 
 

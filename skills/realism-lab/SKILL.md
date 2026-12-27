@@ -1,6 +1,6 @@
 ---
 name: realism-lab
-description: Build, playtest and improve 3D games and interactive scenes in the user's engine. Use for playable prototypes, game feel, player controls and input latency, movement and collision, third-person cameras, HUD and menu UX, feedback and sound timing, character contact, lighting, triangle budgets and LOD, glTF and PBR materials, photorealism, motion artifacts, frame pacing and controlled comparisons. Applies to WebGL, Three.js, Godot, Unity, Unreal and Blender asset work. Skip unrelated web layouts, general coding and image retouching.
+description: Build, playtest and improve 3D games and interactive scenes in the user's engine. Use for playable prototypes, game feel, keyboard, controller and touch input, remapping, input latency, movement and collision, third-person cameras, HUD readability, wayfinding, menu UX and accessibility, feedback and sound timing, character contact, lighting, triangle budgets and LOD, glTF and PBR materials, photorealism, motion artifacts, frame pacing and controlled comparisons. Applies to WebGL, Three.js, Godot, Unity, Unreal and Blender asset work. Skip unrelated web layouts, general coding and image retouching.
 ---
 
 # Realism Lab
@@ -15,7 +15,7 @@ Work in the user's engine, art direction and language. Deliver the improvement o
 
 Do not require a photorealistic style. Honor stylized silhouettes, readability, intended timing and deliberate exaggeration. Keep essential feedback in more than one channel. Separate mechanical measurements from a player's judgment of comfort or fun.
 
-## Establish the shot
+## Choose the test
 
 1. Inspect the local project, versions, renderer, target device, available captures and performance constraints. Locate the path from source asset through import settings to the final frame. Respect local project instructions and existing edits.
 2. Pick a task the player performs and its usual viewing distance. State a visible failure and a way to disprove the leading explanation. A screenshot supports hypotheses. Request a short path only when motion evidence would change the decision and cannot be captured locally.
@@ -28,10 +28,12 @@ Read only the relevant pages. Prefer fixing lost information at its source.
 | Observation | First test | Next |
 | --- | --- | --- |
 | Goal, retry or tutorial is unclear | Give a fresh player the goal. Observe the first action and first recovery without explaining the controls. | [Game loop and playtest](references/play.md) |
-| Slow response, missed tap, unwanted double action | Separate event, handler, tick, decision and presentation. Replay with a delayed edge. | [Input](references/play.md#input-and-timing) |
+| Slow response, missed tap, unwanted double action | Separate event, handler, tick, decision and presentation. Replay with a delayed edge. | [Input edges and timing](references/controls.md#carry-a-short-press-to-a-fixed-tick) |
+| A binding is lost or both the menu and player act | Trace the owner and profile for one action, then repeat after cancel and reload. | [Change controls](references/controls.md#change-bindings-safely) |
 | Snags on stairs, slide at corners, jump changes by frame | Log desired movement and actual sweep. Test a slope, edge and moving support. | [Movement](references/play.md#movement-and-collision) |
-| Camera cuts through walls or hides the goal | Plot the near-plane corners and recheck the smoothed pose. | [Camera](references/play.md#camera) |
-| HUD is hard to read or menus lose focus | Check the brightest and darkest backgrounds, enlarged text and a complete device-only run. | [Interface](references/play.md#interface) |
+| Camera cuts through walls or hides the goal | Plot the near-plane corners and recheck the smoothed pose. | [Camera clearance](references/camera.md) |
+| HUD is hard to read or menus lose focus | Check the brightest and darkest backgrounds, enlarged text and a complete device-only run. | [Text and focus](references/hud.md#check-the-background-under-the-letters) |
+| Waypoint hides the player or jumps across the screen | Project the carried item and arrow. Count gaps as well as overlaps. | [Place a marker](references/hud.md#place-one-world-marker) |
 | Weak impact, late sound, implausible reaction | Record contact, state, sound, pose, aim and recovery on a common timeline. | [Feedback and actors](references/play.md#feedback-sound-and-animation) |
 | Detail vanishes or a mesh pops at distance | Check imported counts, object IDs, depth and support at the switch and on a new camera route. | [Geometry budget](references/geometry.md) |
 | Looks miniature, weightless or too clean | View a known-size reference and the unlit silhouette. Trace one load-bearing contact. | [Geometry and lighting](references/space.md) |
@@ -64,6 +66,11 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 | Tool | Purpose | Extras |
 | --- | --- | --- |
 | `scripts/input.mjs` | Ordered local action timestamps and pause accounting | JavaScript modules |
+| `scripts/bindings.mjs`, `scripts/ticks.mjs` | [Conflict checks, fixed ticks and buffered jumps](references/controls.md) | JavaScript modules |
+| `scripts/motor.mjs` | [Sweep and slide a disk on a flat plane](references/controls.md#stop-at-the-surface) | JavaScript modules |
+| `scripts/boom.mjs`, `scripts/lead.mjs`, `scripts/cover.mjs` | [Near-plane clearance, recovery and static coverage](references/camera.md) | JavaScript modules |
+| `scripts/marker.mjs` | [Fit a label around other controls](references/hud.md#place-one-world-marker) | JavaScript module |
+| `scripts/hud.py` | [Check contrast under glyphs in captured frames](references/hud.md#check-the-background-under-the-letters) | NumPy, Pillow |
 | `scripts/gltf_audit.py` | Descriptor signals, UVs, tangents and anisotropic widths | None |
 | `scripts/allocate.py` | Pick one measured geometry level per group under a triangle cap | None |
 | `scripts/visibility.py` | Score matched depth and ID passes and build a [tier table](references/geometry.md#measure-from-captures) | NumPy |

@@ -1,0 +1,60 @@
+# Make the next action readable
+
+Start with the unassisted view. Identify the first target, threat, path or decision the player needs. Clear the silhouette and use the level's geometry, light or animation to direct attention. Add interface help at a point of uncertainty. For exploration, test whether the player can find the place again with guidance removed. [Wayfinding in blockouts](https://book.leveldesignbook.com/process/blockout/wayfinding) and [navigation assistance in 3D games](https://cjohanson.net/downloads/publications/2017%20-%20The%20Effects%20of%20Navigation%20Assistance%20on%20Spatial%20Learning%20and%20Performance%20in%20a%203D%20Game.pdf) suggest distinct checks for immediate progress and spatial learning.
+
+## Place one world marker
+
+1. Project the interaction point through the final camera into the relevant player's viewport. Account for split screen, camera cuts, zoom, display scaling, letterboxing and safe insets. Decide how an occluded target should behave. Avoid revealing hidden opponents through walls.
+2. Check depth and facing before dividing by the projection's W. For a target behind the eye, derive direction in a stable player or camera basis. Preserve the last reliable side near the rear axis. Test straight behind, nearly vertical, exactly at the eye and across the frustum edge.
+3. Reserve screen bounds for controls, objectives, captions, interaction prompts, focus rings, the player, carried items and any critical reticle. Include transient notices. For a box crossing the near plane, clip its edges in 3D or conservatively reserve the region. Projecting only the front corners can understate it.
+4. Measure the finished label after the active language, icon and binding load. Include the arrow over its rotation and an outline in the half extents. Place in one coordinate space. Reserve positions for higher priority labels first.
+5. Aim the arrow again after moving the label. Check its final rotated bounds. If the move would imply a wrong direction, prefer a compact cue or briefly suppress it. Leave a stable objective accessible elsewhere. Reset history when the target or viewport changes.
+
+```js
+import { slot } from './scripts/marker.mjs'
+const view = [10,10,390,790]
+const player = [120,370,280,600]
+const point = slot(view, [200,400], [40,24], [player])
+console.assert(point[0] === 200 && point[1] === 346)
+console.assert(slot(view, [200,400], [40,24], [view]) === null)
+```
+
+The optional solver returns an integer center or `null`. Rectangles use left, top, right, bottom from a top-left origin. Touching an obstacle edge is legal. Inflate the footprint for a gap. Add `previousCenter` and a nonnegative `resistance` as the last two arguments to trade squared distance from the ideal against squared movement. Smoothing the answer afterward can put the label back inside an obstacle. Limit motion inside the feasible region instead. Check cost before using this single-label search for crowds. See [view management](https://blainebell.org/bell05_bookchapter.pdf) and [temporal stability](https://dcgi.fel.cvut.cz/wp-content/wpallimport-dist/publications/pdf/publications-2020-bobak-cag-tsbl-paper.pdf).
+
+Measure overlap, screen exits, hidden frames, longest gap, large returns after a gap and movement between consecutive visible frames of the same target. Include hidden frames in the denominator. The [depot jump](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#marker) shows the arrow clipping the parcel one frame before the plate.
+
+| Engine | First check |
+| --- | --- |
+| Godot | Test [Camera3D.is_position_behind and unproject_position](https://docs.godotengine.org/en/stable/classes/class_camera3d.html) in the correct viewport. Include the Control's canvas transform. |
+| Unity | [WorldToScreenPoint](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Camera.WorldToScreenPoint.html) returns screen pixels with a lower-left origin and a depth. Convert once to the correct canvas space. |
+| Unreal | Check player-relative projection and DPI in the owning local viewport. Test [UMG safe zones](https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-safe-zones-in-unreal-engine) with device presets. |
+| Web | Convert clip coordinates through the canvas rectangle in CSS pixels for DOM layout. Use drawing-buffer pixels for a screenshot. Test browser zoom, device scale, font fallback and landscape rotation. |
+
+## Check the background under the letters
+
+Capture the darkest and brightest views, particles, camera motion and the enlarged interface. For flat, solid text over scenes, keep the plate and remove only the glyphs. Export a background image and an 8-bit grayscale coverage mask at the same size. Alternatively make two more renders with all text forced to solid black and white, shadows off. Freeze time, history, exposure, dithering, resolution and animations. Keep different inks in non-overlapping mask regions or isolate a pass per ink.
+
+Save this as `labels.json` beside the images. Use your own rectangle in capture pixels from the top left, in the order X, Y, width, height. For paired renders replace `"mask":"ink.png"` with `"black":"black.png","white":"white.png"`.
+
+```json
+{
+  "frames": [{
+    "name": "west gate",
+    "background": "scene.png",
+    "mask": "ink.png",
+    "labels": [
+      {"name":"action", "rect":[30,20,112,34], "ink":"#FAF6E8", "target":4.5}
+    ]
+  }]
+}
+```
+
+Run `python scripts/hud.py path/to/labels.json --scrim` with NumPy and Pillow. Use flattened 8-bit sRGB PNGs. The tool compares the intended ink with each background pixel under the mask. It reports minimum, first percentile, median, failing pixel count and worst point. Change `--cutoff` from 0.25 to 0.5 and 0.75 to check sensitivity. `--strict` exits with status 1 on any miss. An empty mask is an input error.
+
+For opaque ink, `scrim` estimates the opacity of a black or white plate to put every sampled background on the same side of the target. A null estimate means that endpoint cannot meet the target. Round up, render again and test another view. Optional label `opacity` assumes sRGB-space blending. For linear blending, HDR, gradient type or outlined text, sample the actual compositor separately.
+
+Use [text contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) and [Xbox text display guidance](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101) to set targets appropriate to the product. A high ratio cannot establish legibility, comfort or compliance. Check line length, exposure time, apparent size at viewing distance and the ability to act before a prompt vanishes.
+
+## Finish with a device-only route
+
+Navigate from title to settings, enter a subpanel, cancel a change, resume, lose, retry and return to the title. Test keyboard, controller and touch separately, then switch during a prompt. Check default focus, visible focus after scroll, wrap policy, focus restoration, no command behind a modal and a reliable back path. Check long translated strings, right-to-left text, localized numbers, reduced motion, color-independent cues, muted audio and large text. [Godot focus](https://docs.godotengine.org/en/stable/tutorials/ui/gui_navigation.html) · [Xbox UI navigation](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/112) · [Rebinding](controls.md)

@@ -1,11 +1,14 @@
 {
   "name": "realism-lab",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Open agent skill for making 3D games, playable experiments and reproducible graphics studies.",
   "private": true,
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "build:route": "node web/build-route.mjs",
+    "test:controls": "node tests/recipes.mjs && node tests/bindings.mjs && node tests/handling.mjs && node studies/route/camera_cost.mjs --check && node tests/cover.mjs && node tests/marker.mjs",
+    "test:route": "node web/build-route.mjs --check && node tests/route.mjs && node tests/remap.mjs && node tests/dispatch.mjs",
     "build:game": "node web/build-play.mjs",
     "test:game": "node tests/shot.mjs && node studies/play/input.mjs && node web/build-play.mjs --check && node tests/front.mjs && node tests/player.mjs",
     "build:viewer": "node web/bundle.mjs",

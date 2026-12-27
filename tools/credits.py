@@ -10,13 +10,13 @@ PREAMBLE = """# Attribution and licenses
 ## Realism Lab
 
 - Original software and agent instructions are under the [MIT license](LICENSE).
-- Original research writing, test prompts, annotations, comparison renders, films, original Air 04 fan and BAR 05 espresso machine geometry, interactive scene layouts and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
+- Original research writing, test prompts, annotations, comparison renders, films, original Air 04 fan, BAR 05 espresso machine and Last Dispatch geometry, interactive scene layouts and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
 - Suggested credit for the original study material is “Realism Lab contributors, [Realism Lab](https://github.com/dlcksghl159/realism-lab), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).” Indicate changes when adapting.
 - Linked papers, publications, videos, tutorials, trademarks and product names remain with their respective owners. The research index contains links and original testing prompts. We do not include video, audio, transcripts, paper PDFs, full abstracts or third-party source code from those links.
 
 ## Third-party software and fonts
 
-[Three.js r180](https://github.com/mrdoob/three.js/releases/tag/r180) is included in the browser bundle under [MIT](docs/live/THREE-LICENSE.txt). The interactive espresso scene uses the [meshoptimizer v0.22 decoder](https://github.com/zeux/meshoptimizer/tree/v0.22) bundled with Three.js under [MIT](docs/play/MESHOPT-LICENSE.txt). BAR 05 uses procedurally assembled original meshes, the CC0 sources listed under [Morning counter and gauge](#morning-counter-and-gauge) and lettering from Barlow Condensed. The browser probes are renders of the same room. Typeface files in the web demo have their own licenses.
+[Three.js r180](https://github.com/mrdoob/three.js/releases/tag/r180) is included in the browser bundle under [MIT](docs/live/THREE-LICENSE.txt). The espresso and delivery games use the [meshoptimizer v0.22 decoder](https://github.com/zeux/meshoptimizer/tree/v0.22) bundled with Three.js under [MIT](docs/play/MESHOPT-LICENSE.txt). BAR 05 uses procedurally assembled original meshes, the CC0 sources listed under [Morning counter and gauge](#morning-counter-and-gauge) and lettering from Barlow Condensed. The browser probes are renders of the same room. Typeface files in the web demo have their own licenses.
 
 | Font | Source | License |
 | --- | --- | --- |
@@ -25,6 +25,10 @@ PREAMBLE = """# Attribution and licenses
 | Pretendard | [Kil Hyung-jin](https://github.com/orioncactus/pretendard) | [SIL OFL](docs/fonts/pretendard-license.txt) |
 
 The render generator runs in [Blender](https://www.blender.org/), and video encoding uses [FFmpeg](https://ffmpeg.org/). Neither executable is distributed here. Python and npm development dependencies retain their own licenses.
+
+## Last Dispatch
+
+The courier, parcel, depot, signage, route, illustrated symbols, camera trials, game recording and comparison frames are original Realism Lab work. The hall uses the seven CC0 inputs listed under [Sorting depot](#sorting-depot). Two materials also appear in the workshop, with additional occlusion maps here. The [scene generator](studies/route) repacks texture channels, applies color and wear, generates lettering from Barlow Condensed and bakes light for this room. The browser decodes the processed geometry and probes locally. The game and the recorded run use procedurally synthesized motor and contact sounds from [the game code](web/route/sound.js).
 
 ## Morning Shift
 
@@ -61,6 +65,7 @@ LABELS = {
     "foliage": "Foliage study",
     "garage": "Rolling tire and workshop",
     "bar": "Morning counter and gauge",
+    "route": "Sorting depot",
 }
 
 

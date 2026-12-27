@@ -1,0 +1,23 @@
+/* Corrections from the fixed HUD sweep. Keep the marker protocol's original stylesheet available. */
+@media (max-width: 359px) and (orientation: portrait) {
+  #timer {
+    top: max(85px, calc(env(safe-area-inset-top) + 76px));
+  }
+  #toast {
+    top: max(125px, calc(env(safe-area-inset-top) + 118px));
+  }
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  [data-input='touch'] #callout {
+    bottom: calc(143px + var(--base));
+    width: 100%;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) and (max-width: 570px) {
+  #timer {
+    left: 60%;
+  }
+  [data-input='touch'] #hint {
+    max-width: min(40vw, calc(100vw - 310px));
+  }
+}

@@ -16,6 +16,8 @@ Keep a very small playable build working while replacing blocks with real assets
 
 ## Input and timing
 
+For tested examples, see [changing bindings, buffering jumps and sweeping a player footprint](controls.md).
+
 Trace one action from physical intent to feedback. Distinguish the event stamp, queue delivery, simulation tick, accepted or rejected command, first changed state, render submission and presentation. Sampled browser time starts after device and operating-system work. A software capture cannot establish the full input-to-photon delay.
 
 - Map actions to devices. Separate held state, edge, repeat and release. Preserve the last active device for prompts without switching icons in response to stick drift. Keep a way to cancel, rebind or use a toggle where sustained pressure would otherwise be required. Try a disconnected controller and an inactive window.
@@ -58,6 +60,8 @@ Use swept collision for a fast body that can cross a wall in one tick. Separate 
 
 ## Camera
 
+For near-plane casts, static coverage, recoil and recovery, use the [camera checks](camera.md).
+
 Start from the information the player needs to act. Aiming depends on stable screen position. A traversal view needs a legible landing and the next obstacle. A close inspection needs a focus target and a limit on how near the lens can get. Preserve a sensible neutral view and a quick reset.
 
 1. Plot the pivot, desired lens position, resolved lens position and all near-plane corners. Hold the actor fixed and turn through an inside corner. A clear center ray can miss a side wall.
@@ -67,6 +71,8 @@ Start from the information the player needs to act. Aiming depends on stable scr
 5. Replay a narrow door, a pillar, stairs, a turn in place and a wide open space. Measure clipped corners, target visibility, screen-space error, return time and excess travel. A view can clear every wall and still hide the landing. Watch at normal speed.
 
 ## Interface
+
+For moving markers, readable text over bright scenes and controller focus, use the [HUD checks](hud.md).
 
 Make the most common action, its current state and the next goal visible together. Put persistent controls in a stable position. Reserve interruption for a decision that needs it.
 

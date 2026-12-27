@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1517" />
+    <meta
+      name="description"
+      content="Drive a little courier across a working sorting hall. Jump the conveyor or take the bridge. A short 3D game from Realism Lab with a live lighting comparison."
+    />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/route/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      property="og:description"
+      content="Two routes, one parcel. Drive the courier, jump the conveyor and race your last delivery. A playable WebGL camera and controls study."
+    />
+    <meta property="og:title" content="Last Dispatch · Realism Lab" />
+    <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/route/dispatch.webp" />
+    <title>Last Dispatch · Realism Lab</title>
+    <link rel="icon" href="../mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/barlow.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="route.css" />
+    <script type="module" src="route.js"></script>
+  </head>
+  <body data-state="home" data-input="keyboard">
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14" />
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6" /></symbol>
+      <symbol id="gear" viewBox="0 0 24 24">
+        <path d="M3 5h9m4 0h5M3 12h3m4 0h11M3 19h11m4 0h3" />
+        <circle cx="14" cy="5" r="2" />
+        <circle cx="8" cy="12" r="2" />
+        <circle cx="16" cy="19" r="2" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14" /></symbol>
+      <symbol id="restart" viewBox="0 0 24 24"><path d="M5 9A8 8 0 1 1 6 18M5 3v6h6" /></symbol>
+      <symbol id="parcel" viewBox="0 0 24 24">
+        <path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4" />
+      </symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></symbol>
+      <symbol id="jumpIcon" viewBox="0 0 24 24"><path d="M5 20h14M12 16V4m-6 6 6-6 6 6" /></symbol>
+      <symbol id="look" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7" />
+        <path d="M12 2v5m0 10v5M2 12h5m10 0h5" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="M3 13l6 5L21 5" /></symbol>
+    </svg>
+    <main>
+      <canvas
+        id="canvas"
+        tabindex="-1"
+        aria-label="A courier robot in a sorting depot. Drive to the parcel at bay 01. Open the pause menu for controls."
+      ></canvas>
+      <div id="curtain"></div>
+      <header id="chrome">
+        <a id="brand" class="home-only" href="../" aria-label="Realism Lab home"
+          ><img src="../mark.svg" alt="" width="31" height="31" />Realism Lab</a
+        >
+        <div id="job" class="run-only">
+          <span id="badge">01</span>
+          <div><small id="leg">Arrivals</small><strong id="jobLabel">Collect the parcel</strong></div>
+        </div>
+        <div id="tools">
+          <button id="audio" aria-label="Mute effects" title="Mute effects">
+            <svg><use href="#sound" /></svg>
+          </button>
+          <button id="expandBtn" aria-label="Enter fullscreen" title="Fullscreen (F)">
+            <svg><use href="#expand" /></svg>
+          </button>
+          <button
+            class="home-only"
+            id="prefs"
+            aria-label="Settings and controls"
+            title="Settings and controls"
+          >
+            <svg><use href="#gear" /></svg>
+          </button>
+          <button class="run-only" id="pauseBtn" aria-label="Pause and settings" title="Pause (P)">
+            <svg><use href="#pause" /></svg>
+          </button>
+        </div>
+      </header>
+      <section id="title" class="home-only" aria-labelledby="name">
+        <p class="imprint"><b></b>Depot 04 <i></i> Time trial</p>
+        <h1 id="name">Last <span>Dispatch</span></h1>
+        <p id="intro">Pick up one parcel. Jump the belt or take the bridge to bay 02.</p>
+        <div id="launch">
+          <button id="start" class="primary" disabled>
+            <span>Opening depot</span><svg><use href="#arr" /></svg>
+          </button>
+          <button id="demo" class="word" disabled>Watch a run</button>
+        </div>
+        <p class="tiny" id="loadtext" role="status">Preparing the sorting hall…</p>
+        <noscript>Enable JavaScript to drive the courier.</noscript>
+        <a id="fallback" href="../media/route/last-dispatch.mp4" hidden>Play the recorded run</a>
+      </section>
+      <div class="home-only" id="footer">
+        <p id="learn"></p>
+        <span>RL <i></i> 02</span>
+      </div>
+
+      <div id="inGame" class="run-only">
+        <output id="timer" aria-label="Elapsed time" aria-live="off">00:00<small>.000</small></output>
+        <div id="guide" aria-hidden="true">
+          <div class="plate">
+            <svg><use href="#parcel" /></svg><span id="distance">4 m</span>
+          </div>
+          <div class="bearing"></div>
+        </div>
+        <div id="landing" aria-hidden="true"></div>
+        <div id="recovery" hidden>Retrieving parcel</div>
+        <div id="callout">
+          <button id="prompt" hidden><kbd>E</kbd><span>Load parcel</span></button>
+          <p id="hint" hidden></p>
+        </div>
+        <div id="toast" role="status" hidden></div>
+        <div id="shortcuts"></div>
+        <button class="word" id="backToGame" hidden>
+          End demo <svg><use href="#cross" /></svg>
+        </button>
+        <button id="compare" aria-pressed="false"><kbd>B</kbd><span>Lighting</span></button>
+        <div id="pad">
+          <div id="stick" aria-hidden="true"><div id="nub"></div></div>
+          <button id="center" title="Face objective" aria-label="Face objective">
+            <svg><use href="#look" /></svg>
+          </button>
+          <button id="use" aria-label="Handle parcel">
+            <svg><use href="#parcel" /></svg>
+          </button>
+          <button id="jump" aria-label="Jump">
+            <svg><use href="#jumpIcon" /></svg>
+          </button>
+        </div>
+      </div>
+      <section id="receipt" hidden aria-label="Delivery result">
+        <div class="ticket">
+          <div class="stripe"></div>
+          <div class="bill">
+            <p class="stamp">
+              <svg><use href="#check" /></svg><b id="stamp">Delivered</b>
+            </p>
+            <h2 id="time">00:00.000</h2>
+            <p id="record"></p>
+            <dl>
+              <div>
+                <dt>Route</dt>
+                <dd id="taken"></dd>
+              </div>
+              <div>
+                <dt>Jumps</dt>
+                <dd id="jumps"></dd>
+              </div>
+              <div>
+                <dt>Falls</dt>
+                <dd id="falls"></dd>
+              </div>
+            </dl>
+            <div id="bests">
+              <span>Jump <b id="fast">—</b></span
+              ><span>Bridge <b id="easy">—</b></span>
+            </div>
+            <button id="retry" class="primary">
+              <span>Drive again</span><svg><use href="#restart" /></svg>
+            </button>
+            <div class="endrow">
+              <button id="menu" class="word">Title screen</button
+              ><button class="word" id="race">Race my run</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="sr" id="announce" role="status"></div>
+    </main>
+    <dialog id="settings" aria-labelledby="sheetTitle">
+      <header>
+        <div>
+          <p class="imprint"><b></b>Last Dispatch</p>
+          <h2 id="sheetTitle">Settings</h2>
+        </div>
+        <button id="close" aria-label="Close">
+          <svg><use href="#cross" /></svg>
+        </button>
+      </header>
+      <div class="scroll">
+        <div class="actions" id="inPause">
+          <button id="resume" class="primary">
+            <span>Resume</span><svg><use href="#arr" /></svg>
+          </button>
+          <button id="restartBtn" class="word">Restart</button>
+          <button id="quit" class="word">Quit run</button>
+        </div>
+        <div class="help">
+          <h3>How to drive</h3>
+          <p>
+            Collect the parcel at 01. Pass through A, jump the belt or cross the blue bridge on the
+            right, then take gate C to 02. The clock starts with your first move. A fall keeps your
+            parcel.
+          </p>
+          <dl id="controls"></dl>
+        </div>
+        <h3>Assistance</h3>
+        <label>Route markers <input id="guidance" type="checkbox" /></label>
+        <label>Automatic pickup and delivery <input id="auto" type="checkbox" /></label>
+        <label>Align camera at handoffs <input id="align" type="checkbox" /></label>
+        <label>Reduce motion <input id="reduced" type="checkbox" /></label>
+        <label>Show timer <input id="clock" type="checkbox" /></label>
+        <label>Race last run <input id="ghost" type="checkbox" /></label>
+        <p class="note">
+          Your last run stays in this tab. Settings and best times are saved on this device when storage
+          is available.
+        </p>
+        <h3>Display &amp; sound</h3>
+        <label
+          >Graphics
+          <select id="quality">
+            <option value="auto">Automatic</option>
+            <option value="full">Full</option>
+            <option value="lite">Light</option>
+          </select></label
+        >
+        <label>Look speed <input id="speed" type="range" min="38" max="240" step="1" /></label>
+        <label>Sound effects <input id="sfx" type="checkbox" /></label>
+        <label>Volume <input id="volume" type="range" min="0" max="100" step="1" /></label>
+        <p class="note">
+          Compare lighting with B. Full adds localized bounce, planar reflections and light shafts on
+          compatible hardware. Light keeps the baked lighting.
+        </p>
+        <p class="note">
+          <a href="../media/route/last-dispatch.mp4" class="word"
+            >Watch both routes <svg><use href="#arr" /></svg
+          ></a>
+        </p>
+        <a href="../" class="word"
+          >Explore Realism Lab <svg><use href="#arr" /></svg
+        ></a>
+      </div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Last Dispatch · Inside the game · Realism Lab</title>
+    <meta
+      name="description"
+      content="Watch a courier race its last delivery. Scrub the exact frames where the chase camera and the waypoint failed. Try six matched lighting comparisons."
+    />
+    <meta name="theme-color" content="#0e1618" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/dispatch.html" />
+    <meta property="og:title" content="Last Dispatch · Inside the game" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dlcksghl159.github.io/realism-lab/dispatch.html" />
+    <meta
+      property="og:description"
+      content="Two routes through a sorting depot. Inspect the camera, the guide and the light at the moment they matter."
+    />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/media/route/realism-lab.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="fonts/barlow.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="dispatch.css" />
+    <script type="module" src="dispatch.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#camera">Skip to the comparisons</a>
+    <svg class="hidden" aria-hidden="true">
+      <symbol id="next" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" /></symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="step" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+      <symbol id="watch" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M5 3a1 1 0 0 1 1.5-.8l14 8.9a1 1 0 0 1 0 1.8l-14 8.9A1 1 0 0 1 5 21Z"
+        />
+      </symbol>
+      <symbol id="halt" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M5 3h5v18H5zm9 0h5v18h-5z" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a href="./" class="brand"><img src="mark.svg" width="35" height="35" alt="" />Realism Lab</a>
+        <nav aria-label="Study sections">
+          <a href="#camera">Camera</a><a href="#marker">Waypoint</a><a href="#light">Lighting</a>
+        </nav>
+        <a href="route/" class="launch"
+          ><svg><use href="#watch" /></svg>Play the game</a
+        >
+      </div>
+    </header>
+    <main>
+      <section class="wrap lead" aria-labelledby="heading">
+        <div class="headline">
+          <p class="kicker"><i></i> Inside the game <span>/</span> 02</p>
+          <h1 id="heading">Last <em>Dispatch</em></h1>
+          <p>One parcel. Two routes. Jump the belt or take the bridge, then race your last delivery.</p>
+          <a class="path" href="route/"
+            >Drive the courier <svg><use href="#next" /></svg
+          ></a>
+        </div>
+        <figure class="film">
+          <video
+            aria-label="Two keyboard runs in Last Dispatch"
+            controls
+            playsinline
+            preload="none"
+            width="1920"
+            height="1080"
+            poster="media/route/crossing.webp"
+          >
+            <source src="media/route/last-dispatch.mp4" type="video/mp4" />
+            <track kind="captions" srclang="en" src="media/route/last-dispatch.vtt" label="English" />
+          </video>
+          <figcaption>
+            <div class="chapters" role="group" aria-label="Play a route">
+              <button data-at="1">
+                <svg><use href="#watch" /></svg>Jump <span>0:01</span></button
+              ><button data-at="11">
+                <svg><use href="#watch" /></svg>Bridge <span>0:11</span>
+              </button>
+            </div>
+            <a href="media/route/last-dispatch.mp4" download
+              >MP4 · 23 s <svg><use href="#out" /></svg
+            ></a>
+          </figcaption>
+          <p role="status" id="movieStatus"></p>
+        </figure>
+      </section>
+      <div class="wrap notes">
+        <details>
+          <summary>Controls and assist options</summary>
+          <p>
+            Use WASD or the arrow keys to drive. Press E at bays 01 and 02. Space jumps. Drag to look
+            around or press C to face the next stop. On touch, steer with the left stick and tap the box
+            to pick up or deliver. A standard gamepad works too.
+          </p>
+          <p>
+            Press P or open settings to remap controls, swap sticks, invert look, enable automatic
+            handoffs, reduce motion or hide the timer. A fall returns you to the checkpoint with the
+            parcel. Press B to change the light.
+          </p>
+        </details>
+        <details>
+          <summary>What happens in the film</summary>
+          <p>
+            An orange robot drives to a parcel under sign 01. It carries the box through the sorting gate
+            and jumps a moving conveyor. At bay 02 the clock stops at 7.958 seconds. The second run
+            starts at 11 seconds. The previous run appears in cyan as the courier steers right onto the
+            bridge. Both finish without a fall. The bridge takes 9.541 seconds on the display.
+          </p>
+          <p>
+            The game received scripted keyboard events and presented frames at fixed steps. The effects
+            follow the same clock. The comparisons below use separate repeatable test drives.
+          </p>
+        </details>
+      </div>
+      <noscript
+        ><p class="wrap">
+          The comparison controls require JavaScript.
+          <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/route"
+            >Read the measurements.</a
+          >
+        </p></noscript
+      >
+      <p class="wrap" role="status" id="failure"></p>
+
+      <section class="case paper" id="camera">
+        <div class="wrap">
+          <div class="label"><b>01</b> Chase camera</div>
+          <div class="title">
+            <h2>Look past the center ray.</h2>
+            <p>
+              At frame 78 the center line reaches the robot. Part of the lens is already inside a
+              fixture. Add collision boxes for the missing surfaces and watch the camera pull in.
+            </p>
+          </div>
+          <div id="pan" class="player"></div>
+          <div class="annotation">
+            <h3>What the dots mean</h3>
+            <div>
+              <p>
+                Each dot checks a short segment from the eye to the near plane. Orange means the segment
+                hit a solid surface first. The separate center test runs all the way to the camera
+                target.
+              </p>
+              <p>
+                Across 144 paired runs, the original boxes let a near-plane probe through on 456 frames,
+                all during the pan. The extra boxes brought that to zero. The camera moved in an extra
+                2.76 cm on average during those pans, sometimes as much as 1.90 m. These probes can miss
+                small obstacles between samples.
+              </p>
+              <a
+                class="path"
+                href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/camera.md"
+                >Rebuild the camera test <svg><use href="#out" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case" id="marker">
+        <div class="wrap">
+          <div class="label"><b>02</b> Wayfinding</div>
+          <div class="title">
+            <h2>Keep the parcel in sight.</h2>
+            <p>
+              The guide used to land on the box at the top of a jump. The new guide looks for open space
+              around the courier and the other controls. Watch the arrow a frame before the label.
+            </p>
+          </div>
+          <div id="mark" class="player"></div>
+          <div class="annotation">
+            <h3>What if there’s no room?</h3>
+            <div>
+              <p>
+                The guide disappears while the objective stays at the top left. Across 12,564 frames that
+                asked for a guide, the revised label and arrow avoided all 1,920 original overlaps with
+                the courier’s screen bounds.
+              </p>
+              <p>
+                On the updated interface, the guide stayed hidden for 300 frames, including a full second
+                in one fast turn. With automatic camera control, it missed one frame out of 4,188.
+                Whether people can still find their way needs a playtest.
+              </p>
+              <a
+                class="path"
+                href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/wayfinding.md"
+                >Read the placement rules <svg><use href="#out" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case paper" id="light">
+        <div class="wrap">
+          <div class="label"><b>03</b> Lighting</div>
+          <div class="title">
+            <h2>Follow the light.</h2>
+            <p>
+              Keep the camera and sun shadows fixed. Slide across the frame to switch from flat fill to
+              the depot’s bounce lighting, reflections and air effects.
+            </p>
+          </div>
+          <div id="illumination">
+            <div class="stops" role="group" aria-label="Location">
+              <button aria-pressed="true">Arrivals</button><button aria-pressed="false">Pickup</button
+              ><button aria-pressed="false">Fork</button><button aria-pressed="false">Jump</button
+              ><button aria-pressed="false">Gate C</button><button aria-pressed="false">Dispatch</button>
+            </div>
+            <div id="wipe">
+              <div class="surface" role="img" aria-label="Two identical poses with different lighting">
+                <div class="first"></div>
+                <div class="second"></div>
+              </div>
+              <span class="left">Flat fill</span><span class="right">Local light</span
+              ><i
+                ><svg><use href="#step" /></svg><svg><use href="#step" /></svg
+              ></i>
+              <input type="range" aria-label="Flat fill coverage" min="0" max="100" value="42" />
+            </div>
+            <div class="splitTools">
+              <button data-split="100">Flat fill</button><button data-split="50">Split</button
+              ><button data-split="0">Local light</button><output id="where" aria-live="polite"></output>
+            </div>
+          </div>
+          <div class="annotation">
+            <h3>What changed under the hood?</h3>
+            <div>
+              <p>
+                These views group several effects together. To isolate one choice, we compared four ways
+                to smooth the baked light on the mesh. We gave the reference four times as many rays and
+                changed the sun angle three times.
+              </p>
+              <p>
+                Our chosen filter lowered the mean error by about a third across the static vertices. In
+                two of the three tests the error at dark contacts went up slightly.
+              </p>
+              <p>
+                At 1080p on one desktop RTX 4060, the median GPU time with local lighting was 2.76 ms at
+                Full quality and 1.80 ms at Light. Both keep the baked light. Those timings cover drawing
+                the scene, excluding input and display.
+              </p>
+              <a
+                class="path"
+                href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/lighting.md"
+                >Check the errors and GPU times <svg><use href="#out" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap outro">
+        <div>
+          <div class="label"><i></i> Try it on your own level</div>
+          <h2>Take the test with you.</h2>
+          <a class="path" href="./#install"
+            >Install Realism Lab <svg><use href="#next" /></svg
+          ></a>
+        </div>
+        <div class="prompt">
+          <p>
+            $realism-lab Record a turn at my tightest doorway. Show the first frame where the near plane
+            enters a wall. Keep the player path fixed, repair the camera and recheck the waypoint on a
+            smaller screen.
+          </p>
+          <button id="copy">Copy prompt</button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap bar">
+        <a href="./">Realism Lab</a><a href="play/">Play Morning Shift</a
+        ><a href="https://github.com/dlcksghl159/realism-lab/tree/main/web/route"
+          >Game source <svg><use href="#out" /></svg></a
+        ><a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

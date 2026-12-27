@@ -30,7 +30,7 @@ try {
   assert.equal(await q('html').getAttribute('lang'), 'en')
   assert.equal(
     new URL(await q('.primary').getAttribute('href'), base).pathname,
-    new URL('play/', base).pathname,
+    new URL('route/', base).pathname,
   )
   const shot = async (name, fullPage = false) =>
     p.screenshot({
@@ -48,7 +48,9 @@ try {
     [701, 1024],
     [700, 920],
     [428, 850],
+    [391, 844],
     [390, 844],
+    [346, 740],
     [360, 780],
     [320, 680],
   ]) {
@@ -76,6 +78,7 @@ try {
     })
     assert(state.overflow <= 1, width + ' overflow ' + state.overflow)
     assert.deepEqual(state.errors, [], width + ' overlapping targets ' + JSON.stringify(state))
+    if (width <= 390) assert(state.positions[4][1] < width - 10)
     if ([1440, 881, 701, 390, 320].includes(width)) await shot(width + '-screen')
     if ([1440, 390].includes(width)) await shot(width + '-full', true)
   }
@@ -88,7 +91,9 @@ try {
   await q('[data-look=studio]').click()
   await q('.watch').click()
   await p.waitForFunction(() => document.querySelector('video').currentTime > 0)
-  assert.equal(await q('video').evaluate((e) => e.duration), 14)
+  assert.equal(await q('video').evaluate((e) => e.duration), 23)
+  assert.equal(await q('video track[kind=captions]').count(), 1)
+  assert.equal(await q('dialog a[href="dispatch.html"]').count(), 1)
   await p.keyboard.press('Escape')
   await q('dialog').waitFor({ state: 'hidden' })
   const prompts = new Set()
@@ -104,9 +109,9 @@ try {
     )
     assert.equal(await p.evaluate(() => navigator.clipboard.readText()), prompt)
   }
-  assert.equal(prompts.size, 8)
-  assert.equal(await q('.cases > a').count(), 8)
-  for (const k of ['mesh.html', 'lens.html'])
+  assert.equal(prompts.size, 10)
+  assert.equal(await q('.cases > a').count(), 10)
+  for (const k of ['mesh.html', 'lens.html', 'dispatch.html', 'play/'])
     assert.equal(await q('.cases a[href="' + k + '"]').count(), 1)
   await q('[data-copy=command]').click()
   await p.waitForFunction(
@@ -118,7 +123,7 @@ try {
   assert.equal(new URL(p.url()).pathname, new URL('lab.html', base).pathname)
   assert.deepEqual(errors, [])
   console.log(
-    'Checked 12 widths, both lighting states, eight prompts, video playback, install and archive links',
+    'Checked 14 widths, both lighting states, ten prompts, video playback, install and archive links',
   )
 } finally {
   await b.close()
