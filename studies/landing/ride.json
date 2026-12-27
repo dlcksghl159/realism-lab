@@ -1,0 +1,531 @@
+{
+  "schema": {
+    "precision": "little-endian binary32, gzip, one file per backend and rate",
+    "layout": "consecutive trials in cases order, column first, 12 + 3 * rate rows per trial",
+    "columns": [
+      "tick",
+      "physical(x,y,z,cos_yaw,sin_yaw)",
+      "node(x,y,z,cos_yaw,sin_yaw)",
+      "one block per actor(x,y,z,vx,vy,vz,on_floor)"
+    ],
+    "ride": "mark then method",
+    "marks_xz_m": [
+      [
+        0,
+        0
+      ],
+      [
+        0.55,
+        0
+      ],
+      [
+        -1.2,
+        0.9
+      ],
+      [
+        1.44,
+        -1.92
+      ]
+    ],
+    "ride_methods": [
+      "built-in",
+      "translation",
+      "rigid",
+      "double"
+    ],
+    "jump_methods": [
+      "full",
+      "upward",
+      "none",
+      "double"
+    ]
+  },
+  "inputs": {
+    "ride.gd": "3aa74f4fedb93d0524b82e1dbee9f0ce9312e803c31f9e3da488c09d06173989",
+    "acquire.py": "54a8ea44ecb63deb0596a66e09450c38533fa1906aedf8e199de0bf11db2ce7c",
+    "ride-plan.md": "02bf68c3c980bdf3f7ff299f7cbba3cd69bd91ab22103a4b86d601bc8d994817"
+  },
+  "cases": [
+    {
+      "kind": "ride",
+      "route": "rest",
+      "sync": true
+    },
+    {
+      "kind": "ride",
+      "route": "ferry",
+      "sync": true
+    },
+    {
+      "kind": "ride",
+      "route": "turntable",
+      "sync": true
+    },
+    {
+      "kind": "ride",
+      "route": "reverse",
+      "sync": true
+    },
+    {
+      "kind": "ride",
+      "route": "bend",
+      "sync": true
+    },
+    {
+      "kind": "ride",
+      "route": "rest",
+      "sync": false
+    },
+    {
+      "kind": "ride",
+      "route": "ferry",
+      "sync": false
+    },
+    {
+      "kind": "ride",
+      "route": "turntable",
+      "sync": false
+    },
+    {
+      "kind": "ride",
+      "route": "reverse",
+      "sync": false
+    },
+    {
+      "kind": "ride",
+      "route": "bend",
+      "sync": false
+    },
+    {
+      "kind": "jump",
+      "x": -2.25,
+      "y": -1.75,
+      "launch": 3.5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": -2.25,
+      "y": -1.75,
+      "launch": 5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": -2.25,
+      "y": -1.75,
+      "launch": 6.5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": -2.25,
+      "y": 0,
+      "launch": 3.5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": -2.25,
+      "y": 0,
+      "launch": 5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": -2.25,
+      "y": 0,
+      "launch": 6.5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": -2.25,
+      "y": 1.5,
+      "launch": 3.5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": -2.25,
+      "y": 1.5,
+      "launch": 5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": -2.25,
+      "y": 1.5,
+      "launch": 6.5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 0,
+      "y": -1.75,
+      "launch": 3.5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 0,
+      "y": -1.75,
+      "launch": 5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 0,
+      "y": -1.75,
+      "launch": 6.5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 0,
+      "y": 0,
+      "launch": 3.5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 0,
+      "y": 0,
+      "launch": 5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 0,
+      "y": 0,
+      "launch": 6.5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 0,
+      "y": 1.5,
+      "launch": 3.5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 0,
+      "y": 1.5,
+      "launch": 5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 0,
+      "y": 1.5,
+      "launch": 6.5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 2.25,
+      "y": -1.75,
+      "launch": 3.5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 2.25,
+      "y": -1.75,
+      "launch": 5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 2.25,
+      "y": -1.75,
+      "launch": 6.5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 2.25,
+      "y": 0,
+      "launch": 3.5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 2.25,
+      "y": 0,
+      "launch": 5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 2.25,
+      "y": 0,
+      "launch": 6.5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 2.25,
+      "y": 1.5,
+      "launch": 3.5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 2.25,
+      "y": 1.5,
+      "launch": 5,
+      "sync": true
+    },
+    {
+      "kind": "jump",
+      "x": 2.25,
+      "y": 1.5,
+      "launch": 6.5,
+      "sync": true
+    }
+  ],
+  "files": {
+    "jolt-24.f32.gz": {
+      "meta": {
+        "rate": 24,
+        "state": "JoltPhysicsDirectBodyState3D",
+        "version": {
+          "build": "official",
+          "hash": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+          "hex": 264192,
+          "major": 4,
+          "minor": 8,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.8-stable (official)",
+          "timestamp": 0
+        }
+      },
+      "source_sha256": "d55bb730c6e2a476b8ced5a8c7e9250cc053e4a65d6a3ad27190a7a4344a8f4a",
+      "bytes": 767088,
+      "sha256": "d26b432d3237014f9b3b269d80c766bb0de51f0ec955d772ed63a6b609b2cd6d"
+    },
+    "jolt-30.f32.gz": {
+      "meta": {
+        "rate": 30,
+        "state": "JoltPhysicsDirectBodyState3D",
+        "version": {
+          "build": "official",
+          "hash": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+          "hex": 264192,
+          "major": 4,
+          "minor": 8,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.8-stable (official)",
+          "timestamp": 0
+        }
+      },
+      "source_sha256": "d421f900aab47c1c6d3a734b2029d1513f4df03ff4413470cbbd50e19c26dade",
+      "bytes": 931464,
+      "sha256": "d2d1d1e794e2f364e76c29b3d77507d7ef4cf1d2e2bfd478da70cfea6a10b59e"
+    },
+    "jolt-60.f32.gz": {
+      "meta": {
+        "rate": 60,
+        "state": "JoltPhysicsDirectBodyState3D",
+        "version": {
+          "build": "official",
+          "hash": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+          "hex": 264192,
+          "major": 4,
+          "minor": 8,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.8-stable (official)",
+          "timestamp": 0
+        }
+      },
+      "source_sha256": "681a70f9631b4e555a5afca770682ce5b31c7fea841833e6afc34c0d97e16d8c",
+      "bytes": 1753344,
+      "sha256": "3225d7d990ac440ef7dc94136e6e1c981fc8d75752420498cf8c62926ad07e55"
+    },
+    "jolt-90.f32.gz": {
+      "meta": {
+        "rate": 90,
+        "state": "JoltPhysicsDirectBodyState3D",
+        "version": {
+          "build": "official",
+          "hash": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+          "hex": 264192,
+          "major": 4,
+          "minor": 8,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.8-stable (official)",
+          "timestamp": 0
+        }
+      },
+      "source_sha256": "8289ca1192bff266a4d78c6bce8a082cea189b77d6f4ef0144a7ed0c98e9d5b6",
+      "bytes": 2575224,
+      "sha256": "8c3ca08ece248561a91fc0d068b80d3f5ee740ea7c8775c6a7f07966b50f7d4e"
+    },
+    "jolt-120.f32.gz": {
+      "meta": {
+        "rate": 120,
+        "state": "JoltPhysicsDirectBodyState3D",
+        "version": {
+          "build": "official",
+          "hash": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+          "hex": 264192,
+          "major": 4,
+          "minor": 8,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.8-stable (official)",
+          "timestamp": 0
+        }
+      },
+      "source_sha256": "be382cfef28153e3c4f4a187cb80b79ade1d4cd9576c86a7828680eddbe6affb",
+      "bytes": 3397104,
+      "sha256": "198b9b3d51f1efc4feff192c4c6be6330ecb3fff7da0762bcc2aa2584c77fe26"
+    },
+    "jolt-144.f32.gz": {
+      "meta": {
+        "rate": 144,
+        "state": "JoltPhysicsDirectBodyState3D",
+        "version": {
+          "build": "official",
+          "hash": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+          "hex": 264192,
+          "major": 4,
+          "minor": 8,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.8-stable (official)",
+          "timestamp": 0
+        }
+      },
+      "source_sha256": "f3de99aa6cca346c93b61adfd702904ee6aa9e4c767ab50e2f2c3c980c56d976",
+      "bytes": 4054608,
+      "sha256": "5913afd586a0c5b758507647f4e3b9aa66ce463dcead98d9625db245c960b7db"
+    },
+    "godot-24.f32.gz": {
+      "meta": {
+        "rate": 24,
+        "state": "GodotPhysicsDirectBodyState3D",
+        "version": {
+          "build": "official",
+          "hash": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+          "hex": 264192,
+          "major": 4,
+          "minor": 8,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.8-stable (official)",
+          "timestamp": 0
+        }
+      },
+      "source_sha256": "001a9b5db3572945d17cdd8b72baa65201715b4f77d16c267c9b6bcd0be52396",
+      "bytes": 767088,
+      "sha256": "5a910e2db0fc9e6c13263f0147f3988e3d4d42040c756871b393f52a6f3e16ff"
+    },
+    "godot-30.f32.gz": {
+      "meta": {
+        "rate": 30,
+        "state": "GodotPhysicsDirectBodyState3D",
+        "version": {
+          "build": "official",
+          "hash": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+          "hex": 264192,
+          "major": 4,
+          "minor": 8,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.8-stable (official)",
+          "timestamp": 0
+        }
+      },
+      "source_sha256": "c40b70a2d13f671d876bc4bdb504d9c000ddfe60830612dd54e9342e234ef002",
+      "bytes": 931464,
+      "sha256": "d7e8b0220093dbac72d04c3c0225e1aa941541f190b3c0c10bc0e86da8ffd068"
+    },
+    "godot-60.f32.gz": {
+      "meta": {
+        "rate": 60,
+        "state": "GodotPhysicsDirectBodyState3D",
+        "version": {
+          "build": "official",
+          "hash": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+          "hex": 264192,
+          "major": 4,
+          "minor": 8,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.8-stable (official)",
+          "timestamp": 0
+        }
+      },
+      "source_sha256": "7d5860b7224925f2211271977c1f185f9637e6cc0b1013fd369f0a2d51cb9139",
+      "bytes": 1753344,
+      "sha256": "47fca883e3844540269c9ced554ebc651732284707d8dd5b1920396da48eaab9"
+    },
+    "godot-90.f32.gz": {
+      "meta": {
+        "rate": 90,
+        "state": "GodotPhysicsDirectBodyState3D",
+        "version": {
+          "build": "official",
+          "hash": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+          "hex": 264192,
+          "major": 4,
+          "minor": 8,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.8-stable (official)",
+          "timestamp": 0
+        }
+      },
+      "source_sha256": "58e3425d604d9479b7e94278b5aa0280242fbb823c2ef9886621c751a62d06c1",
+      "bytes": 2575224,
+      "sha256": "ce2897e31ab90d5d33f5057a95b86ae6964b411f895a8611b83f434a0f16c144"
+    },
+    "godot-120.f32.gz": {
+      "meta": {
+        "rate": 120,
+        "state": "GodotPhysicsDirectBodyState3D",
+        "version": {
+          "build": "official",
+          "hash": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+          "hex": 264192,
+          "major": 4,
+          "minor": 8,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.8-stable (official)",
+          "timestamp": 0
+        }
+      },
+      "source_sha256": "75699c991023430c0f4fd235111702a12bbdb0a696a0817f3f3bb3be09fa7fa6",
+      "bytes": 3397104,
+      "sha256": "56f5b6e93f144444fb69b3c27935d907eb1663008dd0dd64ff66988d482f77c2"
+    },
+    "godot-144.f32.gz": {
+      "meta": {
+        "rate": 144,
+        "state": "GodotPhysicsDirectBodyState3D",
+        "version": {
+          "build": "official",
+          "hash": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+          "hex": 264192,
+          "major": 4,
+          "minor": 8,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.8-stable (official)",
+          "timestamp": 0
+        }
+      },
+      "source_sha256": "75e2bf7ff4cf5561313d709e58e84aec27feabb2bc543e35f1492a7b95ad5345",
+      "bytes": 4054608,
+      "sha256": "5661870d90edbdcf733d5d9007955c65e488ceff65230f98e134605d91aad970"
+    }
+  }
+}
