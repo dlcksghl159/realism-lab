@@ -22,9 +22,17 @@ These are prior studies in [Realism Lab](https://github.com/dlcksghl159/realism-
 
 **Empirical scope** — 53 processed RGB representations from the [EPFL RGL database](https://rgl.epfl.ch/pages/lab/material-database). We fit an isotropic GGX lobe and diffuse color with the same 24 samples per fit. The initial test averaged six different three-angle layouts per material. Test directions share the original processed reflectance representation. They are neither new photographs nor independent materials.
 
-**Observation** — using three view angles instead of one reduced a scaled error on 42/53, yet the pooled linear absolute error rose 13.49%. A green felt looked wrong under a studio rig. In a subsequent exploration, we compared one fixed three-angle layout to a version with half the samples moved outside the viewing plane. Off-plane scaled error fell for 50/53 materials. Within the original plane just 26/53 improved. The geometry of the light changed in elevation as well as azimuth. The brushed-aluminium reference retains a stretched highlight that all three isotropic fits miss. [Four-way viewer](https://dlcksghl159.github.io/realism-lab/#materials) · [Methods](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reflect).
+**Observation** — using three view angles instead of one reduced a scaled error on 41/53, yet the pooled linear absolute error rose 14.18%. A green felt looked wrong under a studio rig. In a subsequent exploration, we compared one fixed three-angle layout to a version with half the samples moved outside the viewing plane. Off-plane scaled error fell for 50/53 materials. Within the original plane just 26/53 improved. The geometry of the light changed in elevation as well as azimuth. The brushed-aluminium reference retains a stretched highlight that all three isotropic fits miss. [Four-way viewer](https://dlcksghl159.github.io/realism-lab/#materials) · [Methods](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reflect).
 
 **Use** — leave a light direction and a different surrounding environment out of tuning. Move a strip light through the mirror direction, to the side, and behind. Score color away from the peak and the peak separately. Check elongated or split highlights before adding more model parameters.
+
+## When direction matters
+
+**Empirical scope** — a follow-up on those same 53 RGB models. Eight carry a directional label. The other 45 help reveal spurious fits. Each model was tested on 876 held-out rays clustered near the mirror direction. The shape error uses the second harmonic of intensity around rings. It does not measure perceived realism.
+
+**Observation** — fitting separate GGX widths and a free angle on 48 rays beat equal widths on **both** scaled error and shape for 5/8. Rotating that fit by 90° made both measures worse on all eight. At 24 rays the free fit won both on 3/8 and picked unequal widths for 12/45 comparison materials without improving either measure there. Restricting the angle to two axes won both on 6/8 at 24. [Four-way comparison](https://dlcksghl159.github.io/realism-lab/?study=direction#materials) · [Design and outcomes](https://github.com/dlcksghl159/realism-lab/tree/main/studies/direction).
+
+**Use** — if the streak follows the object, run the [tangent check](surface.md#when-the-reflection-stretches-along-a-surface). Compare against equal widths and a known direction. Stop if the held-out light reveals a worse trade-off. On Miro 7 the fitted shape improved as scaled error rose about 74%.
 
 ## A mask can pass the area test and fail locally
 

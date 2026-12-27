@@ -1649,6 +1649,36 @@ dialog .row {
 #materials {
   border-bottom: 1px solid var(--edge);
 }
+.probe-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: clamp(22px, 3vw, 42px);
+}
+.probe-switch button {
+  display: inline-flex;
+  justify-content: center;
+  font-size: clamp(12px, 1.3vw, 16px);
+  font-weight: 610;
+  padding: 12px clamp(9px, 1.4vw, 20px);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+.probe-switch button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #1a1c1a;
+  border-color: var(--ink);
+}
+.probe-switch button:hover {
+  border-color: var(--hot);
+}
+#grainParams {
+  margin-top: 10px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
 .probe-tools,
 .probe-rail,
 .probe-tally {

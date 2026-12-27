@@ -111,11 +111,31 @@ try {
   await q('#direction').selectOption('plane')
   assert((await q('#probeNote').innerText()).includes('26 of 53'))
   await q('#metric').selectOption('_mae')
-  assert((await q('#probeNote').innerText()).includes('27 of 53'))
+  assert((await q('#probeNote').innerText()).includes('28 of 53'))
   await q('#direction').selectOption('side')
   await q('#metric').selectOption('')
   await q('#probe').selectOption('aniso_miro_7')
   assert((await q('#probeResult').innerText()).includes('more'))
+  await q('#grainMode').click()
+  await page.waitForFunction(() => document.querySelectorAll('#brush option').length === 8)
+  assert.equal(await q('#brush').inputValue(), 'aniso_brushed_aluminium_1')
+  assert((await q('#grainScope').innerText()).includes('5 of 8'))
+  assert((await q('#grainResult').innerText()).includes('78.5% lower'))
+  assert(await q('#lightLab').isHidden())
+  await q('#materials').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(300)
+  await q('#materials').screenshot({ path: '.local/qa/grain.png' })
+  await q('#budget').selectOption('24')
+  assert((await q('#grainScope').innerText()).includes('3 of 8'))
+  assert((await q('#grainScope').innerText()).includes('6 of 8'))
+  assert((await q('#grainParams').innerText()).includes('0.48'))
+  await q('#brush').selectOption('aniso_miro_7')
+  await q('#budget').selectOption('48')
+  await q('#score').selectOption('scaled')
+  assert((await q('#grainResult').innerText()).includes('73.6% higher'))
+  await q('#score').selectOption('linear')
+  assert((await q('#grainResult').innerText()).includes('lower'))
+  assert.equal(new URL(page.url()).searchParams.get('study'), 'direction')
   await q('#query').fill('저세상개발자')
   assert((await q('#notes a').count()) >= 1)
   await q('#next').click()
@@ -142,6 +162,13 @@ try {
   }
   await page.setViewportSize({ width: 390, height: 844 })
   await q('#materials').evaluate((el) => el.scrollIntoView())
+  assert((await q('#grainResult').innerText()).includes('감소'))
+  await q('#brush').selectOption('aniso_brushed_aluminium_1')
+  await q('#score').selectOption('shape')
+  await page.waitForTimeout(330)
+  await q('#materials').screenshot({ path: '.local/qa/grain-ko.png' })
+  await q('#lightMode').click()
+  assert(await q('#grainLab').isHidden())
   await q('#probe').selectOption('aniso_brushed_aluminium_1')
   await page.waitForTimeout(300)
   await q('#materials').screenshot({ path: '.local/qa/materials-ko.png' })
@@ -197,6 +224,31 @@ try {
     await noOverflow('3D on phone')
     console.log('3D controls and pixel change passed')
   }
+  const brushLink = new URL(base)
+  brushLink.search = '?lang=ko&study=direction&brush=aniso_copper_sheet&budget=24&score=scaled'
+  brushLink.hash = 'materials'
+  await page.goto(brushLink.href)
+  await page.waitForFunction(() => document.querySelectorAll('#brush option').length === 8)
+  assert(await q('#grainLab').isVisible())
+  assert.equal(await q('#brush').inputValue(), 'aniso_copper_sheet')
+  assert((await q('#grainResult').textContent()).includes('2384.9% 증가'))
+  assert((await q('#grainScope').textContent()).includes('8개 중 3개'))
+  for (const item of await q('#brush option').evaluateAll((rows) => rows.map((o) => o.value))) {
+    await q('#brush').selectOption(item)
+    for (const budget of ['24', '48']) {
+      await q('#budget').selectOption(budget)
+      const res = await q('#grainRail .probe-thumb')
+        .first()
+        .evaluate(async (node) => {
+          const image = new Image()
+          image.src = getComputedStyle(node).backgroundImage.slice(5, -2)
+          await image.decode()
+          return [image.naturalWidth, image.naturalHeight]
+        })
+      assert.deepEqual(res, [960, 240])
+    }
+  }
+  console.log('Directional study deep link and 16 illustrations passed')
   assert.deepEqual(
     urls.filter((u) => /^https?:/.test(u) && new URL(u).origin !== new URL(base).origin),
     [],

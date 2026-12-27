@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 import struct
 import sys
@@ -53,6 +54,25 @@ def is_jpeg(img):
     return urlsplit(uri).path.lower().endswith((".jpg", ".jpeg"))
 
 
+EXTENSION = "KHR_materials_anisotropy"
+
+
+def gltf_widths(rx, ry, angle):
+    """Map two constant GGX roughnesses and the x-axis angle in degrees to glTF."""
+    if not (0 < rx <= 1 and 0 < ry <= 1 and math.isfinite(angle)):
+        raise ValueError("Use roughness in (0, 1] and a finite angle in degrees")
+    base, larger = sorted((rx, ry))
+    strength = math.sqrt((larger**2 - base**2) / (1 - base**2)) if rx != ry else 0.0
+    # Elongation in glTF names the broader axis. The lobe repeats after 180°.
+    turn = ((angle % 180) + (90 if ry > rx else 0)) % 180 if rx != ry else 0.0
+    return {
+        "pbrMetallicRoughness": {"roughnessFactor": base},
+        "extensions": {
+            EXTENSION: {"anisotropyStrength": strength, "anisotropyRotation": math.radians(turn)}
+        },
+    }
+
+
 def slots(mat):
     pbr = mat.get("pbrMetallicRoughness", {})
     for src, key, intent in (
@@ -61,6 +81,7 @@ def slots(mat):
         (pbr, "metallicRoughnessTexture", "data"),
         (mat, "normalTexture", "data"),
         (mat, "occlusionTexture", "data"),
+        (mat.get("extensions", {}).get(EXTENSION, {}), "anisotropyTexture", "data"),
     ):
         if key in src:
             yield key, src[key], intent
@@ -87,6 +108,36 @@ def inspect(doc: dict) -> dict:
         signals.append({"code": code, "where": where, "check": check})
 
     for mi, m in enumerate(materials):
+        ext = m.get("extensions", {})
+        if EXTENSION in ext:
+            d = ext[EXTENSION]
+            where = f"material {mi}"
+            if not isinstance(d, dict):
+                raise ValueError(f"expected {EXTENSION} object in {where}")
+            strength = d.get("anisotropyStrength", 0)
+            angle = d.get("anisotropyRotation", 0)
+            if (
+                type(strength) not in (int, float)
+                or not 0 <= strength <= 1
+                or type(angle) not in (int, float)
+                or not math.isfinite(angle)
+            ):
+                raise ValueError(f"invalid anisotropy parameters in {where}")
+            if "anisotropyTexture" in d:
+                if not strength:
+                    note(
+                        "ANISOTROPY_ZERO",
+                        where,
+                        "The blue channel is multiplied by zero. Check defaults and animation.",
+                    )
+                if "normalTexture" in m and uv_index(d["anisotropyTexture"]) != uv_index(
+                    m["normalTexture"]
+                ):
+                    note(
+                        "ANISOTROPY_UV",
+                        where,
+                        "Direction and normal textures use different UV sets. Verify the tangent frame.",
+                    )
         for key, binding, intent in slots(m):
             tex = at(textures, binding["index"])
             if "source" not in tex:
@@ -131,6 +182,20 @@ def inspect(doc: dict) -> dict:
             if "material" not in p:
                 continue
             mat = at(materials, p["material"])
+            if EXTENSION in mat.get("extensions", {}):
+                frame = "NORMAL" in attrs and "TANGENT" in attrs
+                if not frame and "normalTexture" not in mat:
+                    note(
+                        "ANISOTROPY_FRAME",
+                        place,
+                        "Check the decoded normal and tangent. No base normal texture for derivation.",
+                    )
+                if "TANGENT" in attrs and at(accessors, attrs["TANGENT"]).get("type") != "VEC4":
+                    note(
+                        "TANGENT_SIGN",
+                        place,
+                        "Expected VEC4 with a handedness sign. Check mirrored UV islands.",
+                    )
             if "normalTexture" in mat and "TANGENT" not in attrs:
                 note(
                     "GENERATE_TANGENTS",
@@ -189,10 +254,24 @@ def inspect(doc: dict) -> dict:
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("paths", type=Path, nargs="+", metavar="MODEL")
+    cli.add_argument("paths", type=Path, nargs="*", metavar="MODEL")
+    cli.add_argument(
+        "--lobe",
+        type=float,
+        nargs=3,
+        metavar=("RX", "RY", "X_DEG"),
+        help="constant GGX roughnesses and x-axis angle, for an untextured width check",
+    )
     args = cli.parse_args()
+    if not args.paths and args.lobe is None:
+        cli.error("Give a model path or --lobe RX RY X_DEG")
     failed = False
     reports = []
+    if args.lobe is not None:
+        try:
+            reports.append({"widths_only": gltf_widths(*args.lobe)})
+        except ValueError as error:
+            cli.error(str(error))
     for path in args.paths:
         try:
             result = inspect(read_document(path))
@@ -205,6 +284,7 @@ def main():
             OSError,
             struct.error,
             RecursionError,
+            OverflowError,
         ) as error:
             result = {"error": str(error)}
             failed = True

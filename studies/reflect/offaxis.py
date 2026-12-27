@@ -55,30 +55,6 @@ def dispatch(k, r):
     return other_basis(k[0], k[2], k[3], r)
 
 
-def sample(inputs):
-    import mitsuba as mi
-    from collect import input_file
-
-    mi.set_variant("scalar_rgb")
-
-    def vec(angle, axis):
-        t, p = map(math.radians, (angle, axis))
-        return mi.Vector3f(math.sin(t) * math.cos(p), math.sin(t) * math.sin(p), math.cos(t))
-
-    ctx = mi.BSDFContext()
-    si = mi.SurfaceInteraction3f()
-    with (CACHE / "offaxis.csv").open("w", newline="", encoding="utf8") as f:
-        out = csv.writer(f, lineterminator="\n")
-        out.writerow(["material", "view", "axis", "polar", "relative", "red", "green", "blue"])
-        for name, row in inputs.items():
-            b = mi.load_dict({"type": "measured", "filename": str(input_file(name, row, False))})
-            for v, a, t, p in EXTRA:
-                si.wi = vec(v, a)
-                rgb = tuple(float(x) for x in b.eval(ctx, si, vec(t, p + a)))
-                out.writerow([name, v, a, t, p, *rgb])
-    print(len(EXTRA) * len(inputs), "extra evaluations")
-
-
 def replay(folder):
     inputs, values = read(folder)
     initial = json.loads((folder / "fits.json").read_bytes())
@@ -121,13 +97,8 @@ def replay(folder):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sample", action="store_true")
     parser.add_argument("--live-cache", action="store_true")
     opts = parser.parse_args()
-    if opts.sample:
-        if not opts.live_cache:
-            parser.error("Use --live-cache with --sample")
-        sample(json.loads((HERE / "inputs.json").read_bytes()))
     folder = CACHE if opts.live_cache else HERE / "snapshot"
     summary, models = replay(folder)
     if opts.live_cache:

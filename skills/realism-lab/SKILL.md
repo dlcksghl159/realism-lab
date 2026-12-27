@@ -1,6 +1,6 @@
 ---
 name: realism-lab
-description: Improve or diagnose photorealism in 3D games, interactive scenes, models and renders. Use for plastic PBR materials, glTF import errors, floating contact, implausible scale, foliage, wet surfaces, light leaks, shimmer, foot sliding, frame pacing, or controlled before/after tests in Blender, Unreal, Unity, Godot and WebGL. Also for 3D 실사감, 그래픽 리얼리티, 재질·조명·접지·잔상 개선, 게임 전후 비교. Skip unrelated image retouching, generic code changes and web layout tasks.
+description: Improve or diagnose photorealism in 3D games, interactive scenes, models and renders. Use for plastic PBR materials, brushed metal, glTF import errors, floating contact, implausible scale, foliage, wet surfaces, light leaks, shimmer, foot sliding, frame pacing, or controlled before/after tests in Blender, Unreal, Unity, Godot and WebGL. Also for 3D 실사감, 그래픽 리얼리티, 재질·조명·접지·잔상 개선, 게임 전후 비교. Skip unrelated image retouching, generic code changes and web layout tasks.
 ---
 
 # Realism Lab
@@ -22,6 +22,7 @@ Read only the relevant pages. Prefer fixing lost information at its source.
 | Looks miniature, weightless or too clean | View a known-size reference and the unlit silhouette. Trace one load-bearing contact. | [Geometry and lighting](references/space.md) |
 | Black mirror, glowing corner, flat light | Lock exposure, separate diffuse and specular, move the reflected source off camera. | [Geometry and lighting](references/space.md) |
 | Plastic metal, wrong relief, missing holes | Check channel roles and normals at mip zero. Read local glTF descriptors if present. | [Surface intake](references/surface.md) |
+| Wrong brushed reflection, rotating streaks | Check the tangent frame, a quarter turn and a new light before fitting another lobe. | [Directional response](references/surface.md#when-the-reflection-stretches-along-a-surface) |
 | Square leaves, shrinking tree line, waxy plants | Split near opacity, distance filtering, backlight and motion into separate checks. | [Surface intake](references/surface.md) |
 | Constant wet gloss or reflections swimming | Separate porous darkening, water coverage and reflection validity. | [Water and landscape](references/environment.md) |
 | Glints, trails, ghost limbs, disocclusion | Compare stationary and moving clips, history reset and velocity passes. | [Motion stability](references/temporal.md) |
@@ -43,7 +44,7 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 
 | Tool | Purpose | Extras |
 | --- | --- | --- |
-| `scripts/gltf_audit.py` | Surface descriptor signals, extension use, UVs and tangent checks | None |
+| `scripts/gltf_audit.py` | Descriptor signals, UVs, tangents and anisotropic widths | None |
 | `scripts/alpha_mips.py` | Predict alpha-test area loss and local occupancy error | NumPy, Pillow |
 | `scripts/compare.py` | Inspect two matching captures in an offline wipe, optionally conceal labels | Pillow |
 | `scripts/frames.py` | Check paired intervals and tails, including frame-budget misses | None |

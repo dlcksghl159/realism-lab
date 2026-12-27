@@ -10,6 +10,8 @@ Run `python scripts/gltf_audit.py model.glb`. A signal is a question to verify i
 | `COLOR_AND_DATA` | The same image index serves both color and data. A GPU can expose different views. Verify the decoded value in each sampling path. Duplicating an image may waste memory. |
 | `MISSING_UV` | Check decoded attributes, compression and texture transforms. Inspect the actual sampled UV set. Never guess by copying UV0 over a lightmap UV. |
 | `GENERATE_TANGENTS` | Many exporters omit tangents. Verify runtime generation against the bake, UV set and mirrored handedness. Look for seams under a moving narrow light. |
+| `ANISOTROPY_FRAME`, `TANGENT_SIGN` | Confirm a defined tangent frame on the decoded primitive. Look for NORMAL and TANGENT, or a base normal texture for derivation. Verify the VEC4 tangent sign across mirrored seams. |
+| `ANISOTROPY_UV`, `ANISOTROPY_ZERO` | Direction and normal maps should agree on their UV set. The strength multiplier defaults to zero. Inspect material animation and the sampled blue channel before changing it. |
 | `NO_NORMAL`, `POSITION_UNRESOLVED` | Flat faces can be deliberate. Check required extensions and attributes before using counts. Mesh definitions omit scene instancing and visibility. |
 
 ### Channel test
@@ -28,6 +30,13 @@ Run `python scripts/gltf_audit.py model.glb`. A signal is a question to verify i
 3. Rotate the object or the UV tangent field by 90° with the light fixed. If the measured streak rotates with brushing but the render stays round, test anisotropy and its orientation. If the streak stays aligned with the source, change light shape first. Use a second smooth surface to check whether the light itself is elongated.
 4. If a very sharp white highlight sits over a colored broad lobe, test an explicit clear layer, then inspect edge reflectance and energy. If saturated color changes with angle, check thin film or pigments before tinting the entire dielectric. For fibers, test the grazing lobe under a large soft source.
 5. Reject a more complex model if the original discrepancy survives another view, the importer drops its inputs or the extra cost compromises the shot. The [measured-light example](findings.md#test-light-directions-the-fit-has-not-seen) illustrates this distinction without requiring the study files.
+
+### When the reflection stretches along a surface
+
+1. Place a square emitter at the mirror direction. Turn the object about its normal without moving the light or camera. Check whether the stretch follows the surface. Rule out an elongated light, a bent silhouette and a stretched normal map first.
+2. Keep one isotropic material as the control. Try a wider lobe along the measured axis. Rotate only that axis by 90° as a diagnostic. Inspect shape, peak brightness, off-peak color and a mirrored UV seam separately. Hold out an oblique view and repeat with a different light. If you have only a few views, try the known axis before fitting extra angles. See [the small measured comparison](findings.md#when-direction-matters).
+3. For [KHR_materials_anisotropy](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_anisotropy/README.md), use linear data. Decode RG to a signed direction in the tangent frame, then apply the rotation in radians. Blue multiplies strength. A rotation of zero with no map broadens the lobe along the tangent. Check actual importer support, tangent sign, roughness floors and normal filtering. Preview with both direct lighting and a reflection environment.
+4. With two **perceptual roughnesses** in the convention α = r², `python scripts/gltf_audit.py --lobe 0.10 0.36 90` returns a width-only material fragment. The input angle is the first axis in degrees from +tangent. glTF points along the *larger* width. This example gives roughness 0.10, strength about 0.348 and rotation 0. Existing textures, multipliers, visibility, F0, diffuse response and energy compensation can change the result. Treat the fragment as a test value. Never replace the whole material with it. Declare the extension in `extensionsUsed` when authoring a file.
 
 ### Leaves, fences, hair cards
 

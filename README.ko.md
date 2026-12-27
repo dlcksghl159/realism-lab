@@ -8,7 +8,7 @@
 
 카메라 손잡이를 확대하고 노멀 맵을 꺼 보세요. 외곽선이 그대로인데 가죽의 결이 사라집니다. 고사리는 색상 파일과 따로 온 마스크를 연결하자 잎 사이로 빛이 통했습니다. 골목은 돌의 높낮이에 따라 물이 보이는 부분이 달라집니다.
 
-[전후 비교 12쌍](https://dlcksghl159.github.io/realism-lab/?lang=ko#compare) · [실시간 3D 조작](https://dlcksghl159.github.io/realism-lab/?lang=ko#live) · [실측 재질 53개](https://dlcksghl159.github.io/realism-lab/?lang=ko#materials) · [연구 노트 240개](https://dlcksghl159.github.io/realism-lab/?lang=ko#library)
+[전후 비교 12쌍](https://dlcksghl159.github.io/realism-lab/?lang=ko#compare) · [실시간 3D 조작](https://dlcksghl159.github.io/realism-lab/?lang=ko#live) · [실측 재질 53개](https://dlcksghl159.github.io/realism-lab/?lang=ko#materials) · [결 방향 실험](https://dlcksghl159.github.io/realism-lab/?lang=ko&study=direction#materials) · [연구 노트 240개](https://dlcksghl159.github.io/realism-lab/?lang=ko#library)
 
 ## 설치와 사용
 
@@ -37,6 +37,7 @@ $realism-lab 가까이 지나갈 때 카메라의 가죽과 금속이 다 플라
 | 증상 | 먼저 확인할 것 | 바로 보기 |
 | --- | --- | --- |
 | 장난감처럼 작거나 물체가 떠 보임 | 실제 치수, 화각, 접점, 그림자가 시작되는 위치 | [공간과 조명](skills/realism-lab/references/space.md) |
+| 가공한 금속에 조명이 네모로 비침 | 방향별로 거칠기를 맞춘 뒤 결만 90° 회전 | [결 방향 실험](studies/direction) · [glTF 변환](skills/realism-lab/references/surface.md#when-the-reflection-stretches-along-a-surface) |
 | 가죽과 황동이 비슷함 | 노멀, 거칠기, 금속성 맵을 하나씩 분리 | [카메라 확대 비교](https://dlcksghl159.github.io/realism-lab/?lang=ko&scene=desk&pair=no-normal_mapped#compare) |
 | 잎이 사각형으로 보이거나 멀리서 사라짐 | 불투명도 파일, 역광, 축소 단계 순서로 확인 | [고사리](https://dlcksghl159.github.io/realism-lab/?lang=ko&scene=grove#compare) · [마스크 실험](studies/foliage) |
 | 길 전체가 거울처럼 번쩍임 | 습기를 머금은 돌, 수면 높이, 잔물결을 분리 | [젖은 골목](https://dlcksghl159.github.io/realism-lab/?lang=ko&scene=street#compare) |
@@ -58,6 +59,16 @@ $realism-lab 가까이 지나갈 때 카메라의 가죽과 금속이 다 플라
 왼쪽부터 실측 자료 기반, 한 각도, 세 각도, 세 각도에 옆쪽 조명까지 포함한 결과입니다. 표본 24개 중 절반의 조명 위치를 바꾸자 새 방향에서는 53개 중 50개 재질의 보정 오차가 줄었습니다. 원래 평가 방향에서는 26개만 줄었습니다. 브러시드 알루미늄을 선택하면 세 방식 모두 놓친 가로로 긴 반사를 볼 수 있습니다.
 
 [53개 재질 비교](https://dlcksghl159.github.io/realism-lab/?lang=ko#materials) · [계산 과정과 원자료](studies/reflect) · [EPFL 측정 자료](https://rgl.epfl.ch/pages/lab/material-database)
+
+## 금속의 결만 90도 돌린다면
+
+[![왼쪽부터 알루미늄 실측 기반 렌더, 같은 폭, 방향별로 맞춘 폭, 방향만 90도 돌린 결과](docs/media/direction/aniso_brushed_aluminium_1-48.webp)](https://dlcksghl159.github.io/realism-lab/?lang=ko&study=direction#materials)
+
+첫 번째 구체에서는 네모난 조명이 가로로 길게 번집니다. 방향에 따라 거칠기를 다르게 맞추자 세 번째에서 그 모양이 돌아왔습니다. 맨 끝은 결만 90도 돌린 모습입니다. 48개 방향으로 폭과 각도를 맞추면 8종 중 5종에서 모양과 밝기 보정 오차가 모두 줄었습니다. 방향을 24개로 줄이면 3종만 개선됐고, 그때 결을 두 축 중 하나로 제한하면 6종이 개선됐습니다.
+
+[방향 수 바꿔 보기](https://dlcksghl159.github.io/realism-lab/?lang=ko&study=direction#materials) · [구리판에서 실패한 이유](https://dlcksghl159.github.io/realism-lab/?lang=ko&study=direction&brush=aniso_copper_sheet&budget=24&score=scaled#materials) · [실험 설계와 결과](studies/direction)
+
+**v0.2 정정** — 같은 RGB 자료의 반복 계산에서 일부 값이 달라져 원저자의 프로그램으로 다시 계산했습니다. 한 각도와 세 각도를 비교한 첫 실험은 53개 중 41개 개선으로 정정했습니다. 위의 옆쪽 조명 실험은 개선된 개수가 같았습니다. [바뀐 값과 재현 절차](studies/reflect/README.md#correction-in-v02)
 
 ## 직접 재현하기
 

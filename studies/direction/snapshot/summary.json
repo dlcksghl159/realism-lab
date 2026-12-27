@@ -1,0 +1,520 @@
+{
+  "materials": 53,
+  "train_sizes": [
+    24,
+    48
+  ],
+  "tests_per_material": 876,
+  "24": {
+    "anisotropic": {
+      "collapsed_to_equal_axes": 0,
+      "free_vs_iso": {
+        "n": 8,
+        "both": 3,
+        "scaled": {
+          "wins": 3,
+          "ties": 0,
+          "losses": 5,
+          "before": 0.4312891,
+          "after": 2.615972665,
+          "pooled_pct": 506.5474,
+          "median_pct": 15.7684
+        },
+        "shape": {
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "before": 0.310477924,
+          "after": 0.271284504,
+          "pooled_pct": -12.6236,
+          "median_pct": -5.8466
+        },
+        "linear": {
+          "wins": 4,
+          "ties": 0,
+          "losses": 4,
+          "before": 14.95153638,
+          "after": 14.813696881,
+          "pooled_pct": -0.9219,
+          "median_pct": -0.6721
+        }
+      },
+      "aligned_vs_iso": {
+        "n": 8,
+        "both": 6,
+        "scaled": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 2,
+          "before": 0.4312891,
+          "after": 0.372921485,
+          "pooled_pct": -13.5333,
+          "median_pct": -8.7941
+        },
+        "shape": {
+          "wins": 7,
+          "ties": 0,
+          "losses": 1,
+          "before": 0.310477924,
+          "after": 0.162053965,
+          "pooled_pct": -47.805,
+          "median_pct": -39.5383
+        },
+        "linear": {
+          "wins": 7,
+          "ties": 0,
+          "losses": 1,
+          "before": 14.95153638,
+          "after": 11.713781338,
+          "pooled_pct": -21.655,
+          "median_pct": -14.7361
+        }
+      },
+      "free_vs_aligned": {
+        "n": 8,
+        "both": 0,
+        "scaled": {
+          "wins": 0,
+          "ties": 3,
+          "losses": 5,
+          "before": 0.372921485,
+          "after": 2.615972665,
+          "pooled_pct": 601.4808,
+          "median_pct": 11.3036
+        },
+        "shape": {
+          "wins": 0,
+          "ties": 3,
+          "losses": 5,
+          "before": 0.162053965,
+          "after": 0.271284504,
+          "pooled_pct": 67.4038,
+          "median_pct": 27.0202
+        },
+        "linear": {
+          "wins": 0,
+          "ties": 3,
+          "losses": 5,
+          "before": 11.713781338,
+          "after": 14.813696881,
+          "pooled_pct": 26.4638,
+          "median_pct": 6.7511
+        }
+      },
+      "rotated_vs_free": {
+        "n": 8,
+        "both": 1,
+        "scaled": {
+          "wins": 1,
+          "ties": 0,
+          "losses": 7,
+          "before": 2.615972665,
+          "after": 7.235259506,
+          "pooled_pct": 176.5801,
+          "median_pct": 61.1855
+        },
+        "shape": {
+          "wins": 1,
+          "ties": 0,
+          "losses": 7,
+          "before": 0.271284504,
+          "after": 0.603944873,
+          "pooled_pct": 122.6242,
+          "median_pct": 74.3008
+        },
+        "linear": {
+          "wins": 2,
+          "ties": 0,
+          "losses": 6,
+          "before": 14.813696881,
+          "after": 17.118171486,
+          "pooled_pct": 15.5564,
+          "median_pct": 27.8235
+        }
+      }
+    },
+    "others": {
+      "collapsed_to_equal_axes": 33,
+      "free_vs_iso": {
+        "n": 45,
+        "both": 0,
+        "scaled": {
+          "wins": 0,
+          "ties": 33,
+          "losses": 12,
+          "before": 0.928869879,
+          "after": 3.420468438,
+          "pooled_pct": 268.2398,
+          "median_pct": 0.0
+        },
+        "shape": {
+          "wins": 0,
+          "ties": 33,
+          "losses": 12,
+          "before": 0.088632451,
+          "after": 0.154943873,
+          "pooled_pct": 74.8162,
+          "median_pct": 0.0
+        },
+        "linear": {
+          "wins": 3,
+          "ties": 33,
+          "losses": 9,
+          "before": 4.28241839,
+          "after": 4.392713711,
+          "pooled_pct": 2.5755,
+          "median_pct": 0.0
+        }
+      },
+      "aligned_vs_iso": {
+        "n": 45,
+        "both": 0,
+        "scaled": {
+          "wins": 0,
+          "ties": 43,
+          "losses": 2,
+          "before": 0.928869879,
+          "after": 0.945207963,
+          "pooled_pct": 1.7589,
+          "median_pct": 0.0
+        },
+        "shape": {
+          "wins": 0,
+          "ties": 43,
+          "losses": 2,
+          "before": 0.088632451,
+          "after": 0.102254917,
+          "pooled_pct": 15.3696,
+          "median_pct": 0.0
+        },
+        "linear": {
+          "wins": 0,
+          "ties": 43,
+          "losses": 2,
+          "before": 4.28241839,
+          "after": 4.2878365,
+          "pooled_pct": 0.1265,
+          "median_pct": 0.0
+        }
+      },
+      "free_vs_aligned": {
+        "n": 45,
+        "both": 0,
+        "scaled": {
+          "wins": 0,
+          "ties": 35,
+          "losses": 10,
+          "before": 0.945207963,
+          "after": 3.420468438,
+          "pooled_pct": 261.8747,
+          "median_pct": 0.0
+        },
+        "shape": {
+          "wins": 0,
+          "ties": 35,
+          "losses": 10,
+          "before": 0.102254917,
+          "after": 0.154943873,
+          "pooled_pct": 51.5271,
+          "median_pct": 0.0
+        },
+        "linear": {
+          "wins": 3,
+          "ties": 35,
+          "losses": 7,
+          "before": 4.2878365,
+          "after": 4.392713711,
+          "pooled_pct": 2.4459,
+          "median_pct": 0.0
+        }
+      },
+      "rotated_vs_free": {
+        "n": 45,
+        "both": 6,
+        "scaled": {
+          "wins": 8,
+          "ties": 33,
+          "losses": 4,
+          "before": 3.420468438,
+          "after": 3.420468446,
+          "pooled_pct": 0.0,
+          "median_pct": 0.0
+        },
+        "shape": {
+          "wins": 7,
+          "ties": 33,
+          "losses": 5,
+          "before": 0.154943873,
+          "after": 0.154943873,
+          "pooled_pct": 0.0,
+          "median_pct": 0.0
+        },
+        "linear": {
+          "wins": 5,
+          "ties": 35,
+          "losses": 5,
+          "before": 4.392713711,
+          "after": 4.392813155,
+          "pooled_pct": 0.0023,
+          "median_pct": 0.0
+        }
+      }
+    }
+  },
+  "48": {
+    "anisotropic": {
+      "collapsed_to_equal_axes": 0,
+      "free_vs_iso": {
+        "n": 8,
+        "both": 5,
+        "scaled": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 2,
+          "before": 0.42927496,
+          "after": 0.410081628,
+          "pooled_pct": -4.4711,
+          "median_pct": -9.5394
+        },
+        "shape": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 2,
+          "before": 0.309660045,
+          "after": 0.17792165,
+          "pooled_pct": -42.5429,
+          "median_pct": -30.7806
+        },
+        "linear": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 2,
+          "before": 14.664406366,
+          "after": 11.759624574,
+          "pooled_pct": -19.8084,
+          "median_pct": -12.5908
+        }
+      },
+      "aligned_vs_iso": {
+        "n": 8,
+        "both": 5,
+        "scaled": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 2,
+          "before": 0.42927496,
+          "after": 0.36931248,
+          "pooled_pct": -13.9683,
+          "median_pct": -9.5394
+        },
+        "shape": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 2,
+          "before": 0.309660045,
+          "after": 0.167786833,
+          "pooled_pct": -45.8158,
+          "median_pct": -31.5756
+        },
+        "linear": {
+          "wins": 7,
+          "ties": 0,
+          "losses": 1,
+          "before": 14.664406366,
+          "after": 11.640902925,
+          "pooled_pct": -20.618,
+          "median_pct": -12.5908
+        }
+      },
+      "free_vs_aligned": {
+        "n": 8,
+        "both": 0,
+        "scaled": {
+          "wins": 0,
+          "ties": 6,
+          "losses": 2,
+          "before": 0.36931248,
+          "after": 0.410081628,
+          "pooled_pct": 11.0392,
+          "median_pct": 0.0
+        },
+        "shape": {
+          "wins": 0,
+          "ties": 6,
+          "losses": 2,
+          "before": 0.167786833,
+          "after": 0.17792165,
+          "pooled_pct": 6.0403,
+          "median_pct": 0.0
+        },
+        "linear": {
+          "wins": 0,
+          "ties": 6,
+          "losses": 2,
+          "before": 11.640902925,
+          "after": 11.759624574,
+          "pooled_pct": 1.0199,
+          "median_pct": 0.0
+        }
+      },
+      "rotated_vs_free": {
+        "n": 8,
+        "both": 0,
+        "scaled": {
+          "wins": 0,
+          "ties": 0,
+          "losses": 8,
+          "before": 0.410081628,
+          "after": 2.316777198,
+          "pooled_pct": 464.9551,
+          "median_pct": 46.8055
+        },
+        "shape": {
+          "wins": 0,
+          "ties": 0,
+          "losses": 8,
+          "before": 0.17792165,
+          "after": 0.514210882,
+          "pooled_pct": 189.0097,
+          "median_pct": 98.0193
+        },
+        "linear": {
+          "wins": 0,
+          "ties": 0,
+          "losses": 8,
+          "before": 11.759624574,
+          "after": 14.571444442,
+          "pooled_pct": 23.9108,
+          "median_pct": 23.2852
+        }
+      }
+    },
+    "others": {
+      "collapsed_to_equal_axes": 45,
+      "free_vs_iso": {
+        "n": 45,
+        "both": 0,
+        "scaled": {
+          "wins": 0,
+          "ties": 45,
+          "losses": 0,
+          "before": 0.928824562,
+          "after": 0.928824562,
+          "pooled_pct": 0.0,
+          "median_pct": 0.0
+        },
+        "shape": {
+          "wins": 0,
+          "ties": 45,
+          "losses": 0,
+          "before": 0.088628018,
+          "after": 0.088628018,
+          "pooled_pct": 0.0,
+          "median_pct": 0.0
+        },
+        "linear": {
+          "wins": 0,
+          "ties": 45,
+          "losses": 0,
+          "before": 4.281996537,
+          "after": 4.281996537,
+          "pooled_pct": 0.0,
+          "median_pct": 0.0
+        }
+      },
+      "aligned_vs_iso": {
+        "n": 45,
+        "both": 0,
+        "scaled": {
+          "wins": 0,
+          "ties": 45,
+          "losses": 0,
+          "before": 0.928824562,
+          "after": 0.928824562,
+          "pooled_pct": 0.0,
+          "median_pct": 0.0
+        },
+        "shape": {
+          "wins": 0,
+          "ties": 45,
+          "losses": 0,
+          "before": 0.088628018,
+          "after": 0.088628018,
+          "pooled_pct": 0.0,
+          "median_pct": 0.0
+        },
+        "linear": {
+          "wins": 0,
+          "ties": 45,
+          "losses": 0,
+          "before": 4.281996537,
+          "after": 4.281996537,
+          "pooled_pct": 0.0,
+          "median_pct": 0.0
+        }
+      },
+      "free_vs_aligned": {
+        "n": 45,
+        "both": 0,
+        "scaled": {
+          "wins": 0,
+          "ties": 45,
+          "losses": 0,
+          "before": 0.928824562,
+          "after": 0.928824562,
+          "pooled_pct": 0.0,
+          "median_pct": 0.0
+        },
+        "shape": {
+          "wins": 0,
+          "ties": 45,
+          "losses": 0,
+          "before": 0.088628018,
+          "after": 0.088628018,
+          "pooled_pct": 0.0,
+          "median_pct": 0.0
+        },
+        "linear": {
+          "wins": 0,
+          "ties": 45,
+          "losses": 0,
+          "before": 4.281996537,
+          "after": 4.281996537,
+          "pooled_pct": 0.0,
+          "median_pct": 0.0
+        }
+      },
+      "rotated_vs_free": {
+        "n": 45,
+        "both": 0,
+        "scaled": {
+          "wins": 0,
+          "ties": 45,
+          "losses": 0,
+          "before": 0.928824562,
+          "after": 0.928824562,
+          "pooled_pct": 0.0,
+          "median_pct": 0.0
+        },
+        "shape": {
+          "wins": 0,
+          "ties": 45,
+          "losses": 0,
+          "before": 0.088628018,
+          "after": 0.088628018,
+          "pooled_pct": 0.0,
+          "median_pct": 0.0
+        },
+        "linear": {
+          "wins": 0,
+          "ties": 45,
+          "losses": 0,
+          "before": 4.281996537,
+          "after": 4.281996537,
+          "pooled_pct": 0.0,
+          "median_pct": 0.0
+        }
+      }
+    }
+  }
+}

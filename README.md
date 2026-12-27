@@ -8,7 +8,7 @@
 
 **Try the grip on the camera.** Switch off its normal map. The leather almost disappears, although its outline stays the same. On the fern, the first fix was a separate alpha file. On the pavement, water sits in the dips. Three plausible surfaces needed three different interventions.
 
-[12 matched comparisons](https://dlcksghl159.github.io/realism-lab/#compare) · [Live 3D](https://dlcksghl159.github.io/realism-lab/#live) · [53 measured materials](https://dlcksghl159.github.io/realism-lab/#materials) · [240 field notes](https://dlcksghl159.github.io/realism-lab/#library)
+[12 matched comparisons](https://dlcksghl159.github.io/realism-lab/#compare) · [Live 3D](https://dlcksghl159.github.io/realism-lab/#live) · [53 measured materials](https://dlcksghl159.github.io/realism-lab/#materials) · [Brush direction](https://dlcksghl159.github.io/realism-lab/?study=direction#materials) · [240 field notes](https://dlcksghl159.github.io/realism-lab/#library)
 
 ## Install one skill
 
@@ -38,6 +38,7 @@ The portable folder contains instructions, eight short reference pages and five 
 | --- | --- | --- |
 | A toy-sized, floating object | Real units, lens, contact and shadow origin | [Build a slice](skills/realism-lab/references/build.md) · [Light and space](skills/realism-lab/references/space.md) |
 | Painted-on leather or flat brass | Separate the normal, roughness and metalness inputs | [Camera test](https://dlcksghl159.github.io/realism-lab/?scene=desk&pair=no-normal_mapped#compare) |
+| A square reflection on brushed metal | Compare two widths, then rotate only the tangent | [Direction test](studies/direction) · [glTF width check](skills/realism-lab/references/surface.md#when-the-reflection-stretches-along-a-surface) |
 | Thick, square or vanishing leaves | Trace opacity, then isolate transmission and distance filtering | [Fern test](https://dlcksghl159.github.io/realism-lab/?scene=grove#compare) · [Mask study](studies/foliage) |
 | An evenly glossy road | Separate damp stone, water height and surface normals | [Street test](https://dlcksghl159.github.io/realism-lab/?scene=street#compare) |
 | Shimmer, trails or hitching | Check the moving light, history rejection, and time between frames | [Motion checks](skills/realism-lab/references/temporal.md) · [GPU test](studies/runtime) |
@@ -58,6 +59,16 @@ We tried a common idea for tiny specular highlights. Raise roughness when neighb
 Left to right, the spheres use **processed measured RGB**, a one-angle fit, a three-angle fit and a three-angle fit with side lighting. Each fitted material gets 24 observations. Moving half the lights outside the viewing plane reduced off-plane scaled error for 50 of 53 materials. On the original plane just 26 improved. Try brushed aluminium to see a streak the simplified model still misses.
 
 [Explore the four-way comparison](https://dlcksghl159.github.io/realism-lab/#materials) · [Recalculate the fits](studies/reflect) · [EPFL RGL database](https://rgl.epfl.ch/pages/lab/material-database)
+
+## Turn just the surface direction
+
+[![Brushed aluminium. Measured reference, equal widths, fitted direction, and a 90-degree rotation under identical lighting.](docs/media/direction/aniso_brushed_aluminium_1-48.webp)](https://dlcksghl159.github.io/realism-lab/?study=direction#materials)
+
+The measured highlight stretches horizontally. One roughness leaves a square. Two widths recover much of the shape. Turn the tangent by 90° and the streak flips. Fitting both widths and an angle improved shape **and** scaled response on 5 of 8 labeled materials at 48 samples. At 24, only 3 improved on both. Limiting the orientation to two known axes helped on 6 of 8 at that lower budget.
+
+[Switch the fitting budget](https://dlcksghl159.github.io/realism-lab/?study=direction#materials) · [See the copper failure](https://dlcksghl159.github.io/realism-lab/?study=direction&brush=aniso_copper_sheet&budget=24&score=scaled#materials) · [Design and results](studies/direction)
+
+**v0.2 correction** — repeated evaluation of the original RGB inputs varied on our setup. We changed the numerical reader, reran the fits and documented the [changed values](studies/reflect/README.md#correction-in-v02). The original one-view vs three-view result is now 41/53. The side-light counts above held.
 
 ## Reproduce and challenge the results
 

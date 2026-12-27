@@ -19,5 +19,24 @@ def export():
     return json.dumps(rows, separators=(",", ":")) + "\n"
 
 
+def direction_export():
+    base = ROOT / "studies" / "direction" / "snapshot"
+    scores = json.loads((base / "scores.json").read_bytes())
+    fits = json.loads((base / "fits.json").read_bytes())
+    inputs = json.loads((SRC / "inputs.json").read_bytes())
+    result = {}
+    for name, item in inputs.items():
+        if item["family"] != "anisotropic":
+            continue
+        cases = result[name] = {}
+        for count in ("24", "48"):
+            data = scores[name][count]
+            record = cases[count] = {"fit": fits[name][count]["free"]["shape"]}
+            for key in ("shape", "scaled", "linear"):
+                record[key] = [data[k][key] for k in ("iso", "free", "rotated", "aligned")]
+    return json.dumps(result, separators=(",", ":")) + "\n"
+
+
 if __name__ == "__main__":
+    (ROOT / "docs" / "direction.json").write_bytes(direction_export().encode("utf8"))
     (ROOT / "docs" / "probes.json").write_bytes(export().encode("utf8"))

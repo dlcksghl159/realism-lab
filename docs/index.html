@@ -337,81 +337,175 @@
       </section>
 
       <section id="materials" class="section wrap">
-        <div class="eyebrow">
-          <i></i
-          ><span data-ko="실측 자료 · 재질 53개 · 추가 탐색 실험"
-            >Measured inputs · 53 materials · Exploratory follow-up</span
-          >
+        <div
+          role="group"
+          class="probe-switch"
+          aria-label="Material experiment"
+          data-label-ko="재질 실험"
+        >
+          <button id="lightMode" aria-controls="lightLab" aria-pressed="true" data-ko="01　조명의 위치">
+            01　Light placement
+          </button>
+          <button id="grainMode" aria-controls="grainLab" aria-pressed="false" data-ko="02　표면의 결">
+            02　Brush direction
+          </button>
         </div>
-        <div class="section-heading">
-          <h2 data-ko="반짝임 밖의 색">Beyond the highlight.</h2>
-          <p
-            data-ko="표본 24개로 실물의 반사를 맞춥니다. 빛과 시선을 한 평면에 둔 채 각도만 바꿀 때와 빛을 옆으로도 옮길 때 무엇이 달라질까요?"
-          >
-            Each fit gets 24 samples of a real material. What changes when half the lights move out of
-            the viewing plane?
-          </p>
-        </div>
-        <div class="probe-tools">
-          <label
-            ><span class="mono" data-ko="재질">Material</span
-            ><select id="probe" disabled></select
-          ></label>
-          <label
-            ><span class="mono" data-ko="평가 방향">Test directions</span
-            ><select id="direction">
-              <option value="side" data-ko="평면 밖 · 384개">Outside the plane · 384</option>
-              <option value="plane" data-ko="같은 평면 · 180개">In the plane · 180</option>
-            </select></label
-          >
-          <label
-            ><span class="mono" data-ko="오차 · 작을수록 좋음">Error · lower is better</span
-            ><select id="metric">
-              <option value="" data-ko="밝기 보정 오차">Scaled RMSE</option>
-              <option value="_mae" data-ko="선형 절대오차">Linear MAE</option>
-            </select></label
-          >
-        </div>
-        <div class="probe-rail" id="probeRail">
-          <figure>
-            <span class="probe-thumb"></span>
-            <figcaption data-ko="실측 기반">Measured RGB</figcaption>
-            <span class="mono">EPFL · RGL</span>
-          </figure>
-          <figure>
-            <span class="probe-thumb"></span>
-            <figcaption data-ko="시선 한 각도">One view angle</figcaption>
-            <span class="mono"></span>
-          </figure>
-          <figure>
-            <span class="probe-thumb"></span>
-            <figcaption data-ko="시선 세 각도">Three angles</figcaption>
-            <span class="mono"></span>
-          </figure>
-          <figure>
-            <span class="probe-thumb"></span>
-            <figcaption data-ko="세 각도와 옆쪽 빛">Angles + side light</figcaption>
-            <span class="mono"></span>
-          </figure>
-        </div>
-        <div class="probe-tally">
-          <div>
-            <h3 id="probeResult" role="status"></h3>
-            <p class="note" id="probeNote"></p>
-          </div>
-          <div>
-            <p
-              class="note"
-              data-ko="구체는 같은 스튜디오 조명으로 계산한 렌더입니다. 원본은 EPFL의 측정값을 가공한 RGB 자료이고, 세 모델은 모두 등방성 GGX입니다. 평가 방향과 오차를 바꾸면 점수만 바뀝니다."
+        <div id="lightLab">
+          <div class="eyebrow">
+            <i></i
+            ><span data-ko="실측 자료 · 재질 53개 · 추가 탐색 실험"
+              >Measured inputs · 53 materials · Exploratory follow-up</span
             >
-              Each sphere is a render in the same studio light. EPFL's processed measurements supply the
-              reference. The three fits use isotropic GGX. Changing the test directions or metric only
-              changes the scores.
+          </div>
+          <div class="section-heading">
+            <h2 data-ko="반짝임 밖의 색">Beyond the highlight.</h2>
+            <p
+              data-ko="표본 24개로 실물의 반사를 맞춥니다. 빛과 시선을 한 평면에 둔 채 각도만 바꿀 때와 빛을 옆으로도 옮길 때 무엇이 달라질까요?"
+            >
+              Each fit gets 24 samples of a real material. What changes when half the lights move out of
+              the viewing plane?
             </p>
-            <a class="under" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reflect"
-              ><span data-ko="실측 자료와 계산법">Inspect the data and method</span
-              ><svg class="ic"><use href="#ext" /></svg
-            ></a>
+          </div>
+          <div class="probe-tools">
+            <label
+              ><span class="mono" data-ko="재질">Material</span
+              ><select id="probe" disabled></select
+            ></label>
+            <label
+              ><span class="mono" data-ko="평가 방향">Test directions</span
+              ><select id="direction">
+                <option value="side" data-ko="평면 밖 · 384개">Outside the plane · 384</option>
+                <option value="plane" data-ko="같은 평면 · 180개">In the plane · 180</option>
+              </select></label
+            >
+            <label
+              ><span class="mono" data-ko="오차 · 작을수록 좋음">Error · lower is better</span
+              ><select id="metric">
+                <option value="" data-ko="밝기 보정 오차">Scaled RMSE</option>
+                <option value="_mae" data-ko="선형 절대오차">Linear MAE</option>
+              </select></label
+            >
+          </div>
+          <div class="probe-rail" id="probeRail">
+            <figure>
+              <span class="probe-thumb"></span>
+              <figcaption data-ko="실측 기반">Measured RGB</figcaption>
+              <span class="mono">EPFL · RGL</span>
+            </figure>
+            <figure>
+              <span class="probe-thumb"></span>
+              <figcaption data-ko="시선 한 각도">One view angle</figcaption>
+              <span class="mono"></span>
+            </figure>
+            <figure>
+              <span class="probe-thumb"></span>
+              <figcaption data-ko="시선 세 각도">Three angles</figcaption>
+              <span class="mono"></span>
+            </figure>
+            <figure>
+              <span class="probe-thumb"></span>
+              <figcaption data-ko="세 각도와 옆쪽 빛">Angles + side light</figcaption>
+              <span class="mono"></span>
+            </figure>
+          </div>
+          <div class="probe-tally">
+            <div>
+              <h3 id="probeResult" role="status"></h3>
+              <p class="note" id="probeNote"></p>
+            </div>
+            <div>
+              <p
+                class="note"
+                data-ko="구체는 같은 스튜디오 조명으로 계산한 렌더입니다. 원본은 EPFL의 측정값을 가공한 RGB 자료이고, 세 모델은 모두 등방성 GGX입니다. 평가 방향과 오차를 바꾸면 점수만 바뀝니다."
+              >
+                Each sphere is a render in the same studio light. EPFL's processed measurements supply
+                the reference. The three fits use isotropic GGX. Changing the test directions or metric
+                only changes the scores.
+              </p>
+              <a
+                class="under"
+                href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reflect"
+                ><span data-ko="실측 자료와 계산법">Inspect the data and method</span
+                ><svg class="ic"><use href="#ext" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div id="grainLab" hidden>
+          <div class="eyebrow">
+            <i></i
+            ><span data-ko="실측 기반 · 이방성 재질 8개 · 새 평가 방향 876개"
+              >Measured inputs · 8 anisotropic materials · 876 new directions</span
+            >
+          </div>
+          <div class="section-heading">
+            <h2 data-ko="빛이 길어지는 방향">Which way does it stretch?</h2>
+            <p
+              data-ko="네모난 조명을 봐 주세요. 결에 따라 퍼지는 폭을 따로 맞춘 뒤, 마지막 구체에서 결만 90도 돌렸습니다."
+            >
+              Follow the square light. We fit two different widths for the reflection, then rotate just
+              the surface direction by 90° on the last sphere.
+            </p>
+          </div>
+          <div class="probe-tools">
+            <label
+              ><span class="mono" data-ko="재질">Material</span
+              ><select id="brush" disabled></select
+            ></label>
+            <label
+              ><span class="mono" data-ko="학습에 쓴 방향">Directions used to fit</span
+              ><select id="budget">
+                <option value="48" data-ko="48개 · 두 배치">48 · two layouts</option>
+                <option value="24" data-ko="24개 · 한 배치">24 · one layout</option>
+              </select></label
+            >
+            <label
+              ><span class="mono" data-ko="오차 · 작을수록 좋음">Error · lower is better</span
+              ><select id="score">
+                <option value="shape" data-ko="반사 모양">Highlight shape</option>
+                <option value="scaled" data-ko="밝기 보정 오차">Scaled RMSE</option>
+                <option value="linear" data-ko="선형 절대오차">Linear MAE</option>
+              </select></label
+            >
+          </div>
+          <div class="probe-rail" id="grainRail">
+            <figure>
+              <span class="probe-thumb"></span>
+              <figcaption data-ko="실측 기반">Measured RGB</figcaption>
+              <span class="mono">EPFL · RGL</span>
+            </figure>
+            <figure>
+              <span class="probe-thumb"></span>
+              <figcaption data-ko="모든 방향 같은 폭">Equal widths</figcaption>
+              <span class="mono"></span>
+            </figure>
+            <figure>
+              <span class="probe-thumb"></span>
+              <figcaption data-ko="결에 따라 다른 폭">Directional fit</figcaption>
+              <span class="mono"></span>
+            </figure>
+            <figure>
+              <span class="probe-thumb"></span>
+              <figcaption data-ko="결만 90° 회전">Rotated 90°</figcaption>
+              <span class="mono"></span>
+            </figure>
+          </div>
+          <div class="probe-tally">
+            <div>
+              <h3 id="grainResult" role="status"></h3>
+              <p class="note" id="grainNote"></p>
+              <p class="note" id="grainParams"></p>
+            </div>
+            <div>
+              <p class="note" id="grainScope"></p>
+              <a
+                class="under"
+                href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/direction"
+              >
+                <span data-ko="측정 방법과 실패 사례 보기">Inspect the method and failures</span
+                ><svg class="ic"><use href="#ext" /></svg
+              ></a>
+            </div>
           </div>
         </div>
       </section>

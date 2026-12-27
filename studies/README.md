@@ -11,11 +11,12 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 | [What changes when a light moves?](sweep) | 48 new material pairs, 49 light positions on two arcs | Keep only the coarser footprint or change the baseline |
 | [How expensive is the shader?](runtime) | 1,296 GPU queries in 3 browser sessions | Measure irregular texture use, actual overdraw and another GPU |
 | [Can a fitted lobe reproduce a real surface?](reflect) | 53 processed measured materials, initial test and follow-up | Hold out new light directions and inspect a brushed highlight |
+| [Can we recover the direction of a brushed reflection?](direction) | 8 tagged surfaces and 45 comparisons, 876 test directions each | Rotate just the tangent by 90° or halve the fitting budget |
 | [What does a citation ranking miss?](discovery) | 3,735 distinct DOI records across 28 strata | Try other venues, languages or manually labeled abstracts |
 
 ## Run only what you need
 
-From the repository root, `python tools/check.py` runs the offline suite. The initial replay reads saved CSV files. It does not redownload the reference inputs, run a GPU, visit linked articles, render 3D or make a new preference measurement. The reflectance checks include fitting the model again. Each study has a separate opt-in route for collecting or regenerating data.
+From the repository root, `python tools/check.py` runs the offline suite. The initial replay reads saved CSV files. It does not redownload the reference inputs, run a GPU, visit linked articles, render 3D or make a new preference measurement. The light placement check refits its models. The direction check rescores the saved fits. Its optional NumPy search repeats the fit. Each study has a separate opt-in route for collecting or regenerating data.
 
 | Goal | Dependencies | Additional inputs |
 | --- | --- | --- |
@@ -24,7 +25,8 @@ From the repository root, `python tools/check.py` runs the offline suite. The in
 | Run image tools or re-evaluate maps | NumPy and Pillow | Your files or the specified group |
 | Rebuild controlled frames | Blender 4.5 LTS, FFmpeg and ffprobe | Desk 74.3, grove 66.0, street 120.6 MiB |
 | Rerun GPU study | Playwright Chromium, Node.js, WebGL 2 timers | Fabric021 inside the sweep cohort |
-| Re-evaluate the measured materials | Mitsuba 3.10, optional CUDA or LLVM for the spheres | Only the 53 RGB inputs |
+| Re-evaluate the measured materials | C++17, pinned RGL reader, NumPy for the directional grid search | 53 processed RGB inputs |
+| Render the material spheres | Mitsuba 3.10, CUDA or LLVM, NumPy and FFmpeg | Same 53 inputs and saved fits |
 | Rebuild the real-time viewer | Node.js 22 and npm | 9.6 MiB of CC0 viewer sources |
 
 The analytical map runs used Python 3.10, NumPy 1.26.4 and Pillow 9.5.0. Use an isolated environment and supported versions for your platform. JPEG decoding, library versions and floating-point evaluation can cause small differences. Exact source hashes identify a particular download. When a provider revises an input, preserve the old manifest, report the changed file and treat a recalculation as a new run.

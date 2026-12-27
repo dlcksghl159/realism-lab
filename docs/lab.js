@@ -77,6 +77,7 @@ function chooseLanguage() {
   if (evidence) chart()
   studies()
   refreshProbes()
+  refreshGrain()
   explainLive()
 }
 $('#language').onclick = () => {
@@ -634,6 +635,9 @@ const probeNames = {
   aniso_miro_7: ['Miro 7', '미로 7'],
   aniso_sari_silk_2color: ['Two-tone silk', '두 가지 색 실크'],
   aniso_copper_sheet: ['Copper sheet', '구리 판'],
+  aniso_metallic_paper_gold: ['Gold metallic paper', '금색 금속지'],
+  aniso_metallic_paper_copper: ['Copper metallic paper', '구릿빛 금속지'],
+  aniso_morpho_melenaus: ['Morpho', '모르포나비'],
   aniso_green_pvc: ['Green PVC', '초록 PVC'],
   cardboard: ['Cardboard', '골판지'],
   cc_green_malachite: ['Green Malachite', '그린 말라카이트'],
@@ -695,7 +699,7 @@ function showProbe() {
     ref +
     ' ' +
     t('Each fit uses one fixed sample layout.', '세 방식 모두 표본 배치를 하나로 고정했습니다.')
-  $$('.probe-thumb').forEach((el, i) => {
+  $$('#probeRail .probe-thumb').forEach((el, i) => {
     el.style.backgroundImage = 'url("media/probes/' + probe.id + '.webp")'
     if (i > 0) {
       const n = scores[i - 1]
@@ -732,6 +736,104 @@ data('probes.json')
     $('#probeResult').textContent = t(
       'Material data unavailable. See the study below.',
       '재질 데이터를 불러오지 못했습니다. 아래 실험 원문을 확인해 주세요.',
+    )
+  })
+let grain = {}
+function setMode(directional, save = false) {
+  $('#lightLab').hidden = directional
+  $('#grainLab').hidden = !directional
+  $('#grainMode').setAttribute('aria-pressed', String(directional))
+  $('#lightMode').setAttribute('aria-pressed', String(!directional))
+  if (save) {
+    const url = new URL(location.href)
+    if (directional) url.searchParams.set('study', 'direction')
+    else url.searchParams.delete('study')
+    url.hash = 'materials'
+    history.replaceState(null, '', url)
+  }
+}
+$('#lightMode').onclick = () => setMode(false, true)
+$('#grainMode').onclick = () => setMode(true, true)
+setMode(params.get('study') === 'direction')
+
+function refreshGrain() {
+  const ids = Object.keys(grain)
+  if (!ids.length) return
+  const pick = $('#brush')
+  const id = pick.value || params.get('brush') || params.get('material')
+  pick.replaceChildren(...ids.map((x) => new Option(probeLabel(x), x)))
+  pick.value = ids.includes(id) ? id : 'aniso_brushed_aluminium_1'
+  pick.disabled = false
+  showGrain()
+}
+
+function showGrain() {
+  const id = $('#brush').value,
+    count = $('#budget').value,
+    key = $('#score').value
+  if (!Object.hasOwn(grain, id)) return
+  const row = grain[id][count],
+    [rx, ry, axis] = row.fit,
+    numbers = row[key]
+  const broader = (axis + 90) % 180
+  const delta = (a, b) => {
+    const pct = Math.abs(100 * (b / a - 1)).toFixed(1)
+    return t(`${pct}% ${b < a ? 'lower' : 'higher'}`, `${pct}% ${b < a ? '감소' : '증가'}`)
+  }
+  const both = (index) =>
+    Object.values(grain).filter((x) =>
+      ['shape', 'scaled'].every((metric) => x[count][metric][index] < x[count][metric][0]),
+    ).length
+  const label =
+    key === 'shape'
+      ? t('shape error', '모양 오차')
+      : key === 'scaled'
+        ? t('scaled error', '밝기 보정 오차')
+        : t('linear error', '선형 오차')
+  const title = probeLabel(id)
+  $('#grainResult').textContent = `${title} · ${label} ${delta(numbers[0], numbers[1])}`
+  $('#grainNote').textContent = t(
+    `The directional fit is ${delta(numbers[0], numbers[1])} than equal widths on this measure. Turning its axis by 90° makes the error ${delta(numbers[1], numbers[2])} than the fitted direction.`,
+    `결에 따라 폭을 따로 맞췄을 때의 변화입니다. 여기서 결만 90° 돌리면 오차가 ${delta(numbers[1], numbers[2])}합니다.`,
+  )
+  $('#grainParams').textContent = t(
+    `Roughness ${rx.toFixed(2)} × ${ry.toFixed(2)} · broad axis ${broader}° from tangent`,
+    `거칠기 ${rx.toFixed(2)} × ${ry.toFixed(2)} · 넓은 축은 접선에서 ${broader}°`,
+  )
+  $('#grainScope').textContent = t(
+    `At ${count} samples, ${both(1)} of 8 materials improved in both shape and scaled error. Limiting the fit to the two known axes helped on ${both(3)} of 8. Scores come from separate light sweeps around the mirror direction. The spheres share one studio light field.`,
+    `방향 ${count}개로 맞췄을 때 재질 8개 중 ${both(1)}개에서 모양과 밝기 보정 오차가 모두 줄었습니다. 결을 두 축 중 하나로 제한하면 ${both(3)}개가 개선됐습니다. 구체는 같은 조명으로 렌더했고, 점수는 정반사 방향 주변으로 빛을 따로 움직여 계산했습니다.`,
+  )
+  $$('#grainRail .probe-thumb').forEach((node, i) => {
+    node.style.backgroundImage = `url("media/direction/${id}-${count}.webp")`
+    if (i)
+      node.parentNode.lastElementChild.textContent = t('Error ', '오차 ') + numbers[i - 1].toPrecision(3)
+  })
+}
+for (const selector of ['#brush', '#budget', '#score'])
+  $(selector).onchange = () => {
+    showGrain()
+    const url = new URL(location.href)
+    for (const key of ['brush', 'budget', 'score']) url.searchParams.set(key, $('#' + key).value)
+    url.searchParams.set('study', 'direction')
+    url.hash = 'materials'
+    history.replaceState(null, '', url)
+  }
+data('direction.json')
+  .then((rows) => {
+    grain = rows
+    for (const key of ['budget', 'score']) {
+      const node = $('#' + key)
+      if (Array.from(node.options).some((option) => option.value === params.get(key)))
+        node.value = params.get(key)
+    }
+    refreshGrain()
+  })
+  .catch((error) => {
+    console.error(error)
+    $('#grainResult').textContent = t(
+      'Open the study for the material results.',
+      '원문에서 재질별 결과를 확인해 주세요.',
     )
   })
 

@@ -97,7 +97,6 @@ def shading(wi, wo, fit):
 
 
 def render(bsdf, params, res, spp):
-    ctx = mi.BSDFContext()
 
     def uniform(fit):
         rgb = mi.Color3f(*fit["diffuse"])
@@ -107,6 +106,14 @@ def render(bsdf, params, res, spp):
         return dict(tint=rgb, bias=bias, a2=a2)
 
     params = {name: uniform(params[name]) for name in ("front", "spread0", "wide")}
+    return integrate(bsdf, tuple(params.values()), shading, res, spp)
+
+
+def integrate(bsdf, fits, evaluate, res, spp):
+    """Three comparison models and a common measured-material reference."""
+    if len(fits) != 3:
+        raise ValueError("Expected three fitted responses")
+    ctx = mi.BSDFContext()
     size = res * res
     out = np.empty((4, size, 3), np.float32)
     step = max(1, (2**20) // spp)
@@ -116,12 +123,7 @@ def render(bsdf, params, res, spp):
         si = mi.SurfaceInteraction3f()
         si.wi = wi
         actual = bsdf.eval(ctx, si, wo, valid)
-        values = [
-            actual,
-            shading(wi, wo, params["front"]),
-            shading(wi, wo, params["spread0"]),
-            shading(wi, wo, params["wide"]),
-        ]
+        values = [actual, *(evaluate(wi, wo, fit) for fit in fits)]
         env = field(light) * weight
         linear = [dr.select(valid, response * env, 0.0) for response in values]
         totals = [dr.block_reduce(dr.ReduceOp.Add, c, spp) for c in linear]

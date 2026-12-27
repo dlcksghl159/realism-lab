@@ -41,8 +41,11 @@ Provide both files or neither. All top-level fields above except `seed`, `view` 
 
 ```sh
 python scripts/gltf_audit.py fern.gltf prop.glb
+python scripts/gltf_audit.py --lobe 0.10 0.36 90
 python scripts/alpha_mips.py opacity.png --channel gray --cutoff 0.5 --levels 6
 ```
+
+The optional `--lobe RX RY X_DEG` takes two positive roughnesses up to 1 and the angle of the first axis from the mesh tangent. Its output is a glTF material fragment for a constant two-width GGX test. It reads no model unless you give a path. See [direction and limitations](surface.md#when-the-reflection-stretches-along-a-surface).
 
 The glTF reader handles JSON documents or the first GLB 2.0 JSON chunk up to 48 MiB. It ignores binary dependencies, alternate material bindings, animation and full extension semantics. A malformed input returns a nonzero exit with per-file results. Descriptor signals are not format-validation failures.
 

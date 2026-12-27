@@ -15,6 +15,7 @@ CHECKS = (
     "studies/sweep/analyze.py",
     "studies/reflect/analyze.py",
     "studies/reflect/offaxis.py",
+    "studies/direction/replay.py",
     "studies/runtime/analyze.py",
 )
 
