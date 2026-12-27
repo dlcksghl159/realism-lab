@@ -1,0 +1,16 @@
+# Can a playable shot keep the light?
+
+The first browser prototype makes the tray too bright, the pressure glass milky and the shadows jagged. I have seen the five home views in the browser, the offline film in progress and earlier stills. All five home views are for development. This check asks about nearby viewpoints, within **one** fixed room and light. Its reference is the full source path traced with a lens, not a photo or a perceptual vote.
+
+## Fix the inputs
+
+The source has all 30 Barlow stamps seated, the pump off at zero bar, dye frame 240 and the pour hidden. Use the selected count policy in the browser. Render at 1280 × 720, horizontal 36 mm gate, exposure −0.83, no interface, lettering or overlays added in post. Use a stationary, converged view if accumulation is enabled and give the moving-camera single frame result separately. Report the browser, GPU, render cost and number of samples. In Cycles use the desktop materials and thin shadow glass, 160 samples per pixel, denoise, seed 113 and AgX Medium High Contrast. No registration, channel fit or crop after either render.
+
+Use the counter, dial, pour, cup and table camera presets in that order. The adjacent `views.json` specifies metres relative to the machine, Y up, Z toward the viewer. For two new views per preset use Python `random.Random(854302)` in one stream. For the first, add a **negative** horizontal angle in radians with magnitude uniform in [0.132, 0.285]. For the second add a **positive** angle in that range. For each after its angle, add uniform [−0.054, 0.094] radians to elevation above the horizontal, then multiply lens length by uniform [0.947, 1.108]. Keep the target, focus point, aperture number and distance to target. Freeze shaders before scoring those ten. Do not use these views to fit the renderer. Publish losses alongside improvements. A later revision will need fresh poses.
+
+## Measure in the delivered image
+
+- Primary error is mean absolute difference over RGB channels in 8-bit display codes. Pair each candidate and control **at the same pose**, including the full field. Give all values, counts of wins and median percentage change. Also compare the means of non-overlapping 16 × 16 tiles and errors in horizontal and vertical first differences of luma (weights 0.2126, 0.7152, 0.0722 on display codes). No padding.
+- Compare the full renderer with a no-local-light control using the same geometry, materials, exposure, lens, filtering and direct sun, one room environment for diffuse and specular, and no local occlusion. Require at least eight of ten wins and median reduction ≥15% in primary error, with no increase in median tile error. This tests the package.
+- Then remove exactly one part from the full recipe per run. Include diffuse gather, reflection localization, finite sun, lens blur and procedural surface variation. Report all regressions. No pass rule for these exploratory contrasts. Interactions are possible and the changes are not additive.
+- For scale, repeat one pose per family at a second Cycles seed (239). A second noise realization cannot establish agreement with a real camera. This experiment also says nothing about temporal shimmer or the truth of a moving fluid model.
