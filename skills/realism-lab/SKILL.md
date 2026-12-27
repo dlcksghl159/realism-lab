@@ -1,6 +1,6 @@
 ---
 name: realism-lab
-description: Build, playtest and improve 3D games and interactive scenes in the user's engine. Use for playable prototypes, game feel, player controls and input latency, movement and collision, third-person cameras, HUD and menu UX, feedback and sound timing, character contact, lighting, glTF and PBR materials, photorealism, motion artifacts, frame pacing and controlled comparisons. Applies to WebGL, Three.js, Godot, Unity, Unreal and Blender asset work. Skip unrelated web layouts, general coding and image retouching.
+description: Build, playtest and improve 3D games and interactive scenes in the user's engine. Use for playable prototypes, game feel, player controls and input latency, movement and collision, third-person cameras, HUD and menu UX, feedback and sound timing, character contact, lighting, triangle budgets and LOD, glTF and PBR materials, photorealism, motion artifacts, frame pacing and controlled comparisons. Applies to WebGL, Three.js, Godot, Unity, Unreal and Blender asset work. Skip unrelated web layouts, general coding and image retouching.
 ---
 
 # Realism Lab
@@ -33,6 +33,7 @@ Read only the relevant pages. Prefer fixing lost information at its source.
 | Camera cuts through walls or hides the goal | Plot the near-plane corners and recheck the smoothed pose. | [Camera](references/play.md#camera) |
 | HUD is hard to read or menus lose focus | Check the brightest and darkest backgrounds, enlarged text and a complete device-only run. | [Interface](references/play.md#interface) |
 | Weak impact, late sound, implausible reaction | Record contact, state, sound, pose, aim and recovery on a common timeline. | [Feedback and actors](references/play.md#feedback-sound-and-animation) |
+| Detail vanishes or a mesh pops at distance | Check imported counts, object IDs, depth and support at the switch and on a new camera route. | [Geometry budget](references/geometry.md) |
 | Looks miniature, weightless or too clean | View a known-size reference and the unlit silhouette. Trace one load-bearing contact. | [Geometry and lighting](references/space.md) |
 | Prop floats, clips or hops when rotated | Check signed distance to the real support. Compare the original box, a fitted proxy and the transformed vertices. | [Rigid contact](references/space.md#measure-rigid-contact-before-changing-light) |
 | Raised text casts a second outline or sinks into a curved label | Trace from the rear of the lettering to its intended backing. Inspect residuals after a rigid move. | [Small relief](references/space.md#check-attached-detail) |
@@ -64,6 +65,8 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 | --- | --- | --- |
 | `scripts/input.mjs` | Ordered local action timestamps and pause accounting | JavaScript modules |
 | `scripts/gltf_audit.py` | Descriptor signals, UVs, tangents and anisotropic widths | None |
+| `scripts/allocate.py` | Pick one measured geometry level per group under a triangle cap | None |
+| `scripts/visibility.py` | Score matched depth and ID passes and build a [tier table](references/geometry.md#measure-from-captures) | NumPy |
 | `scripts/ground.py` | Rigid glTF plane gap, optional placed copy or support points for `scripts/support.mjs` | NumPy, optional SciPy for hulls |
 | `scripts/relief.py` | Sample the gap under an extruded logo or type on a named carrier | Blender with Python |
 | `scripts/advect.mjs` | Transport a periodic scalar field with a supplied displacement grid | WebGL 2 with float targets |

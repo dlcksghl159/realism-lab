@@ -82,6 +82,14 @@ A separate double outline was an air gap. A rigid move seated 22/30 extrusions. 
 
 A bounded three-pass correction beat bilinear on 72/72 fresh analytic flows, then increased median core error by 38.56% on a 512² cup field. Two iterations to refine the reverse characteristic reduced the core error by 95.89% against the original correction. Compare absolute errors and the rendered crop. Check shader precision on hardware. Absolute coordinates failed where a software renderer passed. Separately, an A/B/A pattern test found that a retained Cycles scene could reuse stale pixels despite an explicit update tag. [Study and shader evidence](https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/dye.md).
 
+## Spend geometry where an error matters
+
+In a static room, treating the controls as the most important geometry hurt five of eight early views. Spending triangles from matched depth and ID captures cut median paired mismatches 97.61% on 64 nearby poses at a similar budget. A more accurate solution of the independent loss table actually made 53 of 64 assembled shots worse against the earlier choice. Recast the finished scene, especially overlapping parts. [Technique](geometry.md) · [Counterexamples](https://github.com/dlcksghl159/realism-lab/blob/main/studies/play/geometry.md).
+
+## Separate a better still from a steadier highlight
+
+In ten new views of the same counter, local fill, reflection placement and occlusion together cut RGB error against Cycles by a median 28.25%. Surface detail made both spout views worse. On a moving grate one filter reduced color error by 37% yet increased change error by 15%. Record a camera move before accepting a still, keep the original when the decision rule fails, and time single frames separately from accumulation. [Ablations](https://github.com/dlcksghl159/realism-lab/blob/main/studies/play/rendering.md) · [Motion](https://github.com/dlcksghl159/realism-lab/blob/main/studies/play/highlights.md).
+
 ## Discovery bias
 
 A seven-venue, four-period comparison of citation-ranked and seeded OpenAlex samples produced 3,735 distinct DOI records. The two routes shared 947. Only 20 of 28 matched strata had different sets. English title and abstract patterns surfaced 285 candidates unique to the sampled route and 271 unique to the ranked route. Neither list is a quality score. [Method and limitations](https://github.com/dlcksghl159/realism-lab/tree/main/studies/discovery).

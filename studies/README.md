@@ -4,6 +4,8 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [Which triangles survive?](play/geometry.md) | Two rejected policies, 722 groups, 64 new shots and 12 orbit positions | Change scene or measure a silhouette that matters to the player |
+| [What makes the browser look closer?](play/rendering.md) | Ten cameras, 200 WebGL stills, four tracks and 2,160 GPU queries | Try a different room and an animated light |
 | [When is the nearest light wrong?](light/photos.md) | 750 room captures and 1,500 probe crops, then 168 window renders and 266 visibility controls | Try a second building or preserve the key shadow on a moving receiver |
 | [Why does a clear lens go dark?](light/dial.md) | Nine bench cells, five candidate seeds, display and linear transfer tests, 30 attached marks | Change the light diameter and look at the rim with two independent references |
 | [Which way do we sample to come back?](light/dye.md) | Two sets of 72 field cases, a 600-step pour, two related stresses and two WebGL backends | Inspect the center and move a hard edge by a tiny negative amount |

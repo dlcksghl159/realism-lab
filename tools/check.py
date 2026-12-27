@@ -48,6 +48,19 @@ CHECKS = (
     "studies/light/movie_check.py",
     "studies/light/verify_media.py",
     "web/light_data.py",
+    "studies/play/freeze.py",
+    "studies/play/highlights.py",
+    "studies/play/displays.py",
+    "studies/play/rebake.py",
+    "studies/play/repeat.py",
+    "studies/play/present.py",
+    "studies/play/ray_scores.py",
+    "studies/play/move_scores.py",
+    "studies/play/frame_scores.py",
+    "studies/play/integer.py",
+    "studies/play/exchange.py",
+    "studies/play/triangles.py",
+    "studies/play/overlay.py",
 )
 
 

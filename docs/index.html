@@ -148,13 +148,19 @@
             <button data-page="surface" aria-pressed="false">
               Metal looks like plastic.<svg><use href="#next" /></svg>
             </button>
+            <button data-page="budget" aria-pressed="false">
+              The silhouette pops at a distance.<svg><use href="#next" /></svg>
+            </button>
+            <button data-page="bounce" aria-pressed="false">
+              My room looks flat.<svg><use href="#next" /></svg>
+            </button>
             <button data-page="history" aria-pressed="false">
               Moving objects leave trails.<svg><use href="#next" /></svg>
             </button>
           </div>
           <article aria-live="polite" id="recipe">
             <div class="recipe-title">
-              <span id="chapter">Controls</span><span id="place">01 / 06</span>
+              <span id="chapter">Controls</span><span id="place">01 / 08</span>
             </div>
             <h3 id="question">Which clock decides the score?</h3>
             <p id="answer">
@@ -193,6 +199,38 @@
           ></a>
         </div>
         <div class="cases">
+          <a href="mesh.html">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/play/triangles.webp"
+                width="1280"
+                height="720"
+                alt="A wireframe café and a finished game render, split at the same angle."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Spend a triangle budget</h3>
+            <p>
+              Orbit the café. Tap a part to find out where 365,000 triangles went. Inspect the worst view
+              in each camera test.
+            </p>
+          </a>
+          <a href="lens.html">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/lens/table-b-full-16.webp"
+                width="1280"
+                height="720"
+                alt="A plate, pastry, spoon and latte under raking light."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Match the light</h3>
+            <p>
+              Slide between the game and the path tracer. Remove the bounce light or a reflection and see
+              which detail gets lost.
+            </p>
+          </a>
           <a href="light.html"
             ><div class="thumbnail">
               <img
@@ -204,7 +242,10 @@
               /><svg><use href="#out" /></svg>
             </div>
             <h3>Follow the morning light</h3>
-            <p>Watch the 21-second Cycles film. Move the sun and see why blending two lighting states can give one object two shadows.</p></a
+            <p>
+              Watch the 21-second Cycles film. Move the sun and see why blending two lighting states can
+              give one object two shadows.
+            </p></a
           >
           <a href="ground.html"
             ><div class="thumbnail">
@@ -233,7 +274,10 @@
               /><svg><use href="#out" /></svg>
             </div>
             <h3>Track a swirl of color</h3>
-            <p>Carry a pattern forward and back on your GPU or CPU. Find the error that hides under the stream.</p></a
+            <p>
+              Carry a pattern forward and back on your GPU or CPU. Find the error that hides under the
+              stream.
+            </p></a
           >
           <a href="lab.html#motion"
             ><div class="thumbnail">
@@ -277,7 +321,10 @@
               /><svg><use href="#out" /></svg>
             </div>
             <h3>Look through the glass</h3>
-            <p>Change the light and watch the shadow cover the dial. Check the rim and the needle separately.</p></a
+            <p>
+              Change the light and watch the shadow cover the dial. Check the rim and the needle
+              separately.
+            </p></a
           >
         </div>
       </section>
@@ -297,15 +344,16 @@
           <div class="snippet">
             <code id="command"
               >$skill-installer install
-              https://github.com/dlcksghl159/realism-lab/tree/main/skills/realism-lab using --method git</code
+              https://github.com/dlcksghl159/realism-lab/tree/main/skills/realism-lab using --method
+              git</code
             >
             <button data-copy="command">
               <svg><use href="#duplicate" /></svg><span>Copy install prompt</span>
             </button>
           </div>
           <p>
-            In your game project, start the next request with <code>$realism-lab</code>. For
-            a manual install, extract the
+            In your game project, start the next request with <code>$realism-lab</code>. For a manual
+            install, extract the
             <a href="https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip"
               >latest release ZIP</a
             >

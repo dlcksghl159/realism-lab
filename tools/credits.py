@@ -26,6 +26,10 @@ PREAMBLE = """# Attribution and licenses
 
 The render generator runs in [Blender](https://www.blender.org/), and video encoding uses [FFmpeg](https://ffmpeg.org/). Neither executable is distributed here. Python and npm development dependencies retain their own licenses.
 
+## Morning Shift
+
+The [standalone machine](https://github.com/dlcksghl159/realism-lab/releases/download/v0.6.0/bar-05.glb), [evaluated geometry](studies/play/snapshot/source-lock.json), depth passes, lighting comparisons, game footage and measurement tables use the same [original design](studies/light/bar) and the credited inputs below. The smaller glTF export includes embedded material maps. The game adds a kitchen, foliage and lighting from the full room. The frame archives contain original renders of that room. Mesh processing uses [meshoptimizer 1.3.0](https://github.com/zeux/meshoptimizer) during the build. The browser decoder is credited above.
+
 ## Through the wires
 
 The rotating fan is built from [original geometry](studies/motion/fan.py). Its [standalone animated GLB](docs/media/motion/air-04.glb) uses original vertex colors and contains no external textures, files or scene assets. The optional real-time viewer adds the studio environment and wood surface listed under Live viewer. The two lens shots, four comparison sequences and lossless [sample strips](studies/motion/example.png) use the same original workbench layout. Its wood, books, glasses and environment come from the desk group below. The lettering uses Blender’s built-in typeface. Instrument Sans and Barlow Condensed are used for titles. All footage was rendered for the project. The sample strips record displayed RGB and an independently defined coverage mask.

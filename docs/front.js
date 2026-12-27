@@ -36,6 +36,22 @@ const lessons = {
     'lab.html?scene=desk#compare',
     'Compare five pairs',
   ],
+  budget: [
+    'Geometry',
+    'What changed at the switch?',
+    'Freeze the view on both sides of the switch. Check the silhouette, the support points and the shadow. Then hold the same triangle budget and move detail toward the visible errors.',
+    'Compare two mesh levels on a repeatable camera route. Check the most visible mismatch and one contact. Keep the triangle cap fixed and test a new angle after the change.',
+    'mesh.html',
+    'Inspect the meshes',
+  ],
+  bounce: [
+    'Lighting',
+    'What reaches the shaded side?',
+    'Fix the exposure. Test direct light, diffuse bounce and reflected detail separately. Turn the camera so a bright window leaves the screen but remains visible in a spoon.',
+    'Compare one environment map with a local reflection and indirect light. Remove one contribution at a time. Show a moving edge and the worst camera angle, then check the GPU cost.',
+    'lens.html',
+    'Compare ten angles',
+  ],
   history: [
     'Motion',
     'Which object owned that pixel?',
@@ -55,7 +71,8 @@ function openLesson(id, link = false) {
   for (const button of $$('[data-page]'))
     button.setAttribute('aria-pressed', String(id === button.dataset.page))
   $('#chapter').textContent = chapter
-  $('#place').textContent = String(order.indexOf(id) + 1).padStart(2, '0') + ' / 06'
+  $('#place').textContent =
+    String(order.indexOf(id) + 1).padStart(2, '0') + ' / ' + String(order.length).padStart(2, '0')
   $('#question').textContent = title
   $('#answer').textContent = answer
   $('#prompt').textContent = id === 'controls' ? initial : '$realism-lab ' + prompt

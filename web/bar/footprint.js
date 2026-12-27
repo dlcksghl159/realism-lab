@@ -1,15 +1,15 @@
 // Compare the engine's scalar widening, a bounded control, and two estimates
 // based on covariance. Work with normal gradients and a box pixel (variance 1/12).
 // Derivation and differences from published methods in studies/play/highlights.md.
-import {ShaderChunk} from 'three'
+import { ShaderChunk } from 'three'
 
-export const header=`
+export const header = `
  uniform float smoothing;
  vec3 bend=vec3(1.,0.,0.);
  vec2 widthGGX=vec2(1.);
 `
 
-const filter=`
+const filter = `
 if(smoothing<.5){
   material.roughness+=geometryRoughness;
 }else if(smoothing<1.5){
@@ -38,7 +38,7 @@ if(smoothing<.5){
 }
 `
 
-const ggx=`
+const ggx = `
   if(smoothing>2.5&&widthGGX.x>widthGGX.y+.0001){
     vec3 across=cross(normal,bend);
     vec3 ht=vec3(dot(halfDir,bend)/widthGGX.x,dot(halfDir,across)/widthGGX.y,dotNH);
@@ -49,7 +49,7 @@ const ggx=`
   }
 `
 
-const reflected=`
+const reflected = `
  float excess=max(0.,widthGGX.x*widthGGX.x-widthGGX.y*widthGGX.y);
  if(smoothing>2.5&&excess>.001){
    // Keep the capture's circular filter for the narrower axis, then integrate
@@ -64,13 +64,23 @@ const reflected=`
  }
 `
 
-function patch(chunk,marker,code){
- if(!chunk.includes(marker))throw Error('Incompatible physical shader')
- return chunk.replace(marker,code)
+function patch(chunk, marker, code) {
+  if (!chunk.includes(marker)) throw Error('Incompatible physical shader')
+  return chunk.replace(marker, code)
 }
-export const adjustMaterial=patch(ShaderChunk.lights_physical_fragment,'material.roughness += geometryRoughness;',filter)
-const lighting=ShaderChunk.lights_physical_pars_fragment
-const brdf=lighting.indexOf('vec3 BRDF_GGX(')
-if(brdf<0)throw Error('Missing specular model')
-export const adjustLight=lighting.slice(0,brdf)+patch(lighting.slice(brdf),'#ifdef USE_ANISOTROPY',ggx+'#ifdef USE_ANISOTROPY')
-export const adjustMaps=patch(ShaderChunk.lights_fragment_maps,'radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );',reflected)
+export const adjustMaterial = patch(
+  ShaderChunk.lights_physical_fragment,
+  'material.roughness += geometryRoughness;',
+  filter,
+)
+const lighting = ShaderChunk.lights_physical_pars_fragment
+const brdf = lighting.indexOf('vec3 BRDF_GGX(')
+if (brdf < 0) throw Error('Missing specular model')
+export const adjustLight =
+  lighting.slice(0, brdf) +
+  patch(lighting.slice(brdf), '#ifdef USE_ANISOTROPY', ggx + '#ifdef USE_ANISOTROPY')
+export const adjustMaps = patch(
+  ShaderChunk.lights_fragment_maps,
+  'radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );',
+  reflected,
+)

@@ -105,6 +105,10 @@ For estimate E and reference R let e(t) = E(t) − R(t) at each screen pixel and
 
 [Run a small lossless example](https://github.com/dlcksghl159/realism-lab/tree/main/studies/motion#try-the-skill-on-real-frames) or inspect [the motion checklist](temporal.md).
 
+## Geometry passes
+
+For a triangle budget, follow the [geometry pass contract](geometry.md#measure-from-captures). `visibility.py` compares ordered group IDs and metric depth. `allocate.py` accepts the resulting table or a [handmade list of choices](geometry.md#choose-one-mesh-per-group). Both print JSON. Only the optional tier export creates a file. Keep the original camera log to recheck the assembled asset.
+
 ## Surface files
 
 ```sh

@@ -15,11 +15,13 @@ CONTENTS = (
     "references/environment.md",
     "references/evidence.md",
     "references/findings.md",
+    "references/geometry.md",
     "references/play.md",
     "references/space.md",
     "references/surface.md",
     "references/temporal.md",
     "scripts/advect.mjs",
+    "scripts/allocate.py",
     "scripts/alpha_mips.py",
     "scripts/compare.py",
     "scripts/contacts.py",
@@ -33,6 +35,7 @@ CONTENTS = (
     "scripts/relief.py",
     "scripts/support.mjs",
     "scripts/temporal.py",
+    "scripts/visibility.py",
 )
 
 

@@ -104,7 +104,10 @@ try {
     )
     assert.equal(await p.evaluate(() => navigator.clipboard.readText()), prompt)
   }
-  assert.equal(prompts.size, 6)
+  assert.equal(prompts.size, 8)
+  assert.equal(await q('.cases > a').count(), 8)
+  for (const k of ['mesh.html', 'lens.html'])
+    assert.equal(await q('.cases a[href="' + k + '"]').count(), 1)
   await q('[data-copy=command]').click()
   await p.waitForFunction(
     () => document.querySelector('[data-copy=command] span').innerText === 'Copied',
@@ -115,7 +118,7 @@ try {
   assert.equal(new URL(p.url()).pathname, new URL('lab.html', base).pathname)
   assert.deepEqual(errors, [])
   console.log(
-    'Checked 12 widths, both lighting states, six prompts, video playback, install and archive links',
+    'Checked 12 widths, both lighting states, eight prompts, video playback, install and archive links',
   )
 } finally {
   await b.close()

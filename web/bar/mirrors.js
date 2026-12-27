@@ -1,6 +1,6 @@
 // Directions here are in the right-handed machine frame, metres, Y up.
 // Capture a room once, then intersect a ray with its proxy volume.
-export const mirrorTools=`
+export const mirrorTools = `
 uniform float proxy,parallax,tableMap;
 uniform sampler2D plateMap;
 vec3 shell(vec3 origin,vec3 dir,vec3 lower,vec3 upper){
@@ -43,7 +43,7 @@ vec4 cupMirror(vec3 origin,vec3 ray,float roughness){
   return vec4(wall,weight);
 }
 `
-export const table=`
+export const table = `
   vec3 fromBoard=vStage-vec3(-.336,.14,.316);
   float nearBoard=tableMap*localMirrors*(1.-smoothstep(.166,.462,length(fromBoard*vec3(1.,2.,1.))));
   if(nearBoard>.005){
@@ -52,7 +52,7 @@ export const table=`
     envMapColor=mix(envMapColor,desk,nearBoard);
   }
 `
-export const alcove=`
+export const alcove = `
   vec3 lo=vec3(-.151,.048,.015);
   vec3 hi=vec3(.151,.232,.208);
   vec3 margins=min(vStage-lo,hi-vStage);
@@ -69,7 +69,7 @@ export const alcove=`
     float strength=(1.-opening)*support*reliability*(1.-smoothstep(.27,.84,roughness));
     vec3 ray=normalize(mix(reflectVec,aligned,strength));
     vec4 local=textureCubeUV(underMap,envMapRotation*ray,roughness);
-    local.rgb=mix(local.rgb,envMapColor.rgb,opening*.75);
+    local.rgb=mix(local.rgb,envMapColor.rgb,opening);
     #ifndef NO_CUP_PROXY
       vec4 ceramic=cupMirror(vStage,reflectVec,roughness);
       local.rgb=mix(local.rgb,ceramic.rgb,proxy*ceramic.a);

@@ -15,6 +15,29 @@ function extend(material, key, uniforms, head, body) {
   material.needsUpdate = true
 }
 
+// The jet advects two channels of a periodic field. It is in pump time,
+// independent of the stationary Blender coordinates used for painted parts.
+function jetTexture() {
+  const n = 64
+  const data = new Uint8Array(n * n * n * 2)
+  let state = 41825
+  for (let i = 0; i < data.length * 2; i++) {
+    state ^= state << 13
+    state ^= state >>> 17
+    state ^= state << 5
+    if ((i & 3) < 2) data[(i >> 2) * 2 + (i & 1)] = state >>> 24
+  }
+  const t = new T.Data3DTexture(data, n, n, n)
+  t.format = T.RGFormat
+  t.type = T.UnsignedByteType
+  t.wrapS = t.wrapT = t.wrapR = T.RepeatWrapping
+  t.magFilter = T.LinearFilter
+  t.minFilter = T.LinearMipmapLinearFilter
+  t.generateMipmaps = true
+  t.needsUpdate = true
+  return t
+}
+
 function ribbon(app) {
   const n = app.quality ? 22 : 12
   const height = app.quality ? 104 : 55
@@ -57,15 +80,15 @@ function ribbon(app) {
   extend(
     mat,
     'FALLING_JET',
-    {},
+    { jetDye: { value: jetTexture() } },
     `
   precision highp sampler3D;
   varying float atNozzle;
-  uniform sampler3D field;
+  uniform sampler3D jetDye;
  `,
     `
   vec3 q=vec3(vStage.x*20.,vStage.z*20.,atNozzle*.92);
-  float tint=clamp((texture(field,q).r*.68+texture(field,q*2.32).g*.32-.21)*1.82,0.,1.);
+  float tint=clamp((texture(jetDye,q).r*.68+texture(jetDye,q*2.32).g*.32-.21)*1.82,0.,1.);
   vec3 dark=vec3(.046,.0022,.00037),mid=vec3(.24,.046,.0052),warm=vec3(.625,.178,.024);
   diffuseColor.rgb=tint<.5?mix(dark,mid,2.*tint):mix(mid,warm,2.*tint-1.);
  `,

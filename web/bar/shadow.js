@@ -1,65 +1,97 @@
 import * as T from 'three'
 
 // Two nested orthographic shadow maps. All physical distances below are metres.
-function lightCamera(origin, axis, span, size){
- const camera=new T.OrthographicCamera(-span/2,span/2,span/2,-span/2,.1,5.1)
- camera.position.copy(origin).addScaledVector(axis,2.6)
- camera.lookAt(origin)
- camera.updateMatrixWorld()
- const matrix=new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
- const map=new T.WebGLRenderTarget(size,size,{minFilter:T.NearestFilter,magFilter:T.NearestFilter})
- map.depthTexture=new T.DepthTexture(size,size,T.UnsignedIntType)
- map.depthTexture.minFilter=map.depthTexture.magFilter=T.NearestFilter
- return {camera,map,matrix}
+function lightCamera(origin, axis, span, size) {
+  const camera = new T.OrthographicCamera(-span / 2, span / 2, span / 2, -span / 2, 0.1, 5.1)
+  camera.position.copy(origin).addScaledVector(axis, 2.6)
+  camera.lookAt(origin)
+  camera.updateMatrixWorld()
+  const matrix = new T.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
+  const map = new T.WebGLRenderTarget(size, size, {
+    minFilter: T.NearestFilter,
+    magFilter: T.NearestFilter,
+  })
+  map.depthTexture = new T.DepthTexture(size, size, T.UnsignedIntType)
+  map.depthTexture.minFilter = map.depthTexture.magFilter = T.NearestFilter
+  return { camera, map, matrix }
 }
 
-export function shadows(renderer,axis,quality,software){
- const wide=lightCamera(new T.Vector3(-.11,.166,.045),axis,2.35,quality?3072:1536)
- const near=lightCamera(new T.Vector3(0,.201,.098),axis,.467,quality?3072:software?1024:1536)
- const mat=new T.MeshDepthMaterial({side:T.DoubleSide,colorWrite:false})
- const cutouts=new Map()
- const uniforms={farMap:{value:wide.map.depthTexture},nearMap:{value:near.map.depthTexture},
-    farLight:{value:wide.matrix},nearLight:{value:near.matrix},softShadows:{value:1},dither:{value:0}}
- let dirty=true,revision=null
- const capture=(scene,lens,id)=>{
-   if(id===revision&&!dirty)return
-   revision=id
-   const background=scene.background,prior=lens.visible
-   lens.visible=false
-   scene.background=null
-   const list=[]
-   scene.traverseVisible(o=>{
-     if(!o.isMesh)return
-     const previous=o.material
-     list.push([o,previous])
-     let shadow=mat
-     if(previous.alphaTest>0&&previous.map){
-       if(!cutouts.has(previous))cutouts.set(previous,new T.MeshDepthMaterial({
-         side:T.DoubleSide,colorWrite:false,alphaTest:previous.alphaTest,map:previous.map
-       }))
-       shadow=cutouts.get(previous)
-     }
-     o.material=shadow
-   })
-   try{
-   if(dirty){
-      renderer.setRenderTarget(wide.map)
-      renderer.render(scene,wide.camera)
-      dirty=false
-   }
-   renderer.setRenderTarget(near.map)
-   renderer.render(scene,near.camera)
-   }finally{
-     renderer.setRenderTarget(null)
-     for(const [o,m] of list)o.material=m
-     scene.background=background
-     lens.visible=prior
-   }
- }
- return {uniforms,capture,dispose(){mat.dispose();wide.map.dispose();near.map.dispose();for(const m of cutouts.values())m.dispose()}}
+export function shadows(renderer, axis, quality, software) {
+  const wide = lightCamera(new T.Vector3(-0.11, 0.166, 0.045), axis, 2.35, quality ? 3072 : 1536)
+  const near = lightCamera(
+    new T.Vector3(0, 0.201, 0.098),
+    axis,
+    0.467,
+    quality ? 3072 : software ? 1024 : 1536,
+  )
+  const mat = new T.MeshDepthMaterial({ side: T.DoubleSide, colorWrite: false })
+  const cutouts = new Map()
+  const uniforms = {
+    farMap: { value: wide.map.depthTexture },
+    nearMap: { value: near.map.depthTexture },
+    farLight: { value: wide.matrix },
+    nearLight: { value: near.matrix },
+    softShadows: { value: 1 },
+    dither: { value: 0 },
+  }
+  let dirty = true,
+    revision = null
+  const capture = (scene, lens, id) => {
+    if (id === revision && !dirty) return
+    revision = id
+    const background = scene.background,
+      prior = lens.visible
+    lens.visible = false
+    scene.background = null
+    const list = []
+    scene.traverseVisible((o) => {
+      if (!o.isMesh) return
+      const previous = o.material
+      list.push([o, previous])
+      let shadow = mat
+      if (previous.alphaTest > 0 && previous.map) {
+        if (!cutouts.has(previous))
+          cutouts.set(
+            previous,
+            new T.MeshDepthMaterial({
+              side: T.DoubleSide,
+              colorWrite: false,
+              alphaTest: previous.alphaTest,
+              map: previous.map,
+            }),
+          )
+        shadow = cutouts.get(previous)
+      }
+      o.material = shadow
+    })
+    try {
+      if (dirty) {
+        renderer.setRenderTarget(wide.map)
+        renderer.render(scene, wide.camera)
+        dirty = false
+      }
+      renderer.setRenderTarget(near.map)
+      renderer.render(scene, near.camera)
+    } finally {
+      renderer.setRenderTarget(null)
+      for (const [o, m] of list) o.material = m
+      scene.background = background
+      lens.visible = prior
+    }
+  }
+  return {
+    uniforms,
+    capture,
+    dispose() {
+      mat.dispose()
+      wide.map.dispose()
+      near.map.dispose()
+      for (const m of cutouts.values()) m.dispose()
+    },
+  }
 }
 
-export const diskShadow=`
+export const diskShadow = `
 uniform highp sampler2D nearMap;
 uniform highp sampler2D farMap;
 uniform mat4 nearLight,farLight;

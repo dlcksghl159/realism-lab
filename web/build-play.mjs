@@ -11,7 +11,7 @@ import { strict as assert } from 'node:assert'
 const root = new URL('../', import.meta.url)
 const src = new URL('web/bar/', root)
 const dest = new URL('docs/play/', root)
-const bake = new URL('.local/bar-play/site/bar/', root)
+const bake = new URL('.local/bar-play/bake/', root)
 const game = [
   'machine.glb',
   'kitchen.glb',
@@ -20,6 +20,7 @@ const game = [
   'board.hdr',
   'fill.png',
   'foam.rgba',
+  'pigment.bin',
   'display.rgb',
 ]
 const update = process.argv.includes('--assets')

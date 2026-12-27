@@ -58,6 +58,14 @@ In the [21-second film](https://dlcksghl159.github.io/realism-lab/media/light/mo
 
 **Where does the shortcut break?** Blending four recorded lighting states beat the nearest state in all 30 view-level summaries, yet 134 of 540 individual bounce-light targets got worse. [Move the light](https://dlcksghl159.github.io/realism-lab/light.html#window), [run the dye experiment](https://dlcksghl159.github.io/realism-lab/flow.html#transport) or [reproduce the tests](studies/light).
 
+## Where would you spend 365,000 triangles?
+
+[![Inspect the espresso machine at the same camera position in wireframe and in the game.](docs/media/play/triangles.webp)](https://dlcksghl159.github.io/realism-lab/mesh.html)
+
+[Rotate the mesh](https://dlcksghl159.github.io/realism-lab/mesh.html) or [jump to its weakest shot](https://dlcksghl159.github.io/realism-lab/mesh.html?pose=breakfast-1&mode=2). Keeping extra triangles on the controls helped the dial and hurt five of eight early views. Spending them where the visible surface changed cut mismatched rays by a median **97.61%** against uniform simplification on 64 new views of this room. [How we counted](studies/play/geometry.md) · [Get the machine](https://github.com/dlcksghl159/realism-lab/releases/download/v0.6.0/bar-05.glb) · [Try your own scene](skills/realism-lab/references/geometry.md)
+
+**Does it hold up in motion?** [Scrub the metal highlights](https://dlcksghl159.github.io/realism-lab/lens.html#motion). On one track a filter reduced color error by 37% but made the change between frames 15% less accurate. We [kept the engine filter](studies/play/highlights.md).
+
 ## Take one technique
 
 | What you notice | Try it | Use it in your game |
@@ -69,6 +77,8 @@ In the [21-second film](https://dlcksghl159.github.io/realism-lab/media/light/mo
 | A liquid loses detail | [Compare the wake](https://dlcksghl159.github.io/realism-lab/flow.html#cup) | [Audit the return path](studies/light/dye.md) |
 | A tire floats above the floor | [Scrub a wheel turn](https://dlcksghl159.github.io/realism-lab/ground.html) | [Measure the support gap](studies/ground) |
 | Blades leave a trail | [Compare motion histories](https://dlcksghl159.github.io/realism-lab/lab.html#motion) | [Find a bad history sample](studies/motion) |
+| Light leaks under the counter | [Isolate the lighting passes](https://dlcksghl159.github.io/realism-lab/lens.html) | [Check visibility and cost](studies/play/rendering.md) |
+| Geometry pops when you move | [Compare 64 views](https://dlcksghl159.github.io/realism-lab/mesh.html) | [Build a triangle budget](skills/realism-lab/references/geometry.md) |
 | Metal looks like plastic | [Change one channel](https://dlcksghl159.github.io/realism-lab/lab.html?scene=desk#compare) | [Audit the material](skills/realism-lab/references/surface.md) |
 
 [![A box lifts a rolling tire while the mesh stays in contact. Open the frame controls.](docs/media/ground/turn.webp)](https://dlcksghl159.github.io/realism-lab/ground.html)

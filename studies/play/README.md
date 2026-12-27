@@ -48,6 +48,7 @@ From a second terminal, on a machine with hardware WebGL 2, run the following.
 ```sh
 node tests/front.mjs
 node tests/player.mjs
+npm run test:studio
 ```
 
 Use `node web/build-play.mjs` after editing [the game source](../../web/bar). This rebuilds the HTML, CSS and JS using the existing meshes and lighting. The optional `--assets` switch is for a new local bake only. The WebGL code uses the shader chunks of the pinned Three.js build. Check every insertion on upgrades.
@@ -57,12 +58,12 @@ Use `node web/build-play.mjs` after editing [the game source](../../web/bar). Th
 The footage is recorded from the WebGL build at fixed playback times. It is independent of machine performance. The test harness drives the same actions as the interface. It does not simulate hand movement or network delay. Camera changes are directed cuts. The separate stills use a settled camera.
 
 ```sh
-node studies/play/take.mjs
-python studies/play/video.py --encode
-node studies/play/take.mjs --clean
 node studies/play/cover.mjs
 node web/build-play.mjs
 node web/identity.mjs
+node studies/play/take.mjs
+python studies/play/video.py --encode
+node studies/play/take.mjs --clean
 ```
 
 FFmpeg and ffprobe are required for encoding and video verification. The script checks the frame hashes, browser state, stream metadata and decoded frames. The short README animation is an excerpt of the clean pass. To generate it, use the following from the repository root.
@@ -73,6 +74,10 @@ ffmpeg -framerate 30 -start_number 37 -i .local/bar-play/takes/room/%04d.jpg -vf
 
 ## Research record
 
-The [timing experiment](input.md) includes a counterexample and a rerunnable numerical test. Separate plans cover [mesh allocation](mesh-plan.md), [distance limits](distance-plan.md), [new views](allocation-plan.md), [lighting](image-plan.md) and [highlight motion](glint-plan.md). A plan fixes a question and a decision rule. The existence of a plan does not establish a result.
+- [Why can two identical inputs get different scores?](input.md) Move the same press across a delayed handler, a pause and a scoring boundary.
+- [Where should the triangles go?](geometry.md) Try the [interactive inspector](https://dlcksghl159.github.io/realism-lab/mesh.html), find the failure on the plate and test an allocation.
+- [Which light matters?](rendering.md) Inspect [ten views](https://dlcksghl159.github.io/realism-lab/lens.html), switch off a single input and compare the cost of a still with a moving frame.
+- [When does a better still make a worse highlight?](highlights.md) Scrub [the moving crops](https://dlcksghl159.github.io/realism-lab/lens.html#motion) before adopting a filter.
+- [How to rebuild](rebuild.md) covers hardware, image archives and the source-to-game pipeline.
 
 [Asset credits and licenses](../../ATTRIBUTION.md) · [Report a problem](../../CONTRIBUTING.md)

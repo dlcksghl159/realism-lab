@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Which triangles matter? · Realism Lab</title>
+    <meta
+      name="description"
+      content="Orbit a café in 3D. Pick a part, inspect the wireframe and see what survived a 70% cut to the triangle budget."
+    />
+    <meta name="theme-color" content="#10110f" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/mesh.html" />
+    <meta property="og:title" content="Which triangles matter? · Realism Lab" />
+    <meta
+      property="og:description"
+      content="Study a working game scene at 84 angles. See where 365,000 triangles went."
+    />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/media/play/realism-lab.jpg"
+    />
+    <link rel="preload" href="fonts/barlow.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="front.css" />
+    <link rel="stylesheet" href="lens.css" />
+    <link rel="stylesheet" href="mesh.css" />
+    <noscript
+      ><style>
+        .live,
+        #slice,
+        #tools {
+          display: none;
+        }
+        .pair {
+          grid-template-columns: 100%;
+        }
+      </style></noscript
+    >
+    <script type="module" src="mesh.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#inspect">Skip to comparison</a>
+    <svg class="defs" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
+      <symbol id="handle" viewBox="0 0 28 24"><path d="m9 8-4 4 4 4m10-8 4 4-4 4" /></symbol>
+      <symbol id="wide" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5" /></symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <path d="m9 15 6-6m-8 3-3 3a4.3 4.3 0 0 0 6 6l3-3m4-6 3-3a4.3 4.3 0 0 0-6-6l-3 3" />
+      </symbol>
+    </svg>
+    <header class="frame">
+      <a class="wordmark" href="./"><img src="mark.svg" alt="" width="37" height="37" />Realism Lab</a>
+      <nav aria-label="On this page">
+        <a href="#inspect">3D viewer</a><a href="#results">Results</a><a href="#kit">Files</a>
+      </nav>
+      <div class="links">
+        <a href="play/" class="install"
+          >Play the game <svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main class="frame">
+      <div class="lightTitle">
+        <div>
+          <div class="folio"><span></span>Morning Shift &nbsp; / &nbsp; Geometry study</div>
+          <h1>Which triangles <em>matter?</em></h1>
+        </div>
+        <p>
+          We cut a café from 1.22 million triangles to 365,000. Compare two ways of spending the same
+          budget, down to a single knob.
+        </p>
+      </div>
+      <div role="status" id="alert" hidden></div>
+      <section class="pair" id="inspect" aria-label="Compare simplified meshes">
+        <div class="images">
+          <div id="board" class="optical">
+            <div class="wipe" id="wipe">
+              <img
+                src="media/mesh/counter-count.webp"
+                width="768"
+                height="432"
+                alt="Visibility allocation with a few remaining errors on the table"
+              />
+              <img
+                id="a"
+                src="media/mesh/counter-uniform.webp"
+                width="768"
+                height="432"
+                alt="Uniform reduction with errors on the wall, plant, canisters and cloth"
+              />
+              <canvas
+                id="scene"
+                width="1"
+                height="1"
+                hidden
+                tabindex="0"
+                aria-label="Café model. Drag or use the arrow keys to orbit, plus and minus to zoom, R to reset. Tap an object or use the part list."
+              ></canvas>
+              <div class="flag left" id="left">Uniform</div>
+              <div class="flag right" id="right">Visibility</div>
+              <div
+                id="slice"
+                class="rule"
+                tabindex="0"
+                role="slider"
+                aria-label="Reveal the left mesh"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="48"
+              >
+                <div>
+                  <svg aria-hidden="true"><use href="#handle" /></svg>
+                </div>
+              </div>
+              <span role="status" class="pending" id="pending" hidden>Loading meshes…</span>
+            </div>
+            <div class="options" id="tools">
+              <div class="caption">
+                <strong id="where">Counter</strong><span id="hint">Drag to compare</span>
+              </div>
+              <div class="utilities">
+                <button class="live" id="out" title="Zoom out" aria-label="Zoom out">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+                </button>
+                <button class="live" id="in" title="Zoom in" aria-label="Zoom in">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
+                </button>
+                <button
+                  class="live"
+                  id="reset"
+                  title="Reset camera and selection"
+                  aria-label="Reset camera and selection"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M4 11a8 8 0 1 1 2 7M4 5v6h6" />
+                  </svg>
+                </button>
+                <button
+                  id="open"
+                  aria-label="Expand comparison"
+                  title="Expand comparison"
+                  aria-pressed="false"
+                >
+                  <svg aria-hidden="true"><use href="#wide" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="live" id="views">
+            <label for="pose" class="sr">Camera position</label>
+            <select id="pose"></select>
+            <div class="seg triple" role="group" aria-label="Display mode">
+              <button data-mode="0" aria-pressed="false">Clay</button>
+              <button data-mode="1" aria-pressed="true">Wire</button>
+              <button data-mode="2" aria-pressed="false">Error</button>
+            </div>
+          </div>
+          <div id="static" class="seg triple" hidden role="group" aria-label="Reference camera">
+            <button data-still="counter" aria-pressed="true">Counter</button>
+            <button data-still="pressure" aria-pressed="false">Gauge</button>
+            <button data-still="breakfast" aria-pressed="false">Breakfast</button>
+          </div>
+          <div id="key" hidden>
+            <span>Group changed</span><span>Depth shifted &gt; 0.5 mm</span
+            ><span id="mask" hidden>Machine outline</span>
+          </div>
+        </div>
+        <div class="panel live">
+          <div class="line">
+            <span id="index">Mesh inspector</span>
+            <button id="share" class="share">
+              <svg aria-hidden="true"><use href="#link" /></svg><span>Copy link</span>
+            </button>
+          </div>
+          <div class="fields">
+            <label for="pair">Compare</label>
+            <select id="pair">
+              <option value="uniform-count">Uniform vs visibility</option>
+              <option value="guarded-count">Distance cap vs visibility</option>
+              <option value="source-uniform">Original vs uniform</option>
+              <option value="source-guarded">Original vs distance cap</option>
+              <option value="source-count">Original vs visibility</option>
+            </select>
+            <div class="line">
+              <label for="part">Object and material</label><button id="clear" hidden>Clear</button>
+            </div>
+            <select id="part">
+              <option value="0">Whole scene</option>
+            </select>
+          </div>
+          <div class="readout" aria-live="polite">
+            <div class="rubric">Triangles <span id="rate"></span></div>
+            <div class="measure">
+              <span id="before">365,264</span><svg aria-hidden="true"><use href="#arrow" /></svg
+              ><span class="chosen" id="after">365,257</span>
+            </div>
+            <p id="diff"></p>
+            <p id="story">
+              Tap the cloth, the gauge or a bottle to see its share. Drag to orbit the room.
+            </p>
+          </div>
+          <a href="#results" class="methodLink">See the 64 test shots ↓</a>
+        </div>
+      </section>
+      <noscript
+        >The images above compare the counter. Orange marks changed groups and blue marks depth error.
+        Turn on JavaScript for the interactive view.</noscript
+      >
+      <section class="finding" id="results">
+        <div>
+          <div class="folio">01 &nbsp; / &nbsp; Camera test</div>
+          <h2>How much moved?</h2>
+          <p>
+            We chose the geometry using eight camera positions. Then we moved each camera eight times.
+            With the same triangle budget, the visibility method reduced the fraction of mismatched
+            samples by a median of <b>97.61%</b> against uniform reduction.
+          </p>
+          <p>
+            A mismatch means the front object or material changed, a surface disappeared, or its distance
+            changed by more than 0.5 mm. Each shot samples <b>768 × 432</b> rays. Thin parts with similar
+            colors can trigger a mismatch that you barely notice.
+          </p>
+          <p>
+            The 3D error view uses the device's depth buffer at the current angle. The figures here come
+            from offline rays at the saved angles. Both skip the transparent crystal and treat leaf cards
+            as solid. Neither measures frame time or player preference.
+          </p>
+        </div>
+        <div class="graph">
+          <div class="line"><b>64 new views</b><span>Lower is closer</span></div>
+          <div id="legend"><span>Uniform</span><span>Visibility</span></div>
+          <div id="chart"></div>
+          <p id="chartCaption">Median share of samples that changed, by camera family.</p>
+          <div id="report" hidden></div>
+        </div>
+      </section>
+      <section class="finding" id="lesson">
+        <div>
+          <div class="folio">02 &nbsp; / &nbsp; Production note</div>
+          <h2>The price of a crease.</h2>
+        </div>
+        <div>
+          <p>
+            A second optimizer spent <b>3,028 more triangles</b> on the folded linen. Its estimate
+            improved by less than a tenth of a percent. Reassembled, it made 53 of the 64 test views
+            slightly worse.
+          </p>
+          <p>
+            Changing the cloth alone saved 164.5 weighted errors on eight calibration shots. The estimate
+            was 299.5. Measuring each group while all the others change can misprice it. Always test the
+            assembled scene.
+          </p>
+          <a
+            class="methodLink"
+            href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/play/geometry.md"
+            >Inspect the 21 swaps ↗</a
+          >
+        </div>
+      </section>
+      <section class="data" id="kit">
+        <div class="folio">03 &nbsp; / &nbsp; Try it on your game</div>
+        <h2>Bring your own geometry.</h2>
+        <p>
+          Record the same cameras at several levels of detail. Feed their object IDs and depths to the
+          skill, set a triangle cap, then test its picks on a fresh route.
+        </p>
+        <div class="downloads">
+          <a
+            href="https://github.com/dlcksghl159/realism-lab/releases/download/v0.6.0/visibility-example.zip"
+            >Example passes <span>3 angles · 0.86 MB ↓</span></a
+          >
+          <a href="https://github.com/dlcksghl159/realism-lab/releases/download/v0.6.0/bar-05.glb"
+            >Espresso machine <span>glTF · 5.8 MB ↓</span></a
+          >
+          <a href="lens.html">Compare lighting <span>Explore the same room ↗</span></a>
+        </div>
+      </section>
+    </main>
+    <footer class="frame">
+      <a href="./" class="wordmark"><img src="mark.svg" width="28" height="28" alt="" />Realism Lab</a
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
