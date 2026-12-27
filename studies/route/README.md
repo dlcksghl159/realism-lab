@@ -75,7 +75,8 @@ The first command after installation runs the independent camera test and decode
 Run these commands in order in a disposable checkout. The [asset fetcher](../fetch.py) requires explicit download and checks the locked source files. The seven CC0 material sets total about 61 MB. See [attribution](../../ATTRIBUTION.md). All intermediate scene and experiment files go under `.local/route`. The full lighting test allocates several GB of memory. For example its 512-sample hit and barycentric arrays alone use about 1.90 GB. Set `OPENBLAS_NUM_THREADS` to 1 to match the recorded numerical runs.
 
 ```sh
-python studies/fetch.py route --download --check
+python studies/fetch.py route --download
+python studies/fetch.py route --check
 python studies/route/plates.py
 python studies/route/tracks.py
 node studies/route/make.mjs

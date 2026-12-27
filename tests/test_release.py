@@ -138,6 +138,37 @@ class Release(unittest.TestCase):
         scopes = Counter(row["scope"] for row in notes)
         self.assertEqual(scopes["clip"] + scopes["krclip"], 110)
 
+    def test_documented_download_commands(self):
+        """Parse documented source selections with the actual CLI. Never touch the network."""
+        import contextlib
+        import io
+        import runpy
+        import shlex
+        from unittest.mock import patch
+
+        script = ROOT / "studies/fetch.py"
+        run = runpy.run_path(str(script))["main"]
+
+        def blocked(*args):
+            self.fail("Download attempted by an offline test")
+
+        count = 0
+        for page in (ROOT / "studies").rglob("*.md"):
+            for line in page.read_text(encoding="utf8").splitlines():
+                if not line.startswith("python studies/fetch.py "):
+                    continue
+                count += 1
+                args = shlex.split(line)[2:]
+                with (
+                    self.subTest(path=page.relative_to(ROOT), command=line),
+                    patch.object(sys, "argv", [str(script), *args]),
+                    patch.dict(run.__globals__, verify=lambda *_: True, download=blocked),
+                    contextlib.redirect_stdout(io.StringIO()) as stdout,
+                ):
+                    run()
+                    self.assertIn("sources,", stdout.getvalue())
+        self.assertGreaterEqual(count, 10)
+
     def test_published_grid(self):
         source = ROOT / "studies/filter/snapshot/measurements.csv"
         with source.open("r", newline="", encoding="utf8") as f:
