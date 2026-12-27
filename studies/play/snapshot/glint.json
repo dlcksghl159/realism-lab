@@ -1,0 +1,4465 @@
+{
+  "acquisition": {
+    "js": "fce09ba3aa63dcf8363d2c4adf82deabde3fdc7cc23255c1a7160bb7794a971d",
+    "files": {
+      "alcove.hdr": "928b06e18e5af3ba21d566db9f23c9c4c00357dc4f8c0568df809b3078c85a2b",
+      "board.hdr": "4a1aa1a30714cc9f88fa47985381820a4043030a2a14968cc05a368292fab5fb",
+      "display.rgb": "768f05fde3b57a76e92ad76d8beb5b2245aeab6e66dbcb278580822bd1c910fd",
+      "fill.png": "8b3cd61832283b000e2da62f12d80402d9f39d5860d0d84e0060833bc4bfbe9a",
+      "foam.rgba": "5a7569a208bc531738a43efb4441700f67a85895949a4032713404bc1481a646",
+      "kitchen.glb": "6f14c4855bb6dc37e8738b64b0449d9345efd169b83713820886b610fef26481",
+      "machine.glb": "4130ba7825a5e42ed9802ffb9307f05d6c71c7cf6e2038ff17d53a09fd2633a6",
+      "pigment.bin": "a00bdd5a6fef897b72c3496282382b0aca368fc72d04037b71ba409272426be0",
+      "room.hdr": "52f0a3dea6f0c3db2f452abe276bbe00649a203d0399847fe378e892cfc8054b"
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "initial": {
+      "crystal": 1,
+      "coordinates": 1,
+      "smoothing": 2,
+      "patchVisibility": 1,
+      "conform": 1,
+      "contrastOcclusion": 0.82,
+      "softShadows": 1,
+      "dither": 0,
+      "useFill": 1,
+      "tableMap": 1,
+      "proxy": 1,
+      "parallax": 1,
+      "localMirrors": 1,
+      "ambientOcclusion": 1,
+      "detail": 1,
+      "lens": 1
+    },
+    "browser": "145.0.7632.6",
+    "views": "b211a40c5e8864ba8db0615d05e9ba62973a4d531e21d8c2aea1b8a041734d09",
+    "methods": {
+      "engine": {
+        "smoothing": 0
+      },
+      "limited": {
+        "smoothing": 1
+      },
+      "isotropic": {
+        "smoothing": 2
+      },
+      "directional": {
+        "smoothing": 3
+      }
+    },
+    "samples": [
+      0
+    ],
+    "rows": [
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-00",
+        "sha256": "877a74f5c04c050e07a3260fff5410958dcbb2bfb1477106ea8f1c3b70730166"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-01",
+        "sha256": "b717a0d0c16c87d6dc9dec7b727bb45d998fb7725e3e1bf29e786f9884ea91c7"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-02",
+        "sha256": "4d3d8583d2022eb432e21df4b3f2a0b94169a5da1889f96e08594e06862e9fca"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-03",
+        "sha256": "1a28619f7a6776b2ff4ca2490a7d4b8beaf4a857e6fd0f97247b1d87cd1641b9"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-04",
+        "sha256": "e34642fa1889393b64adf1c50738df58d4f0b350702bb4daf5d9113e1af364d6"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-05",
+        "sha256": "c5fd3eec4623d2aff0e0ca95aca88b4c25e95a04fd691db16642dec44c0bae5d"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-06",
+        "sha256": "fb1c406e9d1c93429a950a7c8e6e3967b42889a3072fd0d8b05688523f285f8c"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-07",
+        "sha256": "b8b3e5f99f89341eb1f8e77e18f39440a185f234e3ea7a968832566910763adf"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-08",
+        "sha256": "50aec229edd0e4d794036fddbdc63b8b4ad43d73339f0c9439c3955e8fc86d74"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-09",
+        "sha256": "f6060bbb78c6acafa8472fbf112e2d27cbe0f82b978f47ec3b6a106779f74196"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-10",
+        "sha256": "4f3273b704b6eb524ab4babe6f128070435c797372c6104da024faa38e64c760"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-11",
+        "sha256": "59ac440373c195bd7e6511d08344adb164f3349a8016ba64bd3f22cc1177f992"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-12",
+        "sha256": "699df1c67517b39f52ff9900e3068c1842fc68218d896a945f69a1e00727a6d5"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-13",
+        "sha256": "7129fe15d688528900b7b9e4904be6f24654ab1766253c0a07fd82efdb440d3b"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-14",
+        "sha256": "97737e9a6fc4040cb90c81721d36d3df2773fca8684725fb99823783a0dc0939"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-15",
+        "sha256": "ebe8e653b0f47c71b9903594e7e4a1e6823c53bf4da80e22e7525d79468e03f7"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-16",
+        "sha256": "f4dc920feb4c56fe77bf0d5c0f984784f3f647d1c4cdd0f64a2e55f663d1b8d6"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-17",
+        "sha256": "fff7ff0648047168d710bccc3f5b9941ce34bb2955f43e466547472ad9dba80b"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-18",
+        "sha256": "55e1dfc6230479fd7b4e7609895caecf91c568affe4406a4de9deb0fbbaddaf6"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-19",
+        "sha256": "0f68e4752c80cace19a92722302365a7897d1923b04afa600c9ef3d95a8d3f91"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "grate-20",
+        "sha256": "6d431ab0cdbd68266b17ca11e88651ee19e4f49d819b6efb732edb4f4171bb05"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-00",
+        "sha256": "de0e1a8731b9c3ea5cc0c58d41bcbf95445a0cdbee211da5463238915232b44d"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-01",
+        "sha256": "832978a214bb7e42b0af0f716213967a32e2b3d7db02fb5acc8a779281a5d2bf"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-02",
+        "sha256": "1b92e0633aa0a1fa447c3dec54ce38419c767643a55e72b9e096700e41eba6bb"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-03",
+        "sha256": "d59128f5d109aaa69ba789618fdd520b78daff16a310f735bbeb6730f073d299"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-04",
+        "sha256": "c0ec6cb48dafe9d5bf5ed866e6ee6b49b5904bc769907af728d32f6056997f02"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-05",
+        "sha256": "3d7f41ec2a9a754687ac8b40d30050a1e22ec3fa9ea87d2c003a2802796275ed"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-06",
+        "sha256": "559eb982cdc58e73c80f81a36c2fe8b7ae19dcb67cfec69428e121c3a38710f6"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-07",
+        "sha256": "f345f5a6dfd3559c689b8b56d03f80d533007e94b2aa7f97227c9e6fbaced5e0"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-08",
+        "sha256": "cde4f088a57e1951dcbf2591adb686ce1dea01c2b8910f633ef74c1f9385f15e"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-09",
+        "sha256": "c4f1ce48ad7e6f7ceb26710c3dd34b8e97a582ec7f3ff076aeb738f3d72297b1"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-10",
+        "sha256": "3c865fbbe1ff96ca6b3a39d2df40e34a85c38d90efef5894e302411f3bc71f44"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-11",
+        "sha256": "e1e4d14731a1117adb219930da39cc478ba62348c6d51d344601dc66c2de8989"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-12",
+        "sha256": "953c87eb84ee2c7c716cba48732437b295303a4092f246a3ddd74fd24a31fb89"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-13",
+        "sha256": "848a8467c7028d350d40e0382ee0e91c537b1c26a54ed1d01941560327e27ac8"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-14",
+        "sha256": "319538f43ef634e4e48e4dd565d68f98d32095804f378e36c7f7edb72722dc35"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-15",
+        "sha256": "bc587be0a942f2b9596d535962590491726d9318f04a4cee1018d158b56d6d4a"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-16",
+        "sha256": "0c7f5bfb81d5e33fa426d1a0890cf9564462299a12c740c440b74bcac26cc064"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-17",
+        "sha256": "1352be279267ea9589ad35adbf6c7c0218e7a6f01989c41b1f9466603aa36163"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-18",
+        "sha256": "223fa76d2ae4e6858125c1453551eacb33472338324f2b5365aadfe1d3a6a477"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-19",
+        "sha256": "6d77e03401232159ae24ff16fb2e42410a2e71643678cf7d823a5a0781a5e6a7"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "gauge-20",
+        "sha256": "e937a45fec08552740d55bef77c6c7331d1e0be3442babde0c8c7c63dbc00aec"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-00",
+        "sha256": "cc705586476a4cbf102593deef91416e6110ce5a563091a7c654e7fb8235e166"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-01",
+        "sha256": "5fc36bcb6566d7f50da3276bfdeff5bcca246fb62fc65b5494dc8c40554582ec"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-02",
+        "sha256": "b7a1b714d4073d6c1e97f3b7582dc25cc3f726676c035103ac7da8db684a49c8"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-03",
+        "sha256": "798e7e444b3ea2c33af9002b26a16ed101add1c13d893330293746a49bf37739"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-04",
+        "sha256": "dc14894fc8fa9e4a515b8116094ccbfdb9e4396959b94b31a466ffbd27e34ed8"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-05",
+        "sha256": "021309e615b3d836fb44a0c45c0a2e5b3d7024bd7bcddef232b731cc2df5bb96"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-06",
+        "sha256": "1f54ca000f472f19e433ffad78da0ba76ef45211d9c0cba069046cbf6d919144"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-07",
+        "sha256": "c0129960c96c874be6f80b2d3281f575d39eea2a6ccef12e8386b3f9600c7fe7"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-08",
+        "sha256": "e810ff811c179477ea9d75213cc40c0aaf984bab8a98db11cba65c3024136df4"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-09",
+        "sha256": "fc1d42b144a0ce374b0858fcc62a44022df5398b4639c5474faad492cffd11b1"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-10",
+        "sha256": "056e3795dc8f2aec43efc956c86cf871309387cf3d729c465ecca7c1ac478907"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-11",
+        "sha256": "fd221e8dcfbffeed461f85a20449d003da54ec57d06172a6217b800c44461c98"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-12",
+        "sha256": "eba51d38fc6642fe3d050841c9e9a50a37d8da3db7e65ae21d3735f16cad912f"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-13",
+        "sha256": "f454e3ae192e8cdc55507548a0c47f7be7b00d87e787c9b1625eb20c01d3ad72"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-14",
+        "sha256": "9610e788a4712347348e76b6438e4fa9810e3b50f160ec4e3e2aab45bed25d08"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-15",
+        "sha256": "35e1f14bdec9db8f553680c7fe8bcf48e3a4cfc90346d8a004b3a10e1c7e2a42"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-16",
+        "sha256": "82d2994d6fe59d1ab5ce960f25e829733dfae514ad5a894c15b5375194e717c7"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-17",
+        "sha256": "ce1c49dca3bd82a90739adba79dad119005ad2d5aca15df3444e09a4f011903e"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-18",
+        "sha256": "aeea0f7f73a408dfb62dc7885ba763c4bd8ca2d47961812e1731c7f1eb32f583"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-19",
+        "sha256": "bb386b7b52e058f09c6c054b88190234d789f65fe0ae0c84372cdec8ca8222f4"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "nozzle-20",
+        "sha256": "fa58ae13fc681366079c4dc37f2ab35fe736382e068ef25d47addbae6581000c"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-00",
+        "sha256": "1ad4cfb53a4cbe0071f25abbc0d1cdfc265998f4f81c6c3bb52e859d6204090e"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-01",
+        "sha256": "9eea518d6bf68a7f68aee7dfc3ce029f87b60c2dd3355b12be0c8689b3c2ea46"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-02",
+        "sha256": "e5abcaab7cf5e9e2872f33bd702ba7202c3ce0ce4a318a5c3202e751b8fe4ca5"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-03",
+        "sha256": "b52e4d23d9ca8f941bf3a36bbcee3cd8a5cf9201eb6c7316771325208172ac5f"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-04",
+        "sha256": "d4257a694ed58a452c35bbdc7167539ac7718939508bdbaf5b5226b1d8aad516"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-05",
+        "sha256": "2496bc8989f3a9cdaece414c8b2e62057e8bb2b1a56d27057f61622d4c15b757"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-06",
+        "sha256": "d6276a4961e514ab940e6cfed26e6ff58dcca0a65944e1e533dd54b10d28b3ac"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-07",
+        "sha256": "ee400e3342300b4cd8bf796337e2aafeda38617d8787552d2483da5f0e2da26b"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-08",
+        "sha256": "eba88c76bad7097745f138ac5c1dee10b264dc9e88149f81b9c98976d6f2115e"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-09",
+        "sha256": "8cef12acca6470264f5a19cbdc7384276bbd460a733341a8b272558c1e2387f2"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-10",
+        "sha256": "6b7e574c91b9390042bdc22d08a5a631aa21f8879b0251d96a75fd9ce867b854"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-11",
+        "sha256": "68bc7d01d5eade12676fa16043b75f6251c96b88fd5b3cc986c4f9d228731e8d"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-12",
+        "sha256": "2cf1707664ea03b151716c3d3415139cf92f1d472fcadcd902f45102e7a34dda"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-13",
+        "sha256": "ebdfcf2322f9d954f5848295bef08595af485c1fad032710a9c60c0fbd16b09e"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-14",
+        "sha256": "2f1248fb3745d5a9a8723734de164ae64e4def1f5d61b633b4e1e3915a37fe77"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-15",
+        "sha256": "b3b32a80a02c384f4c3d85c09cfb221a7b98bfcb525332497237fc84822d2296"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-16",
+        "sha256": "d7d0dd0a1c8a49e3c8ef8d6162440559c15bdc4077907dd67585d4e6f6d97365"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-17",
+        "sha256": "0a78c2cf2ef937b2f55cb4bb4b9bb3bc381e27cf9b4227ab0006434aac28912f"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-18",
+        "sha256": "5977053058cdfa89fcdc26badd1c4d6bc69aba1d242437d8be43408d2b69b5b2"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-19",
+        "sha256": "5ec04f2f8ef2fabd6012bb3fa51db89507f1bc658e8c557e65e201a772879a57"
+      },
+      {
+        "method": "engine",
+        "n": 0,
+        "id": "spoon-20",
+        "sha256": "0c80b602aff2a73f775ff8ceb564be211ee50ee7f2fe53d42c5d344cca14f0f9"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-00",
+        "sha256": "b5052fd2d2e16325ca2d7dde3cda092b232a997fab4f8eeeb29108ecf4a4fed0"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-01",
+        "sha256": "350d70de34c077de92087b25b9d5a7001bd0b913c19c33ed6083f49fedacb558"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-02",
+        "sha256": "542f787a5990ca25c1f57a9e16595ce985969cdc44b556f2eacb3fc59111d2cf"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-03",
+        "sha256": "12cd1a440cc90c9781e6318f9e8d2e8ca3f17fd32ba0af55975441bea481d7b9"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-04",
+        "sha256": "bbf0d6f3d86399394d5ecf2bff3b9fa5b77e72d25023a829290ef6283b79d7ae"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-05",
+        "sha256": "05af42f8f368bb83e47e92666a5ece618754e35a3b07579bf5bc0f81143aba46"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-06",
+        "sha256": "f7775b0016a348a7d751621ad0e4ab358e5fe1dd1b2a4f9109f4a7cb3409a70e"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-07",
+        "sha256": "97dada0f9a544784b2ec9ee3bf0836cacc3eaf3dc2efa53638056db8f571a8d1"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-08",
+        "sha256": "bf783e549680039628429273b0e345d92a67b886074588603f2665149d6f6f61"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-09",
+        "sha256": "60a2fc5b40036fcdfdf8fe272ac9d8190d5019c07b4ab957500ad6485019b64e"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-10",
+        "sha256": "a63698836e4055e865ac3a18ba8106c7695c5db978ca0946d5c255dfb2c3e7f8"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-11",
+        "sha256": "6540baaf4af9df676b6b8ab4139a1af93a30ea1b6470e099b639563c8566c84b"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-12",
+        "sha256": "516d70b61b0266b12560f6d8194459b43ae95e714427ce1695517ebe6dccf1b4"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-13",
+        "sha256": "861fa57ae39fd16ebae9429e75ddbd39ebf28e11dcea61830232069ffda35514"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-14",
+        "sha256": "eecbeb1cbb879cd459155f760d790af88dc88ea55191e055b5fc0edb3c7f9c3b"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-15",
+        "sha256": "cad69183a39479647bcc6d92124bb708686c7a3d95c5e2ff25911d8c46c816f1"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-16",
+        "sha256": "659df52eb77e8e974112539d4866e880af56ab57518d7dcea4c9c716138c384c"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-17",
+        "sha256": "fa3f98d74119997e23143eb7f6ca7d1127d7af64d0a68386cdee647d59690322"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-18",
+        "sha256": "dd09dc90a22f1c72fdb7a44c23fc4c11e7627d42576632b35fef2a5bdc3adb34"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-19",
+        "sha256": "4002075993735c58e87e92e29dde75488b5e88a8e1fb3576cb6a169c3b0362a1"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "grate-20",
+        "sha256": "5f08d39e7dfa4c95c5179e208adffefd5c704d2ab25adf1fa993da9f6848fb95"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-00",
+        "sha256": "abcbcefa65a6b1bf1e7bfaa9eb1d7f621cb85e7cd6ae0d8796fd5290cc7a5588"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-01",
+        "sha256": "71087e6286ecf598d3a44da8ee4b2fdfe2ce7eba843b3b3545470ec28a565c75"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-02",
+        "sha256": "06ab91f1bc1e92c4ee45f39142226a8a920617f938a8964f4f3217fe0dc1b45c"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-03",
+        "sha256": "497920814646c872ed927482279b1404027a72870579cf3f3d3efbf6ed287794"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-04",
+        "sha256": "92f868acbe999ded948d9432c697ff023e3d51324d17de6fd6b3d79c6935ce15"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-05",
+        "sha256": "8dcc8074d861d5482a40a6b1e8c919d39bbff601ba84425fc8ab37bd8d0fb1e0"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-06",
+        "sha256": "211440e59263aab2eebee3e32eb0476796d3b2495210b1675fd7c02b2444d1dd"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-07",
+        "sha256": "37618dd6b8f88fec7640c08f69de90527ade54162373c4d3d3600561993f990c"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-08",
+        "sha256": "cab87cac066079e0a3925e3f3ef1f457286f9f8379bffe3b748adb055c549fdd"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-09",
+        "sha256": "302b3087066dd9bc913cb5ca11e8982f18da9e830488e86a24ab19a310c973d3"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-10",
+        "sha256": "47ce571c862c08d57f8a391fa7391b36ca5a64ea142e7030bbcce6b32adbdde9"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-11",
+        "sha256": "310acdec8ecd9640113902c221820625191a726e69da1e2e3cb3f36b36a19cfd"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-12",
+        "sha256": "56c0cd2ae9f89c2e9a1ae384dc368514dfd978e2fc5a98349065d4d0c52308b4"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-13",
+        "sha256": "b2739ebd8a5a12e61dd9f50edc1faa3886c6a63cf449d57e01041f87f9dcbb63"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-14",
+        "sha256": "240d3aa12a3ff337e4bcf830077477ebdfe9742a3663590d4816e81cac5578c6"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-15",
+        "sha256": "8c884b3f7a97741144b56d598bf324d80b05dc6b537a7e4cbb9628e6bd7a665c"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-16",
+        "sha256": "c72ab999b655e144a58937a42a12cc31cd1ca27ca629a79f28d384c8ed53fd69"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-17",
+        "sha256": "50b44096374e4d5aeb6ae9262c0806fe146929a5580f2f34e164897f2f06a098"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-18",
+        "sha256": "a714924583a6b3d74d46494933574d0ddb47117163871669dd3093d9577ff554"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-19",
+        "sha256": "5ebf8df53e5a8fa4e3d1af3b2a30534365535217e5894b780b99d4391131e171"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "gauge-20",
+        "sha256": "a0305197031b634bb2f53ebe41f6b4156ed54e583dd7ed6bafb80433f838e29e"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-00",
+        "sha256": "5331db86287af0bf66fe79c1c1c2fcd89e3b28cfc4d6256499ab8394ca57e76f"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-01",
+        "sha256": "ac9f62cf15e3d14d915810d565afff16a7cd85ccaf7b68da80c061e092cdf8ed"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-02",
+        "sha256": "d04dd485c2de9f8f43871ac5e823dfbccf6cec5ef6c55a651f28ea9dd3bc8fbc"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-03",
+        "sha256": "b0927926ccceeea65b8d2996a50cd368a1fc6777c2a5e8a70208168c665d083b"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-04",
+        "sha256": "9d726be3c8a2e436fab3fb5b91bb7f8ddd9a2f319934fbea6c64206ef038a97f"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-05",
+        "sha256": "7dba91c8c3fd7ccc6181a6174a94035abfa4fb3f738b5dd954dc6854799d6d71"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-06",
+        "sha256": "dd0ed3b2a7e274eecc9d7d56bb1f2d72d21e729f3c78c6f0c3e0dd98ff2f3c4a"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-07",
+        "sha256": "b275e1811686c342564df1d0945d495893a64728acb215f556c9465baeaeab3e"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-08",
+        "sha256": "fda57b36bff167001c55a8e88d7d015db0827b4d728ef09f1711c68c2a36c01d"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-09",
+        "sha256": "1190c5370b9895cebbf1e2d1a6dff1833663c060945560622e68aab7aba222ca"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-10",
+        "sha256": "e5821c09c8c7c2f1f4c2d14aa7638bdaf63aa8418225d47d4d0d0b6b3eb5d11b"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-11",
+        "sha256": "ac3adcabfc113c3424873897d69014bfaec0b209d1eb8fba2b4ef01448087f9c"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-12",
+        "sha256": "54a81ae3110b61919ac4cb80aaea6eb25a33f02beae748816e6fcbb8dd50e2ef"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-13",
+        "sha256": "5055b1cea8c58d6c8f540ea2e60a01f612694e200c33ee06502e9b427450d4d3"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-14",
+        "sha256": "143819eb45bb82bc6b9fba83ed352501c8d285689f8c2a702f6f24e5c0304e55"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-15",
+        "sha256": "49ecd51e640f218c8f6fa2b7c566c731954aabe53d31312267fbc7fa43e0964c"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-16",
+        "sha256": "b92fed1562d94d46bbde575d430b0ca2e2097d39e07f6ae3da38b628f7049c8c"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-17",
+        "sha256": "e7ea42a4faca65b6534d05ea554d8ecb9331c266645bfb17cbe6609540f3a629"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-18",
+        "sha256": "1f74f8a56e4e107e6567712027fedf0e71b255c99987f8036c4212f885f985d4"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-19",
+        "sha256": "a9215b40456057771439ff5424d4f95bb6aa33df290b89721c40ba8942bb2bf4"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "nozzle-20",
+        "sha256": "a34720dd9d3b3b0cbe05636406552fd606bbdd123f70dd4d1b060486b1ffc65b"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-00",
+        "sha256": "e56d6df962782e466e6068b34a9b3ec4d869f88a12aa35f207792ec0ca294008"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-01",
+        "sha256": "9391bb8111d6a61a29eb0ac02b4c0afd42f2fc5789460be85b95e1ea1968e80a"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-02",
+        "sha256": "6f88781f01fc1e6127016715a66253784a1b531bac75db36b7eb9ab45a0177b4"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-03",
+        "sha256": "0c13c10afd1cc0aa3eb853f2a491092f39ab95179d411c1145c51ec42121d477"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-04",
+        "sha256": "a0ad533f67e7e36a581dca707837baca71202a9db50c5a8167ed65f9bab75dc2"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-05",
+        "sha256": "d6f6d65df4a94144e5f829b1acbc5d9cb31dc0aac49b997b1a4e6340317f67ac"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-06",
+        "sha256": "b4e5d516e28dee73621f15e258805d146a9778d8cf2d382b1608badca65e62e7"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-07",
+        "sha256": "33ce74291b043ec937a2aeae42ceef5f32a83f33b056fe8cc0f8ac9e11f6410b"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-08",
+        "sha256": "99a1cd05bf2ec50dbf51cdbe9539d32a3efcbf8212d97835cd1134c092458987"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-09",
+        "sha256": "42480e63c5752ea3a53da2d84b8a98c6b96bee17f414a1c54ad6da767b490b6d"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-10",
+        "sha256": "5e5d5bce7cc3519ed86355c86e034306212ba8f0a3dd910ac23f33bcdce0cefa"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-11",
+        "sha256": "644e859097d4c75ac4dda922f0029db5f787b5b6ca1ae611e28dcd157ed652a3"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-12",
+        "sha256": "54a3d0eafb7d4b4a4dea027d8a147886360ccb63ae5ed455866f58c7aeadc707"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-13",
+        "sha256": "79de9d5a22e89edad0d994ea3e04cbceb5a58835da5b9724074d3118eb6351c9"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-14",
+        "sha256": "5ba9f79b3d6700731a741bd496d9c909821796761b7235fc0252ba4541d9d193"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-15",
+        "sha256": "d003cdbb1d1d8ec3b9fa74010065cd0234bfbc4eca0c8d37bde25a0534766ccc"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-16",
+        "sha256": "799f0621b489d161490b1320c2e1fe2236bfd0ec409f5f5cd9dc12d37a5f8749"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-17",
+        "sha256": "b47893815e26f63fb6de92d7c664dd8ce12b71b2aa9ec61a421e3930004c9ff1"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-18",
+        "sha256": "0d251e31515ea0056a172c31f0e0c0517bd1c42037a9505b728f28a0d314975d"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-19",
+        "sha256": "73c37c1ccc3b9c01ccf1f00dfacca8d13d0bbcf37cbb5e93174cc597e46b9bd9"
+      },
+      {
+        "method": "limited",
+        "n": 0,
+        "id": "spoon-20",
+        "sha256": "51af7c7c7789b6a457a092d13e4e3ac6446adf751721810975e11b330ca386c5"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-00",
+        "sha256": "01cb8aa4e2c35cca59416570c46cba96eee567c39e860e55bef0316bf9f47038"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-01",
+        "sha256": "49cf39b9552ecf0c3edc321485caad221174544ec2ed63d0caec2d05c7742b85"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-02",
+        "sha256": "4a32a96e330f1e561c91d24739d4b7f3c0d28ac1ebaa2fdf6aeaa93edc93ed0e"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-03",
+        "sha256": "63b2ce9d9bcb28d61a651be68d1847facbb6260448751fd4bb9f7e6c5b1aa0db"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-04",
+        "sha256": "c3203748ad1093d5ec6c31f112595fc5a33201dbe877f11a37110043f718e415"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-05",
+        "sha256": "d81d12ea223bd89cb7b819f48d1d18292e2aafa22fa42ae47244db91bebfacc9"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-06",
+        "sha256": "00629f4841bdc65ffda8153bbf9ade7d4dc573190b33f97fa7fa51451601ce69"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-07",
+        "sha256": "8e354a6314a5a664681612c1ed12744ce2ab969dab7b029083be37c86bf4eb0c"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-08",
+        "sha256": "8eff31ab242c80d86ed6f056ec36fbd70c02beb336431e9ba834dbaa174d55b0"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-09",
+        "sha256": "d6700b4dfae5d5b3eaf7143045c779ff4eb4930ee2f06884fc16f63e2f900b01"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-10",
+        "sha256": "3dde21f6f7b83b8dc754fa1bcf30b8a02053021f3df36141c136f65dff69e2d3"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-11",
+        "sha256": "05d32aaf339d5cc99df6d1ffba36f32beaac9eee5b600d2dadd2c94d8bc8dd5c"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-12",
+        "sha256": "08ff0e6601e74ed0afcf269243640c0266f86f33baaeeebfaa1be7beab7e5ed6"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-13",
+        "sha256": "2ad9620ba7bdeded26cacc5a56dad75b456754861f3b57b18979adf26c0fe35e"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-14",
+        "sha256": "1b640e7c0d525f9445bf6a38480ee175e5f59fbdbf98e9d4f3a30ac63653fe62"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-15",
+        "sha256": "7a59abc70ad05c762faa82812bc6618b9b3a99a41500e4787699d0bc60de78aa"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-16",
+        "sha256": "409a475b87156394a28df5072c6c4295c158a93a38d6c3dd363d19397e884bd8"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-17",
+        "sha256": "796516b4117dcc529d8b15c304246f7851729da68b3a400eec9d9d9f5a9da4a8"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-18",
+        "sha256": "8401af6eba1db2c33a2fdba8d172ff0237cc147f561dfadbe15b9680bc95489b"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-19",
+        "sha256": "7bbee926e28318cba4f37925ea5d79f73a2ed65e907d0d6f62e53a4af1e332d8"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "grate-20",
+        "sha256": "163f4b6f9f3203fe70fd08f090b3e88efdc844493e6e064e3e7f4922ec872954"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-00",
+        "sha256": "3b8cdfc92521ef82abc161779248e3385d1a809ccf36d53b1aa4462c2dc421b3"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-01",
+        "sha256": "770c7dbb229c17e6dbec78c9d98b830a509a8c556319f65da3cf552f770d7a1c"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-02",
+        "sha256": "5bcd1b73b6944d89a898e6bbbbc069d1b8c7ea333ac2882ee5d6dca7a48a0327"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-03",
+        "sha256": "8f1dd585e6fd5b6c50be65431f70b85a2586c489ace0e72dd143cc840e963cc0"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-04",
+        "sha256": "00b4680cbcb57ec69ddc09bc541c9268db1207185fb90ed722199892c9bba8d6"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-05",
+        "sha256": "f624cc8a22ce2384b364e10b3dc019fccf79d921b1047e528ebc3050949e6717"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-06",
+        "sha256": "c9024269a54a6636af04ec98a6fcae41612b5d3a5ed9c68d0413efcca5e9c9f4"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-07",
+        "sha256": "628451b2c0df77bddc7004a3c93c7c7d4110db165933756010f5ff4721647f45"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-08",
+        "sha256": "28312719ee3a1d8c661d21713dc6986185673c33dd24cabcf323dea070e4accc"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-09",
+        "sha256": "a7b1c3fc4511ff05fba63fd77ee03f9ab632a03b1cd721f70e3e71c16e1690d4"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-10",
+        "sha256": "80c60ea194997cc5f62fd1780775d53492110ec4ea7778cab2a632bd7ea11514"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-11",
+        "sha256": "ac43907bbc4c45b2cc2945c27b9259757b52605cd69bd808749197a175309a7e"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-12",
+        "sha256": "a0ed1eecb5394e5cac6f20dc163e5058cc0f53301309080d75342cfc13c65509"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-13",
+        "sha256": "67e1d2fef58ae72588611ea2a99be0c5aa5b2f66a83296d4312646a6edf54c77"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-14",
+        "sha256": "c075c9671a4e1d6ceec198aa0dc6e583be32d106efe47016474333f196074eb3"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-15",
+        "sha256": "39f027ca78b6e9e5b944f9396c08cf7e30b01b47c6d88934230831245e5c80ba"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-16",
+        "sha256": "41a6e93f582b611e5855a482cbe214d8c04aed0c7f4ecd0da72976623bed4279"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-17",
+        "sha256": "5315fc3d2571085a285bcf4e83b85e5f09f0c6dc93b629428b0068f07f2ed023"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-18",
+        "sha256": "8b7eb631b95388a087417e3d72c858a267ce488e885fca9cfc5ceae03ede7a47"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-19",
+        "sha256": "0c782f495399598cfd7eaf73f3b7b4b989bd4a66886abd0e5b895a327c41b603"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "gauge-20",
+        "sha256": "16e906b1fa9f864b84ca7f34cec9eb341321c431ba9700dcd9536081aeb0d3e4"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-00",
+        "sha256": "17a7bc0bb418dde0dde1b3765c172ba5fe9001d423734b56e34d3e5806054126"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-01",
+        "sha256": "b90f1518792665ac0da960410394d92da01725a32907e98c86b9a7e7f57da4c0"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-02",
+        "sha256": "fa9c8d641299cb8fd21bb8b099d8d31b003b5c9027002e0b0de69347e975d98b"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-03",
+        "sha256": "243674469f338413d4e2b66b9b10c94f3919a4136304f2377d13c60e09d0776a"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-04",
+        "sha256": "0e0c087b34b50a1c4dfaf5e16d265c09d99495f805b323d3115b5dd1f02c451d"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-05",
+        "sha256": "5f4e0261cef613f56ad1505be755ff69cdb5c8c522e7d54829e88cfa3a6b8c43"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-06",
+        "sha256": "3ac9b8645396b082e391f21f25349c5388888f9d2ef00154d7078eed509f63e2"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-07",
+        "sha256": "90bb600366320bad24669c3b82df993dca629501bbd60dafa622939922cbf97c"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-08",
+        "sha256": "51b9bbb8033a421ab5c1cefca19149425b8e8749969d413bd8292c4a74a4ea4d"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-09",
+        "sha256": "c02ebec7f6ea0a4ffd9edb6860418213b348cb20e910f5298dad7a719c85c3ec"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-10",
+        "sha256": "91163aa55ccfe5c0281eae1dfb0aa47f36511bae90c95d85282671e053a2fda7"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-11",
+        "sha256": "a808799bad2ad01d80c7eb6daa8fbb3234b8dc031646e0aabc7c1fa313629af2"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-12",
+        "sha256": "132a5ad14a1a6a7b699a1aca7d561ea200818bddb9d22c4789b2681140c8eeb4"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-13",
+        "sha256": "de1030a1d2960ff2c456fd7a207b77fcfe9716979eb543ef8aebfb08f2104990"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-14",
+        "sha256": "2578b7d09e27f659ae93f0c9d67c490daf482ef719cf70680c09d78f18a0d7b1"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-15",
+        "sha256": "53ad6223961a822a4dbbc122921c9c97b0c32e7a2b63963978ab86d8c9749022"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-16",
+        "sha256": "c69dad2b0334c4a7d5f2be2510da8aab4626fbf13f31a33ffa4ee4731d758f4c"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-17",
+        "sha256": "ae25626c18384db4dd7bfadf9c75f1a8b5867631571bc5d74e25699ed5487acb"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-18",
+        "sha256": "fd8a0ea60be935a47ed8b1d6db7670f4d790fdbdd31be486b46721c771eb9cdc"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-19",
+        "sha256": "c47d7b79f6a70d799d5945a71013c0c35f73486b191ded9705afdc7bc97da32c"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "nozzle-20",
+        "sha256": "2e5aba6cc5bc4dad0d0e29d01e3da3c2ad4b3e29d647cfa9f0425f4613c7cd60"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-00",
+        "sha256": "cfbb12a7e5372fc71157b9f65fa84acdbb10f616750d5ac11a867f94cde44ea7"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-01",
+        "sha256": "f9eb8cf442cec4df81edb82d388eec4d222054eb142358a95c9d73d9e1fb9288"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-02",
+        "sha256": "c54f43a46ab05dba4d1e295a34a2d9ad2d1bfc3af7c323d533cae4462cf10e98"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-03",
+        "sha256": "9714ebc2371257c6a07038b18402f3aa2fb44991d690f710d61b3f90971cd6c4"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-04",
+        "sha256": "8eb2b936a045df9e637ddc3576ac09384a6457d0f39dce583105b3a159d89f2b"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-05",
+        "sha256": "b2ac955d3a39527a8a5d6814977696d3d1ad7cec7a19784162cf40047eeaa598"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-06",
+        "sha256": "e45c7f64212cd09cd578a6e73cd079340855428db70fb1f211c94f790edf3542"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-07",
+        "sha256": "256da117ab630d32d7b76ceec3657bc4dce0bfd54962d70e908caaa5fed0af43"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-08",
+        "sha256": "2bb3b2ef8596c792fe2ea0e2077442e9fc8dc55dba2d73fdb7f0be2e90ae61b4"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-09",
+        "sha256": "7c73f9a67b4084be12118f7b84fb45e15329437a25e496ca6241495fa0701f18"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-10",
+        "sha256": "d5f849a83dbff737a4cdd70dc0d763945a0b5d49304519e94789a447aeafcb89"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-11",
+        "sha256": "2ef1856963e086c5a32d8e6c3461e039c52b8ddf5e3d86a16afbcf8d670a2383"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-12",
+        "sha256": "e1eb139e8cce013a0d883acb3d1878efa54c0c53d70e5a4e485f4e0d75035942"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-13",
+        "sha256": "76e2cc7626d7db053e3c72fc1fa926b1f16282970c2184eecc1f155bf4111176"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-14",
+        "sha256": "b231b30c5e363bd38fb097905be8140cab16c60213827b6393207de15ddeb6dc"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-15",
+        "sha256": "f91b51271f614779545e5e173fd079993f1d837da9b6a2332e16229dbde437db"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-16",
+        "sha256": "ff007fadd456d6fd65051b034ba1593ed1352943f0b1ac79a45b4cb1932ae0cf"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-17",
+        "sha256": "fdae739c4339a92ab9df192e5ba08aff21b02cefb56d0963aa7d70d30be4b73c"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-18",
+        "sha256": "31ec556d98e1063aba88b54e1e4d8545b9a12b7be26db1697074967ae0cda242"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-19",
+        "sha256": "44d6ada0a4a920cf30ffaa488945424995ff01d3a9976a3cebb499e823313e42"
+      },
+      {
+        "method": "isotropic",
+        "n": 0,
+        "id": "spoon-20",
+        "sha256": "4c00f937a7dc26a6f9abc1e5e8c6e7f41e662a6a2471f4a0ff536704c4314c0d"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-00",
+        "sha256": "0c1c31901c35b0fcfbc98903536e336fa419c30b48fe7394719175f7828c84bc"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-01",
+        "sha256": "37892f7b8d48d441dc0dfb3a0c39a4ed3f201a802e8fce3fb721d6303bb7fc01"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-02",
+        "sha256": "5716d9cef8dcf75574eae2605eb9de60d4330107623ba8513c0c54ed656dbd2f"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-03",
+        "sha256": "2bfe0413b8b0061ac0eb69454fd5f2f64067b3a7427412f1c399daea513a8151"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-04",
+        "sha256": "670c8cbfd97347c8d8c5e4225498682bda58b508ec81fb98a02e7d716b202f27"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-05",
+        "sha256": "125bc6b0df0f3ff31a336ce9bc477167e827ba1486b771025aaa7592432ef767"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-06",
+        "sha256": "e5956a5005afc55dcf1674071491ec65175fbe1ef5c01625c2624dd8981ab290"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-07",
+        "sha256": "889e4e9bb4bab862d75034fcb97c79139088a5a32ce236483078ce90e85816fb"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-08",
+        "sha256": "946b3e480c21e0cae21dbda1f4898e3145ab724e11f6bb1c30daf27b33bbcc78"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-09",
+        "sha256": "0c957856a2c40e0087c12f9b658c04e8fa20a67bf977faeb293e7afd84629505"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-10",
+        "sha256": "ead7f30eac722a64aeb1d73fa15912c224adb4f114eb6c63ed88d1dcf748cdbd"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-11",
+        "sha256": "2c136b610cec0427562eeb4d21fd7ad1c6f85ee90eeb7cbb69816a7d608deb6e"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-12",
+        "sha256": "5f40c955839c710e0ce4d8e149a1b7141e59d87260977b43f0e8c84c40659683"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-13",
+        "sha256": "cdc4b7d4b33591b6748e15be4940bf70612552c1839606f247c82c8684e7d9f7"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-14",
+        "sha256": "51afdde330f5ae55d0ce6bf3ac9d5f771320a51cc9b5da3dc768e2dfc2145325"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-15",
+        "sha256": "835621c68c6f78f858ef2cf1d21cf228e99dffe97b6ccba4e13b03bb620ab38b"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-16",
+        "sha256": "cdfc2d7bea323b035e98648858b9dd0e65801bf98b390d29391697aa6f673c71"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-17",
+        "sha256": "808358e0682c9337b18f1314c9c9e3ec7d5d48749080a6906f07e539d3916c8d"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-18",
+        "sha256": "800769ece92e545155edaec7b230e22dfb7df6edbc45e8476f9e452716198117"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-19",
+        "sha256": "34d9d775c4e28cf437a1a740f91564e78528c266cc3e5e1a11455a6dde419081"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "grate-20",
+        "sha256": "f7c320d3fa9f0f337c91a044760dfafee2a355c76cc42fa606988c079eead9ae"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-00",
+        "sha256": "3557f7b46d464cc1840b879d6c8dd169c9c13be40d17a8695367a19ef1c8bc67"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-01",
+        "sha256": "57683a5ce22d257da351577e934777b51db3fdd2047efb094c5651fc4f636753"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-02",
+        "sha256": "187abd192ae6232a5c1bd9bbe3cf501868f3cb21408165d6fe50a3a7ac0433e6"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-03",
+        "sha256": "d1454064f62e26f8d34a75fe4d83bbaab185f30a3d58871637c51438b452181c"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-04",
+        "sha256": "2889872f40f2fd91bdc6c8a76aa5d56712faacb7a6bd4decf02c14876aadf06b"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-05",
+        "sha256": "ac90aed2fbb4968d2c0db69df9889b2272ad98c2027c91f91a44ab2a1be181d8"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-06",
+        "sha256": "b6328ac8972a635f4a2ee0ed17edeabc7ae1a282c822ba37670bdec6aa1943a2"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-07",
+        "sha256": "4a834168093def387849a58188616a3a8ef4ca8da99027c95640fbfa895fc243"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-08",
+        "sha256": "f6b6c4ec03fc8ac90279f8ea242a04a1947a2f89919b6c2d222b35024e0a0ebc"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-09",
+        "sha256": "1940965a7befdaffc580a6d2428180e7d8b2301f99d3755d625d38b65998aafe"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-10",
+        "sha256": "7ea4d37c93aac6b1ffc8b8d69a34a8cd9f802c458e61d465c3bf63728c14bea7"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-11",
+        "sha256": "bc6dc76d91cb9c105d985f48fc90fa5a1899684cb8dfd7f6de0e91cd1eea19b3"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-12",
+        "sha256": "cc679014cd163f288311c42a3fa2c26c7c6a98717b20925deb317b63ca5f7c03"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-13",
+        "sha256": "000054628fd56fef9751aad593f116df5328ee656fd78aa1d5d8ceaf8fe47596"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-14",
+        "sha256": "4ee7fd0ac777abc9670d80199a835538228e664dfb4e19c5fd7e9f459a02f99c"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-15",
+        "sha256": "acbf5e6a5706006fe6a3ba250b3a46520edd9b891a5b65ea54b0f9852418fc98"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-16",
+        "sha256": "da13429ed951571efc48ca83eeca23ce430e0d5d4d644b7fdae82c5b7e51b768"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-17",
+        "sha256": "06d16c45694388e1c2a71631f047dae451906b2ffe0b380dc1b67cd5d531a630"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-18",
+        "sha256": "dc0c0180b885546b4bc8968f7cafbef66d67413f0f9c9550b7746dc07c09260a"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-19",
+        "sha256": "37aaabf6f2132fcd84cd16607294702c5c425dda683ca7658e3f47931f31939e"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "gauge-20",
+        "sha256": "ac063c6df1528dc17f2df58c7e3e050a1b9891b489aaa15559e3f745168b59ed"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-00",
+        "sha256": "3a991bff96da26c9b4bd9819a93f0a3d8ec4892b881672d2b1e6e8c592f02beb"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-01",
+        "sha256": "02947d85c5948dc3bcfbb9296649c208ce7bed233fd4b8c5211803a26a9c5b61"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-02",
+        "sha256": "7e7ba37401c7b4e91f48f46a3bf6fc4e88b12c6bb37985798297a5933800b8a0"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-03",
+        "sha256": "1644c454cea1db01b41c12f89a2a0d4971cd8d83db05bd65c4c16bf61997f73b"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-04",
+        "sha256": "4fdce69bf7cfef97df1ab63229e69b2b0aeca192106d5584e17a7f420d563806"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-05",
+        "sha256": "ac53bc593ac860f91aef7133b86320d69c173dd392ec533caa240497c123c131"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-06",
+        "sha256": "8a3d3f40e8f670dcfaa054101a049279f43e6902d779b9e2acafe2012677342d"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-07",
+        "sha256": "39ec2a54d31c552c39f02c759f5f0991e45820ee45f0cdc4bffba1668617d9c7"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-08",
+        "sha256": "53c46e410af16efa764ee6d3a29045a7fc336cee83c67a754232b8ba980389a9"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-09",
+        "sha256": "1f5e2b26dfb40367deedd611cc1a8d573853dfcb5083331d94f164b18b452e20"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-10",
+        "sha256": "c7a47e1468dca96286bb4846b84c64a5cacdaf67413fd0aaf3f7de95556c744e"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-11",
+        "sha256": "95cd65364f608a6c1470da93a41767081e1c2134e9b59a7acf03a2d808be3146"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-12",
+        "sha256": "8b105f6fd395896d527f20ff8cbe8c5fd244ae2afb94ec886346c2512282754c"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-13",
+        "sha256": "04ce59ab082715c3b7929df811963fa6230d749d59822b74cc88fae8261b3b1a"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-14",
+        "sha256": "230d96d5331cebf74ee503e72b01ce28465d9aea1b385b819903f64c96428cf7"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-15",
+        "sha256": "5a0c3ecd1de9c4304724c800647052f6215b813079e0b9930c65207715f54d4c"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-16",
+        "sha256": "bbc117cd39f63df8c51f58662091e37150a8f02b4aa8b852128261cb09b1fe31"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-17",
+        "sha256": "92bddb734c0564a3348745f3e7cca0e615af637dfd8e95ee15adb70ac2059e3a"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-18",
+        "sha256": "020ae525c524150fa4587007506e138b431913f58c2e0de75d53febc2e3d68a9"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-19",
+        "sha256": "74bb2729768c5cd6b1cb2eb8638d82104656654ae2eed6e97c4f8c51e05384fd"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "nozzle-20",
+        "sha256": "a1e6b119a458ab4bed20eb2e974111819847b479f81ab2e3b9618e7c69540bbc"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-00",
+        "sha256": "08fec0b2729167eb128ff1a9ba7ce3c4ac21c6692a34808cf7f8ef6a8f51913e"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-01",
+        "sha256": "c8d000b665a5cfb83c8994e520c3743a4c8d12ddedc9d3e8c12582b782eed095"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-02",
+        "sha256": "68a61e278e89847549c5110cd5f71a5fea19ef92d3a2924fb131b13179864cc4"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-03",
+        "sha256": "cd7597b33492048d8fb04b057e0db0c275261785c923c08fd20cd7007849b1ae"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-04",
+        "sha256": "036d3ebd17bacba8cdbb2f1d5ff3ce6f9b497cc849b47edfdf30a7027a4ccb70"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-05",
+        "sha256": "4ead604d034fc8f334f6c1ecd2e607e9b07798f82358a48662fd7552d7fc360f"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-06",
+        "sha256": "6d1d30d73a49a40115ffeacdb125a0485f701ea23c5fe2f8fd646a27b4848bd4"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-07",
+        "sha256": "212f48d868d85c6d20901152b7826956a1b4033a30d98328ffdfbf7b87acbe1d"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-08",
+        "sha256": "cc2fa36a3b4ab56b487d277f327eabbe200de4159cce1dcaef4dd4adf27f30e8"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-09",
+        "sha256": "2e772fe06957b0f2ddf6404f05a828f5bfed850bee97afcb2cff6b95675d8cbe"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-10",
+        "sha256": "41fd20521f7207c6dbea0fe56d5ee9ea53f1d0cf3c1add8eee1b20c3b360bf5a"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-11",
+        "sha256": "2ad5a5b2c75dc4719fd4b50a01f8143cb640b2d926aae4eeda49265c645a00c3"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-12",
+        "sha256": "6db38b17f5f0fa3f6098131476c19dfcc94edf93ec42273371c901ef12ae99ba"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-13",
+        "sha256": "9bc9fc0eb90ca444f87de1d0a5c0019f3cfd75d3fe05bcc176e19f2ebdf50aab"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-14",
+        "sha256": "fc015640b9f182a065b9c8493d2ba147ab81e1dcf1842f138c68504ce36919ee"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-15",
+        "sha256": "29f01fba343b0bb30785faab2d93aa5d402bff7a3f1088eab38e0f8c95ca5524"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-16",
+        "sha256": "ca639ddf543bb05d97eb2a88e2ff786bf73fd173efda676f9ce55bbdc108a99b"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-17",
+        "sha256": "de8904b5092c9069b83e69c0f1c3cda82d7c8acf6a579edbe49aeafe086181eb"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-18",
+        "sha256": "bd8c893aaf12ff16c36028a0e49abb38038d3b59b110c194edf2b980e47b31ea"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-19",
+        "sha256": "e311da486a7fb00c8a35f3baf415e2dcfb886284b1980baf23c10f6334068a60"
+      },
+      {
+        "method": "directional",
+        "n": 0,
+        "id": "spoon-20",
+        "sha256": "f2dd5474cb392bab006d983f0da164cc1f3ef71fd52f04e08844630b02e48ce4"
+      }
+    ],
+    "lock": "fe75ef971c706a9193718a2c82ed3c2711a246011bf030fba11ec117df4ce6d6",
+    "references": {
+      "grate-00-113.png": "209297a3b1fbcdd77c18f9db229bc621ac2b3a9af55af5cadea4d0d59e5529cb",
+      "grate-00-239.png": "acb13aa63d6111fbe6e45406a7efa73798c0a15ea40c5ad57eab1e15d314ff03",
+      "grate-01-113.png": "b1fa5ab5db324ca7c941fa6b9b439146664c668fdc1c2261041c7e3d71358bd6",
+      "grate-01-239.png": "c6af970a6b527677147b244e5c46330d632082a81c9b25ccda7fba7d74cb16f9",
+      "grate-02-113.png": "28a7ceb31fc226d5a9574d5d5def0255acec9959e086bbcefa257237bb395446",
+      "grate-02-239.png": "22f07abcde40143709e05803f965fd880fe32f3a4899a7a86f94af0b5c18d160",
+      "grate-03-113.png": "8aa3fed90a0bef04f6bec659505f2c29354eff35c810dd80afc987ecd2991a21",
+      "grate-03-239.png": "4d8e414db27c93b227c0b2c3becd9058aa3ad7cdf7148af9e0760510d746d667",
+      "grate-04-113.png": "5fea88f57c0e63c03a7a37b39fa5aea85a2f09f7699b5fed17afdfb0c9bb7a8b",
+      "grate-04-239.png": "af7df2b1e02f7bee43fb03f24f623506d739fea482b4e2c03fdb038192b34c1c",
+      "grate-05-113.png": "b94582b4908356e394e73cf76f206c7c8644b0aae84783623bcf3c17b52d5213",
+      "grate-05-239.png": "f024f6457fd682743175de5611dc558a6255bca9231601a4efc1c53f9cfc5e67",
+      "grate-06-113.png": "8dc29763bfe7036ef76f02def934e653aa41fd38f59985380ed885401c0f753c",
+      "grate-06-239.png": "7883d294bea17e9d8ccd2f80a2cfb09f692ef62e382761d944b29c62c2b45df1",
+      "grate-07-113.png": "3d0bc383f9082ee0228dea29e704b80bfe4c9b6acc145b4987f7640cc0f07abb",
+      "grate-07-239.png": "c71279c49dd826df92f978a35fbe1e91cc136a42496d88933d4dd1cf51734a7f",
+      "grate-08-113.png": "cb6d87052610230e4e7b670010727ad4369aef64585c809fa72f445d9060362a",
+      "grate-08-239.png": "b9aab5e1f1261967df8bdbe6a57e86a21680280a1150dbbc862c9b48df75c126",
+      "grate-09-113.png": "b4e258afe6878584a2d0a48452c29664edb68055e5a0e04066a466261b468e94",
+      "grate-09-239.png": "203ec963ee60545283507963a7dff6c6035f737fab6b5874206d87e78a6d2816",
+      "grate-10-113.png": "8c069ddd7036c9234e599e7f9b22f83002183bc54ff493872d9a2d9daa25bc96",
+      "grate-10-239.png": "031f9d541731b6f6896e8ed1bb981d8ce265985358c32e77737e83afe132cada",
+      "grate-11-113.png": "f14c160a5524bc3834ef25524a1beb5c1b6b41243cf0d30d862c491d183acfd8",
+      "grate-11-239.png": "8162657efa31d88db9699703882f1d2b8592d9fdc75613b1688d5ff1a3e37608",
+      "grate-12-113.png": "cd32a7450b910e9e56371644ece6ecc7b8bdcf3803a1f516bd88c948d2f5b17e",
+      "grate-12-239.png": "75c06cad09be48a842da009b94bb21803f19267bffedc4e94cc5aae5b80ff3da",
+      "grate-13-113.png": "1c7ae976613b309429c1d6fa004b0a5ce233f5539f39264b53be271c34823807",
+      "grate-13-239.png": "ad1ea99a392d3c329e3ad68315fddfcfb2eee39553abbd25a73697fe84884daf",
+      "grate-14-113.png": "e950616cc7de602efbd0740e6539d950593eab4c4460d0ebf4482fdbb868a50e",
+      "grate-14-239.png": "8a2fe2d50bb89f09549e3059524ff2e2394135c5c0042cdc6dc408db22b9cece",
+      "grate-15-113.png": "3e774cc18d13ecb44f7285582e6ba384e1db80634d6fe974bd6e2433cac15484",
+      "grate-15-239.png": "8edd2a7cd7d33970707023961bccd44044f593b452ffbdd23435e2198d3bfc3b",
+      "grate-16-113.png": "bbaad62f23a6e7ae9481fd6fee8afd2dbb97c9b62cfb47ef2bde8343ab2b5a89",
+      "grate-16-239.png": "404cdf1f35070fe0b563f76164f3e8eff97acb04737734bd3ab289abd49330c7",
+      "grate-17-113.png": "a93c475220e21fa43cef6ace6b3bdd7e86ae443cefd69382e098a3cd9b8d6af9",
+      "grate-17-239.png": "b0199dd89108c6e2e864cec79beb2fb24dac64cbae2cc627efd177b2e31187b0",
+      "grate-18-113.png": "98c9c3339025a00840a2cb0a94c10fa84628897dfc58cbd5622192890c398ff4",
+      "grate-18-239.png": "2af462990a88e2c1651e8091d92d693459edae0830549fe9740d640f7dbd469c",
+      "grate-19-113.png": "c3ab8de735526bd77ce467cae40ac1120081ea2d395f6e92f1647c3df4bf74ab",
+      "grate-19-239.png": "300b3ffac38f75f91e86f3095dab63de4c82ea0375f1be7139f3f5207227e266",
+      "grate-20-113.png": "e7179e1e7d03a27273e9b7cf809d39ad2c708dc0a31edbf7a4e86ba049d61a68",
+      "grate-20-239.png": "00b14c9aa2c9d1d9abc9530491af78621c40af21678917e2be82b752c2169ca6",
+      "gauge-00-113.png": "251e7bffade93ab4545594d6221d26cdd63944a0436d61d8d505b72142119b78",
+      "gauge-01-113.png": "d52a4fd092221e967e8d831421fd25208712efc363120670e093dcc899ce51ee",
+      "gauge-02-113.png": "5a3a1f98f8660f08580ad31abd87730313cc46fc1081b0c36bdb60da27bf9257",
+      "gauge-03-113.png": "5df3788eb06c86c4ea8b9eccafc77cfb1d8e4fe77feebae710930887dcbfd87c",
+      "gauge-04-113.png": "6490d122b343d71678f0bb716544c05014af0888efe3bf56c56e5fc396ff0ca4",
+      "gauge-05-113.png": "e1e085960fb35b3ef29e739f929ee311238e42222dd05d869dcc3b6ecce674b2",
+      "gauge-06-113.png": "29a1e37da7a190e7b4f4222c7769d4c8e435842804216464c4364dd297ea2c2f",
+      "gauge-07-113.png": "45d53d6accb4f6ad7bff7944b25c0fb52abdb01628849ffcff8ed2ecdac155ee",
+      "gauge-08-113.png": "57eaa3964710b6b4b45ba66d27d171dd3b0d749c09fb1be067fdaf16b8405112",
+      "gauge-09-113.png": "3c23be345b86a433502f303961e262d507269f31f664e4123908aa08d5d85e48",
+      "gauge-10-113.png": "8f81dec96ed3ea714069da5d1785ea01cc5473128de6e694181ce0a7e97b8ad3",
+      "gauge-11-113.png": "4a1a78d740ea9b981e8dbe2fad6e8ce7f8429facda629bbdd1e470f692f5d9d9",
+      "gauge-12-113.png": "942fbeec5a106b277fec3625afe80c92365f34121a926c4b4c66853b64efccf1",
+      "gauge-13-113.png": "87f71f55451b44bd381d37ed876ed35467ece8822c57fb856ac692d9cec7c8ea",
+      "gauge-14-113.png": "b205241abee39e22c53ce74603bcfc31047819bbbe11e47f2e1b686f7a0829e2",
+      "gauge-15-113.png": "9d19a472c04b9f0c648d8d6aa09456c1f30fd25df1196b7f9c284b0d2676fa11",
+      "gauge-16-113.png": "7407df29101ad24b7a8192c11747f8ecbfcda47f5ed7e27fade7cc80259f2b38",
+      "gauge-17-113.png": "5d70feea7ae5545c1da0e9d85526f3610004f6073d49e131fc53a85bf7a0ee1b",
+      "gauge-18-113.png": "91b0df268dd322b7afb83477fc3865ab6843cc8665b396622fba98e320451ac9",
+      "gauge-19-113.png": "f16f024c2d4662c21faf4f59ae691d68c4811652a69c6e8a8c383b14b27099e3",
+      "gauge-20-113.png": "327c90734b4f46e0920046df2604ebef832a6a4579c5337a4518f88aa421fe13",
+      "nozzle-00-113.png": "b15d7be8b4f079b1afb88245b92f8b0289856f00d1b793a607a42cfb9b2cd3e7",
+      "nozzle-01-113.png": "33f69f31ce4a18438bb55fc827aed57933d87b9f95bb0bffe0942de0afbb7b05",
+      "nozzle-02-113.png": "bb70cb2b3109e9ac7dcc6eb1b4efcf98e68944f0bd60ecec3b8b62fd51f2c3a3",
+      "nozzle-03-113.png": "b540e58761833407bdecba739ddb5b397e0fb06c3363a18c9601e44778083b9b",
+      "nozzle-04-113.png": "8cb3265e50a42a08b2017af3259c1caf62f6ebd13067e53cafbaf5d378248d7a",
+      "nozzle-05-113.png": "7dfd0eb3a6023887e0ee61514092bc0ab0d6163989c283afd1f9d9152735eb7c",
+      "nozzle-06-113.png": "121f41565f91b002233c16875650a8285c74ba9f82d28ea04501517f0ff7b663",
+      "nozzle-07-113.png": "0d613ee4fbd29df58f0359aeeafe131c8e78dabdee2b6e90f2fe9bf2bda6233c",
+      "nozzle-08-113.png": "5853afea9719dd3687242e163cdae14681bfe4aa6f654c71bef73afd93af20c1",
+      "nozzle-09-113.png": "c6286f13934fe282e3ef6a3ec814992a29e3a6d33ba2e321bdc5556dc72e8299",
+      "nozzle-10-113.png": "5b8901e3e59bc06b0c6c2a6610b1c0c781cec997cb3d7cb3e9c2832dcc4d0f0e",
+      "nozzle-11-113.png": "7dda335014f06506daee82dd80b3bfec9ee8758e7f88a0f9064d9c80747d36b6",
+      "nozzle-12-113.png": "c267d624513ed274af0b67999a404ee1c5f5b26bc6a687a2c0c9c3a5f9e07401",
+      "nozzle-13-113.png": "04a76202b78e945d10c66c1efb135cb1f7df9c4d948557d4ba60573e7c60f732",
+      "nozzle-14-113.png": "18fb94c85b522ad1fc26c0797333882f49d36edda4df76bb65caf22d1f809748",
+      "nozzle-15-113.png": "184e4102aedd7231bc1ec9f40f27aab97e07040340307d406f3e236f0d352c0e",
+      "nozzle-16-113.png": "92f772c55b98211742a68191f69ea0a8c49e1b3984a1a5b7d519a2246cb511b1",
+      "nozzle-17-113.png": "25fea18442b380019ca3c394ae8cd70ec8bf09698bdf0f67090fb20df56ab208",
+      "nozzle-18-113.png": "b162ee2d6841d12b4c439c590869d0a0a3ecbe28e8cb5a0a28f495995a4c03b2",
+      "nozzle-19-113.png": "ef5862f62d921dfe8bfa919b43cadfca45be6acd764b387537dee26fc54c0745",
+      "nozzle-20-113.png": "b1e83c01e1a458199f283ad7db48f513e3bb5bcaf711b4189b3c84e138ed8093",
+      "spoon-00-113.png": "26aca77a7f96887b36a48e1597e002f2c684c22d905f1910269700d8175c2b0c",
+      "spoon-01-113.png": "cd20f8f237161414921e64098b85990c89cb431a57d049a2bc0d9b7317e1c5bb",
+      "spoon-02-113.png": "92536f2c7e512b03aec949e3721c037f8da0b9b81c25ffca720e323f1f0016a3",
+      "spoon-03-113.png": "221c0437c0c30992b17363039515f345a3a28d249819c276f1ed3ac33edf8aac",
+      "spoon-04-113.png": "9a847c64299858477e8fda89e271bcc374caf3124ae65ff50cc4c96f6a8de74a",
+      "spoon-05-113.png": "22a7705ecaa1378236d5741561dd3ebe6374671efbc853c145b70127c771ddf6",
+      "spoon-06-113.png": "e2e99e9870c0c8d81398c5178efddaa96737545fd98bd765bb2b9107835a5878",
+      "spoon-07-113.png": "5866cac319300572597b8eeb4e9116e88c2e319f482860d1a6f0e3b2df42da2c",
+      "spoon-08-113.png": "49d40e39a11741297097a3ebdde2d8f0c09204887135e2e8f7d619601ad6b18c",
+      "spoon-09-113.png": "cd088c853265ecba9d3c5f1f5e15eaff3b3f3ab973f0ec86dabcefe7dde74dab",
+      "spoon-10-113.png": "6abffad4b5ff1e072ede813afdb04c4c3de205cc7e606209d0b73966d54667c4",
+      "spoon-11-113.png": "08fc13baaa5fdae64856cd12051a8e212aa7fd20abbfa597e85db83e3a9b6668",
+      "spoon-12-113.png": "d8e2f82484dcb1a2b5a64d24801e533619d202adeb7fedf426646d0c3f13a59e",
+      "spoon-13-113.png": "061afac634ac3b033b80ffeb8fdf54108dafbdaf4383ce85cbea50dddb04c891",
+      "spoon-14-113.png": "fd9974699dcc0037a9b8d62aa2d40b4e2afc9e52819a3eae41fac137c6c819ae",
+      "spoon-15-113.png": "94950b2dff037c226b8f07ce788ca5045267060cbc0df625378989065adbdece",
+      "spoon-16-113.png": "8861172d9f18e6347ca48f2b137709dc9af49c348a09723843bdfc6a580e72e5",
+      "spoon-17-113.png": "2636791e96e776102b8c7556eddb2b6086282d7fa1a93547e2b01271137ca3d7",
+      "spoon-18-113.png": "f5e6c678fae742ea3791be9296b84cd7acb466343996bc0d1120e09071d3ed53",
+      "spoon-19-113.png": "e31155663abb53a0e156100d73d8d9b5e66e6c04b4fa45bb6068009dd9169de9",
+      "spoon-20-113.png": "9e622c69329e82049b600478a605a2610040c3ae1ba972fdd576f8c56d2b7060"
+    }
+  },
+  "columns": [
+    "i",
+    "pixels",
+    "sum_abs_residual",
+    "sum_abs_signed_change"
+  ],
+  "rows": {
+    "grate/engine": [
+      [
+        1,
+        101504,
+        6763995,
+        1854673
+      ],
+      [
+        2,
+        101504,
+        6791992,
+        1879235
+      ],
+      [
+        3,
+        101504,
+        6815903,
+        1899089
+      ],
+      [
+        4,
+        101504,
+        6865043,
+        1958558
+      ],
+      [
+        5,
+        101504,
+        6895753,
+        1962362
+      ],
+      [
+        6,
+        101504,
+        6935203,
+        1987578
+      ],
+      [
+        7,
+        101504,
+        6969369,
+        2030122
+      ],
+      [
+        8,
+        101504,
+        7002141,
+        2040332
+      ],
+      [
+        9,
+        101504,
+        7050269,
+        2053380
+      ],
+      [
+        10,
+        101504,
+        7093081,
+        2078616
+      ],
+      [
+        11,
+        101504,
+        7124097,
+        2082518
+      ],
+      [
+        12,
+        101504,
+        7157917,
+        2078380
+      ],
+      [
+        13,
+        101504,
+        7179589,
+        2067800
+      ],
+      [
+        14,
+        101504,
+        7211216,
+        2052535
+      ],
+      [
+        15,
+        101504,
+        7230716,
+        2063292
+      ],
+      [
+        16,
+        101504,
+        7253548,
+        2047590
+      ],
+      [
+        17,
+        101504,
+        7284481,
+        2031927
+      ],
+      [
+        18,
+        101504,
+        7304429,
+        2013846
+      ],
+      [
+        19,
+        101504,
+        7314160,
+        1998377
+      ],
+      [
+        20,
+        101504,
+        7330043,
+        1995965
+      ]
+    ],
+    "grate/limited": [
+      [
+        1,
+        101504,
+        4747187,
+        2627591
+      ],
+      [
+        2,
+        101504,
+        4773095,
+        2633236
+      ],
+      [
+        3,
+        101504,
+        4789164,
+        2638821
+      ],
+      [
+        4,
+        101504,
+        4830299,
+        2677501
+      ],
+      [
+        5,
+        101504,
+        4856309,
+        2685228
+      ],
+      [
+        6,
+        101504,
+        4884727,
+        2695080
+      ],
+      [
+        7,
+        101504,
+        4909666,
+        2738541
+      ],
+      [
+        8,
+        101504,
+        4930546,
+        2736192
+      ],
+      [
+        9,
+        101504,
+        4967871,
+        2751041
+      ],
+      [
+        10,
+        101504,
+        4988823,
+        2771256
+      ],
+      [
+        11,
+        101504,
+        5015022,
+        2791493
+      ],
+      [
+        12,
+        101504,
+        5039265,
+        2801895
+      ],
+      [
+        13,
+        101504,
+        5062212,
+        2800177
+      ],
+      [
+        14,
+        101504,
+        5081518,
+        2812992
+      ],
+      [
+        15,
+        101504,
+        5094911,
+        2833419
+      ],
+      [
+        16,
+        101504,
+        5107785,
+        2826948
+      ],
+      [
+        17,
+        101504,
+        5144118,
+        2831151
+      ],
+      [
+        18,
+        101504,
+        5149041,
+        2845517
+      ],
+      [
+        19,
+        101504,
+        5162527,
+        2830408
+      ],
+      [
+        20,
+        101504,
+        5197937,
+        2854984
+      ]
+    ],
+    "grate/isotropic": [
+      [
+        1,
+        101504,
+        5407089,
+        2222182
+      ],
+      [
+        2,
+        101504,
+        5440118,
+        2227573
+      ],
+      [
+        3,
+        101504,
+        5457631,
+        2237707
+      ],
+      [
+        4,
+        101504,
+        5497980,
+        2278081
+      ],
+      [
+        5,
+        101504,
+        5524420,
+        2283402
+      ],
+      [
+        6,
+        101504,
+        5560180,
+        2295670
+      ],
+      [
+        7,
+        101504,
+        5586526,
+        2336452
+      ],
+      [
+        8,
+        101504,
+        5611767,
+        2330751
+      ],
+      [
+        9,
+        101504,
+        5653645,
+        2340448
+      ],
+      [
+        10,
+        101504,
+        5683356,
+        2362233
+      ],
+      [
+        11,
+        101504,
+        5706922,
+        2373736
+      ],
+      [
+        12,
+        101504,
+        5738547,
+        2377537
+      ],
+      [
+        13,
+        101504,
+        5757573,
+        2364884
+      ],
+      [
+        14,
+        101504,
+        5781405,
+        2363142
+      ],
+      [
+        15,
+        101504,
+        5796680,
+        2378073
+      ],
+      [
+        16,
+        101504,
+        5812364,
+        2365618
+      ],
+      [
+        17,
+        101504,
+        5848370,
+        2357450
+      ],
+      [
+        18,
+        101504,
+        5862543,
+        2364491
+      ],
+      [
+        19,
+        101504,
+        5874854,
+        2351609
+      ],
+      [
+        20,
+        101504,
+        5896624,
+        2355238
+      ]
+    ],
+    "grate/directional": [
+      [
+        1,
+        101504,
+        4274844,
+        2186712
+      ],
+      [
+        2,
+        101504,
+        4299279,
+        2204377
+      ],
+      [
+        3,
+        101504,
+        4306953,
+        2228422
+      ],
+      [
+        4,
+        101504,
+        4355290,
+        2267165
+      ],
+      [
+        5,
+        101504,
+        4359621,
+        2291475
+      ],
+      [
+        6,
+        101504,
+        4383695,
+        2295446
+      ],
+      [
+        7,
+        101504,
+        4391721,
+        2336562
+      ],
+      [
+        8,
+        101504,
+        4408026,
+        2333913
+      ],
+      [
+        9,
+        101504,
+        4430632,
+        2350480
+      ],
+      [
+        10,
+        101504,
+        4449410,
+        2369114
+      ],
+      [
+        11,
+        101504,
+        4474893,
+        2373907
+      ],
+      [
+        12,
+        101504,
+        4497936,
+        2392115
+      ],
+      [
+        13,
+        101504,
+        4505394,
+        2373654
+      ],
+      [
+        14,
+        101504,
+        4513885,
+        2364093
+      ],
+      [
+        15,
+        101504,
+        4528124,
+        2371987
+      ],
+      [
+        16,
+        101504,
+        4534239,
+        2351449
+      ],
+      [
+        17,
+        101504,
+        4559955,
+        2337592
+      ],
+      [
+        18,
+        101504,
+        4560560,
+        2336909
+      ],
+      [
+        19,
+        101504,
+        4575565,
+        2307219
+      ],
+      [
+        20,
+        101504,
+        4615669,
+        2319540
+      ]
+    ],
+    "grate/seed239": [
+      [
+        1,
+        101504,
+        720932,
+        963872
+      ],
+      [
+        2,
+        101504,
+        735043,
+        971671
+      ],
+      [
+        3,
+        101504,
+        720778,
+        977769
+      ],
+      [
+        4,
+        101504,
+        743058,
+        993582
+      ],
+      [
+        5,
+        101504,
+        734681,
+        988749
+      ],
+      [
+        6,
+        101504,
+        735911,
+        987638
+      ],
+      [
+        7,
+        101504,
+        745698,
+        999647
+      ],
+      [
+        8,
+        101504,
+        746774,
+        1007628
+      ],
+      [
+        9,
+        101504,
+        747924,
+        1009624
+      ],
+      [
+        10,
+        101504,
+        766055,
+        1028201
+      ],
+      [
+        11,
+        101504,
+        756351,
+        1023466
+      ],
+      [
+        12,
+        101504,
+        764948,
+        1026755
+      ],
+      [
+        13,
+        101504,
+        766768,
+        1028338
+      ],
+      [
+        14,
+        101504,
+        779654,
+        1039524
+      ],
+      [
+        15,
+        101504,
+        779497,
+        1043287
+      ],
+      [
+        16,
+        101504,
+        784956,
+        1051685
+      ],
+      [
+        17,
+        101504,
+        774730,
+        1049194
+      ],
+      [
+        18,
+        101504,
+        777259,
+        1045299
+      ],
+      [
+        19,
+        101504,
+        798149,
+        1048714
+      ],
+      [
+        20,
+        101504,
+        784662,
+        1067917
+      ]
+    ],
+    "gauge/engine": [
+      [
+        1,
+        165984,
+        4407660,
+        1645613
+      ],
+      [
+        2,
+        165984,
+        4429540,
+        1636526
+      ],
+      [
+        3,
+        165984,
+        4476041,
+        1651283
+      ],
+      [
+        4,
+        165984,
+        4526251,
+        1650098
+      ],
+      [
+        5,
+        165984,
+        4573362,
+        1658137
+      ],
+      [
+        6,
+        165984,
+        4619983,
+        1672325
+      ],
+      [
+        7,
+        165984,
+        4671693,
+        1665904
+      ],
+      [
+        8,
+        165984,
+        4732519,
+        1666070
+      ],
+      [
+        9,
+        165984,
+        4796281,
+        1660500
+      ],
+      [
+        10,
+        165984,
+        4855215,
+        1658554
+      ],
+      [
+        11,
+        165984,
+        4929116,
+        1647741
+      ],
+      [
+        12,
+        165984,
+        4983101,
+        1644291
+      ],
+      [
+        13,
+        165984,
+        5060246,
+        1628195
+      ],
+      [
+        14,
+        165984,
+        5124312,
+        1630204
+      ],
+      [
+        15,
+        165984,
+        5182171,
+        1604327
+      ],
+      [
+        16,
+        165984,
+        5244667,
+        1581014
+      ],
+      [
+        17,
+        165984,
+        5311242,
+        1581851
+      ],
+      [
+        18,
+        165984,
+        5380525,
+        1572071
+      ],
+      [
+        19,
+        165984,
+        5444501,
+        1567036
+      ],
+      [
+        20,
+        165984,
+        5509065,
+        1556032
+      ]
+    ],
+    "gauge/limited": [
+      [
+        1,
+        165984,
+        4571658,
+        1805174
+      ],
+      [
+        2,
+        165984,
+        4611277,
+        1792165
+      ],
+      [
+        3,
+        165984,
+        4660135,
+        1793620
+      ],
+      [
+        4,
+        165984,
+        4721740,
+        1782121
+      ],
+      [
+        5,
+        165984,
+        4770580,
+        1782540
+      ],
+      [
+        6,
+        165984,
+        4821302,
+        1771942
+      ],
+      [
+        7,
+        165984,
+        4871696,
+        1767638
+      ],
+      [
+        8,
+        165984,
+        4935247,
+        1757013
+      ],
+      [
+        9,
+        165984,
+        4997657,
+        1739930
+      ],
+      [
+        10,
+        165984,
+        5062588,
+        1729497
+      ],
+      [
+        11,
+        165984,
+        5131869,
+        1714331
+      ],
+      [
+        12,
+        165984,
+        5187102,
+        1700745
+      ],
+      [
+        13,
+        165984,
+        5258447,
+        1689091
+      ],
+      [
+        14,
+        165984,
+        5322141,
+        1681532
+      ],
+      [
+        15,
+        165984,
+        5379837,
+        1652812
+      ],
+      [
+        16,
+        165984,
+        5435531,
+        1638690
+      ],
+      [
+        17,
+        165984,
+        5503581,
+        1624132
+      ],
+      [
+        18,
+        165984,
+        5567422,
+        1615905
+      ],
+      [
+        19,
+        165984,
+        5632460,
+        1605304
+      ],
+      [
+        20,
+        165984,
+        5691258,
+        1594014
+      ]
+    ],
+    "gauge/isotropic": [
+      [
+        1,
+        165984,
+        4448991,
+        1769057
+      ],
+      [
+        2,
+        165984,
+        4489688,
+        1757011
+      ],
+      [
+        3,
+        165984,
+        4542850,
+        1764772
+      ],
+      [
+        4,
+        165984,
+        4605802,
+        1755178
+      ],
+      [
+        5,
+        165984,
+        4656443,
+        1760855
+      ],
+      [
+        6,
+        165984,
+        4709655,
+        1754262
+      ],
+      [
+        7,
+        165984,
+        4761104,
+        1750487
+      ],
+      [
+        8,
+        165984,
+        4826548,
+        1741084
+      ],
+      [
+        9,
+        165984,
+        4893341,
+        1730023
+      ],
+      [
+        10,
+        165984,
+        4959196,
+        1720367
+      ],
+      [
+        11,
+        165984,
+        5029571,
+        1706951
+      ],
+      [
+        12,
+        165984,
+        5087234,
+        1698519
+      ],
+      [
+        13,
+        165984,
+        5163329,
+        1685269
+      ],
+      [
+        14,
+        165984,
+        5229639,
+        1679212
+      ],
+      [
+        15,
+        165984,
+        5288659,
+        1650830
+      ],
+      [
+        16,
+        165984,
+        5348580,
+        1635539
+      ],
+      [
+        17,
+        165984,
+        5416224,
+        1625198
+      ],
+      [
+        18,
+        165984,
+        5483212,
+        1617886
+      ],
+      [
+        19,
+        165984,
+        5546953,
+        1611693
+      ],
+      [
+        20,
+        165984,
+        5607589,
+        1596914
+      ]
+    ],
+    "gauge/directional": [
+      [
+        1,
+        165984,
+        4451896,
+        1722766
+      ],
+      [
+        2,
+        165984,
+        4484847,
+        1710823
+      ],
+      [
+        3,
+        165984,
+        4528811,
+        1720200
+      ],
+      [
+        4,
+        165984,
+        4588919,
+        1718092
+      ],
+      [
+        5,
+        165984,
+        4635838,
+        1724069
+      ],
+      [
+        6,
+        165984,
+        4685244,
+        1724324
+      ],
+      [
+        7,
+        165984,
+        4735077,
+        1722769
+      ],
+      [
+        8,
+        165984,
+        4797840,
+        1712197
+      ],
+      [
+        9,
+        165984,
+        4863277,
+        1698247
+      ],
+      [
+        10,
+        165984,
+        4927250,
+        1689433
+      ],
+      [
+        11,
+        165984,
+        4997681,
+        1676251
+      ],
+      [
+        12,
+        165984,
+        5054881,
+        1667406
+      ],
+      [
+        13,
+        165984,
+        5133962,
+        1652621
+      ],
+      [
+        14,
+        165984,
+        5198532,
+        1647232
+      ],
+      [
+        15,
+        165984,
+        5258328,
+        1618362
+      ],
+      [
+        16,
+        165984,
+        5320100,
+        1606654
+      ],
+      [
+        17,
+        165984,
+        5390575,
+        1593261
+      ],
+      [
+        18,
+        165984,
+        5463293,
+        1580314
+      ],
+      [
+        19,
+        165984,
+        5527723,
+        1574674
+      ],
+      [
+        20,
+        165984,
+        5591784,
+        1559165
+      ]
+    ],
+    "nozzle/engine": [
+      [
+        1,
+        145152,
+        8451119,
+        4212719
+      ],
+      [
+        2,
+        145152,
+        8534644,
+        4214721
+      ],
+      [
+        3,
+        145152,
+        8664666,
+        4366500
+      ],
+      [
+        4,
+        145152,
+        8738824,
+        4473658
+      ],
+      [
+        5,
+        145152,
+        8772592,
+        4559342
+      ],
+      [
+        6,
+        145152,
+        8822379,
+        4567277
+      ],
+      [
+        7,
+        145152,
+        8904076,
+        4613279
+      ],
+      [
+        8,
+        145152,
+        9011638,
+        4689998
+      ],
+      [
+        9,
+        145152,
+        9094029,
+        4792165
+      ],
+      [
+        10,
+        145152,
+        9161628,
+        4970537
+      ],
+      [
+        11,
+        145152,
+        9174731,
+        5042637
+      ],
+      [
+        12,
+        145152,
+        9171711,
+        5035472
+      ],
+      [
+        13,
+        145152,
+        9240815,
+        5050636
+      ],
+      [
+        14,
+        145152,
+        9285353,
+        5062158
+      ],
+      [
+        15,
+        145152,
+        9341529,
+        5101784
+      ],
+      [
+        16,
+        145152,
+        9399626,
+        5201077
+      ],
+      [
+        17,
+        145152,
+        9368542,
+        5253504
+      ],
+      [
+        18,
+        145152,
+        9347399,
+        5192109
+      ],
+      [
+        19,
+        145152,
+        9328332,
+        5177755
+      ],
+      [
+        20,
+        145152,
+        9356408,
+        5138258
+      ]
+    ],
+    "nozzle/limited": [
+      [
+        1,
+        145152,
+        8433394,
+        4219292
+      ],
+      [
+        2,
+        145152,
+        8517139,
+        4225269
+      ],
+      [
+        3,
+        145152,
+        8645042,
+        4374709
+      ],
+      [
+        4,
+        145152,
+        8720874,
+        4485648
+      ],
+      [
+        5,
+        145152,
+        8751329,
+        4571049
+      ],
+      [
+        6,
+        145152,
+        8801085,
+        4580768
+      ],
+      [
+        7,
+        145152,
+        8877203,
+        4622260
+      ],
+      [
+        8,
+        145152,
+        8987247,
+        4702256
+      ],
+      [
+        9,
+        145152,
+        9060939,
+        4800916
+      ],
+      [
+        10,
+        145152,
+        9127393,
+        4985742
+      ],
+      [
+        11,
+        145152,
+        9144110,
+        5057837
+      ],
+      [
+        12,
+        145152,
+        9142871,
+        5050373
+      ],
+      [
+        13,
+        145152,
+        9214675,
+        5071040
+      ],
+      [
+        14,
+        145152,
+        9262271,
+        5079222
+      ],
+      [
+        15,
+        145152,
+        9316178,
+        5123951
+      ],
+      [
+        16,
+        145152,
+        9376234,
+        5218420
+      ],
+      [
+        17,
+        145152,
+        9343767,
+        5272359
+      ],
+      [
+        18,
+        145152,
+        9326846,
+        5211293
+      ],
+      [
+        19,
+        145152,
+        9308293,
+        5191915
+      ],
+      [
+        20,
+        145152,
+        9333510,
+        5156805
+      ]
+    ],
+    "nozzle/isotropic": [
+      [
+        1,
+        145152,
+        8429628,
+        4220456
+      ],
+      [
+        2,
+        145152,
+        8513779,
+        4227263
+      ],
+      [
+        3,
+        145152,
+        8641645,
+        4376132
+      ],
+      [
+        4,
+        145152,
+        8717402,
+        4487275
+      ],
+      [
+        5,
+        145152,
+        8747118,
+        4573176
+      ],
+      [
+        6,
+        145152,
+        8797578,
+        4581698
+      ],
+      [
+        7,
+        145152,
+        8873032,
+        4623764
+      ],
+      [
+        8,
+        145152,
+        8982345,
+        4703355
+      ],
+      [
+        9,
+        145152,
+        9057203,
+        4801724
+      ],
+      [
+        10,
+        145152,
+        9124671,
+        4986616
+      ],
+      [
+        11,
+        145152,
+        9139242,
+        5058639
+      ],
+      [
+        12,
+        145152,
+        9137139,
+        5052141
+      ],
+      [
+        13,
+        145152,
+        9209512,
+        5072479
+      ],
+      [
+        14,
+        145152,
+        9257881,
+        5080575
+      ],
+      [
+        15,
+        145152,
+        9312017,
+        5125766
+      ],
+      [
+        16,
+        145152,
+        9371514,
+        5220479
+      ],
+      [
+        17,
+        145152,
+        9339710,
+        5274420
+      ],
+      [
+        18,
+        145152,
+        9322219,
+        5211679
+      ],
+      [
+        19,
+        145152,
+        9303934,
+        5193655
+      ],
+      [
+        20,
+        145152,
+        9329282,
+        5158734
+      ]
+    ],
+    "nozzle/directional": [
+      [
+        1,
+        145152,
+        8429259,
+        4218399
+      ],
+      [
+        2,
+        145152,
+        8513309,
+        4224338
+      ],
+      [
+        3,
+        145152,
+        8642305,
+        4376040
+      ],
+      [
+        4,
+        145152,
+        8715191,
+        4487294
+      ],
+      [
+        5,
+        145152,
+        8747561,
+        4570398
+      ],
+      [
+        6,
+        145152,
+        8793920,
+        4578839
+      ],
+      [
+        7,
+        145152,
+        8872187,
+        4622289
+      ],
+      [
+        8,
+        145152,
+        8981286,
+        4700925
+      ],
+      [
+        9,
+        145152,
+        9056328,
+        4802010
+      ],
+      [
+        10,
+        145152,
+        9121153,
+        4983921
+      ],
+      [
+        11,
+        145152,
+        9137980,
+        5059675
+      ],
+      [
+        12,
+        145152,
+        9136647,
+        5050313
+      ],
+      [
+        13,
+        145152,
+        9209963,
+        5071008
+      ],
+      [
+        14,
+        145152,
+        9256357,
+        5080570
+      ],
+      [
+        15,
+        145152,
+        9309852,
+        5122691
+      ],
+      [
+        16,
+        145152,
+        9370664,
+        5220334
+      ],
+      [
+        17,
+        145152,
+        9337050,
+        5269424
+      ],
+      [
+        18,
+        145152,
+        9319671,
+        5210129
+      ],
+      [
+        19,
+        145152,
+        9301988,
+        5191035
+      ],
+      [
+        20,
+        145152,
+        9326857,
+        5155457
+      ]
+    ],
+    "spoon/engine": [
+      [
+        1,
+        146944,
+        3311424,
+        1749865
+      ],
+      [
+        2,
+        146944,
+        3320385,
+        1758891
+      ],
+      [
+        3,
+        146944,
+        3328567,
+        1766960
+      ],
+      [
+        4,
+        146944,
+        3338672,
+        1781629
+      ],
+      [
+        5,
+        146944,
+        3348744,
+        1796378
+      ],
+      [
+        6,
+        146944,
+        3363958,
+        1813726
+      ],
+      [
+        7,
+        146944,
+        3368391,
+        1815815
+      ],
+      [
+        8,
+        146944,
+        3391330,
+        1821117
+      ],
+      [
+        9,
+        146944,
+        3394823,
+        1834053
+      ],
+      [
+        10,
+        146944,
+        3407124,
+        1825347
+      ],
+      [
+        11,
+        146944,
+        3422483,
+        1829725
+      ],
+      [
+        12,
+        146944,
+        3439923,
+        1831530
+      ],
+      [
+        13,
+        146944,
+        3449024,
+        1831213
+      ],
+      [
+        14,
+        146944,
+        3466587,
+        1826723
+      ],
+      [
+        15,
+        146944,
+        3482159,
+        1825308
+      ],
+      [
+        16,
+        146944,
+        3488774,
+        1819407
+      ],
+      [
+        17,
+        146944,
+        3496341,
+        1808757
+      ],
+      [
+        18,
+        146944,
+        3505869,
+        1805720
+      ],
+      [
+        19,
+        146944,
+        3504961,
+        1789226
+      ],
+      [
+        20,
+        146944,
+        3501448,
+        1763373
+      ]
+    ],
+    "spoon/limited": [
+      [
+        1,
+        146944,
+        3381315,
+        1882414
+      ],
+      [
+        2,
+        146944,
+        3390979,
+        1889236
+      ],
+      [
+        3,
+        146944,
+        3402457,
+        1906282
+      ],
+      [
+        4,
+        146944,
+        3412934,
+        1918293
+      ],
+      [
+        5,
+        146944,
+        3422030,
+        1933554
+      ],
+      [
+        6,
+        146944,
+        3436538,
+        1949354
+      ],
+      [
+        7,
+        146944,
+        3441096,
+        1951574
+      ],
+      [
+        8,
+        146944,
+        3465505,
+        1955829
+      ],
+      [
+        9,
+        146944,
+        3472025,
+        1968826
+      ],
+      [
+        10,
+        146944,
+        3483912,
+        1960823
+      ],
+      [
+        11,
+        146944,
+        3495099,
+        1964189
+      ],
+      [
+        12,
+        146944,
+        3512317,
+        1969366
+      ],
+      [
+        13,
+        146944,
+        3519745,
+        1958452
+      ],
+      [
+        14,
+        146944,
+        3536397,
+        1951804
+      ],
+      [
+        15,
+        146944,
+        3550134,
+        1946877
+      ],
+      [
+        16,
+        146944,
+        3558251,
+        1936129
+      ],
+      [
+        17,
+        146944,
+        3568200,
+        1926307
+      ],
+      [
+        18,
+        146944,
+        3574772,
+        1924980
+      ],
+      [
+        19,
+        146944,
+        3577029,
+        1913959
+      ],
+      [
+        20,
+        146944,
+        3579376,
+        1893301
+      ]
+    ],
+    "spoon/isotropic": [
+      [
+        1,
+        146944,
+        3345569,
+        1827635
+      ],
+      [
+        2,
+        146944,
+        3356857,
+        1834834
+      ],
+      [
+        3,
+        146944,
+        3364693,
+        1849452
+      ],
+      [
+        4,
+        146944,
+        3374737,
+        1860806
+      ],
+      [
+        5,
+        146944,
+        3384745,
+        1876080
+      ],
+      [
+        6,
+        146944,
+        3399279,
+        1895212
+      ],
+      [
+        7,
+        146944,
+        3404550,
+        1895447
+      ],
+      [
+        8,
+        146944,
+        3428365,
+        1900125
+      ],
+      [
+        9,
+        146944,
+        3433667,
+        1914034
+      ],
+      [
+        10,
+        146944,
+        3446539,
+        1904524
+      ],
+      [
+        11,
+        146944,
+        3459725,
+        1909974
+      ],
+      [
+        12,
+        146944,
+        3477625,
+        1914212
+      ],
+      [
+        13,
+        146944,
+        3485244,
+        1909315
+      ],
+      [
+        14,
+        146944,
+        3500728,
+        1901124
+      ],
+      [
+        15,
+        146944,
+        3516537,
+        1897979
+      ],
+      [
+        16,
+        146944,
+        3525173,
+        1891420
+      ],
+      [
+        17,
+        146944,
+        3533651,
+        1881682
+      ],
+      [
+        18,
+        146944,
+        3541627,
+        1879712
+      ],
+      [
+        19,
+        146944,
+        3542392,
+        1863431
+      ],
+      [
+        20,
+        146944,
+        3542448,
+        1842484
+      ]
+    ],
+    "spoon/directional": [
+      [
+        1,
+        146944,
+        3370739,
+        1859684
+      ],
+      [
+        2,
+        146944,
+        3379602,
+        1870889
+      ],
+      [
+        3,
+        146944,
+        3390432,
+        1882626
+      ],
+      [
+        4,
+        146944,
+        3402478,
+        1894944
+      ],
+      [
+        5,
+        146944,
+        3411357,
+        1914005
+      ],
+      [
+        6,
+        146944,
+        3422368,
+        1927515
+      ],
+      [
+        7,
+        146944,
+        3430154,
+        1927396
+      ],
+      [
+        8,
+        146944,
+        3453238,
+        1935640
+      ],
+      [
+        9,
+        146944,
+        3458939,
+        1948575
+      ],
+      [
+        10,
+        146944,
+        3472445,
+        1938616
+      ],
+      [
+        11,
+        146944,
+        3480659,
+        1942274
+      ],
+      [
+        12,
+        146944,
+        3500619,
+        1947308
+      ],
+      [
+        13,
+        146944,
+        3506743,
+        1942562
+      ],
+      [
+        14,
+        146944,
+        3526672,
+        1931859
+      ],
+      [
+        15,
+        146944,
+        3539766,
+        1927504
+      ],
+      [
+        16,
+        146944,
+        3545694,
+        1918402
+      ],
+      [
+        17,
+        146944,
+        3556543,
+        1910903
+      ],
+      [
+        18,
+        146944,
+        3563959,
+        1907108
+      ],
+      [
+        19,
+        146944,
+        3565063,
+        1890856
+      ],
+      [
+        20,
+        146944,
+        3562126,
+        1868637
+      ]
+    ]
+  },
+  "result": {
+    "scores": {
+      "grate/engine": {
+        "rgb": 23.24587290484447,
+        "change": 6.596813097677596
+      },
+      "grate/limited": {
+        "rgb": 16.37571310818621,
+        "change": 9.060968204865489
+      },
+      "grate/isotropic": {
+        "rgb": 18.63614471679277,
+        "change": 7.646049580968895
+      },
+      "grate/directional": {
+        "rgb": 14.617763996164355,
+        "change": 7.617455305538042
+      },
+      "grate/seed239": {
+        "rgb": 2.4898572141656157,
+        "change": 3.3418321773854562
+      },
+      "gauge/engine": {
+        "rgb": 9.866160895026027,
+        "change": 3.271175936636463
+      },
+      "gauge/limited": {
+        "rgb": 10.255358749437697,
+        "change": 3.4379012434933487
+      },
+      "gauge/isotropic": {
+        "rgb": 10.050628172996595,
+        "change": 3.4150989452798663
+      },
+      "gauge/directional": {
+        "rgb": 10.004564496176338,
+        "change": 3.3455895347342715
+      },
+      "nozzle/engine": {
+        "rgb": 20.80233605691505,
+        "change": 11.10509282223692
+      },
+      "nozzle/limited": {
+        "rgb": 20.747262639623752,
+        "change": 11.13787891313933
+      },
+      "nozzle/isotropic": {
+        "rgb": 20.737669362691065,
+        "change": 11.141197503306879
+      },
+      "nozzle/directional": {
+        "rgb": 20.734532076719578,
+        "change": 11.13718596138301
+      },
+      "spoon/engine": {
+        "rgb": 7.75022990617741,
+        "change": 4.0939363521704415
+      },
+      "spoon/limited": {
+        "rgb": 7.914592293662892,
+        "change": 4.389602955320848
+      },
+      "spoon/isotropic": {
+        "rgb": 7.833386755045006,
+        "change": 4.270275524462834
+      },
+      "spoon/directional": {
+        "rgb": 7.887312627032521,
+        "change": 4.342618389772067
+      }
+    },
+    "comparisons": {
+      "limited": {
+        "reductions": {
+          "grate": {
+            "rgb": 29.554320565981026,
+            "change": -37.353720208556425
+          },
+          "gauge": {
+            "rgb": -3.9447750604582343,
+            "change": -5.0968003582319845
+          },
+          "nozzle": {
+            "rgb": 0.2647463108980467,
+            "change": -0.2952347308323221
+          },
+          "spoon": {
+            "rgb": -2.1207420873344103,
+            "change": -7.222061549482959
+          }
+        },
+        "median": {
+          "rgb": -0.9279978882181819,
+          "change": -6.159430953857472
+        },
+        "worstChange": -37.353720208556425,
+        "passed": false
+      },
+      "isotropic": {
+        "reductions": {
+          "grate": {
+            "rgb": 19.830307973038206,
+            "change": -15.905202523634967
+          },
+          "gauge": {
+            "rgb": -1.8696966320868067,
+            "change": -4.399733044973117
+          },
+          "nozzle": {
+            "rgb": 0.31086265526648704,
+            "change": -0.3251182286172627
+          },
+          "spoon": {
+            "rgb": -1.0729597686039651,
+            "change": -4.307325691541452
+          }
+        },
+        "median": {
+          "rgb": -0.38104855666873905,
+          "change": -4.353529368257284
+        },
+        "worstChange": -15.905202523634967,
+        "passed": false
+      },
+      "directional": {
+        "reductions": {
+          "grate": {
+            "rgb": 37.11673441560462,
+            "change": -15.471746625954317
+          },
+          "gauge": {
+            "rgb": -1.4028111098419822,
+            "change": -2.2748271428752043
+          },
+          "nozzle": {
+            "rgb": 0.3259440670988097,
+            "change": -0.28899478518384264
+          },
+          "spoon": {
+            "rgb": -1.7687568306308918,
+            "change": -6.074399214090961
+          }
+        },
+        "median": {
+          "rgb": -0.5384335213715863,
+          "change": -4.174613178483082
+        },
+        "worstChange": -15.471746625954317,
+        "passed": false
+      }
+    },
+    "worst": {
+      "engine": {
+        "rgb": {
+          "track": "grate",
+          "frame": 20,
+          "error": 24.071442176334596
+        },
+        "change": {
+          "track": "nozzle",
+          "frame": 17,
+          "error": 12.064373897707231
+        }
+      },
+      "limited": {
+        "rgb": {
+          "track": "nozzle",
+          "frame": 16,
+          "error": 21.53198945473251
+        },
+        "change": {
+          "track": "nozzle",
+          "frame": 17,
+          "error": 12.10767333553792
+        }
+      },
+      "isotropic": {
+        "rgb": {
+          "track": "nozzle",
+          "frame": 16,
+          "error": 21.521150242504408
+        },
+        "change": {
+          "track": "nozzle",
+          "frame": 17,
+          "error": 12.112406305114638
+        }
+      },
+      "directional": {
+        "rgb": {
+          "track": "nozzle",
+          "frame": 16,
+          "error": 21.519198265726043
+        },
+        "change": {
+          "track": "nozzle",
+          "frame": 17,
+          "error": 12.100933274544385
+        }
+      }
+    },
+    "selected": "engine"
+  }
+}
