@@ -1,0 +1,88 @@
+{
+  "scope": "Render candidates and acquisition, before any track or neighboring-pose score. SHA-256 over raw data, UTF-8 LF for text.",
+  "decision": "Only web/bar/choice.js may change from its development value 2. Use the track rule before the stills. Each track render overrides this integer.",
+  "filters": [
+    "engine",
+    "limited",
+    "isotropic",
+    "directional"
+  ],
+  "lights": {
+    "full": {},
+    "room": {
+      "useFill": 0,
+      "localMirrors": 0,
+      "ambientOcclusion": 0
+    },
+    "environment": {
+      "useFill": 0
+    },
+    "global": {
+      "localMirrors": 0
+    },
+    "point": {
+      "softShadows": 0
+    },
+    "pinhole": {
+      "lens": 0
+    },
+    "plain": {
+      "detail": 0
+    },
+    "open": {
+      "ambientOcclusion": 0
+    },
+    "batch": {
+      "coordinates": 0
+    },
+    "flat": {
+      "crystal": 0
+    }
+  },
+  "primary": "RGB mean absolute difference, 16 samples for the stills. A single current frame for each position on the four tracks.",
+  "notes": "Two extra exploratory contrasts keep the paint in the merged frame or remove the apparent shift through the gauge crystal.",
+  "packages": {
+    "three": "0.180.0",
+    "playwright": "1.58.2",
+    "esbuild": "0.28.2"
+  },
+  "sources": {
+    "skills/realism-lab/scripts/advect.mjs": "648d40d1793f0c9f7e2d2b659d920f0cc6724ffcb02d92d60b11b5e70cefa833",
+    "skills/realism-lab/scripts/input.mjs": "d43f66cc64a58b431810b0f6a7f509e6453c4249f7b6355901d7e12302674a81",
+    "studies/play/angles.py": "cd7abafabbe8e052f6e0b128534fba5c4e2967f90cd2358216cc83baa2ddf166",
+    "studies/play/freeze.py": "a18a8e4ae8a29fe3b534381205b2c26cd043867391590a5a507676f0e109acf2",
+    "studies/play/glint-plan.md": "1e6cbbfa0452348e37c2475ae7fbb617e0a08f3e603e4a90c560a7e9ed8b3443",
+    "studies/play/harness.js": "e7595f24bdf892de15f5eef959dfc4b520db5815844c9d54778194d234ff569c",
+    "studies/play/image-plan.md": "383ced96ad117cea751dbe0abccca46ee039cde3d0457e9823f12f9a625447e8",
+    "studies/play/measure.py": "bbaeef3afdbfa553d4a7ccc949f16170f6f6df3d4ed16fe9886fc36052b811af",
+    "studies/play/replay.mjs": "c7fa2fdf760d26b9c0160c96560b07632617cfad88848769aa3a6950f2346774",
+    "studies/play/truth.py": "03dc24c14bc8798d8292ad2e2b1c84e122ebb9d9bdebe857ea61882a9d07fd6f",
+    "studies/play/views.json": "48424640f461d3e986c25e1142102de02f5b8e599e11e0216fd44b10055a6985",
+    "web/bar/dye.js": "3435007060d5ba56668ff41930c3fabad138083081bcc5e28f4f1ade8d0598ea",
+    "web/bar/footprint.js": "c13b31cab0cca7ca320cf6d596d0e62d1ec3873d03c1a852f1d915a345e8eb04",
+    "web/bar/mirrors.js": "7451ddd1a4100d0f483708717997e1e02a1716d7c018743a73666ad1f73caf7a",
+    "web/bar/optics.js": "3f8ff7f251e0be584b029f6aead6c62b7fa00e3a5d72ee0b6c3137be161705d5",
+    "web/bar/pour.js": "ac8f90c723616f4bbc07321a0d9c711b25d09f6ddad7c601dd81dc4810b411b2",
+    "web/bar/shadow.js": "23171e618a1f4c7eb2546bc4b2c5e557afde55fea4d51601783329a7036148fa",
+    "web/bar/shot.js": "d683048b9298a3611f4b6eb044bdb1bfcdddf6e626543c149f9572c357e3f767",
+    "web/bar/still.js": "bafe92692180564177f08ecc6324a703e03e2eaa0a680efa10ad392bf0a2dbe2",
+    "web/bar/studio.js": "15fa2e319aa273e3d986162d86e134322cd35ffa2cb064c2b184102c15a4cfe5",
+    "web/bar/surface.js": "ae405bbf4409dd12919666d5dc14b76dd73d6319214b82883dd4bcc7d60a5d5e"
+  },
+  "assets": {
+    "alcove.hdr": "928b06e18e5af3ba21d566db9f23c9c4c00357dc4f8c0568df809b3078c85a2b",
+    "board.hdr": "4a1aa1a30714cc9f88fa47985381820a4043030a2a14968cc05a368292fab5fb",
+    "display.rgb": "768f05fde3b57a76e92ad76d8beb5b2245aeab6e66dbcb278580822bd1c910fd",
+    "fill.png": "8b3cd61832283b000e2da62f12d80402d9f39d5860d0d84e0060833bc4bfbe9a",
+    "foam.rgba": "5a7569a208bc531738a43efb4441700f67a85895949a4032713404bc1481a646",
+    "kitchen.glb": "6f14c4855bb6dc37e8738b64b0449d9345efd169b83713820886b610fef26481",
+    "machine.glb": "4130ba7825a5e42ed9802ffb9307f05d6c71c7cf6e2038ff17d53a09fd2633a6",
+    "pigment.bin": "a00bdd5a6fef897b72c3496282382b0aca368fc72d04037b71ba409272426be0",
+    "room.hdr": "52f0a3dea6f0c3db2f452abe276bbe00649a203d0399847fe378e892cfc8054b"
+  },
+  "poses": {
+    "dev": "752ba2bcb77395a5ec9b4ae3f63e3fcd9b407795b69ad2af71fa3499ea08b03c",
+    "test": "0a173ba32a6df78c953095c49f660289a147e0ba750ca1d939de5d758cbbb7d4",
+    "glint": "b211a40c5e8864ba8db0615d05e9ba62973a4d531e21d8c2aea1b8a041734d09"
+  }
+}
