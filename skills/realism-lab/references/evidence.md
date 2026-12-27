@@ -65,6 +65,40 @@ The glTF reader handles JSON documents or the first GLB 2.0 JSON chunk up to 48 
 
 The mask tool uses NumPy and Pillow. Input is an alpha band by default, `--channel red` for a packed red mask or `gray` for 8-bit grayscale and 16-bit grayscale PNG. Supply linear power-of-two masks with each side at least 16 px, up to 16 MP. It averages 2×2 recursively in float, tests `alpha >= cutoff`, and fits the achievable area closest to mip-zero coverage without admitting empty texels. Its second test fits two diagonal quadrants and inspects the other two. Read both percentage-point area error and local MAE against per-cell occupancy. These are texture-space checks. Test the actual engine's filtering, atlas, shader, geometry and camera before changing an import preset.
 
+## Rigid support
+
+Use `scripts/ground.py` on a local glTF 2.0 scene in metres, Y up. Inspect the parts first. For a plane passing through **q**, use **height** = dot(normalized normal, **q**). The default plane is Y = 0.
+
+```sh
+python scripts/ground.py prop.glb
+python scripts/ground.py prop.glb --normal 0 1 0 --height 0.82 --place-out on-table.glb --brief
+python scripts/ground.py prop.glb --support-node 3 --support-node 8 --support-out feet.json --convex
+```
+
+- Node indices above are examples. A selected node includes descendants. Default support uses **all** active triangle geometry. Inspect `lowest_node`, `witness_m`, `support_gap_m` and `translation_m`. Recheck `other_nodes_below_after_placement`, especially hoses, wires and nearby props. The tool does not inspect material opacity, visibility or collision filters. Including helper geometry can move the object incorrectly.
+- `--place-out` adds a root offset to an unused filename of the same type in a single prop scene. Keep .gltf files and files with external resources next to the input. It preserves the binary payload. Reopen the copy and remeasure with the same plane, then verify in the engine. A placed copy moves all original roots. Keep animation, camera and light rigs separate.
+- Use NumPy for dense float32 TRIANGLES with embedded data or relative .bin buffers inside the asset directory. Inspection limits include 256 MiB of buffers, 4 million referenced positions and 256 node levels. Decode compressed geometry or bake a current rigid snapshot for skinning, morphs, instancing extensions, sparse data and material displacement. `--rest-pose` allows rigid animation files and reads initial nodes only. It does not sample a keyframe.
+- `--support-out` stores unique coordinates, with initial hierarchy transforms already applied. Optional `--convex` uses SciPy and falls back to unique points for degenerate sets. Compare the minimum against the full set under representative poses. Check precision at large world coordinates. This is a one-sided plane test, with no stability or penetration solver.
+
+For repeated **rigid** queries, the bundled JavaScript module uses arrays and has no engine dependency. The following Three.js example assumes a freshly loaded prop inside a separate wrapper. Load the matched support JSON once. Update the wrapper's matrices after changing its pose. The sample converts the correction back through its parent, even under nonuniform scale. Use an invertible parent transform and refresh the world matrices before rechecking.
+
+```js
+import { readSupport, supportGap } from './scripts/support.mjs'
+const points = readSupport(record) // JSON from the unplaced source asset
+
+function touchPlane(wrapper, normal, height) {
+  wrapper.updateWorldMatrix(true, false)
+  const gap = supportGap(points, normal.toArray(), height, wrapper.matrixWorld.elements)
+  const target = wrapper.getWorldPosition(normal.clone())
+  target.addScaledVector(normal.clone().normalize(), -gap)
+  wrapper.position.copy(wrapper.parent ? wrapper.parent.worldToLocal(target) : target)
+  wrapper.updateWorldMatrix(true, false)
+  return supportGap(points, normal.toArray(), height, wrapper.matrixWorld.elements)
+}
+```
+
+Use the column-major **additional** transform from the initial glTF scene to the current world. Do not pass a mesh matrix that includes the baked hierarchy twice. A parent transform change is fine. If the internal pose changes, update support points or use separate part queries. Do not snap a body every frame against its physics solver.
+
 ## Timing
 
 ```sh

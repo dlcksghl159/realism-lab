@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#141513" />
+    <title>First contact — Realism Lab</title>
+    <meta
+      name="description"
+      content="See how a rolling wheel floats on an empty box corner. Scrub paired Cycles shots and check 19,098 plane contacts across 378 real models."
+    />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/ground.html" />
+    <meta property="og:title" content="First contact — Realism Lab" />
+    <meta
+      property="og:description"
+      content="One tire. Two ways to find the floor. Compare them frame by frame, then inspect 378 shapes."
+    />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/media/ground/cover.jpg"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dlcksghl159.github.io/realism-lab/ground.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="media/ground/track.webp" as="image" fetchpriority="high" />
+    <link rel="stylesheet" href="lab.css" />
+    <link rel="stylesheet" href="ground.css" />
+    <script type="module" src="ground.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#player" data-ko="재생 도구로 이동">Skip to player</a>
+    <header class="header" id="top">
+      <div class="wrap ghead">
+        <a class="brand home" href="./"
+          ><img src="mark.svg" alt="" width="35" height="35" />Realism Lab</a
+        >
+        <a class="ghome home" href="./" data-ko="전체 실험">All studies</a>
+        <button id="language" class="textbtn" lang="ko">한국어</button>
+        <a class="gsrc" href="https://github.com/dlcksghl159/realism-lab">GitHub ↗</a>
+        <a class="primary" id="get" href="./#install" data-ko="스킬 설치">Get the skill</a>
+      </div>
+    </header>
+    <main>
+      <section class="wrap" aria-labelledby="intro">
+        <div class="gintro">
+          <div>
+            <div class="gkicker mono"><b>01</b> / <span data-ko="접지 실험">First contact</span></div>
+            <h1 id="intro" data-ko="바퀴는 왜 뜰까?">Why does it float?</h1>
+          </div>
+          <p
+            data-ko="같은 바퀴를 같은 경로로 굴렸습니다. A는 바퀴에 고정된 상자, B는 타이어 표면의 가장 낮은 점을 바닥에 맞췄습니다."
+          >
+            One wheel, one path. In A, the corner of a rotating box meets the floor. In B, the tire
+            itself touches down.
+          </p>
+        </div>
+        <div class="gbelt">
+          <div class="gchoice" role="group" aria-label="Shot" data-label-ko="촬영 구도">
+            <button id="track" aria-pressed="true" data-ko="전체">Tracking</button>
+            <button id="contact" aria-pressed="false" data-ko="접지면">Close-up</button>
+          </div>
+          <a href="media/ground/first-contact.mp4" id="movie">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v12l11-6z" /></svg>
+            <span data-ko="18초 해설 영상">18s breakdown</span>
+          </a>
+        </div>
+        <div class="gpair">
+          <figure>
+            <canvas
+              id="box"
+              width="960"
+              height="540"
+              role="img"
+              aria-label="Wheel placed using its rotated box"
+              data-label-ko="타이어를 회전하는 상자에 맞춘 장면"
+            ></canvas>
+            <figcaption><i>A</i><span data-ko="상자 모서리">Box corner</span></figcaption>
+            <div class="gnumber"><output id="boxgap">124.25</output> mm</div>
+          </figure>
+          <figure>
+            <canvas
+              id="mesh"
+              width="960"
+              height="540"
+              role="img"
+              aria-label="Wheel placed by the tire mesh"
+              data-label-ko="타이어의 표면에 맞춘 장면"
+            ></canvas>
+            <figcaption><i>B</i><span data-ko="타이어 표면">Tire mesh</span></figcaption>
+            <div class="gnumber">0.00 mm</div>
+          </figure>
+        </div>
+        <div id="player">
+          <button id="play" aria-label="Play" data-label-ko="재생" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z" /></svg>
+          </button>
+          <div class="gsteps">
+            <button id="back" aria-label="Previous frame" data-label-ko="이전 프레임" disabled>‹</button>
+            <button id="next" aria-label="Next frame" data-label-ko="다음 프레임" disabled>›</button>
+          </div>
+          <div class="gscrub">
+            <svg viewBox="0 0 900 40" preserveAspectRatio="none" aria-hidden="true">
+              <path id="line" d="M0 39H900" />
+              <line id="cursor" x1="220" x2="220" y1="0" y2="40" />
+            </svg>
+            <input
+              id="frame"
+              type="range"
+              min="0"
+              max="90"
+              step="1"
+              value="22"
+              aria-label="Wheel frame"
+              data-label-ko="바퀴 프레임"
+              disabled
+            />
+          </div>
+          <span class="gframe"><output id="roll">−46°</output><span id="number">022 / 090</span></span>
+        </div>
+        <div class="gmeta">
+          <span class="mono" data-ko="오프라인 렌더 · Cycles · 초당 30장"
+            >Offline render · Cycles · 30 fps</span
+          >
+          <span id="status" role="status"></span>
+          <span
+            ><span data-ko="반지름으로 계산한 틈">Gap with a fitted radius</span>
+            <strong id="radgap">0.046 mm</strong></span
+          >
+        </div>
+        <p
+          class="gcaption"
+          data-ko="곡선은 상자를 썼을 때 바닥과 타이어 사이에 생기는 틈입니다. 91개 자세에서 최대 124.25mm까지 떴습니다. 이 타이어에 맞춘 고정 반지름을 쓰면 최대 0.35mm였습니다. 반지름 방식은 계산값만 표시합니다. 고무가 하중을 받아 눌리는 현상은 제외했습니다."
+        >
+          The curve tracks the air below the tire. Across 91 poses the gap reached 124.25 mm with the box
+          and 0.35 mm with a fixed radius fitted to this tire. The radius is a numerical comparison. The
+          tire stays rigid under load.
+        </p>
+        <noscript
+          >JavaScript is required for frame controls.
+          <a href="media/ground/first-contact.mp4">Watch the film</a> ·
+          <a href="media/ground/first-contact.ko.mp4">한국어 영상</a></noscript
+        >
+      </section>
+
+      <section id="shadow" class="wrap gshadow" aria-labelledby="shadowTitle">
+        <div class="gdetails">
+          <div class="gkicker mono"><b>02</b> / <span data-ko="그림자 단서">Shadow cues</span></div>
+          <h2 id="shadowTitle" data-ko="닿아도 떠 보일까?">Still floating?</h2>
+          <p
+            data-ko="높이를 그대로 두고 그림자를 꺼 보세요. 이번에는 그림자를 둔 채 바퀴를 들어 보세요. 바닥에 닿았다고 느끼게 하는 단서는 무엇인가요?"
+          >
+            Keep the wheel fixed and toggle its shadow. Then lift it without changing the light. Which
+            cue changed your reading of the gap?
+          </p>
+          <div class="gfilters">
+            <button id="raised" aria-pressed="false">
+              <span data-ko="바퀴를 124.25mm 들기">Lift the tire 124.25 mm</span><i></i>
+            </button>
+            <button id="caster" aria-pressed="true">
+              <span data-ko="바퀴가 그림자를 드리움">Wheel casts shadows</span><i></i>
+            </button>
+          </div>
+          <small
+            data-ko="모두 22번 프레임입니다. 그림자를 계산할 때 바퀴를 제외하면 바퀴 자체에 드리운 그림자도 바뀔 수 있습니다. 선호도는 측정하지 않았습니다."
+            >All four renders use frame 22. Turning off wheel visibility to shadow rays can also affect
+            self-shadow. No viewer preference was measured.</small
+          >
+        </div>
+        <figure>
+          <img
+            id="control"
+            width="1280"
+            height="720"
+            loading="lazy"
+            src="media/ground/mesh-lit.webp"
+            alt="Wheel on the ground, casting shadows"
+          />
+          <figcaption class="mono" id="controlLegend"></figcaption>
+        </figure>
+      </section>
+
+      <section id="explore" class="gpaper" aria-labelledby="exploreTitle">
+        <div class="wrap">
+          <div class="gkicker mono">
+            <b>03</b> / <span data-ko="물체 378개 · 자세 19,098개">378 models · 19,098 poses</span>
+          </div>
+          <div class="gintro">
+            <h2 id="exploreTitle" data-ko="상자의 빈 모서리">The empty corner.</h2>
+            <p
+              data-ko="점선 상자 안에 물체를 감싸는 가장 작은 볼록 껍질을 그렸습니다. 기울기를 바꿔 모서리와 실제 물체가 바닥에 닿는 높이를 비교하세요."
+            >
+              The dashed box encloses a projection of the convex hull. Tilt it to see how much air an
+              empty corner puts under the shape.
+            </p>
+          </div>
+          <div class="ginstrument">
+            <figure>
+              <div class="gplane">
+                <canvas
+                  id="outline"
+                  role="img"
+                  aria-label="Projected support hull, box and plane"
+                  data-label-ko="볼록 껍질과 상자, 지면을 나타내는 투영도"
+                ></canvas>
+              </div>
+              <figcaption>
+                <span><i></i><span data-ko="볼록 껍질">Convex hull</span></span>
+                <span><i></i><span data-ko="원래 상자">Native box</span></span>
+                <span><i></i><span data-ko="상자로 인한 틈">Box gap</span></span>
+              </figcaption>
+            </figure>
+            <div class="gsettings">
+              <label class="glabel" for="object"
+                ><span data-ko="모델">Model</span> <span id="count"></span
+              ></label>
+              <div class="gselect">
+                <select id="object"></select>
+                <button id="prior" aria-label="Previous model" data-label-ko="이전 모델">‹</button>
+                <button id="after" aria-label="Next model" data-label-ko="다음 모델">›</button>
+              </div>
+              <div class="gcredit">
+                <span id="category"></span
+                ><a id="source" rel="noopener" href="https://polyhaven.com/">Poly Haven ↗</a>
+              </div>
+              <div class="glabel">
+                <span data-ko="기울기">Tilt</span><output id="tiltValue"></output>
+              </div>
+              <div id="tilt" class="gchoice" role="group" aria-label="Tilt" data-label-ko="기울기">
+                <button data-pose="0">0°</button><button data-pose="1">5°</button>
+                <button data-pose="13">15°</button><button data-pose="25">35°</button>
+                <button data-pose="37" data-ko="추가 검증">Extra</button>
+              </div>
+              <label class="glabel" for="azimuth"
+                ><span data-ko="방위각">Azimuth</span><output id="bearing"></output
+              ></label>
+              <input id="azimuth" type="range" min="0" max="11" value="1" step="1" />
+              <div class="greadout">
+                <span data-ko="상자로 띄운 거리">Gap left by the box</span>
+                <strong><output id="measured"></output> mm</strong>
+                <span id="relative"></span>
+              </div>
+              <div class="gfacts">
+                <p>
+                  <span data-ko="원본 위치 → 껍질 꼭짓점">Positions → hull vertices</span
+                  ><strong id="counts"></strong>
+                </p>
+                <p>
+                  <span data-ko="허용 폭 · 대각선 / 512">Tolerance · diagonal / 512</span
+                  ><strong id="tolerance"></strong>
+                </p>
+                <p><span id="grid"></span><strong id="decision"></strong></p>
+              </div>
+              <div id="basis"></div>
+              <button id="copyLink" data-ko="이 조건 링크 복사">Copy this test link</button>
+            </div>
+          </div>
+          <div class="gnotes">
+            <p
+              data-ko="그림은 3차원 볼록 껍질을 옆에서 본 모습이라 오목한 부분과 구멍이 채워져 보입니다. 수치는 압축 전 삼각형에서 직접 계산했습니다."
+            >
+              The diagram projects a compact 3D convex hull. Holes and recesses disappear. Readouts use
+              the original uncompressed triangle measurements.
+            </p>
+            <p
+              data-ko="격자에 저장한 점으로 접지 높이의 범위를 구합니다. 범위가 허용 폭보다 넓거나 격자를 벗어나면 전체 점에서 다시 계산합니다. 허용 폭은 실험에서 정한 값이며 눈에 띄는 정도는 화면에 따라 달라집니다."
+            >
+              Cached points bound the possible support height. If the interval exceeds our tolerance or
+              falls outside the grid, scan the geometry. The tolerance is a study decision. Visibility
+              depends on the view.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap gend">
+        <div>
+          <div class="gkicker mono"><b>04</b> / <span data-ko="게임에 적용하기">In your game</span></div>
+          <h2 data-ko="회전 후에도 확인하세요.">Check the turn.</h2>
+          <div class="gcpu">
+            <div class="mono" data-ko="CPU 중앙값 · 물체 378개 · 평면 1개">
+              CPU median · 378 props · 1 plane
+            </div>
+            <div>
+              <span data-ko="전체 위치">All positions</span><b>5.00 ms</b><i style="width: 100%"></i>
+            </div>
+            <div><span data-ko="중복 제외">Unique</span><b>3.47 ms</b><i style="width: 69.43%"></i></div>
+            <div>
+              <span data-ko="볼록 껍질">Convex hull</span><b>0.33 ms</b><i style="width: 6.59%"></i>
+            </div>
+            <small data-ko="Ryzen 5 7500F · Node.js 22 · 준비된 점 조회 1,296회. 전처리와 렌더링 제외."
+              >Ryzen 5 7500F · Node.js 22 · 1,296 warm batches. Excludes setup and rendering.</small
+            >
+          </div>
+          <a
+            class="under"
+            href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/ground"
+            data-ko="실험 설계와 원자료 ↗"
+            >Methods and raw tables ↗</a
+          >
+        </div>
+        <div>
+          <p
+            data-ko="물체가 기울면 바닥에 닿는 점도 바뀝니다. 바닥에 수직인 방향으로 거리를 재고 무게를 지탱하는 부분을 따로 확인하세요. 한 점이 닿는 것만으로 균형이나 충돌까지 보장할 수는 없습니다."
+          >
+            When a prop turns, its lowest point may change. Measure along the floor normal. Check which
+            parts carry the weight. A single contact on a plane leaves stability and collisions
+            unresolved.
+          </p>
+          <p
+            data-ko="5×5 격자는 모델 165개 중 87개만 통과했습니다. 새 모델 213개에서 9×9 격자는 고정 방향 175개, 추가 방향 158개가 통과했습니다. 두 조건 모두 75%라는 목표에 미달해 전체 점을 검사하는 방법을 함께 권합니다."
+          >
+            The 5 × 5 grid passed 87 of 165 models. On new models a 9 × 9 grid passed 175/213 on fixed
+            directions and 158/213 on fresh ones, missing our target of 75% in both sets. Keep the exact
+            fallback.
+          </p>
+          <a
+            id="how"
+            class="under"
+            href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/evidence.md#rigid-support"
+            data-ko="내 glTF 측정하기 ↗"
+            >Test your own glTF ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <div class="wrap gfoot">
+      <a class="home" href="./" data-ko="← 전체 실험">← All studies</a>
+      <span
+        ><a href="https://polyhaven.com/a/old_tyre">Old Tyre · MP</a> /
+        <a href="https://polyhaven.com/license">Poly Haven · CC0</a> /
+        <a href="https://github.com/dlcksghl159/realism-lab/blob/main/ATTRIBUTION.md" data-ko="전체 출처"
+          >Credits</a
+        ></span
+      >
+    </div>
+  </body>
+</html>

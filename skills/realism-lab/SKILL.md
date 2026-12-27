@@ -1,6 +1,6 @@
 ---
 name: realism-lab
-description: Improve or diagnose photorealism in 3D games, interactive scenes, models and renders. Use for plastic PBR materials, brushed metal, glTF import errors, floating contact, implausible scale, foliage, wet surfaces, light leaks, shimmer, foot sliding, frame pacing, or controlled before/after tests in Blender, Unreal, Unity, Godot and WebGL. Also for 3D 실사감, 그래픽 리얼리티, 재질·조명·접지·잔상 개선, 게임 전후 비교. Skip unrelated image retouching, generic code changes and web layout tasks.
+description: Improve or diagnose photorealism in 3D games, interactive scenes, models and renders. Use for plastic PBR materials, brushed metal, glTF import errors, hovering props, ground penetration, floating contact, implausible scale, foliage, wet surfaces, light leaks, shimmer, foot sliding, frame pacing, or controlled before/after tests in Blender, Unreal, Unity, Godot and WebGL. Also for 3D 실사감, 그래픽 리얼리티, 재질·조명·접지·잔상 개선, 게임 전후 비교. Skip unrelated image retouching, generic code changes and web layout tasks.
 ---
 
 # Realism Lab
@@ -20,6 +20,7 @@ Read only the relevant pages. Prefer fixing lost information at its source.
 | Observation | First test | Next |
 | --- | --- | --- |
 | Looks miniature, weightless or too clean | View a known-size reference and the unlit silhouette. Trace one load-bearing contact. | [Geometry and lighting](references/space.md) |
+| Prop floats, clips or hops when rotated | Check signed distance to the real support. Compare the original box, a fitted proxy and the transformed vertices. | [Rigid contact](references/space.md#measure-rigid-contact-before-changing-light) |
 | Black mirror, glowing corner, flat light | Lock exposure, separate diffuse and specular, move the reflected source off camera. | [Geometry and lighting](references/space.md) |
 | Plastic metal, wrong relief, missing holes | Check channel roles and normals at mip zero. Read local glTF descriptors if present. | [Surface intake](references/surface.md) |
 | Wrong brushed reflection, rotating streaks | Check the tangent frame, a quarter turn and a new light before fitting another lobe. | [Directional response](references/surface.md#when-the-reflection-stretches-along-a-surface) |
@@ -45,6 +46,7 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 | Tool | Purpose | Extras |
 | --- | --- | --- |
 | `scripts/gltf_audit.py` | Descriptor signals, UVs, tangents and anisotropic widths | None |
+| `scripts/ground.py` | Rigid glTF plane gap, optional placed copy or support points for `scripts/support.mjs` | NumPy, optional SciPy for hulls |
 | `scripts/alpha_mips.py` | Predict alpha-test area loss and local occupancy error | NumPy, Pillow |
 | `scripts/compare.py` | Inspect two matching captures in an offline wipe, optionally conceal labels | Pillow |
 | `scripts/temporal.py` | Score aligned RGB frames and signed change against a supplied reference, optionally inside masks | NumPy, Pillow |

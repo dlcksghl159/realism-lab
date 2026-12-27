@@ -23,6 +23,10 @@ The render generator runs in [Blender](https://www.blender.org/), and video enco
 
 The rotating fan is built from [original geometry](studies/motion/fan.py). Its [standalone animated GLB](docs/media/motion/air-04.glb) uses original vertex colors and contains no external textures, files or scene assets. The optional real-time viewer adds the studio environment and wood surface listed under Live viewer. The two lens shots, four comparison sequences and lossless [sample strips](studies/motion/example.png) use the same original workbench layout. Its wood, books, glasses and environment come from the desk group below. The lettering uses Blender’s built-in typeface. Instrument Sans and Barlow Condensed are used for titles. All footage was rendered for the project. The sample strips record displayed RGB and an independently defined coverage mask.
 
+## First contact
+
+[Old Tyre](https://polyhaven.com/a/old_tyre) by MP surrounds an original pressed-steel rim. The workshop uses the materials, objects and lighting environment under Rolling tire and workshop. Measurements of other CC0 models and derived hulls in the interactive explorer are credited by model in the [first cohort](studies/ground/sources.json) and [transfer cohort](studies/ground/transfer.json). See the [Poly Haven API](https://polyhaven.com/our-api) for catalog access terms. The site serves its own measurements and uses no runtime catalog calls.
+
 ## Input provenance
 
 [OpenAlex](https://help.openalex.org/data/licenses/) supplies CC0 identifiers and metadata for the [discovery screen](studies/discovery). Article licenses are separate.
@@ -182,3 +186,24 @@ The installation archive contains only the [skill folder](skills/realism-lab). I
 | [Shrub Sorrel 01](https://polyhaven.com/a/shrub_sorrel_01) | Rico Cilliers | 1k |
 | [Weed Plant 02](https://polyhaven.com/a/weed_plant_02) | Rob Tuytel, Rico Cilliers | 1k |
 | [Wild Rooibos Bush](https://polyhaven.com/a/wild_rooibos_bush) | James Ray Cock, Jenelle van Heerden | 1k |
+
+## Rolling tire and workshop
+
+| Asset | Artists credited by Poly Haven | Input |
+| --- | --- | --- |
+| [Machine Shop 02](https://polyhaven.com/a/machine_shop_02) | Sergej Majboroda | 2k |
+| [Concrete Floor Worn 001](https://polyhaven.com/a/concrete_floor_worn_001) | Dimitrios Savva, Rico Cilliers | 4k |
+| [Concrete Block Wall 03](https://polyhaven.com/a/concrete_block_wall_03) | Charlotte Baglioni | 2k |
+| [Metal Tool Chest](https://polyhaven.com/a/metal_tool_chest) | Yann Kervran, John Hutcheson | 2k |
+| [Tool Cart](https://polyhaven.com/a/tool_cart) | Savva Zakharov | 1k |
+| [Tire Pump](https://polyhaven.com/a/tire_pump) | Garrison Gager | 1k |
+| [Small Oil Can 01](https://polyhaven.com/a/small_oil_can_01) | Raven van de Werken | 1k |
+| [Combination Wrench](https://polyhaven.com/a/combination_wrench) | BKS | 1k |
+| [Ratchet Wrench](https://polyhaven.com/a/ratchet_wrench) | John Hutcheson | 1k |
+| [Korean Fire Extinguisher 01](https://polyhaven.com/a/korean_fire_extinguisher_01) | UM JOORIN | 1k |
+| [Metal Stool 03](https://polyhaven.com/a/metal_stool_03) | Flo Tasser | 1k |
+| [Barrel 03](https://polyhaven.com/a/barrel_03) | Serhii Khromov | 1k |
+| [Metal Toolbox](https://polyhaven.com/a/metal_toolbox) | Mateusz Sadek | 2k |
+| [Metal Jerrycan](https://polyhaven.com/a/metal_jerrycan) | Sean Buckley | 1k |
+| [Old Tyre](https://polyhaven.com/a/old_tyre) | MP | 1k |
+| [Wood Table Worn](https://polyhaven.com/a/wood_table_worn) | Dimitrios Savva, Rico Cilliers | 4k |

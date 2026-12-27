@@ -19,6 +19,11 @@ CHECKS = (
     "studies/runtime/analyze.py",
     "studies/motion/analyze.py",
     "studies/motion/masks.py",
+    "studies/ground/replay.py",
+    "studies/ground/timings.py",
+    "studies/ground/wheel_data.py",
+    "studies/ground/verify_media.py",
+    "web/ground_data.py",
 )
 
 

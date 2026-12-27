@@ -58,6 +58,14 @@ These are prior studies in [Realism Lab](https://github.com/dlcksghl159/realism-
 
 **Use.** Compare motion inputs with and without validation. Include the stopped interval, the moving feature and nearby static detail. Inspect the temporal error separately. Treat the speed rule as a candidate only after checking cut resets and lighting changes. [Explore the regression](https://dlcksghl159.github.io/realism-lab/?motion=spin&area=guard&methodA=object_both&methodB=joint#motion).
 
+## An empty box corner can hold up a prop
+
+On 165 rigid models a tight native box matched the upright support. For 15° tilts the median gap was 11.79 mm and p95 was 86.24 mm. On 213 other models the same angles gave 12.31 mm and 91.61 mm. These are differences under a geometric first-touch rule. The size, pivot, intended support and camera still matter. A fitted circular proxy for one rigid tire stayed within 0.35 mm over a sampled half-turn, while rotating its initial box produced gaps up to 124.25 mm.
+
+Over 19,098 orientations with one shared rigid pose per model, hull and full-vertex minima agreed within 10⁻⁸ of each native diagonal. A 5 × 5 orientation cache could certify at least 22 of 24 shallow directions for only 87/165 models at a tolerance of diagonal/512. A 9 × 9 follow-up on other assets passed 175/213 on the fixed angles and 158/213 on 24 new directions, short of the 75% two-set target. Keep an exact fallback. The tolerance is an engineering choice. For the [design and results](https://github.com/dlcksghl159/realism-lab/tree/main/studies/ground), credit the Poly Haven models listed there.
+
+For one plane across all 378 models on a Ryzen 5 7500F in Node.js 22, the warm median query batch took 5.004 ms on all referenced positions, 3.474 ms on unique coordinates and 0.330 ms on convex hull vertices. This omits preparation and rendering. Check the actual engine before choosing a cache. For a one-time placement a single scan avoids extra setup.
+
 ## Discovery bias
 
 A seven-venue, four-period comparison of citation-ranked and seeded OpenAlex samples produced 3,735 distinct DOI records. The two routes shared 947. Only 20 of 28 matched strata had different sets. English title and abstract patterns surfaced 285 candidates unique to the sampled route and 271 unique to the ranked route. Neither list is a quality score. [Method and limitations](https://github.com/dlcksghl159/realism-lab/tree/main/studies/discovery).

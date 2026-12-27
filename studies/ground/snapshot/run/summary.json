@@ -1,0 +1,402 @@
+{
+  "models": 167,
+  "eligible": 165,
+  "records": 6105,
+  "candidate": "cap25",
+  "meets_threshold": false,
+  "excluded": {
+    "compost_bags": "animation",
+    "modern_wooden_cabinet": "animation"
+  },
+  "hulls": 165,
+  "points_in_hull_cohort": {
+    "points": 1637966,
+    "unique": 991489,
+    "hull": 41282
+  },
+  "hull_fraction": {
+    "p50": 0.0398191,
+    "p95": 0.1694383,
+    "max": 0.4869888
+  },
+  "max_hull_difference_D": 3.30382282851865e-16,
+  "max_renderer_difference_D": 7.312541031818947e-08,
+  "by_tilt": {
+    "0": {
+      "count": 165,
+      "box_mm": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "box_normalized": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "box_beyond": 0,
+      "pivot_abs_mm": {
+        "p50": 0.1250312,
+        "p95": 10.5078533,
+        "max": 516.3433552
+      },
+      "pivot_beyond": 28,
+      "by_grid": {
+        "cap25": 165,
+        "wide9": 165,
+        "wide25": 165,
+        "wide81": 165
+      }
+    },
+    "5": {
+      "count": 1980,
+      "box_mm": {
+        "p50": 4.5485606,
+        "p95": 29.5992625,
+        "max": 171.4554689
+      },
+      "box_normalized": {
+        "p50": 2.6540101,
+        "p95": 9.5237194,
+        "max": 21.1063642
+      },
+      "box_beyond": 1498,
+      "pivot_abs_mm": {
+        "p50": 28.3244384,
+        "p95": 107.7317163,
+        "max": 526.2433149
+      },
+      "pivot_beyond": 1961,
+      "by_grid": {
+        "cap25": 1424,
+        "wide9": 788,
+        "wide25": 992,
+        "wide81": 1210
+      }
+    },
+    "15": {
+      "count": 1980,
+      "box_mm": {
+        "p50": 11.7885532,
+        "p95": 86.2412717,
+        "max": 368.1871553
+      },
+      "box_normalized": {
+        "p50": 7.1550168,
+        "p95": 25.1718186,
+        "max": 61.6414312
+      },
+      "box_beyond": 1762,
+      "pivot_abs_mm": {
+        "p50": 81.7829614,
+        "p95": 270.0714553,
+        "max": 1541.4638023
+      },
+      "pivot_beyond": 1978,
+      "by_grid": {
+        "cap25": 1793,
+        "wide9": 675,
+        "wide25": 886,
+        "wide81": 1330
+      }
+    },
+    "35": {
+      "count": 1980,
+      "box_mm": {
+        "p50": 23.8572053,
+        "p95": 173.3528591,
+        "max": 627.9869989
+      },
+      "box_normalized": {
+        "p50": 14.3998902,
+        "p95": 50.8450311,
+        "max": 106.1474981
+      },
+      "box_beyond": 1863,
+      "pivot_abs_mm": {
+        "p50": 178.8670774,
+        "p95": 605.5302836,
+        "max": 3401.9711298
+      },
+      "pivot_beyond": 1980,
+      "by_grid": {
+        "cap25": 0,
+        "wide9": 689,
+        "wide25": 1298,
+        "wide81": 1762
+      }
+    }
+  },
+  "decision": {
+    "original": {
+      "cap25": {
+        "assets": 165,
+        "accepted": 3217,
+        "total": 3960,
+        "covered": 87,
+        "meets_threshold": false,
+        "per_asset_median": 23,
+        "worst": [
+          [
+            "wooden_bucket_02",
+            7
+          ],
+          [
+            "Camera_01",
+            9
+          ],
+          [
+            "binoculars",
+            9
+          ],
+          [
+            "can_rusted",
+            9
+          ],
+          [
+            "gamepad",
+            9
+          ]
+        ],
+        "categories": {
+          "Containers & Storage": {
+            "assets": 48,
+            "accepted": 827,
+            "total": 1152,
+            "covered": 16,
+            "meets_threshold": false,
+            "per_asset_median": 16.0
+          },
+          "Electronics & Appliances": {
+            "assets": 35,
+            "accepted": 611,
+            "total": 840,
+            "covered": 11,
+            "meets_threshold": false,
+            "per_asset_median": 17
+          },
+          "Furniture": {
+            "assets": 82,
+            "accepted": 1779,
+            "total": 1968,
+            "covered": 60,
+            "meets_threshold": false,
+            "per_asset_median": 24.0
+          }
+        },
+        "max_accepted_D": 0.00194023688,
+        "gap_if_lower_only": {
+          "p50": 0.1080392,
+          "p95": 2.056328,
+          "max": 10.0043993
+        },
+        "depth_if_upper_only": {
+          "p50": 0.0,
+          "p95": 0.4269825,
+          "max": 7.3982612
+        }
+      },
+      "wide9": {
+        "assets": 165,
+        "accepted": 1463,
+        "total": 3960,
+        "covered": 38,
+        "meets_threshold": false,
+        "per_asset_median": 3,
+        "worst": [
+          [
+            "BarberShopChair_01",
+            0
+          ],
+          [
+            "Barrel_01",
+            0
+          ],
+          [
+            "Barrel_02",
+            0
+          ],
+          [
+            "Camera_01",
+            0
+          ],
+          [
+            "CashRegister_01",
+            0
+          ]
+        ],
+        "categories": {
+          "Containers & Storage": {
+            "assets": 48,
+            "accepted": 94,
+            "total": 1152,
+            "covered": 1,
+            "meets_threshold": false,
+            "per_asset_median": 0.0
+          },
+          "Electronics & Appliances": {
+            "assets": 35,
+            "accepted": 125,
+            "total": 840,
+            "covered": 2,
+            "meets_threshold": false,
+            "per_asset_median": 0
+          },
+          "Furniture": {
+            "assets": 82,
+            "accepted": 1244,
+            "total": 1968,
+            "covered": 35,
+            "meets_threshold": false,
+            "per_asset_median": 18.0
+          }
+        },
+        "max_accepted_D": 0.00193001604,
+        "gap_if_lower_only": {
+          "p50": 1.1382941,
+          "p95": 10.694569,
+          "max": 36.1874338
+        },
+        "depth_if_upper_only": {
+          "p50": 0.3148364,
+          "p95": 5.5226759,
+          "max": 30.32645
+        }
+      },
+      "wide25": {
+        "assets": 165,
+        "accepted": 1878,
+        "total": 3960,
+        "covered": 52,
+        "meets_threshold": false,
+        "per_asset_median": 10,
+        "worst": [
+          [
+            "Barrel_01",
+            0
+          ],
+          [
+            "Camera_01",
+            0
+          ],
+          [
+            "WoodenTable_02",
+            0
+          ],
+          [
+            "all_purpose_cleaner",
+            0
+          ],
+          [
+            "barrel_03",
+            0
+          ]
+        ],
+        "categories": {
+          "Containers & Storage": {
+            "assets": 48,
+            "accepted": 228,
+            "total": 1152,
+            "covered": 5,
+            "meets_threshold": false,
+            "per_asset_median": 1.0
+          },
+          "Electronics & Appliances": {
+            "assets": 35,
+            "accepted": 209,
+            "total": 840,
+            "covered": 2,
+            "meets_threshold": false,
+            "per_asset_median": 4
+          },
+          "Furniture": {
+            "assets": 82,
+            "accepted": 1441,
+            "total": 1968,
+            "covered": 45,
+            "meets_threshold": false,
+            "per_asset_median": 24.0
+          }
+        },
+        "max_accepted_D": 0.0019341618,
+        "gap_if_lower_only": {
+          "p50": 0.7878694,
+          "p95": 7.9201782,
+          "max": 23.8050335
+        },
+        "depth_if_upper_only": {
+          "p50": 0.1086243,
+          "p95": 2.458817,
+          "max": 16.8125086
+        }
+      },
+      "wide81": {
+        "assets": 165,
+        "accepted": 2540,
+        "total": 3960,
+        "covered": 69,
+        "meets_threshold": false,
+        "per_asset_median": 17,
+        "worst": [
+          [
+            "Barrel_01",
+            0
+          ],
+          [
+            "Camera_01",
+            0
+          ],
+          [
+            "barrel_stove",
+            0
+          ],
+          [
+            "can_rusted",
+            0
+          ],
+          [
+            "cleaner_tin_01",
+            0
+          ]
+        ],
+        "categories": {
+          "Containers & Storage": {
+            "assets": 48,
+            "accepted": 465,
+            "total": 1152,
+            "covered": 11,
+            "meets_threshold": false,
+            "per_asset_median": 6.0
+          },
+          "Electronics & Appliances": {
+            "assets": 35,
+            "accepted": 425,
+            "total": 840,
+            "covered": 4,
+            "meets_threshold": false,
+            "per_asset_median": 12
+          },
+          "Furniture": {
+            "assets": 82,
+            "accepted": 1650,
+            "total": 1968,
+            "covered": 54,
+            "meets_threshold": false,
+            "per_asset_median": 24.0
+          }
+        },
+        "max_accepted_D": 0.00195228152,
+        "gap_if_lower_only": {
+          "p50": 0.2831089,
+          "p95": 3.8657317,
+          "max": 16.4804401
+        },
+        "depth_if_upper_only": {
+          "p50": 0.0,
+          "p95": 1.1730365,
+          "max": 16.1851598
+        }
+      }
+    }
+  }
+}

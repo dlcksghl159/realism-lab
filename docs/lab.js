@@ -80,6 +80,7 @@ function chooseLanguage() {
   refreshProbes()
   refreshGrain()
   motionLanguage()
+  $('#groundEntry').href = 'ground.html?lang=' + t('en', 'ko')
   explainLive()
 }
 $('#language').onclick = () => {

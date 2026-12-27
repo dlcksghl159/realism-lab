@@ -8,7 +8,7 @@
 
 **Try the grip on the camera.** Switch off its normal map. The leather almost disappears, although its outline stays the same. On the fern, the first fix was a separate alpha file. On the pavement, water sits in the dips. Three plausible surfaces needed three different interventions.
 
-[12 matched comparisons](https://dlcksghl159.github.io/realism-lab/#compare) · [Live 3D](https://dlcksghl159.github.io/realism-lab/#live) · [Motion player](https://dlcksghl159.github.io/realism-lab/#motion) · [53 measured materials](https://dlcksghl159.github.io/realism-lab/#materials) · [Brush direction](https://dlcksghl159.github.io/realism-lab/?study=direction#materials) · [300 field notes](https://dlcksghl159.github.io/realism-lab/#library)
+[First contact](https://dlcksghl159.github.io/realism-lab/ground.html) · [12 matched comparisons](https://dlcksghl159.github.io/realism-lab/#compare) · [Live 3D](https://dlcksghl159.github.io/realism-lab/#live) · [Motion player](https://dlcksghl159.github.io/realism-lab/#motion) · [53 measured materials](https://dlcksghl159.github.io/realism-lab/#materials) · [Brush direction](https://dlcksghl159.github.io/realism-lab/?study=direction#materials) · [300 field notes](https://dlcksghl159.github.io/realism-lab/#library)
 
 ## Install one skill
 
@@ -30,7 +30,7 @@ Keep the frame budget at 16.67 ms. Tell me where the fix fails.
 
 For a new scene, ask for a small playable route with a scale reference, a grounded prop, a moving highlight and an interaction. For an existing scene, pass the asset, capture, project or replay path that shows the failure. The skill works through the tools available in your project. Access to the engine is needed to edit or run it.
 
-The portable folder contains instructions, eight short reference pages and six local command-line tools. You can use the guidance without downloading scenes or installing a renderer. Python 3.10+ runs the scripts. Image comparisons need Pillow. Alpha and sequence tests also need NumPy. The scripts read local files without uploading them.
+The portable folder contains instructions, eight reference pages, seven local command-line tools and a small JavaScript module. You can use the guidance without downloading scenes or installing a renderer. Python 3.10+ runs the scripts. Image comparisons need Pillow. Alpha and sequence tests also need NumPy. Rigid placement needs NumPy, with SciPy optional for reducing support points. The scripts read local files without uploading them.
 
 ## See what changed
 
@@ -45,6 +45,16 @@ The portable folder contains instructions, eight short reference pages and six l
 | Skating feet on a moving lift | Measure a planted point relative to its support | [Contacts and timing](skills/realism-lab/references/contact.md) |
 
 The stills and film are Blender Cycles renders of original layouts with [credited CC0 assets](ATTRIBUTION.md). Some controls deliberately remove information. Use the single-input comparisons before assigning cause. The interactive camera is a smaller Three.js scene. Its lighting and renderer differ. No offline render is presented as gameplay footage.
+
+## Why does the wheel float?
+
+[![At the same angle a wheel can hang above the floor or stay in contact. Click for frame controls.](docs/media/ground/turn.webp)](https://dlcksghl159.github.io/realism-lab/ground.html)
+
+**Scrub to frame 22.** An empty corner of the rotating box holds the tire **124.25 mm** above the floor. At frame 45 both methods agree. On this particular rigid tire even a fixed radius kept the gap below 0.35 mm over all 91 sampled poses.
+
+A broader test covered **378 static models and 19,098 poses**. A convex hull preserved the lowest projection within numerical tolerance. Two approximate caches missed the targets we set in advance. A prepared hull query took a median 0.33 ms for the whole set on one Ryzen 5 7500F, compared with 3.47 ms for all unique positions. This excludes hull construction and rendering. Use the skill to measure your own model, write a placed copy or export support points to use in a game.
+
+[18-second film](https://dlcksghl159.github.io/realism-lab/media/ground/first-contact.mp4) · [Toggle the shadow](https://dlcksghl159.github.io/realism-lab/ground.html#shadow) · [Try the shapes](https://dlcksghl159.github.io/realism-lab/ground.html#explore) · [glTF and JavaScript recipe](skills/realism-lab/references/evidence.md#rigid-support) · [Methods and data](studies/ground)
 
 ## Follow a blade through a wire guard
 

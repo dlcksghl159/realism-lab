@@ -1,0 +1,133 @@
+{
+  "models": 378,
+  "sessions": [
+    {
+      "node": "v22.17.0",
+      "batches": 432,
+      "milliseconds": {
+        "points": {
+          "median": 5.01535,
+          "p95": 8.795395
+        },
+        "unique": {
+          "median": 3.4933,
+          "p95": 4.83843
+        },
+        "hull": {
+          "median": 0.33,
+          "p95": 0.494975
+        }
+      },
+      "paired": {
+        "hull_over_unique": {
+          "median": 0.093884449,
+          "p95": 0.113679479
+        },
+        "unique_over_points": {
+          "median": 0.691175971,
+          "p95": 0.779517978
+        },
+        "hull_over_points": {
+          "median": 0.063804208,
+          "p95": 0.07769036
+        }
+      }
+    },
+    {
+      "node": "v22.17.0",
+      "batches": 432,
+      "milliseconds": {
+        "points": {
+          "median": 5.01385,
+          "p95": 5.62614
+        },
+        "unique": {
+          "median": 3.47215,
+          "p95": 3.824805
+        },
+        "hull": {
+          "median": 0.32755,
+          "p95": 0.41506
+        }
+      },
+      "paired": {
+        "hull_over_unique": {
+          "median": 0.093472755,
+          "p95": 0.114432348
+        },
+        "unique_over_points": {
+          "median": 0.685570535,
+          "p95": 0.766982419
+        },
+        "hull_over_points": {
+          "median": 0.064081599,
+          "p95": 0.079384143
+        }
+      }
+    },
+    {
+      "node": "v22.17.0",
+      "batches": 432,
+      "milliseconds": {
+        "points": {
+          "median": 4.99635,
+          "p95": 5.458585
+        },
+        "unique": {
+          "median": 3.47335,
+          "p95": 3.895195
+        },
+        "hull": {
+          "median": 0.33045,
+          "p95": 0.39908
+        }
+      },
+      "paired": {
+        "hull_over_unique": {
+          "median": 0.094514482,
+          "p95": 0.111400235
+        },
+        "unique_over_points": {
+          "median": 0.692373323,
+          "p95": 0.772812645
+        },
+        "hull_over_points": {
+          "median": 0.065821075,
+          "p95": 0.077876556
+        }
+      }
+    }
+  ],
+  "overall": {
+    "batches": 1296,
+    "milliseconds": {
+      "points": {
+        "median": 5.00405,
+        "p95": 6.023445
+      },
+      "unique": {
+        "median": 3.47425,
+        "p95": 3.917925
+      },
+      "hull": {
+        "median": 0.32965,
+        "p95": 0.42288
+      }
+    },
+    "paired": {
+      "hull_over_unique": {
+        "median": 0.093935568,
+        "p95": 0.114201335
+      },
+      "unique_over_points": {
+        "median": 0.688517732,
+        "p95": 0.774862349
+      },
+      "hull_over_points": {
+        "median": 0.064474825,
+        "p95": 0.078788698
+      }
+    }
+  },
+  "meets_threshold": true
+}

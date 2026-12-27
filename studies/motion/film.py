@@ -2,13 +2,11 @@
 
 import argparse
 from functools import lru_cache
-from io import BytesIO
 import json
 import subprocess
 
-from PIL import Image, ImageDraw, ImageFont
-from fontTools.ttLib import TTFont
-from fontTools.varLib.instancer import instantiateVariableFont
+from PIL import Image, ImageDraw
+from titles import type_at
 
 from layout import CACHE, ROOT, W, H, PANELS, WARM, SNAPSHOT, RATE
 
@@ -43,31 +41,6 @@ LABELS = {
     "joint": ("Speed-dependent blend", "속도에 따른 누적"),
 }
 SCORES = json.loads((SNAPSHOT / "summary.json").read_bytes())["results"]
-
-
-@lru_cache(maxsize=8)
-def sfnt(family, weight):
-    font = TTFont(ROOT / "docs" / "fonts" / f"{family}.woff2")
-    if "fvar" in font:
-        instantiateVariableFont(font, {"wght": weight}, inplace=True)
-    font.flavor = None
-    buf = BytesIO()
-    font.save(buf)
-    return buf.getvalue()
-
-
-@lru_cache(maxsize=32)
-def font(family, size, weight):
-    return ImageFont.truetype(BytesIO(sfnt(family, weight)), size)
-
-
-def type_at(d, pos, s, size, fill=WHITE, weight=600, anchor="lm", family=None, maxwidth=None):
-    family = family or ("pretendard" if any(ord(k) > 0x2FFF for k in s) else "instrument")
-    face = font(family, size, weight)
-    x0, y0, x1, y1 = d.textbbox(pos, s, font=face, anchor=anchor)
-    if x0 < 0 or x1 > SIZE[0] or y0 < 0 or y1 > SIZE[1] or (maxwidth and x1 - x0 > maxwidth):
-        raise ValueError(f"Text outside layout: {s!r} {x0, y0, x1, y1}")
-    d.text(pos, s, font=face, fill=fill, anchor=anchor)
 
 
 def lens(name, i, lang):

@@ -30,6 +30,10 @@ The render generator runs in [Blender](https://www.blender.org/), and video enco
 
 The rotating fan is built from [original geometry](studies/motion/fan.py). Its [standalone animated GLB](docs/media/motion/air-04.glb) uses original vertex colors and contains no external textures, files or scene assets. The optional real-time viewer adds the studio environment and wood surface listed under Live viewer. The two lens shots, four comparison sequences and lossless [sample strips](studies/motion/example.png) use the same original workbench layout. Its wood, books, glasses and environment come from the desk group below. The lettering uses Blender’s built-in typeface. Instrument Sans and Barlow Condensed are used for titles. All footage was rendered for the project. The sample strips record displayed RGB and an independently defined coverage mask.
 
+## First contact
+
+[Old Tyre](https://polyhaven.com/a/old_tyre) by MP surrounds an original pressed-steel rim. The workshop uses the materials, objects and lighting environment under Rolling tire and workshop. Measurements of other CC0 models and derived hulls in the interactive explorer are credited by model in the [first cohort](studies/ground/sources.json) and [transfer cohort](studies/ground/transfer.json). See the [Poly Haven API](https://polyhaven.com/our-api) for catalog access terms. The site serves its own measurements and uses no runtime catalog calls.
+
 ## Input provenance
 
 [OpenAlex](https://help.openalex.org/data/licenses/) supplies CC0 identifiers and metadata for the [discovery screen](studies/discovery). Article licenses are separate.
@@ -49,6 +53,7 @@ LABELS = {
     "street": "Street",
     "filter": "Filter study",
     "foliage": "Foliage study",
+    "garage": "Rolling tire and workshop",
 }
 
 

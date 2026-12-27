@@ -2,7 +2,7 @@
 
 **게임 화면에서 어디가 가짜처럼 보이는지 찾고, 같은 장면을 바꿔가며 검증하는 3D 스킬 하나입니다.**
 
-[**한국어 데모 열기 ↗**](https://dlcksghl159.github.io/realism-lab/?lang=ko) · [18초 비교 영상](https://dlcksghl159.github.io/realism-lab/media/realism-lab.mp4) · [English](README.md) · [스킬 ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip)
+[**한국어 데모 열기 ↗**](https://dlcksghl159.github.io/realism-lab/?lang=ko) · [바퀴 접지 실험](https://dlcksghl159.github.io/realism-lab/ground.html?lang=ko) · [18초 비교 영상](https://dlcksghl159.github.io/realism-lab/media/realism-lab.mp4) · [English](README.md) · [스킬 ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip)
 
 [![카메라와 숲, 비 온 골목의 같은 장면을 조건만 바꿔 비교한 애니메이션](docs/media/preview.webp)](https://dlcksghl159.github.io/realism-lab/?lang=ko)
 
@@ -30,7 +30,7 @@ $realism-lab 가까이 지나갈 때 카메라의 가죽과 금속이 다 플라
 
 처음부터 만들 때는 플레이어가 걸어볼 수 있는 짧은 구간을 요청해 보세요. 실제 크기를 짐작할 물체, 바닥에 닿는 물체, 이동하면서 달라지는 반사, 손으로 건드릴 수 있는 반응 하나를 두면 문제를 찾기 쉽습니다.
 
-설치 파일에는 스킬 지침, 주제별 참고 문서 8개, 개인 작업 파일을 서버에 전송하지 않는 로컬 도구 6개가 들어 있습니다. 도구는 Python 3.10 이상에서 실행됩니다. 이미지 비교에는 Pillow, 마스크와 연속 프레임 분석에는 Pillow와 NumPy가 필요합니다. 프로젝트를 직접 고치거나 실행하려면 해당 엔진과 파일에 접근할 수 있어야 합니다.
+설치 파일에는 스킬 지침, 주제별 참고 문서 8개, 로컬 명령줄 도구 7개와 자바스크립트 모듈이 들어 있습니다. 명령줄 도구는 Python 3.10 이상에서 실행되며 개인 작업 파일을 서버에 전송하지 않습니다. 이미지 비교에는 Pillow, 마스크와 연속 프레임 분석에는 Pillow와 NumPy가 필요합니다. 접지 계산에는 NumPy가 필요하고, 점을 볼록 껍질로 줄일 때만 SciPy가 필요합니다. 프로젝트를 직접 고치거나 실행하려면 해당 엔진과 파일에 접근할 수 있어야 합니다.
 
 ## 어떤 문제부터 볼까
 
@@ -45,6 +45,16 @@ $realism-lab 가까이 지나갈 때 카메라의 가죽과 금속이 다 플라
 | 승강기 위에서 발이 미끄러짐 | 발이 닿아 있는 동안 승강기를 기준으로 변위 측정 | [접지와 반응](skills/realism-lab/references/contact.md) |
 
 비교 사진과 영상은 [CC0 에셋](ATTRIBUTION.md)으로 직접 장면을 구성해 Blender Cycles로 렌더했습니다. 원인을 구분하기 위해 일부 입력을 의도적으로 끈 장면이 있습니다. 여러 조건이 함께 바뀌는 영상과 한 가지만 바꾼 비교를 구분했습니다. 카메라를 직접 조작하는 부분은 Three.js로 실시간 렌더하며 조명과 장면 구성이 다릅니다.
+
+## 바퀴는 왜 뜰까?
+
+[![같은 각도에서 회전 상자와 타이어 표면을 각각 바닥에 맞춘 경우입니다. 눌러서 프레임을 이동하세요.](docs/media/ground/turn.webp)](https://dlcksghl159.github.io/realism-lab/ground.html?lang=ko)
+
+**22번 프레임을 보세요.** 바퀴와 함께 도는 상자의 빈 모서리가 먼저 바닥에 닿아 타이어가 **124.25mm** 떠 있습니다. 45번 프레임에서는 두 방법이 일치합니다. 이 타이어는 고정 반지름 하나로도 91개 자세에서 틈이 0.35mm보다 작았습니다.
+
+별도로 **정적 모델 378개에서 19,098개 자세**를 검사했습니다. 볼록 껍질로 줄여도 바닥에 닿는 높이는 수치 오차 범위에서 같았습니다. 미리 저장한 점 몇 개만으로 계산하는 두 방식은 사전에 정한 목표를 놓쳤습니다. Ryzen 5 7500F 한 대로 378개를 한 번씩 검사한 묶음의 중앙값은 중복 좌표를 제거하면 3.47ms, 미리 만든 볼록 껍질로 검사하면 0.33ms였습니다. 껍질 생성과 렌더링 비용은 제외했습니다. 스킬에서 직접 모델의 틈을 재고, 위치를 보정한 복사본을 만들거나 게임에서 다시 쓸 점을 내보낼 수 있습니다.
+
+[18초 영상](https://dlcksghl159.github.io/realism-lab/media/ground/first-contact.ko.mp4) · [그림자만 바꾸기](https://dlcksghl159.github.io/realism-lab/ground.html?lang=ko#shadow) · [모델과 기울기 고르기](https://dlcksghl159.github.io/realism-lab/ground.html?lang=ko#explore) · [glTF와 자바스크립트 예제](skills/realism-lab/references/evidence.md#rigid-support) · [실험 설계와 데이터](studies/ground)
 
 ## 철망 뒤의 잔상
 

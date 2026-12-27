@@ -5,6 +5,7 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
 | [How do three familiar surfaces go wrong?](cycles) | 15 Cycles stills, 12 pairings, 3 matched dollies | Restore just one input, inspect both camera and shadow |
+| [Why does a wheel float?](ground) | 378 rigid models, 19,098 projections, 1,296 CPU batches and 366 workshop renders | Hold the shadow and change height, then hold height and change caster visibility |
 | [What leaves a trail behind the guard?](motion) | 217 Cycles sources, 4 motion paths and 36,288 rows | Compare the whole frame with only the stationary guard or try another speed |
 | [Is a file worth checking?](intake) | 522 catalog entries, 521 descriptors | Find an intentional non-opaque JPEG fallback |
 | [Does total leaf area protect local shape?](foliage) | 25 masks, 150 levels, a spatial holdout | Move to another UV island and watch a narrow branch |
@@ -27,6 +28,8 @@ From the repository root, `python tools/check.py` runs the offline suite. The in
 | Rebuild controlled frames | Blender 4.5 LTS, FFmpeg and ffprobe | Desk 74.3, grove 66.0, street 120.6 MiB |
 | Extract a real sequence for the skill | Pillow and NumPy | Included in [the motion example](motion/example.png) |
 | Regenerate the motion experiment | Blender 4.5 LTS, Python, OpenEXR, NumPy, Pillow, OpenCV and FFmpeg | Desk inputs above, additional space for 217 source passes |
+| Rebuild the rigid plane queries | NumPy, SciPy and Node with Three.js | Two cohorts of geometry buffers, 163.4 MiB |
+| Rebuild the wheel films | Blender 4.5 LTS, Pillow, NumPy, fontTools with Brotli and FFmpeg | Garage inputs, 90.8 MiB |
 | Rerun GPU study | Playwright Chromium, Node.js, WebGL 2 timers | Fabric021 inside the sweep cohort |
 | Re-evaluate the measured materials | C++17, pinned RGL reader, NumPy for the directional grid search | 53 processed RGB inputs |
 | Render the material spheres | Mitsuba 3.10, CUDA or LLVM, NumPy and FFmpeg | Same 53 inputs and saved fits |

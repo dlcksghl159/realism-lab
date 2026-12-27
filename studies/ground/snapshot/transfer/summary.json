@@ -1,0 +1,795 @@
+{
+  "models": 215,
+  "eligible": 213,
+  "records": 12993,
+  "candidate": "cap81",
+  "meets_threshold": false,
+  "excluded": {
+    "bench_vice_01": "skin",
+    "horse_statue_01": "morph"
+  },
+  "hulls": 213,
+  "points_in_hull_cohort": {
+    "points": 2531095,
+    "unique": 1819744,
+    "hull": 101888
+  },
+  "hull_fraction": {
+    "p50": 0.0480038,
+    "p95": 0.2655563,
+    "max": 0.5681626
+  },
+  "max_hull_difference_D": 0.0,
+  "max_renderer_difference_D": 5.945826288751188e-08,
+  "by_tilt": {
+    "0": {
+      "count": 213,
+      "box_mm": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "box_normalized": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "box_beyond": 0,
+      "pivot_abs_mm": {
+        "p50": 1.6156017,
+        "p95": 722.4230051,
+        "max": 3913.1259322
+      },
+      "pivot_beyond": 111,
+      "by_grid": {
+        "cap25": 213,
+        "cap81": 213,
+        "cap289": 213
+      }
+    },
+    "5": {
+      "count": 2556,
+      "box_mm": {
+        "p50": 4.6248658,
+        "p95": 33.6109798,
+        "max": 626.192386
+      },
+      "box_normalized": {
+        "p50": 4.7720038,
+        "p95": 16.3020313,
+        "max": 39.3754591
+      },
+      "box_beyond": 2245,
+      "pivot_abs_mm": {
+        "p50": 22.1818492,
+        "p95": 744.8066439,
+        "max": 3938.0992736
+      },
+      "pivot_beyond": 2513,
+      "by_grid": {
+        "cap25": 1688,
+        "cap81": 2402,
+        "cap289": 2532
+      }
+    },
+    "15": {
+      "count": 2556,
+      "box_mm": {
+        "p50": 12.3099702,
+        "p95": 91.6073891,
+        "max": 1859.5506191
+      },
+      "box_normalized": {
+        "p50": 12.3281543,
+        "p95": 44.6827917,
+        "max": 108.3563524
+      },
+      "box_beyond": 2404,
+      "pivot_abs_mm": {
+        "p50": 48.2808836,
+        "p95": 807.8113205,
+        "max": 3914.8827756
+      },
+      "pivot_beyond": 2548,
+      "by_grid": {
+        "cap25": 2317,
+        "cap81": 2492,
+        "cap289": 2555
+      }
+    },
+    "35": {
+      "count": 2556,
+      "box_mm": {
+        "p50": 24.1304306,
+        "p95": 167.4759902,
+        "max": 2576.9764795
+      },
+      "box_normalized": {
+        "p50": 23.893193,
+        "p95": 84.3583313,
+        "max": 143.1442895
+      },
+      "box_beyond": 2448,
+      "pivot_abs_mm": {
+        "p50": 89.7020803,
+        "p95": 836.8049902,
+        "max": 5172.9668765
+      },
+      "pivot_beyond": 2555,
+      "by_grid": {
+        "cap25": 0,
+        "cap81": 0,
+        "cap289": 0
+      }
+    }
+  },
+  "decision": {
+    "original": {
+      "cap25": {
+        "assets": 213,
+        "accepted": 4005,
+        "total": 5112,
+        "covered": 94,
+        "meets_threshold": false,
+        "per_asset_median": 19,
+        "worst": [
+          [
+            "water_manhole_cover",
+            0
+          ],
+          [
+            "medical_tape",
+            3
+          ],
+          [
+            "brass_pot_02",
+            5
+          ],
+          [
+            "strawberry_chocolate_cake",
+            5
+          ],
+          [
+            "brass_pot_01",
+            6
+          ]
+        ],
+        "categories": {
+          "Apparel & Personal Items": {
+            "assets": 18,
+            "accepted": 327,
+            "total": 432,
+            "covered": 10,
+            "meets_threshold": false,
+            "per_asset_median": 22.0
+          },
+          "Decor & Art": {
+            "assets": 35,
+            "accepted": 646,
+            "total": 840,
+            "covered": 12,
+            "meets_threshold": false,
+            "per_asset_median": 18
+          },
+          "Food & Kitchen": {
+            "assets": 35,
+            "accepted": 536,
+            "total": 840,
+            "covered": 7,
+            "meets_threshold": false,
+            "per_asset_median": 16
+          },
+          "Industrial & Infrastructure": {
+            "assets": 23,
+            "accepted": 417,
+            "total": 552,
+            "covered": 10,
+            "meets_threshold": false,
+            "per_asset_median": 18
+          },
+          "Leisure": {
+            "assets": 11,
+            "accepted": 222,
+            "total": 264,
+            "covered": 5,
+            "meets_threshold": false,
+            "per_asset_median": 21
+          },
+          "Lighting": {
+            "assets": 32,
+            "accepted": 604,
+            "total": 768,
+            "covered": 14,
+            "meets_threshold": false,
+            "per_asset_median": 17.0
+          },
+          "Office & Stationery": {
+            "assets": 8,
+            "accepted": 169,
+            "total": 192,
+            "covered": 4,
+            "meets_threshold": false,
+            "per_asset_median": 21.0
+          },
+          "Tools & Equipment": {
+            "assets": 51,
+            "accepted": 1084,
+            "total": 1224,
+            "covered": 32,
+            "meets_threshold": false,
+            "per_asset_median": 24
+          }
+        },
+        "max_accepted_D": 0.00195141937,
+        "gap_if_lower_only": {
+          "p50": 0.2479133,
+          "p95": 2.673129,
+          "max": 10.2684789
+        },
+        "depth_if_upper_only": {
+          "p50": 0.0,
+          "p95": 0.4216045,
+          "max": 7.3693279
+        }
+      },
+      "cap81": {
+        "assets": 213,
+        "accepted": 4894,
+        "total": 5112,
+        "covered": 175,
+        "meets_threshold": true,
+        "per_asset_median": 24,
+        "worst": [
+          [
+            "digital_wrist_watch",
+            16
+          ],
+          [
+            "modular_airduct_circular_01",
+            17
+          ],
+          [
+            "small_plastic_torch",
+            17
+          ],
+          [
+            "wooden_cutting_board",
+            17
+          ],
+          [
+            "caged_hanging_light",
+            18
+          ]
+        ],
+        "categories": {
+          "Apparel & Personal Items": {
+            "assets": 18,
+            "accepted": 398,
+            "total": 432,
+            "covered": 11,
+            "meets_threshold": false,
+            "per_asset_median": 24.0
+          },
+          "Decor & Art": {
+            "assets": 35,
+            "accepted": 820,
+            "total": 840,
+            "covered": 31,
+            "meets_threshold": true,
+            "per_asset_median": 24
+          },
+          "Food & Kitchen": {
+            "assets": 35,
+            "accepted": 792,
+            "total": 840,
+            "covered": 28,
+            "meets_threshold": true,
+            "per_asset_median": 24
+          },
+          "Industrial & Infrastructure": {
+            "assets": 23,
+            "accepted": 517,
+            "total": 552,
+            "covered": 18,
+            "meets_threshold": true,
+            "per_asset_median": 23
+          },
+          "Leisure": {
+            "assets": 11,
+            "accepted": 258,
+            "total": 264,
+            "covered": 10,
+            "meets_threshold": true,
+            "per_asset_median": 24
+          },
+          "Lighting": {
+            "assets": 32,
+            "accepted": 733,
+            "total": 768,
+            "covered": 26,
+            "meets_threshold": true,
+            "per_asset_median": 24.0
+          },
+          "Office & Stationery": {
+            "assets": 8,
+            "accepted": 187,
+            "total": 192,
+            "covered": 8,
+            "meets_threshold": true,
+            "per_asset_median": 24.0
+          },
+          "Tools & Equipment": {
+            "assets": 51,
+            "accepted": 1189,
+            "total": 1224,
+            "covered": 43,
+            "meets_threshold": true,
+            "per_asset_median": 24
+          }
+        },
+        "versus_25": {
+          "same_number_of_scans": 82,
+          "both_perfect": 81,
+          "same_but_needed_fallback": [
+            "ladder_sectioned_01"
+          ],
+          "more_scans": 0,
+          "gained": 889,
+          "lost": 0
+        },
+        "max_accepted_D": 0.00194360628,
+        "gap_if_lower_only": {
+          "p50": 0.0446372,
+          "p95": 0.8265744,
+          "max": 5.2977916
+        },
+        "depth_if_upper_only": {
+          "p50": 0.0,
+          "p95": 0.0964399,
+          "max": 2.4432794
+        }
+      },
+      "cap289": {
+        "assets": 213,
+        "accepted": 5087,
+        "total": 5112,
+        "covered": 213,
+        "meets_threshold": true,
+        "per_asset_median": 24,
+        "worst": [
+          [
+            "wooden_cutting_board",
+            22
+          ],
+          [
+            "bananas",
+            23
+          ],
+          [
+            "brass_candleholders",
+            23
+          ],
+          [
+            "chinese_screen_panels",
+            23
+          ],
+          [
+            "combination_wrench",
+            23
+          ]
+        ],
+        "categories": {
+          "Apparel & Personal Items": {
+            "assets": 18,
+            "accepted": 429,
+            "total": 432,
+            "covered": 18,
+            "meets_threshold": true,
+            "per_asset_median": 24.0
+          },
+          "Decor & Art": {
+            "assets": 35,
+            "accepted": 839,
+            "total": 840,
+            "covered": 35,
+            "meets_threshold": true,
+            "per_asset_median": 24
+          },
+          "Food & Kitchen": {
+            "assets": 35,
+            "accepted": 836,
+            "total": 840,
+            "covered": 35,
+            "meets_threshold": true,
+            "per_asset_median": 24
+          },
+          "Industrial & Infrastructure": {
+            "assets": 23,
+            "accepted": 547,
+            "total": 552,
+            "covered": 23,
+            "meets_threshold": true,
+            "per_asset_median": 24
+          },
+          "Leisure": {
+            "assets": 11,
+            "accepted": 263,
+            "total": 264,
+            "covered": 11,
+            "meets_threshold": true,
+            "per_asset_median": 24
+          },
+          "Lighting": {
+            "assets": 32,
+            "accepted": 765,
+            "total": 768,
+            "covered": 32,
+            "meets_threshold": true,
+            "per_asset_median": 24.0
+          },
+          "Office & Stationery": {
+            "assets": 8,
+            "accepted": 190,
+            "total": 192,
+            "covered": 8,
+            "meets_threshold": true,
+            "per_asset_median": 24.0
+          },
+          "Tools & Equipment": {
+            "assets": 51,
+            "accepted": 1218,
+            "total": 1224,
+            "covered": 51,
+            "meets_threshold": true,
+            "per_asset_median": 24
+          }
+        },
+        "max_accepted_D": 0.00194218127,
+        "gap_if_lower_only": {
+          "p50": 0.0016962,
+          "p95": 0.145044,
+          "max": 2.3132835
+        },
+        "depth_if_upper_only": {
+          "p50": 0.0,
+          "p95": 0.0203045,
+          "max": 0.8227595
+        }
+      }
+    },
+    "fresh": {
+      "cap25": {
+        "assets": 213,
+        "accepted": 4066,
+        "total": 5112,
+        "covered": 102,
+        "meets_threshold": false,
+        "per_asset_median": 21,
+        "worst": [
+          [
+            "carrot_cake",
+            3
+          ],
+          [
+            "brass_pot_01",
+            4
+          ],
+          [
+            "brass_pot_02",
+            4
+          ],
+          [
+            "water_manhole_cover",
+            5
+          ],
+          [
+            "croissant",
+            7
+          ]
+        ],
+        "categories": {
+          "Apparel & Personal Items": {
+            "assets": 18,
+            "accepted": 336,
+            "total": 432,
+            "covered": 10,
+            "meets_threshold": false,
+            "per_asset_median": 23.5
+          },
+          "Decor & Art": {
+            "assets": 35,
+            "accepted": 653,
+            "total": 840,
+            "covered": 13,
+            "meets_threshold": false,
+            "per_asset_median": 18
+          },
+          "Food & Kitchen": {
+            "assets": 35,
+            "accepted": 529,
+            "total": 840,
+            "covered": 6,
+            "meets_threshold": false,
+            "per_asset_median": 15
+          },
+          "Industrial & Infrastructure": {
+            "assets": 23,
+            "accepted": 428,
+            "total": 552,
+            "covered": 11,
+            "meets_threshold": false,
+            "per_asset_median": 21
+          },
+          "Leisure": {
+            "assets": 11,
+            "accepted": 236,
+            "total": 264,
+            "covered": 8,
+            "meets_threshold": false,
+            "per_asset_median": 23
+          },
+          "Lighting": {
+            "assets": 32,
+            "accepted": 615,
+            "total": 768,
+            "covered": 15,
+            "meets_threshold": false,
+            "per_asset_median": 21.0
+          },
+          "Office & Stationery": {
+            "assets": 8,
+            "accepted": 172,
+            "total": 192,
+            "covered": 5,
+            "meets_threshold": false,
+            "per_asset_median": 23.0
+          },
+          "Tools & Equipment": {
+            "assets": 51,
+            "accepted": 1097,
+            "total": 1224,
+            "covered": 34,
+            "meets_threshold": false,
+            "per_asset_median": 24
+          }
+        },
+        "max_accepted_D": 0.0019501084,
+        "gap_if_lower_only": {
+          "p50": 0.2052742,
+          "p95": 2.2657129,
+          "max": 10.7154911
+        },
+        "depth_if_upper_only": {
+          "p50": 0.0,
+          "p95": 0.4279662,
+          "max": 4.4202793
+        }
+      },
+      "cap81": {
+        "assets": 213,
+        "accepted": 4789,
+        "total": 5112,
+        "covered": 158,
+        "meets_threshold": false,
+        "per_asset_median": 24,
+        "worst": [
+          [
+            "caged_hanging_light",
+            14
+          ],
+          [
+            "digital_wrist_watch",
+            14
+          ],
+          [
+            "small_plastic_torch",
+            15
+          ],
+          [
+            "strawberry_chocolate_cake",
+            16
+          ],
+          [
+            "brass_pot_01",
+            17
+          ]
+        ],
+        "categories": {
+          "Apparel & Personal Items": {
+            "assets": 18,
+            "accepted": 385,
+            "total": 432,
+            "covered": 10,
+            "meets_threshold": false,
+            "per_asset_median": 24.0
+          },
+          "Decor & Art": {
+            "assets": 35,
+            "accepted": 800,
+            "total": 840,
+            "covered": 27,
+            "meets_threshold": true,
+            "per_asset_median": 24
+          },
+          "Food & Kitchen": {
+            "assets": 35,
+            "accepted": 757,
+            "total": 840,
+            "covered": 21,
+            "meets_threshold": false,
+            "per_asset_median": 23
+          },
+          "Industrial & Infrastructure": {
+            "assets": 23,
+            "accepted": 507,
+            "total": 552,
+            "covered": 16,
+            "meets_threshold": false,
+            "per_asset_median": 23
+          },
+          "Leisure": {
+            "assets": 11,
+            "accepted": 260,
+            "total": 264,
+            "covered": 10,
+            "meets_threshold": true,
+            "per_asset_median": 24
+          },
+          "Lighting": {
+            "assets": 32,
+            "accepted": 707,
+            "total": 768,
+            "covered": 22,
+            "meets_threshold": false,
+            "per_asset_median": 24.0
+          },
+          "Office & Stationery": {
+            "assets": 8,
+            "accepted": 187,
+            "total": 192,
+            "covered": 7,
+            "meets_threshold": true,
+            "per_asset_median": 24.0
+          },
+          "Tools & Equipment": {
+            "assets": 51,
+            "accepted": 1186,
+            "total": 1224,
+            "covered": 45,
+            "meets_threshold": true,
+            "per_asset_median": 24
+          }
+        },
+        "versus_25": {
+          "same_number_of_scans": 85,
+          "both_perfect": 83,
+          "same_but_needed_fallback": [
+            "garden_hose_wall_mounted_01",
+            "vintage_flashlight"
+          ],
+          "more_scans": 0,
+          "gained": 723,
+          "lost": 0
+        },
+        "max_accepted_D": 0.0019359267,
+        "gap_if_lower_only": {
+          "p50": 0.0409463,
+          "p95": 1.0816149,
+          "max": 6.0941495
+        },
+        "depth_if_upper_only": {
+          "p50": 0.0,
+          "p95": 0.1011882,
+          "max": 2.4240803
+        }
+      },
+      "cap289": {
+        "assets": 213,
+        "accepted": 5067,
+        "total": 5112,
+        "covered": 210,
+        "meets_threshold": true,
+        "per_asset_median": 24,
+        "worst": [
+          [
+            "rusted_hacksaw",
+            21
+          ],
+          [
+            "wooden_cutting_board",
+            21
+          ],
+          [
+            "wooden_spoon",
+            21
+          ],
+          [
+            "bananas",
+            22
+          ],
+          [
+            "concrete_road_barrier_02",
+            22
+          ]
+        ],
+        "categories": {
+          "Apparel & Personal Items": {
+            "assets": 18,
+            "accepted": 426,
+            "total": 432,
+            "covered": 18,
+            "meets_threshold": true,
+            "per_asset_median": 24.0
+          },
+          "Decor & Art": {
+            "assets": 35,
+            "accepted": 837,
+            "total": 840,
+            "covered": 35,
+            "meets_threshold": true,
+            "per_asset_median": 24
+          },
+          "Food & Kitchen": {
+            "assets": 35,
+            "accepted": 826,
+            "total": 840,
+            "covered": 33,
+            "meets_threshold": true,
+            "per_asset_median": 24
+          },
+          "Industrial & Infrastructure": {
+            "assets": 23,
+            "accepted": 543,
+            "total": 552,
+            "covered": 23,
+            "meets_threshold": true,
+            "per_asset_median": 24
+          },
+          "Leisure": {
+            "assets": 11,
+            "accepted": 264,
+            "total": 264,
+            "covered": 11,
+            "meets_threshold": true,
+            "per_asset_median": 24
+          },
+          "Lighting": {
+            "assets": 32,
+            "accepted": 764,
+            "total": 768,
+            "covered": 32,
+            "meets_threshold": true,
+            "per_asset_median": 24.0
+          },
+          "Office & Stationery": {
+            "assets": 8,
+            "accepted": 191,
+            "total": 192,
+            "covered": 8,
+            "meets_threshold": true,
+            "per_asset_median": 24.0
+          },
+          "Tools & Equipment": {
+            "assets": 51,
+            "accepted": 1216,
+            "total": 1224,
+            "covered": 50,
+            "meets_threshold": true,
+            "per_asset_median": 24
+          }
+        },
+        "max_accepted_D": 0.00188411535,
+        "gap_if_lower_only": {
+          "p50": 0.0038102,
+          "p95": 0.3647004,
+          "max": 2.5236919
+        },
+        "depth_if_upper_only": {
+          "p50": 0.0,
+          "p95": 0.0352333,
+          "max": 0.9110056
+        }
+      }
+    }
+  }
+}

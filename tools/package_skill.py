@@ -24,6 +24,9 @@ CONTENTS = (
     "scripts/controls.py",
     "scripts/frames.py",
     "scripts/gltf_audit.py",
+    "scripts/ground.py",
+    "scripts/mesh_read.py",
+    "scripts/support.mjs",
     "scripts/temporal.py",
 )
 
