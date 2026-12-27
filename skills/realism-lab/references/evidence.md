@@ -183,3 +183,19 @@ time_s,marker,support,planted,x_m,y_m,z_m
 ```
 
 This fixture produces 5 mm peak horizontal drift. Use strictly increasing seconds per marker. Change support ID when anchors change. Log `planted=0` on release, including pivots. Missing rows can falsely bridge two intervals. Inspect maximum time gap, net displacement from the initial marker, travel, speed and vertical change. A fixed point on a moving platform may have zero local displacement while moving a long way in world space. Compare silhouette and behavior at playback speed as well as the trace.
+
+For world-space markers, add a file of rigid support transforms. Supply the **same** timestamps and support names for every planted sample. Sample the marker and support at the same physics or presentation stage. Position is world metres. The unit quaternion (X, Y, Z, W) rotates from support to world, right-handed, local +Y normal. Convert handedness and scale once on export. Use one ID per physical part, for instance a footplate separate from its parent.
+
+```sh
+python scripts/contacts.py world.csv --poses poses.csv --plane-y-m 0 --max-gap-s 0.025
+```
+
+```csv
+time_s,support,x_m,y_m,z_m,qx,qy,qz,qw
+0,lift,0,0,0,0,0,0,1
+0.016,lift,0.08,0.03,0,0,0,0,1
+```
+
+With the sample marker rows above in world space, movement of the support changes the reading. The second toe is 77 mm behind and 30 mm below the initial local point. If it had stayed planted at local (0.41, 0, 0.21), the second world position would be (0.49, 0.03, 0.21).
+
+No interpolation or nearest-time matching is performed. `--max-gap-s` rejects longer gaps in an otherwise continuous interval. `--plane-y-m` gives signed minimum and maximum clearance for a shared local plane. Negative means below. A sole marker on a curved shoe, capsule centre crossing a ledge, stair nose, deforming mesh or multiple tread heights can require a true surface query. A floor flag alone cannot determine penetration.

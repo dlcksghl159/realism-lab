@@ -1,6 +1,6 @@
 # A jump has two heights
 
-[Study plan](ride-plan.md) · [Controller fixture](ride.gd) · [Raw observations](measurements) · [Recompute the tables](#replay)
+[Wall and ledge follow-up](transfer.md) · [Study plan](ride-plan.md) · [Controller fixture](ride.gd) · [Raw observations](measurements) · [Recompute the tables](#replay)
 
 A lift is travelling sideways and down. The player jumps for a stationary ledge. Should they reach the same height over the lift or the same window on the building? Decide before changing gravity.
 
@@ -79,7 +79,7 @@ Why can the engine drift? The [point velocity](https://github.com/godotengine/go
 - **Straight travel.** For rigid vs engine, horizontal error increased on 22 of 24 ferry rides in Jolt and 23 of 24 in Godot Physics 3D. The largest extra error was 1.388 mm and 1.384 mm respectively. All other synchronised rides improved or tied on XZ. Keep the simpler path when it meets the target.
 - **Vertical contact.** No lost floor flags in 1,920 rides. Peak absolute Y error still grew on 70 of 120 synchronised rigid rides in Jolt and 65 of 120 in Godot Physics 3D compared with engine handling. Worst absolute Y on the 54 primary rigid rides was 0.961 mm in Jolt and 15.385 mm in Godot Physics 3D. The latter was penetration on the reversing deck at 24 Hz. Seven of its 120 synchronised rigid cases exceeded 2 mm vertically. The horizontal candidate passes the planned XZ test. It fails a 2 mm three-dimensional requirement on this backend.
 - **Time alignment.** With [sync](https://docs.godotengine.org/en/4.8/classes/class_animatablebody3d.html) off, the node was one target ahead in this callback. The rigid peak measured against it reached 191.3 mm on each backend. All physical peak values stayed unchanged. A node transform is only one sample of the pipeline. For displayed slip, capture interpolated meshes and camera at presentation time too.
-- **Contact ownership.** These riders stand still on a single, known, unobstructed, horizontal box. The explicit step intentionally disables engine floor carry and omits vertical travel. Before adopting it, test walls, stepping between supports, inherited momentum and leaving the floor.
+- **Contact ownership.** These riders stand still on a single, known, unobstructed, horizontal box. The explicit step intentionally disables engine floor carry and omits vertical travel. In a [follow-up](transfer.md) we tested walls, stepping between supports, inherited momentum and leaving the floor.
 
 ## Replay
 

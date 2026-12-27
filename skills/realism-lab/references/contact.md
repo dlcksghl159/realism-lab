@@ -9,7 +9,7 @@ Put a visible marker at the contact, draw its support frame, record timestamps f
 1. Inspect a raw cycle on a straight path. Compare displacement of the pelvis or root with the intended support-relative stride. Check units, playback rate, capsule speed, root-motion extraction and animation retargeting before procedural correction.
 2. Mark heel strike, flat stance, pivot, toe-off and swing. Track a fixed physical marker in the coordinate frame of its actual moving support, transformed to orthonormal metres. Switch or release the marker during a pivot. A toe lock and heel lock do not apply for the same interval.
 3. Inspect transitions and foot choice near sudden reversals. If the source motion or search database lacks the needed turn or stop, add it before widening the IK reach. Blend leg correction during the contact window. Bound pelvis offset by both legs' reach and check the knee pole. Release on lost support or a jump.
-4. Compare horizontal travel, vertical separation from the true contact plane, penetration, knee velocity and time to regain control. Run on level ground, a ramp, alternating steps, a stop and a rotating platform. The local tool measures drift and change in height. Constant penetration requires a separate surface-distance test.
+4. Compare horizontal travel, vertical separation from the true contact plane, penetration, knee velocity and time to regain control. Run on level ground, a ramp, alternating steps, a stop and a rotating platform. The [contact tool](evidence.md#planted-markers) measures drift and change in height. For a known local plane, include its height to catch constant penetration. For moving supports, first test [platform carry](platforms.md) without animation.
 
 ### Hand, weight and impact
 

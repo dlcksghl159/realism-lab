@@ -125,3 +125,65 @@ class Landing(unittest.TestCase):
             self.assertEqual(
                 cols, [[162, 0, 0], [108, 27, 54], [18, 9, 18], [18, 0, 0]]
             )
+
+
+class Handover(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import handover
+
+        cls.before = handover.score(score.HERE / "baseline", True)
+        cls.after = handover.score(score.HERE, False)
+
+    def test_installed_motor_matches_the_fixture(self):
+        root = score.HERE.parents[1]
+
+        def source(path):
+            return (root / path / "deck_motor.gd").read_text(encoding="utf8")
+
+        self.assertEqual(
+            source("examples/harbor"), source("skills/realism-lab/scripts")
+        )
+
+    def test_keeps_controls_and_the_failure(self):
+        self.assertEqual(len(self.before), 204)
+        for run in (self.before, self.after):
+            for r in run:
+                c, m = r["scene"], r["method"]
+                if c == "tangent":
+                    self.assertIsNone(r["passed"])
+                    self.assertEqual(r["off"], r["hz"] // 2)
+                    self.assertEqual(r["landing"], 1)
+                    self.assertLess(
+                        r["error"], dict(engine=0.095, incremental=0.032, strip=1.34)[m]
+                    )
+                    continue
+                if m in ("strip", "anchor") or (c == "walk" and m == "engine"):
+                    self.assertFalse(r["passed"])
+                elif run is self.before and c == "edge" and m == "incremental":
+                    self.assertFalse(r["passed"])
+                    self.assertAlmostEqual(r["speed"], 1.25, delta=1e-5)
+                else:
+                    self.assertTrue(r["passed"], r)
+        # Comparing the complete derived rows includes wall and landing drift.
+        self.assertEqual(
+            [r for r in self.before if r["scene"] != "edge"],
+            [r for r in self.after if r["scene"] != "edge"],
+        )
+
+    def test_recovery_from_a_ledge(self):
+        a, b = (
+            [r for r in rows if r["scene"] == "edge" and r["method"] == "incremental"]
+            for rows in (self.before, self.after)
+        )
+        self.assertEqual(len(a), 12)
+        self.assertEqual(sum(r["missing"] for r in a), 91)
+        self.assertEqual(sum(r["missing"] for r in b), 0)
+        self.assertEqual(sum(r["missing"] for r in self.after), 2)
+        for prior, current in zip(a, b, strict=True):
+            self.assertGreater(current["arrival_z"] - prior["arrival_z"], 0.69)
+            self.assertLess(current["speed"], 0.00001)
+            self.assertEqual(current["landing"], 3)
+        at60 = next(r for r in b if r["engine"] == "jolt" and r["hz"] == 60)
+        self.assertEqual(at60["sequence"], "1x66 -1x31 3x113")
+        self.assertAlmostEqual(at60["arrival_z"], 2.02098, places=5)

@@ -1,6 +1,6 @@
 ---
 name: realism-lab
-description: Build, playtest and improve 3D games and interactive scenes in the user's engine. Use for playable prototypes, game feel, keyboard, controller and touch input, remapping, input latency, movement and collision, third-person cameras, HUD readability, wayfinding, menu UX and accessibility, feedback and sound timing, character contact, lighting, triangle budgets and LOD, glTF and PBR materials, photorealism, motion artifacts, frame pacing and controlled comparisons. Applies to WebGL, Three.js, Godot, Unity, Unreal and Blender asset work. Skip unrelated web layouts, general coding and image retouching.
+description: Build, playtest and improve 3D games and interactive scenes in the user's engine. Use for playable prototypes, game feel, keyboard, controller and touch input, remapping, input latency, movement and collision, moving platforms, third-person cameras, HUD readability, wayfinding, menu UX and accessibility, feedback and sound timing, character contact, lighting, triangle budgets and LOD, glTF and PBR materials, photorealism, motion artifacts, frame pacing and controlled comparisons. Applies to WebGL, Three.js, Godot, Unity, Unreal and Blender asset work. Skip unrelated web layouts, general coding and image retouching.
 ---
 
 # Realism Lab
@@ -47,6 +47,7 @@ Read only the relevant pages. Prefer fixing lost information at its source.
 | Square leaves, shrinking tree line, waxy plants | Split near opacity, distance filtering, backlight and motion into separate checks. | [Surface intake](references/surface.md) |
 | Constant wet gloss or reflections swimming | Separate porous darkening, water coverage and reflection validity. | [Water and landscape](references/environment.md) |
 | Glints, trails, ghost limbs, disocclusion | Compare stationary and moving clips, history reset and velocity passes. | [Motion stability](references/temporal.md) |
+| Sliding on a lift, missing a ferry, thrown off a turntable | Check the support frame, then carry, departure and reacquisition. Give motion one owner. | [Platforms](references/platforms.md) |
 | Sliding feet, stiff characters, late impacts | Inspect markers relative to the support, clip phase, contacts and response timing. | [Embodiment](references/contact.md) |
 | High FPS but judder, spikes, expensive candidates | Capture matched frame intervals, CPU submit and GPU time separately. | [Measurement](references/evidence.md) |
 
@@ -82,7 +83,8 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 | `scripts/compare.py` | Inspect two matching captures in an offline wipe, optionally conceal labels | Pillow |
 | `scripts/temporal.py` | Score aligned RGB frames and signed change against a supplied reference, optionally inside masks | NumPy, Pillow |
 | `scripts/frames.py` | Check paired intervals and tails, including frame-budget misses | None |
-| `scripts/contacts.py` | Measure sliding during planted support-relative marker windows | None |
+| `scripts/contacts.py` | [Measure local slip and clearance from world markers or local coordinates](references/evidence.md#planted-markers) | None |
+| `scripts/deck_motor.gd` | [Sweep horizontal carry on a turning deck, with a handover test](references/platforms.md#godot-sample) | Godot 4.8 |
 
 Do not install dependencies globally, upload a project, fetch assets or publish captures just to run the skill. When a tool is unavailable, use an equivalent engine view or manual check and name the limitation.
 

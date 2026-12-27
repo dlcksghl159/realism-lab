@@ -4,6 +4,7 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [Where did the ferry go?](landing/transfer.md) | Two controllers, two fault controls and 204 attempts per pass | Drop a centre ray past a ledge, stop at a wall and land on another deck |
 | [Why does the lift jump feel wrong?](landing/) | 1,920 rides and 1,296 jumps on two Godot physics backends | Place the target on the building, then move it onto the descending lift |
 | [Why did that jump disappear?](route/handling.md) | 24,576 swept paths and 142,080 input episodes per method | Change the press phase or hold time, then add delivery delay |
 | [Can the camera get through?](route/camera.md) | 6,912 projections, decoded geometry and three sets of paired test shots | Turn at a narrow gate and check the near plane and peak contraction separately |
