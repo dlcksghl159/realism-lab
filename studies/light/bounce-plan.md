@@ -1,0 +1,19 @@
+# Can the current shadow replace four old ones?
+
+**Prospective extension of [the window test](window-plan.md).** At sharp direction 20 the four-probe blend cut log error but left multiple shadows under the wooden handle. The angle-informed four-way benchmark beat the probe blend on all nine sharp-light directions. We want a stronger baseline and a fresh evaluation. These are the same room, camera and lighting range. No direct-only pass or off-center holdout below has been rendered yet.
+
+[Mixed lighting in Unity](https://docs.unity.cn/6000.0/Documentation/Manual/LightMode-Mixed-BakedIndirect.html) motivates updating direct illumination separately. Our approximation is a **screen-space experiment in Cycles** with fixed geometry, materials, focus, camera and exposure. It has no Unity lightmaps or measured runtime speedup. A zero-bounce pass can contain emission, background, direct highlights and transparency. Subtracting two noisy denoised images does not isolate pure physical indirect radiance.
+
+## Inputs
+
+- Reuse both sets of 16 full training frames from the window study, 1152 × 648 at 96 samples, standard denoising, seven maximum bounces. Keep the exact settings except for stated changes. Capture a corresponding **zero maximum bounce** frame at each training direction with a separate seed (13907) and 96 samples. Call these `Cᵢ` and `Dᵢ`. Keep the signed residual `Cᵢ − Dᵢ`. Clamp each input to nonnegative RGB before averaging 4 × 4 blocks to float16, as before. Use the reduced numbers for scoring. Clip any negative prediction to zero only after combination.
+- Within each of the nine angular cells, use the previously scored center for illustration. Add **two new directions** at fractions (1/4, 2/3) and (3/4, 1/3) from the lower left in azimuth and elevation. These 18 unseen directions per source size form the primary score. Do not select among them for the aggregate. They have unequal corner weights. Compare 1° and 32° separately.
+- For each fresh target render a 96-sample full frame (seed 11537) and a repeat (18427). For fresh and old targets render current zero-bounce passes **D** at 16 (17891) and 4 (21493) samples. No output pixels of the hidden full frames enter the estimator. It pays for an additional current render. Off-center targets do not need probe observations.
+
+## Decisions
+
+Use the known-angle bilinear weights on the enclosing four training directions. Measure the full blend `Σ wᵢ Cᵢ`, **primary** `D₁₆ + Σ wᵢ (Cᵢ − Dᵢ)`, a lower-sample variant with `D₄`, `D₁₆` by itself and `D₁₆` with the **same mean residual** across all 16 states regardless of angle. Also show a whole-frame low-budget alternative at 16 samples with seven bounces, seed 17891. Equal nominal samples do not imply equal execution time. Do not compare timings in this study.
+
+Use the original log, edge, bright and linear errors and the original common training scale. A useful improvement over the full blend **at one source size** requires at least 14 of 18 fresh log wins, median paired relative reductions of at least 15% on log and 10% on edge, and at most 5% median bright regression. Report all targets whose absolute log gap is no greater than the target's repeat error. Also compare the primary method with the fixed mean residual, the 4-sample update and the 16-sample full render. Include losses. Report the nine old directions separately. Publish reduced inputs and inspect paired previews at the old center (20), the best fresh relative change and the worst fresh change for each size.
+
+The experiment will cost one stored residual field per training direction plus the current pass. Moving the camera or changing an occluder invalidates this screen-space cache. The question concerns which information to refresh, not whether this is an affordable game renderer.
