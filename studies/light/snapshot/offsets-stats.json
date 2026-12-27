@@ -1,0 +1,142 @@
+{
+  "hardware": {
+    "movie": {
+      "variants": {
+        "absolute_rounded": {
+          "cases": 12,
+          "failed": 9,
+          "max_mean": 1.4408698927468322e-05,
+          "peak": 0.07607930898666382,
+          "exceedances": 27
+        },
+        "absolute_truncated": {
+          "cases": 12,
+          "failed": 9,
+          "max_mean": 1.4408698927468322e-05,
+          "peak": 0.07607930898666382,
+          "exceedances": 27
+        },
+        "relative_rounded": {
+          "cases": 12,
+          "failed": 0,
+          "max_mean": 3.301938932054327e-08,
+          "peak": 4.172325134277344e-07,
+          "exceedances": 0
+        },
+        "relative_truncated": {
+          "cases": 12,
+          "failed": 0,
+          "max_mean": 3.301938932054327e-08,
+          "peak": 4.172325134277344e-07,
+          "exceedances": 0
+        }
+      },
+      "relative": true,
+      "rounded": false
+    },
+    "checker": {
+      "variants": {
+        "absolute_rounded": {
+          "cases": 56,
+          "failed": 18,
+          "max_mean": 0.9922178693782495,
+          "peak": 0.9999999701976776,
+          "exceedances": 769968
+        },
+        "absolute_truncated": {
+          "cases": 56,
+          "failed": 18,
+          "max_mean": 0.9922178693782495,
+          "peak": 0.9999999701976776,
+          "exceedances": 769968
+        },
+        "relative_rounded": {
+          "cases": 56,
+          "failed": 0,
+          "max_mean": 2.968636004377432e-08,
+          "peak": 2.9802322387695312e-08,
+          "exceedances": 0
+        },
+        "relative_truncated": {
+          "cases": 56,
+          "failed": 0,
+          "max_mean": 2.968636004377432e-08,
+          "peak": 2.9802322387695312e-08,
+          "exceedances": 0
+        }
+      },
+      "relative": true,
+      "rounded": false
+    }
+  },
+  "swift": {
+    "movie": {
+      "variants": {
+        "absolute_rounded": {
+          "cases": 12,
+          "failed": 0,
+          "max_mean": 2.3165434186012134e-07,
+          "peak": 0.0014837682247161865,
+          "exceedances": 0
+        },
+        "absolute_truncated": {
+          "cases": 12,
+          "failed": 0,
+          "max_mean": 2.3165434186012134e-07,
+          "peak": 0.0014837682247161865,
+          "exceedances": 0
+        },
+        "relative_rounded": {
+          "cases": 12,
+          "failed": 0,
+          "max_mean": 8.04120486463944e-08,
+          "peak": 9.5367431640625e-07,
+          "exceedances": 0
+        },
+        "relative_truncated": {
+          "cases": 12,
+          "failed": 0,
+          "max_mean": 8.04120486463944e-08,
+          "peak": 9.5367431640625e-07,
+          "exceedances": 0
+        }
+      },
+      "relative": false,
+      "rounded": false
+    },
+    "checker": {
+      "variants": {
+        "absolute_rounded": {
+          "cases": 56,
+          "failed": 0,
+          "max_mean": 3.799854085603113e-06,
+          "peak": 7.62939453125e-06,
+          "exceedances": 0
+        },
+        "absolute_truncated": {
+          "cases": 56,
+          "failed": 0,
+          "max_mean": 3.799854085603113e-06,
+          "peak": 7.62939453125e-06,
+          "exceedances": 0
+        },
+        "relative_rounded": {
+          "cases": 56,
+          "failed": 0,
+          "max_mean": 2.968636004377432e-08,
+          "peak": 2.9802322387695312e-08,
+          "exceedances": 0
+        },
+        "relative_truncated": {
+          "cases": 56,
+          "failed": 0,
+          "max_mean": 2.968636004377432e-08,
+          "peak": 2.9802322387695312e-08,
+          "exceedances": 0
+        }
+      },
+      "relative": false,
+      "rounded": false
+    }
+  }
+}

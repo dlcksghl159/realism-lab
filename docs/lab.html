@@ -15,7 +15,10 @@
       property="og:description"
       content="Drag across matched captures. Change the light. Check what the measurements missed."
     />
-    <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/media/cover.jpg" />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/media/light/light.jpg"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://dlcksghl159.github.io/realism-lab/lab.html" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -54,14 +57,11 @@
       <div class="wrap nav">
         <a class="brand" href="./"><img src="mark.svg" alt="" width="35" height="35" />Realism Lab</a>
         <nav id="jump">
-          <a href="#compare">Compare</a
-          ><a href="#live">Live 3D</a>
+          <a href="#compare">Compare</a><a href="#live">Live 3D</a>
           <a href="#motion">Motion</a>
-          <a href="#findings">Findings</a
-          ><a href="#library">Field notes</a>
+          <a href="#findings">Findings</a><a href="#library">Field notes</a>
         </nav>
         <div class="utility">
-
           <a class="repo" href="https://github.com/dlcksghl159/realism-lab"
             >GitHub <svg class="ic"><use href="#ext" /></svg
           ></a>
@@ -81,30 +81,29 @@
       </div>
     </header>
     <main>
-      <h1 class="sr">
-        Realism Lab · An open agent skill for believable 3D
-      </h1>
+      <h1 class="sr">Realism Lab · An open agent skill for believable 3D</h1>
       <section id="compare" class="wrap compare">
         <div class="scene-tabs" id="scenes" role="group" aria-label="Scene">
-          <button data-scene="desk" aria-pressed="true">
-            <img src="media/desk-mapped-sm.webp" alt="" /><span
-              ><small>01</small><b>Camera</b></span
-            >
+          <button data-scene="bar" aria-pressed="true">
+            <img src="media/light/reveal/morning.webp" alt="" /><span><small>01</small><b>Café</b></span>
+          </button>
+          <button data-scene="desk" aria-pressed="false">
+            <img src="media/desk-mapped-sm.webp" alt="" /><span><small>02</small><b>Camera</b></span>
           </button>
           <button data-scene="grove" aria-pressed="false">
             <img src="media/grove-thin-sm.webp" alt="" /><span
-              ><small>02</small><b>Forest floor</b></span
+              ><small>03</small><b>Forest floor</b></span
             >
           </button>
           <button data-scene="street" aria-pressed="false">
             <img src="media/street-ripples-sm.webp" alt="" /><span
-              ><small>03</small><b>Wet street</b></span
+              ><small>04</small><b>Wet street</b></span
             >
           </button>
           <button class="film" id="showFilm">
             <span class="playicon"
               ><svg class="ic"><use href="#play" /></svg></span
-            ><span>Play film</span><span class="film-time mono">00:18</span>
+            ><span>Play film</span><span class="film-time mono">00:21</span>
           </button>
         </div>
         <div class="workbench">
@@ -112,15 +111,15 @@
             <div class="stage" id="stage">
               <img
                 id="imageB"
-                src="media/desk-mapped-sm.webp"
-                alt="Film camera with textured leather and metal"
+                src="media/light/reveal/morning.webp"
+                alt="Morning sun on an espresso machine, pastry and porcelain"
                 fetchpriority="high"
               />
               <div class="layer">
                 <img
                   id="imageA"
-                  src="media/desk-flat-sm.webp"
-                  alt="Film camera with simplified material"
+                  src="media/light/reveal/clay.webp"
+                  alt="The same café with mostly matte clay surfaces"
                   fetchpriority="high"
                 />
               </div>
@@ -135,29 +134,25 @@
                 type="range"
                 min="0"
                 max="100"
-                value="67"
+                value="36"
                 step="0.1"
                 aria-label="Move comparison divider"
               />
               <div class="loading" role="status" id="imageStatus" hidden></div>
             </div>
             <div class="toolbar">
-              <span id="shot" class="mono">CYCLES · 52 MM · 88 SPP</span>
+              <span id="shot" class="mono">CYCLES · 52 MM · 160 SPP</span>
               <span class="spacer"></span>
               <button id="blind" class="tool" aria-pressed="false">Blind test</button>
               <button id="zoomStill" class="tool" aria-pressed="false">2×</button>
-              <button
-                id="full"
-                class="square"
-                aria-label="Enlarge comparison"
-              >
+              <button id="full" class="square" aria-label="Enlarge comparison">
                 <svg class="ic"><use href="#expand" /></svg>
               </button>
             </div>
           </div>
           <aside id="details">
             <div class="eyebrow"><i></i><span id="studyType"></span></div>
-            <h2 id="studyTitle" aria-live="polite">Leather &amp; brass</h2>
+            <h2 id="studyTitle" aria-live="polite">Morning shift</h2>
             <p id="studyPoint"></p>
             <label for="contrast" class="mono">Compare by</label>
             <select id="contrast"></select>
@@ -172,49 +167,65 @@
               class="under"
               id="method"
               href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/cycles"
-              ><span>Capture recipe</span
-              ><svg class="ic"><use href="#ext" /></svg
+              ><span>Capture recipe</span><svg class="ic"><use href="#ext" /></svg
             ></a>
           </aside>
         </div>
-        <a id="groundEntry" class="ground-entry" href="ground.html">
-          <img src="media/ground/cover.jpg" width="1200" height="675" alt="" loading="lazy" />
-          <span>
-            <small class="mono">First contact · 378 models</small>
-            <b>Why does the wheel float?</b>
-            <span
-              >Change the height and shadow. Then measure the gap on a shape of your choice.</span
-            >
-          </span>
-          <svg class="ic"><use href="#arrow" /></svg>
-        </a>
+        <div class="fieldTrips">
+          <a id="lightEntry" class="ground-entry" href="light.html">
+            <img src="media/light/reveal/morning.webp" width="1536" height="864" alt="" loading="lazy" />
+            <span>
+              <small class="mono">Light &amp; glass · 750 photos</small>
+              <b>Two shadows?</b>
+              <span>Move the sun. Then check the predictions against real rooms.</span>
+            </span>
+            <svg class="ic"><use href="#arrow" /></svg>
+          </a>
+          <a id="flowEntry" class="ground-entry" href="flow.html">
+            <img
+              src="media/light/reveal/transport.webp"
+              width="1536"
+              height="864"
+              alt=""
+              loading="lazy"
+            />
+            <span>
+              <small class="mono">In the cup · WebGL 2</small>
+              <b>Where did it go?</b>
+              <span>Run three dye solvers. Check how much detail survives.</span>
+            </span>
+            <svg class="ic"><use href="#arrow" /></svg>
+          </a>
+          <a id="groundEntry" class="ground-entry" href="ground.html">
+            <img src="media/ground/cover.jpg" width="1200" height="675" alt="" loading="lazy" />
+            <span>
+              <small class="mono">First contact · 378 models</small>
+              <b>Why does the wheel float?</b>
+              <span>Change the height and shadow. Then measure the gap on a shape of your choice.</span>
+            </span>
+            <svg class="ic"><use href="#arrow" /></svg>
+          </a>
+        </div>
         <div class="manifest">
           <div class="insignia">
             <svg class="ic"><use href="#cube" /></svg>
           </div>
           <div>
             <h3>Run the same checks on your scene.</h3>
-            <p
-            >
-              One open agent skill to inspect assets, isolate a cause and compare the trade-offs.
-            </p>
+            <p>One open agent skill to inspect assets, isolate a cause and compare the trade-offs.</p>
           </div>
           <a href="#install" class="under"
-            ><span>Install instructions</span
-            ><svg class="ic"><use href="#arrow" /></svg
+            ><span>Install instructions</span><svg class="ic"><use href="#arrow" /></svg
           ></a>
         </div>
       </section>
 
       <section id="live" class="section">
         <div class="wrap">
-          <div class="eyebrow">
-            <i></i><span>Interactive · WebGL 2</span>
-          </div>
+          <div class="eyebrow"><i></i><span>Interactive · WebGL 2</span></div>
           <div class="section-heading">
             <h2>Move the light.</h2>
-            <p
-            >
+            <p>
               Orbit the camera and switch one input off. This real-time scene uses different lighting and
               a different renderer from the stills above.
             </p>
@@ -230,16 +241,11 @@
               ></canvas>
               <div class="load3d">
                 <button class="primary" id="load">
-                  <svg class="ic"><use href="#cube" /></svg
-                  ><span>Start 3D lab</span>
+                  <svg class="ic"><use href="#cube" /></svg><span>Start 3D lab</span>
                 </button>
-                <span class="mono" id="liveStatus" role="status"
-                  >≈ 11 MB · rendered on your device</span
-                >
+                <span class="mono" id="liveStatus" role="status">≈ 11 MB · rendered on your device</span>
               </div>
-              <div id="glHint" class="badge" hidden>
-                Drag or use ← → to orbit
-              </div>
+              <div id="glHint" class="badge" hidden>Drag or use ← → to orbit</div>
             </div>
             <fieldset id="rig" disabled>
               <legend class="sr">Material and light controls</legend>
@@ -251,29 +257,19 @@
               </div>
               <div id="toggles">
                 <label
-                  ><span>Surface normals</span
-                  ><input type="checkbox" value="normal" checked
+                  ><span>Surface normals</span><input type="checkbox" value="normal" checked
+                /></label>
+                <label><span>Roughness map</span><input type="checkbox" value="rough" checked /></label>
+                <label><span>Metalness map</span><input type="checkbox" value="metal" checked /></label>
+                <label
+                  ><span>Linear data sampling</span><input type="checkbox" value="linear" checked
                 /></label>
                 <label
-                  ><span>Roughness map</span
-                  ><input type="checkbox" value="rough" checked
-                /></label>
-                <label
-                  ><span>Metalness map</span
-                  ><input type="checkbox" value="metal" checked
-                /></label>
-                <label
-                  ><span>Linear data sampling</span
-                  ><input type="checkbox" value="linear" checked
-                /></label>
-                <label
-                  ><span>Table contact occlusion</span
-                  ><input type="checkbox" value="contact" checked
+                  ><span>Table contact occlusion</span><input type="checkbox" value="contact" checked
                 /></label>
               </div>
               <label for="sun" class="row"
-                ><span>Light rotation</span
-                ><output id="sunAngle">−48°</output></label
+                ><span>Light rotation</span><output id="sunAngle">−48°</output></label
               >
               <input type="range" id="sun" min="-180" max="180" value="-48" />
               <label for="magnify" class="row"
@@ -282,33 +278,22 @@
               <input type="range" id="magnify" min="0.75" max="2" step=".05" value="1" />
             </fieldset>
           </div>
-          <p
-            class="note"
-            id="shaderNote"
-            aria-live="polite"
-          >
+          <p class="note" id="shaderNote" aria-live="polite">
             The model stays fixed. The table uses baked ambient occlusion and a real-time direct shadow.
           </p>
         </div>
       </section>
 
       <section id="motion" class="section wrap" aria-labelledby="motionTitle">
-        <div class="eyebrow">
-          <i></i
-          ><span
-            >Offline reconstruction · 30 fps · 4 motion tests</span
-          >
-        </div>
+        <div class="eyebrow"><i></i><span>Offline reconstruction · 30 fps · 4 motion tests</span></div>
         <div class="section-heading">
           <div class="wire-heading">
             <h2 id="motionTitle">Through the wires.</h2>
             <button id="openProp" class="under" aria-haspopup="dialog">
-              <svg class="ic"><use href="#cube" /></svg
-              ><span>Inspect the fan in 3D</span>
+              <svg class="ic"><use href="#cube" /></svg><span>Inspect the fan in 3D</span>
             </button>
           </div>
-          <p
-          >
+          <p>
             Watch for color left behind by the blades. Both panels show the same instant from a single
             video. Pick a detail in either panel to magnify it in both.
           </p>
@@ -332,9 +317,7 @@
             </select></label
           >
           <div class="motion-mode">
-            <button id="motionMask" class="tool" aria-pressed="false">
-              Show region
-            </button>
+            <button id="motionMask" class="tool" aria-pressed="false">Show region</button>
             <button id="motionZoom" class="tool" aria-pressed="false">Zoom 1×</button
             ><button id="motionReset" class="tool">Reset</button>
           </div>
@@ -345,11 +328,7 @@
               ><b>A</b
               ><select id="methodA" aria-label="Reconstruction A"></select
             ></label>
-            <button
-              class="focus-part"
-              type="button"
-              aria-label="Magnify detail in A and B"
-            >
+            <button class="focus-part" type="button" aria-label="Magnify detail in A and B">
               <canvas id="frameA" width="640" height="360"></canvas>
             </button>
             <figcaption id="errorA"></figcaption>
@@ -359,11 +338,7 @@
               ><b>B</b
               ><select id="methodB" aria-label="Reconstruction B"></select
             ></label>
-            <button
-              class="focus-part"
-              type="button"
-              aria-label="Magnify detail in B and A"
-            >
+            <button class="focus-part" type="button" aria-label="Magnify detail in B and A">
               <canvas id="frameB" width="640" height="360"></canvas>
             </button>
             <figcaption id="errorB"></figcaption>
@@ -401,19 +376,15 @@
             <h3 id="motionTitleResult" role="status"></h3>
             <p id="motionReading" class="note"></p>
             <a class="under" id="wireFilm" href="media/through-the-wires.mp4"
-              ><span>Watch the 18s breakdown</span
-              ><svg class="ic"><use href="#ext" /></svg
+              ><span>Watch the 18s breakdown</span><svg class="ic"><use href="#ext" /></svg
             ></a>
             <a class="under" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/motion"
-              ><span>See the design and frame data</span
-              ><svg class="ic"><use href="#ext" /></svg
+              ><span>See the design and frame data</span><svg class="ic"><use href="#ext" /></svg
             ></a>
           </div>
           <div>
             <p id="motionState" class="note" role="status"></p>
-            <p
-              class="note"
-            >
+            <p class="note">
               Errors compare displayed RGB and its change between frames against a 3×3 reference. Lower
               is closer. Scores cover 63 frames and three sampling starts before encoding. Video shows
               the first start.
@@ -423,13 +394,10 @@
       </section>
       <section id="findings" class="section paper">
         <div class="wrap">
-          <div class="eyebrow">
-            <i></i><span>Reproducible experiments</span>
-          </div>
+          <div class="eyebrow"><i></i><span>Reproducible experiments</span></div>
           <div class="section-heading">
             <h2>One floor changed the result.</h2>
-            <p
-            >
+            <p>
               We tested a roughness adjustment for sparkly highlights. A single parquet texture
               contributed 88.4% of the baseline error.
             </p>
@@ -445,23 +413,19 @@
                 ></label
               >
               <a class="under" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/filter"
-                ><span>View math and measurements</span
-                ><svg class="ic"><use href="#ext" /></svg
+                ><span>View math and measurements</span><svg class="ic"><use href="#ext" /></svg
               ></a>
             </div>
             <figure>
               <figcaption class="row">
-                <b>Each square is one material.</b
-                ><span class="mono" id="nSamples"></span>
+                <b>Each square is one material.</b><span class="mono" id="nSamples"></span>
               </figcaption>
               <div id="matrix"></div>
               <div class="key"><span id="won"></span><span id="lost"></span></div>
               <p class="note" id="materialInfo" aria-live="polite"></p>
             </figure>
           </div>
-          <p
-            class="note"
-          >
+          <p class="note">
             This numerical test measures linear GGX reflection error under a directional light. Visual
             preference and game performance require separate tests.
           </p>
@@ -470,11 +434,7 @@
       </section>
 
       <section id="materials" class="section wrap">
-        <div
-          role="group"
-          class="probe-switch"
-          aria-label="Material experiment"
-        >
+        <div role="group" class="probe-switch" aria-label="Material experiment">
           <button id="lightMode" aria-controls="lightLab" aria-pressed="true">
             01　Light placement
           </button>
@@ -484,15 +444,11 @@
         </div>
         <div id="lightLab">
           <div class="eyebrow">
-            <i></i
-            ><span
-              >Measured inputs · 53 materials · Exploratory follow-up</span
-            >
+            <i></i><span>Measured inputs · 53 materials · Exploratory follow-up</span>
           </div>
           <div class="section-heading">
             <h2>Beyond the highlight.</h2>
-            <p
-            >
+            <p>
               Each fit gets 24 samples of a real material. What changes when half the lights move out of
               the viewing plane?
             </p>
@@ -545,9 +501,7 @@
               <p class="note" id="probeNote"></p>
             </div>
             <div>
-              <p
-                class="note"
-              >
+              <p class="note">
                 Each sphere is a render in the same studio light. EPFL's processed measurements supply
                 the reference. The three fits use isotropic GGX. Changing the test directions or metric
                 only changes the scores.
@@ -555,23 +509,18 @@
               <a
                 class="under"
                 href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reflect"
-                ><span>Inspect the data and method</span
-                ><svg class="ic"><use href="#ext" /></svg
+                ><span>Inspect the data and method</span><svg class="ic"><use href="#ext" /></svg
               ></a>
             </div>
           </div>
         </div>
         <div id="grainLab" hidden>
           <div class="eyebrow">
-            <i></i
-            ><span
-              >Measured inputs · 8 anisotropic materials · 876 new directions</span
-            >
+            <i></i><span>Measured inputs · 8 anisotropic materials · 876 new directions</span>
           </div>
           <div class="section-heading">
             <h2>Which way does it stretch?</h2>
-            <p
-            >
+            <p>
               Follow the square light. We fit two different widths for the reflection, then rotate just
               the surface direction by 90° on the last sphere.
             </p>
@@ -631,8 +580,7 @@
                 class="under"
                 href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/direction"
               >
-                <span>Inspect the method and failures</span
-                ><svg class="ic"><use href="#ext" /></svg
+                <span>Inspect the method and failures</span><svg class="ic"><use href="#ext" /></svg
               ></a>
             </div>
           </div>
@@ -640,13 +588,10 @@
       </section>
 
       <section id="library" class="section wrap">
-        <div class="eyebrow">
-          <i></i><span>References and proposed tests</span>
-        </div>
+        <div class="eyebrow"><i></i><span>References and proposed tests</span></div>
         <div class="section-heading">
           <h2>Field notes.</h2>
-          <p
-          >
+          <p>
             Each source led to a test you can try. Labels show what we reviewed. Video links jump to the
             relevant moment.
           </p>
@@ -673,8 +618,7 @@
             >Video notes use selected caption segments, including auto-captions that may contain errors.
             Paper entries state the review scope.</span
           >
-          <a
-            href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/discovery"
+          <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/discovery"
             >How papers were selected</a
           >
         </p>
@@ -683,23 +627,18 @@
             <span aria-hidden="true">←</span> <span>Previous</span>
           </button>
           <span class="mono" id="pageNum"></span>
-          <button id="next" class="outline">
-            <span>Next</span> <span aria-hidden="true">→</span>
-          </button>
+          <button id="next" class="outline"><span>Next</span> <span aria-hidden="true">→</span></button>
         </div>
       </section>
 
       <section class="section install-block" id="install">
         <div class="wrap install-grid">
           <div>
-            <div class="eyebrow">
-              <i></i><span>Agent skill · open source</span>
-            </div>
+            <div class="eyebrow"><i></i><span>Agent skill · open source</span></div>
             <h2>Try it on your scene.</h2>
-            <p
-            >
-              Send this command to Codex, then invoke the skill in a new session. It includes seven
-              command-line tools, a JavaScript helper and focused guides.
+            <p>
+              Send this command to Codex, then invoke the skill in a new session. It includes eight
+              Python command-line tools, a Blender check, two JavaScript modules and focused guides.
             </p>
           </div>
           <div class="commands">
@@ -710,7 +649,7 @@
               </button>
             </div>
             <!-- prettier-ignore -->
-            <code id="installCmd">$skill-installer install https://github.com/dlcksghl159/realism-lab/tree/main/skills/realism-lab</code>
+            <code id="installCmd">$skill-installer install https://github.com/dlcksghl159/realism-lab/tree/main/skills/realism-lab using --method git</code>
             <div class="row">
               <b>2. Run in your project</b
               ><button class="copy tool" data-copy="sampleCmd">
@@ -724,10 +663,9 @@
               <a
                 href="https://github.com/dlcksghl159/realism-lab/tree/main/skills/realism-lab"
                 class="under"
-                ><span>Inspect the skill</span
-                ><svg class="ic"><use href="#ext" /></svg
+                ><span>Inspect the skill</span><svg class="ic"><use href="#ext" /></svg
               ></a>
-              <a href="https://github.com/dlcksghl159/realism-lab/releases/latest" class="under"
+              <a href="https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip" class="under"
                 ><span>Download ZIP</span><svg class="ic"><use href="#ext" /></svg
               ></a>
             </div>
@@ -738,31 +676,19 @@
     <footer class="wrap">
       <a href="./" class="brand"><img src="mark.svg" alt="" width="25" height="25" />Realism Lab</a
       ><a href="https://github.com/dlcksghl159/realism-lab">GitHub</a
-      ><a
-        href="https://github.com/dlcksghl159/realism-lab/blob/main/ATTRIBUTION.md"
+      ><a href="https://github.com/dlcksghl159/realism-lab/blob/main/ATTRIBUTION.md"
         >Credits &amp; licenses</a
       ><a href="https://polyhaven.com/a/Camera_01">Camera 01 · Poly Haven</a>
     </footer>
     <dialog id="propDialog" aria-labelledby="propHeading">
       <div class="row">
-        <h3 id="propHeading">
-          Air 04 <span class="mono">Live 3D · 25 RPM</span>
-        </h3>
-        <button
-          class="square"
-          id="closeProp"
-          aria-label="Close 3D view"
-          autofocus
-        >
+        <h3 id="propHeading">Air 04 <span class="mono">Live 3D · 25 RPM</span></h3>
+        <button class="square" id="closeProp" aria-label="Close 3D view" autofocus>
           <svg class="ic"><use href="#close" /></svg>
         </button>
       </div>
       <div id="propStage">
-        <canvas
-          id="propGL"
-          aria-label="Rotating enamel desk fan"
-          hidden
-        ></canvas>
+        <canvas id="propGL" aria-label="Rotating enamel desk fan" hidden></canvas>
         <span class="note" id="propState" role="status"></span>
       </div>
       <div class="prop-tools">
@@ -772,28 +698,13 @@
           ><span class="mono">Light</span
           ><input type="range" min="-165" max="165" value="-53" disabled id="propLight"
         /></label>
-        <button
-          class="square"
-          id="propLeft"
-          disabled
-          aria-label="Turn left"
-        >
+        <button class="square" id="propLeft" disabled aria-label="Turn left">
           <svg class="ic"><use href="#arrow" /></svg>
         </button>
-        <button
-          class="square"
-          id="propRight"
-          disabled
-          aria-label="Turn right"
-        >
+        <button class="square" id="propRight" disabled aria-label="Turn right">
           <svg class="ic"><use href="#arrow" /></svg>
         </button>
-        <button
-          class="square"
-          id="propReset"
-          disabled
-          aria-label="Reset view"
-        >
+        <button class="square" id="propReset" disabled aria-label="Reset view">
           <svg class="ic"><use href="#reset" /></svg>
         </button>
         <a class="under" id="propSave" download="air-04.glb" href="media/motion/air-04.glb"
@@ -811,8 +722,7 @@
     </dialog>
     <dialog id="filmDialog">
       <div class="row">
-        <span class="mono"
-          >Matched motion · offline renders</span
+        <span class="mono">Matched motion · offline renders</span
         ><button class="square" id="closeFilm" aria-label="Close">
           <svg class="ic"><use href="#close" /></svg>
         </button>
@@ -825,9 +735,7 @@
         poster="media/desk-mapped-sm.webp"
         id="reel"
       ></video>
-      <p
-        class="note"
-      >
+      <p class="note">
         Silent · The control is on the left and the treatment on the right. Each six-second shot combines
         changes to camera materials, forest masks and transmission, or wet paving.
       </p>

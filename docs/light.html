@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#101815" />
+    <title>Morning shift — Realism Lab</title>
+    <meta
+      name="description"
+      content="Slide from bare geometry to the finished espresso bar. Test window light against hidden captures, inspect 750 photo measurements and look through the dial."
+    />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/light.html" />
+    <meta property="og:title" content="Morning shift — Realism Lab" />
+    <meta
+      property="og:description"
+      content="Slide from bare geometry to the finished espresso bar. Test window light against hidden captures, inspect 750 photo measurements and look through the dial."
+    />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/media/light/light.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dlcksghl159.github.io/realism-lab/light.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="media/light/reveal/morning.webp" as="image" fetchpriority="high" />
+    <link rel="stylesheet" href="lab.css" />
+    <link rel="stylesheet" href="morning.css" />
+    <script type="module" src="light.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to comparison</a>
+    <header id="top" class="header">
+      <div class="wrap topbar">
+        <a class="brand" href="./" data-internal
+          ><img src="mark.svg" alt="" width="32" height="32" />Realism Lab</a
+        >
+        <a class="hhome" href="./lab.html" data-internal>All studies</a>
+        <a class="other" href="flow.html" data-internal>In the cup</a>
+
+        <a class="hgit" href="https://github.com/dlcksghl159/realism-lab">GitHub ↗</a>
+        <a class="primary" href="./#install" data-internal>Get the skill</a>
+      </div>
+    </header>
+    <main>
+      <noscript
+        >This exhibit needs JavaScript.
+        <a href="media/light/morning-shift.mp4">Watch the 21-second film</a></noscript
+      >
+      <section class="wrap" id="story" aria-labelledby="title">
+        <div class="opening">
+          <div>
+            <div class="mono index"><i></i> BAR 05 <b>/</b> <span>Light & glass</span></div>
+            <h1 id="title">Morning shift</h1>
+          </div>
+          <p>
+            One window, one cup. Change the finish, pull focus and follow a shadow through the glass.
+          </p>
+        </div>
+        <div class="cinema">
+          <div class="belt">
+            <div class="switch" id="reveals" role="group" aria-label="Comparison">
+              <button data-v="clay" aria-pressed="true">Materials</button>
+              <button data-v="pinhole">Focus</button>
+              <button data-v="bands">Crema</button>
+            </div>
+            <a href="media/light/morning-shift.mp4" id="watch" class="watch"
+              ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v12l11-6z" /></svg
+              ><span id="watchText">Play film · 21s</span></a
+            >
+          </div>
+          <div id="stage">
+            <figure class="wipe" id="craft" style="--split: 37%; --shape: 1536/864">
+              <canvas width="1536" height="864" aria-hidden="true"></canvas>
+              <canvas width="1536" height="864" aria-hidden="true"></canvas>
+              <figcaption><span></span><span></span></figcaption>
+              <div class="line" aria-hidden="true">
+                <i
+                  ><svg viewBox="0 0 30 18"><path d="M11 4L6 9l5 5m8-10 5 5-5 5" /></svg
+                ></i>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="37"
+                aria-label="Slide to compare two renders"
+              />
+            </figure>
+            <video
+              id="film"
+              playsinline
+              controls
+              preload="none"
+              hidden
+              poster="media/light/reveal/morning.webp"
+              aria-label="Morning shift. A silent film of a pressure needle rising and espresso pouring in sunlight."
+            >
+              <source src="media/light/morning-shift.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="credits">
+            <p id="storyNote"></p>
+            <a class="file" href="media/light/morning-shift.mp4" download>1080p · MP4 ↓</a>
+          </div>
+        </div>
+        <div class="rail">
+          <a href="#window"><b>01</b><span>Window light</span> ↓</a>
+          <a href="#archive"><b>02</b><span>750 photographs</span> ↓</a>
+          <a href="#glass"><b>03</b><span>Dial glass</span> ↓</a>
+          <a href="#marks"><b>04</b><span>Floating type</span> ↓</a>
+        </div>
+      </section>
+
+      <section class="wrap chapter" id="window" aria-labelledby="windowTitle">
+        <div class="opening">
+          <div>
+            <div class="mono index">01 <b>/</b> <span>Interpolating light</span></div>
+            <h2 id="windowTitle">Why two shadows?</h2>
+          </div>
+          <p>
+            Save 16 light directions. Hide the nine in between. On the left is a prediction. On the right
+            is a fresh render at the hidden angle. Choose Shadow to inspect the worktop under the handle.
+          </p>
+        </div>
+        <div class="wing">
+          <div class="wview">
+            <div class="quick">
+              <div class="switch" id="zooms" role="group" aria-label="View detail">
+                <button data-v="room">Room</button><button data-v="shadow">Shadow</button
+                ><button data-v="cup">Cup</button>
+              </div>
+              <div class="switch" id="smallSpread" role="group" aria-label="Light diameter">
+                <button data-v="sharp">1°</button><button data-v="broad">32°</button>
+              </div>
+              <span id="miniGain" class="mono"></span>
+            </div>
+            <figure class="wipe" id="lightWipe" style="--split: 64%; --shape: 1152/648">
+              <canvas width="1152" height="648" aria-hidden="true"></canvas>
+              <canvas width="1152" height="648" aria-hidden="true"></canvas>
+              <figcaption><span></span><span></span></figcaption>
+              <div class="line" aria-hidden="true">
+                <i
+                  ><svg viewBox="0 0 30 18"><path d="M11 4L6 9l5 5m8-10 5 5-5 5" /></svg
+                ></i>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="64"
+                aria-label="Slide between the prediction and the hidden render"
+              />
+            </figure>
+            <div class="credits windowCredits">
+              <span id="windowNote"></span
+              ><a class="file" id="fullWindow" href="media/light/window/sharp/20-blend.webp"
+                >Full preview ↗</a
+              >
+            </div>
+            <div class="choices" id="states" aria-label="Source frames and weights"></div>
+          </div>
+          <div class="instrument">
+            <div class="knob">
+              <span class="mono">Light diameter</span>
+              <div class="switch" id="spread" role="group" aria-label="Light diameter">
+                <button data-v="sharp">Hard 1°</button><button data-v="broad">Soft 32°</button>
+              </div>
+            </div>
+            <div class="knob">
+              <span class="mono">Azimuth / elevation</span><output id="coords"></output>
+            </div>
+            <div class="directions">
+              <div class="aim" id="bearings" role="group" aria-label="Target directions"></div>
+              <div class="meters">
+                <div><img id="grayProbe" width="84" height="84" alt="" /><small>Gray</small></div>
+                <div><img id="chromeProbe" width="84" height="84" alt="" /><small>Chrome</small></div>
+              </div>
+            </div>
+            <label for="model" class="mono">Prediction</label>
+            <select id="model"></select>
+            <div class="measure"><span>Log error vs. nearest</span><strong id="winGain">—</strong></div>
+            <div class="metricLine"><span>Log MAE</span><output id="logScore"></output></div>
+            <div class="metricLine"><span>Edge MAE</span><output id="edgeScore"></output></div>
+            <div class="metricLine"><span>Repeat log MAE</span><output id="repeatScore"></output></div>
+            <div class="shortcuts">
+              <button id="bestWindow">Best blend</button><button id="worstWindow">Worst blend</button>
+            </div>
+          </div>
+        </div>
+        <p class="warning" id="windowError" hidden></p>
+        <div class="take">
+          <div>
+            <div class="mono">Four vs. one</div>
+            <div class="readout" id="windowTotal"></div>
+            <p id="windowSub"></p>
+          </div>
+          <div>
+            <p>
+              Two spheres select four nearby images to mix in linear RGB. The mix works best under soft
+              light. Under hard light, three differences fall within repeat error. Using the known angles
+              to select the four surrounding states was more accurate than the probe blend in all nine
+              hard-light cases.
+            </p>
+            <p>
+              Scores use reduced linear captures. The preview blends full frames before AgX. Repeat error
+              comes from a second render at the same angle with a new seed.
+            </p>
+            <a
+              class="file"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/window-plan.md"
+              >Test plan ↗</a
+            >
+            <a
+              class="file"
+              href="https://github.com/dlcksghl159/realism-lab/releases/latest/download/probe-example.zip"
+              >Try the probes ↓</a
+            >
+          </div>
+        </div>
+        <div class="sunblock" id="update">
+          <div class="opening">
+            <div>
+              <div class="mono index">01 B <b>/</b> <span>Moving light</span></div>
+              <h2>One shadow, please</h2>
+            </div>
+            <p>
+              There's one lamp, but several shadows on the wood. Subtract a direct-light estimate from
+              each of four stored views, then add the light at the current angle once.
+            </p>
+          </div>
+          <div class="sunBody">
+            <div>
+              <div class="belt">
+                <div class="switch" id="focusMixed" role="group" aria-label="Inspect a detail">
+                  <button data-v="room">Room</button><button data-v="shadow">Shadow</button
+                  ><button data-v="cup">Cup</button>
+                </div>
+                <div class="switch" id="sizeMixed" role="group" aria-label="Light diameter">
+                  <button data-v="sharp">Hard 1°</button><button data-v="broad">Soft 32°</button>
+                </div>
+              </div>
+              <figure class="wipe" id="mixWipe" style="--split: 49%; --shape: 1152/648">
+                <canvas width="1152" height="648" aria-hidden="true"></canvas
+                ><canvas width="1152" height="648" aria-hidden="true"></canvas>
+                <figcaption><span></span><span></span></figcaption>
+                <div class="line" aria-hidden="true">
+                  <i
+                    ><svg viewBox="0 0 30 18"><path d="M11 4L6 9l5 5m8-10 5 5-5 5" /></svg
+                  ></i>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="49"
+                  aria-label="Compare the chosen lighting methods"
+                />
+              </figure>
+              <div class="credits">
+                <span id="mixNote"></span
+                ><a class="file" id="mixSheet" href="media/light/window/sharp/20.webp">See target ↗</a>
+              </div>
+            </div>
+            <div>
+              <div class="selectLine">
+                <label
+                  ><span class="mono">Left</span
+                  ><select id="mixLeft"></select
+                ></label>
+                <label
+                  ><span class="mono">Right</span
+                  ><select id="mixRight"></select
+                ></label>
+              </div>
+              <label for="mixAt" class="mono">Direction · azimuth / elevation</label
+              ><select id="mixAt"></select>
+              <div class="measure"><span>Log error vs. left</span><strong id="mixGain">—</strong></div>
+              <div class="metricLine"><span>Log MAE · L / R</span><output id="mixLog"></output></div>
+              <div class="metricLine"><span>Edge MAE</span><output id="mixEdge"></output></div>
+              <div class="metricLine"><span>Bright MAE</span><output id="mixBright"></output></div>
+              <div class="shortcuts">
+                <button id="mixBest">Best update</button><button id="mixWorst">Worst update</button
+                ><button id="mixReset">Center</button>
+              </div>
+            </div>
+          </div>
+          <p class="warning" id="mixError" hidden></p>
+          <div class="take">
+            <div>
+              <div class="mono">16-sample update vs. four full plates</div>
+              <div class="readout" id="mixMedian"></div>
+              <p id="mixRate"></p>
+            </div>
+            <div>
+              <p id="mixVerdict"></p>
+              <p>
+                Scores cover the reduced full frame. Only the light changes. Zero bounces can still
+                include the background and emitters. Rendering the current light costs extra. This test
+                does not measure speed.
+              </p>
+              <a
+                class="file"
+                href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/bounce-plan.md"
+                >Read the test plan ↗</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter paper" id="archive" aria-labelledby="archiveTitle">
+        <div class="wrap">
+          <div class="opening">
+            <div>
+              <div class="mono index">02 <b>/</b> <span>Photographs · One building</span></div>
+              <h2 id="archiveTitle">In a real room?</h2>
+            </div>
+            <p>
+              The MIT test set contains 30 viewpoints in one building, each photographed under 25 lights.
+              Pick a square to see how six predictions compare with the hidden photograph.
+            </p>
+          </div>
+          <div class="archiveGrid">
+            <div>
+              <div class="key">
+                <span class="positive">Less error</span><span class="negative">More error</span
+                ><span class="direct">Direct</span>
+              </div>
+              <div
+                id="map"
+                role="group"
+                aria-label="Photo targets. Use the arrow keys to navigate."
+              ></div>
+              <div class="mapcap mono"><span>← 25 lights →</span><span>30 views ↓</span></div>
+              <p class="explain">
+                Darker means a larger change in log error from one to four plates. The seven dotted
+                columns are direct lights. These never enter the library.
+              </p>
+            </div>
+            <div class="detail">
+              <div class="knob" id="viewFilter">
+                <label
+                  ><span class="mono">View</span
+                  ><select id="room"></select
+                ></label>
+                <label
+                  ><span class="mono">Light</span
+                  ><select id="lamp"></select
+                ></label>
+              </div>
+              <div class="headscore">
+                <div>
+                  <span class="mono" id="split"></span>
+                  <div class="readout" id="photoGain">—</div>
+                </div>
+                <label
+                  ><span class="mono">Error</span
+                  ><select id="stat">
+                    <option value="log">Log RGB</option>
+                    <option value="linear">Linear RGB</option>
+                    <option value="bright">Brightest 1%</option>
+                  </select></label
+                >
+              </div>
+              <div id="photoBars"></div>
+              <div id="pool" class="mono"></div>
+              <p class="explain" id="oracle"></p>
+              <div class="shortcuts">
+                <button id="good">Best bounce</button><button id="poor">Worst bounce</button
+                ><button id="hard">Worst direct</button>
+              </div>
+            </div>
+          </div>
+          <p class="warning" id="archiveError" hidden></p>
+          <div class="take">
+            <div>
+              <div class="mono">540 bounce targets · Median drop in view-mean error</div>
+              <div class="readout">24.0%</div>
+              <p>All 30 views improved on average. 134 individual targets got worse.</p>
+            </div>
+            <div>
+              <p>
+                Hide each bounce image and use the other 17. For 210 direct-light targets, use all 18
+                bounce images. The median drop shrank to 3.4% on direct light, with 81 regressions.
+              </p>
+              <p>
+                The two spheres also sit in different places. Their material effects cannot be isolated.
+                We share measurements and identifiers here. The authors provide the photographs and
+                capture details.
+              </p>
+              <a class="file" href="https://projects.csail.mit.edu/illumination/"
+                >Murmann et al. · 2019 ↗</a
+              >
+              <a
+                class="file"
+                href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/photos.md"
+                >Methods & misses ↗</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap chapter" id="glass" aria-labelledby="glassTitle">
+        <div class="opening">
+          <div>
+            <div class="mono index">03 <b>/</b> <span>Light under glass</span></div>
+            <h2 id="glassTitle">A disappearing hand</h2>
+          </div>
+          <p>
+            Can the light get through the cover to the dial? Try three views and three lamps. Let shadow
+            rays through, then enable refractive paths.
+          </p>
+        </div>
+        <div class="dialBody">
+          <div class="face">
+            <figure class="wipe" id="dial" style="--split: 49%; --shape: 304/304">
+              <canvas width="304" height="304" aria-hidden="true"></canvas>
+              <canvas width="304" height="304" aria-hidden="true"></canvas>
+              <figcaption><span></span><span></span></figcaption>
+              <div class="line" aria-hidden="true">
+                <i
+                  ><svg viewBox="0 0 30 18"><path d="M11 4L6 9l5 5m8-10 5 5-5 5" /></svg
+                ></i>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="49"
+                aria-label="Compare the test render with the reference"
+              />
+            </figure>
+            <div class="credits">
+              <span>304 × 304 crop · AgX</span
+              ><a id="sheet" class="file" href="media/light/dial/center-small.png">Source strip ↗</a>
+            </div>
+          </div>
+          <div class="settings">
+            <div class="knob">
+              <span class="mono">View</span>
+              <div class="switch" id="eyes" role="group" aria-label="Camera angle">
+                <button data-v="left">−35°</button><button data-v="center">0°</button
+                ><button data-v="right">+35°</button>
+              </div>
+            </div>
+            <div class="knob">
+              <span class="mono">Lamp</span>
+              <div class="switch" id="lamps" role="group" aria-label="Area lamp">
+                <button data-v="broad">Large</button><button data-v="small">Small</button
+                ><button data-v="grazing">Grazing</button>
+              </div>
+            </div>
+            <div class="selectLine">
+              <label
+                ><span class="mono">Treatment</span
+                ><select id="treatment"></select
+              ></label>
+              <label
+                ><span class="mono">Seed</span
+                ><select id="seed"></select
+              ></label>
+            </div>
+            <fieldset id="precision">
+              <legend class="mono">Reference · Samples per pixel</legend>
+              <div class="switch" role="group" aria-label="Reference quality">
+                <button data-v="base">2 × 1,024</button><button data-v="deep">2 × 16,384</button>
+              </div>
+            </fieldset>
+            <div class="measure"><span>Whole face MAE</span><strong id="faceErr">—</strong></div>
+            <div class="metricLine"><span>Outer 5 mm</span><output id="rimErr"></output></div>
+            <div class="metricLine">
+              <span>Reference disagreement</span><output id="noiseErr"></output>
+            </div>
+            <p class="explain" id="cause"></p>
+          </div>
+        </div>
+        <p class="warning" id="dialError" hidden></p>
+        <div class="take">
+          <div>
+            <div class="mono">Refractive paths vs. proxy</div>
+            <div class="readout">9 / 9</div>
+            <p>Cases with less face error after averaging over five seeds</p>
+          </div>
+          <div>
+            <p>
+              We compared the 64-sample output to the mean of two references in 0–255 RGB. As median
+              disagreement fell from 17.28 to 3.59, the order of the proxy and the shadow bypass flipped.
+              The closer check split 4 to 5.
+            </p>
+            <p>
+              Tracing refractive paths reduced the paired error by a median 1.95 over the face and 6.85
+              near its edge versus the proxy. Both the tests and the references use the same renderer.
+            </p>
+            <a
+              class="file"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/dial.md"
+              >Experiment & limits ↗</a
+            >
+          </div>
+        </div>
+
+        <div class="sunblock" id="sun">
+          <div class="opening">
+            <div>
+              <div class="mono index">03 B <b>/</b> <span>A change of light</span></div>
+              <h2>Into the sun</h2>
+            </div>
+            <p>
+              Back at the window the light and the shooting conditions change. Switch between seven
+              treatments at the same instant. Watch the shadow of the needle.
+            </p>
+          </div>
+          <div class="sunBody">
+            <div>
+              <figure class="wipe" id="sunWipe" style="--split: 50%; --shape: 320/180">
+                <canvas width="320" height="180" aria-hidden="true"></canvas>
+                <canvas width="320" height="180" aria-hidden="true"></canvas>
+                <figcaption><span></span><span></span></figcaption>
+                <div class="line" aria-hidden="true">
+                  <i
+                    ><svg viewBox="0 0 30 18"><path d="M11 4L6 9l5 5m8-10 5 5-5 5" /></svg
+                  ></i>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="50"
+                  aria-label="Compare the window test and the high sample reference"
+                />
+              </figure>
+              <div class="credits">
+                <span>Reduced capture 320 × 180 · Reference 2 × 65,536</span
+                ><a class="file" id="sunSheet" href="media/light/sun/20.png">Source strip ↗</a>
+              </div>
+            </div>
+            <div>
+              <div class="knob">
+                <span class="mono">Frame</span>
+                <div class="switch" id="moment" role="group" aria-label="Film frame">
+                  <button data-v="20">20</button><button data-v="49">49</button
+                  ><button data-v="81">81</button>
+                </div>
+              </div>
+              <div class="selectLine">
+                <label
+                  ><span class="mono">Treatment</span
+                  ><select id="sunMethod"></select
+                ></label>
+                <label
+                  ><span class="mono">Seed</span
+                  ><select id="sunSeed"></select
+                ></label>
+              </div>
+              <div class="measure"><span>Whole face MAE</span><strong id="sunErr">—</strong></div>
+              <div class="metricLine"><span>Signed RGB bias</span><output id="sunBias"></output></div>
+              <div class="metricLine">
+                <span>Reference disagreement</span><output id="sunNoise"></output>
+              </div>
+              <div class="metricLine">
+                <span>Linear error · 4 × 4</span><output id="sunLinear"></output>
+              </div>
+              <div class="metricLine">
+                <span>Linear reference difference</span><output id="sunLinearNoise"></output>
+              </div>
+              <p class="explain" id="sunExplain"></p>
+            </div>
+          </div>
+          <p class="warning" id="sunError" hidden></p>
+          <div class="take">
+            <div>
+              <div class="mono">Linear error · median of three views</div>
+              <div class="readout" id="sunReading"></div>
+              <p id="sunMethodCaption"></p>
+            </div>
+            <div>
+              <p id="sunResult"></p>
+              <p>
+                The pictures and color errors use display RGB. For the linear check we rendered again,
+                averaged complete 4 × 4 blocks on the face, then divided absolute error by the mean
+                reference brightness. The two linear references use 32,768 samples each.
+              </p>
+              <a
+                class="file"
+                href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/energy-plan.md"
+                >Read the energy check ↗</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="sunblock" id="edit">
+          <div class="opening">
+            <div>
+              <div class="mono index">03 C <b>/</b> <span>Delivery resolution</span></div>
+              <h2>The opening shot</h2>
+            </div>
+            <p>
+              Follow the shadow and the metal rim. On the left, shadow rays go straight through. On the
+              right, we trace refraction without the brightness clamp or glossy filter.
+            </p>
+          </div>
+          <div class="dialBody">
+            <div>
+              <figure class="wipe" id="hdWipe" style="--split: 57%; --shape: 800/800">
+                <canvas width="800" height="800" aria-hidden="true"></canvas
+                ><canvas width="800" height="800" aria-hidden="true"></canvas>
+                <figcaption><span></span><span></span></figcaption>
+                <div class="line" aria-hidden="true">
+                  <i
+                    ><svg viewBox="0 0 30 18"><path d="M11 4L6 9l5 5m8-10 5 5-5 5" /></svg
+                  ></i>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="57"
+                  aria-label="Compare glass at film resolution"
+                />
+              </figure>
+              <div class="credits">
+                <span>800 × 800 from a 1920 × 1080 frame</span
+                ><a class="file" href="media/light/edit/42.png" id="hdLink">Lossless pair ↗</a>
+              </div>
+            </div>
+            <div class="settings">
+              <div class="knob">
+                <label for="hdAt" class="mono">Frame</label><output id="hdN"></output>
+              </div>
+              <input type="range" min="0" max="9" step="1" value="3" id="hdAt" />
+              <div class="switch" id="hdList" role="group" aria-label="Captured frames"></div>
+              <div class="measure">
+                <span>Difference from neighbors</span>
+              </div>
+              <div class="metricLine"><span>Thin proxy</span><output id="hdThin"></output></div>
+              <div class="metricLine"><span>No clamp or filter</span><output id="hdClear"></output></div>
+              <p id="hdNote" class="explain"></p>
+              <p>
+                We used the proxy on the left. It gave a smaller difference at all four measured instants
+                and kept the needle shadow legible. It can miss concentrated light near the rim.
+              </p>
+              <p>
+                We reprojected the face to track the same points as the camera moved. Actual motion of
+                the needle and focus changes still matter. This number alone cannot separate flicker from
+                real movement.
+              </p>
+              <a
+                class="file"
+                href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/transfer.md"
+                >Shot notes ↗</a
+              >
+            </div>
+          </div>
+          <p class="warning" id="editError" hidden></p>
+        </div>
+      </section>
+
+      <section id="marks" class="wrap chapter" aria-labelledby="markTitle">
+        <div class="opening">
+          <div>
+            <div class="mono index">04 <b>/</b> <span>Ink & surface</span></div>
+            <h2 id="markTitle">Seeing double</h2>
+          </div>
+          <p>
+            In the first close-up, the machine looked as though it had been printed twice. The back of
+            the lettering floated just over a millimeter above the panel.
+          </p>
+        </div>
+        <div class="sunBody">
+          <div>
+            <div class="belt">
+              <div id="carriers" class="switch" role="group" aria-label="Lettering support">
+                <button data-v="steam">Panel</button><button data-v="side">Side plate</button
+                ><button data-v="bottle">Bottle</button>
+              </div>
+              <a class="file" href="media/light/mount/steam-seated.webp" id="markImage">Open ↗</a>
+            </div>
+            <figure class="wipe" id="markWipe" style="--split: 51%; --shape: 1152/648">
+              <canvas width="1152" height="648" aria-hidden="true"></canvas
+              ><canvas width="1152" height="648" aria-hidden="true"></canvas>
+              <figcaption><span></span><span></span></figcaption>
+              <div class="line" aria-hidden="true">
+                <i
+                  ><svg viewBox="0 0 30 18"><path d="M11 4L6 9l5 5m8-10 5 5-5 5" /></svg
+                ></i>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="51"
+                aria-label="Compare floating and seated lettering"
+              />
+            </figure>
+            <div class="credits"><span id="inkNote"></span></div>
+          </div>
+          <div>
+            <div class="mono" id="inkName"></div>
+            <div class="measure"><span>Largest gap before</span><strong id="openGap"></strong></div>
+            <div class="metricLine">
+              <span>After one translation</span><output id="rigidGap"></output>
+            </div>
+            <div class="metricLine">
+              <span>After fitting vertices</span><output id="wrapGap"></output>
+            </div>
+            <div class="metricLine"><span>Final range</span><output id="shutGap"></output></div>
+            <p class="explain">
+              All distances are millimeters. Positive values mean air gaps. Negative values mean overlap.
+              We shifted flat marks once. On bottles we also wrapped the text and split triangles at the
+              folds of the label.
+            </p>
+          </div>
+        </div>
+        <p class="warning" id="inkError" hidden></p>
+        <div class="take">
+          <div>
+            <div class="mono">Passing marks · before and after</div>
+            <div class="readout" id="inkCount"></div>
+            <p>30 marks on the machine and kitchen props</p>
+          </div>
+          <div>
+            <p>
+              We sampled vertices and triangle centers on the back. This scene allows a 0.02 mm gap and a
+              0.06 mm overlap. Fitting the existing vertices left triangle centers too deep on seven of
+              eight bottles.
+            </p>
+            <p>
+              The film uses the seated marks. The lighting and glass comparisons above retain the earlier
+              artwork.
+            </p>
+            <a
+              class="file"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/scripts/relief.py"
+              >Blender check ↗</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <a class="nextlab wrap" data-internal href="flow.html"
+        ><img width="1536" height="864" loading="lazy" src="media/light/reveal/transport.webp" alt="" />
+        <div>
+          <span class="mono">05 / Next experiment</span><strong>In the cup</strong
+          ><span>Run a dye experiment →</span>
+        </div></a
+      >
+    </main>
+    <div class="wrap endbar">
+      <a href="./#install" data-internal>Get Realism Lab ↗</a
+      ><a data-internal href="ground.html">First contact</a
+      ><a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/light">Code & data ↗</a
+      ><a href="#top">Back to top ↑</a>
+    </div>
+  </body>
+</html>

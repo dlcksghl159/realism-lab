@@ -53,3 +53,18 @@ The volume target counts extra liquid in a partially filled cup. A 640 ms pressu
 This is an authored response model. The manometer, jet shape, pressure lead, ripples and timing tolerances were chosen for the scene. The texture field on the surface does not determine the score. Calibration against a real espresso machine, the fairness of the tolerances, preference and input-to-photon timing remain open.
 
 For a web integration, read [event timestamps and reduced precision](https://developer.mozilla.org/en-US/docs/Web/API/Event/timeStamp), [event timing](https://w3c.github.io/event-timing/) and [where the time before presentation goes](https://web.dev/articles/optimize-inp). Check a real device before making a responsiveness claim.
+
+## One press, two activations
+
+**How to lose the third cup before any coffee flows.** Complete the second order in a 760 × 368 touch viewport. Tap the pump again to get the last order. Without moving focus, press and release Space. In a Chromium session with emulated touch, the new cup went straight from ready to settling.
+
+| Event at the pump | After the game listener | Before the fix | After the fix |
+|---|---|---|---|
+| Touch click | Third cup ready | Ready | Ready |
+| Space down | Shortcut starts the pump | Pressure | Pressure |
+| Space up | Browser may activate the focused button | Pressure | Pressure |
+| Extra native click | Stops the pump | Settling | No extra click |
+
+The first listener already cancelled the default on keydown. The duplicate was a trusted click at release with zero click count. The game reproduced it on four consecutive runs before the patch and zero of four after it in this test setup. The full [browser test](../../tests/player.mjs) now counts activations. Keep this separate from the numerical timing test above.
+
+Pair an accepted shortcut with cancellation of its corresponding keyup default. Clear the flag on blur. Leave Enter and ordinary clicks intact. There is no time window blocking a second press. A missed cup still needs two quick presses to retry and start. A pause dialog must keep its own controls. Repeat on real mixed-input hardware before generalizing.

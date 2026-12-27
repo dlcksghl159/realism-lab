@@ -1,0 +1,202 @@
+{
+  "codecs": {
+    "DWAB_COMPRESSION": 2250
+  },
+  "pixels": {
+    "scene": {
+      "different": 869674,
+      "total": 3375000000,
+      "different_signs": 1,
+      "mean_abs": 1.826e-07,
+      "max_abs": 0.375
+    },
+    "gray": {
+      "different": 32820,
+      "total": 147456000,
+      "different_signs": 38,
+      "mean_abs": 4.33e-08,
+      "max_abs": 0.00390625
+    },
+    "chrome": {
+      "different": 33626,
+      "total": 147456000,
+      "different_signs": 41,
+      "mean_abs": 1.272e-07,
+      "max_abs": 0.125
+    }
+  },
+  "primary_decision": [
+    true,
+    true
+  ],
+  "highlight_guard": [
+    true,
+    true
+  ],
+  "oracle_changed": 0,
+  "target_winner_changes": 0,
+  "effects": {
+    "bounce": {
+      "log": {
+        "first": 24.0226522897,
+        "second": 24.0226542115,
+        "view_winner_changes": 0
+      },
+      "linear": {
+        "first": 26.4539522485,
+        "second": 26.45395205,
+        "view_winner_changes": 0
+      },
+      "bright": {
+        "first": 16.3136739705,
+        "second": 16.3136735915,
+        "view_winner_changes": 0
+      }
+    },
+    "direct": {
+      "log": {
+        "first": 3.4115162537,
+        "second": 3.4115164032,
+        "view_winner_changes": 0
+      },
+      "linear": {
+        "first": 0.694201,
+        "second": 0.6942012549,
+        "view_winner_changes": 0
+      },
+      "bright": {
+        "first": 1.0613065442,
+        "second": 1.0613036954,
+        "view_winner_changes": 0
+      }
+    }
+  },
+  "methods": {
+    "nearest": {
+      "different_order": 0,
+      "different_set": 0,
+      "absolute_score_change": {
+        "log": {
+          "median": 2.17e-08,
+          "p95": 1.014e-07,
+          "max": 2.773e-07
+        },
+        "linear": {
+          "median": 2.71e-08,
+          "p95": 2.5454e-06,
+          "max": 2.68875e-05
+        },
+        "bright": {
+          "median": 2.542e-07,
+          "p95": 8.868e-07,
+          "max": 2.8054e-06
+        }
+      }
+    },
+    "blend": {
+      "different_order": 0,
+      "different_set": 0,
+      "absolute_score_change": {
+        "log": {
+          "median": 3.4e-08,
+          "p95": 1.756e-07,
+          "max": 6.894e-07
+        },
+        "linear": {
+          "median": 3.81e-08,
+          "p95": 2.5896e-06,
+          "max": 2.68952e-05
+        },
+        "bright": {
+          "median": 2.234e-07,
+          "p95": 8.916e-07,
+          "max": 2.7403e-06
+        }
+      }
+    },
+    "mean": {
+      "different_order": 0,
+      "different_set": 0,
+      "absolute_score_change": {
+        "log": {
+          "median": 1.5e-08,
+          "p95": 1.028e-07,
+          "max": 2.521e-07
+        },
+        "linear": {
+          "median": 1.95e-08,
+          "p95": 2.5437e-06,
+          "max": 2.68944e-05
+        },
+        "bright": {
+          "median": 1.952e-07,
+          "p95": 8.346e-07,
+          "max": 2.7728e-06
+        }
+      }
+    },
+    "uniform": {
+      "different_order": 0,
+      "different_set": 0,
+      "absolute_score_change": {
+        "log": {
+          "median": 1.77e-08,
+          "p95": 9.79e-08,
+          "max": 2.599e-07
+        },
+        "linear": {
+          "median": 2.14e-08,
+          "p95": 2.5522e-06,
+          "max": 2.68792e-05
+        },
+        "bright": {
+          "median": 2.091e-07,
+          "p95": 9.058e-07,
+          "max": 2.745e-06
+        }
+      }
+    },
+    "gray": {
+      "different_order": 0,
+      "different_set": 0,
+      "absolute_score_change": {
+        "log": {
+          "median": 5.09e-08,
+          "p95": 2.238e-07,
+          "max": 7.226e-07
+        },
+        "linear": {
+          "median": 5.32e-08,
+          "p95": 2.5508e-06,
+          "max": 2.68025e-05
+        },
+        "bright": {
+          "median": 2.199e-07,
+          "p95": 9.321e-07,
+          "max": 2.7397e-06
+        }
+      }
+    },
+    "chrome": {
+      "different_order": 0,
+      "different_set": 0,
+      "absolute_score_change": {
+        "log": {
+          "median": 3.51e-08,
+          "p95": 1.817e-07,
+          "max": 7.107e-07
+        },
+        "linear": {
+          "median": 4.04e-08,
+          "p95": 2.5598e-06,
+          "max": 2.68889e-05
+        },
+        "bright": {
+          "median": 2.254e-07,
+          "p95": 9.104e-07,
+          "max": 2.7422e-06
+        }
+      }
+    }
+  }
+}

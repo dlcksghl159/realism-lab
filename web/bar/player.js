@@ -255,6 +255,20 @@ function connect() {
     dirty = true
     if (!failed && !document.hidden) render(performance.now())
   })
+  // Space belongs to the pump from the press onward. Immediately after a
+  // touch a focused button can still generate a click at key release.
+  // Cancel only the release paired with a handled shortcut. Keep Enter
+  // and separate pointer or assistive clicks on their native paths.
+  let pumpSpace = false
+  const isSpace = (e) => e.code === 'Space' || e.key === ' '
+  addEventListener('keyup', (e) => {
+    if (!pumpSpace || !isSpace(e)) return
+    pumpSpace = false
+    e.preventDefault()
+  })
+  addEventListener('blur', () => {
+    pumpSpace = false
+  })
   addEventListener('keydown', (e) => {
     if (dialog.open || e.altKey || e.metaKey || e.ctrlKey) return
     const k = e.key.toLowerCase()
@@ -269,9 +283,12 @@ function connect() {
       rotate(...angles[k])
       return
     }
-    if (e.code === 'Space' || e.key === ' ') {
+    if (isSpace(e)) {
       e.preventDefault()
-      if (!e.repeat) act(e)
+      if (!e.repeat) {
+        pumpSpace = true
+        act(e)
+      }
       return
     }
     if (e.repeat) return

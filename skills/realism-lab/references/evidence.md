@@ -8,6 +8,32 @@ Record a one-sentence hypothesis, one change, one intended outcome, one disquali
 
 Use the same camera rail, include a pause, fast spin, reverse and disocclusion, then a second material or lighting condition. Warm comparable paths, and retain cold-start results separately. Inspect full frame and a fixed crop. Randomize labels before asking which version better conveys a **specific** cue. Allow ties and record confidence. A masked side-by-side is an informal observation unless supported by an actual viewer study.
 
+## Light state ranking
+
+```sh
+python scripts/light_match.py ./states
+python scripts/light_match.py ./states --method nearest
+python scripts/light_match.py ./states --method chrome
+```
+
+Use a local directory with a `target` and 1–256 sibling reference folders, for example `states/target`, `states/east` and `states/west`. Each contains just the two registered crops `gray.npy` and `chrome.npy`, square H×W×3 RGB float arrays in scene-linear light. Use a side divisible by 16 from 16 through 4096, finite values and a nonblack interior. NumPy is required. Use at least four references to test a four-way blend. The optional inspection path accepts `gray.png` and `chrome.png` instead for every folder with Pillow installed. Supply opaque, single-frame, 8-bit RGB encoded in sRGB. Other profiles are not converted. Clipping, display transforms and quantization can change the ranking.
+
+Frame the entire ball tightly with a square crop. Match orientation across states. The script clamps negatives, averages linear RGB in a 16×16 grid and keeps block centers within 90% of the disk radius. It normalizes each probe by its own RGB sum and takes square roots. `nearest` uses the smallest paired distance, `blend` defaults to the four nearest with weights proportional to the reciprocal of squared distance, floored at 10⁻⁸. `gray` and `chrome` use one descriptor each. `uniform` assigns equal weight to the nearest four. `mean` averages every state. Folder names break ties in lexical order.
+
+The returned weights are a shortlist for a **receiver test**. Brightness is lost to normalization. Two lights with very different strengths can tie. Verify the candidate against a direction excluded from selection before changing a game. No images are blended or uploaded. [Interpretation](space.md#reuse-lighting-without-duplicating-shadows).
+
+## Lettering in Blender
+
+Run the following on an existing trusted Blender file. The tool reads evaluated meshes and reports JSON to the terminal. It does not save the scene.
+
+```sh
+blender --background --disable-autoexec --python-exit-code 1 counter.blend --python scripts/relief.py -- "Stamp" "Panel" --scan-mm 5 --limit-mm 0.02 --penetration-mm 0.06
+```
+
+The mark must have a planar back at minimum local Z. The backing object must be explicit. Both must exist in the active scene at the selected frame. For a file with meaningful units the default is 1000 times the scene length scale in millimetres per Blender unit. Override with `--mm-per-unit` when the file's convention differs. A file that depends on drivers disabled at load may require inspecting an already evaluated scene.
+
+Each rear-cap vertex and triangle centroid gets a ray from `scan-mm` in front through twice that range along local −Z. The nearest hit on the named carrier defines the signed axial gap in mm. Positive means air, negative means overlap. Verify that the scan interval reaches the intended side and contains no other face on that carrier above the target. Misses fail the check. `--require-pass` makes a failed sample test raise an error. The example limits are from a small macro shot. They are not manufacturing tolerances. For a curved back keep explicit rear triangle indices during deformation and use `Backing.measure`. Sample the front separately.
+
 ## Scalar transport in WebGL 2
 
 Import `scripts/advect.mjs` into an existing browser module. This small test shifts a single mark right by one texel. Run it on a fresh context.
@@ -33,6 +59,8 @@ solver.dispose()
 Supply finite `Float32Array` data, a row at a time starting at the bottom left. RG is displacement per update in texels, positive right and up. BA multiplies and adds once after transport. Use [1, 0] for BA to leave the result alone. `solver.upload(f, nextFlow)` replaces the driving field. Swap distinct source and output handles after every call. Sample `b.texture` in the same context. `read` is synchronous and intended for checks. Dispose when finished.
 
 The solver needs `EXT_color_buffer_float`. It owns the framebuffer, programs, VAO, viewport, texture units 0–2 and raster state while running. Use a dedicated context or explicitly restore state and invalidate the engine's state cache. Recreate buffers after context loss. `bilinear` is the one-pass control. `bfecc` and `inverse` use three passes and bound the pre-source value to its four donors. Both wrap at every edge. Solids, nonperiodic inflow, velocity solves and mass conservation need other treatment. See [transport diagnostics](temporal.md#when-the-surface-pattern-moves).
+
+Use the cheap control at gameplay distance first. If the surface fills the screen, inspect both the impact region and a quiet region in motion. At 1024² on one RTX 4060 the two extra displacement lookups cost a median **1.32×** ordinary BFECC across matched GPU queries. They reduced the image error in one tight crop by less than half a display code on average. None of three sessions met the planned speed target. Keep refinement optional until you can see a gain at the actual camera distance and fit it in your frame budget. [Measurements and limits](https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/dye.md#5--what-does-the-more-accurate-return-pass-cost)
 
 ## Still images
 

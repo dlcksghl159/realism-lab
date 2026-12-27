@@ -35,7 +35,9 @@ Read only the relevant pages. Prefer fixing lost information at its source.
 | Weak impact, late sound, implausible reaction | Record contact, state, sound, pose, aim and recovery on a common timeline. | [Feedback and actors](references/play.md#feedback-sound-and-animation) |
 | Looks miniature, weightless or too clean | View a known-size reference and the unlit silhouette. Trace one load-bearing contact. | [Geometry and lighting](references/space.md) |
 | Prop floats, clips or hops when rotated | Check signed distance to the real support. Compare the original box, a fitted proxy and the transformed vertices. | [Rigid contact](references/space.md#measure-rigid-contact-before-changing-light) |
+| Raised text casts a second outline or sinks into a curved label | Trace from the rear of the lettering to its intended backing. Inspect residuals after a rigid move. | [Small relief](references/space.md#check-attached-detail) |
 | Black mirror, glowing corner, flat light | Lock exposure, separate diffuse and specular, move the reflected source off camera. | [Geometry and lighting](references/space.md) |
+| Light changes in jumps, doubled shadows, black dial under glass | Freeze the receiver. Separate display transforms, probe placement, visibility and transmission. | [Light states and glass](references/space.md#reuse-lighting-without-duplicating-shadows) |
 | Swirling detail disappears, clips or rings | Return a known field to the starting pose. Check transport before adding detail. | [Transport](references/temporal.md#when-the-surface-pattern-moves) |
 | Plastic metal, wrong relief, missing holes | Check channel roles and normals at mip zero. Read local glTF descriptors if present. | [Surface intake](references/surface.md) |
 | Wrong brushed reflection, rotating streaks | Check the tangent frame, a quarter turn and a new light before fitting another lobe. | [Directional response](references/surface.md#when-the-reflection-stretches-along-a-surface) |
@@ -63,7 +65,9 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 | `scripts/input.mjs` | Ordered local action timestamps and pause accounting | JavaScript modules |
 | `scripts/gltf_audit.py` | Descriptor signals, UVs, tangents and anisotropic widths | None |
 | `scripts/ground.py` | Rigid glTF plane gap, optional placed copy or support points for `scripts/support.mjs` | NumPy, optional SciPy for hulls |
+| `scripts/relief.py` | Sample the gap under an extruded logo or type on a named carrier | Blender with Python |
 | `scripts/advect.mjs` | Transport a periodic scalar field with a supplied displacement grid | WebGL 2 with float targets |
+| `scripts/light_match.py` | Rank captured or baked lighting states from paired gray and chrome probe crops | NumPy, Pillow for PNG |
 | `scripts/alpha_mips.py` | Predict alpha-test area loss and local occupancy error | NumPy, Pillow |
 | `scripts/compare.py` | Inspect two matching captures in an offline wipe, optionally conceal labels | Pillow |
 | `scripts/temporal.py` | Score aligned RGB frames and signed change against a supplied reference, optionally inside masks | NumPy, Pillow |

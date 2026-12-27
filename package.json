@@ -1,6 +1,6 @@
 {
   "name": "realism-lab",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Open agent skill for making 3D games, playable experiments and reproducible graphics studies.",
   "private": true,
   "license": "MIT",
@@ -9,7 +9,8 @@
     "build:game": "node web/build-play.mjs",
     "test:game": "node tests/shot.mjs && node studies/play/input.mjs && node web/build-play.mjs --check && node tests/front.mjs && node tests/player.mjs",
     "build:viewer": "node web/bundle.mjs",
-    "test:web": "node tests/browser.mjs && node tests/motion.mjs && node tests/prop.mjs && node tests/ground.mjs",
+    "test:web": "node tests/browser.mjs && node tests/motion.mjs && node tests/prop.mjs && node tests/ground.mjs && node tests/light.mjs && node tests/flow.mjs",
+    "test:light": "node tests/light.mjs && node tests/flow.mjs",
     "test:geometry": "node tests/support.mjs && node tests/profile.mjs",
     "serve": "python -m http.server 4178 --bind 127.0.0.1 --directory docs"
   },

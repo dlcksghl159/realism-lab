@@ -16,6 +16,14 @@
 
 [Moving cast shadows](https://kerstenlab.psych.umn.edu/demos/shadows/) can change the apparent trajectory of an object. Work on [shape, shadow and contact in XR](https://arxiv.org/abs/2201.01889) gives a reason to retest across displays. Neither supplies a universal gameplay tolerance.
 
+## Check attached detail
+
+If a printed word appears twice under side light, find out whether the second outline is geometry, an actual shadow, a stale texture or a history trail. Move the light in a stationary frame and inspect the depth and object IDs. Keep intentional relief.
+
+- For paint, compare a surface decal or baked mask at the target mip. Check projection spill and clipping on the far side. For thicker inserts, measure the distance to the explicit carrier. A broad bounding box can pass while the back of a letter is in air.
+- Use [rear-cap sampling](evidence.md#lettering-in-blender) on flat extrusions. Pick limits in world units from the shot and intended fabrication. Report misses. Keep an independent check that the visible front remains proud after correction.
+- Try a rigid axial translation first. A curved carrier can need a wrap. Moving just the corners may bury the center of a long triangle. Split across the carrier's folds, conform the back and preserve thickness, then resample vertices and interior points. Inspect the import after mesh reduction, at grazing light, with real shadow bias. Do not use a global bias change to fix an air gap.
+
 ## Choose the shadow repair
 
 | Symptom | Diagnostic | Controlled change and cost |
@@ -34,6 +42,23 @@ Filtering increases visibility smoothness. It cannot recreate missing blockers. 
 3. Move the reflected object just outside the viewport. If it vanishes, treat reflection availability separately from roughness. Compare bounded, parallax-corrected probes for small static rooms, a planar pass for an important plane or traced rays for view-dependent detail. Check stale probes when doors move. Fallback exposure and blur should not jump at screen edges.
 4. After material calibration, restore adaptation with metering appropriate to the player. Cross thresholds in both directions. Test bloom and flare with small bright emitters, and verify HUD and silhouettes. Compare in the actual output space. A view transform can compress two very different HDR highlights into the same display value.
 5. Use atmospheric depth from participating media or height-dependent extinction. With uniform extinction coefficient σ per metre, transmitted light over distance d scales as exp(−σd). In-scattering adds radiance. Test a dark foreground against two depth bands, then a side-lit path. If the HUD or nearby contact fades equally, inspect compositing order.
+
+## Reuse lighting without duplicating shadows
+
+Start with a known receiver. A white wall near a mullion, a tabletop and the side of a face respond differently to the same change of light. Keep object, camera, geometry and exposure locked for an image-space check.
+
+1. **Split the response.** Inspect key light visibility, low-frequency bounce and glossy response separately. Move a small emitter across a thin blocker. If state A and B produce two distinct shadows during a crossfade, test live direct shadows over interpolated bounce. For baked games consider keeping a static base and an independently evaluated sun. If the source direction is known, include a blend of its neighbors in parameter space as a control.
+2. **Measure the right place.** Capture a matte gray sphere for a smooth directional response and a chrome sphere for fine incident structure. Share scale, orientation, pipeline and position across states. For a synthetic test swap the materials in place, then remove both instruments for the receiver. In a game test two nearby rooms separately. A closed door or wall can make a spatial neighbor invalid. A highly reflective sphere can see bright sources the receiver cannot see.
+3. **Keep a direction hidden.** Compare nearest state, four-way blend and a direct evaluation. Use [the local selector](evidence.md#light-state-ranking) only for registered probe pairs. Its normalization discards overall brightness. Restore known intensities from the lighting system. Mix scene-linear radiance contributions with common geometry before tone mapping. Decoded probe irradiance and raw coefficients have different units. Follow the engine's interpolation and representation contracts. Avoid mixing final screens from different poses.
+4. **Check the failure frame.** Look at a high-contrast edge, a highlight and a second receiver at normal play speed. Shift through a neighbor swap and cross the wall. Compare a hold or hysteresis against abrupt switching. Reject ghost contours, light on a dark-side receiver and stale responses after opening the door. On failure reduce the radius or split visibility cells. Test reconstruction and switching cost in the player build.
+
+### Readable under glass
+
+Keep the backing and instrument in place. Render three controls with exposure locked. Hide just the glass, restore it with shadow visibility bypassed, then restore the normal path. If the first two brighten the face, inspect the light path through the pane. If only removal helps, inspect reflection, absorption, normals, duplicate interfaces and depth sorting. If none helps, check the source and receiver.
+
+For a thin nearly parallel clear cover in Cycles, compare enabling refractive caustics, a simple shadow bypass and a transparent branch **only for shadow rays**. For the latter at each interface try transmission tint times `1 − ((n₁ − n₂)/(n₁ + n₂))²`, a normal-incidence proxy. Count the actual interfaces. Avoid applying two tints to a single-sheet model. Keep the original surface for camera and reflection rays. Test the face and rim separately against two unclamped references with different seeds. Curved lenses, grazing angles, thick glass, total internal reflection and focused caustics can break the approximation. For raster games inspect the engine's translucent shadow and depth passes before porting any idea. [Dial controls and error data](https://github.com/dlcksghl159/realism-lab/tree/main/studies/light).
+
+If a solver switch changes no pixels, verify that its path executed. Check the exact renderer revision, emitter flags, caster and receiver eligibility, surface smoothness flags and node setup. Hold the actual corner normals fixed when testing a smooth flag. Compare energy in scene-linear blocks and successive frames after display mapping. A noisy reference can flip a close ordering. Use independent seeds and report unresolved differences. [A worked example](https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/dial.md).
 
 ## Sources
 

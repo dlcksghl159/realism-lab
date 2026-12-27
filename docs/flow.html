@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#101815" />
+    <title>In the cup — Realism Lab</title>
+    <meta
+      name="description"
+      content="Follow the crema on an espresso. Run three dye transport methods in your browser. Inspect an A/B/A cache test with 12 renders."
+    />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/flow.html" />
+    <meta property="og:title" content="In the cup — Realism Lab" />
+    <meta
+      property="og:description"
+      content="Follow the crema on an espresso. Run three dye transport methods in your browser. Inspect an A/B/A cache test with 12 renders."
+    />
+    <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/media/light/flow.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dlcksghl159.github.io/realism-lab/flow.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="media/light/reveal/transport.webp" as="image" fetchpriority="high" />
+    <link rel="stylesheet" href="lab.css" />
+    <link rel="stylesheet" href="morning.css" />
+    <script type="module" src="flow.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to comparison</a>
+    <header id="top" class="header">
+      <div class="wrap topbar">
+        <a class="brand" href="./" data-internal
+          ><img src="mark.svg" alt="" width="32" height="32" />Realism Lab</a
+        >
+        <a class="hhome" href="./lab.html" data-internal>All studies</a>
+        <a class="other" href="light.html" data-internal>Morning shift</a>
+
+        <a class="hgit" href="https://github.com/dlcksghl159/realism-lab">GitHub ↗</a>
+        <a class="primary" href="./#install" data-internal>Get the skill</a>
+      </div>
+    </header>
+    <main>
+      <noscript
+        >This exhibit needs JavaScript.
+        <a href="media/light/morning-shift.mp4">Watch the 21-second film</a></noscript
+      >
+      <section id="story" class="wrap" aria-labelledby="title">
+        <div class="opening">
+          <div>
+            <div class="index mono"><i></i>BAR 05<b>/</b><span>Surface & time</span></div>
+            <h1 id="title">In the cup</h1>
+          </div>
+          <p>
+            Where did the fine streaks go? Pour the same espresso at the same speed. Change only how a
+            pattern travels across the surface.
+          </p>
+        </div>
+        <div class="belt">
+          <div class="switch" id="cremaViews" role="group" aria-label="Display">
+            <button data-v="full">Pour</button>
+            <button data-v="macro">Detail</button>
+            <button data-v="error">Error ×8</button>
+          </div>
+          <a href="media/light/morning-shift.mp4" class="watch"
+            ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v12l11-6z" /></svg
+            ><span>Film · 21s</span></a
+          >
+        </div>
+        <div id="pourFrame">
+          <figure class="wipe" id="pour" style="--split: 54%; --shape: 1536/864">
+            <canvas width="1536" height="864" aria-hidden="true"></canvas>
+            <canvas width="1536" height="864" aria-hidden="true"></canvas>
+            <figcaption><span></span><span></span></figcaption>
+            <div class="line" aria-hidden="true">
+              <i
+                ><svg viewBox="0 0 30 18"><path d="M11 4L6 9l5 5m8-10 5 5-5 5" /></svg
+              ></i>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="54"
+              aria-label="Compare the selected method with the backtrace reference"
+            />
+          </figure>
+          <figure class="wipe" id="macro" style="--split: 54%; --shape: 660/278">
+            <canvas width="660" height="278" aria-hidden="true"></canvas>
+            <canvas width="660" height="278" aria-hidden="true"></canvas>
+            <figcaption><span></span><span></span></figcaption>
+            <div class="line" aria-hidden="true">
+              <i
+                ><svg viewBox="0 0 30 18"><path d="M11 4L6 9l5 5m8-10 5 5-5 5" /></svg
+              ></i>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="54"
+              aria-label="Compare lossless foam crops"
+            />
+          </figure>
+          <canvas
+            id="errorField"
+            width="660"
+            height="278"
+            hidden
+            role="img"
+            aria-label="Absolute RGB difference multiplied by eight"
+          ></canvas>
+        </div>
+        <div class="cupControl">
+          <div class="switch" id="cupMode" role="group" aria-label="Transport method">
+            <button data-v="bilinear">Bilinear</button>
+            <button data-v="limited">MacCormack</button>
+            <button data-v="bfecc">BFECC · Film</button>
+            <button data-v="inverse">Refined return</button>
+          </div>
+          <div class="metricLine"><span>Crop MAE</span><output id="cupMAE">—</output></div>
+        </div>
+        <div class="credits">
+          <p id="cupCaption"></p>
+          <a class="file" href="media/light/crema/crop.png">Lossless strip ↗</a>
+        </div>
+        <p class="warning" id="cupError" hidden></p>
+        <div class="rail">
+          <a href="#transport"><b>01</b><span>Run the solver</span> ↓</a>
+          <a href="#cost"><b>02</b><span>GPU cost</span> ↓</a>
+          <a href="#subpixel"><b>02 B</b><span>Pixel errors</span> ↓</a>
+          <a href="#cup"><b>03</b><span>The center</span> ↓</a>
+          <a href="#cache"><b>04</b><span>The cache test</span> ↓</a>
+        </div>
+      </section>
+      <section class="wrap chapter" id="transport" aria-labelledby="transportTitle">
+        <div class="opening">
+          <div>
+            <div class="index mono">01 <b>/</b><span>Live experiment</span></div>
+            <h2 id="transportTitle">Can it come back?</h2>
+          </div>
+          <p>
+            Move a pattern 64 times. On a round trip the exact answer is the starting shape. Compare it
+            with three numerical approximations.
+          </p>
+        </div>
+        <div class="solverTop">
+          <div class="switch" id="signal" role="group" aria-label="Pattern">
+            <button data-v="bands">Bands</button><button data-v="cross">Cross</button
+            ><button data-v="ring">Ring</button><button data-v="seeds">Specks</button>
+          </div>
+          <div class="switch" id="motion" role="group" aria-label="Motion">
+            <button data-v="shear">Round trip</button><button data-v="translation">Translate</button>
+          </div>
+        </div>
+        <div class="solver" id="samples">
+          <figure>
+            <canvas id="truth" role="img" aria-label="Exact field" width="160" height="160"></canvas>
+            <figcaption><b>Exact</b><output id="truthMAE">160²</output></figcaption>
+          </figure>
+          <figure>
+            <canvas
+              id="bilinear"
+              role="img"
+              aria-label="Bilinear field"
+              width="160"
+              height="160"
+            ></canvas>
+            <figcaption><b>Bilinear</b><output id="bilinearMAE">—</output></figcaption>
+          </figure>
+          <figure>
+            <canvas
+              id="limited"
+              role="img"
+              aria-label="MacCormack field"
+              width="160"
+              height="160"
+            ></canvas>
+            <figcaption><b>MacCormack</b><output id="limitedMAE">—</output></figcaption>
+          </figure>
+          <figure>
+            <canvas id="bfecc" role="img" aria-label="BFECC field" width="160" height="160"></canvas>
+            <figcaption><b>BFECC</b><output id="bfeccMAE">—</output></figcaption>
+          </figure>
+        </div>
+        <div class="playback">
+          <button id="transportPlay" disabled aria-label="Play">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v12l11-6z" /></svg>
+          </button>
+          <input
+            id="step"
+            type="range"
+            min="0"
+            max="64"
+            step="1"
+            value="64"
+            aria-label="Transport step"
+            disabled
+          />
+          <output id="stepOut">64 / 64</output>
+          <button id="residual" aria-pressed="false">Show error</button>
+        </div>
+        <div class="credits">
+          <p id="solverStatus" role="status"></p>
+          <a class="file" href="dye.js">Shader source ↗</a>
+        </div>
+        <div class="take">
+          <div>
+            <div class="mono">BFECC vs. bilinear · Fresh set</div>
+            <div class="readout">72 / 72</div>
+            <p>Cases with lower error averaged over four checkpoints in the numerical study</p>
+          </div>
+          <div>
+            <p>
+              Bilinear sampling mixes four neighbors. Doing it over and over blurs fine detail.
+              MacCormack traces back to estimate the loss. BFECC corrects the source and transports it
+              again. Both corrections here clamp the result to the range of the original four neighbors.
+            </p>
+            <p>
+              On the first 72 cases, MacCormack improved 49 and BFECC improved 66, with worst regressions
+              of 75.2% and 22.4%. Even in the new set the gain depends on the pattern.
+            </p>
+            <a
+              class="file"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/dye.md"
+              >Equations & failures ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="chapter paper" id="cost" aria-labelledby="costTitle">
+        <div class="wrap">
+          <div class="opening">
+            <div>
+              <div class="index mono">02 <b>/</b> WebGL 2 · RTX 4060</div>
+              <h2 id="costTitle">What does it cost?</h2>
+            </div>
+            <p>
+              Each test used 1,296 GPU timer queries across three browser sessions on one RTX 4060. Each
+              measurement covers four updates, divided by four. Your device can differ.
+            </p>
+          </div>
+          <div class="switch" id="jobs" role="group" aria-label="Source of motion">
+            <button data-v="analytic">Analytic motion</button
+            ><button data-v="sampled">Sampled motion</button>
+          </div>
+          <div class="chartHead">
+            <div class="switch" id="gridSize" role="group" aria-label="Texture side">
+              <button data-v="512">512²</button><button data-v="1024">1024²</button>
+            </div>
+            <div class="key">
+              <span class="positive">Median</span><span class="p95">95th percentile</span>
+            </div>
+          </div>
+          <div id="timing"></div>
+          <p class="explain" id="ratio"></p>
+          <p class="explain" id="timeNote"></p>
+          <p class="explain">
+            A single-channel R32F texture with manual four-point interpolation. The timing excludes the
+            rest of the scene, presentation, and the readback and drawing used for the live experiment.
+          </p>
+          <a
+            class="file"
+            id="timePlan"
+            href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/transport-gpu-plan.md"
+            >Timing protocol ↗</a
+          >
+        </div>
+      </section>
+
+      <section class="wrap chapter" id="subpixel" aria-labelledby="offsetTitle">
+        <div class="opening">
+          <div>
+            <div class="index mono">02 B <b>/</b><span>Subpixel motion</span></div>
+            <h2 id="offsetTitle">A jump at near zero</h2>
+          </div>
+          <p>
+            A checkerboard advances by a tiny fraction of a texel. Orange marks errors above 0.01. Reduce
+            the motion, then reverse it.
+          </p>
+        </div>
+        <div class="cacheControl">
+          <div class="switch" id="backend" role="group" aria-label="Measured device">
+            <button data-v="hardware">RTX 4060</button><button data-v="swift">SwiftShader</button>
+          </div>
+          <div class="switch" id="axis" role="group" aria-label="Direction">
+            <button data-v="x+">+X</button><button data-v="x-">−X</button><button data-v="y+">+Y</button
+            ><button data-v="y-">−Y</button>
+          </div>
+        </div>
+        <div class="badPixels">
+          <figure>
+            <canvas
+              id="absolute"
+              width="257"
+              height="193"
+              role="img"
+              aria-label="Error map using absolute coordinates"
+            ></canvas>
+            <figcaption><span>Absolute</span><output id="absOver">—</output></figcaption>
+          </figure>
+          <figure>
+            <canvas
+              id="relative"
+              width="257"
+              height="193"
+              role="img"
+              aria-label="Error map separating integer and fractional offsets"
+            ></canvas>
+            <figcaption><span>Relative</span><output id="relOver">—</output></figcaption>
+          </figure>
+        </div>
+        <div class="offsetBar">
+          <label for="exponent">Displacement</label
+          ><input id="exponent" min="12" max="25" step="1" type="range" value="18" /><output
+            id="fraction"
+            >1 / 262,144</output
+          >
+        </div>
+        <div class="credits">
+          <p id="maskNote"></p>
+          <label><input id="round" type="checkbox" /> <span>Round wrapped indices</span></label>
+        </div>
+        <div class="take">
+          <div>
+            <div class="mono">RTX 4060 · Absolute coordinates</div>
+            <div class="readout">18 / 56</div>
+            <p>Checkerboard cases with a pixel above tolerance</p>
+          </div>
+          <div>
+            <p>
+              Our first shader added a tiny offset to a much larger pixel index. Keeping the index
+              separate while computing donor cells and blend weights cleared all 56 cases here. Rounding
+              the wrapped index alone did little.
+            </p>
+            <p>
+              On the cup pattern, nine of twelve absolute-coordinate checks failed on the RTX 4060. All
+              twelve passed on SwiftShader. The test cannot identify a specific driver defect.
+            </p>
+            <a
+              class="file"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/offset-plan.md"
+              >Diagnostic design ↗</a
+            >
+            <a
+              class="file"
+              href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/light/offsets.mjs"
+              >Reproduce ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="cup" class="wrap chapter" aria-labelledby="cupTitle">
+        <div class="opening">
+          <div>
+            <div class="index mono">03 <b>/</b><span>Tested in the pour</span></div>
+            <h2 id="cupTitle">A miss at the center</h2>
+          </div>
+          <p>
+            At the impact point dye spreads quickly. Trace each sample all the way back through the pour,
+            accounting for fresh dye at each step. Compare the methods at the same locations.
+          </p>
+        </div>
+        <div class="cupGrid">
+          <div>
+            <div class="knob">
+              <span class="mono">Texture size</span>
+              <div class="switch" id="resolution" role="group" aria-label="Cup resolution">
+                <button data-v="128">128²</button><button data-v="256">256²</button
+                ><button data-v="512">512²</button>
+              </div>
+            </div>
+            <label
+              ><span class="mono">Correction</span
+              ><select id="variant"></select
+            ></label>
+            <div class="ringPlot">
+              <svg viewBox="0 0 260 260" aria-hidden="true">
+                <circle cx="130" cy="130" r="120" fill="none" stroke="#50645b" />
+                <circle id="outCircle" cx="130" cy="130" r="105" fill="#244a37" stroke="#a3bdaa" />
+                <circle id="inCircle" cx="130" cy="130" r="31" fill="#713b29" stroke="#f6d2ae" />
+                <text id="outerLabel" x="130" y="68" text-anchor="middle"></text>
+                <text id="innerLabel" x="130" y="135" text-anchor="middle"></text>
+              </svg>
+              <div>
+                <span class="mono">Whole field</span>
+                <div class="readout" id="globalDye">—</div>
+                <p id="whichDye" class="explain"></p>
+              </div>
+            </div>
+            <p class="explain">
+              Median error change vs. bilinear. The core spans radius 0–0.28. The surround extends to
+              0.95. A minus sign means less error.
+            </p>
+          </div>
+          <div>
+            <h3>Mean absolute error in the core</h3>
+            <table class="numbers">
+              <thead>
+                <tr>
+                  <th>Frame</th>
+                  <th>Bilinear</th>
+                  <th id="candidate">BFECC</th>
+                  <th>Change</th>
+                </tr>
+              </thead>
+              <tbody id="cupTable"></tbody>
+            </table>
+            <p class="explain">
+              Each row is a moment in the same pour. Numbers measure dye before static grain and display
+              mapping. Compare methods within one resolution. The initial pattern varies with grid size.
+            </p>
+          </div>
+        </div>
+        <div class="take">
+          <div>
+            <div class="mono">512² · Core · Film BFECC</div>
+            <div class="readout">+38.6%</div>
+            <p>Median error increase vs. bilinear</p>
+          </div>
+          <div>
+            <p>
+              Over the whole field the same method cut error by 40.8%. In a fast-changing flow, reversing
+              a displacement can miss the starting point. We tested an extra pair of lookups to refine
+              the return.
+            </p>
+            <p id="newResult"></p>
+            <p>
+              The reference keeps the designed motion and time step, avoiding repeated resampling of the
+              dye. This tests a numerical recipe. Real crema can behave differently.
+            </p>
+            <a
+              class="file"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/crema-plan.md"
+              >Cup plan ↗</a
+            >
+            <a
+              class="file"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/inverse-plan.md"
+              >Return plan ↗</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter wrap" id="cache" aria-labelledby="cacheTitle">
+        <div class="opening">
+          <div>
+            <div class="index mono">04 <b>/</b> A → B → A</div>
+            <h2 id="cacheTitle">Did it update?</h2>
+          </div>
+          <p>
+            Swap the dye for rings, then put it back. If nothing moves, make sure the renderer actually
+            received the new pixels.
+          </p>
+        </div>
+        <div class="cacheControl">
+          <div class="switch" id="lifetime" role="group" aria-label="Cycles scene cache">
+            <button data-v="keep">Keep data</button>
+            <button data-v="new">Rebuild</button>
+          </div>
+          <div class="switch" id="tag" role="group" aria-label="Image update tag">
+            <button data-v="plain">Tag off</button>
+            <button data-v="tag">Tag on</button>
+          </div>
+        </div>
+        <div class="cacheFrames">
+          <figure>
+            <img id="aba0" alt="" width="768" height="432" />
+            <figcaption><b>A</b><span>Dye</span><output id="delta0"></output></figcaption>
+          </figure>
+          <figure>
+            <img id="aba1" alt="" width="768" height="432" />
+            <figcaption><b>B</b><span>Switch to rings</span><output id="delta1"></output></figcaption>
+          </figure>
+          <figure>
+            <img id="aba2" alt="" width="768" height="432" />
+            <figcaption><b>A′</b><span>Restore dye</span><output id="delta2"></output></figcaption>
+          </figure>
+        </div>
+        <p id="cacheNote"></p>
+        <p class="explain">
+          Blender 4.5.11, Cycles, OptiX, 24 samples. The values compare the foam region of each
+          compressed preview to A in 0–255 RGB. This check concerns generated images in one project.
+          Repeat it in your own build.
+        </p>
+        <a
+          href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/light/cache_test.py"
+          class="file"
+          >Test code ↗</a
+        >
+        <p id="restError" class="warning" hidden></p>
+      </section>
+      <a class="nextlab wrap" data-internal href="light.html"
+        ><img width="1536" height="864" loading="lazy" src="media/light/reveal/morning.webp" alt="" />
+        <div>
+          <span class="mono">Light & glass</span><strong>Morning shift</strong
+          ><span>Film & shadow experiments →</span>
+        </div></a
+      >
+    </main>
+    <div class="wrap endbar">
+      <a href="./#install" data-internal>Get Realism Lab ↗</a
+      ><a data-internal href="ground.html">First contact</a
+      ><a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/light">Code & data ↗</a
+      ><a href="#top">Back to top ↑</a>
+    </div>
+  </body>
+</html>

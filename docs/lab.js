@@ -24,7 +24,7 @@ const href = (node, url) => {
   return node
 }
 const params = new URLSearchParams(location.search)
-let scene = Object.keys(scenes).includes(params.get('scene')) ? params.get('scene') : 'desk'
+let scene = Object.keys(scenes).includes(params.get('scene')) ? params.get('scene') : 'bar'
 let which = Math.max(
   0,
   scenes[scene].modes.findIndex((pair) => pair[0] + '_' + pair[1] === params.get('pair')),
@@ -40,7 +40,7 @@ let probes = [],
   evidence,
   selected = 'diagonal_parquet',
   page = 0
-const label=(node,text)=>node.setAttribute('aria-label',text)
+const label = (node, text) => node.setAttribute('aria-label', text)
 const data = async (path) => {
   const r = await fetch(path)
   if (!r.ok) throw Error(path + ' ' + r.status)
@@ -55,7 +55,7 @@ function urlState() {
   history.replaceState(null, '', url)
 }
 function prepare() {
-  $('#query').placeholder='Search a technique or creator'
+  $('#query').placeholder = 'Search a technique or creator'
   setMenu(false)
   present()
   filters()
@@ -65,7 +65,7 @@ function prepare() {
   refreshProbes()
   refreshGrain()
   configureMotion()
-  $('#groundEntry').href = 'ground.html?lang=' + ('en')
+  for (const key of ['ground', 'light', 'flow']) $('#' + key + 'Entry').href = key + '.html?lang=en'
   explainLive()
 }
 function setMenu(v) {
@@ -85,10 +85,7 @@ const slider = $('#scrub'),
 function split(n) {
   slider.value = n
   stage.style.setProperty('--pos', slider.value + '%')
-  slider.setAttribute(
-    'aria-valuetext',
-    ('Left ' + slider.value + ' percent'),
-  )
+  slider.setAttribute('aria-valuetext', 'Left ' + slider.value + ' percent')
 }
 slider.oninput = () => split(slider.value)
 function zoom(value) {
@@ -96,7 +93,7 @@ function zoom(value) {
   stage.style.setProperty('--scale', zoomed ? '2' : '1')
   $('#zoomStill').textContent = zoomed ? '1×' : '2×'
   $('#zoomStill').setAttribute('aria-pressed', String(zoomed))
-  label($('#zoomStill'),zoomed ? 'Reset zoom' : 'Zoom 2×')
+  label($('#zoomStill'), zoomed ? 'Reset zoom' : 'Zoom 2×')
 }
 $('#zoomStill').onclick = () => {
   zoom(!zoomed)
@@ -115,7 +112,7 @@ function enlarge(v) {
   large = v
   viewer.classList.toggle('enlarged', v)
   $('#full use').setAttribute('href', large ? '#close' : '#expand')
-  label($('#full'),large ? 'Close enlarged view' : 'Enlarge comparison')
+  label($('#full'), large ? 'Close enlarged view' : 'Enlarge comparison')
   for (const node of $$('.header,.scene-tabs,#details,.manifest,.section,footer')) node.inert = large
   loadImages()
   if (v) slider.focus({ preventScroll: true })
@@ -141,11 +138,14 @@ async function loadImages() {
   const suffix = small.matches && !large && !zoomed ? '-sm.webp' : '.webp'
   const pending = variants.map((variant) => {
     const item = new Image()
-    item.src = 'media/' + scene + '-' + variant + suffix
+    item.src =
+      scene === 'bar'
+        ? 'media/light/' + (variant.startsWith('steam-') ? 'mount/' : 'reveal/') + variant + '.webp'
+        : 'media/' + scene + '-' + variant + suffix
     return item
   })
   const status = $('#imageStatus')
-  status.textContent = ('Loading matched captures…')
+  status.textContent = 'Loading matched captures…'
   status.hidden = true
   const timer = setTimeout(() => {
     if (ticket === request) status.hidden = false
@@ -158,7 +158,7 @@ async function loadImages() {
   } catch {
     if (ticket === request) {
       status.hidden = false
-      status.textContent = ('Image unavailable. Reload this page.')
+      status.textContent = 'Image unavailable. Reload this page.'
     }
   } finally {
     clearTimeout(timer)
@@ -169,37 +169,47 @@ function present() {
   const item = scenes[scene],
     m = item.modes[which]
   const index = Object.keys(scenes).indexOf(scene)
-  const single = !((scene === 'street' && which === 0) || (scene === 'desk' && which === 0))
+  const single =
+    scene === 'bar'
+      ? which === 1
+      : !((scene === 'street' && which === 0) || (scene === 'desk' && which === 0))
   $('#studyType').textContent =
-    '0' +
-    (index + 1) +
-    '  /  ' +
-    (single ? ('Isolated change') : ('Combined changes'))
-  $('#studyTitle').textContent = (item.title)
+    '0' + (index + 1) + '  /  ' + (single ? 'Isolated change' : 'Combined changes')
+  $('#studyTitle').textContent = item.title
   $('#studyPoint').textContent = hidden
-    ? ('Choose a side before revealing the labels. Which surface tells you more about the light?')
-    : (m[5])
+    ? 'Choose a side before revealing the labels. Which surface tells you more about the light?'
+    : m[5]
   $('#limitation').textContent = hidden
-    ? ('Sides are randomized. A visual check cannot measure physical accuracy.')
-    : (m[8])
-  $('#contrast').replaceChildren(...item.modes.map((group, i) => new Option((group[2]), String(i))))
+    ? 'Sides are randomized. A visual check cannot measure physical accuracy.'
+    : m[8]
+  $('#contrast').replaceChildren(...item.modes.map((group, i) => new Option(group[2], String(i))))
   $('#contrast').value = String(which)
-  $('#shot').textContent = 'Cycles · ' + item.shot
-  $('#method').href = repo + '/tree/main/studies/cycles#' + scene
-  stage.style.setProperty('--center', item.region)
+  const cafe = scene === 'bar'
+  const lang = 'en'
+  const target = [
+    'light.html?lang=' + lang + '#window',
+    'light.html?lang=' + lang + '&pair=pinhole#story',
+    'flow.html?lang=' + lang + '#story',
+    'light.html?lang=' + lang + '#marks',
+  ]
+  $('#shot').textContent =
+    'Cycles · ' +
+    (cafe && which === 2 ? '92 mm · 160 spp' : cafe && which === 3 ? '108 mm · 128 spp' : item.shot)
+  $('#method').href = cafe ? target[which] : repo + '/tree/main/studies/cycles#' + scene
+  $('#method span').textContent = cafe ? 'Explore the experiment' : 'Capture recipe'
+  $('.film-time').textContent = cafe ? '00:21' : '00:18'
+  stage.style.setProperty('--center', cafe && which > 1 ? '50% 49%' : item.region)
   $$('.scene-tabs [data-scene]').forEach((node) =>
     node.setAttribute('aria-pressed', String(node.dataset.scene === scene)),
   )
   ;['A', 'B'].forEach((side, i) => {
     const k = reverse ? 1 - i : i
-    const term = hidden ? ('Hidden') : (m[3 + k])
+    const term = hidden ? 'Hidden' : m[3 + k]
     $('#tag' + side).replaceChildren(el('b', '', side), el('span', '', term))
-    $('#condition' + side).textContent = hidden
-      ? ('Select Reveal to see the method')
-      : (m[6 + k])
-    $('#image' + side).alt = side + ' · ' + (item.title) + ' · ' + (hidden ? term : (m[6 + k]))
+    $('#condition' + side).textContent = hidden ? 'Select Reveal to see the method' : m[6 + k]
+    $('#image' + side).alt = side + ' · ' + item.title + ' · ' + (hidden ? term : m[6 + k])
   })
-  $('#blind').textContent = hidden ? ('Reveal') : ('Blind test')
+  $('#blind').textContent = hidden ? 'Reveal' : 'Blind test'
   $('#blind').setAttribute('aria-pressed', String(hidden))
   zoom(zoomed)
   split(slider.value)
@@ -211,7 +221,7 @@ function select(name, i) {
   hidden = false
   reverse = false
   zoom(false)
-  split(scene === 'desk' ? 67 : 48)
+  split(scene === 'desk' ? 67 : scene === 'bar' && which === 0 ? 36 : 48)
   present()
   urlState()
 }
@@ -229,7 +239,13 @@ const film = $('#filmDialog'),
   player = $('#reel')
 film.setAttribute('aria-label', 'Realism Lab')
 $('#showFilm').onclick = () => {
-  if (!player.getAttribute('src')) player.src = 'media/realism-lab.mp4'
+  const morning = scene === 'bar'
+  const src = morning ? 'media/light/morning-shift.mp4' : 'media/realism-lab.mp4'
+  if (player.getAttribute('src') !== src) player.src = src
+  player.poster = morning ? 'media/light/reveal/morning.webp' : 'media/desk-mapped-sm.webp'
+  $('#filmDialog .note').textContent = morning
+    ? 'Morning shift · A silent 21-second Cycles film. The first shot follows the pressure needle. The remaining five follow one extraction.'
+    : 'Silent · Control on the left, treatment on the right. Three shots show the camera, a forest floor and rain on paving.'
   film.showModal()
   player.currentTime = 0
   player.play().catch(() => {})
@@ -243,24 +259,19 @@ film.onclick = (e) => {
 function explainLive() {
   const enabled = Object.fromEntries($$('#toggles input').map((el) => [el.value, el.checked]))
   const notes = []
-  if (!enabled.normal)
-    notes.push(('Normal detail is off. Check the grip.'))
-  if (!enabled.rough) notes.push(('Roughness is fixed at 0.5.'))
-  if (!enabled.metal)
-    notes.push(('Mapped parts are dielectric.'))
+  if (!enabled.normal) notes.push('Normal detail is off. Check the grip.')
+  if (!enabled.rough) notes.push('Roughness is fixed at 0.5.')
+  if (!enabled.metal) notes.push('Mapped parts are dielectric.')
   if (!enabled.linear)
     notes.push(
       enabled.metal || enabled.rough
-        ? ('The packed data is intentionally decoded as sRGB.')
-        : ('Enable a packed channel to see the decoding error.'),
+        ? 'The packed data is intentionally decoded as sRGB.'
+        : 'Enable a packed channel to see the decoding error.',
     )
-  if (!enabled.contact)
-    notes.push(
-      ('The static occlusion bake is off. Look below the lens.'),
-    )
+  if (!enabled.contact) notes.push('The static occlusion bake is off. Look below the lens.')
   if (!notes.length)
     notes.push(
-      ('The model stays fixed. The table uses baked ambient occlusion and a real-time direct shadow.'),
+      'The model stays fixed. The table uses baked ambient occlusion and a real-time direct shadow.',
     )
   $('#shaderNote').textContent = notes.join(' ')
   active?.update(enabled)
@@ -271,7 +282,7 @@ const gl = $('#gl'),
 $('#load').onclick = async () => {
   const button = $('#load')
   button.disabled = true
-  $('#liveStatus').textContent = ('Loading studio and maps…')
+  $('#liveStatus').textContent = 'Loading studio and maps…'
   try {
     const { mount } = await import('./live/viewer.min.js')
     gl.hidden = false
@@ -285,12 +296,13 @@ $('#load').onclick = async () => {
   } catch {
     gl.hidden = true
     button.disabled = false
-    $('#liveStatus').textContent = ('Could not load WebGL 2 or the model. The still comparisons work independently.')
+    $('#liveStatus').textContent =
+      'Could not load WebGL 2 or the model. The still comparisons work independently.'
   }
 }
 gl.addEventListener('webglcontextlost', (e) => {
   e.preventDefault()
-  $('#shaderNote').textContent = ('Graphics context lost. Reload to restart this viewer.')
+  $('#shaderNote').textContent = 'Graphics context lost. Reload to restart this viewer.'
 })
 gl.onkeydown = (e) => {
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -331,10 +343,10 @@ function chart() {
   $('#nSamples').textContent = 'N = ' + included.length
   $('#change').textContent = pct(delta)
   $('#changeCopy').textContent = enabled
-    ? ('Average error drops sharply, but 35 of 64 materials get worse. Remove the floor and watch the sign change.')
-    : ('On the other 63 surfaces, the same adjustment slightly increases average error. Test the material you plan to ship.')
-  $('#won').textContent = (wins + ' improved')
-  $('#lost').textContent = (losses + ' regressed')
+    ? 'Average error drops sharply, but 35 of 64 materials get worse. Remove the floor and watch the sign change.'
+    : 'On the other 63 surfaces, the same adjustment slightly increases average error. Test the material you plan to ship.'
+  $('#won').textContent = wins + ' improved'
+  $('#lost').textContent = losses + ' regressed'
   if (!included.some((m) => m.id === selected)) selected = included[0].id
   const matrix = $('#matrix')
   matrix.replaceChildren()
@@ -344,10 +356,10 @@ function chart() {
     $('#materialInfo').textContent =
       name +
       ' · ' +
-      ('error ') +
+      'error ' +
       pct(100 * (m.test / m.base - 1)) +
       ' · ' +
-      ('baseline share ') +
+      'baseline share ' +
       ((100 * m.base) / total).toFixed(2) +
       '%'
     matrix
@@ -379,45 +391,45 @@ function studies() {
   const rows = [
     [
       'sweep',
-      '01 / 48 ' + ('materials'),
-      ('Four samples, one pixel'),
-      ('With a moving light, quadrant shading reduced both error measures on 48 of 48 materials on average. At the coarser footprint alone it worked on 38.'),
+      '01 / 48 ' + 'materials',
+      'Four samples, one pixel',
+      'With a moving light, quadrant shading reduced both error measures on 48 of 48 materials on average. At the coarser footprint alone it worked on 38.',
     ],
     [
       'foliage',
-      '02 / 25 ' + ('masks'),
-      ('A fuller leaf can be wrong'),
-      ('Fitting the cutoff restored overall coverage. Local occupancy error increased in 110 of 150 mask and mip pairs.'),
+      '02 / 25 ' + 'masks',
+      'A fuller leaf can be wrong',
+      'Fitting the cutoff restored overall coverage. Local occupancy error increased in 110 of 150 mask and mip pairs.',
     ],
     [
       'intake',
       '03 / 521 glTF',
-      ('Check the alpha path'),
-      ('We found 95 alpha paths to inspect. For 92, the provider listed an opacity-related key. A visual check is still needed.'),
+      'Check the alpha path',
+      'We found 95 alpha paths to inspect. For 92, the provider listed an opacity-related key. A visual check is still needed.',
     ],
     [
       'reflect',
-      '04 / 53 ' + ('measured materials'),
-      ('Move the light sideways'),
-      ('Hold the sample count at 24. A different layout reduced off-plane scaled error on 50 materials. See all four spheres below.'),
+      '04 / 53 ' + 'measured materials',
+      'Move the light sideways',
+      'Hold the sample count at 24. A different layout reduced off-plane scaled error on 50 materials. See all four spheres below.',
     ],
     [
       'runtime',
       '05 / WebGL 2',
-      ('Time the shader'),
-      ('Three fragment shaders share a matched light sequence. GPU timers measure isolated passes after 108 reference checks.'),
+      'Time the shader',
+      'Three fragment shaders share a matched light sequence. GPU timers measure isolated passes after 108 reference checks.',
     ],
     [
       'discovery',
       '06 / 3,735 DOI',
-      ('Beyond the top papers'),
-      ('A seeded sample surfaced 285 candidates absent from the highly cited set. We screened titles and abstracts with the same patterns.'),
+      'Beyond the top papers',
+      'A seeded sample surfaced 285 candidates absent from the highly cited set. We screened titles and abstracts with the same patterns.',
     ],
   ]
   $('#studies').replaceChildren(
     ...rows.map(([id, type, title, copy]) => {
       const card = el('article', 'study')
-      const link = href(el('a', 'under', ('Reproduce')), repo + '/tree/main/studies/' + id)
+      const link = href(el('a', 'under', 'Reproduce'), repo + '/tree/main/studies/' + id)
       link.append(icon('ext'))
       card.append(el('div', 'mono', type), el('h3', '', title), el('p', '', copy), link)
       return card
@@ -460,7 +472,7 @@ function filters() {
           ([key]) =>
             key === 'all' || notebook.some((x) => x[id === 'topic' ? 'topic' : 'scope'] === key),
         )
-        .map(([key, name]) => new Option((name), key)),
+        .map(([key, name]) => new Option(name, key)),
     )
     menu.value = Array.from(menu.options).some((option) => option.value === value) ? value : 'all'
   }
@@ -478,7 +490,7 @@ function list() {
   )
   const pages = Math.max(1, Math.ceil(result.length / 6))
   page = Math.max(0, Math.min(pages - 1, page))
-  $('#count').textContent = result.length + ' / ' + notebook.length + (' notes')
+  $('#count').textContent = result.length + ' / ' + notebook.length + ' notes'
   $('#notes').replaceChildren(
     ...result.slice(page * 6, page * 6 + 6).map((r) => {
       const item = el('li'),
@@ -487,9 +499,9 @@ function list() {
         prompt = el('span', 'prompt')
       author.append(
         el('b', '', r.source),
-        el('small', '', (kinds[r.scope]) + (r.lang ? ' · ' + r.lang.toUpperCase() : '')),
+        el('small', '', kinds[r.scope] + (r.lang ? ' · ' + r.lang.toUpperCase() : '')),
       )
-      prompt.append(el('span', 'topic', (topics[r.topic])), el('span', '', (r.en)))
+      prompt.append(el('span', 'topic', topics[r.topic]), el('span', '', r.en))
       link.append(author, prompt, icon('ext'))
       link.target = '_blank'
       link.rel = 'noopener noreferrer'
@@ -498,13 +510,7 @@ function list() {
     }),
   )
   if (!result.length)
-    $('#notes').append(
-      el(
-        'li',
-        'empty',
-        ('No matches. Try a shorter phrase or clear the filters.'),
-      ),
-    )
+    $('#notes').append(el('li', 'empty', 'No matches. Try a shorter phrase or clear the filters.'))
   $('#pageNum').textContent = String(page + 1) + ' / ' + pages
   $('#prev').disabled = page === 0
   $('#next').disabled = page >= pages - 1
@@ -543,14 +549,14 @@ $$('.copy').forEach(
         selected.removeAllRanges()
         selected.addRange(range)
         if (!document.execCommand('copy')) {
-          button.querySelector('span').textContent = ('Select and copy')
+          button.querySelector('span').textContent = 'Select and copy'
           return
         }
       }
-      const done = ('Copied')
+      const done = 'Copied'
       $('#copied').textContent = button.dataset.copy + ' ' + done
       button.querySelector('span').textContent = done
-      setTimeout(() => (button.querySelector('span').textContent = ('Copy')), 1600)
+      setTimeout(() => (button.querySelector('span').textContent = 'Copy'), 1600)
     }),
 )
 
@@ -578,7 +584,7 @@ const probeNames = {
 }
 function probeLabel(k) {
   return probeNames[k]
-    ? (probeNames[k])
+    ? probeNames[k]
     : k
         .replace(/^aniso_/, '')
         .replaceAll('_', ' ')
@@ -602,25 +608,23 @@ function showProbe() {
   const title = probeLabel(probe.id)
   const current = scores[2] < scores[1]
   const pct = Math.abs(100 * (scores[2] / scores[1] - 1)).toFixed(1)
-  const direction = side ? ('off-plane') : ('in-plane')
+  const direction = side ? 'off-plane' : 'in-plane'
   const won = probes.filter((x) => x[dimension][2] < x[dimension][1]).length
-  const ref = ('Compared with the three-angle fit, adding side light lowered this error on ' +
-      won +
-      ' of ' +
-      probes.length +
-      ' materials.')
-  $('#probeResult').textContent = (title + ' · ' + pct + '% ' + (current ? 'less' : 'more') + ' ' + direction + ' error')
-  $('#probeNote').textContent =
-    ref +
-    ' ' +
-    ('Each fit uses one fixed sample layout.')
+  const ref =
+    'Compared with the three-angle fit, adding side light lowered this error on ' +
+    won +
+    ' of ' +
+    probes.length +
+    ' materials.'
+  $('#probeResult').textContent =
+    title + ' · ' + pct + '% ' + (current ? 'less' : 'more') + ' ' + direction + ' error'
+  $('#probeNote').textContent = ref + ' ' + 'Each fit uses one fixed sample layout.'
   $$('#probeRail .probe-thumb').forEach((el, i) => {
     el.style.backgroundImage = 'url("media/probes/' + probe.id + '.webp")'
     if (i > 0) {
       const n = scores[i - 1]
       el.parentNode.lastElementChild.textContent =
-        ('Error ') +
-        (n >= 100 ? n.toFixed(1) : n >= 0.001 ? n.toPrecision(3) : n.toExponential(2))
+        'Error ' + (n >= 100 ? n.toFixed(1) : n >= 0.001 ? n.toPrecision(3) : n.toExponential(2))
     }
   })
 }
@@ -648,7 +652,7 @@ data('probes.json')
     refreshProbes()
   })
   .catch(() => {
-    $('#probeResult').textContent = ('Material data unavailable. See the study below.')
+    $('#probeResult').textContent = 'Material data unavailable. See the study below.'
   })
 let grain = {}
 function setMode(directional, save = false) {
@@ -690,27 +694,24 @@ function showGrain() {
   const broader = (axis + 90) % 180
   const delta = (a, b) => {
     const pct = Math.abs(100 * (b / a - 1)).toFixed(1)
-    return (`${pct}% ${b < a ? 'lower' : 'higher'}`)
+    return `${pct}% ${b < a ? 'lower' : 'higher'}`
   }
   const both = (index) =>
     Object.values(grain).filter((x) =>
       ['shape', 'scaled'].every((metric) => x[count][metric][index] < x[count][metric][0]),
     ).length
-  const label =
-    key === 'shape'
-      ? ('shape error')
-      : key === 'scaled'
-        ? ('scaled error')
-        : ('linear error')
+  const label = key === 'shape' ? 'shape error' : key === 'scaled' ? 'scaled error' : 'linear error'
   const title = probeLabel(id)
   $('#grainResult').textContent = `${title} · ${label} ${delta(numbers[0], numbers[1])}`
-  $('#grainNote').textContent = (`The directional fit is ${delta(numbers[0], numbers[1])} than equal widths on this measure. Turning its axis by 90° makes the error ${delta(numbers[1], numbers[2])} than the fitted direction.`)
-  $('#grainParams').textContent = (`Roughness ${rx.toFixed(2)} × ${ry.toFixed(2)} · broad axis ${broader}° from tangent`)
-  $('#grainScope').textContent = (`At ${count} samples, ${both(1)} of 8 materials improved in both shape and scaled error. Limiting the fit to the two known axes helped on ${both(3)} of 8. Scores come from separate light sweeps around the mirror direction. The spheres share one studio light field.`)
+  $('#grainNote').textContent =
+    `The directional fit is ${delta(numbers[0], numbers[1])} than equal widths on this measure. Turning its axis by 90° makes the error ${delta(numbers[1], numbers[2])} than the fitted direction.`
+  $('#grainParams').textContent =
+    `Roughness ${rx.toFixed(2)} × ${ry.toFixed(2)} · broad axis ${broader}° from tangent`
+  $('#grainScope').textContent =
+    `At ${count} samples, ${both(1)} of 8 materials improved in both shape and scaled error. Limiting the fit to the two known axes helped on ${both(3)} of 8. Scores come from separate light sweeps around the mirror direction. The spheres share one studio light field.`
   $$('#grainRail .probe-thumb').forEach((node, i) => {
     node.style.backgroundImage = `url("media/direction/${id}-${count}.webp")`
-    if (i)
-      node.parentNode.lastElementChild.textContent = ('Error ') + numbers[i - 1].toPrecision(3)
+    if (i) node.parentNode.lastElementChild.textContent = 'Error ' + numbers[i - 1].toPrecision(3)
   })
 }
 for (const selector of ['#brush', '#budget', '#score'])
@@ -734,7 +735,7 @@ data('direction.json')
   })
   .catch((error) => {
     console.error(error)
-    $('#grainResult').textContent = ('Open the study for the material results.')
+    $('#grainResult').textContent = 'Open the study for the material results.'
   })
 
 prepare()
@@ -745,7 +746,7 @@ data('data.json')
     chart()
   })
   .catch(() => {
-    $('#changeCopy').textContent = ('Open the measurement ledger linked below.')
+    $('#changeCopy').textContent = 'Open the measurement ledger linked below.'
     $('#outlier').disabled = true
   })
 data('notebook.json')
@@ -765,10 +766,6 @@ data('notebook.json')
   })
   .catch(() => {
     $('#notes').append(
-      el(
-        'li',
-        'empty',
-        ('Could not load the notebook. Reload the page or open the repository.'),
-      ),
+      el('li', 'empty', 'Could not load the notebook. Reload the page or open the repository.'),
     )
   })

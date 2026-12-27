@@ -66,6 +66,22 @@ Over 19,098 orientations with one shared rigid pose per model, hull and full-ver
 
 For one plane across all 378 models on a Ryzen 5 7500F in Node.js 22, the warm median query batch took 5.004 ms on all referenced positions, 3.474 ms on unique coordinates and 0.330 ms on convex hull vertices. This omits preparation and rendering. Check the actual engine before choosing a cache. For a one-time placement a single scan avoids extra setup.
 
+## One shadow can become four
+
+On 540 bounce-light targets from 30 views of one building, four states selected with two sphere crops reduced median view-level log error 24.02% relative to nearest. Yet 134 individual targets became worse. In a synthetic counter scene a blend gave a hard shadow several edges. Refreshing the direct term reduced edge error by 42.46% at a 1° source, then increased it by 20.73% at 32°. A 16-sample full render won every narrow-source comparison against the update. No timing equivalence is implied.
+
+Test a bright edge and a second visibility cell. Keep a current full evaluation in the comparison when practical. The measured image-space cache assumes a fixed camera and geometry. [Data and original photo sources](https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/photos.md).
+
+## A clear cover and a raised word
+
+A clear gauge nearly blocked the light with refractive caustics disabled. A shadow-only proxy recovered visibility. The ordinary path beat the proxy in nine bench cells with two 16,384-sample references. Under a harder light, display and scene-linear errors picked different candidates. Four short sequence checks favored the proxy for stability. Try both paths with your film settings before deciding.
+
+A separate double outline was an air gap. A rigid move seated 22/30 extrusions. Splitting triangles at the folds of the curved labels and conforming the rest put all sampled points within the chosen limits. Check the visible fronts for buried relief. [Crops, shading controls and measurements](https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/dial.md).
+
+## The moving center of a texture
+
+A bounded three-pass correction beat bilinear on 72/72 fresh analytic flows, then increased median core error by 38.56% on a 512² cup field. Two iterations to refine the reverse characteristic reduced the core error by 95.89% against the original correction. Compare absolute errors and the rendered crop. Check shader precision on hardware. Absolute coordinates failed where a software renderer passed. Separately, an A/B/A pattern test found that a retained Cycles scene could reuse stale pixels despite an explicit update tag. [Study and shader evidence](https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/dye.md).
+
 ## Discovery bias
 
 A seven-venue, four-period comparison of citation-ranked and seeded OpenAlex samples produced 3,735 distinct DOI records. The two routes shared 947. Only 20 of 28 matched strata had different sets. English title and abstract patterns surfaced 285 candidates unique to the sampled route and 271 unique to the ranked route. Neither list is a quality score. [Method and limitations](https://github.com/dlcksghl159/realism-lab/tree/main/studies/discovery).

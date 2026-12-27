@@ -28,7 +28,9 @@ CONTENTS = (
     "scripts/gltf_audit.py",
     "scripts/ground.py",
     "scripts/input.mjs",
+    "scripts/light_match.py",
     "scripts/mesh_read.py",
+    "scripts/relief.py",
     "scripts/support.mjs",
     "scripts/temporal.py",
 )

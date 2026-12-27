@@ -1,0 +1,366 @@
+{
+  "positive_bounce_result": true,
+  "highlight_guard": true,
+  "negative_components": {
+    "scene": {
+      "count": 1094843,
+      "total": 3375000000
+    },
+    "gray": {
+      "count": 3127157,
+      "total": 147456000
+    },
+    "chrome": {
+      "count": 3142503,
+      "total": 147456000
+    }
+  },
+  "bounce": {
+    "views": 30,
+    "targets": 540,
+    "regressions": 134,
+    "improvements": 406,
+    "methods": {
+      "nearest": {
+        "log": 0.3546952403,
+        "linear": 0.2736107342,
+        "bright": 0.487364039
+      },
+      "blend": {
+        "log": 0.2775979841,
+        "linear": 0.2073895825,
+        "bright": 0.4175104261
+      },
+      "mean": {
+        "log": 0.5418255611,
+        "linear": 0.3933228692,
+        "bright": 0.8185380542
+      },
+      "uniform": {
+        "log": 0.2938811783,
+        "linear": 0.2198283966,
+        "bright": 0.4481217245
+      },
+      "gray": {
+        "log": 0.3042512117,
+        "linear": 0.2273024247,
+        "bright": 0.4428547517
+      },
+      "chrome": {
+        "log": 0.2773601947,
+        "linear": 0.2072075629,
+        "bright": 0.418131705
+      }
+    },
+    "effects": {
+      "log": {
+        "views": 30,
+        "improved": 30,
+        "regressed": 0,
+        "median_drop_percent": 24.0226522897,
+        "mean_drop_percent": 22.3048891717
+      },
+      "linear": {
+        "views": 30,
+        "improved": 30,
+        "regressed": 0,
+        "median_drop_percent": 26.4539522485,
+        "mean_drop_percent": 24.8350494078
+      },
+      "bright": {
+        "views": 30,
+        "improved": 28,
+        "regressed": 2,
+        "median_drop_percent": 16.3136739705,
+        "mean_drop_percent": 14.5687850659
+      }
+    },
+    "by_room": {
+      "dining": {
+        "views": 2,
+        "improved": 2,
+        "regressed": 0,
+        "median_drop_percent": 9.5352170706,
+        "mean_drop_percent": 9.5352170706
+      },
+      "kitchen": {
+        "views": 11,
+        "improved": 11,
+        "regressed": 0,
+        "median_drop_percent": 23.8076018244,
+        "mean_drop_percent": 20.7900941471
+      },
+      "living": {
+        "views": 2,
+        "improved": 2,
+        "regressed": 0,
+        "median_drop_percent": 11.6833141758,
+        "mean_drop_percent": 11.6833141758
+      },
+      "lobby": {
+        "views": 15,
+        "improved": 15,
+        "regressed": 0,
+        "median_drop_percent": 28.9048509929,
+        "mean_drop_percent": 26.5345718027
+      }
+    },
+    "drop_room": {
+      "dining": {
+        "views": 28,
+        "improved": 28,
+        "regressed": 0,
+        "median_drop_percent": 24.3751489728,
+        "mean_drop_percent": 23.2170086075
+      },
+      "kitchen": {
+        "views": 19,
+        "improved": 19,
+        "regressed": 0,
+        "median_drop_percent": 27.1592263367,
+        "mean_drop_percent": 23.1818757649
+      },
+      "living": {
+        "views": 28,
+        "improved": 28,
+        "regressed": 0,
+        "median_drop_percent": 24.3751489728,
+        "mean_drop_percent": 23.0635731
+      },
+      "lobby": {
+        "views": 15,
+        "improved": 15,
+        "regressed": 0,
+        "median_drop_percent": 20.1525647218,
+        "mean_drop_percent": 18.0752065407
+      }
+    },
+    "oracle_mean": 0.2845597694,
+    "picked_oracle": 257,
+    "beats_oracle": 330,
+    "worst_view": "everett_kitchen2",
+    "best_view": "everett_lobby6",
+    "worst_case": {
+      "view": "everett_kitchen2",
+      "light": 18,
+      "nearest": 6,
+      "best_single": 6,
+      "nearest_distance": 0.4472071724,
+      "best_single_distance": 0.4472071724,
+      "nearest_log": 0.256962462,
+      "blend_log": 0.5672659854,
+      "best_single_log": 0.256962462,
+      "drop_percent": -120.7583088557
+    },
+    "best_case": {
+      "view": "everett_lobby14",
+      "light": 4,
+      "nearest": 12,
+      "best_single": 14,
+      "nearest_distance": 0.2923414696,
+      "best_single_distance": 0.3254219969,
+      "nearest_log": 0.2912083996,
+      "blend_log": 0.0595543656,
+      "best_single_log": 0.226344686,
+      "drop_percent": 79.549228088
+    },
+    "closest_case": {
+      "view": "everett_living2",
+      "light": 4,
+      "nearest": 14,
+      "best_single": 14,
+      "nearest_distance": 0.117064118,
+      "best_single_distance": 0.117064118,
+      "nearest_log": 0.1183197826,
+      "blend_log": 0.2051497616,
+      "best_single_log": 0.1183197826,
+      "drop_percent": -73.3858506307
+    },
+    "oracle_gap": {
+      "view": "everett_lobby4",
+      "light": 5,
+      "nearest": 14,
+      "best_single": 13,
+      "nearest_distance": 0.415430802,
+      "best_single_distance": 0.4585697961,
+      "nearest_log": 1.2333476717,
+      "blend_log": 0.6861919429,
+      "best_single_log": 0.5013623387,
+      "drop_percent": 44.3634622535
+    }
+  },
+  "direct": {
+    "views": 30,
+    "targets": 210,
+    "regressions": 81,
+    "improvements": 129,
+    "methods": {
+      "nearest": {
+        "log": 1.7327875044,
+        "linear": 4.9698470425,
+        "bright": 3.4756455593
+      },
+      "blend": {
+        "log": 1.6821850611,
+        "linear": 4.9225296533,
+        "bright": 3.4519822767
+      },
+      "mean": {
+        "log": 1.7508570793,
+        "linear": 4.9847861573,
+        "bright": 3.6663456149
+      },
+      "uniform": {
+        "log": 1.6798670749,
+        "linear": 4.9175803063,
+        "bright": 3.4567925964
+      },
+      "gray": {
+        "log": 1.7053468367,
+        "linear": 4.9243081071,
+        "bright": 3.6017984225
+      },
+      "chrome": {
+        "log": 1.6755533709,
+        "linear": 4.9203882277,
+        "bright": 3.4407444127
+      }
+    },
+    "effects": {
+      "log": {
+        "views": 30,
+        "improved": 24,
+        "regressed": 6,
+        "median_drop_percent": 3.4115162537,
+        "mean_drop_percent": 2.9009972086
+      },
+      "linear": {
+        "views": 30,
+        "improved": 26,
+        "regressed": 4,
+        "median_drop_percent": 0.694201,
+        "mean_drop_percent": 1.0735720595
+      },
+      "bright": {
+        "views": 30,
+        "improved": 18,
+        "regressed": 12,
+        "median_drop_percent": 1.0613065442,
+        "mean_drop_percent": 0.662639467
+      }
+    },
+    "by_room": {
+      "dining": {
+        "views": 2,
+        "improved": 1,
+        "regressed": 1,
+        "median_drop_percent": 0.1978919758,
+        "mean_drop_percent": 0.1978919758
+      },
+      "kitchen": {
+        "views": 11,
+        "improved": 11,
+        "regressed": 0,
+        "median_drop_percent": 5.3082965598,
+        "mean_drop_percent": 4.7204885608
+      },
+      "living": {
+        "views": 2,
+        "improved": 1,
+        "regressed": 1,
+        "median_drop_percent": -2.6974467749,
+        "mean_drop_percent": -2.6974467749
+      },
+      "lobby": {
+        "views": 15,
+        "improved": 11,
+        "regressed": 4,
+        "median_drop_percent": 3.3781824448,
+        "mean_drop_percent": 2.673576779
+      }
+    },
+    "drop_room": {
+      "dining": {
+        "views": 28,
+        "improved": 23,
+        "regressed": 5,
+        "median_drop_percent": 3.4638635537,
+        "mean_drop_percent": 3.0940761537
+      },
+      "kitchen": {
+        "views": 19,
+        "improved": 13,
+        "regressed": 6,
+        "median_drop_percent": 3.2536124228,
+        "mean_drop_percent": 1.8476074783
+      },
+      "living": {
+        "views": 28,
+        "improved": 23,
+        "regressed": 5,
+        "median_drop_percent": 3.4448321929,
+        "mean_drop_percent": 3.3008860645
+      },
+      "lobby": {
+        "views": 15,
+        "improved": 13,
+        "regressed": 2,
+        "median_drop_percent": 3.8994764941,
+        "mean_drop_percent": 3.1284176381
+      }
+    },
+    "oracle_mean": 1.3862351013,
+    "picked_oracle": 23,
+    "beats_oracle": 10,
+    "worst_view": "everett_living2",
+    "best_view": "everett_kitchen4",
+    "worst_case": {
+      "view": "everett_kitchen18",
+      "light": 2,
+      "nearest": 23,
+      "best_single": 14,
+      "nearest_distance": 0.4945466465,
+      "best_single_distance": 0.6565539283,
+      "nearest_log": 1.2776626213,
+      "blend_log": 1.6002489807,
+      "best_single_log": 1.114547111,
+      "drop_percent": -25.2481644195
+    },
+    "best_case": {
+      "view": "everett_lobby18",
+      "light": 21,
+      "nearest": 5,
+      "best_single": 0,
+      "nearest_distance": 0.5578830181,
+      "best_single_distance": 0.696948157,
+      "nearest_log": 2.3235612258,
+      "blend_log": 1.8076433333,
+      "best_single_log": 1.5898695944,
+      "drop_percent": 22.2037571798
+    },
+    "closest_case": {
+      "view": "everett_living2",
+      "light": 19,
+      "nearest": 18,
+      "best_single": 5,
+      "nearest_distance": 0.2409576993,
+      "best_single_distance": 0.4383491364,
+      "nearest_log": 1.0607137903,
+      "blend_log": 1.2075297727,
+      "best_single_log": 1.0150704149,
+      "drop_percent": -13.8412438579
+    },
+    "oracle_gap": {
+      "view": "everett_kitchen2",
+      "light": 2,
+      "nearest": 10,
+      "best_single": 13,
+      "nearest_distance": 0.4714360047,
+      "best_single_distance": 0.6856758156,
+      "nearest_log": 3.1824798361,
+      "blend_log": 2.8359655598,
+      "best_single_log": 1.494847419,
+      "drop_percent": 10.8881845026
+    }
+  }
+}

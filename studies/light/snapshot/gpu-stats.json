@@ -1,0 +1,306 @@
+{
+  "queries": 1296,
+  "checks": 288,
+  "fields_per_session": 96,
+  "max_truth_mae_change": 1.4494670412361355e-07,
+  "maximum_mean": 1.0065136444465614e-06,
+  "peak": 0.00044082105940629335,
+  "overall": {
+    "512": {
+      "milliseconds": {
+        "bilinear": {
+          "count": 216,
+          "median": 0.019328,
+          "p95": 0.050432
+        },
+        "limited": {
+          "count": 216,
+          "median": 0.050304,
+          "p95": 0.133888
+        },
+        "bfecc": {
+          "count": 216,
+          "median": 0.064512,
+          "p95": 0.171776
+        }
+      },
+      "ratios": {
+        "limited_vs_bilinear": {
+          "count": 216,
+          "median": 2.663467,
+          "p95": 3.047619
+        },
+        "bfecc_vs_bilinear": {
+          "count": 216,
+          "median": 3.4087677,
+          "p95": 3.8837209
+        },
+        "bfecc_vs_limited": {
+          "count": 216,
+          "median": 1.2790883,
+          "p95": 1.4210526
+        }
+      }
+    },
+    "1024": {
+      "milliseconds": {
+        "bilinear": {
+          "count": 216,
+          "median": 0.062976,
+          "p95": 0.163328
+        },
+        "limited": {
+          "count": 216,
+          "median": 0.166912,
+          "p95": 0.451072
+        },
+        "bfecc": {
+          "count": 216,
+          "median": 0.249984,
+          "p95": 0.679168
+        }
+      },
+      "ratios": {
+        "limited_vs_bilinear": {
+          "count": 216,
+          "median": 2.7595774,
+          "p95": 3.2462121
+        },
+        "bfecc_vs_bilinear": {
+          "count": 216,
+          "median": 3.5352859,
+          "p95": 5.2418605
+        },
+        "bfecc_vs_limited": {
+          "count": 216,
+          "median": 1.2829291,
+          "p95": 1.9054301
+        }
+      }
+    }
+  },
+  "sessions": [
+    {
+      "512": {
+        "milliseconds": {
+          "bilinear": {
+            "count": 72,
+            "median": 0.019456,
+            "p95": 0.0512
+          },
+          "limited": {
+            "count": 72,
+            "median": 0.05184,
+            "p95": 0.133888
+          },
+          "bfecc": {
+            "count": 72,
+            "median": 0.06592,
+            "p95": 0.17024
+          }
+        },
+        "ratios": {
+          "limited_vs_bilinear": {
+            "count": 72,
+            "median": 2.6702164,
+            "p95": 3.0196078
+          },
+          "bfecc_vs_bilinear": {
+            "count": 72,
+            "median": 3.4119835,
+            "p95": 3.7798165
+          },
+          "bfecc_vs_limited": {
+            "count": 72,
+            "median": 1.2790778,
+            "p95": 1.3729604
+          }
+        }
+      },
+      "1024": {
+        "milliseconds": {
+          "bilinear": {
+            "count": 72,
+            "median": 0.0608,
+            "p95": 0.162816
+          },
+          "limited": {
+            "count": 72,
+            "median": 0.170496,
+            "p95": 0.45056
+          },
+          "bfecc": {
+            "count": 72,
+            "median": 0.230656,
+            "p95": 0.574464
+          }
+        },
+        "ratios": {
+          "limited_vs_bilinear": {
+            "count": 72,
+            "median": 2.7639802,
+            "p95": 3.2462121
+          },
+          "bfecc_vs_bilinear": {
+            "count": 72,
+            "median": 3.5260678,
+            "p95": 4.1923077
+          },
+          "bfecc_vs_limited": {
+            "count": 72,
+            "median": 1.277944,
+            "p95": 1.540636
+          }
+        }
+      }
+    },
+    {
+      "512": {
+        "milliseconds": {
+          "bilinear": {
+            "count": 72,
+            "median": 0.019072,
+            "p95": 0.050432
+          },
+          "limited": {
+            "count": 72,
+            "median": 0.048384,
+            "p95": 0.133888
+          },
+          "bfecc": {
+            "count": 72,
+            "median": 0.061056,
+            "p95": 0.171776
+          }
+        },
+        "ratios": {
+          "limited_vs_bilinear": {
+            "count": 72,
+            "median": 2.6645022,
+            "p95": 2.9375
+          },
+          "bfecc_vs_bilinear": {
+            "count": 72,
+            "median": 3.3985294,
+            "p95": 3.7619048
+          },
+          "bfecc_vs_limited": {
+            "count": 72,
+            "median": 1.2765069,
+            "p95": 1.4103586
+          }
+        }
+      },
+      "1024": {
+        "milliseconds": {
+          "bilinear": {
+            "count": 72,
+            "median": 0.063872,
+            "p95": 0.162816
+          },
+          "limited": {
+            "count": 72,
+            "median": 0.162688,
+            "p95": 0.450048
+          },
+          "bfecc": {
+            "count": 72,
+            "median": 0.230656,
+            "p95": 0.68608
+          }
+        },
+        "ratios": {
+          "limited_vs_bilinear": {
+            "count": 72,
+            "median": 2.7551354,
+            "p95": 2.952381
+          },
+          "bfecc_vs_bilinear": {
+            "count": 72,
+            "median": 3.5406406,
+            "p95": 4.9354839
+          },
+          "bfecc_vs_limited": {
+            "count": 72,
+            "median": 1.2818547,
+            "p95": 1.9060023
+          }
+        }
+      }
+    },
+    {
+      "512": {
+        "milliseconds": {
+          "bilinear": {
+            "count": 72,
+            "median": 0.01984,
+            "p95": 0.050432
+          },
+          "limited": {
+            "count": 72,
+            "median": 0.051712,
+            "p95": 0.133632
+          },
+          "bfecc": {
+            "count": 72,
+            "median": 0.064512,
+            "p95": 0.173056
+          }
+        },
+        "ratios": {
+          "limited_vs_bilinear": {
+            "count": 72,
+            "median": 2.6563906,
+            "p95": 3.2040816
+          },
+          "bfecc_vs_bilinear": {
+            "count": 72,
+            "median": 3.4106466,
+            "p95": 3.9673913
+          },
+          "bfecc_vs_limited": {
+            "count": 72,
+            "median": 1.2832852,
+            "p95": 1.4928425
+          }
+        }
+      },
+      "1024": {
+        "milliseconds": {
+          "bilinear": {
+            "count": 72,
+            "median": 0.064256,
+            "p95": 0.184832
+          },
+          "limited": {
+            "count": 72,
+            "median": 0.175104,
+            "p95": 0.454656
+          },
+          "bfecc": {
+            "count": 72,
+            "median": 0.271872,
+            "p95": 0.797696
+          }
+        },
+        "ratios": {
+          "limited_vs_bilinear": {
+            "count": 72,
+            "median": 2.7559105,
+            "p95": 3.4338843
+          },
+          "bfecc_vs_bilinear": {
+            "count": 72,
+            "median": 3.5428186,
+            "p95": 6.2146341
+          },
+          "bfecc_vs_limited": {
+            "count": 72,
+            "median": 1.3315271,
+            "p95": 2.0014225
+          }
+        }
+      }
+    }
+  ]
+}

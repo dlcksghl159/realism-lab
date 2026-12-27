@@ -2,8 +2,10 @@
 
 <p align="center">
   <a href="https://dlcksghl159.github.io/realism-lab/play/"><b>Play the game</b></a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/light.html">Watch the film</a> &nbsp; · &nbsp;
   <a href="https://dlcksghl159.github.io/realism-lab/#guide">Field guide</a> &nbsp; · &nbsp;
   <a href="#install">Install</a> &nbsp; · &nbsp;
+  <a href="https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip">Skill ZIP</a> &nbsp; · &nbsp;
   <a href="https://dlcksghl159.github.io/realism-lab/lab.html">Interactive experiments</a> &nbsp; · &nbsp;
   <a href="https://github.com/dlcksghl159/realism-lab/releases">Releases</a>
 </p>
@@ -15,10 +17,10 @@
 Paste this request into Codex.
 
 ```text
-$skill-installer install https://github.com/dlcksghl159/realism-lab/tree/main/skills/realism-lab
+$skill-installer install https://github.com/dlcksghl159/realism-lab/tree/main/skills/realism-lab using --method git
 ```
 
-Restart Codex and open your game project. Try a request like this.
+Open your game project. In the next turn, try a request like this.
 
 ```text
 $realism-lab Build a short playable delivery route in my game.
@@ -28,9 +30,11 @@ and show me the hardest part before and after your changes.
 ```
 
 <details>
-<summary>Manual install and other agents</summary>
+<summary>Without Git, project installs and other agents</summary>
 
-Copy [skills/realism-lab](skills/realism-lab) into your agent's skills directory, or extract the [latest tagged ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) into `~/.agents/skills/`. The result should contain `realism-lab/SKILL.md`. The main branch can be ahead of the ZIP.
+Download the [skill ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) and [checksum](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256). Extract the single folder under `~/.agents/skills/` for your account or `.agents/skills/` inside one project. Choose one location. Look for `realism-lab/SKILL.md`. If the skill has yet to appear, restart Codex. [Codex skill locations](https://learn.chatgpt.com/docs/build-skills)
+
+The installer prompt uses a sparse Git checkout of [the skill on main](skills/realism-lab). The ZIP follows the latest release, which can trail main. Other compatible agents can use the same folder at their own skill path.
 
 The [instructions](skills/realism-lab/SKILL.md) and [guides](skills/realism-lab/references) work offline. Optional tools list their own dependencies. The website, games and source assets stay out of the skill package.
 
@@ -46,6 +50,14 @@ Press **Space** to start and stop, **1–5** to change cameras, or **B** to comp
 
 **Why do identical inputs get different scores?** We replayed 138,240 deliberately close calls under five delay patterns. Reading the clock inside each handler flipped 38,592 decisions. Full-precision event times preserved every one. Rounding to 1 ms brought back 4,435 flips. [Inspect the assumptions and replay the test.](studies/play/input.md)
 
+## From a still to a moving shot
+
+[![Watch the 21-second Cycles film and explore its lighting.](docs/media/light/light.jpg)](https://dlcksghl159.github.io/realism-lab/light.html)
+
+In the [21-second film](https://dlcksghl159.github.io/realism-lab/media/light/morning-shift.mp4), look at the needle under glass, the shadows of the raised lettering and the swirl inside the cup. We rendered it offline in Blender. The game above uses a separate real-time renderer.
+
+**Where does the shortcut break?** Blending four recorded lighting states beat the nearest state in all 30 view-level summaries, yet 134 of 540 individual bounce-light targets got worse. [Move the light](https://dlcksghl159.github.io/realism-lab/light.html#window), [run the dye experiment](https://dlcksghl159.github.io/realism-lab/flow.html#transport) or [reproduce the tests](studies/light).
+
 ## Take one technique
 
 | What you notice | Try it | Use it in your game |
@@ -53,6 +65,8 @@ Press **Space** to start and stop, **1–5** to change cameras, or **B** to comp
 | A jump disappears near an edge | [Check the input clock](studies/play/input.md) | [Buffer and consume one press](skills/realism-lab/references/play.md#input-and-timing) |
 | The camera sees through walls | [Trace the near plane](skills/realism-lab/references/play.md#camera) | [Test a doorway and a turn](skills/realism-lab/references/play.md#movement-and-collision) |
 | A target disappears in sunlight | [Try five views](https://dlcksghl159.github.io/realism-lab/play/?view=dial) | [Review the HUD](skills/realism-lab/references/play.md#interface) |
+| The gauge turns black under glass | [Change the light](https://dlcksghl159.github.io/realism-lab/light.html#glass) | [Inspect shadow paths](studies/light/dial.md) |
+| A liquid loses detail | [Compare the wake](https://dlcksghl159.github.io/realism-lab/flow.html#cup) | [Audit the return path](studies/light/dye.md) |
 | A tire floats above the floor | [Scrub a wheel turn](https://dlcksghl159.github.io/realism-lab/ground.html) | [Measure the support gap](studies/ground) |
 | Blades leave a trail | [Compare motion histories](https://dlcksghl159.github.io/realism-lab/lab.html#motion) | [Find a bad history sample](studies/motion) |
 | Metal looks like plastic | [Change one channel](https://dlcksghl159.github.io/realism-lab/lab.html?scene=desk#compare) | [Audit the material](skills/realism-lab/references/surface.md) |

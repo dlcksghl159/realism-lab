@@ -4,6 +4,9 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [When is the nearest light wrong?](light/photos.md) | 750 room captures and 1,500 probe crops, then 168 window renders and 266 visibility controls | Try a second building or preserve the key shadow on a moving receiver |
+| [Why does a clear lens go dark?](light/dial.md) | Nine bench cells, five candidate seeds, display and linear transfer tests, 30 attached marks | Change the light diameter and look at the rim with two independent references |
+| [Which way do we sample to come back?](light/dye.md) | Two sets of 72 field cases, a 600-step pour, two related stresses and two WebGL backends | Inspect the center and move a hard edge by a tiny negative amount |
 | [How do three familiar surfaces go wrong?](cycles) | 15 Cycles stills, 12 pairings, 3 matched dollies | Restore just one input, inspect both camera and shadow |
 | [Why does a wheel float?](ground) | 378 rigid models, 19,098 projections, 1,296 CPU batches and 366 workshop renders | Hold the shadow and change height, then hold height and change caster visibility |
 | [What leaves a trail behind the guard?](motion) | 217 Cycles sources, 4 motion paths and 36,288 rows | Compare the whole frame with only the stationary guard or try another speed |
