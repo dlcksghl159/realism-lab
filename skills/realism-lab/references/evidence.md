@@ -8,13 +8,39 @@ Record a one-sentence hypothesis, one change, one intended outcome, one disquali
 
 Use the same camera rail, include a pause, fast spin, reverse and disocclusion, then a second material or lighting condition. Warm comparable paths, and retain cold-start results separately. Inspect full frame and a fixed crop. Randomize labels before asking which version better conveys a **specific** cue. Allow ties and record confidence. A masked side-by-side is an informal observation unless supported by an actual viewer study.
 
+## Scalar transport in WebGL 2
+
+Import `scripts/advect.mjs` into an existing browser module. This small test shifts a single mark right by one texel. Run it on a fresh context.
+
+```js
+import { createAdvection } from './scripts/advect.mjs'
+
+const gl = document.createElement('canvas').getContext('webgl2')
+const n = 64
+const solver = createAdvection(gl, n)
+const values = new Float32Array(n * n)
+const flow = new Float32Array(n * n * 4)
+values[5 * n + 8] = 1
+for (let i = 0; i < n * n; ++i) flow.set([1, 0, 1, 0], 4 * i)
+const a = solver.scalar(values)
+const b = solver.scalar()
+const f = solver.forcing(flow)
+solver.update('inverse', a, f, b)
+console.assert(solver.read(b)[5 * n + 9] === 1)
+solver.dispose()
+```
+
+Supply finite `Float32Array` data, a row at a time starting at the bottom left. RG is displacement per update in texels, positive right and up. BA multiplies and adds once after transport. Use [1, 0] for BA to leave the result alone. `solver.upload(f, nextFlow)` replaces the driving field. Swap distinct source and output handles after every call. Sample `b.texture` in the same context. `read` is synchronous and intended for checks. Dispose when finished.
+
+The solver needs `EXT_color_buffer_float`. It owns the framebuffer, programs, VAO, viewport, texture units 0–2 and raster state while running. Use a dedicated context or explicitly restore state and invalidate the engine's state cache. Recreate buffers after context loss. `bilinear` is the one-pass control. `bfecc` and `inverse` use three passes and bound the pre-source value to its four donors. Both wrap at every edge. Solids, nonperiodic inflow, velocity solves and mass conservation need other treatment. See [transport diagnostics](temporal.md#when-the-surface-pattern-moves).
+
 ## Still images
 
 ```sh
 python scripts/compare.py a.png b.png --out check.html --meta a.json b.json --labels "Control" "Candidate" --blind
 ```
 
-Add `--lang ko` for Korean controls. Select 2× or double-click a detail for a synchronized close-up. A mode name can be ambiguous. Check the underlying change and use explicit labels such as “Cutout only” and “Cutout + thin transmission.”
+Select 2× or double-click a detail for a synchronized close-up. A mode name can be ambiguous. Check the underlying change and use explicit labels such as “Cutout only” and “Cutout + thin transmission.”
 
 Use equally sized opaque 8-bit display captures, untagged sRGB, PNG preferred. JPEG/WebP compression can change a small difference. Export a display transform from HDR source material first. Pillow handles decoding and orientation. The tool does not judge visual quality. The new HTML works offline and will not overwrite a file.
 

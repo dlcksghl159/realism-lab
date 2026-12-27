@@ -1,10 +1,10 @@
-/** Compare synchronized viewports before and after a seek and a language change. */
+/** Compare synchronized viewports before and after a seek and a zoom. */
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { mkdir } from 'node:fs/promises'
 
 const browser = await chromium.launch({ channel: 'chromium' })
-const base = process.env.LAB_URL || 'http://127.0.0.1:4178/'
+const base = new URL('lab.html', process.env.LAB_URL || 'http://127.0.0.1:4178/').href
 await mkdir('.local/qa', { recursive: true })
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 1400, height: 995 } })
@@ -17,7 +17,7 @@ try {
     if (r.url().endsWith('.mp4')) seen.push(r.url())
   })
   const q = (s) => page.locator(s)
-  await page.goto(base + '?lang=ko&motion=both&area=transition#motion')
+  await page.goto(base + '?motion=both&area=transition#motion')
   await page.waitForFunction(() => document.querySelector('#errorA strong'))
   const pixels = async (id) =>
     q('#frame' + id).evaluate((c) => {
@@ -29,13 +29,13 @@ try {
   await page.waitForFunction(
     () => document.querySelector('#frameA').getContext('2d').getImageData(250, 120, 1, 1).data[0] > 0,
   )
-  assert.equal(await q('#wireFilm').getAttribute('href'), 'media/through-the-wires.ko.mp4')
+  assert.equal(await q('#wireFilm').getAttribute('href'), 'media/through-the-wires.mp4')
   const a = await pixels('A')
   assert(a > 0)
   assert.notEqual(a, await pixels('B'))
   assert.equal(seen.filter((x) => x.includes('/motion/')).length, 0)
-  assert((await q('#motionTitleResult').textContent()).includes('B 대 A'))
-  await q('#motion').screenshot({ path: '.local/qa/motion-ko.png' })
+  assert((await q('#motionTitleResult').textContent()).includes('B vs A'))
+  await q('#motion').screenshot({ path: '.local/qa/motion-detail.png' })
   await q('#motionMask').click()
   await page.waitForFunction(() => document.querySelector('#motionCoverage').dataset.pixels === '12140')
   assert.notEqual(await pixels('A'), a)
@@ -48,7 +48,7 @@ try {
   await q('#motionPlay').click()
   await page.waitForFunction(() => Number(document.querySelector('#motionRange').value) > 15)
   await q('#motionPlay').click()
-  assert.equal(await q('#motionPlay').innerText(), '재생')
+  assert.equal(await q('#motionPlay').innerText(), 'Play')
   assert.notEqual(await pixels('A'), a)
   await q('#motionRange').press('Home')
   await page.waitForTimeout(220)
@@ -69,7 +69,6 @@ try {
   const unscaled = await pixels('B')
   await q('#frameA').click()
   assert.notEqual(await pixels('B'), unscaled)
-  await q('#language').click()
   assert.equal(await q('#wireFilm').getAttribute('href'), 'media/through-the-wires.mp4')
   assert.equal(await q('#methodA').inputValue(), 'object_both')
   assert.equal(await q('#motionRegion').inputValue(), 'guard')

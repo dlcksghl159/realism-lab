@@ -4,20 +4,6 @@ const DEG = Math.PI / 180
 const fmt = (n) => n.toLocaleString('en-US')
 const angle = (n) => Number(n.toFixed(2)) + '°'
 const group = (n) => (n >= 37 ? 37 : n >= 25 ? 25 : n >= 13 ? 13 : n >= 1 ? 1 : 0)
-const categories = {
-  Furniture: '가구',
-  'Containers & Storage': '용기와 수납',
-  'Electronics & Appliances': '전자제품과 가전',
-  'Tools & Equipment': '공구와 장비',
-  'Food & Kitchen': '음식과 주방',
-  'Decor & Art': '장식과 미술',
-  'Apparel & Personal Items': '의류와 소지품',
-  'Industrial & Infrastructure': '산업과 기반 시설',
-  'Office & Stationery': '사무와 문구',
-  Leisure: '레저',
-  Lighting: '조명',
-}
-
 function boundary(points) {
   const sorted = points.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1])
   function half(seq) {
@@ -174,7 +160,7 @@ function diagram(profile, pose, expected, d) {
   text(angle(pose[0]) + '   /   ' + angle(pose[1]), w * 0.04, h * 0.089, '#494b44')
 }
 
-export async function explorer(data, t) {
+export async function explorer(data) {
   const response = await fetch('media/ground/shapes.bin')
   if (!response.ok) throw Error('Geometry unavailable')
   const buf = await response.arrayBuffer()
@@ -211,7 +197,7 @@ export async function explorer(data, t) {
     $('count').textContent = index + 1 + ' / ' + items.length
     $('source').textContent = current.credit + ' ↗'
     $('source').href = current.source
-    $('category').textContent = t(current.category, categories[current.category] || current.category)
+    $('category').textContent = current.category
     $('tiltValue').textContent = angle(tilt)
     for (const button of $('tilt').children) {
       const start = Number(button.dataset.pose)
@@ -225,19 +211,16 @@ export async function explorer(data, t) {
     $('bearing').textContent = first ? angle(az) : '—'
     const mm = current.gaps[pose]
     $('measured').textContent = mm.toFixed(2)
-    $('relative').textContent =
-      t('Of the diagonal', '물체 대각선 대비') + '  ' + (mm / (10 * current.d)).toFixed(2) + '%'
+    $('relative').textContent = 'Of the diagonal' + '  ' + (mm / (10 * current.d)).toFixed(2) + '%'
     $('counts').textContent = fmt(current.points) + ' → ' + fmt(current.count)
     $('tolerance').textContent = ((current.d * 1000) / 512).toFixed(3) + ' mm'
-    $('grid').textContent = (current.transfer ? '9 × 9' : '5 × 5') + t(' grid', ' 격자')
-    $('decision').textContent = current.accept[pose]
-      ? t('Within bound', '허용 폭 이내')
-      : t('Exact fallback', '직접 계산')
+    $('grid').textContent = (current.transfer ? '9 × 9' : '5 × 5') + ' grid'
+    $('decision').textContent = current.accept[pose] ? 'Within bound' : 'Exact fallback'
     $('basis').textContent =
       current.widths[pose] == null
-        ? t('Outside the grid domain.', '격자 범위를 벗어났습니다.')
-        : t('Bound width', '높이 범위의 폭') + '  ' + current.widths[pose].toFixed(3) + ' mm'
-    link.textContent = t('Copy this test link', '이 조건 링크 복사')
+        ? 'Outside the grid domain.'
+        : 'Bound width' + '  ' + current.widths[pose].toFixed(3) + ' mm'
+    link.textContent = 'Copy this test link'
     draw()
   }
   function select() {
@@ -271,16 +254,16 @@ export async function explorer(data, t) {
     }
   link.onclick = async () => {
     const dest = new URL(location.href)
-    dest.searchParams.set('lang', t('en', 'ko'))
+    dest.searchParams.delete('lang')
     dest.searchParams.set('asset', current.id)
     dest.searchParams.set('pose', pose)
     dest.hash = 'explore'
     history.replaceState(null, '', dest)
     try {
       await navigator.clipboard.writeText(dest.href)
-      link.textContent = t('Link copied', '복사했습니다')
+      link.textContent = 'Link copied'
     } catch {
-      link.textContent = t('Copy the URL from the address bar', '주소창에서 링크를 복사하세요')
+      link.textContent = 'Copy the URL from the address bar'
     }
   }
   select()

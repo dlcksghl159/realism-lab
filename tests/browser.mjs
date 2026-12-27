@@ -4,7 +4,7 @@ import { mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import { scenes } from '../docs/scenes.js'
 
-const base = process.env.LAB_URL || 'http://127.0.0.1:4178/'
+const base = new URL('lab.html', process.env.LAB_URL || 'http://127.0.0.1:4178/').href
 const screenshots = new URL('../.local/qa/', import.meta.url)
 await mkdir(screenshots, { recursive: true })
 const browser = await chromium.launch(
@@ -74,7 +74,9 @@ try {
         ['B', modes[i][1]],
       ]) {
         assert(
-          (await q('#image' + side).getAttribute('src')).endsWith('/' + name + '-' + variant + '.webp'),
+          (await q('#image' + side).getAttribute('src')).endsWith(
+            '/' + (name === 'bar' ? '' : name + '-') + variant + '.webp',
+          ),
         )
       }
     }
@@ -136,7 +138,7 @@ try {
   await q('#score').selectOption('linear')
   assert((await q('#grainResult').innerText()).includes('lower'))
   assert.equal(new URL(page.url()).searchParams.get('study'), 'direction')
-  await q('#query').fill('저세상개발자')
+  await q('#query').fill('Jeosesang Developer')
   assert((await q('#notes a').count()) >= 1)
   await q('#next').click()
   assert((await q('#pageNum').innerText()).startsWith('2 /'))
@@ -145,8 +147,7 @@ try {
   await q('#query').fill('this-will-match-nothing-79335')
   assert.equal(await q('#notes a').count(), 0)
   await q('#clear').click()
-  await q('#language').click()
-  assert.equal(await q('#studyTitle').innerText(), '가죽의 결, 황동의 빛')
+  assert.equal(await q('#studyTitle').innerText(), 'Leather & brass')
   await q('[data-copy=installCmd]').click()
   assert.equal(
     await page.evaluate(() => navigator.clipboard.readText()),
@@ -158,20 +159,20 @@ try {
     await figure()
     await page.evaluate(() => document.fonts.ready)
     await noOverflow(String(width))
-    if ([1280, 820, 390].includes(width)) await shot('ko-' + width)
+    if ([1280, 820, 390].includes(width)) await shot('narrow-' + width)
   }
   await page.setViewportSize({ width: 390, height: 844 })
   await q('#materials').evaluate((el) => el.scrollIntoView())
-  assert((await q('#grainResult').innerText()).includes('감소'))
+  assert((await q('#grainResult').innerText()).includes('lower'))
   await q('#brush').selectOption('aniso_brushed_aluminium_1')
   await q('#score').selectOption('shape')
   await page.waitForTimeout(330)
-  await q('#materials').screenshot({ path: '.local/qa/grain-ko.png' })
+  await q('#materials').screenshot({ path: '.local/qa/grain-detail.png' })
   await q('#lightMode').click()
   assert(await q('#grainLab').isHidden())
   await q('#probe').selectOption('aniso_brushed_aluminium_1')
   await page.waitForTimeout(300)
-  await q('#materials').screenshot({ path: '.local/qa/materials-ko.png' })
+  await q('#materials').screenshot({ path: '.local/qa/materials-detail.png' })
   await q('#menuBtn').click()
   await q('#jump a[href="#findings"]').click()
   assert.equal(await q('#menuBtn').getAttribute('aria-expanded'), 'false')
@@ -182,7 +183,6 @@ try {
   await q('#zoomStill').click()
   await figure()
   assert.equal(await q('#imageA').evaluate((x) => x.naturalWidth), 1920)
-  await q('#language').click()
   await q('#topic').selectOption('world')
   await q('#kind').selectOption('clip')
   assert((await q('#notes a').count()) > 0)
@@ -216,7 +216,6 @@ try {
     await q('#reset3D').click()
     assert.equal(await q('#sun').inputValue(), '-48')
     assert.equal(await q('#toggles input:checked').count(), 5)
-    await q('#language').click()
     await page.setViewportSize({ width: 390, height: 844 })
     await q('#live').evaluate((el) => el.scrollIntoView())
     await page.waitForTimeout(350)
@@ -225,14 +224,14 @@ try {
     console.log('3D controls and pixel change passed')
   }
   const brushLink = new URL(base)
-  brushLink.search = '?lang=ko&study=direction&brush=aniso_copper_sheet&budget=24&score=scaled'
+  brushLink.search = '?study=direction&brush=aniso_copper_sheet&budget=24&score=scaled'
   brushLink.hash = 'materials'
   await page.goto(brushLink.href)
   await page.waitForFunction(() => document.querySelectorAll('#brush option').length === 8)
   assert(await q('#grainLab').isVisible())
   assert.equal(await q('#brush').inputValue(), 'aniso_copper_sheet')
-  assert((await q('#grainResult').textContent()).includes('2384.9% 증가'))
-  assert((await q('#grainScope').textContent()).includes('8개 중 3개'))
+  assert((await q('#grainResult').textContent()).includes('2384.9% higher'))
+  assert((await q('#grainScope').textContent()).includes('3 of 8'))
   for (const item of await q('#brush option').evaluateAll((rows) => rows.map((o) => o.value))) {
     await q('#brush').selectOption(item)
     for (const budget of ['24', '48']) {

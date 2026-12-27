@@ -1,6 +1,6 @@
 # First contact
 
-[Scrub both shots](https://dlcksghl159.github.io/realism-lab/ground.html) · [English film](https://dlcksghl159.github.io/realism-lab/media/ground/first-contact.mp4) · [한국어 영상](https://dlcksghl159.github.io/realism-lab/media/ground/first-contact.ko.mp4) · [Inspect a bucket at 15°](https://dlcksghl159.github.io/realism-lab/ground.html?asset=wooden_bucket_02&pose=14#explore)
+[Scrub both shots](https://dlcksghl159.github.io/realism-lab/ground.html) · [English film](https://dlcksghl159.github.io/realism-lab/media/ground/first-contact.mp4) · [Inspect a bucket at 15°](https://dlcksghl159.github.io/realism-lab/ground.html?asset=wooden_bucket_02&pose=14#explore)
 
 [![A rolling wheel lifts off a workshop floor when an empty corner of its box hits first.](../../docs/media/ground/turn.webp)](https://dlcksghl159.github.io/realism-lab/ground.html)
 

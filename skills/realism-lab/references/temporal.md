@@ -38,6 +38,24 @@ Compare native resolution and the production upscaler. Inspect motion vectors, d
 
 Compare the simulated root positions, rendered transforms and present intervals. For fixed simulation step h and remaining accumulator a in [0,h), a common smooth reconstruction is `lerp(previous, current, a/h)`. It presents motion roughly one tick behind continuously evaluated motion. Compare velocity error and position relative to **current** time. Extrapolation can overshoot collisions. Clear stale history at teleports. Test camera-relative motion and avoid applying a second filter to an already interpolated parent.
 
+## When the surface pattern moves
+
+First verify that the frames really change. Freeze the camera and time. Render texture A, an unmistakably different B, then A again without restarting. Compare differences **inside the receiver**, with an unchanged patch as a noise control. If B looks like A, check the updated resource ID, dependency invalidation, material binding and renderer cache. In a Cycles session with generated pixels try tagging the image and rebuilding render data, then repeat the same sequence. Record any speed penalty. File hashes alone can differ with identical content because encoding and sampling can vary.
+
+First isolate transport. With pressure updates, dissipation, sources, lighting and temporal filtering disabled, move a smooth patch, a thin stripe and small dots in a prescribed reversible swirl. Keep cell size and the frame interval explicit. Compare with a known inverse map at several checkpoints and after return. Measure edge loss, range excursions and total change against the sampled truth. Double the step count at the same physical duration. More resampling can blur a slowly moving field.
+
+For a scalar `q`, let `A` move forward by sampling the departure point, and `B` perform the reverse step. Start with bilinear `p = A(q)`. Compare both corrections using `e = 0.5 × (q − B(p))`.
+
+- **Modified MacCormack** adds `e` to `p`. Two transport passes suffice when the correction shares the reverse pass.
+- **BFECC** applies `A(q + e)`. A third transport pass places the correction in the advected field.
+- Bound the final value to the minimum and maximum of the original donors for that destination. Use distinct read and write targets. Test an unbounded version to expose overshoot. At solids, inflow and newly exposed regions validate donors and consider a first-order fallback. A local clamp alone does not conserve mass.
+
+Use consistent forward and reverse trajectories. For a varying field invert the time order as well as velocity. Keep irreversible source and diffusion terms out of this error estimate. A moving normal map, a volume density and the velocity solve require separate tests. Budget all passes on target hardware. In [our two small tests](https://github.com/dlcksghl159/realism-lab/tree/main/studies/light), three-pass transport helped many fields but hurt small beads in a returning twist. See [Selle et al.](https://www.andyselle.com/papers/7/maccormack.pdf).
+
+For a sampled, spatially varying displacement `d` define the departure map `B(x) = x − d(x)`. Negating the displacement rarely gives its exact inverse. Start from `q = x + d(x)` and try two iterations of `q = x + d(q)` with bilinear sampling in the reverse pass. Log the residual `B(q) − x`. This iteration can diverge or pick the wrong branch with large gradients or folds. Test a smaller step, inspect the source region and judge both whole-field and impact-region errors. Use the [WebGL example](evidence.md#scalar-transport-in-webgl-2) if its periodic boundary fits.
+
+For a poured stream, try `v = sqrt(v₀² + 2gh)` and `r = sqrt(Q / (πv))` for height dropped `h` and volumetric flow `Q` at the emission time. Integrate arriving volume against the receiver's cross-section to raise the level. Align the impact depression and ripple origin with the falling centerline. Breakup, drag, foaming, wetting and splash require additional models. A jittering cylinder with a stationary receiver is easy to spot in a close shot.
+
 ## Engine probes
 
 - **Unreal** — inspect the TSR visualizers, previous-frame deformation inputs and motion vector pass. Validate behavior against the installed engine. [Temporal Super Resolution](https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine).

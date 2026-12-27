@@ -1,20 +1,10 @@
 import { explorer } from './profile.js'
 const $ = (id) => document.getElementById(id)
 let state = new URL(location.href)
-let korean = (state.searchParams.get('lang') || navigator.language || 'en')
-  .toLowerCase()
-  .startsWith('ko')
-const t = (en, ko) => (korean ? ko : en)
-const originals = Array.from(document.querySelectorAll('[data-ko]'), (e) => [e, e.textContent])
-const names = Array.from(document.querySelectorAll('[data-label-ko]'), (e) => [
-  e,
-  e.getAttribute('aria-label'),
-])
 const url = () => history.replaceState(null, '', state)
 const modes = ['box', 'mesh']
 const contexts = modes.map((id) => $(id).getContext('2d', { alpha: false }))
 let wheel = null,
-  refreshProfile,
   displayed = 22,
   target = 22,
   shot = 'track',
@@ -31,10 +21,10 @@ let playing = false,
 function shadow() {
   $('raised').setAttribute('aria-pressed', raised)
   $('caster').setAttribute('aria-pressed', caster)
-  const position = raised ? t('124.25 mm gap', '124.25mm 간격') : t('Touching', '바닥에 닿음')
-  const light = caster ? t('Shadows on', '그림자 켬') : t('Shadows off', '그림자 끔')
+  const position = raised ? '124.25 mm gap' : 'Touching'
+  const light = caster ? 'Shadows on' : 'Shadows off'
   $('control').src = 'media/ground/' + (raised ? 'box' : 'mesh') + (caster ? '-lit' : '-off') + '.webp'
-  $('control').alt = t('Tire', '타이어') + ' · ' + position + ' · ' + light
+  $('control').alt = 'Tire' + ' · ' + position + ' · ' + light
   $('controlLegend').textContent = position + ' / ' + light
 }
 $('raised').onclick = () => {
@@ -46,40 +36,20 @@ $('caster').onclick = () => {
   shadow()
 }
 
-function language() {
-  document.documentElement.lang = t('en', 'ko')
-  document.title = t('First contact — Realism Lab', '바퀴는 왜 뜰까? — 리얼리즘 랩')
-  for (const [node, en] of originals) node.textContent = t(en, node.dataset.ko)
-  for (const [node, en] of names) node.setAttribute('aria-label', t(en, node.dataset.labelKo))
-  $('language').lang = t('ko', 'en')
-  $('language').textContent = t('한국어', 'English')
-  const home = './?lang=' + t('en', 'ko')
-  document.querySelectorAll('.home').forEach((x) => (x.href = home))
-  $('get').href = home + '#install'
-  $('movie').href = 'media/ground/first-contact' + t('', '.ko') + '.mp4'
+function prepare() {
   shadow()
   status()
   readings(displayed)
-  refreshProfile?.()
 }
-$('language').onclick = () => {
-  state = new URL(location.href)
-  korean = !korean
-  state.searchParams.set('lang', t('en', 'ko'))
-  state.hash = location.hash
-  url()
-  language()
-}
-
 function status() {
-  $('play').setAttribute('aria-label', playing ? t('Pause', '일시정지') : t('Play', '재생'))
+  $('play').setAttribute('aria-label', playing ? 'Pause' : 'Play')
   $('play')
     .querySelector('path')
     .setAttribute('d', playing ? 'M5 3h5v18H5zM14 3h5v18h-5z' : 'M6 3v18l15-9z')
   $('status').textContent = error
-    ? t('Clip unavailable. Try again or open the film.', '영상을 다시 시도하거나 해설 영상을 여세요.')
+    ? 'Clip unavailable. Try again or open the film.'
     : clip && !ready
-      ? t('Loading paired frames…', '비교 영상 불러오는 중…')
+      ? 'Loading paired frames…'
       : ''
 }
 function readings(n) {
@@ -237,7 +207,7 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('pagehide', drop)
 
 selectView('track')
-language()
+prepare()
 async function data() {
   const response = await fetch('ground.json')
   if (!response.ok) throw Error('Measurements unavailable')
@@ -250,18 +220,10 @@ async function data() {
     'M0 40 L' + wheel.map(([d], n) => n * 10 + ' ' + (39 - (38 * d) / 125)).join(' L') + ' L900 40 Z',
   )
   for (const id of ['frame', 'back', 'next', 'play']) $(id).disabled = false
-  refreshProfile = await explorer(measurements, t)
+  await explorer(measurements)
 }
 data().catch((e) => {
-  if (wheel)
-    $('basis').textContent = t(
-      'Diagram unavailable. Reload this page.',
-      '투영도를 불러오지 못했습니다. 새로고침하세요.',
-    )
-  else
-    $('status').textContent = t(
-      'Measurements unavailable. Open the film above.',
-      '데이터를 불러오지 못했습니다. 위 해설 영상을 열어 보세요.',
-    )
+  if (wheel) $('basis').textContent = 'Diagram unavailable. Reload this page.'
+  else $('status').textContent = 'Measurements unavailable. Open the film above.'
   console.error(e)
 })

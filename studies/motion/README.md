@@ -1,6 +1,6 @@
 # Through the wires
 
-[Play two synchronized views](https://dlcksghl159.github.io/realism-lab/#motion) · [Watch in English](https://dlcksghl159.github.io/realism-lab/media/through-the-wires.mp4) · [한국어 영상](https://dlcksghl159.github.io/realism-lab/media/through-the-wires.ko.mp4) · [Orbit the fan](https://dlcksghl159.github.io/realism-lab/?model=fan#motion) · [Scores](snapshot/summary.json)
+[Play two synchronized views](https://dlcksghl159.github.io/realism-lab/#motion) · [Watch in English](https://dlcksghl159.github.io/realism-lab/media/through-the-wires.mp4) · [Orbit the fan](https://dlcksghl159.github.io/realism-lab/?model=fan#motion) · [Scores](snapshot/summary.json)
 
 [![The original Air 04 desk fan on the workbench](../../docs/media/motion/cover.webp)](https://dlcksghl159.github.io/realism-lab/?model=fan#motion)
 

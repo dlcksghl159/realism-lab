@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>Realism Lab · GitHub masthead</title>
+  <style>
+    @font-face {
+      font-family: Instrument;
+      src: url(../docs/fonts/instrument.woff2);
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: Barlow;
+      src: url(../docs/fonts/barlow.woff2);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+    :root {
+      --signal: #ff693b;
+      --ivory: #fff9ed;
+    }
+    body {
+      width: 1280px;
+      height: 640px;
+      overflow: hidden;
+      color: var(--ivory);
+      background: #101411;
+      font: 550 25px/1.25 Instrument;
+      letter-spacing: -0.013em;
+    }
+    body:before,
+    body:after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+    }
+    body:before {
+      background: url(../docs/play/arrival.webp) center 29% / cover;
+    }
+    body:after {
+      background:
+        linear-gradient(90deg, #0c100ef7 0%, #111310ec 17%, #111311cb 31%, #090d0c65 43%, #0e0e0c00 60%),
+        linear-gradient(0deg, #040501bf, transparent 23%);
+    }
+    section {
+      position: absolute;
+      inset: 58px 66px 56px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font: 640 20px/1 Instrument;
+      letter-spacing: 0.15em;
+    }
+    header img {
+      width: 47px;
+      height: 47px;
+    }
+    h1 {
+      margin: 51px 0 33px -6px;
+      font: 168px/0.817 Barlow;
+      letter-spacing: -0.019em;
+      text-transform: uppercase;
+    }
+    h1 span {
+      display: block;
+      position: relative;
+      width: max-content;
+    }
+    h1 span:after {
+      content: '';
+      display: inline-block;
+      height: 0.14em;
+      width: 0.14em;
+      margin-left: 0.065em;
+      background: var(--signal);
+      border-radius: 50%;
+    }
+    p {
+      font: 540 28px/1.2 Instrument;
+      letter-spacing: -0.015em;
+      color: var(--ivory);
+      text-shadow: 0 1px 6px #000;
+    }
+    div {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      position: absolute;
+      bottom: 0;
+      font: 650 24px Instrument;
+      letter-spacing: 0;
+    }
+    div svg {
+      height: 44px;
+      width: 44px;
+      fill: #14130f;
+      background: var(--signal);
+      border-radius: 50%;
+      padding: 12px;
+    }
+    small {
+      position: absolute;
+      bottom: 8px;
+      right: 0;
+      display: flex;
+      align-items: center;
+      font: 560 17px Instrument;
+      letter-spacing: 0.035em;
+      text-shadow: 0 1px 5px black;
+      gap: 12px;
+    }
+    small:before {
+      content: '';
+      width: 33px;
+      height: 1px;
+      background: #fff5df;
+    }
+  </style>
+  <section>
+    <header><img src="../docs/mark.svg" alt="" /> OPEN SOURCE</header>
+    <h1>Realism <span>Lab</span></h1>
+    <p>An agent skill for building 3D games</p>
+    <div>
+      <svg viewBox="0 0 20 20"><path d="M4 1L19 10 4 19Z" /></svg>Play in your browser
+    </div>
+    <small>Morning Shift &nbsp; / &nbsp; WebGL 2</small>
+  </section>
+</html>

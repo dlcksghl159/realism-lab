@@ -4,7 +4,7 @@ import { mkdir, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
 const base = process.env.LAB_URL || 'http://127.0.0.1:4178/'
-const root = new URL('ground.html?lang=ko', base)
+const root = new URL('ground.html?lang=en', base)
 const folder = new URL('../.local/qa/', import.meta.url)
 await mkdir(folder, { recursive: true })
 const table = JSON.parse(await readFile(new URL('../docs/ground.json', import.meta.url)))
@@ -67,8 +67,8 @@ try {
   }
   await arrive(root)
   assert.equal(await q('measured').textContent(), '49.56')
-  assert.equal(await page.locator('html').getAttribute('lang'), 'ko')
-  assert((await q('movie').getAttribute('href')).endsWith('first-contact.ko.mp4'))
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en')
+  assert((await q('movie').getAttribute('href')).endsWith('first-contact.mp4'))
   const poster = await frame(22)
   assert(poster[0] && poster[1] && poster[0] !== poster[1])
   assert(!requests.some((url) => url.endsWith('.mp4')))
@@ -94,7 +94,7 @@ try {
     await q('play').click()
     await page.waitForFunction(() => Number(document.querySelector('#frame').value) > 27)
     await q('play').click()
-    assert.equal(await q('play').getAttribute('aria-label'), '재생')
+    assert.equal(await q('play').getAttribute('aria-label'), 'Play')
     await set('frame', 70)
     await frame(70)
     await q('play').click()
@@ -126,20 +126,19 @@ try {
   assert.equal(await q('measured').textContent(), '0.00')
   assert(await q('azimuth').isDisabled())
   await tilt(25).click()
-  assert.equal(await q('decision').textContent(), '직접 계산')
+  assert.equal(await q('decision').textContent(), 'Exact fallback')
   await tilt(37).click()
   await set('azimuth', 23)
   const expected = table.items.find((r) => r.id === 'american_football').gaps[60].toFixed(2)
   assert.equal(await q('measured').textContent(), expected)
   await q('copyLink').click()
   await page.waitForFunction(() =>
-    document.getElementById('copyLink').textContent.includes('복사했습니다'),
+    document.getElementById('copyLink').textContent.includes('Link copied'),
   )
   const url = new URL(await page.evaluate(() => navigator.clipboard.readText()))
   assert.equal(url.searchParams.get('asset'), 'american_football')
   assert.equal(url.searchParams.get('pose'), '60')
   assert.equal(url.hash, '#explore')
-  await q('language').click()
   assert.equal(new URL(page.url()).searchParams.get('pose'), '60')
   assert((await q('movie').getAttribute('href')).endsWith('first-contact.mp4'))
   await arrive(new URL(page.url()))
@@ -154,13 +153,12 @@ try {
   await screenshot('explorer')
   for (const width of [1440, 1080, 900, 761, 700, 601, 585, 430, 390, 360, 320]) {
     await page.setViewportSize({ width, height: 920 })
-    for (let i = 0; i < 2; i++) {
-      await q('language').click()
+    {
       await page.evaluate(() => document.fonts.ready)
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
       assert(overflow <= 1, 'Overflow ' + width + ': ' + overflow)
       assert(await q('outline').evaluate((c) => c.clientWidth >= 250 && c.width >= 250))
-      if (width === 390 && i === 0) {
+      if (width === 390) {
         await page.evaluate(() => window.scrollTo(0, 0))
         await screenshot('mobile')
       }
@@ -172,8 +170,9 @@ try {
   await arrive(bad)
   assert.equal(await q('measured').textContent(), '49.56')
   await page.locator('a.brand.home').click()
+  await page.locator('#experiments .text-link').click()
   await page.waitForFunction(() =>
-    document.querySelector('#groundEntry')?.href.endsWith('ground.html?lang=ko'),
+    document.querySelector('#groundEntry')?.href.endsWith('ground.html?lang=en'),
   )
   assert.deepEqual(errors, [])
   console.log(

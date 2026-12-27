@@ -1,0 +1,23 @@
+name: Challenge a technique
+description: Propose a counterexample, field note, alternative implementation or study.
+title: "[Field test] "
+body:
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: What should change for the player?
+      description: Name the symptom, camera, action and expected change.
+    validations:
+      required: true
+  - type: textarea
+    id: baseline
+    attributes:
+      label: How could another person check it?
+      description: Describe a baseline, a single change, one scene where it might fail and a decision rule.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Source and rights
+      description: Link to the original reference or a redistributable sample with credits and a license. Keep private assets local.

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright'
-const base = process.env.LAB_URL || 'http://127.0.0.1:4178/'
+const base = new URL('lab.html', process.env.LAB_URL || 'http://127.0.0.1:4178/').href
 await mkdir('.local/qa', { recursive: true })
 const browser = await chromium.launch(
   process.env.LAB_GPU
@@ -22,10 +22,10 @@ try {
     if (['error', 'warning'].includes(m.type())) console.log(m.text().slice(0, 170))
   })
   const q = (s) => page.locator(s)
-  await page.goto(base + '?lang=ko&model=fan#motion')
+  await page.goto(base + '?model=fan#motion')
   await q('#propGL').waitFor({ timeout: 50000 })
   await page.waitForTimeout(550)
-  assert.equal(await q('#propPlay').textContent(), '날개 회전')
+  assert.equal(await q('#propPlay').textContent(), 'Spin rotor')
   await q('#propDialog').screenshot({ path: '.local/qa/air.png' })
   const shot = async () => q('#propGL').screenshot({ timeout: 35000 })
   const a = await shot()
@@ -56,7 +56,6 @@ try {
   await page.keyboard.press('Escape')
   await q('#propGL').waitFor({ state: 'hidden' })
   await page.waitForFunction(() => !location.search.includes('model=fan'))
-  await q('#language').click()
   await q('#openProp').click()
   assert.equal(await q('#propPlay').textContent(), 'Spin rotor')
   await q('#closeProp').click()

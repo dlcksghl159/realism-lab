@@ -1,11 +1,19 @@
 ---
 name: realism-lab
-description: Improve or diagnose photorealism in 3D games, interactive scenes, models and renders. Use for plastic PBR materials, brushed metal, glTF import errors, hovering props, ground penetration, floating contact, implausible scale, foliage, wet surfaces, light leaks, shimmer, foot sliding, frame pacing, or controlled before/after tests in Blender, Unreal, Unity, Godot and WebGL. Also for 3D 실사감, 그래픽 리얼리티, 재질·조명·접지·잔상 개선, 게임 전후 비교. Skip unrelated image retouching, generic code changes and web layout tasks.
+description: Build, playtest and improve 3D games and interactive scenes in the user's engine. Use for playable prototypes, game feel, player controls and input latency, movement and collision, third-person cameras, HUD and menu UX, feedback and sound timing, character contact, lighting, glTF and PBR materials, photorealism, motion artifacts, frame pacing and controlled comparisons. Applies to WebGL, Three.js, Godot, Unity, Unreal and Blender asset work. Skip unrelated web layouts, general coding and image retouching.
 ---
 
 # Realism Lab
 
 Work in the user's engine, art direction and language. Deliver the improvement or the requested diagnosis, with the smallest useful piece of evidence. Do not depend on this skill's source repository or a network connection.
+
+## Choose a starting point
+
+- **A new game or a new mechanic.** Use [playable development](references/play.md). Pick one player decision, implement its full loop with an end state and a quick retry, and run it. Block out the route, camera and interface together. Test the least convenient supported device. Then improve the [scene](references/build.md) at the distance the player actually sees.
+- **An existing game.** Reproduce the reported problem on a saved input sequence or a short route. Separate game state, animation, camera, interface, sound and rendering. Find the earliest stage where the expected result diverges. Make the smallest change that survives the original test and a new case.
+- **A reference or design request.** Offer a concrete pattern, what it depends on, an implementation in the user's engine, a failure case and a check. Respect a request for analysis only. Avoid adding unrelated mechanics, libraries or asset packs.
+
+Do not require a photorealistic style. Honor stylized silhouettes, readability, intended timing and deliberate exaggeration. Keep essential feedback in more than one channel. Separate mechanical measurements from a player's judgment of comfort or fun.
 
 ## Establish the shot
 
@@ -19,9 +27,16 @@ Read only the relevant pages. Prefer fixing lost information at its source.
 
 | Observation | First test | Next |
 | --- | --- | --- |
+| Goal, retry or tutorial is unclear | Give a fresh player the goal. Observe the first action and first recovery without explaining the controls. | [Game loop and playtest](references/play.md) |
+| Slow response, missed tap, unwanted double action | Separate event, handler, tick, decision and presentation. Replay with a delayed edge. | [Input](references/play.md#input-and-timing) |
+| Snags on stairs, slide at corners, jump changes by frame | Log desired movement and actual sweep. Test a slope, edge and moving support. | [Movement](references/play.md#movement-and-collision) |
+| Camera cuts through walls or hides the goal | Plot the near-plane corners and recheck the smoothed pose. | [Camera](references/play.md#camera) |
+| HUD is hard to read or menus lose focus | Check the brightest and darkest backgrounds, enlarged text and a complete device-only run. | [Interface](references/play.md#interface) |
+| Weak impact, late sound, implausible reaction | Record contact, state, sound, pose, aim and recovery on a common timeline. | [Feedback and actors](references/play.md#feedback-sound-and-animation) |
 | Looks miniature, weightless or too clean | View a known-size reference and the unlit silhouette. Trace one load-bearing contact. | [Geometry and lighting](references/space.md) |
 | Prop floats, clips or hops when rotated | Check signed distance to the real support. Compare the original box, a fitted proxy and the transformed vertices. | [Rigid contact](references/space.md#measure-rigid-contact-before-changing-light) |
 | Black mirror, glowing corner, flat light | Lock exposure, separate diffuse and specular, move the reflected source off camera. | [Geometry and lighting](references/space.md) |
+| Swirling detail disappears, clips or rings | Return a known field to the starting pose. Check transport before adding detail. | [Transport](references/temporal.md#when-the-surface-pattern-moves) |
 | Plastic metal, wrong relief, missing holes | Check channel roles and normals at mip zero. Read local glTF descriptors if present. | [Surface intake](references/surface.md) |
 | Wrong brushed reflection, rotating streaks | Check the tangent frame, a quarter turn and a new light before fitting another lobe. | [Directional response](references/surface.md#when-the-reflection-stretches-along-a-surface) |
 | Square leaves, shrinking tree line, waxy plants | Split near opacity, distance filtering, backlight and motion into separate checks. | [Surface intake](references/surface.md) |
@@ -45,8 +60,10 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 
 | Tool | Purpose | Extras |
 | --- | --- | --- |
+| `scripts/input.mjs` | Ordered local action timestamps and pause accounting | JavaScript modules |
 | `scripts/gltf_audit.py` | Descriptor signals, UVs, tangents and anisotropic widths | None |
 | `scripts/ground.py` | Rigid glTF plane gap, optional placed copy or support points for `scripts/support.mjs` | NumPy, optional SciPy for hulls |
+| `scripts/advect.mjs` | Transport a periodic scalar field with a supplied displacement grid | WebGL 2 with float targets |
 | `scripts/alpha_mips.py` | Predict alpha-test area loss and local occupancy error | NumPy, Pillow |
 | `scripts/compare.py` | Inspect two matching captures in an offline wipe, optionally conceal labels | Pillow |
 | `scripts/temporal.py` | Score aligned RGB frames and signed change against a supplied reference, optionally inside masks | NumPy, Pillow |

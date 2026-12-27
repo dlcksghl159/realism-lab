@@ -3,13 +3,13 @@
 ## Realism Lab
 
 - Original software and agent instructions are under the [MIT license](LICENSE).
-- Original research writing, test prompts, annotations, comparison renders, films, original Air 04 fan geometry and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
+- Original research writing, test prompts, annotations, comparison renders, films, original Air 04 fan and BAR 05 espresso machine geometry, interactive scene layouts and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
 - Suggested credit for the original study material is “Realism Lab contributors, [Realism Lab](https://github.com/dlcksghl159/realism-lab), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).” Indicate changes when adapting.
 - Linked papers, publications, videos, tutorials, trademarks and product names remain with their respective owners. The research index contains links and original testing prompts. We do not include video, audio, transcripts, paper PDFs, full abstracts or third-party source code from those links.
 
 ## Third-party software and fonts
 
-[Three.js r180](https://github.com/mrdoob/three.js/releases/tag/r180) is included in the browser bundle under [MIT](docs/live/THREE-LICENSE.txt). Typeface files in the web demo have their own licenses.
+[Three.js r180](https://github.com/mrdoob/three.js/releases/tag/r180) is included in the browser bundle under [MIT](docs/live/THREE-LICENSE.txt). The interactive espresso scene uses the [meshoptimizer v0.22 decoder](https://github.com/zeux/meshoptimizer/tree/v0.22) bundled with Three.js under [MIT](docs/play/MESHOPT-LICENSE.txt). BAR 05 uses procedurally assembled original meshes, the CC0 sources listed under [Morning counter and gauge](#morning-counter-and-gauge) and lettering from Barlow Condensed. The browser probes are renders of the same room. Typeface files in the web demo have their own licenses.
 
 | Font | Source | License |
 | --- | --- | --- |
@@ -36,6 +36,8 @@ The rotating fan is built from [original geometry](studies/motion/fan.py). Its [
 [ambientCG](https://docs.ambientcg.com/license/) supplies the 48 CC0 material map pairs in the [sweep input manifest](studies/sweep/inputs.json). The runtime microbenchmark uses Fabric021 from the same cohort. Archive bytes are excluded.
 
 The [EPFL RGL material database](https://rgl.epfl.ch/pages/lab/material-database) provides the [CC0 measured material data](https://rgl.epfl.ch/materials) evaluated in the [light placement](studies/reflect) and [highlight direction](studies/direction) studies. The [manifest](studies/reflect/inputs.json) pins 53 processed RGB inputs. Our profiles, numerical fits and studio sphere renders are newly computed. No instrument logs, source previews, or binary measurements are bundled. See [Dupuy and Jakob, 2018](https://rgl.epfl.ch/publications/Dupuy2018Adaptive), the [upstream numerical reader](https://github.com/rgl-epfl/brdf-loader/tree/c9ea6f9f8a5fae7135cd359d29c50302a8a3b9ab) and, for illustrations, the [Mitsuba measured plugin](https://mitsuba.readthedocs.io/en/latest/src/generated/plugins_bsdfs.html#measured-material-measured).
+
+For the [multi-light study](studies/light) we used the [Multi-Illumination Dataset](https://projects.csail.mit.edu/illumination/) by Lukas Murmann, Michael Gharbi, Miika Aittala and Frédo Durand ([paper](https://arxiv.org/abs/1910.08131), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). We decoded the mip-2 test captures, measured upper-frame blocks and computed light-probe distances. The repository includes measurements and identifiers only. All café frame comparisons, probe crops and reduced café images are from a separate Blender scene. The espresso machine, cups, animated pour, napkin, spoon, canisters, window, tiled backsplash and scalar-field tests were built here. The two leafy plants use separate opacity maps from Poly Haven.
 
 The installation archive contains only the [skill folder](skills/realism-lab). It has no bundled scenes, fonts, videos, environments or model weights.
 
@@ -207,3 +209,20 @@ The installation archive contains only the [skill folder](skills/realism-lab). I
 | [Metal Jerrycan](https://polyhaven.com/a/metal_jerrycan) | Sean Buckley | 1k |
 | [Old Tyre](https://polyhaven.com/a/old_tyre) | MP | 1k |
 | [Wood Table Worn](https://polyhaven.com/a/wood_table_worn) | Dimitrios Savva, Rico Cilliers | 4k |
+
+## Morning counter and gauge
+
+| Asset | Artists credited by Poly Haven | Input |
+| --- | --- | --- |
+| [Comfy Café](https://polyhaven.com/a/comfy_cafe) | Sergej Majboroda | 2k |
+| [Kitchen Wood](https://polyhaven.com/a/kitchen_wood) | Rob Tuytel | 4k |
+| [American Walnut Veneer](https://polyhaven.com/a/american_walnut_veneer) | Jenelle van Heerden | 2k |
+| [Grey Plaster 02](https://polyhaven.com/a/grey_plaster_02) | Rob Tuytel | 2k |
+| [Croissant](https://polyhaven.com/a/croissant) | Greg Zaal, Dario Barresi | 4k |
+| [Metal Jug](https://polyhaven.com/a/metal_jug) | Anzor Lezhava | 2k |
+| [Wooden Bowl 02](https://polyhaven.com/a/wooden_bowl_02) | Kuutti Siitonen | 2k |
+| [Lemon](https://polyhaven.com/a/lemon) | Kuutti Siitonen | 2k |
+| [Vintage Electric Kettle](https://polyhaven.com/a/vintage_electric_kettle) | SV Garip | 2k |
+| [Potted Plant 01](https://polyhaven.com/a/potted_plant_01) | Rico Cilliers | 2k |
+| [Potted Plant 02](https://polyhaven.com/a/potted_plant_02) | Rico Cilliers | 2k |
+| [Potted Plant 04](https://polyhaven.com/a/potted_plant_04) | James Ray Cock | 2k |

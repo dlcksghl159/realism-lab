@@ -49,7 +49,9 @@ class Release(unittest.TestCase):
             *(ROOT / "skills").rglob("*.md"),
             *(ROOT / "studies").rglob("*.md"),
         ]:
-            for link in re.findall(r"\]\(([^)\s]+)\)", path.read_text(encoding="utf8")):
+            # Bracketed function notation in fenced equations, e.g. F[n](p), is not a link.
+            prose = re.sub(r"(?ms)^```[^\n]*\n.*?^```[ \t]*$", "", path.read_text(encoding="utf8"))
+            for link in re.findall(r"\]\(([^)\s]+)\)", prose):
                 if link.startswith("https://github.com/dlcksghl159/realism-lab/"):
                     m = re.search(r"/(?:blob|tree)/main/([^#?]+)", link)
                     if m:
@@ -126,7 +128,7 @@ class Release(unittest.TestCase):
             self.assertTrue(parsed.hostname)
             self.assertIsNone(parsed.username)
             self.assertTrue(
-                all(row[k].strip() for k in ("en", "ko", "topic", "scope", "source", "tag"))
+                all(row[k].strip() for k in ("en", "topic", "scope", "source", "tag"))
             )
             if row["scope"] in ("clip", "krclip"):
                 args = parse_qs(parsed.query)

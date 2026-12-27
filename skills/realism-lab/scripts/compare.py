@@ -84,46 +84,27 @@ def make(args):
     if size != other:
         raise ValueError("image dimensions differ. Recapture at matching resolution.")
     matched = verify(args.meta, IMAGE_KEYS, args.vary, size)
-    ko = getattr(args, "lang", "en") == "ko"
-    labels = list(args.labels or (["변경 전", "변경 후"] if ko else ["Before", "After"]))
+    labels = list(args.labels or ["Before", "After"])
     if args.blind and secrets.randbelow(2):
         a, b = b, a
         labels.reverse()
     status = "Recorded controls match" if matched else "Unverified controls · visual review only"
-    if ko:
-        status = "기록된 비교 조건 일치" if matched else "조건 미확인 · 화면 관찰용"
     if args.vary:
-        status += (" · 변경한 항목 " if ko else " except ") + ", ".join(args.vary)
-    words = (
-        dict(
-            lang="ko",
-            title="전후 비교",
-            reset="초기화",
-            zoom="2배 확대",
-            fit="화면에 맞춤",
-            lhs="왼쪽 화면",
-            rhs="오른쪽 화면",
-            wipe="분할선 위치",
-            hide="이름 숨기기",
-            reveal="이름 확인",
-            help="분할선을 끌거나 방향키로 움직여 보세요. 두 번 클릭하면 해당 위치를 확대합니다. 조건 검사는 기록된 값만 대조하며 모드와 이름은 제외합니다.",
-        )
-        if ko
-        else dict(
-            lang="en",
-            title="Capture review",
-            reset="Reset",
-            zoom="Zoom 2×",
-            fit="Fit",
-            lhs="Left capture",
-            rhs="Right capture",
-            wipe="Wipe position",
-            hide="Hide labels",
-            reveal="Reveal labels",
-            help="Drag the divider or use the arrow keys. Double-click to magnify a point. Only recorded controls are compared. Mode and label names are excluded.",
-        )
+        status += " except " + ", ".join(args.vary)
+    words = dict(
+        lang="en",
+        title="Capture review",
+        reset="Reset",
+        zoom="Zoom 2×",
+        fit="Fit",
+        lhs="Left capture",
+        rhs="Right capture",
+        wipe="Wipe position",
+        hide="Hide labels",
+        reveal="Reveal labels",
+        help="Drag the divider or use the arrow keys. Double-click to magnify a point. Only recorded controls are compared. Mode and label names are excluded.",
     )
-    question = args.question or ("어디가 달라졌나요?" if ko else "What actually changes?")
+    question = args.question or "What actually changes?"
     fields = dict(
         left=a,
         right=b,
@@ -152,7 +133,6 @@ def main():
     p.add_argument("--meta", nargs=2, type=Path, metavar=("LEFT", "RIGHT"))
     p.add_argument("--vary", action="append", default=[], metavar="LEAF.KEY")
     p.add_argument("--labels", nargs=2)
-    p.add_argument("--lang", choices=("en", "ko"), default="en")
     p.add_argument("--question")
     p.add_argument(
         "--blind",

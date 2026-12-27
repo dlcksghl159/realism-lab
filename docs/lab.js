@@ -1,5 +1,5 @@
 import { scenes } from './scenes.js'
-import { startMotion, motionLanguage } from './motion.js'
+import { startMotion, configureMotion } from './motion.js'
 
 const $ = (q) => document.querySelector(q)
 const $$ = (q) => Array.from(document.querySelectorAll(q))
@@ -24,7 +24,6 @@ const href = (node, url) => {
   return node
 }
 const params = new URLSearchParams(location.search)
-let ko = (params.get('lang') || navigator.language || 'en').toLowerCase().startsWith('ko')
 let scene = Object.keys(scenes).includes(params.get('scene')) ? params.get('scene') : 'desk'
 let which = Math.max(
   0,
@@ -41,36 +40,22 @@ let probes = [],
   evidence,
   selected = 'diagonal_parquet',
   page = 0
-const t = (en, kr) => (ko ? kr : en)
-const local = (x) => t(...x)
-const label = (node, en, kr) => node.setAttribute('aria-label', t(en, kr))
+const label=(node,text)=>node.setAttribute('aria-label',text)
 const data = async (path) => {
   const r = await fetch(path)
   if (!r.ok) throw Error(path + ' ' + r.status)
   return r.json()
 }
-const translated = $$('[data-ko]').map((node) => [node, node.textContent])
-const labelled = $$('[data-label-ko]').map((node) => [node, node.getAttribute('aria-label')])
 function urlState() {
   const url = new URL(location.href)
-  url.searchParams.set('lang', t('en', 'ko'))
+  url.searchParams.delete('lang')
   url.searchParams.set('scene', scene)
   const m = scenes[scene].modes[which]
   url.searchParams.set('pair', m[0] + '_' + m[1])
   history.replaceState(null, '', url)
 }
-function chooseLanguage() {
-  document.documentElement.lang = t('en', 'ko')
-  document.title = t(
-    'Realism Lab — Interactive 3D studies and an open agent skill',
-    'Realism Lab — 3D 사실감 비교 실험과 오픈소스 스킬',
-  )
-  for (const [node, original] of translated) node.textContent = t(original, node.dataset.ko)
-  for (const [node, original] of labelled)
-    node.setAttribute('aria-label', t(original, node.dataset.labelKo))
-  $('#language').textContent = t('한국어', 'English')
-  $('#language').lang = t('ko', 'en')
-  $('#query').placeholder = t('Search a technique or creator', '기법 또는 제작자 검색')
+function prepare() {
+  $('#query').placeholder='Search a technique or creator'
   setMenu(false)
   present()
   filters()
@@ -79,14 +64,9 @@ function chooseLanguage() {
   studies()
   refreshProbes()
   refreshGrain()
-  motionLanguage()
-  $('#groundEntry').href = 'ground.html?lang=' + t('en', 'ko')
+  configureMotion()
+  $('#groundEntry').href = 'ground.html?lang=' + ('en')
   explainLive()
-}
-$('#language').onclick = () => {
-  ko = !ko
-  chooseLanguage()
-  urlState()
 }
 function setMenu(v) {
   $('#jump').classList.toggle('open', v)
@@ -107,7 +87,7 @@ function split(n) {
   stage.style.setProperty('--pos', slider.value + '%')
   slider.setAttribute(
     'aria-valuetext',
-    t('Left ' + slider.value + ' percent', '왼쪽 ' + slider.value + '%'),
+    ('Left ' + slider.value + ' percent'),
   )
 }
 slider.oninput = () => split(slider.value)
@@ -116,7 +96,7 @@ function zoom(value) {
   stage.style.setProperty('--scale', zoomed ? '2' : '1')
   $('#zoomStill').textContent = zoomed ? '1×' : '2×'
   $('#zoomStill').setAttribute('aria-pressed', String(zoomed))
-  label($('#zoomStill'), zoomed ? 'Reset zoom' : 'Zoom 2×', zoomed ? '확대 해제' : '2배로 확대')
+  label($('#zoomStill'),zoomed ? 'Reset zoom' : 'Zoom 2×')
 }
 $('#zoomStill').onclick = () => {
   zoom(!zoomed)
@@ -135,11 +115,7 @@ function enlarge(v) {
   large = v
   viewer.classList.toggle('enlarged', v)
   $('#full use').setAttribute('href', large ? '#close' : '#expand')
-  label(
-    $('#full'),
-    large ? 'Close enlarged view' : 'Enlarge comparison',
-    large ? '크게 보기 닫기' : '비교 크게 보기',
-  )
+  label($('#full'),large ? 'Close enlarged view' : 'Enlarge comparison')
   for (const node of $$('.header,.scene-tabs,#details,.manifest,.section,footer')) node.inert = large
   loadImages()
   if (v) slider.focus({ preventScroll: true })
@@ -169,7 +145,7 @@ async function loadImages() {
     return item
   })
   const status = $('#imageStatus')
-  status.textContent = t('Loading matched captures…', '비교 이미지 불러오는 중…')
+  status.textContent = ('Loading matched captures…')
   status.hidden = true
   const timer = setTimeout(() => {
     if (ticket === request) status.hidden = false
@@ -182,10 +158,7 @@ async function loadImages() {
   } catch {
     if (ticket === request) {
       status.hidden = false
-      status.textContent = t(
-        'Image unavailable. Reload this page.',
-        '이미지를 불러오지 못했습니다. 다시 열어 주세요.',
-      )
+      status.textContent = ('Image unavailable. Reload this page.')
     }
   } finally {
     clearTimeout(timer)
@@ -201,21 +174,15 @@ function present() {
     '0' +
     (index + 1) +
     '  /  ' +
-    (single ? t('Isolated change', '단일 비교') : t('Combined changes', '복합 비교'))
-  $('#studyTitle').textContent = local(item.title)
+    (single ? ('Isolated change') : ('Combined changes'))
+  $('#studyTitle').textContent = (item.title)
   $('#studyPoint').textContent = hidden
-    ? t(
-        'Choose a side before revealing the labels. Which surface tells you more about the light?',
-        '먼저 한쪽을 골라 보세요. 어느 쪽에서 빛과 재질이 더 잘 느껴지나요?',
-      )
-    : local(m[5])
+    ? ('Choose a side before revealing the labels. Which surface tells you more about the light?')
+    : (m[5])
   $('#limitation').textContent = hidden
-    ? t(
-        'Sides are randomized. A visual check cannot measure physical accuracy.',
-        '좌우를 무작위로 정했습니다. 선호만으로 물리적 정확도를 판단할 수 없습니다.',
-      )
-    : local(m[8])
-  $('#contrast').replaceChildren(...item.modes.map((group, i) => new Option(local(group[2]), String(i))))
+    ? ('Sides are randomized. A visual check cannot measure physical accuracy.')
+    : (m[8])
+  $('#contrast').replaceChildren(...item.modes.map((group, i) => new Option((group[2]), String(i))))
   $('#contrast').value = String(which)
   $('#shot').textContent = 'Cycles · ' + item.shot
   $('#method').href = repo + '/tree/main/studies/cycles#' + scene
@@ -225,14 +192,14 @@ function present() {
   )
   ;['A', 'B'].forEach((side, i) => {
     const k = reverse ? 1 - i : i
-    const term = hidden ? t('Hidden', '비공개') : local(m[3 + k])
+    const term = hidden ? ('Hidden') : (m[3 + k])
     $('#tag' + side).replaceChildren(el('b', '', side), el('span', '', term))
     $('#condition' + side).textContent = hidden
-      ? t('Select Reveal to see the method', '공개 버튼으로 확인')
-      : local(m[6 + k])
-    $('#image' + side).alt = side + ' · ' + local(item.title) + ' · ' + (hidden ? term : local(m[6 + k]))
+      ? ('Select Reveal to see the method')
+      : (m[6 + k])
+    $('#image' + side).alt = side + ' · ' + (item.title) + ' · ' + (hidden ? term : (m[6 + k]))
   })
-  $('#blind').textContent = hidden ? t('Reveal', '공개') : t('Blind test', '블라인드')
+  $('#blind').textContent = hidden ? ('Reveal') : ('Blind test')
   $('#blind').setAttribute('aria-pressed', String(hidden))
   zoom(zoomed)
   split(slider.value)
@@ -277,35 +244,23 @@ function explainLive() {
   const enabled = Object.fromEntries($$('#toggles input').map((el) => [el.value, el.checked]))
   const notes = []
   if (!enabled.normal)
-    notes.push(t('Normal detail is off. Check the grip.', '노멀 맵을 껐습니다. 손잡이를 살펴보세요.'))
-  if (!enabled.rough) notes.push(t('Roughness is fixed at 0.5.', '거칠기를 0.5로 고정했습니다.'))
+    notes.push(('Normal detail is off. Check the grip.'))
+  if (!enabled.rough) notes.push(('Roughness is fixed at 0.5.'))
   if (!enabled.metal)
-    notes.push(t('Mapped parts are dielectric.', '텍스처 부품을 비금속으로 바꿨습니다.'))
+    notes.push(('Mapped parts are dielectric.'))
   if (!enabled.linear)
     notes.push(
       enabled.metal || enabled.rough
-        ? t(
-            'The packed data is intentionally decoded as sRGB.',
-            '패킹된 맵을 의도적으로 sRGB로 읽었습니다.',
-          )
-        : t(
-            'Enable a packed channel to see the decoding error.',
-            '거칠기 또는 금속성 맵을 켜야 해석 오류가 보입니다.',
-          ),
+        ? ('The packed data is intentionally decoded as sRGB.')
+        : ('Enable a packed channel to see the decoding error.'),
     )
   if (!enabled.contact)
     notes.push(
-      t(
-        'The static occlusion bake is off. Look below the lens.',
-        '탁자 차폐 맵을 껐습니다. 렌즈 아래를 확인하세요.',
-      ),
+      ('The static occlusion bake is off. Look below the lens.'),
     )
   if (!notes.length)
     notes.push(
-      t(
-        'The model stays fixed. The table uses baked ambient occlusion and a real-time direct shadow.',
-        '모델은 고정돼 있습니다. 바닥의 차폐는 미리 계산했고 직접광 그림자는 실시간입니다.',
-      ),
+      ('The model stays fixed. The table uses baked ambient occlusion and a real-time direct shadow.'),
     )
   $('#shaderNote').textContent = notes.join(' ')
   active?.update(enabled)
@@ -316,7 +271,7 @@ const gl = $('#gl'),
 $('#load').onclick = async () => {
   const button = $('#load')
   button.disabled = true
-  $('#liveStatus').textContent = t('Loading studio and maps…', '조명과 텍스처를 불러오는 중…')
+  $('#liveStatus').textContent = ('Loading studio and maps…')
   try {
     const { mount } = await import('./live/viewer.min.js')
     gl.hidden = false
@@ -330,18 +285,12 @@ $('#load').onclick = async () => {
   } catch {
     gl.hidden = true
     button.disabled = false
-    $('#liveStatus').textContent = t(
-      'Could not load WebGL 2 or the model. The still comparisons work independently.',
-      'WebGL 2 또는 모델을 불러올 수 없습니다. 위 비교 이미지는 따로 볼 수 있습니다.',
-    )
+    $('#liveStatus').textContent = ('Could not load WebGL 2 or the model. The still comparisons work independently.')
   }
 }
 gl.addEventListener('webglcontextlost', (e) => {
   e.preventDefault()
-  $('#shaderNote').textContent = t(
-    'Graphics context lost. Reload to restart this viewer.',
-    '그래픽 연결이 끊겼습니다. 새로고침해 주세요.',
-  )
+  $('#shaderNote').textContent = ('Graphics context lost. Reload to restart this viewer.')
 })
 gl.onkeydown = (e) => {
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -382,16 +331,10 @@ function chart() {
   $('#nSamples').textContent = 'N = ' + included.length
   $('#change').textContent = pct(delta)
   $('#changeCopy').textContent = enabled
-    ? t(
-        'Average error drops sharply, but 35 of 64 materials get worse. Remove the floor and watch the sign change.',
-        '평균 오차는 크게 줄었지만 64개 중 35개는 오히려 나빠졌습니다. 마루를 빼면 부호가 바뀝니다.',
-      )
-    : t(
-        'On the other 63 surfaces, the same adjustment slightly increases average error. Test the material you plan to ship.',
-        '나머지 63개에서는 같은 보정으로 평균 오차가 조금 커졌습니다. 실제로 쓸 재질을 따로 시험하세요.',
-      )
-  $('#won').textContent = t(wins + ' improved', wins + '개 개선')
-  $('#lost').textContent = t(losses + ' regressed', losses + '개 악화')
+    ? ('Average error drops sharply, but 35 of 64 materials get worse. Remove the floor and watch the sign change.')
+    : ('On the other 63 surfaces, the same adjustment slightly increases average error. Test the material you plan to ship.')
+  $('#won').textContent = (wins + ' improved')
+  $('#lost').textContent = (losses + ' regressed')
   if (!included.some((m) => m.id === selected)) selected = included[0].id
   const matrix = $('#matrix')
   matrix.replaceChildren()
@@ -401,10 +344,10 @@ function chart() {
     $('#materialInfo').textContent =
       name +
       ' · ' +
-      t('error ', '오차 ') +
+      ('error ') +
       pct(100 * (m.test / m.base - 1)) +
       ' · ' +
-      t('baseline share ', '기준 오차 비중 ') +
+      ('baseline share ') +
       ((100 * m.base) / total).toFixed(2) +
       '%'
     matrix
@@ -436,63 +379,45 @@ function studies() {
   const rows = [
     [
       'sweep',
-      '01 / 48 ' + t('materials', '재질'),
-      t('Four samples, one pixel', '한 픽셀 안의 네 표본'),
-      t(
-        'With a moving light, quadrant shading reduced both error measures on 48 of 48 materials on average. At the coarser footprint alone it worked on 38.',
-        '광원을 움직이자 네 구역을 나눠 계산한 방법이 재질별 평균에서 48개 모두의 두 오차를 줄였습니다. 큰 묶음에서는 38개만 개선됐습니다.',
-      ),
+      '01 / 48 ' + ('materials'),
+      ('Four samples, one pixel'),
+      ('With a moving light, quadrant shading reduced both error measures on 48 of 48 materials on average. At the coarser footprint alone it worked on 38.'),
     ],
     [
       'foliage',
-      '02 / 25 ' + t('masks', '마스크'),
-      t('A fuller leaf can be wrong', '면적과 형태의 차이'),
-      t(
-        'Fitting the cutoff restored overall coverage. Local occupancy error increased in 110 of 150 mask and mip pairs.',
-        '기준값을 맞추면 전체 면적이 비슷해져도 모양이 달라집니다. 마스크와 축소 단계 150개 조합 중 110개는 위치별 오차가 커졌습니다.',
-      ),
+      '02 / 25 ' + ('masks'),
+      ('A fuller leaf can be wrong'),
+      ('Fitting the cutoff restored overall coverage. Local occupancy error increased in 110 of 150 mask and mip pairs.'),
     ],
     [
       'intake',
       '03 / 521 glTF',
-      t('Check the alpha path', '사라진 투명도'),
-      t(
-        'We found 95 alpha paths to inspect. For 92, the provider listed an opacity-related key. A visual check is still needed.',
-        '95개 파일에서 투명도 입력을 확인할 필요가 있었습니다. 이 중 92개는 별도 관련 항목이 있었습니다. 실제 결함 여부는 화면에서 다시 확인해야 합니다.',
-      ),
+      ('Check the alpha path'),
+      ('We found 95 alpha paths to inspect. For 92, the provider listed an opacity-related key. A visual check is still needed.'),
     ],
     [
       'reflect',
-      '04 / 53 ' + t('measured materials', '실측 재질'),
-      t('Move the light sideways', '옆쪽 조명의 효과'),
-      t(
-        'Hold the sample count at 24. A different layout reduced off-plane scaled error on 50 materials. See all four spheres below.',
-        '표본 24개 중 절반의 조명 위치를 바꾸니 평면 밖에서 재질 50개의 보정 오차가 줄었습니다. 아래에서 구체를 비교해 보세요.',
-      ),
+      '04 / 53 ' + ('measured materials'),
+      ('Move the light sideways'),
+      ('Hold the sample count at 24. A different layout reduced off-plane scaled error on 50 materials. See all four spheres below.'),
     ],
     [
       'runtime',
       '05 / WebGL 2',
-      t('Time the shader', '셰이더 실행 시간'),
-      t(
-        'Three fragment shaders share a matched light sequence. GPU timers measure isolated passes after 108 reference checks.',
-        '108개 지점에서 값을 검증한 뒤 같은 조명 경로로 세 가지 셰이더를 실행했습니다. GPU에서 그리기에 쓴 시간만 측정합니다.',
-      ),
+      ('Time the shader'),
+      ('Three fragment shaders share a matched light sequence. GPU timers measure isolated passes after 108 reference checks.'),
     ],
     [
       'discovery',
       '06 / 3,735 DOI',
-      t('Beyond the top papers', '인용 순위가 놓친 후보'),
-      t(
-        'A seeded sample surfaced 285 candidates absent from the highly cited set. We screened titles and abstracts with the same patterns.',
-        '동일한 검색식으로 제목과 초록을 검토했습니다. 무작위 표본에서 인용 상위 목록에 없던 후보 285개를 찾았습니다.',
-      ),
+      ('Beyond the top papers'),
+      ('A seeded sample surfaced 285 candidates absent from the highly cited set. We screened titles and abstracts with the same patterns.'),
     ],
   ]
   $('#studies').replaceChildren(
     ...rows.map(([id, type, title, copy]) => {
       const card = el('article', 'study')
-      const link = href(el('a', 'under', t('Reproduce', '재현 방법')), repo + '/tree/main/studies/' + id)
+      const link = href(el('a', 'under', ('Reproduce')), repo + '/tree/main/studies/' + id)
       link.append(icon('ext'))
       card.append(el('div', 'mono', type), el('h3', '', title), el('p', '', copy), link)
       return card
@@ -500,27 +425,27 @@ function studies() {
   )
 }
 const topics = {
-  all: ['All topics', '모든 주제'],
-  material: ['Materials', '재질'],
-  light: ['Light & shadows', '빛과 그림자'],
-  world: ['Environment', '환경'],
-  geometry: ['Geometry', '모델과 형상'],
-  camera: ['Camera & image', '카메라와 화질'],
-  character: ['Characters', '인물과 반응'],
-  motion: ['Motion', '움직임'],
-  runtime: ['Performance', '성능'],
+  all: 'All topics',
+  material: 'Materials',
+  light: 'Light & shadows',
+  world: 'Environment',
+  geometry: 'Geometry',
+  camera: 'Camera & image',
+  character: 'Characters',
+  motion: 'Motion',
+  runtime: 'Performance',
 }
 const kinds = {
-  all: ['All sources', '모든 자료'],
-  krclip: ['Korean clip', '한국어 자막 구간'],
-  clip: ['English clip', '영어 자막 구간'],
-  article: ['Article excerpt', '기사 문단'],
-  talk: ['Talk overview', '강연 개요'],
-  abstract: ['Abstract excerpt', '초록 일부'],
-  book: ['Book excerpt', '기술서 일부'],
-  guide: ['Technical notes', '기술 자료'],
-  paper: ['Paper excerpt', '논문 일부'],
-  report: ['Developer report', '개발자 기록'],
+  all: 'All sources',
+  krclip: 'Korean clip',
+  clip: 'English clip',
+  article: 'Article excerpt',
+  talk: 'Talk overview',
+  abstract: 'Abstract excerpt',
+  book: 'Book excerpt',
+  guide: 'Technical notes',
+  paper: 'Paper excerpt',
+  report: 'Developer report',
 }
 function filters() {
   for (const [id, items] of [
@@ -535,7 +460,7 @@ function filters() {
           ([key]) =>
             key === 'all' || notebook.some((x) => x[id === 'topic' ? 'topic' : 'scope'] === key),
         )
-        .map(([key, name]) => new Option(local(name), key)),
+        .map(([key, name]) => new Option((name), key)),
     )
     menu.value = Array.from(menu.options).some((option) => option.value === value) ? value : 'all'
   }
@@ -553,7 +478,7 @@ function list() {
   )
   const pages = Math.max(1, Math.ceil(result.length / 6))
   page = Math.max(0, Math.min(pages - 1, page))
-  $('#count').textContent = result.length + ' / ' + notebook.length + t(' notes', '개 자료')
+  $('#count').textContent = result.length + ' / ' + notebook.length + (' notes')
   $('#notes').replaceChildren(
     ...result.slice(page * 6, page * 6 + 6).map((r) => {
       const item = el('li'),
@@ -562,9 +487,9 @@ function list() {
         prompt = el('span', 'prompt')
       author.append(
         el('b', '', r.source),
-        el('small', '', local(kinds[r.scope]) + (r.lang ? ' · ' + r.lang.toUpperCase() : '')),
+        el('small', '', (kinds[r.scope]) + (r.lang ? ' · ' + r.lang.toUpperCase() : '')),
       )
-      prompt.append(el('span', 'topic', local(topics[r.topic])), el('span', '', t(r.en, r.ko)))
+      prompt.append(el('span', 'topic', (topics[r.topic])), el('span', '', (r.en)))
       link.append(author, prompt, icon('ext'))
       link.target = '_blank'
       link.rel = 'noopener noreferrer'
@@ -577,10 +502,7 @@ function list() {
       el(
         'li',
         'empty',
-        t(
-          'No matches. Try a shorter phrase or clear the filters.',
-          '일치하는 항목이 없습니다. 검색어를 줄이거나 필터를 초기화해 보세요.',
-        ),
+        ('No matches. Try a shorter phrase or clear the filters.'),
       ),
     )
   $('#pageNum').textContent = String(page + 1) + ' / ' + pages
@@ -621,42 +543,42 @@ $$('.copy').forEach(
         selected.removeAllRanges()
         selected.addRange(range)
         if (!document.execCommand('copy')) {
-          button.querySelector('span').textContent = t('Select and copy', '선택 후 복사')
+          button.querySelector('span').textContent = ('Select and copy')
           return
         }
       }
-      const done = t('Copied', '복사 완료')
+      const done = ('Copied')
       $('#copied').textContent = button.dataset.copy + ' ' + done
       button.querySelector('span').textContent = done
-      setTimeout(() => (button.querySelector('span').textContent = t('Copy', '복사')), 1600)
+      setTimeout(() => (button.querySelector('span').textContent = ('Copy')), 1600)
     }),
 )
 
 const probeNames = {
-  acrylic_felt_green: ['Green felt', '초록 펠트'],
-  aniso_brushed_aluminium_1: ['Brushed aluminium', '브러시드 알루미늄'],
-  aniso_miro_7: ['Miro 7', '미로 7'],
-  aniso_sari_silk_2color: ['Two-tone silk', '두 가지 색 실크'],
-  aniso_copper_sheet: ['Copper sheet', '구리 판'],
-  aniso_metallic_paper_gold: ['Gold metallic paper', '금색 금속지'],
-  aniso_metallic_paper_copper: ['Copper metallic paper', '구릿빛 금속지'],
-  aniso_morpho_melenaus: ['Morpho', '모르포나비'],
-  aniso_green_pvc: ['Green PVC', '초록 PVC'],
-  cardboard: ['Cardboard', '골판지'],
-  cc_green_malachite: ['Green Malachite', '그린 말라카이트'],
-  leaf_maple: ['Maple leaf', '단풍잎'],
-  paper_blue: ['Blue paper', '파란 종이'],
-  paper_green: ['Green paper', '초록 종이'],
-  paper_red: ['Red paper', '빨간 종이'],
-  paper_white: ['White paper', '흰 종이'],
-  paper_yellow: ['Yellow paper', '노란 종이'],
-  satin_blue: ['Blue satin', '파란 새틴'],
-  cm_military_green: ['Military Green', '밀리터리 그린'],
-  vch_frozen_amethyst: ['Frozen Amethyst', '프로즌 애머시스트'],
+  acrylic_felt_green: 'Green felt',
+  aniso_brushed_aluminium_1: 'Brushed aluminium',
+  aniso_miro_7: 'Miro 7',
+  aniso_sari_silk_2color: 'Two-tone silk',
+  aniso_copper_sheet: 'Copper sheet',
+  aniso_metallic_paper_gold: 'Gold metallic paper',
+  aniso_metallic_paper_copper: 'Copper metallic paper',
+  aniso_morpho_melenaus: 'Morpho',
+  aniso_green_pvc: 'Green PVC',
+  cardboard: 'Cardboard',
+  cc_green_malachite: 'Green Malachite',
+  leaf_maple: 'Maple leaf',
+  paper_blue: 'Blue paper',
+  paper_green: 'Green paper',
+  paper_red: 'Red paper',
+  paper_white: 'White paper',
+  paper_yellow: 'Yellow paper',
+  satin_blue: 'Blue satin',
+  cm_military_green: 'Military Green',
+  vch_frozen_amethyst: 'Frozen Amethyst',
 }
 function probeLabel(k) {
   return probeNames[k]
-    ? local(probeNames[k])
+    ? (probeNames[k])
     : k
         .replace(/^aniso_/, '')
         .replaceAll('_', ' ')
@@ -680,34 +602,24 @@ function showProbe() {
   const title = probeLabel(probe.id)
   const current = scores[2] < scores[1]
   const pct = Math.abs(100 * (scores[2] / scores[1] - 1)).toFixed(1)
-  const direction = side ? t('off-plane', '평면 밖에서') : t('in-plane', '같은 평면에서')
+  const direction = side ? ('off-plane') : ('in-plane')
   const won = probes.filter((x) => x[dimension][2] < x[dimension][1]).length
-  const ref = t(
-    'Compared with the three-angle fit, adding side light lowered this error on ' +
+  const ref = ('Compared with the three-angle fit, adding side light lowered this error on ' +
       won +
       ' of ' +
       probes.length +
-      ' materials.',
-    '시선 세 각도만 쓴 경우와 비교하면 옆쪽 빛을 추가했을 때 ' +
-      probes.length +
-      '개 중 ' +
-      won +
-      '개에서 이 오차가 줄었습니다.',
-  )
-  $('#probeResult').textContent = t(
-    title + ' · ' + pct + '% ' + (current ? 'less' : 'more') + ' ' + direction + ' error',
-    title + ' · ' + direction + ' 오차 ' + pct + '% ' + (current ? '감소' : '증가'),
-  )
+      ' materials.')
+  $('#probeResult').textContent = (title + ' · ' + pct + '% ' + (current ? 'less' : 'more') + ' ' + direction + ' error')
   $('#probeNote').textContent =
     ref +
     ' ' +
-    t('Each fit uses one fixed sample layout.', '세 방식 모두 표본 배치를 하나로 고정했습니다.')
+    ('Each fit uses one fixed sample layout.')
   $$('#probeRail .probe-thumb').forEach((el, i) => {
     el.style.backgroundImage = 'url("media/probes/' + probe.id + '.webp")'
     if (i > 0) {
       const n = scores[i - 1]
       el.parentNode.lastElementChild.textContent =
-        t('Error ', '오차 ') +
+        ('Error ') +
         (n >= 100 ? n.toFixed(1) : n >= 0.001 ? n.toPrecision(3) : n.toExponential(2))
     }
   })
@@ -736,10 +648,7 @@ data('probes.json')
     refreshProbes()
   })
   .catch(() => {
-    $('#probeResult').textContent = t(
-      'Material data unavailable. See the study below.',
-      '재질 데이터를 불러오지 못했습니다. 아래 실험 원문을 확인해 주세요.',
-    )
+    $('#probeResult').textContent = ('Material data unavailable. See the study below.')
   })
 let grain = {}
 function setMode(directional, save = false) {
@@ -781,7 +690,7 @@ function showGrain() {
   const broader = (axis + 90) % 180
   const delta = (a, b) => {
     const pct = Math.abs(100 * (b / a - 1)).toFixed(1)
-    return t(`${pct}% ${b < a ? 'lower' : 'higher'}`, `${pct}% ${b < a ? '감소' : '증가'}`)
+    return (`${pct}% ${b < a ? 'lower' : 'higher'}`)
   }
   const both = (index) =>
     Object.values(grain).filter((x) =>
@@ -789,28 +698,19 @@ function showGrain() {
     ).length
   const label =
     key === 'shape'
-      ? t('shape error', '모양 오차')
+      ? ('shape error')
       : key === 'scaled'
-        ? t('scaled error', '밝기 보정 오차')
-        : t('linear error', '선형 오차')
+        ? ('scaled error')
+        : ('linear error')
   const title = probeLabel(id)
   $('#grainResult').textContent = `${title} · ${label} ${delta(numbers[0], numbers[1])}`
-  $('#grainNote').textContent = t(
-    `The directional fit is ${delta(numbers[0], numbers[1])} than equal widths on this measure. Turning its axis by 90° makes the error ${delta(numbers[1], numbers[2])} than the fitted direction.`,
-    `결에 따라 폭을 따로 맞췄을 때의 변화입니다. 여기서 결만 90° 돌리면 오차가 ${delta(numbers[1], numbers[2])}합니다.`,
-  )
-  $('#grainParams').textContent = t(
-    `Roughness ${rx.toFixed(2)} × ${ry.toFixed(2)} · broad axis ${broader}° from tangent`,
-    `거칠기 ${rx.toFixed(2)} × ${ry.toFixed(2)} · 넓은 축은 접선에서 ${broader}°`,
-  )
-  $('#grainScope').textContent = t(
-    `At ${count} samples, ${both(1)} of 8 materials improved in both shape and scaled error. Limiting the fit to the two known axes helped on ${both(3)} of 8. Scores come from separate light sweeps around the mirror direction. The spheres share one studio light field.`,
-    `방향 ${count}개로 맞췄을 때 재질 8개 중 ${both(1)}개에서 모양과 밝기 보정 오차가 모두 줄었습니다. 결을 두 축 중 하나로 제한하면 ${both(3)}개가 개선됐습니다. 구체는 같은 조명으로 렌더했고, 점수는 정반사 방향 주변으로 빛을 따로 움직여 계산했습니다.`,
-  )
+  $('#grainNote').textContent = (`The directional fit is ${delta(numbers[0], numbers[1])} than equal widths on this measure. Turning its axis by 90° makes the error ${delta(numbers[1], numbers[2])} than the fitted direction.`)
+  $('#grainParams').textContent = (`Roughness ${rx.toFixed(2)} × ${ry.toFixed(2)} · broad axis ${broader}° from tangent`)
+  $('#grainScope').textContent = (`At ${count} samples, ${both(1)} of 8 materials improved in both shape and scaled error. Limiting the fit to the two known axes helped on ${both(3)} of 8. Scores come from separate light sweeps around the mirror direction. The spheres share one studio light field.`)
   $$('#grainRail .probe-thumb').forEach((node, i) => {
     node.style.backgroundImage = `url("media/direction/${id}-${count}.webp")`
     if (i)
-      node.parentNode.lastElementChild.textContent = t('Error ', '오차 ') + numbers[i - 1].toPrecision(3)
+      node.parentNode.lastElementChild.textContent = ('Error ') + numbers[i - 1].toPrecision(3)
   })
 }
 for (const selector of ['#brush', '#budget', '#score'])
@@ -834,13 +734,10 @@ data('direction.json')
   })
   .catch((error) => {
     console.error(error)
-    $('#grainResult').textContent = t(
-      'Open the study for the material results.',
-      '원문에서 재질별 결과를 확인해 주세요.',
-    )
+    $('#grainResult').textContent = ('Open the study for the material results.')
   })
 
-chooseLanguage()
+prepare()
 startMotion()
 data('data.json')
   .then((rows) => {
@@ -848,17 +745,14 @@ data('data.json')
     chart()
   })
   .catch(() => {
-    $('#changeCopy').textContent = t(
-      'Open the measurement ledger linked below.',
-      '아래 측정값 링크에서 원본 표를 확인해 주세요.',
-    )
+    $('#changeCopy').textContent = ('Open the measurement ledger linked below.')
     $('#outlier').disabled = true
   })
 data('notebook.json')
   .then((rows) => {
     notebook = rows.map((r) => ({
       ...r,
-      needle: [r.source, r.en, r.ko, r.tag, ...topics[r.topic], r.lang || ''].join(' ').toLowerCase(),
+      needle: [r.source, r.en, r.tag, topics[r.topic], r.lang || ''].join(' ').toLowerCase(),
     }))
     // Show one entry from each collection on the opening page.
     const picks = ['n34', 'n113', 'n175', 'n45', 'n200', 'n99']
@@ -874,10 +768,7 @@ data('notebook.json')
       el(
         'li',
         'empty',
-        t(
-          'Could not load the notebook. Reload the page or open the repository.',
-          '자료실을 열지 못했습니다. 새로고침하거나 저장소에서 확인해 주세요.',
-        ),
+        ('Could not load the notebook. Reload the page or open the repository.'),
       ),
     )
   })

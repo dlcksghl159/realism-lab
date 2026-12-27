@@ -1,11 +1,13 @@
 {
   "name": "realism-lab",
-  "version": "0.4.0",
-  "description": "Controlled studies and an interactive material viewer for the Realism Lab agent skill.",
+  "version": "0.4.1",
+  "description": "Open agent skill for making 3D games, playable experiments and reproducible graphics studies.",
   "private": true,
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "build:game": "node web/build-play.mjs",
+    "test:game": "node tests/shot.mjs && node studies/play/input.mjs && node web/build-play.mjs --check && node tests/front.mjs && node tests/player.mjs",
     "build:viewer": "node web/bundle.mjs",
     "test:web": "node tests/browser.mjs && node tests/motion.mjs && node tests/prop.mjs && node tests/ground.mjs",
     "test:geometry": "node tests/support.mjs && node tests/profile.mjs",

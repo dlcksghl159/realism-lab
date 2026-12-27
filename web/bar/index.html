@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a1b15" />
+    <title>Morning Shift · Realism Lab</title>
+    <meta
+      name="description"
+      content="A playable espresso machine in WebGL. Meter the pour, explore five lenses and switch the lighting in place."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="bar.css" />
+    <script type="module" src="play.js"></script>
+  </head>
+  <body>
+    <main>
+      <canvas aria-label="Espresso machine"></canvas>
+      <header class="chrome">
+        <a class="brand" href="../" aria-label="Realism Lab">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="14" />
+            <circle cx="16" cy="16" r="8.3" />
+            <circle fill="currentColor" stroke="none" cx="16" cy="16" r="3.7" />
+          </svg>
+          <span>REALISM LAB<small>Morning Shift</small></span>
+        </a>
+        <nav id="poses" aria-label="Camera"></nav>
+        <div class="tools">
+          <button id="light" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3a9 9 0 1 0 0 18Z" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Studio</span>
+          </button>
+          <button id="zero">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 10a9 9 0 1 1 2 8M3 4v6h6" />
+              <circle cx="12" cy="12" r="2" />
+            </svg>
+          </button>
+          <button id="full">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9V4h5M16 4h5v5M3 15v5h5m8 0h5v-5" />
+            </svg>
+          </button>
+          <button id="help" aria-haspopup="dialog">?</button>
+        </div>
+      </header>
+      <footer class="chrome">
+        <section>
+          <div>
+            <div class="eyebrow"><span id="number">01 / 03</span><span id="task"></span></div>
+            <div id="reading"><b id="vol">0.00</b> mL <span id="objective"></span></div>
+          </div>
+          <div id="track" aria-hidden="true"><i></i><u></u><em></em></div>
+        </section>
+        <div class="action">
+          <p id="line" role="status"></p>
+          <button id="pump" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0C19 11 14 6 12 2Z" />
+              <path d="M9 15a3 3 0 0 0 3 3" /></svg
+            ><span>Start</span><kbd>Space</kbd>
+          </button>
+        </div>
+      </footer>
+      <button id="hide" class="chrome">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 12c6-10 14-10 20 0-6 10-14 10-20 0Z" />
+          <circle cx="12" cy="12" r="3" />
+          <path d="M4 3l16 18" />
+        </svg>
+      </button>
+      <button id="restore" hidden></button>
+      <dialog id="guide">
+        <div>
+          <span class="eyebrow">REALISM LAB &nbsp; / &nbsp; 06</span><button id="close">×</button>
+        </div>
+        <h1>Morning Shift</h1>
+        <p id="brief"></p>
+        <dl></dl>
+        <div><a id="story" href="../"></a></div>
+      </dialog>
+    </main>
+    <div id="load">
+      <div class="intro">
+        <div class="logo">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="14" />
+            <circle cx="16" cy="16" r="8.3" />
+            <circle fill="currentColor" stroke="none" cx="16" cy="16" r="3.7" />
+          </svg>
+          REALISM LAB
+        </div>
+        <h2>Morning Shift</h2>
+        <output>Loading 3D…</output><progress max="1"></progress
+        ><a id="movie" href="../media/play/first-pour.mp4">Film ↗</a>
+      </div>
+    </div>
+    <noscript
+      >JavaScript and WebGL 2 are required.
+      <a href="../media/play/first-pour.mp4">Watch the film</a></noscript
+    >
+  </body>
+</html>

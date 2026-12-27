@@ -4081,5 +4081,541 @@
         }
       ]
     }
+  },
+  "bar": {
+    "comfy_cafe": {
+      "name": "Comfy Café",
+      "source": "https://polyhaven.com/a/comfy_cafe",
+      "license": "CC0-1.0",
+      "artists": [
+        "Sergej Majboroda"
+      ],
+      "resolution": "2k",
+      "dimensions_mm": null,
+      "files": [
+        {
+          "path": "sky.hdr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/comfy_cafe_2k.hdr",
+          "bytes": 6260522,
+          "sha256": "00597d2a2174b7803c10bd2d690922e170bb614bce6c98c9c9b688698f1d234d"
+        }
+      ]
+    },
+    "kitchen_wood": {
+      "name": "Kitchen Wood",
+      "source": "https://polyhaven.com/a/kitchen_wood",
+      "license": "CC0-1.0",
+      "artists": [
+        "Rob Tuytel"
+      ],
+      "resolution": "4k",
+      "dimensions_mm": [
+        600.0000238418579,
+        600.0000238418579
+      ],
+      "files": [
+        {
+          "path": "base.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/kitchen_wood/kitchen_wood_diff_4k.jpg",
+          "bytes": 12846105,
+          "sha256": "093337816adfc57c9d996460fb56aac77636a519bbdbf057194bfaf2825c80f7"
+        },
+        {
+          "path": "rough.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/kitchen_wood/kitchen_wood_rough_4k.jpg",
+          "bytes": 12434334,
+          "sha256": "65de35ef6791247a74fe33397d461403ddeb2e054370dd7d50d8ca9c56269061"
+        },
+        {
+          "path": "height.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/kitchen_wood/kitchen_wood_disp_4k.jpg",
+          "bytes": 4582487,
+          "sha256": "f5644e967480047760939bea8e63e1044194ef947293acf1c4b0b72f9d08fc8c"
+        }
+      ]
+    },
+    "american_walnut_veneer": {
+      "name": "American Walnut Veneer",
+      "source": "https://polyhaven.com/a/american_walnut_veneer",
+      "license": "CC0-1.0",
+      "artists": [
+        "Jenelle van Heerden"
+      ],
+      "resolution": "2k",
+      "dimensions_mm": [
+        1000,
+        1000
+      ],
+      "files": [
+        {
+          "path": "base.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/american_walnut_veneer/american_walnut_veneer_diff_2k.jpg",
+          "bytes": 2418767,
+          "sha256": "278ed3382b3a28a95861a84ccf4f3b591abf96a203698152064d65fcc6425271"
+        },
+        {
+          "path": "rough.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/american_walnut_veneer/american_walnut_veneer_rough_2k.jpg",
+          "bytes": 2865130,
+          "sha256": "9a4df282cf8ea10e005c2c28abc77ee5287793738c1e1db619b600c9e9caa4f8"
+        },
+        {
+          "path": "height.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/american_walnut_veneer/american_walnut_veneer_disp_2k.jpg",
+          "bytes": 536954,
+          "sha256": "68555de7a4be771f7b91514f06e581ca0da4f558daecfc11500b188d2ea5d3df"
+        }
+      ]
+    },
+    "grey_plaster_02": {
+      "name": "Grey Plaster 02",
+      "source": "https://polyhaven.com/a/grey_plaster_02",
+      "license": "CC0-1.0",
+      "artists": [
+        "Rob Tuytel"
+      ],
+      "resolution": "2k",
+      "dimensions_mm": [
+        1000,
+        1000
+      ],
+      "files": [
+        {
+          "path": "base.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster_02/grey_plaster_02_diff_2k.jpg",
+          "bytes": 3305310,
+          "sha256": "2094a17962b352299d8e6b01848acf2496deed0c283f96fdb373128334356d8e"
+        },
+        {
+          "path": "rough.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster_02/grey_plaster_02_rough_2k.jpg",
+          "bytes": 2663781,
+          "sha256": "44692abcfa4cb15d18322dc3369751afc733fa8a056200acb7d6b57f0b97cc3b"
+        },
+        {
+          "path": "height.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster_02/grey_plaster_02_disp_2k.jpg",
+          "bytes": 659175,
+          "sha256": "099d3073f83ae15f305d19b8affec113f078e13f0c1634c18801d793d4fee8a7"
+        }
+      ]
+    },
+    "croissant": {
+      "name": "Croissant",
+      "source": "https://polyhaven.com/a/croissant",
+      "license": "CC0-1.0",
+      "artists": [
+        "Greg Zaal",
+        "Dario Barresi"
+      ],
+      "resolution": "4k",
+      "dimensions_mm": [
+        200.00000298023224,
+        75.51151886582375,
+        61.99566961731762
+      ],
+      "files": [
+        {
+          "path": "model.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/croissant/croissant_4k.gltf",
+          "bytes": 2680,
+          "sha256": "6f104dfba30077ef338693f906ad381c4467d7987fef09f0552a233c15463055"
+        },
+        {
+          "path": "textures/croissant_arm_4k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/croissant/croissant_arm_4k.jpg",
+          "bytes": 6956164,
+          "sha256": "ec3ec6698200f8b940d189a4b34ed925714f2702a3adbcf041c63cda76b60f99"
+        },
+        {
+          "path": "textures/croissant_diff_4k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/croissant/croissant_diff_4k.jpg",
+          "bytes": 5442737,
+          "sha256": "f70d05e6b1566474911e11efcf9247b2ce2f900c61117df2664a5fb67bc2fff8"
+        },
+        {
+          "path": "croissant.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/croissant/croissant.bin",
+          "bytes": 44932,
+          "sha256": "d770a5ab7e3bcf3572343d74c7941e87eda87349fe414dd4ab206fa5e1e1524a"
+        },
+        {
+          "path": "textures/croissant_nor_gl_4k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/croissant/croissant_nor_gl_4k.jpg",
+          "bytes": 9113927,
+          "sha256": "845f36e0f8eb5d38411b143f7ec65b0def2b1003da902679541738964ef49eea"
+        }
+      ]
+    },
+    "metal_jug": {
+      "name": "Metal Jug",
+      "source": "https://polyhaven.com/a/metal_jug",
+      "license": "CC0-1.0",
+      "artists": [
+        "Anzor Lezhava"
+      ],
+      "resolution": "2k",
+      "dimensions_mm": [
+        196.82172685861588,
+        195.4544335603714,
+        287.5497347122291
+      ],
+      "files": [
+        {
+          "path": "model.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/metal_jug/metal_jug_2k.gltf",
+          "bytes": 2752,
+          "sha256": "7e9787da2b0bf4441a13ce72018105db20dc5619a3abda310ce4f29bac422d74"
+        },
+        {
+          "path": "textures/metal_jug_nor_gl_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/metal_jug/metal_jug_nor_gl_2k.jpg",
+          "bytes": 2313051,
+          "sha256": "ba7e4878006618e8d07b8c7af04ed4e4f1db29217fd5006f41f221c7513d4821"
+        },
+        {
+          "path": "textures/metal_jug_arm_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/metal_jug/metal_jug_arm_2k.jpg",
+          "bytes": 2103812,
+          "sha256": "1468d0d99c06d1442f11445d7e28fcd6acdf7845553d742c4d2fb0299636a456"
+        },
+        {
+          "path": "metal_jug.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/metal_jug/metal_jug.bin",
+          "bytes": 144496,
+          "sha256": "ebc6f19187f81cacfd6546cf486474e49bf60548a72bb96cef039545f9016db9"
+        },
+        {
+          "path": "textures/metal_jug_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/metal_jug/metal_jug_diff_2k.jpg",
+          "bytes": 1774371,
+          "sha256": "dcceffd932cd3bb721cb88913c33704f1c67ae461e8f02f98b3ef72f019ee48e"
+        }
+      ]
+    },
+    "wooden_bowl_02": {
+      "name": "Wooden Bowl 02",
+      "source": "https://polyhaven.com/a/wooden_bowl_02",
+      "license": "CC0-1.0",
+      "artists": [
+        "Kuutti Siitonen"
+      ],
+      "resolution": "2k",
+      "dimensions_mm": [
+        130.71347028017044,
+        124.53967705368996,
+        73.09794479806442
+      ],
+      "files": [
+        {
+          "path": "model.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/wooden_bowl_02/wooden_bowl_02_2k.gltf",
+          "bytes": 2800,
+          "sha256": "144404195bb47eccab110e50aeea4b38a164aca4a6c06d9748c3552390af4737"
+        },
+        {
+          "path": "textures/wooden_bowl_02_nor_gl_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_bowl_02/wooden_bowl_02_nor_gl_2k.jpg",
+          "bytes": 2828507,
+          "sha256": "e3ab02649c3d8178c5d2c5c7e6a1a61746a72c0fcfc7bf3cfc33d07366346f9b"
+        },
+        {
+          "path": "textures/wooden_bowl_02_arm_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_bowl_02/wooden_bowl_02_arm_2k.jpg",
+          "bytes": 2660467,
+          "sha256": "be8b112b7fb6230a400d3114cd40472a049feed79501fcd66328c189d793f7ca"
+        },
+        {
+          "path": "wooden_bowl_02.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_bowl_02/wooden_bowl_02.bin",
+          "bytes": 116156,
+          "sha256": "6e3e1fb30969e9a52db3519b01ace016628a361c2cd9e2817c5e50c1ffb8a1dd"
+        },
+        {
+          "path": "textures/wooden_bowl_02_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/wooden_bowl_02/wooden_bowl_02_diff_2k.jpg",
+          "bytes": 2854102,
+          "sha256": "9f85b1f26c447d2aa0d6cdf355a24025bef2bee4db19aaf04e87b1ae5d06aa66"
+        }
+      ]
+    },
+    "lemon": {
+      "name": "Lemon",
+      "source": "https://polyhaven.com/a/lemon",
+      "license": "CC0-1.0",
+      "artists": [
+        "Kuutti Siitonen"
+      ],
+      "resolution": "2k",
+      "dimensions_mm": [
+        68.68193298578262,
+        68.2600848376751,
+        95.36931291222572
+      ],
+      "files": [
+        {
+          "path": "model.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/lemon/lemon_2k.gltf",
+          "bytes": 3036,
+          "sha256": "d18b7a1fd5b6022d542063b9e5d860c5769fda7e1524e03b45e6eddbb628f579"
+        },
+        {
+          "path": "lemon.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/lemon/lemon.bin",
+          "bytes": 95464,
+          "sha256": "af5a040a7c14cf7d3537ed387ba2d2257feed2dbafb2f922ee566bf01abb859e"
+        },
+        {
+          "path": "textures/lemon_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/lemon/lemon_diff_2k.jpg",
+          "bytes": 1319923,
+          "sha256": "76ab38e0e13853d57996af2d8c9bfb9f0de40c3d74c3de0b665345da6fe6aece"
+        },
+        {
+          "path": "textures/lemon_arm_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/lemon/lemon_arm_2k.jpg",
+          "bytes": 1453549,
+          "sha256": "6b85c70070bd6dc4394e87fe8e701b19eb2af105beed913f1a99a7184ac1ffc7"
+        },
+        {
+          "path": "textures/lemon_nor_gl_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/lemon/lemon_nor_gl_2k.jpg",
+          "bytes": 2857830,
+          "sha256": "c0b606474fd87f66525da5907538276ba45ba8a9ccd787d3328de1fdb21417ac"
+        }
+      ]
+    },
+    "vintage_electric_kettle": {
+      "name": "Vintage Electric Kettle",
+      "source": "https://polyhaven.com/a/vintage_electric_kettle",
+      "license": "CC0-1.0",
+      "artists": [
+        "SV Garip"
+      ],
+      "resolution": "2k",
+      "dimensions_mm": [
+        320.89072465896606,
+        248.55303764343262,
+        304.7400116920471
+      ],
+      "files": [
+        {
+          "path": "model.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/vintage_electric_kettle/vintage_electric_kettle_2k.gltf",
+          "bytes": 4801,
+          "sha256": "21db2a404702527ddf0ec1cede88cfc98fd284cc24d5dbcd0dc2324197f5582c"
+        },
+        {
+          "path": "textures/vintage_electric_kettle_nor_gl_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/vintage_electric_kettle/vintage_electric_kettle_nor_gl_2k.jpg",
+          "bytes": 2521188,
+          "sha256": "6b2eef6085f51cecda56d24dec251537f35102c4cdffdbb4e5c93e759273bd8d"
+        },
+        {
+          "path": "textures/vintage_electric_kettle_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/vintage_electric_kettle/vintage_electric_kettle_diff_2k.jpg",
+          "bytes": 1995436,
+          "sha256": "6861d30b8cbeab6214d4afb5793fd7b2147a356aca3f437a3aaf06c2acb65a6e"
+        },
+        {
+          "path": "textures/vintage_electric_kettle_arm_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/vintage_electric_kettle/vintage_electric_kettle_arm_2k.jpg",
+          "bytes": 2613993,
+          "sha256": "e11dc1cd2eaa23759c65d8f864647dbbde31a599ea23a1726c8f2494df2f96c9"
+        },
+        {
+          "path": "vintage_electric_kettle.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/vintage_electric_kettle/vintage_electric_kettle.bin",
+          "bytes": 416612,
+          "sha256": "6be39ebc1893feaef3aa05bec6d2bf069af65fec0c1500422aaedf14357dab59"
+        }
+      ]
+    },
+    "potted_plant_01": {
+      "name": "Potted Plant 01",
+      "source": "https://polyhaven.com/a/potted_plant_01",
+      "license": "CC0-1.0",
+      "artists": [
+        "Rico Cilliers"
+      ],
+      "resolution": "2k",
+      "dimensions_mm": [
+        588.9185070991516,
+        636.6117596626282,
+        1350.7787585258484
+      ],
+      "files": [
+        {
+          "path": "model.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/potted_plant_01/potted_plant_01_2k.gltf",
+          "bytes": 7969,
+          "sha256": "41357028b8a7861c596cadc51c8793448c18c42e8d84d834ebe7993b5b30c924"
+        },
+        {
+          "path": "textures/potted_plant_01_pot_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_01/potted_plant_01_pot_diff_2k.jpg",
+          "bytes": 745276,
+          "sha256": "5c85fa6020e1b5a84ea1e6da84261e4fb6f0a94bf48cd6d56fa603de234336fa"
+        },
+        {
+          "path": "textures/potted_plant_01_leaves_rough_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_01/potted_plant_01_leaves_rough_2k.jpg",
+          "bytes": 348164,
+          "sha256": "77c990375720dcdfd801592c9f0546bc5a2ec99a825879945225080ba291d694"
+        },
+        {
+          "path": "potted_plant_01.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_01/potted_plant_01.bin",
+          "bytes": 5345188,
+          "sha256": "a8dd1f7ce75f50dc25bbedc20809da02ee4193815c155b883a329925fa5548f7"
+        },
+        {
+          "path": "textures/potted_plant_01_leaves_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_01/potted_plant_01_leaves_diff_2k.jpg",
+          "bytes": 400273,
+          "sha256": "6ff5a44117b77a0ad570a333aea71f04ee735ed9cab9668936f8775da1614c6b"
+        },
+        {
+          "path": "textures/potted_plant_01_pot_nor_gl_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_01/potted_plant_01_pot_nor_gl_2k.jpg",
+          "bytes": 827724,
+          "sha256": "22792283d310a057553e7428739be073720a492c2a288440ab690124462de1e3"
+        },
+        {
+          "path": "textures/potted_plant_01_leaves_nor_gl_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_01/potted_plant_01_leaves_nor_gl_2k.jpg",
+          "bytes": 764246,
+          "sha256": "8cde55f644e9092bcaa7976b005c6df1b452714f1e1c57ede8abb8b7c8bb4a1a"
+        },
+        {
+          "path": "textures/potted_plant_01_pot_rough_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_01/potted_plant_01_pot_rough_2k.jpg",
+          "bytes": 610864,
+          "sha256": "95154a5693f70802d36691cc284e378e173c56d416506c187725c08a96260503"
+        },
+        {
+          "path": "alpha.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/potted_plant_01/potted_plant_01_leaves_alpha_2k.png",
+          "bytes": 199855,
+          "sha256": "06f49590ff6e0480528ded4b69c3e19eb4009cb81b3031e28b52c5a6e662bd8f"
+        }
+      ]
+    },
+    "potted_plant_02": {
+      "name": "Potted Plant 02",
+      "source": "https://polyhaven.com/a/potted_plant_02",
+      "license": "CC0-1.0",
+      "artists": [
+        "Rico Cilliers"
+      ],
+      "resolution": "2k",
+      "dimensions_mm": [
+        701.1570334434509,
+        657.3865860700607,
+        841.1787391305552
+      ],
+      "files": [
+        {
+          "path": "model.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/potted_plant_02/potted_plant_02_2k.gltf",
+          "bytes": 6653,
+          "sha256": "80ab49cb61737244f50b805ddde3dd64e461b2a244817f8882e95a97c916d158"
+        },
+        {
+          "path": "textures/potted_plant_02_leaves_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_02/potted_plant_02_leaves_diff_2k.jpg",
+          "bytes": 584084,
+          "sha256": "f70de9a4b735b740e79d4e7720a47eae5e2bb4a289880cdae5905d156223bd7d"
+        },
+        {
+          "path": "textures/potted_plant_02_leaves_nor_gl_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_02/potted_plant_02_leaves_nor_gl_2k.jpg",
+          "bytes": 481780,
+          "sha256": "2ae648b12ea457fb720f9adc6f8dc9feb8d5409e43f3b9f2ce7f089b3eef12f6"
+        },
+        {
+          "path": "textures/potted_plant_02_pot_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_02/potted_plant_02_pot_diff_2k.jpg",
+          "bytes": 596006,
+          "sha256": "21672040b5de49e7dae07452431b4fe5cf401494f5ab5157b5f54a146cc68383"
+        },
+        {
+          "path": "potted_plant_02.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_02/potted_plant_02.bin",
+          "bytes": 1852244,
+          "sha256": "9c9812482c78a59789ed32fa842b4cbd9365e09c900c31ebb998e5efe627fe97"
+        },
+        {
+          "path": "textures/potted_plant_02_leaves_rough_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_02/potted_plant_02_leaves_rough_2k.jpg",
+          "bytes": 435284,
+          "sha256": "399e61a82069b3e344cece76c128f84a664dd44719331450877b671906e01e27"
+        },
+        {
+          "path": "textures/potted_plant_02_pot_nor_gl_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_02/potted_plant_02_pot_nor_gl_2k.jpg",
+          "bytes": 494387,
+          "sha256": "8e8c2e96de90e793712a9db8a6cea7a38f7fd5ec489b8134b586a42ebbbfcb11"
+        },
+        {
+          "path": "textures/potted_plant_02_pot_rough_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_02/potted_plant_02_pot_rough_2k.jpg",
+          "bytes": 426559,
+          "sha256": "c1f341bfa5e610dab2fd31aad4068fa20cf957b098912da5949bca996d7649bf"
+        },
+        {
+          "path": "alpha.png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/potted_plant_02/potted_plant_02_leaves_alpha_2k.png",
+          "bytes": 229028,
+          "sha256": "487f86c1fc838dcd24bf67f9bd99706e3415271cecd34ce2ddaca9021707c781"
+        }
+      ]
+    },
+    "potted_plant_04": {
+      "name": "Potted Plant 04",
+      "source": "https://polyhaven.com/a/potted_plant_04",
+      "license": "CC0-1.0",
+      "artists": [
+        "James Ray Cock"
+      ],
+      "resolution": "2k",
+      "dimensions_mm": [
+        170.27407884597778,
+        185.9453096985817,
+        267.5964875961654
+      ],
+      "files": [
+        {
+          "path": "model.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/potted_plant_04/potted_plant_04_2k.gltf",
+          "bytes": 7081,
+          "sha256": "3f9502718be285a6614622774a6b19fd9014e2d5e05e6a08f822321dd157e6d5"
+        },
+        {
+          "path": "textures/potted_plant_04_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_04/potted_plant_04_diff_2k.jpg",
+          "bytes": 1804144,
+          "sha256": "088004de42f405aaa5e14b22f9376e066d3b1ba58e957ad7a67a14697f086bcf"
+        },
+        {
+          "path": "potted_plant_04.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_04/potted_plant_04.bin",
+          "bytes": 241800,
+          "sha256": "158c1d27503d4845eb3573f00c01ae3f4f77f1d6ca8754c67bf1762745946f7f"
+        },
+        {
+          "path": "textures/potted_plant_04_nor_gl_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_04/potted_plant_04_nor_gl_2k.jpg",
+          "bytes": 2723926,
+          "sha256": "d4ba8dce3a46ab10bf95cf643838222f50778c718fe16acf0f95cba9b599b8a7"
+        },
+        {
+          "path": "textures/potted_plant_04_arm_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_04/potted_plant_04_arm_2k.jpg",
+          "bytes": 1480527,
+          "sha256": "95fed5f61ce04485b9233f81459fa4f2c7e51ed93a96f8e4470a0db75ce16288"
+        }
+      ]
+    }
   }
 }

@@ -13,7 +13,6 @@ MOVIES = {
     "track.mp4": (1920, 540, 91),
     "contact.mp4": (1920, 540, 91),
     "first-contact.mp4": (1600, 900, 540),
-    "first-contact.ko.mp4": (1600, 900, 540),
 }
 FILES = set(MOVIES) | {
     "shapes.bin",

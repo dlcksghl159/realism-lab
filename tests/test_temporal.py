@@ -59,7 +59,7 @@ class Grid(unittest.TestCase):
             self.assertGreater(
                 s["joint"]["pooled"]["change_mae"], s["object_both"]["pooled"]["change_mae"]
             )
-        for shot in ("through-the-wires", "through-the-wires.ko"):
+        for shot in ("through-the-wires",):
             self.assertEqual((ROOT / "docs" / "media" / (shot + ".mp4")).read_bytes()[4:8], b"ftyp")
 
     def test_model_assembly(self):

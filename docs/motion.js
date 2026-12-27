@@ -2,60 +2,19 @@ import { startProp } from './prop.js'
 
 // One decoded atlas gives both views the same frame time, including after a seek.
 const $ = (q) => document.querySelector(q)
-const show = (node, en, ko) => {
-  node.textContent = local(en, ko)
+const show = (node, text) => {
+  node.textContent = text
 }
-const local = (en, ko) => (document.documentElement.lang === 'ko' ? ko : en)
 const schema = {
-  reference: ['3×3 reference', '3×3 표본 기준', 'mean of nine subpixels', '세부 표본 9개 평균'],
-  current: [
-    'One sample',
-    '한 번만 샘플링',
-    'one changing offset without history',
-    '프레임마다 위치가 바뀌는 표본 한 개',
-  ],
-  fixed: [
-    'Fixed screen position',
-    '화면 좌표 고정',
-    'same screen coordinates, no motion',
-    '물체 움직임을 무시하고 같은 화면 좌표 누적',
-  ],
-  camera: [
-    'Camera motion only',
-    '카메라 움직임만',
-    'follow the camera and ignore the rotor',
-    '카메라 이동만 반영하고 날개 회전은 생략',
-  ],
-  object: [
-    'Camera + rotor motion',
-    '카메라와 날개 움직임',
-    'follow camera and rotor without rejecting old colors',
-    '카메라와 날개를 따라 이전 색 누적',
-  ],
-  object_z: [
-    'Motion + depth check',
-    '움직임과 깊이 검사',
-    'reject depth mismatches over 0.5%',
-    '움직임을 반영한 뒤 깊이 차이가 0.5%를 넘으면 이전 색 제외',
-  ],
-  camera_both: [
-    'Camera + both checks',
-    '카메라 이동과 두 검사',
-    'camera motion, depth test and color bounds',
-    '카메라 이동과 깊이 검사, 색 범위 제한',
-  ],
-  object_both: [
-    'All motion + both checks',
-    '전체 움직임과 두 검사',
-    'both motions, depth test and color bounds',
-    '두 움직임과 깊이 검사, 색 범위 제한',
-  ],
-  joint: [
-    'Speed-dependent blend',
-    '속도에 따른 누적',
-    'less history at speed, softer checks at rest',
-    '빠를수록 이전 색을 덜 쓰고 멈출수록 검사 완화',
-  ],
+  reference: ['3×3 reference', 'mean of nine subpixels'],
+  current: ['One sample', 'one changing offset without history'],
+  fixed: ['Fixed screen position', 'same screen coordinates, no motion'],
+  camera: ['Camera motion only', 'follow the camera and ignore the rotor'],
+  object: ['Camera + rotor motion', 'follow camera and rotor without rejecting old colors'],
+  object_z: ['Motion + depth check', 'reject depth mismatches over 0.5%'],
+  camera_both: ['Camera + both checks', 'camera motion, depth test and color bounds'],
+  object_both: ['All motion + both checks', 'both motions, depth test and color bounds'],
+  joint: ['Speed-dependent blend', 'less history at speed, softer checks at rest'],
 }
 const box = $('#motion'),
   ids = ['A', 'B'],
@@ -112,15 +71,11 @@ function tint() {
   if (!active) return false
   requestMasks()
   if (maskError) {
-    show(
-      coverage,
-      'Region overlay unavailable. Scores are still valid.',
-      '영역을 표시할 수 없습니다. 점수는 그대로입니다.',
-    )
+    show(coverage, 'Region overlay unavailable. Scores are still valid.')
     return false
   }
   if (!maskCache) {
-    show(coverage, 'Loading the scoring region…', '채점 영역을 불러오는 중…')
+    show(coverage, 'Loading the scoring region…')
     return false
   }
   const n = source === poster ? first : index
@@ -134,13 +89,7 @@ function tint() {
   dc.putImageData(sheet, 0, 0)
   const number = count.toLocaleString('en-US')
   coverage.dataset.pixels = String(count)
-  show(
-    coverage,
-    'Scored pixels stay bright · ' + number + ' in this frame · scores cover the sequence.',
-    '밝게 남은 부분이 채점 영역입니다. 이 프레임은 ' +
-      number +
-      '픽셀, 점수는 전체 구간 기준입니다.',
-  )
+  show(coverage, 'Scored pixels stay bright · ' + number + ' in this frame · scores cover the sequence.')
   return true
 }
 maskButton.onclick = () => {
@@ -168,10 +117,10 @@ function choose(node, value) {
 choose(paths, query.get('motion'))
 choose(region, query.get('area'))
 function refreshNames() {
-  $('#wireFilm').href = local('media/through-the-wires.mp4', 'media/through-the-wires.ko.mp4')
+  $('#wireFilm').href = 'media/through-the-wires.mp4'
   chooses.forEach((select, i) => {
     const prior = select.value || query.get('method' + ids[i])
-    select.replaceChildren(...Object.entries(schema).map(([k, n]) => new Option(local(n[0], n[1]), k)))
+    select.replaceChildren(...Object.entries(schema).map(([k, n]) => new Option(n[0], k)))
     select.value = i ? 'object_both' : 'camera'
     choose(select, prior)
   })
@@ -188,29 +137,19 @@ function share() {
 }
 function status() {
   const isPlaying = wantPlay || (!!video && !video.paused)
-  show(play, isPlaying ? 'Pause' : 'Play', isPlaying ? '일시정지' : '재생')
+  show(play, isPlaying ? 'Pause' : 'Play')
   const spot = $('#motionState')
   const record = archive?.values[paths.value]
-  if (state === 'error')
-    show(
-      spot,
-      'Video unavailable. Use the still or open the study.',
-      '영상을 불러올 수 없습니다. 정지 화면과 실험 자료를 확인해 주세요.',
-    )
-  else if (state === 'fetching') show(spot, 'Loading synchronized video…', '비교 영상을 불러오는 중…')
-  else if (state === 'ready')
-    show(spot, 'One video · 30 fps · 640 × 360 per view', '영상 한 개 · 초당 30프레임 · 각 640 × 360')
+  if (state === 'error') show(spot, 'Video unavailable. Use the still or open the study.')
+  else if (state === 'fetching') show(spot, 'Loading synchronized video…')
+  else if (state === 'ready') show(spot, 'One video · 30 fps · 640 × 360 per view')
   else if (record) {
     const mb = (record.bytes / 1e6).toFixed(1)
-    show(
-      spot,
-      'Play or seek to load ' + mb + ' MB.',
-      '재생하거나 프레임을 옮기면 ' + mb + ' MB를 불러옵니다.',
-    )
-  } else show(spot, 'Loading study…', '실험 자료를 불러오는 중…')
+    show(spot, 'Play or seek to load ' + mb + ' MB.')
+  } else show(spot, 'Loading study…')
   const button = $('#motionZoom')
   button.setAttribute('aria-pressed', String(zoom !== 1))
-  show(button, 'Zoom ' + zoom + '×', '확대 ' + zoom + '×')
+  show(button, 'Zoom ' + zoom + '×')
 }
 function results() {
   if (!archive || !archive.values[paths.value]) return
@@ -219,10 +158,7 @@ function results() {
   ids.forEach((id, i) => {
     const row = $('#error' + id)
     row.replaceChildren()
-    for (const [j, text] of [
-      local('Color error', '색 오차'),
-      local('Change error', '변화 오차'),
-    ].entries()) {
+    for (const [j, text] of ['Color error', 'Change error'].entries()) {
       const pair = document.createElement('span')
       pair.textContent = text
       const value = document.createElement('strong')
@@ -232,10 +168,9 @@ function results() {
     }
   })
   const compare = $('#motionTitleResult')
-  if (!scores[0] || !scores[1])
-    show(compare, 'No pixels in this region', '이 영역에 해당하는 픽셀이 없습니다')
+  if (!scores[0] || !scores[1]) show(compare, 'No pixels in this region')
   else if (chooses[0].value === 'reference' || chooses[1].value === 'reference') {
-    show(compare, 'Distance from the 3×3 reference', '3×3 표본 기준과의 차이')
+    show(compare, 'Distance from the 3×3 reference')
   } else {
     const pct = scores[0].map((x, i) => {
       const y = scores[1][i]
@@ -243,14 +178,10 @@ function results() {
       const k = 100 * (y / x - 1)
       return (k > 0 ? '+' : k < 0 ? '−' : '') + Math.abs(k).toFixed(2) + '%'
     })
-    compare.textContent =
-      local('B vs A · color error ', 'B 대 A · 색 오차 ') +
-      pct[0] +
-      local(' · change error ', ' · 변화 오차 ') +
-      pct[1]
+    compare.textContent = 'B vs A · color error ' + pct[0] + ' · change error ' + pct[1]
   }
   $('#motionReading').textContent = chooses
-    .map((s, i) => ids[i] + ' · ' + local(...schema[s.value].slice(2)))
+    .map((s, i) => ids[i] + ' · ' + schema[s.value][1])
     .join('   /   ')
 }
 function frame(n) {
@@ -509,7 +440,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) stop()
 })
 $('#showFilm').addEventListener('click', stop)
-export function motionLanguage() {
+export function configureMotion() {
   refreshNames()
   paint()
   results()

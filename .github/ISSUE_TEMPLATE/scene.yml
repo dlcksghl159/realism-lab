@@ -1,0 +1,29 @@
+name: Report a broken scene or control
+description: Show a short route, the expected behavior and what went wrong.
+title: "[Reproduction] "
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Shortest path to the problem
+      description: Include the page or skill version, input device and actions in order.
+      placeholder: On the third order, open help while the pump runs, then close it.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed results
+      description: Include a frame, value or failure message when possible.
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Environment
+      placeholder: Engine or browser, system, graphics backend, viewport
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Optional evidence
+      description: Share only material you may publish. Remove tokens, identities, private paths and project data.
