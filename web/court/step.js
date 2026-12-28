@@ -133,7 +133,7 @@ export class Walk {
     this.mode = this.vx = this.vz = this.lean = this.flex = this.turn = 0
     this.wave = 1
     this.next = 0
-    this.footfall = -1
+    this.plants = []
     this.drop = 0
     this.releases = 0
     this.balance = true
@@ -170,7 +170,7 @@ export class Walk {
     this.vz = mix(this.vz, dz, 0.39)
     this.mode = mix(this.mode, clamp(speed / 2.54), 0.16)
     this.previous = { x: a.x, z: a.z, yaw: a.yaw }
-    this.footfall = -1
+    this.plants.length = 0
     return speed
   }
   destination(root, i, remaining, speed) {
@@ -198,7 +198,7 @@ export class Walk {
     const p = this.destination(root, i, duration, speed)
     const d = gap(p, this.feet[i])
     const h = 0.032 + 0.098 * clamp(d / 0.87)
-    this.swings[i] = transfer(i, p, duration, h)
+    this.swings[i] = { ...transfer(i, p, duration, h), from: { ...this.feet[i] } }
     this.next = 1 - i
   }
   advance(root) {
@@ -305,7 +305,7 @@ export class Walk {
     if (remaining === 1) {
       this.feet[i] = end
       this.swings[i] = null
-      this.footfall = i
+      this.plants.push({ i, end, from: s.from, age: s.age, lift: s.lift })
     }
   }
   pose(root, source, elapsed) {

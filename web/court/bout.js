@@ -410,7 +410,26 @@ export class Bout {
     }
     for (const f of [a, b]) {
       f.walk.advance(f)
-      if (f.walk.footfall >= 0 && live) this.event('foot', { npc: f.npc })
+      if (live) {
+        // The rehearsal solver exposes one index. Live play can finish two
+        // transfers together. Copy world coordinates before another step.
+        const plants =
+          f.walk.plants ??
+          (f.walk.footfall >= 0 ? [{ i: f.walk.footfall, end: f.walk.feet[f.walk.footfall] }] : [])
+        for (const { i, end, from, age, lift } of plants) {
+          const { x, z, yaw } = end
+          const velocity = from ? [((x - from.x) * HZ) / age, ((z - from.z) * HZ) / age] : [0, 0]
+          // About halfway between the heel and the ball of the foot.
+          this.event('foot', {
+            npc: f.npc,
+            side: i,
+            at: [x + 0.036 * Math.sin(yaw), 0, z + 0.036 * Math.cos(yaw)],
+            yaw,
+            velocity,
+            lift: lift ?? 0.04,
+          })
+        }
+      }
       f.frame = current(f, clock.action)
     }
     if (!live) return
