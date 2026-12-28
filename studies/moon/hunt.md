@@ -38,7 +38,7 @@ Angles are clockwise from the back of the desk. Phase `i` starts (i + 0.5) × 2.
 
 **Decision.** Label the quiet control by its effect on footsteps. Show the light and its buildup independently. Let players see a bird turn toward the sound. A route that wins on average can still lose the next crossing.
 
-All 8,398 delivered noise reports before the runs stopped were direct. This table gives **no** evidence about hearing around a corner. The [doorway study](../echo) and a targeted test on this map answer a different question. There were 24 integrated replay checks, covering every route and treatment at the first and last sampled phases. They matched position, result, tick, watcher, leg, peak level and report counts.
+All 8,398 delivered noise reports before the runs stopped were direct. This table gives **no** evidence about hearing around a corner. The [doorway study](../echo) and [a targeted test on this map](bell.md) answer a different question. There were 24 integrated replay checks, covering every route and treatment at the first and last sampled phases. They matched position, result, tick, watcher, leg, peak level and report counts.
 
 ## Sources and reproduction
 

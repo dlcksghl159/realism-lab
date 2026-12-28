@@ -13,7 +13,7 @@ export const modes = {
 export const walkRate = 12,
   windTime = 288
 export const legs = rig
-const smooth = (t) => (t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t))
+export const chime = { delay: 180, period: 72, count: 3, reuse: 720, budget: 3600 }
 const near = (n, p) => range(sites[n], p) <= chart.use
 
 export class Night {
@@ -48,7 +48,8 @@ export class Night {
     this.finish = null
     this.forceQuiet = false
     this.grace = checkpoint ? 180 : 0
-    this.lastSteal = null
+    this.bell = null
+    this.heardAt = null
     this.cool = 0
     this.travel = 0
     this.walk = null
@@ -73,6 +74,23 @@ export class Night {
   get safe() {
     return this.lock !== null || this.grace > 0
   }
+  get cooldown() {
+    return this.bell ? Math.max(0, this.bell.at + chime.reuse - this.clock) : 0
+  }
+  ring(t, placed) {
+    if (placed && this.lock === null) {
+      if (!this.cooldown) {
+        const { x, z } = this.root
+        this.bell = { x, z, at: t, from: [scale(x), scale(z)], budget: chime.budget }
+        this.push('leave', { x, z })
+      } else this.push('pending', { ticks: this.cooldown })
+    }
+    if (!this.bell) return null
+    const age = t - this.bell.at - chime.delay
+    if (age < 0 || age % chime.period !== 0 || age >= chime.period * chime.count) return null
+    this.push('ring', { x: this.bell.x, z: this.bell.z, index: age / chime.period })
+    return this.bell
+  }
   retry() {
     return new Night(this.mode, {
       keys: this.keys,
@@ -96,7 +114,7 @@ export class Night {
     return { body, open, wind: this.spin, time, feel: this.wind ? Math.sin(Math.PI * a) ** 2 : 0 }
   }
 
-  step({ x = 0, z = 0, quiet = false, use = false } = {}) {
+  step({ x = 0, z = 0, quiet = false, use = false, bell = false } = {}) {
     this.events.length = 0
     if (this.finish) return this.events
     const { root, actor, clock: t } = this
@@ -143,17 +161,18 @@ export class Night {
       } else if (op.result === 'rejected') this.push('miss', { index: target })
     }
 
+    const echo = this.ring(t, bell)
     this.watching = !this.safe
     this.earshot = noise
     const before = this.alert
     this.alert = 0
     let heard = false
     for (const s of this.eyes) {
-      look(s, t, root, this.watching, noise)
+      look(s, t, root, this.watching, noise, echo)
       if (s.collected) {
         heard = true
         this.push('heard', { eye: s.name, ...s.collected })
-        this.lastSteal = t
+        this.heardAt = t
       }
       this.alert = Math.max(this.alert, s.level)
       if (s.alarm && !this.safe && modes[this.mode].catches && !this.finish) {

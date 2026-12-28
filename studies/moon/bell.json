@@ -1,0 +1,88 @@
+{
+  "scanned": 164021,
+  "clear": 79972,
+  "pairs": 159944,
+  "results": {
+    "foot": {
+      "West": {
+        "direct": 11957,
+        "turned": 0,
+        "rejected": 0,
+        "outside": 68015,
+        "peak": null
+      },
+      "East": {
+        "direct": 11041,
+        "turned": 0,
+        "rejected": 0,
+        "outside": 68931,
+        "peak": null
+      }
+    },
+    "uniform": {
+      "West": {
+        "direct": 19545,
+        "turned": 2,
+        "rejected": 71,
+        "outside": 60354,
+        "peak": {
+          "angle": 1.086226,
+          "source": [
+            -1040,
+            -1860
+          ],
+          "goal": [
+            -1300,
+            -1080
+          ],
+          "length": 21.963829
+        }
+      },
+      "East": {
+        "direct": 18945,
+        "turned": 0,
+        "rejected": 30,
+        "outside": 60997,
+        "peak": null
+      }
+    },
+    "bell": {
+      "West": {
+        "direct": 43139,
+        "turned": 9980,
+        "rejected": 379,
+        "outside": 26474,
+        "peak": {
+          "angle": 37.841221,
+          "source": [
+            -2440,
+            -1960
+          ],
+          "goal": [
+            -1300,
+            -1080
+          ],
+          "length": 30.758562
+        }
+      },
+      "East": {
+        "direct": 39835,
+        "turned": 10622,
+        "rejected": 630,
+        "outside": 28885,
+        "peak": {
+          "angle": 25.894807,
+          "source": [
+            1960,
+            1680
+          ],
+          "goal": [
+            1250,
+            800
+          ],
+          "length": 26.809766
+        }
+      }
+    }
+  }
+}

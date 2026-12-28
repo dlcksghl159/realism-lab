@@ -1,0 +1,119 @@
+import assert from 'node:assert/strict'
+import { Night, legs, chime } from '../web/moon/night.js'
+import { look, eye, chart, boxes, blocked, scale, iris } from '../web/moon/dial.js'
+import { controller } from '../web/moon/walker.js'
+import { snapshot } from '../web/moon/clockwork.js'
+import { pilot, paths } from '../studies/moon/crossings.mjs'
+import rows from '../studies/moon/bell.json' with { type: 'json' }
+
+function at(x, z) {
+  const g = new Night()
+  Object.assign(g.root, { x, z })
+  g.actor = controller(legs, g.root, boxes)
+  g.now = snapshot(g.root, g.actor.rig.feet)
+  g.prev = g.now
+  return g
+}
+
+function behind(id, dx) {
+  const { x, z, name } = chart.eyes[id]
+  const { source, goal } = rows.results.bell[name].peak
+  const [a, b] = source.map((n) => n / 100)
+  const g = at(a, b)
+  const trail = []
+  const notes = []
+  const e = g.eyes[id]
+  assert(blocked(x, z, a - x, b - z))
+  assert(!blocked(x, z, goal[0] / 100 - x, goal[1] / 100 - z))
+  for (let t = 0; t < 490; t++) {
+    const events = g.step({ x: t > 0 && t < 47 ? dx : 0, quiet: true, bell: t === 0 })
+    assert.equal(g.finish, null)
+    assert.equal(g.alert, 0)
+    assert.equal(e.fraction, 0)
+    if (events.some((e) => e.type === 'ring')) {
+      assert.deepEqual(e.collected, { point: goal.map((n) => n / 100), direct: false, decoy: true })
+      assert.deepEqual(e.focus.goal, e.collected.point)
+      assert.equal(e.focus.mode, 'investigate')
+      notes.push(t)
+    }
+    trail.push([e.angle, e.level, e.focus])
+  }
+  assert.equal(e.focus.mode, 'idle')
+  assert.deepEqual(notes, [180, 252, 324])
+  assert(dx * (g.root.x - a) > 2)
+  assert.equal(g.root.z, b)
+  return trail
+}
+
+for (const id of [0, 1]) assert.deepEqual(behind(id, -1), behind(id, 1))
+
+const e = eye(chart.eyes[0], 162)
+const p = { x: e.x, z: e.z - 6, yaw: 0 }
+const atPoint = (x, z) => ({ from: [scale(x), scale(z)], budget: 3600 })
+const bell = atPoint(e.x + 8, e.z),
+  foot = atPoint(e.x - 8, e.z)
+iris(e, Math.PI)
+look(e, 0, p, true, foot, bell)
+assert.deepEqual(e.focus.goal, [e.x + 8, e.z])
+look(e, 1, p, true, foot, { ...bell, budget: 1 })
+assert.deepEqual(e.focus.goal, [e.x - 8, e.z])
+iris(e, 0)
+look(e, 2, p, true, foot, bell)
+assert.equal(e.focus.mode, 'track')
+assert.deepEqual(e.focus.goal, [p.x, p.z])
+look(e, 3, p, false, foot, bell)
+assert.equal(e.collected, null)
+
+const g = new Night()
+for (let t = 0; t <= chime.reuse; t++) {
+  const list = g.step({ bell: t === 0 || t >= chime.reuse - 1 })
+  if (t === chime.reuse - 1) assert.equal(list.find((e) => e.type === 'pending').ticks, 1)
+  if (t === chime.reuse) assert(list.some((e) => e.type === 'leave'))
+}
+assert(g.bell)
+assert.equal(g.retry().bell, null)
+
+const asleep = at(-35, 14)
+for (let t = 0; t < 250; t++) {
+  const v = asleep.step({ bell: t === 0, use: t === 10 })
+  if (t === 180) {
+    assert(v.some((e) => e.type === 'ring'))
+    assert(!v.some((e) => e.type === 'heard'))
+    assert(!asleep.watching)
+  }
+}
+
+for (let i = 0; i < 4; i++) {
+  const game = new Night('play', i === 3 ? null : { keys: [i] })
+  for (let k = 0; k < 5400; k++) game.step()
+  assert.equal(game.alert, 0)
+  assert.equal(game.warnings, 0)
+  assert.equal(game.finish, null)
+}
+
+for (const [key, expected] of [
+  ['west', 'won'],
+  ['north', 'caught'],
+]) {
+  const game = new Night(),
+    steer = pilot(game, paths[key])
+  const seen = []
+  while (game.finish === null && game.clock < 8000) {
+    for (const { type } of game.step(steer()))
+      if (['phase', 'lock', 'caught', 'won'].includes(type)) seen.push(type)
+    if (game.wind > 0) assert(game.stopped > 0)
+  }
+  assert.equal(game.finish, expected)
+  if (expected === 'won') {
+    assert.deepEqual(seen, ['lock', 'phase', 'lock', 'phase', 'lock', 'phase', 'lock', 'won'])
+    assert.deepEqual(game.keys, [0, 1, 2])
+    assert.equal(game.pose().open, 1)
+  } else {
+    const again = game.retry()
+    assert.deepEqual(again.keys, game.keys)
+    assert.equal(again.caught, 1)
+    assert.equal(again.alert, 0)
+  }
+  assert.deepEqual(game.step({ use: true }), [])
+}
+console.log('Moonwinder | two bent chimes, conflicting reports, sleep, resets and both terminal states')

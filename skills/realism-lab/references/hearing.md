@@ -2,6 +2,12 @@
 
 Start with a player decision. Turn to a threat, locate a machine, investigate a missing patrol or tell which station needs help. Write down what the player, guard and debug view may each learn. Use a shared observation clock. Keep direction, audibility, point of investigation and mix level separate.
 
+## Check that the level allows the effect
+
+On a small map, sample valid **source centres** after accounting for the actor radius, walls and areas the player can reach. Check the actual noise action on the surface under each centre. Split results into outside straight-line range, close enough in a straight line but too far by the path, direct arrivals and turns. Retain one example near each boundary. Run the most informative pairs in play, including cooldown and sleeping guards. On a large map, use navigation samples and add points beside corners and material boundaries. Distinguish clear placement from reachability.
+
+In the [watchmaker's game](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/bell.md) the player could stand behind a book, but the loud floor ended before the first useful bend. A grid of 79,972 clear centres produced no bent footstep reports. The same grid and listener pair produced 20,602 bent arrivals for a longer-range bell. Look at the available sources before changing the distance model or mixer.
+
 ## Pick the route
 
 | Situation | Try | Check |

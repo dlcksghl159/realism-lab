@@ -115,7 +115,7 @@ export function sample(e, tick, root, on) {
   return n >= 4 ? [cx / n, cz / n] : null
 }
 
-export function look(e, tick, root, on, noise) {
+export function look(e, tick, root, on, noise, bell = null) {
   // Reports affect turning on the following step. No live target vector in the servo.
   const goal = e.focus.goal
   const cap = e.focus.mode === 'investigate' ? 1.7 : 1.04
@@ -126,10 +126,11 @@ export function look(e, tick, root, on, noise) {
   const cues = []
   e.collected = null
   if (seen) cues.push({ id: 2 * tick + 1, at: tick, round: 0, point: seen, kind: 'sight' })
-  if (on && noise) {
-    const hit = e.ear.hear(noise.from, noise.budget)
+  if (on && (noise || bell)) {
+    const ring = bell && e.ear.hear(bell.from, bell.budget)
+    const hit = ring || (noise && e.ear.hear(noise.from, noise.budget))
     if (hit) {
-      e.collected = { point: hit.point.map((n) => n / 100), direct: hit.direct }
+      e.collected = { point: hit.point.map((n) => n / 100), direct: hit.direct, decoy: Boolean(ring) }
       cues.push({ id: 2 * tick, at: tick, round: 0, point: e.collected.point, kind: 'noise' })
     }
   }
