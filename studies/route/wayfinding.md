@@ -2,7 +2,7 @@
 
 [Step through the jump](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#marker) · [Play the course](https://dlcksghl159.github.io/realism-lab/route/) · [Layout recipe](../../skills/realism-lab/references/hud.md) · [Protocol](marker-plan.md)
 
-Watch the arrow just before the plate crosses the parcel. It reaches the cargo one frame earlier. Testing only the text box would miss that moment. Moving the label away from the cargo creates a second problem. The marker might slip under a thumb, cover the timer or suddenly switch sides.
+The arrow’s bounding box reaches the courier’s projected bounds one frame before the text plate. At that instant the arrow has two faint samples over the parcel. Neither reaches half intensity. [Inspect the silhouettes](arrow.md) before treating a box overlap as a visible obstruction. Moving the label away from the cargo creates a second problem. The marker might slip under a thumb, cover the timer or suddenly switch sides.
 
 ## Reserve space before moving a label
 

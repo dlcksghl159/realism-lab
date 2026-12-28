@@ -65,6 +65,7 @@ CHECKS = (
     "studies/route/filter_scores.py",
     "studies/route/shot_scores.py",
     "studies/route/layout.py",
+    "studies/route/arrow_score.py",
     "studies/route/contrast.py",
     "studies/route/gallery.py",
     "studies/route/cost_scores.py",
@@ -158,6 +159,7 @@ CHECKS = (
     "studies/court/lod_score.py",
     "studies/court/skin_score.py",
     "studies/court/elbow_score.py",
+    "studies/court/view_score.py",
 )
 
 

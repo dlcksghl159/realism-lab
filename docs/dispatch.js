@@ -292,12 +292,12 @@ function viewer(key, rows) {
       message = !data
         ? 'Guide hidden'
         : a && b
-          ? 'Plate and arrow overlap'
+          ? 'Both boxes overlap'
           : a
-            ? 'Plate overlaps'
+            ? 'Plate box overlaps'
             : b
-              ? 'Arrow overlaps'
-              : 'Courier clear'
+              ? 'Arrow box overlaps'
+              : 'Bounds clear'
       shapes =
         rect(r.player, '#7ffff0') +
         (data ? data.map((p, i) => rect(p, (i ? b : a) ? '#ff6636' : '#ffde62')).join('') : '')
@@ -376,6 +376,64 @@ function viewer(key, rows) {
   }
   return go(startingFrame(key, rows, initial))
 }
+
+// These two fixed crops use independent cargo and browser guide layers.
+// The low byte is the green channel, bit eight is the parcel silhouette.
+async function showLoupe() {
+  const box = $('#loupe')
+  if (query.get('mark') === '130' || location.hash === '#loupe') box.open = true
+  const src = await fetch('media/route/loupe.json')
+  if (!src.ok) throw Error()
+  const clips = await src.json()
+  const level = $('#cutoff', box)
+  const steps = $$('[data-threshold]', box)
+  const tiles = $$('canvas', box).map((el) => {
+    const ctx = el.getContext('2d')
+    const n = el.dataset.clip
+    const pixels = clips[n].pixels
+    if (pixels.length !== 32 * 24) throw Error()
+    const count = $('b', el.parentElement)
+    return (min) => {
+      let shared = 0
+      for (const [i, x] of pixels.entries()) {
+        const parcel = x >= 256,
+          arrow = (x & 255) >= min
+        const hit = parcel && arrow
+        shared += Number(hit)
+        ctx.fillStyle = hit ? '#ff713d' : parcel ? '#44b7bd' : arrow ? '#fff6d5' : '#111a1d'
+        const a = (i % 32) * 10,
+          b = Math.floor(i / 32) * 10
+        ctx.fillRect(a, b, 10, 10)
+        ctx.fillStyle = '#111a1d'
+        ctx.fillRect(a, b, 1, 10)
+        ctx.fillRect(a, b, 10, 1)
+        if (hit) ctx.fillRect(a + 4, b + 4, 3, 3)
+      }
+      count.textContent = shared + ' shared ' + (shared === 1 ? 'pixel' : 'pixels')
+      el.setAttribute(
+        'aria-label',
+        'Frame ' + n + '. ' + count.textContent + ' between the arrow and parcel.',
+      )
+    }
+  })
+  function apply() {
+    const v = level.valueAsNumber
+    for (const draw of tiles) draw(v)
+    $('#level', box).textContent = v + ' / 255'
+    for (const el of steps) el.setAttribute('aria-pressed', String(+el.dataset.threshold === v))
+  }
+  level.oninput = apply
+  for (const el of steps)
+    el.onclick = () => {
+      level.value = el.dataset.threshold
+      apply()
+    }
+  apply()
+  $('.zooms', box).hidden = false
+}
+showLoupe().catch(() => {
+  $('#zoomError').textContent = 'The enlarged pixel samples could not load.'
+})
 
 function lights(rows) {
   const root = $('#illumination'),

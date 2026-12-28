@@ -26,6 +26,8 @@
     "test:signals": "node tests/signals.mjs && node studies/court/foot-cues.mjs && node studies/court/foot-anchor.mjs && node studies/court/foot-anchor.mjs --resume",
     "test:plant": "node tests/landing.mjs && node studies/court/planted.mjs && node studies/court/planted.mjs --transfer && node studies/court/planted.mjs --fresh",
     "test:composition": "node tests/fit-group.mjs && node studies/court/cover.mjs && node studies/court/framing.mjs && node studies/court/framing.mjs --transfer",
+    "test:angles": "node tests/mask-gap.mjs && node studies/court/view.mjs && node studies/court/view-gallery.mjs --check && python -S studies/court/view_score.py && python -S studies/route/arrow_score.py",
+    "test:gallery": "node tests/duel.mjs",
     "test:duel": "node studies/court/reach.mjs && node studies/court/crossing.mjs && node studies/court/trading.mjs",
     "test:tempo": "node tests/hitstop.mjs && node studies/court/tempo.mjs && python -S studies/court/tempo_score.py",
     "test:impact": "node studies/impact/cues.mjs && node tests/strike.mjs && node studies/impact/windows.mjs && node studies/impact/ties.mjs && node tests/arc-replay.mjs && node tests/swing.mjs && node studies/impact/arc.mjs && node studies/impact/arc.mjs --follow && node studies/impact/moving.mjs && node studies/impact/moving.mjs --follow && node studies/impact/moving.mjs --fresh && node studies/impact/moving.mjs --fresh --follow",

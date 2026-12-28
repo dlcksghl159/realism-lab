@@ -174,10 +174,52 @@
             <h2>Keep the parcel in sight.</h2>
             <p>
               The guide used to land on the box at the top of a jump. The new guide looks for open space
-              around the courier and the other controls. Watch the arrow a frame before the label.
+              around the courier and the other controls. Watch the arrow’s box cross one frame before the
+              label’s.
             </p>
           </div>
           <div id="mark" class="player"></div>
+          <details id="loupe">
+            <summary>Does the arrow touch? Inspect two frames up close.</summary>
+            <div class="inside">
+              <div class="lens">
+                <h3>Two pixels at the tip</h3>
+                <p>
+                  These crops follow the original arrow. Teal marks the parcel. Dots mark pixels they
+                  share. Lower the cutoff to include fainter edges of the arrow.
+                </p>
+                <div class="levels">
+                  <label for="cutoff">Arrow cutoff <b id="level"></b></label>
+                  <input type="range" id="cutoff" min="1" max="255" value="128" />
+                  <div class="switches">
+                    <button data-threshold="32">Faint</button>
+                    <button data-threshold="128">Half</button>
+                    <button data-threshold="224">Strong</button>
+                  </div>
+                </div>
+                <p>
+                  At frame 130, two edge samples read 96 and 64. At 131, the whole arrow covers the
+                  parcel. The new layout keeps both frames clear.
+                </p>
+                <a
+                  class="path"
+                  href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/arrow.md"
+                  >Read the pixel test <svg><use href="#out" /></svg
+                ></a>
+                <span id="zoomError" role="status"></span>
+              </div>
+              <div class="zooms" hidden>
+                <div>
+                  <canvas width="320" height="240" data-clip="130" role="img"></canvas
+                  ><span>Frame 130 <b></b></span>
+                </div>
+                <div>
+                  <canvas width="320" height="240" data-clip="131" role="img"></canvas
+                  ><span>Frame 131 <b></b></span>
+                </div>
+              </div>
+            </div>
+          </details>
           <div class="annotation">
             <h3>What if there’s no room?</h3>
             <div>

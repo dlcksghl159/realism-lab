@@ -1,0 +1,9 @@
+# Did the arrow actually cover the parcel?
+
+The [waypoint study](wayfinding.md) measured layout boxes enclosing the player, cargo, text plate and a rotating pointer. A rectangular bound on a concave arrow extends into empty space. One selected film frame suggests the pointer crosses before the plate. Test the actual footprint. The [distance tool](../../skills/realism-lab/scripts/mask-gap.mjs) also needs a second use outside the court.
+
+Replay the jump, bridge and recovery at 30 frames per second. Use the three previous viewing paths and the six release viewport sizes. On frames requesting the original waypoint with the parcel carried, draw the parcel by itself at the CSS grid size. Preserve its transform, camera, perspective, near plane and mesh. Make a binary mask. The unoccluded cargo silhouette measures the possibility of a conflict. A wall, the cart or the scene lighting can hide parts in the game.
+
+Measure the plate body and the rotating pointer separately. Exclude soft shadows. Sample the CSS border radius and arrow polygon on the CSS grid and check a subset against a browser image. For original and revised placement count frames where the plate or arrow covers the cargo, the arrow alone changes the answer, the waypoint is hidden, or the geometry is absent. Compare a pointer box and the pointer shape. Supply the closest centre distance where possible. Keep the 1248 × 702 keyboard jump from frames 117 through 148 as an explicit check of the illustrated example. Inspect a case that contradicts the illustration if one exists.
+
+These are the same routes used for placement development. This is an additional measurement of a known sequence. A clean result under an agent's scripted route would leave other HUD elements, devices, scales, translations, performance and actual player recognition untested.

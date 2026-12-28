@@ -8,6 +8,8 @@ If labels must stay still during an action, try [separate camera margins for the
 
 ## Place one world marker
 
+Reserve the whole moving marker, including its arrow. For a disputed frame, compare [the actual shapes](clarity.md#measure-a-gap-on-screen) against the parcel, the face or the interaction target. Keep a separate count of frames with no guide.
+
 1. Project the interaction point through the final camera into the relevant player's viewport. Account for split screen, camera cuts, zoom, display scaling, letterboxing and safe insets. Decide how an occluded target should behave. Avoid revealing hidden opponents through walls.
 2. Check depth and facing before dividing by the projection's W. For a target behind the eye, derive direction in a stable player or camera basis. Preserve the last reliable side near the rear axis. Test straight behind, nearly vertical, exactly at the eye and across the frustum edge.
 3. Reserve screen bounds for controls, objectives, captions, interaction prompts, focus rings, the player, carried items and any critical reticle. Include transient notices. For a box crossing the near plane, clip its edges in 3D or conservatively reserve the region. Projecting only the front corners can understate it.

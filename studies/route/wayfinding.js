@@ -76,7 +76,7 @@ function mark() {
   const nodes = ['.plate', '.bearing']
   return nodes.map((name) => rect(q('guide').querySelector(name)))
 }
-window.measure = async ({ device, path, look }) => {
+window.measure = async ({ device, path, look }, inspect) => {
   const w = innerWidth,
     h = innerHeight
   const prefs = preferences()
@@ -117,8 +117,10 @@ window.measure = async ({ device, path, look }) => {
     shift.drive = null
     runPanel(shift, stage, prefs, device, false, until, null)
     const old = mark()
+    if (inspect && old && g.carrying) inspect(stage, frame, 'before', old)
     runPanel(shift, stage, prefs, device, false, until, marker)
     const applied = mark()
+    if (inspect && old && g.carrying) inspect(stage, frame, 'after', applied)
     shift.drive = guide
     if (!old) {
       if (applied) throw Error('Unrequested guide')

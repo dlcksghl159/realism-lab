@@ -1103,3 +1103,119 @@ footer a svg {
     transform: translateX(3px);
   }
 }
+
+#loupe {
+  background: #192326;
+  padding: 0 clamp(14px, 2.4vw, 36px);
+  border-radius: 10px;
+  margin: 14px auto 0;
+  font-size: 16px;
+  color: #fffaf1;
+}
+#loupe summary {
+  padding: 21px 0;
+  cursor: pointer;
+  font-size: clamp(17px, 1.4vw, 22px);
+  font-weight: 650;
+}
+#loupe summary::marker {
+  color: #ff8447;
+}
+#loupe .inside {
+  border-top: 1px solid #435355;
+  padding: 28px 0;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 4%;
+  align-items: center;
+}
+#loupe h3 {
+  font-size: clamp(24px, 2.2vw, 35px);
+  letter-spacing: -0.04em;
+  margin: 0 0 12px;
+}
+#loupe p {
+  max-width: 48ch;
+  color: #bdd0cf;
+  font-size: 16px;
+  line-height: 1.5;
+}
+#loupe .path {
+  font-size: 16px;
+  margin-top: 12px;
+}
+#loupe .levels {
+  margin: 22px 0;
+  width: min(100%, 410px);
+  font-variant-numeric: tabular-nums;
+}
+#loupe label,
+#loupe .zooms span {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+}
+#loupe input {
+  width: 100%;
+  margin: 1px auto;
+  height: 38px;
+  accent-color: #ff8447;
+}
+#loupe .switches {
+  display: flex;
+  border: 1px solid #526366;
+  border-radius: 6px;
+  overflow: hidden;
+}
+#loupe .switches button {
+  height: 42px;
+  flex: 1;
+  font-weight: 640;
+  font-size: 15px;
+}
+#loupe button[aria-pressed='true'] {
+  background: #fff6d5;
+  color: #111a1d;
+}
+#loupe button:focus-visible {
+  outline-offset: -4px;
+}
+#loupe .zooms:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+#loupe canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  margin-bottom: 12px;
+}
+#loupe .zooms b {
+  color: #ff9369;
+}
+@media (max-width: 920px) {
+  #loupe .inside {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  #loupe p {
+    max-width: 68ch;
+  }
+  #loupe .levels {
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  #loupe .zooms:not([hidden]) {
+    font-size: 14px;
+    gap: 8px;
+  }
+  #loupe .zooms span {
+    flex-direction: column;
+  }
+}

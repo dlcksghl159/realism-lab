@@ -100,13 +100,34 @@ try {
     assert((await q('#' + section).getAttribute('style')).includes(section + '-' + chosen + '.webp'))
     assert.match(
       await q('#' + section + ' .before .readout span').textContent(),
-      pan ? /29 \/ 35 hit · center blocked/ : /Arrow overlaps/,
+      pan ? /29 \/ 35 hit · center blocked/ : /Arrow box overlaps/,
     )
     assert.match(
       await q('#' + section + ' .after .readout span').textContent(),
-      pan ? /0 \/ 35 hit · center clear/ : /Courier clear/,
+      pan ? /0 \/ 35 hit · center clear/ : /Bounds clear/,
     )
   }
+  await click('#loupe summary')
+  for (const [t, small, large] of [
+    [32, 2, 136],
+    [128, 0, 108],
+    [224, 0, 87],
+  ]) {
+    await click('[data-threshold="' + t + '"]')
+    assert.equal(await q('#cutoff').inputValue(), String(t))
+    assert.deepEqual(await q('#loupe .zooms b').allTextContents(), [
+      small + ' shared pixels',
+      large + ' shared pixels',
+    ])
+  }
+  await q('#cutoff').evaluate((el) => {
+    el.value = 96
+    el.dispatchEvent(new Event('input'))
+  })
+  assert.equal(await q('#loupe .zooms b').first().textContent(), '1 shared pixel')
+  await q('#cutoff').press('ArrowRight')
+  assert.equal(await q('#loupe .zooms b').first().textContent(), '0 shared pixels')
+  await click('#loupe summary')
   for (const [i, id] of [1, 52, 119, 136, 178, 191].entries()) {
     await q('.stops button').nth(i).click()
     await ready('illumination', id)

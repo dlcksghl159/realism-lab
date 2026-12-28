@@ -56,3 +56,21 @@ These checks miss hue-only distinctions, moving texture, eye position and the co
 If a high-visibility option adds a rim, apply it only to the visible surface. Test an enemy behind a solid wall, contact behind the player's forearm, a second target in front, reflected images and split screens. Prevent hidden targets leaking into an outline, reflection or directional prompt unless revealing them is part of the rules. Use shape, motion and a distinct audio or tactile cue where appropriate. Offer a route without reliance on color or sound.
 
 [Walshe and Geisler](https://doi.org/10.1167/jov.20.13.14) separate several cues in a controlled target-detection study. [Sundstedt and colleagues](https://www-sop.inria.fr/reves/Basilic/2008/SSWR08/APGV08.pdf#page=1) tested fixation during a game task. [Riot's shader discussion](https://www.riotgames.com/en/news/valorant-shaders-and-gameplay-clarity) gives a production example of controlled rim lighting. Use these as design leads. The numerical settings above belong to this tool.
+
+## Measure a gap on screen
+
+A hand appears to miss a ledge. Freeze the pose the grab accepted, then the frame the player actually saw. Save two **independent** masks of the hand and ledge at each pose. First omit depth between the two to test the projection. For a second pass keep the rest of the scene as depth blockers to identify cover. For a UI test, compare the target with the rendered label or icon, including its rotated pointer. Keep its reserved layout rectangle as a separate check.
+
+```js
+import { maskGap } from './scripts/mask-gap.mjs'
+const hand = Uint8Array.of(255, 255, 96, 0, 0)
+const ledge = Uint8Array.of(0, 0, 255, 255, 255)
+const strong = maskGap(5, 1, hand, ledge, 128)
+console.assert(strong.gap === 1 && strong.overlap === 0)
+console.assert(strong.a[0] === 1.5 && strong.b[0] === 2.5)
+console.assert(maskGap(5, 1, hand, ledge, 32).overlap === 1)
+```
+
+Use one byte per pixel, row by row from the top left. The inclusive cutoff defaults to 1 for binary masks. Report both areas (`countA` and `countB`), shared samples (`overlap`), and the shortest Euclidean distance between occupied **centres** in pixels (`gap`). Adjacent cells can share an edge at a distance of one. Points `a` and `b` mark one closest pair. They and the distance are null if either mask is empty. Ties can move the points. Do not steer an object by tracking that pair.
+
+Repeat with another angle and at delivery resolution. A projected overlap can hide a real gap. Check [the same missed hit from 25 angles](https://dlcksghl159.github.io/realism-lab/duel/) and [a two-pixel waypoint edge](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#loupe). Log the result with [camera margins](camera.md) or [marker placement](hud.md) and keep world contact, projected coverage and playtest judgments distinct. The helper uses a [separable distance transform](https://theoryofcomputing.org/articles/v008a019/) and allocates per image. Use it on captures first.
