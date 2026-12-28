@@ -1,0 +1,7 @@
+# Stop on error
+
+Holding the same fraction for every leg kept many redundant keys in the [fixed-count test](keys-plan.md). Angle at 80% saved 307,496 bytes of 2,722,428 added by animation. The next question is whether we can stop when the **remaining** discrepancy at the original ticks is small enough.
+
+Keep the same rig, reader, motion, marker definitions and error measures. Compare the previous 13 clips against twelve new room paths with seeds 973–984. Use the original 120 Hz root for every clip. Compare the full version and Angle at 80% with Markers at four absolute tolerances, 0.03, 0.05, 0.075 and 0.10 mm. Start each chain at the endpoints. Split its worst interval until the largest marker difference at original interior ticks is at most the tolerance. Keep leg timelines independent and all three rotations of each leg synchronized.
+
+Reload every GLB. Compare all eighth-ticks and apply the same strict 0.1 mm limits to marker distance from the full-rate clip, horizontal stance slip and vertical gap to the floor. Report the number of clips that miss the limit per batch, peak errors and the worst sample. Check if an exported value exceeds its selection tolerance. Report actual added bytes, high and low fractions retained and differences to Angle 80. Keep the smallest total animation payload among options passing on every clip. This is a selection on the combined data. Even on the same reader the criterion on input ticks need not bound floor error or interpolated samples. No promise on another animation.

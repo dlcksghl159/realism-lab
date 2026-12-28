@@ -113,6 +113,7 @@ CHECKS = (
     "studies/moon/exit_score.py",
     "studies/moon/actor_score.py",
     "studies/moon/bake_score.py",
+    "studies/moon/keys_score.py",
 )
 
 

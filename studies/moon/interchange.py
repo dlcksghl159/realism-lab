@@ -151,13 +151,20 @@ def export(s, path, model=None, scale=0.01, animation=None, parents=None):
         doc["animations"] = []
         for clip in animation:
             anim = dict(name=clip["name"], channels=[], samplers=[])
-            times = array(np.array(clip["seconds"], dtype="f"), "SCALAR", True, target=None)
+            grids = {}
             for track in clip["tracks"]:
+                grid = tuple(track.get("seconds", clip["seconds"]))
+                if grid not in grids:
+                    ns = np.array(grid, dtype="f")
+                    assert np.all(np.diff(ns) > 0) and ns[0] >= 0
+                    grids[grid] = array(ns, "SCALAR", True, target=None)
+                times = grids[grid]
                 node = ids[track["name"]] if track["name"] else 0
                 for prop in ("translation", "rotation"):
                     if prop not in track:
                         continue
                     a = np.array(track[prop], dtype="f")
+                    assert len(a) == len(grid)
                     if prop == "translation":
                         a *= scale
                     if np.allclose(a, a[0], atol=1e-9) and np.allclose(
