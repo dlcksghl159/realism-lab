@@ -2,6 +2,12 @@
 
 These are prior studies in [Realism Lab](https://github.com/dlcksghl159/realism-lab/tree/main/studies). Do not present them as measurements of the current project. Use them to choose a test or a stopping condition.
 
+## A faster test loses an actual hit
+
+In [one turning attack](https://dlcksghl159.github.io/realism-lab/arc/) a seven-point test hits at 24 Hz and misses at 144 Hz. Shorter intervals reduce the error of a straight sweep between poses and leave a gap along the blade. The contact itself starts at 59.54 ms. [Test the inside and outside of the arc](impact.md). On [moving 3D targets](https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/space.md) an apparently small rounding change also shifted a shallow entry. Check the data that actually reaches the solver.
+
+In a [separate rules test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/windows.md), processing incoming overlaps in order changed 36,854 of 49,152 synthetic event traces when we reversed the incoming list. [Resolve by contact time](strike.md). At an exact guard opening, all 3,014 split geometric queries stayed undecided after refinement. Use an explicit tie policy and log its decisions. If the shape stays fixed, compare one confirmed contact directly to the opening.
+
 ## The original animation already drifts
 
 In [25 short walks](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/keys.md), keeping the measured change from the full-rate animation below 0.1 mm still let 24 clips exceed that limit relative to the floor. [Measure both differences](keys.md). Check a joint halfway between two keys even when both key poses match.

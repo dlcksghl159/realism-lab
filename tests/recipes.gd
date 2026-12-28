@@ -1,4 +1,5 @@
 extends SceneTree
+const Damage = preload("res://strike.gd")
 const Cue = preload("res://hud.gd")
 const Play = preload("res://keys.gd")
 const Controller = preload("res://platforms.gd")
@@ -11,6 +12,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	Swing.new().check_hit()
+	var two_parts: bool = Damage.new().two_parts()
+	assert(two_parts)
 	var cam := Camera3D.new()
 	root.add_child(cam)
 	cam.current = true
@@ -51,5 +54,5 @@ func run() -> void:
 		platform.position.x += 0.01
 		await physics_frame
 	assert(player.is_on_floor() and player.position.x - x > 0.18)
-	print("Passed HUD, animation, contact and deck samples")
+	print("Passed HUD, animation, contact, strike and deck samples")
 	quit(0)

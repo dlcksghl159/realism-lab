@@ -10,6 +10,8 @@ Keep a replay of the earliest disagreement. On one time axis, mark the command, 
 - Test the starting shape for overlap. Some engine casts omit pre-existing contacts. A linear cast along the tip misses the interior of the blade. Sweeping several spaced points still leaves gaps. Enlarging all the points can make a safe dodge register as a hit.
 - Resolve time before priority. Compare contact intervals for the guard, body and wall in a common clock. A body hit before a block should stay a body hit under that rule. Overlapping intervals need more precision or an explicit tie policy. Decide how exact opening and closing times behave. Never use broad-phase iteration order to decide a winner.
 
+See [resolve one attack](strike.md) for clipped queries, repeat suppression and a defence boundary. It includes JavaScript, Godot, C# and C++ examples.
+
 ## Trace the active span
 
 Use [swing.mjs](../scripts/swing.mjs) for a capsule turning about a fixed axis at constant angular speed. The pivot and target translate linearly. The target capsule keeps its orientation. These are narrow-phase queries for a single pair of shapes. Animation data rarely obeys this model for an entire attack. Refit shorter intervals from actual joint poses. Check points between keys and bound the error, including root motion. For independent target rotation, curved joint paths or deforming geometry, use an appropriate continuous query or document approximation and remaining uncertainty.

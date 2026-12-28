@@ -1,0 +1,61 @@
+"""Validate what is reachable from the installed skill, offline and in isolation."""
+
+from pathlib import Path
+from posixpath import dirname, join, normpath
+import re
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import package_skill
+
+
+def prose(text):
+    return re.sub(r"(?ms)^```[^\n]*\n.*?^```[ \t]*$", "", text)
+
+
+def destinations(text):
+    return [p for p in re.findall(r"\]\(([^)\s]+)\)", prose(text)) if not p.startswith("https://")]
+
+
+class Guide(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.files = {
+            path.removeprefix("realism-lab/"): data.decode("utf8")
+            for path, data in package_skill.files().items()
+        }
+
+    def test_every_guide_is_one_link_away(self):
+        targets = {path.partition("#")[0] for path in destinations(self.files["SKILL.md"])}
+        pages = {k for k in self.files if k.startswith("references/")}
+        self.assertTrue(pages)
+        self.assertEqual(pages - targets, set())
+
+    def test_every_script_has_a_catalog_link(self):
+        scripts = {k for k in self.files if k.startswith("scripts/")}
+        links = {normpath(join("references", p)) for p in destinations(self.files["references/tools.md"])}
+        self.assertTrue(scripts)
+        self.assertEqual(scripts - links, set())
+
+    def test_portable_links_and_sections(self):
+        for filename, text in self.files.items():
+            if not filename.endswith(".md"):
+                continue
+            for path in destinations(text):
+                target, _, anchor = path.partition("#")
+                file = normpath(join(dirname(filename), target)) if target else filename
+                with self.subTest(filename=filename, path=path):
+                    self.assertIn(file, self.files)
+                    if anchor:
+                        headings = re.findall(r"^#+ (.+)$", prose(self.files[file]), re.M)
+                        anchors = {re.sub("[^0-9a-z -]", "", h.lower()).replace(" ", "-") for h in headings}
+                        self.assertIn(anchor, anchors)
+
+    def test_one_predictable_entry(self):
+        guide = self.files["SKILL.md"]
+        header = guide.split("---\n", 2)[1].splitlines()
+        self.assertEqual(header[0], "name: realism-lab")
+        self.assertTrue(header[1].startswith("description: "))
+        self.assertLessEqual(len(header[1].split(": ", 1)[1]), 1024)
+        self.assertIn("$realism-lab", self.files["agents/openai.yaml"])

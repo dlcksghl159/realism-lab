@@ -141,6 +141,7 @@ CHECKS = (
     "studies/impact/windows.py",
     "studies/impact/window_score.py",
     "studies/impact/tie_score.py",
+    "studies/impact/ledger.py",
 )
 
 

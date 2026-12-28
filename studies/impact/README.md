@@ -12,6 +12,8 @@ A player steps through a dangerous arc. At one frame rate the attack hits. At an
 | A moving target and an almost parallel graze | [Two panels of 4,096 3D motions](space.md) |
 | Single and double precision in Godot | [Separate the input and the calculation](space.md#a-second-reader-in-godot) |
 | The cost of testing a crowd | [Which candidates can we skip?](crowd.md) |
+| When contact turns into damage | [Guard openings, cancellations and repeated targets](windows.md) |
+| The same decision in four languages | [98,304 attack replays](ledger.md) |
 | Bringing it into a project | [Portable guide and examples](../../skills/realism-lab/references/impact.md) |
 
 ## Replay
@@ -22,6 +24,10 @@ Run from the repository root. The Python checks need Python 3.10 or newer. The N
 python -S studies/impact/arc_score.py
 python -S studies/impact/space_score.py
 python -S studies/impact/crowd_score.py
+python -S studies/impact/windows.py
+python -S studies/impact/window_score.py
+python -S studies/impact/tie_score.py
+python -S studies/impact/ledger.py
 npm run test:impact
 ```
 
