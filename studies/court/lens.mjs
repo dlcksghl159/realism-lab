@@ -7,10 +7,12 @@ import { demonstrate } from '../../web/court/demo.js'
 
 const canvas = document.querySelector('canvas')
 const data = new URL('gear/', location.href)
-const stage = await assemble(canvas, data)
+const costume = new URLSearchParams(location.search).get('costume')
+const stage = await assemble(canvas, data, 'guards', costume === 'original' ? false : costume)
 const world = await landscape(stage, data, { bed: true })
 const fx = response(stage, world)
 function show({
+  fitted = costume !== 'original',
   w = 1440,
   h = 944,
   t = 0,
@@ -25,7 +27,8 @@ function show({
   flashes = false,
   lens = {},
 } = {}) {
-  const g = new Bout({ target, resist })
+  for (const u of stage.figures) u.rig.fitted = fitted
+  const g = new Bout({ target, resist, grasp: fitted })
   const d = stage.director
   Object.assign(d, { range: 0, flank: 1.175, tilt: 0.201, shoulder: -1, mode: 'room' }, lens)
   stage.renderer.setSize(w, h)

@@ -14,6 +14,7 @@ export async function studio(
   main,
   entry = 'studies/court/lens.mjs',
   viewport = { width: 1280, height: 720 },
+  costume = 'original',
 ) {
   const bundle = await build({
     entryPoints: [entry],
@@ -53,7 +54,7 @@ export async function studio(
         return route.fulfill({ path: fileURLToPath(new URL(path, gear)) })
       return route.abort()
     })
-    await p.goto('http://127.0.0.1/show')
+    await p.goto('http://127.0.0.1/show?costume=' + encodeURIComponent(costume))
     await p.waitForFunction(() => window.studio, null, { timeout: 75000 })
     async function still(name, shot, quality = 0.947, dir = new URL('frames/', pub)) {
       assert(/^[a-z][a-z-]*$/.test(name))

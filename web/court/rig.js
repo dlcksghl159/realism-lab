@@ -1,6 +1,7 @@
 /** Two-bone IK, grip-space blade and segmented coat. Poses are metres and radians. */
 import { Vector3, Matrix4, Quaternion, Euler } from 'three'
 import { poses } from './poses.js'
+import { hold } from './grip.js'
 
 const v = (x = 0, y = 0, z = 0) => new Vector3(x, y, z)
 const up = v(0, 1, 0)
@@ -65,6 +66,7 @@ export function handInFrame(f) {
       .sub(v(f.x, 0, f.z))
       .applyQuaternion(inv),
     q: inv.multiply(f.weapon.q),
+    twist: f.twist,
   }
 }
 function armPose(p, h, sign) {
@@ -139,19 +141,27 @@ export class Tailor {
     this.put(name, pos, combine(this.rotations[j], rot))
   }
 
-  arms(p, h, flex) {
+  arms(p, h, flex, twist) {
     const { torso, hand, grip } = h
     for (const sign of [-1, 1]) {
       const dominant = sign === -1
       const side = dominant ? 'R' : 'L'
-      const { a, shoulder, elevate, raise, sleeve, plate } = armPose(p, h, sign)
+      let { a, shoulder, elevate, raise, sleeve, plate } = armPose(p, h, sign)
+      const fitted = dominant && this.i.cuffR !== undefined
+      const gripPose = fitted && this.fitted !== false ? hold(p, h, chain, twist) : null
+      if (gripPose) {
+        a = gripPose.arm
+        elevate = span(a.mid, shoulder).normalize()
+        raise = delta(s(torso, 0, -1, 0), elevate)
+      }
       const forearm = span(a.end, a.mid).normalize()
       const swing = combine(raise, torso)
       this.put('upper' + side, shoulder, swing)
       this.put('armour' + side, plate, sleeve)
       const cuff = combine(delta(elevate, forearm), swing)
       this.put('lower' + side, a.mid, cuff)
-      this.put('hand' + side, a.end, dominant ? hand : cuff)
+      if (fitted) this.put('cuffR', a.end, gripPose?.rot ?? hand)
+      this.put('hand' + side, gripPose?.socket ?? a.end, gripPose?.rot ?? (dominant ? hand : cuff))
       this.leftovers['arm' + side] = a.error
     }
     this.put('sword', grip, hand)
@@ -210,7 +220,7 @@ export class Tailor {
     this.put('head', head.p, head.q)
     this.follow('plume', 'head', angles(-0.067 + flex * 0.256, flex * 0.25, 0.034 * flex))
     this.follow('plumeEnd', 'plume', angles(0.05 + flex * 0.286, flex * 0.33, -0.032 * flex))
-    this.arms(p, h, flex)
+    this.arms(p, h, flex, fixed?.twist)
     this.legs(p, h, feet, flex)
     return h
   }

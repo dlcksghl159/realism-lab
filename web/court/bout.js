@@ -13,25 +13,28 @@ import {
   gap,
   translated,
 } from './motion.js'
+import { chain, handInFrame, upper } from './rig.js'
+import { gloveTurn } from './grip.js'
 import { poses, mixPose } from './poses.js'
 import { armour } from './plates.js'
 import { cutSpan } from './contact.js'
 
 export const HZ = 120
 export const radius = 4.85
-export { handInFrame } from './rig.js'
+export { handInFrame }
 const lerp = (a, b, t) => a + (b - a) * t
 const yawMix = (a, b, t) => a + yawAngle(b - a) * t
 const listMix = (a, b, t) => a.map((x, i) => lerp(x, b[i], t))
 const rootAt = (f) => new Vector3(f.x, 0, f.z)
 const schedule = ['cross', 'high', 'cross', 'cross', 'high', 'high', 'cross', 'high']
 
-function fighter(npc, Legs) {
+function fighter(npc, Legs, grasp) {
   const a = {
     x: 0,
     z: npc ? -1.32 : 1.32,
     yaw: npc ? 0 : Math.PI,
     npc,
+    grasp,
     action: '',
     age: 0,
     blend: 0,
@@ -58,6 +61,15 @@ function current(a, elapsed) {
   const moving = a.walk.swings?.map(Boolean) ?? [0, 1].map((i) => a.walk.step?.i === i)
   return {
     ...f,
+    twist: a.grasp
+      ? gloveTurn(
+          f.pose,
+          a.frame ? handInFrame(a.frame) : null,
+          a.action ? (i) => poseAt(a, a.age + i) : null,
+          upper,
+          chain,
+        )
+      : undefined,
     moving,
     action: a.action,
     age: a.age,
@@ -98,6 +110,7 @@ export function blendFrame(a, b, t) {
     z,
     yaw,
     lockFloor: b.lockFloor,
+    twist: a.twist === undefined ? undefined : yawMix(a.twist, b.twist, t),
     flex: lerp(a.flex, b.flex, t),
     pose: mixPose(a.pose, b.pose, t),
     feet,
@@ -219,11 +232,12 @@ export class Bout {
     target = 'end',
     resist = false,
     Legs = Walk,
+    grasp = false,
   } = {}) {
     this.practice = practice
     this.park = park
-    this.player = fighter(false, Legs)
-    this.enemy = fighter(true, Legs)
+    this.player = fighter(false, Legs, grasp)
+    this.enemy = fighter(true, Legs, grasp)
     this.clock = new FightClock()
     this.reply = new Reply(10, policy, 4)
     this.hold = hold

@@ -80,7 +80,13 @@ export class Round {
     this.lessonIndex = 0
     this.prompt = null
     const attack = kind === 'streak' ? draw(seed) : this.practice ? attacks[pattern] : undefined
-    this.bout = new Bout({ target: 'rim', resist: 'firm', practice: this.practice, pattern: attack })
+    this.bout = new Bout({
+      target: 'rim',
+      resist: 'firm',
+      grasp: true,
+      practice: this.practice,
+      pattern: attack,
+    })
     if (kind === 'streak') this.bout.player.hp = 1
     if (kind === 'streak') this.bout.enemy.hp = 8
     if (kind === 'lesson') this.bout.enemy.hp = 2

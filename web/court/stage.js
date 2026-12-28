@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { fitGlove, padSleeve } from './grip.js'
 import { Tailor } from './rig.js'
 import { handInFrame } from './bout.js'
 import { readAsset } from './mesh.js'
@@ -15,7 +16,7 @@ export function applyFighter(fighter, frame) {
   return rig.fit(frame.pose, frame.feet, frame.flex, handInFrame(frame))
 }
 
-export async function assemble(canvas, base, key = 'guards') {
+export async function assemble(canvas, base, key = 'guards', fit = false) {
   const renderer = new T.WebGLRenderer({
     canvas,
     antialias: true,
@@ -24,6 +25,8 @@ export async function assemble(canvas, base, key = 'guards') {
   })
   const scene = new T.Scene()
   const [model, maps] = await Promise.all([readAsset(base, key), textiles(base)])
+  if (fit) fitGlove(model)
+  if (fit === 'wrap') padSleeve(model)
   const lights = { ...daylight(), ...maps }
   const cast = new SunMap(lights)
   const director = new Director()
