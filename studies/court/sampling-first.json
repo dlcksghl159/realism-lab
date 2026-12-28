@@ -1,0 +1,989 @@
+{
+  "stats": {
+    "samples": {
+      "ref": 0,
+      "light": 0,
+      "rough": 0,
+      "soft": 0,
+      "ms2": 2,
+      "ms4": 4,
+      "damp": 4,
+      "rough4": 4,
+      "soft4": 4,
+      "soft2": 2,
+      "blend": 4,
+      "mix4": 4,
+      "low": 0,
+      "grid": 0,
+      "grid2": 2,
+      "grid4": 4,
+      "fold": 0
+    },
+    "hdr": true,
+    "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "error": 0
+  },
+  "options": {},
+  "runs": [
+    {
+      "name": "side",
+      "config": {
+        "w": 568,
+        "h": 320,
+        "t": 142,
+        "margins": [
+          0.055,
+          0.140625,
+          0.055,
+          0.242578
+        ]
+      },
+      "result": {
+        "light": {
+          "person": {
+            "frames": 8,
+            "pixels": 16679,
+            "absolute": 13.6743,
+            "bias": -5.432,
+            "change": 15.1895,
+            "contrast": 1.3183,
+            "gradient": 19.4174
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 10330,
+            "absolute": 17.1598,
+            "bias": -7.0082,
+            "change": 19.1952,
+            "contrast": 1.3197,
+            "gradient": 23.7892
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 1102,
+            "absolute": 11.1959,
+            "bias": -6.3661,
+            "change": 14.0847,
+            "contrast": 1.7806,
+            "gradient": 17.9978
+          }
+        },
+        "rough": {
+          "person": {
+            "frames": 8,
+            "pixels": 16679,
+            "absolute": 13.6795,
+            "bias": -6.4984,
+            "change": 14.6348,
+            "contrast": 1.2774,
+            "gradient": 19.0074
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 10330,
+            "absolute": 17.0448,
+            "bias": -8.475,
+            "change": 18.2857,
+            "contrast": 1.2692,
+            "gradient": 23.0459
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 1102,
+            "absolute": 11.2055,
+            "bias": -6.4423,
+            "change": 14.0442,
+            "contrast": 1.7816,
+            "gradient": 18.0125
+          }
+        },
+        "soft": {
+          "person": {
+            "frames": 8,
+            "pixels": 16679,
+            "absolute": 11.2049,
+            "bias": -0.6207,
+            "change": 12.92,
+            "contrast": 1.0147,
+            "gradient": 14.4677
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 10330,
+            "absolute": 14.1205,
+            "bias": -0.9482,
+            "change": 16.4168,
+            "contrast": 0.9985,
+            "gradient": 17.8009
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 1102,
+            "absolute": 6.7083,
+            "bias": 1.041,
+            "change": 8.5985,
+            "contrast": 1.0464,
+            "gradient": 9.9426
+          }
+        },
+        "ms2": {
+          "person": {
+            "frames": 8,
+            "pixels": 16679,
+            "absolute": 11.6077,
+            "bias": -2.2417,
+            "change": 14.1764,
+            "contrast": 1.2806,
+            "gradient": 17.0381
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 10330,
+            "absolute": 14.3125,
+            "bias": -3.1617,
+            "change": 17.7713,
+            "contrast": 1.2747,
+            "gradient": 20.6607
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 1102,
+            "absolute": 5.9479,
+            "bias": -1.2052,
+            "change": 9.0328,
+            "contrast": 1.2595,
+            "gradient": 9.4159
+          }
+        },
+        "ms4": {
+          "person": {
+            "frames": 8,
+            "pixels": 16679,
+            "absolute": 8.9119,
+            "bias": -0.8139,
+            "change": 10.5181,
+            "contrast": 1.1889,
+            "gradient": 12.8123
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 10330,
+            "absolute": 10.8452,
+            "bias": -1.3358,
+            "change": 13.1222,
+            "contrast": 1.1858,
+            "gradient": 15.4407
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 1102,
+            "absolute": 3.992,
+            "bias": -1.0105,
+            "change": 5.8981,
+            "contrast": 1.1753,
+            "gradient": 6.4574
+          }
+        },
+        "damp": {
+          "person": {
+            "frames": 8,
+            "pixels": 16679,
+            "absolute": 8.8189,
+            "bias": -1.9511,
+            "change": 10.1779,
+            "contrast": 1.1596,
+            "gradient": 12.4226
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 10330,
+            "absolute": 10.7078,
+            "bias": -2.8335,
+            "change": 12.6416,
+            "contrast": 1.1497,
+            "gradient": 14.8993
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 1102,
+            "absolute": 4.4797,
+            "bias": -2.5092,
+            "change": 6.0345,
+            "contrast": 1.1923,
+            "gradient": 6.9023
+          }
+        },
+        "rough4": {
+          "person": {
+            "frames": 8,
+            "pixels": 16679,
+            "absolute": 8.6423,
+            "bias": -2.3577,
+            "change": 9.7528,
+            "contrast": 1.1328,
+            "gradient": 11.9531
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 10330,
+            "absolute": 10.4163,
+            "bias": -3.4905,
+            "change": 11.9778,
+            "contrast": 1.1196,
+            "gradient": 14.219
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 1102,
+            "absolute": 3.974,
+            "bias": -1.0528,
+            "change": 5.8389,
+            "contrast": 1.1747,
+            "gradient": 6.4135
+          }
+        },
+        "soft4": {
+          "person": {
+            "frames": 8,
+            "pixels": 16679,
+            "absolute": 8.6955,
+            "bias": 1.2349,
+            "change": 9.4909,
+            "contrast": 1.0142,
+            "gradient": 11.6351
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 10330,
+            "absolute": 10.5622,
+            "bias": 1.29,
+            "change": 11.821,
+            "contrast": 0.9933,
+            "gradient": 13.9547
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 1102,
+            "absolute": 4.014,
+            "bias": 1.1433,
+            "change": 5.23,
+            "contrast": 0.9632,
+            "gradient": 6.4259
+          }
+        },
+        "soft2": {
+          "person": {
+            "frames": 8,
+            "pixels": 16679,
+            "absolute": 10.3636,
+            "bias": 0.6812,
+            "change": 12.2497,
+            "contrast": 1.0429,
+            "gradient": 13.9276
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 10330,
+            "absolute": 12.7678,
+            "bias": 0.4998,
+            "change": 15.3471,
+            "contrast": 1.021,
+            "gradient": 16.8853
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 1102,
+            "absolute": 5.6164,
+            "bias": 1.1806,
+            "change": 7.3431,
+            "contrast": 0.9991,
+            "gradient": 8.6203
+          }
+        },
+        "blend": {
+          "person": {
+            "frames": 8,
+            "pixels": 16679,
+            "absolute": 8.213,
+            "bias": -0.7392,
+            "change": 8.9559,
+            "contrast": 1.0073,
+            "gradient": 10.9982
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 10330,
+            "absolute": 9.8824,
+            "bias": -1.3921,
+            "change": 11.0158,
+            "contrast": 0.9832,
+            "gradient": 13.0801
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 1102,
+            "absolute": 3.8003,
+            "bias": 0.1344,
+            "change": 5.1551,
+            "contrast": 0.9954,
+            "gradient": 6.0305
+          }
+        },
+        "mix4": {
+          "person": {
+            "frames": 8,
+            "pixels": 16679,
+            "absolute": 8.2462,
+            "bias": -0.7831,
+            "change": 8.8704,
+            "contrast": 1.001,
+            "gradient": 10.9607
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 10330,
+            "absolute": 9.9197,
+            "bias": -1.4966,
+            "change": 10.8823,
+            "contrast": 0.9763,
+            "gradient": 13.0301
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 1102,
+            "absolute": 3.8233,
+            "bias": 0.771,
+            "change": 5.0593,
+            "contrast": 0.9815,
+            "gradient": 6.0768
+          }
+        },
+        "low": {
+          "person": {
+            "frames": 8,
+            "pixels": 16679,
+            "absolute": 11.1223,
+            "bias": -2.3114,
+            "change": 12.485,
+            "contrast": 1.0124,
+            "gradient": 14.2313
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 10330,
+            "absolute": 13.9075,
+            "bias": -3.2747,
+            "change": 15.676,
+            "contrast": 0.9917,
+            "gradient": 17.3441
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 1102,
+            "absolute": 6.7305,
+            "bias": 0.445,
+            "change": 8.666,
+            "contrast": 1.072,
+            "gradient": 9.9089
+          }
+        },
+        "grid": {
+          "person": {
+            "frames": 8,
+            "pixels": 16679,
+            "absolute": 5.8123,
+            "bias": -1.1255,
+            "change": 8.5583,
+            "contrast": 1.0922,
+            "gradient": 8.8185
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 10330,
+            "absolute": 7.3058,
+            "bias": -1.5038,
+            "change": 10.9219,
+            "contrast": 1.0925,
+            "gradient": 10.9192
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 1102,
+            "absolute": 3.1519,
+            "bias": -0.7272,
+            "change": 5.1437,
+            "contrast": 1.1293,
+            "gradient": 5.151
+          }
+        },
+        "grid2": {
+          "person": {
+            "frames": 8,
+            "pixels": 16679,
+            "absolute": 4.6832,
+            "bias": 0.0032,
+            "change": 6.4382,
+            "contrast": 1.0595,
+            "gradient": 6.9532
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 10330,
+            "absolute": 5.7409,
+            "bias": -0.3299,
+            "change": 8.16,
+            "contrast": 1.0523,
+            "gradient": 8.4949
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 1102,
+            "absolute": 2.2926,
+            "bias": -0.0576,
+            "change": 3.5226,
+            "contrast": 1.019,
+            "gradient": 3.7731
+          }
+        },
+        "grid4": {
+          "person": {
+            "frames": 8,
+            "pixels": 16679,
+            "absolute": 4.4738,
+            "bias": 0.328,
+            "change": 5.8206,
+            "contrast": 1.034,
+            "gradient": 6.5799
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 10330,
+            "absolute": 5.4323,
+            "bias": 0.1511,
+            "change": 7.3138,
+            "contrast": 1.0277,
+            "gradient": 7.9753
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 1102,
+            "absolute": 1.8927,
+            "bias": -0.0335,
+            "change": 2.7695,
+            "contrast": 1.0077,
+            "gradient": 3.1206
+          }
+        },
+        "fold": {
+          "person": {
+            "frames": 8,
+            "pixels": 16679,
+            "absolute": 5.6163,
+            "bias": -0.8839,
+            "change": 7.7461,
+            "contrast": 0.9959,
+            "gradient": 8.0928
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 10330,
+            "absolute": 7.0251,
+            "bias": -1.3296,
+            "change": 9.7594,
+            "contrast": 0.9831,
+            "gradient": 9.9334
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 1102,
+            "absolute": 3.0796,
+            "bias": 0.3246,
+            "change": 4.6682,
+            "contrast": 1.0081,
+            "gradient": 4.9147
+          }
+        }
+      }
+    },
+    {
+      "name": "open",
+      "config": {
+        "w": 360,
+        "h": 640,
+        "t": 194,
+        "margins": [
+          0.035,
+          0.093,
+          0.035,
+          0.38833
+        ]
+      },
+      "result": {
+        "light": {
+          "person": {
+            "frames": 8,
+            "pixels": 13960,
+            "absolute": 13.7632,
+            "bias": -5.1491,
+            "change": 15.0458,
+            "contrast": 1.3214,
+            "gradient": 19.3712
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 8371,
+            "absolute": 17.3618,
+            "bias": -6.7261,
+            "change": 19.1809,
+            "contrast": 1.3195,
+            "gradient": 23.7914
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 504,
+            "absolute": 14.3153,
+            "bias": -5.4961,
+            "change": 15.3532,
+            "contrast": 1.5668,
+            "gradient": 18.5641
+          }
+        },
+        "rough": {
+          "person": {
+            "frames": 8,
+            "pixels": 13960,
+            "absolute": 13.7882,
+            "bias": -6.1657,
+            "change": 14.5761,
+            "contrast": 1.2842,
+            "gradient": 19.0338
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 8371,
+            "absolute": 17.2411,
+            "bias": -8.127,
+            "change": 18.3617,
+            "contrast": 1.2711,
+            "gradient": 23.1078
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 504,
+            "absolute": 14.3176,
+            "bias": -5.7348,
+            "change": 15.2515,
+            "contrast": 1.55,
+            "gradient": 18.457
+          }
+        },
+        "soft": {
+          "person": {
+            "frames": 8,
+            "pixels": 13960,
+            "absolute": 11.2131,
+            "bias": -0.5639,
+            "change": 12.8479,
+            "contrast": 1.022,
+            "gradient": 14.3002
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 8371,
+            "absolute": 14.307,
+            "bias": -1.0025,
+            "change": 16.6184,
+            "contrast": 1.008,
+            "gradient": 17.8082
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 504,
+            "absolute": 9.5803,
+            "bias": 0.5485,
+            "change": 11.4377,
+            "contrast": 1.1198,
+            "gradient": 11.9
+          }
+        },
+        "ms2": {
+          "person": {
+            "frames": 8,
+            "pixels": 13960,
+            "absolute": 11.5768,
+            "bias": -2.1611,
+            "change": 13.8654,
+            "contrast": 1.2782,
+            "gradient": 16.8528
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 8371,
+            "absolute": 14.353,
+            "bias": -3.3281,
+            "change": 17.5711,
+            "contrast": 1.2759,
+            "gradient": 20.5723
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 504,
+            "absolute": 8.5434,
+            "bias": -1.1735,
+            "change": 11.8925,
+            "contrast": 1.2155,
+            "gradient": 12.3182
+          }
+        },
+        "ms4": {
+          "person": {
+            "frames": 8,
+            "pixels": 13960,
+            "absolute": 8.842,
+            "bias": -0.699,
+            "change": 10.2643,
+            "contrast": 1.187,
+            "gradient": 12.6178
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 8371,
+            "absolute": 10.846,
+            "bias": -1.5111,
+            "change": 13.0253,
+            "contrast": 1.1869,
+            "gradient": 15.3753
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 504,
+            "absolute": 5.7408,
+            "bias": -0.3708,
+            "change": 8.0884,
+            "contrast": 1.1641,
+            "gradient": 8.7191
+          }
+        },
+        "damp": {
+          "person": {
+            "frames": 8,
+            "pixels": 13960,
+            "absolute": 8.7012,
+            "bias": -1.6808,
+            "change": 9.9266,
+            "contrast": 1.1592,
+            "gradient": 12.2008
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 8371,
+            "absolute": 10.6622,
+            "bias": -2.8052,
+            "change": 12.5379,
+            "contrast": 1.1514,
+            "gradient": 14.7962
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 504,
+            "absolute": 5.811,
+            "bias": -1.4781,
+            "change": 7.9293,
+            "contrast": 1.1749,
+            "gradient": 8.6121
+          }
+        },
+        "rough4": {
+          "person": {
+            "frames": 8,
+            "pixels": 13960,
+            "absolute": 8.6026,
+            "bias": -2.1633,
+            "change": 9.557,
+            "contrast": 1.1362,
+            "gradient": 11.8245
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 8371,
+            "absolute": 10.4239,
+            "bias": -3.5898,
+            "change": 11.9251,
+            "contrast": 1.1239,
+            "gradient": 14.1905
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 504,
+            "absolute": 5.6055,
+            "bias": -0.7713,
+            "change": 7.7622,
+            "contrast": 1.1411,
+            "gradient": 8.3588
+          }
+        },
+        "soft4": {
+          "person": {
+            "frames": 8,
+            "pixels": 13960,
+            "absolute": 8.511,
+            "bias": 1.284,
+            "change": 9.2017,
+            "contrast": 1.0187,
+            "gradient": 11.298
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 8371,
+            "absolute": 10.372,
+            "bias": 1.0063,
+            "change": 11.6599,
+            "contrast": 1.0009,
+            "gradient": 13.6688
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 504,
+            "absolute": 5.4185,
+            "bias": 1.2506,
+            "change": 6.7993,
+            "contrast": 1.0088,
+            "gradient": 7.5183
+          }
+        },
+        "soft2": {
+          "person": {
+            "frames": 8,
+            "pixels": 13960,
+            "absolute": 10.1896,
+            "bias": 0.6848,
+            "change": 11.8594,
+            "contrast": 1.0465,
+            "gradient": 13.5666
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 8371,
+            "absolute": 12.5937,
+            "bias": 0.196,
+            "change": 15.0747,
+            "contrast": 1.0284,
+            "gradient": 16.5553
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 504,
+            "absolute": 7.6545,
+            "bias": 0.8514,
+            "change": 10.0523,
+            "contrast": 1.03,
+            "gradient": 10.3017
+          }
+        },
+        "blend": {
+          "person": {
+            "frames": 8,
+            "pixels": 13960,
+            "absolute": 8.08,
+            "bias": -0.5304,
+            "change": 8.727,
+            "contrast": 1.0139,
+            "gradient": 10.7303
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 8371,
+            "absolute": 9.7584,
+            "bias": -1.4839,
+            "change": 10.9136,
+            "contrast": 0.9913,
+            "gradient": 12.8654
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 504,
+            "absolute": 5.2025,
+            "bias": 0.2387,
+            "change": 6.6968,
+            "contrast": 1.0294,
+            "gradient": 7.3447
+          }
+        },
+        "mix4": {
+          "person": {
+            "frames": 8,
+            "pixels": 13960,
+            "absolute": 8.1075,
+            "bias": -0.6265,
+            "change": 8.6572,
+            "contrast": 1.0089,
+            "gradient": 10.6881
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 8371,
+            "absolute": 9.7695,
+            "bias": -1.6619,
+            "change": 10.7989,
+            "contrast": 0.9856,
+            "gradient": 12.7929
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 504,
+            "absolute": 5.2281,
+            "bias": 0.501,
+            "change": 6.681,
+            "contrast": 1.0205,
+            "gradient": 7.3272
+          }
+        },
+        "low": {
+          "person": {
+            "frames": 8,
+            "pixels": 13960,
+            "absolute": 11.134,
+            "bias": -2.1452,
+            "change": 12.4815,
+            "contrast": 1.0239,
+            "gradient": 14.1185
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 8371,
+            "absolute": 14.0635,
+            "bias": -3.1878,
+            "change": 15.9438,
+            "contrast": 1.0037,
+            "gradient": 17.4011
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 504,
+            "absolute": 9.894,
+            "bias": -0.4274,
+            "change": 11.7343,
+            "contrast": 1.1493,
+            "gradient": 12.3241
+          }
+        },
+        "grid": {
+          "person": {
+            "frames": 8,
+            "pixels": 13960,
+            "absolute": 5.8558,
+            "bias": -1.0406,
+            "change": 8.6369,
+            "contrast": 1.0946,
+            "gradient": 8.8827
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 8371,
+            "absolute": 7.5135,
+            "bias": -1.5087,
+            "change": 11.2636,
+            "contrast": 1.0998,
+            "gradient": 11.2203
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 504,
+            "absolute": 5.8883,
+            "bias": -0.9821,
+            "change": 9.7405,
+            "contrast": 1.1366,
+            "gradient": 8.8625
+          }
+        },
+        "grid2": {
+          "person": {
+            "frames": 8,
+            "pixels": 13960,
+            "absolute": 4.6296,
+            "bias": 0.0653,
+            "change": 6.3561,
+            "contrast": 1.0596,
+            "gradient": 6.8549
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 8371,
+            "absolute": 5.7861,
+            "bias": -0.3248,
+            "change": 8.2071,
+            "contrast": 1.0577,
+            "gradient": 8.5386
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 504,
+            "absolute": 3.5404,
+            "bias": 0.0384,
+            "change": 5.2152,
+            "contrast": 1.0351,
+            "gradient": 5.285
+          }
+        },
+        "grid4": {
+          "person": {
+            "frames": 8,
+            "pixels": 13960,
+            "absolute": 4.4543,
+            "bias": 0.5519,
+            "change": 5.8198,
+            "contrast": 1.0293,
+            "gradient": 6.5051
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 8371,
+            "absolute": 5.4957,
+            "bias": 0.2364,
+            "change": 7.4289,
+            "contrast": 1.0285,
+            "gradient": 8.0757
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 504,
+            "absolute": 3.7829,
+            "bias": 0.3637,
+            "change": 5.4588,
+            "contrast": 0.9964,
+            "gradient": 5.692
+          }
+        },
+        "fold": {
+          "person": {
+            "frames": 8,
+            "pixels": 13960,
+            "absolute": 5.592,
+            "bias": -0.808,
+            "change": 7.8331,
+            "contrast": 1.0042,
+            "gradient": 8.0856
+          },
+          "metal": {
+            "frames": 8,
+            "pixels": 8371,
+            "absolute": 7.1068,
+            "bias": -1.3468,
+            "change": 10.0816,
+            "contrast": 0.9935,
+            "gradient": 10.0819
+          },
+          "steel": {
+            "frames": 8,
+            "pixels": 504,
+            "absolute": 5.5183,
+            "bias": -0.3634,
+            "change": 8.9943,
+            "contrast": 1.0603,
+            "gradient": 8.1234
+          }
+        }
+      }
+    }
+  ]
+}
