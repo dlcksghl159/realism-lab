@@ -23,6 +23,7 @@ b.ratio = 0
 const bias = value(0),
   width = value(0),
   soft = value(0),
+  trim=value(0),
   coarse = value(0)
 const inject = (s, a, b) => {
   if (!s.includes(a)) throw Error('Missing instrumentation hook ' + a)
@@ -46,9 +47,9 @@ for (const mesh of scene.children) {
   m.fragmentShader = s
   m.needsUpdate = true
 }
-Object.assign(post.uniforms, { edgeBias: bias, shiftLod: width, soften: soft })
+Object.assign(post.uniforms, { edgeBias: bias, shiftLod: width, soften: soft, capTrim:trim })
 post.fragmentShader = inject(
-  'uniform float edgeBias;uniform float shiftLod;uniform float soften;\n' + post.fragmentShader,
+  'uniform float edgeBias;uniform float shiftLod;uniform float soften;uniform float capTrim;\n' + post.fragmentShader,
   'return textureLod(frame,uv,lod).rgb/storage;',
   `
   vec3 v=textureLod(frame,uv,lod+shiftLod).rgb/storage;
@@ -65,7 +66,16 @@ post.fragmentShader = inject(
     vec3 l=vec3(.2126,.7152,.0722);
     float y=dot(l,c), q=dot(l,avg);
     float k=abs(y-q)/(.038+y+q);
-    c=mix(c,avg,soften*smoothstep(.08,.6,k));
+    float f=soften*smoothstep(.08,.6,k);
+    float t=abs(capTrim);
+    if(capTrim>10.) {
+      float hi=capTrim-10.;
+      f*=(1.+2.*y)/(1.+2.*mix(q,y,f));
+      f*=mix(1.,.27,smoothstep(.16,.6,min(y,q)*hi));
+    }
+    else if(capTrim>=0.)f/=1.+t*max(y,q);
+    else f*=(1.+t*y)/(1.+t*mix(q,y,f));
+    c=mix(c,avg,f);
   }
   if(glare>0.){`,
 )
@@ -136,6 +146,20 @@ const runs = {
   grid2: { n: 2, aa: 2 },
   grid4: { n: 2, aa: 4 },
   fold: { n: 2, smooth: 0.18, rough: 0.57 },
+  cap4:{aa:4,smooth:.34,rough:1,trim:.55},
+  cap:{smooth:.49,rough:1,trim:.55},
+  capHigh4:{aa:4,smooth:.36,rough:1,trim:1.23},
+  capHigh:{smooth:.53,rough:1,trim:1.23},
+  wt4:{aa:4,smooth:.32,rough:1,trim:-.71},
+  wt:{smooth:.46,rough:1,trim:-.71},
+  wtHigh4:{aa:4,smooth:.34,rough:1,trim:-2},
+  wtHigh:{smooth:.48,rough:1,trim:-2},
+  protect4:{aa:4,smooth:.33,rough:1,trim:11},
+  protect:{smooth:.47,rough:1,trim:11},
+  preserve4:{aa:4,smooth:.33,rough:1,trim:12},
+  preserve:{smooth:.47,rough:1,trim:12},
+  shape4:{aa:4,smooth:.33,rough:1,trim:14},
+  shape:{smooth:.47,rough:1,trim:14},
   ref: { n: 4 },
   ref8: { n: 8 },
 }
@@ -145,6 +169,7 @@ function show(kind, x = 0, y = 0) {
   const image = target(n, aa)
   bias.value = weight
   width.value = Math.log2(n)
+  trim.value=runs[kind].trim??0
   soft.value = smooth
   coarse.value = rough
   r.setRenderTarget(image)
@@ -210,11 +235,12 @@ function measure(config, options = {}) {
   const { w, h, t, motion = 0, step = [0.25, 0.125], count = 8 } = config
   const offsets = Array.from({ length: count }, (_, i) => step.map((v) => (i - (count - 1) / 2) * v))
   const ref = options.ref || 'ref'
-  const kinds = options.kinds || Object.keys(runs).filter((k) => k !== 'ref' && k !== 'ref8')
+  const kinds = options.kinds || Object.keys(runs).slice(0,16)
   setup(config)
   const a = new Uint8Array(w * h * 4),
     c = new Uint8Array(w * h * 4)
   const region = regions(config, offsets)
+  if (options.world) region.world = Uint8Array.from(region.person, (v) => (v ? 0 : 1))
   if (motion) setup(config)
   function get(k, x, y, bytes) {
     show(k, x, y)
