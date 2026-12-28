@@ -35,6 +35,7 @@ Read only the relevant pages. Prefer fixing lost information at its source.
 | Camera cuts through walls or hides the goal | Plot the near-plane corners and recheck the smoothed pose. | [Camera clearance](references/camera.md) |
 | HUD is hard to read or menus lose focus | Check the brightest and darkest backgrounds, enlarged text and a complete device-only run. | [Text and focus](references/hud.md#check-the-background-under-the-letters) |
 | Waypoint hides the player or jumps across the screen | Project the carried item and arrow. Count gaps as well as overlaps. | [Place a marker](references/hud.md#place-one-world-marker) |
+| A guard ignores a visible target or detects a player after cover | Compare actual exposed pixels with sight checks. Shift a peek by every sensing phase. | [Partial cover and alert timing](references/detection.md) |
 | A guard tracks through a wall or forgets a noise | Change only the hidden route. Compare aim and UI until the next observation. Check response separately. | [NPC evidence](references/actors.md) |
 | Chasing actor stalls, steps back or moves after reset | Compare the submission pose with the pose on reply. Keep the target moving and the requests delayed. | [Path following](references/path.md) |
 | Weak impact, late sound, implausible reaction | Record contact, state, sound, pose, aim and recovery on a common timeline. | [Feedback and actors](references/play.md#feedback-sound-and-animation) |
@@ -69,6 +70,8 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 
 | Tool | Purpose | Extras |
 | --- | --- | --- |
+| `scripts/sight.py` | [Pick points on the actual surface](references/detection.md#choose-surface-points-offline) | NumPy |
+| `scripts/exposure.mjs` | [Integrate nine observations and confirm a first alert](references/detection.md#make-the-last-tick-count) | JavaScript modules |
 | `scripts/witness.py` | [Check two hidden routes](references/actors.md#fork-a-recording) | None |
 | `scripts/track.mjs`, `track_xz.gd`, `TrackXZ.cs`, `track_xz.hpp` | [Finite memory for delivered reports](references/actors.md#one-example-of-finite-memory) | JavaScript, Godot 4.8, C# or C++17 |
 | `scripts/route_queue.gd` | [Keep a valid route while waiting for the next](references/path.md#godot-queue-example) | Godot 4.8 |

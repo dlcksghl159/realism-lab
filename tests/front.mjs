@@ -9,9 +9,19 @@ const b = await chromium.launch({ args: ['--disable-accelerated-2d-canvas'] })
 const errors = []
 try {
   const ctx = await b.newContext({
-    permissions: ['clipboard-read', 'clipboard-write'],
     locale: 'ko-KR',
     reducedMotion: 'reduce',
+  })
+  await ctx.addInitScript(() => {
+    let value = ''
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async (s) => {
+          value = String(s)
+        },
+        readText: async () => value,
+      },
+    })
   })
   const p = await ctx.newPage()
   const q = (s) => p.locator(s)
@@ -97,7 +107,7 @@ try {
   await p.keyboard.press('Escape')
   await q('dialog').waitFor({ state: 'hidden' })
   const prompts = new Set()
-  assert.equal(await q('[data-topic]').count(), 4)
+  assert.equal(await q('[data-topic]').count(), 5)
   for (const button of await q('[data-page]').all()) {
     const group = await button.getAttribute('data-group')
     if (await button.isHidden()) await q('[data-topic=' + group + ']').click()
@@ -118,12 +128,12 @@ try {
     )
     assert.equal(await p.evaluate(() => navigator.clipboard.readText()), prompt)
   }
-  assert.equal(prompts.size, 20)
+  assert.equal(prompts.size, 25)
   await p.reload()
   await p.waitForFunction(
-    () => document.querySelector('[data-page=cost]').getAttribute('aria-pressed') === 'true',
+    () => document.querySelector('[data-page=chase]').getAttribute('aria-pressed') === 'true',
   )
-  assert.equal(await q('#place').innerText(), '20 / 20')
+  assert.equal(await q('#place').innerText(), '25 / 25')
   assert.equal(await q('.cases > a').count(), 12)
   for (const k of ['mesh.html', 'lens.html', 'dispatch.html', 'play/', 'farwater.html'])
     assert.equal(await q('.cases a[href="' + k + '"]').count(), 1)
@@ -137,7 +147,7 @@ try {
   assert.equal(new URL(p.url()).pathname, new URL('lab.html', base).pathname)
   assert.deepEqual(errors, [])
   console.log(
-    'Checked 14 widths, both lighting states, twenty prompts, video playback, install and archive links',
+    'Checked 14 widths, both lighting states, 25 prompts, video playback, install and archive links',
   )
 } finally {
   await b.close()

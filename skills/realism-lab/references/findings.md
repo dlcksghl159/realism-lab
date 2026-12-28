@@ -2,6 +2,10 @@
 
 These are prior studies in [Realism Lab](https://github.com/dlcksghl159/realism-lab/tree/main/studies). Do not present them as measurements of the current project. Use them to choose a test or a stopping condition.
 
+## Partial cover and a late alert
+
+[Move the rails](https://dlcksghl159.github.io/realism-lab/sight.html). Nine surface samples reduced average area error in 349 of 384 views compared to a 3 × 3 grid, yet missed a 67% visible battery. Staggering the positions helped on new rails but increased alert changes in a turn. [One final confirmation](https://dlcksghl159.github.io/realism-lab/sight.html#timing) removed 7,053 detections at zero visible area in a simulation. Losses increased from 856 to 3,782. Refreshing on a world event recovered binary timing and introduced new partial-cover errors. Check the [signal and cost](detection.md).
+
 ## When a pursuit breaks
 
 The [hidden paths](https://github.com/dlcksghl159/realism-lab/tree/main/studies/watch) exposed steering, aim and UI that depended on unsensed coordinates. The same check accepted a silent actor. Verify reactions independently. In [moving trials](https://github.com/dlcksghl159/realism-lab/blob/main/studies/watch/moving.md), a stale return moved the guard a median 7.44 m after 96 delayed resets. A request number prevented that. Changing the number for every new position then prevented movement in all 576 [continuous pursuit trials](https://github.com/dlcksghl159/realism-lab/blob/main/studies/watch/follow.md). A queue and a checked join reached all 576 on this flat floor. A 30 cm rule also reached all 192 one-tick deliveries with fewer overall queries. Keep the old engagement distinct from a new observation in this one.

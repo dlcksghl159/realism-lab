@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Can they see you? · Realism Lab</title>
+    <meta
+      name="description"
+      content="Move the cover, change a guard's sight checks and try to escape one tick before detection. Three interactive game AI experiments."
+    />
+    <meta name="theme-color" content="#0b1316" />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/sight.html" />
+    <meta property="og:title" content="Can they see you? · Realism Lab" />
+    <meta
+      property="og:description"
+      content="The battery is 67% visible. All nine checks miss it. Try three game AI experiments."
+    />
+    <meta property="og:url" content="https://dlcksghl159.github.io/realism-lab/sight.html" />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/media/watch/sight.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/barlow.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="media/watch/battery.webp" as="image" />
+    <link rel="stylesheet" href="sight.css" />
+    <script type="module" src="sight.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#patterns">Skip to controls</a>
+    <svg class="defs" aria-hidden="true">
+      <symbol id="upRight" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <path d="m8 16 8-8M5 10l-2 2a6.4 6.4 0 0 0 9 9l3-3m4-4 2-2a6.4 6.4 0 0 0-9-9L9 6" />
+      </symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.5 7M4 4v7h7" /></symbol>
+      <symbol id="eye" viewBox="0 0 24 24">
+        <path d="M1 12C6 2 18 2 23 12 18 22 6 22 1 12Z" />
+        <circle cx="12" cy="12" r="3.5" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path d="m6 3 14 9-14 9Z" stroke="none" fill="currentColor" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24">
+        <path d="M6 4h4v16H6zm8 0h4v16h-4z" stroke="none" fill="currentColor" />
+      </symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" /></symbol>
+    </svg>
+    <header class="wrap bar">
+      <a href="./" class="brand"><img alt="" width="32" height="32" src="mark.svg" />Realism Lab</a>
+      <nav aria-label="Experiments">
+        <a href="#sight">Sight</a><a href="#timing">Timing</a><a href="#pursuit">Pursuit</a>
+      </nav>
+      <a class="ext" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/watch"
+        >Research <svg aria-hidden="true"><use href="#upRight" /></svg
+      ></a>
+    </header>
+    <main>
+      <noscript
+        >Enable JavaScript to try the experiments. The research link includes the results and source
+        data.</noscript
+      >
+      <p class="wrap" hidden id="error" role="alert"></p>
+      <section id="sight" class="wrap" aria-labelledby="heading">
+        <div class="edition">
+          <div>
+            <p class="rubric">Game AI <i></i> 01 / Sight</p>
+            <h1 id="heading">Can they see you?</h1>
+          </div>
+          <p class="intro">
+            In the first setup the battery is 67% visible. All nine checks miss it. Switch from Surface
+            to Spread, then move the cover.
+          </p>
+        </div>
+        <div class="lab">
+          <div class="viewport">
+            <canvas
+              width="1040"
+              height="820"
+              id="studio"
+              role="img"
+              aria-label="Battery seen from behind vertical rails"
+            ></canvas>
+            <div class="tools">
+              <div class="key"><span>Clear</span><span>Blocked</span></div>
+              <button id="reveal" aria-pressed="false">
+                <svg aria-hidden="true"><use href="#eye" /></svg><span>X-ray</span>
+              </button>
+            </div>
+            <div class="subjects" role="group" aria-label="Target">
+              <button data-subject="0" aria-pressed="true">
+                <img src="media/watch/battery.webp" width="40" height="40" alt="" />Battery
+              </button>
+              <button data-subject="1" aria-pressed="false">
+                <img src="media/watch/skipper.webp" width="40" height="40" alt="" />Skipper
+              </button>
+              <button data-subject="2" aria-pressed="false">
+                <img src="media/watch/lifeboat.webp" width="40" height="40" alt="" />Boat
+              </button>
+            </div>
+          </div>
+          <div class="bench" id="patterns">
+            <div class="scores" aria-live="polite" aria-atomic="true">
+              <div>
+                <span>Visible area</span><strong id="actual">67%</strong
+                ><small id="areaData">Silhouette</small>
+              </div>
+              <div>
+                <span>Guard estimate</span><strong id="guess">0%</strong
+                ><small id="hitData">0 of 9 points clear</small>
+              </div>
+            </div>
+            <div class="label">
+              <span id="selection">Sight checks</span
+              ><button id="dots" aria-pressed="true">Hide points</button>
+            </div>
+            <div class="tabs" role="group" aria-labelledby="selection">
+              <button data-policy="0" aria-pressed="false">Chest</button>
+              <button data-policy="1" aria-pressed="false">Grid</button>
+              <button data-policy="2" aria-pressed="true">Surface</button>
+              <button data-policy="3" aria-pressed="false">Spread</button>
+            </div>
+            <p class="help" id="explain">
+              Nine points picked near the centres of equal areas on the model.
+            </p>
+            <div class="label">
+              <label for="cover">Cover</label>
+              <select id="cover">
+                <option>Door</option>
+                <option>Rising edge</option>
+                <option>Slant</option>
+                <option>Centre slit</option>
+                <option selected>Rails</option>
+                <option>Lattice</option>
+              </select>
+            </div>
+            <div class="label">
+              <label for="opening">Opening</label><output for="opening" id="gap">66.25%</output>
+            </div>
+            <input id="opening" type="range" min="0" max="39" value="26" />
+            <div class="row fine">
+              <button id="restart">
+                <svg aria-hidden="true"><use href="#reset" /></svg>Reset
+              </button>
+              <button class="share">
+                <svg aria-hidden="true"><use href="#link" /></svg><span>Copy view</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="below">
+          <p>
+            The reference counts unblocked pixels in the target’s silhouette. One clear line can see a
+            sliver of a coat. Nine can still miss an opening.
+          </p>
+          <a
+            class="ext"
+            href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/watch/sight.md"
+            >Compare 384 views <svg aria-hidden="true"><use href="#upRight" /></svg
+          ></a>
+        </div>
+      </section>
+      <section id="timing" aria-labelledby="timeTitle">
+        <div class="wrap">
+          <div class="edition">
+            <div>
+              <p class="rubric">Game AI <i></i> 02 / Timing</p>
+              <h2 id="timeTitle">One tick to hide</h2>
+            </div>
+            <p class="intro">
+              A full view for 36 ticks triggers an alert. Close the shutter one tick earlier. Can an old
+              observation still get you caught?
+            </p>
+          </div>
+          <div class="clocks">
+            <div class="record">
+              <div class="row status">
+                <button class="play" id="clockPlay" aria-label="Play the exposure">
+                  <svg aria-hidden="true"><use href="#play" /></svg>
+                </button>
+                <strong id="timeStatus">Covered</strong><span id="timeStamp"></span>
+              </div>
+              <div id="traces"></div>
+              <input
+                aria-label="Exposure replay tick"
+                type="range"
+                min="0"
+                max="143"
+                value="73"
+                id="clockTick"
+              />
+              <div class="row axis"><span>0 s</span><span>120 ticks / s</span><span>1.2 s</span></div>
+            </div>
+            <div class="settings">
+              <div class="label">
+                <label for="duration">Time in view</label
+                ><output for="duration" id="durationText"></output>
+              </div>
+              <input type="range" min="12" max="72" value="35" id="duration" />
+              <div class="label">
+                <label for="interval">Sample every</label>
+                <select id="interval">
+                  <option value="1">1 tick</option>
+                  <option value="3">3 ticks</option>
+                  <option value="6">6 ticks</option>
+                  <option value="12" selected>12 ticks</option>
+                  <option value="24">24 ticks</option>
+                </select>
+              </div>
+              <div class="label">
+                <label for="phase">Sample offset</label><output for="phase" id="phaseText"></output>
+              </div>
+              <input type="range" min="0" max="11" value="2" id="phase" />
+              <p id="tip" aria-live="polite"></p>
+              <div class="row fine">
+                <button id="resetClock">
+                  <svg aria-hidden="true"><use href="#reset" /></svg>Reset
+                </button>
+                <button class="share">
+                  <svg aria-hidden="true"><use href="#link" /></svg><span>Copy view</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="below">
+            <p>
+              Green marks time in view. Hold keeps the last reading. Confirm checks again before an
+              alert. Door event also samples when the shutter opens and closes. Replay runs at 30% speed.
+            </p>
+            <a
+              class="ext"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/watch/notice.md"
+              >Read the timing study <svg aria-hidden="true"><use href="#upRight" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section id="pursuit" class="wrap" aria-labelledby="pathTitle">
+        <div class="edition">
+          <div>
+            <p class="rubric">Game AI <i></i> 03 / Pursuit</p>
+            <h2 id="pathTitle">Keep up</h2>
+          </div>
+          <p class="intro">
+            Four guards chase the same target. Their path requests take time to arrive. Watch what
+            happens if they cancel every time the target moves.
+          </p>
+        </div>
+        <div class="tuning">
+          <div class="key"><span>Target</span><span>Guard</span><span>Glass case</span></div>
+          <label
+            >Speed
+            <select id="speed">
+              <option value="900">0.9 m/s</option>
+              <option value="1800" selected>1.8 m/s</option>
+            </select></label
+          >
+          <label
+            >Delay
+            <select id="delay">
+              <option value="1">1 tick</option>
+              <option value="3" selected>125 ms</option>
+              <option value="6">250 ms</option>
+            </select></label
+          >
+        </div>
+        <div class="paths" id="paths"></div>
+        <div class="row ticker">
+          <button class="play" id="routePlay" aria-label="Play all four paths">
+            <svg aria-hidden="true"><use href="#play" /></svg>
+          </button>
+          <input
+            type="range"
+            id="routeTick"
+            min="0"
+            max="239"
+            value="108"
+            aria-label="Pursuit replay tick"
+          />
+          <span id="seconds"></span>
+          <button class="share">
+            <svg aria-hidden="true"><use href="#link" /></svg><span>Copy view</span>
+          </button>
+        </div>
+        <div class="below">
+          <p>
+            Actual Godot positions at 24 Hz. A clear join lets the guard step onto a new route from its
+            current position. The other policies may throw the route away or turn back to its start.
+          </p>
+          <a
+            class="ext"
+            href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/watch/follow.md"
+            >See 2,304 runs <svg aria-hidden="true"><use href="#upRight" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="end">
+        <div class="wrap">
+          <h2>Try it in your game</h2>
+          <div>
+            <a class="start" href="https://github.com/dlcksghl159/realism-lab#install"
+              >Install the skill <svg aria-hidden="true"><use href="#next" /></svg
+            ></a>
+            <a
+              class="ext"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/actors.md"
+              >NPC guide <svg aria-hidden="true"><use href="#upRight" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap bar">
+      <a class="brand" href="./"><img src="mark.svg" alt="" width="28" height="28" />Realism Lab</a
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

@@ -73,7 +73,9 @@ export class Exposure {
     return Math.min(this.#limit, Math.max(0, this.#charge + change))
   }
 
-  step(tick, visible) {
+  /** refresh forces a fresh reading on an allowed world change. It never supplies a result. */
+  step(tick, visible, refresh = false) {
+    if (typeof refresh !== 'boolean') throw new TypeError('Expected a boolean refresh flag')
     if (!Number.isSafeInteger(tick) || tick !== this.#next)
       throw new RangeError('Advance once per fixed tick')
     if (typeof visible !== 'function') throw new TypeError('Expected a current visibility query')
@@ -84,12 +86,13 @@ export class Exposure {
       const group = offset / (this.#period / 3)
       scheduled = Number.isInteger(group) ? 0b001001001 << group : 0
     }
-    let bits = sample(scheduled, this.#held, visible)
+    const required = refresh ? ALL : scheduled
+    let bits = sample(required, this.#held, visible)
     let next = this.#propose(bits)
-    let extra = 0
-    if (this.#confirm && !this.#alert && next === this.#limit && scheduled !== ALL) {
+    let extra = population(required ^ scheduled)
+    if (this.#confirm && !this.#alert && next === this.#limit && required !== ALL) {
       // Replace stale points, then integrate this tick exactly once.
-      const missing = ALL ^ scheduled
+      const missing = ALL ^ required
       bits = sample(missing, bits, visible)
       next = this.#propose(bits)
       extra = population(missing)

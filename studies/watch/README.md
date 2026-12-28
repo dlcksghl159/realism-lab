@@ -6,6 +6,8 @@ This series follows one decision from observation through memory to a moving bod
 
 | Question | Challenge | Finding |
 | --- | --- | --- |
+| [Can a visible object disappear?](sight.md) | Change only the point pattern or bar spacing. | All nine checks missed a 67% visible battery. [Move the rails](https://dlcksghl159.github.io/realism-lab/sight.html). |
+| [Caught after hiding?](notice.md) | Close the shutter one tick early. | Checking again prevented late alerts in complete cover but lost genuine detections. [Try the delay](https://dlcksghl159.github.io/realism-lab/sight.html#timing). |
 | [Can hidden motion change a decision?](#two-hidden-turns) | Change the target behind the shutter. Plant four immediate faults and a delayed one. | The test caught all applicable faults. A guard doing nothing also passed isolation. |
 | [Can other runtimes reproduce the rule?](#four-implementations) | Delay reports, duplicate them, change order and reset during delivery. | Four implementations matched the independent schedule across 112,896 decisions each. |
 | [What happens after reset?](moving.md) | Let a route to an old goal arrive after a new decision. | An unguarded return moved the body a median 7.44 m after the delayed reset. |

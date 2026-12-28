@@ -76,8 +76,9 @@ These are measurements from specific scenes. [Rebuild the crossing](studies/dock
 
 | Symptom | Reproduce it | Bring it into your game |
 | --- | --- | --- |
+| A guard ignores a visible player | [Move the rails](https://dlcksghl159.github.io/realism-lab/sight.html) | [Compare a silhouette and nine checks](skills/realism-lab/references/detection.md) |
 | A guard sees through walls | [Change a hidden turn](studies/watch) | [Separate observations from guesses](skills/realism-lab/references/actors.md) |
-| A companion keeps walking back | [See four chase paths](studies/watch/follow.md) | [Check the old route origin](skills/realism-lab/references/path.md) |
+| A companion keeps walking back | [Replay four chases](https://dlcksghl159.github.io/realism-lab/sight.html#pursuit) | [Check the old route origin](skills/realism-lab/references/path.md) |
 | A jump disappears near an edge | [Delay a press](studies/route/handling.md) | [Queue one press per attempt](skills/realism-lab/references/controls.md#carry-a-short-press-to-a-fixed-tick) |
 | A key does two things | [Change a binding](https://dlcksghl159.github.io/realism-lab/route/) | [Resolve conflicts and restore profiles](skills/realism-lab/references/controls.md#change-bindings-safely) |
 | The camera snaps into the player | [Measure the turn](studies/route/camera.md) | [Test the lens and recovery](skills/realism-lab/references/camera.md) |
@@ -88,7 +89,7 @@ These are measurements from specific scenes. [Rebuild the crossing](studies/dock
 | Geometry pops | [Compare 64 views](https://dlcksghl159.github.io/realism-lab/mesh.html) | [Build a triangle budget](skills/realism-lab/references/geometry.md) |
 | Metal looks like plastic | [Change one channel](https://dlcksghl159.github.io/realism-lab/lab.html?scene=desk#compare) | [Audit the material](skills/realism-lab/references/surface.md) |
 
-[Browse the 20 prompts](https://dlcksghl159.github.io/realism-lab/#guide) · [Study index](studies) · [Read the 300 source notes](https://dlcksghl159.github.io/realism-lab/lab.html#library) · [Contribute a counterexample](CONTRIBUTING.md)
+[Browse the 25 prompts](https://dlcksghl159.github.io/realism-lab/#guide) · [Study index](studies) · [Read the 300 source notes](https://dlcksghl159.github.io/realism-lab/lab.html#library) · [Contribute a counterexample](CONTRIBUTING.md)
 
 ## Run it locally
 

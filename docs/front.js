@@ -156,6 +156,46 @@ const lessons = {
     'lab.html#motion',
     'Scrub the fan footage',
   ],
+  eyes: [
+    'Memory',
+    'What gave away the turn?',
+    'Hide behind a wall and turn left. Replay with a right turn. Keep the same sounds and random seed. If the guard picks a different goal before it gets another clue, inspect which position it read.',
+    'Replay two hidden exits behind the same wall. Hold cues and seed fixed. Find the first differing aim, marker, path request or body step. Check that the guard reacts when it sees me again.',
+    repo + 'studies/watch/README.md#two-hidden-turns',
+    'Compare two hidden turns',
+  ],
+  sight: [
+    'Sight',
+    'Where did the rays land?',
+    'A railing can hide every point in a regular grid. Keep the same rails and move the points across the target. Check the view from a second angle before you keep the change.',
+    'Compare a chest ray, a grid and visible surface samples at the same cover. Log complete misses with half the silhouette exposed. Rotate the view and count alert changes, too.',
+    'sight.html#sight',
+    'Move the sight points',
+  ],
+  suspicion: [
+    'Detection',
+    'How old was the last sighting?',
+    'A meter can keep filling after a door closes. Replay the same crossing at several offsets in the guard’s sampling cycle. Watch which policy raises the alarm on an empty view.',
+    'Record the last fresh observation and the first alert. Shift the sampling clock, then compare confirmation on alert with refreshing on door motion. Report missed detections and peak ray cost.',
+    'sight.html#timing',
+    'Slide the door timing',
+  ],
+  reset: [
+    'Navigation',
+    'Which request came back?',
+    'Delay the first route until after a reset. The old target is gone, but a late reply can still start the body moving. Check the request number again where the route becomes active.',
+    'Delay a path reply across a reset. Record request, return, activation and motion after reset. Reject stale replies and prove a fresh goal still works.',
+    repo + 'studies/watch/moving.md',
+    'Inspect a late route',
+  ],
+  chase: [
+    'Pursuit',
+    'Where does the new path start?',
+    'While a path is in flight, the companion can pass its first corner. Replaying from the old start sends it backwards. Compare that with joining further along, after checking the whole body fits.',
+    'Replay a moving target with delayed paths. Compare cancellation, a distance threshold, restarting and a swept join. Measure reversals, time to catch up and cuts through cover.',
+    'sight.html#pursuit',
+    'Race four pursuit rules',
+  ],
 }
 const pages = $$('[data-page]')
 const order = pages.map((b) => b.dataset.page)

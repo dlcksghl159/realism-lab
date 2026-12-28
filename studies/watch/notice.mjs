@@ -9,7 +9,9 @@ const inputs = JSON.parse(gunzipSync(readFileSync(here('shutter.json.gz'))))
 const results = []
 const duration = 288
 const source = new Int32Array(duration)
-function run(period, phase, stagger, confirm) {
+const events = new Uint8Array(duration)
+const refresh = process.argv.includes('--edges')
+function run(period, phase, stagger, confirm, delay = -1) {
   const guard = new Exposure({ fullTicks: 36, period, phase, stagger, confirm })
   let first = -1,
     cost = 0,
@@ -29,7 +31,7 @@ function run(period, phase, stagger, confirm) {
     seen = source[tick]
     used = 0
     const start = cost
-    const data = guard.step(tick, point)
+    const data = guard.step(tick, point, delay >= 0 && events[tick - delay] === 1)
     if (data.detected) {
       assert.equal(first, -1)
       first = tick
@@ -45,20 +47,29 @@ function run(period, phase, stagger, confirm) {
 for (const [name, yaw, tilt, n, clip, size, frames] of inputs) {
   source.fill(0)
   for (let i = 0; i < frames.length; i++) source[i + 37] = frames[i][1]
+  events.fill(0)
+  events[37] = 1
+  events[37 + frames.length] = 1
+  if (clip === 'Split') {
+    events[37 + Math.floor(n / 2)] = 1
+    events[55 + Math.floor(n / 2)] = 1
+  }
   const row = []
   for (const period of [1, 3, 6, 12, 24]) {
     for (let phase = 0; phase < period; ++phase) {
-      row.push([
-        run(period, phase, false, false),
-        run(period, phase, false, true),
-        run(period, phase, true, false),
-        run(period, phase, true, true),
-      ])
+      if (refresh) row.push([0, 1, 3, 12].map((delay) => run(period, phase, false, true, delay)))
+      else
+        row.push([
+          run(period, phase, false, false),
+          run(period, phase, false, true),
+          run(period, phase, true, false),
+          run(period, phase, true, true),
+        ])
     }
   }
   results.push(row)
 }
-const dest = here('notice-runs.json.gz')
+const dest = here(refresh ? 'refresh-runs.json.gz' : 'notice-runs.json.gz')
 const raw = Buffer.from(JSON.stringify(results) + '\n')
 if (process.argv.includes('--write')) writeFileSync(dest, gzipSync(raw, { level: 9 }))
 assert.ok(gunzipSync(readFileSync(dest)).equals(raw))

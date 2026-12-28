@@ -91,6 +91,11 @@ CHECKS = (
     "studies/watch/ready.py",
     "studies/watch/follow.py",
     "studies/watch/figure.py",
+    "studies/watch/sight_score.py",
+    "studies/watch/orbit_score.py",
+    "studies/watch/notice_score.py",
+    "studies/watch/refresh.py",
+    "studies/watch/web_data.py",
 )
 
 

@@ -15,6 +15,7 @@ CONTENTS = (
     "references/camera.md",
     "references/contact.md",
     "references/controls.md",
+    "references/detection.md",
     "references/environment.md",
     "references/evidence.md",
     "references/findings.md",
