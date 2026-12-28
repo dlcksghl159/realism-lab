@@ -15,6 +15,19 @@ A player missed a deflection. Pause on the **last frame from which a valid respo
 
 Change one thing and rerun the same input. A rail moved out of one view can hide the same target after a circling move. Recheck the smallest viewport, brightest and darkest backdrops, a mirrored direction, repeated attempts and the first turn after a camera cut. Check for a false positive too. Can a harmless animation be mistaken for the warning?
 
+## When dressing the scene changes the result
+
+On a fixed replay capture a four-way comparison. Keep the base world in every case. Toggle the new props separately for color and shadow passes.
+
+| New props | New shadows | What to inspect |
+| --- | --- | --- |
+| Hidden | Off | Baseline angle and cue size |
+| Visible | Off | Similar shapes, reflections, bloom and competing detail |
+| Hidden | On | A moving subject crossing light and shade |
+| Visible | On | The real route, with both effects together |
+
+Refresh baked or cached data deliberately. A renderer can keep a hidden prop in a reflection, shadow atlas or indirect light cache. Lock exposure for the diagnosis, then repeat with production exposure. Label any passes that still travel together. If geometry survived just as well in all four, inspect local contrast before moving the camera. If only the combined scene fails, changing either setting may suffice. Check both in the [courtyard comparison](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/garden.md).
+
 ## Measure one frame
 
 Use this when a visible shape has a clear owner. This works for a small ledge, moving ball, racing gate, pickup, steering needle or weapon.
