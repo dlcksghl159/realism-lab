@@ -44,14 +44,14 @@ export function swordFrame(az, el, roll) {
   return xyz(across, top, blade)
 }
 
-export function upper(p) {
+export function upper(p, fixed) {
   const pelvis = v(p[7], p[0], p[6])
   const hipYaw = angles(0, p[1])
   const center = on(pelvis, hipYaw, 0, 0.178, 0)
   const torso = angles(p[3], p[2], p[4])
-  const hand = swordFrame(p[11], p[12], p[13])
+  const hand = fixed?.q ?? swordFrame(p[11], p[12], p[13])
   const base = on(center, torso, -0.222, 0.283, 0)
-  const wrist = on(vec(p, 8), hand, 0, 0.081, -0.008)
+  const wrist = on(fixed?.p ?? vec(p, 8), hand, 0, 0.081, -0.008)
   const arm = chain(base, wrist, vec(p, 17), 0.307, 0.263)
   const grip = on(arm.end, hand, 0, -0.081, 0.008)
   return { pelvis, hipYaw, center, torso, hand, base, arm, grip }
@@ -157,9 +157,9 @@ export class Tailor {
     }
   }
 
-  fit(pose = 'ready', feet = neutralFeet, flex = 0) {
+  fit(pose = 'ready', feet = neutralFeet, flex = 0, fixed) {
     const p = typeof pose === 'string' ? poses[pose] : pose
-    const h = upper(p)
+    const h = upper(p, fixed)
     this.written.clear()
     this.put('hips', h.pelvis, h.hipYaw)
     this.put('chest', h.center, h.torso)

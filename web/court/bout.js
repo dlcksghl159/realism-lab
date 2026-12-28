@@ -1,0 +1,411 @@
+/** Local, deterministic sparring rules. The wall and action clocks advance at 120 Hz. */
+import { Vector3, Quaternion } from 'three'
+import { FightClock, Reply } from '../../skills/realism-lab/scripts/hitstop.mjs'
+import { Walk } from './step.js'
+import { actions, poseAt, pointAt, clamp, smooth, angleTo, yawAngle, gap, translated } from './motion.js'
+import { poses, mixPose } from './poses.js'
+import { cutSpan } from './contact.js'
+
+export const HZ = 120
+export const radius = 4.85
+const tau = Math.PI * 2
+const yAxis = new Vector3(0, 1, 0)
+const lerp = (a, b, t) => a + (b - a) * t
+const yawMix = (a, b, t) => a + yawAngle(b - a) * t
+const listMix = (a, b, t) => a.map((x, i) => lerp(x, b[i], t))
+const rootAt = (f) => new Vector3(f.x, 0, f.z)
+const schedule = ['cross', 'high', 'cross', 'cross', 'high', 'high', 'cross', 'high']
+
+function fighter(npc) {
+  const a = {
+    x: 0,
+    z: npc ? -1.32 : 1.32,
+    yaw: npc ? 0 : Math.PI,
+    npc,
+    action: '',
+    age: 0,
+    blend: 0,
+    from: poses.ready,
+    vx: 0,
+    vz: 0,
+    hp: 3,
+    wait: npc ? 96 : 0,
+    serial: 0,
+    step: 0,
+    boost: 0,
+    hit: false,
+    move: [0, 0],
+    open: false,
+    attack: null,
+  }
+  a.walk = new Walk(a)
+  a.frame = current(a, 0)
+  return a
+}
+function current(a, elapsed) {
+  const source = poseAt(a, a.age)
+  const f = a.walk.pose(a, source, elapsed)
+  return { ...f, x: a.x, z: a.z, yaw: a.yaw, weapon: pointAt(a, f.pose) }
+}
+
+export function blendFrame(a, b, t) {
+  if (t >= 1) return b
+  if (t <= 0) return a
+  return {
+    x: lerp(a.x, b.x, t),
+    z: lerp(a.z, b.z, t),
+    yaw: yawMix(a.yaw, b.yaw, t),
+    flex: lerp(a.flex, b.flex, t),
+    pose: mixPose(a.pose, b.pose, t),
+    feet: a.feet.map((f, i) => listMix(f, b.feet[i], t)),
+    weapon: { p: a.weapon.p.clone().lerp(b.weapon.p, t), q: a.weapon.q.clone().slerp(b.weapon.q, t) },
+  }
+}
+
+export function handInFrame(f) {
+  const inv = new Quaternion().setFromAxisAngle(yAxis, -f.yaw)
+  return { p: f.weapon.p.clone().sub(rootAt(f)).applyQuaternion(inv), q: inv.multiply(f.weapon.q) }
+}
+
+function play(a, action, blend = 7) {
+  a.action = action
+  a.age = 0
+  a.serial++
+  a.from = a.frame.pose
+  a.blend = blend
+  a.hit = false
+  a.boost = 0
+  a.open = action === 'open'
+}
+
+function onFloor(a) {
+  const d = Math.hypot(a.x, a.z)
+  if (d > radius) {
+    a.x *= radius / d
+    a.z *= radius / d
+  }
+}
+function separate(a, b) {
+  for (let i = 0; i < 5; i++) {
+    onFloor(a)
+    onFloor(b)
+    const d = gap(a, b)
+    if (d >= 1.183) break
+    const t = ((1.185 - d) * 0.5) / (d || 1),
+      x = (a.x - b.x) * t,
+      z = (a.z - b.z || (!d ? 1 : 0)) * t
+    a.x += x
+    a.z += z
+    b.x -= x
+    b.z -= z
+  }
+  onFloor(a)
+  onFloor(b)
+}
+function face(a, b, amount) {
+  const t = yawAngle(angleTo(a, b) - a.yaw)
+  a.yaw += clamp(t, -amount, amount)
+}
+function shove(a, x, z, amount) {
+  const p = translated(a, a.yaw, x * amount, z * amount)
+  a.x = p.x
+  a.z = p.z
+}
+function travel(a, from, to) {
+  return smooth((a.age - from) / (to - from)) - smooth((a.age - from - 1) / (to - from))
+}
+function walk(a, dx, dz, speed) {
+  const t = translated({ x: 0, z: 0 }, a.yaw, dx, dz)
+  a.vx = lerp(a.vx, (t.x * speed) / HZ, 0.26)
+  a.vz = lerp(a.vz, (t.z * speed) / HZ, 0.26)
+  a.x += a.vx
+  a.z += a.vz
+}
+
+export function openToCut(a) {
+  if (a.hit) return false
+  if (a.action === 'open') return true
+  const k = actions[a.action]
+  return !!(k?.recover && a.age >= k.recover)
+}
+export function legal(a, recovery = 9) {
+  if (!a.action) return true
+  if (a.action === 'answer') return a.age >= recovery
+  if (a.action === 'slip') return a.age >= 28
+  return false
+}
+export function guardActive(a) {
+  return a.action === 'ward' && a.age >= actions.ward.start && a.age <= actions.ward.end
+}
+function active(a) {
+  const move = actions[a.action]
+  return (
+    a.action !== 'ward' &&
+    !a.hit &&
+    move?.start !== undefined &&
+    a.age >= move.start &&
+    a.age <= move.end
+  )
+}
+function threat(kind) {
+  return kind === 'cross' || kind === 'high'
+}
+export function cue(game) {
+  const { enemy: b, player: a } = game
+  if (game.status !== 'fight') return 'result'
+  if (openToCut(b)) return 'opening'
+  if (!b.hit && threat(b.action)) {
+    const attack = actions[b.action]
+    if (b.age <= attack.end) return b.action + (b.age >= attack.signal ? 'Now' : '')
+  }
+  if (a.action === 'hurt') return 'hurt'
+  return 'read'
+}
+
+function begin(a) {
+  a.age++
+  const k = actions[a.action]
+  if (k && a.age >= k.finish) {
+    a.wait = a.npc ? 51 : 0
+    play(a, '')
+  }
+}
+
+export class Bout {
+  constructor({
+    practice = false,
+    pattern = schedule,
+    policy = 'bounded',
+    hold = 6,
+    park = false,
+    recovery = 9,
+  } = {}) {
+    this.practice = practice
+    this.park = park
+    this.player = fighter(false)
+    this.enemy = fighter(true)
+    this.clock = new FightClock()
+    this.reply = new Reply(10, policy, 4)
+    this.hold = hold
+    this.recovery = recovery
+    this.events = []
+    this.ordinal = 0
+    this.resultAge = 0
+    this.pattern = pattern
+    this.number = 0
+    this.status = 'fight'
+    this.previous = this.frames()
+    this.touch = null
+    this.checks = 0
+    this.unsure = 0
+    this.inputs = []
+    this.touches = 0
+    this.errors = 0
+    this.replies = 0
+  }
+  frames() {
+    return [this.player.frame, this.enemy.frame]
+  }
+  event(key, props = {}) {
+    const data = { key, id: this.ordinal++, wall: this.clock.wall, tick: this.clock.action, ...props }
+    this.events.push(data)
+    if (this.events.length > 96) this.events.shift()
+    return data
+  }
+  interrupt() {
+    this.reply.clear()
+    this.player.vx = this.player.vz = 0
+  }
+  command(a, b, { value, wall, action }) {
+    const { cmd, side, forward } = value
+    let key = cmd
+    if (cmd === 'slash' && a.action === 'answer' && a.age < 22) key = 'counter'
+    play(a, key, key === 'ward' ? 4 : key === 'counter' ? 5 : 8)
+    if (key === 'slip') {
+      const n = Math.hypot(side, forward)
+      a.move = n > 0.23 ? [-side / n, forward / n] : [1, 0]
+    }
+    if (key === 'slash' || key === 'counter')
+      a.boost = clamp(gap(a, b) - 1.44, 0, key === 'slash' ? 0.73 : 0.47)
+    this.event('command', {
+      cmd: key,
+      wait: this.clock.wall - wall,
+      actionAge: this.clock.action - action,
+    })
+  }
+  hero(a, b, side, forward) {
+    const offer = this.reply.take(this.clock, legal(a, this.recovery))
+    if (offer) this.command(a, b, offer)
+    const key = a.action
+    const facing = actions[key]?.lock
+    if (key !== 'slip' && (!facing || a.age <= facing || a.age > actions[key].end + 10)) {
+      face(a, b, key === 'slash' || key === 'counter' ? 0.143 : 0.109)
+    }
+    if (!key) {
+      const n = Math.max(1, Math.hypot(side, forward))
+      walk(a, -side / n, forward / n, 2.67)
+      return
+    }
+    walk(a, 0, 0, 0)
+    if (key === 'slip') shove(a, ...a.move, 1.16 * travel(a, 1, 31))
+    if (key === 'hurt') shove(a, 0, -1, 0.46 * travel(a, 0, 22))
+    if (key === 'recoil') shove(a, 0, -1, 0.19 * travel(a, 0, 16))
+    if (key === 'slash' || key === 'counter') shove(a, 0, 1, a.boost * travel(a, 2, actions[key].peak))
+  }
+  challenger(b, a) {
+    if (this.park) return
+    if (!b.action) {
+      face(b, a, 0.069)
+      const d = gap(b, a)
+      if (b.wait > 0) b.wait--
+      if (b.wait <= 0 && d <= 2.03) {
+        const type = this.pattern[this.number % this.pattern.length]
+        this.number++
+        play(b, type)
+        b.attack = this.number
+        this.event('windup', { kind: type, number: this.number })
+      } else {
+        walk(b, 0, clamp((d - 1.941) * 2.87, -0.67, 1), 1.92)
+        return
+      }
+    }
+    walk(b, 0, 0, 0)
+    if (threat(b.action)) {
+      const move = actions[b.action]
+      if (b.age <= move.lock) face(b, a, 0.084)
+      if (b.age === move.lock) b.boost = clamp(gap(b, a) - 1.485, 0, 0.875)
+      if (b.age === move.signal) this.event('commit', { kind: b.action, number: b.attack })
+      if (b.age > move.lock) shove(b, 0, 1, b.boost * travel(b, move.lock, move.peak - 1))
+      if (!b.hit && b.age === move.recover) this.event('miss', { kind: b.action, number: b.attack })
+      if (b.age > move.recover + 24) face(b, a, 0.041)
+    } else if (b.action === 'hurt') shove(b, 0, -1, 0.491 * travel(b, 0, 23))
+    else if (b.action === 'open') shove(b, 0, -1, 0.132 * travel(b, 0, 16))
+  }
+  contact(a, b, from, to, guard, attacker, priority) {
+    const k = actions[a.action]
+    const other = guard ? [from[1].weapon, to[1].weapon] : [{ p: rootAt(from[1]) }, { p: rootAt(to[1]) }]
+    const start = a.age === k.start || (guard && b.age === actions.ward.start) ? 1 : 0
+    const result = cutSpan(from[0].weapon, to[0].weapon, ...other, guard, start)
+    this.checks += result.samples
+    if (result.unresolved) this.unsure++
+    if (!result.first) return null
+    return { attacker, priority, guard, ...result.first }
+  }
+  resolve(entry, old, now) {
+    const a = this.player,
+      b = this.enemy,
+      clock = this.clock
+    const contact = old.map((f, i) => blendFrame(f, now[i], entry.phase))
+    const impact = entry.bladePoint || entry.targetPoint || contact[entry.attacker].weapon.p.toArray()
+    const info = {
+      attacker: entry.attacker,
+      at: impact,
+      phase: entry.phase,
+      part: entry.part,
+      kind: b.action,
+      move: a.action,
+      number: b.attack,
+    }
+    // A presentation frame can show the physical witness before the hit reaction.
+    a.frame = contact[0]
+    b.frame = contact[1]
+    this.previous = contact
+    const incoming = entry.attacker === 1
+    if (entry.guard) {
+      this.replies++
+      this.touch = this.event('parry', info)
+      clock.hold(this.hold)
+      play(a, 'answer', 6)
+      play(b, 'open', 11)
+    } else if (incoming) {
+      this.errors++
+      this.touch = this.event('hit', info)
+      clock.hold(5)
+      a.hp--
+      this.reply.clear()
+      play(a, 'hurt', 9)
+      b.hit = true
+      if (!a.hp) {
+        if (this.practice) a.hp = 3
+        else this.finish('lost', a, b)
+      }
+    } else if (openToCut(b)) {
+      this.touches++
+      b.hp--
+      this.touch = this.event('score', info)
+      clock.hold(7)
+      this.reply.clear()
+      play(b, 'hurt', 10)
+      a.hit = true
+      if (!b.hp) {
+        if (this.practice) b.hp = 3
+        else this.finish('won', b, a)
+      }
+    } else {
+      this.touch = this.event('blocked', info)
+      a.hit = true
+      play(a, 'recoil', 8)
+      clock.hold(3)
+    }
+  }
+  finish(key, loser, winner) {
+    this.reply.clear()
+    this.status = key
+    this.resultAge = 0
+    play(loser, 'bow', 41)
+    play(winner, 'salute', 47)
+    this.event(key)
+  }
+  step({ side = 0, forward = 0, edges = [] } = {}) {
+    const a = this.player,
+      b = this.enemy,
+      clock = this.clock
+    const moved = clock.advance()
+    if (this.status === 'fight')
+      for (const cmd of edges) {
+        if (!['slash', 'ward', 'slip'].includes(cmd)) continue
+        const kept = this.reply.put(clock, { cmd, side, forward })
+        this.inputs.push({ wall: clock.wall, tick: clock.action, cmd, kept })
+        if (this.inputs.length > 128) this.inputs.shift()
+      }
+    this.previous = this.frames()
+    if (!moved) return
+    const live = this.status === 'fight'
+    if (live) {
+      begin(a)
+      begin(b)
+      this.hero(a, b, side, forward)
+      this.challenger(b, a)
+      separate(a, b)
+    } else {
+      this.resultAge++
+      a.age++
+      b.age++
+    }
+    for (const f of [a, b]) {
+      f.walk.advance(f)
+      if (f.walk.footfall >= 0 && live) this.event('foot', { npc: f.npc })
+      f.frame = current(f, clock.action)
+    }
+    if (!live) return
+    const now = this.frames(),
+      [x, y] = this.previous
+    const claims = []
+    if (active(b)) {
+      const from = [y, x],
+        to = [b.frame, a.frame]
+      if (b.action === 'cross' && guardActive(a)) claims.push(this.contact(b, a, from, to, true, 1, 0))
+      claims.push(this.contact(b, a, from, to, false, 1, 1))
+    }
+    if (active(a)) {
+      const strike = this.contact(a, b, this.previous, now, false, 0, 2)
+      if (strike) claims.push(strike)
+      else if (a.age === actions[a.action].end) this.event('short', { kind: a.action })
+    }
+    const first = claims.filter(Boolean).sort((l, r) => l.phase - r.phase || l.priority - r.priority)[0]
+    if (first) this.resolve(first, this.previous, now)
+  }
+  image(fraction = 1) {
+    return this.frames().map((f, i) => blendFrame(this.previous[i], f, fraction))
+  }
+}

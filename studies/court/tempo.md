@@ -36,7 +36,7 @@ The ceiling rescued 935 attempts compared with the wall queue. It lost 954 compa
 
 In the separate delivery sweep, which includes presses *before* contact, the longest accepted wait among all three buffer settings is 22 ticks for action age and 20 for the ceiling. The wall maximum is 16. Rejection during the hold still admits 53 commands older than their normal budget in the six-tick group. Those presses were already in the queue when contact happened.
 
-**Choice for the prototype.** Hold both actors for six extra ticks on a parry, keep a separate outcome marker and use the bounded rule. This keeps an explicit limit on real age. It also gives us a demanding case where command policy matters. Four extra ticks got nearly as many replies on the combined sweep, and an unbounded action clock accepted more. Neither difference measures weight or preference. Check the visible pose and the real follow-up separately in the playable version.
+**Choice for the prototype.** Hold both actors for six extra ticks on a parry, keep a separate outcome marker and use the bounded rule. This keeps an explicit limit on real age. It also gives us a demanding case where command policy matters. Four extra ticks got nearly as many replies on the combined sweep, and an unbounded action clock accepted more. Neither difference measures weight or preference. Check the visible pose and the real follow-up separately in the playable version. [The first browser rehearsal caught a lost reply](trading.md).
 
 ## Repeat or change the test
 
