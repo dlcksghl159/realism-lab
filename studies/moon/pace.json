@@ -1,0 +1,1575 @@
+{
+  "total_intervals": 24335,
+  "nominal_ms": 27416.6667,
+  "summary": {
+    "Light": {
+      "median_ms": {
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 294.52,
+        "cap_loss": 194.52
+      },
+      "frames": 6091,
+      "over35": 4,
+      "after_first_over35": 0,
+      "span_ms": 27626.92,
+      "within_500": 4,
+      "switched": 0
+    },
+    "Balanced": {
+      "median_ms": {
+        "p50": 18.0,
+        "p95": 18.15,
+        "p99": 18.5,
+        "longest": 338.791,
+        "cap_loss": 238.791
+      },
+      "frames": 6089,
+      "over35": 6,
+      "after_first_over35": 2,
+      "span_ms": 27659.453,
+      "within_500": 4,
+      "switched": 0
+    },
+    "Detail": {
+      "median_ms": {
+        "p50": 18.0,
+        "p95": 18.15,
+        "p99": 18.5,
+        "longest": 338.653,
+        "cap_loss": 251.503
+      },
+      "frames": 6071,
+      "over35": 8,
+      "after_first_over35": 4,
+      "span_ms": 27680.803,
+      "within_500": 3,
+      "switched": 0
+    },
+    "Auto": {
+      "median_ms": {
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 329.77,
+        "cap_loss": 229.77
+      },
+      "frames": 6084,
+      "over35": 6,
+      "after_first_over35": 2,
+      "span_ms": 27657.37,
+      "within_500": 4,
+      "switched": 0
+    }
+  },
+  "median_vs_detail": {
+    "Light": {
+      "p50": 0.0,
+      "p95": -0.05,
+      "p99": 0.0,
+      "over20": -1.0,
+      "over35": -0.5,
+      "over50": -0.5,
+      "over100": -0.5,
+      "longest": -43.933,
+      "cap_loss": -49.117
+    },
+    "Balanced": {
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "over20": -0.5,
+      "over35": 0.0,
+      "over50": -0.5,
+      "over100": -0.5,
+      "longest": -6.849,
+      "cap_loss": -12.4
+    },
+    "Auto": {
+      "p50": 0.0,
+      "p95": -0.05,
+      "p99": 0.0,
+      "over20": -0.5,
+      "over35": -0.5,
+      "over50": -0.5,
+      "over100": -0.5,
+      "longest": -2.551,
+      "cap_loss": -15.401
+    }
+  },
+  "runs": [
+    {
+      "block": 1,
+      "tier": "Detail",
+      "ready": 8090.5,
+      "first_stamp": 152.4,
+      "first_gap": 7931.8,
+      "first_step": 12,
+      "last_stamp": 35511.1,
+      "span": 35358.7,
+      "span_minus_nominal": 7942.0333,
+      "within_500": false,
+      "changes": [],
+      "callback": {
+        "p50": 0.6,
+        "p95": 1.0,
+        "maximum": 402.6
+      },
+      "all": {
+        "count": 1511,
+        "p50": 18.0,
+        "p95": 18.2,
+        "p99": 18.6,
+        "longest": 7931.8,
+        "over20": 4,
+        "over35": 4,
+        "over50": 3,
+        "over100": 3,
+        "cap_loss": 7940.4
+      },
+      "from_second_callback": {
+        "count": 1510,
+        "p50": 18.0,
+        "p95": 18.155,
+        "p99": 18.591,
+        "longest": 198.0,
+        "over20": 3,
+        "over35": 3,
+        "over50": 2,
+        "over100": 2,
+        "cap_loss": 108.6
+      },
+      "by_start_tick": {
+        "first": {
+          "count": 289,
+          "p50": 18.0,
+          "p95": 18.3,
+          "p99": 44.512,
+          "longest": 7931.8,
+          "over20": 4,
+          "over35": 4,
+          "over50": 3,
+          "over100": 3,
+          "cap_loss": 7940.4
+        },
+        "second": {
+          "count": 486,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.515,
+          "longest": 18.8,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "third": {
+          "count": 375,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.526,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "home": {
+          "count": 361,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.5,
+          "longest": 18.9,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "tier": "Balanced",
+      "ready": 629.3,
+      "first_stamp": 289.622,
+      "first_gap": 345.478,
+      "first_step": 12,
+      "last_stamp": 27962.0,
+      "span": 27672.378,
+      "span_minus_nominal": 255.7113,
+      "within_500": true,
+      "changes": [],
+      "callback": {
+        "p50": 0.6,
+        "p95": 0.9,
+        "maximum": 121.4
+      },
+      "all": {
+        "count": 1522,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.4,
+        "longest": 345.478,
+        "over20": 1,
+        "over35": 1,
+        "over50": 1,
+        "over100": 1,
+        "cap_loss": 245.478
+      },
+      "from_second_callback": {
+        "count": 1521,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.4,
+        "longest": 19.0,
+        "over20": 0,
+        "over35": 0,
+        "over50": 0,
+        "over100": 0,
+        "cap_loss": 0
+      },
+      "by_start_tick": {
+        "first": {
+          "count": 299,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.402,
+          "longest": 345.478,
+          "over20": 1,
+          "over35": 1,
+          "over50": 1,
+          "over100": 1,
+          "cap_loss": 245.478
+        },
+        "second": {
+          "count": 487,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.4,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "third": {
+          "count": 375,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.426,
+          "longest": 18.5,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "home": {
+          "count": 361,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.44,
+          "longest": 19.0,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "tier": "Auto",
+      "ready": 507.3,
+      "first_stamp": 164.696,
+      "first_gap": 331.204,
+      "first_step": 12,
+      "last_stamp": 27827.1,
+      "span": 27662.404,
+      "span_minus_nominal": 245.7373,
+      "within_500": true,
+      "changes": [],
+      "callback": {
+        "p50": 0.7,
+        "p95": 1.0,
+        "maximum": 7.9
+      },
+      "all": {
+        "count": 1521,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 331.204,
+        "over20": 2,
+        "over35": 2,
+        "over50": 1,
+        "over100": 1,
+        "cap_loss": 231.204
+      },
+      "from_second_callback": {
+        "count": 1520,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 36.0,
+        "over20": 1,
+        "over35": 1,
+        "over50": 0,
+        "over100": 0,
+        "cap_loss": 0
+      },
+      "by_start_tick": {
+        "first": {
+          "count": 298,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.612,
+          "longest": 331.204,
+          "over20": 2,
+          "over35": 2,
+          "over50": 1,
+          "over100": 1,
+          "cap_loss": 231.204
+        },
+        "second": {
+          "count": 487,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.414,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "third": {
+          "count": 374,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "home": {
+          "count": 362,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.5,
+          "longest": 18.5,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        }
+      }
+    },
+    {
+      "block": 1,
+      "tier": "Light",
+      "ready": 458.8,
+      "first_stamp": 159.164,
+      "first_gap": 291.536,
+      "first_step": 12,
+      "last_stamp": 27784.0,
+      "span": 27624.836,
+      "span_minus_nominal": 208.1693,
+      "within_500": true,
+      "changes": [],
+      "callback": {
+        "p50": 0.5,
+        "p95": 0.7,
+        "maximum": 14.8
+      },
+      "all": {
+        "count": 1523,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 291.536,
+        "over20": 1,
+        "over35": 1,
+        "over50": 1,
+        "over100": 1,
+        "cap_loss": 191.536
+      },
+      "from_second_callback": {
+        "count": 1522,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.479,
+        "longest": 18.6,
+        "over20": 0,
+        "over35": 0,
+        "over50": 0,
+        "over100": 0,
+        "cap_loss": 0
+      },
+      "by_start_tick": {
+        "first": {
+          "count": 299,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.5,
+          "longest": 291.536,
+          "over20": 1,
+          "over35": 1,
+          "over50": 1,
+          "over100": 1,
+          "cap_loss": 191.536
+        },
+        "second": {
+          "count": 487,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "third": {
+          "count": 375,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.426,
+          "longest": 18.5,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "home": {
+          "count": 362,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.4,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "tier": "Balanced",
+      "ready": 492.8,
+      "first_stamp": 145.298,
+      "first_gap": 346.102,
+      "first_step": 12,
+      "last_stamp": 27809.9,
+      "span": 27664.602,
+      "span_minus_nominal": 247.9353,
+      "within_500": true,
+      "changes": [],
+      "callback": {
+        "p50": 0.6,
+        "p95": 0.9,
+        "maximum": 7.0
+      },
+      "all": {
+        "count": 1522,
+        "p50": 18.0,
+        "p95": 18.2,
+        "p99": 18.5,
+        "longest": 346.102,
+        "over20": 1,
+        "over35": 1,
+        "over50": 1,
+        "over100": 1,
+        "cap_loss": 246.102
+      },
+      "from_second_callback": {
+        "count": 1521,
+        "p50": 18.0,
+        "p95": 18.2,
+        "p99": 18.5,
+        "longest": 18.6,
+        "over20": 0,
+        "over35": 0,
+        "over50": 0,
+        "over100": 0,
+        "cap_loss": 0
+      },
+      "by_start_tick": {
+        "first": {
+          "count": 299,
+          "p50": 18.0,
+          "p95": 18.11,
+          "p99": 18.6,
+          "longest": 346.102,
+          "over20": 1,
+          "over35": 1,
+          "over50": 1,
+          "over100": 1,
+          "cap_loss": 246.102
+        },
+        "second": {
+          "count": 487,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "third": {
+          "count": 375,
+          "p50": 18.0,
+          "p95": 18.23,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "home": {
+          "count": 361,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "tier": "Light",
+      "ready": 464.7,
+      "first_stamp": 150.332,
+      "first_gap": 309.068,
+      "first_step": 12,
+      "last_stamp": 27790.4,
+      "span": 27640.068,
+      "span_minus_nominal": 223.4013,
+      "within_500": true,
+      "changes": [],
+      "callback": {
+        "p50": 0.5,
+        "p95": 0.7,
+        "maximum": 15.3
+      },
+      "all": {
+        "count": 1522,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 309.068,
+        "over20": 1,
+        "over35": 1,
+        "over50": 1,
+        "over100": 1,
+        "cap_loss": 209.068
+      },
+      "from_second_callback": {
+        "count": 1521,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 19.0,
+        "over20": 0,
+        "over35": 0,
+        "over50": 0,
+        "over100": 0,
+        "cap_loss": 0
+      },
+      "by_start_tick": {
+        "first": {
+          "count": 298,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.5,
+          "longest": 309.068,
+          "over20": 1,
+          "over35": 1,
+          "over50": 1,
+          "over100": 1,
+          "cap_loss": 209.068
+        },
+        "second": {
+          "count": 487,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "third": {
+          "count": 376,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "home": {
+          "count": 361,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.44,
+          "longest": 19.0,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "tier": "Detail",
+      "ready": 480.1,
+      "first_stamp": 144.73,
+      "first_gap": 330.77,
+      "first_step": 12,
+      "last_stamp": 27831.7,
+      "span": 27686.97,
+      "span_minus_nominal": 270.3033,
+      "within_500": true,
+      "changes": [],
+      "callback": {
+        "p50": 0.6,
+        "p95": 0.9,
+        "maximum": 6.8
+      },
+      "all": {
+        "count": 1517,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 330.77,
+        "over20": 2,
+        "over35": 2,
+        "over50": 2,
+        "over100": 2,
+        "cap_loss": 256.47
+      },
+      "from_second_callback": {
+        "count": 1516,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 125.7,
+        "over20": 1,
+        "over35": 1,
+        "over50": 1,
+        "over100": 1,
+        "cap_loss": 25.7
+      },
+      "by_start_tick": {
+        "first": {
+          "count": 294,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.6,
+          "longest": 330.77,
+          "over20": 2,
+          "over35": 2,
+          "over50": 2,
+          "over100": 2,
+          "cap_loss": 256.47
+        },
+        "second": {
+          "count": 487,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "third": {
+          "count": 375,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "home": {
+          "count": 361,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        }
+      }
+    },
+    {
+      "block": 2,
+      "tier": "Auto",
+      "ready": 517.4,
+      "first_stamp": 177.664,
+      "first_gap": 328.036,
+      "first_step": 12,
+      "last_stamp": 27830.0,
+      "span": 27652.336,
+      "span_minus_nominal": 235.6693,
+      "within_500": true,
+      "changes": [],
+      "callback": {
+        "p50": 0.6,
+        "p95": 0.99,
+        "maximum": 11.8
+      },
+      "all": {
+        "count": 1522,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 328.036,
+        "over20": 1,
+        "over35": 1,
+        "over50": 1,
+        "over100": 1,
+        "cap_loss": 228.036
+      },
+      "from_second_callback": {
+        "count": 1521,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 18.7,
+        "over20": 0,
+        "over35": 0,
+        "over50": 0,
+        "over100": 0,
+        "cap_loss": 0
+      },
+      "by_start_tick": {
+        "first": {
+          "count": 299,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.502,
+          "longest": 328.036,
+          "over20": 1,
+          "over35": 1,
+          "over50": 1,
+          "over100": 1,
+          "cap_loss": 228.036
+        },
+        "second": {
+          "count": 486,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.5,
+          "longest": 18.7,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "third": {
+          "count": 376,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.4,
+          "longest": 18.5,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "home": {
+          "count": 361,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.3,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "tier": "Light",
+      "ready": 456.6,
+      "first_stamp": 153.996,
+      "first_gap": 295.704,
+      "first_step": 12,
+      "last_stamp": 27783.0,
+      "span": 27629.004,
+      "span_minus_nominal": 212.3373,
+      "within_500": true,
+      "changes": [],
+      "callback": {
+        "p50": 0.5,
+        "p95": 0.8,
+        "maximum": 19.5
+      },
+      "all": {
+        "count": 1523,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 295.704,
+        "over20": 1,
+        "over35": 1,
+        "over50": 1,
+        "over100": 1,
+        "cap_loss": 195.704
+      },
+      "from_second_callback": {
+        "count": 1522,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.479,
+        "longest": 18.6,
+        "over20": 0,
+        "over35": 0,
+        "over50": 0,
+        "over100": 0,
+        "cap_loss": 0
+      },
+      "by_start_tick": {
+        "first": {
+          "count": 299,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.5,
+          "longest": 295.704,
+          "over20": 1,
+          "over35": 1,
+          "over50": 1,
+          "over100": 1,
+          "cap_loss": 195.704
+        },
+        "second": {
+          "count": 487,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.4,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "third": {
+          "count": 375,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "home": {
+          "count": 362,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.339,
+          "longest": 18.5,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "tier": "Auto",
+      "ready": 500.7,
+      "first_stamp": 150.232,
+      "first_gap": 344.168,
+      "first_step": 12,
+      "last_stamp": 27815.6,
+      "span": 27665.368,
+      "span_minus_nominal": 248.7013,
+      "within_500": true,
+      "changes": [],
+      "callback": {
+        "p50": 0.6,
+        "p95": 1.0,
+        "maximum": 6.1
+      },
+      "all": {
+        "count": 1519,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 344.168,
+        "over20": 2,
+        "over35": 2,
+        "over50": 2,
+        "over100": 1,
+        "cap_loss": 244.168
+      },
+      "from_second_callback": {
+        "count": 1518,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 71.5,
+        "over20": 1,
+        "over35": 1,
+        "over50": 1,
+        "over100": 0,
+        "cap_loss": 0
+      },
+      "by_start_tick": {
+        "first": {
+          "count": 296,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.6,
+          "longest": 344.168,
+          "over20": 2,
+          "over35": 2,
+          "over50": 2,
+          "over100": 1,
+          "cap_loss": 244.168
+        },
+        "second": {
+          "count": 486,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "third": {
+          "count": 376,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.425,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "home": {
+          "count": 361,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "tier": "Balanced",
+      "ready": 506.1,
+      "first_stamp": 161.296,
+      "first_gap": 332.104,
+      "first_step": 12,
+      "last_stamp": 27814.1,
+      "span": 27652.804,
+      "span_minus_nominal": 236.1373,
+      "within_500": true,
+      "changes": [],
+      "callback": {
+        "p50": 0.6,
+        "p95": 0.9,
+        "maximum": 6.3
+      },
+      "all": {
+        "count": 1521,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 332.104,
+        "over20": 2,
+        "over35": 2,
+        "over50": 1,
+        "over100": 1,
+        "cap_loss": 232.104
+      },
+      "from_second_callback": {
+        "count": 1520,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 35.6,
+        "over20": 1,
+        "over35": 1,
+        "over50": 0,
+        "over100": 0,
+        "cap_loss": 0
+      },
+      "by_start_tick": {
+        "first": {
+          "count": 298,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.503,
+          "longest": 332.104,
+          "over20": 2,
+          "over35": 2,
+          "over50": 1,
+          "over100": 1,
+          "cap_loss": 232.104
+        },
+        "second": {
+          "count": 487,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.414,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "third": {
+          "count": 375,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "home": {
+          "count": 361,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.5,
+          "longest": 18.8,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        }
+      }
+    },
+    {
+      "block": 3,
+      "tier": "Detail",
+      "ready": 515.5,
+      "first_stamp": 164.164,
+      "first_gap": 346.536,
+      "first_step": 12,
+      "last_stamp": 27838.8,
+      "span": 27674.636,
+      "span_minus_nominal": 257.9693,
+      "within_500": true,
+      "changes": [],
+      "callback": {
+        "p50": 0.6,
+        "p95": 1.0,
+        "maximum": 6.3
+      },
+      "all": {
+        "count": 1521,
+        "p50": 18.0,
+        "p95": 18.2,
+        "p99": 18.5,
+        "longest": 346.536,
+        "over20": 2,
+        "over35": 1,
+        "over50": 1,
+        "over100": 1,
+        "cap_loss": 246.536
+      },
+      "from_second_callback": {
+        "count": 1520,
+        "p50": 18.0,
+        "p95": 18.2,
+        "p99": 18.5,
+        "longest": 34.8,
+        "over20": 1,
+        "over35": 0,
+        "over50": 0,
+        "over100": 0,
+        "cap_loss": 0
+      },
+      "by_start_tick": {
+        "first": {
+          "count": 298,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.6,
+          "longest": 346.536,
+          "over20": 2,
+          "over35": 1,
+          "over50": 1,
+          "over100": 1,
+          "cap_loss": 246.536
+        },
+        "second": {
+          "count": 486,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "third": {
+          "count": 376,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "home": {
+          "count": 361,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.54,
+          "longest": 18.7,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "tier": "Auto",
+      "ready": 497.5,
+      "first_stamp": 160.164,
+      "first_gap": 328.336,
+      "first_step": 12,
+      "last_stamp": 27808.1,
+      "span": 27647.936,
+      "span_minus_nominal": 231.2693,
+      "within_500": true,
+      "changes": [],
+      "callback": {
+        "p50": 0.6,
+        "p95": 0.9,
+        "maximum": 9.2
+      },
+      "all": {
+        "count": 1522,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 328.336,
+        "over20": 1,
+        "over35": 1,
+        "over50": 1,
+        "over100": 1,
+        "cap_loss": 228.336
+      },
+      "from_second_callback": {
+        "count": 1521,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.5,
+        "longest": 18.6,
+        "over20": 0,
+        "over35": 0,
+        "over50": 0,
+        "over100": 0,
+        "cap_loss": 0
+      },
+      "by_start_tick": {
+        "first": {
+          "count": 299,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.5,
+          "longest": 328.336,
+          "over20": 1,
+          "over35": 1,
+          "over50": 1,
+          "over100": 1,
+          "cap_loss": 228.336
+        },
+        "second": {
+          "count": 487,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "third": {
+          "count": 375,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.352,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "home": {
+          "count": 361,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.44,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "tier": "Detail",
+      "ready": 495.7,
+      "first_stamp": 161.63,
+      "first_gap": 330.37,
+      "first_step": 12,
+      "last_stamp": 27812.8,
+      "span": 27651.17,
+      "span_minus_nominal": 234.5033,
+      "within_500": true,
+      "changes": [],
+      "callback": {
+        "p50": 0.6,
+        "p95": 0.9,
+        "maximum": 8.0
+      },
+      "all": {
+        "count": 1522,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.4,
+        "longest": 330.37,
+        "over20": 1,
+        "over35": 1,
+        "over50": 1,
+        "over100": 1,
+        "cap_loss": 230.37
+      },
+      "from_second_callback": {
+        "count": 1521,
+        "p50": 18.0,
+        "p95": 18.1,
+        "p99": 18.4,
+        "longest": 18.7,
+        "over20": 0,
+        "over35": 0,
+        "over50": 0,
+        "over100": 0,
+        "cap_loss": 0
+      },
+      "by_start_tick": {
+        "first": {
+          "count": 299,
+          "p50": 18.0,
+          "p95": 18.11,
+          "p99": 18.402,
+          "longest": 330.37,
+          "over20": 1,
+          "over35": 1,
+          "over50": 1,
+          "over100": 1,
+          "cap_loss": 230.37
+        },
+        "second": {
+          "count": 487,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.4,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "third": {
+          "count": 375,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.4,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "home": {
+          "count": 361,
+          "p50": 18.0,
+          "p95": 18.1,
+          "p99": 18.4,
+          "longest": 18.7,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "tier": "Light",
+      "ready": 466.8,
+      "first_stamp": 162.064,
+      "first_gap": 293.336,
+      "first_step": 12,
+      "last_stamp": 27773.5,
+      "span": 27611.436,
+      "span_minus_nominal": 194.7693,
+      "within_500": true,
+      "changes": [],
+      "callback": {
+        "p50": 0.5,
+        "p95": 0.7,
+        "maximum": 14.3
+      },
+      "all": {
+        "count": 1523,
+        "p50": 18.0,
+        "p95": 18.2,
+        "p99": 18.5,
+        "longest": 293.336,
+        "over20": 1,
+        "over35": 1,
+        "over50": 1,
+        "over100": 1,
+        "cap_loss": 193.336
+      },
+      "from_second_callback": {
+        "count": 1522,
+        "p50": 18.0,
+        "p95": 18.2,
+        "p99": 18.5,
+        "longest": 19.0,
+        "over20": 0,
+        "over35": 0,
+        "over50": 0,
+        "over100": 0,
+        "cap_loss": 0
+      },
+      "by_start_tick": {
+        "first": {
+          "count": 299,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.5,
+          "longest": 293.336,
+          "over20": 1,
+          "over35": 1,
+          "over50": 1,
+          "over100": 1,
+          "cap_loss": 193.336
+        },
+        "second": {
+          "count": 487,
+          "p50": 18.0,
+          "p95": 18.3,
+          "p99": 18.6,
+          "longest": 19.0,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "third": {
+          "count": 375,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.426,
+          "longest": 18.5,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "home": {
+          "count": 362,
+          "p50": 18.0,
+          "p95": 18.3,
+          "p99": 18.439,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        }
+      }
+    },
+    {
+      "block": 4,
+      "tier": "Balanced",
+      "ready": 514.5,
+      "first_stamp": 175.096,
+      "first_gap": 331.104,
+      "first_step": 12,
+      "last_stamp": 27829.4,
+      "span": 27654.304,
+      "span_minus_nominal": 237.6373,
+      "within_500": true,
+      "changes": [],
+      "callback": {
+        "p50": 0.6,
+        "p95": 1.0,
+        "maximum": 6.5
+      },
+      "all": {
+        "count": 1524,
+        "p50": 18.0,
+        "p95": 18.285,
+        "p99": 18.5,
+        "longest": 331.104,
+        "over20": 2,
+        "over35": 2,
+        "over50": 1,
+        "over100": 1,
+        "cap_loss": 231.104
+      },
+      "from_second_callback": {
+        "count": 1523,
+        "p50": 18.0,
+        "p95": 18.2,
+        "p99": 18.5,
+        "longest": 35.3,
+        "over20": 1,
+        "over35": 1,
+        "over50": 0,
+        "over100": 0,
+        "cap_loss": 0
+      },
+      "by_start_tick": {
+        "first": {
+          "count": 298,
+          "p50": 18.0,
+          "p95": 18.3,
+          "p99": 18.503,
+          "longest": 331.104,
+          "over20": 2,
+          "over35": 2,
+          "over50": 1,
+          "over100": 1,
+          "cap_loss": 231.104
+        },
+        "second": {
+          "count": 488,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.4,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "third": {
+          "count": 376,
+          "p50": 18.0,
+          "p95": 18.3,
+          "p99": 18.5,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        },
+        "home": {
+          "count": 362,
+          "p50": 18.0,
+          "p95": 18.2,
+          "p99": 18.439,
+          "longest": 18.6,
+          "over20": 0,
+          "over35": 0,
+          "over50": 0,
+          "over100": 0,
+          "cap_loss": 0
+        }
+      }
+    }
+  ]
+}
