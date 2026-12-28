@@ -108,3 +108,5 @@ console.assert(!end.blocked && !end.exhausted && end.x <= -0.25 && Math.abs(end.
 ```
 
 Inputs are X, Z, displacement X and Z, radius, then bounds. Filter the vertical interval first. A miss returns `null`. On a hit, `time` is a fraction and `x,z` are the normal. The slide result contains the final position. Inspect `hits`, recover from a blocked start and handle an exhausted iteration budget. For stairs, ceilings, rotating obstacles and slopes, use the engine's 3D controller with [support-relative movement tests](play.md#movement-and-collision).
+
+When the disk hits opposing walls, inspect the **next** step. One wall can put velocity back into the other. [Clip against the active planes together](stride.md#when-two-walls-disagree) and test escape from a wedge as well as a free slide around a corner.

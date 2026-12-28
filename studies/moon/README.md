@@ -8,6 +8,8 @@ A wind-up beetle crosses a clockmaker’s bench after closing time. Wake the sle
 
 [Watch the lid test](https://dlcksghl159.github.io/realism-lab/media/moon/hinge.mp4) · [Text track](../../docs/media/moon/hinge.vtt) · Blender Cycles inspection renders. The model has three mesh budgets and separately posed parts. It comes from [small parametric tools](bench.py), a [new inlay pattern](casework.py), [six mechanical legs](limbs.py) and a [watch movement](hero.py).
 
+[A clean footprint and a bad swing](gait.md) · [The first step away from a corner](slide.md) · [Use the movement code](../../skills/realism-lab/references/stride.md)
+
 ## What to borrow from a reference
 
 Read a source for a relationship you can build and test. Decide early what to leave out.
@@ -65,4 +67,36 @@ Rebuild the two strips for the comparison, then assemble the 216-frame film with
 blender -b --factory-startup --python-exit-code 1 --python studies/moon/porch.py -- .local/moon/Sweep2.glb Sweep-pair,10,-6,4 --strip 0 60 --height-at 1.67 --x 1.47 --y -1.25 --width 960 --height 922 --lens 98 --samples 18 --exposure -0.75
 blender -b --factory-startup --python-exit-code 1 --python studies/moon/porch.py -- .local/moon/Open2.glb Open-pair,10,-6,4 --strip 0 60 --height-at 1.67 --x 1.47 --y -1.25 --width 960 --height 922 --lens 98 --samples 18 --exposure -0.75
 python studies/moon/pair.py
+```
+
+## Replay the walk
+
+Use Python 3.10+ without site packages to rescore the archived rows. The tests cover reach, rate conversion, command phases and both the position and velocity left at a contact. The [walk](gait.md) and [wall](slide.md) reports explain the plans and units.
+
+```sh
+python -S studies/moon/tripod_score.py
+python -S studies/moon/stride_score.py
+python -S studies/moon/brake_score.py
+python -S studies/moon/wall_score.py
+python -S studies/moon/corner_score.py
+python -S studies/moon/plane_score.py
+python -S studies/moon/velocity_score.py
+python -S studies/moon/exit_score.py
+python -S studies/moon/actor_score.py
+python -S tests/test_moon.py
+```
+
+Run the movement and rig tests with Node 22. The commands below compare regenerated rows to the saved ones without changes to the repository. We used Node 22.17 on Windows x64. Tiny numeric differences in a math library may change a serialized row or the outcome of a grazing contact. If a comparison fails, examine the first difference. Only add `--write` to acquire a separate set of observations in a disposable copy.
+
+```sh
+node tests/stride.mjs
+node studies/moon/tripod.mjs
+node studies/moon/stride.mjs
+node studies/moon/brake.mjs
+node studies/moon/wall.mjs
+node studies/moon/corner.mjs
+node studies/moon/planes.mjs
+node studies/moon/velocity.mjs
+node studies/moon/velocity.mjs --exit
+node studies/moon/actor.mjs
 ```

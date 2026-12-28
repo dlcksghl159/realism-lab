@@ -107,6 +107,11 @@ CHECKS = (
     "studies/moon/stride_score.py",
     "studies/moon/brake_score.py",
     "studies/moon/wall_score.py",
+    "studies/moon/corner_score.py",
+    "studies/moon/plane_score.py",
+    "studies/moon/velocity_score.py",
+    "studies/moon/exit_score.py",
+    "studies/moon/actor_score.py",
 )
 
 

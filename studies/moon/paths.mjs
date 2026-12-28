@@ -41,3 +41,22 @@ export function integrate(pose, local, dt) {
     yaw: pose.yaw + theta,
   }
 }
+
+export function schedule(seed, scale, hz) {
+  let x = (seed * 1627 + 179) >>> 0
+  const pick = (n) => {
+    x = (Math.imul(1664525, x) + 1013904223) >>> 0
+    return Math.floor((x * n) / 4294967296)
+  }
+  const yaw = (pick(8) * Math.PI) / 4
+  const commands = []
+  while (commands.length < 5 * hz) {
+    const n = ([1, 2, 3, 4, 6][pick(5)] * hz) / 10
+    const a = (pick(16) * Math.PI) / 8
+    const v = [0, 6, 12, 12, 12][pick(5)] * scale
+    for (let i = 0; i < n && commands.length < 5 * hz; i++)
+      commands.push([Math.cos(a) * v, Math.sin(a) * v])
+  }
+  for (let i = 0; i < hz / 2; i++) commands.push([0, 0])
+  return { yaw, commands }
+}

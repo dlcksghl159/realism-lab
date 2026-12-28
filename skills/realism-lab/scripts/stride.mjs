@@ -163,7 +163,7 @@ export class StepBanks {
     return this.feet
   }
 
-  step(pose, { rise = 0, continuous = false } = {}) {
+  step(pose, { rise = 0, continuous = false, landing = null, path = null } = {}) {
     if (![pose.x, pose.z, pose.yaw, rise].every(Number.isFinite))
       throw RangeError('A finite root pose and height required')
     const { x, z, yaw } = pose
@@ -195,9 +195,11 @@ export class StepBanks {
           f.start = f.goal
           f.startYaw = f.yaw
         }
-        const end = projectStep(before, pose, leg.foot, horizon)
+        const forecast = projectStep(before, pose, leg.foot, horizon)
+        const end = landing ? landing(forecast, k) : forecast
         const target = yaw + wrapAngle(yaw - before.yaw) * horizon
-        f.goal = swing(f.start, end, alpha, this.lift)
+        const here = swing(f.start, end, alpha, this.lift)
+        f.goal = path ? path(here, k) : here
         f.yaw = f.startYaw + ease * wrapAngle(target - f.startYaw)
       }
       f.hip = hip

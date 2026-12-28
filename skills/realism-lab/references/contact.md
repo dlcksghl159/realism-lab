@@ -6,6 +6,8 @@ Put a visible marker at the contact, draw its support frame, record timestamps f
 
 ### Sliding or locked feet
 
+For a procedural walk, [forecast the stance and check the solved ankle](stride.md) during turns, braking and glancing hits. Keep the underlying controller independent so you can replay one route with several rigs.
+
 1. Inspect a raw cycle on a straight path. Compare displacement of the pelvis or root with the intended support-relative stride. Check units, playback rate, capsule speed, root-motion extraction and animation retargeting before procedural correction.
 2. Mark heel strike, flat stance, pivot, toe-off and swing. Track a fixed physical marker in the coordinate frame of its actual moving support, transformed to orthonormal metres. Switch or release the marker during a pivot. A toe lock and heel lock do not apply for the same interval.
 3. Inspect transitions and foot choice near sudden reversals. If the source motion or search database lacks the needed turn or stop, add it before widening the IK reach. Blend leg correction during the contact window. Bound pelvis offset by both legs' reach and check the knee pole. Release on lost support or a jump.

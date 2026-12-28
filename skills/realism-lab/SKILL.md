@@ -1,6 +1,6 @@
 ---
 name: realism-lab
-description: Build, playtest and improve 3D games and interactive scenes in the user's engine. Use for playable prototypes, game feel, keyboard, controller and touch input, remapping, input latency, movement and collision, moving platforms, NPC perception, spatial audio and directional captions, pursuit, navigation and stealth, third-person cameras, HUD readability, wayfinding, menu UX and accessibility, feedback and sound timing, articulated props, animation clearance, character contact, lighting, triangle budgets and LOD, glTF and PBR materials, photorealism, motion artifacts, frame pacing and controlled comparisons. Applies to WebGL, Three.js, Godot, Unity, Unreal and Blender asset work. Skip unrelated web layouts, general coding and image retouching.
+description: Build, playtest and improve 3D games and interactive scenes in the user's engine. Use for playable prototypes, game feel, keyboard, controller and touch input, remapping, input latency, movement and collision, moving platforms, NPC perception, spatial audio and directional captions, pursuit, navigation and stealth, third-person cameras, HUD readability, wayfinding, menu UX and accessibility, feedback and sound timing, articulated props, animation clearance, foot placement and two-bone IK, character contact, lighting, triangle budgets and LOD, glTF and PBR materials, photorealism, motion artifacts, frame pacing and controlled comparisons. Applies to WebGL, Three.js, Godot, Unity, Unreal and Blender asset work. Skip unrelated web layouts, general coding and image retouching.
 ---
 
 # Realism Lab
@@ -54,6 +54,7 @@ Read only the relevant pages. Prefer fixing lost information at its source.
 | Glints, trails, ghost limbs, disocclusion | Compare stationary and moving clips, history reset and velocity passes. | [Motion stability](references/temporal.md) |
 | Sliding on a lift, missing a ferry, thrown off a turntable | Check the support frame, then carry, departure and reacquisition. Give motion one owner. | [Platforms](references/platforms.md) |
 | A lid, lever or armor plate clips only while moving | Check the path between keys, a known bad pose and a connection that must survive the fix. | [Joint clearance](references/clearance.md) |
+| Feet snap in a turn or the player sticks in a corner | Save the movement left after collision. Check the velocity on the next tick and measure the solved ankle, including during a reversal. | [Steps and wall response](references/stride.md) |
 | Sliding feet, stiff characters, late impacts | Inspect markers relative to the support, clip phase, contacts and response timing. | [Embodiment](references/contact.md) |
 | High FPS but judder, spikes, expensive candidates | Capture matched frame intervals, CPU submit and GPU time separately. | [Measurement](references/evidence.md) |
 
@@ -81,6 +82,7 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 | `scripts/input.mjs` | Ordered local action timestamps and pause accounting | JavaScript modules |
 | `scripts/intent.mjs` | [Keep one terminal result per interaction](references/controls.md#when-a-press-is-still-pending) | JavaScript modules |
 | `scripts/bindings.mjs`, `scripts/ticks.mjs` | [Conflict checks, fixed ticks and buffered jumps](references/controls.md) | JavaScript modules |
+| `scripts/stride.mjs`, `scripts/planes.mjs` | [Plan alternating steps, solve two links and resolve simultaneous contacts](references/stride.md) | JavaScript modules |
 | `scripts/motor.mjs` | [Sweep and slide a disk on a flat plane](references/controls.md#stop-at-the-surface) | JavaScript modules |
 | `scripts/boom.mjs`, `scripts/lead.mjs`, `scripts/cover.mjs` | [Near-plane clearance, recovery and static coverage](references/camera.md) | JavaScript modules |
 | `scripts/bearing.gd`, `scripts/waypoint.gd` | [Project and place a direction cue](references/hud.md#stop-a-waypoint-flipping-near-the-camera) | Godot 4.8, perspective |

@@ -2,6 +2,10 @@
 
 These are prior studies in [Realism Lab](https://github.com/dlcksghl159/realism-lab/tree/main/studies). Do not present them as measurements of the current project. Use them to choose a test or a stopping condition.
 
+## A good plant and a bad step
+
+In the [walk study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/gait.md), one reversal had no measurable stance drift and a 22.39 mm ankle jump during swing. Log speed and knee turn as well as contact. A longer history improved peak speed but could worsen reach. In a [controller test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/slide.md), a change that cleared all 952 wedge escape checks still gave the wrong exit velocity around 260 isolated corners. [Replay the next command](stride.md).
+
 ## Both endpoints look clear
 
 In the [lid test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/fit.md), three budget levels cleared both leg endpoints and crossed a leg in 180 to 185 of 241 samples on import. Raising the shell before turning it cleared the legs, then the front trim and a body plate needed separate work. [List required and forbidden contacts](clearance.md) and check the moving pose on reimport.
