@@ -9,6 +9,7 @@ uniform float vignette;
 uniform vec3 dof;
 uniform float limit;
 uniform float keyline;
+uniform float settle;
 float depthAt(vec2 uv){
  float z=texture2D(range,uv).x;
  return nearFar.x*nearFar.y/mix(nearFar.y,nearFar.x,z);
@@ -42,6 +43,12 @@ void main(){
  float depth=depthAt(st);
  float blur=clamp(abs(1.-dof.x/max(.08,depth))*dof.y,0.,3.62);
  vec3 c=blurred(st,blur);
+ if(settle>0. && blur<.5){
+   vec2 dx=vec2(1./size.x,0.),dy=vec2(0.,1./size.y);
+   vec3 a=blurred(st+dx,blur),b=blurred(st-dx,blur);
+   vec3 u=blurred(st+dy,blur),v=blurred(st-dy,blur);
+   c=rlSettle(c,(a+b+u+v)*.25,settle*(1.-smoothstep(0.,.5,blur)));
+ }
  if(glare>0.){
    vec3 a=halo(st,2.25)*.38+halo(st,4.)*.4+halo(st,5.36)*.22;
    c+=glare*max(vec3(0.),a-vec3(.295));

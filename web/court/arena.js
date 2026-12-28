@@ -159,6 +159,8 @@ export async function create(ui, loading) {
         bath.eye.samples = n
       }
       bath.ratio = p.reflection
+      bath.settle.value = n >= 4 ? 0.33 : n >= 2 ? 0.405 : 0.47
+      for (const figure of stage.figures) figure.costume.uniforms.coarse.value = 1
       lights.polish.value = +!!p.reflection
       bath.glare.value = key === 'Light' ? 0.053 : 0.17
       profile = key

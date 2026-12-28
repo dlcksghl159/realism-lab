@@ -3,6 +3,7 @@ import * as T from 'three'
 import { value } from './cloth.js'
 import common from './sun.glsl'
 import resolve from './resolve.glsl'
+import edgeFilter from '../../skills/realism-lab/scripts/edge_filter.glsl'
 
 export function surface(w, h, type, samples = 0, depth = false) {
   const target = new T.WebGLRenderTarget(w, h, {
@@ -52,6 +53,7 @@ export class Bath {
     this.vignette = value(0.18)
     this.limit = value(0)
     this.keyline = value(0)
+    this.settle = value(0)
     Object.assign(l, {
       silver: value(this.water.texture),
       silverMatrix: value(new T.Matrix4()),
@@ -74,9 +76,10 @@ export class Bath {
         vignette: this.vignette,
         limit: this.limit,
         keyline: this.keyline,
+        settle: this.settle,
       },
       vertexShader: `varying vec2 st;void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}`,
-      fragmentShader: common + resolve,
+      fragmentShader: common + edgeFilter + resolve,
       depthTest: false,
       depthWrite: false,
     })

@@ -23,7 +23,7 @@ b.ratio = 0
 const bias = value(0),
   width = value(0),
   soft = value(0),
-  trim=value(0),
+  trim = value(0),
   coarse = value(0)
 const inject = (s, a, b) => {
   if (!s.includes(a)) throw Error('Missing instrumentation hook ' + a)
@@ -33,7 +33,7 @@ for (const mesh of scene.children) {
   const m = mesh.material
   m.uniforms.edgeBias = bias
   m.uniforms.coarse = coarse
-  let s = 'uniform float edgeBias;uniform float coarse;\n' + m.fragmentShader
+  let s = 'uniform float edgeBias;\n' + m.fragmentShader
   s = inject(
     s,
     'if(sceneScale>0.)return',
@@ -41,15 +41,13 @@ for (const mesh of scene.children) {
     c=c/(1.+edgeBias*max(0.,max(max(c.x,c.y),c.z)));
     if(sceneScale>0.)return`,
   )
-  if (s.includes('repeatSilk(')) {
-    s = inject(s, 'min(.22,spread*.34)', 'min(mix(.22,.39,coarse),spread*mix(.34,.83,coarse))')
-  }
   m.fragmentShader = s
   m.needsUpdate = true
 }
-Object.assign(post.uniforms, { edgeBias: bias, shiftLod: width, soften: soft, capTrim:trim })
+Object.assign(post.uniforms, { edgeBias: bias, shiftLod: width, soften: soft, capTrim: trim })
 post.fragmentShader = inject(
-  'uniform float edgeBias;uniform float shiftLod;uniform float soften;uniform float capTrim;\n' + post.fragmentShader,
+  'uniform float edgeBias;uniform float shiftLod;uniform float soften;uniform float capTrim;\n' +
+    post.fragmentShader,
   'return textureLod(frame,uv,lod).rgb/storage;',
   `
   vec3 v=textureLod(frame,uv,lod+shiftLod).rgb/storage;
@@ -146,20 +144,21 @@ const runs = {
   grid2: { n: 2, aa: 2 },
   grid4: { n: 2, aa: 4 },
   fold: { n: 2, smooth: 0.18, rough: 0.57 },
-  cap4:{aa:4,smooth:.34,rough:1,trim:.55},
-  cap:{smooth:.49,rough:1,trim:.55},
-  capHigh4:{aa:4,smooth:.36,rough:1,trim:1.23},
-  capHigh:{smooth:.53,rough:1,trim:1.23},
-  wt4:{aa:4,smooth:.32,rough:1,trim:-.71},
-  wt:{smooth:.46,rough:1,trim:-.71},
-  wtHigh4:{aa:4,smooth:.34,rough:1,trim:-2},
-  wtHigh:{smooth:.48,rough:1,trim:-2},
-  protect4:{aa:4,smooth:.33,rough:1,trim:11},
-  protect:{smooth:.47,rough:1,trim:11},
-  preserve4:{aa:4,smooth:.33,rough:1,trim:12},
-  preserve:{smooth:.47,rough:1,trim:12},
-  shape4:{aa:4,smooth:.33,rough:1,trim:14},
-  shape:{smooth:.47,rough:1,trim:14},
+  cap4: { aa: 4, smooth: 0.34, rough: 1, trim: 0.55 },
+  cap: { smooth: 0.49, rough: 1, trim: 0.55 },
+  capHigh4: { aa: 4, smooth: 0.36, rough: 1, trim: 1.23 },
+  capHigh: { smooth: 0.53, rough: 1, trim: 1.23 },
+  wt4: { aa: 4, smooth: 0.32, rough: 1, trim: -0.71 },
+  wt: { smooth: 0.46, rough: 1, trim: -0.71 },
+  wtHigh4: { aa: 4, smooth: 0.34, rough: 1, trim: -2 },
+  wtHigh: { smooth: 0.48, rough: 1, trim: -2 },
+  protect4: { aa: 4, smooth: 0.33, rough: 1, trim: 11 },
+  protect: { smooth: 0.47, rough: 1, trim: 11 },
+  preserve2: { aa: 2, smooth: 0.405, rough: 1, trim: 12 },
+  preserve4: { aa: 4, smooth: 0.33, rough: 1, trim: 12 },
+  preserve: { smooth: 0.47, rough: 1, trim: 12 },
+  shape4: { aa: 4, smooth: 0.33, rough: 1, trim: 14 },
+  shape: { smooth: 0.47, rough: 1, trim: 14 },
   ref: { n: 4 },
   ref8: { n: 8 },
 }
@@ -169,8 +168,9 @@ function show(kind, x = 0, y = 0) {
   const image = target(n, aa)
   bias.value = weight
   width.value = Math.log2(n)
-  trim.value=runs[kind].trim??0
-  soft.value = smooth
+  trim.value = runs[kind].trim ?? 0
+  b.settle.value = runs[kind].trim === 12 ? smooth : 0
+  soft.value = runs[kind].trim === 12 ? 0 : smooth
   coarse.value = rough
   r.setRenderTarget(image)
   if (!(kind in samples)) samples[kind] = gl.getParameter(gl.SAMPLES)
@@ -235,7 +235,7 @@ function measure(config, options = {}) {
   const { w, h, t, motion = 0, step = [0.25, 0.125], count = 8 } = config
   const offsets = Array.from({ length: count }, (_, i) => step.map((v) => (i - (count - 1) / 2) * v))
   const ref = options.ref || 'ref'
-  const kinds = options.kinds || Object.keys(runs).slice(0,16)
+  const kinds = options.kinds || Object.keys(runs).slice(0, 16)
   setup(config)
   const a = new Uint8Array(w * h * 4),
     c = new Uint8Array(w * h * 4)

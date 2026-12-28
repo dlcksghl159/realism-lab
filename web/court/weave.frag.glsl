@@ -11,7 +11,7 @@ uniform float filtering;
 uniform float finish;
 uniform float markBlade;
 varying vec3 steel;
-uniform float quality;
+uniform float coarse;
 varying vec3 world;
 varying vec3 norm;
 varying vec2 chart;
@@ -65,7 +65,7 @@ void main(){
   vec3 nx=dFdx(N),ny=dFdy(N);
   float spread=dot(nx,nx)+dot(ny,ny);
   rough=clamp(rough+variance*(edge?.16:.42)-wet*(cloth?.04:.075),.13,.94);
-  rough=sqrt(min(1.,rough*rough+min(.22,spread*.34)*filtering));
+  rough=sqrt(min(1.,rough*rough+min(mix(.22,.39,coarse),spread*mix(.34,.83,coarse))*filtering));
   float occ=mix(.094,1.,smoothstep(.055,.951,ao));
   if(k==5.){
      float across=chart.x*3417.+1.47*sin(chart.y*68.+chart.x*265.);

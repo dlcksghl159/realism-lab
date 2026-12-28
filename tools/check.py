@@ -153,6 +153,7 @@ CHECKS = (
     "studies/court/armour_score.py",
     "studies/court/advice_score.py",
     "studies/court/grip_score.py",
+    "studies/court/sampling_score.py",
 )
 
 

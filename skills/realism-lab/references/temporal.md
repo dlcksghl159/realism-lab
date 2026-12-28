@@ -26,6 +26,29 @@ A static offset can have zero change error. A crisp outline can change in the wr
 3. For geometric curvature, investigate slope-space filtering from coarse normal derivatives. Test tangent seams, grazing angles and extreme derivatives at neighboring triangles. A geometric limiter need not address variance inside a normal texture.
 4. Compare bright and dark patches, both tangent axes, a slow orbit and a distant view. Track linear radiance error against a supersampled reference **and** streak width and temporal instability in displayed frames. Record a material that lost a crisp highlight. See [the failed transfer](findings.md) before using a global constant.
 
+### Edges that brighten or disappear
+
+Test the line players rely on, such as a racing line or a blade, separately from the whole actor. Try the same pose at eight offsets spaced 0.25 px apart and repeat in another direction. If available, draw a reference at four times the width and height, average in linear light and apply the same exposure and display transform. Check a higher rate on a few frames. Grid alignment, mip choice and derivative changes make the reference approximate.
+
+Use [sequence.mjs](../scripts/sequence.mjs) for already aligned RGBA8 frames in memory. Pass the reference first. Composite onto the same background. Use a fixed region that encloses the motion. Start a new comparison at each cut. For example, a static 10-level error and an alternating one have identical average magnitudes.
+
+```js
+import { sequence } from './scripts/sequence.mjs'
+const frame = v => Uint8Array.from({length: 4*2*2},(_,i)=>i%4===3 ? 255 : v)
+const still = sequence(2,2), moving = sequence(2,2)
+for (const trial of [90,110,90]) {
+  still.push(frame(100),frame(90))
+  moving.push(frame(100),frame(trial))
+}
+console.assert(Math.abs(still.result().absolute - moving.result().absolute) < 1e-6)
+console.assert(still.result().change === 0)
+console.assert(Math.abs(moving.result().change - 20) < 1e-6)
+```
+
+- `absolute` and `bias` measure magnitude and signed error in display luma levels. `change` measures the frame-to-frame absolute difference of signed errors in screen space. It includes changes from motion, shading and sampling. It gives no motion-compensated or perceptual score. A single frame returns null for change.
+- `contrast` divides total local variation by the reference's variation. One can mean equally strong edges in the wrong place. Check `gradient` too. It averages the absolute difference of signed forward differences to the right and next row. The mask selects **origins** of those pairs, so an edge can cross the boundary. A flat reference returns null for contrast.
+- If geometry vanishes at some offsets, try coverage samples first. A post-process cannot recover unsampled shapes. If several surfaces share a pixel, check [bright highlights before resolve](https://gpuopen.com/learn/optimized-reversible-tonemapper-for-resolve/). Compare [a centre and four neighbours](../scripts/edge_filter.glsl) before glare and tone mapping. Supply nonnegative linear RGB and tune the brightness scale to the exposure. Keep UI and outlines separate. Check apparent sharpness, stop motion and GPU time on the target device. The function uses a biased blend and can reduce contrast on a bright background.
+
 ### A ghost behind the subject
 
 - Overlay vectors on a single moving contour. Check direction, units, camera motion and projection jitter in the engine's convention. For deformation, save the previous animation state, bone transforms, object transforms, wind time and instance IDs. Matching velocity on rigid objects does not validate wind or skinned motion.

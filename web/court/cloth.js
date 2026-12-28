@@ -55,7 +55,7 @@ export function dress(model, tone, light, shadow = 'float shadow(vec3 p,vec3 n){
     finish: value(0),
     markBlade: value(0),
     filtering: value(1),
-    quality: value(1),
+    coarse: value(0),
   }
   const mat = new T.ShaderMaterial({
     vertexShader,
