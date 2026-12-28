@@ -1,0 +1,26 @@
+{
+  "rim": [-48, -34, 48, 34],
+  "home": { "name": "The sky clock", "x": 0, "z": 22.5, "mark": "sky", "radius": 9.1 },
+  "phases": [
+    { "name": "Crescent", "x": -35, "z": 14, "mark": "wax", "radius": 6.3 },
+    { "name": "Half moon", "x": 0, "z": -23, "mark": "half", "radius": 6.3 },
+    { "name": "Full moon", "x": 36, "z": 1, "mark": "full", "radius": 6.3 }
+  ],
+  "eyes": [
+    { "name": "West", "x": -18, "z": 2, "side": 5.6, "angle": -65, "rate": 37, "reach": 26, "spread": 16 },
+    { "name": "East", "x": 17, "z": -5, "side": 5.6, "angle": 90, "rate": -42, "reach": 27, "spread": 16 }
+  ],
+  "covers": {
+    "almanac": [-31, -15.8, -13, -10.8],
+    "trays": [12.5, 8, 25, 13],
+    "box": [-4, -3.5, 1.6, 7.5],
+    "lamp": [-48, -34, -32, -27],
+    "shelf": [13, -34, 25, -19],
+    "ink": [37, -34, 48, -16],
+    "case": [-26, 24, -13, 34],
+    "calipers": [36, 21, 48, 34],
+    "seal": [-48, -5, -40, 5]
+  },
+  "brass": 16.5,
+  "use": 3.8
+}
