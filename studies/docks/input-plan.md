@@ -1,0 +1,14 @@
+# Before measuring a buffered interaction
+
+The three perfect jumps in [the demonstration](passage.gd) say little about ordinary mistakes. In Farwater a press can wait up to 0.19 s to meet a station. The current code can display “Get closer” while that same press still has a chance to succeed. A second risk is an accepted command left waiting across a pause. These are code review hypotheses. The original nominal run and automatic use are known. The offset grids below have not been scored.
+
+## Trial
+
+Use headless Godot 4.8 with Jolt, one fixed tick per step, no automatic use. Reset the level, settle the capsule, replay the same prefix and change one Use edge at the station under test. Keep its one-tick release, movement and camera. Count a success only on the correct stop and with no fall. Record first eligible tick even on a miss, activation, feedback cues, jump count, support and falls. Stop before the next planned jump. A tick number is a simulation observation. Rendering latency, readability, player intent and preference are open questions.
+
+- In development, place Use at each integer offset from −18 through +12 around the nominal first eligible ticks 104, 219 and 349. These come from the recorded crossing. Keep the previous stations at the original times. Three stations give 93 rows per policy.
+- Next replay five new jump timings at the station under test, −9, −4, +3, +6 and +9 ticks from 51, 166 and 296. Cross each with Use offsets −19, −13, −12, −11, −10, −7, −6, −3, −2, −1, 0, +1, +5 from the **original** eligibility ticks. Keep misses even if the character misses the deck altogether. This gives 195 rows per policy.
+- Include an immediate-only alternative. Compare the current buffered policy with the same duration but delay rejection until the waiting period expires. Do not change jumping, interaction range, camera or art. Prefer the delayed rejection only if the two buffered policies agree on success and activation tick on every row, no press both rejects and activates, and unsuccessful eligible attempts receive a single rejection within 12 ticks unless a fall or pause cancels them. Report how much later feedback arrives, including the worst case.
+- At each stop separately, press three ticks before the nominal landing and pause one tick later for eight ticks. Release during pause. On resume, compare retention with clearing queued commands at the owning systems. A fresh press must work. Repeat for a jump queued before landing. Require no unrequested activation or second jump after clearing. Keep these interrupted prefixes separate from the timing grid.
+
+Use one raw row per run and compare paired keys. Separate a press before arrival from one made when the actor never reaches the station. Report unsupported assumptions and counterexamples. No claim about an optimal time window or how a person would rate the change.
