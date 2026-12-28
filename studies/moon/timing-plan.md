@@ -1,0 +1,9 @@
+# Does waiting make the bell safer?
+
+The public west demonstration was selected knowing its outcome. At the default patrol, dropping the bell immediately leads to capture. Dropping it 90 ticks later and omitting it both finish. The actor is also in a different place by the second drop. Do not infer a timing advantage from those two films.
+
+Freeze a factorial comparison before running the rest. Use the four existing fast routes and their 144 paired angle offsets (1.25° through 358.75° in increments of 2.5° along each owl's own direction). Keep default starts separate. For each route and start use no bell and the four combinations of the source point and the placement time at ticks 0 and 90. Two crossed combinations require an artificial source. Keep report priority, footstep generation, visibility and the three scheduled rings unchanged. A winning run on one side and a capture on the other is a flip. Count both directions, ties, route splits and how often moving the drop has a different effect at each point. Check the end clock, cause, first listener and warning count. Count rings heard before termination separately from the outcome.
+
+Use the full game loop to verify real drops and omissions at the default start, first offset and last offset of each route. Walk all default west placements strictly before the action that locks the first dial, including tick 0. Verify each through the full game. Group consecutive ticks with the same terminal result for inspection. These runs overlap with the demonstration. Never add them to the offset panel as independent evidence.
+
+Any recommendation for a universal later drop fails if a paired reversal goes the other way. This is an interaction and teaching study, with no player trials or expected win rate. Keep the centered starts and losses visible, including no-bell wins.
