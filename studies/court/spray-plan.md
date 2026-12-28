@@ -1,0 +1,14 @@
+# Does a smaller alpha cutoff help every plant?
+
+A first pass on one card per row of the court atlas suggested different thresholds for broad leaves, needles and thin grass. We inspected centered box reductions of those four examples before this plan. The experimental [leaf shader at 2e0bccb](https://github.com/dlcksghl159/realism-lab/blob/2e0bccb/web/court/leaves.glsl) already uses three cutoffs. The next check tests transfer to the other cards and to motion.
+
+## A test that fits inside a skill
+
+[Ignacio Castaño](https://www.ludicon.com/castano/blog/articles/computing-alpha-mipmaps/) describes matching area after alpha testing. [Lisyarus](https://lisyarus.github.io/blog/posts/exploring-ways-to-mipmap-alpha-tested-textures.html) compares mip treatments and discusses color leakage in small atlases. [Wyman and McGuire](https://casual-effects.com/research/Wyman2017Hashed/Wyman2017Hashed.pdf#page=2) investigate a different approach using a hash. Our question is narrower. With an ordinary binary threshold, do cutoff improvements at texel centers survive a small translation?
+
+- Use the decoded WebP alpha from the 4 × 4 court atlas. Each tile is 448 × 448. Exclude the two isolated leaves in column four of the first two rows, whose role differs from a spray. Development consists of column one. Hold the other ten eligible cells aside. Keep base coverage at 0.5, with equality passing.
+- Test at 224, 112, 56, 28, 14 and 7 texels per side. Stop when another exact 2 × 2 reduction is impossible. Compare a constant 0.5, the best center-area fit for that level, and the three values from the shader, 0.496 on the first two rows, 0.451 on the third and 0.429 on the last.
+- In addition to aligned texels, sample the eight combinations of axis or diagonal half-texel displacement. Interpolate the reduced alpha linearly before the test. For reference, shift a two-by-two integration window by one sample at the next finer level of **binary** coverage. This gives an exact box integral for these phases. Omit a one-texel border from each phase comparison to avoid an address-mode assumption.
+- Measure absolute coverage error in percentage points, mean absolute error in local occupancy, and mean absolute change in the signed residual from center to each displacement. Verify against direct integration from the original mask and test a constant, a thin diagonal, a neighboring tile and odd dimensions.
+
+Report equal weights per cell and level. A better center-area fit alone is insufficient. Prefer a simple setting that improves translated area without raising pooled motion error by more than 0.01 occupancy. Report losing cases, including individual species. The comparison omits perspective, mip blends, anisotropic filtering, alpha compression changes after export and scene lighting. Inspect actual motion before recommending a rendering change.
