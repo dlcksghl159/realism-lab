@@ -4,6 +4,8 @@ Start with the unassisted view. Identify the first target, threat, path or decis
 
 For action prompts, [tap once and compare with waiting](playtest.md#should-this-prompt-still-be-on-screen). A readable prompt may stay up long after its command can help.
 
+If labels must stay still during an action, try [separate camera margins for the actor and the moving part](camera.md#leave-different-space-for-different-parts). Check the screen again after the controls change size.
+
 ## Place one world marker
 
 1. Project the interaction point through the final camera into the relevant player's viewport. Account for split screen, camera cuts, zoom, display scaling, letterboxing and safe insets. Decide how an occluded target should behave. Avoid revealing hidden opponents through walls.

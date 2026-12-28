@@ -116,3 +116,35 @@ console.assert(eye[2] >= required.nearest)
 Each subject holds X, Y, Z and an optional radius. FOV is vertical in degrees. The solver intersects the constraints from the six clipping planes. `nearest` and `farthest` are feasible eye Z coordinates. `place` clamps Z first, then X and Y at that depth. Convert the result back with `origin + right*x + up*y + back*z`. Keep the rotation fixed. A second look-at changes the projection. Reject infeasible views and check [physical clearance](#fit-the-projection) separately.
 
 For a moving group, let the optional points influence a smoothed target. Limit the added distance and return slowly. Constrain the final eye to keep critical points in view. If the orbit already lags behind turning actors, smooth the lateral offset in the camera basis. Reprojecting the previous world eye into the new axes can create another sideways lag. Compare the closest and farthest subjects, the largest single camera move, and how long the actionable part of each animation actually stays visible. Check the same move with the opposite shoulder. [Duel measurements and limits](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/framing.md).
+
+## Leave different space for different parts
+
+A dialogue panel can cover a sleeve while the actor's face must stay above it. In a duel, keep both bodies clear of the controls. The tips may reach closer to the sides. In a platform game, the landing zone may need most of the space ahead of the player.
+
+Use `fitZones` for one fixed lens with different rectangles per group. It expects the same coordinates as `fitGroup`. Fit each group to a rectangular part of the final viewport. Measure actual prompts after localization, rebinding and text scaling. Show the longest likely cue at the same time as a caption. Some layouts need a different interface arrangement.
+
+```js
+import { fitZones } from './scripts/framing.mjs'
+
+// Dialogue. Pair the speaker on the left with a listener on the right.
+// At a great distance both faces would slide into the middle.
+const shots = fitZones({
+  fov:90, aspect:1, near:0.25,
+  groups:[
+    { subjects:[[-1,0,0]], margins:[0,0,0.7,0] },
+    { subjects:[[ 1,0,0]], margins:[0.7,0,0,0] },
+  ],
+})
+console.assert(Math.abs(shots.nearest-1) < 1e-8)
+console.assert(Math.abs(shots.place([0,0,8])[2]-2.5) < 1e-8)
+```
+
+A shared lens can have both a near and a far limit even with infinite far clip. When two rectangles no longer share the middle, pulling back too far can put both speakers in the gap. A null result means the proposed view cannot meet those constraints. Reverse the shot, reposition the actors, relax a lower priority constraint or cut to a wider composition.
+
+For fast action, solve once with the body alone and again with the tips. As a starting point, limit the length of the second solution's displacement from the previous eye in camera coordinates. Scale the budget by depth and elapsed time. Then clamp against the body fit. Report three costs separately.
+
+- Count important markers clipped by the viewport or hidden by a [HUD element](hud.md). Include the duration of the longest failure while a player can still respond.
+- Track projected character height at each display size. Keeping everything in shot can leave too few pixels to read a gesture.
+- Measure actual camera motion after the final clamp. A pivot change, orbit or emergency correction can exceed the preferred limit. Review at full playback speed, including a surprise interruption.
+
+Use a few groups. The script checks pairs of group constraints. A solution covers the supplied points or spheres at one instant. It cannot guarantee visibility through a wall, avoid self-occlusion, or measure comfort.
