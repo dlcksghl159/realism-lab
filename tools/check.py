@@ -138,6 +138,9 @@ CHECKS = (
     "studies/impact/arc_score.py",
     "studies/impact/space_score.py",
     "studies/impact/crowd_score.py",
+    "studies/impact/windows.py",
+    "studies/impact/window_score.py",
+    "studies/impact/tie_score.py",
 )
 
 

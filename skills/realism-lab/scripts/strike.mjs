@@ -25,7 +25,8 @@ export function strike({ start, end, cancel = end, candidates, spent = [] }) {
     const rank = classes.indexOf(kind)
     if (rank < 0 || !validID(actor) || !validID(part) || typeof trace !== 'function')
       throw TypeError('Invalid contact provider')
-    interval(on, off)
+    if (!finite(on) || !finite(off) || (q.start !== undefined && q.end !== undefined && on > off))
+      throw RangeError('Invalid eligibility')
     const left = Math.max(start, on),
       right = Math.min(end, cancel, off)
     if (left >= right || (rank !== 0 && seen.has(actor))) continue
@@ -71,4 +72,21 @@ export function strike({ start, end, cancel = end, candidates, spent = [] }) {
     if (x.kind !== 'body') return result('stopped')
   }
   return result('through')
+}
+/** A single unchanged hurt region. Guard stays active from opening onward.
+ * Return a labelled tie only for a confirmed entry bracket inside the supplied
+ * tolerance. Opening and tieLimit use the units of the contact window.
+ */
+export function guard(entry, opening, tieLimit = 0) {
+  if (!finite(opening) || !finite(tieLimit) || tieLimit < 0) throw RangeError('Invalid guard times')
+  if (entry.state === 'clear') return { state: 'clear', tie: false }
+  if (entry.state === 'uncertain') return { state: 'uncertain', tie: false }
+  if (entry.state !== 'hit' || !Array.isArray(entry.window) || entry.window.length !== 2)
+    throw TypeError('Invalid guard contact')
+  const [lo, hi] = entry.window
+  interval(lo, hi)
+  if (hi < opening) return { state: 'body', tie: false }
+  if (lo >= opening) return { state: 'parry', tie: false }
+  if (hi - lo <= tieLimit) return { state: 'parry', tie: true }
+  return { state: 'uncertain', tie: false }
 }

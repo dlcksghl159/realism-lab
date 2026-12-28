@@ -74,6 +74,7 @@ CONTENTS = (
     "scripts/shells.mjs",
     "scripts/sight.py",
     "scripts/stride.mjs",
+    "scripts/strike.mjs",
     "scripts/support.mjs",
     "scripts/swing.mjs",
     "scripts/swing.gd",

@@ -1,0 +1,589 @@
+{
+  "geometries": 3014,
+  "count": 51238,
+  "offsets": [
+    -1,
+    -0.1,
+    -0.01,
+    -0.001,
+    -0.0001,
+    -1e-05,
+    -1e-06,
+    -1e-07,
+    0,
+    1e-07,
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1
+  ],
+  "limits": [
+    0.001,
+    1e-06
+  ],
+  "max_width_ms": [
+    0.0025177001953125,
+    0.0003814697265625,
+    3.725290298461914e-07
+  ],
+  "largest_error_ms": {
+    "strict": 0,
+    "witness": 0.001,
+    "us": 0.0001,
+    "ns": 1e-07
+  },
+  "uncovered": 0,
+  "unexpected": 0,
+  "wide": 0,
+  "separated": 0,
+  "accepted": true,
+  "totals": {
+    "strict": {
+      "wrong": 0,
+      "unknown": 28404,
+      "ties": 0,
+      "work": 1013438,
+      "retry": 0,
+      "per_query": 19.779031
+    },
+    "witness": {
+      "wrong": 12714,
+      "unknown": 0,
+      "ties": 0,
+      "work": 1013438,
+      "retry": 0,
+      "per_query": 19.779031
+    },
+    "us": {
+      "wrong": 11262,
+      "unknown": 0,
+      "ties": 25499,
+      "work": 1453167,
+      "retry": 19723,
+      "per_query": 28.361119
+    },
+    "ns": {
+      "wrong": 2132,
+      "unknown": 0,
+      "ties": 7268,
+      "work": 1917654,
+      "retry": 28404,
+      "per_query": 37.426402
+    }
+  },
+  "rows": [
+    {
+      "strict": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "witness": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "us": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "ns": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      }
+    },
+    {
+      "strict": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "witness": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "us": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "ns": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      }
+    },
+    {
+      "strict": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "witness": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "us": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "ns": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      }
+    },
+    {
+      "strict": {
+        "wrong": 0,
+        "unknown": 902,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "witness": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "us": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 79861,
+        "retry": 902
+      },
+      "ns": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 88881,
+        "retry": 902
+      }
+    },
+    {
+      "strict": {
+        "wrong": 0,
+        "unknown": 2767,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "witness": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "us": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 2270,
+        "work": 102017,
+        "retry": 1903
+      },
+      "ns": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 147643,
+        "retry": 2767
+      }
+    },
+    {
+      "strict": {
+        "wrong": 0,
+        "unknown": 2982,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "witness": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "us": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 2930,
+        "work": 104173,
+        "retry": 2000
+      },
+      "ns": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 154407,
+        "retry": 2982
+      }
+    },
+    {
+      "strict": {
+        "wrong": 0,
+        "unknown": 3011,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "witness": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "us": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 3009,
+        "work": 104548,
+        "retry": 2017
+      },
+      "ns": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 155317,
+        "retry": 3011
+      }
+    },
+    {
+      "strict": {
+        "wrong": 0,
+        "unknown": 3014,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "witness": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "us": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 3014,
+        "work": 104548,
+        "retry": 2017
+      },
+      "ns": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 2122,
+        "work": 155410,
+        "retry": 3014
+      }
+    },
+    {
+      "strict": {
+        "wrong": 0,
+        "unknown": 3014,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "witness": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "us": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 3014,
+        "work": 104548,
+        "retry": 2017
+      },
+      "ns": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 3014,
+        "work": 155410,
+        "retry": 3014
+      }
+    },
+    {
+      "strict": {
+        "wrong": 0,
+        "unknown": 3014,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "witness": {
+        "wrong": 3014,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "us": {
+        "wrong": 3014,
+        "unknown": 0,
+        "ties": 3014,
+        "work": 104548,
+        "retry": 2017
+      },
+      "ns": {
+        "wrong": 2132,
+        "unknown": 0,
+        "ties": 2132,
+        "work": 155410,
+        "retry": 3014
+      }
+    },
+    {
+      "strict": {
+        "wrong": 0,
+        "unknown": 3013,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "witness": {
+        "wrong": 3013,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "us": {
+        "wrong": 3009,
+        "unknown": 0,
+        "ties": 3009,
+        "work": 104548,
+        "retry": 2017
+      },
+      "ns": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 155380,
+        "retry": 3013
+      }
+    },
+    {
+      "strict": {
+        "wrong": 0,
+        "unknown": 2995,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "witness": {
+        "wrong": 2995,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "us": {
+        "wrong": 2944,
+        "unknown": 0,
+        "ties": 2944,
+        "work": 104398,
+        "retry": 2010
+      },
+      "ns": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 154815,
+        "retry": 2995
+      }
+    },
+    {
+      "strict": {
+        "wrong": 0,
+        "unknown": 2782,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "witness": {
+        "wrong": 2782,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "us": {
+        "wrong": 2295,
+        "unknown": 0,
+        "ties": 2295,
+        "work": 102247,
+        "retry": 1913
+      },
+      "ns": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 148150,
+        "retry": 2782
+      }
+    },
+    {
+      "strict": {
+        "wrong": 0,
+        "unknown": 910,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "witness": {
+        "wrong": 910,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "us": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 80047,
+        "retry": 910
+      },
+      "ns": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 89147,
+        "retry": 910
+      }
+    },
+    {
+      "strict": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "witness": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "us": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "ns": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      }
+    },
+    {
+      "strict": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "witness": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "us": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "ns": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      }
+    },
+    {
+      "strict": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "witness": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "us": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      },
+      "ns": {
+        "wrong": 0,
+        "unknown": 0,
+        "ties": 0,
+        "work": 59614,
+        "retry": 0
+      }
+    }
+  ]
+}
