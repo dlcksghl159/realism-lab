@@ -22,19 +22,27 @@ try {
   const page = await browser.newPage()
   page.on('pageerror', (e) => console.log(e.message))
   await page.addScriptTag({ content: script.outputFiles[0].text })
-  const rows = await page.evaluate(() => window.readFootprints())
-  assert.equal(rows.length, 108)
-  const url = new URL('cone-runs.json.gz', import.meta.url)
+  const seams = process.argv.includes('--seams')
+  const rows = await page.evaluate((seams) => window.readFootprints(seams), seams)
+  assert.equal(rows.length, seams ? 216 : 108)
+  const extra = process.argv.includes('--backend')
+  if (extra) assert(seams && !gpu && ['firefox', 'webkit', 'chromium'].includes(engine))
+  const key = extra ? 'seam-' + engine : seams ? 'seam' : 'cone'
+  const url = new URL(key + '-runs.json.gz', import.meta.url)
   const s = JSON.stringify({ engine, version: browser.version(), gpu, rows })
   if (process.argv.includes('--write')) writeFileSync(url, gzipSync(s, { level: 9 }))
   const expected = gunzipSync(readFileSync(url)).toString()
   if (process.argv.includes('--compare')) {
-    for (const k of ['coarse', 'fine', 'split', 'direct']) {
-      console.log(
-        k,
-        ...['misses', 'extra', 'inside'].map((f) => rows.reduce((n, r) => n + r[k][f].length, 0)),
-      )
-    }
+    for (const start of seams ? [5, 15] : [5])
+      for (const k of seams ? ['split', 'joined', 'direct'] : ['coarse', 'fine', 'split', 'direct']) {
+        console.log(
+          start,
+          k,
+          ...['misses', 'extra', 'inside'].map((f) =>
+            rows.filter((r) => r.yaw % 20 === start).reduce((n, r) => n + r[k][f].length, 0),
+          ),
+        )
+      }
   } else
     assert(
       s === expected,

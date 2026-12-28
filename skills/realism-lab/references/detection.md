@@ -49,6 +49,30 @@ At 120 Hz this example sees a full target for 35 ticks, one short of the require
 
 Keep the render overlay, input, world update, sensor, meter, [memory](actors.md), transition and UI on a common tick. Shift an identical peek by every phase of the sensing period. Count first detections after complete concealment separately from extra alerts on attempts the rule would never detect. Measure missed alerts and timing on shared detections. Run a full sprint through cover, a slow lean, two peeks separated by a pause, a door opening off-camera and a reset just before detection.
 
+## Draw the warning
+
+A sight cone, attack arc or hazard preview can disagree with a correct simulation. Temporarily render a binary mask **from the player's camera**. At each eligible pixel centre, intersect the receiver and ask the gameplay rule at that world point. Keep false safe samples separate from false warnings. Inspect interior holes first, then edges and antialiasing. Repeat just after a turn, at the narrowest supported view and around a cover corner. Recheck the finished colors with the player and HUD in place. A mask comparison cannot establish readability.
+
+For a few beams on a flat floor, reuse the angle, range and obstacle policy per fragment. When a separate mesh is useful, the optional [footprint helper](../scripts/footprint.mjs) builds upward-facing triangles. Run this example as a JavaScript module next to the skill file.
+
+```js
+import { warningTriangles } from './scripts/footprint.mjs'
+const origin = [1, 6]
+const range = 10
+const points = warningTriangles({
+  origin, forward: [0, -1], range, halfAngle: Math.PI / 6,
+  boxes: [[1.2, 1, 4, 2], [-4, -2, -2, 0]]
+})
+const xyz = new Float32Array(points.flatMap(([x, z]) => [x, 0, z]))
+```
+
+- Use one floor with finite XZ coordinates, a unit scale you control and disjoint, axis-aligned boxes `[minX,minZ,maxX,maxZ]`. Keep the origin clear. The open interiors obstruct. No wall height, portals or stacked floors. Use actual geometry queries for those.
+- In the fragment shader **discard samples beyond range** using interpolated world XZ. The triangles deliberately extend past the arc. Match the game's depth policy, avoid fighting the receiver and clip to the actual walkable surface. Handle two-sided cameras or change the winding for your engine.
+- The helper adds every corner bearing and clips each wedge against the closest face. Neighboring wedges must share the nearer endpoint on a common ray. Collinear edges that use different intermediate vertices can leak pixels. Keep that split when converting to indexed geometry.
+- The optional `intervals` defaults to 12 and limits overdraw. Each interval must span at most a quarter turn. Box validation checks pairs and each interval scans blockers. Cull irrelevant walls or use an engine visibility system at scale. Measure CPU work, vertex uploads, fill and the final warning separately.
+
+In the [two-bird test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/seams.md), the first corner-aware mesh lost 43 interior pixels at fresh angles. Sharing the edge split removed them in that sweep. Differences remained at the boundary and triangle counts increased. Leave a cue for how partial overlap actually charges danger.
+
 ## Test two ways across the same room
 
 Suppose creeping reduces noise but a player keeps getting caught. Start by defining a clean finish. It could be reaching a door, bringing a companion through it and escaping without an alarm. Keep the route policy explicit. Waiting for a gap and walking straight to the door are different policies.

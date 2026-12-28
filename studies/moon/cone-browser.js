@@ -1,5 +1,5 @@
 import { PerspectiveCamera, Vector3, Matrix4 } from 'three'
-import { warningTriangles } from '../../skills/realism-lab/scripts/footprint.mjs'
+import { clippedWedges, warningTriangles } from '../../skills/realism-lab/scripts/footprint.mjs'
 import { chart, solids, barriers, eye, cone, iris, degrees } from '../../web/moon/dial.js'
 import footprint from '../../web/moon/warning.glsl'
 
@@ -169,7 +169,16 @@ function painter(gl) {
   }
 }
 
-window.readFootprints = () => {
+function unjoined(parameters) {
+  const vertices = []
+  for (const wedge of clippedWedges(parameters)) {
+    for (let k = 2; k < wedge.length; k++)
+      vertices.push(wedge[0].slice(), wedge[k - 1].slice(), wedge[k].slice())
+  }
+  return vertices
+}
+
+window.readFootprints = (seams = false) => {
   const canvas = document.createElement('canvas')
   const gl = canvas.getContext('webgl2', {
     antialias: false,
@@ -203,7 +212,7 @@ window.readFootprints = () => {
     const reference = new Int8Array(w * h)
     const pixels = new Uint8Array(w * h * 4)
     for (const info of chart.eyes)
-      for (let yaw = 5; yaw < 360; yaw += 20) {
+      for (let yaw = 5; yaw < 360; yaw += seams ? 10 : 20) {
         const s = iris(eye(info, 162), yaw * degrees)
         const positive = eligible(s, positions, reference)
         const options = {
@@ -215,9 +224,13 @@ window.readFootprints = () => {
         }
         const row = { w, h, who: s.name, yaw, n: positions.length, positive }
         for (const [id, vertices, mode] of [
-          ['coarse', fan(s, 12), 0],
-          ['fine', fan(s, 48), 0],
-          ['split', warningTriangles(options), 1],
+          ...(seams
+            ? [['joined', warningTriangles(options), 1]]
+            : [
+                ['coarse', fan(s, 12), 0],
+                ['fine', fan(s, 48), 0],
+              ]),
+          ['split', unjoined(options), 1],
           ['direct', sheet, 2],
         ]) {
           paint(clip, s, vertices, mode, w, h, pixels)

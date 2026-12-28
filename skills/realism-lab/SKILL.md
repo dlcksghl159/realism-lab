@@ -36,6 +36,7 @@ Read only the relevant pages. Prefer fixing lost information at its source.
 | HUD is hard to read or menus lose focus | Check the brightest and darkest backgrounds, enlarged text and a complete device-only run. | [Text and focus](references/hud.md#check-the-background-under-the-letters) |
 | Waypoint hides the player or jumps across the screen | Project the carried item and arrow. Count gaps as well as overlaps. | [Place a marker](references/hud.md#place-one-world-marker) |
 | A guard ignores a visible target or detects a player after cover | Compare actual exposed pixels with sight checks. Shift a peek by every sensing phase. | [Partial cover and alert timing](references/detection.md) |
+| An attack or search light reaches outside its warning | Project a binary reference. Inspect false safe samples, shared edges and depth. | [Warning footprint](references/detection.md#draw-the-warning) |
 | The quiet route feels riskier | Separate movement speed from sound reports and replay the patrol at several starting phases. | [Compare routes](references/detection.md#test-two-ways-across-the-same-room) |
 | A sound points through cover or jumps between doors | Test the apparent direction, the guard’s goal and a muted run. Interrupt the route with a closed door. | [Hearing and direction](references/hearing.md) |
 | A guard tracks through a wall or forgets a noise | Change only the hidden route. Compare aim and UI until the next observation. Check response separately. | [NPC evidence](references/actors.md) |
@@ -76,6 +77,7 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 | Tool | Purpose | Extras |
 | --- | --- | --- |
 | `scripts/sight.py` | [Pick points on the actual surface](references/detection.md#choose-surface-points-offline) | NumPy |
+| `scripts/footprint.mjs` | [Build a flat warning mesh with shared corners](references/detection.md#draw-the-warning) | JavaScript module and a radial fragment test |
 | `scripts/exposure.mjs` | [Integrate nine observations and confirm a first alert](references/detection.md#make-the-last-tick-count) | JavaScript modules |
 | `scripts/hearing.mjs`, `scripts/pan.mjs` | [Trace a sound and pan one mono cue](references/hearing.md) | JavaScript modules, Web Audio for playback |
 | `scripts/witness.py` | [Check two hidden routes](references/actors.md#fork-a-recording) | None |

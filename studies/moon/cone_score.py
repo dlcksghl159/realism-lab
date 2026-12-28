@@ -11,13 +11,13 @@ SHAPES = ((512,344), (544,360), (301,543))
 MODES = ("coarse","fine","split","direct")
 
 
-def metric(rows):
+def metric(rows, modes):
     result = {
         "checked": sum(r["n"] for r in rows),
         "lit": sum(r["positive"] for r in rows),
         "empty": sum(r["positive"] == 0 for r in rows),
     }
-    for mode in MODES:
+    for mode in modes:
         results = [r[mode] for r in rows]
         delta = [len(r["misses"]) + len(r["extra"]) for r in results]
         maximum = max(delta)
@@ -37,8 +37,8 @@ def metric(rows):
     return result
 
 
-def score(rows):
-    verify = set(product(SHAPES, ("West", "East"), range(5,360,20)))
+def score(rows, modes=MODES, first=5):
+    verify = set(product(SHAPES, ("West", "East"), range(first,360,20)))
     cover = {}
     for row in rows:
         w,h = row["w"],row["h"]
@@ -46,8 +46,9 @@ def score(rows):
         n = row["n"]
         assert cover.setdefault(w,n) == n
         assert n > 0 and 0 <= row["positive"] <= n <= w*h
-        for k in MODES:
+        for k in modes:
             q = row[k]
+            assert isinstance(q['tri'], int) and q['tri'] < 300
             assert q["tri"] == {"coarse":12,"fine":48,"direct":2}.get(k,q["tri"]) > 0
             for name in ("misses","extra","inside"):
                 assert q[name] == sorted(set(q[name]))
@@ -57,8 +58,8 @@ def score(rows):
             assert len(q["misses"]) <= row["positive"]
             assert len(q["extra"]) <= n-row["positive"]
     assert not verify
-    out = {str(w):metric([r for r in rows if r["w"] == w]) for w,_ in SHAPES}
-    out["all"] = metric(rows)
+    out = {str(w):metric([r for r in rows if r["w"] == w], modes) for w,_ in SHAPES}
+    out["all"] = metric(rows, modes)
     return out
 
 

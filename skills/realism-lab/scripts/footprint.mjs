@@ -60,12 +60,8 @@ function trim(polygon, [axis, edge, sign]) {
   return retained
 }
 
-/** Return a flat list of [x,z] vertices, three for each upward-facing triangle.
- * Give the projected fragments a final XZ distance <= range test. The uncut
- * triangles intentionally cover just beyond the circle. Increase intervals to
- * limit the overdraw. Cost includes pairwise validation and one box scan per gap.
- */
-export function warningTriangles({ origin, forward, range, halfAngle, boxes = [], intervals = 12 }) {
+/** Intermediate polygons for inspection only. Use warningTriangles for drawing. */
+export function clippedWedges({ origin, forward, range, halfAngle, boxes = [], intervals = 12 }) {
   if (!point(origin) || !point(forward) || !(Math.hypot(...forward) > 0))
     throw RangeError('Use a finite origin and a nonzero forward direction')
   if (
@@ -96,7 +92,7 @@ export function warningTriangles({ origin, forward, range, halfAngle, boxes = []
       }
   }
   angles.sort((a, b) => a - b)
-  const vertices = []
+  const polygons = []
   for (let j = 1; j < angles.length; j++) {
     const a = angles[j - 1] + heading,
       b = angles[j] + heading
@@ -107,8 +103,55 @@ export function warningTriangles({ origin, forward, range, halfAngle, boxes = []
     const end = (t) => [x + Math.sin(t) * far, z - Math.cos(t) * far]
     let wedge = [[x, z], end(b), end(a)]
     if (face) wedge = trim(wedge, face)
-    for (let k = 2; k < wedge.length; k++)
-      vertices.push(wedge[0].slice(), wedge[k - 1].slice(), wedge[k].slice())
+    polygons.push(wedge)
   }
-  return vertices
+  return polygons
+}
+
+/** Return a flat list of [x,z] vertices, three for each upward-facing triangle.
+ * Give the projected fragments a final XZ distance <= range test. The uncut
+ * triangles intentionally cover just beyond the circle. Increase intervals to
+ * limit overdraw. Cost includes pairwise validation and one box scan per gap.
+ */
+export function warningTriangles(input) {
+  const polygons = clippedWedges(input)
+  const [x, z] = input.origin
+  const distance = (p) => Math.hypot(p[0] - x, p[1] - z)
+  for (const poly of polygons) {
+    const j = poly.findIndex((p) => p[0] === x && p[1] === z)
+    if (j < 0) throw RangeError('Origin lost to rounding')
+    poly.push(...poly.splice(0, j))
+  }
+  const divided = new Set()
+  const count = input.halfAngle === Math.PI ? polygons.length : polygons.length - 1
+  for (let i = 0; i < count; i++) {
+    // The high-angle side of this polygon touches the low-angle side of the next.
+    const left = polygons[i]
+    const right = polygons[(i + 1) % polygons.length]
+    const a = left[1],
+      b = right.at(-1)
+    const gap = distance(a) - distance(b)
+    if (Math.abs(gap) <= 1e-12 * input.range) right[right.length - 1] = a
+    else if (gap > 0) {
+      left.splice(1, 0, b)
+      divided.add(left)
+    } else {
+      right.push(a)
+      divided.add(right)
+    }
+  }
+  const result = []
+  const emit = (a, b, c) => result.push(a.slice(), b.slice(), c.slice())
+  for (const poly of polygons) {
+    if (!divided.has(poly)) {
+      for (let j = 2; j < poly.length; j++) emit(poly[0], poly[j - 1], poly[j])
+      continue
+    }
+    // With collinear edge points, fanning from an old corner can lose the split.
+    const middle = [0, 1].map(
+      (i) => poly.reduce((v, p) => v + (p[i] - input.origin[i]), 0) / poly.length + input.origin[i],
+    )
+    for (let j = 0; j < poly.length; j++) emit(middle, poly[j], poly[(j + 1) % poly.length])
+  }
+  return result
 }
