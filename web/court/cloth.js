@@ -18,6 +18,8 @@ export function daylight() {
     exposure: value(1.18),
     grade: value(1),
     sceneScale: value(0),
+    heat: value(new T.Vector3()),
+    ember: value(new T.Vector3()),
     time: value(0),
   }
 }

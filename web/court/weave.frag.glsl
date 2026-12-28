@@ -3,6 +3,8 @@ uniform sampler2D iron;
 uniform sampler2D leather;
 uniform float power;
 uniform vec3 pulse;
+uniform vec3 heat;
+uniform vec3 ember;
 uniform float detail;
 uniform float wet;
 uniform float filtering;
@@ -103,6 +105,15 @@ void main(){
   }
   if(k==4.)color+=probe(R,.205)*mix(.042,.24,fres)*occ;
   if(k==8.)color+=c*(1.3+.54*power);
+  if(heat.r>0.){
+     vec3 toward=ember-world;
+     float d2=max(.00001,dot(toward,toward));
+     vec3 l=toward*inversesqrt(d2);
+     vec3 glimmer=lobe(normalFine,V,l,R,f0,max(rough,.193),.126);
+     float f=sat(dot(l,normalFine));
+     vec3 light=albedo*f/PI+min(vec3(1.76),glimmer)+c*metal*f*.168;
+     color+=heat*light/(.387+5.37*d2);
+  }
   color+=pulse*(.24+.76*fres);
   color+=sunlight*max(dot(R,sun)-.99,0.)*3.*specOcc*(.1+.9*metal);
   bool edgeMask=steel.x>.5&&steel.z>=.153;

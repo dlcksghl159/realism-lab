@@ -197,7 +197,7 @@ function draw(t = 1, dt = 0.016, snap = false) {
       })
     stage.lights.time.value = performance.now() * 0.001
   }
-  effects?.sample()
+  effects?.sample({ flashes: !query.has('softer') })
   if (world) world.draw(camera)
   else renderer.render(scene, camera)
   if (!exhibit) hud()
