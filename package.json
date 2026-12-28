@@ -8,7 +8,7 @@
   "scripts": {
     "build:route": "node web/build-route.mjs",
     "build:harbor": "node web/build-harbor.mjs",
-    "test:stride": "node tests/stride.mjs && node tests/keys.mjs",
+    "test:stride": "node tests/stride.mjs && node tests/keys.mjs && node tests/shells.mjs",
     "test:harbor": "node web/build-harbor.mjs --check && node tests/harbor_load.mjs --course && node tests/harbor.mjs && node tests/farwater.mjs",
     "test:sight": "node tests/sight.mjs",
     "test:echo": "node tests/echo.mjs",

@@ -95,6 +95,7 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 | `scripts/ink.py` | [Compare scaled type or icon masks to an area-reduced reference](references/hud.md#check-the-glyphs-at-display-size) | Pillow |
 | `scripts/rigid_player.gd` | [Reset a reused rigid model without moving its owner](references/keys.md#restart-a-rigid-action-in-godot) | Godot 4.8 |
 | `scripts/keys.mjs` | [Choose keys by local angle or marker position and preserve events](references/keys.md#choose-which-keys-to-keep) | JavaScript module |
+| `scripts/shells.mjs` | [Bound nested surfaces around a fixed pivot](references/clearance.md#nested-rigid-parts) | JavaScript module |
 | `scripts/clearance.py` | [Sample evaluated mesh pairs and list unchecked pairs](references/clearance.md#sample-surfaces-in-blender) | Blender 4.5.11 |
 | `scripts/gltf_audit.py` | Descriptor signals, UVs, tangents and anisotropic widths | None |
 | `scripts/allocate.py` | Pick one measured geometry level per group under a triangle cap | None |

@@ -1,0 +1,70 @@
+{
+  "sha256": "d01c42e3d73e65f71de960da7fec839cd11bedaf78f60bc4876404bc908edf96",
+  "samples": 142562,
+  "pairs": [
+    {
+      "teeth": [
+        48,
+        33
+      ],
+      "n": 63361,
+      "overlaps": 0,
+      "wide": 0,
+      "first": null,
+      "peak": 0.0,
+      "gap": 0.0857659816,
+      "fits": true
+    },
+    {
+      "teeth": [
+        33,
+        20
+      ],
+      "n": 79201,
+      "overlaps": 0,
+      "wide": 0,
+      "first": null,
+      "peak": 0.0,
+      "gap": 0.1069688111,
+      "fits": true
+    }
+  ],
+  "law": 79201,
+  "error": 5.684341886080802e-14,
+  "kept": 70352,
+  "excluded": 1368,
+  "shells": [
+    {
+      "between": [
+        "Orb",
+        "Axis2"
+      ],
+      "centroid": 11.5960872,
+      "combined": 11.7368603
+    },
+    {
+      "between": [
+        "Axis2",
+        "Axis1"
+      ],
+      "centroid": 5.7806793,
+      "combined": 5.891399
+    },
+    {
+      "between": [
+        "Axis1",
+        "Axis0"
+      ],
+      "centroid": 5.7509483,
+      "combined": 5.8422506
+    },
+    {
+      "between": [
+        "Axis0",
+        "Plinth"
+      ],
+      "centroid": -7.1275101,
+      "combined": 4.2897797
+    }
+  ]
+}

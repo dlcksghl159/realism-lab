@@ -38,3 +38,23 @@ Blender's BVH tests surface overlap. A small object entirely inside a larger one
 In the [clockwork study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/fit.md), a readable wide stance cleared the legs at both endpoints, but the lid passed through a knee in between. Changing the path exposed two more problem pairs.
 
 For an exported walk, hand attachment or other constrained motion, [check between animation keys](keys.md) in the actual reader. A pair can remain connected but drift away from its support.
+
+## Nested rigid parts
+
+A planet in a ring, a visor on a ball joint or a turret inside an annular guard may have infinitely many possible orientations. **First check the center of rotation.** Every measured point must keep its distance to that center. Bake any initial scale into the common space. Transform skinning, root travel, moving pivots, shear, squash and displacement break this shortcut unless you bound their effects separately.
+
+For two sets of triangles sharing a pivot, try a radial separation test. Supply flattened XYZ coordinates, a triangle index array, the pivot in the same coordinates and an error allowance in the same units. Use each part after import. A positive result gives a lower bound on the gap, even if the parts turn independently. Zero or negative is inconclusive. Subdivide the limiting faces or run a separate collision test. Check the excluded pairs around every intentional shaft or weld.
+
+```js
+import { radialBounds, radialGap } from './scripts/shells.mjs'
+
+// Example data in metres. Use an allowance suited to the asset and precision.
+const allowance = 0.0001
+const inside = radialBounds(ball.xyz, ball.indices, pivot, allowance)
+const outside = radialBounds(guard.xyz, guard.indices, pivot, allowance)
+console.log(radialGap(inside, outside), inside.hiFace, outside.loFace)
+```
+
+A vertex-only test can miss a face cutting through the ball. The script bounds the **whole** face using its box and its projections onto a common direction. Optional last argument `(face, a, b, c) => boolean` skips a triangle by its face number or vertex indices. Inspect `omitted` and `kept`. A closed solid occupying the center may still contain an inner object without a surface crossing. Check that the empty space really is hollow.
+
+When gears have **different** pivots, inspect phase and pitch first. For two external wheels with `a` and `b` teeth, derive both angles from a single clock. If the first advances by `t`, the second advances by `-t * a / b`. Check a tooth against a gap and keep an intentionally wrong phase as a control. Compare changing the mesh at fixed spacing against changing the spacing at fixed mesh. After compression the teeth may lose exact symmetry. A full indexed repeat takes `lcm(a, b)` tooth pitches. Score overlap **and** unattractive daylight, then check the surrounding mechanism. See the [clock sweep and a failed first bound](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/mesh.md).
