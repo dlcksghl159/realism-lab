@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The missing warning · Realism Lab</title>
+    <meta
+      name="description"
+      content="Step through a dropped warning in two matched game loops. See why a button pressed in time can arrive too late."
+    />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/timing/" />
+    <meta name="theme-color" content="#111211" />
+    <meta property="og:title" content="The missing warning · Realism Lab" />
+    <meta
+      property="og:description"
+      content="Same frame times. Only one warning survives. Step through a 150 ms guard window."
+    />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/media/timing/lit.webp"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../mark.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" href="../fonts/barlow.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="../fonts/instrument.woff2" crossorigin />
+    <link rel="stylesheet" href="bench.css" />
+    <script type="module" src="bench.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#test">Skip to the comparison</a>
+    <svg class="defs" aria-hidden="true">
+      <symbol id="play-icon" viewBox="0 0 24 24">
+        <path
+          d="M5.5 4.8q0-2.1 1.8-1l12.8 7.2q1.8 1 0 2L7.3 20.2q-1.8 1-1.8-1Z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+      <symbol id="pause-icon" viewBox="0 0 24 24">
+        <path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="step-icon" viewBox="0 0 24 24"><path d="m6 5 9 7-9 7zm12 0v14" /></symbol>
+      <symbol id="ok-icon" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+      <symbol id="link-icon" viewBox="0 0 24 24">
+        <path d="m9 15 6-6M7 11l-3 3a4.3 4.3 0 0 0 6 6l3-3m-2-10 3-3a4.3 4.3 0 0 1 6 6l-3 3" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+    </svg>
+    <header>
+      <nav class="frame">
+        <a class="logo" href="../"><img src="../mark.svg" alt="" width="34" height="34" />Realism Lab</a>
+        <a class="lib" href="../library/">Library</a>
+        <a class="get" href="../#install"
+          >Get the skill<svg><use href="#arrow" /></svg
+        ></a>
+      </nav>
+    </header>
+    <main class="frame">
+      <div class="intro">
+        <div>
+          <div class="label top">Input &amp; frame pacing</div>
+          <h1>The missing <em>warning.</em></h1>
+        </div>
+        <p id="description">
+          Two displays lose the same number of frames. Move the hitch and see which warning survives.
+        </p>
+      </div>
+      <noscript
+        >Enable JavaScript for the replay or
+        <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/cues.md"
+          >read the findings</a
+        >.</noscript
+      >
+      <div class="switch" role="group" aria-label="Test cases">
+        <button type="button" data-pick="flash" aria-pressed="true">Lost flash</button>
+        <button type="button" data-pick="delivery" aria-pressed="false">Late poll</button>
+        <button type="button" data-pick="tie" aria-pressed="false">Clock rounding</button>
+        <button type="button" id="share">
+          <svg><use href="#link-icon" /></svg><span>Copy link</span>
+        </button>
+      </div>
+      <p role="status" id="copy-message" class="visually-hidden"></p>
+      <input id="manual" aria-label="Link to this setting" readonly hidden />
+      <section id="test" aria-label="Timing comparison">
+        <div class="panel">
+          <div class="pair">
+            <figure id="a">
+              <figcaption><b>A</b><span>At onset</span><strong>Off</strong></figcaption>
+              <div class="picture">
+                <img
+                  src="../media/timing/idle.webp"
+                  width="1536"
+                  height="1024"
+                  alt="A brass warning lamp labeled Guard"
+                /><img class="on" src="../media/timing/lit.webp" width="1536" height="1024" alt="" />
+              </div>
+              <p></p>
+              <dl id="valuesA"></dl>
+            </figure>
+            <figure id="b" class="lit">
+              <figcaption><b>B</b><span>In recovery</span><strong>On</strong></figcaption>
+              <div class="picture">
+                <img
+                  src="../media/timing/idle.webp"
+                  width="1536"
+                  height="1024"
+                  alt="An identical warning lamp"
+                /><img class="on" src="../media/timing/lit.webp" width="1536" height="1024" alt="" />
+              </div>
+              <p></p>
+              <dl id="valuesB"></dl>
+            </figure>
+          </div>
+          <div class="transport">
+            <button type="button" id="run" aria-label="Play in slow motion">
+              <svg><use href="#play-icon" /></svg>
+            </button>
+            <button type="button" id="back" aria-label="Previous event">
+              <svg><use href="#step-icon" /></svg>
+            </button>
+            <button type="button" id="next" aria-label="Next event">
+              <svg><use href="#step-icon" /></svg>
+            </button>
+            <span class="speed">1/20 speed</span>
+            <span id="signal"></span>
+            <span id="condition"></span>
+            <span id="time">20 ms</span>
+          </div>
+          <div class="scrub">
+            <div class="rail">
+              <div class="label-scale"><span>0</span><span>150 ms</span><span>360 ms</span></div>
+              <div class="rows" aria-hidden="true">
+                <div class="track" id="laneA"><b>A</b></div>
+                <div class="track" id="laneB"><b>B</b></div>
+                <div class="deadline"></div>
+                <div id="cursor"></div>
+              </div>
+              <input
+                type="range"
+                id="progress"
+                min="0"
+                max="360000"
+                step="1"
+                value="20000"
+                aria-label="Replay time"
+              />
+            </div>
+          </div>
+          <div class="key">
+            <span><i class="light"></i>On screen</span><span><i class="dropped"></i>Frame gap</span
+            ><span><i class="press"></i>Press</span><span><i class="poll"></i>Poll</span>
+          </div>
+        </div>
+        <form id="settings" aria-label="Adjust the schedule">
+          <h2>Change the test</h2>
+          <label class="control"
+            >Compare
+            <select id="mode" name="mode">
+              <option value="onset">Onset vs recovery</option>
+              <option value="middle">Midway vs recovery</option>
+              <option value="clocks">Rounded vs exact</option>
+            </select>
+          </label>
+          <fieldset id="rate"><legend>Display rate (Hz)</legend></fieldset>
+          <fieldset id="life"><legend>Warning length</legend></fieldset>
+          <fieldset id="delay"><legend>Press after first picture</legend></fieldset>
+          <div class="phase">
+            <label for="phase">Frame offset</label><output for="phase" id="offset">1 / 128</output>
+            <input type="range" id="phase" min="0" max="127" value="0" step="1" />
+          </div>
+          <p id="gap"></p>
+        </form>
+      </section>
+      <section class="result" aria-labelledby="what">
+        <h2 id="what">What happened?</h2>
+        <p id="finding" role="status"></p>
+      </section>
+      <section class="matrix" id="all">
+        <div>
+          <span class="label top">Across 128 offsets</span>
+          <h2>Does it happen every time?</h2>
+          <p id="allDesc">
+            Shift the first picture through one interval in 128 steps. Each bar counts how often a stage
+            happened before the window closed.
+          </p>
+          <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/cues.md"
+            >Read the study <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div id="results">
+          <table aria-label="Successful offsets out of 128">
+            <thead>
+              <tr>
+                <th scope="col">Before 150 ms</th>
+                <th scope="col" id="nameA">A</th>
+                <th scope="col" id="nameB">B</th>
+              </tr>
+            </thead>
+            <tbody id="totals"></tbody>
+          </table>
+          <p id="sound"></p>
+        </div>
+      </section>
+      <section class="details">
+        <h2>How to read this</h2>
+        <p>
+          The guard window opens at 0 and closes at 150 ms. Every display slot samples the current
+          warning state. A picture stays until another arrives. In Lost flash, step to 25 ms. The cue has
+          ended and display B still shows it. A press exactly at a poll reaches that poll. A press at
+          closure is late.
+        </p>
+        <p>
+          Press time and input handling are separate. The model sends a synthetic press after the first
+          warning picture, then handles it at the next available display slot. With no picture, there is
+          no press.
+        </p>
+        <p>
+          This is a clock model with two offline renders. No controller, human response or real monitor
+          latency was measured. The replay is silent.
+        </p>
+        <div>
+          <a href="../library/?note=p340"
+            >Find related tests <svg><use href="#arrow" /></svg
+          ></a>
+          <a href="../arc/#parry"
+            >Try a 3D parry <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer class="frame">
+      <a href="../">Realism Lab</a><a href="https://github.com/dlcksghl159/realism-lab">GitHub ↗</a>
+    </footer>
+  </body>
+</html>

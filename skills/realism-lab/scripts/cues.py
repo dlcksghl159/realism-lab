@@ -49,9 +49,7 @@ def measure(data):
     if pictures[0][0] > start or prev < close:
         raise ValueError("pictures must cover the entire window")
 
-    times = {
-        k: stamp(data[k], k) if data.get(k) is not None else None for k in OPTIONAL
-    }
+    times = {k: stamp(data[k], k) if data.get(k) is not None else None for k in OPTIONAL}
     sound, press, handled = (times[k] for k in ("sound_us", "press_us", "handled_us"))
     if sound is not None and sound < start:
         raise ValueError("move the start to include the sound")
@@ -68,10 +66,16 @@ def measure(data):
     visual = close - first if first is not None else 0
     audio = max(0, close - sound) if sound is not None else 0
     return dict(
-        id=data["id"], basis=data["basis"], first_visual_us=first,
-        pictures=count, visible_us=duration, visual_lead_us=visual,
-        sound_lead_us=audio, either_lead_us=max(visual, audio),
-        press=phase(press), handled=phase(handled),
+        id=data["id"],
+        basis=data["basis"],
+        first_visual_us=first,
+        pictures=count,
+        visible_us=duration,
+        visual_lead_us=visual,
+        sound_lead_us=audio,
+        either_lead_us=max(visual, audio),
+        press=phase(press),
+        handled=phase(handled),
         delivery_us=None if handled is None else handled - press,
     )
 

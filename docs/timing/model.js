@@ -10,18 +10,25 @@ export const SOUND = 20000
 export const PHASES = 128
 
 export function schedule({ rate, phase, gap, life, delay }, rational = false) {
-  if (!RATES.includes(rate) || !Number.isInteger(phase) || phase < 0 || phase >= PHASES ||
-      !GAPS.includes(gap) || !LIFETIMES.includes(life) || !DELAYS.includes(delay))
+  if (
+    !RATES.includes(rate) ||
+    !Number.isInteger(phase) ||
+    phase < 0 ||
+    phase >= PHASES ||
+    !GAPS.includes(gap) ||
+    !LIFETIMES.includes(life) ||
+    !DELAYS.includes(delay)
+  )
     throw RangeError('Unknown warning schedule')
 
   const unit = rational ? PHASES * rate : 1
   const step = rational ? PHASES * 1000000 : Math.round(1000000 / rate)
   const origin = Math.floor((phase * step) / PHASES)
   const skip = Math.ceil(rate / 20)
-  const slot = t => Math.ceil((t - origin) / step)
-  const time = i => origin + i * step
+  const slot = (t) => Math.ceil((t - origin) / step)
+  const time = (i) => origin + i * step
   const cut = slot(gap * unit)
-  const next = t => {
+  const next = (t) => {
     const i = slot(t)
     return i >= cut && i < cut + skip ? cut + skip : i
   }
@@ -33,7 +40,7 @@ export function schedule({ rate, phase, gap, life, delay }, rational = false) {
   const last = Math.min(end, release)
   const press = start + delay * unit
   const poll = time(next(press))
-  const status = t => visible ? t < end ? 'inside' : 'late' : null
+  const status = (t) => (visible ? (t < end ? 'inside' : 'late') : null)
   // Subtract missing samples before the cue turns off, even if the cut
   // straddles the final visible slot.
   const count = slot(life * unit)
@@ -60,7 +67,10 @@ export function schedule({ rate, phase, gap, life, delay }, rational = false) {
 }
 
 export function sweep(params, rational = false) {
-  let seen = 0, sent = 0, received = 0, soundEarlier = 0
+  let seen = 0,
+    sent = 0,
+    received = 0,
+    soundEarlier = 0
   for (let phase = 0; phase < PHASES; phase++) {
     const t = schedule({ ...params, phase }, rational)
     seen += Number(t.pictures > 0)

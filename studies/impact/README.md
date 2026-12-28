@@ -14,6 +14,7 @@ A player steps through a dangerous arc. At one frame rate the attack hits. At an
 | The cost of testing a crowd | [Which candidates can we skip?](crowd.md) |
 | When contact turns into damage | [Guard openings, cancellations and repeated targets](windows.md) |
 | The same decision in four languages | [98,304 attack replays](ledger.md) |
+| A warning that never reaches the screen | [Matched hitches and a one-microsecond tie](cues.md) |
 | Bringing it into a project | [Portable guide and examples](../../skills/realism-lab/references/impact.md) |
 
 ## Replay
@@ -28,6 +29,8 @@ python -S studies/impact/windows.py
 python -S studies/impact/window_score.py
 python -S studies/impact/tie_score.py
 python -S studies/impact/ledger.py
+python -S studies/impact/cue_score.py
+python -S studies/impact/precision.py
 npm run test:impact
 ```
 
