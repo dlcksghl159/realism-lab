@@ -17,6 +17,7 @@ export function daylight() {
     ambient: value(new T.Vector3(0.38, 0.425, 0.46)),
     exposure: value(1.18),
     grade: value(1),
+    sceneScale: value(0),
     time: value(0),
   }
 }

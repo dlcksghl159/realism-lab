@@ -94,9 +94,25 @@ def workshop_sources(manifest):
     return chosen
 
 
+def court_sources(manifest):
+    """Combine the outdoor assets with existing sky, cliff and fabric locks."""
+    chosen = dict(manifest["court"])
+    for group, name, files in [
+        ("harbor", "qwantani_late_afternoon_puresky_harbor", ("sky.hdr",)),
+        ("harbor", "cliff_side_harbor", ("base.jpg", "normal.jpg", "surface.jpg")),
+        ("filter", "leather_white", ("normal.jpg", "rough.jpg")),
+        ("filter", "crepe_satin", ("normal.jpg", "rough.jpg")),
+    ]:
+        original = manifest[group][name]
+        by_name = {f["path"]: f for f in original["files"]}
+        chosen[name] = {**original, "files": [by_name[file] for file in files]}
+    return chosen
+
+
 def main():
     manifest = json.loads((HERE / "assets.lock.json").read_bytes())
     manifest["moon"] = workshop_sources(manifest)
+    manifest["court"] = court_sources(manifest)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("studies", nargs="+", choices=list(manifest))
     action = parser.add_mutually_exclusive_group()

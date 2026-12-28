@@ -4,7 +4,7 @@ import { yawAngle, gap, angleTo, clamp } from './motion.js'
 import { compose, rehearsalMargins } from './bounds.js'
 export class Director {
   constructor() {
-    this.camera = new T.PerspectiveCamera(42, 1, 0.055, 180)
+    this.camera = new T.PerspectiveCamera(42, 1, 0.055, 440)
     this.center = new T.Vector3()
     this.mode = 'room'
     this.tilt = 0.201

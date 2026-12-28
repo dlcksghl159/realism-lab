@@ -1,4 +1,5 @@
 /** Isolated input and contact rehearsal on a plain floor. */
+import { landscape } from './world.js'
 import { assemble, greybox } from './stage.js'
 import { Bout, HZ, cue } from './bout.js'
 
@@ -7,7 +8,11 @@ const query = new URLSearchParams(location.search)
 const canvas = document.querySelector('canvas')
 const q = (k) => document.querySelector('#' + k)
 const stage = await assemble(canvas, new URL('./gear/', location.href))
-const floor = greybox(stage)
+const data = new URL('./gear/', location.href)
+const world = query.has('yard')
+  ? await landscape(stage, data, { samples: Number(query.get('msaa') ?? 4), ldr: query.has('ldr') })
+  : null
+const floor = world ? world.paving : greybox(stage)
 const { director, renderer, scene } = stage
 const view = query.get('view')
 if (['rehearsal', 'fit', 'steady', 'lead', 'room'].includes(view)) director.mode = view
@@ -116,7 +121,8 @@ function draw(t = 1, dt = 0.016, snap = false) {
   const frames = bout.image(t)
   const camera = director.frame(frames, dt, innerWidth / innerHeight, snap)
   stage.set(frames, bout.clock.wall / HZ)
-  renderer.render(scene, camera)
+  if (world) world.draw(camera)
+  else renderer.render(scene, camera)
   hud()
 }
 function loop(time) {
@@ -146,6 +152,7 @@ reset()
 playing = auto
 draw(1, 1, true)
 window.demo = {
+  world,
   stage,
   floor,
   draw,

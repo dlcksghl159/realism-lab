@@ -35,6 +35,7 @@ export async function assemble(canvas, base, key = 'guards') {
   })
   const anchors = [0, 1, 2, 3].map(() => new T.Vector3())
   lights.feet = value(anchors)
+  lights.toes = value(anchors.map(() => new T.Vector3()))
   lights.centres = value([new T.Vector3(), new T.Vector3()])
   const center = new T.Vector3()
   const set = (frames, seconds) => {
@@ -46,6 +47,11 @@ export async function assemble(canvas, base, key = 'guards') {
       const world = costume.mesh.matrixWorld
       for (const [j, side] of ['R', 'L'].entries()) {
         const idx = rig.i['foot' + side]
+        lights.toes.value[2 * i + j]
+          .set(0, -0.067, 0.15)
+          .applyQuaternion(rig.rotations[idx])
+          .add(rig.targets[idx])
+          .applyMatrix4(world)
         anchors[2 * i + j].copy(rig.targets[idx]).applyMatrix4(world)
       }
       lights.centres.value[i].copy(rig.targets[rig.i.hips]).applyMatrix4(world)

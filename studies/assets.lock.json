@@ -5192,5 +5192,79 @@
         }
       ]
     }
+  },
+  "court": {
+    "large_grey_tiles_court": {
+      "name": "Large Grey Tiles",
+      "source": "https://polyhaven.com/a/large_grey_tiles",
+      "license": "CC0-1.0",
+      "artists": [
+        "Rob Tuytel"
+      ],
+      "resolution": "2k base, normal, ARM and displacement",
+      "dimensions_mm": [
+        3000,
+        3000
+      ],
+      "files": [
+        {
+          "path": "base.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/large_grey_tiles/large_grey_tiles_diff_2k.jpg",
+          "bytes": 1864784,
+          "sha256": "6ee421e93ecf3d68d4788356a9eba76e0aabab620a7055ef57af34da7898850f"
+        },
+        {
+          "path": "normal.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/large_grey_tiles/large_grey_tiles_nor_gl_2k.jpg",
+          "bytes": 2056176,
+          "sha256": "87183caf28504115fa2001be3c7bbfbc2e1da4313a49ddab23ece6cd5286c03e"
+        },
+        {
+          "path": "surface.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/large_grey_tiles/large_grey_tiles_arm_2k.jpg",
+          "bytes": 806087,
+          "sha256": "ac0eb33beb9b710c33a13aa49b1bcdfb2c363c62f47c5632b3b218a115e91ea5"
+        },
+        {
+          "path": "height.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/large_grey_tiles/large_grey_tiles_disp_2k.jpg",
+          "bytes": 311432,
+          "sha256": "f4100df26d0e9b704bac561143570013df99650f695101bb617c69b282f1d83a"
+        }
+      ]
+    },
+    "pine_bark_court": {
+      "name": "Pine Bark",
+      "source": "https://polyhaven.com/a/pine_bark",
+      "license": "CC0-1.0",
+      "artists": [
+        "Dimitrios Savva"
+      ],
+      "resolution": "2k base and normal, 1k ARM",
+      "dimensions_mm": [
+        2000,
+        2000
+      ],
+      "files": [
+        {
+          "path": "base.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/pine_bark/pine_bark_diff_2k.jpg",
+          "bytes": 3167561,
+          "sha256": "741f333ab9f8a0996d8a53905b5ac792fab77d7ccb8cac5fbaed8c99b9f6abd5"
+        },
+        {
+          "path": "normal.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/pine_bark/pine_bark_nor_gl_2k.jpg",
+          "bytes": 4637035,
+          "sha256": "e91d024441a698523472ef2001be2eade2f73005d798466c7acd3ec5d585667f"
+        },
+        {
+          "path": "surface.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pine_bark/pine_bark_arm_1k.jpg",
+          "bytes": 810100,
+          "sha256": "1ba20ec25c9f43327d6aa0ea809917854cff553ad7f21fb548e853a5b5ec701a"
+        }
+      ]
+    }
   }
 }

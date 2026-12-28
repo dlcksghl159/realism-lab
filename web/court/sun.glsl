@@ -5,6 +5,7 @@ uniform float exposure;
 uniform sampler2D light;
 uniform float time;
 uniform float grade;
+uniform float sceneScale;
 const float PI=3.14159265;
 float sat(float v){return clamp(v,0.,1.);}
 float pow5(float x){float a=x*x;return a*a*x;}
@@ -39,6 +40,7 @@ vec3 lobe(vec3 n,vec3 v,vec3 l,vec3 r,vec3 f0,float rough,float radius){
   return mix(f0,vec3(1.),pow5(1.-vh))*D*vis*nl;
 }
 vec3 finishColor(vec3 c){
+  if(sceneScale>0.)return min(vec3(16384.),max(c*sceneScale,vec3(0.)));
   c=max(c*exposure,vec3(0.));
   vec3 a=c*(2.38*c+0.024)/(c*(2.23*c+.64)+.167);
   a=mix(a,a*vec3(1.025,1.,.985)+vec3(.004,.006,.009)*(1.-a)*(1.-a),grade);

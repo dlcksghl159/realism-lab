@@ -3,13 +3,13 @@
 ## Realism Lab
 
 - Original software and agent instructions are under the [MIT license](LICENSE).
-- Original research writing, test prompts, annotations, comparison renders, films, original Air 04 fan, BAR 05 espresso machine and Last Dispatch geometry, original Farwater models and sound effects, the Moonwinder character, mechanical assemblies, animations and sound effects, the rotating test instrument, warning lamp, field notes desk, interactive scene layouts and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
+- Original research writing, test prompts, annotations, comparison renders, films, original Air 04 fan, BAR 05 espresso machine and Last Dispatch geometry, original Farwater models and sound effects, the Moonwinder character, mechanical assemblies, animations and sound effects, the duellists and their clothing, court architecture and foliage designs, the rotating test instrument, warning lamp, field notes desk, interactive scene layouts and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
 - Suggested credit for the original study material is “Realism Lab contributors, [Realism Lab](https://github.com/dlcksghl159/realism-lab), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).” Indicate changes when adapting.
 - Linked papers, publications, videos, tutorials, trademarks and product names remain with their respective owners. The research index contains links and original testing prompts. We do not include video, audio, transcripts, paper PDFs, full abstracts or third-party source code from those links.
 
 ## Third-party software and fonts
 
-[Three.js r180](https://github.com/mrdoob/three.js/releases/tag/r180) is included in the browser bundle under [MIT](docs/live/THREE-LICENSE.txt). Morning Shift, Last Dispatch and Moonwinder use the [meshoptimizer v0.22 decoder](https://github.com/zeux/meshoptimizer/tree/v0.22) bundled with Three.js under [MIT](docs/play/MESHOPT-LICENSE.txt). BAR 05 uses procedurally assembled original meshes, the CC0 sources listed under [Morning counter and gauge](#morning-counter-and-gauge) and lettering from Barlow Condensed. The browser probes are renders of the same room. Typeface files in the web demo have their own licenses.
+[Three.js r180](https://github.com/mrdoob/three.js/releases/tag/r180) is included in the browser bundle under [MIT](docs/live/THREE-LICENSE.txt). Morning Shift, Last Dispatch and Moonwinder use the [meshoptimizer v0.22 decoder](https://github.com/zeux/meshoptimizer/tree/v0.22) bundled with Three.js under [MIT](docs/play/MESHOPT-LICENSE.txt). The Lacquer Court uses [meshoptimizer 1.3.0](https://github.com/zeux/meshoptimizer/tree/v1.3) under [MIT](docs/court/MESHOPT-LICENSE.md). BAR 05 uses procedurally assembled original meshes, the CC0 sources listed under [Morning counter and gauge](#morning-counter-and-gauge) and lettering from Barlow Condensed. The browser probes are renders of the same room. Typeface files in the web demo have their own licenses.
 
 | Font | Source | License |
 | --- | --- | --- |
@@ -66,6 +66,8 @@ The rotating fan is built from [original geometry](studies/motion/fan.py). Its [
 [OpenAlex](https://help.openalex.org/data/licenses/) supplies CC0 identifiers and metadata for the [discovery screen](studies/discovery). Article licenses are separate.
 
 [Poly Haven](https://polyhaven.com/license) supplies CC0 models, textures and environment maps. [This manifest](studies/assets.lock.json) records input URLs, author credits, file sizes and SHA-256 values. The browser demo ships the three groups of files listed under Live viewer plus a generated stationary occlusion texture. Filmed and still scenes combine altered material graphs, authored layouts, lighting, cameras and the credited inputs below. The analytic studies publish measurements and input identifiers. The [catalog screen](studies/intake/snapshot/signals.csv) links to source descriptors.
+
+The Lacquer Court combines the two inputs [below](#the-lacquer-court) with Crepe Satin, Leather White, Qwantani Late Afternoon Pure Sky and Cliff Side from the existing groups. Character geometry, decoration, animation, procedural marks and spatial layout are original. References to historic objects inform the design. No museum images or replica meshes are included.
 
 [ambientCG](https://docs.ambientcg.com/license/) supplies the 48 CC0 material map pairs in the [sweep input manifest](studies/sweep/inputs.json). The runtime microbenchmark uses Fabric021 from the same cohort. Archive bytes are excluded.
 
@@ -287,3 +289,10 @@ The installation archive contains only the [skill folder](skills/realism-lab). I
 | [Rusty Painted Metal](https://polyhaven.com/a/rusty_painted_metal) | Amal Kumar | 2k color and normal, 1k ARM |
 | [Metal Plate 02](https://polyhaven.com/a/metal_plate_02) | Rob Tuytel | 2k color and normal, 1k ARM |
 | [Metal Grate Rusty](https://polyhaven.com/a/metal_grate_rusty) | Rob Tuytel, Dimitrios Savva | 2k color and normal, 1k ARM |
+
+## The Lacquer Court
+
+| Asset | Artists credited by Poly Haven | Input |
+| --- | --- | --- |
+| [Large Grey Tiles](https://polyhaven.com/a/large_grey_tiles) | Rob Tuytel | 2k base, normal, ARM and displacement |
+| [Pine Bark](https://polyhaven.com/a/pine_bark) | Dimitrios Savva | 2k base and normal, 1k ARM |
