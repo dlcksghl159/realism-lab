@@ -1,0 +1,9 @@
+# Follow the separating direction
+
+Row 1,597 (zero based) of the moving panel used all 96 samples. Its closest points lie inside both capsules. At phase 0.392195 the measured positive gap was near 0.0001 mm. Even the independent scalar test needed 1,806 pose evaluations to bracket this shallow contact. Raising the budget to 128 lets the original query finish after 101 samples. Try a geometric change before raising the default.
+
+For each candidate interval, keep the old fixed-axis tests. Also interpolate the two endpoint separating directions linearly. Their interpolation has length at most one in real arithmetic. For each of the four blade-end and target-end pairs, project the relative chord on that moving direction. Bound the resulting quadratic from below by its three Bernstein coefficients. If all four bounds exceed the combined radius plus the curvature and numerical allowances, the interval cannot contain an overlap in the model.
+
+Keep the original rows. Rerun 4,096 moving cases, the planar panel and a second 4,096 moving cases with seed 192931, drawn from the same construction. On the new panel compare paired decisions and working precision. Count any newly lost hit, new false positive or newly unbracketed entry against the change. Record both favourable and unfavourable evaluation counts. Time the two implementations in alternating orders and keep elapsed cost separate from pose count. Use the new rule by default only if it preserves the decisions, resolves the original budget case and reduces worst work on at least one panel. Report the price of that choice.
+
+Also test a GDScript port with the engine's native vectors. Treat published JavaScript and GDScript precision independently and document tolerance. Test arithmetic near a contact separately. No runtime comparison between engines is intended.
