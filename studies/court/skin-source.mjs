@@ -21,15 +21,26 @@ export async function model(key = 'guards') {
   return m
 }
 export function capture(end = 794, bend = 'carry') {
-  const g = new Bout({ target: 'rim', resist: 'firm', grasp: true, bend: bend !== 'pole' })
+  const g = new Bout({
+    target: bend === 'ship' ? 'lift' : 'rim',
+    resist: 'firm',
+    grasp: true,
+    bend: bend !== 'pole',
+  })
   const ticks = [g.frames()]
+  const snaps = []
   while (g.clock.wall < end) {
     assert.equal(g.status, 'fight')
     g.step(demonstrate(g))
+    if (g.previous.some((p, j) => p !== ticks.at(-1)[j])) {
+      assert(g.previous.every((p, j) => p === g.frames()[j]))
+      snaps.push(g.clock.wall)
+    }
     ticks.push(g.frames())
   }
   return {
     ticks,
+    snaps,
     events: g.events.map(({ key, wall, tick, cmd }) => ({ key, wall, tick, cmd })),
     inputs: g.inputs.map(({ wall, cmd }) => ({ wall, cmd })),
   }

@@ -1,6 +1,6 @@
 /** Inspect regular-rate local joint tracks on the first five seconds of the duel. */
 import { model, probes, motion, capture, names, rate } from './skin-source.mjs'
-import { skinErrors, retainKeys } from '../../skills/realism-lab/scripts/keys.mjs'
+import { skinErrors } from '../../skills/realism-lab/scripts/keys.mjs'
 import { writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
