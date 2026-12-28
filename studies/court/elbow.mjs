@@ -116,7 +116,10 @@ function report(title, r) {
   return { best, counts }
 }
 const check = process.argv.includes('--check')
+const inset = process.argv.includes('--inset')
+assert(!inset || (check && method === 'carry'))
 const output = { method, step, angles }
+if (inset) output.target = 'inset'
 if (!check) {
   const curves = row()
   for (const [key, motion] of Object.entries(actions))
@@ -145,7 +148,7 @@ if (check) {
   let left = null
   for (let id = -1; id < 48; id++) {
     const frames = []
-    play(id, method !== 'pole', (g) => frames.push(g.frames()))
+    play(id, method !== 'pole', (g) => frames.push(g.frames()), inset ? 'inset' : 'rim')
     for (const side of [0, 1]) {
       let prev
       runs.take(id + '.' + side, frames.length - 1, (t) => {
@@ -182,6 +185,6 @@ if (check) {
 }
 if (process.argv.includes('--write'))
   await writeFile(
-    new URL('elbow-' + method + (check ? '-check' : '') + '.json', import.meta.url),
+    new URL('elbow-' + method + (inset ? '-inset' : check ? '-check' : '') + '.json', import.meta.url),
     JSON.stringify(output) + '\n',
   )

@@ -47,6 +47,28 @@ console.assert(pick.limit === 1)
 - For an exact flip of the shaft the closest spin is ambiguous. The second argument to `closestRoll` supplies a fallback angle. Test sign changes of the quaternion and wrapping near ±π.
 - `twist` is the added turn from the carried orientation, `angle` the local result. Set the per-step limit from the intended rate and simulation interval. The moving shaft can turn the whole hand faster. Record when the returned `limit` increases and inspect the offending transition. A symmetric interval cannot describe two separate comfortable holds. Split those into separate poses.
 
+## When the elbow flips
+
+Line up the shoulder, wrist and elbow guide in a debug view. A conventional solve projects the guide into a plane perpendicular to the shoulder–wrist direction. As the guide approaches that line, its projection can change sides in a tiny interval. The wrist can still look correct.
+
+Give the animator an angle around the arm. Choose a rest direction in torso space that the reach **rarely points away from**. Here the arm usually hangs down. Rotate a perpendicular rest pole around that axis by the authored angle. Then take the shortest rotation from rest to reach, carrying the pole with it.
+
+```js
+import { bendGuide } from './scripts/twist.mjs'
+
+const down = [0, -1, 0]
+const behind = [0, 0, -1]
+const wristFromShoulder = [0.29, -0.21, 0.11]
+const pole = bendGuide(down, behind, wristFromShoulder, Math.PI / 6)
+console.assert(pole && Math.abs(pole.reduce((d, x, i) => d + x*wristFromShoulder[i], 0)) < 1e-8)
+```
+
+Use directions in one right-handed frame. Supply the returned **direction** to the two-link solver. For a pole target, rotate the direction to the rig's space, multiply by a positive length, then add the shoulder point. Unwrap the angle before interpolating. For a left-handed editor, convert into one consistent basis and check the direction of positive spin on a known pose.
+
+- Inspect the distance to the shoulder and both reach limits first. The elbow loses leverage at full extension. A collapsed target or nearly collinear rest guide returns `null`.
+- The shortest rotation is ambiguous on the opposite side of the reference. The helper returns `null` when `1 + dot(rest, reach)` for normalized directions is at or below the margin (default 0.05). Check actual angles between samples. If an overhead reach fails, reauthor the path or transition through an overlapping reference with a matched bend. A stateless fallback to a different axis can create a new flip.
+- Stress interruptions as well as clean clips. Compare the visible palm, the clearance of the elbow from the torso and how far the plate turns in a frame. Recheck scoring shapes parented to that plate. Keep the same input sweep and include the outcomes that stayed the same. See [the shoulder test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/elbow.md).
+
 ## Finish the silhouette
 
 Freeze the scoring body. Hide the gauntlet, show the sleeve and add the plates back one by one. Compare intersections by region and by pixels visible outside the armour. An internal seam can intersect every frame. An exposed hole for one frame can matter more. Check both sides, a low camera, self-shadow and reflections.

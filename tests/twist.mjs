@@ -1,6 +1,7 @@
 /** Independent fixed-grid feasibility check and closest roll with quaternion signs. */
 import assert from 'node:assert/strict'
-import { closestRoll, planRoll } from '../skills/realism-lab/scripts/twist.mjs'
+import { Vector3, Quaternion } from 'three'
+import { closestRoll, planRoll, bendGuide } from '../skills/realism-lab/scripts/twist.mjs'
 
 const pi = Math.PI
 const cells = 16
@@ -68,3 +69,30 @@ const ex = [
 ]
 assert(Math.abs(planRoll(ex, 1).angle - 1) < 1e-8)
 console.log(6144, 'angle windows,', relaxed, 'relaxed and', 6144, 'sign-invariant quaternion pairs')
+const down = [0, -1, 0],
+  back = [0, 0, -1]
+const near = (a, b) => assert(new Vector3(...a).distanceTo(new Vector3(...b)) < 1e-9)
+near(bendGuide(down, back, down, pi / 2), [1, 0, 0])
+near(bendGuide(down, back, back, 0), [0, 1, 0])
+assert.equal(bendGuide(down, back, [0, 1, 0], 0, 0), null)
+assert.equal(bendGuide(down, back, [0, 1, 0.1], 0), null)
+assert.equal(bendGuide(down, down, back, 0), null)
+assert.equal(bendGuide(down, back, [0, 0, 0], 0), null)
+assert.throws(() => bendGuide(down, back, [0, Infinity, 3], 0), RangeError)
+assert.throws(() => bendGuide(down, back, [1, 1, 0], 0, -1), RangeError)
+for (let i = 0; i < 5000; i++) {
+  const vec = () => new Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5)
+  const r = vec().normalize(),
+    t = vec(),
+    d = vec().normalize(),
+    a = rand() * 8 * pi
+  const got = bendGuide(r.toArray(), t.toArray(), d.toArray(), a)
+  if (1 + r.dot(d) <= 0.05) {
+    assert.equal(got, null)
+    continue
+  }
+  const expected = t.projectOnPlane(r).normalize().applyAxisAngle(r, a)
+  expected.applyQuaternion(new Quaternion().setFromUnitVectors(r, d))
+  near(got, expected.toArray())
+}
+console.log('5,000 random elbow guides, straight and opposite reaches, ambiguous poles')

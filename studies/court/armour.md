@@ -7,6 +7,8 @@
 
 The controller issued the same commands. The camera, actor scale, animation keys and light are fixed. Each picture shows the first accepted hit in that version, with the flash disabled. At 120 simulation ticks per second, the two-tick delay is about 17 ms before playback scaling.
 
+**Version note.** This experiment chose the first set of shoulder shapes. The [elbow study](elbow.md) changes the bend, checks the same inputs and measures the cost of four more shapes in the playable version. All earlier configurations are still available in the source.
+
 ## Diagnose the right problem
 
 Our [sweep](../impact) could follow a turning sword between samples. The problem was the geometry we asked it to hit. The temporary body shape reached far beyond the face. Making it thinner lost more real contacts when the opponent leaned into a cut.

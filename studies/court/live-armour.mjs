@@ -7,7 +7,7 @@ import { demonstrate } from '../../web/court/demo.js'
 import { actions } from '../../web/court/motion.js'
 
 const options = ['end', 'rim']
-const evasions = {
+export const evasions = {
   right: [1, 0],
   left: [-1, 0],
   still: [0, 0],

@@ -102,3 +102,36 @@ export function planRoll(samples, limit, iterations = 10) {
   }
   return result
 }
+/** Return a perpendicular pole direction for a two-bone solve.
+ * All three directions in one right-handed frame. Spin about reference in radians.
+ * Null is an ambiguous pose. Preflight the entire animation including transitions. */
+export function bendGuide(reference, tangent, reach, angle, margin = 0.05) {
+  const unit = (v) => {
+    if (v?.length !== 3 || !Array.from(v).every(Number.isFinite))
+      throw RangeError('Expected finite XYZ components')
+    const n = Math.hypot(...v)
+    if (!Number.isFinite(n)) throw RangeError('Direction overflow')
+    return n ? Array.from(v, (x) => x / n) : null
+  }
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+  if (!Number.isFinite(angle) || !(margin >= 0 && margin < 2) || !Number.isFinite(margin))
+    throw RangeError('Expected radians and a margin in [0,2)')
+  const r = unit(reference),
+    g = unit(tangent),
+    d = unit(reach)
+  if (!r || !d || !g) return null
+  const safety = 1 + dot(r, d)
+  if (safety <= Math.max(margin, 1e-8)) return null
+  const z = dot(g, r)
+  const u = g.map((a, i) => a - z * r[i])
+  if (Math.hypot(...u) < 1e-6) return null
+  const t = unit(u)
+  const pole = t.map((x, i) => {
+    const j = (i + 1) % 3,
+      k = (i + 2) % 3
+    return x * Math.cos(angle) + (r[j] * t[k] - r[k] * t[j]) * Math.sin(angle)
+  })
+  // Shortest rotation from r to d applied to a tangent of r.
+  const s = dot(pole, d) / safety
+  return unit(pole.map((x, i) => x - s * (r[i] + d[i])))
+}
