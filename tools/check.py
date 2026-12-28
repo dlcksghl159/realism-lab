@@ -116,6 +116,7 @@ CHECKS = (
     "studies/moon/keys_score.py",
     "studies/moon/limit_score.py",
     "studies/moon/self_score.py",
+    "studies/moon/fore_score.py",
 )
 
 

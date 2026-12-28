@@ -2,6 +2,8 @@
 
 Save a walking machine as a file. Open it in the game. Stop on any exported frame. The position checks pass for all **nine** versions. Now inspect the knee **halfway between** those frames. In one layout the pad stays perfectly still while the pin centres move apart.
 
+These clips deliberately keep the compact stance for the whole comparison. [A later triangle test](inside.md) found a problem in that original motion.
+
 [Apply this to your own clip](../../skills/realism-lab/references/keys.md) · [Motion and IK](gait.md) · [Rebuild](README.md#check-the-exported-walk)
 
 | World, 30 Hz | Chain, 30 Hz |

@@ -69,6 +69,8 @@ Use the combined rule, the same disk and both shoe corrections. Compare two cade
 | 20 | Original | 0 / 0 | 0 / 0 | 54.23 / 114.90 |
 | 20 | Compact | 0 / 0 | 0 / 0 | 48.77 / 110.17 |
 
+**Later check.** Moving triangles [exposed a self-contact](inside.md). Use that follow-up for the gameplay choice.
+
 The compact 15-swing setting meets the [selection rule](actor-plan.md). Inspect seed 96 at 60 Hz for its remaining miss. **A separate warning** applies to the 60° per-tick inspection limit from the earlier walk experiment. The compact pose reached 67.04° at 60 Hz. It reached 45.17° at 120 Hz and 22.85° at 240 Hz. The original 20-swing setting kept this measure under 55° across all three rates. Inspect the chosen motion at actual display rates, especially when a frame covers several physics ticks.
 
 Across 4,608 trials we found no unresolved moves, failed shoe corrections, inward velocity above tolerance or measured intrusions over 0.1 mm. Even so, with the chosen pose 575 of 576 new paths had a non-shoe vertex outside the disk. The closed rigid body had 1.59 mm of radial clearance. The radius alone cannot describe moving limbs.

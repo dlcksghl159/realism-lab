@@ -8,7 +8,7 @@ A wind-up beetle crosses a clockmaker’s bench after closing time. Wake the sle
 
 [Watch the lid test](https://dlcksghl159.github.io/realism-lab/media/moon/hinge.mp4) · [Text track](../../docs/media/moon/hinge.vtt) · Blender Cycles inspection renders. The model has three mesh budgets and separately posed parts. It comes from [small parametric tools](bench.py), a [new inlay pattern](casework.py), [six mechanical legs](limbs.py) and a [watch movement](hero.py).
 
-[Between animation keys](keys.md) · [A clean footprint and a bad swing](gait.md) · [The first step away from a corner](slide.md) · [Use the movement code](../../skills/realism-lab/references/stride.md)
+[Inside the machine](inside.md) · [Between animation keys](keys.md) · [A clean footprint and a bad swing](gait.md) · [The first step away from a corner](slide.md) · [Use the movement code](../../skills/realism-lab/references/stride.md)
 
 ## What to borrow from a reference
 
@@ -144,4 +144,20 @@ node studies/moon/still.mjs
 python studies/moon/still.py
 blender -b --factory-startup --python-exit-code 1 --python studies/moon/porch.py -- .local/moon/WorldPose.glb world,-0.8,-4.4,3.4 --x -1.49 --y 1.92 --height-at 1.42 --exposure -0.75 --lens 152 --width 1000 --height 740 --samples 42
 blender -b --factory-startup --python-exit-code 1 --python studies/moon/porch.py -- .local/moon/ChainPose.glb chain,-0.8,-4.4,3.4 --x -1.49 --y 1.92 --height-at 1.42 --exposure -0.75 --lens 152 --width 1000 --height 740 --samples 42
+```
+
+## Check animated surfaces
+
+[Inside the machine](inside.md) follows the same legs through a different test. Use the saved surface records directly with Python, then optionally recapture with the dependencies from the lid and walk sections. The second run uses four local worker threads and the same contact test in the body's frame. It checks that the original room cases have identical per-pose results including the part names.
+
+```sh
+python -S studies/moon/self_score.py
+python -S studies/moon/fore_score.py
+```
+
+First run `python studies/moon/clips.py` if the original clips are absent. Install the pinned npm packages. Then run the following. These commands use the same three geometry budgets as the imported clip study. They can take several minutes.
+
+```sh
+node studies/moon/self.mjs
+node studies/moon/fore.mjs
 ```
