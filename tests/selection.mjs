@@ -14,6 +14,27 @@ assert.equal(resolvePick(a(6, 0), 3), null)
 assert.equal(resolvePick(a(7, 0), 2, 2), null)
 assert.equal(resolvePick(a(7, 0), 2, 1.99), 'two')
 assert.equal(resolvePick(makePicker([])(1, 1), 30), null)
+// Measure closed edges and a strict gap in translated coordinates. Rounding
+// at typical display magnitudes must not let a point fall off a circle.
+for (let i = 0; i < 16; i++) {
+  const dx = Math.cos((Math.PI * i) / 8),
+    dy = Math.sin((Math.PI * i) / 8)
+  const x = 311,
+    y = 65
+  const at = makePicker([{ id: 0, disk: [x, y, 12] }])
+  assert.equal(resolvePick(at(x + dx * 12, y + dy * 12)), 0)
+  assert.equal(resolvePick(at(x + dx * 16, y + dy * 16), 4), 0)
+  assert.equal(resolvePick(at(x + dx * 16.00001, y + dy * 16.00001), 4), null)
+  const pair = makePicker([
+    { id: 0, disk: [x + dx * 8, y + dy * 8, 4] },
+    { id: 1, disk: [x - dx * 16, y - dy * 16, 4] },
+  ])
+  assert.equal(resolvePick(pair(x, y), 4, 8), null)
+  assert.equal(resolvePick(pair(x, y), 4, 7.99999), 0)
+  const mark = new Tap(4)
+  assert.ok(mark.begin('tip', 0, 1, x, y))
+  assert.equal(mark.finish('tip', 0, 1, x + dx * 4, y + dy * 4), 0)
+}
 const overlap = makePicker([
   { id: 'foreground', disk: [0, 0, 2] },
   { id: 'scene', box: [-2, -2, 2, 2] },

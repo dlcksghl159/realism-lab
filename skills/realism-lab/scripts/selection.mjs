@@ -2,6 +2,8 @@
  * Coordinates, reach and lead all use the same display units. Pass only visible
  * parts, front to back. Rebuild the picker after layout or projection changes.
  */
+// Closed edges in display units. Keep the same allowance for every primitive.
+const epsilon = 1e-9
 const validId = (v) => (typeof v === 'string' && v.length > 0) || Number.isSafeInteger(v)
 function positive(v, name) {
   if (!Number.isFinite(v) || v < 0) throw new RangeError(name)
@@ -65,7 +67,7 @@ function buildDistance(shape) {
       const t = Math.max(0, Math.min(1, (u * e.dx + v * e.dy) / e.d))
       sq = Math.min(sq, (u - t * e.dx) ** 2 + (v - t * e.dy) ** 2)
     }
-    return inside || sq < 1e-18 ? 0 : Math.sqrt(sq)
+    return inside ? 0 : Math.sqrt(sq)
   }
 }
 
@@ -88,7 +90,7 @@ export function makePicker(layers) {
     // Maintain the two nearest distinct IDs, including inert UI.
     for (const a of list) {
       const d = a.dist(x, y)
-      if (d === 0) return { id: a.id, distance: 0, other: null, next: null }
+      if (d <= epsilon) return { id: a.id, distance: 0, other: null, next: null }
       if (d < distance) {
         if (a.id !== id) {
           other = id
@@ -117,9 +119,9 @@ export function resolvePick(measurement, reach = 0, lead = 0) {
   positive(reach, 'reach')
   positive(lead, 'lead')
   const { id, distance, next } = measurement
-  if (id === null || distance === null || distance > reach) return null
+  if (id === null || distance === null || distance > reach + epsilon) return null
   if (distance === 0) return id
-  return next === null || next - distance > lead + 1e-9 ? id : null
+  return next === null || next - distance > lead + epsilon ? id : null
 }
 
 /** Single-owner, release-to-confirm taps for discrete actions.
@@ -150,7 +152,11 @@ export class Tap {
   move(pointer, x, y) {
     const p = this.#press
     if (!p || p.pointer !== pointer) return false
-    if (!Number.isFinite(x) || !Number.isFinite(y) || Math.hypot(x - p.x, y - p.y) > this.#travel)
+    if (
+      !Number.isFinite(x) ||
+      !Number.isFinite(y) ||
+      Math.hypot(x - p.x, y - p.y) > this.#travel + epsilon
+    )
       p.id = null
     return p.id !== null
   }

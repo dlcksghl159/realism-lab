@@ -1,6 +1,8 @@
 # Freeze two picking settings before changing the layout
 
-The [plan](plan.md) asked what happens when we reward the correct object but also charge for activating a neighbour or using up a blank action. We started with [three small layouts](pilot.json). A target request is one intentionally offset point around an authored anchor. A blank is a requested background action near an item. Neither gives a frequency in real play.
+> This is the original selection record. [An edge correction](border.md) changed the counts. Use the [rerun](README.md) for decisions.
+
+The [plan](plan.md) asked what happens when we reward the correct object but also charge for activating a neighbour or using up a blank action. We started with [three small layouts](pilot-initial.json). A target request is one intentionally offset point around an authored anchor. A blank is a requested background action near an item. Neither gives a frequency in real play.
 
 We assign one unit to an unanswered target and `w` units to a wrong item or a blank that triggers. Let `b` be the number of deliberate blanks per hundred target requests. For each group the cost per hundred targets is
 

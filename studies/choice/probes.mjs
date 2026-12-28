@@ -42,7 +42,7 @@ export function probes(list) {
       const m = all(x, y)
       if (m.distance === 0) {
         if (m.id === null) rows.push({ x, y, intent: 'block' })
-      } else if (active(x, y).distance <= 16) rows.push({ x, y, intent: 'blank' })
+      } else if (active(x, y).distance <= 16 + 1e-9) rows.push({ x, y, intent: 'blank' })
     }
   return { rows, skipped }
 }
@@ -60,18 +60,13 @@ export function evaluator(list) {
     }))
     const decisions = { direct }
     for (const r of [4, 8, 12, 16]) {
-      const eligible = hits.filter((a) => a.edge <= r)
+      const eligible = hits.filter((a) => a.edge <= r + 1e-9)
       const first = eligible[0]?.id ?? null
       decisions['first-' + r] = pick.distance === 0 && direct === null ? null : first
       decisions['guard-' + r] = pick.distance === 0 ? direct : first
-      let c = null,
-        best = Infinity
-      for (const a of eligible) {
-        if (a.d < best - 1e-9) {
-          c = a.id
-          best = a.d
-        } else if (Math.abs(a.d - best) <= 1e-9 && c !== a.id) c = null
-      }
+      const best = Math.min(...eligible.map((a) => a.d))
+      const tied = new Set(eligible.filter((a) => a.d <= best + 1e-9).map((a) => a.id))
+      const c = tied.size === 1 ? tied.values().next().value : null
       decisions['centre-' + r] = pick.distance === 0 ? direct : c
       for (const m of [0, 2, 4, 6, 8])
         decisions[(m ? 'lead' + m : 'edge') + '-' + r] = resolvePick(pick, r, m)
