@@ -34,6 +34,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/clearance.py`](../scripts/clearance.py) | [Sample evaluated mesh pairs and list unchecked pairs](clearance.md#sample-surfaces-in-blender) | Blender 4.5.11 |
 | [`scripts/gltf_audit.py`](../scripts/gltf_audit.py) | Descriptor signals, UVs, tangents and anisotropic widths | None |
 | [`scripts/allocate.py`](../scripts/allocate.py) | Pick one measured geometry level per group under a triangle cap | None |
+| [`scripts/silhouette.py`](../scripts/silhouette.py) | [Separate a blocked target from a weak edge](clarity.md#measure-one-frame) | Pillow for PNGs, standard library for buffers |
 | [`scripts/visibility.py`](../scripts/visibility.py) | Score matched depth and ID passes and build a [tier table](geometry.md#measure-from-captures) | NumPy |
 | [`scripts/ground.py`](../scripts/ground.py) | Rigid glTF plane gap, optional placed copy or support points for [`scripts/support.mjs`](../scripts/support.mjs) | NumPy, optional SciPy for hulls |
 | [`scripts/relief.py`](../scripts/relief.py) | Sample the gap under an extruded logo or type on a named carrier | Blender with Python |
