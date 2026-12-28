@@ -10,7 +10,7 @@ PREAMBLE = """# Attribution and licenses
 ## Realism Lab
 
 - Original software and agent instructions are under the [MIT license](LICENSE).
-- Original research writing, test prompts, annotations, comparison renders, films, original Air 04 fan, BAR 05 espresso machine and Last Dispatch geometry, interactive scene layouts and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
+- Original research writing, test prompts, annotations, comparison renders, films, original Air 04 fan, BAR 05 espresso machine and Last Dispatch geometry, original Farwater models and sound effects, interactive scene layouts and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
 - Suggested credit for the original study material is “Realism Lab contributors, [Realism Lab](https://github.com/dlcksghl159/realism-lab), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).” Indicate changes when adapting.
 - Linked papers, publications, videos, tutorials, trademarks and product names remain with their respective owners. The research index contains links and original testing prompts. We do not include video, audio, transcripts, paper PDFs, full abstracts or third-party source code from those links.
 
@@ -25,6 +25,12 @@ PREAMBLE = """# Attribution and licenses
 | Pretendard | [Kil Hyung-jin](https://github.com/orioncactus/pretendard) | [SIL OFL](docs/fonts/pretendard-license.txt) |
 
 The render generator runs in [Blender](https://www.blender.org/), and video encoding uses [FFmpeg](https://ffmpeg.org/). Neither executable is distributed here. Python and npm development dependencies retain their own licenses.
+
+## Farwater
+
+The worker, moving decks, beacon, conifers, procedural effects and game logic were created here. Farwater uses the CC0 [harbour inputs](#harbour) below and [Rock Moss Set 01](https://polyhaven.com/a/rock_moss_set_01) from the [grove](#grove). The scene tools reduce and instance the rocks, pack material channels and encode an afternoon sky. Lettering uses Barlow Condensed and Instrument Sans.
+
+The distant terrain adapts [USGS 1/3 Arc Second n49w122, 2025-08-13](https://www.sciencebase.gov/catalog/item/689d4590d4be027ac1589938), courtesy of the U.S. Geological Survey, National Map, 3D Elevation Program. [Input ranges](studies/docks/ranges.json) identify the portion used. We resampled and scaled elevations and changed the shoreline for a fictional setting. See [USGS credits](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits). No USGS endorsement is implied.
 
 ## Last Dispatch
 
@@ -66,6 +72,7 @@ LABELS = {
     "garage": "Rolling tire and workshop",
     "bar": "Morning counter and gauge",
     "route": "Sorting depot",
+    "harbor": "Harbour",
 }
 
 

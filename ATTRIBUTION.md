@@ -3,7 +3,7 @@
 ## Realism Lab
 
 - Original software and agent instructions are under the [MIT license](LICENSE).
-- Original research writing, test prompts, annotations, comparison renders, films, original Air 04 fan, BAR 05 espresso machine and Last Dispatch geometry, interactive scene layouts and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
+- Original research writing, test prompts, annotations, comparison renders, films, original Air 04 fan, BAR 05 espresso machine and Last Dispatch geometry, original Farwater models and sound effects, interactive scene layouts and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
 - Suggested credit for the original study material is “Realism Lab contributors, [Realism Lab](https://github.com/dlcksghl159/realism-lab), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).” Indicate changes when adapting.
 - Linked papers, publications, videos, tutorials, trademarks and product names remain with their respective owners. The research index contains links and original testing prompts. We do not include video, audio, transcripts, paper PDFs, full abstracts or third-party source code from those links.
 
@@ -18,6 +18,12 @@
 | Pretendard | [Kil Hyung-jin](https://github.com/orioncactus/pretendard) | [SIL OFL](docs/fonts/pretendard-license.txt) |
 
 The render generator runs in [Blender](https://www.blender.org/), and video encoding uses [FFmpeg](https://ffmpeg.org/). Neither executable is distributed here. Python and npm development dependencies retain their own licenses.
+
+## Farwater
+
+The worker, moving decks, beacon, conifers, procedural effects and game logic were created here. Farwater uses the CC0 [harbour inputs](#harbour) below and [Rock Moss Set 01](https://polyhaven.com/a/rock_moss_set_01) from the [grove](#grove). The scene tools reduce and instance the rocks, pack material channels and encode an afternoon sky. Lettering uses Barlow Condensed and Instrument Sans.
+
+The distant terrain adapts [USGS 1/3 Arc Second n49w122, 2025-08-13](https://www.sciencebase.gov/catalog/item/689d4590d4be027ac1589938), courtesy of the U.S. Geological Survey, National Map, 3D Elevation Program. [Input ranges](studies/docks/ranges.json) identify the portion used. We resampled and scaled elevations and changed the shoreline for a fictional setting. See [USGS credits](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits). No USGS endorsement is implied.
 
 ## Last Dispatch
 
@@ -246,3 +252,18 @@ The installation archive contains only the [skill folder](skills/realism-lab). I
 | [Corrugated Iron 04](https://polyhaven.com/a/corrugated_iron_04) | Charlotte Baglioni | 2k |
 | [Metal Plate](https://polyhaven.com/a/metal_plate) | Rob Tuytel | 2k |
 | [Old Planks 02](https://polyhaven.com/a/old_planks_02) | Rob Tuytel | 2k |
+
+## Harbour
+
+| Asset | Artists credited by Poly Haven | Input |
+| --- | --- | --- |
+| [Qwantani Late Afternoon (Pure Sky)](https://polyhaven.com/a/qwantani_late_afternoon_puresky) | Greg Zaal, Jarod Guest | 4k |
+| [Concrete Moss](https://polyhaven.com/a/concrete_moss) | Rob Tuytel | 2k color and normal, 1k ARM |
+| [Cliff Side](https://polyhaven.com/a/cliff_side) | James Ray Cock, Jenelle van Heerden, Dario Barresi | 2k color and normal, 1k ARM |
+| [Metal Plate](https://polyhaven.com/a/metal_plate) | Rob Tuytel | 2k color and normal, 1k ARM |
+| [Rusty Metal 03](https://polyhaven.com/a/rusty_metal_03) | Amal Kumar | 2k color and normal, 1k ARM |
+| [Weathered Brown Planks](https://polyhaven.com/a/weathered_brown_planks) | Dimitrios Savva, Rico Cilliers | 2k color and normal, 1k ARM |
+| [Concrete](https://polyhaven.com/a/concrete) | Rob Tuytel | 2k color and normal, 1k ARM |
+| [Rusty Painted Metal](https://polyhaven.com/a/rusty_painted_metal) | Amal Kumar | 2k color and normal, 1k ARM |
+| [Metal Plate 02](https://polyhaven.com/a/metal_plate_02) | Rob Tuytel | 2k color and normal, 1k ARM |
+| [Metal Grate Rusty](https://polyhaven.com/a/metal_grate_rusty) | Rob Tuytel, Dimitrios Savva | 2k color and normal, 1k ARM |
