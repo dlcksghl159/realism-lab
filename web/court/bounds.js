@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { impulse } from './step.js'
 import { fitGroup, fitZones } from '../../skills/realism-lab/scripts/framing.mjs'
 import { translated, actions, pointAt } from './motion.js'
 
@@ -83,6 +84,15 @@ export function playableView(rig, height) {
   rig.budget = 1.4
   rig.zones = [0.014, rig.margins[1], 0.014, 0.08]
 }
+export function portraitView(rig, height, aspect, version = 'step') {
+  playableView(rig, height)
+  const use = aspect < 0.9 && version !== 'budget'
+  rig.flank = use ? 0.984 : 1.175
+  rig.yawRate = use ? 5.55 : 7.25
+  rig.retreat = use ? 6.32 : 4.7
+  rig.extra = use && version !== 'angle'
+  rig.sidestep = use && version === 'step'
+}
 export function compose(rig, frames, seconds, aspect, reset) {
   const { camera, azimuth, center, mode, tilt, margins } = rig
   const basis = viewBasis(azimuth, tilt)
@@ -102,10 +112,10 @@ export function compose(rig, frames, seconds, aspect, reset) {
   const zone = mode === 'zoned' || mode === 'budget'
   const body = lensAt(subjects)
   const tipMargins = rig.zones || [0.009, margins[1], 0.009, 0.038]
-  const together = (v) =>
+  const together = (v, actors = subjects) =>
     fitZones({
       groups: [
-        { subjects, margins },
+        { subjects: actors, margins },
         { subjects: v, margins: tipMargins },
       ],
       fov: camera.fov,
@@ -129,17 +139,33 @@ export function compose(rig, frames, seconds, aspect, reset) {
     (rig.span ?? 4.55) / aspect + 0.21,
     (rig.upright ?? 0) / (1 - margins[1] - margins[3]),
   )
-  const desired = room
+  let desired = room
     ? Math.max(neutral, lens.nearest + 0.235, Math.min(neutral + 0.66, framing.nearest + 0.17))
     : ahead
       ? Math.max(4.285, framing.nearest + 0.298)
       : direct
         ? lens.nearest
         : Math.max(4.185, lens.nearest + 0.315)
+  if (rig.extra && (!rig.onlySlip || frames.some((f)=> f.action === 'slip' && f.age < 31))) {
+    let ahead = framing.nearest
+    if (rig.sidestep)
+      for (const f of frames) {
+        if (f.action !== 'slip' || !f.move || f.age >= 31) continue
+        // Use the remaining, already committed root displacement as a soft target.
+        const shift = translated({ x: 0, z: 0 }, f.yaw, ...impulse(f, f.age, f.age + 19))
+        const offset = new T.Vector3(shift.x, 0, shift.z)
+        const moved = points(f)
+          .filter(([part]) => part !== 'tip')
+          .map(([, p, r]) => toView(p.clone().add(offset), center, basis, r))
+        const preview = together(soft.slice(subjects.length), subjects.concat(moved))
+        if (preview) ahead = Math.max(ahead, preview.nearest)
+      }
+    desired = Math.max(desired, Math.min(neutral * 1.37, ahead))
+  }
   // Keep pan in camera coordinates during an orbit. Reprojecting the old eye
   // onto the new axes would apply yaw lag a second time.
   const old = room ? rig.shift || [0, 0] : toView(camera.position, center, basis)
-  const k = desired > rig.range ? (room ? 4.7 : 7.9) : room ? 1.16 : 1.68
+  const k = desired > rig.range ? (room ? (rig.retreat ?? 4.7) : 7.9) : room ? 1.16 : 1.68
   const depth =
     direct || reset ? desired : rig.range + (desired - rig.range) * (1 - Math.exp(-seconds * k))
   const [pan, pedestal] = framing.place([0, 0, depth])

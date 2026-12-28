@@ -25,7 +25,8 @@ export class Director {
     const back = distance * Math.abs(Math.cos(this.flank)) * 0.5
     const span = Math.max(((cross + 0.852) * 2.54) / aspect + back, d, back + 3.033)
     this.center.lerp(focus, reset ? 1 : 1 - Math.exp(-seconds * 11.7))
-    this.azimuth += yawAngle(target - this.azimuth) * (reset ? 1 : 1 - Math.exp(-seconds * 7.25))
+    this.azimuth +=
+      yawAngle(target - this.azimuth) * (reset ? 1 : 1 - Math.exp(-seconds * (this.yawRate ?? 7.25)))
     if (this.mode !== 'rehearsal') return compose(this, [a, b], seconds, aspect, reset)
     this.range +=
       (span - this.range) * (reset ? 1 : 1 - Math.exp(-seconds * (span > this.range ? 12 : 4.36)))

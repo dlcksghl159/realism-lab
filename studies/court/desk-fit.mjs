@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { Vector3, Quaternion } from 'three'
 import { readFileSync, writeFileSync } from 'node:fs'
-import { playableView } from '../../web/court/bounds.js'
+import { playableView, portraitView } from '../../web/court/bounds.js'
 import { Director } from '../../web/court/lock.js'
 import { readAttack } from '../../web/court/round.js'
 import { Bout, handInFrame } from '../../web/court/bout.js'
@@ -39,12 +39,12 @@ function markers(frame) {
     height: [root, root.clone().addScaledVector(up, 1.7)],
   }
 }
-function path(seed) {
+function path(seed, interval = 2) {
   const play = typeof seed === 'number' ? controller(seed) : seed === 'win' ? demonstrate : () => ({})
   const g = new Bout({ target: 'rim', resist: 'firm', grasp: true, practice: typeof seed === 'number' })
   const list = []
   while (g.clock.wall <= 1050) {
-    if (!(g.clock.wall % 2)) {
+    if (!(g.clock.wall % interval)) {
       let phase = readAttack(g)
       if (!phase) {
         const event = g.events.findLast((e) =>
@@ -52,16 +52,20 @@ function path(seed) {
         )
         if (event && event.wall + 75 > g.clock.wall) phase = event.key === 'short' ? 'short' : 'hit'
       }
-      list.push({ frames: g.frames(), points: g.frames().map(markers), phase: phase || 'idle' })
+      const frames = g.frames()
+      // Reuse these poses across layouts and camera versions.
+      for (const f of frames) Object.freeze(f.weapon.p)
+      list.push({ frames, points: frames.map(markers), phase: phase || 'idle' })
     }
     if (g.resultAge >= 119) break
     g.step(play(g))
   }
   return list
 }
-const routes = (
+const portrait = process.argv.includes('--portrait')
+let routes = (
   held ? Array.from({ length: 8 }, (_, i) => 51001 + i) : ['win', 'loss', 6200, 6201, 6202, 6203]
-).map(path)
+).map((seed) => path(seed))
 const fields = ['head', 'foot', 'grip', 'tip']
 const zeros = () => Object.fromEntries(fields.map((k) => [k, 0]))
 const tests = process.argv.includes('--scan')
@@ -78,7 +82,7 @@ function layout(view) {
   }
   return { beyond, overlap }
 }
-function measure(view, mode) {
+function measure(view, mode, interval = 2) {
   const { w, h, touch, large, states } = view
   const margins = states.idle.margins
   const blocked = zeros(),
@@ -92,17 +96,22 @@ function measure(view, mode) {
     peak = 0,
     peakEye = 0,
     minimum = Infinity
-  let distance = 0
+  let distance = 0,
+    threat = 0,
+    run = 0,
+    peakRun = 0
   const scratch = new Vector3()
   for (const route of routes) {
     const d = new Director()
     d.margins = margins
     if (mode !== 'before' && mode !== 'room') d.mode = mode
     if (mode === 'budget') playableView(d, h)
+    if (portrait) portraitView(d, h, w / h, mode)
+    run = 0
     let previous = 0
     const eye = new Vector3()
     for (const rec of route) {
-      const c = d.frame(rec.frames, 1 / 60, w / h)
+      const c = d.frame(rec.frames, interval / 120, w / h)
       if (previous) {
         const z = Math.abs(previous - d.range)
         distance += z
@@ -120,13 +129,20 @@ function measure(view, mode) {
             const v = scratch.copy(m).project(c)
             const x = (1 + v.x) * 0.5 * w,
               y = (1 - v.y) * 0.5 * h
-            if (x < 0 || y < 0 || x > w || y > h || Math.abs(v.z) > 1) out = true
+            if (x < 0 || y < 0 || x > w || y > h || Math.abs(v.z) > 1) {
+              out = true
+              if (k === 'tip' && p === rec.points[1] && ['high', 'cross'].includes(rec.phase)) threat++
+            }
             if (tests.some((b) => x > b[0] - 3 && x < b[2] + 3 && y > b[1] - 3 && y < b[3] + 3))
               fail = true
           }
         }
         if (fail) blocked[k]++
         if (out) lost[k]++
+        if (k === 'tip') {
+          run = out ? run + 1 : 0
+          peakRun = Math.max(peakRun, run)
+        }
       }
       for (const p of rec.points) {
         const [a, b] = p.height.map((m) => scratch.copy(m).project(c).y)
@@ -147,6 +163,7 @@ function measure(view, mode) {
     large,
     frames,
     ...layout(view),
+    ...(portrait ? { hz: 120 / interval, threat, peakRun } : {}),
     blocked,
     lost,
     small,
@@ -159,45 +176,75 @@ function measure(view, mode) {
 }
 
 const all = []
-for (const mode of initial ? ['before'] : ['before', 'room', 'bounded', 'zoned', 'budget']) {
-  const set = (mode === 'before' ? before : after).filter((v) => held === v.held)
-  const rows = set.map((v) => measure(v, mode))
-  const sum = (f) => rows.reduce((a, r) => a + f(r), 0)
-  console.log(
-    mode,
-    JSON.stringify({
-      n: rows.length,
-      frames: sum((q) => q.frames),
-      overlap: sum((q) => q.overlap),
-      outside: sum((q) => q.beyond),
-      blocked: fields.map((k) => sum((q) => q.blocked[k])),
-      lost: fields.map((k) => sum((q) => q.lost[k])),
-      small: sum((q) => q.small),
-      travel: sum((q) => q.travel),
-      peak: Math.max(...rows.map((q) => q.peak)),
-      eye: Math.max(...rows.map((q) => q.eye)),
-    }),
-  )
-  if (tests)
-    for (const r of rows)
-      if (r.overlap + r.beyond + fields.reduce((n, k) => n + r.blocked[k] + r.lost[k], 0))
-        console.log(
-          r.w,
-          r.h,
-          +r.touch,
-          +r.large,
-          r.overlap,
-          r.beyond,
-          fields.map((k) => r.blocked[k]).join(','),
-          fields.map((k) => r.lost[k]).join(','),
-          r.small,
-          r.height,
-          r.peak,
-          r.eye,
-        )
-  all.push(...rows)
-}
-const file = new URL(held ? 'desk-extra.json' : 'desk-fit.json', import.meta.url)
+if (portrait) {
+  for (const stride of [2, 5]) {
+    routes = Array.from({ length: 32 }, (_, i) => path(69271 + i, stride))
+    for (const mode of ['budget', 'angle', 'reach', 'step']) {
+      const rows = after.filter((v) => v.w / v.h < 0.9).map((v) => measure(v, mode, stride))
+      const total = (fn) => rows.reduce((a, r) => a + fn(r), 0)
+      const max = (k) => Math.max(...rows.map((r) => r[k]))
+      console.log(
+        120 / stride,
+        mode,
+        JSON.stringify({
+          count: total((v) => v.frames),
+          tips: total((v) => v.lost.tip),
+          other: total((v) => v.lost.foot + v.lost.head + v.lost.grip),
+          threat: total((v) => v.threat),
+          peakRun: max('peakRun'),
+          blocked: fields.map((k) => total((r) => r.blocked[k])),
+          small: total((v) => v.small),
+          peak: max('peak'),
+          eye: max('eye'),
+          travel: total((v) => v.travel),
+        }),
+      )
+      all.push(...rows)
+    }
+  }
+} else
+  for (const mode of initial ? ['before'] : ['before', 'room', 'bounded', 'zoned', 'budget']) {
+    const set = (mode === 'before' ? before : after).filter((v) => held === v.held)
+    const rows = set.map((v) => measure(v, mode))
+    const sum = (f) => rows.reduce((a, r) => a + f(r), 0)
+    console.log(
+      mode,
+      JSON.stringify({
+        n: rows.length,
+        frames: sum((q) => q.frames),
+        overlap: sum((q) => q.overlap),
+        outside: sum((q) => q.beyond),
+        blocked: fields.map((k) => sum((q) => q.blocked[k])),
+        lost: fields.map((k) => sum((q) => q.lost[k])),
+        small: sum((q) => q.small),
+        travel: sum((q) => q.travel),
+        peak: Math.max(...rows.map((q) => q.peak)),
+        eye: Math.max(...rows.map((q) => q.eye)),
+      }),
+    )
+    if (tests)
+      for (const r of rows)
+        if (r.overlap + r.beyond + fields.reduce((n, k) => n + r.blocked[k] + r.lost[k], 0))
+          console.log(
+            r.w,
+            r.h,
+            +r.touch,
+            +r.large,
+            r.overlap,
+            r.beyond,
+            fields.map((k) => r.blocked[k]).join(','),
+            fields.map((k) => r.lost[k]).join(','),
+            r.small,
+            r.height,
+            r.peak,
+            r.eye,
+          )
+    all.push(...rows)
+  }
+const file = new URL(
+  portrait ? 'desk-portrait.json' : held ? 'desk-extra.json' : 'desk-fit.json',
+  import.meta.url,
+)
 if (process.argv.includes('--write'))
   writeFileSync(file, '[\n' + all.map((q) => JSON.stringify(q)).join(',\n') + '\n]\n')
 else if (!tests && !initial) assert.deepEqual(all, JSON.parse(readFileSync(file)))

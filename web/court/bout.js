@@ -71,6 +71,7 @@ function current(a, elapsed) {
         )
       : undefined,
     moving,
+    move: a.action === 'slip' ? a.move : undefined,
     action: a.action,
     age: a.age,
     x: a.x,
@@ -104,6 +105,7 @@ export function blendFrame(a, b, t) {
   })
   return {
     action: b.action,
+    move: b.move,
     moving: a.moving.map((x, i) => x || b.moving[i]),
     age: b.age,
     x,
