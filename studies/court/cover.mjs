@@ -1,4 +1,5 @@
 /** Trace view rays against the game mesh at the parry. No GPU depth buffer is required. */
+import { Walk as Rehearsal } from './initial.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync, writeFileSync } from 'node:fs'
 import { Matrix4, Vector3, Ray, Box3, PerspectiveCamera } from 'three'
@@ -22,7 +23,7 @@ const cam = new PerspectiveCamera(42, 16 / 9, 0.055, 180)
 const tmp = new Vector3()
 const joint = rig.i.sword
 
-// In authored order, pose once and group consecutive triangles in small AABBs.
+// In buffer order, pose once and group consecutive triangles in small AABBs.
 // A slab is only a rejection test. An accepted obstruction must hit a triangle.
 function skin(f) {
   rig.fit(f.pose, f.feet, f.flex, handInFrame(f))
@@ -80,7 +81,7 @@ function separation(a, b) {
   return (180 * Math.acos(Math.min(1, Math.abs(m.dot(n)) / (m.length() * n.length())))) / Math.PI
 }
 function pose(forward, at) {
-  const g = new Bout()
+  const g = new Bout({ Legs: Rehearsal })
   while (g.clock.wall < 238 && !g.replies) {
     const age = g.enemy.action === 'cross' ? g.enemy.age : null
     g.step({ forward: age !== null && age < at ? forward : 0, edges: age === at ? ['ward'] : [] })

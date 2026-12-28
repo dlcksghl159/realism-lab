@@ -1,10 +1,12 @@
+import { Walk as Rehearsal } from './initial.mjs'
 import { Bout } from '../../web/court/bout.js'
 import { demonstrate } from '../../web/court/demo.js'
 
 export function runRoute(key, options = {}, choose) {
-  const bout = new Bout({ practice: key !== 'win' && key !== 'loss', ...options })
+  const bout = new Bout({ Legs: Rehearsal, practice: key !== 'win' && key !== 'loss', ...options })
   const poses = []
   const inputs = []
+  const events = []
   const length = key === 'win' || key === 'loss' ? 1000 : 1440
   function state() {
     poses.push({
@@ -13,6 +15,7 @@ export function runRoute(key, options = {}, choose) {
       live: bout.status === 'fight',
       hold: bout.clock.remaining,
       stance: [bout.player, bout.enemy].map((a) => a.walk.step?.i ?? -1),
+      air: bout.frames().map((f) => f.moving),
     })
   }
   state()
@@ -27,16 +30,19 @@ export function runRoute(key, options = {}, choose) {
             ? { forward: Math.floor(i / 120) % 2 ? 1 : -1, edges: i % 180 === 74 ? ['slash'] : [] }
             : {}
     inputs.push(input)
+    const before = bout.ordinal
     bout.step(input)
+    if (bout.ordinal > before) events.push(...bout.events.slice(before - bout.ordinal))
     state()
     if (bout.resultAge > 140) break
   }
-  return { key, poses, inputs, events: bout.events }
+  return { key, poses, inputs, events }
 }
-export const routes = () => ['win', 'loss', 'orbit', 'reverse'].map((k) => runRoute(k))
+export const routes = (options = {}) =>
+  ['win', 'loss', 'orbit', 'reverse'].map((k) => runRoute(k, options))
 // Mixed play for a check outside the authored routes. This generator chooses
 // inputs on its own timer, without reading the camera or the enemy.
-export function mixRoute(seed) {
+export function mixRoute(seed, options = {}) {
   let state = seed,
     until = 0,
     axis = 0,
@@ -56,5 +62,5 @@ export function mixRoute(seed) {
     }
     return { edges, forward: Math.cos(axis) * length, side: Math.sin(axis) * length }
   }
-  return runRoute('mix-' + seed, {}, nextInput)
+  return runRoute('mix-' + seed, options, nextInput)
 }

@@ -1,14 +1,13 @@
 /** Local, deterministic sparring rules. The wall and action clocks advance at 120 Hz. */
 import { Vector3, Quaternion } from 'three'
 import { FightClock, Reply } from '../../skills/realism-lab/scripts/hitstop.mjs'
-import { Walk } from './step.js'
-import { actions, poseAt, pointAt, clamp, smooth, angleTo, yawAngle, gap, translated } from './motion.js'
+import { Walk, impulse, local } from './step.js'
+import { actions, poseAt, pointAt, clamp, angleTo, yawAngle, gap, translated } from './motion.js'
 import { poses, mixPose } from './poses.js'
 import { cutSpan } from './contact.js'
 
 export const HZ = 120
 export const radius = 4.85
-const tau = Math.PI * 2
 const yAxis = new Vector3(0, 1, 0)
 const lerp = (a, b, t) => a + (b - a) * t
 const yawMix = (a, b, t) => a + yawAngle(b - a) * t
@@ -16,7 +15,7 @@ const listMix = (a, b, t) => a.map((x, i) => lerp(x, b[i], t))
 const rootAt = (f) => new Vector3(f.x, 0, f.z)
 const schedule = ['cross', 'high', 'cross', 'cross', 'high', 'high', 'cross', 'high']
 
-function fighter(npc) {
+function fighter(npc, Legs) {
   const a = {
     x: 0,
     z: npc ? -1.32 : 1.32,
@@ -38,28 +37,59 @@ function fighter(npc) {
     open: false,
     attack: null,
   }
-  a.walk = new Walk(a)
+  a.walk = new Legs(a)
   a.frame = current(a, 0)
   return a
 }
 function current(a, elapsed) {
   const source = poseAt(a, a.age)
   const f = a.walk.pose(a, source, elapsed)
-  return { ...f, action: a.action, age: a.age, x: a.x, z: a.z, yaw: a.yaw, weapon: pointAt(a, f.pose) }
+  const moving = a.walk.swings?.map(Boolean) ?? [0, 1].map((i) => a.walk.step?.i === i)
+  return {
+    ...f,
+    moving,
+    action: a.action,
+    age: a.age,
+    x: a.x,
+    z: a.z,
+    yaw: a.yaw,
+    weapon: pointAt(a, f.pose),
+  }
 }
 
 export function blendFrame(a, b, t) {
   if (t >= 1) return b
   if (t <= 0) return a
+  const x = lerp(a.x, b.x, t),
+    z = lerp(a.z, b.z, t),
+    yaw = yawMix(a.yaw, b.yaw, t)
+  const feet = a.feet.map((p, i) => {
+    const q = b.feet[i]
+    if (!b.lockFloor) return listMix(p, q, t)
+    const u = translated(a, a.yaw, p[0], p[2])
+    const v = translated(b, b.yaw, q[0], q[2])
+    return local(
+      { x, z, yaw },
+      {
+        x: lerp(u.x, v.x, t),
+        y: lerp(p[1], q[1], t),
+        z: lerp(u.z, v.z, t),
+        yaw: yawMix(p[3] + a.yaw, q[3] + b.yaw, t),
+        roll: lerp(p[4], q[4], t),
+      },
+    )
+  })
   return {
     action: b.action,
+    moving: a.moving.map((x, i) => x || b.moving[i]),
     age: b.age,
-    x: lerp(a.x, b.x, t),
-    z: lerp(a.z, b.z, t),
-    yaw: yawMix(a.yaw, b.yaw, t),
+    x,
+    z,
+    yaw,
+    lockFloor: b.lockFloor,
     flex: lerp(a.flex, b.flex, t),
     pose: mixPose(a.pose, b.pose, t),
-    feet: a.feet.map((f, i) => listMix(f, b.feet[i], t)),
+    feet,
     weapon: { p: a.weapon.p.clone().lerp(b.weapon.p, t), q: a.weapon.q.clone().slerp(b.weapon.q, t) },
   }
 }
@@ -108,13 +138,10 @@ function face(a, b, amount) {
   const t = yawAngle(angleTo(a, b) - a.yaw)
   a.yaw += clamp(t, -amount, amount)
 }
-function shove(a, x, z, amount) {
-  const p = translated(a, a.yaw, x * amount, z * amount)
+function shove(a) {
+  const p = translated(a, a.yaw, ...impulse(a, a.age - 1, a.age))
   a.x = p.x
   a.z = p.z
-}
-function travel(a, from, to) {
-  return smooth((a.age - from) / (to - from)) - smooth((a.age - from - 1) / (to - from))
 }
 function walk(a, dx, dz, speed) {
   const t = translated({ x: 0, z: 0 }, a.yaw, dx, dz)
@@ -181,11 +208,12 @@ export class Bout {
     hold = 6,
     park = false,
     recovery = 9,
+    Legs = Walk,
   } = {}) {
     this.practice = practice
     this.park = park
-    this.player = fighter(false)
-    this.enemy = fighter(true)
+    this.player = fighter(false, Legs)
+    this.enemy = fighter(true, Legs)
     this.clock = new FightClock()
     this.reply = new Reply(10, policy, 4)
     this.hold = hold
@@ -249,10 +277,7 @@ export class Bout {
       return
     }
     walk(a, 0, 0, 0)
-    if (key === 'slip') shove(a, ...a.move, 1.16 * travel(a, 1, 31))
-    if (key === 'hurt') shove(a, 0, -1, 0.46 * travel(a, 0, 22))
-    if (key === 'recoil') shove(a, 0, -1, 0.19 * travel(a, 0, 16))
-    if (key === 'slash' || key === 'counter') shove(a, 0, 1, a.boost * travel(a, 2, actions[key].peak))
+    shove(a)
   }
   challenger(b, a) {
     if (this.park) return
@@ -277,11 +302,10 @@ export class Bout {
       if (b.age <= move.lock) face(b, a, 0.084)
       if (b.age === move.lock) b.boost = clamp(gap(b, a) - 1.485, 0, 0.875)
       if (b.age === move.signal) this.event('commit', { kind: b.action, number: b.attack })
-      if (b.age > move.lock) shove(b, 0, 1, b.boost * travel(b, move.lock, move.peak - 1))
+      if (b.age > move.lock) shove(b)
       if (!b.hit && b.age === move.recover) this.event('miss', { kind: b.action, number: b.attack })
       if (b.age > move.recover + 24) face(b, a, 0.041)
-    } else if (b.action === 'hurt') shove(b, 0, -1, 0.491 * travel(b, 0, 23))
-    else if (b.action === 'open') shove(b, 0, -1, 0.132 * travel(b, 0, 16))
+    } else shove(b)
   }
   contact(a, b, from, to, guard, attacker, priority) {
     const k = actions[a.action]

@@ -14,6 +14,7 @@
     "test:moon": "node web/build-moon.mjs --check && node tests/focus.mjs && node tests/footprint.mjs && node tests/night.mjs && node studies/moon/diagram.mjs && node tests/moon.mjs && node tests/moonwinder.mjs",
     "build:route": "node web/build-route.mjs",
     "build:harbor": "node web/build-harbor.mjs",
+    "test:plant": "node tests/landing.mjs && node studies/court/planted.mjs && node studies/court/planted.mjs --transfer && node studies/court/planted.mjs --fresh",
     "test:composition": "node tests/fit-group.mjs && node studies/court/cover.mjs && node studies/court/framing.mjs && node studies/court/framing.mjs --transfer",
     "test:duel": "node studies/court/reach.mjs && node studies/court/crossing.mjs && node studies/court/trading.mjs",
     "test:tempo": "node tests/hitstop.mjs && node studies/court/tempo.mjs && python -S studies/court/tempo_score.py",

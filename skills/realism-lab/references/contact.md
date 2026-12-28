@@ -27,6 +27,8 @@ For a rigid support, let `S` map the support into the world, `C` map the charact
 
 Measure the **solved** sole even when the IK target is stable. Count reach clamps. Measure the worst joint change on release as well as flat drift. Compare your actual display poses if the physics result is clean. A good lock can still cause knee pops, hold a stale pose or slide in render interpolation. The [moving-deck test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/gait.md) includes a straight-path control, a wrong-frame example and a CSV cross-check.
 
+For rapid changes of direction, [redirect a transfer](stride.md#redirect-a-foot-in-the-air). Watch for both feet releasing together and for a stale landing after a hit.
+
 ### Hand, weight and impact
 
 Use a shared prop-local handle target. Match approach direction and movement range first, then constrain the hand near grasp. Maintain grip while the door hinge rotates. If out of reach, step closer or release. Test different bodies, interruptions, lagged network corrections and closing the door from the other side.

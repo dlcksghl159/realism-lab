@@ -214,3 +214,23 @@ export class StepBanks {
     return this.feet
   }
 }
+/** Advance one fixed tick along a cubic that ends at rest. The scalar
+ * velocity is per tick. A new target inherits position and first derivative.
+ * Adjust clearance and reach separately. This does not bound acceleration.
+ */
+export function landingStep(position, target, velocity, remaining) {
+  if (
+    ![position, target, velocity].every(Number.isFinite) ||
+    !Number.isSafeInteger(remaining) ||
+    remaining < 1
+  )
+    throw RangeError('Use finite values and at least one whole tick')
+  if (remaining === 1) return [target, 0]
+  const t = 1 / remaining
+  const u = 1 - t
+  const d = target - position
+  const next = position + d * (t * t * (3 - 2 * t)) + velocity * u * u
+  const slope = d * 6 * t * t * u + velocity * u * (1 - 3 * t)
+  if (!Number.isFinite(next) || !Number.isFinite(slope)) throw RangeError('Unrepresentable step')
+  return [next, slope]
+}

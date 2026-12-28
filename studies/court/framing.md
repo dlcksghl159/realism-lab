@@ -25,7 +25,7 @@ The rehearsal uses −1.175 rad. At its middle tilt of 0.201 rad all five contac
 
 The fixed-basis perspective calculation asks how close the eye can be while a group of spheres fits inside a safe rectangle. Each side plane gives a linear constraint on the eye. Opposing planes give a lower bound on distance and an interval for lateral position. The far plane gives an upper bound. Out of 8,192 seeded groups, 6,412 fit. For every one, a separate Three.js cropped-frustum test rejected a depth 0.1 mm closer. In the 1,780 others no placement fit the available depth. [Six-plane check](../../tests/fit-group.mjs)
 
-Play an automatic win and a passive loss, then circle with sidesteps and reverse into cuts. Project actual rig points at 60 and 24 Hz and four aspect ratios. Count frames where **either** actor fails. A foot can cross the safe margin while still visible. A tip outside the screen is also outside the safe area.
+Use the [original rehearsal gait](initial.mjs) to hold the animation constant across views. The [later footwork test](planted.md) measures changes in the rig. Play an automatic win and a passive loss, then circle with sidesteps and reverse into cuts. Project actual rig points at 60 and 24 Hz and four aspect ratios. Count frames where **either** actor fails. A foot can cross the safe margin while still visible. A tip outside the screen is also outside the safe area.
 
 | View | Foot past margin | Tip past margin | Tip off screen | Longest tip miss¹ | Radial travel | Largest radial step |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

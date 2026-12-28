@@ -77,3 +77,29 @@ Before you ship, [sample between animation keys](keys.md). A fixed stance in the
 Replay a pivot, outside turn, immediate stop, reversal, oblique wall hit and an escape. Shift the input phase and switch the leading foot. Log the first faulty tick, speed in the body frame, [slip and gap](evidence.md#planted-markers), time and travel after release, and whether a new command still works. Include at least one route outside tuning. Look at the result through the gameplay camera. Smaller marker errors cannot establish player preference.
 
 See the [walk](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/gait.md) and [collision](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/slide.md) experiments for measured tradeoffs.
+## Redirect a foot in the air
+
+Test a sidestep that reverses halfway through a transfer. Draw the current boot, the intended landing and the hip at landing time. Test an interruption one update before planting and during a pause at impact. Separate the foot's physical reach from the input owner's authority over movement.
+
+1. **Predict in the correct frame.** A known dodge or knockback has a remaining displacement curve. Integrate that curve once. Add the residual movement from a moving platform or collision only if it is absent from the prediction. For free motion, use recent resolved displacement over a short horizon. Shorten prediction when intent is unreliable.
+2. **Start with the right foot.** Check which leg will run out of reach first. Check both ankles against the projected hips. In a fast lateral shuffle keep some front-to-back stagger so the boots can pass. Compare with a simple alternating gait.
+3. **Steer the transfer.** Land in finite time with a velocity appropriate to the floor. In a rigid support frame that can be zero. Preserve position and velocity when the target changes. Freeze the target late unless a wall, reversal or missing support invalidates it. Limit how fast it can move. Reserve time to brake.
+4. **Keep the character supported.** Set a maximum unsupported interval per move. Two independent early releases can make a walker float. A deliberate jump needs its own takeoff, root path, landing and interruption rules. Stop the motion clock and the step together if using [hitstop](feedback.md).
+5. **Inspect solved joints.** Record heel and ball, both knees, hip height, bend plane, shoe separation and hand reach. If an obstacle pushes a foot aside, update the remaining path and remove inward velocity. Otherwise it can snap back to the old destination on the last tick.
+
+This example retargets one horizontal coordinate. Repeat for the other direction. Keep a separate lift profile and control toe rotation. Use distance per fixed tick for velocity. At a new tick rate convert both duration and velocity.
+
+```js
+import { landingStep } from './scripts/stride.mjs'
+
+let x = 0, v = 0
+for (let left = 18; left > 0; left--) {
+  const goal = left > 10 ? 0.58 : 0.31
+  ;[x,v] = landingStep(x,goal,v,left)
+}
+console.assert(x === 0.31 && v === 0)
+```
+
+A cubic that inherits velocity can overshoot. Check the intermediate path, speed, acceleration and the separation from the other shoe. If the input or target can teleport, add an explicit reset. When turning between two locked frames, interpolate the contact in the support frame, then invert the interpolated body transform. Blending two points measured in different body orientations can create a small arc.
+
+In [the duel test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/planted.md), fewer slides came with more time in the air. Check the trade on the next playable input. A locked visual target can be unreachable. Releasing every lock can also produce a misleadingly clean drift score.
