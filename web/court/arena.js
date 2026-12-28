@@ -84,11 +84,12 @@ export async function create(ui, loading) {
     photo.leavePhoto()
     reel.reset()
     hud.reset()
+    delete el('play').dataset.mode
     r = null
   }
   function start(kind, mode = 'mix', branch = false) {
     pattern = mode
-    const from = branch ? current() : null
+    const from = branch ? (branch.rewind ? r.review.seek(branch.at).bout : current()) : null
     if (kind === 'streak') seed = (Math.random() * 4294967296) >>> 0
     close()
     r = new Round(kind, { pattern, seed, effects: fx, from })
@@ -276,6 +277,7 @@ export async function create(ui, loading) {
     close,
     pause,
     state,
+    practiceStart: () => r.review.practiceStart(current()),
     review: reel.review,
     film: reel.film,
     halt: reel.halt,

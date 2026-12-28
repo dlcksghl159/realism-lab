@@ -21,6 +21,10 @@ See the approach comparison in [What just happened?](https://www.gamedeveloper.c
 
 **Make the useful moment easy to find.** Put review on the result screen. Mark the warning and impact. Offer previous event, next event, individual ticks and a short lead-in before failure. Keep pause and exit available during the result animation. See a [Japanese hands-on account of taking control mid-replay](https://www.famitsu.com/article/202408/15345) and [interface changes for reaching the previous match](https://game.watch.impress.co.jp/docs/news/1658490.html).
 
+**Separate the attempt from the action.** Store a request ID, its simulation timestamp, whether it entered a buffer, the tick when it ran or expired and what actually ran. A queued cut can become a counter during hitstop. Scrubbing through it should show the queued request, the accepted counter and the later hit as three events. Report the clock. A two-tick wait is not a measurement of screen or device latency.
+
+When the last hit ends play, let a player retry from the preceding choice. Offer the stored windup, last corner entry, or the turn before placing the losing piece. If that is earlier than the ring, identify the available start. Resolve the destination first. A cancellation must leave both timeline and live state where they were. The first command after accepting must be fresh. Test with the confirm button held and the device disconnected.
+
 ## Verify before showing a comparison
 
 - Record build, input mapping, scene version, options, random streams, tick rate and frame intervals. Avoid exporting unrelated personal or chat data. Keep a local review in memory if no file is needed.

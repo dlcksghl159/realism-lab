@@ -1,5 +1,6 @@
 import { PerspectiveCamera, Vector3 } from 'three'
 import { el, clamp, write, pictogram, toast } from './elements.js'
+import { lastRequest } from './review.js'
 import { moments } from './hud.js'
 import { commands } from './options.js'
 
@@ -26,19 +27,31 @@ export function replayControls(ui, getRound, dirty) {
     now = view
     slider.value = t
     const choice = tape.moments.findLast((e) => e.wall <= t)
-    const tap = g.inputs.findLast((e) => e.wall <= t)
-    const action =
-      tap && t - tap.wall < 74 ? commands[tap.cmd] + (tap.kept ? '' : ' · not buffered') : ''
+    const req = lastRequest(g, tape.start)
     const label = choice && t - choice.wall < 51 ? moments[choice.key] : ''
-    const line = [label, action].filter(Boolean).join(' · ')
+    let action = ''
+    if (req) {
+      const name = commands[req.tap]
+      if (req.state === 'started') {
+        const age = t - req.began
+        const key = req.action === 'counter' ? 'Counter' : name
+        if (req.began > req.at && age < 30 && (!label || choice.wall < req.began))
+          action = key + ' · ' + pretty(req.began - req.at) + ' wait'
+        else action = age === 0 ? key + ' starts' : key + ' ' + pretty(age) + ' ago'
+        if (age && label === 'Parried' && name === 'Parry') action = 'Guard ' + pretty(age) + ' ago'
+      } else action = name + (req.state === 'queued' ? ' queued' : ' unused')
+    }
+    const line = [req?.began > choice?.wall ? '' : label, action].filter(Boolean).join(' · ')
     write(el('moment'), line)
     const clock = pretty(t - tape.start) + ' / ' + pretty(tape.end - tape.start)
     write(el('tape'), clock)
     write(el('ticker'), 'Tick ' + t)
     slider.setAttribute('aria-valuetext', [clock, line].filter(Boolean).join(' · '))
-    button('take').disabled = g.status !== 'fight'
-    button('take').title =
-      g.status === 'fight' ? 'Practise from this moment' : 'Pick a moment before the final touch'
+    const plan = tape.practiceStart(g)
+    write(button('take').querySelector('span'), plan.rewind ? 'Retry attack' : 'Take control')
+    button('take').title = plan.rewind
+      ? 'Practise the last exchange from tick ' + plan.at
+      : 'Practise from this moment'
     button('prev').disabled = !tape.moments.some((e) => e.wall < t)
     button('next').disabled = !tape.moments.some((e) => e.wall > t)
     dirty(!rolling)

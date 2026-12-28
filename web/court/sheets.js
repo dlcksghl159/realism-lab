@@ -102,6 +102,7 @@ function result(round) {
     body:
       stats +
       explain(brief) +
+      row('take', 'Practise last attack', 'take', 'Rewind to the windup') +
       row('review', 'Review the duel', 'review', 'Rewind or take control') +
       row('photo', 'Photo mode', 'photo') +
       row('home', 'Title screen', 'back'),
@@ -257,10 +258,21 @@ export function drawSheet(ui, { id, data }) {
       tail = quiet('back', 'Go back', 'back') + main('clear', 'Leave', 'next')
       break
     case 'take':
-      title = 'Take control?'
-      over = 'Switch to practice'
+      title = data.rewind
+        ? data.kind === 'high'
+          ? 'Retry the overhead?'
+          : data.kind === 'cross'
+            ? 'Retry the side cut?'
+            : 'Retry the exchange?'
+        : 'Take control?'
+      over = 'Practice · Tick ' + data.at
       body = explain(
-        'Start an unlimited practice round from this pose. This replaces the current replay and resets both scores. Release the controls, then choose Begin.',
+        (data.rewind
+          ? data.kind
+            ? 'Go back to the start of the attack. '
+            : 'Return to the first available moment. '
+          : 'Take control of Heron from this pose. ') +
+          'Practice has no score limit. Starting replaces this replay and resets both scores. Release the controls, then choose Begin.',
       )
       tail = main('branch', 'Begin', 'take') + quiet('back', 'Cancel', 'back')
       break

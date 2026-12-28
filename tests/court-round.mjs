@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { build } from 'esbuild'
 import { Round, instruction, lesson } from '../web/court/round.js'
+import { lastRequest } from '../web/court/review.js'
 import { demonstrate } from '../web/court/demo.js'
 import { stream } from '../web/court/fall.js'
 
@@ -186,6 +187,47 @@ function restored(kind, n, seed) {
     assert.equal(branch.review.moments.at(-1).wall, 185)
     assert.equal(tell(r.bout), live)
   }
+}
+{
+  const r = new Round('watch')
+  r.advance(10000)
+  const tape = r.review
+  const status = (t) => lastRequest(tape.seek(t).bout, tape.start)
+  assert.deepEqual(status(186), { tap: 'slash', at: 186, state: 'queued' })
+  assert.equal(status(197).state, 'queued')
+  assert.deepEqual(status(198), {
+    tap: 'slash',
+    at: 186,
+    action: 'counter',
+    began: 198,
+    state: 'started',
+  })
+  assert.equal(status(211).began, 198)
+  assert.equal(status(320), null)
+  assert.equal(lastRequest(tape.seek(211).bout, 186), null)
+  const entry = tape.practiceStart(tape.seek(794).bout)
+  assert.deepEqual(entry, { at: 679, rewind: true, kind: 'cross' })
+  assert.deepEqual(tape.practiceStart(r.bout), entry)
+  assert.equal(tape.view.bout.clock.wall, 794)
+  assert.deepEqual(tape.practiceStart(tape.seek(733).bout), { at: 733, rewind: false })
+  const branch = new Round('practice', { from: tape.seek(entry.at).bout })
+  branch.advance(1300)
+  assert.equal(branch.bout.errors, 1)
+  assert.equal(branch.bout.touches, 0)
+  assert.equal(r.bout.status, 'won')
+}
+{
+  const r = new Round('practice')
+  for (const cmd of ['ward', 'slash']) {
+    r.record(0, { edges: [cmd], forward: 0, side: 0 })
+    r.advance(10)
+  }
+  // At 20 ms the stamp at 10 ms is still later than the second tick's start.
+  assert.equal(lastRequest(r.bout, 0).tap, 'ward')
+  r.advance(9)
+  assert.equal(lastRequest(r.bout, 0).state, 'queued')
+  r.advance(166)
+  assert.equal(lastRequest(r.bout, 0).state, 'unused')
 }
 restored('watch', 1100, 331)
 restored('practice', 4400, 1103)

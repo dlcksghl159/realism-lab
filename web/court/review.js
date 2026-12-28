@@ -18,6 +18,24 @@ function actors(g) {
   return h
 }
 
+// The last request can still be waiting, dropped, or executed as another move.
+export function lastRequest(g, start) {
+  const t = g.clock.wall
+  const tap = g.inputs.at(-1)
+  if (!tap || tap.wall <= start || t - tap.wall >= 74) return null
+  const command = g.events.findLast(
+    (e) =>
+      e.key === 'command' &&
+      e.wall - e.wait === tap.wall &&
+      (e.cmd === tap.cmd || (e.cmd === 'counter' && tap.cmd === 'slash')),
+  )
+  if (command && tap.kept)
+    return { tap: tap.cmd, action: command.cmd, at: tap.wall, began: command.wall, state: 'started' }
+  const pending = g.reply.pending
+  const queued = tap.kept && pending?.wall === tap.wall && pending.value.cmd === tap.cmd
+  return { tap: tap.cmd, at: tap.wall, state: queued ? 'queued' : 'unused' }
+}
+
 export const marks = ['parry', 'hit', 'score', 'blocked', 'miss', 'short']
 const duration = 120,
   limit = 25
@@ -75,6 +93,12 @@ export class Review {
     }
     this.view = { bout: g, axes }
     return this.view
+  }
+  // Decide on the destination without mutating either the replay or live session.
+  practiceStart(g) {
+    if (g.status === 'fight') return { at: g.clock.wall, rewind: false }
+    const attack = g.events.findLast((e) => e.key === 'windup' && e.wall >= this.start)
+    return { at: attack?.wall ?? this.start, rewind: true, kind: attack?.kind }
   }
   leave(game) {
     if (!this.view) return

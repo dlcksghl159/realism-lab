@@ -275,7 +275,9 @@ export function connect(ui) {
         select('keys')
         ui.blur()
       }
-      return
+      // The first sample can already establish neutral. Ignore an inherited press
+      // until we have seen all buttons up and the movement stick centred.
+      if (!pad) return
     }
     const next = Array.from(pad.buttons, (_, i) => !!pressed(pad, i))
     const newly = (i) => next[i] && !buttons[i]

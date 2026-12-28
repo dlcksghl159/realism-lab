@@ -179,6 +179,7 @@ function pause() {
 function blur() {
   input.reset()
   audio.clear()
+  if (pending) pending.interrupted = true
   if (ui.page === 'play') pause()
   if (ui.page === 'review' || ui.page === 'photo') ui.arena?.halt()
 }
@@ -239,7 +240,7 @@ async function begin(kind, pattern = 'mix', branch = false) {
     show({ page: 'play' })
     ui.arena.render()
     last = performance.now()
-    if (document.hidden) pause()
+    if (document.hidden || task.interrupted) pause()
   } catch (e) {
     problem(e)
   }
@@ -273,8 +274,8 @@ function perform(k, node, dir = 1) {
   } else if (k === 'take') {
     if (where.page === 'play') a.pause()
     if (where.page === 'review') a.halt()
-    open('take')
-  } else if (k === 'branch') begin('practice', a.pattern, true)
+    open('take', a.practiceStart())
+  } else if (k === 'branch') begin('practice', a.pattern, where.data)
   else if (k === 'photo') {
     if (where.page === 'review') a.halt()
     push({ page: 'photo' })
@@ -377,7 +378,9 @@ window.render_game_to_text = () =>
     failed,
     stage: where.page,
     panel: where.id ?? null,
-    action: document.activeElement?.textContent?.trim().slice(0, 56),
+    focused: (document.activeElement?.getAttribute('aria-label') || document.activeElement?.textContent)
+      ?.trim()
+      .slice(0, 56),
     device: inputDevice,
     touch: ui.touch,
     settings: options.snapshot(),
