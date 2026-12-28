@@ -1,3 +1,4 @@
+import { playableView } from './bounds.js'
 import { assemble } from './stage.js'
 import { landscape } from './world.js'
 import { response } from './response.js'
@@ -61,7 +62,12 @@ export async function create(ui, loading) {
   let average = 0,
     samples = 0,
     automatic = software || compact ? 0 : 2
-  let seed = 1
+  let seed = 1,
+    screenW = 0,
+    screenH = 0
+  function verifySize() {
+    if (innerWidth !== screenW || innerHeight !== screenH) dirty(true)
+  }
   function current() {
     return reel.now?.bout || r.bout
   }
@@ -170,6 +176,8 @@ export async function create(ui, loading) {
     const w = innerWidth,
       h = innerHeight
     if (!w || !h) return
+    screenW = w
+    screenH = h
     size(w, h)
     const q = photo.shot
     const g = current()
@@ -177,6 +185,7 @@ export async function create(ui, loading) {
     if (ui.page === 'play') hud.paint(r)
     if (layout && !q) {
       director.margins = area(w, h)
+      playableView(director, h)
       layout = false
     }
     const cam = q ? photo.eye(w / h) : director.frame(frames, reel.now ? 1 / tick : dt, w / h, snap)
@@ -258,6 +267,7 @@ export async function create(ui, loading) {
       return pattern
     },
     change,
+    verifySize,
     dirty,
     render,
     advance,

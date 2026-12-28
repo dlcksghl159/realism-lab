@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { fitGroup } from '../../skills/realism-lab/scripts/framing.mjs'
+import { fitGroup, fitZones } from '../../skills/realism-lab/scripts/framing.mjs'
 import { translated, actions, pointAt } from './motion.js'
 
 export const rehearsalMargins = [0.04, 0.12, 0.04, 0.14]
@@ -74,6 +74,15 @@ export function previewTips(frame) {
   }
   return out
 }
+// Let the body and steel occupy different rectangles. Keep the hard body
+// fit when the predicted tip needs a faster camera move than the budget.
+export function playableView(rig, height) {
+  rig.mode = 'budget'
+  rig.span = 5.2
+  rig.upright = Math.min(3.15, height * 0.0081)
+  rig.budget = 1.4
+  rig.zones = [0.014, rig.margins[1], 0.014, 0.08]
+}
 export function compose(rig, frames, seconds, aspect, reset) {
   const { camera, azimuth, center, mode, tilt, margins } = rig
   const basis = viewBasis(azimuth, tilt)
@@ -89,18 +98,37 @@ export function compose(rig, frames, seconds, aspect, reset) {
     }
   const lensAt = (s) =>
     fitGroup({ subjects: s, fov: camera.fov, aspect, near: camera.near, far: camera.far, margins })
-  const lens = lensAt(subjects)
+  const bounded = mode === 'bounded'
+  const zone = mode === 'zoned' || mode === 'budget'
+  const body = lensAt(subjects)
+  const tipMargins = rig.zones || [0.009, margins[1], 0.009, 0.038]
+  const together = (v) =>
+    fitZones({
+      groups: [
+        { subjects, margins },
+        { subjects: v, margins: tipMargins },
+      ],
+      fov: camera.fov,
+      aspect,
+      near: camera.near,
+      far: camera.far,
+    })
+  const lens = bounded ? lensAt(subjects.concat(tips)) : zone ? together(tips) : body
   if (!lens) throw Error('The pair exceeds the camera range')
   const direct = mode === 'fit'
-  const room = mode === 'room'
+  const room = mode === 'room' || bounded || zone
   const ahead = mode === 'lead' || room
   const soft = subjects.concat(tips)
   if (ahead)
     for (const f of frames) {
       for (const p of previewTips(f)) soft.push(toView(p, center, basis, 0.066))
     }
-  const framing = ahead ? (lensAt(soft) ?? lens) : lens
-  const neutral = Math.max(4.34, 4.55 / aspect + 0.21)
+  const framing = ahead ? ((zone ? together(soft.slice(subjects.length)) : lensAt(soft)) ?? lens) : lens
+  const neutral = Math.max(
+    4.34,
+    (rig.span ?? 4.55) / aspect + 0.21,
+    (rig.upright ?? 0) / (1 - margins[1] - margins[3]),
+  )
   const desired = room
     ? Math.max(neutral, lens.nearest + 0.235, Math.min(neutral + 0.66, framing.nearest + 0.17))
     : ahead
@@ -117,7 +145,12 @@ export function compose(rig, frames, seconds, aspect, reset) {
   const [pan, pedestal] = framing.place([0, 0, depth])
   const d = lens.place([0, 0, depth])[2]
   const slow = direct || reset ? 1 : 1 - Math.exp(-seconds * (room ? 9 : ahead ? 10 : 16))
-  const p = lens.place([old[0] + (pan - old[0]) * slow, old[1] + (pedestal - old[1]) * slow, d])
+  let p = lens.place([old[0] + (pan - old[0]) * slow, old[1] + (pedestal - old[1]) * slow, d])
+  if (mode === 'budget' && !reset && body) {
+    const jump = Math.hypot(...p.map((v, i) => v - old[i]))
+    const cap = (rig.budget ?? 1.43) * rig.range * seconds
+    if (jump > cap) p = body.place(p.map((v, i) => old[i] + ((v - old[i]) * cap) / jump))
+  }
   rig.range = p[2]
   rig.shift = p
   return putCamera(camera, center, basis, p, aspect)

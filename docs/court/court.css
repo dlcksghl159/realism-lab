@@ -1429,7 +1429,8 @@ a.entry:is(:focus-visible, :hover) {
   color: var(--ink);
   background: #f8ddb1;
 }
-#actions button.held > * {
+#actions button.held > *,
+#actions button:active > * {
   color: var(--ink);
 }
 #watchBar {
@@ -1616,7 +1617,7 @@ a.entry:is(:focus-visible, :hover) {
     padding-bottom: calc(var(--bottom) + 8px);
   }
   #read {
-    min-height: 3em;
+    min-height: 2.74em;
   }
   #headline,
   #advice {
@@ -1626,7 +1627,21 @@ a.entry:is(:focus-visible, :hover) {
     height: 42px;
   }
   .touch #hands {
-    height: 44px;
+    height: 0;
+  }
+  .touch #read {
+    min-height: 5.6em;
+    display: flex;
+    align-content: center;
+    flex-flow: row wrap;
+    align-self: center;
+    width: min(44vw, 340px);
+  }
+  .touch #caption {
+    margin: 0 18%;
+    font-size: 0.9em;
+    padding: 0.3em 0.56em;
+    min-height: 1.7em;
   }
   .touch #hands button {
     height: auto;
@@ -1672,12 +1687,7 @@ a.entry:is(:focus-visible, :hover) {
 }
 @media (max-height: 400px) and (min-aspect-ratio: 1/1) {
   .touch #read {
-    margin-bottom: -1.86em;
-  }
-  .touch #read #caption {
-    position: absolute;
-    bottom: calc(var(--bottom) + 4.16em);
-    font-size: 0.83em;
+    margin-bottom: 0;
   }
   #score button {
     width: 40px;
@@ -1700,7 +1710,7 @@ a.entry:is(:focus-visible, :hover) {
   }
   #caption {
     font-size: 0.986em;
-    margin: 0 16%;
+    margin: 0 19%;
     max-width: 100%;
     min-height: 1.9em;
   }
@@ -1778,7 +1788,7 @@ a.entry:is(:focus-visible, :hover) {
 }
 @media (max-width: 370px) {
   #read {
-    min-height: 7.3em;
+    min-height: 6.27em;
   }
   #advice,
   #headline {
@@ -1806,6 +1816,95 @@ a.entry:is(:focus-visible, :hover) {
   }
   .large #score .heron .name {
     align-items: end;
+  }
+}
+/* Keep the fighting lane clear on short screens. The name and points share a row. */
+@media (min-aspect-ratio: 1.35/1) and (max-height: 544px) {
+  #score {
+    align-items: center;
+  }
+  .side {
+    flex-flow: row;
+    gap: 0.7em;
+    align-items: center;
+  }
+  .heron {
+    flex-flow: row-reverse;
+  }
+  .name {
+    gap: 0.44em;
+  }
+  .side small {
+    font-size: 0.76em;
+    letter-spacing: 0.08em;
+  }
+  .side .marks {
+    gap: 0.3em;
+  }
+  .side .marks i {
+    width: 0.6em;
+    height: 0.6em;
+  }
+  .solid .side {
+    padding: 0.28em 0.46em;
+  }
+  #score button {
+    width: 42px;
+  }
+  #play {
+    padding-top: calc(var(--top) + 1px);
+    padding-bottom: calc(var(--bottom) + 5px);
+  }
+  .touch #actions button[data-key='ward'] {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .touch #actions button[data-key='slip'] {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .touch #actions button[data-key='slash'] {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .touch #actions {
+    gap: 0.25em;
+  }
+  .touch #hands button {
+    min-height: 45px;
+  }
+  .touch #read {
+    max-width: 48vw;
+    min-height: 4.76em;
+  }
+  .touch #read #caption {
+    font-size: 0.906em;
+  }
+  .touch #read :is(#advice, #headline) {
+    min-height: 2.2em;
+    padding: 0.32em 0.6em;
+  }
+  .touch #actions .icon {
+    width: 1.25em;
+    height: 1.25em;
+  }
+}
+@media (min-aspect-ratio: 1.35/1) and (max-height: 545px) and (max-width: 760px) {
+  #play[data-mode='streak'] .heron,
+  #play[data-mode='practice'] .side {
+    gap: 0.47em;
+  }
+  #play[data-mode='streak'] .heron small,
+  #play[data-mode='practice'] .ember small {
+    display: none;
+  }
+  #play[data-mode='streak'] .marks {
+    gap: 0.23em;
+  }
+}
+@media (min-width: 767px) and (min-height: 545px) {
+  .touch #actions button {
+    width: clamp(78px, min(12.5vw, 14vh), 110px);
   }
 }
 #review,

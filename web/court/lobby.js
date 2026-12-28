@@ -367,6 +367,7 @@ window.advanceTime = async (ms) => {
   manual = true
   if (loading) await loading
   input.poll(performance.now())
+  ui.arena?.verifySize()
   advance(ms)
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
 }

@@ -67,7 +67,7 @@ export function display(ui) {
       `<span>${device === 'pad' ? v.stick : ['up', 'left', 'down', 'right'].map((k) => '<kbd>' + pack.label('keys', k) + '</kbd>').join('')}</span>Move`
     text(
       el('leftLabel'),
-      { lesson: 'Lesson', practice: 'Practice', streak: 'Trial', watch: 'Replay' }[r.kind] || '',
+      { lesson: 'Lesson', practice: 'Practice', streak: 'Trial', watch: 'Watch' }[r.kind] || '',
     )
     text(el('rightLabel'), r.automatic ? 'Demo' : 'You')
     highlight = null
@@ -77,7 +77,7 @@ export function display(ui) {
     audio.event(e)
     if (moments[e.key]) result = { text: moments[e.key], key: e.key, end: e.wall + 61 }
     const sample =
-      sounds[e.key] || (e.key === 'windup' ? (e.kind === 'high' ? 'High draw' : 'Low draw') : '')
+      sounds[e.key] || (e.key === 'windup' ? (e.kind === 'high' ? 'Rising swish' : 'Low swish') : '')
     if (sample) caption = { text: sample, end: e.wall + 75 }
   }
   function paint(r) {
@@ -148,9 +148,9 @@ export function display(ui) {
     const floor = height < 480 && width > height ? 0.22 : 0.14
     return [
       width / height < 0.9 ? 0.035 : 0.055,
-      clamp((safe + 6) / height, 0.093, 0.234),
+      clamp((safe + (height < 410 ? 2 : 6)) / height, 0.093, 0.234),
       width / height < 0.9 ? 0.035 : 0.055,
-      clamp((reserve + read + 8) / height, floor, 0.45),
+      clamp((reserve + read + (height < 410 ? 6 : 8)) / height, floor, 0.55),
     ]
   }
   return { reset, paint, controls, onEvent, margins }
