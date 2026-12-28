@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#12171e" />
+    <title>Between the Keys · Realism Lab</title>
+    <meta
+      name="description"
+      content="Scrub a 3D duel and measure where the sword lands between keyframes. Take two animated guards into your own game."
+    />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/studio/" />
+    <meta property="og:title" content="Between the Keys · Realism Lab" />
+    <meta property="og:description" content="Turn a 3D duel in your hands and see what 30 Hz misses." />
+    <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/studio/parry.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="studio.css" />
+    <script type="module" src="studio.js"></script>
+  </head>
+  <body>
+    <svg
+      aria-hidden="true"
+      width="0"
+      height="0"
+      style="position: absolute"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></symbol>
+        <symbol id="back" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
+        <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 6" /></symbol>
+        <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+        <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+        <symbol id="p" viewBox="0 0 24 24">
+          <path d="M6 3v18l15-9Z" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="stop" viewBox="0 0 24 24"><path stroke-width="5" d="M8 4v16M16 4v16" /></symbol>
+        <symbol id="step" viewBox="0 0 24 24"><path d="m7 5 7 7-7 7m10-14v14" /></symbol>
+        <symbol id="orb" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="12" rx="4.5" ry="10" transform="rotate(38 12 12)" />
+          <ellipse cx="12" cy="12" rx="4.5" ry="10" transform="rotate(-74 12 12)" />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <a href="../" class="brand" aria-label="Realism Lab home"
+        ><img src="../mark.svg" width="27" height="27" alt="" /><b>Realism Lab</b></a
+      >
+      <span id="section">Motion study</span>
+      <nav aria-label="Explore">
+        <a class="duel" href="../court/">Play the duel</a>
+        <button type="button" data-dialog="guide">Guide</button>
+        <button type="button" data-dialog="export" class="outline">
+          <svg><use href="#save" /></svg>Models
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="opening" aria-label="Introduction">
+        <figure>
+          <img
+            src="parry.webp"
+            fetchpriority="high"
+            alt="Ember in red and Heron in blue meet at crossed blades. A still from the animated models."
+            width="2440"
+            height="1952"
+          />
+        </figure>
+        <div class="intro">
+          <p class="small eyebrow">The Lacquer Court</p>
+          <h1>
+            Between<br />
+            the Keys
+          </h1>
+          <p class="pitch">
+            The guard raises a sword. Sample that move 30 times a second and the tip can miss its mark by
+            <strong>35 cm</strong>. Find the moment it slips.
+          </p>
+          <div id="entry">
+            <button type="button" id="open" class="primary">
+              Inspect in 3D <svg><use href="#arrow" /></svg>
+            </button>
+            <span>13 MB · WebGL 2</span>
+          </div>
+          <a
+            class="guideLink"
+            href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/skin.md"
+            >Read the experiment ↗</a
+          >
+          <noscript
+            >Enable JavaScript to turn the models.
+            <a href="models/exchange.glb" download>Download the duel</a>.</noscript
+          >
+        </div>
+      </section>
+
+      <section id="bench" hidden aria-label="Inspect a motion">
+        <div id="scene">
+          <div id="viewport">
+            <canvas
+              id="model"
+              tabindex="0"
+              aria-label="3D guards. Drag to turn. Use arrow keys to orbit, plus or minus to zoom and Home to reset."
+              aria-describedby="hint"
+            ></canvas>
+            <svg id="overlay" aria-hidden="true">
+              <g id="paths">
+                <line id="cord" />
+                <circle id="truth" r="8" />
+                <path id="pin" d="M0-5 5 0 0 5-5 0Z" />
+              </g>
+            </svg>
+            <div id="views" class="switch" role="group" aria-label="View">
+              <button data-pose="full">Wide</button><button data-pose="action">Action</button
+              ><button data-pose="close">Close</button>
+            </div>
+            <button id="locate" title="Pause and centre the sword tip">Find tip</button>
+            <div id="zoom" class="switch">
+              <button id="near" title="Zoom in" aria-label="Zoom in">
+                <svg><use href="#plus" /></svg>
+              </button>
+              <button id="far" title="Zoom out" aria-label="Zoom out">
+                <svg><use href="#minus" /></svg>
+              </button>
+              <button id="home" title="Reset angle" aria-label="Reset angle">
+                <svg><use href="#reset" /></svg>
+              </button>
+            </div>
+            <span id="hint"
+              ><svg><use href="#orb" /></svg>Drag to turn</span
+            >
+          </div>
+          <div id="transport">
+            <div id="plot" aria-hidden="true">
+              <svg viewBox="0 0 360 100" preserveAspectRatio="none"><path id="bars" /></svg>
+              <i id="mark"></i>
+            </div>
+            <div class="timeline">
+              <input
+                id="time"
+                type="range"
+                min="0"
+                value="1232"
+                max="6352"
+                aria-label="Animation time"
+              />
+              <div id="ticks" aria-hidden="true"></div>
+            </div>
+            <div id="deck">
+              <button id="run" aria-label="Play" title="Play or pause">
+                <svg><use href="#p" /></svg>
+              </button>
+              <button id="prev" aria-label="Previous tick" title="Previous tick">
+                <svg><use href="#step" /></svg>
+              </button>
+              <button id="next" aria-label="Next tick" title="Next tick">
+                <svg><use href="#step" /></svg>
+              </button>
+              <div id="clock"><b id="now"></b> <span id="of"></span></div>
+              <label class="plain"
+                ><span class="sr">Playback speed</span
+                ><select id="speed">
+                  <option value=".05">0.05×</option>
+                  <option value=".25" selected>0.25×</option>
+                  <option value=".5">0.5×</option>
+                  <option value="1">1×</option>
+                </select></label
+              >
+              <label id="repeat"><input type="checkbox" id="loop" />Loop</label>
+            </div>
+          </div>
+        </div>
+        <aside aria-label="Compare sampling">
+          <div class="switch" id="cast" role="group" aria-label="Model">
+            <button data-id="exchange">Duel</button><button data-id="heron">Heron</button
+            ><button data-id="ember">Ember</button>
+          </div>
+          <div class="options">
+            <label class="line"
+              ><span class="small" id="animLabel">Moment</span
+              ><select id="clip" aria-labelledby="animLabel"></select
+            ></label>
+            <label id="pick" class="line"
+              ><span class="small">Blade</span
+              ><select id="side">
+                <option value="0">Heron · blue</option>
+                <option value="1">Ember · red</option>
+              </select></label
+            >
+          </div>
+          <div class="stats">
+            <div class="sampling">
+              <span class="small" id="label">Key spacing</span><span id="keys"></span>
+            </div>
+            <div class="switch" role="group" aria-labelledby="label" id="rates">
+              <button data-mode="0">30 Hz</button><button data-mode="1">120 Hz</button
+              ><button data-mode="2">Fitted</button>
+            </div>
+            <div id="judgment">
+              <div>
+                <span class="small">Tip error</span>
+                <div id="measurement"><b id="error"></b> mm</div>
+              </div>
+              <div class="legend"><span>Source</span><span>Playback</span></div>
+            </div>
+            <button id="peak">
+              <span id="maximum"></span
+              ><span
+                >Jump to peak <svg><use href="#arrow" /></svg
+              ></span>
+            </button>
+            <p id="reason"></p>
+          </div>
+          <div id="toggles">
+            <label><input type="checkbox" id="showTips" checked />Tip markers</label
+            ><label><input type="checkbox" id="shade" checked />Contact shade</label>
+          </div>
+          <div id="end">
+            <span id="count"></span><button id="link">Link to pose</button
+            ><button id="leave">Exit 3D</button>
+          </div>
+        </aside>
+      </section>
+      <div hidden id="loading" tabindex="-1">
+        <div role="status"><span class="small" id="wait"></span><span id="more"></span></div>
+        <button id="cancel" class="outline" type="button">Cancel</button>
+      </div>
+    </main>
+    <dialog id="share" aria-labelledby="share-title">
+      <form method="dialog">
+        <button aria-label="Close">
+          <svg><use href="#back" /></svg>
+        </button>
+      </form>
+      <p class="small eyebrow">Between the Keys</p>
+      <h2 id="share-title">Link to pose</h2>
+      <p>
+        This opens the same model, clip, blade, sampling mode and time. It loads about 13 MB. The camera
+        resets.
+      </p>
+      <label for="url" class="small">Pose URL</label>
+      <input id="url" readonly />
+      <button id="copy" type="button" class="primary">Copy link</button>
+      <span role="status" id="copied"></span>
+    </dialog>
+    <dialog id="export" aria-labelledby="export-title">
+      <form method="dialog">
+        <button aria-label="Close">
+          <svg><use href="#back" /></svg>
+        </button>
+      </form>
+      <p class="small eyebrow">The Lacquer Court</p>
+      <h2 id="export-title">Take a model</h2>
+      <p>Binary glTF 2.0 · metres · embedded materials. Each download is about 13 MB.</p>
+      <a class="asset" href="models/exchange.glb" download
+        ><b>Duel</b> Two guards · 6.62 s <svg><use href="#save" /></svg
+      ></a>
+      <a class="asset" href="models/heron.glb" download
+        ><b>Heron</b> Blue · 9 actions <svg><use href="#save" /></svg
+      ></a>
+      <a class="asset" href="models/ember.glb" download
+        ><b>Ember</b> Red · 9 actions <svg><use href="#save" /></svg
+      ></a>
+      <p>
+        Credit “The Lacquer Court” by Realism Lab under
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Include the
+        <a href="https://github.com/dlcksghl159/realism-lab">source</a>, license and any changes.
+        <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/skin.md"
+          >Import notes ↗</a
+        >
+      </p>
+    </dialog>
+    <dialog id="guide" aria-labelledby="guide-title">
+      <form method="dialog">
+        <button aria-label="Close">
+          <svg><use href="#back" /></svg>
+        </button>
+      </form>
+      <p class="small eyebrow">Motion study</p>
+      <h2 id="guide-title">Read the blade</h2>
+      <p>
+        Start at <b>Raise the guard</b>. Select <b>30 Hz</b>, then <b>Fitted</b>. Watch the diamond
+        return to the ring. Try <b>Between ticks</b> at 120 Hz to catch a miss between two correct poses.
+      </p>
+      <p>
+        The ring is a vertex at the sword tip, recorded in the game. The diamond marks that vertex on the
+        imported model. The distance is measured in 3D, even when the marks overlap on screen.
+      </p>
+      <p>
+        <b>30 Hz</b> and <b>120 Hz</b> resample the local joint tracks in the file. <b>Fitted</b> keeps
+        their original, uneven key times. This changes the motion data. Your screen can run at any frame
+        rate.
+      </p>
+      <p>
+        The bars above the slider show peak tip error over time. The vertical scale stays the same across
+        all three modes for a given blade and clip. Jump to the largest error at any slider position, or
+        pause and use <b>Find tip</b> to bring the marks back into view.
+      </p>
+      <p>
+        Drag or use the arrow keys on the canvas. Pinch, scroll or press + and − to zoom. Home resets the
+        camera. Use the slider to move by an eighth of a game tick. Step buttons move one tick.
+      </p>
+      <p>
+        The separate guards stay in place. The duel moves across the floor. A hit in the game can snap to
+        contact while this clip eases through the preceding tick.
+      </p>
+      <p>
+        <a href="../court/">Play the duel</a> ·
+        <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/skin.md"
+          >Read the measurements ↗</a
+        >
+      </p>
+    </dialog>
+  </body>
+</html>

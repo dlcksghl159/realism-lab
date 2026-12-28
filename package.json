@@ -6,6 +6,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "build:booth": "node web/build-studio.mjs",
+    "test:booth": "node tests/skin.mjs && python -S studies/court/skin_score.py && node web/build-studio.mjs --check && node studies/court/studio-tips.mjs && node tests/booth.mjs",
     "build:court": "node web/build-court.mjs",
     "build:arc": "node web/build-arc.mjs",
     "test:library": "node tests/catalog.mjs && node tests/library.mjs",
