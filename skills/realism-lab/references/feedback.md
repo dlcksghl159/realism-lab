@@ -1,0 +1,55 @@
+# The action landed. What did the player see?
+
+Pick a decision that depends on the result. A parry can create a counter, a landing can lead straight to another jump and a purchase can leave room for a second item. Make it possible to tell what happened, to whom, and whether a next action is available.
+
+## Give each cue one job
+
+| Moment | First thing to try | How to break it |
+| --- | --- | --- |
+| Before commitment | Give the first meaningful choice a characteristic pose, path or sound. Keep its direction clear when muted. | Swap the response while keeping the same windup. Can the player tell which action they need before it is too late? |
+| During commitment | Let the body transfer weight before the fast part. Mark the last possible turn or cancel. | Reverse the camera or press just past the cutoff. Check whether the body and the rules disagree. |
+| At contact | Place a brief response at the resolved contact and react on the affected actor. Match the material. | Strike the same prop from both sides, block, graze and miss. Turn particles and sound off separately. |
+| During recovery | Keep the result separate from the signal for a new opportunity. Show the end as well as the start. | Interrupt with a second actor, cancel, pause or change targets. Look for a stale prompt and a command spent twice. |
+
+If you need more weight, compare a larger anticipation, a sharper change of speed, recoil, a short pause in the actors' motion and a better matched sound **one at a time**. Then check promising pairs. Keep a no-shake, no-flash path. A screen effect that hides the opponent's next move costs the player information. Check camera comfort with players. A correct trace cannot measure comfort or satisfaction.
+
+## Hitstop and commands
+
+A contact pause is often called **hitstop**. Specify which systems wait. For two local actors on a shared clock, advance the input queue every fixed update. Hold both actors and their combat timers together. Resolve a hit once. Preserve the event ID and sample the effect on the presentation clock. If only one actor freezes, test the active third actor, projectiles, moving ground and attacks already in flight against both clocks.
+
+A command that expired during the pause can feel lost. A command kept through every pause can fire after the player changes their mind. Give the queue two independent limits when both risks matter.
+
+- **Action age** advances with playable ticks. Use this for the normal early window.
+- **Real age** includes time spent in the contact hold. Use this to bound the wait. In this sample real age is in fixed wall ticks. A menu pause clears the slot. If you drop elapsed time or offer slow motion, measure the actual interval with a monotonic clock too.
+- **Replacement** is explicit. A later accepted edge replaces the previous edge in this single slot. A game that allows a chord or a sequence needs its own rule. Decide whether movement alone cancels the command.
+
+The [small JavaScript example](../scripts/hitstop.mjs) uses 120 Hz, six extra frozen ticks, ten ticks of recovery and one early press. Bring the same sequence to your fixed-update loop. Keep your own units.
+
+```js
+import { FightClock, Reply } from './scripts/hitstop.mjs'
+const clock = new FightClock()
+const reply = new Reply(10, 'bounded', 4)
+clock.hold(6) // The pose at contact is already visible to the simulation.
+const fired = []
+for (let tick = 1; tick <= 32; tick++) {
+  const moved = clock.advance()
+  if (tick === 2) reply.put(clock, 'counter')
+  const ready = moved && clock.action >= 10 && clock.action < 22
+  const edge = reply.take(clock, ready)
+  if (edge) fired.push([tick, edge.value])
+}
+console.assert(fired.length === 1 && fired[0][0] === 16 && fired[0][1] === 'counter')
+```
+
+Move the press to tick 1. It now waits 15 ticks, one past the real ceiling. The action clock alone would accept it. At tick 2 it waits exactly 14 and survives. A wall-only limit of ten would discard both. Try a different hold and a successful move **without** a hold before tuning the window.
+
+Deliver input at the first allowed simulation boundary in timestamp order, including while catching up several ticks. If it arrives after the decision is final, log it as late. Do not silently backdate it. Clear the slot on menu entry, focus loss, remapping, disconnection and restart. Filter repeats and wait for release where a held control might leak through.
+
+## What gets presented
+
+1. Record event ID, both ticks, contact pose, affected actor, open and close ticks, first drawn reaction and first player command. Check [when the command could have arrived](playtest.md#measure-the-opportunity).
+2. For a short missed event, keep a separate marker that can survive to a presentation. Keep the current pose if the reply has already opened. Age the marker out, identify its target and stop showing it on reset. If a result arrives after the opportunity ends, describe the result in the past tense.
+3. A pose hold, camera pause and menu pause need different policies. If interpolation crosses the contact, compare the position on the displayed blade with the point that triggered the hit. Clamp the presentation to the resolved pose once if that still leaves a usable reply.
+4. Check a clean run, the same hitch at three different times and a missed hit. Count replies both gained and lost. Review inputs issued during a hold with the player. An accepted edge alone says nothing about whether it was wanted.
+
+For shared online play, preserve the project's authority and rollback rules. Record a stable effect identity across resimulation. Check for duplicate sounds, repeated camera motion and a predicted success left on screen after correction. This local clock has no networking or reconciliation logic.

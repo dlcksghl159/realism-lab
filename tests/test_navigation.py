@@ -46,7 +46,7 @@ class Guide(unittest.TestCase):
                 target, _, anchor = path.partition("#")
                 file = normpath(join(dirname(filename), target)) if target else filename
                 with self.subTest(filename=filename, path=path):
-                    self.assertIn(file, self.files)
+                    self.assertIn(file, self.files.keys())
                     if anchor:
                         headings = re.findall(r"^#+ (.+)$", prose(self.files[file]), re.M)
                         anchors = {re.sub("[^0-9a-z -]", "", h.lower()).replace(" ", "-") for h in headings}

@@ -20,6 +20,7 @@ Return to the [main workflow](../SKILL.md) after choosing the most relevant test
 | A guard tracks through a wall or forgets a noise | Change only the hidden route. Compare aim and UI until the next observation. Check response separately. | [NPC evidence](actors.md) |
 | Chasing actor stalls, steps back or moves after reset | Compare the submission pose with the pose on reply. Keep the target moving and the requests delayed. | [Path following](path.md) |
 | A swing misses between frames or reaches past a guard | Replay the active span, including the start, against a moving target. Compare contact time and decisions at several frame phases. | [Rotating attacks](impact.md) |
+| A counter misses after a heavy hit | Hold the pose, then shift a press through the pause. Compare both clock ages when the reply opens. | [Impact and hitstop](feedback.md) |
 | A parry erases an earlier hit or a second collider deals damage again | Reverse the candidate order. Clip to the active time and carry the same actor ledger between steps. | [Resolve one strike](strike.md) |
 | Weak impact, late sound, implausible reaction | Record contact, state, sound, pose, aim and recovery on a common timeline. | [Feedback and actors](play.md#feedback-sound-and-animation) |
 | Feet slip or a prop separates after export | Reload the clip. Measure joint separation and planted markers between keys and again after removing keys. | [Animation export](keys.md) |

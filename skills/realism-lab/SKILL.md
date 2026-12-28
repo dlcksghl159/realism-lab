@@ -23,7 +23,7 @@ Load only what the task needs. Each link opens an offline guide. Follow the proj
 | --- | --- | --- |
 | The action feels late or repeats | Follow one press across a tick, pause and retry. | [Input and remapping](references/controls.md) · [Movement](references/play.md#movement-and-collision) |
 | The view hides the goal or the menu traps focus | Repeat the return trip with the narrowest display and one input device at a time. | [Camera](references/camera.md) · [HUD](references/hud.md) · [Menus](references/menus.md) |
-| A swing misses, hits twice or beats a guard | Compare the moving shapes, then the time and order of damage. | [Contact query](references/impact.md) · [Combat rules](references/strike.md) |
+| A swing misses, hits twice or beats a guard | Compare the moving shapes, then the time and order of damage. | [Contact query](references/impact.md) · [Combat rules](references/strike.md) · [Impact and hitstop](references/feedback.md) |
 | A warning feels late or a tutorial does not stick | Compare the cue, decision, input and consequence. Test a second attempt without coaching. | [Playtesting and cue timing](references/playtest.md) |
 | A guard seems unfair | Compare what was visible or audible with what the actor knew. | [Detection](references/detection.md) · [Hearing and captions](references/hearing.md) · [Memory](references/actors.md) · [Pursuit](references/path.md) |
 | A character slides or loses footing | Track a planted point in its support's local coordinates. | [Contact](references/contact.md) · [Stride and wall response](references/stride.md) · [Platforms](references/platforms.md) |

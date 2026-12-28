@@ -144,6 +144,7 @@ CHECKS = (
     "studies/impact/ledger.py",
     "studies/impact/cue_score.py",
     "studies/impact/precision.py",
+    "studies/court/tempo_score.py",
 )
 
 
