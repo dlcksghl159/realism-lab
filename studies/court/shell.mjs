@@ -28,7 +28,9 @@ for (const [name, [x, y, z, r, last]] of Object.entries(tune)) {
     row[3] = { ...row[3], radius: last / 1000 }
     return row
   }
-  shoulder[name] = { ...shoulder.rim, armourR: strips(-1), armourL: strips(1) }
+  const test = { ...shoulder.rim, armourR: strips(-1), armourL: strips(1) }
+  if (name === 'lift') assert.deepEqual(test, shoulder.lift)
+  else shoulder[name] = test
 }
 const choices = process.argv.slice(2).filter((k) => !k.startsWith('--'))
 const labels = choices.length ? choices : ['rim', ...Object.keys(tune)]

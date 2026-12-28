@@ -7,6 +7,8 @@ import { writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 const setup = { target: 'rim', resist: 'firm', grasp: true }
+const release = process.argv.includes('--release')
+const shape = (bend) => (release && bend ? 'lift' : 'rim')
 const choices = 'ward right left still away toward farRight farLeft nearRight nearLeft'.split(' ')
 export function play(id, bend, each, target = setup.target) {
   const losing = id < 0
@@ -62,7 +64,7 @@ export function play(id, bend, each, target = setup.target) {
   return events
 }
 function answer(wait, bend) {
-  const g = new Bout({ ...setup, bend })
+  const g = new Bout({ ...setup, bend, target: shape(bend) })
   while (!g.touch && g.clock.wall < 224) g.step(demonstrate(g))
   assert.equal(g.touch.key, 'parry')
   const start = g.touch.wall
@@ -86,7 +88,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
             at: tick,
             issued,
             fired,
-          } = windowTest({ opts: { ...setup, bend }, move, choice, at })
+          } = windowTest({ opts: { ...setup, bend, target: shape(bend) }, move, choice, at })
           return [decision, tick, issued, fired]
         })
         data.first.push([move, choice, at, ...pair])
@@ -95,11 +97,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(move, data.first.length)
   }
   for (let wait = -6; wait <= 42; wait++) data.counter.push([wait, ...both((b) => answer(wait, b))])
-  for (let id = -1; id < 48; id++) data.practice.push([id, ...both((b) => play(id, b))])
+  for (let id = -1; id < 48; id++)
+    data.practice.push([id, ...both((b) => play(id, b, undefined, shape(b)))])
   for (const [name, list] of Object.entries(data)) {
     const changes = list.filter((r) => JSON.stringify(r.at(-2)) !== JSON.stringify(r.at(-1)))
     console.log(name, list.length, changes.length)
   }
   if (process.argv.includes('--write'))
-    await writeFile(new URL('elbow-play.json', import.meta.url), JSON.stringify(data) + '\n')
+    await writeFile(
+      new URL(release ? 'elbow-release.json' : 'elbow-play.json', import.meta.url),
+      JSON.stringify(data) + '\n',
+    )
 }

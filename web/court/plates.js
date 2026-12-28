@@ -16,27 +16,27 @@ const zones = {
   armourR: [capsule([-9, -12, 1], [-46, -142, 0], 106)],
   armourL: [capsule([9, -12, 1], [46, -142, 0], 106)],
 }
-function rims(side, thin) {
+function rims(side, thin, raised = false) {
   const x = (a, y, z) => [a * side, y, z]
   const strips = [
     capsule(x(7, -21, -12), x(7, -31, 12), 110),
-    capsule(x(24, -76, -35), x(24, -76, 35), 91),
+    raised ? capsule(x(30, -61, -36), x(30, -61, 36), 90) : capsule(x(24, -76, -35), x(24, -76, 35), 91),
     capsule(x(73, -114, -64), x(73, -114, 64), 52),
   ]
   if (!thin)
     strips.push(
-      capsule(x(105, -159, -57), x(105, -159, 57), 33),
+      capsule(x(105, -159, -57), x(105, -159, 57), raised ? 30 : 33),
       capsule(x(124, -204, -23), x(124, -204, 23), 21),
     )
   return strips
 }
 export const shoulder = Object.fromEntries(
-  ['short', 'rim'].map((k) => [
+  ['short', 'rim', 'lift'].map((k) => [
     k,
     {
       ...zones,
-      armourR: rims(-1, k === 'short'),
-      armourL: rims(1, k === 'short'),
+      armourR: rims(-1, k === 'short', k === 'lift'),
+      armourL: rims(1, k === 'short', k === 'lift'),
     },
   ]),
 )
