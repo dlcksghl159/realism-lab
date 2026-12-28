@@ -1,7 +1,7 @@
 /** Local, deterministic sparring rules. The wall and action clocks advance at 120 Hz. */
 import { Vector3, Quaternion } from 'three'
 import { FightClock, Reply } from '../../skills/realism-lab/scripts/hitstop.mjs'
-import { Walk, impulse, local } from './step.js'
+import { Walk, impulse, local, floorHeight } from './step.js'
 import { actions, poseAt, pointAt, clamp, angleTo, yawAngle, gap, translated } from './motion.js'
 import { poses, mixPose } from './poses.js'
 import { cutSpan } from './contact.js'
@@ -208,7 +208,7 @@ export class Bout {
     hold = 6,
     park = false,
     recovery = 9,
-    landing = 'anchor',
+    landing = 'resume',
     Legs = Walk,
   } = {}) {
     this.practice = practice
@@ -414,8 +414,11 @@ export class Bout {
     if (!moved) return
     // A fractional contact froze the legs just before the sole landed.
     // Release those markers on the first tick that can complete the action.
-    for (const step of this.pendingFeet) this.event('foot', step)
-    this.pendingFeet.length = 0
+    const due = this.pendingFeet.length ? this.pendingFeet : null
+    if (due) {
+      for (const step of due) this.event('foot', step)
+      this.pendingFeet = []
+    }
     const live = this.status === 'fight'
     if (live) {
       begin(a)
@@ -452,6 +455,22 @@ export class Bout {
       }
       f.frame = current(f, clock.action)
     }
+    if (due && this.landing === 'resume') {
+      // A new transfer can already be in progress on this update.
+      // Give the omitted plant one pose, without delaying the solver.
+      for (const { npc, side, at, yaw } of due) {
+        const f = (npc ? b : a).frame
+        if (!f.moving[side]) continue
+        f.feet[side] = local(f, {
+          x: at[0] - 0.036 * Math.sin(yaw),
+          z: at[2] - 0.036 * Math.cos(yaw),
+          y: floorHeight,
+          yaw,
+          roll: 0,
+        })
+        f.moving[side] = false
+      }
+    }
     if (!live) return
     const now = this.frames(),
       [x, y] = this.previous
@@ -469,7 +488,7 @@ export class Bout {
     }
     const first = claims.filter(Boolean).sort((l, r) => l.phase - r.phase || l.priority - r.priority)[0]
     if (first) this.resolve(first, this.previous, now)
-    if (this.landing !== 'late' || !first || first.phase >= 1) {
+    if ((this.landing !== 'late' && this.landing !== 'resume') || !first || first.phase >= 1) {
       for (const step of this.pendingFeet) this.event('foot', step)
       this.pendingFeet.length = 0
     }

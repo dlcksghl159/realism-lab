@@ -1,4 +1,5 @@
 /** Isolated input and contact rehearsal on a plain floor. */
+import { response } from './response.js'
 import { inspect } from './orbit.js'
 import { landscape } from './world.js'
 import { assemble, greybox } from './stage.js'
@@ -17,6 +18,7 @@ const world = query.has('yard')
       ldr: query.has('ldr'),
     })
   : null
+const effects = world && !query.has('plain') ? response(stage, world) : null
 const floor = world ? world.paving : greybox(stage)
 const { director, renderer, scene } = stage
 const view = query.get('view')
@@ -42,6 +44,7 @@ function measure() {
 }
 function reset() {
   bout = new Bout({ practice: query.has('practice') })
+  effects?.reset(bout)
   tick = 0
   director.range = 0
   previous = performance.now()
@@ -121,6 +124,7 @@ function advance(g) {
       forward: Number(pushed.has('KeyW')) - Number(pushed.has('KeyS')),
       edges: list.splice(0),
     })
+  effects?.advance(g)
 }
 const exhibit = query.get('study')
 let spin = 0.742,
@@ -193,6 +197,7 @@ function draw(t = 1, dt = 0.016, snap = false) {
       })
     stage.lights.time.value = performance.now() * 0.001
   }
+  effects?.sample()
   if (world) world.draw(camera)
   else renderer.render(scene, camera)
   if (!exhibit) hud()
@@ -224,6 +229,7 @@ reset()
 playing = auto
 draw(1, 1, true)
 window.demo = {
+  effects,
   world,
   stage,
   floor,

@@ -84,6 +84,7 @@ CONTENTS = (
     "scripts/route_queue.gd",
     "scripts/shells.mjs",
     "scripts/sight.py",
+    "scripts/signals.mjs",
     "scripts/silhouette.py",
     "scripts/stride.mjs",
     "scripts/strike.mjs",

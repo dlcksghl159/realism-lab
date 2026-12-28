@@ -55,3 +55,41 @@ Deliver input at the first allowed simulation boundary in timestamp order, inclu
 4. Check a clean run, the same hitch at three different times and a missed hit. Count replies both gained and lost. Review inputs issued during a hold with the player. An accepted edge alone says nothing about whether it was wanted.
 
 For shared online play, preserve the project's authority and rollback rules. Record a stable effect identity across resimulation. Check for duplicate sounds, repeated camera motion and a predicted success left on screen after correction. This local clock has no networking or reconciliation logic.
+
+## One event, several clocks
+
+Issue a durable event once the game accepts the change. Include the run, sequence number, event tick, actor, cause and a **copy** of the point or local anchor. Separate the reaction from the command. Footsteps can come from the same plant as a print in mud. A purchase sound can follow the same inventory change as the updated total. Listen to the settled result even when two requests arrive together.
+
+| Consumer | When to read | What to keep |
+| --- | --- | --- |
+| Physics, displaced debris | Every fixed update, after contacts resolve | Apply the change once at its tick. If a required event is missing, flag the gap and restore from authoritative state. |
+| Audio | At the scheduling boundary | Bound how late a transient can play. Drop or combine obsolete steps after a hitch. Keep essential warnings in a second channel. |
+| HUD | When preparing the visible frame | Read the current count from game state. A brief message can name the last transaction or combine several. Give it an expiry even when the first draw is late. |
+| Recorded playback | At the recorded game tick | Use a cosmetic seed independent of opponent choices. Clear the reader, persistent marks and pending audio on seek. Rebuild from a known point. |
+
+`scripts/signals.mjs` reads a bounded list of committed events, oldest first. Keep a separate reader for each consumer. Each event has a contiguous zero-based `id` and a nondecreasing integer `wall`. Supply the next unused ID even if the oldest entry has been evicted. A new run gets a fresh identity. A consumer joining late can start at the current end.
+
+```js
+import { SignalReader, resultUntil } from './scripts/signals.mjs'
+const run = {}
+const hud = new SignalReader(run)
+const sound = new SignalReader(run)
+const log = [{ id: 0, wall: 18, kind: 'step' }, { id: 1, wall: 22, kind: 'score' }]
+const audio = sound.read(run, log, 2, 29, 8)
+console.assert(audio.expired === 1 && audio.ready[0].event.kind === 'score')
+const batch = hud.read(run, log, 2, 41)
+console.assert(batch.ready.length === 2 && batch.lost === 0)
+console.assert(hud.read(run, log, 2, 41).ready.length === 0)
+const until = resultUntil(22, 41, 24, 12, 48)
+console.assert(until === 53 && resultUntil(22, 71, 24, 12, 48) === null)
+```
+
+The result starts at tick 22. Normally it ends before tick 46. The first draw at 41 would leave just five ticks, so it stays for twelve, ending before 53. The absolute deadline is 70. Use this only for a historical result. A button hint must still close when the action expires. A scheduled draw can itself be dropped. Use an actual presentation timestamp when the engine provides one.
+
+`lost` counts evictions, `expired` counts old entries still in the log. The reader consumes a batch on return. Handle delivery failures separately. Use committed state and your engine's recovery protocol for transactions, rollback and remote work.
+
+## Check the pose that owns the effect
+
+If a body stops halfway through a tick, a foot scheduled to land at its end can still be above the floor. Sample heel and ball from the **solved skeleton**, in the support's space, at the event and through the hold. Check the next release too. If a new step starts immediately, one pose at the previous plant can keep the effect attached. Compare knee travel, joint limits and the next stride before adopting it. A moving deck needs a deck-relative anchor. A landing on deforming ground needs a surface query at release.
+
+Our [footstep study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/foot-cues.md) found a tradeoff. Snapping a foot down during a hit worked for a small set of exchanges but moved a knee by 33 mm on a new route. Finishing the step on release preserved the blade contact and passed this rig's checks.

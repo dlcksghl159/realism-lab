@@ -87,7 +87,7 @@ function pair(a, b, split) {
   }))
 }
 // Exported scoring also supports the separately specified sole adjustment.
-export { record, score, rig }
+export { score, rig, pair }
 const variants = ['end', 'late'].map((landing) => ({ Legs: Walk, landing }))
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const start = variants.map((opt) => routes(opt))

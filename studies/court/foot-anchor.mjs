@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { writeFileSync, readFileSync } from 'node:fs'
 import { Quaternion, Vector3 } from 'three'
-import { score, rig } from './foot-cues.mjs'
+import { score, rig, pair } from './foot-cues.mjs'
 import { routes, mixRoute } from './routes.mjs'
 import { Walk } from '../../web/court/step.js'
 import { handInFrame } from '../../web/court/bout.js'
@@ -94,24 +94,53 @@ function compare(a, b, split) {
   }
   return row
 }
-const variants = ['end', 'anchor'].map((landing) => ({ Legs: Walk, landing }))
+const resume = process.argv.includes('--resume')
+function check(split, [a, b, c]) {
+  if (!resume) return compare(a, b, split)
+  const [initial, late] = pair(a, b, split)
+  const row = compare(b, c, split)
+  return {
+    ...row,
+    transfer: initial.early,
+    raw: initial.bad,
+    high: initial.maxGap,
+    delayed: late.delayed,
+    wait: late.wait,
+    pending: late.pending,
+  }
+}
+const variants = (resume ? ['end', 'late', 'resume'] : ['end', 'anchor']).map((landing) => ({
+  Legs: Walk,
+  landing,
+}))
 const start = variants.map((opt) => routes(opt))
-const rows = start[0].map((r, i) => compare(r, start[1][i], 'authored'))
+const rows = start[0].map((_, i) =>
+  check(
+    'authored',
+    start.map((r) => r[i]),
+  ),
+)
 for (const [split, first, n] of [
   ['development', 187, 48],
   ['held', 18001, 64],
   ['transfer', 24001, 96],
+  ...(resume ? [['check', 35001, 128]] : []),
 ]) {
   for (let j = first; j < first + n; j++)
-    rows.push(compare(...variants.map((opt) => mixRoute(j, opt)), split))
+    rows.push(
+      check(
+        split,
+        variants.map((opt) => mixRoute(j, opt)),
+      ),
+    )
 }
 const columns = Object.keys(rows[0])
 const csv = [columns.join(','), ...rows.map((r) => columns.map((k) => r[k]).join(','))].join('\n') + '\n'
-const path = new URL('foot-anchor.csv', import.meta.url)
+const path = new URL(resume ? 'foot-resume.csv' : 'foot-anchor.csv', import.meta.url)
 if (process.argv.includes('--write')) writeFileSync(path, csv)
 else assert.equal(readFileSync(path, 'utf8').replaceAll('\r', ''), csv)
 const report = []
-for (const split of ['authored', 'development', 'held', 'transfer']) {
+for (const split of new Set(rows.map((x) => x.split))) {
   const list = rows.filter((r) => r.split === split)
   const aggregate = { split }
   for (const k of columns.slice(2))
@@ -124,6 +153,10 @@ for (const split of ['authored', 'development', 'held', 'transfer']) {
       'final',
       'changed',
       'flags',
+      'transfer',
+      'raw',
+      'delayed',
+      'pending',
     ].includes(k)
       ? list.reduce((n, r) => n + r[k], 0)
       : Math.max(...list.map((r) => r[k]))
