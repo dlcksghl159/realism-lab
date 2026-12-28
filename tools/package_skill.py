@@ -62,6 +62,7 @@ CONTENTS = (
     "scripts/pan.mjs",
     "scripts/planes.mjs",
     "scripts/relief.py",
+    "scripts/rigid_player.gd",
     "scripts/route_queue.gd",
     "scripts/sight.py",
     "scripts/stride.mjs",

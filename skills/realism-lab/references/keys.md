@@ -50,3 +50,32 @@ The return value is a sorted array of **source indices**. Apply it to the time g
 Track the full-rate clip's error **against the goal** as well as the reduced clip's error **against the original**. Reserve room for both. A 1 mm drift budget is already partly spent if the original slides 0.7 mm. Direction matters, so measure the combined result. Report absolute distance, tail and worst time, number of bad contacts, added animation bytes over identical geometry, build time and runtime cost when available. A smaller file does not establish faster playback.
 
 The [nine exports and two reduction tests](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/keys.md) use a miniature clockwork animal. Choose tolerances for the target camera and scale. Finish with [moving mesh clearance](clearance.md) and a normal-speed gameplay capture. A stationary toe can coexist with a knee through the body.
+
+## Restart a rigid action in Godot
+
+A clip can move the root or turn a hand and leave it there. A later clip may have no channel for that node. Compare the new action on a fresh instance, then after another action played halfway and again after its last frame. Inspect the first pose and the end, with no blends. Save the parent's transform separately.
+
+For rigid articulated pieces in Godot 4.8, copy [rigid_player.gd](../scripts/rigid_player.gd) into the project. Capture the imported model **before playing the first clip**, under your own gameplay node. This example uses the measured rate of a trusted local asset with one imported player. Check the rate on your own source. Use the intended editor import settings for assets in a shipped project.
+
+```gdscript
+const Rigid = preload("res://rigid_player.gd")
+
+func start_model(owner_node: Node3D, file: String, action: StringName):
+    var model := Rigid.from_file(file, 120.0)
+    if model == null:
+        return null
+    owner_node.add_child(model)
+    var players := model.find_children("*", "AnimationPlayer", true, false)
+    if players.size() != 1:
+        model.queue_free()
+        return null
+    var motion := Rigid.new(model, players[0])
+    if not motion.restart(action):
+        model.queue_free()
+        return null
+    return motion
+```
+
+Keep the returned helper for later calls to `restart`. It stops the previous action, restores captured local transforms, plays with zero blend and seeks with an immediate pose update. Missing clips return false before any reset. It does not restore shape keys, material tracks, a skeleton, physics, script or event state. Recreate the helper after replacing or reparenting the rig. For blended motion use a suitable reset track or authored transitions.
+
+Use an in-place cycle under a controller that already moves the character. When a clip carries displacement, transfer any intentional travel to the gameplay owner before a restart. Check for a visible snap and doubled movement. In the [runtime import study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/ports.md) a direct switch left the toy 48.9 mm away from a fresh copy. Reimport and test the asset through the actual engine path.

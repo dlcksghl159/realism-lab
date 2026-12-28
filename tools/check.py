@@ -118,6 +118,8 @@ CHECKS = (
     "studies/moon/self_score.py",
     "studies/moon/fore_score.py",
     "studies/moon/delivery_score.py",
+    "studies/moon/reader_score.py",
+    "studies/moon/switch_score.py",
 )
 
 

@@ -90,6 +90,7 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 | `scripts/marker.mjs` | [Fit a label around other controls](references/hud.md#place-one-world-marker) | JavaScript module |
 | `scripts/hud.py` | [Check contrast under glyphs in captured frames](references/hud.md#check-the-background-under-the-letters) | NumPy, Pillow |
 | `scripts/ink.py` | [Compare scaled type or icon masks to an area-reduced reference](references/hud.md#check-the-glyphs-at-display-size) | Pillow |
+| `scripts/rigid_player.gd` | [Reset a reused rigid model without moving its owner](references/keys.md#restart-a-rigid-action-in-godot) | Godot 4.8 |
 | `scripts/keys.mjs` | [Choose keys by local angle or marker position and preserve events](references/keys.md#choose-which-keys-to-keep) | JavaScript module |
 | `scripts/clearance.py` | [Sample evaluated mesh pairs and list unchecked pairs](references/clearance.md#sample-surfaces-in-blender) | Blender 4.5.11 |
 | `scripts/gltf_audit.py` | Descriptor signals, UVs, tangents and anisotropic widths | None |

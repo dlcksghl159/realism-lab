@@ -1,0 +1,1273 @@
+{
+  "version": "4.8-stable (official)",
+  "probes": [
+    [
+      "Body",
+      0,
+      0,
+      0
+    ],
+    [
+      "Body",
+      0,
+      1.4,
+      -2.2
+    ],
+    [
+      "ShinL1",
+      0,
+      0,
+      0
+    ],
+    [
+      "FootL1",
+      0,
+      0,
+      0
+    ],
+    [
+      "FootL1",
+      0,
+      -0.118,
+      0
+    ],
+    [
+      "FootL1",
+      -0.10194011326489254,
+      -0.118,
+      -0.22827223507807706
+    ],
+    [
+      "ShinR1",
+      0,
+      0,
+      0
+    ],
+    [
+      "FootR1",
+      0,
+      0,
+      0
+    ],
+    [
+      "FootR1",
+      0,
+      -0.118,
+      0
+    ],
+    [
+      "FootR1",
+      0.10194011326489254,
+      -0.118,
+      -0.22827223507807706
+    ],
+    [
+      "ShinL2",
+      0,
+      0,
+      0
+    ],
+    [
+      "FootL2",
+      0,
+      0,
+      0
+    ],
+    [
+      "FootL2",
+      0,
+      -0.118,
+      0
+    ],
+    [
+      "FootL2",
+      -0.2415462379031835,
+      -0.118,
+      -0.0644625081331674
+    ],
+    [
+      "ShinR2",
+      0,
+      0,
+      0
+    ],
+    [
+      "FootR2",
+      0,
+      0,
+      0
+    ],
+    [
+      "FootR2",
+      0,
+      -0.118,
+      0
+    ],
+    [
+      "FootR2",
+      0.2415462379031835,
+      -0.118,
+      -0.0644625081331674
+    ],
+    [
+      "ShinL3",
+      0,
+      0,
+      0
+    ],
+    [
+      "FootL3",
+      0,
+      0,
+      0
+    ],
+    [
+      "FootL3",
+      0,
+      -0.118,
+      0
+    ],
+    [
+      "FootL3",
+      -0.11468855044897538,
+      -0.118,
+      0.22214080308649473
+    ],
+    [
+      "ShinR3",
+      0,
+      0,
+      0
+    ],
+    [
+      "FootR3",
+      0,
+      0,
+      0
+    ],
+    [
+      "FootR3",
+      0,
+      -0.118,
+      0
+    ],
+    [
+      "FootR3",
+      0.11468855044897538,
+      -0.118,
+      0.22214080308649473
+    ],
+    [
+      "WingL",
+      -1.1,
+      -0.25,
+      1.8
+    ],
+    [
+      "WingR",
+      1.1,
+      -0.25,
+      1.8
+    ],
+    [
+      "Lift",
+      0,
+      0,
+      0
+    ],
+    [
+      "Hour",
+      0.19,
+      0,
+      -0.14
+    ],
+    [
+      "Minute",
+      -0.16,
+      0,
+      -0.32
+    ]
+  ],
+  "cases": [
+    {
+      "key": "Field",
+      "rate": 30,
+      "action": "Across",
+      "web": [
+        20,
+        5636
+      ],
+      "godot": [
+        20,
+        1940
+      ],
+      "time_ms": 4.77e-05,
+      "long": false,
+      "above": [
+        588,
+        588
+      ],
+      "peak": 5.710959,
+      "where": [
+        524,
+        13
+      ],
+      "plants": 2598,
+      "slip": 3.954587,
+      "height": 1.181994,
+      "direct": {
+        "body": 48.899548,
+        "max": 129.632914,
+        "probe": 21
+      }
+    },
+    {
+      "key": "Field",
+      "rate": 30,
+      "action": "Walk",
+      "web": [
+        18,
+        690
+      ],
+      "godot": [
+        18,
+        234
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        84,
+        84
+      ],
+      "peak": 1.951394,
+      "where": [
+        36,
+        19
+      ],
+      "plants": 291,
+      "slip": 1.585556,
+      "height": 1.136431,
+      "direct": null
+    },
+    {
+      "key": "Field",
+      "rate": 30,
+      "action": "Creep",
+      "web": [
+        18,
+        570
+      ],
+      "godot": [
+        18,
+        234
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        84,
+        84
+      ],
+      "peak": 1.385541,
+      "where": [
+        12,
+        19
+      ],
+      "plants": 291,
+      "slip": 0.80875,
+      "height": 1.12478,
+      "direct": null
+    },
+    {
+      "key": "Field",
+      "rate": 30,
+      "action": "Wake",
+      "web": [
+        18,
+        6498
+      ],
+      "godot": [
+        18,
+        1638
+      ],
+      "time_ms": 0.0,
+      "long": false,
+      "above": [
+        258,
+        0
+      ],
+      "peak": 0.042009,
+      "where": [
+        4,
+        26
+      ],
+      "plants": 4326,
+      "slip": 2e-06,
+      "height": 1e-06,
+      "direct": {
+        "body": 0,
+        "max": 1.310182,
+        "probe": 30
+      }
+    },
+    {
+      "key": "Field",
+      "rate": 60,
+      "action": "Across",
+      "web": [
+        20,
+        5636
+      ],
+      "godot": [
+        20,
+        3860
+      ],
+      "time_ms": 4.77e-05,
+      "long": false,
+      "above": [
+        504,
+        504
+      ],
+      "peak": 1.881067,
+      "where": [
+        610,
+        5
+      ],
+      "plants": 2598,
+      "slip": 0.134688,
+      "height": 0.028265,
+      "direct": {
+        "body": 48.899548,
+        "max": 129.632914,
+        "probe": 21
+      }
+    },
+    {
+      "key": "Field",
+      "rate": 60,
+      "action": "Walk",
+      "web": [
+        18,
+        690
+      ],
+      "godot": [
+        18,
+        450
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        72,
+        72
+      ],
+      "peak": 0.731789,
+      "where": [
+        2,
+        5
+      ],
+      "plants": 291,
+      "slip": 0.098883,
+      "height": 0.010291,
+      "direct": null
+    },
+    {
+      "key": "Field",
+      "rate": 60,
+      "action": "Creep",
+      "web": [
+        18,
+        570
+      ],
+      "godot": [
+        18,
+        450
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        72,
+        72
+      ],
+      "peak": 0.593905,
+      "where": [
+        6,
+        5
+      ],
+      "plants": 291,
+      "slip": 0.074422,
+      "height": 0.006694,
+      "direct": null
+    },
+    {
+      "key": "Field",
+      "rate": 60,
+      "action": "Wake",
+      "web": [
+        18,
+        6498
+      ],
+      "godot": [
+        18,
+        3258
+      ],
+      "time_ms": 0.0,
+      "long": false,
+      "above": [
+        4,
+        0
+      ],
+      "peak": 0.011039,
+      "where": [
+        2,
+        26
+      ],
+      "plants": 4326,
+      "slip": 2e-06,
+      "height": 1e-06,
+      "direct": {
+        "body": 0,
+        "max": 1.310182,
+        "probe": 30
+      }
+    },
+    {
+      "key": "Field",
+      "rate": 120,
+      "action": "Across",
+      "web": [
+        20,
+        5636
+      ],
+      "godot": [
+        20,
+        7700
+      ],
+      "time_ms": 4.77e-05,
+      "long": false,
+      "above": [
+        0,
+        0
+      ],
+      "peak": 0.0001,
+      "where": [
+        512,
+        5
+      ],
+      "plants": 2598,
+      "slip": 0.083371,
+      "height": 0.017656,
+      "direct": {
+        "body": 48.899548,
+        "max": 129.632914,
+        "probe": 21
+      }
+    },
+    {
+      "key": "Field",
+      "rate": 120,
+      "action": "Walk",
+      "web": [
+        18,
+        690
+      ],
+      "godot": [
+        18,
+        882
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        0,
+        0
+      ],
+      "peak": 6e-06,
+      "where": [
+        64,
+        7
+      ],
+      "plants": 291,
+      "slip": 0.077625,
+      "height": 0.010291,
+      "direct": null
+    },
+    {
+      "key": "Field",
+      "rate": 120,
+      "action": "Creep",
+      "web": [
+        18,
+        570
+      ],
+      "godot": [
+        18,
+        882
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        0,
+        0
+      ],
+      "peak": 5e-06,
+      "where": [
+        94,
+        25
+      ],
+      "plants": 291,
+      "slip": 0.074422,
+      "height": 0.005284,
+      "direct": null
+    },
+    {
+      "key": "Field",
+      "rate": 120,
+      "action": "Wake",
+      "web": [
+        18,
+        6498
+      ],
+      "godot": [
+        18,
+        6498
+      ],
+      "time_ms": 0.0,
+      "long": false,
+      "above": [
+        0,
+        0
+      ],
+      "peak": 8e-06,
+      "where": [
+        568,
+        26
+      ],
+      "plants": 4326,
+      "slip": 2e-06,
+      "height": 1e-06,
+      "direct": {
+        "body": 0,
+        "max": 1.310182,
+        "probe": 30
+      }
+    },
+    {
+      "key": "Table",
+      "rate": 30,
+      "action": "Across",
+      "web": [
+        20,
+        5636
+      ],
+      "godot": [
+        20,
+        1940
+      ],
+      "time_ms": 4.77e-05,
+      "long": false,
+      "above": [
+        588,
+        588
+      ],
+      "peak": 5.710959,
+      "where": [
+        524,
+        13
+      ],
+      "plants": 2598,
+      "slip": 3.954587,
+      "height": 1.181994,
+      "direct": {
+        "body": 48.899548,
+        "max": 129.632914,
+        "probe": 21
+      }
+    },
+    {
+      "key": "Table",
+      "rate": 30,
+      "action": "Walk",
+      "web": [
+        18,
+        690
+      ],
+      "godot": [
+        18,
+        234
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        84,
+        84
+      ],
+      "peak": 1.951394,
+      "where": [
+        36,
+        19
+      ],
+      "plants": 291,
+      "slip": 1.585556,
+      "height": 1.136431,
+      "direct": null
+    },
+    {
+      "key": "Table",
+      "rate": 30,
+      "action": "Creep",
+      "web": [
+        18,
+        570
+      ],
+      "godot": [
+        18,
+        234
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        84,
+        84
+      ],
+      "peak": 1.385541,
+      "where": [
+        12,
+        19
+      ],
+      "plants": 291,
+      "slip": 0.80875,
+      "height": 1.12478,
+      "direct": null
+    },
+    {
+      "key": "Table",
+      "rate": 30,
+      "action": "Wake",
+      "web": [
+        18,
+        6498
+      ],
+      "godot": [
+        18,
+        1638
+      ],
+      "time_ms": 0.0,
+      "long": false,
+      "above": [
+        258,
+        0
+      ],
+      "peak": 0.042009,
+      "where": [
+        4,
+        26
+      ],
+      "plants": 4326,
+      "slip": 2e-06,
+      "height": 1e-06,
+      "direct": {
+        "body": 0,
+        "max": 1.310182,
+        "probe": 30
+      }
+    },
+    {
+      "key": "Table",
+      "rate": 60,
+      "action": "Across",
+      "web": [
+        20,
+        5636
+      ],
+      "godot": [
+        20,
+        3860
+      ],
+      "time_ms": 4.77e-05,
+      "long": false,
+      "above": [
+        504,
+        504
+      ],
+      "peak": 1.881067,
+      "where": [
+        610,
+        5
+      ],
+      "plants": 2598,
+      "slip": 0.134688,
+      "height": 0.028265,
+      "direct": {
+        "body": 48.899548,
+        "max": 129.632914,
+        "probe": 21
+      }
+    },
+    {
+      "key": "Table",
+      "rate": 60,
+      "action": "Walk",
+      "web": [
+        18,
+        690
+      ],
+      "godot": [
+        18,
+        450
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        72,
+        72
+      ],
+      "peak": 0.731789,
+      "where": [
+        2,
+        5
+      ],
+      "plants": 291,
+      "slip": 0.098883,
+      "height": 0.010291,
+      "direct": null
+    },
+    {
+      "key": "Table",
+      "rate": 60,
+      "action": "Creep",
+      "web": [
+        18,
+        570
+      ],
+      "godot": [
+        18,
+        450
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        72,
+        72
+      ],
+      "peak": 0.593905,
+      "where": [
+        6,
+        5
+      ],
+      "plants": 291,
+      "slip": 0.074422,
+      "height": 0.006694,
+      "direct": null
+    },
+    {
+      "key": "Table",
+      "rate": 60,
+      "action": "Wake",
+      "web": [
+        18,
+        6498
+      ],
+      "godot": [
+        18,
+        3258
+      ],
+      "time_ms": 0.0,
+      "long": false,
+      "above": [
+        4,
+        0
+      ],
+      "peak": 0.011039,
+      "where": [
+        2,
+        26
+      ],
+      "plants": 4326,
+      "slip": 2e-06,
+      "height": 1e-06,
+      "direct": {
+        "body": 0,
+        "max": 1.310182,
+        "probe": 30
+      }
+    },
+    {
+      "key": "Table",
+      "rate": 120,
+      "action": "Across",
+      "web": [
+        20,
+        5636
+      ],
+      "godot": [
+        20,
+        7700
+      ],
+      "time_ms": 4.77e-05,
+      "long": false,
+      "above": [
+        0,
+        0
+      ],
+      "peak": 0.0001,
+      "where": [
+        512,
+        5
+      ],
+      "plants": 2598,
+      "slip": 0.083371,
+      "height": 0.017656,
+      "direct": {
+        "body": 48.899548,
+        "max": 129.632914,
+        "probe": 21
+      }
+    },
+    {
+      "key": "Table",
+      "rate": 120,
+      "action": "Walk",
+      "web": [
+        18,
+        690
+      ],
+      "godot": [
+        18,
+        882
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        0,
+        0
+      ],
+      "peak": 6e-06,
+      "where": [
+        64,
+        7
+      ],
+      "plants": 291,
+      "slip": 0.077625,
+      "height": 0.010291,
+      "direct": null
+    },
+    {
+      "key": "Table",
+      "rate": 120,
+      "action": "Creep",
+      "web": [
+        18,
+        570
+      ],
+      "godot": [
+        18,
+        882
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        0,
+        0
+      ],
+      "peak": 5e-06,
+      "where": [
+        94,
+        25
+      ],
+      "plants": 291,
+      "slip": 0.074422,
+      "height": 0.005284,
+      "direct": null
+    },
+    {
+      "key": "Table",
+      "rate": 120,
+      "action": "Wake",
+      "web": [
+        18,
+        6498
+      ],
+      "godot": [
+        18,
+        6498
+      ],
+      "time_ms": 0.0,
+      "long": false,
+      "above": [
+        0,
+        0
+      ],
+      "peak": 8e-06,
+      "where": [
+        568,
+        26
+      ],
+      "plants": 4326,
+      "slip": 2e-06,
+      "height": 1e-06,
+      "direct": {
+        "body": 0,
+        "max": 1.310182,
+        "probe": 30
+      }
+    },
+    {
+      "key": "Macro",
+      "rate": 30,
+      "action": "Across",
+      "web": [
+        20,
+        5636
+      ],
+      "godot": [
+        20,
+        1940
+      ],
+      "time_ms": 4.77e-05,
+      "long": false,
+      "above": [
+        588,
+        588
+      ],
+      "peak": 5.710959,
+      "where": [
+        524,
+        13
+      ],
+      "plants": 2598,
+      "slip": 3.954587,
+      "height": 1.181994,
+      "direct": {
+        "body": 48.899548,
+        "max": 129.632914,
+        "probe": 21
+      }
+    },
+    {
+      "key": "Macro",
+      "rate": 30,
+      "action": "Walk",
+      "web": [
+        18,
+        690
+      ],
+      "godot": [
+        18,
+        234
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        84,
+        84
+      ],
+      "peak": 1.951394,
+      "where": [
+        36,
+        19
+      ],
+      "plants": 291,
+      "slip": 1.585556,
+      "height": 1.136431,
+      "direct": null
+    },
+    {
+      "key": "Macro",
+      "rate": 30,
+      "action": "Creep",
+      "web": [
+        18,
+        570
+      ],
+      "godot": [
+        18,
+        234
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        84,
+        84
+      ],
+      "peak": 1.385541,
+      "where": [
+        12,
+        19
+      ],
+      "plants": 291,
+      "slip": 0.80875,
+      "height": 1.12478,
+      "direct": null
+    },
+    {
+      "key": "Macro",
+      "rate": 30,
+      "action": "Wake",
+      "web": [
+        18,
+        6498
+      ],
+      "godot": [
+        18,
+        1638
+      ],
+      "time_ms": 0.0,
+      "long": false,
+      "above": [
+        258,
+        0
+      ],
+      "peak": 0.042009,
+      "where": [
+        4,
+        26
+      ],
+      "plants": 4326,
+      "slip": 2e-06,
+      "height": 1e-06,
+      "direct": {
+        "body": 0,
+        "max": 1.310182,
+        "probe": 30
+      }
+    },
+    {
+      "key": "Macro",
+      "rate": 60,
+      "action": "Across",
+      "web": [
+        20,
+        5636
+      ],
+      "godot": [
+        20,
+        3860
+      ],
+      "time_ms": 4.77e-05,
+      "long": false,
+      "above": [
+        504,
+        504
+      ],
+      "peak": 1.881067,
+      "where": [
+        610,
+        5
+      ],
+      "plants": 2598,
+      "slip": 0.134688,
+      "height": 0.028265,
+      "direct": {
+        "body": 48.899548,
+        "max": 129.632914,
+        "probe": 21
+      }
+    },
+    {
+      "key": "Macro",
+      "rate": 60,
+      "action": "Walk",
+      "web": [
+        18,
+        690
+      ],
+      "godot": [
+        18,
+        450
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        72,
+        72
+      ],
+      "peak": 0.731789,
+      "where": [
+        2,
+        5
+      ],
+      "plants": 291,
+      "slip": 0.098883,
+      "height": 0.010291,
+      "direct": null
+    },
+    {
+      "key": "Macro",
+      "rate": 60,
+      "action": "Creep",
+      "web": [
+        18,
+        570
+      ],
+      "godot": [
+        18,
+        450
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        72,
+        72
+      ],
+      "peak": 0.593905,
+      "where": [
+        6,
+        5
+      ],
+      "plants": 291,
+      "slip": 0.074422,
+      "height": 0.006694,
+      "direct": null
+    },
+    {
+      "key": "Macro",
+      "rate": 60,
+      "action": "Wake",
+      "web": [
+        18,
+        6498
+      ],
+      "godot": [
+        18,
+        3258
+      ],
+      "time_ms": 0.0,
+      "long": false,
+      "above": [
+        4,
+        0
+      ],
+      "peak": 0.011039,
+      "where": [
+        2,
+        26
+      ],
+      "plants": 4326,
+      "slip": 2e-06,
+      "height": 1e-06,
+      "direct": {
+        "body": 0,
+        "max": 1.310182,
+        "probe": 30
+      }
+    },
+    {
+      "key": "Macro",
+      "rate": 120,
+      "action": "Across",
+      "web": [
+        20,
+        5636
+      ],
+      "godot": [
+        20,
+        7700
+      ],
+      "time_ms": 4.77e-05,
+      "long": false,
+      "above": [
+        0,
+        0
+      ],
+      "peak": 0.0001,
+      "where": [
+        512,
+        5
+      ],
+      "plants": 2598,
+      "slip": 0.083371,
+      "height": 0.017656,
+      "direct": {
+        "body": 48.899548,
+        "max": 129.632914,
+        "probe": 21
+      }
+    },
+    {
+      "key": "Macro",
+      "rate": 120,
+      "action": "Walk",
+      "web": [
+        18,
+        690
+      ],
+      "godot": [
+        18,
+        882
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        0,
+        0
+      ],
+      "peak": 6e-06,
+      "where": [
+        64,
+        7
+      ],
+      "plants": 291,
+      "slip": 0.077625,
+      "height": 0.010291,
+      "direct": null
+    },
+    {
+      "key": "Macro",
+      "rate": 120,
+      "action": "Creep",
+      "web": [
+        18,
+        570
+      ],
+      "godot": [
+        18,
+        882
+      ],
+      "time_ms": 6e-06,
+      "long": false,
+      "above": [
+        0,
+        0
+      ],
+      "peak": 5e-06,
+      "where": [
+        94,
+        25
+      ],
+      "plants": 291,
+      "slip": 0.074422,
+      "height": 0.005284,
+      "direct": null
+    },
+    {
+      "key": "Macro",
+      "rate": 120,
+      "action": "Wake",
+      "web": [
+        18,
+        6498
+      ],
+      "godot": [
+        18,
+        6498
+      ],
+      "time_ms": 0.0,
+      "long": false,
+      "above": [
+        0,
+        0
+      ],
+      "peak": 8e-06,
+      "where": [
+        568,
+        26
+      ],
+      "plants": 4326,
+      "slip": 2e-06,
+      "height": 1e-06,
+      "direct": {
+        "body": 0,
+        "max": 1.310182,
+        "probe": 30
+      }
+    }
+  ]
+}

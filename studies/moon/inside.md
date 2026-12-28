@@ -2,7 +2,7 @@
 
 Bring the feet in to improve reach. The [ankle measurements](slide.md#put-the-beetle-back-in) get better. The machine can still put a shin through its own face. Contact against the world, contact between moving parts and response to input need independent checks.
 
-[Check a moving mesh](../../skills/realism-lab/references/clearance.md) · [Build the walk](../../skills/realism-lab/references/stride.md) · [Export and replay](keys.md)
+[Test the delivered character](ports.md) · [Check a moving mesh](../../skills/realism-lab/references/clearance.md) · [Build the walk](../../skills/realism-lab/references/stride.md) · [Export and replay](keys.md)
 
 ## Make the checker see a known defect
 

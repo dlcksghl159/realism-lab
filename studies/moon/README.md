@@ -8,7 +8,7 @@ A wind-up beetle crosses a clockmaker’s bench after closing time. Wake the sle
 
 [Watch the lid test](https://dlcksghl159.github.io/realism-lab/media/moon/hinge.mp4) · [Text track](../../docs/media/moon/hinge.vtt) · Blender Cycles inspection renders. The model has three mesh budgets and separately posed parts. It comes from [small parametric tools](bench.py), a [new inlay pattern](casework.py), [six mechanical legs](limbs.py) and a [watch movement](hero.py).
 
-[Inside the machine](inside.md) · [Between animation keys](keys.md) · [A clean footprint and a bad swing](gait.md) · [The first step away from a corner](slide.md) · [Use the movement code](../../skills/realism-lab/references/stride.md)
+[The model kit](kit.md) · [Testing Godot and Three.js](ports.md) · [Inside the machine](inside.md) · [Between animation keys](keys.md) · [A clean footprint and a bad swing](gait.md) · [The first step away from a corner](slide.md) · [Use the movement code](../../skills/realism-lab/references/stride.md)
 
 ## What to borrow from a reference
 
@@ -161,3 +161,27 @@ First run `python studies/moon/clips.py` if the original clips are absent. Insta
 node studies/moon/self.mjs
 node studies/moon/fore.mjs
 ```
+
+## The delivery files
+
+[See the four actions](kit.md) and [the test in two engines](ports.md). The following use the standard library and the archived rows. Pose distances are in mm on disk except for `switch-runs.json.gz`, which uses integers in millionths of a mm. In that file each switch includes 31 world-space differences at three sample times. The order of markers is in `reader.json`.
+
+```sh
+python -S studies/moon/delivery_score.py
+python -S studies/moon/reader_score.py
+python -S studies/moon/switch_score.py
+```
+
+To recreate, start with `npm ci --ignore-scripts` and NumPy 1.26.4. Rebuild the original opening files if missing. Node 22 and Godot 4.8 stable were the two readers. Set `GODOT` to the absolute path to the Godot 4.8 executable if the command `godot` is unavailable. The engine runs headless in a temporary local project. Run from the repository root.
+
+```sh
+python studies/moon/clips.py
+python studies/moon/kit.py
+node studies/moon/delivery.mjs
+python -S studies/moon/delivery_score.py --models
+node studies/moon/ports.mjs --switch
+python -S studies/moon/switch_score.py --models
+python -S tools/package_moon.py
+```
+
+The packer only accepts files matching the verified model digests. Regenerated meshes or transforms may differ on another platform. Compare the actions before changing reference hashes. Keep models and test fixtures outside the skill installation. For contact checks import the intended clip on its own timeline. The [cross-reader](reader-plan.md) and [switch](switch-plan.md) protocols specify playback and sampling. The earlier reduced motion deliberately uses a different stance.
