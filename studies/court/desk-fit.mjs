@@ -43,8 +43,10 @@ function path(seed, interval = 2) {
   const play = typeof seed === 'number' ? controller(seed) : seed === 'win' ? demonstrate : () => ({})
   const g = new Bout({ target: 'rim', resist: 'firm', grasp: true, practice: typeof seed === 'number' })
   const list = []
+  let next = 0,
+    dt = 1
   while (g.clock.wall <= 1050) {
-    if (!(g.clock.wall % interval)) {
+    if (g.clock.wall === next) {
       let phase = readAttack(g)
       if (!phase) {
         const event = g.events.findLast((e) =>
@@ -55,14 +57,18 @@ function path(seed, interval = 2) {
       const frames = g.frames()
       // Reuse these poses across layouts and camera versions.
       for (const f of frames) Object.freeze(f.weapon.p)
-      list.push({ frames, points: frames.map(markers), phase: phase || 'idle' })
+      list.push({ frames, points: frames.map(markers), phase: phase || 'idle', dt: dt / 120 })
+      dt = Array.isArray(interval) ? interval[(list.length - 1) % interval.length] : interval
+      next += dt
     }
     if (g.resultAge >= 119) break
     g.step(play(g))
   }
   return list
 }
-const portrait = process.argv.includes('--portrait')
+const variable = process.argv.includes('--mixed')
+const sweep = process.argv.includes('--sweep')
+const portrait = variable || sweep || process.argv.includes('--portrait')
 let routes = (
   held ? Array.from({ length: 8 }, (_, i) => 51001 + i) : ['win', 'loss', 6200, 6201, 6202, 6203]
 ).map((seed) => path(seed))
@@ -106,12 +112,13 @@ function measure(view, mode, interval = 2) {
     d.margins = margins
     if (mode !== 'before' && mode !== 'room') d.mode = mode
     if (mode === 'budget') playableView(d, h)
-    if (portrait) portraitView(d, h, w / h, mode)
+    if (portrait || mode === 'release') portraitView(d, h, w / h, mode)
+    if (sweep && portrait) d.span = +mode
     run = 0
     let previous = 0
     const eye = new Vector3()
     for (const rec of route) {
-      const c = d.frame(rec.frames, interval / 120, w / h)
+      const c = d.frame(rec.frames, rec.dt, w / h)
       if (previous) {
         const z = Math.abs(previous - d.range)
         distance += z
@@ -163,7 +170,7 @@ function measure(view, mode, interval = 2) {
     large,
     frames,
     ...layout(view),
-    ...(portrait ? { hz: 120 / interval, threat, peakRun } : {}),
+    ...(portrait ? { hz: Array.isArray(interval) ? 'mixed' : 120 / interval, threat, peakRun } : {}),
     blocked,
     lost,
     small,
@@ -177,14 +184,20 @@ function measure(view, mode, interval = 2) {
 
 const all = []
 if (portrait) {
-  for (const stride of [2, 5]) {
-    routes = Array.from({ length: 32 }, (_, i) => path(69271 + i, stride))
-    for (const mode of ['budget', 'angle', 'reach', 'step']) {
+  for (const stride of variable ? [1, 4, [2, 2, 3, 1, 2, 5, 2, 7, 2, 1, 1, 2]] : sweep ? [2] : [2, 5]) {
+    routes = Array.from({ length: variable ? 40 : 32 }, (_, i) =>
+      path((variable ? 73321 : 69271) + i, stride),
+    )
+    for (const mode of variable
+      ? ['budget', 'release']
+      : sweep
+        ? ['5.20', '5.25', '5.30', '5.35', '5.40']
+        : ['budget', 'angle', 'reach', 'step']) {
       const rows = after.filter((v) => v.w / v.h < 0.9).map((v) => measure(v, mode, stride))
       const total = (fn) => rows.reduce((a, r) => a + fn(r), 0)
       const max = (k) => Math.max(...rows.map((r) => r[k]))
       console.log(
-        120 / stride,
+        rows[0].hz,
         mode,
         JSON.stringify({
           count: total((v) => v.frames),
@@ -203,7 +216,9 @@ if (portrait) {
     }
   }
 } else
-  for (const mode of initial ? ['before'] : ['before', 'room', 'bounded', 'zoned', 'budget']) {
+  for (const mode of initial
+    ? ['before']
+    : ['before', 'room', 'bounded', 'zoned', 'budget', 'release']) {
     const set = (mode === 'before' ? before : after).filter((v) => held === v.held)
     const rows = set.map((v) => measure(v, mode))
     const sum = (f) => rows.reduce((a, r) => a + f(r), 0)
@@ -242,9 +257,16 @@ if (portrait) {
     all.push(...rows)
   }
 const file = new URL(
-  portrait ? 'desk-portrait.json' : held ? 'desk-extra.json' : 'desk-fit.json',
+  variable
+    ? 'desk-mixed.json'
+    : portrait
+      ? 'desk-portrait.json'
+      : held
+        ? 'desk-extra.json'
+        : 'desk-fit.json',
   import.meta.url,
 )
+if (sweep) process.exit(0)
 if (process.argv.includes('--write'))
   writeFileSync(file, '[\n' + all.map((q) => JSON.stringify(q)).join(',\n') + '\n]\n')
 else if (!tests && !initial) assert.deepEqual(all, JSON.parse(readFileSync(file)))

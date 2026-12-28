@@ -25,9 +25,9 @@ const test = [
 ]
 const screens = first.concat(test)
 const earlier = process.argv.includes('--first')
-const rev = '53a5759'
+const rev = earlier ? '53a5759' : process.argv.includes('--revised') ? '0396515' : null
 const blob = (name) =>
-  earlier
+  rev
     ? execFileSync('git', ['show', rev + ':' + name], { maxBuffer: 12 * 1024 * 1024 })
     : readFileSync(name)
 const js = await build({
@@ -35,7 +35,7 @@ const js = await build({
   bundle: true,
   write: false,
   target: 'es2022',
-  plugins: earlier
+  plugins: rev
     ? [
         {
           name: 'baseline',

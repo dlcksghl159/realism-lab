@@ -1,4 +1,4 @@
-import { playableView } from './bounds.js'
+import { portraitView } from './bounds.js'
 import { assemble } from './stage.js'
 import { landscape } from './world.js'
 import { response } from './response.js'
@@ -185,7 +185,7 @@ export async function create(ui, loading) {
     if (ui.page === 'play') hud.paint(r)
     if (layout && !q) {
       director.margins = area(w, h)
-      playableView(director, h)
+      portraitView(director, h, w / h)
       layout = false
     }
     const cam = q ? photo.eye(w / h) : director.frame(frames, reel.now ? 1 / tick : dt, w / h, snap)

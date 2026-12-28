@@ -15,7 +15,7 @@
     "test:moon": "node web/build-moon.mjs --check && node tests/focus.mjs && node tests/footprint.mjs && node tests/night.mjs && node studies/moon/diagram.mjs && node tests/moon.mjs && node tests/moonwinder.mjs",
     "build:route": "node web/build-route.mjs",
     "build:harbor": "node web/build-harbor.mjs",
-    "test:desk": "node tests/zones.mjs && node studies/court/desk-fit.mjs && node studies/court/desk-fit.mjs --extra",
+    "test:desk": "node tests/zones.mjs && node studies/court/desk-fit.mjs && node studies/court/desk-fit.mjs --extra && node studies/court/desk-fit.mjs --portrait && node studies/court/desk-fit.mjs --mixed",
     "test:grip": "node tests/twist.mjs && node studies/court/grip.mjs && node studies/court/in-between.mjs && node studies/court/cuff-check.mjs",
     "test:round": "node tests/court-round.mjs",
     "test:prompts": "node studies/court/advice.mjs && node studies/court/advice.mjs --analog && node studies/court/advice.mjs --fresh && node studies/court/advice.mjs --transfer && python -S studies/court/advice_score.py",

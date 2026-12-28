@@ -147,4 +147,6 @@ For fast action, solve once with the body alone and again with the tips. As a st
 - Track projected character height at each display size. Keeping everything in shot can leave too few pixels to read a gesture.
 - Measure actual camera motion after the final clamp. A pivot change, orbit or emergency correction can exceed the preferred limit. Review at full playback speed, including a surprise interruption.
 
+A useful test for a dash or lunge is to compare three passes. Hold the pivot still for an animation forecast, include the already committed root displacement, then add a little extra room at rest. Compare at a low rate, a high rate and an uneven rate. The difference can change sign when a sample crosses the end of the move. Keep the projected destination optional near a wall. Avoid reading future player input from a recorded run.
+
 Use a few groups. The script checks pairs of group constraints. A solution covers the supplied points or spheres at one instant. It cannot guarantee visibility through a wall, avoid self-occlusion, or measure comfort.

@@ -84,14 +84,16 @@ export function playableView(rig, height) {
   rig.budget = 1.4
   rig.zones = [0.014, rig.margins[1], 0.014, 0.08]
 }
-export function portraitView(rig, height, aspect, version = 'step') {
+export function portraitView(rig, height, aspect, version = 'release') {
   playableView(rig, height)
   const use = aspect < 0.9 && version !== 'budget'
-  rig.flank = use ? 0.984 : 1.175
+  const alternative = use && ['angle', 'reach', 'step'].includes(version)
+  rig.span = use && !alternative ? 5.35 : 5.2
+  rig.flank = alternative ? 0.984 : 1.175
   rig.yawRate = use ? 5.55 : 7.25
-  rig.retreat = use ? 6.32 : 4.7
+  rig.retreat = alternative ? 6.32 : 4.7
   rig.extra = use && version !== 'angle'
-  rig.sidestep = use && version === 'step'
+  rig.sidestep = use && (version === 'step' || !alternative)
 }
 export function compose(rig, frames, seconds, aspect, reset) {
   const { camera, azimuth, center, mode, tilt, margins } = rig
@@ -146,7 +148,7 @@ export function compose(rig, frames, seconds, aspect, reset) {
       : direct
         ? lens.nearest
         : Math.max(4.185, lens.nearest + 0.315)
-  if (rig.extra && (!rig.onlySlip || frames.some((f)=> f.action === 'slip' && f.age < 31))) {
+  if (rig.extra) {
     let ahead = framing.nearest
     if (rig.sidestep)
       for (const f of frames) {
