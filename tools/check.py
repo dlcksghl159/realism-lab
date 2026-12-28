@@ -154,6 +154,7 @@ CHECKS = (
     "studies/court/advice_score.py",
     "studies/court/grip_score.py",
     "studies/court/sampling_score.py",
+    "studies/court/streams_score.py",
 )
 
 

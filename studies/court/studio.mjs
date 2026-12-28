@@ -1,5 +1,5 @@
 /** Local still and film capture. Route only the compiled entry point and packed gear. */
-import { chromium } from 'playwright'
+import { openBrowser } from '../../tests/engines.mjs'
 import { build } from 'esbuild'
 import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
@@ -24,7 +24,7 @@ export async function studio(
     loader: { '.glsl': 'text' },
     write: false,
   })
-  const b = await chromium.launch({
+  const b = await openBrowser({
     channel: 'chromium',
     args: ['--enable-gpu', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'],
   })

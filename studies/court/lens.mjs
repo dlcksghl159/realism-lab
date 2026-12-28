@@ -8,6 +8,7 @@ import { demonstrate } from '../../web/court/demo.js'
 const canvas = document.querySelector('canvas')
 const data = new URL('gear/', location.href)
 const costume = new URLSearchParams(location.search).get('costume')
+if (window.beforeAssembly) window.beforeAssembly(data)
 const stage = await assemble(canvas, data, 'guards', costume === 'original' ? false : costume)
 const world = await landscape(stage, data, { bed: true })
 const fx = response(stage, world)
