@@ -12,6 +12,18 @@ Keep a replay of the earliest disagreement. On one time axis, mark the command, 
 
 See [resolve one attack](strike.md) for clipped queries, repeat suppression and a defence boundary. It includes JavaScript, Godot, C# and C++ examples.
 
+## When the hit lands in empty space
+
+Draw the contact pose from two angles with the hit shape hidden. Then display the shapes. If the sweep is already accurate, changing physics frequency may only reproduce the same wrong location more precisely.
+
+1. Name the scoring surfaces. A plume, a warning ribbon, a reaching hand and a shield need separate decisions. Freeze those rules before comparing shapes.
+2. Take one unreacted motion. Test the whole actor, a smaller radius, zones on rigid joints and a shape fitted to a problem edge. Keep the sword's grip and the body's collision points in their actual joint spaces. Check both an idle pose and a target leaning into a turn.
+3. At the first accepted instant, measure the distance between the meshes and the distance **from the effect marker to each surface**. A blade can hit one plate while a spark appears at another. Zero distance also permits deep intersection. Watch the next pose as well.
+4. Compare false claims and missed contacts separately. A triangle check at fixed times can miss a graze. Repeat a subset more densely. Hold some stances back from fitting.
+5. Replay the same intentions under live rules. Count different outcomes for an early guard, a late dodge, a counter, two overlapping attacks and a recovery. Recheck prompts. A change of shape can change the last useful input time.
+
+In our [armour study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/armour.md), one root capsule scored a thrust with more than 11 cm of air left. Fitting the outer edge of a hanging shoulder guard helped keep the empty space below it safe. In a game with deliberately generous attacks, keep that decision explicit and make the visible reach agree.
+
 ## Trace the active span
 
 Use [swing.mjs](../scripts/swing.mjs) for a capsule turning about a fixed axis at constant angular speed. The pivot and target translate linearly. The target capsule keeps its orientation unless you supply a second rotation in JavaScript. These are narrow-phase queries for a single pair of shapes. Animation data rarely obeys this model for an entire attack. Refit shorter intervals from actual joint poses. Check points between keys and bound the error, including root motion. For curved joint paths or deforming geometry, use an appropriate continuous query or document approximation and remaining uncertainty.
@@ -65,6 +77,26 @@ console.assert(hit.state === 'hit' && hit.contact.phase > 0.48 && hit.contact.ph
 Replay with the roles swapped. At the same time the contact points should trade places. Test a shared hub against relative angular speed. Split the path at the midpoint and compare the first interval. Keep a nearly tangent and a stationary example in the set. A resource limit can leave a possible contact unresolved.
 
 Use the same root paths, hand rotations and grip offsets for art and collision. If you infer the shortest turn from adjacent quaternion samples, check for more than half a revolution between them. The Godot example below assumes the target only translates.
+
+## Filter moving targets in JavaScript
+
+A box around only the start and end can miss the middle of the turn. For constant angular speed, the largest deviation of an endpoint from its chord is bounded by **distance from the axis × turn in radians squared / 8**. The script expands a box at each end of the capsule by this margin plus its radius. Linear pivot motion is already in the chord. With a moving target, bound both paths over the same times.
+
+```js
+import { sweepBounds, targetBounds, overlapBounds, swing } from './scripts/swing.mjs'
+const spec = {
+  hub: [0, 0, 0], axis: [0, 0, 1], turn: Math.PI,
+  blade: { a: [0.5, 0, 0], b: [1, 0, 0], radius: 0.012 }
+}
+const near = { a: [0, 0.88, 0], b: [0, 1, 0], radius: 0.03 }
+const far = { a: [0, 3, 0], b: [0, 4, 0], radius: 0.2 }
+const box = sweepBounds(spec)
+const candidates = [near, far].filter(t => overlapBounds(box, targetBounds(t)))
+console.assert(candidates.length === 1 && candidates[0] === near)
+console.assert(swing({ ...spec, target: near }).trace().state === 'hit')
+```
+
+Reuse each box for every pair in its interval. Keep touching boxes. A box overlap is a reason to test the pair. Prove a filter by running the same cases with it off and comparing the earliest claim, including uncertain results. For small lists even a correct filter can cost more time. See [the reference check](https://github.com/dlcksghl159/realism-lab/blob/main/tests/sweep-bounds.mjs).
 
 ## Filter candidates in Godot
 

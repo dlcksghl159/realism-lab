@@ -200,7 +200,43 @@ export function pointAt(root, pose) {
   const p = h.grip.applyQuaternion(q).add(new Vector3(root.x, 0, root.z))
   return { p, q: q.multiply(h.hand) }
 }
+// A successful training touch meets resistance. Keep attack age and
+// recovery rules, but take the hand off the struck surface before resetting.
+export function checkStroke(f, move, age, normal, firm) {
+  const touch = f.frame.pose
+  const held = actions[move].sample(Math.max(0, age - 3))
+  const first = mixPose(touch, held, 0.138)
+  if (normal) {
+    const c = Math.cos(f.frame.yaw),
+      s = Math.sin(f.frame.yaw)
+    first[8] += 0.054 * (normal[0] * c - normal[2] * s)
+    first[9] += 0.054 * normal[1]
+    first[10] += 0.054 * (normal[0] * s + normal[2] * c)
+  }
+  first[10] -= firm && move === 'counter' ? 0.057 : 0.025
+  const second = mixPose(touch, held, 0.62)
+  second[9] += 0.043
+  second[10] -= 0.091
+  second[12] += 0.13
+  const back = mixPose(second, move === 'high' ? 'gather' : 'ready', 0.416)
+  back[10] -= 0.041
+  const length = Math.min(58, actions[f.action].finish - f.age)
+  const destination = actions[f.action].sample(f.age + length)
+  f.returning = {
+    at: f.age,
+    length,
+    sample: sequence([
+      [0, touch],
+      [2, first],
+      [9, second],
+      [19, back],
+      [length, destination],
+    ]),
+  }
+}
 export function poseAt(fighter, tick) {
+  const back = fighter.returning
+  if (back && tick >= back.at && tick < back.at + back.length) return back.sample(tick - back.at)
   const p = actions[fighter.action]?.sample(tick)
   if (!p) return poses.ready
   const length = fighter.blend

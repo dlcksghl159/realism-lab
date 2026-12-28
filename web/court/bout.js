@@ -2,7 +2,17 @@
 import { Vector3 } from 'three'
 import { FightClock, Reply } from '../../skills/realism-lab/scripts/hitstop.mjs'
 import { Walk, impulse, local, floorHeight } from './step.js'
-import { actions, poseAt, pointAt, clamp, angleTo, yawAngle, gap, translated } from './motion.js'
+import {
+  actions,
+  checkStroke,
+  poseAt,
+  pointAt,
+  clamp,
+  angleTo,
+  yawAngle,
+  gap,
+  translated,
+} from './motion.js'
 import { poses, mixPose } from './poses.js'
 import { armour } from './plates.js'
 import { cutSpan } from './contact.js'
@@ -97,6 +107,7 @@ export function blendFrame(a, b, t) {
 
 function play(a, action, blend = 7) {
   a.action = action
+  a.returning = null
   a.age = 0
   a.serial++
   a.from = a.frame.pose
@@ -206,6 +217,7 @@ export class Bout {
     recovery = 9,
     landing = 'resume',
     target = 'end',
+    resist = false,
     Legs = Walk,
   } = {}) {
     this.practice = practice
@@ -218,6 +230,7 @@ export class Bout {
     this.recovery = recovery
     this.landing = landing
     this.target = target
+    this.resist = resist
     this.pendingFeet = []
     this.events = []
     this.ordinal = 0
@@ -314,7 +327,7 @@ export class Bout {
     const start = a.age === k.start || (guard && b.age === actions.ward.start) ? 1 : 0
     const result =
       !guard && this.target !== 'end'
-        ? armour(from[0].weapon, to[0].weapon, from[1], to[1], start, this.target)
+        ? armour(from[0].weapon, to[0].weapon, from[1], to[1], start, this.target, true)
         : cutSpan(from[0].weapon, to[0].weapon, ...other, guard, start)
     this.checks += result.samples
     if (result.unresolved) this.unsure++
@@ -354,6 +367,9 @@ export class Bout {
     b.frame = contact[1]
     this.previous = contact
     const incoming = entry.attacker === 1
+    const mover = incoming ? b : a
+    const stroke = mover.action,
+      age = mover.age
     if (entry.guard) {
       this.replies++
       this.touch = this.event('parry', info)
@@ -389,6 +405,9 @@ export class Bout {
       a.hit = true
       play(a, 'recoil', 8)
       clock.hold(3)
+    }
+    if (this.resist && (this.touch.key === 'hit' || this.touch.key === 'score')) {
+      checkStroke(mover, stroke, age, entry.normal, this.resist === 'firm')
     }
   }
   finish(key, loser, winner) {

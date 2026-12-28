@@ -1,4 +1,4 @@
-/** Explicit scoring zones. Extended wrists, crests and tassels never score alone. */
+/** Explicit scoring zones. Extended wrists, plumes and sword tassels never score alone. */
 import { Vector3 } from 'three'
 import { moving, body, obstacle, steel, tracePieces } from './contact.js'
 import { targets } from './rig.js'
@@ -67,7 +67,7 @@ function scoring(f, g, policy) {
   const parts = policy !== 'coat'
   const a = targets(f, parts),
     b = targets(g, parts)
-  const set = shoulder[policy] ?? zones
+  const set = Object.hasOwn(shoulder, policy) ? shoulder[policy] : zones
   const blocks = []
   for (const k of Object.keys(a)) {
     const m = moving(a[k], b[k])
@@ -80,7 +80,7 @@ export function armour(prev, current, otherFrom, otherTo, from = 0, policy = 'be
   return tracePieces(
     moving(prev, current),
     blocks,
-    policy === 'bevel' || policy in shoulder ? bevel : steel,
+    policy === 'bevel' || Object.hasOwn(shoulder, policy) ? bevel : steel,
     from,
     1,
     prune,
