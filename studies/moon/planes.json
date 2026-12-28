@@ -1,0 +1,174 @@
+{
+  "sectors": [
+    {
+      "solver": 0,
+      "n": 9792,
+      "bad": 3604,
+      "off": 68,
+      "error": 0.12,
+      "at": [
+        15,
+        105,
+        0.12,
+        0
+      ],
+      "penetration": 0,
+      "missed": 68,
+      "contacts": 26962,
+      "order_changes": 0,
+      "order_max": 0.0
+    },
+    {
+      "solver": 1,
+      "n": 9792,
+      "bad": 2836,
+      "off": 68,
+      "error": 0.12,
+      "at": [
+        15,
+        105,
+        0.12,
+        0
+      ],
+      "penetration": 0,
+      "missed": 68,
+      "contacts": 85387,
+      "order_changes": 0,
+      "order_max": 0.0
+    },
+    {
+      "solver": 2,
+      "n": 9792,
+      "bad": 0,
+      "off": 0,
+      "error": 1e-10,
+      "at": [
+        45,
+        175,
+        0.12,
+        0
+      ],
+      "penetration": 0,
+      "missed": 0,
+      "contacts": 8432,
+      "order_changes": 0,
+      "order_max": 0.0
+    }
+  ],
+  "schedules": [
+    {
+      "scale": 1,
+      "solver": 0,
+      "n": 576,
+      "affected": 40,
+      "bad": 1489,
+      "contacts": 192384,
+      "max_inside_mm": 0,
+      "max_gap_mm": 0,
+      "at": [
+        193,
+        60
+      ],
+      "travel_delta_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scale": 1,
+      "solver": 1,
+      "n": 576,
+      "affected": 40,
+      "bad": 1489,
+      "contacts": 219186,
+      "max_inside_mm": 0,
+      "max_gap_mm": 0,
+      "at": [
+        193,
+        60
+      ],
+      "travel_delta_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scale": 1,
+      "solver": 2,
+      "n": 576,
+      "affected": 0,
+      "bad": 0,
+      "contacts": 182751,
+      "max_inside_mm": 0,
+      "max_gap_mm": 4.967966,
+      "at": [
+        294,
+        60
+      ],
+      "travel_delta_mm": [
+        -4.971011,
+        -4.7e-05,
+        0.307949
+      ]
+    },
+    {
+      "scale": 1.5,
+      "solver": 0,
+      "n": 576,
+      "affected": 173,
+      "bad": 8632,
+      "contacts": 251535,
+      "max_inside_mm": 0,
+      "max_gap_mm": 0,
+      "at": [
+        193,
+        60
+      ],
+      "travel_delta_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scale": 1.5,
+      "solver": 1,
+      "n": 576,
+      "affected": 173,
+      "bad": 8631,
+      "contacts": 406908,
+      "max_inside_mm": 0,
+      "max_gap_mm": 0.000174,
+      "at": [
+        287,
+        240
+      ],
+      "travel_delta_mm": [
+        0.0,
+        0.0,
+        0.000174
+      ]
+    },
+    {
+      "scale": 1.5,
+      "solver": 2,
+      "n": 576,
+      "affected": 0,
+      "bad": 0,
+      "contacts": 201897,
+      "max_inside_mm": 0,
+      "max_gap_mm": 15.577677,
+      "at": [
+        294,
+        60
+      ],
+      "travel_delta_mm": [
+        -18.002847,
+        -5.4e-05,
+        2.154103
+      ]
+    }
+  ]
+}
