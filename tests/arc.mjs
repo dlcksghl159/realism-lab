@@ -229,29 +229,65 @@ try {
   }
   const film = p.locator('#film video')
   assert.equal(await film.count(), 0)
+  const requireVideo = engine === 'chromium' || Boolean(process.env.LAB_REQUIRE_VIDEO)
   await p.locator('#startFilm').click()
+  // A slow transfer can still finish after the download hint appears.
   await p.waitForFunction(
-    () => {
+    (required) => {
       const v = document.querySelector('#film video')
-      return v?.currentTime > 0.08 || document.querySelector('#filmStatus').textContent !== ''
+      return (
+        v?.currentTime > 0.08 ||
+        Boolean(v?.error) ||
+        (!required && document.querySelector('#filmStatus').textContent !== '')
+      )
     },
-    null,
-    { timeout: 12000 },
+    requireVideo,
+    { timeout: requireVideo ? 40000 : 12000 },
   )
   const decoder = await film.evaluate((v) => v.currentTime > 0.08)
-  if (engine === 'chromium' || process.env.LAB_REQUIRE_VIDEO)
-    assert.ok(decoder, engine + ' needs working H.264')
+  if (requireVideo) assert.ok(decoder, engine + ' needs working H.264')
   if (decoder) {
-    const details = await film.evaluate((v) => {
+    const dims = await film.evaluate((v) => {
       v.pause()
-      v.currentTime = 15.75
-      return [v.videoWidth, v.videoHeight, v.duration]
+      return [v.videoWidth, v.videoHeight, v.duration, v.offsetWidth, v.offsetHeight]
     })
-    assert.deepEqual(details, [1280, 720, 26])
-    await p.waitForFunction(() => {
-      const v = document.querySelector('#film video')
-      return v.currentTime > 15.7 && !v.seeking && v.readyState >= 2
-    })
+    assert.equal(dims[2], 26)
+    if (engine === 'webkit' && process.platform === 'win32' && dims[0] !== 1280) {
+      // This Media Foundation backend can return the displayed dimensions.
+      // Independently check the AVC sample description of the packaged movie.
+      for (let i = 0; i < 2; i++) assert.ok(Math.abs(dims[i] - dims[3 + i]) <= 1, String(dims))
+      assert.ok(Math.abs(dims[0] / dims[1] - 16 / 9) < 0.016)
+      const mp4 = readFileSync(new URL('../docs/media/impact/replay.mp4', import.meta.url))
+      const descriptor = mp4.indexOf('avc1', mp4.indexOf('stsd') + 4)
+      assert.ok(descriptor > 0)
+      assert.deepEqual(
+        [mp4.readUInt16BE(descriptor + 28), mp4.readUInt16BE(descriptor + 30)],
+        [1280, 720],
+      )
+    } else assert.deepEqual(dims.slice(0, 2), [1280, 720])
+    const samples = []
+    for (const at of [0.5, 15.75]) {
+      await film.evaluate((v, t) => {
+        v.currentTime = t
+      }, at)
+      await p.waitForFunction((t) => {
+        const v = document.querySelector('#film video')
+        return Math.abs(v.currentTime - t) < 0.08 && !v.seeking && v.readyState >= 2
+      }, at)
+      const sample = await film.evaluate(async (v) => {
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+        const c = document.createElement('canvas')
+        c.width = 48
+        c.height = 27
+        const ctx = c.getContext('2d')
+        ctx.drawImage(v, 0, 0, c.width, c.height)
+        return Array.from(ctx.getImageData(0, 0, c.width, c.height).data)
+      })
+      assert.ok(new Set(sample).size > 50, 'expected decoded pixels')
+      samples.push(sample)
+    }
+    const changed = samples[0].filter((v, i) => Math.abs(v - samples[1][i]) > 25).length
+    assert.ok(changed > 320, 'title and close-up should differ at the new playhead')
   } else
     assert.equal(await p.locator('#film .download').getAttribute('href'), '../media/impact/replay.mp4')
   await p.locator('#film .long').click()
