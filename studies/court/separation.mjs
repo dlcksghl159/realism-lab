@@ -163,3 +163,36 @@ export function articulated(attack, defender, measure = false, mark = null) {
     )
   return { part, gap: mm(best), ...(point ? { marker: mm(offset), blade: mm(point.distance) } : {}) }
 }
+/** Freeze just the scoring blade and rigid head for two independent screen passes. */
+export function closeup(attack, defender) {
+  const sword = attach(attack)[rig.i.sword],
+    head = attach(defender)[rig.i.head]
+  function extract(geo, world) {
+    const points = [],
+      triangles = []
+    const table = new Map()
+    for (const i of geo.index.array) {
+      if (!table.has(i)) {
+        table.set(i, points.length / 3)
+        points.push(...new Vector3().fromBufferAttribute(bind, i).applyMatrix4(world).toArray())
+      }
+      triangles.push(table.get(i))
+    }
+    return { points, triangles }
+  }
+  const blade = mesh('steel'),
+    mask = parts().get('head')
+  const toHead = head.clone().invert().multiply(sword)
+  const a = {},
+    b = {}
+  const found = mask.boundsTree.closestPointToGeometry(blade, toHead, a, b)
+  assert(found && Number.isFinite(a.distance))
+  const pointA = a.point.applyMatrix4(head),
+    pointB = b.point.applyMatrix4(sword)
+  assert(Math.abs(pointA.distanceTo(pointB) - a.distance) < 1e-6)
+  return {
+    blade: extract(blade, sword),
+    mask: extract(mask, head),
+    near: { head: pointA.toArray(), blade: pointB.toArray(), gap: mm(a.distance) },
+  }
+}
