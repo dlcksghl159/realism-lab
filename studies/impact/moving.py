@@ -40,8 +40,8 @@ def rotate(x, k, angle):
     return add(add(x, v, 2 * cos(angle / 2)), cross(q, v), 2.0)
 
 
-def fixtures():
-    rng = Random(SEED)
+def fixtures(seed=SEED):
+    rng = Random(seed)
 
     def scalar(a, b):
         return rng.uniform(a, b)
@@ -167,11 +167,12 @@ def reference(row):
 
 
 def rebuild():
-    entries = list(fixtures())
-    path = HERE / "moving-cases.json.gz"
-    out = HERE / "moving-truth.json.gz"
-    answers = [reference(row) for row in entries]
-    return {path: entries, out: answers}
+    documents = {}
+    for prefix, seed in [("moving", SEED), ("fresh", 192931)]:
+        entries = list(fixtures(seed))
+        documents[HERE / (prefix + "-cases.json.gz")] = entries
+        documents[HERE / (prefix + "-truth.json.gz")] = [reference(row) for row in entries]
+    return documents
 
 
 if __name__ == "__main__":

@@ -144,7 +144,20 @@ export function swing({ hub, move = zero, turn, axis, blade, target }) {
     return back - Math.max(0, dot(n, e)) > radius + pad
   }
 
-  function trace({ start = 0, end = 1, tolerance = 1e-5, budget = 96 } = {}) {
+  function changingAxis(l, r) {
+    if (!l.n || !r.n) return false
+    const limit = radius + guard + (accel * (r.t - l.t) ** 2) / 8
+    const x = dot(l.n, e),
+      y = dot(r.n, e)
+    if (Math.min(dot(l.n, l.a), dot(l.n, l.b)) <= limit + Math.max(0, x)) return false
+    if (Math.min(dot(r.n, r.a), dot(r.n, r.b)) <= limit + Math.max(0, y)) return false
+    // A linearly varying direction and endpoint chord give a quadratic.
+    // Check its middle Bernstein coefficient for every endpoint pairing.
+    const across = Math.min(dot(l.n, r.a) + dot(r.n, l.a), dot(l.n, r.b) + dot(r.n, l.b))
+    return across > 2 * limit + Math.max(0, x + y)
+  }
+
+  function trace({ start = 0, end = 1, tolerance = 1e-5, budget = 96, follow = true } = {}) {
     checkPhase(start)
     checkPhase(end)
     if (
@@ -171,7 +184,8 @@ export function swing({ hub, move = zero, turn, axis, blade, target }) {
     const last = start === end ? first : visit(end)
     function search(l, r) {
       if (l.gap <= 0) return { lo: l.t, pose: l }
-      if (r.gap > 0 && (separated(l, r, l.n) || separated(l, r, r.n))) return null
+      if (r.gap > 0 && (separated(l, r, l.n) || separated(l, r, r.n) || (follow && changingAxis(l, r))))
+        return null
       if (r.gap <= 0 && r.t - l.t <= tolerance) return { lo: l.t, pose: r }
       const mid = l.t + (r.t - l.t) / 2
       if (samples >= budget || !(mid > l.t && mid < r.t)) {

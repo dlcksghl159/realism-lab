@@ -75,7 +75,7 @@ function ray(c, s, t, x, z, vx, vz, q) {
   return chord(c * t - x, s * t - z, t * vx, t * vz, q)
 }
 
-export function measure(row, times, model) {
+export function measure(row, times, model, follow = false) {
   const { y, d, r, angle, seconds } = row
   const [x, , z] = xz(d, angle)
   const h = Math.max(0, y - 0.18)
@@ -127,7 +127,7 @@ export function measure(row, times, model) {
         }
       }
       if (!Number.isFinite(high)) {
-        const result = model.trace({ start: p, end: t })
+        const result = model.trace({ start: p, end: t, follow })
         work[4] += result.samples
         if (result.window) low = Math.min(low, result.window[0])
         if (result.state === 'hit') {
@@ -146,6 +146,8 @@ export function measure(row, times, model) {
 }
 
 function main(write) {
+  const follow = process.argv.includes('--follow')
+  if (follow && write) throw Error('The follow-up must match the original rows')
   const source = new URL('arc-runs.json.gz', import.meta.url)
   const rows = []
   const clocks = new Map()
@@ -157,7 +159,7 @@ function main(write) {
         row.seconds,
         schedules.map((s) => instants(row.seconds, s)),
       )
-    rows.push(clocks.get(row.seconds).map((t) => measure(row, t, model)))
+    rows.push(clocks.get(row.seconds).map((t) => measure(row, t, model, follow)))
   }
   const elapsed = performance.now() - begin
   const data = JSON.stringify(rows)
