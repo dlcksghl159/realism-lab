@@ -2,6 +2,10 @@
 
 These are prior studies in [Realism Lab](https://github.com/dlcksghl159/realism-lab/tree/main/studies). Do not present them as measurements of the current project. Use them to choose a test or a stopping condition.
 
+## Both endpoints look clear
+
+In the [lid test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/fit.md), three budget levels cleared both leg endpoints and crossed a leg in 180 to 185 of 241 samples on import. Raising the shell before turning it cleared the legs, then the front trim and a body plate needed separate work. [List required and forbidden contacts](clearance.md) and check the moving pose on reimport.
+
 ## When the sound points the wrong way
 
 In the [door study](https://github.com/dlcksghl159/realism-lab/tree/main/studies/echo), adding two samples per face cut one path error from 53 to 16 cm and sent the arrival arrow 106° off course. Two routes on opposite sides were nearly tied. Inspect the best alternative, then move the emitter through the tie and close a door. In 528 equal-lateral front/back pairs the stereo samples matched while the eight-way captions differed in 432. [Review the cues](hearing.md) and test with listeners.

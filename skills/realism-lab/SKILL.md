@@ -1,6 +1,6 @@
 ---
 name: realism-lab
-description: Build, playtest and improve 3D games and interactive scenes in the user's engine. Use for playable prototypes, game feel, keyboard, controller and touch input, remapping, input latency, movement and collision, moving platforms, NPC perception, spatial audio and directional captions, pursuit, navigation and stealth, third-person cameras, HUD readability, wayfinding, menu UX and accessibility, feedback and sound timing, character contact, lighting, triangle budgets and LOD, glTF and PBR materials, photorealism, motion artifacts, frame pacing and controlled comparisons. Applies to WebGL, Three.js, Godot, Unity, Unreal and Blender asset work. Skip unrelated web layouts, general coding and image retouching.
+description: Build, playtest and improve 3D games and interactive scenes in the user's engine. Use for playable prototypes, game feel, keyboard, controller and touch input, remapping, input latency, movement and collision, moving platforms, NPC perception, spatial audio and directional captions, pursuit, navigation and stealth, third-person cameras, HUD readability, wayfinding, menu UX and accessibility, feedback and sound timing, articulated props, animation clearance, character contact, lighting, triangle budgets and LOD, glTF and PBR materials, photorealism, motion artifacts, frame pacing and controlled comparisons. Applies to WebGL, Three.js, Godot, Unity, Unreal and Blender asset work. Skip unrelated web layouts, general coding and image retouching.
 ---
 
 # Realism Lab
@@ -53,6 +53,7 @@ Read only the relevant pages. Prefer fixing lost information at its source.
 | Constant wet gloss or reflections swimming | Separate porous darkening, water coverage and reflection validity. | [Water and landscape](references/environment.md) |
 | Glints, trails, ghost limbs, disocclusion | Compare stationary and moving clips, history reset and velocity passes. | [Motion stability](references/temporal.md) |
 | Sliding on a lift, missing a ferry, thrown off a turntable | Check the support frame, then carry, departure and reacquisition. Give motion one owner. | [Platforms](references/platforms.md) |
+| A lid, lever or armor plate clips only while moving | Check the path between keys, a known bad pose and a connection that must survive the fix. | [Joint clearance](references/clearance.md) |
 | Sliding feet, stiff characters, late impacts | Inspect markers relative to the support, clip phase, contacts and response timing. | [Embodiment](references/contact.md) |
 | High FPS but judder, spikes, expensive candidates | Capture matched frame intervals, CPU submit and GPU time separately. | [Measurement](references/evidence.md) |
 
@@ -86,6 +87,7 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 | `scripts/marker.mjs` | [Fit a label around other controls](references/hud.md#place-one-world-marker) | JavaScript module |
 | `scripts/hud.py` | [Check contrast under glyphs in captured frames](references/hud.md#check-the-background-under-the-letters) | NumPy, Pillow |
 | `scripts/ink.py` | [Compare scaled type or icon masks to an area-reduced reference](references/hud.md#check-the-glyphs-at-display-size) | Pillow |
+| `scripts/clearance.py` | [Sample evaluated mesh pairs and list unchecked pairs](references/clearance.md#sample-surfaces-in-blender) | Blender 4.5.11 |
 | `scripts/gltf_audit.py` | Descriptor signals, UVs, tangents and anisotropic widths | None |
 | `scripts/allocate.py` | Pick one measured geometry level per group under a triangle cap | None |
 | `scripts/visibility.py` | Score matched depth and ID passes and build a [tier table](references/geometry.md#measure-from-captures) | NumPy |

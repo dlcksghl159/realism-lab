@@ -36,9 +36,10 @@ def setup(args):
     bg.inputs["Color"].default_value = (0.35, 0.42, 0.48, 1)
     bg.inputs["Strength"].default_value = 0.18
 
+    scene.render.fps = 60
     bpy.ops.import_scene.gltf(filepath=str(args.model.resolve()), merge_vertices=False)
     factor = args.size * 0.01
-    centre = Vector((0, 0, args.height_at)) * factor
+    centre = Vector((args.x, args.y, args.height_at)) * factor
 
     def look(o):
         o.rotation_euler = (centre - o.location).to_track_quat("-Z", "Y").to_euler()
@@ -91,17 +92,24 @@ def setup(args):
             w.location.z += args.rise * factor
         if "Lift" in bpy.data.objects:
             bpy.data.objects["Lift"].location.z += args.rise * factor
-    if args.frame != 0:
-        scene.frame_set(args.frame)
+    scene.frame_set(args.frame)
     for i, shot in enumerate(args.view):
         label, x, y, z = shot.split(",")
         o.location = centre + Vector((float(x), float(y), float(z))) * factor
         cam.dof.focus_distance = (o.location - centre).length + factor * args.pull
         look(o)
-        scene.render.filepath = str(
-            (args.model.parent / (args.prefix + label + ".png")).resolve()
-        )
-        bpy.ops.render.render(write_still=True)
+        if args.strip:
+            scene.frame_start, scene.frame_end = args.strip
+            scene.render.filepath = str(
+                (args.model.parent / (args.prefix + label + "-####.png")).resolve()
+            )
+            scene.render.use_persistent_data = True
+            bpy.ops.render.render(animation=True)
+        else:
+            scene.render.filepath = str(
+                (args.model.parent / (args.prefix + label + ".png")).resolve()
+            )
+            bpy.ops.render.render(write_still=True)
 
 
 if __name__ == "__main__":
@@ -117,9 +125,12 @@ if __name__ == "__main__":
     p.add_argument("--width", default=1100, type=int)
     p.add_argument("--height", default=800, type=int)
     p.add_argument("--height-at", default=1.04, type=float)
+    p.add_argument("--x", default=0.0, type=float)
+    p.add_argument("--y", default=0.0, type=float)
     p.add_argument("--lens", default=83, type=float)
     p.add_argument("--fstop", default=0, type=float)
     p.add_argument("--pull", default=0, type=float)
+    p.add_argument("--strip", type=int, nargs=2)
     p.add_argument("--frame", default=0, type=int)
     p.add_argument("--gpu", default="", choices=("", "CUDA", "HIP", "METAL", "OPTIX"))
     p.add_argument("--rise", default=0.72, type=float)

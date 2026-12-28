@@ -102,6 +102,7 @@ CHECKS = (
     "studies/moon/hinge_score.py",
     "studies/moon/yoke_score.py",
     "studies/moon/taper_score.py",
+    "studies/moon/import_score.py",
 )
 
 

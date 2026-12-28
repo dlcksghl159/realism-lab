@@ -2,6 +2,12 @@
 
 A wind-up beetle crosses a clockmaker’s bench after closing time. Wake the sleeping sky without drawing the watcher's eye. This is an original 3D game under construction. The work starts with a question for the [skill](../../skills/realism-lab). Which details still help once the player has to steer?
 
+| [![Closed wind-up beetle with a watch and six sprung feet.](../../docs/media/moon/beetle.webp)](fit.md) | [![The covers rise above the knees to expose a train of wheels.](../../docs/media/moon/opened.webp)](fit.md) |
+| --- | --- |
+| [The missing middle frame](fit.md) · The lid clears the leg at both ends. | [Probe your own joint](../../skills/realism-lab/references/clearance.md) · Check what happens in between. |
+
+Blender Cycles inspection renders. The model has three mesh budgets and separately posed parts. It comes from [small parametric tools](bench.py), a [new inlay pattern](casework.py), [six mechanical legs](limbs.py) and a [watch movement](hero.py).
+
 ## What to borrow from a reference
 
 Read a source for a relationship you can build and test. Decide early what to leave out.
@@ -14,3 +20,41 @@ Read a source for a relationship you can build and test. Decide early what to le
 | [Beetle variety](https://www.nhm.ac.uk/discover/interesting-beetles.html) and [walking and galloping](https://pubmed.ncbi.nlm.nih.gov/24156806/) | A pair of hard wing covers and two alternating triangles of support. | Six articulated metal struts. An invented clockwork stride. No species model. |
 
 These links are references for observation. No photographs, scans, textures or contours from these pages go into the geometry. Game measurements and visual preferences are separate questions.
+
+## Rebuild the lid study
+
+Run from the repository root. Rescore the archived observations with Python 3.10+ and its standard library.
+
+```sh
+python -S studies/moon/hinge_score.py
+python -S studies/moon/yoke_score.py
+python -S studies/moon/taper_score.py
+python -S studies/moon/import_score.py
+```
+
+To rebuild the animation files only, install NumPy in a project environment and run `python studies/moon/clips.py`. The generator uses centimetres with Y up and −Z forward. [The writer](interchange.py) exports metres with a pivot for each part and linear vertex colors. The objects are siblings of each other. Attach any extra animation to the appropriate named nodes. Inspect the first pass of your engine's material import, especially color space, clear coat and the optional iridescence extension.
+
+The following capture commands rewrite the archived observations. Use a disposable checkout. The reference environment used Python 3.10, NumPy 1.26.4, embreex 4.4.0.post1 and Blender 4.5.11. A different library build can change edge hits. Retain the original records and compare per-pose results before changing expected values.
+
+```sh
+python studies/moon/hinge.py
+python studies/moon/yoke.py
+python studies/moon/taper.py
+python studies/moon/clips.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python studies/moon/imported.py
+python -S studies/moon/import_score.py --models
+```
+
+Use Blender's active action in a separate background process. This example checks a single rear leg against the right cover in the wide, uncorrected control. The second command checks the same pair on the fitted model. Both write to new files.
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python skills/realism-lab/scripts/clearance.py -- --asset .local/moon/Sweep0.glb --a WingR --b FemurR3 ShinR3 FootR3 --rigid --frames 0 60 --samples 61 --out .local/moon/first.json
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python skills/realism-lab/scripts/clearance.py -- --asset .local/moon/Open1.glb --a WingR --b FemurR3 ShinR3 FootR3 --rigid --frames 0 60 --samples 241 --out .local/moon/second.json
+```
+
+[The turntable](porch.py) sets up a neutral surface, five light cards and a macro lens. For example, with `Ease2.glb` in the local build folder, run the following for the front and back views. Append `--gpu OPTIX` on a suitable device.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 --python studies/moon/porch.py -- .local/moon/Ease2.glb beetle,15,13.5,11 --height-at 1 --frame 0 --width 1640 --height 1120 --exposure -0.8 --samples 48 --fstop 51 --pull -1.36
+blender -b --factory-startup --python-exit-code 1 --python studies/moon/porch.py -- .local/moon/Ease2.glb wings,12,-18,14 --height-at 1.22 --frame 60 --width 1640 --height 1120 --exposure -0.8 --samples 48 --fstop 51 --pull -1.36
+```
