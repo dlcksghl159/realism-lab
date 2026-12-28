@@ -1,5 +1,11 @@
 # Motion stability
 
+## Check the first draw after a seek
+
+Jump A → B → A. Capture the first draw of each A, then the next identical draw. A shadow can stay at B for one frame even when the character has reached A. Disable history, directional shadows and contact shading separately. Inspect the skeleton palette and the world transforms seen by the **first** pass that needs them. Updating the pose in the colour pass may be too late. Repeat with a respawn, a camera cut, a pause and a skipped frame. Keep the initial draw in the test even when a warm-up makes the problem disappear.
+
+[Reproduction and images](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/skin-light.md) · [Check animation between keys](skin.md)
+
 ## Separate four kinds of motion
 
 Use the same frame IDs or recorded timestamps. Disable dynamic resolution and automatic exposure for diagnosis. Capture one still and four short intervals.

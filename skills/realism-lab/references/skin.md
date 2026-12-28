@@ -58,7 +58,7 @@ Re-evaluate **between** the probe times. In the [court test](https://github.com/
 
 ## Check a resampled skeleton in Godot
 
-In the [paired exchange](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/skin.md), Godot 4.8's [runtime importer](https://docs.godotengine.org/en/stable/classes/class_gltfdocument.html) produced 200 keys on the first track at 30 Hz. The source had 621 unevenly spaced keys. Even a uniform 120 Hz import of that particular motion missed a point on the sword by 36 mm between ticks. Try the engine's normal import settings first and measure how many keys you need.
+In the [paired exchange](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/skin.md), Godot 4.8's [runtime importer](https://docs.godotengine.org/en/stable/classes/class_gltfdocument.html) produced 200 keys on the first track at 30 Hz. The source had 646 unevenly spaced keys. Even a uniform 120 Hz import of that particular motion missed a point on the sword by 36 mm between ticks. Try the engine's normal import settings first and measure how many keys you need.
 
 For a trusted, validated glTF with a matching skeleton, [skin_tracks.gd](../scripts/skin_tracks.gd) builds a **separate** [Animation](https://docs.godotengine.org/en/stable/classes/class_animation.html) using the existing track paths and the original key times. Copy the helper to `res://scripts/`. Use the [GLTFState](https://docs.godotengine.org/en/stable/classes/class_gltfstate.html) from the same call to `generate_scene(state, 30.0, false, true)`. Give the function the imported animation name and the corresponding zero-based glTF animation index. Keep the scene alive.
 
