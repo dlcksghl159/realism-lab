@@ -326,8 +326,9 @@ async function study() {
 }
 async function fallback() {
   let p = await tab({ javaScriptEnabled: false })
-  await p.goto(base.href + '#film', { waitUntil: 'domcontentloaded' })
-  assert(await p.locator('#player[controls]').isVisible())
+  // With scripting off Firefox can reach DOMContentLoaded before the linked CSS.
+  await p.goto(base.href + '#film', { waitUntil: 'load' })
+  await p.locator('#player[controls]').waitFor({ state: 'visible' })
   assert(await p.locator('a[href="media/moon/run.mp4"]').isVisible())
   assert(await p.locator('#dataNote').isVisible())
   assert(await p.locator('.footrow').isHidden())
