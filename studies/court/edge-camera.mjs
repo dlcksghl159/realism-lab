@@ -11,6 +11,13 @@ const stage = await assemble(canvas, base)
 const world = await landscape(stage, base, { samples: 4 })
 const { renderer: r, scene, director } = stage
 const { camera } = director
+const layer = new URLSearchParams(location.search).get('layer')
+const scenery = [world.outcrops, world.timber, world.crown]
+if (layer === 'bare' || layer === 'color') {
+  for (const obj of scenery) obj.visible = false
+  world.fixed.draw()
+}
+for (const obj of scenery) obj.visible = layer === 'both' || layer === 'color'
 const { costume, rig } = stage.figures[1]
 const source = costume.mesh
 const gl = r.getContext()
@@ -152,7 +159,7 @@ function measure({ w, h, t, shoulder, full = false, obstruction = false }) {
     wall.quaternion.copy(camera.quaternion)
     scene.add(wall)
   }
-  const data = { t, w, h, shoulder, ...rect }
+  const data = { t, w, h, shoulder, layer, ...rect }
   const u = costume.uniforms
   const bath = world.bath
   const take = (finish, blur, key) => {

@@ -7,6 +7,8 @@ import { strict as assert } from 'node:assert'
 
 const mode = process.argv[2] ?? 'sample'
 const run = process.argv[3] ?? mode
+const layer = process.argv[4] ?? 'both'
+assert(['bare', 'color', 'shadow', 'both'].includes(layer))
 assert(['sample', 'first', 'later', 'full', 'all', 'wall'].includes(mode))
 assert(/^[a-z0-9-]{1,39}$/.test(run))
 const root = new URL('../../.local/court/', import.meta.url)
@@ -50,7 +52,7 @@ try {
       return route.fulfill({ path: fileURLToPath(new URL('site/' + key, root)) })
     return route.abort()
   })
-  await p.goto('http://127.0.0.1/view.html')
+  await p.goto('http://127.0.0.1/view.html?layer=' + layer)
   await p.waitForFunction(() => window.instrument, null, { timeout: 75000 })
   const device = await p.evaluate(() => instrument.device)
   const version = b.version()

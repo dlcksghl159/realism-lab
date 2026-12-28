@@ -8,6 +8,10 @@ import clouds from './cloud.glsl'
 import slab from './stone.glsl'
 import outside from './outside.vert.glsl'
 import far from './distance.glsl'
+import breeze from './breeze.glsl'
+import garden from './garden.glsl'
+import leaves from './leaves.glsl'
+import crag from './crag.glsl'
 import heritage from './heritage.glsl'
 import { staticSun } from './static.js'
 
@@ -78,14 +82,19 @@ export function outdoors(l, model, source, defines = {}, settings = {}) {
 export async function landscape(stage, base, options = {}) {
   const bath = new Bath(stage, options)
   const { lights: l, scene } = stage
-  const [passes, firs, pavilion, blocks, maps] = await Promise.all([
+  const [passes, firs, pavilion, blocks, rocks, wood, foliage, maps] = await Promise.all([
     readAsset(base, 'granite-pass'),
     readAsset(base, 'conifers'),
     readAsset(base, 'pavilion'),
     readAsset(base, 'terrace'),
-    loadMaps(base, ['granite', 'chisel', 'patina', 'seal', 'heaven', 'cliff', 'fir']),
+    readAsset(base, 'crag'),
+    readAsset(base, 'timber'),
+    readAsset(base, 'crown'),
+    loadMaps(base, ['granite', 'chisel', 'patina', 'seal', 'heaven', 'cliff', 'fir', 'shoot', 'bark']),
   ])
   Object.assign(l, maps, {
+    wind: value(1),
+    translucence: value(1),
     fire: value(1),
     cutAway: value(1),
     rain: value(0.89),
@@ -98,6 +107,17 @@ export async function landscape(stage, base, options = {}) {
   const land = outdoors(l, passes, far)
   const pine = outdoors(l, firs, far, { TREE: 1 })
   const fixed = staticSun(stage, options.atlas)
+  const outcrops = fixed.include(outdoors(l, rocks, shadow + crag))
+  const sway = {
+    vertexShader: outside
+      .replace('void main(){', breeze + '\nvoid main(){')
+      .replace('norm=normalize', 'world=displaced(world,surface);\nnorm=normalize'),
+  }
+  const timber = fixed.include(outdoors(l, wood, shadow + leaves + garden, {}, sway))
+  const crown = fixed.include(
+    outdoors(l, foliage, shadow + leaves + garden, { SPRAY: 1 }, sway),
+    leaves + '\nvoid main(){vec4 ls=leaf(chart);gl_FragColor=vec4(ls.rgb,1.);}',
+  )
   const hall = fixed.include(outdoors(l, pavilion, shadow + heritage))
   const theta = blocks.spec.yaw
   const terrace = fixed.include(outdoors(l, blocks, shadow + heritage))
@@ -105,7 +125,7 @@ export async function landscape(stage, base, options = {}) {
   hall.position.set(23.08 * Math.sin(theta), -1.02, 23.08 * Math.cos(theta))
   hall.rotation.y = theta + Math.PI
   hall.scale.setScalar(0.958)
-  scene.add(vault, paving, land, pine, hall, terrace)
+  scene.add(vault, paving, land, pine, hall, terrace, outcrops, timber, crown)
   fixed.draw()
   bath.excluded.push(paving)
   return {
@@ -116,6 +136,9 @@ export async function landscape(stage, base, options = {}) {
     pine,
     hall,
     terrace,
+    outcrops,
+    timber,
+    crown,
     fixed,
     draw(camera) {
       bath.draw(camera)
