@@ -64,6 +64,7 @@ const points = warningTriangles({
   boxes: [[1.2, 1, 4, 2], [-4, -2, -2, 0]]
 })
 const xyz = new Float32Array(points.flatMap(([x, z]) => [x, 0, z]))
+console.assert(xyz.length > 0 && xyz.length % 9 === 0 && xyz.every(Number.isFinite))
 ```
 
 - Use one floor with finite XZ coordinates, a unit scale you control and disjoint, axis-aligned boxes `[minX,minZ,maxX,maxZ]`. Keep the origin clear. The open interiors obstruct. No wall height, portals or stacked floors. Use actual geometry queries for those.

@@ -1,13 +1,13 @@
 {
   "name": "realism-lab",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Open agent skill for making 3D games, playable experiments and reproducible graphics studies.",
   "private": true,
   "license": "MIT",
   "type": "module",
   "scripts": {
     "build:moon": "node web/build-moon.mjs",
-    "test:moon": "node web/build-moon.mjs --check && node tests/focus.mjs && node tests/footprint.mjs && node tests/night.mjs",
+    "test:moon": "node web/build-moon.mjs --check && node tests/focus.mjs && node tests/footprint.mjs && node tests/night.mjs && node studies/moon/diagram.mjs && node tests/moon.mjs && node tests/moonwinder.mjs",
     "build:route": "node web/build-route.mjs",
     "build:harbor": "node web/build-harbor.mjs",
     "test:stride": "node tests/stride.mjs && node tests/keys.mjs && node tests/shells.mjs && node tests/framing.mjs",
@@ -22,11 +22,11 @@
     "build:game": "node web/build-play.mjs",
     "test:game": "node tests/shot.mjs && node studies/play/input.mjs && node web/build-play.mjs --check && node tests/front.mjs && node tests/player.mjs",
     "build:viewer": "node web/bundle.mjs",
-    "test:web": "node tests/browser.mjs && node tests/motion.mjs && node tests/prop.mjs && node tests/ground.mjs && node tests/light.mjs && node tests/flow.mjs",
+    "test:web": "node tests/recipes.mjs --web && node tests/browser.mjs && node tests/motion.mjs && node tests/prop.mjs && node tests/ground.mjs && node tests/light.mjs && node tests/flow.mjs",
     "test:studio": "node tests/lens.mjs && node tests/mesh.mjs && node tests/mesh-depth.mjs",
     "test:light": "node tests/light.mjs && node tests/flow.mjs",
     "test:geometry": "node tests/support.mjs && node tests/profile.mjs",
-    "serve": "python -m http.server 4178 --bind 127.0.0.1 --directory docs"
+    "serve": "python tools/serve.py"
   },
   "devDependencies": {
     "@fontsource-variable/cormorant-garamond": "6.0.1",

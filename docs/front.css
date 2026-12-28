@@ -182,12 +182,12 @@ nav {
 }
 .room img {
   object-fit: cover;
-  object-position: 55% 23%;
+  object-position: 43% 71%;
 }
 .room:after {
   content: '';
   background:
-    linear-gradient(90deg, #061217f2, #061319df 21%, #07171cbd 32%, #08171d71 45%, transparent 59%),
+    linear-gradient(90deg, #051014fa, #050f13e2 21%, #071416ae 36%, #07141848 47%, transparent 56%),
     linear-gradient(0deg, #0b0d0bf3 0, transparent 23%);
 }
 #basic {
@@ -197,7 +197,8 @@ nav {
   opacity: 1;
 }
 .stage {
-  min-height: clamp(595px, 46vw, 995px);
+  width: min(100% - 2 * var(--gutter), 1990px);
+  min-height: clamp(588px, 48vw, 1010px);
   padding-block: clamp(92px, 7.2vw, 186px) clamp(94px, 7.35vw, 166px);
   display: flex;
   align-items: center;
@@ -227,7 +228,7 @@ nav {
 }
 h1 {
   font:
-    clamp(78px, 7.3vw, 140px) / 0.92 B,
+    clamp(74px, 6.79vw, 143px) / 0.92 B,
     sans-serif;
   letter-spacing: -0.014em;
   text-transform: uppercase;
@@ -279,7 +280,7 @@ h1 em {
 .switch {
   position: absolute;
   right: 0;
-  bottom: 34px;
+  top: 34px;
   gap: 14px;
   color: #fff9f0;
   font-weight: 600;
@@ -642,7 +643,7 @@ dialog span {
     width: 56%;
   }
   h1 {
-    font-size: clamp(58px, 7.6vw, 86px);
+    font-size: clamp(52px, 6.92vw, 78px);
   }
   .intro {
     max-width: 20em;
@@ -674,7 +675,7 @@ dialog span {
     display: none;
   }
   .room img {
-    object-position: 61% 28%;
+    object-position: 34% 62%;
   }
   .headline {
     width: 58%;
@@ -717,6 +718,17 @@ dialog span {
     gap: 16px 25px;
   }
 }
+@media (min-width: 701px) and (max-width: 1000px) {
+  .room img {
+    height: min(100%, 56.25vw);
+    top: max(0px, 50% - 28.125vw);
+    mask-image: linear-gradient(transparent, black 18%, black 78%, transparent);
+  }
+  .intro {max-width: min(19em, 37vw)}
+  .room:after {
+    background: linear-gradient(90deg, #060e10fa, #060e10df 29%, #060e104a 47%, transparent 58%);
+  }
+}
 @media (max-width: 700px) {
   .frame {
     --gutter: 22px;
@@ -753,18 +765,18 @@ dialog span {
   }
   .stage {
     min-height: 0;
-    padding: clamp(244px, 66vw, 390px) 0 38px;
+    padding: clamp(261px, 77vw, 440px) 0 38px;
   }
   .room {
     bottom: auto;
-    height: clamp(298px, 82vw, 478px);
+    height: clamp(308px, 87vw, 528px);
   }
   .room img {
-    object-position: 88% 26%;
+    object-position: 100% 64%;
   }
   .room:after {
     background:
-      linear-gradient(0deg, #10110f, #10110f92 19%, transparent 48%),
+      linear-gradient(0deg, #10110f, #10110f5c 13%, transparent 31%),
       linear-gradient(#1113, transparent 15%);
   }
   .switch {
@@ -774,7 +786,9 @@ dialog span {
     bottom: auto;
   }
   .switch span {
-    display: none;
+    font-size: 13px;
+    font-weight: 650;
+    text-shadow: 0 1px 3px #000, 0 0 12px #000;
   }
   .switch div {
     font-size: 13px;
@@ -944,7 +958,10 @@ dialog span {
     padding: 19px;
   }
 }
-@media (max-width: 345px) {
+@media (max-width: 365px) {
+  .watch small {
+    display: none;
+  }
   .row {
     gap: 10px;
   }

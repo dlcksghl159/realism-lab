@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 import { timing, moment } from '../web/moon/replay.js'
+import { frameStamp } from '../skills/realism-lab/scripts/frame.mjs'
+import { TickQueue } from '../skills/realism-lab/scripts/ticks.mjs'
+import { prepare } from '../web/moon/prepare.js'
 import { reachAt } from '../web/moon/map.js'
 import { bellPose } from '../web/moon/chime.js'
 import { Night, legs, chime } from '../web/moon/night.js'
@@ -8,6 +11,53 @@ import { controller } from '../web/moon/walker.js'
 import { snapshot } from '../web/moon/clockwork.js'
 import { pilot, paths } from '../studies/moon/crossings.mjs'
 import rows from '../studies/moon/bell.json' with { type: 'json' }
+
+assert.equal(await prepare({ renderer: { extensions: { has: () => false } } }), false)
+const moves = []
+const saved = {},
+  output = {}
+const renderer = {
+  extensions: { has: () => true },
+  getRenderTarget: () => saved,
+  setRenderTarget: (t) => moves.push(t),
+  compileAsync: async () => {
+    throw new Error('test rejection')
+  },
+}
+await assert.rejects(prepare({ renderer, lens: { target: output } }), /test rejection/)
+assert.deepEqual(moves, [output, saved])
+assert.equal(moves.at(-1), saved)
+
+// No tick during loading or pause. Keep later rAF timing intact, including
+// the case where two stale callbacks arrive before the next fresh stamp.
+for (const age of [0, 10, 100, 4000]) {
+  const line = new TickQueue()
+  const seen = []
+  let prior = 0
+  let elapsed = 0
+  for (const [raw, entry] of [
+    [8000 - age, 8000],
+    [8000 - age / 2, 8004],
+    [8000, 8014],
+    [8017, 8025],
+    [8025, 8031],
+  ]) {
+    const t = frameStamp(prior, raw, entry)
+    if (prior) elapsed += t - prior
+    prior = t
+    line.advance(elapsed, () => {})
+    seen.push(line.tick)
+  }
+  assert.deepEqual(seen, [0, 0, 0, 2, 3])
+  assert.equal(frameStamp(0, 8030, 13000), 13000)
+}
+for (const args of [
+  [0, NaN, 9],
+  [0, 1, Infinity],
+  [NaN, 9, 10],
+  [4, Infinity, 10],
+])
+  assert.throws(() => frameStamp(...args), RangeError)
 
 function at(x, z) {
   const g = new Night()

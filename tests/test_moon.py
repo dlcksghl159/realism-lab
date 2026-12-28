@@ -24,12 +24,40 @@ menus_score = import_module("menus_score")
 messages_score = import_module("messages_score")
 pulse_score = import_module("pulse_score")
 timing_score = import_module("timing_score")
+pace_score = import_module("pace_score")
+start_score = import_module("start_score")
 
 sys.path.pop(0)
 
 
 def take(name):
     return json.loads(gzip.decompress((HERE / f"{name}-runs.json.gz").read_bytes()))
+
+
+class Start(unittest.TestCase):
+    def test_a_hidden_tab_is_not_a_slow_frame(self):
+        trace = take("pace")
+        trace["rows"][3]["hidden"] = True
+        with self.assertRaises(AssertionError):
+            pace_score.score(trace)
+
+    def test_clock_runs_during_a_long_gap(self):
+        trace = take("pace")
+        trace["rows"][0]["rows"][1][2] = 121
+        with self.assertRaises(AssertionError):
+            pace_score.score(trace)
+
+    def test_missing_title_callback(self):
+        row = take("start")["rows"][-1]
+        row["log"] = row["log"][:2]
+        with self.assertRaises(AssertionError):
+            start_score.observation(row)
+
+    def test_resumed_timer_uses_a_stale_origin(self):
+        trace = take("start")
+        trace["stamps"][-1]["deltas"][1] += 9
+        with self.assertRaises(AssertionError):
+            start_score.score(trace)
 
 
 class Distraction(unittest.TestCase):

@@ -29,6 +29,8 @@ npm run serve
 ```
 
 ```sh
+npm run test:stride
+npm run test:moon
 npm run test:controls
 npm run test:actors
 npm run test:hearing
@@ -43,13 +45,23 @@ npm run test:game
 npm run test:studio
 ```
 
+For [Moonwinder](studies/moon), try the same desk at [tick 83](https://dlcksghl159.github.io/realism-lab/moon/?drop=83), tick 84 and without a bell. If you change sight or hearing, check whether the map and caption still tell the truth. Use `npm run serve` for film tests. The player needs HTTP range requests to seek. [Rebuild the workshop](studies/moon/workshop.md) for changes to the models and materials.
+
+The optional [character kit](studies/moon#the-delivery-files) needs source models first. With the locked npm dependencies and NumPy 1.26.4 installed, run these in order. The packer compares all 12 GLBs to their recorded digests.
+
+```sh
+python studies/moon/clips.py
+python studies/moon/kit.py
+python -S tools/package_moon.py
+```
+
 The [sight](studies/watch) and [sound](studies/echo) studies separate recorded paths from browser checks. The sample test uses OfflineAudioContext. Run it on a Web Audio build. The display tests also exercise the no-audio path. If you change a receiver, check the old trials and report the new comparison separately.
 
 For [Farwater](examples/harbor), open the project in Godot 4.8 or use the [browser build](studies/docks#rebuild-the-browser-game). Verify controls and feedback on a first attempt, a return from pause and a reload. `tests/harbor_load.mjs --course` interrupts the pack and completes a crossing after resuming. `tests/harbor.mjs` uses fixed steps. `tests/farwater.mjs` exercises normal startup, photo export, captioned films, comparisons and the input table. Explain which devices were simulated and which you used in person.
 
 `tests/browser.mjs` checks comparison modes, material scores, search, device widths, the film, and WebGL state including a rendered pixel change. `tests/motion.mjs` checks synchronized seeking, scoring, overlays and small screens. `tests/prop.mjs` opens the original fan, checks that the guard and rotor change the displayed pixels, then closes and reopens it. Set `LAB_GPU=1` to use the full Chromium hardware path on the tested Windows configuration. Set `LAB_URL` to an existing deployment for a read-only smoke test. Some Linux Chromium builds need H.264 support. If unavailable, document any skipped media test.
 
-The [Last Dispatch guide](studies/route) covers the courier game, input timing, camera coverage, HUD tests and raw light samples. Use `npm run test:controls` without a browser to check the recipes and solvers. `npm run test:route` needs the local server and locked packages. For a new experiment keep its assumptions, resources and failure cases alongside the results.
+The [Last Dispatch guide](studies/route) covers the courier game, input timing, camera coverage, HUD tests and raw light samples. Use `npm run test:controls` without a browser to check the Node examples and solvers. `node tests/recipes.mjs --web` also loads the WebGL example in a browser. It reads the documented snippets and runs them as code. Only test trusted copies. `npm run test:route` needs the local server and locked packages. For a new experiment keep its assumptions, resources and failure cases alongside the results.
 
 The [Morning Shift guide](studies/play/rebuild.md) covers changing the renderer, rebuilding the geometry and rescoring the original PNGs. The browser checks exercise moving and settled views, shareable lighting comparisons, the starter game and depth reconstruction on the inspector. Use a hardware WebGL 2 device for the full checks.
 

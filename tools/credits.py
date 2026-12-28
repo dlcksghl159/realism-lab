@@ -10,21 +10,35 @@ PREAMBLE = """# Attribution and licenses
 ## Realism Lab
 
 - Original software and agent instructions are under the [MIT license](LICENSE).
-- Original research writing, test prompts, annotations, comparison renders, films, original Air 04 fan, BAR 05 espresso machine and Last Dispatch geometry, original Farwater models and sound effects, interactive scene layouts and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
+- Original research writing, test prompts, annotations, comparison renders, films, original Air 04 fan, BAR 05 espresso machine and Last Dispatch geometry, original Farwater models and sound effects, the Moonwinder character, mechanical assemblies, animations and sound effects, interactive scene layouts and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
 - Suggested credit for the original study material is “Realism Lab contributors, [Realism Lab](https://github.com/dlcksghl159/realism-lab), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).” Indicate changes when adapting.
 - Linked papers, publications, videos, tutorials, trademarks and product names remain with their respective owners. The research index contains links and original testing prompts. We do not include video, audio, transcripts, paper PDFs, full abstracts or third-party source code from those links.
 
 ## Third-party software and fonts
 
-[Three.js r180](https://github.com/mrdoob/three.js/releases/tag/r180) is included in the browser bundle under [MIT](docs/live/THREE-LICENSE.txt). The espresso and delivery games use the [meshoptimizer v0.22 decoder](https://github.com/zeux/meshoptimizer/tree/v0.22) bundled with Three.js under [MIT](docs/play/MESHOPT-LICENSE.txt). BAR 05 uses procedurally assembled original meshes, the CC0 sources listed under [Morning counter and gauge](#morning-counter-and-gauge) and lettering from Barlow Condensed. The browser probes are renders of the same room. Typeface files in the web demo have their own licenses.
+[Three.js r180](https://github.com/mrdoob/three.js/releases/tag/r180) is included in the browser bundle under [MIT](docs/live/THREE-LICENSE.txt). Morning Shift, Last Dispatch and Moonwinder use the [meshoptimizer v0.22 decoder](https://github.com/zeux/meshoptimizer/tree/v0.22) bundled with Three.js under [MIT](docs/play/MESHOPT-LICENSE.txt). BAR 05 uses procedurally assembled original meshes, the CC0 sources listed under [Morning counter and gauge](#morning-counter-and-gauge) and lettering from Barlow Condensed. The browser probes are renders of the same room. Typeface files in the web demo have their own licenses.
 
 | Font | Source | License |
 | --- | --- | --- |
+| Cormorant Garamond | [Catharsis Fonts](https://github.com/CatharsisFonts/Cormorant) via Fontsource | [SIL OFL](docs/fonts/cormorant-license.txt) |
 | Instrument Sans | [Instrument](https://github.com/Instrument/instrument-sans) via Fontsource | [SIL OFL](docs/fonts/instrument-license.txt) |
 | Barlow Condensed | [Jeremy Tribby](https://github.com/jpt/barlow) via Fontsource | [SIL OFL](docs/fonts/barlow-license.txt) |
 | Pretendard | [Kil Hyung-jin](https://github.com/orioncactus/pretendard) | [SIL OFL](docs/fonts/pretendard-license.txt) |
 
 The render generator runs in [Blender](https://www.blender.org/), and video encoding uses [FFmpeg](https://ffmpeg.org/). Neither executable is distributed here. Python and npm development dependencies retain their own licenses.
+
+## Moonwinder
+
+The beetle, articulated birds, cut wheels, clock, workshop, paper lights, bottles, plum flowers, lacquer inlays and animated mechanisms are original mathematical models. The films and the animated preview show the browser renderer. The [stereo sound effects](studies/moon/mix.mjs) are synthesized from game events. The moon relief, radial engraving, wear marks and shadow fields are procedural. The setting draws on several craft traditions and is fictional. It includes no museum photography, scanned clock, video still, game asset or source audio from the references.
+
+[Material processing](studies/moon/surfaces.py) verifies the [locked files](studies/assets.lock.json) from [Poly Haven](https://polyhaven.com/license), CC0 1.0. The browser and captures use these four sources.
+
+| Source | Artist | Transformation |
+| --- | --- | --- |
+| [Artist Workshop](https://polyhaven.com/a/artist_workshop) | Oliksiy Yakovlyev | Relit and filtered into an environment atlas |
+| [Wood Table Worn](https://polyhaven.com/a/wood_table_worn) | Dimitrios Savva and Rico Cilliers | Surface slopes, roughness and large wear variation |
+| [American Walnut Veneer](https://polyhaven.com/a/american_walnut_veneer) | Jenelle van Heerden | Fibres and roughness mixed with the worn wood |
+| [Leather White](https://polyhaven.com/a/leather_white) | Rob Tuytel | Recentered slopes and grain for tooling, hide and paper |
 
 ## Farwater
 

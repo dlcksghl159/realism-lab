@@ -79,8 +79,24 @@ def download(record, path):
         scratch.rename(path)
 
 
+def workshop_sources(manifest):
+    """Reuse the exact four original locks without pulling in unrelated studies."""
+    chosen = {}
+    for group, name, files in [
+        ("desk", "wood_table_worn", ("base.jpg", "normal.jpg", "rough.jpg")),
+        ("desk", "artist_workshop", ("sky.hdr",)),
+        ("bar", "american_walnut_veneer", ("base.jpg", "rough.jpg")),
+        ("filter", "leather_white", ("normal.jpg", "rough.jpg")),
+    ]:
+        original = manifest[group][name]
+        by_name = {f["path"]: f for f in original["files"]}
+        chosen[name] = {**original, "files": [by_name[file] for file in files]}
+    return chosen
+
+
 def main():
     manifest = json.loads((HERE / "assets.lock.json").read_bytes())
+    manifest["moon"] = workshop_sources(manifest)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("studies", nargs="+", choices=list(manifest))
     action = parser.add_mutually_exclusive_group()

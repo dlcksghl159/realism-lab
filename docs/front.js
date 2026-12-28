@@ -4,6 +4,14 @@ const repo = 'https://github.com/dlcksghl159/realism-lab/blob/main/'
 const guides = repo + 'skills/realism-lab/references/'
 const lessons = {
   controls: null,
+  interrupt: [
+    'Feedback',
+    'What needs a reaction first?',
+    'Trigger a warning just as an interaction prompt and caption arrive. Check which action can still save the player. Reserve a visible place for it and keep the other information available.',
+    'Replay two simultaneous cues on my smallest screen with captions and large text. Keep the urgent action legible. Test a long binding, a touch thumb and an interruption. Report hidden text, overlaps and response time.',
+    repo + 'studies/moon/navigation.md',
+    'Check simultaneous prompts',
+  ],
   interaction: [
     'Interaction',
     'Is the press still pending?',
@@ -41,8 +49,16 @@ const lessons = {
     'Where does focus return?',
     'Open a setting, change a value, cancel and close the menu. Follow the visible focus and the owner of the press at every step. Test disconnect while a stick is held.',
     'Complete the options flow using only the controller. Restore focus after Back, let a second device recover from disconnect, and check that closing the menu cannot fire a gameplay action.',
-    guides + 'hud.md#finish-with-a-device-only-route',
+    guides + 'menus.md',
     'Try a device-only playthrough',
+  ],
+  hinge: [
+    'Articulation',
+    'Do the parts clear each other halfway?',
+    'Inspect the full swing. A panel can clear a knee at both ends and still pass through it on the way. Compare two motion paths before you carve away any geometry.',
+    'Check one articulated part through a complete cycle, including imported in-between poses and the return. Measure clearance with units. Keep the silhouette and recheck the nearest joint after one change.',
+    'moonwinder.html?pair=hinge#compare',
+    'Inspect the moving lid',
   ],
   gait: [
     'Animation',
@@ -83,6 +99,14 @@ const lessons = {
     'Record alternating performance samples on a repeatable game route. Compare GPU work, full frame intervals and missed budgets. Include the worst scene, the image tradeoff and any untested hardware.',
     repo + 'studies/docks/budget.md',
     'Inspect the paired timings',
+  ],
+  framing: [
+    'Framing',
+    'Can you see more than the centre?',
+    'A clear ray to the spine can still leave a shoulder behind a prop. Check the projected outline as the camera turns. Watch how much warning you lose ahead when you raise the camera.',
+    "Sweep the player's outline across the nearest occluder in portrait and landscape. Compare the centre ray with edge visibility. Adjust framing, then measure preview time and inspect the first obstructed frame.",
+    'moonwinder.html?pair=camera#compare',
+    'Compare two camera angles',
   ],
   camera: [
     'Camera',
@@ -140,6 +164,14 @@ const lessons = {
     'mesh.html',
     'Inspect the meshes',
   ],
+  mirror: [
+    'Reflection',
+    'Does the reflection meet the foot?',
+    'Find a foot on a polished surface. A distant reflection can light the floor but miss the object touching it. Follow the reflected edge away from contact and compare a high, bright detail.',
+    'Keep roughness, light and camera fixed. Compare a distant probe with a local reflection at a contact point and a raised edge. Check which angles got worse, off-screen objects and frame cost.',
+    'moonwinder.html?pair=mirror#compare',
+    'Inspect the lacquer',
+  ],
   bounce: [
     'Lighting',
     'What reaches the shaded side?',
@@ -155,6 +187,14 @@ const lessons = {
     'Replay the same movement with history on and off. Compare the actor, its background and the first frame after it stops. Report ghosting and flicker separately.',
     'lab.html#motion',
     'Scrub the fan footage',
+  ],
+  bell: [
+    'Distraction',
+    'Did the sound arrive at the right time?',
+    'A moving player changes both the place and time of a drop. Keep one fixed and shift the other. Inspect the path around cover, the guard’s state at each ring and the next alarm.',
+    'Reproduce a missed distraction. Vary source position and tick independently. Log the path and hearing limit, then separate delivery, turning and capture. Compare with no sound across patrol phases.',
+    'moonwinder.html#bell',
+    'Move the bell by one tick',
   ],
   eyes: [
     'Memory',
@@ -253,9 +293,12 @@ for (const button of $$('[data-look]'))
       $('#showcase').dataset.mode = name
       $('#description').textContent =
         name === 'basic'
-          ? 'Direct sunlight off. The sky still lights the jacket.'
-          : 'Direct sunlight on. Look at the stripes on the sleeve.'
+          ? 'Deep focus. Look at the instruments on the shelf.'
+          : 'Shallow focus. The shelf blurs behind the beetle.'
     } catch {
+      if (button.getAttribute('aria-pressed') !== 'true') return
+      const shown = $('#showcase').dataset.mode || 'studio'
+      for (const b of $$('[data-look]')) b.setAttribute('aria-pressed', String(b.dataset.look === shown))
       $('#description').textContent = 'The comparison image could not be loaded.'
     }
   }

@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#091316" />
+    <title>Moonwinder · Inside the game · Realism Lab</title>
+    <meta
+      name="description"
+      content="Guide a clockwork beetle past two watchful owls. Play in 3D, try 353 bell timings and see how the light, lens and moving parts work."
+    />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/moonwinder.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Moonwinder · A clockwork stealth game" />
+    <meta
+      property="og:description"
+      content="Move a bell less than a millimetre. See which owl turns. Play the game and take the mechanism apart with Realism Lab."
+    />
+    <meta property="og:url" content="https://dlcksghl159.github.io/realism-lab/moonwinder.html" />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/media/moon/moonwinder.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <noscript
+      ><style>
+        .chooser,
+        #study figcaption,
+        #reveal,
+        .edge i {
+          display: none !important;
+        }
+      </style></noscript
+    >
+    <link rel="icon" type="image/svg+xml" href="mark.svg" />
+    <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="moonwinder.css" />
+    <script type="module" src="moonwinder.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#film">Skip to film and controls</a>
+    <svg class="defs" aria-hidden="true">
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" /></symbol>
+      <symbol id="start" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M5 3a1.25 1.25 0 0 1 1.8-1L22 11a1.3 1.3 0 0 1 0 2L6.8 22A1.25 1.25 0 0 1 5 21Z"
+        />
+      </symbol>
+      <symbol id="code" viewBox="0 0 24 24"><path d="m7.5 7-5 5 5 5m9-10 5 5-5 5M14 3 10 21" /></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6" /></symbol>
+      <symbol id="split" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M12 5v14" /></symbol>
+    </svg>
+    <header>
+      <div class="wrap mast">
+        <a class="brand" href="./"><i aria-hidden="true"></i>Realism Lab</a>
+        <nav aria-label="Inside the game">
+          <a href="#film">Film</a><a href="#bell">Bell timing</a> <a href="#compare">Compare</a
+          ><a href="#kit">Model kit</a>
+        </nav>
+        <a href="https://github.com/dlcksghl159/realism-lab/tree/main/web/moon" class="src"
+          ><svg aria-hidden="true"><use href="#code" /></svg>Source code</a
+        >
+      </div>
+    </header>
+    <main>
+      <section id="hero" aria-labelledby="title">
+        <picture>
+          <source media="(max-width:800px)" srcset="media/moon/square.webp" />
+          <img
+            src="media/moon/cover.webp"
+            width="2240"
+            height="1260"
+            fetchpriority="high"
+            alt="A six-legged clockwork beetle with luminous eyes and a jade shell inlaid with blossoms."
+          />
+        </picture>
+        <div class="wrap lead">
+          <div class="signature">
+            <img class="crest" alt="" src="moon/crest.svg" />
+            <h1 id="title"><img alt="Moonwinder" src="moon/wordmark.svg" width="811" height="113" /></h1>
+            <p>
+              Wind three moons. Slip past the owls.<br />
+              Wake the sky clock.
+            </p>
+          </div>
+          <div class="launch">
+            <div class="group">
+              <a class="gold" href="moon/"
+                >Play in browser <svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              <a class="ghost" href="#film" id="watch"
+                ><svg aria-hidden="true"><use href="#start" /></svg>Watch film <span>0:37</span></a
+              >
+            </div>
+            <a class="instructions" href="#keys"
+              >Keyboard, controller &amp; touch <svg aria-hidden="true"><use href="#out" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap split chapter" id="film" aria-labelledby="filmTitle">
+        <div class="story">
+          <p class="label"><i aria-hidden="true"></i> The night watch</p>
+          <h2 id="filmTitle">
+            One run,<br />
+            two cameras.
+          </h2>
+          <p>
+            A tiny bell rings behind you. The west owl turns. Can you reach the next dial before its eyes
+            light up again?
+          </p>
+          <p>
+            Switch to the player’s view at any point. Both cuts follow the same inputs, including the
+            bell you leave after 0.75 seconds.
+          </p>
+          <div class="links">
+            <a href="moon/?drop=90"
+              >Watch this run in 3D <svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+            <a href="moon/?lite"
+              >Play on lighter settings <svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="screen">
+          <div class="chooser" role="group" aria-label="Switch camera during playback">
+            <button aria-pressed="true" data-cut="film">Short film <span>0:37</span></button>
+            <button aria-pressed="false" data-cut="run">Gameplay <span>0:29</span></button>
+          </div>
+          <div class="movie">
+            <video
+              id="player"
+              width="1920"
+              height="1080"
+              preload="none"
+              playsinline
+              controls
+              poster="media/moon/film.webp"
+              src="media/moon/moonwinder.mp4"
+              aria-label="The west route with a bell, in close-up and from the player camera"
+            >
+              <track
+                default
+                kind="captions"
+                srclang="en"
+                label="English"
+                src="media/moon/moonwinder.vtt"
+              />
+            </video>
+            <button id="startFilm" hidden aria-label="Start the short film">
+              <svg aria-hidden="true"><use href="#start" /></svg>
+            </button>
+          </div>
+          <figcaption>
+            <span id="duration">In-engine capture · 1080p · 25 MB</span
+            ><a download href="media/moon/moonwinder.mp4" id="downloadFilm"
+              >Save MP4 <svg aria-hidden="true"><use href="#download" /></svg
+            ></a>
+          </figcaption>
+          <p role="status" class="notice" id="videoNote"></p>
+          <noscript><a href="media/moon/run.mp4">Open the gameplay film</a></noscript>
+        </figure>
+        <details id="keys">
+          <summary>How to play <span>WebGL 2 · 10.7 MB</span></summary>
+          <p>
+            Follow the gold arrow to a moon. Wind it with one press. While the shell is open, the owls
+            rest. Wind all three and return home. Use the desk map to choose a different moon or check
+            bell range. <strong>Explore</strong> lets you take your time without getting caught.
+          </p>
+          <div class="controls">
+            <table>
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>Keyboard</th>
+                  <th>Standard pad</th>
+                  <th>Touch</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Move</th>
+                  <td>WASD or arrows</td>
+                  <td>Stick or D-pad</td>
+                  <td>Drag pad</td>
+                </tr>
+                <tr>
+                  <th>Wind</th>
+                  <td>E or Space</td>
+                  <td>A</td>
+                  <td>Wind</td>
+                </tr>
+                <tr>
+                  <th>Quiet</th>
+                  <td>Hold Shift</td>
+                  <td>Hold LB</td>
+                  <td>Tap Quiet</td>
+                </tr>
+                <tr>
+                  <th>Bell</th>
+                  <td>Q</td>
+                  <td>X</td>
+                  <td>Bell</td>
+                </tr>
+                <tr>
+                  <th>Desk map</th>
+                  <td>M</td>
+                  <td>Y</td>
+                  <td>Arrow</td>
+                </tr>
+                <tr>
+                  <th>Photo</th>
+                  <td>P</td>
+                  <td>RB</td>
+                  <td>Camera</td>
+                </tr>
+                <tr>
+                  <th>Pause</th>
+                  <td>Esc</td>
+                  <td>Menu</td>
+                  <td>Pause</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Turn on sound effects from the title. Settings include remapping, a quiet walk toggle, solid
+            panels, larger text, captions and reduced motion. Sound is off by default.
+          </p>
+        </details>
+      </section>
+      <section id="bell" class="band chapter" aria-labelledby="bellTitle">
+        <div class="wrap split reverse">
+          <div class="story">
+            <p class="label"><i aria-hidden="true"></i> Try a game rule</p>
+            <h2 id="bellTitle">
+              Who heard<br />
+              the bell?
+            </h2>
+            <p>
+              Start at <a class="inline" href="?drop=83#bell" data-at="83">tick 83</a>. Move the bell one
+              tick later. The beetle travels less than a millimetre. That puts the east owl just outside
+              hearing range.
+            </p>
+          </div>
+          <div class="experiment">
+            <div class="desk">
+              <img
+                src="media/moon/desk.webp"
+                loading="lazy"
+                width="1440"
+                height="1020"
+                alt="The desk from above, with two sentries and a winding route past three moon dials."
+              />
+              <svg id="trace" viewBox="-48 -34 96 68" aria-hidden="true"></svg>
+            </div>
+            <div class="footrow" hidden>
+              <span>Route</span><span>First ring</span><span>Capture</span>
+            </div>
+          </div>
+          <div id="try" hidden>
+            <div class="timeline">
+              <div class="timing">
+                <label for="tick">Drop time</label>
+                <output for="tick" id="when">Tick 83</output>
+              </div>
+              <div class="rail">
+                <button aria-label="One tick earlier" id="earlier">−</button>
+                <input type="range" id="tick" min="0" max="352" step="1" value="83" />
+                <button aria-label="One tick later" id="later">+</button>
+              </div>
+              <div class="marks" role="group" aria-label="Compare a placement">
+                <button data-at="0">Start</button><button data-at="83">83</button
+                ><button data-at="84">84</button><button data-at="90">90</button
+                ><button data-at="off">No bell</button>
+              </div>
+            </div>
+            <div id="readout" role="status" aria-atomic="true">
+              <div><span>First ring</span><b id="heard"></b></div>
+              <div><span>East owl</span><b id="away"></b></div>
+              <div><span>Outcome</span><b id="end"></b></div>
+            </div>
+            <a id="follow" class="gold" href="moon/?drop=83"
+              ><svg aria-hidden="true"><use href="#start" /></svg>Watch this run in 3D</a
+            >
+          </div>
+          <p id="dataNote">
+            <a href="moon/?drop=83">Watch tick 83</a> · <a href="moon/?drop=84">Watch tick 84</a>
+          </p>
+          <div class="smallprint">
+            <p>
+              One recorded route · 120 ticks per second · 36 cm of sound travel around cover. The owls
+              ignore sounds during winding and recovery. The map shows the path up to capture or home.
+            </p>
+            <p>
+              Across four routes and 144 starting angles, a drop after 0.75 seconds saved 32 runs and
+              lost 61 compared with leaving no bell. These are scripted outcomes. Players can change
+              their path. <br /><a
+                class="read"
+                href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/timing.md"
+                >See all 576 trials <svg aria-hidden="true"><use href="#out" /></svg
+              ></a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap chapter" id="compare" aria-labelledby="compareTitle">
+        <div class="captionHead">
+          <div>
+            <p class="label"><i aria-hidden="true"></i> In the workshop</p>
+            <h2 id="compareTitle">Look closer.</h2>
+          </div>
+          <div class="chooser" role="group" aria-label="Choose a comparison">
+            <button aria-pressed="true" data-pair="focus">Focus</button>
+            <button aria-pressed="false" data-pair="mirror">Reflection</button>
+            <button aria-pressed="false" data-pair="hinge">Hinge</button>
+            <button aria-pressed="false" data-pair="camera">Camera</button>
+          </div>
+        </div>
+        <div id="study">
+          <figure>
+            <div class="wipe" id="wipe">
+              <img
+                class="after"
+                src="media/moon/focus.webp"
+                alt="The beetle's eyes in focus with a softly blurred workshop."
+                loading="lazy"
+                width="1600"
+                height="900"
+              />
+              <img
+                class="before"
+                src="media/moon/focus-deep.webp"
+                alt="The same view with the shelf and owl in sharp focus."
+                loading="lazy"
+                width="1600"
+                height="900"
+              />
+              <span id="left">Deep focus</span><span id="right">Shallow focus</span>
+              <div class="edge">
+                <i
+                  ><svg aria-hidden="true"><use href="#split" /></svg
+                ></i>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="45"
+                id="reveal"
+                aria-label="Reveal the left image"
+                aria-describedby="description"
+              />
+            </div>
+            <figcaption>
+              <button data-reveal="100">Show left</button>
+              <button data-reveal="50">Split view</button>
+              <button data-reveal="0">Show right</button>
+            </figcaption>
+          </figure>
+          <div class="story" aria-live="polite">
+            <h3 id="subject">Watch the owl behind the beetle.</h3>
+            <p id="description">
+              Only the aperture changes. Shallow focus lets the shell stand out. It also hides the
+              direction of the owl’s eyes. We keep the route sharp during play.
+            </p>
+            <a
+              class="read"
+              id="method"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/workshop.md"
+              >How it works <svg aria-hidden="true"><use href="#out" /></svg
+            ></a>
+          </div>
+        </div>
+        <p id="pairNote" class="notice" role="status"></p>
+      </section>
+
+      <section id="kit" class="chapter band" aria-labelledby="kitTitle">
+        <div class="wrap split">
+          <div class="story">
+            <p class="label"><i aria-hidden="true"></i> Open files</p>
+            <h2 id="kitTitle">Take it apart.</h2>
+            <p>
+              Bring the beetle into another engine. The model kit includes three levels of detail,
+              animated parts and checks for foot placement and clearance.
+            </p>
+            <a
+              href="https://github.com/dlcksghl159/realism-lab/releases/download/v0.10.0/moonwinder-kit.zip"
+              class="gold"
+              id="kitZip"
+              >Model kit · 15.5 MB <svg aria-hidden="true"><use href="#download" /></svg
+            ></a>
+            <div class="links">
+              <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/kit.md"
+                >Kit guide &amp; credits <svg aria-hidden="true"><use href="#out" /></svg
+              ></a>
+              <a href="./#guide"
+                >Try the Realism Lab skill <svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </div>
+          </div>
+          <a class="specimen" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/moon">
+            <img
+              alt="The open shell reveals the tiny watch movement inside the beetle. Open the research notes."
+              width="1640"
+              height="1120"
+              loading="lazy"
+              src="media/moon/opened.webp"
+            />
+            <span
+              >Explore the studies <svg aria-hidden="true"><use href="#out" /></svg
+            ></span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="./" class="brand"><i aria-hidden="true"></i>Realism Lab</a>
+      <a href="https://github.com/dlcksghl159/realism-lab/blob/main/ATTRIBUTION.md"
+        >Credits &amp; licenses</a
+      >
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

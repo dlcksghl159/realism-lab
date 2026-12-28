@@ -3,11 +3,13 @@ import { timing, moment } from './replay.js'
 import { Night } from './night.js'
 import { sites } from './dial.js'
 import { View } from './view.js'
+import { prepare } from './prepare.js'
 import { portrait, tableau } from './camera.js'
 import { audio, voices } from './foley.js'
 import { preferences } from './prefs.js'
 import { driver } from './input.js'
 import { Schedule } from './schedule.js'
+import { frameStamp } from '../../skills/realism-lab/scripts/frame.mjs'
 import { menu } from './menu.js'
 import { indicators } from './hud.js'
 import { booth } from './photo.js'
@@ -354,6 +356,7 @@ function loop(time) {
     }
     if (!manual && !document.hidden) {
       input.poll(time)
+      time = frameStamp(previous, time, previous || performance.now())
       const running = !panel.open && !photoFrom
       const elapsed = previous && running ? Math.max(0, time - previous) : 0
       previous = running ? time : 0
@@ -416,6 +419,8 @@ async function open() {
   view.renderer.debug.onShaderError = () => {
     throw Error('Shader compilation failed')
   }
+  if (!software) await prepare(view)
+  if (failed) return false
   const drop = timing(query.get('drop'))
   if (drop) run('play', drop)
   render()

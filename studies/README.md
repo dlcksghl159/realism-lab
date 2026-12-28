@@ -4,6 +4,10 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [Did the bell help you escape?](moon/) | 353 [positions and times](moon/timing.md), then 576 paired starts in five conditions | Keep the same route and leave the bell at home |
+| [Can I get back to the first button?](moon/navigation.md) | Directional focus, slider exits, caption positions and menu layouts | Enlarge text, change the binding and turn the screen sideways |
+| [Does the knee fit under the lid?](moon/fit.md) | Posed geometry, animated GLBs and [two engine imports](moon/ports.md) | Sample between keys and change the mesh budget |
+| [Why did a fresh run skip ahead?](moon/start.md) | 32 new browser processes and a [frame interval study](moon/pace.md) | Delay the first frame or run with different shader support |
 | [Which door did that sound come through?](echo/) | 34,000 paths, 480 motion clips and 3,456 Web Audio event slots | Turn the listener and close the winning door |
 | [Can nine rays miss the whole target?](watch/sight.md) | 384 unseen views, 18,432 new rail masks and six complete orbits | Test a different spacing and rotate across a view boundary |
 | [Why did I get caught behind cover?](watch/notice.md) | 264,960 meter trials and as many event refreshes | Expose the target one tick short of detection, then delay a shutter signal |

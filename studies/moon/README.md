@@ -1,6 +1,22 @@
 # Moonwinder
 
-A wind-up beetle crosses a clockmaker’s bench after closing time. Wake the sleeping sky without drawing the watcher's eye. This is an original 3D game under construction. The work starts with a question for the [skill](../../skills/realism-lab). Which details still help once the player has to steer?
+A wind-up beetle crosses a clockmaker’s bench after closing time. Wake the sleeping sky without drawing the watcher's eye. Which details still help once the player has to steer?
+
+[**Play Moonwinder**](https://dlcksghl159.github.io/realism-lab/moon/) · [Watch the short film](https://dlcksghl159.github.io/realism-lab/moonwinder.html#film) · [Follow the same inputs in play](https://dlcksghl159.github.io/realism-lab/moonwinder.html#run) · [Rebuild the game](workshop.md) · [Open the skill](../../skills/realism-lab)
+
+## One tick, two outcomes
+
+[Place the bell at tick 83](https://dlcksghl159.github.io/realism-lab/moonwinder.html?drop=83#bell). Before moving to 84, guess which owl will turn and whether you will get home. Then try the same run without a bell. The [timing study](timing.md) separates the location of the sound from the time it rings.
+
+| If you are working on… | Start with | Change one condition |
+| --- | --- | --- |
+| Input | [A press between frames](pulse.md) | Delay delivery while keeping the physical press fixed. |
+| UI | [Returning through a menu](navigation.md) | Reverse direction at a slider. Put a caption on the same side as the next target. |
+| Camera | [The view around a corner](framing.md) | Turn a wide screen upright. Keep the player and owl in sight. |
+| Art | [Lighting the bench](workshop.md) | [Close the aperture](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=focus#compare) and try to read the gaze. |
+| Performance | [Frame intervals](pace.md) and [cold starts](start.md) | Start the clock before the first frame. Check the first position as well as the wait. |
+
+## Inside the case
 
 | [![Closed wind-up beetle with a watch and six sprung feet.](../../docs/media/moon/beetle.webp)](fit.md) | [![The covers rise above the knees to expose a train of wheels.](../../docs/media/moon/opened.webp)](fit.md) |
 | --- | --- |

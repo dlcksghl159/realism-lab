@@ -50,9 +50,13 @@ import { radialBounds, radialGap } from './scripts/shells.mjs'
 
 // Example data in metres. Use an allowance suited to the asset and precision.
 const allowance = 0.0001
+const pivot = [0, 0, 0]
+// One triangle per part for the example. Supply all faces from each real mesh.
+const ball = { xyz: [0.01,0,0, 0,0.01,0, 0,0,0.01], indices: [0,1,2] }
+const guard = { xyz: [0.02,0,0, 0.02,0.01,0, 0.02,0,0.01], indices: [0,1,2] }
 const inside = radialBounds(ball.xyz, ball.indices, pivot, allowance)
 const outside = radialBounds(guard.xyz, guard.indices, pivot, allowance)
-console.log(radialGap(inside, outside), inside.hiFace, outside.loFace)
+console.assert(Math.abs(radialGap(inside, outside) - 0.0098) < 1e-10)
 ```
 
 A vertex-only test can miss a face cutting through the ball. The script bounds the **whole** face using its box and its projections onto a common direction. Optional last argument `(face, a, b, c) => boolean` skips a triangle by its face number or vertex indices. Inspect `omitted` and `kept`. A closed solid occupying the center may still contain an inner object without a surface crossing. Check that the empty space really is hollow.

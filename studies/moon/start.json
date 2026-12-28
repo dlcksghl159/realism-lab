@@ -1,0 +1,969 @@
+{
+  "processes": 32,
+  "distinct": {
+    "west": 1,
+    "title": 1
+  },
+  "medians": {
+    "west": {
+      "A": {
+        "ready_ms": 7538.2,
+        "heartbeat_gap_ms": 7461.35,
+        "first_age_ms": 7358.2,
+        "second_step": 12.0,
+        "first_two_entries_ms": 9.8,
+        "longest_callback_ms": 7.7,
+        "second_error": 11.0,
+        "max_early": 12.0,
+        "max_late": 0.0,
+        "end_error": 7.0
+      },
+      "B": {
+        "ready_ms": 7278.7,
+        "heartbeat_gap_ms": 7269.65,
+        "first_age_ms": 7105.5,
+        "second_step": 0.0,
+        "first_two_entries_ms": 9.9,
+        "longest_callback_ms": 5.1,
+        "second_error": -1.0,
+        "max_early": 0.0,
+        "max_late": 11.0,
+        "end_error": -7.0
+      },
+      "C": {
+        "ready_ms": 3355.25,
+        "heartbeat_gap_ms": 407.3,
+        "first_age_ms": 381.65,
+        "second_step": 12.0,
+        "first_two_entries_ms": 7.8,
+        "longest_callback_ms": 5.45,
+        "second_error": 12.0,
+        "max_early": 12.0,
+        "max_late": 0.0,
+        "end_error": 12.0
+      },
+      "D": {
+        "ready_ms": 3512.7,
+        "heartbeat_gap_ms": 403.1,
+        "first_age_ms": 380.1,
+        "second_step": 0.0,
+        "first_two_entries_ms": 7.95,
+        "longest_callback_ms": 5.65,
+        "second_error": 0.0,
+        "max_early": 0.0,
+        "max_late": 2.0,
+        "end_error": 0.0
+      }
+    },
+    "title": {
+      "A": {
+        "ready_ms": 5813.95,
+        "heartbeat_gap_ms": 5805.8,
+        "first_age_ms": 5670.65,
+        "second_step": 0.0,
+        "first_two_entries_ms": 10.1,
+        "longest_callback_ms": 4.65
+      },
+      "B": {
+        "ready_ms": 5947.95,
+        "heartbeat_gap_ms": 5875.15,
+        "first_age_ms": 5791.45,
+        "second_step": 0.0,
+        "first_two_entries_ms": 9.75,
+        "longest_callback_ms": 5.0
+      },
+      "C": {
+        "ready_ms": 3962.6,
+        "heartbeat_gap_ms": 787.25,
+        "first_age_ms": 769.65,
+        "second_step": 0.0,
+        "first_two_entries_ms": 8.15,
+        "longest_callback_ms": 4.7
+      },
+      "D": {
+        "ready_ms": 3766.3,
+        "heartbeat_gap_ms": 783.85,
+        "first_age_ms": 765.85,
+        "second_step": 0.0,
+        "first_two_entries_ms": 8.05,
+        "longest_callback_ms": 4.4
+      }
+    }
+  },
+  "paired": {
+    "west": {
+      "AB": {
+        "ready_ms": {
+          "median": -238.05,
+          "largest": -40.2,
+          "first": -416.7
+        },
+        "heartbeat_gap_ms": {
+          "median": -167.2,
+          "largest": -39.4,
+          "first": -255.1
+        },
+        "first_age_ms": {
+          "median": -212.5,
+          "largest": 33.7,
+          "first": -439.9
+        },
+        "second_step": {
+          "median": -12.0,
+          "largest": -12,
+          "first": -12
+        },
+        "first_two_entries_ms": {
+          "median": 0.45,
+          "largest": 3.8,
+          "first": 3.8
+        },
+        "longest_callback_ms": {
+          "median": -1.95,
+          "largest": -0.8,
+          "first": -0.8
+        },
+        "second_error": {
+          "median": -12.0,
+          "largest": -12,
+          "first": -13
+        },
+        "max_early": {
+          "median": -12.0,
+          "largest": -12,
+          "first": -14
+        },
+        "max_late": {
+          "median": 11.0,
+          "largest": 16,
+          "first": 6
+        },
+        "end_error": {
+          "median": -14.0,
+          "largest": -11,
+          "first": -17
+        }
+      },
+      "CD": {
+        "ready_ms": {
+          "median": 76.15,
+          "largest": 261.5,
+          "first": 56.1
+        },
+        "heartbeat_gap_ms": {
+          "median": -9.6,
+          "largest": 46.2,
+          "first": -7.5
+        },
+        "first_age_ms": {
+          "median": -1.85,
+          "largest": 14.9,
+          "first": -7.4
+        },
+        "second_step": {
+          "median": -12.0,
+          "largest": -12,
+          "first": -12
+        },
+        "first_two_entries_ms": {
+          "median": 0.95,
+          "largest": 1.6,
+          "first": 0.5
+        },
+        "longest_callback_ms": {
+          "median": 0.2,
+          "largest": 0.8,
+          "first": 0.8
+        },
+        "second_error": {
+          "median": -12.0,
+          "largest": -12,
+          "first": -12
+        },
+        "max_early": {
+          "median": -12.0,
+          "largest": -12,
+          "first": -14
+        },
+        "max_late": {
+          "median": 2.0,
+          "largest": 2,
+          "first": 1
+        },
+        "end_error": {
+          "median": -12.5,
+          "largest": -11,
+          "first": -13
+        }
+      },
+      "AC": {
+        "ready_ms": {
+          "median": -4182.95,
+          "largest": -3270.9,
+          "first": -4462.1
+        },
+        "heartbeat_gap_ms": {
+          "median": -7064.6,
+          "largest": -6770.8,
+          "first": -7122.4
+        },
+        "first_age_ms": {
+          "median": -6978.2,
+          "largest": -6650.4,
+          "first": -7143.7
+        },
+        "second_step": {
+          "median": 0.0,
+          "largest": 0,
+          "first": 0
+        },
+        "first_two_entries_ms": {
+          "median": -2.3,
+          "largest": 1.5,
+          "first": 1.5
+        },
+        "longest_callback_ms": {
+          "median": -1.6,
+          "largest": -0.3,
+          "first": -0.3
+        },
+        "second_error": {
+          "median": 1.0,
+          "largest": 1,
+          "first": 0
+        },
+        "max_early": {
+          "median": 0.0,
+          "largest": 0,
+          "first": 0
+        },
+        "max_late": {
+          "median": 0.0,
+          "largest": 0,
+          "first": 0
+        },
+        "end_error": {
+          "median": 5.0,
+          "largest": 8,
+          "first": 0
+        }
+      },
+      "BD": {
+        "ready_ms": {
+          "median": -3766.05,
+          "largest": -3513.0,
+          "first": -3989.3
+        },
+        "heartbeat_gap_ms": {
+          "median": -6871.95,
+          "largest": -6763.2,
+          "first": -6874.8
+        },
+        "first_age_ms": {
+          "median": -6725.4,
+          "largest": -6669.2,
+          "first": -6711.2
+        },
+        "second_step": {
+          "median": 0.0,
+          "largest": 0,
+          "first": 0
+        },
+        "first_two_entries_ms": {
+          "median": -1.6,
+          "largest": -0.3,
+          "first": -1.8
+        },
+        "longest_callback_ms": {
+          "median": 0.55,
+          "largest": 1.3,
+          "first": 1.3
+        },
+        "second_error": {
+          "median": 1.0,
+          "largest": 1,
+          "first": 1
+        },
+        "max_early": {
+          "median": 0.0,
+          "largest": 0,
+          "first": 0
+        },
+        "max_late": {
+          "median": -9.0,
+          "largest": -5,
+          "first": -5
+        },
+        "end_error": {
+          "median": 7.0,
+          "largest": 14,
+          "first": 4
+        }
+      },
+      "AD": {
+        "ready_ms": {
+          "median": -4004.1,
+          "largest": -3553.2,
+          "first": -4406.0
+        },
+        "heartbeat_gap_ms": {
+          "median": -7045.25,
+          "largest": -6802.6,
+          "first": -7129.9
+        },
+        "first_age_ms": {
+          "median": -6982.1,
+          "largest": -6635.5,
+          "first": -7151.1
+        },
+        "second_step": {
+          "median": -12.0,
+          "largest": -12,
+          "first": -12
+        },
+        "first_two_entries_ms": {
+          "median": -1.5,
+          "largest": 2.0,
+          "first": 2.0
+        },
+        "longest_callback_ms": {
+          "median": -2.05,
+          "largest": 0.5,
+          "first": 0.5
+        },
+        "second_error": {
+          "median": -11.5,
+          "largest": -11,
+          "first": -12
+        },
+        "max_early": {
+          "median": -12.0,
+          "largest": -12,
+          "first": -14
+        },
+        "max_late": {
+          "median": 2.0,
+          "largest": 2,
+          "first": 1
+        },
+        "end_error": {
+          "median": -7.5,
+          "largest": -3,
+          "first": -13
+        }
+      }
+    },
+    "title": {
+      "AB": {
+        "ready_ms": {
+          "median": 124.35,
+          "largest": 521.6,
+          "first": 521.6
+        },
+        "heartbeat_gap_ms": {
+          "median": 59.8,
+          "largest": 379.6,
+          "first": 379.6
+        },
+        "first_age_ms": {
+          "median": 120.8,
+          "largest": 511.0,
+          "first": 511.0
+        },
+        "second_step": {
+          "median": 0.0,
+          "largest": 0,
+          "first": 0
+        },
+        "first_two_entries_ms": {
+          "median": -0.5,
+          "largest": 4.0,
+          "first": -2.3
+        },
+        "longest_callback_ms": {
+          "median": 0.3,
+          "largest": 0.5,
+          "first": 0.2
+        }
+      },
+      "CD": {
+        "ready_ms": {
+          "median": -140.4,
+          "largest": 261.5,
+          "first": 261.5
+        },
+        "heartbeat_gap_ms": {
+          "median": -4.55,
+          "largest": 12.2,
+          "first": 5.6
+        },
+        "first_age_ms": {
+          "median": -4.85,
+          "largest": 12.0,
+          "first": 5.5
+        },
+        "second_step": {
+          "median": 0.0,
+          "largest": 0,
+          "first": 0
+        },
+        "first_two_entries_ms": {
+          "median": -0.1,
+          "largest": 1.9,
+          "first": -0.3
+        },
+        "longest_callback_ms": {
+          "median": -0.4,
+          "largest": 0.3,
+          "first": -0.3
+        }
+      },
+      "AC": {
+        "ready_ms": {
+          "median": -1909.85,
+          "largest": -1568.2,
+          "first": -1998.5
+        },
+        "heartbeat_gap_ms": {
+          "median": -5010.55,
+          "largest": -4872.6,
+          "first": -4872.6
+        },
+        "first_age_ms": {
+          "median": -4893.35,
+          "largest": -4756.4,
+          "first": -4756.4
+        },
+        "second_step": {
+          "median": 0.0,
+          "largest": 0,
+          "first": 0
+        },
+        "first_two_entries_ms": {
+          "median": -1.8,
+          "largest": -0.9,
+          "first": -2.3
+        },
+        "longest_callback_ms": {
+          "median": 0.05,
+          "largest": 1.0,
+          "first": 0.2
+        }
+      },
+      "BD": {
+        "ready_ms": {
+          "median": -2178.15,
+          "largest": -1992.2,
+          "first": -2258.6
+        },
+        "heartbeat_gap_ms": {
+          "median": -5091.3,
+          "largest": -4951.3,
+          "first": -5246.6
+        },
+        "first_age_ms": {
+          "median": -5034.0,
+          "largest": -4774.8,
+          "first": -5261.9
+        },
+        "second_step": {
+          "median": 0.0,
+          "largest": 0,
+          "first": 0
+        },
+        "first_two_entries_ms": {
+          "median": -1.7,
+          "largest": 1.4,
+          "first": -0.3
+        },
+        "longest_callback_ms": {
+          "median": -0.7,
+          "largest": -0.3,
+          "first": -0.3
+        }
+      },
+      "AD": {
+        "ready_ms": {
+          "median": -2047.65,
+          "largest": -1737.0,
+          "first": -1737.0
+        },
+        "heartbeat_gap_ms": {
+          "median": -5030.3,
+          "largest": -4867.0,
+          "first": -4867.0
+        },
+        "first_age_ms": {
+          "median": -4913.2,
+          "largest": -4750.9,
+          "first": -4750.9
+        },
+        "second_step": {
+          "median": 0.0,
+          "largest": 0,
+          "first": 0
+        },
+        "first_two_entries_ms": {
+          "median": -2.05,
+          "largest": 0.2,
+          "first": -2.6
+        },
+        "longest_callback_ms": {
+          "median": -0.35,
+          "largest": -0.1,
+          "first": -0.1
+        }
+      }
+    }
+  },
+  "observations": [
+    {
+      "key": "A",
+      "block": 1,
+      "mode": "west",
+      "ready_ms": 7699.0,
+      "heartbeat_gap_ms": 7528.5,
+      "callbacks": 44,
+      "first_age_ms": 7532.2,
+      "second_step": 12,
+      "first_two_entries_ms": 6.0,
+      "longest_callback_ms": 5.4,
+      "second_error": 12,
+      "max_early": 14,
+      "max_late": 0,
+      "end_error": 13
+    },
+    {
+      "key": "B",
+      "block": 1,
+      "mode": "west",
+      "ready_ms": 7282.3,
+      "heartbeat_gap_ms": 7273.4,
+      "callbacks": 50,
+      "first_age_ms": 7092.3,
+      "second_step": 0,
+      "first_two_entries_ms": 9.8,
+      "longest_callback_ms": 4.6,
+      "second_error": -1,
+      "max_early": 0,
+      "max_late": 6,
+      "end_error": -4
+    },
+    {
+      "key": "D",
+      "block": 1,
+      "mode": "west",
+      "ready_ms": 3293.0,
+      "heartbeat_gap_ms": 398.6,
+      "callbacks": 55,
+      "first_age_ms": 381.1,
+      "second_step": 0,
+      "first_two_entries_ms": 8.0,
+      "longest_callback_ms": 5.9,
+      "second_error": 0,
+      "max_early": 0,
+      "max_late": 1,
+      "end_error": 0
+    },
+    {
+      "key": "C",
+      "block": 1,
+      "mode": "west",
+      "ready_ms": 3236.9,
+      "heartbeat_gap_ms": 406.1,
+      "callbacks": 49,
+      "first_age_ms": 388.5,
+      "second_step": 12,
+      "first_two_entries_ms": 7.5,
+      "longest_callback_ms": 5.1,
+      "second_error": 12,
+      "max_early": 14,
+      "max_late": 0,
+      "end_error": 13
+    },
+    {
+      "key": "B",
+      "block": 2,
+      "mode": "west",
+      "ready_ms": 7275.1,
+      "heartbeat_gap_ms": 7265.9,
+      "callbacks": 48,
+      "first_age_ms": 7118.7,
+      "second_step": 0,
+      "first_two_entries_ms": 10.0,
+      "longest_callback_ms": 5.1,
+      "second_error": -1,
+      "max_early": 0,
+      "max_late": 16,
+      "end_error": -15
+    },
+    {
+      "key": "C",
+      "block": 2,
+      "mode": "west",
+      "ready_ms": 3262.6,
+      "heartbeat_gap_ms": 408.5,
+      "callbacks": 49,
+      "first_age_ms": 390.6,
+      "second_step": 12,
+      "first_two_entries_ms": 8.1,
+      "longest_callback_ms": 5.8,
+      "second_error": 12,
+      "max_early": 12,
+      "max_late": 0,
+      "end_error": 12
+    },
+    {
+      "key": "A",
+      "block": 2,
+      "mode": "west",
+      "ready_ms": 7671.3,
+      "heartbeat_gap_ms": 7662.3,
+      "callbacks": 45,
+      "first_age_ms": 7472.8,
+      "second_step": 12,
+      "first_two_entries_ms": 11.0,
+      "longest_callback_ms": 6.9,
+      "second_error": 11,
+      "max_early": 12,
+      "max_late": 0,
+      "end_error": 9
+    },
+    {
+      "key": "D",
+      "block": 2,
+      "mode": "west",
+      "ready_ms": 3358.8,
+      "heartbeat_gap_ms": 396.8,
+      "callbacks": 57,
+      "first_age_ms": 379.1,
+      "second_step": 0,
+      "first_two_entries_ms": 9.7,
+      "longest_callback_ms": 5.8,
+      "second_error": -1,
+      "max_early": 0,
+      "max_late": 2,
+      "end_error": -1
+    },
+    {
+      "key": "C",
+      "block": 3,
+      "mode": "west",
+      "ready_ms": 3447.9,
+      "heartbeat_gap_ms": 387.4,
+      "callbacks": 50,
+      "first_age_ms": 369.4,
+      "second_step": 12,
+      "first_two_entries_ms": 8.3,
+      "longest_callback_ms": 5.1,
+      "second_error": 12,
+      "max_early": 12,
+      "max_late": 0,
+      "end_error": 11
+    },
+    {
+      "key": "D",
+      "block": 3,
+      "mode": "west",
+      "ready_ms": 3709.4,
+      "heartbeat_gap_ms": 433.6,
+      "callbacks": 57,
+      "first_age_ms": 373.1,
+      "second_step": 0,
+      "first_two_entries_ms": 7.9,
+      "longest_callback_ms": 5.5,
+      "second_error": 0,
+      "max_early": 0,
+      "max_late": 2,
+      "end_error": 0
+    },
+    {
+      "key": "B",
+      "block": 3,
+      "mode": "west",
+      "ready_ms": 7325.2,
+      "heartbeat_gap_ms": 7314.9,
+      "callbacks": 49,
+      "first_age_ms": 7172.7,
+      "second_step": 0,
+      "first_two_entries_ms": 9.3,
+      "longest_callback_ms": 5.1,
+      "second_error": -1,
+      "max_early": 0,
+      "max_late": 14,
+      "end_error": -8
+    },
+    {
+      "key": "A",
+      "block": 3,
+      "mode": "west",
+      "ready_ms": 7405.1,
+      "heartbeat_gap_ms": 7394.2,
+      "callbacks": 44,
+      "first_age_ms": 7243.6,
+      "second_step": 12,
+      "first_two_entries_ms": 10.0,
+      "longest_callback_ms": 8.5,
+      "second_error": 11,
+      "max_early": 12,
+      "max_late": 0,
+      "end_error": 3
+    },
+    {
+      "key": "D",
+      "block": 4,
+      "mode": "west",
+      "ready_ms": 3666.6,
+      "heartbeat_gap_ms": 407.6,
+      "callbacks": 57,
+      "first_age_ms": 389.7,
+      "second_step": 0,
+      "first_two_entries_ms": 7.9,
+      "longest_callback_ms": 4.6,
+      "second_error": 0,
+      "max_early": 0,
+      "max_late": 2,
+      "end_error": 0
+    },
+    {
+      "key": "A",
+      "block": 4,
+      "mode": "west",
+      "ready_ms": 7219.8,
+      "heartbeat_gap_ms": 7210.2,
+      "callbacks": 44,
+      "first_age_ms": 7025.2,
+      "second_step": 12,
+      "first_two_entries_ms": 9.6,
+      "longest_callback_ms": 9.3,
+      "second_error": 11,
+      "max_early": 12,
+      "max_late": 0,
+      "end_error": 5
+    },
+    {
+      "key": "C",
+      "block": 4,
+      "mode": "west",
+      "ready_ms": 3948.9,
+      "heartbeat_gap_ms": 439.4,
+      "callbacks": 50,
+      "first_age_ms": 374.8,
+      "second_step": 12,
+      "first_two_entries_ms": 6.5,
+      "longest_callback_ms": 7.2,
+      "second_error": 12,
+      "max_early": 12,
+      "max_late": 0,
+      "end_error": 12
+    },
+    {
+      "key": "B",
+      "block": 4,
+      "mode": "west",
+      "ready_ms": 7179.6,
+      "heartbeat_gap_ms": 7170.8,
+      "callbacks": 51,
+      "first_age_ms": 7058.9,
+      "second_step": 0,
+      "first_two_entries_ms": 11.2,
+      "longest_callback_ms": 7.2,
+      "second_error": -1,
+      "max_early": 0,
+      "max_late": 8,
+      "end_error": -6
+    },
+    {
+      "key": "A",
+      "block": 1,
+      "mode": "title",
+      "ready_ms": 5679.9,
+      "heartbeat_gap_ms": 5670.1,
+      "callbacks": 46,
+      "first_age_ms": 5536.2,
+      "second_step": 0,
+      "first_two_entries_ms": 10.4,
+      "longest_callback_ms": 4.5
+    },
+    {
+      "key": "B",
+      "block": 1,
+      "mode": "title",
+      "ready_ms": 6201.5,
+      "heartbeat_gap_ms": 6049.7,
+      "callbacks": 58,
+      "first_age_ms": 6047.2,
+      "second_step": 0,
+      "first_two_entries_ms": 8.1,
+      "longest_callback_ms": 4.7
+    },
+    {
+      "key": "D",
+      "block": 1,
+      "mode": "title",
+      "ready_ms": 3942.9,
+      "heartbeat_gap_ms": 803.1,
+      "callbacks": 59,
+      "first_age_ms": 785.3,
+      "second_step": 0,
+      "first_two_entries_ms": 7.8,
+      "longest_callback_ms": 4.4
+    },
+    {
+      "key": "C",
+      "block": 1,
+      "mode": "title",
+      "ready_ms": 3681.4,
+      "heartbeat_gap_ms": 797.5,
+      "callbacks": 59,
+      "first_age_ms": 779.8,
+      "second_step": 0,
+      "first_two_entries_ms": 8.1,
+      "longest_callback_ms": 4.7
+    },
+    {
+      "key": "B",
+      "block": 2,
+      "mode": "title",
+      "ready_ms": 5723.3,
+      "heartbeat_gap_ms": 5713.6,
+      "callbacks": 48,
+      "first_age_ms": 5565.8,
+      "second_step": 0,
+      "first_two_entries_ms": 11.4,
+      "longest_callback_ms": 5.0
+    },
+    {
+      "key": "C",
+      "block": 2,
+      "mode": "title",
+      "ready_ms": 3569.6,
+      "heartbeat_gap_ms": 777.0,
+      "callbacks": 59,
+      "first_age_ms": 759.5,
+      "second_step": 0,
+      "first_two_entries_ms": 8.2,
+      "longest_callback_ms": 4.7
+    },
+    {
+      "key": "A",
+      "block": 2,
+      "mode": "title",
+      "ready_ms": 5815.9,
+      "heartbeat_gap_ms": 5808.3,
+      "callbacks": 42,
+      "first_age_ms": 5658.9,
+      "second_step": 0,
+      "first_two_entries_ms": 10.1,
+      "longest_callback_ms": 4.8
+    },
+    {
+      "key": "D",
+      "block": 2,
+      "mode": "title",
+      "ready_ms": 3731.1,
+      "heartbeat_gap_ms": 762.3,
+      "callbacks": 59,
+      "first_age_ms": 744.3,
+      "second_step": 0,
+      "first_two_entries_ms": 8.3,
+      "longest_callback_ms": 4.2
+    },
+    {
+      "key": "C",
+      "block": 3,
+      "mode": "title",
+      "ready_ms": 4370.2,
+      "heartbeat_gap_ms": 766.8,
+      "callbacks": 54,
+      "first_age_ms": 749.1,
+      "second_step": 0,
+      "first_two_entries_ms": 6.6,
+      "longest_callback_ms": 4.7
+    },
+    {
+      "key": "D",
+      "block": 3,
+      "mode": "title",
+      "ready_ms": 3644.9,
+      "heartbeat_gap_ms": 779.0,
+      "callbacks": 59,
+      "first_age_ms": 761.1,
+      "second_step": 0,
+      "first_two_entries_ms": 8.5,
+      "longest_callback_ms": 5.0
+    },
+    {
+      "key": "B",
+      "block": 3,
+      "mode": "title",
+      "ready_ms": 5742.6,
+      "heartbeat_gap_ms": 5732.7,
+      "callbacks": 46,
+      "first_age_ms": 5535.9,
+      "second_step": 0,
+      "first_two_entries_ms": 12.3,
+      "longest_callback_ms": 6.0
+    },
+    {
+      "key": "A",
+      "block": 3,
+      "mode": "title",
+      "ready_ms": 6191.4,
+      "heartbeat_gap_ms": 6112.1,
+      "callbacks": 51,
+      "first_age_ms": 5795.8,
+      "second_step": 0,
+      "first_two_entries_ms": 8.3,
+      "longest_callback_ms": 5.6
+    },
+    {
+      "key": "D",
+      "block": 4,
+      "mode": "title",
+      "ready_ms": 3801.5,
+      "heartbeat_gap_ms": 788.7,
+      "callbacks": 59,
+      "first_age_ms": 770.6,
+      "second_step": 0,
+      "first_two_entries_ms": 7.8,
+      "longest_callback_ms": 4.4
+    },
+    {
+      "key": "A",
+      "block": 4,
+      "mode": "title",
+      "ready_ms": 5812.0,
+      "heartbeat_gap_ms": 5803.3,
+      "callbacks": 46,
+      "first_age_ms": 5682.4,
+      "second_step": 0,
+      "first_two_entries_ms": 10.1,
+      "longest_callback_ms": 4.5
+    },
+    {
+      "key": "C",
+      "block": 4,
+      "mode": "title",
+      "ready_ms": 4243.8,
+      "heartbeat_gap_ms": 813.5,
+      "callbacks": 50,
+      "first_age_ms": 795.1,
+      "second_step": 0,
+      "first_two_entries_ms": 9.2,
+      "longest_callback_ms": 5.5
+    },
+    {
+      "key": "B",
+      "block": 4,
+      "mode": "title",
+      "ready_ms": 6153.3,
+      "heartbeat_gap_ms": 6017.6,
+      "callbacks": 54,
+      "first_age_ms": 6017.1,
+      "second_step": 0,
+      "first_two_entries_ms": 6.4,
+      "longest_callback_ms": 5.0
+    }
+  ]
+}

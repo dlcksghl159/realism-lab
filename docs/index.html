@@ -6,7 +6,7 @@
     <title>Realism Lab · Build 3D games that feel real</title>
     <meta
       name="description"
-      content="An open agent skill for building 3D games. Play a small game, change its lighting and try a practical fix for controls, cameras, HUDs or materials."
+      content="An open agent skill for 3D games. Play four small games and try fixes for movement, animation, camera, UI, sound and lighting."
     />
     <meta name="theme-color" content="#10110f" />
     <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/" />
@@ -15,14 +15,14 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:description"
-      content="Play Farwater in Godot. Compare six changes to one lake crossing, then try the techniques in your game."
+      content="Play Moonwinder. Switch lenses, move a decoy by a millimetre and try the same tests in your own game."
     />
     <meta
       property="og:image"
-      content="https://dlcksghl159.github.io/realism-lab/media/harbor/realism-lab.jpg"
+      content="https://dlcksghl159.github.io/realism-lab/media/moon/realism-lab.jpg"
     />
-    <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="640" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="800" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="mark.svg" type="image/svg+xml" />
     <script>
@@ -78,19 +78,19 @@
       </div>
     </header>
     <main>
-      <section id="showcase" aria-label="Farwater interactive sunlight comparison">
+      <section id="showcase" aria-label="Moonwinder lens comparison">
         <div class="room">
           <img
             id="studio"
-            src="media/harbor/portrait-b.webp"
+            src="media/moon/cover.webp"
             width="2240"
             height="1260"
             fetchpriority="high"
-            alt="A deckhand in a yellow jacket looks across a mountain lake in Farwater."
+            alt="A clockwork beetle stands on a watchmaker’s desk. The brass and enamel are in focus."
           />
           <img
             id="basic"
-            src="media/harbor/portrait-a.webp"
+            src="media/moon/cover-deep.webp"
             width="2240"
             height="1260"
             fetchpriority="low"
@@ -103,25 +103,23 @@
             <p class="eyebrow"><i></i> Open source agent skill</p>
             <h1>Build 3D games<br />that <em>feel real.</em></h1>
             <p class="intro">
-              Leap from a moving boat and light a beacon. See how the controls, camera and light work
-              together, then try the techniques in your game.
+              Give your coding agent a field guide to movement, cameras, UI and light. See the techniques at work in four playable games.
             </p>
             <div class="row">
-              <a class="primary btn" href="harbor/"
-                ><svg><use href="#triangle" /></svg>Play Farwater</a
+              <a class="primary btn" href="moon/"
+                ><svg><use href="#triangle" /></svg>Play Moonwinder</a
               >
-              <a class="watch" href="media/harbor/farwater.mp4"
-                ><span>Watch film</span><small>0:26</small></a
+              <a class="watch" href="media/moon/moonwinder.mp4"
+                ><span>Watch film</span><small>0:37</small></a
               >
             </div>
           </div>
-          <div class="switch" role="group" aria-label="Compare the same frame with different lighting">
-            <span>Direct sunlight</span>
+          <div class="switch" role="group" aria-label="Compare the same frame with different apertures">
+            <span>Lens focus</span>
             <div>
-              <button data-look="basic" aria-pressed="false" aria-label="Hide direct sunlight">
-                Shade</button
-              ><button data-look="studio" aria-pressed="true" aria-label="Show direct sunlight">
-                Sun
+              <button data-look="basic" aria-pressed="false" aria-label="Show deep focus">Deep</button
+              ><button data-look="studio" aria-pressed="true" aria-label="Show shallow focus">
+                Shallow
               </button>
             </div>
           </div>
@@ -163,6 +161,15 @@
                 My jump never happens.<svg><use href="#next" /></svg>
               </button>
               <button
+                data-page="interrupt"
+                data-group="play"
+                data-still="moon/run"
+                aria-pressed="false"
+                aria-controls="recipe"
+              >
+                Two warnings cover each other.<svg><use href="#next" /></svg>
+              </button>
+              <button
                 data-page="interaction"
                 data-group="play"
                 data-still="harbor/transfer"
@@ -197,6 +204,16 @@
                 aria-controls="recipe"
               >
                 Players miss the goal.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="framing"
+                data-group="ui"
+                data-still="moon/frame-blocked45"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A prop hides the player.<svg><use href="#next" /></svg>
               </button>
               <button
                 data-page="camera"
@@ -241,12 +258,22 @@
               <button
                 data-page="focus"
                 data-group="ui"
-                data-still="route/crossing"
+                data-still="moon/desk"
                 aria-pressed="false"
                 aria-controls="recipe"
                 hidden
               >
                 I get stuck in a menu.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="hinge"
+                data-group="world"
+                data-still="moon/open"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Armor clips mid-animation.<svg><use href="#next" /></svg>
               </button>
               <button
                 data-page="gait"
@@ -299,6 +326,16 @@
                 The skyline loses its shape.<svg><use href="#next" /></svg>
               </button>
               <button
+                data-page="mirror"
+                data-group="graphics"
+                data-still="moon/mirror-coat"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Reflections look painted on.<svg><use href="#next" /></svg>
+              </button>
+              <button
                 data-page="bounce"
                 data-group="graphics"
                 data-still="lens/table-b-full-16"
@@ -347,6 +384,16 @@
                 hidden
               >
                 A cheaper effect is still slow.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="bell"
+                data-group="npc"
+                data-still="moon/owl"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A guard ignores a decoy.<svg><use href="#next" /></svg>
               </button>
               <button
                 data-page="eyes"
@@ -410,7 +457,7 @@
           </div>
           <article aria-live="polite" id="recipe">
             <div class="recipe-title">
-              <span id="chapter">Controls</span><span id="place">01 / 25</span>
+              <span id="chapter">Controls</span><span id="place">01 / 30</span>
             </div>
             <h3 id="question">Where did the press go?</h3>
             <p id="answer">
@@ -449,6 +496,22 @@
           ></a>
         </div>
         <div class="cases">
+          <a class="feature" href="moonwinder.html">
+            <div class="thumbnail">
+              <img
+                src="media/moon/open.webp"
+                loading="lazy"
+                width="1280"
+                height="720"
+                alt="The jade wing covers lift to expose the mechanism."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Inside Moonwinder</h3>
+            <p>
+              Leave a bell and slip past the owls. Switch between two cameras, move the bell one tick and
+              look under the shell.
+            </p></a
+          >
           <a class="feature" href="farwater.html">
             <div class="thumbnail">
               <img
@@ -497,7 +560,55 @@
               cameras to watch the needle or the cup.
             </p>
           </a>
-          <a class="feature" href="farwater.html?view=shore&amp;split=52#compare">
+          <a href="moonwinder.html?pair=mirror#compare">
+            <div class="thumbnail">
+              <img
+                src="media/moon/mirror-coat.webp"
+                loading="lazy"
+                width="1280"
+                height="720"
+                alt="Two luminous eyes reflected in a lacquered dial."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Reflect the room</h3>
+            <p>
+              Slide across the lacquer. Look where the foot meets its reflection, then follow the glow of
+              the eye.
+            </p></a
+          >
+          <a href="sight.html">
+            <div class="thumbnail">
+              <img
+                src="media/watch/sight.jpg"
+                loading="lazy"
+                width="1280"
+                height="640"
+                alt="A blue battery viewed through a railing."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Can they see you?</h3>
+            <p>
+              Move a target past the railings. Compare the area a guard can see with the points its sight
+              test samples.
+            </p></a
+          >
+          <a href="echo.html">
+            <div class="thumbnail">
+              <img
+                src="media/echo/doors.jpg"
+                loading="lazy"
+                width="1280"
+                height="640"
+                alt="Two sound paths bend around the same wall."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Which door?</h3>
+            <p>
+              Listen to a knock around a corner. Switch from five samples to three and see which door the
+              sound comes through.
+            </p></a
+          >
+          <a href="farwater.html?view=shore&amp;split=52#compare">
             <div class="thumbnail">
               <img
                 loading="lazy"
@@ -687,20 +798,20 @@
         >GitHub <svg><use href="#out" /></svg
       ></a>
     </footer>
-    <dialog aria-label="Farwater in-engine film">
-      <div><strong>Farwater</strong><button id="dismiss" aria-label="Close film">×</button></div>
+    <dialog aria-label="Moonwinder in-engine film">
+      <div><strong>Moonwinder</strong><button id="dismiss" aria-label="Close film">×</button></div>
       <video
         controls
         playsinline
         preload="none"
-        aria-label="A deckhand boards a boat, charges a cell on a rotating crane and lights a beacon."
-        poster="media/harbor/trailer.webp"
+        aria-label="A tiny beetle winds three moons and escapes two clockwork owls."
+        poster="media/moon/film.webp"
       >
-        <track kind="captions" srclang="en" src="media/harbor/farwater.vtt" label="English" />
+        <track kind="captions" srclang="en" default src="media/moon/moonwinder.vtt" label="English" />
       </video>
       <div>
-        <a class="text-link" href="farwater.html">Compare the cameras</a
-        ><a class="text-link" href="harbor/"
+        <a class="text-link" href="moonwinder.html">Compare the cameras</a
+        ><a class="text-link" href="moon/"
           >Play it <svg><use href="#next" /></svg
         ></a>
       </div>

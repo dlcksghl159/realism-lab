@@ -142,7 +142,11 @@ For repeated **rigid** queries, the bundled JavaScript module uses arrays and ha
 
 ```js
 import { readSupport, supportGap } from './scripts/support.mjs'
-const points = readSupport(record) // JSON from the unplaced source asset
+// Replace the two example points with the JSON from the unplaced source.
+const record = { version: 1, units: 'm', space: 'initial glTF scene, Y up',
+  count: 2, xyz: [0, 0.15, 0, 1, 0.5, 0] }
+const points = readSupport(record)
+console.assert(Math.abs(supportGap(points) - 0.15) < 1e-10)
 
 function touchPlane(wrapper, normal, height) {
   wrapper.updateWorldMatrix(true, false)
@@ -168,6 +172,14 @@ CSV headers must include `run,frame_ms`. For component timings select `--field g
 The report uses linear-interpolated quantiles within each run and the median of paired deltas, after minus before. A negative time change means faster. Budget misses are counts of samples strictly above the specified time, expressed as percentage points for deltas. A display interval, GPU pass and CPU submission have different meanings and can overlap. Avoid summing them. A cold shader compile deserves its own test.
 
 For target frequency f use `1000/f` ms as the total interval. Alternate AB and BA order across repeats. Record several independent runs and long enough routes to observe rare tails. Note when vsync hides headroom, a GPU query is disjoint or an emulator is in use. Without a timing source, report the cost as unmeasured.
+
+### A stutter at the start
+
+Log one navigation origin, the moment a scene is ready, the scheduled frame timestamp, actual callback entry and exit, and the first three tick counts. Keep the old and new clocks on the same time base. In a browser, [callbacks on one frame can share an old timestamp](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame). Compare it with [performance.now()](https://developer.mozilla.org/en-US/docs/Web/API/Performance/now). A reported eight-second first interval can include most of an eight-second load.
+
+- On a fresh start or resume, clear the prior stamp and keep paused time out of the active clock. In [frame.mjs](../scripts/frame.mjs), `frameStamp(previous, stamp, entered)` takes milliseconds. Use zero for an unset previous stamp and pass the actual entry time then. Retain the returned value as the previous stamp. Advance by zero on the first callback. A second old callback should never rewind the clock. This policy deliberately starts a local game at its first update. Follow the authority in a synchronized game, music timeline or replay with an external clock.
+- Compare a normal start with a delayed first callback and a return from pause. Inspect a short press spanning the transition. Score unwanted progress as well as lost progress. A catch-up cap can hide both.
+- On a fresh process, try preparing only the materials and passes needed next. Match the render target and output color space. When supported, [poll for shader completion](https://registry.khronos.org/webgl/extensions/KHR_parallel_shader_compile/) without blocking the loading screen. Test the fallback too. Watch the longest gap in progress updates and the time until controls work. Verify the first frame and a later state after the change.
 
 ## Planted markers
 

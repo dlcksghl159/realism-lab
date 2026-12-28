@@ -1,16 +1,16 @@
-[![Realism Lab. An open source agent skill for building 3D games. Play Farwater.](docs/media/harbor/realism-lab.jpg)](https://dlcksghl159.github.io/realism-lab/harbor/)
+[![Realism Lab. An open source agent skill for building 3D games. Play Moonwinder.](docs/media/moon/realism-lab.jpg)](https://dlcksghl159.github.io/realism-lab/moon/)
 
 <p align="center">
-  <a href="https://dlcksghl159.github.io/realism-lab/harbor/"><b>Play Farwater</b></a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/farwater.html#film">Watch 26 seconds</a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/moon/"><b>Play Moonwinder</b></a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/moonwinder.html#film">Watch 37 seconds</a> &nbsp; · &nbsp;
   <a href="#install"><b>Install the skill</b></a> &nbsp; · &nbsp;
   <a href="https://dlcksghl159.github.io/realism-lab/#guide">Field guide</a> &nbsp; · &nbsp;
   <a href="https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip">Skill ZIP</a>
 </p>
 
-**Realism Lab** helps a coding agent build and playtest 3D games in your project. Ask for a playable scene, or give it a problem you can feel. It follows the action from button press to rendered frame, makes a change and shows where the change helps or hurts.
+**Realism Lab** is an open agent skill for building and testing 3D games in your own project. Start with a scene you want to play or a moment that feels wrong. The skill helps your agent trace it from input to screen, change one thing and replay the same move.
 
-In our first build, pressing **Use** just before landing on a boat produced a strange result. The game said *Get closer*, then handed you the battery. [Move the press by one tick](https://dlcksghl159.github.io/realism-lab/farwater.html?station=0&press=-3#timing) to see how the controls and the interface got out of sync.
+In Moonwinder, a clockwork owl hears a bell and catches you. [Drop it one tick later](https://dlcksghl159.github.io/realism-lab/moonwinder.html?drop=83#bell) and you get home. Did the distraction work? Try **No bell**.
 
 ## Install
 
@@ -23,13 +23,14 @@ $skill-installer install https://github.com/dlcksghl159/realism-lab/tree/main/sk
 Open your project and try a request like this.
 
 ```text
-$realism-lab Build a short crossing in my game. Let me jump from a
-moving platform, land, pick up a battery and retry if I fall.
-Show me what happens if I press Use just before my feet touch down.
-Test the camera and the prompt at the smallest supported screen size.
+$realism-lab Build a playable stealth encounter in my level.
+Let me walk quietly, throw a decoy and slip past one guard.
+Show me what the guard heard, even with the sound off.
+Replay the same route without the decoy. Check the camera and
+captions at the narrowest screen size my project supports.
 ```
 
-[Pick a problem and copy a prompt](https://dlcksghl159.github.io/realism-lab/#guide) · [Read the skill](skills/realism-lab/SKILL.md) · [Browse the guides](skills/realism-lab/references)
+[Choose from 30 prompts](https://dlcksghl159.github.io/realism-lab/#guide) · [Read the skill](skills/realism-lab/SKILL.md) · [Browse the guides](skills/realism-lab/references)
 
 <details>
 <summary>Manual install, other agents and dependencies</summary>
@@ -42,14 +43,33 @@ The instructions and reference pages work offline. The optional [tools](skills/r
 
 </details>
 
-## One landing, two cameras
+## What gave you away?
 
-<a href="https://dlcksghl159.github.io/realism-lab/farwater.html#run">
+<a href="https://dlcksghl159.github.io/realism-lab/moonwinder.html#film">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/harbor/crossing.webp">
-    <img src="docs/media/harbor/crossing-preview.webp" width="100%" alt="One crossing, switching between player and film cameras. Board the tender, charge the battery on the crane and switch on the beacon.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/moon/film.webp">
+    <img src="docs/media/moon/moonwinder-preview.webp" width="100%" alt="A wind-up beetle crosses a clockmaker’s desk under the eyes of two mechanical owls.">
   </picture>
 </a>
+
+[**Play Moonwinder**](https://dlcksghl159.github.io/realism-lab/moon/) · [Player camera](https://dlcksghl159.github.io/realism-lab/moonwinder.html#run) · [Source](web/moon) · [Build the workshop](studies/moon/workshop.md) · [Download the animated GLBs](https://github.com/dlcksghl159/realism-lab/releases/download/v0.10.0/moonwinder-kit.zip)
+
+Wind three moons and make it home. **WASD** move · **Shift** creep · **E** wind · **Q** drop a bell · **M** map · **P** photo. [Touch and controller guide](https://dlcksghl159.github.io/realism-lab/moonwinder.html#keys). Choose **Explore** for a quiet look around.
+
+[Tick 83](https://dlcksghl159.github.io/realism-lab/moon/?drop=83) and [tick 84](https://dlcksghl159.github.io/realism-lab/moon/?drop=84) put the bell less than a millimetre apart. The second drop falls just beyond one owl’s hearing range. The same route also works without a bell. Across [576 scripted starts](studies/moon/timing.md), a drop at 0.75 s saved 32 runs and lost 61 compared with keeping it.
+
+| Compare the same moment | Decision to take back to your game |
+| --- | --- |
+| [Focus](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=focus#compare) | Soft backgrounds hide the owl’s gaze. Save the wide aperture for photos. |
+| [Camera](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=camera#compare) | Keep the lens clear and [check what covers the player](studies/moon/framing.md) as the screen narrows. |
+| [Hinge](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=hinge#compare) | A lid clears the knee at both ends. [Test the arc in between](studies/moon/fit.md). |
+| [Reflection](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=mirror#compare) | Track the reflection down to the feet. [The closer match on average](studies/moon/polish.md) still lost 11 of 120 comparisons. |
+
+[Inside Moonwinder](studies/moon) · [Trace a missed press](studies/moon/pulse.md) · [Check a menu with a controller](studies/moon/navigation.md) · [Measure startup](studies/moon/start.md)
+
+## One landing, two cameras
+
+[![A courier boards a boat to bring power to the beacon. Watch the crossing through the player camera.](docs/media/harbor/crossing.webp)](https://dlcksghl159.github.io/realism-lab/farwater.html#run)
 
 [**Play Farwater**](https://dlcksghl159.github.io/realism-lab/harbor/) · [Compare six changes](https://dlcksghl159.github.io/realism-lab/farwater.html#compare) · [Open the source](examples/harbor) · [Download the Godot 4.8 project](https://github.com/dlcksghl159/realism-lab/releases/download/v0.8.0/farwater-godot.zip)
 
@@ -81,6 +101,9 @@ These are measurements from specific scenes. [Rebuild the crossing](studies/dock
 
 ## What feels off?
 
+<details>
+<summary>Find a test by symptom, from missing jumps to sliding reflections</summary>
+
 | Symptom | Reproduce it | Bring it into your game |
 | --- | --- | --- |
 | A guard ignores a visible player | [Move the rails](https://dlcksghl159.github.io/realism-lab/sight.html) | [Compare a silhouette and nine checks](skills/realism-lab/references/detection.md) |
@@ -97,7 +120,9 @@ These are measurements from specific scenes. [Rebuild the crossing](studies/dock
 | Geometry pops | [Compare 64 views](https://dlcksghl159.github.io/realism-lab/mesh.html) | [Build a triangle budget](skills/realism-lab/references/geometry.md) |
 | Metal looks like plastic | [Change one channel](https://dlcksghl159.github.io/realism-lab/lab.html?scene=desk#compare) | [Audit the material](skills/realism-lab/references/surface.md) |
 
-[Browse the 25 prompts](https://dlcksghl159.github.io/realism-lab/#guide) · [Study index](studies) · [Read the 300 source notes](https://dlcksghl159.github.io/realism-lab/lab.html#library) · [Contribute a counterexample](CONTRIBUTING.md)
+</details>
+
+[Browse the 30 prompts](https://dlcksghl159.github.io/realism-lab/#guide) · [Study index](studies) · [Read the 300 source notes](https://dlcksghl159.github.io/realism-lab/lab.html#library) · [Contribute a counterexample](CONTRIBUTING.md)
 
 ## Run it locally
 
@@ -106,9 +131,9 @@ From a clone, use Python 3.10+ and Node 22. The site is already built.
 ```sh
 npm run test:controls
 python -S tools/check.py
-python -m http.server 4178 --bind 127.0.0.1 --directory docs
+python tools/serve.py
 ```
 
-[Open locally](http://127.0.0.1:4178/) · [Rebuild Farwater](studies/docks) · [Rebuild Last Dispatch](studies/route) · [Rebuild Morning Shift](studies/play) · [Releases](https://github.com/dlcksghl159/realism-lab/releases)
+[Open locally](http://127.0.0.1:4178/) · [Rebuild Moonwinder](studies/moon/workshop.md) · [Rebuild Farwater](studies/docks) · [Rebuild Last Dispatch](studies/route) · [Rebuild Morning Shift](studies/play) · [Releases](https://github.com/dlcksghl159/realism-lab/releases)
 
 Software and instructions are [MIT](LICENSE). Original writing, models and comparisons are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [credits and third-party licenses](ATTRIBUTION.md).

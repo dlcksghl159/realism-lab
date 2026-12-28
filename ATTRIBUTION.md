@@ -22,7 +22,7 @@ The render generator runs in [Blender](https://www.blender.org/), and video enco
 
 ## Moonwinder
 
-The beetle, articulated birds, cut wheels, clock, workshop, paper lights, bottles, plum flowers, lacquer inlays and animated mechanisms are original mathematical models. The moon relief, radial engraving, wear marks and shadow fields are procedural. The setting draws on several craft traditions and is fictional. It includes no museum photography, scanned clock, video still, game asset or source audio from the references.
+The beetle, articulated birds, cut wheels, clock, workshop, paper lights, bottles, plum flowers, lacquer inlays and animated mechanisms are original mathematical models. The films and the animated preview show the browser renderer. The [stereo sound effects](studies/moon/mix.mjs) are synthesized from game events. The moon relief, radial engraving, wear marks and shadow fields are procedural. The setting draws on several craft traditions and is fictional. It includes no museum photography, scanned clock, video still, game asset or source audio from the references.
 
 [Material processing](studies/moon/surfaces.py) verifies the [locked files](studies/assets.lock.json) from [Poly Haven](https://polyhaven.com/license), CC0 1.0. The browser and captures use these four sources.
 

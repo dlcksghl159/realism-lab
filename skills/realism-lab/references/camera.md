@@ -76,7 +76,12 @@ const view = framing({
 const aim = [0, 0.75, 0]
 const eye = [0, aim[1] + view.rise, view.back]
 const next = view.project(8.4, -aim[1], 0)
+const cornersRelativeToAim = []
+for (const x of [-0.7, 0.7]) for (const y of [-0.75, 0.5])
+  for (const z of [-1, 1]) cornersRelativeToAim.push([x, y, z])
 const body = projectedBounds(view, cornersRelativeToAim)
+console.assert(eye[1] > aim[1] && Math.abs(view.across - 24) < 1e-6)
+console.assert(body.x0 > 0 && body.x1 < next[0] && next[0] < 1)
 ```
 
 The first two projection outputs are fractions of the viewport from the upper left. The third is positive eye depth. Check depth against near and far clip planes. A null result means at least one supplied point is at or behind the eye. Check homogeneous clipping for partial visibility.

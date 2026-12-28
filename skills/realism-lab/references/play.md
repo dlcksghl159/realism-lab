@@ -30,15 +30,23 @@ Trace one action from physical intent to feedback. Distinguish the event stamp, 
 **Portable example.** `scripts/input.mjs` accepts local milliseconds from a shared time origin. One consumer owns the event order. The caller decides how to resolve a late command.
 
 ```js
-import { ActionClock } from './input.mjs'
-const clock = new ActionClock(performance.now())
-function action(event) {
-  const edge = clock.edge(event.timeStamp, performance.now())
+import { ActionClock } from './scripts/input.mjs'
+const origin = performance.now()
+const clock = new ActionClock(origin)
+const commands = []
+function action(event, delivered = performance.now()) {
+  const edge = clock.edge(event.timeStamp, delivered)
   if (edge) commands.push(edge.time)
 }
-function pause(isPaused) {
-  clock.pause(isPaused, performance.now())
+function pause(isPaused, now = performance.now()) {
+  clock.pause(isPaused, now)
 }
+// Simulated delivery in milliseconds. In play, let the default clock run.
+action({ timeStamp: origin + 4 }, origin + 9)
+pause(true, origin + 12)
+pause(false, origin + 32)
+action({ timeStamp: origin + 30 }, origin + 34)
+console.assert(commands.length === 1 && Math.abs(commands[0] - 4) < 1e-6)
 ```
 
 A successful edge includes active time at the event, active time at delivery, queue lag and whether the stamp was usable. Replace `commands` with the local command queue. Invalid or future stamps fall back to delivery time. A stamp before an accepted edge or the most recent pause boundary returns `null`. Call `read(now)` to sample active time. This helper does not authenticate network messages.
