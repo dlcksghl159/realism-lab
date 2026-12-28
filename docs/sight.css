@@ -839,6 +839,9 @@ footer {
   header .ext {
     display: none;
   }
+  nav a[href='echo.html'] {
+    display: none;
+  }
   h1,
   h2 {
     font-size: clamp(44px, 12.3vw, 72px);

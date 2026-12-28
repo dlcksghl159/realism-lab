@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Which door? · Realism Lab</title>
+    <meta
+      name="description"
+      content="A tiny error in path length sends a knock to the wrong side of the room. Move the listener, close a door and compare stereo cues."
+    />
+    <meta name="theme-color" content="#0b1316" />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/echo.html" />
+    <meta property="og:title" content="Which door? · Realism Lab" />
+    <meta
+      property="og:description"
+      content="One knock. Two routes. A 16 cm distance error puts the sound 106° off course."
+    />
+    <meta property="og:url" content="https://dlcksghl159.github.io/realism-lab/echo.html" />
+    <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/media/echo/doors.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/barlow.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="sight.css" />
+    <link rel="stylesheet" href="echo.css" />
+    <script type="module" src="echo.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#experiment">Skip to the two routes</a>
+    <svg class="defs" aria-hidden="true">
+      <symbol id="upRight" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="speaker" viewBox="0 0 24 24">
+        <path d="M3 9h4l6-5v16l-6-5H3zm13-.5a5 5 0 0 1 0 7m3-10a9.5 9.5 0 0 1 0 13" />
+      </symbol>
+      <symbol id="turn" viewBox="0 0 24 24"><path d="M19 6a9 9 0 1 0 1 10M20 2v6h-6" /></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.5 7M4 4v7h7" /></symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <path d="m8 10-2.5 2.5a5 5 0 0 0 7 7L15 17m1-3 2.5-2.5a5 5 0 0 0-7-7L9 7m-1 9 8-8" />
+      </symbol>
+    </svg>
+    <header class="bar wrap">
+      <a class="brand" href="./"><img src="mark.svg" width="32" height="32" alt="" />Realism Lab</a>
+      <nav aria-label="Experiments">
+        <a href="sight.html">Sight</a><a href="#experiment" aria-current="page">Sound</a
+        ><a href="#motion">Motion</a>
+      </nav>
+      <a class="ext" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/echo"
+        >Research <svg aria-hidden="true"><use href="#upRight" /></svg
+      ></a>
+    </header>
+    <main>
+      <noscript
+        >Enable JavaScript for the floor plan, or use the research link to see the
+        measurements.</noscript
+      >
+      <p class="wrap" id="error" role="alert" hidden></p>
+      <section id="experiment" class="wrap" aria-labelledby="title">
+        <div class="edition">
+          <div>
+            <div class="rubric">Game audio <i></i> 01 / Arrival</div>
+            <h1 id="title">Which door?</h1>
+          </div>
+          <p class="intro">
+            Play both routes. A small error in distance can put the same knock on opposite sides of your
+            head.
+          </p>
+        </div>
+        <div class="worktop">
+          <div class="draft">
+            <div class="rail">
+              <span class="locator"><i></i>Listener</span><span class="emitter"><i></i>Knock</span>
+              <button id="rotate" title="Turn the listener 45 degrees clockwise">
+                <svg aria-hidden="true"><use href="#turn" /></svg><span>Turn 45°</span>
+              </button>
+            </div>
+            <div class="paper">
+              <canvas
+                id="map"
+                width="900"
+                height="520"
+                role="img"
+                aria-label="Top view of three partitions. A listener on the left faces a source on the right."
+              ></canvas>
+              <div class="pin" id="earPin" aria-hidden="true"></div>
+              <div class="pin" id="pin" aria-hidden="true"></div>
+            </div>
+            <div id="walls" class="walls" role="group" aria-label="Openings in each wall"></div>
+          </div>
+          <div class="console">
+            <div class="readings">
+              <div><span>Bearing gap</span><strong id="angle">106°</strong></div>
+              <div><span>Path gap</span><strong id="distance">16 cm</strong></div>
+            </div>
+            <div id="voices">
+              <button id="hearA" type="button" class="voice">
+                <span class="round"
+                  ><svg aria-hidden="true"><use href="#speaker" /></svg></span
+                ><span><b>Play corners</b><span id="cueA">Ahead left</span></span
+                ><span id="metresA">13.67 m</span>
+              </button>
+              <button id="hearB" type="button" class="voice second">
+                <span class="round"
+                  ><svg aria-hidden="true"><use href="#speaker" /></svg></span
+                ><span><b id="playLabel">Play 5 points</b><span id="cueB">Ahead right</span></span
+                ><span id="metresB">13.82 m</span>
+              </button>
+            </div>
+            <div class="row route">
+              <label for="policy">Compare with</label>
+              <select id="policy">
+                <option value="0">Straight line</option>
+                <option value="1">Centres</option>
+                <option value="3">3 points</option>
+                <option value="5" selected>5 points</option>
+              </select>
+            </div>
+            <div class="adjust">
+              <div>
+                <label class="row" for="ear">Listener <output id="earPos" for="ear">4.5 m</output></label
+                ><input id="ear" min="500" max="9500" step="50" type="range" value="4500" />
+              </div>
+              <div>
+                <label class="row" for="source"
+                  >Knock <output id="srcPos" for="source">6.5 m</output></label
+                ><input id="source" min="500" max="9500" step="50" type="range" value="6500" />
+              </div>
+            </div>
+            <div class="row misc">
+              <label><input id="center" type="checkbox" />Center audio</label>
+              <button id="resetAll">
+                <svg aria-hidden="true"><use href="#reset" /></svg>Reset
+              </button>
+              <button id="copy">
+                <svg aria-hidden="true"><use href="#link" /></svg><span>Copy view</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p id="silent" role="status" hidden>
+          Web Audio is unavailable. Use the map and direction labels to compare the routes.
+        </p>
+        <div class="echo-note">
+          <p id="feedback" role="status">
+            Drag the pins or use the sliders. The arrow shows which way the listener faces.
+          </p>
+          <p id="sampleNote">Both routes use the same gain. Direction comes from the first turn.</p>
+        </div>
+        <details id="rules">
+          <summary>How to read this floor</summary>
+          <div>
+            <p>
+              <b>Openings.</b> Numbered walls run from the listener toward the source. Left and right
+              name the openings when facing along the original arrow. Turn the listener to hear the same
+              path from another heading. Sliders measure distance down the floor from the top edge.
+            </p>
+            <p>
+              <b>Corners.</b> The solid line follows the shortest open path between two points. The
+              dashed path uses the current comparison rule. The points setting samples each open interval
+              on both faces of every wall. A clear sight line needs no detour. Straight line ignores
+              every wall.
+            </p>
+            <p>
+              <b>Limits.</b> The diagram compares the two paths actually selected, including at a tie.
+              This is a 2D gameplay convention. It omits transmission, reflections, diffraction loss and
+              flight time. The same mono buffer is panned left or right. Front and back can sound
+              identical. Center audio keeps both channels equal.
+            </p>
+          </div>
+        </details>
+      </section>
+      <section id="motion" aria-labelledby="motionTitle">
+        <div class="wrap">
+          <div class="edition">
+            <div>
+              <div class="rubric">Game audio <i></i> 02 / Motion</div>
+              <h2 id="motionTitle">Hold that door</h2>
+            </div>
+            <p class="intro">
+              When two routes nearly tie, tiny movements can flip a sound from side to side. Keeping the
+              previous door can steady the cue, or make it late.
+            </p>
+          </div>
+          <div class="switcher">
+            <div class="row">
+              <label for="action">Source</label
+              ><select id="action">
+                <option value="idle">At rest</option>
+                <option value="cross">Crossing</option>
+                <option value="door">Doors closing</option>
+              </select>
+            </div>
+            <div class="row">
+              <label for="wallCount">Walls</label
+              ><select id="wallCount">
+                <option>1</option>
+                <option>2</option>
+                <option selected>3</option>
+                <option>4</option>
+              </select>
+            </div>
+            <div class="row">
+              <label for="shake">Jitter</label
+              ><select id="shake"></select>
+            </div>
+            <div class="row">
+              <label for="margin">Hold within</label
+              ><select id="margin"></select>
+            </div>
+          </div>
+          <div class="strips">
+            <div class="track">
+              <div class="row"><b>Shortest</b><span id="numberA"></span></div>
+              <canvas
+                id="trackA"
+                width="1200"
+                height="74"
+                role="img"
+                aria-label="Shortest route over time"
+              ></canvas>
+            </div>
+            <div class="track">
+              <div class="row"><b>Keep previous</b><span id="numberB"></span></div>
+              <canvas
+                id="trackB"
+                width="1200"
+                height="74"
+                role="img"
+                aria-label="Previous route over time"
+              ></canvas>
+            </div>
+            <div class="timeline">
+              <button id="advance">Play</button
+              ><input
+                type="range"
+                id="frame"
+                min="0"
+                max="119"
+                value="60"
+                aria-label="Motion tick"
+              /><span id="elapsed"></span>
+            </div>
+            <p id="story"></p>
+          </div>
+          <div class="below">
+            <p>
+              Two seconds at 60 observations per second. Empty cells are silent. Motion is slowed for
+              inspection.
+            </p>
+            <a
+              class="ext"
+              href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/echo#holding-a-continuous-sound"
+              >Inspect the 480 trials <svg aria-hidden="true"><use href="#upRight" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <div class="end">
+        <div class="wrap">
+          <h2>Try it in your game</h2>
+          <div>
+            <a class="start" href="https://github.com/dlcksghl159/realism-lab#install"
+              >Install the skill <svg aria-hidden="true"><use href="#upRight" /></svg></a
+            ><a
+              class="ext"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/hearing.md"
+              >Hearing guide <svg aria-hidden="true"><use href="#upRight" /></svg
+            ></a>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="wrap bar">
+      <a class="brand" href="./"><img alt="" width="28" height="28" src="mark.svg" />Realism Lab</a
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

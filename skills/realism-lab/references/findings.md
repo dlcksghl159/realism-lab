@@ -2,6 +2,10 @@
 
 These are prior studies in [Realism Lab](https://github.com/dlcksghl159/realism-lab/tree/main/studies). Do not present them as measurements of the current project. Use them to choose a test or a stopping condition.
 
+## When the sound points the wrong way
+
+In the [door study](https://github.com/dlcksghl159/realism-lab/tree/main/studies/echo), adding two samples per face cut one path error from 53 to 16 cm and sent the arrival arrow 106° off course. Two routes on opposite sides were nearly tied. Inspect the best alternative, then move the emitter through the tie and close a door. In 528 equal-lateral front/back pairs the stereo samples matched while the eight-way captions differed in 432. [Review the cues](hearing.md) and test with listeners.
+
 ## Partial cover and a late alert
 
 [Move the rails](https://dlcksghl159.github.io/realism-lab/sight.html). Nine surface samples reduced average area error in 349 of 384 views compared to a 3 × 3 grid, yet missed a 67% visible battery. Staggering the positions helped on new rails but increased alert changes in a turn. [One final confirmation](https://dlcksghl159.github.io/realism-lab/sight.html#timing) removed 7,053 detections at zero visible area in a simulation. Losses increased from 856 to 3,782. Refreshing on a world event recovered binary timing and introduced new partial-cover errors. Check the [signal and cost](detection.md).

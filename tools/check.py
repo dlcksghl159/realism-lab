@@ -96,6 +96,9 @@ CHECKS = (
     "studies/watch/notice_score.py",
     "studies/watch/refresh.py",
     "studies/watch/web_data.py",
+    "studies/echo/arrivals.py",
+    "studies/echo/continuous.py",
+    "studies/echo/web.py",
 )
 
 
@@ -107,7 +110,8 @@ def main():
     run = [sys.executable, *flags, "-X", "utf8"]
     subprocess.run([*run, "-m", "unittest", "discover", "-s", "tests"], check=True, **options)
     for job in CHECKS:
-        run_job = subprocess.run([*run, job], **options, stdout=subprocess.PIPE)
+        extra = ["--archive"] if job in ("studies/echo/arrivals.py", "studies/echo/continuous.py") else []
+        run_job = subprocess.run([*run, job, *extra], **options, stdout=subprocess.PIPE)
         if run_job.returncode:
             sys.stdout.buffer.write(run_job.stdout)
             raise SystemExit(f"Failed: {job}")

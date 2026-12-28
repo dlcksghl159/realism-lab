@@ -9,7 +9,7 @@ const folder = process.argv[2]
   : fileURLToPath(new URL('../skills/realism-lab/', import.meta.url))
 let examples = 0
 const files = await readdir(resolve(folder, 'references'))
-for (const name of files.filter((k) => ['actors.md', 'detection.md', 'controls.md', 'camera.md', 'hud.md'].includes(k))) {
+for (const name of files.filter((k) => ['actors.md', 'detection.md', 'hearing.md', 'controls.md', 'camera.md', 'hud.md'].includes(k))) {
   const md = (await readFile(resolve(folder, 'references', name), 'utf8')).replace(/\r\n/g, '\n')
   for (const match of md.matchAll(/^```js\n([\s\S]+?)^```$/gm)) {
     const snippet = match[1]
@@ -25,5 +25,5 @@ for (const name of files.filter((k) => ['actors.md', 'detection.md', 'controls.m
     examples++
   }
 }
-assert.equal(examples, 9)
+assert.equal(examples, 11)
 console.log(examples, 'examples ran from the skill directory.')

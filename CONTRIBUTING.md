@@ -30,6 +30,11 @@ npm run serve
 
 ```sh
 npm run test:controls
+npm run test:actors
+npm run test:hearing
+npm run test:sight
+npm run test:echo
+npm run test:audio
 npm run test:harbor
 npm run test:route
 npm run test:geometry
@@ -37,6 +42,8 @@ npm run test:web
 npm run test:game
 npm run test:studio
 ```
+
+The [sight](studies/watch) and [sound](studies/echo) studies separate recorded paths from browser checks. The sample test uses OfflineAudioContext. Run it on a Web Audio build. The display tests also exercise the no-audio path. If you change a receiver, check the old trials and report the new comparison separately.
 
 For [Farwater](examples/harbor), open the project in Godot 4.8 or use the [browser build](studies/docks#rebuild-the-browser-game). Verify controls and feedback on a first attempt, a return from pause and a reload. `tests/harbor_load.mjs --course` interrupts the pack and completes a crossing after resuming. `tests/harbor.mjs` uses fixed steps. `tests/farwater.mjs` exercises normal startup, photo export, captioned films, comparisons and the input table. Explain which devices were simulated and which you used in person.
 

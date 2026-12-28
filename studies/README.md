@@ -4,6 +4,7 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [Which door did that sound come through?](echo/) | 34,000 paths, 480 motion clips and 3,456 Web Audio event slots | Turn the listener and close the winning door |
 | [Can nine rays miss the whole target?](watch/sight.md) | 384 unseen views, 18,432 new rail masks and six complete orbits | Test a different spacing and rotate across a view boundary |
 | [Why did I get caught behind cover?](watch/notice.md) | 264,960 meter trials and as many event refreshes | Expose the target one tick short of detection, then delay a shutter signal |
 | [What did the guard see?](watch/) | 48 pairs of hidden turns and four implementations of finite memory | Insert a hidden turn, then deliver a new sight or sound |

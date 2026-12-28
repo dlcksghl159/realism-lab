@@ -32,16 +32,24 @@ class SightRecords(unittest.TestCase):
         self.assertAlmostEqual(views["scores"]["test"]["Bank"]["maximum"], 0.671153378)
         series = read("orbit")["groups"]
         self.assertEqual(series["sweep"]["count"], 18432)
-        self.assertEqual([series["sweep"][m]["zero"] for m in ("Bank", "Spread")], [99, 2])
-        self.assertEqual([series["orbit"][m]["flips"] for m in ("Bank", "Spread")], [588, 698])
+        self.assertEqual(
+            [series["sweep"][m]["zero"] for m in ("Bank", "Spread")], [99, 2]
+        )
+        self.assertEqual(
+            [series["orbit"][m]["flips"] for m in ("Bank", "Spread")], [588, 698]
+        )
         self.assertEqual(series["orbit"]["true_flips"], 34)
 
     def test_meter_tradeoffs(self):
         clocks = read("notice")["all"]
         for row in clocks.values():
             self.assertEqual(row["trials"], 66240)
-            self.assertEqual(row["detected"] + row["lost"] - row["extra_alert"], row["desired"])
-            self.assertEqual(row["early"] + row["late"] + row["exact"] + row["lost"], row["desired"])
+            self.assertEqual(
+                row["detected"] + row["lost"] - row["extra_alert"], row["desired"]
+            )
+            self.assertEqual(
+                row["early"] + row["late"] + row["exact"] + row["lost"], row["desired"]
+            )
         self.assertEqual([clocks[p]["zero"] for p in ("Hold", "Confirm")], [7053, 0])
         self.assertEqual([clocks[p]["lost"] for p in ("Hold", "Confirm")], [856, 3782])
         events = read("refresh")
@@ -54,13 +62,19 @@ class SightRecords(unittest.TestCase):
         self.assertEqual((partial["recovered"], partial["regressed"]), (448, 629))
 
     def test_browser_inputs(self):
-        self.assertEqual((MEDIA / "exposure.js").read_bytes(), (SCRIPTS / "exposure.mjs").read_bytes())
+        self.assertEqual(
+            (MEDIA / "exposure.js").read_bytes(),
+            (SCRIPTS / "exposure.mjs").read_bytes(),
+        )
         data = json.loads((MEDIA / "lab.json").read_bytes())
         self.assertEqual(len(data["cards"]), 3)
         self.assertEqual(len(data["sets"]), 6)
         for record, card in zip(read("portraits"), data["cards"], strict=True):
             self.assertEqual(record["name"], card["name"])
-            self.assertEqual(hashlib.sha256((MEDIA / card["file"]).read_bytes()).hexdigest(), record["digest"])
+            self.assertEqual(
+                hashlib.sha256((MEDIA / card["file"]).read_bytes()).hexdigest(),
+                record["digest"],
+            )
             common, union = record["overlap"]
             self.assertGreater(common / union, 0.99)
             self.assertEqual(list(map(len, card["ray"])), [1, 9, 9, 9])
@@ -102,6 +116,11 @@ class SurfaceSampler(unittest.TestCase):
         for invalid in [mask * 0, mask * 2, mask.astype(str), mask[:, 0]]:
             with self.assertRaises(ValueError):
                 sight.samples(invalid, local)
-        for invalid in [local[..., :2], local * np.nan, local * np.inf, local.astype(str)]:
+        for invalid in [
+            local[..., :2],
+            local * np.nan,
+            local * np.inf,
+            local.astype(str),
+        ]:
             with self.assertRaises(ValueError):
                 sight.samples(mask, invalid)

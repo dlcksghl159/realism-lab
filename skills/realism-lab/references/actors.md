@@ -22,7 +22,7 @@ Separate facts shared by the cast, reports received by this agent, guesses and h
 4. **Act.** Orient to the evidence, investigate its region, check likely exits and return to a task. Give the search a time or distance budget. Reconsider a cleared location once the player could be back. Relay a timestamped description to allies at the agreed delay. Check for a live transform in a shared blackboard.
 5. **Communicate.** Match posture, gaze or light shape to the decision. Pair with distinct text or sound. Make sure a search marker respects the design's information limits. Test silent play, reduced motion, interruptions and what a player expects after stepping away.
 
-A sound heard through a doorway might identify only that doorway. Give the agent the reported region or portal. A listener's volume slider need not determine AI hearing. Decide what a muted player can learn visually. See [feedback](play.md#feedback-sound-and-animation).
+A [sound heard through a doorway](hearing.md) might identify only that doorway. Give the agent the reported region or portal. A listener's volume slider need not determine AI hearing. Decide what a muted player can learn visually. See [feedback](play.md#feedback-sound-and-animation).
 
 ## Fork a recording
 

@@ -72,11 +72,19 @@ These are measurements from specific scenes. [Rebuild the crossing](studies/dock
 | Carry a parcel from bay 01 to 02. Jump the belt or take the bridge, then race your ghost. **WASD** drive, **Space** jump, **E** load, **B** compare lighting. | Pour exactly 12 mL. **Space** starts and stops the pump. Coffee in the air still counts. **1–5** change cameras, **B** compares lighting. |
 | [Inspect a doorway](https://dlcksghl159.github.io/realism-lab/dispatch.html?pan=78#camera) where protecting the lens cost up to 1.90 m of camera distance. [Watch the waypoint](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#marker) hide for a full second on one turn. | [Change the clock](studies/play/input.md) and see which pours flip. [Rotate the wireframe](https://dlcksghl159.github.io/realism-lab/mesh.html), [open the GLB](https://github.com/dlcksghl159/realism-lab/releases/download/v0.6.0/bar-05.glb) or [see the offline film](https://dlcksghl159.github.io/realism-lab/light.html). |
 
+## What can the guard tell?
+
+| [![A battery behind bars. The silhouette is 67% visible, but all nine checks miss.](docs/media/watch/sight.jpg)](https://dlcksghl159.github.io/realism-lab/sight.html) | [![A knock follows two different paths with a 106 degree bearing gap.](docs/media/echo/doors.jpg)](https://dlcksghl159.github.io/realism-lab/echo.html) |
+| --- | --- |
+| [**Move the rails**](https://dlcksghl159.github.io/realism-lab/sight.html) · Switch Surface to Spread, then [close a door just before the alert](https://dlcksghl159.github.io/realism-lab/sight.html#timing). | [**Play the knock**](https://dlcksghl159.github.io/realism-lab/echo.html) · Change from five samples to three. The distance gets worse and the direction gets better. |
+| [Guard decisions and pursuit](studies/watch) | [Hearing and caption tests](studies/echo) |
+
 ## What feels off?
 
 | Symptom | Reproduce it | Bring it into your game |
 | --- | --- | --- |
 | A guard ignores a visible player | [Move the rails](https://dlcksghl159.github.io/realism-lab/sight.html) | [Compare a silhouette and nine checks](skills/realism-lab/references/detection.md) |
+| Sound points through a wall | [Listen to both doors](https://dlcksghl159.github.io/realism-lab/echo.html) | [Route a noise and caption its direction](skills/realism-lab/references/hearing.md) |
 | A guard sees through walls | [Change a hidden turn](studies/watch) | [Separate observations from guesses](skills/realism-lab/references/actors.md) |
 | A companion keeps walking back | [Replay four chases](https://dlcksghl159.github.io/realism-lab/sight.html#pursuit) | [Check the old route origin](skills/realism-lab/references/path.md) |
 | A jump disappears near an edge | [Delay a press](studies/route/handling.md) | [Queue one press per attempt](skills/realism-lab/references/controls.md#carry-a-short-press-to-a-fixed-tick) |

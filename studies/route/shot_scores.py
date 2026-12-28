@@ -24,16 +24,15 @@ def digest(path):
 def locked(stage):
     record = json.loads((HERE / (stage + "-lock.json")).read_bytes())
     for k, sha in record["files"].items():
-        paths = [
-            x / k
-            for x in (
-                HERE,
-                ROOT / "web/route",
-                ROOT / "docs/route/hall",
-                ROOT / "skills/realism-lab/scripts",
-            )
-            if (x / k).is_file()
-        ]
+        # The camera studies locked their Python probes in this directory.
+        # The installed NPC sampler also has a file called sight.py.
+        folders = (HERE,) if k.endswith(".py") else (
+            HERE,
+            ROOT / "web/route",
+            ROOT / "docs/route/hall",
+            ROOT / "skills/realism-lab/scripts",
+        )
+        paths = [folder / k for folder in folders if (folder / k).is_file()]
         assert len(paths) == 1 and digest(paths[0]) == sha, (stage, k)
     return record
 
