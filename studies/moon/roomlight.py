@@ -81,6 +81,14 @@ def shade(model, n, floor=True):
     mesh = TriangleMesh(scene, np.ascontiguousarray(v[:, :3]), t)
     data = visibility(scene, v, n)
     if floor:
-        field(scene, 384 if n < 10 else 768 if n < 40 else 1536, n)
+        # The floor is shaded without the rotating bodies. The GPU supplies
+        # only the missing light from turn.py after sampling the static field.
+        static = {k: b for k, b in model.items() if not k.startswith("Warden")}
+        p, ids, _ = flatten(static)
+        fixed = EmbreeScene()
+        stationary = TriangleMesh(fixed, np.ascontiguousarray(p[:, :3]), ids)
+        BAKE.mkdir(exist_ok=True, parents=True)
+        field(fixed, 384 if n < 10 else 768 if n < 40 else 1536, n)
+        del stationary
     del mesh
     return {k: data[r] for k, r in ranges.items()}

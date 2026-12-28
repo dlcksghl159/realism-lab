@@ -54,6 +54,19 @@ Start with a known receiver. A white wall near a mullion, a tabletop and the sid
 3. **Keep a direction hidden.** Compare nearest state, four-way blend and a direct evaluation. Use [the local selector](evidence.md#light-state-ranking) only for registered probe pairs. Its normalization discards overall brightness. Restore known intensities from the lighting system. Mix scene-linear radiance contributions with common geometry before tone mapping. Decoded probe irradiance and raw coefficients have different units. Follow the engine's interpolation and representation contracts. Avoid mixing final screens from different poses.
 4. **Check the failure frame.** Look at a high-contrast edge, a highlight and a second receiver at normal play speed. Shift through a neighbor swap and cross the wall. Compare a hold or hysteresis against abrupt switching. Reject ghost contours, light on a dark-side receiver and stale responses after opening the door. On failure reduce the radius or split visibility cells. Test reconstruction and switching cost in the player build.
 
+### When a small shadow turns
+
+For a desk fan, a dial or a turret that only turns about a fixed pivot, first decide whether the silhouette change is visible at gameplay distance. Lock exposure, isolate one light, turn 90° and blink the captures. Check performance at the shipping camera. A fixed approximation can be enough.
+
+If a flat surface and fixed sources dominate, an alternative to a per-frame depth pass is a **local texture of missing light**.
+
+1. Bake the unoccupied receiver once. Keep fixed parts such as the base in place.
+2. For each sampled angle, trace with the rotating part and subtract its visibility from the unoccupied result. Match the rays. Store linear loss per source. Multiplying final color also darkens unrelated light, reflections and emission.
+3. Wrap the angle, sample both neighboring tiles, interpolate the losses, then subtract once from the corresponding static terms. Keep tile edges isolated under filtering. Fade to zero where the shadow becomes negligible. Check the last-to-first blend.
+4. Compare against unseen directions and pixel phases. Count large errors along moving edges as well as means over *affected* points. Check seams, double shadows, texture compression, minification and the cost of extra reads.
+
+Overlapping loss fields can subtract the same blocked ray twice. Test the joint state or switch methods. Moving sources, curved receivers, changing height or deformation can invalidate a single-angle table. The [watch-bird case](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/turn.md) includes an example where a small average hides a local loss error above 0.4.
+
 ### Readable under glass
 
 Keep the backing and instrument in place. Render three controls with exposure locked. Hide just the glass, restore it with shadow visibility bypassed, then restore the normal path. If the first two brighten the face, inspect the light path through the pane. If only removal helps, inspect reflection, absorption, normals, duplicate interfaces and depth sorting. If none helps, check the source and receiver.
