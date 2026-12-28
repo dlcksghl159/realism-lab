@@ -178,3 +178,29 @@ export function direction(listener, heading, point) {
   ][index]
   return { pan: Math.max(-1, Math.min(1, side / Math.hypot(dx, dz))), sector }
 }
+
+/** Choose one currently eligible arrival for a sustained sound. Filter by
+ * open geometry and range before calling. Keep one key per event and ear.
+ * Returns a key only. Never cache an old position when retaining a key.
+ */
+export function chooseArrival(options, previous = null, margin = 0) {
+  if (!Array.isArray(options)) throw new TypeError('Expected an array of open paths')
+  if (previous !== null && (typeof previous !== 'string' || !previous))
+    throw new TypeError('Expected a previous path key or null')
+  if (!Number.isFinite(margin) || margin < 0) throw new RangeError('Invalid switch margin')
+  let best = null,
+    held = null
+  const seen = new Set()
+  for (const route of options) {
+    if (!route || typeof route.key !== 'string' || !route.key || seen.has(route.key))
+      throw new TypeError('Use distinct nonempty path keys')
+    if (!Number.isFinite(route.length) || route.length < 0) throw new RangeError('Invalid route length')
+    seen.add(route.key)
+    if (route.key === previous) held = route
+    if (!best || route.length < best.length || (route.length === best.length && route.key < best.key))
+      best = route
+  }
+  if (!best) return null
+  if (held && held.length - best.length <= margin) return held.key
+  return best.key
+}
