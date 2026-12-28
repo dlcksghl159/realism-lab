@@ -8,7 +8,6 @@ uniform mat4 silverMatrix;
 uniform vec2 silverSize;
 uniform vec3 feet[4];
 uniform vec3 toes[4];
-uniform vec3 centres[2];
 uniform float rain;
 uniform float polish;
 uniform float carving;

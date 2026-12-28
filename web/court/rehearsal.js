@@ -124,6 +124,7 @@ let spin = 0.742,
   rise = 0.158,
   pan = null
 if (world && exhibit) {
+  stage.lights.cutAway.value = 0
   document.querySelectorAll('header,footer,#notice').forEach((e) => (e.style.display = 'none'))
   canvas.style.cursor = 'grab'
   canvas.style.touchAction = 'none'
@@ -155,13 +156,26 @@ function draw(t = 1, dt = 0.016, snap = false) {
   if (world && exhibit) {
     if (playing) spin += dt * 0.118
     const near = exhibit === 'bell'
-    inspect(camera, world.hall, {
-      yaw: near ? spin - 0.698 : spin,
-      distance: Math.max(near ? 2.14 : 7, (near ? 4.3 : 13.84) * zoom),
-      rise: near ? rise - 0.126 : rise,
-      focus: near ? 1.52 : 3.16,
-      fov: Math.max(37, Math.min(94, (37 * 1.36) / camera.aspect)),
-    })
+    const gate = exhibit === 'gate'
+    const span = exhibit === 'bridge'
+    const wide = Math.max(37, Math.min(94, (37 * 1.36) / camera.aspect))
+    if (gate || span)
+      inspect(camera, world.terrace, {
+        yaw: gate ? spin - 0.46 : Math.PI - 0.466 - spin,
+        rise: gate ? rise - 0.117 : rise + 0.266,
+        focus: gate ? 2.94 : 0.18,
+        z: gate ? -18.45 : 16.68,
+        distance: (gate ? 11.4 : 18.12) * zoom,
+        fov: wide,
+      })
+    else
+      inspect(camera, world.hall, {
+        yaw: near ? spin - 0.698 : spin,
+        distance: Math.max(near ? 2.14 : 7, (near ? 4.3 : 13.84) * zoom),
+        rise: near ? rise - 0.126 : rise,
+        focus: near ? 1.52 : 3.16,
+        fov: wide,
+      })
     stage.lights.time.value = performance.now() * 0.001
   }
   if (world) world.draw(camera)

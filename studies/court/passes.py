@@ -93,6 +93,9 @@ def grid():
     rounded = cv2.GaussianBlur(extended, (13, 5), 1.56, sigmaY=0.69)[:, 8:-8]
     height = height * 0.24 + rounded * 0.76
     height -= 1.28 * ramp((r - 14.0) / 18.0)
+    # Seat the terrace rim in the terrain without hills breaking through the cap.
+    height -= np.maximum(height + 0.53, 0) * (1 - ramp((r - 9.7) / 1.9))
+    assert height[0].max() < -0.50 and height.max() > 30
     p = xyz(np.sin(a) * r, height, np.cos(a) * r)
     # Angular tangent points right at angle zero. Cross outward with
     # tangent to obtain the upward normal.

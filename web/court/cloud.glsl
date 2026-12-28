@@ -36,3 +36,17 @@ vec3 air(vec3 c,vec3 p){
 vec3 groundLight(vec3 n){
  return ambient*mix(vec3(.55,.48,.42),vec3(.91,1.14,1.31),n.y*.5+.5);
 }
+uniform vec3 centres[2];
+uniform float cutAway;
+// When a portrait camera backs through a parapet, remove only objects
+// behind the players, on the audience side. Keep the same cut in reflections.
+bool nearCut(vec3 p){
+  if(cutAway<.5)return false;
+  vec2 mid=(centres[0].xz+centres[1].xz)*.5;
+  vec2 front=normalize(audience.xz-mid);
+  float distanceAlong=dot(front,p.xz-mid);
+  float shoulder=max(dot(front,centres[0].xz-mid),dot(front,centres[1].xz-mid));
+  float allow=shoulder+2.4;
+  float u=smoothstep(allow,allow+1.25,distanceAlong);
+  return u>grain(gl_FragCoord.xy)+.5;
+}

@@ -36,3 +36,14 @@ python -m http.server --bind 127.0.0.1 --directory .local/court/site 4192
 ```
 
 With the other court assets present, open `/spar.html?yard&study=hall` and `/spar.html?yard&study=bell` on the local server. Drag to orbit or scroll to change distance. The source mesh has 358,584 triangles after zero-area removal. Its independently adjustable details are useful for inspection. Check the game budget separately.
+
+## Connect both approaches
+
+Look over the railing as well as through the player camera. A high side view exposed sky in the joint between the mountain grid and the terrace. Extending the core through the terrain closes the gap. The outer ground now dips under the rim, with a check that preserves high peaks elsewhere.
+
+- For the [stone railing](https://encykorea.aks.ac.kr/Article/E0071896), alternate a full-height post and a smaller support beneath a rail. Increase the diameter of the base at a lantern.
+- For the [stone lantern](https://encykorea.aks.ac.kr/Article/E0028395), distinguish the base, narrow shaft, chamber, roof and finial. The fictional eight-sided housing has four openings. The [Jaegung-ri example](https://encykorea.aks.ac.kr/Article/E0048965) shows why one specimen cannot define all lanterns. Its plan and roof differ.
+- For the [slab bridge](https://encykorea.aks.ac.kr/Article/E0071927), read the structure from the ground up. Pairs of piers carry transverse caps, then longitudinal members and the crossing slabs. The approach drops ten risers towards the landing. The bell house has its own flight back up.
+- The [raised gateway](https://encykorea.aks.ac.kr/Article/E0071902) and [gable roof](https://encykorea.aks.ac.kr/Article/E0017915) suggested a second landmark. Compare the taller middle doors between two lower bays in [gate.py](gate.py) with the open silhouette at the far end. The proportions, ornament and color are invented. Neither building can be entered during a bout.
+
+Run `python studies/court/terrace.py --samples 36` and `node studies/court/press.mjs terrace` before inspecting either approach. Use `?yard&study=bridge` and `?yard&study=gate` on the same rehearsal page. The regular tracking camera may cut away the audience side of the scenery to keep it out of the way at very narrow aspect ratios. Inspection disables that cut.

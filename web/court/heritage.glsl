@@ -9,6 +9,7 @@ uniform float rain;
 uniform float fire;
 void main(){
  if(mirrorPass>.5 && world.y<-.02)discard;
+ if(nearCut(world))discard;
  vec3 n=normalize(norm);
  if(!gl_FrontFacing)n=-n;
  vec3 v=normalize(cameraPosition-world);
