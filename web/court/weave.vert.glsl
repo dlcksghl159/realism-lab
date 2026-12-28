@@ -13,6 +13,8 @@ varying vec2 chart;
 varying vec3 base;
 varying vec4 shade;
 varying float kind;
+uniform vec4 steelAxis;
+varying vec3 steel;
 
 void main(){
   vec3 p=position*unitSize;
@@ -25,6 +27,8 @@ void main(){
   norm=normalize(mat3(modelMatrix)*mat3(skin)*normal);
   chart=uv*.00025;
   base=paint.xyz;
+  // y and z are relative to the weapon grip in bind space.
+  steel=vec3(links.x==steelAxis.w ? 1. : 0.,p.yz-steelAxis.yz);
   kind=floor(paint.w*255.+.5);
   shade=surface;
   if(kind==1.||kind==4.)base*=dye;

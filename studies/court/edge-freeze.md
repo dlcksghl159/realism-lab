@@ -1,0 +1,12 @@
+# First cut and settings for the remaining attacks
+
+The start of the bout at 52f1ce3 is the development set. The renderer includes the pavilion, gate, railing, far trees, water, glare and HDR. It has no nearby broadleaf trees, moving leaves, particles or HUD. Snap to each sample. All captures are at device ratio one.
+
+After the first 108 views, the mean share of edge pairs below 0.08 was 26.46% on the unmodified blade, 35.32% with background focus, 12.69% with the split finish and 0.20% with the keyline. Thirteen views got worse with the split finish. With a full black plane covering the entire view at tick 154, the unmodified and keyline images matched exactly on both shoulders at all three sizes. The first-cut data informed the decision to test a voluntary keyline. They give no reason to make it compulsory.
+
+Proceed to the other 288 samples using the settings committed here. Use the same fixed 0.04, 0.08 and 0.16 cutoffs. A frame with 1 through 31 measurable pairs counts as short. Keep the short frames in the main comparison and report them again as a group. Record the number of frames without pairs separately.
+
+- Focus uses the grip distance and a mip level multiplier of 2.2 on the depth offset. It is an inexpensive approximation that can soften foreground detail too.
+- Split finish uses the modeled blade curve, a dark spine and a light face. It changes the shader, with no added geometry. In the study all variants apply to the attacking side only.
+- Keyline uses the visible blade coverage stored in the scene alpha channel. One bright interior and eight depth-tested samples at a radius of 1.36 pixels form the silhouette. The outside support of the bilinear lookup fits within two pixels along each screen axis. Compare the two color images and count pixels with a change larger than one byte that are farther away than this. Recheck the wall after any material change.
+- Each mask begins 153 mm past the grip pivot. Measure the straight line from there to the modeled tip. For each frame store raw cropped pixels locally and a compact score table. Reproduce with [edge-frames.mjs](edge-frames.mjs) and [edges.py](edges.py). `node studies/court/edge-frames.mjs first stone-a` and `python -S studies/court/edges.py stone-a --save stone-a` reproduce the development protocol. The `sample` and `full` modes capture tick 154 for the crop check. Use `wall` to test the opaque blocker.

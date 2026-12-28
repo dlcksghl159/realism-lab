@@ -153,6 +153,17 @@ function draw(t = 1, dt = 0.016, snap = false) {
   const frames = bout.image(t)
   const camera = director.frame(frames, dt, innerWidth / innerHeight, snap)
   stage.set(frames, bout.clock.wall / HZ)
+  if (world && !exhibit) {
+    const { costume, rig } = stage.figures[1]
+    const test = query.get('edge')
+    const active = ['cross', 'high'].includes(bout.enemy.action)
+    costume.uniforms.finish.value = Number(test === 'steel')
+    costume.uniforms.markBlade.value = world.bath.keyline.value = Number(active && test === 'border')
+    if (test === 'focus') {
+      const grip = rig.targets[rig.i.sword].clone().applyMatrix4(costume.mesh.matrixWorld)
+      world.bath.dof.value.set(camera.position.distanceTo(grip), 2.2, 1)
+    }
+  }
   if (world && exhibit) {
     if (playing) spin += dt * 0.118
     const near = exhibit === 'bell'

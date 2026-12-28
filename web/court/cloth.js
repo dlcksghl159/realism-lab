@@ -44,6 +44,14 @@ export function dress(model, tone, light, shadow = 'float shadow(vec3 p,vec3 n){
     pulse: value(new T.Vector3()),
     wet: value(0),
     detail: value(1),
+    steelAxis: value(
+      new T.Vector4(
+        ...(model.spec.rests[model.bones.sword] ?? [0, 0, 0]).map((v) => v * 0.001),
+        model.bones.sword ?? -1,
+      ),
+    ),
+    finish: value(0),
+    markBlade: value(0),
     filtering: value(1),
     quality: value(1),
   }

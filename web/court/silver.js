@@ -51,6 +51,7 @@ export class Bath {
     this.glare = value(0.17)
     this.vignette = value(0.18)
     this.limit = value(0)
+    this.keyline = value(0)
     Object.assign(l, {
       silver: value(this.water.texture),
       silverMatrix: value(new T.Matrix4()),
@@ -72,6 +73,7 @@ export class Bath {
         glare: this.glare,
         vignette: this.vignette,
         limit: this.limit,
+        keyline: this.keyline,
       },
       vertexShader: `varying vec2 st;void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}`,
       fragmentShader: common + resolve,

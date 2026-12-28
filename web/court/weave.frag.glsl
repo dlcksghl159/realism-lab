@@ -6,6 +6,9 @@ uniform vec3 pulse;
 uniform float detail;
 uniform float wet;
 uniform float filtering;
+uniform float finish;
+uniform float markBlade;
+varying vec3 steel;
 uniform float quality;
 varying vec3 world;
 varying vec3 norm;
@@ -102,6 +105,17 @@ void main(){
   if(k==8.)color+=c*(1.3+.54*power);
   color+=pulse*(.24+.76*fres);
   color+=sunlight*max(dot(R,sun)-.99,0.)*3.*specOcc*(.1+.9*metal);
-  gl_FragColor=vec4(finishColor(color)+grain(gl_FragCoord.xy)/820.,1.);
+  bool edgeMask=steel.x>.5&&steel.z>=.153;
+  if(finish>0.) {
+     float t=clamp((steel.z-.122)/.804,0.,1.);
+     float mid=(-8.+51.*t)*t*.001;
+     float y=(steel.y-mid)/(.0216-.00525*t);
+     float aa=min(.56,max(.068,fwidth(y)*.74));
+     float spine=smoothstep(.056-aa,.056+aa,y);
+     vec3 edgeLight=color*.49+vec3(.951,1.038,1.126);
+     vec3 edgeDark=color*.046+vec3(.016,.023,.032);
+     if(edgeMask)color=mix(color,mix(edgeLight,edgeDark,spine),finish);
+  }
+  gl_FragColor=vec4(finishColor(color)+grain(gl_FragCoord.xy)/820.,edgeMask?1.-markBlade:1.);
   #include <colorspace_fragment>
 }
