@@ -1,0 +1,554 @@
+{
+  "lines": [
+    {
+      "speed": 6,
+      "brake": 270,
+      "attempts": 128,
+      "by_line": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "crossed": 0,
+      "worst": 1
+    },
+    {
+      "speed": 6,
+      "brake": 540,
+      "attempts": 128,
+      "by_line": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "crossed": 0,
+      "worst": 0.75
+    },
+    {
+      "speed": 6,
+      "brake": 0,
+      "attempts": 128,
+      "by_line": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "crossed": 0,
+      "worst": 0.75
+    },
+    {
+      "speed": 12,
+      "brake": 270,
+      "attempts": 128,
+      "by_line": [
+        16,
+        14,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "crossed": 31,
+      "worst": 3.25
+    },
+    {
+      "speed": 12,
+      "brake": 540,
+      "attempts": 128,
+      "by_line": [
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "crossed": 11,
+      "worst": 2
+    },
+    {
+      "speed": 12,
+      "brake": 0,
+      "attempts": 128,
+      "by_line": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "crossed": 1,
+      "worst": 1.5
+    },
+    {
+      "speed": 18,
+      "brake": 270,
+      "attempts": 128,
+      "by_line": [
+        16,
+        16,
+        16,
+        16,
+        14,
+        4,
+        0,
+        0
+      ],
+      "crossed": 82,
+      "worst": 6.75
+    },
+    {
+      "speed": 18,
+      "brake": 540,
+      "attempts": 128,
+      "by_line": [
+        16,
+        14,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "crossed": 34,
+      "worst": 3.75
+    },
+    {
+      "speed": 18,
+      "brake": 0,
+      "attempts": 128,
+      "by_line": [
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "crossed": 5,
+      "worst": 2.25
+    }
+  ],
+  "summary": {
+    "n": 1296,
+    "clipped": 369,
+    "outside": 0,
+    "blocked": 0,
+    "knee": 137.688565,
+    "toe": 144.629627,
+    "depth": 1.441886
+  },
+  "radii": [
+    {
+      "radius": 28,
+      "peak_mm": 11.441886,
+      "parts": {
+        "FeelL": 948,
+        "FeelR": 168,
+        "FootL1": 156,
+        "FootR1": 24
+      },
+      "crossings": 1296,
+      "min_gap": -5.088956,
+      "median_gap": -5.088856,
+      "max_gap": -5.088856,
+      "wide": 0
+    },
+    {
+      "radius": 32,
+      "peak_mm": 7.441886,
+      "parts": {
+        "FeelL": 711,
+        "FeelR": 255,
+        "FootL1": 261,
+        "FootR1": 69
+      },
+      "crossings": 1296,
+      "min_gap": -1.088956,
+      "median_gap": -1.088856,
+      "max_gap": -1.088856,
+      "wide": 0
+    },
+    {
+      "radius": 35,
+      "peak_mm": 4.441886,
+      "parts": {
+        "FeelL": 378,
+        "FeelR": 279,
+        "FootL1": 198,
+        "FootR1": 33
+      },
+      "crossings": 888,
+      "min_gap": 1.911044,
+      "median_gap": 1.911144,
+      "max_gap": 1.911144,
+      "wide": 0
+    },
+    {
+      "radius": 38,
+      "peak_mm": 1.441886,
+      "parts": {
+        "FootL1": 72,
+        "FootR1": 12
+      },
+      "crossings": 84,
+      "min_gap": 4.911044,
+      "median_gap": 4.911144,
+      "max_gap": 4.911144,
+      "wide": 0
+    },
+    {
+      "radius": 41,
+      "peak_mm": -1.558114,
+      "parts": {},
+      "crossings": 0,
+      "min_gap": 7.911044,
+      "median_gap": 7.911144,
+      "max_gap": 7.911144,
+      "wide": 0
+    },
+    {
+      "radius": 44,
+      "peak_mm": -4.558114,
+      "parts": {},
+      "crossings": 0,
+      "min_gap": 10.911044,
+      "median_gap": 10.911144,
+      "max_gap": 10.911144,
+      "wide": 432
+    },
+    {
+      "radius": 47,
+      "peak_mm": -7.558114,
+      "parts": {},
+      "crossings": 0,
+      "min_gap": 13.911044,
+      "median_gap": 13.911144,
+      "max_gap": 13.911144,
+      "wide": 432
+    }
+  ],
+  "splits": {
+    "turn": {
+      "5": {
+        "n": 648,
+        "clipped": 48,
+        "outside": 0,
+        "blocked": 0,
+        "knee": 90.255107,
+        "toe": 115.867441,
+        "depth": 1.441886
+      },
+      "8": {
+        "n": 648,
+        "clipped": 321,
+        "outside": 0,
+        "blocked": 0,
+        "knee": 137.688565,
+        "toe": 144.629627,
+        "depth": 1.441886
+      }
+    },
+    "kind": {
+      "square": {
+        "n": 432,
+        "clipped": 111,
+        "outside": 0,
+        "blocked": 0,
+        "knee": 137.688565,
+        "toe": 144.084577,
+        "depth": 0.504365
+      },
+      "slide": {
+        "n": 432,
+        "clipped": 144,
+        "outside": 0,
+        "blocked": 0,
+        "knee": 106.13239,
+        "toe": 144.629627,
+        "depth": 1.441886
+      },
+      "zigzag": {
+        "n": 432,
+        "clipped": 114,
+        "outside": 0,
+        "blocked": 0,
+        "knee": 131.659424,
+        "toe": 143.782916,
+        "depth": 0.685409
+      }
+    },
+    "speed": {
+      "6": {
+        "n": 432,
+        "clipped": 12,
+        "outside": 0,
+        "blocked": 0,
+        "knee": 66.405644,
+        "toe": 110.879851,
+        "depth": -1.578877
+      },
+      "12": {
+        "n": 432,
+        "clipped": 123,
+        "outside": 0,
+        "blocked": 0,
+        "knee": 99.914651,
+        "toe": 128.95691,
+        "depth": -1.28662
+      },
+      "18": {
+        "n": 432,
+        "clipped": 234,
+        "outside": 0,
+        "blocked": 0,
+        "knee": 137.688565,
+        "toe": 144.629627,
+        "depth": 1.441886
+      }
+    },
+    "brake": {
+      "270": {
+        "n": 432,
+        "clipped": 123,
+        "outside": 0,
+        "blocked": 0,
+        "knee": 137.688565,
+        "toe": 144.629627,
+        "depth": 1.441886
+      },
+      "540": {
+        "n": 432,
+        "clipped": 123,
+        "outside": 0,
+        "blocked": 0,
+        "knee": 137.688565,
+        "toe": 144.629627,
+        "depth": 1.441886
+      },
+      "0": {
+        "n": 432,
+        "clipped": 123,
+        "outside": 0,
+        "blocked": 0,
+        "knee": 137.688565,
+        "toe": 144.629627,
+        "depth": 1.441886
+      }
+    },
+    "hz": {
+      "60": {
+        "n": 324,
+        "clipped": 102,
+        "outside": 0,
+        "blocked": 0,
+        "knee": 72.190391,
+        "toe": 135.965764,
+        "depth": 1.441886
+      },
+      "90": {
+        "n": 324,
+        "clipped": 90,
+        "outside": 0,
+        "blocked": 0,
+        "knee": 89.940111,
+        "toe": 141.32233,
+        "depth": 1.008873
+      },
+      "120": {
+        "n": 324,
+        "clipped": 96,
+        "outside": 0,
+        "blocked": 0,
+        "knee": 86.327975,
+        "toe": 142.942514,
+        "depth": 0.792367
+      },
+      "240": {
+        "n": 324,
+        "clipped": 81,
+        "outside": 0,
+        "blocked": 0,
+        "knee": 137.688565,
+        "toe": 144.629627,
+        "depth": 0.685409
+      }
+    }
+  },
+  "unsettled": 0,
+  "worst": {
+    "top": {
+      "kind": "slide",
+      "hz": 60,
+      "speed": 18,
+      "brake": 270,
+      "facing": 0,
+      "turn": 5,
+      "first": 0,
+      "limited": 0,
+      "outside": 0,
+      "stuck": 0,
+      "knee": 44.135546,
+      "toe": 101.176823,
+      "top": 1.441886,
+      "at": "FootL1",
+      "ti": 36,
+      "settled": null,
+      "still": false,
+      "firstHit": [
+        [
+          33,
+          "FeelL"
+        ],
+        [
+          35,
+          "FootL1"
+        ],
+        [
+          35,
+          "FootL1"
+        ],
+        [
+          36,
+          "FootL1"
+        ],
+        null,
+        null,
+        null
+      ]
+    },
+    "toe": {
+      "kind": "slide",
+      "hz": 240,
+      "speed": 18,
+      "brake": 270,
+      "facing": 0,
+      "turn": 8,
+      "first": 1,
+      "limited": 8,
+      "outside": 0,
+      "stuck": 0,
+      "knee": 99.561441,
+      "toe": 144.629627,
+      "top": -1.73042,
+      "at": "FeelL",
+      "ti": 147,
+      "settled": null,
+      "still": false,
+      "firstHit": [
+        [
+          134,
+          "FeelL"
+        ],
+        [
+          140,
+          "FeelL"
+        ],
+        [
+          145,
+          "FeelL"
+        ],
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "knee": {
+      "kind": "square",
+      "hz": 240,
+      "speed": 18,
+      "brake": 270,
+      "facing": 0,
+      "turn": 8,
+      "first": 1,
+      "limited": 2,
+      "outside": 0,
+      "stuck": 0,
+      "knee": 137.688565,
+      "toe": 143.315864,
+      "top": -3.54989,
+      "at": "FeelR",
+      "ti": 606,
+      "settled": 4.911144,
+      "still": true,
+      "firstHit": [
+        [
+          121,
+          "FeelL"
+        ],
+        [
+          126,
+          "FootL1"
+        ],
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "limited": {
+      "kind": "slide",
+      "hz": 240,
+      "speed": 18,
+      "brake": 270,
+      "facing": 0,
+      "turn": 8,
+      "first": 1,
+      "limited": 8,
+      "outside": 0,
+      "stuck": 0,
+      "knee": 99.561441,
+      "toe": 144.629627,
+      "top": -1.73042,
+      "at": "FeelL",
+      "ti": 147,
+      "settled": null,
+      "still": false,
+      "firstHit": [
+        [
+          134,
+          "FeelL"
+        ],
+        [
+          140,
+          "FeelL"
+        ],
+        [
+          145,
+          "FeelL"
+        ],
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  }
+}

@@ -103,6 +103,10 @@ CHECKS = (
     "studies/moon/yoke_score.py",
     "studies/moon/taper_score.py",
     "studies/moon/import_score.py",
+    "studies/moon/tripod_score.py",
+    "studies/moon/stride_score.py",
+    "studies/moon/brake_score.py",
+    "studies/moon/wall_score.py",
 )
 
 
