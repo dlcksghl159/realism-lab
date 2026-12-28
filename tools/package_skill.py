@@ -43,6 +43,7 @@ CONTENTS = (
     "scripts/frames.py",
     "scripts/gltf_audit.py",
     "scripts/ground.py",
+    "scripts/hearing.mjs",
     "scripts/hud.py",
     "scripts/ink.py",
     "scripts/input.mjs",
