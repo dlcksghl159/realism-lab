@@ -1,5 +1,5 @@
 /** Do not delay or generate gameplay inputs here. Times are last observed ages. */
-import { openToCut } from './bout.js'
+import { openToCut, stepClearance } from './bout.js'
 import { angleTo, gap, yawAngle, actions } from './motion.js'
 
 export function preview({ key, move, age, hero, held, pending, dist, forward, side, incoming }) {
@@ -63,4 +63,10 @@ export function directed(state) {
   if (direction <= 0.78) return age >= 65 && age <= 105
   if (direction <= 0.92) return age >= 71 && age <= 100
   return false
+}
+export function room(g, p, border = 0.51) {
+  if (p.key !== 'slip') return directed(p)
+  return (
+    p.age >= 56 && p.age <= 115 && p.hero === '-' && p.pending === '-' && stepClearance(g, p) >= border
+  )
 }

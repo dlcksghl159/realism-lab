@@ -517,3 +517,34 @@ export class Bout {
     return this.frames().map((f, i) => blendFrame(this.previous[i], f, fraction))
   }
 }
+// Preview only root movement for an immediate step against the overhead.
+// No queued inputs, IK, sound, hit resolution, timer changes or future RNG.
+// Call only while idle in a live attack with time remaining before impact.
+export function stepClearance(g, { side = 0, forward = 0 }) {
+  const a = { ...g.player },
+    b = { ...g.enemy }
+  if (a.action || b.action !== 'high' || b.age >= 122 || b.hit || g.clock.remaining || g.reply.pending)
+    return -1
+  const test = Object.create(Bout.prototype)
+  test.event = () => {}
+  test.reply = { take: () => null }
+  test.clock = { wall: 0, action: 0 }
+  let clearance = Infinity
+  for (let i = 0; b.age < 129; i++) {
+    begin(a)
+    begin(b)
+    if (!i) test.command(a, b, { value: { cmd: 'slip', side, forward }, wall: 0, action: 0 })
+    test.hero(a, b, side, forward)
+    test.challenger(b, a)
+    separate(a, b)
+    if (b.age < 123) continue
+    const dx = a.x - b.x,
+      dz = a.z - b.z
+    const ca = Math.cos(b.yaw),
+      sa = Math.sin(b.yaw)
+    const offset = dx * ca - dz * sa
+    const range = dx * sa + dz * ca
+    clearance = Math.min(clearance, Math.max(Math.abs(offset + 0.04), range - 1.67))
+  }
+  return clearance
+}

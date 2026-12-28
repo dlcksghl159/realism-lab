@@ -27,3 +27,12 @@ The first analog run found a route with **no attack by tick 650**. We had allowe
 The original rule failed to keep two thirds of the successful step probes previously prompted. It also found only 875 of 1,184 cases where tapping avoided an otherwise incoming hit. Directions just over the forward threshold accounted for many of the missed cases. The sole bad step on screen was a late forward diagonal. The sole bad cut fell short at almost 2.57 metres.
 
 Freeze `directed` before 144 more routes at seeds 17001–17144. Keep the parry rule, trim the maximum cut gap to 2.53 m, allow a slightly earlier retreat and give the forward diagonal a shorter window. Preserve the original coverage test and the separate 80% step check. Neither measures whether a person can use the time.
+## Room to move
+
+On seeds 17001–17144 the new directional rule covered **1,074 of 1,343** useful steps, one short of 80%. It gave 25 unsuccessful invitations to step, 17 on a single route with a back against the edge. Its overlap with formerly prompted successful steps still fell below two thirds. We need a check on intended movement.
+
+For an idle actor and an immediate step, project both roots using the actual movement and separation code. Leave animation and detailed contact out. During attack ages 123–129, take the smallest of the distances outside a forward strip. We use the larger of the absolute lateral offset with a 4 cm blade allowance and the forward distance beyond 1.67 m. The strip approximates a dangerous area. This is not Euclidean distance to the blade.
+
+Across the first three sets we tried 0.41, 0.43, 0.45, 0.47, 0.49, 0.51, 0.54, 0.56, 0.59 and 0.62 m for the margin. The smallest with no bad prompts on all three was 0.51 m. Freeze it with a timing guard of 56–115. Keep other actions unchanged from `directed`. Test **384 new routes at seeds 20701–21084**. Keep both step targets and disclose any loss of coverage. A successful second step may be redundant.
+
+Record timing sensitivity at 0, 3, 6, 12 and 24 extra ticks. Split at a different action, intervening press, stick change or gap in probes. Count unknown tails separately. A prompt on one tick may never reach a displayed frame. We will not infer a reaction time from a simulation.

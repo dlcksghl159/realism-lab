@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { gzipSync, gunzipSync } from 'node:zlib'
-import { Bout, cue, openToCut } from '../../web/court/bout.js'
+import { preview, decision, directed, room } from '../../web/court/coach.js'
+import { Bout, cue, openToCut, stepClearance } from '../../web/court/bout.js'
 import { actions, angleTo, gap, yawAngle } from '../../web/court/motion.js'
 
 const base = { target: 'rim', resist: 'firm' }
@@ -70,6 +71,14 @@ function record(g) {
 }
 function probe(g, route, key, axes, inputs, full) {
   const sample = { route: route.id, key, side: axes.side, forward: axes.forward, ...record(g) }
+  const state = decision(g, axes)
+  assert.equal(state.key, key)
+  const rules = {
+    preview: +preview(state),
+    directed: +directed(state),
+    room: +room(g, state),
+    space: key === 'slip' ? stepClearance(g, state) : -1,
+  }
   const tap = run(fork(g), axes, key, true)
   const wait = key === 'slip' ? run(fork(g), axes, key, false).out : '-'
   if (full) {
@@ -78,7 +87,7 @@ function probe(g, route, key, axes, inputs, full) {
     assert.deepEqual(record(h), record(g))
     assert.deepEqual(run(h, axes, key, true), tap)
   }
-  return { ...sample, old: +(original[cue(g)] === key), ...tap, wait, replay: +full }
+  return { ...sample, old: +(original[cue(g)] === key), ...tap, wait, replay: +full, ...rules }
 }
 
 function* keyboard() {
@@ -191,12 +200,19 @@ function save(name, rows) {
   else assert(gunzipSync(readFileSync(path)).equals(Buffer.from(csv)), path.href)
 }
 if (process.argv[1]?.endsWith('advice.mjs')) {
-  const name = process.argv.includes('--fresh')
-    ? 'fresh'
-    : process.argv.includes('--analog')
-      ? 'analog'
-      : 'keys'
-  const routes = name === 'keys' ? keyboard() : analog(name === 'analog' ? 14001 : 17001, 144)
+  const name = process.argv.includes('--transfer')
+    ? 'transfer'
+    : process.argv.includes('--fresh')
+      ? 'fresh'
+      : process.argv.includes('--analog')
+        ? 'analog'
+        : 'keys'
+  const routes =
+    name === 'keys'
+      ? keyboard()
+      : name === 'transfer'
+        ? analog(20701, 384)
+        : analog(name === 'analog' ? 14001 : 17001, 144)
   const rows = []
   let count = 0
   for (const route of routes) {
