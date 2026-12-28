@@ -7,7 +7,9 @@ import { moving, grid, posesAt, predict, scan } from './armour.mjs'
 import { Vector3 } from 'three'
 import assert from 'node:assert/strict'
 const write = process.argv.includes('--write')
-const fresh = process.argv.includes('--fresh')
+const hold = process.argv.includes('--hold')
+const lip = process.argv.includes('--lip') || hold
+const fresh = process.argv.includes('--fresh') || hold
 const tune = {
   round: [24, -76, 35, 83, 33],
   lift: [30, -61, 36, 90, 30],
@@ -40,7 +42,7 @@ async function gameSet() {
   for (const tag of labels) {
     const sample = []
     for (let j = 0; j < count; j++) {
-      const id = (fresh ? 223 : 0) + j
+      const id = (hold ? 512 : fresh ? 223 : 0) + j
       const events = []
       play(
         id,
@@ -79,9 +81,15 @@ async function gameSet() {
 async function independent() {
   const rows = []
   let list = grid()
-  if (process.argv.includes('--move') || fresh) list = fresh ? moving(1024, 7348074) : moving(768)
+  if (process.argv.includes('--move') || fresh)
+    list = fresh ? moving(1024, hold ? 184321 : 7348074) : moving(768)
   const ref = new URL('../../.local/court/fit-' + list.length + '.json', import.meta.url)
-  const cache = process.argv.includes('--reuse') ? JSON.parse(await readFile(ref)) : null
+  const cache =
+    lip && !hold
+      ? JSON.parse(
+          await readFile(new URL('shell-' + mode + (fresh ? '-fresh' : '') + '.json', import.meta.url)),
+        ).rows.map((r) => r[0])
+      : null
   for (const [i, example] of list.entries()) {
     const tape = posesAt(example)
     for (const pair of tape) for (const f of pair) f.bend = true
@@ -89,7 +97,9 @@ async function independent() {
     const compare = labels.map((tag) => {
       const a = predict(tape, tag, true)
       assert.equal(a.unsure, 0)
-      return [a.tick, +a.gap, a.zone, a.part]
+      const rec = [a.tick, +a.gap, a.zone, a.part]
+      if (lip) rec.push(a.used)
+      return rec
     })
     rows.push([raw, compare])
   }
@@ -129,6 +139,9 @@ const mode = process.argv.includes('--play')
 const data = mode === 'play' ? await gameSet() : await independent()
 if (write)
   await writeFile(
-    new URL('shell-' + mode + (fresh ? '-fresh' : '') + '.json', import.meta.url),
+    new URL(
+      (lip ? 'lip-' : 'shell-') + mode + (hold ? '-hold' : fresh ? '-fresh' : '') + '.json',
+      import.meta.url,
+    ),
     JSON.stringify(data) + '\n',
   )

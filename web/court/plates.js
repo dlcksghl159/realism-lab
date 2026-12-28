@@ -16,7 +16,7 @@ const zones = {
   armourR: [capsule([-9, -12, 1], [-46, -142, 0], 106)],
   armourL: [capsule([9, -12, 1], [46, -142, 0], 106)],
 }
-function rims(side, thin, raised = false) {
+function rims(side, thin, raised = false, lip = false) {
   const x = (a, y, z) => [a * side, y, z]
   const strips = [
     capsule(x(7, -21, -12), x(7, -31, 12), 110),
@@ -28,15 +28,17 @@ function rims(side, thin, raised = false) {
       capsule(x(105, -159, -57), x(105, -159, 57), raised ? 30 : 33),
       capsule(x(124, -204, -23), x(124, -204, 23), 21),
     )
+  // A thin rim follows both edges of the flare. Leave the hollow underneath clear.
+  if (lip) for (const z of [-1, 1]) strips.push(capsule(x(6, -110, 117 * z), x(93, -186, 80 * z), 6))
   return strips
 }
 export const shoulder = Object.fromEntries(
-  ['short', 'rim', 'lift'].map((k) => [
+  ['short', 'rim', 'lift', 'lip'].map((k) => [
     k,
     {
       ...zones,
-      armourR: rims(-1, k === 'short', k === 'lift'),
-      armourL: rims(1, k === 'short', k === 'lift'),
+      armourR: rims(-1, k === 'short', k === 'lift' || k === 'lip', k === 'lip'),
+      armourL: rims(1, k === 'short', k === 'lift' || k === 'lip', k === 'lip'),
     },
   ]),
 )

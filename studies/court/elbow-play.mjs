@@ -8,7 +8,8 @@ import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 const setup = { target: 'rim', resist: 'firm', grasp: true }
 const release = process.argv.includes('--release')
-const shape = (bend) => (release && bend ? 'lift' : 'rim')
+const lip = process.argv.includes('--lip')
+const shape = (bend) => (lip && bend ? 'lip' : release && bend ? 'lift' : 'rim')
 const choices = 'ward right left still away toward farRight farLeft nearRight nearLeft'.split(' ')
 export function play(id, bend, each, target = setup.target) {
   const losing = id < 0
@@ -105,7 +106,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   if (process.argv.includes('--write'))
     await writeFile(
-      new URL(release ? 'elbow-release.json' : 'elbow-play.json', import.meta.url),
+      new URL(
+        lip ? 'lip-release.json' : release ? 'elbow-release.json' : 'elbow-play.json',
+        import.meta.url,
+      ),
       JSON.stringify(data) + '\n',
     )
 }
