@@ -4,6 +4,12 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [Which angle hides the miss?](court/) | [216 cameras](court/view.md), two scoring rules, two grid sizes and a WebGL comparison | [Judge the same call](https://dlcksghl159.github.io/realism-lab/duel/) from both sides |
+| [Did the hint tell the truth?](court/prompts.md) | 35,660 one-press opportunities on 384 additional paths | Compare a press with simply waiting at the edge |
+| [Can a keyframe be accurate and the motion be wrong?](court/skin.md) | Five exports, three readers and [a full-surface check](court/skin-surface.md) | [Drag to half a tick](https://dlcksghl159.github.io/realism-lab/studio/#exchange/0/0/120/154.5) then seek backwards |
+| [Was the blade visible in time?](court/edges.md) | [Garden layers](court/garden.md), [thin edges](court/sampling.md) and [a camera using HUD geometry](court/desk.md) | Try a side cut against a bright wall with large captions |
+| [Why did one vertex cost three times its size?](court/streams.md) | Compare nine packed models, actual upload sizes and the [compact scene](court/lod.md) | Inspect the silhouette of the hand in a shadow pass |
+| [Did the pointer cover the parcel?](route/arrow.md) | 11,268 paired frames and 1,120 candidate browser captures | [Include two faint edge samples](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#loupe) |
 | [Did it hit?](impact/) | 197,640 scheduled swings, [8,192 moving cases](impact/space.md) and [98,304 replays in four languages](impact/ledger.md) | Pass just inside the handle and open a guard at first contact |
 | [Did a warning make it to the screen?](impact/cues.md) | 20,736 simulated timelines with a fixed set of frame intervals | Move a hitch from recovery to onset, then change the input clock |
 | [Did the bell help you escape?](moon/) | 353 [positions and times](moon/timing.md), then 576 paired starts in five conditions | Keep the same route and leave the bell at home |

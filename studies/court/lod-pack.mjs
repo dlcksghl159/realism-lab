@@ -8,7 +8,10 @@ import { original } from './streams-base.mjs'
 import { fitGlove, padSleeve } from '../../web/court/grip.js'
 import { createHash } from 'node:crypto'
 await Promise.all([encoder.ready, reducer.ready])
-const repo = new URL('../../docs/court/gear/', import.meta.url)
+const repo = new URL(
+  process.argv.includes('--generated') ? '../../.local/court/site/gear/' : '../../docs/court/gear/',
+  import.meta.url,
+)
 export const local = new URL('../../.local/court/tiers/', import.meta.url)
 const budget = {
   'granite-pass': [0.12, 0.15],

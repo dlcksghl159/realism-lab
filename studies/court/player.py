@@ -51,7 +51,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--quick", action="store_true")
     parser.add_argument("--head", action="store_true")
-    parser.add_argument("--samples", type=int, default=32)
+    parser.add_argument("--samples", type=int, default=48)
     args = parser.parse_args()
     figure = make(not args.quick, args.head)
     key = "head" if args.head else ("lightweight" if args.quick else "guards")

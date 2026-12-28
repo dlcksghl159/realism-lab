@@ -29,6 +29,11 @@ npm run serve
 ```
 
 ```sh
+npm run test:round
+npm run test:court
+npm run test:angles
+npm run test:gallery
+npm run test:booth
 npm run test:library
 npm run test:impact
 npm run test:arc
@@ -48,6 +53,8 @@ npm run test:web
 npm run test:game
 npm run test:studio
 ```
+
+For [The Lacquer Court](studies/court), choose the [targeted checks](studies/court#play-and-test-locally) for your change. Compare the same input in the game, the review and the export where applicable. Use `python tools/package_court.py` for the three models and Godot example. Rebuilding [the scenery](studies/court#rebuild-the-art) is optional for input, UI and animation changes.
 
 For [Moonwinder](studies/moon), try the same desk at [tick 83](https://dlcksghl159.github.io/realism-lab/moon/?drop=83), tick 84 and without a bell. If you change sight or hearing, check whether the map and caption still tell the truth. Use `npm run serve` for film tests. The player needs HTTP range requests to seek. [Rebuild the workshop](studies/moon/workshop.md) for changes to the models and materials.
 

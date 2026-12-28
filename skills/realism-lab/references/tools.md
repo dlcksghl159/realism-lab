@@ -29,6 +29,8 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/marker.mjs`](../scripts/marker.mjs) | [Fit a label around other controls](hud.md#place-one-world-marker) | JavaScript module |
 | [`scripts/hud.py`](../scripts/hud.py) | [Check contrast under glyphs in captured frames](hud.md#check-the-background-under-the-letters) | NumPy, Pillow |
 | [`scripts/ink.py`](../scripts/ink.py) | [Compare scaled type or icon masks to an area-reduced reference](hud.md#check-the-glyphs-at-display-size) | Pillow |
+| [`scripts/skin_tracks.gd`](../scripts/skin_tracks.gd) | [Rebuild a matching skinned clip at original key times](skin.md#check-a-resampled-skeleton-in-godot) | Godot 4.8 |
+| [`scripts/mask-gap.mjs`](../scripts/mask-gap.mjs) | [Measure overlap or the closest pair of pixel centres](clarity.md#measure-a-gap-on-screen) | JavaScript module |
 | [`scripts/rigid_player.gd`](../scripts/rigid_player.gd) | [Reset a reused rigid model without moving its owner](keys.md#restart-a-rigid-action-in-godot) | Godot 4.8 |
 | [`scripts/keys.mjs`](../scripts/keys.mjs) | [Choose keys by local angle or marker position and preserve events](keys.md#choose-which-keys-to-keep) | JavaScript module |
 | [`scripts/swing.mjs`](../scripts/swing.mjs) · [`scripts/swing.gd`](../scripts/swing.gd) · [`scripts/swing_gate.gd`](../scripts/swing_gate.gd) | [Trace a turning capsule and filter candidates](impact.md#trace-the-active-span) | JavaScript or Godot 4.8 |

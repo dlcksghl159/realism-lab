@@ -44,7 +44,7 @@ async function bundle(key) {
     external: runtime ? [] : ['./arena.js'],
     banner: {
       js: runtime
-        ? '/*! Realism Lab | MIT | Three.js (../live/THREE-LICENSE.txt) | Meshoptimizer (../play/MESHOPT-LICENSE.txt) */'
+        ? '/*! Realism Lab | MIT | Three.js (../live/THREE-LICENSE.txt) | Meshoptimizer (MESHOPT-LICENSE.md) */'
         : '/*! Realism Lab | MIT */',
     },
   })

@@ -7,6 +7,43 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 const base = new URL('route/', process.env.LAB_URL || 'http://127.0.0.1:4178/')
 const entry = await build({
   entryPoints: ['studies/route/arrow.js'],
+  // Leave the locked layout experiment on disk intact. Observe the two DOM
+  // layouts at the original call sites, before the hand-off to the next frame.
+  plugins: [
+    {
+      name: 'inspect-guide',
+      setup(builder) {
+        builder.onLoad({ filter: /[\\/]wayfinding\.js$/ }, async ({ path }) => {
+          let contents = (await readFile(path, 'utf8')).replaceAll('\r\n', '\n')
+          for (const [before, after] of [
+            [
+              'window.measure = async ({ device, path, look }) => {',
+              'window.measure = async ({ device, path, look }, inspect) => {',
+            ],
+            ...[
+              ['old', 'before'],
+              ['applied', 'after'],
+            ].map(([value, side]) => {
+              const site = '    const ' + value + ' = mark()'
+              return [
+                site,
+                site +
+                  "\n    if (inspect && old && g.carrying) inspect(stage, frame, '" +
+                  side +
+                  "', " +
+                  value +
+                  ')',
+              ]
+            }),
+          ]) {
+            assert.equal(contents.split(before).length, 2)
+            contents = contents.replace(before, after)
+          }
+          return { contents, loader: 'js' }
+        })
+      },
+    },
+  ],
   bundle: true,
   write: false,
   format: 'esm',

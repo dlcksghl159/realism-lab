@@ -31,4 +31,10 @@ node studies/court/reel-master.mjs
 
 Inspect `.local/court/rush/` after the first proof. For a single shot append an ID such as `clash` to the render command. Use `--resume` only with matching source and complete JPEGs. The second proof uses the full renders. It writes one frame per scene with the labels visible. The last command replaces the public 720p30 copy and writes `dist/court.mp4` at 1080p60. Check the [English captions](../../docs/media/court/duel.vtt) and [mix](reel-master.mjs) again whenever the timing or sound changes. Loudness normalization uses a first pass measured on this cut.
 
+The silent repository preview plays the opening once. After building the 1080p master, run the following command. The README also has a still for readers who prefer reduced motion.
+
+```sh
+ffmpeg -i dist/court.mp4 -an -t 3.45 -vf 'fps=18,scale=896:-2:flags=lanczos,format=yuv420p' -loop 1 -compression_level 4 -quality 73 -c:v libwebp_anim docs/media/court/preview.webp
+```
+
 The [stills](gallery.mjs) and [banner](banner.mjs) use the same rig. Run those two scripts in order. The model and shots are original. See the [asset credits and font licenses](../../ATTRIBUTION.md) when adapting them.
