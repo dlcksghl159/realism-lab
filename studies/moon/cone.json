@@ -1,0 +1,331 @@
+{
+  "engine": "chromium",
+  "version": "145.0.7632.6",
+  "gpu": true,
+  "views": {
+    "512": {
+      "checked": 4628304,
+      "lit": 121641,
+      "empty": 0,
+      "coarse": {
+        "cases": 36,
+        "affected": 31,
+        "misses": 872,
+        "extra": 358,
+        "inside": 330,
+        "insideMiss": 289,
+        "triangles": [
+          12,
+          432,
+          12
+        ],
+        "worst": 121,
+        "example": [
+          512,
+          "East",
+          185
+        ]
+      },
+      "fine": {
+        "cases": 36,
+        "affected": 24,
+        "misses": 293,
+        "extra": 74,
+        "inside": 0,
+        "insideMiss": 0,
+        "triangles": [
+          48,
+          1728,
+          48
+        ],
+        "worst": 38,
+        "example": [
+          512,
+          "East",
+          185
+        ]
+      },
+      "split": {
+        "cases": 36,
+        "affected": 9,
+        "misses": 6,
+        "extra": 4,
+        "inside": 4,
+        "insideMiss": 4,
+        "triangles": [
+          12,
+          549,
+          22
+        ],
+        "worst": 2,
+        "example": [
+          512,
+          "East",
+          305
+        ]
+      },
+      "direct": {
+        "cases": 36,
+        "affected": 6,
+        "misses": 5,
+        "extra": 1,
+        "inside": 0,
+        "insideMiss": 0,
+        "triangles": [
+          2,
+          72,
+          2
+        ],
+        "worst": 1,
+        "example": [
+          512,
+          "West",
+          25
+        ]
+      }
+    },
+    "544": {
+      "checked": 4089780,
+      "lit": 113637,
+      "empty": 0,
+      "coarse": {
+        "cases": 36,
+        "affected": 28,
+        "misses": 869,
+        "extra": 335,
+        "inside": 342,
+        "insideMiss": 301,
+        "triangles": [
+          12,
+          432,
+          12
+        ],
+        "worst": 210,
+        "example": [
+          544,
+          "East",
+          185
+        ]
+      },
+      "fine": {
+        "cases": 36,
+        "affected": 22,
+        "misses": 301,
+        "extra": 70,
+        "inside": 8,
+        "insideMiss": 8,
+        "triangles": [
+          48,
+          1728,
+          48
+        ],
+        "worst": 68,
+        "example": [
+          544,
+          "East",
+          185
+        ]
+      },
+      "split": {
+        "cases": 36,
+        "affected": 12,
+        "misses": 8,
+        "extra": 5,
+        "inside": 2,
+        "insideMiss": 2,
+        "triangles": [
+          12,
+          549,
+          22
+        ],
+        "worst": 2,
+        "example": [
+          544,
+          "East",
+          225
+        ]
+      },
+      "direct": {
+        "cases": 36,
+        "affected": 6,
+        "misses": 6,
+        "extra": 1,
+        "inside": 0,
+        "insideMiss": 0,
+        "triangles": [
+          2,
+          72,
+          2
+        ],
+        "worst": 2,
+        "example": [
+          544,
+          "East",
+          325
+        ]
+      }
+    },
+    "301": {
+      "checked": 4638420,
+      "lit": 184995,
+      "empty": 14,
+      "coarse": {
+        "cases": 36,
+        "affected": 7,
+        "misses": 280,
+        "extra": 160,
+        "inside": 204,
+        "insideMiss": 148,
+        "triangles": [
+          12,
+          432,
+          12
+        ],
+        "worst": 210,
+        "example": [
+          301,
+          "East",
+          265
+        ]
+      },
+      "fine": {
+        "cases": 36,
+        "affected": 7,
+        "misses": 55,
+        "extra": 43,
+        "inside": 3,
+        "insideMiss": 3,
+        "triangles": [
+          48,
+          1728,
+          48
+        ],
+        "worst": 36,
+        "example": [
+          301,
+          "East",
+          265
+        ]
+      },
+      "split": {
+        "cases": 36,
+        "affected": 1,
+        "misses": 1,
+        "extra": 0,
+        "inside": 1,
+        "insideMiss": 1,
+        "triangles": [
+          12,
+          549,
+          22
+        ],
+        "worst": 1,
+        "example": [
+          301,
+          "East",
+          285
+        ]
+      },
+      "direct": {
+        "cases": 36,
+        "affected": 1,
+        "misses": 0,
+        "extra": 2,
+        "inside": 0,
+        "insideMiss": 0,
+        "triangles": [
+          2,
+          72,
+          2
+        ],
+        "worst": 2,
+        "example": [
+          301,
+          "West",
+          305
+        ]
+      }
+    },
+    "all": {
+      "checked": 13356504,
+      "lit": 420273,
+      "empty": 14,
+      "coarse": {
+        "cases": 108,
+        "affected": 66,
+        "misses": 2021,
+        "extra": 853,
+        "inside": 876,
+        "insideMiss": 738,
+        "triangles": [
+          12,
+          1296,
+          12
+        ],
+        "worst": 210,
+        "example": [
+          544,
+          "East",
+          185
+        ]
+      },
+      "fine": {
+        "cases": 108,
+        "affected": 53,
+        "misses": 649,
+        "extra": 187,
+        "inside": 11,
+        "insideMiss": 11,
+        "triangles": [
+          48,
+          5184,
+          48
+        ],
+        "worst": 68,
+        "example": [
+          544,
+          "East",
+          185
+        ]
+      },
+      "split": {
+        "cases": 108,
+        "affected": 22,
+        "misses": 15,
+        "extra": 9,
+        "inside": 7,
+        "insideMiss": 7,
+        "triangles": [
+          12,
+          1647,
+          22
+        ],
+        "worst": 2,
+        "example": [
+          512,
+          "East",
+          305
+        ]
+      },
+      "direct": {
+        "cases": 108,
+        "affected": 13,
+        "misses": 11,
+        "extra": 4,
+        "inside": 0,
+        "insideMiss": 0,
+        "triangles": [
+          2,
+          216,
+          2
+        ],
+        "worst": 2,
+        "example": [
+          544,
+          "East",
+          325
+        ]
+      }
+    }
+  }
+}
