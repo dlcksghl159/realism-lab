@@ -8,7 +8,7 @@ from vault import BOARD, BAKE, WORK, archive, meshes, flatten
 from foundry import Forge, X, Y, Z, norm
 from desk import auditorium
 from makers import main
-from instruments import desk_tools
+from instruments import desk_tools, lamp
 from watchers import sentries
 
 
@@ -17,6 +17,8 @@ def build():
     auditorium(s)
     main(s)
     desk_tools(s)
+    with s.component("Lantern", [51.72, 0.3, 16.0]):
+        lamp(s, Y * 0.0, 6.82, 2.26)
     sentries(s)
     return s
 
