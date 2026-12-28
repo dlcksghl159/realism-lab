@@ -82,7 +82,7 @@ export function outdoors(l, model, source, defines = {}, settings = {}) {
 export async function landscape(stage, base, options = {}) {
   const bath = new Bath(stage, options)
   const { lights: l, scene } = stage
-  const [passes, firs, pavilion, blocks, rocks, wood, foliage, maps] = await Promise.all([
+  const [passes, firs, pavilion, blocks, rocks, wood, foliage, grass, maps] = await Promise.all([
     readAsset(base, 'granite-pass'),
     readAsset(base, 'conifers'),
     readAsset(base, 'pavilion'),
@@ -90,6 +90,7 @@ export async function landscape(stage, base, options = {}) {
     readAsset(base, 'crag'),
     readAsset(base, 'timber'),
     readAsset(base, 'crown'),
+    options.bed ? readAsset(base, 'meadow') : null,
     loadMaps(base, ['granite', 'chisel', 'patina', 'seal', 'heaven', 'cliff', 'fir', 'shoot', 'bark']),
   ])
   Object.assign(l, maps, {
@@ -114,10 +115,14 @@ export async function landscape(stage, base, options = {}) {
       .replace('norm=normalize', 'world=displaced(world,surface);\nnorm=normalize'),
   }
   const timber = fixed.include(outdoors(l, wood, shadow + leaves + garden, {}, sway))
-  const crown = fixed.include(
-    outdoors(l, foliage, shadow + leaves + garden, { SPRAY: 1 }, sway),
-    leaves + '\nvoid main(){vec4 ls=leaf(chart);gl_FragColor=vec4(ls.rgb,1.);}',
-  )
+  const plant = (geometry, defines = {}) =>
+    fixed.include(
+      outdoors(l, geometry, shadow + leaves + garden, { SPRAY: 1, ...defines }, sway),
+      leaves + '\nvoid main(){vec4 ls=leaf(chart);gl_FragColor=vec4(ls.rgb,1.);}',
+    )
+  const crown = plant(foliage)
+  const meadow = grass && plant(grass, { FERN: 1 })
+  if (meadow) scene.add(meadow)
   const hall = fixed.include(outdoors(l, pavilion, shadow + heritage))
   const theta = blocks.spec.yaw
   const terrace = fixed.include(outdoors(l, blocks, shadow + heritage))
@@ -139,6 +144,7 @@ export async function landscape(stage, base, options = {}) {
     outcrops,
     timber,
     crown,
+    meadow,
     fixed,
     draw(camera) {
       bath.draw(camera)

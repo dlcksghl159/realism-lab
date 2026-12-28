@@ -10,6 +10,9 @@ vec3 displaced(vec3 point,vec4 control){
   float tremble=sin(time*4.68+u+point.y)*.72+
               .37*sin(time*10.11+gust*2.32+u*.9);
   local=control.z*tremble;
+  #ifdef FERN
+    local*=.33;
+  #endif
   #endif
   vec3 move=vec3(.147,-.041,-.084)*scale*a;
   return point+wind*(move+local*vec3(.069,.044,.024));

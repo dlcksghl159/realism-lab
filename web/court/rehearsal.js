@@ -11,7 +11,11 @@ const q = (k) => document.querySelector('#' + k)
 const stage = await assemble(canvas, new URL('./gear/', location.href))
 const data = new URL('./gear/', location.href)
 const world = query.has('yard')
-  ? await landscape(stage, data, { samples: Number(query.get('msaa') ?? 4), ldr: query.has('ldr') })
+  ? await landscape(stage, data, {
+      bed: !query.has('bare'),
+      samples: Number(query.get('msaa') ?? 4),
+      ldr: query.has('ldr'),
+    })
   : null
 const floor = world ? world.paving : greybox(stage)
 const { director, renderer, scene } = stage
