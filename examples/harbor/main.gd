@@ -26,11 +26,12 @@ func _ready() -> void:
 	world = World.new()
 	add_child(world)
 	add_child(sound)
-	world.ocean.set_shader_parameter("wash",2.0)
+	world.ocean.set_shader_parameter("wash",3.0)
 	game = Crossing.new()
 	add_child(game)
 	add_child(shore)
 	shore.populate(game.port.wharf)
+	world.ocean.set_shader_parameter("buoys",shore.centres())
 	camera = Tracker.new()
 	add_child(camera)
 	camera.home(game,true)
@@ -175,6 +176,7 @@ func _physics_process(dt: float) -> void:
 func _process(dt: float) -> void:
 	if not world.locked:
 		shore.update(world.clock + dt)
+		world.ocean.set_shader_parameter("buoys",shore.centres())
 		camera.follow(game,dt)
 		if finished > 0.:
 			camera.finale(finished)

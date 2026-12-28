@@ -59,5 +59,6 @@ func observe(root: Node) -> void:
 		"device":["keyboard","pad","touch"][input.scheme],"pad":input.pad,
 		"keys":input.keys,"held":input.held.values(),"touch":input.owners.values(),
 		"stick":xy(input.thumb),"options":input.options,"best":input.best,
+		"mirror":xy(root.world.mirror.size),"pixels":xy(root.get_window().size),
 		"frozen":root.world.locked,"muted":root.sound.stopped or not root.sound.available
 	})

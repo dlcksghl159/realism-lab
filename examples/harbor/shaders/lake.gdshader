@@ -1,6 +1,8 @@
 shader_type spatial;
 render_mode unshaded, cull_back, fog_disabled;
 
+uniform sampler2D shoreline : repeat_disable, filter_linear_mipmap;
+uniform vec2 buoys[5];
 uniform sampler2D ripples : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D mirror_map : source_color, repeat_disable, filter_linear;
 uniform sampler2D horizon_map : source_color, repeat_enable, filter_linear_mipmap;
@@ -96,6 +98,7 @@ void fragment(){
 	float spec_f=.0204+.9796*pow(1.-max(0.,dot(view,half_dir)),5.);
 	float glint=spec_f*d*nl/(4.*(nl*(1.-.045)+.045)*(nv*(1.-.045)+.045));
 	float sea_shadow=1.;
+	float contact=0.;
 	float wake=0.;
 	float foam=0.;
 	if(wash > 0.0){
@@ -106,9 +109,31 @@ void fragment(){
 		float rotor=length(p-vec2(0.,-9.15))-2.93;
 		float edge=wash<1.5 ? boat : min(min(jetty,end_pier),min(boat,rotor));
 		sea_shadow=.35+.65*smoothstep(-.6,1.9,edge);
+		float moving=min(boat,rotor);
+		float static_weight=0.;
+		if(wash>2.5){
+			// R is metres to the mean waterline / 4. G and B carry
+			// approximate sun and overhead obstruction at that height.
+			float outside=smoothstep(106.,115.,max(abs(p.x),abs(p.y)));
+			vec3 bank=mix(texture(shoreline,p/232.+.5).rgb,vec3(1.,0.,0.),outside);
+			for(int i=0;i<5;i++){
+				moving=min(moving,length(p-buoys[i])-.756);
+			}
+			edge=min(4.*bank.r,moving);
+			static_weight=smoothstep(-.21,.2,moving-4.*bank.r);
+			contact=max(bank.b,1.-smoothstep(-.28,1.08,edge));
+			sea_shadow=(1.-.71*bank.g)*(1.-.35*contact);
+		}
 		float noise=.62*broad.z+.53*fine.z+.38*cap.z;
 		float line=sin(10.*edge-2.4*t+11.*noise);
 		foam=(1.-smoothstep(.033,.67,abs(edge+noise*.5))) * smoothstep(.07,.49,noise+.18+.13*line);
+		if(wash>2.5){
+			// The wake is wider than the broken line on the rocks.
+			float reach=mix(.55,.34,static_weight);
+			float film=1.-smoothstep(.012,reach,abs(edge+.41*noise));
+			foam=film*smoothstep(.07,.52,noise+.145+.101*line);
+			foam*=mix(.81,.65,static_weight)*(.47+.53*sea_shadow);
+		}
 		float tail=-sign(ferry_speed)*f.x-3.48;
 		float wake_dist=abs(abs(f.y)-(.95+.27*tail));
 		wake=smoothstep(-.3,1.0,tail)*(1.-smoothstep(1.0,6.2,tail))*(1.-smoothstep(.0,.94,wake_dist));
@@ -117,6 +142,7 @@ void fragment(){
 	vec3 scatter=mix(vec3(.006,.071,.079),vec3(.013,.162,.182),clamp(.54+1.4*(world.y+1.1)+.48*broad.z,0.,1.));
 	scatter*=sea_shadow*(.81+.29*nl);
 	vec3 water=mix(scatter,light*vec3(.68,.82,.86),.067+.876*fr);
+	water*=1.-.31*contact;
 	water+=vec3(1.58,1.29,.93)*min(4.,glint)*sea_shadow;
 	water=mix(water,vec3(.56,.73,.76),min(1.,foam)*.88);
 	water=mix(water,vec3(.312,.443,.54),smoothstep(81.,760.,dist)*.46);

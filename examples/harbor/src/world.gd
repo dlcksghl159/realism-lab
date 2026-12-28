@@ -86,6 +86,7 @@ func setup_water() -> void:
 	water.custom_aabb = AABB(Vector3(-3000,-.45,-3000),Vector3(6000,.9,6000))
 	ocean = ShaderMaterial.new()
 	ocean.shader = preload("res://shaders/lake.gdshader")
+	ocean.set_shader_parameter("shoreline", preload("res://art/tide.png"))
 	ocean.set_shader_parameter("ripples", preload("res://art/wind.png"))
 	ocean.set_shader_parameter("horizon_map", preload("res://art/shore.webp"))
 	ocean.set_shader_parameter("atmosphere", preload("res://art/late.webp"))
@@ -93,6 +94,12 @@ func setup_water() -> void:
 	water.material_override = ocean
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water)
+
+
+static func reflected_size(pixels: Vector2i) -> Vector2i:
+	# Logical canvas units can be larger than the drawing buffer on phones.
+	var span := maxf(1.,maxi(pixels.x,pixels.y))
+	return Vector2i((Vector2(pixels)*minf(.47,810./span)).round()).maxi(2)
 
 
 func reflect_scene(enabled: bool) -> void:
@@ -111,8 +118,7 @@ func _process(dt: float) -> void:
 	var camera := get_viewport().get_camera_3d()
 	if not camera:
 		return
-	var screen := get_viewport().get_visible_rect().size
-	var size := Vector2i((screen * minf(0.47,810.0/screen.x)).round())
+	var size := reflected_size(get_window().size)
 	if mirror.size != size and size.x > 1 and size.y > 1:
 		mirror.size = size
 	observer.fov = camera.fov

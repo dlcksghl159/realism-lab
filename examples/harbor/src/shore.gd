@@ -63,6 +63,13 @@ static func surface(at: Vector3, time: float) -> Transform3D:
 	return Transform3D(Basis.from_euler(Vector3(slope.y*.77,0.,-.77*slope.x)),p)
 
 
+func centres() -> PackedVector2Array:
+	var points := PackedVector2Array()
+	for can in cans:
+		points.append(Vector2(can.position.x,can.position.z))
+	return points
+
+
 func update(time: float) -> void:
 	for i in cans.size():
 		cans[i].transform = surface(CHANNEL[i],time)

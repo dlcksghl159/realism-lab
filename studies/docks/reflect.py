@@ -43,6 +43,11 @@ if __name__ == "__main__":
     source = path.read_text(encoding="utf8")
     assert source.count(match) == 1
     source = source.replace(
+        "\tvar size := reflected_size(get_window().size)",
+        "\tvar screen := get_viewport().get_visible_rect().size\n"
+        "\tvar size := Vector2i((screen * minf(0.47,810.0/screen.x)).round())",
+    )
+    source = source.replace(
         "\tif mirror.size != size",
         '\tvar study_at := int(get_meta("trial",0))\n'
         "\tif study_at>=43:\n\t\tsize = Vector2i((Vector2(get_window().size)*.47).round())\n"

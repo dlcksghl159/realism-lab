@@ -51,6 +51,8 @@ float occlusion(vec3 p, vec3 eye, vec3 root){
 }
 
 void fragment(){
+	// Keep the underside of a hull out of a reflected ray before it reaches the lake.
+	if(!IN_SHADOW_PASS && CAMERA_POSITION_WORLD.y < -1.1 && where.y < -1.1) discard;
 	if(!portable && !IN_SHADOW_PASS && CAMERA_POSITION_WORLD.y>0. && hero.y<10.){
 		float fade=occlusion(where,CAMERA_POSITION_WORLD,hero);
 		float threshold=fract(52.982*fract(dot(floor(FRAGCOORD.xy),vec2(.06711056,.00583715))));
