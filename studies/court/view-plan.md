@@ -1,0 +1,10 @@
+# Can a camera hide a missed hit?
+
+In the [first counter](armour.md) a full-body capsule awards a point while the steel is 114 mm from the scoring surfaces. The published comparison uses a view from behind the defender. Exploratory stills from the other side made the gap much easier to see. Can we reproduce this difference across a camera path? Would a review of the same shot using the fitted rule tell a consistent story?
+
+Compare the first accepted score from the same commands with two collision rules. Keep the latest wrist and elbow. Save the exact solver time as well as the wall tick. Verify the surface distance using the accepted pose. For a screen test isolate the scoring blade and the head, including the rigid decoration, from the same model. The steel is in the foreground or background depending on the eye. Render independent binary silhouettes. No depth test between the parts. Note that a third object, a glare or a shadow could hide either of them in a finished shot.
+
+- Use an orbit of 1.4 m around the same point near the mask. Use a 36 degree vertical field of view, a 16:9 display, three elevation angles (−20, 0 and +20 degrees) and full azimuth at five degree intervals. Save overlap area and the nearest occupied pixel centres at 960 × 540 and 320 × 180. Use identical camera positions at both resolutions. Include missing silhouettes.
+- Report every direction that switches between a gap and overlap. Treat this as a sampling study. Raster overlap only says both objects cover one or more of the same sample locations. It cannot establish depth or what a person thinks.
+- Recheck selected views at a higher resolution. Inspect the actual lit frames. Prefer a short camera sweep where the early call is hard to judge from one side and clear from another. Keep a strong angle even when the foreground silhouette disagrees with the visible colour image. Label any hand-picked images.
+- Keep the mask measurement useful without the orbit. Check single pixels, thin contacts, ties, empty masks, thresholds, tall and wide frames and independent pixel-pair enumeration. Apply the same test to a second problem without swords.
