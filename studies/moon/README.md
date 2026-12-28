@@ -8,7 +8,7 @@ A wind-up beetle crosses a clockmaker’s bench after closing time. Wake the sle
 
 [Watch the lid test](https://dlcksghl159.github.io/realism-lab/media/moon/hinge.mp4) · [Text track](../../docs/media/moon/hinge.vtt) · Blender Cycles inspection renders. The model has three mesh budgets and separately posed parts. It comes from [small parametric tools](bench.py), a [new inlay pattern](casework.py), [six mechanical legs](limbs.py) and a [watch movement](hero.py).
 
-[The model kit](kit.md) · [Testing Godot and Three.js](ports.md) · [Inside the machine](inside.md) · [Between animation keys](keys.md) · [A clean footprint and a bad swing](gait.md) · [The first step away from a corner](slide.md) · [Use the movement code](../../skills/realism-lab/references/stride.md)
+[A quiet crossing](hunt.md) · [The model kit](kit.md) · [Testing Godot and Three.js](ports.md) · [Inside the machine](inside.md) · [Between animation keys](keys.md) · [A clean footprint and a bad swing](gait.md) · [The first step away from a corner](slide.md) · [Use the movement code](../../skills/realism-lab/references/stride.md)
 
 ## What to borrow from a reference
 

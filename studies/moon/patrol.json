@@ -1,0 +1,268 @@
+{
+  "pairs": 576,
+  "integrated": 24,
+  "ticks": {
+    "westFast": 3290,
+    "middleFast": 3110,
+    "eastFast": 3296,
+    "eastSlow": 5360,
+    "northFast": 3776,
+    "northSlow": 6320
+  },
+  "groups": {
+    "west": {
+      "run_silent": {
+        "counts": {
+          "both": 40,
+          "left": 6,
+          "right": 15,
+          "neither": 83
+        },
+        "first": {
+          "right": [
+            "west",
+            5
+          ],
+          "left": [
+            "west",
+            16
+          ]
+        }
+      },
+      "run_creep": {
+        "counts": {
+          "both": 0,
+          "left": 46,
+          "right": 0,
+          "neither": 98
+        },
+        "first": {
+          "left": [
+            "west",
+            2
+          ]
+        }
+      },
+      "silent_creep": {
+        "counts": {
+          "both": 0,
+          "left": 55,
+          "right": 0,
+          "neither": 89
+        },
+        "first": {
+          "left": [
+            "west",
+            2
+          ]
+        }
+      }
+    },
+    "middle": {
+      "run_silent": {
+        "counts": {
+          "both": 54,
+          "left": 29,
+          "right": 3,
+          "neither": 58
+        },
+        "first": {
+          "left": [
+            "middle",
+            3
+          ],
+          "right": [
+            "middle",
+            50
+          ]
+        }
+      },
+      "run_creep": {
+        "counts": {
+          "both": 0,
+          "left": 83,
+          "right": 0,
+          "neither": 61
+        },
+        "first": {
+          "left": [
+            "middle",
+            0
+          ]
+        }
+      },
+      "silent_creep": {
+        "counts": {
+          "both": 0,
+          "left": 57,
+          "right": 0,
+          "neither": 87
+        },
+        "first": {
+          "left": [
+            "middle",
+            0
+          ]
+        }
+      }
+    },
+    "east": {
+      "run_silent": {
+        "counts": {
+          "both": 42,
+          "left": 0,
+          "right": 42,
+          "neither": 60
+        },
+        "first": {
+          "right": [
+            "east",
+            1
+          ]
+        }
+      },
+      "run_creep": {
+        "counts": {
+          "both": 10,
+          "left": 32,
+          "right": 13,
+          "neither": 89
+        },
+        "first": {
+          "left": [
+            "east",
+            2
+          ],
+          "right": [
+            "east",
+            4
+          ]
+        }
+      },
+      "silent_creep": {
+        "counts": {
+          "both": 11,
+          "left": 73,
+          "right": 12,
+          "neither": 48
+        },
+        "first": {
+          "left": [
+            "east",
+            1
+          ],
+          "right": [
+            "east",
+            4
+          ]
+        }
+      }
+    },
+    "north": {
+      "run_silent": {
+        "counts": {
+          "both": 0,
+          "left": 0,
+          "right": 14,
+          "neither": 130
+        },
+        "first": {
+          "right": [
+            "north",
+            2
+          ]
+        }
+      },
+      "run_creep": {
+        "counts": {
+          "both": 0,
+          "left": 0,
+          "right": 3,
+          "neither": 141
+        },
+        "first": {
+          "right": [
+            "north",
+            68
+          ]
+        }
+      },
+      "silent_creep": {
+        "counts": {
+          "both": 1,
+          "left": 13,
+          "right": 2,
+          "neither": 128
+        },
+        "first": {
+          "left": [
+            "north",
+            2
+          ],
+          "right": [
+            "north",
+            103
+          ]
+        }
+      }
+    },
+    "total": {
+      "run_silent": {
+        "counts": {
+          "both": 136,
+          "left": 35,
+          "right": 74,
+          "neither": 331
+        },
+        "first": {
+          "right": [
+            "west",
+            5
+          ],
+          "left": [
+            "west",
+            16
+          ]
+        }
+      },
+      "run_creep": {
+        "counts": {
+          "both": 10,
+          "left": 161,
+          "right": 16,
+          "neither": 389
+        },
+        "first": {
+          "left": [
+            "west",
+            2
+          ],
+          "right": [
+            "east",
+            4
+          ]
+        }
+      },
+      "silent_creep": {
+        "counts": {
+          "both": 12,
+          "left": 198,
+          "right": 14,
+          "neither": 352
+        },
+        "first": {
+          "left": [
+            "west",
+            2
+          ],
+          "right": [
+            "east",
+            4
+          ]
+        }
+      }
+    }
+  },
+  "arrivals": 8398,
+  "bends": 0
+}

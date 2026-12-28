@@ -49,6 +49,18 @@ At 120 Hz this example sees a full target for 35 ticks, one short of the require
 
 Keep the render overlay, input, world update, sensor, meter, [memory](actors.md), transition and UI on a common tick. Shift an identical peek by every phase of the sensing period. Count first detections after complete concealment separately from extra alerts on attempts the rule would never detect. Measure missed alerts and timing on shared detections. Run a full sprint through cover, a slow lean, two peeks separated by a pause, a door opening off-camera and a reset just before detection.
 
+## Test two ways across the same room
+
+Suppose creeping reduces noise but a player keeps getting caught. Start by defining a clean finish. It could be reaching a door, bringing a companion through it and escaping without an alarm. Keep the route policy explicit. Waiting for a gap and walking straight to the door are different policies.
+
+1. Pick two or more routes and record the full approach. Cover an easy route and a shortcut. Log movement, world changes, sound events, observer state, peak evidence and first terminal tick. If the observer can physically stop the player, distinguish a fixed recording from a live replay.
+2. **Run** at the normal speed. **Silence** only the guard reports for the same run. Keep foot placement, opening times and the patrol's starting state fixed. Muting the speakers will usually have no effect. Recompute the guard's decisions after the intervention.
+3. **Creep** with the real control. Compare with Silence. The slower policy can put a turn, footstep or action on another side of a patrol pass. Compare by route leg and outcome. A difference in elapsed ticks alone does not show why.
+4. Repeat from several phases of the same patrol, resetting memory. Move all guards by the same elapsed time to preserve their coordination. If the game actually starts partway through a chase, capture a matched history instead of emptying it. For a random search, hold independent seeds per observer and record divergent decisions.
+5. Count both-pass, only-A, only-B and both-fail for each pair. Inspect a change in **each** direction. Find the first differing observation, the first change of heading and the next opportunity to see. Check that the routes actually exercise the advertised mechanic. Thousands of sound arrivals might all be direct.
+
+In the [desk test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/hunt.md), deleting reports saved 74 trips but lost 35 others. One early noise moved a beam off a later crossing. Describe a quiet control by what it changes. Give the player a readable warning and a way to observe the response. Scripted outcomes cannot measure perceived risk or tell you whether people understood the cue.
+
 ## Related reading
 
 See [identification certainty](https://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter04_Vision_Zones_and_Object_Identification_Certainty.pdf), [multiple visibility checks](https://gamedev.stackexchange.com/questions/179532/how-to-make-ai-detect-a-target-behind-a-wall-who-is-only-partially-exposed), [projected coverage](https://sergeigrigorev.com/pages/visibility-system.html), [Unreal sight callbacks](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/AIModule/IAISightTargetInterface/CanBeSeenFrom?lang=en-US), [Three.js sidedness](https://threejs.org/docs/pages/Raycaster) and [a Japanese development note on stealth](https://note.com/hamachi_software/n/n65c3ebcb7c17).
