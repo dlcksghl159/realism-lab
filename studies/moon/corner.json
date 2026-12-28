@@ -1,0 +1,635 @@
+{
+  "runs": 3456,
+  "rigid_mm": 36.412013,
+  "ankle_mm": 2.987962,
+  "measures": [
+    {
+      "scale": 1,
+      "rule": 0,
+      "all": {
+        "n": 576,
+        "hit": 576,
+        "stuck": 28,
+        "outside": 576,
+        "adjusted": 0,
+        "proximity": 301,
+        "intrusion": 274,
+        "limited": 74,
+        "max_knee": 99.912522,
+        "max_air": 111.94281,
+        "peak": 4.12193,
+        "frame": [
+          240,
+          95,
+          "R3@685"
+        ]
+      },
+      "pairs": {
+        "clipped": [
+          0,
+          0,
+          0.0,
+          0
+        ],
+        "inside": [
+          0,
+          0,
+          0.0,
+          0
+        ],
+        "knee": [
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        "swing": [
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        "depth": [
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "rates": {
+        "60": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 10,
+          "outside": 192,
+          "adjusted": 0,
+          "proximity": 97,
+          "intrusion": 91,
+          "limited": 31,
+          "max_knee": 51.980382,
+          "max_air": 104.172443,
+          "peak": 3.840222,
+          "frame": [
+            60,
+            95,
+            "R3@171"
+          ]
+        },
+        "120": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 9,
+          "outside": 192,
+          "adjusted": 0,
+          "proximity": 100,
+          "intrusion": 90,
+          "limited": 25,
+          "max_knee": 78.710744,
+          "max_air": 110.541783,
+          "peak": 3.820426,
+          "frame": [
+            120,
+            95,
+            "R3@343"
+          ]
+        },
+        "240": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 9,
+          "outside": 192,
+          "adjusted": 0,
+          "proximity": 104,
+          "intrusion": 93,
+          "limited": 18,
+          "max_knee": 99.912522,
+          "max_air": 111.94281,
+          "peak": 4.12193,
+          "frame": [
+            240,
+            95,
+            "R3@685"
+          ]
+        }
+      }
+    },
+    {
+      "scale": 1,
+      "rule": 1,
+      "all": {
+        "n": 576,
+        "hit": 576,
+        "stuck": 28,
+        "outside": 576,
+        "adjusted": 496,
+        "proximity": 59,
+        "intrusion": 22,
+        "limited": 71,
+        "max_knee": 99.912522,
+        "max_air": 129.428176,
+        "peak": 1.574448,
+        "frame": [
+          240,
+          2,
+          "R3@492"
+        ]
+      },
+      "pairs": {
+        "clipped": [
+          5,
+          0,
+          0.0,
+          0
+        ],
+        "inside": [
+          265,
+          0,
+          0.0,
+          0
+        ],
+        "knee": [
+          3,
+          8,
+          0.0,
+          47.587556
+        ],
+        "swing": [
+          0,
+          2,
+          0.0,
+          34.179022
+        ],
+        "depth": [
+          275,
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "rates": {
+        "60": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 10,
+          "outside": 192,
+          "adjusted": 153,
+          "proximity": 12,
+          "intrusion": 7,
+          "limited": 30,
+          "max_knee": 51.980382,
+          "max_air": 104.172443,
+          "peak": 1.330212,
+          "frame": [
+            60,
+            2,
+            "R3@123"
+          ]
+        },
+        "120": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 9,
+          "outside": 192,
+          "adjusted": 168,
+          "proximity": 22,
+          "intrusion": 7,
+          "limited": 24,
+          "max_knee": 78.710744,
+          "max_air": 110.541783,
+          "peak": 1.496855,
+          "frame": [
+            120,
+            2,
+            "R3@246"
+          ]
+        },
+        "240": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 9,
+          "outside": 192,
+          "adjusted": 175,
+          "proximity": 25,
+          "intrusion": 8,
+          "limited": 17,
+          "max_knee": 99.912522,
+          "max_air": 129.428176,
+          "peak": 1.574448,
+          "frame": [
+            240,
+            2,
+            "R3@492"
+          ]
+        }
+      }
+    },
+    {
+      "scale": 1,
+      "rule": 2,
+      "all": {
+        "n": 576,
+        "hit": 576,
+        "stuck": 28,
+        "outside": 576,
+        "adjusted": 497,
+        "proximity": 0,
+        "intrusion": 0,
+        "limited": 71,
+        "max_knee": 99.912522,
+        "max_air": 140.464712,
+        "peak": 0,
+        "frame": null
+      },
+      "pairs": {
+        "clipped": [
+          5,
+          0,
+          0.0,
+          0
+        ],
+        "inside": [
+          274,
+          0,
+          0.0,
+          0
+        ],
+        "knee": [
+          3,
+          11,
+          0.0,
+          56.04469
+        ],
+        "swing": [
+          0,
+          2,
+          0.0,
+          45.215558
+        ],
+        "depth": [
+          288,
+          0,
+          -0.00342,
+          0
+        ]
+      },
+      "rates": {
+        "60": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 10,
+          "outside": 192,
+          "adjusted": 154,
+          "proximity": 0,
+          "intrusion": 0,
+          "limited": 30,
+          "max_knee": 51.980382,
+          "max_air": 104.172443,
+          "peak": 0,
+          "frame": null
+        },
+        "120": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 9,
+          "outside": 192,
+          "adjusted": 168,
+          "proximity": 0,
+          "intrusion": 0,
+          "limited": 24,
+          "max_knee": 78.710744,
+          "max_air": 110.541783,
+          "peak": 0,
+          "frame": null
+        },
+        "240": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 9,
+          "outside": 192,
+          "adjusted": 175,
+          "proximity": 0,
+          "intrusion": 0,
+          "limited": 17,
+          "max_knee": 99.912522,
+          "max_air": 140.464712,
+          "peak": 0,
+          "frame": null
+        }
+      }
+    },
+    {
+      "scale": 1.5,
+      "rule": 0,
+      "all": {
+        "n": 576,
+        "hit": 576,
+        "stuck": 113,
+        "outside": 576,
+        "adjusted": 0,
+        "proximity": 349,
+        "intrusion": 309,
+        "limited": 249,
+        "max_knee": 122.993361,
+        "max_air": 125.512765,
+        "peak": 5.188577,
+        "frame": [
+          240,
+          125,
+          "R3@110"
+        ]
+      },
+      "pairs": {
+        "clipped": [
+          0,
+          0,
+          0.0,
+          0
+        ],
+        "inside": [
+          0,
+          0,
+          0.0,
+          0
+        ],
+        "knee": [
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        "swing": [
+          0,
+          0,
+          0.0,
+          0.0
+        ],
+        "depth": [
+          0,
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "rates": {
+        "60": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 37,
+          "outside": 192,
+          "adjusted": 0,
+          "proximity": 107,
+          "intrusion": 97,
+          "limited": 101,
+          "max_knee": 78.404849,
+          "max_air": 117.801607,
+          "peak": 4.358622,
+          "frame": [
+            60,
+            154,
+            "R3@53"
+          ]
+        },
+        "120": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 39,
+          "outside": 192,
+          "adjusted": 0,
+          "proximity": 119,
+          "intrusion": 104,
+          "limited": 78,
+          "max_knee": 93.085689,
+          "max_air": 124.282664,
+          "peak": 5.155425,
+          "frame": [
+            120,
+            125,
+            "R3@55"
+          ]
+        },
+        "240": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 37,
+          "outside": 192,
+          "adjusted": 0,
+          "proximity": 123,
+          "intrusion": 108,
+          "limited": 70,
+          "max_knee": 122.993361,
+          "max_air": 125.512765,
+          "peak": 5.188577,
+          "frame": [
+            240,
+            125,
+            "R3@110"
+          ]
+        }
+      }
+    },
+    {
+      "scale": 1.5,
+      "rule": 1,
+      "all": {
+        "n": 576,
+        "hit": 576,
+        "stuck": 113,
+        "outside": 576,
+        "adjusted": 563,
+        "proximity": 52,
+        "intrusion": 25,
+        "limited": 249,
+        "max_knee": 155.006985,
+        "max_air": 237.622388,
+        "peak": 4.661574,
+        "frame": [
+          240,
+          33,
+          "R3@850"
+        ]
+      },
+      "pairs": {
+        "clipped": [
+          2,
+          0,
+          0.0,
+          0
+        ],
+        "inside": [
+          304,
+          1,
+          -1.0,
+          1
+        ],
+        "knee": [
+          5,
+          9,
+          0.0,
+          107.275969
+        ],
+        "swing": [
+          10,
+          7,
+          0.0,
+          127.795552
+        ],
+        "depth": [
+          313,
+          5,
+          -0.245524,
+          2.803691
+        ]
+      },
+      "rates": {
+        "60": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 37,
+          "outside": 192,
+          "adjusted": 186,
+          "proximity": 13,
+          "intrusion": 6,
+          "limited": 101,
+          "max_knee": 78.404849,
+          "max_air": 117.801607,
+          "peak": 2.029773,
+          "frame": [
+            60,
+            33,
+            "R3@212"
+          ]
+        },
+        "120": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 39,
+          "outside": 192,
+          "adjusted": 188,
+          "proximity": 17,
+          "intrusion": 9,
+          "limited": 78,
+          "max_knee": 93.085689,
+          "max_air": 124.282664,
+          "peak": 1.711248,
+          "frame": [
+            120,
+            33,
+            "R3@424"
+          ]
+        },
+        "240": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 37,
+          "outside": 192,
+          "adjusted": 189,
+          "proximity": 22,
+          "intrusion": 10,
+          "limited": 70,
+          "max_knee": 155.006985,
+          "max_air": 237.622388,
+          "peak": 4.661574,
+          "frame": [
+            240,
+            33,
+            "R3@850"
+          ]
+        }
+      }
+    },
+    {
+      "scale": 1.5,
+      "rule": 2,
+      "all": {
+        "n": 576,
+        "hit": 576,
+        "stuck": 113,
+        "outside": 576,
+        "adjusted": 563,
+        "proximity": 0,
+        "intrusion": 0,
+        "limited": 249,
+        "max_knee": 122.993361,
+        "max_air": 192.789955,
+        "peak": 0,
+        "frame": null
+      },
+      "pairs": {
+        "clipped": [
+          2,
+          0,
+          0.0,
+          0
+        ],
+        "inside": [
+          309,
+          0,
+          -1.0,
+          0
+        ],
+        "knee": [
+          5,
+          10,
+          0.0,
+          47.966626
+        ],
+        "swing": [
+          10,
+          6,
+          0.0,
+          81.534834
+        ],
+        "depth": [
+          318,
+          0,
+          -0.304055,
+          0
+        ]
+      },
+      "rates": {
+        "60": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 37,
+          "outside": 192,
+          "adjusted": 186,
+          "proximity": 0,
+          "intrusion": 0,
+          "limited": 101,
+          "max_knee": 78.404849,
+          "max_air": 117.801607,
+          "peak": 0,
+          "frame": null
+        },
+        "120": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 39,
+          "outside": 192,
+          "adjusted": 188,
+          "proximity": 0,
+          "intrusion": 0,
+          "limited": 78,
+          "max_knee": 93.085689,
+          "max_air": 124.282664,
+          "peak": 0,
+          "frame": null
+        },
+        "240": {
+          "n": 192,
+          "hit": 192,
+          "stuck": 37,
+          "outside": 192,
+          "adjusted": 189,
+          "proximity": 0,
+          "intrusion": 0,
+          "limited": 70,
+          "max_knee": 122.993361,
+          "max_air": 192.789955,
+          "peak": 0,
+          "frame": null
+        }
+      }
+    }
+  ]
+}
