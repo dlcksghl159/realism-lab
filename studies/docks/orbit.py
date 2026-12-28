@@ -89,7 +89,7 @@ def take(exe, which_set):
         str(output),
         which_set,
     )
-    count = 288 if which_set == "held" else 144
+    count = {"held": 288, "initial": 144, "revisit": 432, "reverse": 216}[which_set]
     rows = output.read_bytes().splitlines()
     print(output.name, len(rows), output.stat().st_size)
     assert len(rows) == count
@@ -99,5 +99,6 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("--godot", default="godot")
     cli.add_argument("--held", action="store_true")
+    cli.add_argument("--bearing", choices=("revisit", "reverse"))
     args = cli.parse_args()
-    take(args.godot, "held" if args.held else "initial")
+    take(args.godot, args.bearing or ("held" if args.held else "initial"))

@@ -57,7 +57,7 @@ def blocked(a, b, occupied, gap=5):
     return False
 
 
-def metrics(pans, after):
+def metrics(pans, after, steps=120):
     counts = Counter()
     step = []
     offset = []
@@ -65,7 +65,7 @@ def metrics(pans, after):
         last = None
         missing = 0
         unit = min(width, height)
-        assert width > 0 and height > 0 and len(frames) == 120
+        assert width > 0 and height > 0 and len(frames) == steps
         for x, y, clipped, u, v, occupied, slot in frames:
             target = (x, y)
             assert (
