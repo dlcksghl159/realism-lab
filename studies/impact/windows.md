@@ -1,6 +1,6 @@
 # Which came first, the blade or the guard?
 
-Raise a guard at 110 ms. [The blade touches at 92.917 ms](https://dlcksghl159.github.io/realism-lab/arc/?case=8320). The 24 Hz test samples at 92.9167 ms, just too soon, then sees a hit at 134.583 ms. This move can deal damage or lose to a parry depending on which time the game uses.
+[Raise a guard at 110 ms](https://dlcksghl159.github.io/realism-lab/arc/#parry). [The blade touches at 92.917 ms](https://dlcksghl159.github.io/realism-lab/arc/?case=8320). The 24 Hz test samples at 92.9167 ms, just too soon, then sees a hit at 134.583 ms. This move can deal damage or lose to a parry depending on which time the game uses.
 
 There are two decisions here. **When did a shape enter? What was the game allowed to do at that time?** The [rule plan](window-plan.md) fixes an ordering rule, the [second test](tie-plan.md) changes how we handle a guard with unchanged geometry, and the [ports](ledger.md) repeat the integer cases in three more languages.
 

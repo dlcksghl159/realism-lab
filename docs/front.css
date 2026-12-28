@@ -724,7 +724,9 @@ dialog span {
     top: max(0px, 50% - 28.125vw);
     mask-image: linear-gradient(transparent, black 18%, black 78%, transparent);
   }
-  .intro {max-width: min(19em, 37vw)}
+  .intro {
+    max-width: min(19em, 37vw);
+  }
   .room:after {
     background: linear-gradient(90deg, #060e10fa, #060e10df 29%, #060e104a 47%, transparent 58%);
   }
@@ -788,7 +790,9 @@ dialog span {
   .switch span {
     font-size: 13px;
     font-weight: 650;
-    text-shadow: 0 1px 3px #000, 0 0 12px #000;
+    text-shadow:
+      0 1px 3px #000,
+      0 0 12px #000;
   }
   .switch div {
     font-size: 13px;
@@ -979,5 +983,78 @@ dialog span {
   .primary,
   .install {
     transition: background 0.14s;
+  }
+}
+.cases .spot {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  grid-column: 1/-1;
+  gap: 6%;
+  padding-bottom: clamp(12px, 2vw, 35px);
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.spot .thumbnail {
+  aspect-ratio: 1.86;
+}
+.spot .label {
+  color: var(--orange);
+}
+.cases .spot h3 {
+  font-size: clamp(43px, 5vw, 88px);
+  letter-spacing: -0.025em;
+  margin: 12px 0 16px;
+  line-height: 1;
+}
+.spot .text-link {
+  margin-top: 21px;
+}
+@media (min-width: 701px), (max-width: 560px) {
+  .topics {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0 7px;
+  }
+  .topics button:nth-child(3n + 1) {
+    text-align: left;
+  }
+  .topics button:nth-child(3n) {
+    text-align: right;
+  }
+}
+@media (min-width: 701px) and (max-width: 950px) {
+  .cases .spot {
+    grid-template-columns: 1fr 1fr;
+    gap: 4%;
+  }
+  .spot .thumbnail {
+    aspect-ratio: 1.29;
+  }
+  .spot .text-link {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .cases .spot {
+    grid-template-columns: 1fr;
+    gap: 19px;
+    padding-bottom: 28px;
+    margin-bottom: 0;
+  }
+  .cases .spot h3 {
+    font-size: 38px;
+    margin: 12px 0;
+  }
+  .spot .text-link {
+    margin-top: 12px;
+  }
+  .cases .spot p {
+    max-width: unset;
+  }
+}
+@media (max-width: 365px) {
+  .topics button {
+    font-size: 13px;
   }
 }

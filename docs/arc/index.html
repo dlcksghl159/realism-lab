@@ -69,7 +69,8 @@
     <header class="wrap header">
       <a class="brand" href="../"><img src="../mark.svg" width="30" height="30" alt="" /> Realism Lab</a>
       <nav aria-label="Resources">
-        <a href="#film">Film</a><a class="resultsLink" href="#evidence">Results</a>
+        <a href="#film">Film</a><a class="source" href="#parry">Parry</a
+        ><a class="resultsLink" href="#evidence">Results</a>
         <a class="source" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/impact"
           >Source <svg><use href="#go" /></svg
         ></a>
@@ -372,6 +373,81 @@
           <div id="filmStatus" role="status"></div>
         </div>
       </section>
+
+      <section id="parry" class="build parry" aria-labelledby="parryHeading">
+        <div class="lead">
+          <div class="eyebrow">Case 8320 <i></i> Timing a defence</div>
+          <h2 id="parryHeading">Can you still parry?</h2>
+          <p>
+            The guard goes up at 110 ms. The blade has already touched you, but a 24 Hz test has yet to
+            see it. Do you take damage?
+          </p>
+          <p>
+            Move the guard earlier or later. A guard that’s up by first contact wins. Try 60 Hz and see
+            if the result changes.
+          </p>
+          <a class="long" href="?case=8320" id="openGuard"
+            >Inspect this swing <svg><use href="#go" /></svg
+          ></a>
+        </div>
+        <div class="decision requires">
+          <div class="comparisons" aria-live="polite" aria-atomic="true">
+            <div>
+              <span class="small a">Blade</span>
+              <strong id="guardTrue">Hit</strong>
+              <span id="decisionBlade">92.9171 ms</span>
+            </div>
+            <div>
+              <label for="guardRate" class="small b">Test</label>
+              <strong id="guardPose">Parry</strong>
+              <span id="decisionPose">134.5833 ms</span>
+            </div>
+          </div>
+          <div class="opening">
+            <label for="opens">Guard goes up</label>
+            <b id="when">110.00 ms</b>
+          </div>
+          <div class="ruler">
+            <div class="rail"><i id="guardBand"></i><i id="trueLine"></i><i id="poseLine"></i></div>
+            <input
+              type="range"
+              id="opens"
+              min="60"
+              max="160"
+              step="any"
+              value="110"
+              aria-describedby="whyGuard"
+            />
+          </div>
+          <div class="rulerRange"><span>60 ms</span><span>160 ms</span></div>
+          <div class="options">
+            <button data-guard="early">Early</button>
+            <button data-guard="equal">On contact</button>
+            <button data-guard="split">110 ms</button>
+            <div class="switch">
+              <select id="guardRate" aria-label="Frame sample rate for defence">
+                <option value="24">24 Hz</option>
+                <option value="30">30 Hz</option>
+                <option value="60">60 Hz</option>
+                <option value="120">120 Hz</option>
+                <option value="144">144 Hz</option>
+              </select>
+              <svg><use href="#down" /></svg>
+            </div>
+          </div>
+          <p id="whyGuard">The guard beats the test, but comes too late for the blade.</p>
+        </div>
+        <noscript
+          ><div class="lead">
+            <h3>Hit, then parry?</h3>
+            <p>
+              Actual contact occurs at 92.9171 ms. The first positive pose test is at 134.5833 ms. Using
+              the test time would award a late parry.
+            </p>
+          </div></noscript
+        >
+      </section>
+
       <section class="build" aria-labelledby="guideTitle">
         <div class="lead">
           <div class="eyebrow">In your game</div>
@@ -382,6 +458,10 @@
           </p>
         </div>
         <div class="routes">
+          <a
+            href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/strike.md"
+            >Resolve an attack in four languages <svg><use href="#go" /></svg
+          ></a>
           <a
             href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/impact.md"
             >Use the JavaScript and Godot examples<svg><use href="#go" /></svg

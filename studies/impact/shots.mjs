@@ -238,6 +238,22 @@ function render(i) {
     compose(fine, hit, { x: 0.07, z: -0.517, y: 0.024, beta: 0.79, s: 1008 })
   } else if (i === 'macro') {
     compose(fine, hit, { x: fine.goal[0] - 0.042, z: fine.goal[1] + 0.042, beta: 0.48, s: 3075 })
+  } else if (i === 'above') {
+    const raised = setup(1438, 24, 0, 'wide')
+    compose(raised, centre, {
+      x: raised.goal[0] - 0.06,
+      z: raised.goal[1] + 0.024,
+      y: 0.124,
+      beta: 1.21,
+      s: 1565,
+      paths: false,
+    })
+  } else if (i === 'chord') {
+    compose(warm, centre, { x: 0.143, z: -0.779, beta: 0, s: 1940 })
+  } else if (i === 'pivot') {
+    compose(actual, 0.215, { x: -0.088, z: -0.065, y: -0.115, beta: 0.98, s: 2330, paths: false })
+  } else if (i === 'angle') {
+    compose(actual, 0.286, { x: -0.156, z: -0.356, y: 0.012, beta: 1.19, s: 1090, paths: false })
   } else if (i < 84) title(i)
   else if (i < 198) run(i - 84, warm)
   else if (i < 312) run(i - 198, fine)

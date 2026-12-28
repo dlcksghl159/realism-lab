@@ -74,7 +74,7 @@ function fit() {
   const overflow = []
   const w = document.documentElement.clientWidth
   for (const el of document.querySelectorAll(
-    '.bench,.visual,.transport,.intro,.challenge,.note,.startFilm,video,.watch,table,caption,footer,.matrix,#more,.panel,.legend,header,#method,#jump,input,#views,#rates,button,summary',
+    '.bench,.visual,.transport,.intro,.challenge,.decision,.parry,.options,.ruler,.note,.startFilm,video,.watch,table,caption,footer,.matrix,#more,.panel,.legend,header,#method,#jump,input,#views,#rates,button,summary',
   )) {
     const r = el.getBoundingClientRect()
     if (!r.width) continue
@@ -264,6 +264,41 @@ try {
   await p.locator('[data-rate="144"]').click()
   assert.match(await val('testGap'), /13\.14 mm/)
   console.log(engine, 'H.264', decoder ? 'played and sought' : 'used download fallback')
+
+  assert.equal(await val('guardTrue'), 'Hit')
+  assert.equal(await val('guardPose'), 'Parry')
+  assert.equal(await val('decisionBlade'), '92.9171 ms')
+  assert.equal(await val('decisionPose'), '134.5833 ms')
+  await q('guardRate').selectOption('60')
+  assert.equal(await val('guardPose'), 'Hit')
+  await p.click('[data-guard=early]')
+  assert.equal(await val('guardTrue'), 'Parry')
+  assert.equal(await val('guardPose'), 'Parry')
+  await p.click('[data-guard=equal]')
+  assert.equal(await val('guardTrue'), 'Parry')
+  assert.equal(url('guard'), 'equal')
+  assert.match(await val('whyGuard'), /tie/)
+  await q('opens').press('Shift+ArrowRight')
+  assert.equal(await val('guardTrue'), 'Hit')
+  assert.equal(await val('guardPose'), 'Parry')
+  assert.equal(url('guard'), '92.93')
+  await q('copy').click()
+  await p.waitForFunction(() => document.querySelector('#copy span').innerText === 'Copied')
+  const defence = await p.evaluate(() => navigator.clipboard.readText())
+  assert.equal(new URL(defence).hash, '#parry')
+  await p.goto(defence)
+  await p.reload()
+  await p.waitForFunction(() => document.getElementById('guardRate').value === '60')
+  assert.equal(await val('when'), '92.93 ms')
+  assert.equal(await val('guardPose'), 'Parry')
+  await q('opens').press('End')
+  assert.equal(await val('guardPose'), 'Hit')
+  await p.click('[data-guard=split]')
+  await q('guardRate').selectOption('24')
+  assert.equal(await val('guardPose'), 'Parry')
+  await q('openGuard').click()
+  await p.waitForFunction(() => document.getElementById('ms').innerText === '110.00')
+  assert.equal(await q('case').inputValue(), '8320')
 
   await p.close()
   for (const kind of ['text', 'texture']) {

@@ -34,6 +34,8 @@ try {
   })
   await p.goto(base)
   await p.evaluate(async () => {
+    // Full-page captures need offscreen thumbnails, which otherwise load on scroll.
+    for (const image of document.images) image.loading = 'eager'
     await Promise.all([...document.images].map((x) => x.decode()))
     await document.fonts.ready
   })
@@ -107,7 +109,7 @@ try {
   await p.keyboard.press('Escape')
   await q('dialog').waitFor({ state: 'hidden' })
   const prompts = new Set()
-  assert.equal(await q('[data-topic]').count(), 5)
+  assert.equal(await q('[data-topic]').count(), 6)
   for (const button of await q('[data-page]').all()) {
     const group = await button.getAttribute('data-group')
     if (await button.isHidden()) await q('[data-topic=' + group + ']').click()
@@ -128,14 +130,15 @@ try {
     )
     assert.equal(await p.evaluate(() => navigator.clipboard.readText()), prompt)
   }
-  assert.equal(prompts.size, 30)
+  assert.equal(prompts.size, 36)
   await p.reload()
   await p.waitForFunction(
-    () => document.querySelector('[data-page=chase]').getAttribute('aria-pressed') === 'true',
+    () => document.querySelector('[data-page=parry]').getAttribute('aria-pressed') === 'true',
   )
-  assert.equal(await q('#place').innerText(), '30 / 30')
-  assert.equal(await q('.cases > a').count(), 16)
+  assert.equal(await q('#place').innerText(), '36 / 36')
+  assert.equal(await q('.cases > a').count(), 17)
   for (const k of [
+    'arc/',
     'mesh.html',
     'lens.html',
     'dispatch.html',
@@ -156,7 +159,7 @@ try {
   assert.equal(new URL(p.url()).pathname, new URL('lab.html', base).pathname)
   assert.deepEqual(errors, [])
   console.log(
-    'Checked 14 widths, both focus settings, 30 prompts, video playback, install and archive links',
+    'Checked 14 widths, both focus settings, 36 prompts, video playback, install and archive links',
   )
 } finally {
   await b.close()

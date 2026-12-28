@@ -1,6 +1,7 @@
 import { setup, choices, descriptions, rates, phases, paths, layout } from './replay.js'
 import { start, turn } from './stroke.js'
 import { frame, rig } from './rig.js'
+import { addGuard, readGuard, timing } from './guard.js'
 import { ink } from './lines.js'
 
 const $ = (id) => document.getElementById(id)
@@ -76,7 +77,7 @@ let e,
   revert = 0
 function address() {
   const u = new URL(location.href)
-  // Each shared replay starts at the bench. Discard unrelated parameters and anchors.
+  // Keep experiment controls and discard unrelated query parameters.
   u.search = ''
   u.hash = ''
   const values = {
@@ -90,12 +91,16 @@ function address() {
   if (!view.paths) values.paths = 0
   if (view.zoom) values.zoom = 1
   for (const [key, value] of Object.entries(values)) u.searchParams.set(key, String(value))
+  addGuard(u)
   return u.href
 }
-function sync() {
+function resetCopy() {
   $('shared').hidden = true
   $('copy').querySelector('span').textContent = 'Copy link'
   clearTimeout(revert)
+}
+function sync() {
+  resetCopy()
   if (location.protocol.startsWith('http')) {
     try {
       history.replaceState(null, '', address())
@@ -435,7 +440,11 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) stop()
 })
 window.addEventListener('pagehide', stop)
-window.addEventListener('popstate', () => load(read(), false))
+window.addEventListener('popstate', () => {
+  readGuard()
+  load(read(), false)
+})
+timing(resetCopy)
 load(read(), false)
 new ResizeObserver(() => {
   stop()

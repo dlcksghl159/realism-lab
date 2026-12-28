@@ -103,7 +103,8 @@
             <p class="eyebrow"><i></i> Open source agent skill</p>
             <h1>Build 3D games<br />that <em>feel real.</em></h1>
             <p class="intro">
-              Give your coding agent a field guide to movement, cameras, UI and light. See the techniques at work in four playable games.
+              Give your coding agent a field guide to movement, cameras, UI and light. See the techniques
+              at work in four playable games.
             </p>
             <div class="row">
               <a class="primary btn" href="moon/"
@@ -144,6 +145,7 @@
                 Rendering
               </button>
               <button data-topic="npc" aria-pressed="false" aria-controls="symptoms">NPCs</button>
+              <button data-topic="combat" aria-pressed="false" aria-controls="symptoms">Combat</button>
             </div>
             <div
               class="directory"
@@ -445,6 +447,66 @@
               >
                 My companion keeps turning back.<svg><use href="#next" /></svg>
               </button>
+              <button
+                data-page="swing"
+                data-group="combat"
+                data-still="impact/chord"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A fast swing misses.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="dodge"
+                data-group="combat"
+                data-still="impact/above"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A clean dodge takes damage.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="double"
+                data-group="combat"
+                data-still="impact/pivot"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                One blow hits me twice.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="graze"
+                data-group="combat"
+                data-still="impact/macro"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A graze changes after import.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="many"
+                data-group="combat"
+                data-still="impact/angle"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A crowded fight stalls.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="parry"
+                data-group="combat"
+                data-still="impact/tile"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A late guard saves me.<svg><use href="#next" /></svg>
+              </button>
             </div>
             <img
               id="lesson-frame"
@@ -457,7 +519,7 @@
           </div>
           <article aria-live="polite" id="recipe">
             <div class="recipe-title">
-              <span id="chapter">Controls</span><span id="place">01 / 30</span>
+              <span id="chapter">Controls</span><span id="place">01 / 36</span>
             </div>
             <h3 id="question">Where did the press go?</h3>
             <p id="answer">
@@ -496,6 +558,27 @@
           ></a>
         </div>
         <div class="cases">
+          <a class="spot" href="arc/">
+            <div class="thumbnail">
+              <img
+                src="media/impact/tile.webp"
+                loading="lazy"
+                width="1440"
+                height="810"
+                alt="A brass instrument sweeps a narrow blade past an orange target."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <div>
+              <span class="label">Combat · Interactive</span>
+              <h3>Did it hit?</h3>
+              <p>
+                At 24 Hz it hits. At 144 Hz it misses. Trace the swing in 3D, step between samples and
+                decide who wins a parry.
+              </p>
+              <span class="text-link"
+                >Inspect the swing <svg><use href="#next" /></svg
+              ></span></div
+          ></a>
           <a class="feature" href="moonwinder.html">
             <div class="thumbnail">
               <img
