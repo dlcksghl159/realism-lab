@@ -44,6 +44,14 @@ A static offset can have zero change error. A crisp outline can change in the wr
 
 Compare the simulated root positions, rendered transforms and present intervals. For fixed simulation step h and remaining accumulator a in [0,h), a common smooth reconstruction is `lerp(previous, current, a/h)`. It presents motion roughly one tick behind continuously evaluated motion. Compare velocity error and position relative to **current** time. Extrapolation can overshoot collisions. Clear stale history at teleports. Test camera-relative motion and avoid applying a second filter to an already interpolated parent.
 
+### Does removing a pass actually help?
+
+Identify the clock and boundaries before timing. A GPU elapsed query around a whole callback can include waits for later commands. A query from first draw to last leaves out clears, resolves, copies and compute work outside its boundaries. Report both when this distinction can change the decision. Record one CPU interval as a separate clock. Never subtract the two to infer idle time. In WebGL 2, poll [elapsed queries](https://registry.khronos.org/webgl/extensions/EXT_disjoint_timer_query_webgl2/) later, invalidate disjoint intervals and check draw counts on a static hold. Check actual drawing-buffer pixels, especially on a phone.
+
+Pair the same view, inputs, render scale, device and session. Interleave versions, settle each change and add two identical configurations as a control. Count positive differences, ties and regressions separately. Compare the distribution of within-view differences with a meaningful threshold. A difference of two pooled medians can tell a different story. Use the same order on a new run. Then repeat in motion and check that the cheaper mode preserves critical information.
+
+In the [lake study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/budget.md), a 1080p mirror changed from −0.037 ms for whole callbacks to +0.069 ms for draw intervals on one GPU. The fallback lost the reflected boat. Neither interval justified a default change under the local 0.5 ms rule.
+
 ## When the surface pattern moves
 
 First verify that the frames really change. Freeze the camera and time. Render texture A, an unmistakably different B, then A again without restarting. Compare differences **inside the receiver**, with an unchanged patch as a noise control. If B looks like A, check the updated resource ID, dependency invalidation, material binding and renderer cache. In a Cycles session with generated pixels try tagging the image and rebuilding render data, then repeat the same sequence. Record any speed penalty. File hashes alone can differ with identical content because encoding and sampling can vary.

@@ -4,6 +4,8 @@ import assert from 'node:assert/strict'
 import { readFile, writeFile, appendFile, mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 const file = (name) => new URL('../../.local/docks/budget/' + name, import.meta.url)
+const span = process.argv.includes('--span')
+const folder = span ? 'span/' : 'trials/'
 const pilot = process.argv.includes('--pilot')
 const sizes = [
   [390, 844],
@@ -19,7 +21,7 @@ for (const name of ['cross.pck', 'cross.wasm']) {
     .digest('hex')
 }
 
-function meter({ session, pilot }) {
+function meter({ session, pilot, span }) {
   window.cost_session = session
   const raf = requestAnimationFrame.bind(window),
     old = HTMLCanvasElement.prototype.getContext
@@ -29,6 +31,11 @@ function meter({ session, pilot }) {
     started = false,
     draws = 0,
     last = -1
+  let expected = 0,
+    active = null,
+    firstDraw = 0,
+    lastDraw = 0
+  const walls = []
   const pending = [],
     samples = []
   function fail(msg) {
@@ -59,7 +66,17 @@ function meter({ session, pilot }) {
         const fn = gl[name]
         gl[name] = function (...argv) {
           draws++
-          return fn.apply(this, argv)
+          if (span && active && draws === 1) {
+            gl.beginQuery(ext.TIME_ELAPSED_EXT, active)
+            firstDraw = performance.now()
+          }
+          const result = fn.apply(this, argv)
+          if (span && active && draws === expected) {
+            lastDraw = performance.now()
+            gl.endQuery(ext.TIME_ELAPSED_EXT)
+            active = null
+          }
+          return result
         }
       }
     }
@@ -79,7 +96,7 @@ function meter({ session, pilot }) {
     }
     if (gl.getParameter(ext.GPU_DISJOINT_EXT) && started) fail('disjoint GPU clock')
     if ((window.cost_done || (pilot && samples.length >= 144)) && !pending.length) {
-      window.timings = { info, samples }
+      window.timings = { info, samples, walls }
     }
   }
   window.requestAnimationFrame = (fn) =>
@@ -94,13 +111,28 @@ function meter({ session, pilot }) {
       const q = gl.createQuery()
       window.cost_id = -1
       draws = 0
-      gl.beginQuery(ext.TIME_ELAPSED_EXT, q)
+      const expectedHere = expected
+      if (span) {
+        active = q
+        firstDraw = lastDraw = 0
+      } else gl.beginQuery(ext.TIME_ELAPSED_EXT, q)
+      const start = span ? performance.now() : 0
       fn(t)
-      gl.endQuery(ext.TIME_ELAPSED_EXT)
+      const end = span ? performance.now() : 0
+      if (!span || (active && draws)) gl.endQuery(ext.TIME_ELAPSED_EXT)
+      active = null
       const id = window.cost_id
+      if (span && draws) expected = draws
       if (id < 0) {
         gl.deleteQuery(q)
         return
+      }
+      if (span) {
+        if (draws !== expectedHere || firstDraw < start || lastDraw < firstDraw || lastDraw > end)
+          fail('draw boundary mismatch ' + id)
+        walls.push(
+          [firstDraw - start, lastDraw - firstDraw, end - lastDraw].map((v) => Math.round(v * 1000)),
+        )
       }
       started = true
       if (!draws || id !== ++last) fail('missing draw or sample ' + id + ' after ' + last)
@@ -120,7 +152,7 @@ async function measure(session, index) {
   await fixture(
     file,
     async (page, url) => {
-      await page.addInitScript(meter, { session, pilot })
+      await page.addInitScript(meter, { session, pilot, span })
       await page.goto(url)
       await page.waitForFunction(() => window.failure || window.timings, null, {
         polling: 250,
@@ -132,7 +164,8 @@ async function measure(session, index) {
         readings: window.timings,
       }))
       assert(!failure, failure)
-      const { info, samples } = readings
+      const { info, samples, walls } = readings
+      if (span) assert.equal(samples.length, walls.length)
       assert.deepEqual([info.width, info.height], [width, height])
       assert(samples.every(([id, n, ns], k) => id === k && n > 0 && ns > 0))
       console.log(
@@ -175,6 +208,7 @@ async function measure(session, index) {
         info,
         rows,
         samples,
+        ...(span ? { walls } : {}),
       }
     },
     { viewport: { width, height }, deviceScaleFactor: 1 },
@@ -182,7 +216,7 @@ async function measure(session, index) {
   return result
 }
 
-await mkdir(file('trials/'), { recursive: true })
+await mkdir(file(folder), { recursive: true })
 if (pilot) {
   await measure(0, 2)
 } else {
@@ -193,10 +227,10 @@ if (pilot) {
       index = (trial + session) % 4
     try {
       const sample = await measure(session, index)
-      await writeFile(file('trials/' + trial + '.json'), JSON.stringify(sample) + '\n', { flag: 'wx' })
+      await writeFile(file(folder + trial + '.json'), JSON.stringify(sample) + '\n', { flag: 'wx' })
     } catch (e) {
       await appendFile(
-        file('rejections.log'),
+        file(span ? 'span-rejections.log' : 'rejections.log'),
         trial + ' ' + e.message.slice(0, 160).replace(/\s+/g, ' ') + '\n',
       )
       throw e

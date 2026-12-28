@@ -2,6 +2,9 @@
 
 from argparse import ArgumentParser
 from pathlib import Path
+from io import BytesIO
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 import shutil
 import subprocess
 
@@ -11,11 +14,11 @@ GAME = ROOT / "examples/harbor"
 CACHE = ROOT / ".local/docks/reel"
 
 
-def prepare(location=None, script="record.gd"):
+def prepare(location=None, script="record.gd", game=GAME):
     location = location or CACHE / "project"
     location.mkdir(parents=True, exist_ok=True)
-    for item in GAME.rglob("*"):
-        relative = item.relative_to(GAME)
+    for item in game.rglob("*"):
+        relative = item.relative_to(game)
         if (
             not item.is_file()
             or ".godot" in relative.parts
@@ -60,6 +63,35 @@ def prepare(location=None, script="record.gd"):
     for name in (script, "passage.gd"):
         shutil.copyfile(HERE / name, location / name)
     return location
+
+
+def prepare_revision(location, script, revision):
+    """Read one recorded game snapshot from local Git without changing the checkout."""
+    assert len(revision) == 40 and all(c in "0123456789abcdef" for c in revision)
+    result = subprocess.run(
+        ["git", "archive", "--format=zip", revision, "examples/harbor"],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        timeout=120,
+    )
+    if result.returncode:
+        raise RuntimeError(
+            "The recorded game needs local Git history at "
+            + revision
+            + ". Use a full clone for recapture, or verify the stored observations without Git."
+        )
+    with TemporaryDirectory() as parent, ZipFile(BytesIO(result.stdout)) as archive:
+        game = Path(parent) / "examples/harbor"
+        for info in archive.infolist():
+            if info.is_dir():
+                continue
+            path = Path(parent) / info.filename
+            if not path.resolve().is_relative_to(game.resolve()):
+                raise RuntimeError("Invalid archive member")
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_bytes(archive.read(info))
+        return prepare(location, script, game)
 
 
 def build(godot, web=False):

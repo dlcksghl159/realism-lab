@@ -3,13 +3,15 @@
 from argparse import ArgumentParser
 from hashlib import sha256
 from reflect import export
-from stage import ROOT, prepare
+from stage import ROOT, prepare_revision
 
 CACHE = ROOT / ".local/docks/budget"
 
 
 def build(exe):
-    project = prepare(CACHE / "project", "budget.gd")
+    project = prepare_revision(
+        CACHE / "project", "budget.gd", "6dc28ce859d98e28e1b85248f711430a1d077586"
+    )
     path = project / "src/world.gd"
     source = path.read_text(encoding="utf8")
     marker = "\tvar size := reflected_size(get_window().size)"
