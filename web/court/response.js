@@ -26,5 +26,16 @@ export function response(stage, world) {
     forge.sample(leaves.field.ticks, flashes)
     leaves.sample()
   }
-  return { reset, advance, sample, leaves, forge }
+  function save() {
+    return { leaves: leaves.field.save(), forge: forge.save() }
+  }
+  function restore(game, state) {
+    reader = new SignalReader(game, game.ordinal)
+    leaves.field.restore(state.leaves)
+    forge.restore(state.forge)
+  }
+  function resume(game) {
+    reader = new SignalReader(game, game.ordinal)
+  }
+  return { reset, advance, sample, leaves, forge, save, restore, resume }
 }

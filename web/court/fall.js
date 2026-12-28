@@ -7,7 +7,9 @@ const sat = (x) => Math.min(1, Math.max(0, x))
 export function stream(seed) {
   // Separate streams keep a cosmetic change from altering the duel.
   let u = seed >>> 0
-  return () => (u = (Math.imul(u, 1664525) + 1013904223) >>> 0) / 4294967296
+  const next = () => (u = (Math.imul(u, 1664525) + 1013904223) >>> 0) / 4294967296
+  next.state = () => u
+  return next
 }
 
 export class Windfall {
@@ -119,6 +121,64 @@ export class Windfall {
       this.air.add(p)
       this.kicks++
     }
+  }
+  // Preserve iteration order. Leaves that land on the same tick share a stream.
+  save() {
+    const values = new Float64Array(this.list.length * 13)
+    const indices = new Map()
+    for (let i = 0; i < this.list.length; i++) {
+      const p = this.list[i]
+      if (this.air.has(p)) indices.set(p, i)
+      const j = i * 13
+      values[j] = p.x
+      values[j + 1] = p.y
+      values[j + 2] = p.z
+      values[j + 3] = p.u
+      values[j + 4] = p.v
+      values[j + 5] = p.w
+      values[j + 6] = p.turn
+      values[j + 7] = p.tilt
+      values[j + 8] = p.bank
+      values[j + 9] = p.spin
+      values[j + 10] = p.drag
+      values[j + 11] = p.rest
+      values[j + 12] = Number(p.fall)
+    }
+    return {
+      values,
+      air: [...this.air].map((p) => indices.get(p)),
+      ticks: this.ticks,
+      steps: this.steps,
+      kicks: this.kicks,
+      rng: this.rng.state(),
+      stepRandom: this.stepRandom.state(),
+    }
+  }
+  restore(state) {
+    const { values } = state
+    for (let i = 0; i < this.list.length; i++) {
+      const p = this.list[i]
+      const j = i * 13
+      p.x = values[j]
+      p.y = values[j + 1]
+      p.z = values[j + 2]
+      p.u = values[j + 3]
+      p.v = values[j + 4]
+      p.w = values[j + 5]
+      p.turn = values[j + 6]
+      p.tilt = values[j + 7]
+      p.bank = values[j + 8]
+      p.spin = values[j + 9]
+      p.drag = values[j + 10]
+      p.rest = values[j + 11]
+      p.fall = Boolean(values[j + 12])
+    }
+    this.ticks = state.ticks
+    this.kicks = state.kicks
+    this.steps = state.steps
+    this.rng = stream(state.rng)
+    this.stepRandom = stream(state.stepRandom)
+    this.air = new Set(state.air.map((i) => this.list[i]))
   }
   advance() {
     this.ticks++

@@ -50,6 +50,8 @@ function emit(stage, world, kind, count) {
   function reset() {
     contact.array.fill(0)
     launch.array.fill(0)
+    grainInfo.array.fill(0)
+    grainInfo.needsUpdate = true
     next = stop = 0
     mesh.visible = false
     launch.needsUpdate = contact.needsUpdate = true
@@ -58,7 +60,18 @@ function emit(stage, world, kind, count) {
     mesh.visible = enabled && t < stop
     ticks.value = t
   }
-  return { mesh, sample, point, reset }
+  function save() {
+    return { next, stop, data: [launch, grainInfo, contact].map((a) => a.array.slice()) }
+  }
+  function restore(state) {
+    next = state.next
+    stop = state.stop
+    for (const [i, a] of [launch, grainInfo, contact].entries()) {
+      a.array.set(state.data[i])
+      a.needsUpdate = true
+    }
+  }
+  return { mesh, sample, point, reset, save, restore }
 }
 
 export function sparks(stage, world) {
@@ -117,5 +130,13 @@ export function sparks(stage, world) {
     origin.value.fromArray(at)
     flash.value.set(1, 0.59, parry ? 0.294 : 0.139).multiplyScalar(3.71 * scale * left ** 3)
   }
-  return { strike, reset, sample, spray, light }
+  function save() {
+    return { pulse, light: light.save(), spray: spray.save() }
+  }
+  function restore(state) {
+    pulse = state.pulse
+    light.restore(state.light)
+    spray.restore(state.spray)
+  }
+  return { strike, reset, sample, spray, light, save, restore }
 }
