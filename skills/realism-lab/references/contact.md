@@ -11,6 +11,14 @@ Put a visible marker at the contact, draw its support frame, record timestamps f
 3. Inspect transitions and foot choice near sudden reversals. If the source motion or search database lacks the needed turn or stop, add it before widening the IK reach. Blend leg correction during the contact window. Bound pelvis offset by both legs' reach and check the knee pole. Release on lost support or a jump.
 4. Compare horizontal travel, vertical separation from the true contact plane, penetration, knee velocity and time to regain control. Run on level ground, a ramp, alternating steps, a stop and a rotating platform. The [contact tool](evidence.md#planted-markers) measures drift and change in height. For a known local plane, include its height to catch constant penetration. For moving supports, first test [platform carry](platforms.md) without animation.
 
+### Decide whether a foot needs a lock
+
+Try a constant straight walk first. Match the distance the sole moves backwards during stance to **speed relative to the surface × stance time**. A speed curve needs integration. A turn needs the actual change in facing, too. If a straight cycle works, try a tight weave and the same weave on a turning prop. Check the final rig against the surface before tuning the controller.
+
+For a rigid support, let `S` map the support into the world, `C` map the character to the world and `F` place the intended sole in character space. Save `A = inverse(S) × C × F` once on contact. On subsequent ticks the target is `inverse(C) × S × A` in character space. Evaluate all transforms at one time. Lock a tread point, derive the ankle using the boot offset, and blend out into the toe pivot. Use a different frame per foot when straddling two objects. Drop the old anchor on a support change, a jump or a teleport. A bending bridge may need a local surface patch.
+
+Measure the **solved** sole even when the IK target is stable. Count reach clamps. Measure the worst joint change on release as well as flat drift. Compare your actual display poses if the physics result is clean. A good lock can still cause knee pops, hold a stale pose or slide in render interpolation. The [moving-deck test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/gait.md) includes a straight-path control, a wrong-frame example and a CSV cross-check.
+
 ### Hand, weight and impact
 
 Use a shared prop-local handle target. Match approach direction and movement range first, then constrain the hand near grasp. Maintain grip while the door hinge rotates. If out of reach, step closer or release. Test different bodies, interruptions, lagged network corrections and closing the door from the other side.

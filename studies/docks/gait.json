@@ -1,0 +1,43 @@
+{
+  "engine": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+  "inputs": {
+    "src/foot.gd": "e0874cc496b59027b5c12e8049b3afb6f0636aceb026bf838a50adb85b4a7c20",
+    "src/skipper.gd": "e3d5bcf0cffd361657d5a5b2a3c93a4b50441fa0e423a3a4fed9294fe208159d",
+    "art/Skipper.glb": "cedd7598b5bc6dc7fcdf9ff8d0237dfbe359ed46b397ec975d25a562f4d7d675",
+    "art/Skipper.glb.import": "c14bfdf5e45ccde865ad07c7963ecb8ccb23962d46fd1747cc50e381c367d9e8",
+    "capture.py": "06890a17f937f082b57e812c85388587d3edd261ef306d8326511d2866be7946",
+    "gait.gd": "d7d8c5906a176ffbacf1aa9e640801a1159afcc13eab5351b806c34a3b0a7497",
+    "gait-plan.md": "ad5086ec1547b28cd62a5bee900843d64f28ef9a271bafd4a68fdc96484077a1"
+  },
+  "raw_row_sha256": "f7f2a01d9e99b3889c7206559bfe101957011f38a1ccaba9b65b07f0da32afab",
+  "sha256": "236d2778418fe651b9bacb0b77194eb9eb3fa0abdb750820f93e5bf80942c69b",
+  "format": "gzip, little-endian binary32, 8 * Hz rows per case stored column first",
+  "order": "rate, path, stationary then moving",
+  "hz": [
+    24,
+    30,
+    60,
+    120
+  ],
+  "paths": [
+    "careful",
+    "walk",
+    "run",
+    "vary",
+    "circle",
+    "weave"
+  ],
+  "methods": [
+    "fixed",
+    "stride",
+    "world",
+    "deck"
+  ],
+  "columns": [
+    "tick",
+    "deck(x,z,cos_yaw,sin_yaw)",
+    "root(local_x,local_z,speed,local_yaw)",
+    "for each method: hip height, phase, then left and right",
+    "per foot: flat,clamp,hip_xyz,knee_xyz,ankle_xyz,sole_xyz"
+  ]
+}
