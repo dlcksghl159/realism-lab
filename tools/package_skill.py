@@ -38,6 +38,7 @@ CONTENTS = (
     "scripts/controls.py",
     "scripts/deck_motor.gd",
     "scripts/cover.mjs",
+    "scripts/exposure.mjs",
     "scripts/frames.py",
     "scripts/gltf_audit.py",
     "scripts/ground.py",
