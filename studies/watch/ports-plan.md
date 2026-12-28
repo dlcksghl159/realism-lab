@@ -1,0 +1,11 @@
+# What survives a different runtime?
+
+The [shutter](memory-plan.md) specifies a small deterministic decision. The JavaScript version has passed the first schedule. The following transfer check precedes implementation of the other three versions and execution of the new schedules.
+
+## Rule
+
+Probe the installed JavaScript module, GDScript in a Godot process, and small C# and C++ language libraries in console programs. Do not infer engine integration from passing a language test. Keep a single suspected target. Inputs in the common domain are trusted, nonnegative integer times, round and report IDs, and signed millimetre coordinates within a 100 m square. A tick may carry no report, several reports or repeats. An ID identifies the same report throughout its round.
+
+Check all 96 original paths. The new test crosses 24, 30, 60, 90, 120 and 144 Hz with four pairs of sight and hearing lifetimes in simulation ticks. Use (1, 1), (one second, half a second), (one quarter second, two seconds), and (two seconds, one quarter second), rounding fractional ticks down. Use four frozen integer seeds and four seconds per run. Start a new round at two seconds. Generate noisy delayed deliveries, duplicate reports, same-time sight and hearing and a mix of both small and large negative coordinates. Run the same lists as generated, in reverse **within each tick**, and doubled within each tick.
+
+The independent reference considers all reports delivered so far in this round that were still fresh on arrival and belonged to that round. Pick the largest **observation** time, then sight over hearing and finally largest ID. If this winner expires stay idle until overtaken. An old but long-lived location cannot reappear. Compare the mode, point, report kind, observed tick, ID and round exactly after every step. Require zero differences by port and no effect from reordering or repeating reports. Publish output fingerprints including the full set of decisions. Track whether this actually exercised the short lifetime, stale arrival, same-time tie, reset and expired-winner cases. The console runs have no collision world. No timing comparison, nondeterministic task scheduling, invalid-input equivalence or networking claim.
