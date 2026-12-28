@@ -103,6 +103,7 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 | `scripts/ground.py` | Rigid glTF plane gap, optional placed copy or support points for `scripts/support.mjs` | NumPy, optional SciPy for hulls |
 | `scripts/relief.py` | Sample the gap under an extruded logo or type on a named carrier | Blender with Python |
 | `scripts/advect.mjs` | Transport a periodic scalar field with a supplied displacement grid | WebGL 2 with float targets |
+| `scripts/coat.glsl` | [Blur a planar reflection by hit height and angle](references/environment.md#reflections-at-contact) | GLSL ES 3.00 |
 | `scripts/light_match.py` | Rank captured or baked lighting states from paired gray and chrome probe crops | NumPy, Pillow for PNG |
 | `scripts/alpha_mips.py` | Predict alpha-test area loss and local occupancy error | NumPy, Pillow |
 | `scripts/compare.py` | Inspect two matching captures in an offline wipe, optionally conceal labels | Pillow |

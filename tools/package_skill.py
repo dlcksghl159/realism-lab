@@ -39,6 +39,7 @@ CONTENTS = (
     "scripts/bindings.mjs",
     "scripts/boom.mjs",
     "scripts/clearance.py",
+    "scripts/coat.glsl",
     "scripts/compare.py",
     "scripts/contacts.py",
     "scripts/controls.py",

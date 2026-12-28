@@ -27,6 +27,26 @@ Read [wet material heuristics](https://www.shaderic.com/projects/realistic_mater
 
 In [Farwater](https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/water.md), 165 classified samples were invalid over 12 matched 960 × 540 views. Clipping removed all 165 with no lost above-water samples. The small mirror produced 2,040 before clipping. Those counts describe different sampling grids. They cannot rank the appearance of shaded waves.
 
+### Reflections at contact
+
+On polished wood, a wet step or a still pool, put a thin test pole on the receiver. Also place a bright source well above it. Blur that looks good high on the pole can erase contact at its foot. Make sure the reflection moves with both objects. Check the **first visible reflected surface**, the reflected face of the pole and a bright object behind it.
+
+For a fixed plane, try the optional WebGL 2 snippet `scripts/coat.glsl`. Supply a clipped, linear reflected image with trilinear mip filtering. The game uses first-hit height in alpha at level zero. The height, the **perpendicular** eye height and the filtering slope have to refer to the same plane. A vertical field of view in radians gives `focalPx = 0.5 * textureHeight / tan(fovY / 2)`. Use target pixels, including any reduction in mirror resolution.
+
+```glsl
+float radius = coatWidth(hitHeight, eyeHeight, slope, focalPx);
+vec3 reflection = coatLine(mirrorMap, uv, 1.0 / sizeInPixels,
+                           axis, radius, clamp(dot(V, N), 0.0, 1.0));
+```
+
+Here `axis` is a unit vector in image pixels along the projected plane normal. At normal incidence its direction is immaterial. `slope` is the standard deviation of one component of a small Gaussian slope perturbation. It has no general one-to-one mapping from an artist's roughness slider. Fit it on a highlight and test on a second distance. Width scales with `hitHeight / (eyeHeight + hitHeight)`. The transverse radius contracts at grazing angles. The formula is local to the center of a perspective view.
+
+- Use the reflected light **once**. If the mirror already contains the night lighting, applying the environment dimmer again can nearly remove it. Replace the corresponding probe contribution instead of adding both at full strength.
+- Mips blend foreground and background. Inspect the first-hit height at moving edges. Compare an independently stored nearest height, weights that reject incompatible depths, or a controlled fallback at the border. Do not sample the attached render target while drawing it.
+- Record the no-pass image, one mip, and four taps at the actual play distance. Count mirrored draws, work per pixel and invalid samples. A probe can be enough for a small screen.
+
+The [calibration and game captures](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/polish.md) include signals for which the fixed blur does better.
+
 ## A living ground plane
 
 1. Choose a dominant process. Soil compacts along traffic, water follows drainage, plants favor particular light and moisture. Define world-space fields for drainage, slope, shelter, wear and exclusion. Keep authored landmarks and walkable paths as hard constraints.
