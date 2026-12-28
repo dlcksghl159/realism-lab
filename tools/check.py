@@ -99,6 +99,9 @@ CHECKS = (
     "studies/echo/arrivals.py",
     "studies/echo/continuous.py",
     "studies/echo/web.py",
+    "studies/moon/hinge_score.py",
+    "studies/moon/yoke_score.py",
+    "studies/moon/taper_score.py",
 )
 
 
