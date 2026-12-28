@@ -45,13 +45,15 @@ function fighter(npc) {
 function current(a, elapsed) {
   const source = poseAt(a, a.age)
   const f = a.walk.pose(a, source, elapsed)
-  return { ...f, x: a.x, z: a.z, yaw: a.yaw, weapon: pointAt(a, f.pose) }
+  return { ...f, action: a.action, age: a.age, x: a.x, z: a.z, yaw: a.yaw, weapon: pointAt(a, f.pose) }
 }
 
 export function blendFrame(a, b, t) {
   if (t >= 1) return b
   if (t <= 0) return a
   return {
+    action: b.action,
+    age: b.age,
     x: lerp(a.x, b.x, t),
     z: lerp(a.z, b.z, t),
     yaw: yawMix(a.yaw, b.yaw, t),

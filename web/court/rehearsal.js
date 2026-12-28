@@ -9,6 +9,13 @@ const q = (k) => document.querySelector('#' + k)
 const stage = await assemble(canvas, new URL('./gear/', location.href))
 const floor = greybox(stage)
 const { director, renderer, scene } = stage
+const view = query.get('view')
+if (['rehearsal', 'fit', 'steady', 'lead', 'room'].includes(view)) director.mode = view
+if (query.has('reverse')) {
+  director.shoulder = 1
+  q('you').style.order = '-1'
+  q('foe').style.order = '1'
+}
 const fixed = query.has('still')
 const auto = query.has('replay')
 const pushed = new Set()
@@ -149,3 +156,4 @@ window.demo = {
   },
 }
 if (!fixed) requestAnimationFrame(loop)
+else if (query.has('at')) jump(Math.min(3000, Number(query.get('at')) || 0))

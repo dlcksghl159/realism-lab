@@ -1,0 +1,124 @@
+import * as T from 'three'
+import { fitGroup } from '../../skills/realism-lab/scripts/framing.mjs'
+import { translated, actions, pointAt } from './motion.js'
+
+export const rehearsalMargins = [0.04, 0.12, 0.04, 0.14]
+const axes = new T.Matrix4(),
+  v = new T.Vector3()
+export function points(frame) {
+  const { pose: p, feet, weapon: w, yaw } = frame
+  const map = (x, y, z) => {
+    const world = translated(frame, yaw, x, z)
+    return new T.Vector3(world.x, y, world.z)
+  }
+  const shoulder = map(p[7], p[0] + 0.178, p[6])
+  const head = new T.Vector3(0, 0.403, 0)
+    .applyEuler(new T.Euler(p[3], yaw + p[2], p[4], 'YXZ'))
+    .add(shoulder)
+  head.y += 0.118
+  return [
+    ['head', head, 0.179],
+    ...feet.flatMap(([x, y, z, angle, tilt]) =>
+      [-0.054, 0.165].map((toe) => {
+        const pt = new T.Vector3(0, -0.072, toe).applyEuler(new T.Euler(tilt, angle + yaw, 0, 'YXZ'))
+        return ['foot', pt.add(map(x, y, z)), 0.044]
+      }),
+    ),
+    ['grip', w.p, 0.067],
+    ['tip', new T.Vector3(0, 0.059, 0.926).applyQuaternion(w.q).add(w.p), 0.019],
+  ]
+}
+export function viewBasis(yaw, tilt) {
+  const h = Math.cos(yaw),
+    g = Math.sin(yaw),
+    c = Math.cos(tilt),
+    s = Math.sin(tilt)
+  const right = new T.Vector3(-h, 0, g),
+    up = new T.Vector3(g * s, c, h * s),
+    back = new T.Vector3(-g * c, s, -h * c)
+  return { right, up, back }
+}
+export function toView(world, origin, basis, r = 0) {
+  const d = v.copy(world).sub(origin)
+  return [d.dot(basis.right), d.dot(basis.up), d.dot(basis.back), r]
+}
+export function putCamera(camera, origin, { right, up, back }, [x, y, d], aspect) {
+  camera.position.copy(origin).addScaledVector(right, x).addScaledVector(up, y).addScaledVector(back, d)
+  camera.quaternion.setFromRotationMatrix(axes.makeBasis(right, up, back))
+  camera.aspect = aspect
+  camera.updateProjectionMatrix()
+  camera.updateMatrixWorld()
+  return camera
+}
+
+// Forecast the authored motion in the current root frame. No future command or state.
+const previews = new Map()
+export function previewTips(frame) {
+  const key = frame.action,
+    clip = actions[key]
+  if (!clip) return []
+  if (!previews.has(key)) {
+    const tips = []
+    for (let i = 0; i < clip.finish; i += 4) {
+      const w = pointAt({ x: 0, z: 0, yaw: 0 }, clip.sample(i))
+      tips.push(new T.Vector3(0, 0.059, 0.926).applyQuaternion(w.q).add(w.p))
+    }
+    previews.set(key, tips)
+  }
+  const path = previews.get(key),
+    i = Math.floor(frame.age / 4)
+  const out = []
+  for (const a of path.slice(Math.max(0, i - 3), i + 10)) {
+    const p = translated(frame, frame.yaw, a.x, a.z)
+    out.push(new T.Vector3(p.x, a.y, p.z))
+  }
+  return out
+}
+export function compose(rig, frames, seconds, aspect, reset) {
+  const { camera, azimuth, center, mode, tilt, margins } = rig
+  const basis = viewBasis(azimuth, tilt)
+  const subjects = [],
+    tips = []
+  for (const f of frames)
+    for (const [part, p, radius] of points(f)) {
+      if (mode !== 'fit' && part === 'tip') {
+        tips.push(toView(p, center, basis, 0.036))
+        continue
+      }
+      subjects.push(toView(p, center, basis, radius))
+    }
+  const lensAt = (s) =>
+    fitGroup({ subjects: s, fov: camera.fov, aspect, near: camera.near, far: camera.far, margins })
+  const lens = lensAt(subjects)
+  if (!lens) throw Error('The pair exceeds the camera range')
+  const direct = mode === 'fit'
+  const room = mode === 'room'
+  const ahead = mode === 'lead' || room
+  const soft = subjects.concat(tips)
+  if (ahead)
+    for (const f of frames) {
+      for (const p of previewTips(f)) soft.push(toView(p, center, basis, 0.066))
+    }
+  const framing = ahead ? (lensAt(soft) ?? lens) : lens
+  const neutral = Math.max(4.34, 4.55 / aspect + 0.21)
+  const desired = room
+    ? Math.max(neutral, lens.nearest + 0.235, Math.min(neutral + 0.66, framing.nearest + 0.17))
+    : ahead
+      ? Math.max(4.285, framing.nearest + 0.298)
+      : direct
+        ? lens.nearest
+        : Math.max(4.185, lens.nearest + 0.315)
+  // Keep pan in camera coordinates during an orbit. Reprojecting the old eye
+  // onto the new axes would apply yaw lag a second time.
+  const old = room ? rig.shift || [0, 0] : toView(camera.position, center, basis)
+  const k = desired > rig.range ? (room ? 4.7 : 7.9) : room ? 1.16 : 1.68
+  const depth =
+    direct || reset ? desired : rig.range + (desired - rig.range) * (1 - Math.exp(-seconds * k))
+  const [pan, pedestal] = framing.place([0, 0, depth])
+  const d = lens.place([0, 0, depth])[2]
+  const slow = direct || reset ? 1 : 1 - Math.exp(-seconds * (room ? 9 : ahead ? 10 : 16))
+  const p = lens.place([old[0] + (pan - old[0]) * slow, old[1] + (pedestal - old[1]) * slow, d])
+  rig.range = p[2]
+  rig.shift = p
+  return putCamera(camera, center, basis, p, aspect)
+}

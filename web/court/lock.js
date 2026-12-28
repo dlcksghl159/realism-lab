@@ -1,10 +1,14 @@
 /** Place the camera on the player's left shoulder and keep both actors in view. */
 import * as T from 'three'
 import { yawAngle, gap, angleTo, clamp } from './motion.js'
+import { compose, rehearsalMargins } from './bounds.js'
 export class Director {
   constructor() {
     this.camera = new T.PerspectiveCamera(42, 1, 0.055, 180)
     this.center = new T.Vector3()
+    this.mode = 'room'
+    this.tilt = 0.201
+    this.margins = rehearsalMargins
     this.azimuth = 0
     this.range = 0
     this.flank = 1.175
@@ -22,6 +26,7 @@ export class Director {
     const span = Math.max(((cross + 0.852) * 2.54) / aspect + back, d, back + 3.033)
     this.center.lerp(focus, reset ? 1 : 1 - Math.exp(-seconds * 11.7))
     this.azimuth += yawAngle(target - this.azimuth) * (reset ? 1 : 1 - Math.exp(-seconds * 7.25))
+    if (this.mode !== 'rehearsal') return compose(this, [a, b], seconds, aspect, reset)
     this.range +=
       (span - this.range) * (reset ? 1 : 1 - Math.exp(-seconds * (span > this.range ? 12 : 4.36)))
     const r = this.range

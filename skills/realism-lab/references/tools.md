@@ -43,7 +43,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/alpha_mips.py`](../scripts/alpha_mips.py) | Predict alpha-test area loss and local occupancy error | NumPy, Pillow |
 | [`scripts/compare.py`](../scripts/compare.py) | Inspect two matching captures in an offline wipe, optionally conceal labels | Pillow |
 | [`scripts/temporal.py`](../scripts/temporal.py) | Score aligned RGB frames and signed change against a supplied reference, optionally inside masks | NumPy, Pillow |
-| [`scripts/framing.mjs`](../scripts/framing.mjs) | [Keep a player and preview in frame through a resize](camera.md#top-down-and-touch) | JavaScript module |
+| [`scripts/framing.mjs`](../scripts/framing.mjs) | [Resize a chase view](camera.md#top-down-and-touch) or [fit a group with HUD margins](camera.md#frame-two-or-more-actors) | JavaScript module |
 | [`scripts/frames.py`](../scripts/frames.py) | Check paired intervals and tails, including frame-budget misses | None |
 | [`scripts/contacts.py`](../scripts/contacts.py) | [Measure local slip and clearance from world markers or local coordinates](evidence.md#planted-markers) | None |
 | [`scripts/deck_motor.gd`](../scripts/deck_motor.gd) | [Sweep horizontal carry on a turning deck, with a handover test](platforms.md#godot-sample) | Godot 4.8 |

@@ -17,6 +17,8 @@ If you need more weight, compare a larger anticipation, a sharper change of spee
 
 A contact pause is often called **hitstop**. Specify which systems wait. For two local actors on a shared clock, advance the input queue every fixed update. Hold both actors and their combat timers together. Resolve a hit once. Preserve the event ID and sample the effect on the presentation clock. If only one actor freezes, test the active third actor, projectiles, moving ground and attacks already in flight against both clocks.
 
+Test a reply on the exact contact tick, on the first tick after it and immediately after the first visible signal. Our [live rehearsal](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/trading.md) lost the first possible response by one tick. Check the resulting damage and the input log together.
+
 A command that expired during the pause can feel lost. A command kept through every pause can fire after the player changes their mind. Give the queue two independent limits when both risks matter.
 
 - **Action age** advances with playable ticks. Use this for the normal early window.

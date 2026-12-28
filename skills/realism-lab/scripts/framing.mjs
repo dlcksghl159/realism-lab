@@ -62,3 +62,83 @@ export function projectedBounds(view, points) {
   if (!far) throw RangeError('Supply corners')
   return { x0, y0, x1, y1, near, far }
 }
+/** Fixed camera basis. +X right, +Y up, +Z toward the eye. Each subject is
+ * [x,y,z,radius] or a point [x,y,z]. Provide vertical FOV in degrees and
+ * margins as fractions [left, top, right, bottom]. Perspective, symmetric lens.
+ * Returns null if the far clip rules out every placement. No obstruction test.
+ */
+export function fitGroup({ subjects, fov, aspect, near, far = Infinity, margins = [0, 0, 0, 0] }) {
+  if (
+    ![fov, aspect, near].every(Number.isFinite) ||
+    fov <= 0 ||
+    fov >= 179 ||
+    aspect <= 0 ||
+    near <= 0 ||
+    (far !== Infinity && !Number.isFinite(far)) ||
+    far <= near
+  )
+    throw RangeError('Invalid group lens')
+  if (
+    !Array.isArray(margins) ||
+    margins.length !== 4 ||
+    !Array.from(margins).every((x) => Number.isFinite(x) && x >= 0)
+  )
+    throw RangeError('Invalid margins')
+  const [l, t, r, b] = margins
+  if (l + r >= 1 || t + b >= 1) throw RangeError('No viewport remains')
+  if (!Array.isArray(subjects) || subjects.length === 0) throw RangeError('Empty group')
+
+  const h = Math.tan(fov * rad * 0.5)
+  const left = (2 * l - 1) * h * aspect,
+    right = (1 - 2 * r) * h * aspect
+  const bottom = (2 * b - 1) * h,
+    top = (1 - 2 * t) * h
+  const ln = Math.hypot(1, left),
+    rn = Math.hypot(1, right)
+  const bn = Math.hypot(1, bottom),
+    tn = Math.hypot(1, top)
+  let xLow = -Infinity,
+    xHigh = Infinity,
+    yLow = -Infinity,
+    yHigh = Infinity
+  let nearest = -Infinity,
+    farthest = Infinity
+  for (const s of subjects) {
+    if (
+      !Array.isArray(s) ||
+      (s.length !== 3 && s.length !== 4) ||
+      !Array.from(s).every(Number.isFinite) ||
+      s[3] < 0
+    )
+      throw RangeError('Invalid subject')
+    const [x, y, z, a = 0] = s
+    // At eye depth d the right plane gives xEye >= xLow - right*d.
+    // The left plane gives xEye <= xHigh - left*d. Likewise for y.
+    xLow = Math.max(xLow, x + right * z + a * rn)
+    xHigh = Math.min(xHigh, x + left * z - a * ln)
+    yLow = Math.max(yLow, y + top * z + a * tn)
+    yHigh = Math.min(yHigh, y + bottom * z - a * bn)
+    nearest = Math.max(nearest, z + a + near)
+    farthest = Math.min(farthest, z - a + far)
+  }
+  nearest = Math.max(nearest, (xLow - xHigh) / (right - left), (yLow - yHigh) / (top - bottom))
+  if (
+    ![xLow, xHigh, yLow, yHigh, nearest].every(Number.isFinite) ||
+    (far !== Infinity && !Number.isFinite(farthest))
+  )
+    throw RangeError('Unrepresentable group')
+  if (nearest > farthest) return null
+  const inside = (q, a, b) => Math.max(a, Math.min(q, b))
+  function place([x = 0, y = 0, z = nearest] = []) {
+    if (![x, y, z].every(Number.isFinite)) throw RangeError('Invalid eye')
+    const d = inside(z, nearest, farthest)
+    const p = [
+      inside(x, xLow - right * d, xHigh - left * d),
+      inside(y, yLow - top * d, yHigh - bottom * d),
+      d,
+    ]
+    if (!p.every(Number.isFinite)) throw RangeError('Unrepresentable eye')
+    return p
+  }
+  return { nearest, farthest, place }
+}

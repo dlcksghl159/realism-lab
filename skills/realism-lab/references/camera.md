@@ -87,3 +87,32 @@ console.assert(body.x0 > 0 && body.x1 < next[0] && next[0] < 1)
 The first two projection outputs are fractions of the viewport from the upper left. The third is positive eye depth. Check depth against near and far clip planes. A null result means at least one supplied point is at or behind the eye. Check homogeneous clipping for partial visibility.
 
 Use the [bench captures](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/framing.md) to see how the first two checks can disagree. Re-evaluate on the actual UI after screen rotation and safe-area changes. Offer a steady camera if lookahead, shake or close inspection can obscure the action.
+## Frame two or more actors
+
+Try this when a co-op partner, ball, boss or off-hand tool leaves the picture. Start with a pair of recorded moves, including one that shifts toward the lens. Mark three things separately.
+
+- **Must fit.** Heads, supporting feet, the active hand or the next landing. Use spheres for regions and points for markers. Reserve the actual HUD space. A rectangle is conservative around a short button, so test overlap with the real layout too.
+- **Would like to fit.** A reaching weapon, a forwarded pass, a jump arc or an effect. Estimate upcoming points from already known animation or level geometry. Do not let the camera reveal an unseen enemy or future choice. A long, moving tip can make a strict fit snap back and forth.
+- **Must be visible.** Trace the player's view to the actual interaction. Check important edges, occlusion duration, apparent size and separation of projected motion. A perfect projection can still put two hands over one another.
+
+Use [Cinemachine Target Group](https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineTargetGroup.html) and [Group Framing](https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineGroupFraming.html) in compatible Unity projects. Check damping, framing size, center offset and the limits for dolly and zoom. If implementing, hold the field of view, yaw, tilt and roll fixed during one solve. This small helper in `scripts/framing.mjs` fits a symmetric perspective lens. Express each point relative to a shared origin by dotting the offset with camera right, up and **back** unit vectors. The eye looks along minus Z.
+
+```js
+import { fitGroup } from './scripts/framing.mjs'
+
+const lens = { fov:42, aspect:16/9, near:0.08, far:50,
+  margins:[0.04,0.12,0.04,0.14] } // left, top, right, bottom
+const actors = [[-1,0,0,0.8], [1,0,0.75,0.8]]
+const required = fitGroup({ ...lens, subjects:actors })
+if (!required) throw Error('Check far clip, orientation or split the view')
+const preview = fitGroup({ ...lens, subjects:[...actors,[1.6,1.5,1,0.12]] })
+const desired = (preview ?? required).place([0,0,4])
+const last = [0,0,4]
+const mix = 1 - Math.exp(-8/60)
+const eye = required.place(last.map((x,i) => x + mix*(desired[i]-x)))
+console.assert(eye[2] >= required.nearest)
+```
+
+Each subject holds X, Y, Z and an optional radius. FOV is vertical in degrees. The solver intersects the constraints from the six clipping planes. `nearest` and `farthest` are feasible eye Z coordinates. `place` clamps Z first, then X and Y at that depth. Convert the result back with `origin + right*x + up*y + back*z`. Keep the rotation fixed. A second look-at changes the projection. Reject infeasible views and check [physical clearance](#fit-the-projection) separately.
+
+For a moving group, let the optional points influence a smoothed target. Limit the added distance and return slowly. Constrain the final eye to keep critical points in view. If the orbit already lags behind turning actors, smooth the lateral offset in the camera basis. Reprojecting the previous world eye into the new axes can create another sideways lag. Compare the closest and farthest subjects, the largest single camera move, and how long the actionable part of each animation actually stays visible. Check the same move with the opposite shoulder. [Duel measurements and limits](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/framing.md).

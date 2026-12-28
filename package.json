@@ -14,6 +14,7 @@
     "test:moon": "node web/build-moon.mjs --check && node tests/focus.mjs && node tests/footprint.mjs && node tests/night.mjs && node studies/moon/diagram.mjs && node tests/moon.mjs && node tests/moonwinder.mjs",
     "build:route": "node web/build-route.mjs",
     "build:harbor": "node web/build-harbor.mjs",
+    "test:composition": "node tests/fit-group.mjs && node studies/court/cover.mjs && node studies/court/framing.mjs && node studies/court/framing.mjs --transfer",
     "test:duel": "node studies/court/reach.mjs && node studies/court/crossing.mjs && node studies/court/trading.mjs",
     "test:tempo": "node tests/hitstop.mjs && node studies/court/tempo.mjs && python -S studies/court/tempo_score.py",
     "test:impact": "node studies/impact/cues.mjs && node tests/strike.mjs && node studies/impact/windows.mjs && node studies/impact/ties.mjs && node tests/arc-replay.mjs && node tests/swing.mjs && node studies/impact/arc.mjs && node studies/impact/arc.mjs --follow && node studies/impact/moving.mjs && node studies/impact/moving.mjs --follow && node studies/impact/moving.mjs --fresh && node studies/impact/moving.mjs --fresh --follow",
