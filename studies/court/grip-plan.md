@@ -17,3 +17,7 @@ Free rotation was still unstable when looking down the arm. On the mixed set, 11
 - Repeat on 64 unseen mixed routes at seeds 31001–31064, 1,050 ticks each. Count both actors. Check resolved events against the original and include a halfway sample on moving ticks. Inspect every miss above 1 mm of reach or 60° of wrist angle and any remaining rotation above 60° in a tick. Keep the earlier routes for tuning.
 - Test the proposed sleeve fit against the actual metal triangles on the 20 keys and two live sequences. Intersections can be internal or at a natural seam. Report the measure separately from visual review.
 - Measure the angular planner against discrete enumeration. A coupled joint constraint can invalidate the free angle in the game. Check it again after planning.
+
+## After the 64 held routes
+
+The fixed boundaries passed. Halfway between them we found 55 excursions over 60° on the held routes and 15 on the early routes. Every one was on entry to guard age four. The worst was 62.102°. Keep those results. Test a correction that rechecks the bend at the time the picture is sampled. If needed, move toward the free roll about the shaft. Inspect **every eighth** of each interval on the first and held sets and 32 more routes from seeds 45101–45132. Report the extra correction and the largest jump over one eighth. Never change the sword transform.

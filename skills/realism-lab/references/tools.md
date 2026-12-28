@@ -20,6 +20,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/input.mjs`](../scripts/input.mjs) | Ordered local action timestamps and pause accounting | JavaScript modules |
 | [`scripts/intent.mjs`](../scripts/intent.mjs) | [Keep one terminal result per interaction](controls.md#when-a-press-is-still-pending) | JavaScript modules |
 | [`scripts/bindings.mjs`](../scripts/bindings.mjs), [`scripts/ticks.mjs`](../scripts/ticks.mjs) | [Conflict checks, fixed ticks and buffered jumps](controls.md) | JavaScript modules |
+| [`scripts/twist.mjs`](../scripts/twist.mjs) | [Plan the turn of a hand along a moving grip](animation.md#anticipate-a-turn) | JavaScript modules |
 | [`scripts/stride.mjs`](../scripts/stride.mjs), [`scripts/planes.mjs`](../scripts/planes.mjs) | [Plan steps, redirect a foot, solve two links and resolve contacts](stride.md) | JavaScript modules |
 | [`scripts/motor.mjs`](../scripts/motor.mjs) | [Sweep and slide a disk on a flat plane](controls.md#stop-at-the-surface) | JavaScript modules |
 | [`scripts/boom.mjs`](../scripts/boom.mjs), [`scripts/lead.mjs`](../scripts/lead.mjs), [`scripts/cover.mjs`](../scripts/cover.mjs) | [Near-plane clearance, recovery and static coverage](camera.md) | JavaScript modules |

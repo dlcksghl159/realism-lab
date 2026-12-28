@@ -152,6 +152,7 @@ CHECKS = (
     "studies/court/sprays.py",
     "studies/court/armour_score.py",
     "studies/court/advice_score.py",
+    "studies/court/grip_score.py",
 )
 
 

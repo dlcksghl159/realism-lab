@@ -1,7 +1,7 @@
 /** Two-bone IK, grip-space blade and segmented coat. Poses are metres and radians. */
 import { Vector3, Matrix4, Quaternion, Euler } from 'three'
 import { poses } from './poses.js'
-import { hold } from './grip.js'
+import { wear } from './grip.js'
 
 const v = (x = 0, y = 0, z = 0) => new Vector3(x, y, z)
 const up = v(0, 1, 0)
@@ -148,7 +148,7 @@ export class Tailor {
       const side = dominant ? 'R' : 'L'
       let { a, shoulder, elevate, raise, sleeve, plate } = armPose(p, h, sign)
       const fitted = dominant && this.i.cuffR !== undefined
-      const gripPose = fitted && this.fitted !== false ? hold(p, h, chain, twist) : null
+      const gripPose = fitted && this.fitted !== false ? wear(p, h, chain, twist) : null
       if (gripPose) {
         a = gripPose.arm
         elevate = span(a.mid, shoulder).normalize()

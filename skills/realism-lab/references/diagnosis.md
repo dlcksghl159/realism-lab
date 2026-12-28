@@ -25,6 +25,7 @@ Return to the [main workflow](../SKILL.md) after choosing the most relevant test
 | A counter misses after a heavy hit | Hold the pose, then shift a press through the pause. Compare both clock ages when the reply opens. | [Impact and hitstop](feedback.md) |
 | A parry erases an earlier hit or a second collider deals damage again | Reverse the candidate order. Clip to the active time and carry the same actor ledger between steps. | [Resolve one strike](strike.md) |
 | Weak impact, late sound, implausible reaction | Record contact, state, sound, pose, aim and recovery on a common timeline. | [Feedback and actors](play.md#feedback-sound-and-animation) |
+| A wrist folds, a hand twitches or a sleeve pokes out | Lock the prop. Track the elbow and wrist across a turn. Recheck between frames. | [Hands on props](animation.md) |
 | Feet slip or a prop separates after export | Reload the clip. Measure joint separation and planted markers between keys and again after removing keys. | [Animation export](keys.md) |
 | Detail vanishes or a mesh pops at distance | Check imported counts, object IDs, depth and support at the switch and on a new camera route. | [Geometry budget](geometry.md) |
 | Looks miniature, weightless or too clean | View a known-size reference and the unlit silhouette. Trace one load-bearing contact. | [Geometry and lighting](space.md) |

@@ -59,6 +59,31 @@ export function hold(p, h, chain, twist, goal = approach(p, h, chain)) {
   const arm = chain(h.base, wrist, span(guide.mid, h.base), 0.307, 0.263)
   return { arm, rot, socket, spin, pitch, wrist }
 }
+
+// Interpolating two valid poses can recreate a bad bend. Keep the shaft and
+// project a violating glove roll back toward the elbow-guided one.
+export function wear(p, h, chain, twist) {
+  const goal = approach(p, h, chain)
+  const given = hold(p, h, chain, twist, goal)
+  const good = ({ arm, wrist }) =>
+    arm.error <= 0.001 && span(arm.mid, arm.end).angleTo(span(wrist, h.grip)) <= 60 * rad
+  if (twist === undefined || good(given)) return given
+  const start = goal.turn
+  const gap = Math.atan2(Math.sin(twist - start), Math.cos(twist - start))
+  let lo = 0,
+    hi = 1,
+    result = hold(p, h, chain, start, goal)
+  for (let i = 0; i < 9; i++) {
+    const t = (lo + hi) * 0.5
+    const test = hold(p, h, chain, start + t * gap, goal)
+    if (good(test)) {
+      lo = t
+      result = test
+    } else hi = t
+  }
+  return result
+}
+
 // A guide for the back of the glove from the previous pose and this clip only.
 // Anticipate a turn about the shaft while the forearm still has room to move.
 export function gloveTurn(p, previous, getPose, upper, chain, count = 5, rate = 16, bound = 60) {
@@ -66,7 +91,7 @@ export function gloveTurn(p, previous, getPose, upper, chain, count = 5, rate = 
     goal = approach(p, h, chain)
   if (!previous) return goal.turn
   const samples = []
-  let orientation = previous.q.multiply(new Quaternion().setFromAxisAngle(along, previous.twist))
+  let orientation = previous.q.clone().multiply(new Quaternion().setFromAxisAngle(along, previous.twist))
   for (let i = 0; i < count; i++) {
     const pose = i === 0 ? p : getPose(i)
     if (!pose) break

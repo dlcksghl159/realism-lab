@@ -1,0 +1,54 @@
+# The hand fits the handle until the character moves
+
+When the palm folds under a prop, put dots on the elbow, wrist, grip and tip. Scrub a reach, a retreat and the quickest change of direction. Watch from the gameplay camera first, then across the palm. Draw the forearm and the line from wrist to grip. A small gap at the grip can hide an enormous bend at the wrist.
+
+## Choose who drives the transform
+
+| Case | Keep fixed | Spend the error here first |
+| --- | --- | --- |
+| Axe on a scored arc | Contact time and shaft path | Turn the glove around a round handle, then adjust the elbow and shoulder |
+| Rifle aimed down sights | Sight line, stock contact, trigger and working side of the receiver | Fit the root, clavicle and upper body first. Allow the support hand to slide only within the foregrip |
+| Steering wheel | Steering angle, wheel radius and active grip | Release and acquire the other hand across a large turn. Signal which contact is active |
+| Two characters lifting one crate | One shared rigid crate | Move the feet toward usable anchors. Stagger release and regrip before a reach becomes impossible |
+| Hand-held lantern | Palm socket during a firm hold | Let the handle pivot and the body trail. Check the free swing against the thigh |
+
+One transform must own each constraint. A late aim pass moving a weapon after both hands have been solved can break both contacts. A camera shake attached to the same hierarchy can change the collision path. Log the important transforms before and after each pass. Keep decorative chains out of gameplay unless they are intentional sensors.
+
+## Fit a round grip
+
+1. In a common space, solve two links toward the grip with the hand length added to the forearm. Use the previous plane or a shoulder-relative hint if the arm is straight. This gives a **guide elbow**.
+2. Express the direction from grip to guide elbow in the socket frame. Project it onto the plane across the handle to find a preferred wrist direction. As the projected length vanishes, the direction becomes ambiguous. Carry the previous orientation, respect the allowed grip arc and rate, or give the pose to an artist.
+3. Place the wrist one hand length from the grip using the chosen turn and pitch. Solve the two actual links toward this wrist, hinting with the guide elbow. Recheck link reach, bend and contact. Keep the fingers on the prop and blend the cuff toward a separate wrist joint.
+4. If a constraint fails, adjust the nearest free variable and recheck every dependent contact. Keep an explicit fallback for an unreachable target, like releasing a hand or moving the torso. Never stretch an unseen limb indefinitely.
+5. Try the same pose from **both** directions. Compare full hand orientation, elbow travel, penetration and the palm side in addition to the angle between forearm and wrist. Recheck after display interpolation and [export](keys.md).
+
+A rectangular grip may allow only a few degrees. A specialist pose can be cheaper and more convincing than giving every actor the same flexible wrist. Measure the permitted range on the actual costume.
+
+## Anticipate a turn
+
+[twist.mjs](../scripts/twist.mjs) plans **one** extra spin around socket-local +Z. It has no skeleton, future player inputs or anatomy model. Feed it this sample and a short look ahead in the current clip. It prefers the closest feasible roll to the current goal. It relaxes the turn limit if needed to fit all intervals. Apply only the first result and replan on the next step.
+
+```js
+import { closestRoll, planRoll } from './scripts/twist.mjs'
+
+// Radians. The previous hand is aligned with the first socket.
+// The second key is locked. Start turning before reaching it.
+const carry = closestRoll([0, 0, 0, 1])
+const pick = planRoll([
+  { angle: 0, half: 1, carry },
+  { angle: 2, half: 0, carry: 0 },
+], 1)
+console.assert(Math.abs(pick.angle - 1) < 1e-6)
+console.assert(pick.limit === 1)
+```
+
+- `angle` is the preferred local spin, `half` the allowed deviation in either direction, from 0 to π. Limit this interval using the artist's grip and a trial bend. A cone around the guide arm is only an estimate. Recheck the actual arm after planning.
+- Use unit quaternions in xyzw order. For the first `carry` pass `inverse(currentSocket) * previousHand` to `closestRoll`. For later samples use `inverse(nextSocket) * currentSocket` with unmodified sockets. Include the previous roll exactly once. Compare orientations in one frame of reference. Rebase the hand after a teleport.
+- For an exact flip of the shaft the closest spin is ambiguous. The second argument to `closestRoll` supplies a fallback angle. Test sign changes of the quaternion and wrapping near ±π.
+- `twist` is the added turn from the carried orientation, `angle` the local result. Set the per-step limit from the intended rate and simulation interval. The moving shaft can turn the whole hand faster. Record when the returned `limit` increases and inspect the offending transition. A symmetric interval cannot describe two separate comfortable holds. Split those into separate poses.
+
+## Finish the silhouette
+
+Freeze the scoring body. Hide the gauntlet, show the sleeve and add the plates back one by one. Compare intersections by region and by pixels visible outside the armour. An internal seam can intersect every frame. An exposed hole for one frame can matter more. Check both sides, a low camera, self-shadow and reflections.
+
+Give straps, hair and tassels an anchor that follows the final pose. Run secondary motion on a stable time step. On hitstop choose which parts coast, settle or freeze. Rebase stored positions on a cut, teleport, reparent or resume. Reconstruct or restore their state during [review](replay.md). Turn the secondary pass off and confirm the warning and contact still read. See [contact](contact.md) for moving supports and [impact](impact.md) for the path used to score a swing.
