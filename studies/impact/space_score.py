@@ -4,7 +4,7 @@ from collections import Counter
 from statistics import median
 import argparse
 import json
-from moving import COUNT, HERE, SPANS, load, function, fixtures, reference
+from swing_cases import COUNT, HERE, SPANS, load, function, fixtures, reference
 from arc_score import summary
 
 PANELS = ("moving", "fresh")

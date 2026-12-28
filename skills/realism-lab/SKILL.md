@@ -1,6 +1,6 @@
 ---
 name: realism-lab
-description: Build, playtest and improve 3D games and interactive scenes in the user's engine. Use for playable prototypes, game feel, keyboard, controller and touch input, remapping, input latency, movement and collision, moving platforms, NPC perception, spatial audio and directional captions, pursuit, navigation and stealth, third-person cameras, HUD readability, wayfinding, menu UX and accessibility, feedback and sound timing, articulated props, animation clearance and key reduction, foot placement and two-bone IK, character contact, lighting, triangle budgets and LOD, glTF and PBR materials, photorealism, motion artifacts, frame pacing and controlled comparisons. Applies to WebGL, Three.js, Godot, Unity, Unreal and Blender asset work. Skip unrelated web layouts, general coding and image retouching.
+description: Build, playtest and improve 3D games and interactive scenes in the user's engine. Use for playable prototypes, game feel, keyboard, controller and touch input, remapping, input latency, movement and collision, melee attacks, hit detection, moving platforms, NPC perception, spatial audio and directional captions, pursuit, navigation and stealth, third-person cameras, HUD readability, wayfinding, menu UX and accessibility, feedback and sound timing, articulated props, animation clearance and key reduction, foot placement and two-bone IK, character contact, lighting, triangle budgets and LOD, glTF and PBR materials, photorealism, motion artifacts, frame pacing and controlled comparisons. Applies to WebGL, Three.js, Godot, Unity, Unreal and Blender asset work. Skip unrelated web layouts, general coding and image retouching.
 ---
 
 # Realism Lab
@@ -42,6 +42,7 @@ Read only the relevant pages. Prefer fixing lost information at its source.
 | A sound points through cover or jumps between doors | Test the apparent direction, the guard’s goal and a muted run. Interrupt the route with a closed door. | [Hearing and direction](references/hearing.md) |
 | A guard tracks through a wall or forgets a noise | Change only the hidden route. Compare aim and UI until the next observation. Check response separately. | [NPC evidence](references/actors.md) |
 | Chasing actor stalls, steps back or moves after reset | Compare the submission pose with the pose on reply. Keep the target moving and the requests delayed. | [Path following](references/path.md) |
+| A swing misses between frames or reaches past a guard | Replay the active span, including the start, against a moving target. Compare contact time and decisions at several frame phases. | [Rotating attacks](references/impact.md) |
 | Weak impact, late sound, implausible reaction | Record contact, state, sound, pose, aim and recovery on a common timeline. | [Feedback and actors](references/play.md#feedback-sound-and-animation) |
 | Feet slip or a prop separates after export | Reload the clip. Measure joint separation and planted markers between keys and again after removing keys. | [Animation export](references/keys.md) |
 | Detail vanishes or a mesh pops at distance | Check imported counts, object IDs, depth and support at the switch and on a new camera route. | [Geometry budget](references/geometry.md) |
@@ -97,6 +98,7 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 | `scripts/ink.py` | [Compare scaled type or icon masks to an area-reduced reference](references/hud.md#check-the-glyphs-at-display-size) | Pillow |
 | `scripts/rigid_player.gd` | [Reset a reused rigid model without moving its owner](references/keys.md#restart-a-rigid-action-in-godot) | Godot 4.8 |
 | `scripts/keys.mjs` | [Choose keys by local angle or marker position and preserve events](references/keys.md#choose-which-keys-to-keep) | JavaScript module |
+| `scripts/swing.mjs` · `scripts/swing.gd` · `scripts/swing_gate.gd` | [Trace a turning capsule and filter candidates](references/impact.md#trace-the-active-span) | JavaScript or Godot 4.8 |
 | `scripts/shells.mjs` | [Bound nested surfaces around a fixed pivot](references/clearance.md#nested-rigid-parts) | JavaScript module |
 | `scripts/clearance.py` | [Sample evaluated mesh pairs and list unchecked pairs](references/clearance.md#sample-surfaces-in-blender) | Blender 4.5.11 |
 | `scripts/gltf_audit.py` | Descriptor signals, UVs, tangents and anisotropic widths | None |

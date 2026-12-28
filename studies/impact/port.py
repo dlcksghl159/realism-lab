@@ -7,7 +7,7 @@ import os
 from subprocess import run
 from tempfile import TemporaryDirectory
 import json
-from moving import COUNT, HERE, load, save
+from swing_cases import COUNT, HERE, load, save
 
 SCRIPT = HERE.parents[1] / "skills/realism-lab/scripts/swing.gd"
 

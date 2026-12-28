@@ -2,7 +2,7 @@
 
 from struct import pack, unpack
 import sys
-from moving import HERE, load, reference, save
+from swing_cases import HERE, load, reference, save
 
 
 def quantize(value):

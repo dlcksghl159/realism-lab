@@ -10,7 +10,7 @@ PREAMBLE = """# Attribution and licenses
 ## Realism Lab
 
 - Original software and agent instructions are under the [MIT license](LICENSE).
-- Original research writing, test prompts, annotations, comparison renders, films, original Air 04 fan, BAR 05 espresso machine and Last Dispatch geometry, original Farwater models and sound effects, the Moonwinder character, mechanical assemblies, animations and sound effects, interactive scene layouts and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
+- Original research writing, test prompts, annotations, comparison renders, films, original Air 04 fan, BAR 05 espresso machine and Last Dispatch geometry, original Farwater models and sound effects, the Moonwinder character, mechanical assemblies, animations and sound effects, the rotating test instrument, interactive scene layouts and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
 - Suggested credit for the original study material is “Realism Lab contributors, [Realism Lab](https://github.com/dlcksghl159/realism-lab), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).” Indicate changes when adapting.
 - Linked papers, publications, videos, tutorials, trademarks and product names remain with their respective owners. The research index contains links and original testing prompts. We do not include video, audio, transcripts, paper PDFs, full abstracts or third-party source code from those links.
 
@@ -26,6 +26,10 @@ PREAMBLE = """# Attribution and licenses
 | Pretendard | [Kil Hyung-jin](https://github.com/orioncactus/pretendard) | [SIL OFL](docs/fonts/pretendard-license.txt) |
 
 The render generator runs in [Blender](https://www.blender.org/), and video encoding uses [FFmpeg](https://ffmpeg.org/). Neither executable is distributed here. Python and npm development dependencies retain their own licenses.
+
+## Did it hit?
+
+The [rotating instrument](web/impact/instrument.js), engraved angle chart, traces and [film](studies/impact/shots.mjs) are original. The 26-second replay uses the same Three.js geometry and measured poses as the interactive comparison, with offline rendering, slow motion and held frames. It is silent. The brass wear pattern is generated from noise and short cuts. The scene shares the filtered Artist Workshop lighting and Leather White surface from Moonwinder, credited below. No third-party model, game footage or external animation is included in this replay.
 
 ## Moonwinder
 

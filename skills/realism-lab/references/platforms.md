@@ -30,12 +30,12 @@ Use consistent rigid frames, excluding scale and shear. If custom code owns carr
 
 ## Godot sample
 
-Copy [deck_motor.gd](../scripts/deck_motor.gd) into a test scene. Use a `CharacterBody3D` with sole origin, +Y up, upright capsule, ground snap, mask seeing the floor and no translated parent. Use synchronised `AnimatableBody3D` decks. Move their targets before the motor runs. Integrate the call into a fresh controller or the existing single movement owner.
+Copy [deck_motor.gd](../scripts/deck_motor.gd) into `res://scripts/` in a test project. Use a `CharacterBody3D` with sole origin, +Y up, upright capsule, ground snap, mask seeing the floor and no translated parent. Use synchronised `AnimatableBody3D` decks. Move their targets before the motor runs. Integrate the call into a fresh controller or the existing single movement owner.
 
 ```gdscript
 extends CharacterBody3D
 
-const Motor = preload("res://deck_motor.gd")
+const Motor = preload("res://scripts/deck_motor.gd")
 var motor: Motor
 
 func _ready() -> void:

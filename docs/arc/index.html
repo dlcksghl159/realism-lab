@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Did it hit? · Realism Lab</title>
+    <meta name="theme-color" content="#0b1416" />
+    <meta
+      name="description"
+      content="One swing hits at 24 Hz and misses at 144. Scrub the arc, change the sample rate and see how a hit slips between seven points."
+    />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/arc/" />
+    <meta property="og:title" content="Did it hit? · Realism Lab" />
+    <meta
+      property="og:description"
+      content="A 3D replay of the hits a frame can miss. Check the blade, the clock and the space between samples."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/media/impact/arc.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="arc.css" />
+    <script type="module" src="arc.js"></script>
+    <noscript
+      ><style>
+        .requires {
+          display: none !important;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <symbol id="go" viewBox="0 0 24 24"><path d="M4 20 20 4H6m14 0v14" /></symbol>
+      <symbol id="chain" viewBox="0 0 24 24">
+        <path
+          d="m9 15 6-6m-4.7-1.3 2.8-2.8a4.4 4.4 0 0 1 6.2 6.2l-2.8 2.8M13.7 16.3l-2.8 2.8a4.4 4.4 0 0 1-6.2-6.2L7.5 10"
+        />
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7" /></symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7" /></symbol>
+      <symbol id="zoom" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="6.8" />
+        <path d="m16 16 5 5M8 10.5h5m-2.5-2.5v5" />
+      </symbol>
+      <symbol id="tilt" viewBox="0 0 24 24">
+        <path d="m12 2 10 5.5v9L12 22 2 16.5v-9L12 2Zm0 20v-9l10-5.5M12 13 2 7.5" />
+      </symbol>
+      <symbol id="eye" viewBox="0 0 24 24">
+        <path d="M1.5 12C7 2 17 2 22.5 12c-5.5 10-15.5 10-21 0Z" />
+        <circle cx="12" cy="12" r="3.4" />
+      </symbol>
+      <symbol id="step" viewBox="0 0 24 24">
+        <path d="M20 5v14M6 5l10 7-10 7Z" fill="currentColor" />
+      </symbol>
+      <symbol id="begin" viewBox="0 0 24 24">
+        <path d="M6 3 21 12 6 21Z" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="suspend" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16" stroke-width="4" /></symbol>
+    </svg>
+    <header class="wrap header">
+      <a class="brand" href="../"><img src="../mark.svg" width="30" height="30" alt="" /> Realism Lab</a>
+      <nav aria-label="Resources">
+        <a href="#film">Film</a><a class="resultsLink" href="#evidence">Results</a>
+        <a class="source" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/impact"
+          >Source <svg><use href="#go" /></svg
+        ></a>
+        <button class="requires" id="copy">
+          <svg><use href="#chain" /></svg><span>Copy link</span>
+        </button>
+      </nav>
+    </header>
+    <main class="wrap">
+      <section aria-labelledby="title">
+        <div class="intro">
+          <div>
+            <div class="eyebrow">Combat <i></i> Hit detection</div>
+            <h1 id="title">Did it hit<span>?</span></h1>
+          </div>
+          <p>At 24 Hz it hits. At 144 Hz it misses. <br />Same blade, same target. What changed?</p>
+        </div>
+        <div id="shared" hidden>
+          <label for="link">Share this replay</label><input readonly id="link" />
+        </div>
+        <noscript
+          ><img
+            class="poster"
+            src="../media/impact/arc.jpg"
+            alt="Seven points sweep a turning blade. The target lies between two paths."
+          />
+          <p>Enable JavaScript to move the blade. The full results are below.</p></noscript
+        >
+        <div class="bench requires">
+          <div class="visual">
+            <div id="scene" role="group" aria-label="3D swing inspection">
+              <canvas id="rig" aria-hidden="true"></canvas>
+              <canvas id="overlay" aria-hidden="true"></canvas>
+              <div id="views">
+                <button
+                  id="tilted"
+                  aria-label="Tilt the view"
+                  title="Tilt the view"
+                  aria-pressed="false"
+                >
+                  <svg><use href="#tilt" /></svg>
+                </button>
+                <button
+                  id="zoomed"
+                  aria-label="Magnify the target"
+                  title="Magnify the target"
+                  aria-pressed="false"
+                >
+                  <svg><use href="#zoom" /></svg>
+                </button>
+                <button
+                  id="paths"
+                  aria-label="Show test paths"
+                  title="Show test paths"
+                  aria-pressed="true"
+                >
+                  <svg><use href="#eye" /></svg>
+                </button>
+              </div>
+              <div class="clock" aria-hidden="true"><b id="ms">59.54</b> ms</div>
+              <div id="tag" aria-hidden="true">Loading rig</div>
+              <div id="gaps">
+                <span>Gap now</span><span class="a" id="bladeGap"></span
+                ><span class="b" id="testGap"></span>
+              </div>
+            </div>
+            <div class="transport">
+              <button id="play" aria-label="Play the swing at one sixteenth speed" title="Play / pause">
+                <svg><use href="#begin" /></svg>
+              </button>
+              <button id="prevFrame" aria-label="Previous sample" title="Previous sample">
+                <svg><use href="#step" /></svg>
+              </button>
+              <button id="nextFrame" aria-label="Next sample" title="Next sample">
+                <svg><use href="#step" /></svg>
+              </button>
+              <div class="track">
+                <div class="lines"><i id="hitBand"></i><i id="testTick"></i></div>
+                <input
+                  id="time"
+                  aria-label="Swing time"
+                  aria-describedby="keyHelp"
+                  type="range"
+                  min="0"
+                  max="100000"
+                  step="1"
+                  value="59541"
+                />
+              </div>
+              <span id="duration">100 ms</span>
+            </div>
+            <div class="legend">
+              <span class="a">Blade</span><span class="b">Test</span><span class="c">Target</span
+              ><span>1/16 speed</span>
+            </div>
+            <p id="status" role="status"></p>
+          </div>
+
+          <div class="panel">
+            <div class="challenge">
+              <div>
+                <label class="small" for="case">Example <span id="count">01 / 06</span></label>
+                <div class="switch">
+                  <select id="case" aria-label="Example">
+                    <option value="340">Between the points</option>
+                    <option value="8">2 mm inside</option>
+                    <option value="72">Gone in a frame</option>
+                    <option value="8320">A late hit</option>
+                    <option value="9040">Raised target</option>
+                    <option value="1438">Over the blade</option>
+                    <option value="custom" disabled hidden>Custom</option></select
+                  ><svg><use href="#down" /></svg>
+                </div>
+              </div>
+              <div class="pair">
+                <button id="back" aria-label="Previous example">
+                  <svg><use href="#left" /></svg></button
+                ><button id="next" aria-label="Next example">
+                  <svg><use href="#right" /></svg>
+                </button>
+              </div>
+            </div>
+            <div id="answers" role="status" aria-live="polite" aria-atomic="true">
+              <div>
+                <span class="a small">Blade</span><strong id="truth">Hit</strong
+                ><span id="truthTime">59.54 ms</span>
+              </div>
+              <div>
+                <span class="b small">Test</span><strong id="guess">Miss</strong
+                ><span id="guessTime">No contact</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="method">Test method</label>
+              <div class="switch">
+                <select id="method">
+                  <option value="pose">Frame samples</option>
+                  <option value="tip">Tip only</option>
+                  <option value="seven" selected>Seven points</option>
+                  <option value="wide">Wider points</option>
+                  <option value="turn">Rotating arc</option></select
+                ><svg><use href="#down" /></svg>
+              </div>
+            </div>
+            <div class="rate">
+              <span id="rateLabel">Sample rate <span>Hz</span></span>
+              <div aria-labelledby="rateLabel" role="group" id="rates">
+                <button data-rate="24">24</button><button data-rate="30">30</button
+                ><button data-rate="60">60</button> <button data-rate="120">120</button
+                ><button data-rate="144" aria-pressed="true">144</button>
+              </div>
+            </div>
+            <div class="note">
+              <h2 id="headline">The blade connects.</h2>
+              <p id="why"></p>
+              <div class="actions">
+                <button id="swap">Try 24 Hz</button><button id="event">First contact</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <details class="requires more" id="more">
+          <summary>
+            <span>Replay settings <small id="activeCase">Case 340</small></span
+            ><svg><use href="#down" /></svg>
+          </summary>
+          <form id="jump">
+            <label for="number"
+              >Case number <small>0 – 9,881</small>
+              <input id="number" type="number" min="0" max="9881" value="340" required
+            /></label>
+            <label for="phase"
+              >Sample offset <small>of one interval</small>
+              <select id="phase">
+                <option value="0">0%</option>
+                <option value="0.23">23%</option>
+                <option value="0.5">50%</option>
+                <option value="0.79">79%</option>
+              </select></label
+            >
+            <button type="submit">Load case</button>
+            <button type="reset">Reset</button>
+          </form>
+          <p id="sceneInfo"></p>
+          <p id="keyHelp">
+            Drag across the scene or move the time slider. Arrow keys on the slider move by 1 ms. Hold
+            Shift to step by 0.01 ms. The readout distinguishes tiny gaps and overlaps to a numerical
+            tolerance of 0.00000001 mm.
+          </p>
+          <p>
+            The test runs at the chosen rate. The display can refresh independently. A negative gap means
+            overlap. The frame method holds the last sampled pose. The offset moves interior samples.
+            Every test includes the start and end.
+          </p>
+        </details>
+      </section>
+      <section class="evidence" id="evidence" aria-labelledby="whyTitle">
+        <div class="lead">
+          <div class="eyebrow">The study <i></i> 197,640 trials</div>
+          <h2 id="whyTitle">Why faster can miss.</h2>
+          <p>
+            A rotating blade follows an arc. Each point we test travels along a straight line between two
+            sampled poses. At low rates this shortcut can cut into a target by accident.
+          </p>
+          <p>
+            With a shorter step, the path follows the curve more closely. The gaps along the blade stay
+            the same. A narrow target can pass between two points.
+          </p>
+          <a
+            class="long"
+            href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/arc.md"
+            >Inspect the analytic reference <svg><use href="#go" /></svg
+          ></a>
+        </div>
+        <div class="matrix">
+          <table>
+            <caption>
+              Contacts missed by each method
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Rate</th>
+                <th scope="col">Frame samples</th>
+                <th scope="col">Seven points</th>
+                <th scope="col">Rotating arc</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">24 Hz</th>
+                <td>5,603</td>
+                <td>2,123</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th scope="row">30 Hz</th>
+                <td>4,905</td>
+                <td>1,878</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th scope="row">60 Hz</th>
+                <td>2,722</td>
+                <td>1,589</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th scope="row">120 Hz</th>
+                <td>1,231</td>
+                <td>1,338</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th scope="row">144 Hz</th>
+                <td>953</td>
+                <td>1,304</td>
+                <td>0</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            13,884 actual contacts per rate, including repeated schedules. There were also 25,644 safe
+            cases per rate. The seven-point method reported 2,154 false hits across all five rates. The
+            other two reported none in this panel.
+          </p>
+        </div>
+      </section>
+      <section class="watch" id="film" aria-labelledby="watchTitle">
+        <div class="lead">
+          <div class="eyebrow">Case 340 <i></i> 26 seconds · Silent</div>
+          <h2 id="watchTitle">Watch the gap.</h2>
+          <p id="transcript">
+            The blade reaches the orange target at 59.54 ms. The film holds both views at 62.00 ms. At 24
+            Hz, one point cuts across the turn and overlaps the target by 3.5 mm. At 144 Hz the closest
+            point stays 13.1 mm away at that instant. The blade touches at both rates.
+          </p>
+          <a class="long" href="?case=340&amp;test=seven&amp;hz=24&amp;zoom=1&amp;at=61.997794118"
+            >Open this frame <svg><use href="#go" /></svg
+          ></a>
+          <a class="download" href="../media/impact/replay.mp4" download>Save MP4</a>
+        </div>
+        <div>
+          <a
+            class="startFilm"
+            href="../media/impact/replay.mp4"
+            aria-label="Play the 26-second silent film"
+            aria-describedby="transcript"
+            id="startFilm"
+          >
+            <img
+              src="../media/impact/pair.webp"
+              width="1440"
+              height="810"
+              alt="Two top views of the swing, frozen at 62 ms."
+            />
+            <span
+              ><svg><use href="#begin" /></svg
+            ></span>
+          </a>
+          <div id="filmStatus" role="status"></div>
+        </div>
+      </section>
+      <section class="build" aria-labelledby="guideTitle">
+        <div class="lead">
+          <div class="eyebrow">In your game</div>
+          <h2 id="guideTitle">Check the whole move.</h2>
+          <p>
+            Save the attacking pose, the target motion and the start and end of the active window. Try
+            them at two sample rates. Test the safe edge as carefully as the hit.
+          </p>
+        </div>
+        <div class="routes">
+          <a
+            href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/impact.md"
+            >Use the JavaScript and Godot examples<svg><use href="#go" /></svg
+          ></a>
+          <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/space.md"
+            >Test two moving capsules<svg><use href="#go" /></svg
+          ></a>
+          <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/crowd.md"
+            >Measure 128 targets at once<svg><use href="#go" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="../"><img src="../mark.svg" width="28" height="28" alt="" />Realism Lab</a
+      ><a href="../#guide"
+        >Find a prompt <svg><use href="#go" /></svg
+      ></a>
+    </footer>
+  </body>
+</html>

@@ -36,11 +36,11 @@ Orbit past a target beside the lens. Log its signed forward depth, the raw scree
 
 In [Godot 4.8](https://github.com/godotengine/godot/blob/4.8-stable/scene/3d/camera_3d.cpp#L431-L435), `is_position_behind` includes points in front of the eye but inside the near distance. Flipping an already divided position for every such point reverses the direction there. For a symmetric perspective projection keep undivided clip X and Y, flip Y for top-left coordinates and scale each by its own half viewport. Divide by positive W for a visible anchor. For the edge cue, scale that undivided direction uniformly to the first inset edge. Use a predictable fallback for a zero vector. Verify camera offsets, frustum shifts, stereo and orthographic modes separately.
 
-Copy `bearing.gd` and `waypoint.gd` into the project. In Godot 4.8 use one history value per player and target. Supply the final HUD size and an `Array[Rect2]` of blockers, all in the same local units.
+Copy `bearing.gd` and `waypoint.gd` into `res://scripts/`. In Godot 4.8 use one history value per player and target. Supply the final HUD size and an `Array[Rect2]` of blockers, all in the same local units.
 
 ```gdscript
-const Bearing = preload("res://bearing.gd")
-const Waypoint = preload("res://waypoint.gd")
+const Bearing = preload("res://scripts/bearing.gd")
+const Waypoint = preload("res://scripts/waypoint.gd")
 var last := Vector2.INF
 
 func locate(cam: Camera3D, goal: Vector3, size_ui: Vector2, blocked: Array[Rect2]) -> Vector2:

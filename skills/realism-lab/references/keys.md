@@ -55,10 +55,10 @@ The [nine exports and two reduction tests](https://github.com/dlcksghl159/realis
 
 A clip can move the root or turn a hand and leave it there. A later clip may have no channel for that node. Compare the new action on a fresh instance, then after another action played halfway and again after its last frame. Inspect the first pose and the end, with no blends. Save the parent's transform separately.
 
-For rigid articulated pieces in Godot 4.8, copy [rigid_player.gd](../scripts/rigid_player.gd) into the project. Capture the imported model **before playing the first clip**, under your own gameplay node. This example uses the measured rate of a trusted local asset with one imported player. Check the rate on your own source. Use the intended editor import settings for assets in a shipped project.
+For rigid articulated pieces in Godot 4.8, copy [rigid_player.gd](../scripts/rigid_player.gd) into `res://scripts/`. Capture the imported model **before playing the first clip**, under your own gameplay node. This example uses the measured rate of a trusted local asset with one imported player. Check the rate on your own source. Use the intended editor import settings for assets in a shipped project.
 
 ```gdscript
-const Rigid = preload("res://rigid_player.gd")
+const Rigid = preload("res://scripts/rigid_player.gd")
 
 func start_model(owner_node: Node3D, file: String, action: StringName):
     var model := Rigid.from_file(file, 120.0)
