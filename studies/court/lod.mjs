@@ -12,6 +12,23 @@ const set = {
   terrace: series(768, 432, 213, { eye: [0.85, 1.62, 4.37], focus: [-0.5, 1, 0], fov: 46 }),
   exchange: series(640, 360, 159, {}, 24),
 }
+// First photo subject at tick 164. Slider steps round 1.51 m to 1.5 m.
+const angle = Math.PI + 0.65
+const radius = 1.5 * Math.cos(0.042)
+const close = {
+  eye: [radius * Math.sin(angle), 1.4 + 1.5 * Math.sin(0.042), 1.32 + radius * Math.cos(angle)],
+  focus: [0, 1.4, 1.32],
+  aperture: 2.6,
+  fov: 37,
+}
+export const check = {
+  reverse: series(1024, 576, 118, { view: { shoulder: 1 } }),
+  last: series(864, 486, 761, {}, 20),
+  portrait: series(390, 844, 424, { view: { margins: [0.055, 0.14, 0.055, 0.265] } }, 18),
+  photo: series(1920, 1080, 164, close),
+  clear: series(1920, 1080, 164, { eye: [-1.17, 1.4, 0.271], focus: [0.28, 1.5, 0.73], fov: 33 }),
+}
+const followup = process.argv.includes('--check')
 const variants = ['full/full', 'shape', 'paint', 'fine', 'paint/full', 'full/paint', 'paint/fine']
 export async function enter(p, more = []) {
   await p.route('**/tier/*/*.bin', async (r) => {
@@ -62,7 +79,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url))
     async (p) => {
       const shadow = process.argv.includes('--shadow')
       await enter(p, shadow ? ['lines', 'cut', 'bias', 'skin'] : [])
-      if (shadow)
+      if (followup)
+        await analyse(
+          p,
+          check,
+          ['full/full', 'fine/full/shared', 'paint/full/shared', 'fine/full', 'full/full/shared'],
+          'check',
+        )
+      else if (shadow)
         await analyse(
           p,
           set,
@@ -87,4 +111,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url))
     'studies/court/tier-entry.mjs',
     { width: 960, height: 540 },
     'wrap',
+    followup
+      ? (p) =>
+          p.addInitScript(() => {
+            window.testAtlas = 2048
+          })
+      : null,
   )

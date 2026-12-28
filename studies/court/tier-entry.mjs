@@ -1,8 +1,8 @@
 /** Swap whole mesh tiers while retaining the original skeleton and gameplay state. */
 import './lens.mjs'
+import { portraitView } from '../../web/court/bounds.js'
 import * as T from 'three'
-import { MeshoptDecoder as decoder } from 'meshoptimizer/decoder'
-import { decode } from '../../web/court/mesh.js'
+import { caster, decode } from '../../web/court/mesh.js'
 import { fitGlove, padSleeve } from '../../web/court/grip.js'
 import { sequence } from '../../skills/realism-lab/scripts/sequence.mjs'
 const { stage, world, show } = window.studio
@@ -58,41 +58,15 @@ async function load(name) {
   )
   levels[name] = Object.fromEntries(assets)
 }
-let shadowGeometry = null
-const cast = stage.cast.draw.bind(stage.cast)
-const actors = figures.map((f) => f.costume.mesh)
-stage.cast.draw = (...args) => {
-  if (!shadowGeometry) return cast(...args)
-  const back = actors.map((m) => m.geometry)
-  for (const mesh of actors) mesh.geometry = shadowGeometry
-  try {
-    return cast(...args)
-  } finally {
-    actors.forEach((m, i) => {
-      m.geometry = back[i]
-    })
-  }
-}
 async function shared(tier = 'paint') {
   const response = await fetch('tier/' + tier + '/caster.bin')
   if (!response.ok) throw Error('Missing caster')
-  const buffer = await response.arrayBuffer(),
-    raw = new Uint8Array(buffer, 4)
-  const count = new DataView(buffer).getUint32(0, true)
-  const ids = new Uint32Array(count)
-  await decoder.ready
-  decoder.decodeIndexBuffer(new Uint8Array(ids.buffer), count, 4, raw)
-  const guards = new T.BufferGeometry()
-  const model = original.guards
-  if (ids.some((i) => i >= model.attributes.position.count)) throw Error('Invalid caster')
-  for (const [key, attr] of Object.entries(model.attributes)) guards.setAttribute(key, attr)
-  guards.setIndex(new T.BufferAttribute(ids, 1))
-  levels.shared = { guards }
+  levels.shared = { guards: await caster(await response.arrayBuffer(), original.guards) }
 }
 function choose(label, rebuild = true) {
   if (active === label) return
   const [worldTier, body = worldTier, shadow = body] = label.split('/')
-  shadowGeometry = shadow === body ? null : levels[shadow].guards
+  stage.cast.proxy = shadow === body ? null : levels[shadow].guards
   for (const [name, meshes] of roots) {
     const table = levels[name === 'guards' ? body : worldTier]
     for (const mesh of meshes) mesh.geometry = table[name]
@@ -109,11 +83,16 @@ function choose(label, rebuild = true) {
 }
 function shot(label, c) {
   choose(label)
+  let lens
+  if (window.testAtlas === 2048) {
+    lens = { margins: [0.055, 0.14, 0.055, 0.235], ...c.view }
+    portraitView(lens, c.h, c.w / c.h)
+  }
   camera.fov = 42
   return show({
     effects: false,
     aperture: 0,
-    lens: {
+    lens: lens || {
       mode: 'budget',
       span: 5.2,
       flank: 1.175,

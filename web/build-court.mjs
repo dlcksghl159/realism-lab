@@ -16,6 +16,7 @@ const assets = [
     .split(' ')
     .map((k) => k + '.webp'),
 ]
+const light = 'crag granite-pass pavilion terrace timber caster'.split(' ').map((k) => k + '.bin')
 const check = process.argv.includes('--check')
 const copy = process.argv.includes('--assets')
 assert(!(check && copy))
@@ -66,11 +67,22 @@ await emit(
 for (const name of ['heron', 'mask']) await emit('frames/' + name + '.webp')
 for (const name of assets) await emit('gear/' + name, copy ? await readFile(new URL(name, depot)) : null)
 assert.deepEqual((await readdir(new URL('gear/', output))).sort(), assets.sort())
+if (!check) await mkdir(new URL('small/', output), { recursive: true })
+const compact = process.argv.includes('--tiers')
+assert(!(compact && check))
+for (const name of light) {
+  const from = new URL(
+    '../.local/court/tiers/' + (name === 'caster.bin' ? 'paint' : 'fine') + '/' + name,
+    import.meta.url,
+  )
+  await emit('small/' + name, compact ? await readFile(from) : null)
+}
+assert.deepEqual((await readdir(new URL('small/', output))).sort(), light.sort())
 const total = Object.values(files).reduce((a, b) => a + b.bytes, 0)
 await emit('manifest.json', Buffer.from(JSON.stringify({ total, files }, null, 2) + '\n'))
 console.log(
   check ? 'Verified' : 'Built',
   'The Lacquer Court',
   total,
-  'bytes before HTTP compression, excluding fonts and film',
+  'bytes for both scenery sets before compression, excluding fonts and film',
 )

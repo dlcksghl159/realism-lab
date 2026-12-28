@@ -58,6 +58,7 @@ export const options = {
   solid: ['Solid panels', false],
   stick: ['Move with', 'Left stick', 'Right stick'],
   touch: ['Move pad', 'Auto', 'On', 'Off'],
+  scenery: ['Scenery', 'Auto', 'Small', 'Full'],
   level: ['Graphics', 'Auto', 'Detail', 'Balanced', 'Light'],
 }
 export function optionsFor(data) {

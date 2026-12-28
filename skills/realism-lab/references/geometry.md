@@ -16,6 +16,17 @@ Before removing detail, follow one asset from file to draw. Record the decoded v
 
 Group attributes that are read or updated together. A position-only shadow pass, changing cloth normals and a static UV set may have different needs. On a skinned mesh the depth pass needs enough information to reproduce deformation. Preserve reserved index values, winding, joint IDs, normal signs and normalized weight precision when repacking. Inspect the graphics back end for alignment conversions. Check every retained attribute and index, then compare the same pixels on the same device. Record decode cost as well as warmed timing. See [vertex stream splitting](https://developer.android.com/games/optimize/vertex-data-management) and [one measured Three.js case](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/streams.md).
 
+## A small mesh for a moving shadow
+
+A helmet can keep its profile and lose all the trim that tells players which way the head turns. Separate the jobs before spending the budget.
+
+1. Record a cost table for the main view, depth or shadow, reflection and any per-eye repeats. Keep collision, movement and other simulation state independent. Test the lower mesh on a character in motion and deformed at the elbow. Check each material, UV island, primary joint and the blend between joints. Pay special attention to tiny disconnected parts.
+2. Lock critical contact surfaces. At minimum check the attachment transform, bind pose, vertex attributes and oriented triangles **after import**. Also render the visible weapon, hands and body into independent coverage masks. A different shoulder can cover a preserved weapon. Inspect coverage changes and local contrast over the whole attack, including where the original surface disappears.
+3. If the silhouette holds but painted details collapse, test a lower mesh for the shadow only. When it uses an unchanged subset of the original vertices, a second index list may suffice. Regenerate it after any vertex reorder. Keep alpha cutouts, corrective shapes, wind, pose and transforms consistent. A back-facing light, grazing self-shadow, narrow contact and photo zoom can expose the shortcut.
+4. Compare depth, colour and frame-to-frame change as separate measurements. Inspect a worst patch, even with a good average. Include a different camera and the last phase of the action in a fresh run. Measure real draw time, stalls and extra downloads before shipping the variant. If a switch causes a visible jump, preload at a transition or expose a fixed quality choice.
+
+[Seven reductions of a moving guard](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/lod.md) include an example where preserving every sword triangle still changed its coverage. For a luma check on a moving patch use the [sequence script](temporal.md).
+
 ## A distant ridge or city skyline
 
 Protect the edge against the sky and inspect the surfaces behind it independently. For a background seen from a bounded play area, cast a fan of rays from its centre. Try a few candidate radii around each existing vertex and favour high elevation angles. Keep neighbouring intervals ordered to avoid folds. Compare against an equal-triangle regular mesh and a dense reference. Hold back corners, a high jump and a lateral pan for the check. A taller sample can hide a valley, raise the average surface or break a crossing seen from a new angle.

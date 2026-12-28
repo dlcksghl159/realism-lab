@@ -95,7 +95,9 @@ async function open(options = {}, init = gamepad, negative = false) {
   const s = await step()
   assert(!s.failed && !s.ready && s.stage === 'title')
   const paths = await p.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name))
-  assert(!paths.some((url) => url.includes('/gear/') || url.endsWith('/arena.js')))
+  assert(
+    !paths.some((url) => url.includes('/gear/') || url.includes('/small/') || url.endsWith('/arena.js')),
+  )
   return s
 }
 async function noClip(tag) {
@@ -493,6 +495,55 @@ async function hands() {
   assert.equal((await step(730)).tick, 185)
   console.log(engine, 'tap controls, mute, captions, large text, rotation and compact lesson')
 }
+async function scenery() {
+  await open({ viewport: { width: 1920, height: 1080 } })
+  let previous
+  for (const name of ['Small', 'Full']) {
+    if (previous) {
+      await p.reload()
+      await step()
+    }
+    const requests = []
+    const count = (r) => {
+      const path = new URL(r.url()).pathname.split('/court/')[1]
+      if (/^(small|gear)\//.test(path)) requests.push(path)
+    }
+    p.on('request', count)
+    await act('settings')
+    await act('display')
+    await option('scenery')
+    assert.equal((await read()).settings.values.scenery, name)
+    await back()
+    await back()
+    await start('watch')
+    const s = await step(12500)
+    assert.equal(s.status, 'won')
+    assert.equal(s.video.scenery, name)
+    assert.equal(requests.length, name === 'Small' ? 23 : 22)
+    for (const k of ['granite-pass', 'pavilion', 'crag', 'terrace', 'timber'])
+      assert(requests.includes((name === 'Small' ? 'small/' : 'gear/') + k + '.bin'))
+    assert.equal(requests.includes('small/caster.bin'), name === 'Small')
+    assert(requests.includes('gear/guards.bin'))
+    await act('review')
+    const data = [s.tick, s.score, s.tape.events]
+    for (const t of [150, 183, 210, 448, 511, 735, 766, 794, 164]) {
+      const f = await seek(t)
+      assert.equal(f.tick, t)
+      data.push([t, f.action, f.blue, f.red, f.score, f.input, f.last, f.tape.events])
+    }
+    await act('photo')
+    await step()
+    await act('subject')
+    const shot = (await step()).photo
+    assert.equal(shot.subject, 1)
+    data.push(shot)
+    await snap('scenery-' + name)
+    if (previous) assert.deepEqual(data, previous)
+    previous = data
+    p.off('request', count)
+  }
+  console.log(engine, 'two separate downloads, same nine replay states and camera')
+}
 async function interrupted() {
   await open(
     {},
@@ -520,7 +571,7 @@ async function minimal() {
   const s = await step(1668)
   assert.equal(s.cue, 'ward')
   assert.equal(s.stage, 'play')
-  if (soft) assert(s.video.software && s.video.profile === 'Light')
+  if (soft) assert(s.video.software && s.video.profile === 'Light' && s.video.scenery === 'Small')
   await snap('smoke')
   await key('k')
   assert.equal((await step(566)).parries, 1)
@@ -530,7 +581,8 @@ async function minimal() {
 }
 /* Run the tours */
 try {
-  if (smoke) await minimal()
+  if (process.argv.includes('--scenery')) await scenery()
+  else if (smoke) await minimal()
   else {
     await remap()
     await firstLoad()
@@ -539,6 +591,7 @@ try {
     await review()
     await control()
     await hands()
+    await scenery()
     await interrupted()
   }
   assert.deepEqual(problems, [])

@@ -208,9 +208,13 @@ export async function build(tier, folder = new URL(tier + '/', local)) {
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const extra = process.argv.includes('--study') ? ['lines', 'cut', 'bias', 'skin'] : []
+  const rows = {}
   for (const tier of ['shape', 'paint', 'fine', ...extra]) {
     console.log(tier)
     const data = await build(tier)
+    rows[tier] = data
     await writeFile(new URL(tier + '.json', local), JSON.stringify(data))
   }
+  if (extra.length && process.argv.includes('--write'))
+    await writeFile(new URL('lod-stats.json', import.meta.url), JSON.stringify(rows) + '\n')
 }

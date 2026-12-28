@@ -1,4 +1,5 @@
 import { portraitView } from './bounds.js'
+import { caster } from './mesh.js'
 import { assemble } from './stage.js'
 import { landscape } from './world.js'
 import { response } from './response.js'
@@ -46,7 +47,20 @@ export async function create(ui, loading) {
       gl.getParameter(extension.UNMASKED_RENDERER_WEBGL),
     )
   const compact = matchMedia('(pointer:coarse)').matches || navigator.deviceMemory < 4
-  const world = await landscape(stage, data, { bed: true, atlas: software || compact ? 2048 : 4096 })
+  // Choose once per load. Adapting resolution during play never downloads or swaps geometry.
+  const small = v.scenery === 'Small' || (v.scenery === 'Auto' && (software || compact))
+  const scenery = small ? 'Small' : 'Full'
+  if (small) data.small = new URL('small/', location.href)
+  async function shadow() {
+    if (!small) return
+    const response = await fetch(new URL('caster.bin', data.small))
+    if (!response.ok) throw Error('Could not open the shadow model')
+    stage.cast.proxy = await caster(await response.arrayBuffer(), stage.figures[0].costume.mesh.geometry)
+  }
+  const [, world] = await Promise.all([
+    shadow(),
+    landscape(stage, data, { bed: true, atlas: software || compact ? 2048 : 4096 }),
+  ])
   const fx = response(stage, world)
   const { bath } = world
   const hud = display(ui)
@@ -244,6 +258,7 @@ export async function create(ui, loading) {
       },
       photo: photo.shot,
       video: {
+        scenery,
         profile,
         software: !!software,
         size: [canvas.width, canvas.height],
@@ -263,6 +278,7 @@ export async function create(ui, loading) {
   loading(24, 'Ready')
   await wait()
   return {
+    scenery,
     get round() {
       return r
     },

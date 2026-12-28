@@ -174,7 +174,13 @@ export function drawSheet(ui, { id, data }) {
       title = 'Picture & motion'
       over = 'Options'
       body =
-        list('large', 'solid', 'outline', 'flash', 'motion', 'level') +
+        list('large', 'solid', 'outline', 'flash', 'motion', 'level', 'scenery') +
+        explain(
+          (ui.arena
+            ? 'Loaded scenery is ' + ui.arena.scenery + '. Reload the page to change it. '
+            : '') +
+            'Small saves 2.7 MB with simpler scenery and shadows, including in photos. Auto chooses Small for touch screens, low memory or software rendering.',
+        ) +
         explain(
           'Reduced motion stills the leaves and limits menu animation. With sparks on Auto, reduced motion also suppresses flashes. Blade outline highlights visible steel during an attack.',
         )

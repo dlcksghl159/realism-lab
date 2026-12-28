@@ -71,8 +71,22 @@ export async function decode(buffer, pack = streams) {
   return { geometry, bones, skin, spec, scale: 1 / (pitch * 1000) }
 }
 
+export async function caster(buffer, geometry) {
+  const n = new DataView(buffer).getUint32(0, true)
+  if (!n || n % 3 || n > geometry.index.count) throw Error('Invalid shadow size')
+  const ids = new Uint32Array(n)
+  await MeshoptDecoder.ready
+  MeshoptDecoder.decodeIndexBuffer(new Uint8Array(ids.buffer), n, 4, new Uint8Array(buffer, 4))
+  if (ids.some((v) => v >= geometry.attributes.position.count)) throw Error('Invalid shadow index')
+  const proxy = new T.BufferGeometry()
+  for (const [name, a] of Object.entries(geometry.attributes)) proxy.setAttribute(name, a)
+  proxy.setIndex(new T.BufferAttribute(ids, 1))
+  return proxy
+}
+const scenery = new Set(['granite-pass', 'pavilion', 'terrace', 'crag', 'timber'])
 export async function readAsset(base, key) {
-  const r = await fetch(new URL(key + '.bin', base))
+  const source = base.small && scenery.has(key) ? base.small : base
+  const r = await fetch(new URL(key + '.bin', source))
   if (!r.ok) throw new Error('Could not fetch ' + key)
   const model = await decode(await r.arrayBuffer(), base.pack)
   base?.loaded?.(key)

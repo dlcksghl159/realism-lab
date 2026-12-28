@@ -50,9 +50,21 @@ export class SunMap {
     u.castInfo.value.set(1 / target.width, span / target.width, 16, 0.029)
     const original = r.getRenderTarget()
     r.setRenderTarget(target)
-    for (const a of this.sources) a.mesh.material = a.mat
-    r.render(scene, c)
-    for (const a of this.sources) a.mesh.material = a.original
-    r.setRenderTarget(original)
+    for (const a of this.sources) {
+      a.mesh.material = a.mat
+      if (this.proxy) {
+        a.visible = a.mesh.geometry
+        a.mesh.geometry = this.proxy
+      }
+    }
+    try {
+      r.render(scene, c)
+    } finally {
+      for (const a of this.sources) {
+        a.mesh.material = a.original
+        if (this.proxy) a.mesh.geometry = a.visible
+      }
+      r.setRenderTarget(original)
+    }
   }
 }
