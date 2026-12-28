@@ -1,6 +1,7 @@
 """Emit a family of GLBs from the same original motion with synchronized leg tracks."""
 
 import json
+import sys
 from bench import WORK
 from hero import make
 from interchange import export, meshes
@@ -26,10 +27,11 @@ def sparse(clip, grid):
 if __name__ == "__main__":
     s = make(0)
     models = meshes(s)
-    dest = WORK / "keys"
+    variable = "--limit" in sys.argv
+    dest = WORK / ("limit" if variable else "keys")
     dest.mkdir(exist_ok=True, parents=True)
-    samples(s, "strip.mjs", [str(dest)])
-    for seed in [0, *range(961, 973)]:
+    samples(s, "strip.mjs", [str(dest)] + (["--limit"] if variable else []))
+    for seed in [0, *range(961, 985 if variable else 973)]:
         d = json.loads((dest / f"Set{seed}.json").read_bytes())
         opts = dict(parents=d["parents"], model=models)
         if not seed:

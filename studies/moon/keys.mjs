@@ -4,12 +4,12 @@ import { gzipSync, gunzipSync } from 'node:zlib'
 import assert from 'node:assert/strict'
 import { Vector3, Quaternion } from 'three'
 import { work, bind, loaded } from './reader.mjs'
-import { fractions, names, points, rules, seeds, sequence } from './strip.mjs'
+import { variable, thresholds, fractions, names, points, rules, seeds, sequence } from './strip.mjs'
 import { legs } from './tripod.mjs'
 
 const pose = bind()
 const probes = legs.map((l) => points(l, pose))
-const dest = new URL('keys/', work)
+const dest = new URL(variable ? 'limit/' : 'keys/', work)
 const zero = statSync(new URL('StaticChain.glb', work)).size
 const vec = new Vector3(),
   q = new Quaternion(),
@@ -43,17 +43,18 @@ function maximum(entry, id, x, n, k) {
 function assess(source, states, base, rule, amount) {
   const count = (states.length - 1) * 8 + 1
   const grid = source.animation.tracks
-  const budget = 1 + Math.round((amount * (states.length - 1)) / 100)
+  const budget = rule === 'Limit' ? [] : 1 + Math.round((amount * (states.length - 1)) / 100)
   const rows = []
   for (const [idx, leg] of legs.entries()) {
     const times = names(leg.name).map((k) => grid.find((t) => t.name === k + '.quaternion').times)
     assert.deepEqual(times[0], times[1])
     assert.deepEqual(times[0], times[2])
-    assert.equal(times[0].length, budget)
+    if (rule === 'Limit') budget.push(times[0].length)
+    else assert.equal(times[0].length, budget)
     assert.equal(times[0][0], 0)
     assert.equal(times[0].at(-1), Math.fround((states.length - 1) / 120))
     const bins = Array.from(times[0], (x) => Math.round(x * 120))
-    assert.equal(new Set(bins).size, budget)
+    assert.equal(new Set(bins).size, times[0].length)
     rows.push({ leg: idx, peak: keys.map(() => 0), at: keys.map(() => null), away: 0, plants: 0 })
   }
   const current = new Float64Array(size)
@@ -103,16 +104,17 @@ const results = []
 for (const seed of seeds) {
   const states = sequence(seed, legs)
   const base = new Float64Array(size * 6 * ((states.length - 1) * 8 + 1))
-  for (const pct of [100, ...fractions]) {
-    for (const rule of pct === 100 ? ['Full'] : rules) {
-      const stem = (pct === 100 ? 'Full' : rule + pct) + '-' + seed + '.glb'
-      const file = await loaded(new URL(stem, dest))
-      results.push({ seed, ...assess(file, states, base, rule, pct) })
-    }
+  const series = variable
+    ? [['Angle', 80], ...thresholds.map((n) => ['Limit', n])]
+    : fractions.flatMap((n) => rules.map((r) => [r, n]))
+  for (const [rule, pct] of [['Full', 100], ...series]) {
+    const stem = (rule === 'Full' ? 'Full' : rule + pct) + '-' + seed + '.glb'
+    const file = await loaded(new URL(stem, dest))
+    results.push({ seed, ...assess(file, states, base, rule, pct) })
   }
   console.log(seed, results.length)
 }
 const raw = Buffer.from(JSON.stringify({ zero, keys, results }) + '\n')
-const file = new URL('keys-runs.json.gz', import.meta.url)
+const file = new URL(variable ? 'limit-runs.json.gz' : 'keys-runs.json.gz', import.meta.url)
 if (process.argv.includes('--write')) writeFileSync(file, gzipSync(raw, { level: 9 }))
 else if (!gunzipSync(readFileSync(file)).equals(raw)) throw Error('Capture changed')

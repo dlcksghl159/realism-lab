@@ -9,7 +9,9 @@ import { keyframes } from './tracks.mjs'
 import { walk } from './actor.mjs'
 import { schedule } from './paths.mjs'
 import { makeWalker } from '../../web/moon/drive.js'
-export const seeds = [0, ...Array.from({ length: 12 }, (_, i) => 961 + i)]
+export const variable = process.argv.includes('--limit')
+export const thresholds = [30, 50, 75, 100] // micrometres
+export const seeds = [0, ...Array.from({ length: variable ? 24 : 12 }, (_, i) => 961 + i)]
 export const fractions = [50, 67, 80, 90]
 export const rules = ['Uniform', 'Angle', 'Markers']
 
@@ -53,9 +55,9 @@ function strip({ pivots, legs }, dir, seed) {
     const q = full.map((i) => tracks.map((t) => t.rotation[i]))
     return rigidErrors(points(leg, pivots), clip.seconds, q)
   })
-  for (const amount of fractions) {
+  for (const amount of variable ? [80] : fractions) {
     const limit = 1 + Math.round((amount * (n - 1)) / 100)
-    for (const rule of rules) {
+    for (const rule of variable ? ['Angle'] : rules) {
       const kept = {}
       for (const [j, leg] of legs.entries()) {
         kept[leg.name] =
@@ -66,6 +68,14 @@ function strip({ pivots, legs }, dir, seed) {
       grids[rule + amount] = kept
     }
   }
+  if (variable)
+    for (const microns of thresholds) {
+      const kept = {}
+      for (const [j, leg] of legs.entries()) {
+        kept[leg.name] = retainKeys(n, n, errors[j].markers, [], microns / 10000)
+      }
+      grids['Limit' + microns] = kept
+    }
   writeFileSync(join(dir, 'Set' + seed + '.json'), JSON.stringify({ parents, clip, grids }))
 }
 

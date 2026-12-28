@@ -2,6 +2,10 @@
 
 These are prior studies in [Realism Lab](https://github.com/dlcksghl159/realism-lab/tree/main/studies). Do not present them as measurements of the current project. Use them to choose a test or a stopping condition.
 
+## The original animation already drifts
+
+In [25 short walks](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/keys.md), keeping the measured change from the full-rate animation below 0.1 mm still let 24 clips exceed that limit relative to the floor. [Measure both differences](keys.md). Check a joint halfway between two keys even when both key poses match.
+
 ## A good plant and a bad step
 
 In the [walk study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/gait.md), one reversal had no measurable stance drift and a 22.39 mm ankle jump during swing. Log speed and knee turn as well as contact. A longer history improved peak speed but could worsen reach. In a [controller test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/slide.md), a change that cleared all 952 wedge escape checks still gave the wrong exit velocity around 260 isolated corners. [Replay the next command](stride.md).

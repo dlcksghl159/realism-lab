@@ -8,7 +8,7 @@ A wind-up beetle crosses a clockmaker’s bench after closing time. Wake the sle
 
 [Watch the lid test](https://dlcksghl159.github.io/realism-lab/media/moon/hinge.mp4) · [Text track](../../docs/media/moon/hinge.vtt) · Blender Cycles inspection renders. The model has three mesh budgets and separately posed parts. It comes from [small parametric tools](bench.py), a [new inlay pattern](casework.py), [six mechanical legs](limbs.py) and a [watch movement](hero.py).
 
-[A clean footprint and a bad swing](gait.md) · [The first step away from a corner](slide.md) · [Use the movement code](../../skills/realism-lab/references/stride.md)
+[Between animation keys](keys.md) · [A clean footprint and a bad swing](gait.md) · [The first step away from a corner](slide.md) · [Use the movement code](../../skills/realism-lab/references/stride.md)
 
 ## What to borrow from a reference
 
@@ -117,4 +117,31 @@ To capture again, install the pinned npm packages with `npm ci --ignore-scripts`
 python studies/moon/bake.py
 node studies/moon/bake.mjs
 python -S studies/moon/bake_score.py --models
+```
+
+[Between the keys](keys.md) compares three export layouts and two approaches to removing keys. The two reduction studies keep a summary per leg in each clip, including the first sample where each maximum occurred. The metric order is marker discrepancy at any sample, the same at source ticks, change in local joint angle in degrees, horizontal pad slip and vertical pad error. Distances here are mm. Locations use zero-based sample and probe indices. The fixed-count archive contains 169 records and the tolerance archive contains 150. The scripts also compare the reloaded full-rate controls.
+
+```sh
+python -S studies/moon/keys_score.py
+python -S studies/moon/limit_score.py
+```
+
+Optional recapture in a scratch checkout with the animation dependencies above. Allow 650 MB for models and intermediate tracks. No Blender installation is needed for these comparisons.
+
+```sh
+python studies/moon/strip.py
+node studies/moon/keys.mjs
+python -S studies/moon/keys_score.py --models
+python studies/moon/strip.py --limit
+node studies/moon/keys.mjs --limit
+python -S studies/moon/limit_score.py --models
+```
+
+To recreate the illustrated instant, build the original nine walks, then run these commands. The [still exporter](still.py) keeps the mesh in the moving body's frame so the two views line up. The time and leg are the recorded peak knee error of World 30.
+
+```sh
+node studies/moon/still.mjs
+python studies/moon/still.py
+blender -b --factory-startup --python-exit-code 1 --python studies/moon/porch.py -- .local/moon/WorldPose.glb world,-0.8,-4.4,3.4 --x -1.49 --y 1.92 --height-at 1.42 --exposure -0.75 --lens 152 --width 1000 --height 740 --samples 42
+blender -b --factory-startup --python-exit-code 1 --python studies/moon/porch.py -- .local/moon/ChainPose.glb chain,-0.8,-4.4,3.4 --x -1.49 --y 1.92 --height-at 1.42 --exposure -0.75 --lens 152 --width 1000 --height 740 --samples 42
 ```

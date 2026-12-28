@@ -36,3 +36,5 @@ The output lists each tested object pair, other combinations within the selectio
 Blender's BVH tests surface overlap. A small object entirely inside a larger one can have zero surface overlap. A fitted pin may sit in a bore without any intersection. For containment use an appropriate solid query. For a mechanical fit measure pivot separation, radial gap and angle. For high speeds use swept collision in the engine. Dense sampling can still skip narrow events.
 
 In the [clockwork study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/fit.md), a readable wide stance cleared the legs at both endpoints, but the lid passed through a knee in between. Changing the path exposed two more problem pairs.
+
+For an exported walk, hand attachment or other constrained motion, [check between animation keys](keys.md) in the actual reader. A pair can remain connected but drift away from its support.

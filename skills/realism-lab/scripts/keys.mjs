@@ -2,7 +2,9 @@
  * error(i, left, right) returns the cost of interpolating sample i from those two keys.
  * This is an offline greedy allocation. Verify the delivered animation separately.
  */
-export function retainKeys(count, budget, error, required = []) {
+export function retainKeys(count, budget, error, required = [], stopAt = null) {
+  if (stopAt !== null && (!Number.isFinite(stopAt) || stopAt < 0))
+    throw RangeError('Expected a finite nonnegative tolerance')
   if (
     !Number.isSafeInteger(count) ||
     count < 2 ||
@@ -16,7 +18,7 @@ export function retainKeys(count, budget, error, required = []) {
     throw RangeError('Expected a sample count, a key budget, an error function and valid indices')
   const retained = [...new Set([0, count - 1, ...required])].sort((a, b) => a - b)
   if (retained.length > budget) throw RangeError('Budget cannot hold all required keys')
-  if (budget === count) return Array.from({ length: count }, (_, i) => i)
+  if (stopAt === null && budget === count) return Array.from({ length: count }, (_, i) => i)
   const heap = []
   const better = (a, b) => a.cost > b.cost || (a.cost === b.cost && a.index < b.index)
   function submit(left, right) {
@@ -59,6 +61,7 @@ export function retainKeys(count, budget, error, required = []) {
   }
   for (let i = 1; i < retained.length; i++) submit(retained[i - 1], retained[i])
   while (retained.length < budget) {
+    if (stopAt !== null && heap[0].cost <= stopAt) break
     const { left, right, index } = pop()
     retained.push(index)
     if (retained.length < budget) {

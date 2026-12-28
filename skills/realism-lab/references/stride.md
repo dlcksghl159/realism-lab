@@ -70,6 +70,8 @@ console.assert(step.x <= 0.75 && Math.abs(v.x) < 1e-9 && v.z === 1)
 
 The helper is for a disk and static axis-aligned obstacles with a shared height interval on a level XZ floor. Keep [motor.mjs](../scripts/motor.mjs) beside it. On other terrain use your engine's collision queries and adapt the tests. A tangent projection in 3D also needs to consider pairs of active planes.
 
+Before you ship, [sample between animation keys](keys.md). A fixed stance in the source may slide when the animation is replayed.
+
 ## End the test on the next input
 
 Replay a pivot, outside turn, immediate stop, reversal, oblique wall hit and an escape. Shift the input phase and switch the leading foot. Log the first faulty tick, speed in the body frame, [slip and gap](evidence.md#planted-markers), time and travel after release, and whether a new command still works. Include at least one route outside tuning. Look at the result through the gameplay camera. Smaller marker errors cannot establish player preference.

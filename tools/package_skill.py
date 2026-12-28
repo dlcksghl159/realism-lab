@@ -23,6 +23,7 @@ CONTENTS = (
     "references/geometry.md",
     "references/hearing.md",
     "references/hud.md",
+    "references/keys.md",
     "references/path.md",
     "references/platforms.md",
     "references/play.md",

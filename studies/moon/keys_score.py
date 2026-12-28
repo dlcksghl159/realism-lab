@@ -17,7 +17,10 @@ SEEDS = [0, *range(961, 973)]
 
 def clip(r):
     n = 384 if r["seed"] == 0 else 660
-    assert r["budget"] == 1 + floor(n * r["amount"] / 100 + 0.5)
+    if r["rule"] == "Limit":
+        assert len(r["budget"]) == 6 and all(2 <= v <= n + 1 for v in r["budget"])
+    else:
+        assert r["budget"] == 1 + floor(n * r["amount"] / 100 + 0.5)
     assert r["count"] == n * 8 + 1
     assert [g["leg"] for g in r["rows"]] == list(range(6))
     hits = []

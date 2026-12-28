@@ -11,6 +11,9 @@ import unittest
 HERE = Path(__file__).resolve().parents[1] / "studies" / "moon"
 sys.path.insert(0, str(HERE))
 actor_score = import_module("actor_score")
+bake_score = import_module("bake_score")
+keys_score = import_module("keys_score")
+limit_score = import_module("limit_score")
 corner_score = import_module("corner_score")
 exit_score = import_module("exit_score")
 plane_score = import_module("plane_score")
@@ -72,6 +75,39 @@ class Locomotion(unittest.TestCase):
         sample["travel"] = 0
         with self.assertRaises(AssertionError):
             exit_score.evaluate(raw)
+
+    def test_between_keys(self):
+        data = take("bake")
+        good = next(r for r in data["clips"] if r["layout"] == "Chain" and r["rate"] == 120)
+        self.assertTrue(bake_score.evaluate(good)["passed"])
+        good["rows"][3][2][2] = 100001
+        changed = bake_score.evaluate(good)
+        self.assertFalse(changed["passed"])
+        self.assertEqual(changed["splits"]["between"]["above"][2], 1)
+        self.assertEqual(changed["splits"]["key"]["above"][2], 0)
+
+    def test_clip_budgets(self):
+        data = take("keys")
+        data["results"][1]["budget"] += 1
+        with self.assertRaises(AssertionError):
+            keys_score.score(data)
+
+    def test_wall_replay_is_reused(self):
+        earlier = take("keys")
+        current = take("limit")
+        known = {
+            (r["seed"], r["rule"]): r
+            for r in earlier["results"]
+            if r["rule"] == "Full" or (r["rule"] == "Angle" and r["amount"] == 80)
+        }
+        for r in current["results"]:
+            key = r["seed"], r["rule"]
+            if key in known:
+                self.assertEqual(known.pop(key), r)
+        self.assertFalse(known)
+        current["results"].pop()
+        with self.assertRaises(AssertionError):
+            limit_score.score(current)
 
     def test_six_legs_reject_failure_in_one_sample(self):
         raw = take("actor")
