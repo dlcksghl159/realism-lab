@@ -4,6 +4,8 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [Did it hit?](impact/) | 197,640 scheduled swings, [8,192 moving cases](impact/space.md) and [98,304 replays in four languages](impact/ledger.md) | Pass just inside the handle and open a guard at first contact |
+| [Did a warning make it to the screen?](impact/cues.md) | 20,736 simulated timelines with a fixed set of frame intervals | Move a hitch from recovery to onset, then change the input clock |
 | [Did the bell help you escape?](moon/) | 353 [positions and times](moon/timing.md), then 576 paired starts in five conditions | Keep the same route and leave the bell at home |
 | [Can I get back to the first button?](moon/navigation.md) | Directional focus, slider exits, caption positions and menu layouts | Enlarge text, change the binding and turn the screen sideways |
 | [Does the knee fit under the lid?](moon/fit.md) | Posed geometry, animated GLBs and [two engine imports](moon/ports.md) | Sample between keys and change the mesh budget |
@@ -84,4 +86,4 @@ The three commands preview sizes. Pass `--download` only to the relevant command
 - A numerical reference answers a specified mathematical question. A smaller error can still look worse in a different light. A single fitted coefficient rarely transfers unchanged.
 - A processed measurement is tied to the sensor, sampling, color representation and interpolation. The material and the lighting model can each explain a mismatch.
 - A browser timer measures one workload on one device. Never turn that value into an entire game's FPS.
-- The [field notes](../docs/notebook.json) turn reviewed passages into original test ideas. Their 400 entries include 110 timestamped caption segments, 69 article excerpts, 17 talk overviews, 61 abstract excerpts, 8 book excerpts, 30 paper selections, 26 studio or player reports and 79 technical guides. The separate literature screen has overlapping sources. Do not add the totals together as independent experiments.
+- The [field notes](../docs/notebook.json) turn reviewed passages into original test ideas. Their 400 entries include 110 timestamped caption segments, 69 article excerpts, 17 talk overviews, 61 abstract excerpts, 8 book excerpts, 30 paper selections, 26 project or player reports and 79 technical guides. The separate literature screen has overlapping sources. Do not add the totals together as independent experiments.

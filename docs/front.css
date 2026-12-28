@@ -998,6 +998,18 @@ dialog span {
 .spot .thumbnail {
   aspect-ratio: 1.86;
 }
+.cases .spot.second {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(24px, 3.5vw, 53px);
+}
+@media (min-width: 701px) {
+  .second .thumbnail {
+    order: 1;
+  }
+  .cases .spot.second h3 {
+    font-size: clamp(36px, 4.1vw, 68px);
+  }
+}
 .spot .label {
   color: var(--orange);
 }

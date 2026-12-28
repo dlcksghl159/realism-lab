@@ -136,9 +136,10 @@ try {
     () => document.querySelector('[data-page=parry]').getAttribute('aria-pressed') === 'true',
   )
   assert.equal(await q('#place').innerText(), '36 / 36')
-  assert.equal(await q('.cases > a').count(), 17)
+  assert.equal(await q('.cases > a').count(), 18)
   for (const k of [
     'arc/',
+    'timing/',
     'mesh.html',
     'lens.html',
     'dispatch.html',

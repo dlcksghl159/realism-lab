@@ -462,7 +462,7 @@ const kinds = {
   book: 'Book excerpt',
   guide: 'Technical notes',
   paper: 'Paper excerpt',
-  report: 'Studio or player report',
+  report: 'Project or player report',
 }
 function filters() {
   for (const [id, items] of [

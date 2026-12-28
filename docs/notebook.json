@@ -9,7 +9,8 @@
     "en": "Interrupt an attack as the target disappears. Check for stuck poses and repeated transitions.",
     "lang": "ko",
     "guide": "strike",
-    "related": "arc/#parry"
+    "related": "arc/#parry",
+    "keywords": "game ai behavior npc interruption transition finite state machine fsm"
   },
   {
     "id": "n2",
@@ -22,7 +23,7 @@
     "lang": "ko",
     "guide": "actors",
     "related": "sight.html#pursuit",
-    "keywords": "AI NPC sight vision stealth detection"
+    "keywords": "ai npc sight vision stealth detection game behavior"
   },
   {
     "id": "n4",
@@ -58,7 +59,8 @@
     "en": "Equip two hats, turn the head and inspect the seam where a groom or hair mask is swapped.",
     "lang": "ko",
     "guide": "clearance",
-    "related": "moonwinder.html#kit"
+    "related": "moonwinder.html#kit",
+    "keywords": "hair cloth physics collision"
   },
   {
     "id": "n9",
@@ -70,7 +72,8 @@
     "en": "Switch distant actors to shared routes. Look for synchronized motion and a spike when the crowd approaches.",
     "lang": "ko",
     "guide": "geometry",
-    "related": "mesh.html"
+    "related": "mesh.html",
+    "keywords": "performance lod instancing draw distance"
   },
   {
     "id": "n10",
@@ -94,7 +97,8 @@
     "en": "Cross a cascade boundary at walking speed. Check the nearest contact and far shimmer separately.",
     "lang": "ko",
     "guide": "space",
-    "related": "light.html"
+    "related": "light.html",
+    "keywords": "shadows shadow map bias"
   },
   {
     "id": "n12",
@@ -191,7 +195,8 @@
     "en": "Turn sharply and compare joint-driven cards with strand simulation at the shoulders.",
     "lang": "ko",
     "guide": "clearance",
-    "related": "moonwinder.html#kit"
+    "related": "moonwinder.html#kit",
+    "keywords": "hair cloth physics collision"
   },
   {
     "id": "n22",
@@ -241,7 +246,7 @@
     "lang": "ko",
     "guide": "detection",
     "related": "sight.html",
-    "keywords": "AI NPC sight vision stealth detection"
+    "keywords": "ai npc sight vision stealth detection screen fov field of view game behavior occlusion"
   },
   {
     "id": "n27",
@@ -278,7 +283,7 @@
     "lang": "ko",
     "guide": "hearing",
     "related": "echo.html",
-    "keywords": "sound audio"
+    "keywords": "sound audio stealth"
   },
   {
     "id": "n31",
@@ -303,7 +308,7 @@
     "lang": "ko",
     "guide": "build",
     "related": "play/",
-    "keywords": "level design layout"
+    "keywords": "level design layout landmarks wayfinding"
   },
   {
     "id": "n34",
@@ -316,7 +321,7 @@
     "lang": "ko",
     "guide": "surface",
     "related": "lab.html#materials",
-    "keywords": "PBR normals normal maps"
+    "keywords": "pbr normals normal maps mapping"
   },
   {
     "id": "n35",
@@ -353,7 +358,7 @@
     "lang": "ko",
     "guide": "controls",
     "related": "farwater.html#timing",
-    "keywords": "jump buffering coyote time input forgiveness"
+    "keywords": "jump buffering coyote time input forgiveness prototype physical scale platformer"
   },
   {
     "id": "n38",
@@ -365,7 +370,8 @@
     "en": "Jump at the edge of a moving support and compare retained velocity with the launch pose.",
     "lang": "ko",
     "guide": "platforms",
-    "related": "farwater.html"
+    "related": "farwater.html",
+    "keywords": "platform moving inertia momentum"
   },
   {
     "id": "n39",
@@ -390,7 +396,7 @@
     "lang": "ko",
     "guide": "environment",
     "related": "farwater.html#compare",
-    "keywords": "water simulation waves"
+    "keywords": "water simulation waves wave"
   },
   {
     "id": "n45",
@@ -403,7 +409,7 @@
     "lang": "ko",
     "guide": "stride",
     "related": "ground.html",
-    "keywords": "foot sliding feet IK inverse kinematics"
+    "keywords": "foot sliding feet ik inverse kinematics character legs slope stair steps"
   },
   {
     "id": "n46",
@@ -416,7 +422,7 @@
     "lang": "ko",
     "guide": "detection",
     "related": "sight.html",
-    "keywords": "AI NPC sight vision stealth detection"
+    "keywords": "ai npc sight vision stealth detection game behavior occlusion"
   },
   {
     "id": "n47",
@@ -563,7 +569,7 @@
     "lang": "ko",
     "guide": "environment",
     "related": "farwater.html#compare",
-    "keywords": "water simulation waves"
+    "keywords": "water simulation waves wave"
   },
   {
     "id": "n72",
@@ -625,7 +631,7 @@
     "lang": "ko",
     "guide": "path",
     "related": "sight.html#pursuit",
-    "keywords": "AI NPC sight vision stealth detection"
+    "keywords": "ai npc sight vision stealth detection game behavior"
   },
   {
     "id": "n81",
@@ -698,7 +704,7 @@
     "lang": "ko",
     "guide": "keys",
     "related": "moonwinder.html#kit",
-    "keywords": "motion matching animation"
+    "keywords": "motion matching animation character ik foot sliding legs slope stair steps engine"
   },
   {
     "id": "n87",
@@ -710,7 +716,8 @@
     "en": "Trim surrounding floor from a reconstructed prop. Check its base contact after import.",
     "lang": "ko",
     "guide": "surface",
-    "related": "lab.html#materials"
+    "related": "lab.html#materials",
+    "keywords": "photo scanning photogrammetry"
   },
   {
     "id": "n88",
@@ -722,7 +729,8 @@
     "en": "Inspect alignment and camera coverage, reshoot the least visible region, then compare the mesh holes.",
     "lang": "ko",
     "guide": "surface",
-    "related": "lab.html#materials"
+    "related": "lab.html#materials",
+    "keywords": "photo scanning photogrammetry"
   },
   {
     "id": "n89",
@@ -734,7 +742,8 @@
     "en": "Compare skinned crowds with vertex animation textures. Track memory, animation variety and shadow draws.",
     "lang": "ko",
     "guide": "geometry",
-    "related": "mesh.html"
+    "related": "mesh.html",
+    "keywords": "level of detail lods pop lod performance instancing draw distance"
   },
   {
     "id": "n90",
@@ -746,7 +755,8 @@
     "en": "Keep one vertex pool and vary index buffers. Measure resident bytes, transition cost and silhouette loss.",
     "lang": "ko",
     "guide": "geometry",
-    "related": "mesh.html"
+    "related": "mesh.html",
+    "keywords": "level of detail lods pop lod performance instancing draw distance"
   },
   {
     "id": "n91",
@@ -808,7 +818,7 @@
     "lang": "ko",
     "guide": "environment",
     "related": "farwater.html#compare",
-    "keywords": "water simulation waves"
+    "keywords": "water simulation waves wave"
   },
   {
     "id": "n96",
@@ -821,7 +831,7 @@
     "lang": "ko",
     "guide": "environment",
     "related": "farwater.html#compare",
-    "keywords": "water simulation waves"
+    "keywords": "water simulation waves wave"
   },
   {
     "id": "n97",
@@ -847,7 +857,7 @@
     "lang": "ko",
     "guide": "platforms",
     "related": "farwater.html",
-    "keywords": "water simulation waves"
+    "keywords": "water simulation waves wave"
   },
   {
     "id": "n99",
@@ -860,7 +870,7 @@
     "lang": "ko",
     "guide": "environment",
     "related": "farwater.html#compare",
-    "keywords": "water simulation waves"
+    "keywords": "water simulation waves wave"
   },
   {
     "id": "n100",
@@ -873,7 +883,7 @@
     "lang": "en",
     "guide": "actors",
     "related": "sight.html#pursuit",
-    "keywords": "AI NPC sight vision stealth detection"
+    "keywords": "ai npc sight vision stealth detection game behavior"
   },
   {
     "id": "n101",
@@ -886,7 +896,7 @@
     "lang": "en",
     "guide": "actors",
     "related": "sight.html#pursuit",
-    "keywords": "AI NPC sight vision stealth detection"
+    "keywords": "ai npc sight vision stealth detection game behavior interruption transition finite state machine fsm"
   },
   {
     "id": "n102",
@@ -923,7 +933,7 @@
     "lang": "en",
     "guide": "environment",
     "related": "farwater.html#compare",
-    "keywords": "water simulation waves"
+    "keywords": "water simulation waves wave"
   },
   {
     "id": "n105",
@@ -935,7 +945,8 @@
     "en": "Track total vegetation memory including visible-instance lists. Test transitions at the edge of a cell.",
     "lang": "en",
     "guide": "geometry",
-    "related": "mesh.html"
+    "related": "mesh.html",
+    "keywords": "performance lod instancing draw distance"
   },
   {
     "id": "n106",
@@ -961,7 +972,7 @@
     "lang": "en",
     "guide": "stride",
     "related": "ground.html",
-    "keywords": "foot sliding feet IK inverse kinematics"
+    "keywords": "foot sliding feet ik inverse kinematics character legs slope stair steps"
   },
   {
     "id": "n108",
@@ -1022,7 +1033,7 @@
     "lang": "en",
     "guide": "surface",
     "related": "light.html#glass",
-    "keywords": "skin SSS subsurface scattering"
+    "keywords": "skin sss subsurface scattering character shading"
   },
   {
     "id": "n113",
@@ -1035,7 +1046,7 @@
     "lang": "en",
     "guide": "geometry",
     "related": "mesh.html",
-    "keywords": "alpha coverage leaves foliage"
+    "keywords": "alpha coverage leaves foliage level of detail lods pop lod"
   },
   {
     "id": "n114",
@@ -1060,7 +1071,7 @@
     "lang": "en",
     "guide": "environment",
     "related": "farwater.html#compare",
-    "keywords": "water simulation waves"
+    "keywords": "water simulation waves wave"
   },
   {
     "id": "n116",
@@ -1133,7 +1144,7 @@
     "lang": "en",
     "guide": "hearing",
     "related": "echo.html",
-    "keywords": "sound audio"
+    "keywords": "sound audio stealth"
   },
   {
     "id": "n122",
@@ -1182,7 +1193,7 @@
     "lang": "en",
     "guide": "hearing",
     "related": "echo.html",
-    "keywords": "sound audio"
+    "keywords": "sound audio rotation"
   },
   {
     "id": "n126",
@@ -1195,7 +1206,7 @@
     "lang": "en",
     "guide": "surface",
     "related": "lab.html#materials",
-    "keywords": "PBR normals normal maps"
+    "keywords": "pbr normals normal maps mapping"
   },
   {
     "id": "n127",
@@ -1329,7 +1340,8 @@
     "en": "Exchange a distant tree for a low-detail silhouette. Inspect parallax, gaps and shadows while walking.",
     "lang": "en",
     "guide": "environment",
-    "related": "farwater.html#compare"
+    "related": "farwater.html#compare",
+    "keywords": "level of detail lods pop lod"
   },
   {
     "id": "n138",
@@ -1342,7 +1354,7 @@
     "lang": "en",
     "guide": "space",
     "related": "light.html",
-    "keywords": "global illumination GI bounce"
+    "keywords": "global illumination gi bounce ambient lighting occlusion"
   },
   {
     "id": "n139",
@@ -1355,7 +1367,7 @@
     "lang": "en",
     "guide": "space",
     "related": "light.html",
-    "keywords": "global illumination GI bounce"
+    "keywords": "global illumination gi bounce ambient lighting occlusion"
   },
   {
     "id": "n140",
@@ -1417,7 +1429,7 @@
     "lang": "en",
     "guide": "space",
     "related": "light.html",
-    "keywords": "global illumination GI bounce"
+    "keywords": "global illumination gi bounce ambient lighting occlusion"
   },
   {
     "id": "n145",
@@ -1454,7 +1466,7 @@
     "lang": "en",
     "guide": "environment",
     "related": "farwater.html#compare",
-    "keywords": "water simulation waves"
+    "keywords": "water simulation waves wave"
   },
   {
     "id": "n148",
@@ -1467,7 +1479,7 @@
     "lang": "en",
     "guide": "environment",
     "related": "farwater.html#compare",
-    "keywords": "water simulation waves"
+    "keywords": "water simulation waves wave"
   },
   {
     "id": "n149",
@@ -1578,7 +1590,7 @@
     "lang": "en",
     "guide": "surface",
     "related": "lab.html#materials",
-    "keywords": "PBR normals normal maps"
+    "keywords": "pbr normals normal maps mapping"
   },
   {
     "id": "n158",
@@ -1641,7 +1653,7 @@
     "lang": "en",
     "guide": "keys",
     "related": "moonwinder.html#kit",
-    "keywords": "motion matching animation"
+    "keywords": "motion matching animation engine"
   },
   {
     "id": "n163",
@@ -1691,7 +1703,8 @@
     "en": "Track eye height, horizon, subject size and lens changes across a gameplay-to-shot handoff.",
     "lang": "en",
     "guide": "camera",
-    "related": "dispatch.html#camera"
+    "related": "dispatch.html#camera",
+    "keywords": "screen fov field of view"
   },
   {
     "id": "n167",
@@ -1827,7 +1840,7 @@
     "lang": "en",
     "guide": "keys",
     "related": "moonwinder.html#kit",
-    "keywords": "motion matching animation"
+    "keywords": "motion matching animation engine"
   },
   {
     "id": "n178",
@@ -1840,7 +1853,7 @@
     "lang": "en",
     "guide": "build",
     "related": "play/",
-    "keywords": "level design layout"
+    "keywords": "level design layout landmarks wayfinding"
   },
   {
     "id": "n179",
@@ -1877,7 +1890,8 @@
     "en": "Trace the order of distance, FOV and collision corrections as exploration gives way to close interaction.",
     "lang": "en",
     "guide": "camera",
-    "related": "dispatch.html#camera"
+    "related": "dispatch.html#camera",
+    "keywords": "screen fov field of view"
   },
   {
     "id": "n182",
@@ -2035,7 +2049,8 @@
     "en": "Track penetration, vibration and processing time at overlapping sleeves, elbows and cloth hems.",
     "lang": "en",
     "guide": "clearance",
-    "related": "moonwinder.html#kit"
+    "related": "moonwinder.html#kit",
+    "keywords": "hair cloth physics collision"
   },
   {
     "id": "n197",
@@ -2095,7 +2110,8 @@
     "en": "Compare a single lobe with a layered paint reference at grazing incidence.",
     "lang": "en",
     "guide": "surface",
-    "related": "light.html#glass"
+    "related": "light.html#glass",
+    "keywords": "shader coat gloss highlights pbr"
   },
   {
     "id": "n202",
@@ -2229,7 +2245,8 @@
     "en": "Fold a deforming surface rapidly and count intersections with continuous collision checks on and off.",
     "lang": "en",
     "guide": "clearance",
-    "related": "moonwinder.html#kit"
+    "related": "moonwinder.html#kit",
+    "keywords": "ccd continuous collision detection"
   },
   {
     "id": "n213",
@@ -2339,7 +2356,8 @@
     "en": "Measure body penetration and inference latency during sitting and abrupt turns.",
     "lang": "en",
     "guide": "clearance",
-    "related": "moonwinder.html#kit"
+    "related": "moonwinder.html#kit",
+    "keywords": "hair cloth physics collision"
   },
   {
     "id": "n224",
@@ -2460,7 +2478,7 @@
     "lang": "en",
     "guide": "surface",
     "related": "light.html#glass",
-    "keywords": "skin SSS subsurface scattering"
+    "keywords": "skin sss subsurface scattering character shading"
   },
   {
     "id": "v1",
@@ -2473,7 +2491,7 @@
     "en": "Move one bright reflection across animated water. Compare the width of the highlight and frame-to-frame flicker separately.",
     "guide": "environment",
     "related": "farwater.html#compare",
-    "keywords": "water simulation waves"
+    "keywords": "water simulation waves wave"
   },
   {
     "id": "v2",
@@ -2510,7 +2528,8 @@
     "href": "https://doi.org/10.1111/cgf.13766",
     "en": "Capture a surface using nearby examples. Relight under a source absent from capture and inspect dark glossy patches.",
     "guide": "surface",
-    "related": "lab.html#materials"
+    "related": "lab.html#materials",
+    "keywords": "photo scanning photogrammetry"
   },
   {
     "id": "v5",
@@ -2531,7 +2550,7 @@
     "scope": "paper",
     "lang": "en",
     "tag": "Multisensory realism",
-    "href": "https://onlinelibrary.wiley.com/doi/10.1111/cgf.70145",
+    "href": "https://doi.org/10.1111/cgf.70145",
     "en": "Keep a scene fixed and vary sound alignment. Ask about presence, response confidence and perceived realism separately.",
     "guide": "hearing",
     "related": "echo.html",
@@ -2544,7 +2563,7 @@
     "scope": "paper",
     "lang": "en",
     "tag": "Fine detail and diffraction",
-    "href": "https://onlinelibrary.wiley.com/doi/full/10.1002/cav.2253",
+    "href": "https://doi.org/10.1002/cav.2253",
     "en": "Compare a micro-detailed surface with and without a diffraction-aware reference. Check energy lost at oblique views.",
     "guide": "surface",
     "related": "lab.html#materials"
@@ -2559,7 +2578,8 @@
     "href": "https://doi.org/10.1111/cgf.13757",
     "en": "Tilt a sign and follow a thin stroke through subpixel widths. Compare texture filtering and analytic glyph coverage.",
     "guide": "hud",
-    "related": "dispatch.html#marker"
+    "related": "dispatch.html#marker",
+    "keywords": "subtitles captions text font"
   },
   {
     "id": "v9",
@@ -2571,7 +2591,8 @@
     "href": "https://tech.cygames.co.jp/archives/3362/",
     "en": "Replace a repeated scanned section with procedural layout while locking landmark shapes. Look for seams and erosion patterns repeated across joins.",
     "guide": "geometry",
-    "related": "mesh.html"
+    "related": "mesh.html",
+    "keywords": "photo scanning photogrammetry"
   },
   {
     "id": "v10",
@@ -2671,7 +2692,7 @@
     "en": "Distort the scene behind shallow water. Test whether a foreground limb incorrectly leaks into the refraction.",
     "guide": "environment",
     "related": "farwater.html#compare",
-    "keywords": "water simulation waves"
+    "keywords": "water simulation waves wave"
   },
   {
     "id": "v18",
@@ -2708,7 +2729,8 @@
     "href": "https://habr.com/ru/articles/426123/",
     "en": "Keep a material fixed while rotating the light and view. Track diffuse and specular response separately. Count this translation with its parent source.",
     "guide": "surface",
-    "related": "lab.html#materials"
+    "related": "lab.html#materials",
+    "keywords": "physically based rendering pbr"
   },
   {
     "id": "v21",
@@ -2720,7 +2742,8 @@
     "href": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#materials",
     "en": "Read packed channels at one known texel before and after import. Check linear data, texture factors and the UV set.",
     "guide": "surface",
-    "related": "lab.html#materials"
+    "related": "lab.html#materials",
+    "keywords": "physically based rendering pbr gltf import export"
   },
   {
     "id": "v22",
@@ -2798,7 +2821,7 @@
     "en": "Layer relief from two UV sets. Rotate one projection and inspect seam continuity under a rotating strip light.",
     "guide": "surface",
     "related": "lab.html#materials",
-    "keywords": "PBR normals normal maps"
+    "keywords": "pbr normals normal maps mapping"
   },
   {
     "id": "v28",
@@ -2811,7 +2834,7 @@
     "en": "Overlay a tilted detail normal with a flat patch and then swap layer order. Check preservation of the base slope.",
     "guide": "surface",
     "related": "lab.html#materials",
-    "keywords": "PBR normals normal maps"
+    "keywords": "pbr normals normal maps mapping"
   },
   {
     "id": "v29",
@@ -2848,7 +2871,8 @@
     "href": "https://therealmjp.github.io/posts/shadow-maps/",
     "en": "Move an orthographic shadow camera by less than a texel. Inspect stationary geometry for crawling boundaries.",
     "guide": "space",
-    "related": "light.html"
+    "related": "light.html",
+    "keywords": "shadows shadow map bias"
   },
   {
     "id": "v32",
@@ -2860,7 +2884,8 @@
     "href": "https://renderdiagrams.org/2024/12/18/shadowmap-bias/",
     "en": "Change light angle while holding bias fixed. Find the first detached contact and the first self-shadow speckle.",
     "guide": "space",
-    "related": "lens.html"
+    "related": "lens.html",
+    "keywords": "shadows shadow map bias"
   },
   {
     "id": "v33",
@@ -2872,7 +2897,8 @@
     "href": "https://developer.download.nvidia.com/shaderlibrary/docs/shadow_PCSS.pdf",
     "en": "Change the blocker distance without changing the source size. Compare softness near and far from the contact.",
     "guide": "space",
-    "related": "lens.html"
+    "related": "lens.html",
+    "keywords": "shadows shadow map bias"
   },
   {
     "id": "v34",
@@ -2911,7 +2937,7 @@
     "en": "Change ground wetness separately from puddle level. Watch which reflections disappear first when rain stops.",
     "guide": "environment",
     "related": "farwater.html#compare",
-    "keywords": "water simulation waves"
+    "keywords": "water simulation waves wave"
   },
   {
     "id": "v37",
@@ -2936,7 +2962,7 @@
     "en": "Lock a foot only during the plant and inspect heel and toe motion separately when contact ends.",
     "guide": "stride",
     "related": "ground.html",
-    "keywords": "foot sliding feet IK inverse kinematics"
+    "keywords": "foot sliding feet ik inverse kinematics character legs slope stair steps"
   },
   {
     "id": "v39",
@@ -2962,7 +2988,7 @@
     "en": "Inspect velocity, disocclusion and history rejection for a moving actor at a fixed internal resolution.",
     "guide": "temporal",
     "related": "lab.html#motion",
-    "keywords": "temporal aliasing TAA ghosting"
+    "keywords": "temporal aliasing taa ghosting 3d rendering antialiasing"
   },
   {
     "id": "q241",
@@ -2975,7 +3001,7 @@
     "lang": "en",
     "guide": "temporal",
     "related": "lab.html#motion",
-    "keywords": "temporal aliasing TAA ghosting"
+    "keywords": "temporal aliasing taa ghosting 3d rendering antialiasing"
   },
   {
     "id": "q242",
@@ -2988,7 +3014,7 @@
     "lang": "ko",
     "guide": "temporal",
     "related": "lab.html#motion",
-    "keywords": "temporal aliasing TAA ghosting"
+    "keywords": "temporal aliasing taa ghosting 3d rendering antialiasing"
   },
   {
     "id": "q243",
@@ -3001,7 +3027,7 @@
     "lang": "ko",
     "guide": "temporal",
     "related": "lab.html#motion",
-    "keywords": "temporal aliasing TAA ghosting"
+    "keywords": "temporal aliasing taa ghosting 3d rendering antialiasing"
   },
   {
     "id": "q244",
@@ -3014,7 +3040,7 @@
     "lang": "ja",
     "guide": "temporal",
     "related": "lab.html#motion",
-    "keywords": "temporal aliasing TAA ghosting"
+    "keywords": "temporal aliasing taa ghosting 3d rendering antialiasing"
   },
   {
     "id": "q245",
@@ -3051,7 +3077,7 @@
     "lang": "en",
     "guide": "temporal",
     "related": "lab.html#motion",
-    "keywords": "temporal aliasing TAA ghosting"
+    "keywords": "temporal aliasing taa ghosting 3d rendering antialiasing"
   },
   {
     "id": "q248",
@@ -3064,7 +3090,7 @@
     "lang": "en",
     "guide": "temporal",
     "related": "lab.html#motion",
-    "keywords": "temporal aliasing TAA ghosting"
+    "keywords": "temporal aliasing taa ghosting 3d rendering antialiasing"
   },
   {
     "id": "q249",
@@ -3077,7 +3103,7 @@
     "lang": "en",
     "guide": "temporal",
     "related": "lab.html#motion",
-    "keywords": "temporal aliasing TAA ghosting"
+    "keywords": "temporal aliasing taa ghosting 3d rendering antialiasing"
   },
   {
     "id": "q250",
@@ -3090,7 +3116,7 @@
     "lang": "en",
     "guide": "temporal",
     "related": "lab.html#motion",
-    "keywords": "temporal aliasing TAA ghosting"
+    "keywords": "temporal aliasing taa ghosting 3d rendering antialiasing"
   },
   {
     "id": "q251",
@@ -3103,7 +3129,7 @@
     "lang": "en",
     "guide": "temporal",
     "related": "lab.html#motion",
-    "keywords": "temporal aliasing TAA ghosting"
+    "keywords": "temporal aliasing taa ghosting 3d rendering antialiasing"
   },
   {
     "id": "q252",
@@ -3226,7 +3252,8 @@
     "en": "Export one point and one directional light. Compare the received illumination at two distances and verify the importer uses candela and lux in the matching slots.",
     "lang": "en",
     "guide": "space",
-    "related": "lens.html"
+    "related": "lens.html",
+    "keywords": "gltf import export"
   },
   {
     "id": "q262",
@@ -3250,7 +3277,8 @@
     "en": "Hold the lights still and move just one occluder. Repeat by moving the light instead. Inspect cache reuse and shadow cost in both cases.",
     "lang": "ko",
     "guide": "space",
-    "related": "lens.html"
+    "related": "lens.html",
+    "keywords": "unreal engine ue5"
   },
   {
     "id": "q264",
@@ -3275,7 +3303,8 @@
     "en": "For a polished reference, record the angular neighborhood of the mirror peak and the background signal floor. Keep these separate when comparing coatings.",
     "lang": "en",
     "guide": "surface",
-    "related": "lab.html#materials"
+    "related": "lab.html#materials",
+    "keywords": "physically based rendering pbr"
   },
   {
     "id": "q266",
@@ -3287,7 +3316,8 @@
     "en": "Turn the environment into a uniform white field. Sweep roughness on a reflective patch and check whether it darkens unexpectedly.",
     "lang": "en",
     "guide": "surface",
-    "related": "lab.html#materials"
+    "related": "lab.html#materials",
+    "keywords": "physically based rendering pbr"
   },
   {
     "id": "q267",
@@ -3299,7 +3329,8 @@
     "en": "Compare a rough conductor with and without extra scattering under identical image-based lighting. Recheck the polished endpoint.",
     "lang": "en",
     "guide": "surface",
-    "related": "lab.html#materials"
+    "related": "lab.html#materials",
+    "keywords": "physically based rendering pbr"
   },
   {
     "id": "q268",
@@ -3323,7 +3354,8 @@
     "en": "Test a compensation factor against a reference at two light directions. Watch whether correcting total energy also changes peak shape.",
     "lang": "en",
     "guide": "surface",
-    "related": "lab.html#materials"
+    "related": "lab.html#materials",
+    "keywords": "physically based rendering pbr"
   },
   {
     "id": "q270",
@@ -3335,7 +3367,8 @@
     "en": "Match one material to measured directions. Give another artist only the controls and check whether the names predict visible changes.",
     "lang": "en",
     "guide": "surface",
-    "related": "lab.html#materials"
+    "related": "lab.html#materials",
+    "keywords": "physically based rendering pbr"
   },
   {
     "id": "q271",
@@ -3347,7 +3380,8 @@
     "en": "Compare a measured patch and an artist-authored fit across withheld directions. Check diffuse level separately from the highlight.",
     "lang": "en",
     "guide": "surface",
-    "related": "lab.html#materials"
+    "related": "lab.html#materials",
+    "keywords": "physically based rendering pbr"
   },
   {
     "id": "q272",
@@ -3359,7 +3393,8 @@
     "en": "Include a known neutral patch during acquisition. Compare polarized and unpolarized captures before deciding which shine belongs in base color.",
     "lang": "en",
     "guide": "surface",
-    "related": "lab.html#materials"
+    "related": "lab.html#materials",
+    "keywords": "physically based rendering pbr"
   },
   {
     "id": "q273",
@@ -3372,7 +3407,7 @@
     "lang": "en",
     "guide": "surface",
     "related": "light.html#glass",
-    "keywords": "PBR normals normal maps"
+    "keywords": "pbr normals normal maps shader coat gloss highlights gltf import export"
   },
   {
     "id": "q274",
@@ -3384,7 +3419,8 @@
     "en": "Place two known thicknesses of the same tinted material beside each other. Check scale and attenuation distance before repainting the tint.",
     "lang": "en",
     "guide": "surface",
-    "related": "light.html#glass"
+    "related": "light.html#glass",
+    "keywords": "gltf import export"
   },
   {
     "id": "q275",
@@ -3396,7 +3432,8 @@
     "en": "Sweep the view with film thickness held constant, then change only the thickness range. Track which colors follow angle and which follow the map.",
     "lang": "en",
     "guide": "surface",
-    "related": "light.html#glass"
+    "related": "light.html#glass",
+    "keywords": "shader coat gloss highlights pbr gltf import export"
   },
   {
     "id": "q276",
@@ -3408,7 +3445,8 @@
     "en": "Check the encoded direction on mirrored UV islands. Hold blue fixed and rotate the extension angle, then hold angle fixed and halve the strength.",
     "lang": "en",
     "guide": "surface",
-    "related": "lab.html#materials"
+    "related": "lab.html#materials",
+    "keywords": "gltf import export"
   },
   {
     "id": "q277",
@@ -3421,7 +3459,7 @@
     "lang": "en",
     "guide": "keys",
     "related": "moonwinder.html#kit",
-    "keywords": "motion matching animation"
+    "keywords": "motion matching animation engine"
   },
   {
     "id": "q278",
@@ -3446,7 +3484,7 @@
     "lang": "en",
     "guide": "stride",
     "related": "ground.html",
-    "keywords": "foot sliding feet IK inverse kinematics motion matching animation"
+    "keywords": "foot sliding feet ik inverse kinematics motion matching animation unreal engine ue5 character legs slope stair steps"
   },
   {
     "id": "q280",
@@ -3459,7 +3497,7 @@
     "lang": "en",
     "guide": "stride",
     "related": "ground.html",
-    "keywords": "foot sliding feet IK inverse kinematics"
+    "keywords": "foot sliding feet ik inverse kinematics unreal engine ue5 character legs slope stair steps"
   },
   {
     "id": "q281",
@@ -3472,7 +3510,7 @@
     "lang": "en",
     "guide": "surface",
     "related": "light.html#glass",
-    "keywords": "skin SSS subsurface scattering"
+    "keywords": "skin sss subsurface scattering character shading"
   },
   {
     "id": "q282",
@@ -3485,7 +3523,7 @@
     "lang": "en",
     "guide": "surface",
     "related": "light.html#glass",
-    "keywords": "skin SSS subsurface scattering"
+    "keywords": "skin sss subsurface scattering character shading"
   },
   {
     "id": "q283",
@@ -3509,7 +3547,8 @@
     "en": "Turn up the fiber response on a folded patch. Check whether it preserves the base color face-on and changes the grazing silhouette.",
     "lang": "en",
     "guide": "surface",
-    "related": "light.html#glass"
+    "related": "light.html#glass",
+    "keywords": "shader coat gloss highlights pbr"
   },
   {
     "id": "q285",
@@ -3534,7 +3573,7 @@
     "lang": "en",
     "guide": "surface",
     "related": "light.html#glass",
-    "keywords": "skin SSS subsurface scattering"
+    "keywords": "skin sss subsurface scattering character shading"
   },
   {
     "id": "q287",
@@ -3595,7 +3634,8 @@
     "en": "Sweep a flashlight over fog and switch it off abruptly. Repeat without its volumetric contribution to localize lingering light.",
     "lang": "en",
     "guide": "environment",
-    "related": "farwater.html#compare"
+    "related": "farwater.html#compare",
+    "keywords": "unreal engine ue5"
   },
   {
     "id": "q292",
@@ -3608,7 +3648,7 @@
     "lang": "en",
     "guide": "space",
     "related": "ground.html",
-    "keywords": "global illumination GI bounce"
+    "keywords": "global illumination gi bounce unreal engine ue5"
   },
   {
     "id": "q293",
@@ -3645,7 +3685,8 @@
     "en": "Record projected tree height through a zoom and a walk. Check whether the transition begins at the same screen occupancy in both cases.",
     "lang": "ja",
     "guide": "geometry",
-    "related": "mesh.html"
+    "related": "mesh.html",
+    "keywords": "level of detail lods pop lod"
   },
   {
     "id": "q296",
@@ -3670,7 +3711,7 @@
     "lang": "en",
     "guide": "environment",
     "related": "farwater.html#compare",
-    "keywords": "water simulation waves"
+    "keywords": "water simulation waves wave"
   },
   {
     "id": "q298",
@@ -3682,7 +3723,8 @@
     "en": "Animate a small part of a large mesh. Inspect which shadow pages refresh and compare them to the projected bounds.",
     "lang": "en",
     "guide": "space",
-    "related": "lens.html"
+    "related": "lens.html",
+    "keywords": "unreal engine ue5 shadows shadow map bias"
   },
   {
     "id": "q299",
@@ -3719,7 +3761,7 @@
     "en": "Show the active sweep, directed hit and combo input window on separate tracks. Cancel into a dodge and check that the first move cannot deal damage again.",
     "guide": "strike",
     "related": "arc/#parry",
-    "keywords": "melee parry block guard"
+    "keywords": "melee parry block guard button buffer attack cancel combo window"
   },
   {
     "id": "p302",
@@ -3745,7 +3787,7 @@
     "en": "Record a blocked move, a clean hit and a miss. Mark the first legal reply on both actors. Check how a different contact frame changes who can act first.",
     "guide": "strike",
     "related": "arc/#parry",
-    "keywords": "melee parry block guard attack cancel recovery"
+    "keywords": "melee parry block guard attack cancel recovery combat timing defense window"
   },
   {
     "id": "p304",
@@ -3758,7 +3800,7 @@
     "en": "Step just outside a swing. Change only the retreat of the vulnerable shape during recovery. Find the distance and time from which a counter can still land.",
     "guide": "strike",
     "related": "arc/#parry",
-    "keywords": "melee parry block guard attack cancel recovery"
+    "keywords": "melee parry block guard attack cancel recovery combat timing defense window"
   },
   {
     "id": "p305",
@@ -3770,7 +3812,8 @@
     "tag": "Montage event timing",
     "en": "Compare a queued notify with a branching point at the cancellation boundary. Record event order and cost when several actors cross it together.",
     "guide": "strike",
-    "related": "arc/#parry"
+    "related": "arc/#parry",
+    "keywords": "unreal engine ue5"
   },
   {
     "id": "p306",
@@ -3795,7 +3838,7 @@
     "en": "Record physics-step start, trigger callback and first damage under automatic and manual simulation. Check the step that owns a button press at the boundary.",
     "guide": "strike",
     "related": "arc/#parry",
-    "keywords": "hitbox hurtbox damage collision"
+    "keywords": "hitbox hurtbox damage collision physics overlap"
   },
   {
     "id": "p308",
@@ -3820,7 +3863,7 @@
     "en": "Move a target just before reading an area. Compare the current overlap list with the next physics update and a direct query at the moved pose.",
     "guide": "strike",
     "related": "arc/#parry",
-    "keywords": "hitbox hurtbox damage collision"
+    "keywords": "hitbox hurtbox damage collision physics overlap"
   },
   {
     "id": "p310",
@@ -3833,7 +3876,7 @@
     "en": "Spin a long articulated part past a thin obstacle. Measure how many poses a conservative bound excludes and retry near a grazing contact.",
     "guide": "impact",
     "related": "arc/",
-    "keywords": "hitbox hurtbox damage collision"
+    "keywords": "hitbox hurtbox damage collision ccd continuous detection"
   },
   {
     "id": "p311",
@@ -3846,7 +3889,7 @@
     "en": "Separate confirmed intersections, tolerable near misses and false alarms. Sweep the requested separation tolerance and record how much extra work it buys.",
     "guide": "impact",
     "related": "arc/",
-    "keywords": "hitbox hurtbox damage collision"
+    "keywords": "hitbox hurtbox damage collision ccd continuous detection"
   },
   {
     "id": "p312",
@@ -3859,7 +3902,7 @@
     "en": "Build a 2D pair that grazes while rotating. Compare the reported impact with a dense angular check. Keep the planar result separate from 3D collision claims.",
     "guide": "impact",
     "related": "arc/",
-    "keywords": "hitbox hurtbox damage collision"
+    "keywords": "hitbox hurtbox damage collision ccd continuous detection"
   },
   {
     "id": "p313",
@@ -3872,7 +3915,7 @@
     "en": "Give a successful parry a counter with a distinct opening. Check whether the defender can read and exploit the advantage without an extra meter.",
     "guide": "strike",
     "related": "arc/#parry",
-    "keywords": "melee parry block guard"
+    "keywords": "melee parry block guard combat timing defense"
   },
   {
     "id": "p314",
@@ -3898,7 +3941,7 @@
     "en": "Start a cast with a target already intersecting the weapon. Compare the motion query alone with a direct overlap at the opening pose.",
     "guide": "impact",
     "related": "arc/",
-    "keywords": "hitbox hurtbox damage collision"
+    "keywords": "hitbox hurtbox damage collision physics overlap"
   },
   {
     "id": "p316",
@@ -3911,7 +3954,7 @@
     "en": "Pin a paddle at the root and turn it across a ball. Compare the sweep mode with a check that includes angular motion. Repeat with a translating root.",
     "guide": "impact",
     "related": "arc/",
-    "keywords": "hitbox hurtbox damage collision melee parry block guard"
+    "keywords": "hitbox hurtbox damage collision melee parry block guard ccd continuous detection"
   },
   {
     "id": "p317",
@@ -3924,7 +3967,7 @@
     "en": "Issue a zero-displacement shape cast and force an update. Check the returned set against a moving area on the same step, then repeat near the margin.",
     "guide": "impact",
     "related": "arc/",
-    "keywords": "hitbox hurtbox damage collision"
+    "keywords": "hitbox hurtbox damage collision physics overlap"
   },
   {
     "id": "p318",
@@ -3963,7 +4006,7 @@
     "en": "Mute the attacker and the target separately. In a second pass remove rumble. Ask players which shot felt stronger and whether they could tell what took damage.",
     "guide": "contact",
     "related": "arc/#film",
-    "keywords": "game feel impact hit feedback haptics vibration rumble sound audio"
+    "keywords": "game feel impact hit feedback haptics vibration rumble sound audio combat"
   },
   {
     "id": "p321",
@@ -3976,7 +4019,7 @@
     "en": "Review the striking limb and the victim pose at the same playback speed in two builds. Mark the frame where each silhouette first shows a transfer of weight.",
     "guide": "contact",
     "related": "arc/#film",
-    "keywords": "game feel impact hit feedback"
+    "keywords": "game feel impact hit feedback combat"
   },
   {
     "id": "p322",
@@ -3989,7 +4032,7 @@
     "en": "Run the same encounter in a distant party view and close behind the player. Compare how often a viewer attributes a hit to the correct action.",
     "guide": "camera",
     "related": "arc/#film",
-    "keywords": "game feel impact hit feedback"
+    "keywords": "game feel impact hit feedback combat"
   },
   {
     "id": "p323",
@@ -4002,7 +4045,7 @@
     "en": "Build one hit effect. Vary its onset while holding the palette fixed, then vary saturation with timing fixed. Ask for impact and target clarity separately.",
     "guide": "contact",
     "related": "arc/#film",
-    "keywords": "game feel impact hit feedback combat VFX particles effects"
+    "keywords": "game feel impact hit feedback combat vfx particles effects"
   },
   {
     "id": "p324",
@@ -4015,7 +4058,7 @@
     "en": "Compare shake, brief pose hold and slow motion separately, then combine two at a time. Vary duration and keep an immediate way to disable camera motion.",
     "guide": "playtest",
     "related": "arc/#film",
-    "keywords": "hitstop hit stop freeze frames pause camera shake game feel impact feedback"
+    "keywords": "hitstop hit stop freeze frames pause camera shake game feel impact feedback combat timing"
   },
   {
     "id": "p325",
@@ -4028,7 +4071,7 @@
     "en": "In a shared scene, keep a remote actor moving while giving the person making contact a local hit cue. Check discomfort and the perceived timing of the return.",
     "guide": "strike",
     "related": "arc/#parry",
-    "keywords": "hitstop hit stop freeze frames pause game feel impact feedback"
+    "keywords": "hitstop hit stop freeze frames pause game feel impact feedback combat timing"
   },
   {
     "id": "p326",
@@ -4041,7 +4084,7 @@
     "en": "Freeze only the striking pair for a short impact. Add a third actor. Compare the next legal move and any attacks that became impossible to avoid.",
     "guide": "strike",
     "related": "arc/#parry",
-    "keywords": "hitstop hit stop freeze frames pause game feel impact feedback"
+    "keywords": "hitstop hit stop freeze frames pause game feel impact feedback combat timing"
   },
   {
     "id": "p327",
@@ -4080,7 +4123,7 @@
     "en": "Complete a route with a hold replaced by a toggle and repeated presses replaced by one action. Check interruption, restart and every prompt that explains the binding.",
     "guide": "controls",
     "related": "moon/",
-    "keywords": "accessibility gamepad remap remapping keybinds controls"
+    "keywords": "accessibility gamepad remap remapping keybinds controls button prompts input feel"
   },
   {
     "id": "p330",
@@ -4093,7 +4136,7 @@
     "en": "Separate feedback on the attacker, target, camera and sound. Use the feature inventory to select one contrast. Test the same move before inferring a preference.",
     "guide": "playtest",
     "related": "arc/#film",
-    "keywords": "game feel impact hit feedback"
+    "keywords": "game feel impact hit feedback combat"
   },
   {
     "id": "p331",
@@ -4106,7 +4149,7 @@
     "en": "Compare first-time and practiced players in the same fight. Ask what the HUD told them, then compare return visits, dwell and the parts of the fight each group missed.",
     "guide": "playtest",
     "related": "moon/",
-    "keywords": "user interface UI UX HUD"
+    "keywords": "user interface ui ux hud"
   },
   {
     "id": "p332",
@@ -4119,7 +4162,7 @@
     "en": "Mark status, play, interaction and system areas on a phone capture. Count text area and negative space, then try to find the next action at the original display size.",
     "guide": "playtest",
     "related": "moon/",
-    "keywords": "user interface UI UX HUD"
+    "keywords": "user interface ui ux hud mobile phone touch layout"
   },
   {
     "id": "p333",
@@ -4132,7 +4175,7 @@
     "en": "Run a fresh install and a returning save after a skill reset. Check if a returning player can explain what changed and restore a familiar action before the next fight.",
     "guide": "menus",
     "related": "moon/",
-    "keywords": "onboarding tutorial teach"
+    "keywords": "onboarding tutorial teach player introduction help ux"
   },
   {
     "id": "p334",
@@ -4158,7 +4201,7 @@
     "en": "Sweep frame time in a sine wave at two amplitudes. Keep mean frame time fixed and pair a smoothness rating with a target acquisition trace.",
     "guide": "temporal",
     "related": "timing/",
-    "keywords": "stutter hitch fps frame time pacing latency"
+    "keywords": "stutter hitch fps frame time pacing latency vrr variable refresh rate"
   },
   {
     "id": "p336",
@@ -4184,7 +4227,7 @@
     "en": "List actions by frequency and urgency. Try each chord while moving and aiming, then mark which fingers have to leave a primary control on keyboard and pad.",
     "guide": "controls",
     "related": "moon/",
-    "keywords": "gamepad remap remapping keybinds controls"
+    "keywords": "gamepad remap remapping keybinds controls input feel controller"
   },
   {
     "id": "p338",
@@ -4197,7 +4240,7 @@
     "en": "Label simulation time, render completion and actual presentation for a moving target. Check repeated and dropped frames before comparing fixed and variable refresh.",
     "guide": "temporal",
     "related": "timing/",
-    "keywords": "stutter hitch fps frame time pacing latency"
+    "keywords": "stutter hitch fps frame time pacing latency vrr variable refresh rate"
   },
   {
     "id": "p339",
@@ -4223,7 +4266,7 @@
     "en": "Drop the same long frame into reload, target acquisition and a fast camera turn. Compare hit accuracy and player reports by event, even when the global frame chart matches.",
     "guide": "playtest",
     "related": "timing/",
-    "keywords": "stutter hitch fps frame time pacing latency"
+    "keywords": "stutter hitch fps frame time pacing latency aiming gun input delay"
   },
   {
     "id": "p341",
@@ -4236,7 +4279,7 @@
     "en": "Switch one piece of information between a fixed HUD, an object and a spatial cue. Test reload decisions separately from finding the exit or noticing low health.",
     "guide": "playtest",
     "related": "moon/",
-    "keywords": "user interface UI UX HUD"
+    "keywords": "user interface ui ux hud"
   },
   {
     "id": "p342",
@@ -4244,12 +4287,12 @@
     "scope": "abstract",
     "lang": "en",
     "source": "International Journal of Human–Computer Studies",
-    "href": "https://www.sciencedirect.com/science/article/pii/S1071581915001779",
+    "href": "https://doi.org/10.1016/j.ijhcs.2015.11.001",
     "tag": "The cost of rearrangement",
     "en": "Keep the same HUD elements and swap their positions. Next keep positions and change the elements. Compare confusion by genre and player experience.",
     "guide": "playtest",
     "related": "moon/",
-    "keywords": "user interface UI UX HUD"
+    "keywords": "user interface ui ux hud"
   },
   {
     "id": "p343",
@@ -4262,7 +4305,7 @@
     "en": "Cross circular and conventional touch controls with a number, bar and icon. Time navigation and aiming separately to see where one choice changes the other.",
     "guide": "controls",
     "related": "moon/",
-    "keywords": "user interface UI UX HUD"
+    "keywords": "user interface ui ux hud mobile phone touch layout"
   },
   {
     "id": "p344",
@@ -4275,7 +4318,7 @@
     "en": "Try a bare start and a guided start for one discoverable move and one rule with hidden dependencies. Check independent reuse and return play separately.",
     "guide": "playtest",
     "related": "timing/",
-    "keywords": "onboarding tutorial teach"
+    "keywords": "onboarding tutorial teach player introduction help ux"
   },
   {
     "id": "p345",
@@ -4288,7 +4331,7 @@
     "en": "Gate the second lesson on using the first move. Skip the prompt for a player who already performed the move and make that prompt recoverable later.",
     "guide": "playtest",
     "related": "timing/",
-    "keywords": "onboarding tutorial teach"
+    "keywords": "onboarding tutorial teach player introduction help ux"
   },
   {
     "id": "p346",
@@ -4301,7 +4344,7 @@
     "en": "Teach one action, interrupt it with a reward panel and ask for the action again. Compare with the reward moved until after a second successful use.",
     "guide": "playtest",
     "related": "moon/",
-    "keywords": "onboarding tutorial teach"
+    "keywords": "onboarding tutorial teach player introduction help ux"
   },
   {
     "id": "p347",
@@ -4314,7 +4357,7 @@
     "en": "Offer a toggle for a sustained action and a single press for a double tap. Test start, cancel, loss of focus and recovery without requiring a held modifier.",
     "guide": "controls",
     "related": "moon/",
-    "keywords": "gamepad remap remapping keybinds controls"
+    "keywords": "gamepad remap remapping keybinds controls input feel controller"
   },
   {
     "id": "p348",
@@ -4327,7 +4370,7 @@
     "en": "Compare a straight push left with a full rotation that ends left. Plot raw radius and character speed around the rim before choosing an outer threshold.",
     "guide": "controls",
     "related": "moon/",
-    "keywords": "stick deadzone thumbstick gamepad controller"
+    "keywords": "stick deadzone thumbstick gamepad controller input controls feel remap"
   },
   {
     "id": "p349",
@@ -4340,7 +4383,7 @@
     "en": "Keep the inner dead zone and maximum speed fixed. Compare response curves on a one-degree correction and a complete turn, then expose the useful range.",
     "guide": "controls",
     "related": "moon/",
-    "keywords": "stick deadzone thumbstick gamepad controller"
+    "keywords": "stick deadzone thumbstick gamepad controller input controls feel remap"
   },
   {
     "id": "p350",
@@ -4353,7 +4396,7 @@
     "en": "Walk the stick across the center at a diagonal. Compare the first movement after a hard cutoff with one after rescaling the remaining radial range.",
     "guide": "controls",
     "related": "moon/",
-    "keywords": "stick deadzone thumbstick gamepad controller"
+    "keywords": "stick deadzone thumbstick gamepad controller input controls feel remap"
   },
   {
     "id": "p351",
@@ -4365,7 +4408,8 @@
     "tag": "The instant a wheel leaves the ground",
     "en": "Try a steering layout that uses both stick axes. Launch off a ramp while still steering and verify that an airborne pitch input has a clear owner.",
     "guide": "controls",
-    "related": "moon/"
+    "related": "moon/",
+    "keywords": "input controls feel gamepad controller remap"
   },
   {
     "id": "p352",
@@ -4417,7 +4461,7 @@
     "en": "Move a jump press across both landing and takeoff. Test a buffered press separately from a late press and record unintended jumps along with saves.",
     "guide": "controls",
     "related": "farwater.html#timing",
-    "keywords": "jump buffering coyote time input forgiveness"
+    "keywords": "jump buffering coyote time input forgiveness controls feel prototype physical scale platformer"
   },
   {
     "id": "p356",
@@ -4430,7 +4474,7 @@
     "en": "Make three builds. Change acceleration in one, landing emphasis in another and input forgiveness in the third. Ask which problem each change fixed.",
     "guide": "playtest",
     "related": "moon/",
-    "keywords": "game feel impact hit feedback"
+    "keywords": "game feel impact hit feedback input controls"
   },
   {
     "id": "p357",
@@ -4482,7 +4526,7 @@
     "en": "Compare a mandatory opening tour with help beside the relevant action. Check if a player who skipped the tour can find the answer later without a mouse.",
     "guide": "playtest",
     "related": "moon/",
-    "keywords": "onboarding tutorial teach"
+    "keywords": "onboarding tutorial teach player introduction help ux"
   },
   {
     "id": "p361",
@@ -4507,7 +4551,7 @@
     "en": "Inventory each action on keyboard, controller, mouse and virtual controls. Verify whether swapping two buttons also covers every required analog action before describing the option.",
     "guide": "controls",
     "related": "moon/",
-    "keywords": "accessibility gamepad remap remapping keybinds controls"
+    "keywords": "accessibility gamepad remap remapping keybinds controls button prompts input feel controller"
   },
   {
     "id": "p363",
@@ -4519,7 +4563,8 @@
     "tag": "Weight before takeoff",
     "en": "Animate a preparatory bend three ways. Log the first upward movement and compare the perceived weight of the jump with missed ledges at the same input time.",
     "guide": "controls",
-    "related": "farwater.html#timing"
+    "related": "farwater.html#timing",
+    "keywords": "game feel"
   },
   {
     "id": "p364",
@@ -4532,7 +4577,7 @@
     "en": "Draw the acceptance window above the actual combo transition. Move its opening and closing separately and repeat a press made just as the player sees the hit.",
     "guide": "strike",
     "related": "arc/#parry",
-    "keywords": "melee parry block guard attack cancel recovery"
+    "keywords": "melee parry block guard attack cancel recovery combat timing defense button buffer combo window"
   },
   {
     "id": "p365",
@@ -4544,7 +4589,8 @@
     "tag": "A unit of jump space",
     "en": "Build a course one block at a time. Mark character size, collision extent, launch speed, ascent and fall, then test which gaps can be repeated from a standstill.",
     "guide": "play",
-    "related": "route/"
+    "related": "route/",
+    "keywords": "prototype physical scale platformer jump"
   },
   {
     "id": "p366",
@@ -4557,7 +4603,7 @@
     "en": "Change the player hurt region, pickup region and enemy vulnerability independently. Keep the visible silhouettes fixed and ask which near misses still read fairly.",
     "guide": "impact",
     "related": "arc/",
-    "keywords": "hitbox hurtbox damage collision melee parry block guard"
+    "keywords": "hitbox hurtbox damage collision melee parry block guard combat timing defense"
   },
   {
     "id": "p367",
@@ -4569,7 +4615,8 @@
     "tag": "Commands under a thumb",
     "en": "Try a short combo on a swipe layout and a custom button layout. Count missed transitions while moving and check which part of the enemy the thumb hides.",
     "guide": "controls",
-    "related": "moon/"
+    "related": "moon/",
+    "keywords": "button prompts remapping input controls feel game mobile phone touch layout"
   },
   {
     "id": "p368",
@@ -4582,7 +4629,7 @@
     "en": "Give a prop a relationship to someone in the story. Observe whether players leave the main path to inspect it and can still find their way back.",
     "guide": "build",
     "related": "play/",
-    "keywords": "level design layout"
+    "keywords": "level design layout landmarks wayfinding"
   },
   {
     "id": "p369",
@@ -4595,7 +4642,7 @@
     "en": "Block out a route from a floor plan and photographs. Try taking cover and turning at human scale, then record which dimensions needed to change for play.",
     "guide": "play",
     "related": "route/",
-    "keywords": "level design layout"
+    "keywords": "level design layout landmarks wayfinding"
   },
   {
     "id": "p370",
@@ -4646,7 +4693,7 @@
     "en": "Move one trigger action to an easier input inside the game. Repeat the fastest required sequence and verify every prompt follows the new mapping.",
     "guide": "controls",
     "related": "moon/",
-    "keywords": "accessibility gamepad remap remapping keybinds controls"
+    "keywords": "accessibility gamepad remap remapping keybinds controls button prompts input feel controller"
   },
   {
     "id": "p374",
@@ -4659,7 +4706,7 @@
     "en": "Mute spoken directions on a free drive and in a race. Check whether a driver can still anticipate turns from the road and map at full speed.",
     "guide": "hearing",
     "related": "echo.html",
-    "keywords": "accessibility sound audio"
+    "keywords": "accessibility navigation sound visual map road cue"
   },
   {
     "id": "p375",
@@ -4672,7 +4719,7 @@
     "en": "Mute the accelerating soundtrack. Can each player see both the countdown and the remaining tasks while several orders are changing at once?",
     "guide": "hud",
     "related": "dispatch.html#marker",
-    "keywords": "user interface UI UX HUD"
+    "keywords": "user interface ui ux hud subtitles captions text font"
   },
   {
     "id": "p376",
@@ -4685,7 +4732,7 @@
     "en": "Turn off sound on an incoming attack. Compare the first useful warning time with audio on and check whether the same evasive action is still possible.",
     "guide": "hearing",
     "related": "timing/",
-    "keywords": "accessibility sound audio"
+    "keywords": "accessibility sound audio combat timing melee defense parry guard"
   },
   {
     "id": "p377",
@@ -4697,7 +4744,8 @@
     "tag": "A small target on a busy field",
     "en": "Track a reflective target across two arenas in split screen. Count losses of sight and recoveries from the directional indicator with camera shake disabled.",
     "guide": "camera",
-    "related": "dispatch.html#camera"
+    "related": "dispatch.html#camera",
+    "keywords": "target visual contrast split screen accessibility"
   },
   {
     "id": "p378",
@@ -4709,7 +4757,8 @@
     "tag": "The source of a punch",
     "en": "Scrub a strike from planted foot to hips, shoulder and fist. Compare with an arm-only swing at identical hand speed and check the balance after a miss.",
     "guide": "contact",
-    "related": "arc/#film"
+    "related": "arc/#film",
+    "keywords": "combat impact feedback game feel"
   },
   {
     "id": "p379",
@@ -4722,7 +4771,7 @@
     "en": "Give two swings the same contact frame. Change angular acceleration and follow-through, then ask which weapon seems heavier before revealing damage.",
     "guide": "contact",
     "related": "arc/#film",
-    "keywords": "melee parry block guard"
+    "keywords": "melee parry block guard combat impact feedback game feel"
   },
   {
     "id": "p380",
@@ -4735,7 +4784,7 @@
     "en": "End a camera impulse before the contact pose releases. Compare what players can identify in the last stable frame with simultaneous release and a static view.",
     "guide": "camera",
     "related": "arc/#film",
-    "keywords": "hitstop hit stop freeze frames pause camera shake game feel impact feedback"
+    "keywords": "hitstop hit stop freeze frames pause camera shake game feel impact feedback combat timing"
   },
   {
     "id": "p381",
@@ -4747,7 +4796,8 @@
     "tag": "Where the body gives way",
     "en": "Animate the same loss of balance with the knees yielding first and with the pelvis leading. Check foot support and the order in which the body meets the floor.",
     "guide": "stride",
-    "related": "ground.html"
+    "related": "ground.html",
+    "keywords": "combat impact feedback game feel"
   },
   {
     "id": "p382",
@@ -4760,7 +4810,7 @@
     "en": "Try a dodge one step before a projectile leaves and one step after. Mark the projectile, charge and recovery transitions and ask what the player expected to cancel.",
     "guide": "strike",
     "related": "arc/#parry",
-    "keywords": "melee parry block guard attack cancel recovery"
+    "keywords": "melee parry block guard attack cancel recovery combat timing defense impact feedback game feel button buffer combo window"
   },
   {
     "id": "p383",
@@ -4773,7 +4823,7 @@
     "en": "List audio used for orientation, input and atmosphere. Repeat a route with ambience removed and mark which decisions still depend on a visual cue.",
     "guide": "hearing",
     "related": "echo.html",
-    "keywords": "accessibility sound audio"
+    "keywords": "accessibility sound audio stealth"
   },
   {
     "id": "p384",
@@ -4786,7 +4836,7 @@
     "en": "Use a consistent spoken order on two screens and give a distinct completion response. Invite players who use nonvisual navigation to explain when a task has finished.",
     "guide": "hearing",
     "related": "echo.html",
-    "keywords": "accessibility sound audio"
+    "keywords": "accessibility sound audio subtitles captions text font"
   },
   {
     "id": "p385",
@@ -4799,7 +4849,7 @@
     "en": "Keep aim on a subject that changes from valid to protected. Switch reticle shape with state and test recognition with all colors removed.",
     "guide": "hud",
     "related": "timing/",
-    "keywords": "user interface UI UX HUD"
+    "keywords": "ui ux hud interface aim reticle color colour blind colorblind accessibility"
   },
   {
     "id": "p386",
@@ -4812,7 +4862,7 @@
     "en": "Read the fastest exchange at the intended seating distance. Vary text size and background separately, including a bright shot and a line with two speakers.",
     "guide": "hearing",
     "related": "echo.html",
-    "keywords": "accessibility user interface UI UX HUD"
+    "keywords": "accessibility user interface ui ux hud subtitles captions text font"
   },
   {
     "id": "p387",
@@ -4877,7 +4927,7 @@
     "en": "Give a required sequence a one-input path. Compare the outcome, interruption rules and the decisions that remain under the player’s control.",
     "guide": "controls",
     "related": "moon/",
-    "keywords": "gamepad remap remapping keybinds controls"
+    "keywords": "gamepad remap remapping keybinds controls input feel"
   },
   {
     "id": "p392",
@@ -4979,7 +5029,7 @@
     "en": "Stop a punch animation at three points in recovery. Ask when a counterattack should work and compare with the first frame the rules allow it.",
     "guide": "strike",
     "related": "arc/#parry",
-    "keywords": "attack cancel recovery"
+    "keywords": "attack cancel recovery combat timing melee defense parry guard"
   },
   {
     "id": "p400",

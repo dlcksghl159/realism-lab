@@ -603,13 +603,14 @@ glare.inputs["Size"].default_value = 0.72
 tree.links.new(tree.nodes["Render Layers"].outputs["Image"], glare.inputs["Image"])
 tree.links.new(glare.outputs["Image"], tree.nodes["Composite"].inputs["Image"])
 
-for lit in (False, True):
-    tag = "lit" if lit else "idle"
-    if args.state not in (tag, "both"):
-        continue
-    amber_pin["Emission Color"].default_value = (1, 0.227, 0.006, 1)
-    amber_pin["Emission Strength"].default_value = 0.42 if lit else 0
-    source["Emission Strength"].default_value = 23 if lit else 0
-    path = args.out / (tag + (".png" if args.preview else ".webp"))
-    scene.render.filepath = str(path.resolve())
-    bpy.ops.render.render(write_still=True)
+if __name__ == "__main__":
+    for lit in (False, True):
+        tag = "lit" if lit else "idle"
+        if args.state not in (tag, "both"):
+            continue
+        amber_pin["Emission Color"].default_value = (1, 0.227, 0.006, 1)
+        amber_pin["Emission Strength"].default_value = 0.42 if lit else 0
+        source["Emission Strength"].default_value = 23 if lit else 0
+        path = args.out / (tag + (".png" if args.preview else ".webp"))
+        scene.render.filepath = str(path.resolve())
+        bpy.ops.render.render(write_still=True)

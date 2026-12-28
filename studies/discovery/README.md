@@ -9,7 +9,7 @@ We looked at the same seven publication venues through two sampling routes. One 
 | Shared | 947 | 150 | — |
 | Union | 3,735 | 706 | — |
 
-**What changed our practice.** Search by failure and include a sample beyond the leaderboard. For example, the sampled route alone led us to an [ocean reflection paper](https://doi.org/10.1007/s41095-021-0204-1) and a [footfall interaction paper](https://doi.org/10.1007/s00371-024-03506-z). At a grazing angle, does the highlight break up before the silhouette? After the character steps off a loose surface, do the motion, sound and footprint agree on the instant of contact? Those questions are ours. The [field notes](https://dlcksghl159.github.io/realism-lab/#library) label the scope of the source material.
+**What changed our practice.** Search by failure and include a sample beyond the leaderboard. For example, the sampled route alone led us to an [ocean reflection paper](https://doi.org/10.1007/s41095-021-0204-1) and a [footfall interaction paper](https://doi.org/10.1007/s00371-024-03506-z). At a grazing angle, does the highlight break up before the silhouette? After the character steps off a loose surface, do the motion, sound and footprint agree on the instant of contact? Those questions are ours. The [field notes](https://dlcksghl159.github.io/realism-lab/library/) label the scope of the source material.
 
 ## Method
 

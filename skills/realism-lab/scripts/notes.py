@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from pathlib import Path
 import sys
 import unicodedata
@@ -22,7 +23,7 @@ SCOPES = {
     "article": "Article excerpt",
     "guide": "Technical guide",
     "paper": "Paper excerpt",
-    "report": "Studio or player report",
+    "report": "Project or player report",
     "book": "Book excerpt",
 }
 
@@ -41,9 +42,98 @@ def read_notes(path=INDEX):
         return [json.loads(line) for line in source if line.strip()]
 
 
+WORDS = {
+    fold(key).strip(): value
+    for key, value in {
+        "타격감": "impact feedback",
+        "조작감": "controls feel",
+        "조작": "controls",
+        "카메라": "camera",
+        "색각": "colorblind",
+        "전투": "combat",
+        "밀리": "melee",
+        "칼": "weapon",
+        "경고": "warning",
+        "화면": "screen",
+        "입력": "input",
+        "공격": "attack",
+        "히트스톱": "hitstop",
+        "히트박스": "hitbox",
+        "피격": "hurtbox",
+        "판정": "collision",
+        "충돌": "collision",
+        "게임패드": "gamepad",
+        "가드": "guard",
+        "패링": "parry",
+        "스텝": "foot",
+        "점프": "jump",
+        "물": "water",
+        "조명": "light",
+        "반사": "reflection",
+        "그림자": "shadow",
+        "재질": "material",
+        "접근성": "accessibility",
+        "프레임": "frame",
+        "끊김": "stutter",
+        "최적화": "performance",
+        "시야": "vision",
+        "소리": "sound",
+        "애니메이션": "motion",
+        "튜토리얼": "tutorial",
+        "가독성": "legibility",
+        "버튼": "button",
+        "배치": "layout",
+        "얼굴": "face",
+        "유니티": "unity",
+        "언리얼": "unreal",
+        "고도": "godot",
+        "ヒットストップ": "hitstop",
+        "カメラ": "camera",
+        "操作感": "controls feel",
+        "打撃感": "impact feedback",
+        "打击感": "impact feedback",
+        "镜头": "camera",
+        "光照": "light",
+        "daltonismo": "colorblind",
+        "accesibilidad": "accessibility",
+        "acessibilidade": "accessibility",
+        "accessibilite": "accessibility",
+        "barrierefreiheit": "accessibility",
+        "steuerung": "controls",
+        "controles": "controls",
+        "framerate": "frame rate",
+        "hitboxes": "hitbox",
+        "deadzone": "deadzone",
+    }.items()
+}
+
+
+def strength(term, title, keys, body):
+    if term in title:
+        return 6
+    if term in keys:
+        return 4
+    if term in body:
+        return 2
+    if len(term) >= 4:
+        if any(term in part for part in title):
+            return 3
+        if any(term in part for part in keys | body):
+            return 1
+    return 0
+
+
 def find(rows, query="", topic=None, scope=None, lang=None):
-    """All search words must occur. Prefer IDs, titles and source names to body matches."""
-    words = fold(query).split()
+    """Match all words. Short acronyms must match whole tokens."""
+    words = [item for token in fold(query).split() for item in WORDS.get(token, token).split()]
+    preferred = next(
+        (
+            code
+            for code, block in [("ko", "[가-힣]"), ("ja", "[ぁ-ヿ]"), ("zh", "[一-鿿]")]
+            if re.search(block, query)
+        ),
+        None,
+    )
     found = []
     for row in rows:
         if (
@@ -52,15 +142,26 @@ def find(rows, query="", topic=None, scope=None, lang=None):
             or (scope and row["scope"] != scope)
         ):
             continue
-        source = row["source"]
-        title = fold(row["tag"] + " " + source + " " + ALIASES.get(source, ""))
-        body = fold(" ".join(row.get(k, "") for k in ("topic", "guide", "en", "keywords")))
-        if words == [row["id"]]:
-            score = 1000
-        elif all(word in title or word in body or word == row["id"] for word in words):
-            score = sum(word in title for word in words)
-        else:
-            continue
+        score = 0
+        if words:
+            source = row["source"]
+            title = set(fold(row["tag"] + " " + source + " " + ALIASES.get(source, "")).split())
+            keys = set(fold(row["topic"] + " " + row.get("keywords", "")).split())
+            body = set(fold(row["guide"] + " " + row["en"]).split())
+            scores = [
+                1000 if word == row["id"] else strength(word, title, keys, body) for word in words
+            ]
+            if not all(scores):
+                continue
+            score = sum(scores)
+            if (
+                len(words) > 1
+                and " " + " ".join(words) + " "
+                in " " + " ".join(fold(row.get("keywords", "")).split()) + " "
+            ):
+                score += 4
+            if row["lang"] == preferred:
+                score += 4
         found.append((score, row))
     return [row for _, row in sorted(found, key=lambda item: -item[0])]
 

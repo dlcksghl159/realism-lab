@@ -46,10 +46,11 @@ The disappearing cue survived this check. At each of the six rates, starting the
 
 The browser displays one of two offline pictures according to the last simulated sample. The [Blender model](lamp.py) builds the cast case, fasteners, original lettering, enamel, cable, prismatic lens and light from geometry and procedural materials. Camera, scratches, denoising seed and exposure stay fixed. Only emission changes. Frame statistics use the logical state, so they say nothing about how bright the warning must be for a particular player.
 
-Render both images with Blender 4.5 LTS from the repository root. CPU is the default. For the published renders we used Blender 4.5.11 with `--engine OPTIX` after the separator.
+Render both lamp states with Blender 4.5 LTS from the repository root. The second command builds the [field notes desk](desk.py) from the same materials for the search page. Independent GPU renders can vary slightly after denoising and WebP compression. CPU is the default. For the published renders we used Blender 4.5.11 with `--engine OPTIX` after the separator.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 --python studies/impact/lamp.py -- --out out/lamp
+blender -b --factory-startup --python-exit-code 1 --python studies/impact/desk.py -- --width 2088 --samples 104 --out out/lamp
 ```
 
 ## Replay and limitations
