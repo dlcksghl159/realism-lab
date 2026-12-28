@@ -39,9 +39,9 @@ A second look at all 25 order-independent policies finds a slightly cheaper sett
 
 ## Look where it fails
 
-- On the map at (128.66, 134.66), a request for K lands on K. First match selects J.
-- For the tilted board at (188.73, 131.45), the request was M. R has a clear lead in boundary distance. The centre rule gets M right here.
-- At (184.5, 130.5) on the same board, the request was empty space. The centre rule chooses M. Clear lead chooses R. The contact point alone cannot resolve the intent.
+- [On the map](https://dlcksghl159.github.io/realism-lab/pick/) at (127.87, 132.70), a request for K lands on K. First match selects J.
+- For the [tilted board](https://dlcksghl159.github.io/realism-lab/pick/?scene=tilt&case=4) at (188.73, 131.45), the request was M. R has a clear lead in boundary distance. The centre rule gets M right here.
+- At [(184.5, 130.5)](https://dlcksghl159.github.io/realism-lab/pick/?scene=tilt&case=3) on the same board, the request was empty space. The centre rule chooses M. Clear lead chooses R. The contact point alone cannot resolve the intent.
 - At offset 4, the nine new layouts have 23 wrong direct hits. Clear lead still has 23. At offset 24 the corresponding counts are 1,178 and 1,479. A tolerance cannot repair a dense layout for every error size.
 
 For a reversible preview, try a highlight and let the player confirm. For a dangerous action, make selection and commitment distinct and offer a keyboard or list route. If the blank action has its own cancel button, test that button too. These are design proposals. Time, comprehension and comfort still need people.

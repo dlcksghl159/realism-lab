@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f8f5ec" />
+    <title>Who gets the tap? · Realism Lab</title>
+    <meta
+      name="description"
+      content="Test a map, a field pack and a tilted board. See four ways a game can interpret the same tap, then price the mistakes on nine more layouts."
+    />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/pick/" />
+    <meta property="og:title" content="Who gets the tap? · Realism Lab" />
+    <meta
+      property="og:description"
+      content="One tap. Four ways to pick a target. Compare the costs on nine new game layouts."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/pick/cover.webp" />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="pick.css" />
+    <link rel="preload" href="islands.webp" as="image" />
+    <script type="module" src="pick.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="out" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14" /></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
+      <symbol id="map" viewBox="0 0 24 24">
+        <path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17" />
+      </symbol>
+      <symbol id="pack" viewBox="0 0 24 24">
+        <path
+          d="M5 6h14a2 2 0 0 1 2 2v13H3V8a2 2 0 0 1 2-2Zm4 0V3q3-2 6 0v3M3 11q9 3 18 0M8 12v3m8-3v3M12 18h.1"
+        />
+      </symbol>
+      <symbol id="board" viewBox="0 0 24 24">
+        <path d="m1 10 11-7 11 7-11 7Zm0 0v4l11 7 11-7v-4m-11 7v4M6.5 6.5l11 7m0-7-11 7" />
+      </symbol>
+      <symbol id="target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" />
+        <path d="M1 12h6m10 0h6M12 1v6m0 10v6m0-12v2" />
+      </symbol>
+      <symbol id="reach" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" stroke-dasharray="2.4 3.3" />
+        <circle cx="12" cy="12" r="5" />
+      </symbol>
+      <symbol id="glass" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 7 7M7 10h6m-3-3v6" />
+      </symbol>
+      <symbol id="swap" viewBox="0 0 24 24"><path d="M3 7h18l-5-5m5 15H3l5 5" /></symbol>
+      <symbol id="top" viewBox="0 0 24 24">
+        <circle cx="9" cy="9" r="6.5" />
+        <path d="M16 9a6.5 6.5 0 1 1-7 7M6 9h6" />
+      </symbol>
+      <symbol id="exact" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" />
+        <circle cx="12" cy="12" r="2" />
+      </symbol>
+      <symbol id="near" viewBox="0 0 24 24">
+        <circle cx="7" cy="12" r="5" />
+        <circle cx="19" cy="12" r="3" />
+        <path d="M7 12h12" stroke-dasharray="1.2 2.9" />
+      </symbol>
+      <symbol id="gap" viewBox="0 0 24 24"><path d="M5 5v14m14 0V5M5 12h14m-9-3v6" /></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M3 3v7h7M3 10A9 9 0 1 1 5 18" /></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 5" /></symbol>
+    </svg>
+    <header>
+      <nav class="width" aria-label="Site">
+        <a class="brand" href="../"
+          ><img src="../mark.svg" width="30" height="30" alt="" />Realism Lab</a
+        >
+        <a class="study" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/choice"
+          >Read the study <svg aria-hidden="true"><use href="#out" /></svg
+        ></a>
+        <a href="../#install" class="get"
+          >Install the skill <svg aria-hidden="true"><use href="#out" /></svg
+        ></a>
+      </nav>
+    </header>
+    <main class="width">
+      <noscript
+        >This comparison needs JavaScript.
+        <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/choice"
+          >Read the results on GitHub.</a
+        ></noscript
+      >
+      <section id="probe" aria-labelledby="name">
+        <div class="headline">
+          <div>
+            <p class="kicker">Input study <span></span> 01</p>
+            <h1 id="name">Who gets the tap?</h1>
+          </div>
+          <div class="modes" role="group" aria-label="Scene">
+            <button type="button" data-scene="pins" aria-pressed="true">
+              <svg aria-hidden="true"><use href="#map" /></svg>Map
+            </button>
+            <button type="button" data-scene="slots" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#pack" /></svg>Field pack
+            </button>
+            <button type="button" data-scene="tilt" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#board" /></svg>Board
+            </button>
+          </div>
+        </div>
+        <div class="demo">
+          <div class="frame">
+            <canvas
+              width="1440"
+              height="1080"
+              tabindex="0"
+              id="screen"
+              aria-label="Move the sample point on the map"
+              aria-describedby="usage reading"
+              role="application"
+              >Select examples below to compare the four rules.</canvas
+            >
+            <div class="toolbar">
+              <span class="point"
+                ><svg aria-hidden="true"><use href="#target" /></svg><span id="point"></span
+              ></span>
+              <button type="button" id="radius" aria-pressed="true" aria-label="Show 16 pixel reach">
+                <svg aria-hidden="true"><use href="#reach" /></svg>Reach
+              </button>
+              <button type="button" id="zoom" aria-pressed="false" aria-label="Show magnifier">
+                <svg aria-hidden="true"><use href="#glass" /></svg>Lens
+              </button>
+            </div>
+          </div>
+          <div class="review">
+            <div class="turn">
+              <p class="kicker" id="step">Example 01 / 04</p>
+              <button
+                type="button"
+                class="restore"
+                id="restore"
+                aria-label="Reset point"
+                title="Reset point"
+              >
+                <svg aria-hidden="true"><use href="#reset" /></svg>
+              </button>
+              <button type="button" id="prev" aria-label="Previous example">
+                <svg aria-hidden="true"><use href="#next" /></svg>
+              </button>
+              <button type="button" id="more" aria-label="Next example">
+                <svg aria-hidden="true"><use href="#next" /></svg>
+              </button>
+            </div>
+            <h2 id="story">You tapped K.</h2>
+            <p id="why"></p>
+            <div class="results" role="group" aria-label="Select a rule to inspect">
+              <button type="button" data-rule="first-16" aria-pressed="true">
+                <svg aria-hidden="true"><use href="#top" /></svg>First match<span></span>
+              </button>
+              <button type="button" data-rule="direct" aria-pressed="false">
+                <svg aria-hidden="true"><use href="#exact" /></svg>Visible only<span></span>
+              </button>
+              <button type="button" data-rule="centre-16" aria-pressed="false">
+                <svg aria-hidden="true"><use href="#near" /></svg>Nearest centre<span></span>
+              </button>
+              <button type="button" data-rule="lead8-16" aria-pressed="false">
+                <svg aria-hidden="true"><use href="#gap" /></svg>Clear lead<span></span>
+              </button>
+            </div>
+            <div class="flip">
+              <button id="flip" aria-pressed="false" type="button">
+                <svg aria-hidden="true"><use href="#swap" /></svg>Reverse order
+              </button>
+              <span id="order"></span>
+            </div>
+            <span class="sr" id="reading" role="status"></span>
+          </div>
+        </div>
+        <div class="caption">
+          <p id="usage">
+            <strong>Try a point.</strong> Tap anywhere, drag or use the arrow keys. Hold Shift to move
+            faster. Escape restores the example.
+          </p>
+          <a href="#cost"
+            >Price each mistake <svg aria-hidden="true"><use href="#next" /></svg
+          ></a>
+        </div>
+        <details class="how">
+          <summary>How the rules work</summary>
+          <div class="aside">
+            <p>
+              <b>First match</b> checks shapes in order. The first shape within 16 px wins, even over a
+              direct hit. Try reversing the order.
+            </p>
+            <p>
+              <b>Visible only</b> accepts a contact on the surface, including the edge. The gap stays
+              available for a different action.
+            </p>
+            <p>
+              <b>Nearest centre</b> keeps exact hits. In a gap, compare centres of shapes within 16 px of
+              the point. A tie picks nothing.
+            </p>
+            <p>
+              <b>Clear lead</b> keeps exact hits. In a gap, a boundary within 16 px must beat every other
+              target or blocker by more than 8 px.
+            </p>
+          </div>
+          <p>
+            Use the dashed circle to see the reach. Coordinates are rounded for display. Share the page
+            address to preserve the sample. Sizes and distances use a 360 × 270 reference screen, scaled
+            to your display. The brass sides and shadows are decoration. The two N pins share one action.
+            The map plaques, padlock and crossed tile block direct taps. A held point is a preview. The
+            examples include an intended action, while a point you place yourself has none.
+          </p>
+        </details>
+      </section>
+      <section id="cost" aria-labelledby="cost-title">
+        <div>
+          <p class="kicker">Input study <span></span> 02</p>
+          <h2 id="cost-title">What does a mistake cost?</h2>
+          <p>
+            Trying on a hat is cheap. Selling one by accident may cost a reload. Give each kind of
+            mistake a price, then compare three rules on nine new layouts.
+          </p>
+        </div>
+        <div class="model">
+          <div class="price">
+            <div class="choices" role="group" aria-label="Example costs">
+              <button type="button" data-rate="1,2" aria-pressed="false">Preview</button>
+              <button type="button" data-rate="4,2" aria-pressed="true">Equip</button>
+              <button type="button" data-rate="4,20" aria-pressed="false">Tap to close</button>
+            </div>
+            <label for="wrong">One wrong choice <output for="wrong" id="weight">4 misses</output></label>
+            <input type="range" min="1" max="16" value="4" id="wrong" />
+            <label for="blank"
+              >Empty taps per 100 targets <output for="blank" id="frequency">2</output></label
+            >
+            <input type="range" min="0" max="30" step=".5" value="2" id="blank" />
+            <p>
+              Each miss costs 1. Opening an item on an intentional blank costs as much as picking the
+              wrong item.
+            </p>
+          </div>
+          <div class="plot">
+            <div class="which">
+              <label for="sample">Test on</label
+              ><select id="sample">
+                <option value="all">All nine layouts</option>
+                <optgroup label="All three in one family">
+                  <option value="pins">Maps</option>
+                  <option value="slots">Field packs</option>
+                  <option value="tilt">Tilted boards</option>
+                </optgroup>
+                <optgroup label="Individual layouts" id="sets"></optgroup>
+              </select>
+            </div>
+            <div class="bars" id="bars"></div>
+            <p class="legend"><span>Misses</span><span>Wrong items</span><span>Empty taps lost</span></p>
+            <p id="advice" role="status"></p>
+          </div>
+        </div>
+        <details class="how">
+          <summary>Check the counts and assumptions</summary>
+          <div class="numbers">
+            <table>
+              <caption id="requests"></caption>
+              <thead>
+                <tr>
+                  <th scope="col">Rule</th>
+                  <th scope="col">Right</th>
+                  <th scope="col">Wrong</th>
+                  <th scope="col">Miss</th>
+                  <th scope="col">Acted on blank</th>
+                </tr>
+              </thead>
+              <tbody id="stats"></tbody>
+            </table>
+          </div>
+          <p>
+            The samples are generated points, not observed player habits. We tested 33 rules. We chose
+            these three before trying new layouts. First match failed the order test, so it stays out of
+            the comparison. The cost adds weighted target errors per 100 requests to weighted triggers
+            for the number of empty taps you set. Compare a single layout with the total before choosing.
+          </p>
+          <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/choice"
+            >Read the plan, results and correction <svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <nav class="width" aria-label="More">
+        <a class="brand" href="../"
+          ><img src="../mark.svg" width="26" height="26" alt="" />Realism Lab</a
+        >
+        <a href="../library/?q=selection">Source notes</a>
+        <a
+          href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/selection.md"
+          >Picker guide <svg aria-hidden="true"><use href="#out" /></svg
+        ></a>
+      </nav>
+    </footer>
+  </body>
+</html>
