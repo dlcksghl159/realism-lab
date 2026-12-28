@@ -1,0 +1,53 @@
+# Can I get back with the same device?
+
+Use this when a menu looks right in a screenshot but a player cannot undo a step, reach a button or see where the next input will go. Inspect [one action and its owner](controls.md) first if two handlers fire.
+
+## Find the first wrong step
+
+Use the smallest problematic input route. For instance, start on Help, press Up to reach the wide Play button, then Down. If Watch now has focus, all three buttons may pass a reachability test. The missed expectation was the return trip. Decide whether the group needs fixed neighbors, a remembered column or a deliberately consistent default. Ask the player where they expected to land before showing the change.
+
+- **One owner per device.** Keep a stack of player, active layer, last control ID and scroll position. Opening a modal suspends the parent. Release held gameplay actions and movement. Keep controller ownership through device changes until an explicit handoff. In local multiplayer, scope focus and pause per player where appropriate.
+- **Enter on a visible, safe choice.** Use the actual landing control, including when the intended default would start below the fold. On close, restore the caller by stable ID, reveal it in its scroll area, then fall back to a surviving sibling or the heading if necessary. Preserve focus through changes to label, count and device glyph.
+- **Separate navigation from editing.** A horizontal slider can own Left and Right. Offer Up, Down or a clear Done action to escape even at both limits. Give modal key capture a way back that cannot be rebound inside it. Confirm swaps and destructive choices. Stop a held button from activating the next layer.
+- **Reveal focus in motion.** Inspect the full focused rectangle plus indicator after scrolling, and during easing. Account for sticky headings, overscan, the virtual keyboard and partially clipped lists. A hover highlight alone disappears when the mouse stops moving. Do not let a parked cursor steal selection.
+- **Keep a sequential route.** Check every essential action without a pointer or analog precision. Include a long list, the last row, an empty state, a disabled item, disconnected pad and a closed dialog reopened at increased text size. Test the actual controls through resume and retry.
+
+## Check the graph
+
+On a layout change, give [focus.mjs](../scripts/focus.mjs) the enabled items of one finite scope in reading order. Use consistent top-left rectangles in content space, including offscreen scroll targets. For virtual lists, model logical neighbors first, then materialize and reveal the chosen row. Recompute geometry after text or resolution changes. Keep each player's state separate.
+
+```js
+import { focusMap, MenuStick } from './scripts/focus.mjs'
+
+const map = focusMap([
+  { id: 'play', x: 0, y: 0, width: 240, height: 64 },
+  { id: 'watch', x: 0, y: 80, width: 112, height: 48 },
+  { id: 'help', x: 128, y: 80, width: 112, height: 48 }
+])
+const { unreachable, noReturn } = map.audit('play')
+const step = map.walk('help', 'up')
+const back = map.walk(step.to, 'down', step)
+console.assert(back.to === 'help')
+const stick = new MenuStick()
+stick.step(0, 0, 0)
+console.assert(stick.step(0, -1, 50) === 'up')
+```
+
+`move(id, direction)` ranks gaps between rectangles and centre offsets with a penalty for changing lanes. Ties use the supplied order. `links: { up: 'play', left: null }` forces Up and reserves Left. The host must still edit the value. `next` and `previous` cycle independently. Choose wrapping per context. A list that loads more items at the end may need an explicit boundary.
+
+`walk` optionally remembers just the last directional step. An immediate reversal can return to its source unless the destination reserves that direction. Drop history on a blocked step, activation, drag, pointer selection, sequential move, scope change or reflow. This rule can make the same direction depend on arrival. Avoid it when fixed spatial correspondence matters more, such as a grid of equipment slots.
+
+`audit` walks static edges from the entry, then reversed edges to find controls that cannot return. Test arrows alone before adding a sequential fallback. For history-dependent behavior, visit states of (previous ID, current ID, incoming arrow), plus fresh entries. Search back from every state focused on the original entry. Record unreachable items, trapped states and failed immediate reversals separately. [A worked example with two baselines](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/navigation.md) includes a case where changing the geometry score increased one-way steps.
+
+`MenuStick.step(x, y, milliseconds)` reads a normalized stick with Down positive. After `reset()` it waits for neutral. Use a higher threshold to engage than to release. Limit repeats to one per poll after a stall. Filter held buttons separately. On disconnect, stop movement and provide a way to resume with another device. Test drift and repeated diagonal input on hardware.
+
+## Where to look in the engine
+
+| Host | First check |
+| --- | --- |
+| [Godot Control](https://docs.godotengine.org/en/4.4/tutorials/ui/gui_navigation.html) | Set initial focus after controls enter the tree. Inspect directional neighbors separately from Next and Previous. Recheck on hide. |
+| [Unity uGUI](https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/script-SelectableNavigation.html) | Visualize Selectable links. Try Explicit around sliders, mixed size tiles and ragged rows. Inspect the selected object on enable. |
+| [Unreal CommonUI](https://dev.epicgames.com/documentation/en-us/unreal-engine/input-fundamentals-for-commonui-in-unreal-engine) | Check the active widget's desired focus target and input configuration. Verify the owning player after popping the layer. |
+| [Web dialog](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog) | Use native controls, label the modal, check Tab and Escape, then test controller polling separately. [Gamepad API](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API) |
+
+Use [Xbox UI navigation](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/112) and [Android controller design](https://developer.android.com/games/sdk/game-controller/essential-design-considerations) to plan the route. A graph cannot tell whether the player can read a label, predict a move or recognize focus. Test those with people using their preferred devices.

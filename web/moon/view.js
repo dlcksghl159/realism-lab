@@ -10,6 +10,7 @@ import turning from './turn.glsl'
 import dials from './dials.glsl'
 import { board, sync } from './chart.js'
 import { solids } from './dial.js'
+import { displayBell } from './chime.js'
 import { Lens } from './lens.js'
 import vertexShader from './forge.vert.glsl'
 import fragment from './forge.frag.glsl'
@@ -98,6 +99,7 @@ export class View {
     this.cam = new T.PerspectiveCamera(33, 1, 0.12, 310)
     this.uniforms = {
       orb: prop(0),
+      bellSize: prop(0),
       yaw: prop(new T.Vector2()),
       castTurn: prop(1),
       night: prop(1),
@@ -125,7 +127,7 @@ export class View {
     // Decode linearly sampled textures before creating the graphics context.
     const assets = await Promise.all([
       surfaces(update),
-      ...['wings', 'stage', 'globe', 'room'].map(async (name) => {
+      ...['wings', 'stage', 'globe', 'room', 'chime'].map(async (name) => {
         const decoded = await model(name)
         update(name)
         return decoded
@@ -135,7 +137,7 @@ export class View {
     view.init(assets)
     return view
   }
-  init([maps, bug, stage, globe, room]) {
+  init([maps, bug, stage, globe, room, bell]) {
     const u = this.uniforms
     Object.assign(u, maps, board())
     this.shadow = new Penumbra(u)
@@ -151,6 +153,10 @@ export class View {
       k.startsWith('Warden') ? this.watches[Number(k.at(-1))] : this.floor,
     )
     this.scene.add(this.stage.root)
+    this.chime = assemble(bell, this.floor)
+    this.chimeAge = -1
+    this.chime.root.visible = false
+    this.scene.add(this.chime.root)
     this.globe = assemble(globe, this.floor)
     this.scene.add(this.globe.root)
     this.room = assemble(room, material(u, { ROOM: 1 }))
@@ -172,6 +178,7 @@ export class View {
   state(game) {
     this.sky(clockState(game), game.clock / 120)
     sync(this.uniforms, game)
+    this.chimeAge = game.bell ? game.clock - 1 - game.bell.at : -1
     this.uniforms.yaw.value.set(game.eyes[0].angle, game.eyes[1].angle)
     for (let i = 0; i < 2; i++) this.stage.pieces['Warden' + i].rotation.y = -game.eyes[i].angle
   }
@@ -184,6 +191,7 @@ export class View {
     body.feet.forEach((foot, i) => u.pads.value[i].fromArray(foot.foot))
   }
   draw() {
+    displayBell(this.chime, this.uniforms, this.chimeAge)
     this.shadow.draw(this.renderer, this.scene, this.actor.root.position)
     this.gloss.draw(this.renderer, this.scene, this.cam, this.stage.pieces.Face, this.lens.target)
     this.lens.draw(this.scene, this.cam)

@@ -174,3 +174,19 @@
     min-height: 1.9em;
   }
 }
+
+@media (max-height: 560px) and (max-width: 588px) and (min-aspect-ratio: 1/1) {
+  #optics {
+    left: 56.5%;
+    width: 65vw;
+  }
+  .filters {
+    right: calc(100% + 0.47rem);
+  }
+  #optics .filters button {
+    padding: 0 0.48em;
+  }
+  #optics .lenses button {
+    font-size: 0.95em;
+  }
+}

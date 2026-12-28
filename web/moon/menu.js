@@ -59,8 +59,9 @@ export function menu(api, plan) {
     } else if (name() === 'win') {
       api.command('menu')
     } else {
+      const from = name()
       reset()
-      api.returned()
+      api.returned(from)
     }
   }
   function save() {

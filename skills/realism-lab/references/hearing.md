@@ -59,6 +59,10 @@ console.assert(chooseArrival([], 'south', 50) === null)
 
 An excessive margin can keep a door forever. Sweep past the tie in both directions and measure switches, wrong directions and time to settle. A caption can stay on a valid opening while audio crossfades. A continuously rotated arrow can point into the wall between the openings. Check the ray from the actual camera. A one-shot event needs no previous opening.
 
+## Check a moving source
+
+For a lure, thrown object or player-made noise, [separate placement time and position](actors.md#does-a-distraction-help). Test a preview at the range limit, then inspect the point actually sampled after movement. Use a distance budget to describe reach. Show delivery separately after any state or priority gate.
+
 ## Render and caption
 
 - For the guard, project from the agent's ear and facing. For a player-facing cue, choose the character or camera listener deliberately. `direction(listener, forwardXZ, measuredPoint)` assumes +Y up, so facing +X puts +Z to the right. A camera facing −Z has +X on the right. Convert units, axes and handedness at the boundary. Handle a vertical camera by choosing a stable horizontal heading.

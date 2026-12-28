@@ -67,6 +67,44 @@ try {
   await browser.close()
 }
 
+function recovery(graph, items, start) {
+  const arrow = ['up', 'right', 'down', 'left']
+  const token = (to, edge) => to + ':' + (edge?.from ?? '*') + ':' + (edge?.dir ?? '*')
+  const todo = [[start, null]]
+  const reverse = new Map()
+  const toStart = new Set(),
+    reached = new Set()
+  for (const [node, prior] of todo) {
+    const key = token(node, prior)
+    if (reached.has(key)) continue
+    reached.add(key)
+    if (node === start) toStart.add(key)
+    for (const dir of arrow) {
+      const edge = graph.walk(node, dir, prior)
+      const step = [edge.to, edge.to === node ? null : edge]
+      const dest = token(...step)
+      if (!reverse.has(dest)) reverse.set(dest, [])
+      reverse.get(dest).push(key)
+      todo.push(step)
+    }
+  }
+  for (const key of toStart) for (const before of reverse.get(key) ?? []) toStart.add(before)
+  let failed = 0
+  for (let i = 0; i < items.length; i++) {
+    for (let k = 0; k < 4; k++) {
+      const edge = graph.walk(String(i), arrow[k])
+      if (edge.to !== edge.from && graph.walk(edge.to, arrow[(k + 2) % 4], edge).to !== edge.from)
+        failed++
+    }
+  }
+  return [
+    reached.size,
+    reached.size - toStart.size,
+    items.length - new Set(todo.map((t) => t[0])).size,
+    failed,
+  ]
+}
+
 for (const row of output.menus) {
   const graph = focusMap(
     row.items.map(([name, x, y, width, height], j) => ({
@@ -78,6 +116,7 @@ for (const row of output.menus) {
       links: name === 'value' ? { left: null, right: null } : null,
     })),
   )
+  row.history = recovery(graph, row.items, String(row.entry))
   const audit = graph.audit(String(row.entry))
   row.unreachable = audit.unreachable.map(Number)
   row.noReturn = audit.noReturn.map(Number)
@@ -86,11 +125,17 @@ for (const row of output.menus) {
 }
 for (const key of modes) {
   const rows = output[key]
-  const path = new URL(key + '-runs.json.gz', import.meta.url)
+  const path = new URL((key === 'menus' ? 'menus' : 'messages') + '-runs.json.gz', import.meta.url)
   const data = JSON.stringify(rows)
   if (process.argv.includes('--write')) {
     assert(engine === 'chromium')
     writeFileSync(path, gzipSync(data, { level: 9 }))
+  }
+  if (process.argv.includes('--report')) {
+    const { mkdirSync } = await import('node:fs')
+    const dest = new URL('../../.local/qa/menu/' + engine + '/', import.meta.url)
+    mkdirSync(dest, { recursive: true })
+    writeFileSync(new URL(key + '.json.gz', dest), gzipSync(data))
   }
   if (process.argv.includes('--check'))
     assert(gunzipSync(readFileSync(path)).toString() === data, 'Layout changed')

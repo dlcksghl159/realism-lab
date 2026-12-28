@@ -71,6 +71,14 @@ console.assert(guard.step(41, 1, [seen]).goal === null)
 
 Convert an XY floor to the chosen pair of axes at the boundary. C# and C++ are language samples. Adapt them to the project's authority, physics and lifecycle. Validate messages before using them.
 
+## Does a distraction help?
+
+When an ability is supposed to draw attention away, save one ordinary approach. Replay without it, once early and once late. Hold movement input, guard seed, starting pose and other tools fixed. Count a listener only after a report arrives. Log the point, first turn, next sight contact, decisions available to the player and the final outcome. Stop at termination. A capture before a bell rings is a loss without a delivered ring.
+
+A later drop on a moving character changes the place too. Run two diagnostic replays using the early position with late delivery and the late position with early delivery. Label these as interventions. In the ordinary runs compare wins gained and wins lost against doing nothing, by route and patrol phase. Test a neighboring tick, both sides of a doorway and a simultaneous higher-priority event. A guard turning toward a lure can sweep another path on the way back.
+
+Preview reach only if the game should disclose it. Use the actual propagation query and the position where the action will resolve. Distinguish **can hear** from **heard**, especially through invulnerability or interrupt windows. If exact ranges would spoil a hidden enemy, offer an approximate radius, a learnable response or a practice mode. Before tuning difficulty, ask people to predict the response and try a different route after a failure. [A crossed comparison and a 0.9 mm boundary](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/timing.md) · [Sound paths](hearing.md)
+
 ## Further reading
 
 [Search after loss](https://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter27_Looking_for_Trouble_Making_NPCs_Search_Realistically.pdf), [visual certainty](https://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter04_Vision_Zones_and_Object_Identification_Certainty.pdf), [player-facing awareness](https://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter28_Modeling_Perception_and_Awareness_in_Tom_Clancy%27s_Splinter_Cell_Blacklist.pdf) and [additional channels](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103).

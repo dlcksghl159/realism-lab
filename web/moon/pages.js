@@ -1,4 +1,5 @@
 import { actions, settings } from './prefs.js'
+import { timing, runName } from './replay.js'
 import { modes } from './night.js'
 import { marks, map } from './map.js'
 import { sites } from './dial.js'
@@ -49,7 +50,7 @@ function about(plan, which) {
     ) +
     `<div class="lesson">${marks.map((name, i) => '<span>' + icon(name) + (i === 3 ? 'Home' : sites[i].name) + '</span>').join('')}</div>` +
     note(
-      'Hide behind objects or step out of the light before the eye fills. Brass carries sound farther. Leave a bell and slip away quietly before it rings.',
+      'Hide behind objects or step out of the light before the eye fills. Brass carries sound farther. Check bell range on the desk map. Leave a bell and slip away before it rings. Owls ignore sounds while you wind and during Safe.',
     ) +
     devices +
     list(
@@ -129,6 +130,27 @@ export function pages(api, plan, page, extra) {
   const title = () => button('leave', 'Title screen', 'plain')
   const snap = () => button('photo', icon('lens') + 'Photo mode', 'pin')
   const menu = () => button('menu', 'Title screen', 'plain')
+  const drop = timing(api.tour())
+  const edit = () =>
+    drop ? '<a class="pin" href="../moonwinder.html?drop=' + drop + '#bell">Change timing</a>' : ''
+  if (drop && (page === 'caught' || page === 'win')) {
+    const result =
+      page === 'caught' ? api.found() + ' owl caught the beetle.' : 'All three moons are home.'
+    return [
+      page === 'caught' ? 'Spotted' : 'Run complete',
+      note(result) +
+        list(
+          ['Run', runName(drop)],
+          ['Time on the desk', writtenTime(game.elapsed)],
+          ['Alerts', game.warnings],
+        ) +
+        pile(
+          main('repeat', 'Watch again'),
+          inline(edit(), snap()),
+          inline(button('start', 'Play', 'plain'), menu()),
+        ),
+    ]
+  }
   switch (page) {
     case 'watch':
       return [
@@ -172,7 +194,9 @@ export function pages(api, plan, page, extra) {
               button('help', icon('help') + 'How to play', 'pin'),
               button('settings', icon('options') + 'Settings', 'pin'),
             ),
-            api.tour() ? menu() : inline(button('resetRun', 'Start over', 'plain'), title()),
+            api.tour()
+              ? inline(edit(), menu())
+              : inline(button('resetRun', 'Start over', 'plain'), title()),
           ),
       ]
     case 'help':

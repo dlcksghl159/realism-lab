@@ -20,12 +20,77 @@ plane_score = import_module("plane_score")
 stride_score = import_module("stride_score")
 tripod_score = import_module("tripod_score")
 wall_score = import_module("wall_score")
+menus_score = import_module("menus_score")
+messages_score = import_module("messages_score")
+pulse_score = import_module("pulse_score")
+timing_score = import_module("timing_score")
 
 sys.path.pop(0)
 
 
 def take(name):
     return json.loads(gzip.decompress((HERE / f"{name}-runs.json.gz").read_bytes()))
+
+
+class Distraction(unittest.TestCase):
+    def test_swapped_source_with_same_timestamp(self):
+        data = take("timing")
+        row = data["rows"][1]
+        row["wait"]["from"] = row["later"]["from"]
+        with self.assertRaises(AssertionError):
+            timing_score.score(data)
+
+    def test_censored_rings(self):
+        run = next(
+            r["later"]
+            for r in take("timing")["rows"]
+            if r["later"]["end"] <= 270 and "check" not in r["later"]
+        )
+        self.assertFalse(run["rings"])
+        run["rings"] = [[270, 1]]
+        with self.assertRaises(AssertionError):
+            timing_score.verify(run, "west", 90, False)
+
+
+class Menus(unittest.TestCase):
+    def test_slider_owns_the_return(self):
+        items = [["value", 100, 0, 80, 30], ["previous", 0, 0, 40, 30]]
+        edges = menus_score.graph(items, True)
+        self.assertEqual(menus_score.audit(edges, 1), ([], [0]))
+        self.assertEqual(menus_score.branch(items, edges, 1), (3, 2, 0, 1))
+        items[0][0] = "item"
+        with_button = menus_score.graph(items, True)
+        self.assertEqual(menus_score.branch(items, with_button, 1), (4, 0, 0, 0))
+
+    def test_menu_fresh_return_graph(self):
+        rows = take("menus")
+        row = next(r for r in rows if r["key"] == "photo")
+        row["history"][1] += 1
+        with self.assertRaises(AssertionError):
+            menus_score.score(rows)
+
+    def test_hud_geometry_cannot_drop_a_role(self):
+        rows = take("messages")
+        row = next(r for r in rows if r["kind"] == "both")
+        action = next(t for t in row["items"] if t[0] == "action")
+        action[1:] = next(t for t in row["items"] if t[0] == "caption")[1:]
+        self.assertIn("action vs caption", list(messages_score.issues(row)))
+        self.assertEqual(messages_score.score(rows)["flagged"], 1)
+        row["items"].remove(action)
+        with self.assertRaises(AssertionError):
+            messages_score.score(rows)
+
+    def test_two_fingers_with_overlapping_square_bounds(self):
+        stick = ["stick", 0, 0, 640, 640]
+        self.assertFalse(messages_score.conflict(stick, ["use", 510, 510, 640, 640]))
+        self.assertTrue(messages_score.conflict(stick, ["use", 400, 400, 640, 640]))
+
+    def test_pulse_checks_edits_independently_of_the_win(self):
+        rows = take("pulse")
+        case = next(r for r in rows if r["latest"]["changed"])
+        case["latest"]["changed"].pop()
+        with self.assertRaises(AssertionError):
+            pulse_score.score(rows)
 
 
 class Locomotion(unittest.TestCase):
@@ -121,9 +186,7 @@ class Locomotion(unittest.TestCase):
             ("shoe", 0.101),
         ]:
             data = deepcopy(raw)
-            row = next(
-                r for r in data["rows"] if r["seed"] == 769 and r["cadence"] == 15 and r["tuck"]
-            )
+            row = next(r for r in data["rows"] if r["seed"] == 769 and r["cadence"] == 15 and r["tuck"])
             row[field] = limit
             out = actor_score.score(data)
             self.assertFalse(out["groups"][5]["passed"])

@@ -42,9 +42,7 @@ def spin(axis, theta):
     v = norm(np.asarray(axis, float))
     x, y, z = v
     c, s = np.cos(theta), np.sin(theta)
-    return (
-        c * AXIS + (1 - c) * np.outer(v, v) + s * np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
-    )
+    return c * AXIS + (1 - c) * np.outer(v, v) + s * np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
 
 
 def bezier(a, b, c, d, n=21):
@@ -80,7 +78,7 @@ class Bench(Studio):
         with self.frame(at, axes, part=key):
             yield self
 
-    def lathe(self, at, profile, material, n=32, axis=Y, ref=X):
+    def lathe(self, at, profile, material, n=32, axis=Y, ref=X, joins=()):
         """Profile follows the visible cross section, bottom to top on the outside."""
         coords = np.array(profile, float)
         a = angles(n)
@@ -98,6 +96,17 @@ class Bench(Studio):
             valid = np.flatnonzero(np.linalg.norm(d, axis=1) > 1e-10)
             pos = np.stack((p[valid], p[valid + 1]), axis=1)
             normal = np.broadcast_to(ns[valid, None, :, :], pos.shape)
+            if joins:
+                # Interpolate unit normals from the two chord midpoints. A long
+                # chord gets less weight at the shared endpoint. Preserve lips.
+                h = np.linalg.norm(d, axis=1)
+                indices = {key: i for i, key in enumerate(valid)}
+                normal = normal.copy()
+                for k in joins:
+                    if not (k - 1 in indices and k in indices):
+                        raise ValueError("Join two consecutive profile edges")
+                    middle = norm(ns[k - 1] * h[k] + ns[k] * h[k - 1])
+                    normal[indices[k - 1], 1] = normal[indices[k], 0] = middle
             start = np.arange(len(valid))[:, None, None, None] * 2 * (n + 1)
             faces = np.array([[0, 1, n + 1], [1, n + 2, n + 1]]) + np.arange(n)[:, None, None]
             self.surface(pos, normal, faces[None, ...] + start, material)
@@ -142,9 +151,7 @@ class Bench(Studio):
             self.oval(Y * (depth * 0.56), [r * 0.765, depth * 0.41, r * 0.765], mat, n, 8)
             self.loop(Y * (depth * 0.64), r * 0.87, 0.038 * r, Y, LIGHT, n, 6)
 
-    def cog(
-        self, p, teeth, module, depth, hub, material=GOLD, inner=0, spokes=0, phase=0, axis=Y
-    ):
+    def cog(self, p, teeth, module, depth, hub, material=GOLD, inner=0, spokes=0, phase=0, axis=Y):
         """External wheel. Involute flanks above the root with straight root relief."""
         pitch = teeth * module * 0.5
         base = pitch * np.cos(np.deg2rad(20))
@@ -194,9 +201,7 @@ class Bench(Studio):
             vn = norm(np.cross(v[:, 1] - v[:, 0], Y))
             tri = np.arange(len(v))[:, None, None] * 4 + np.array([[0, 1, 2], [1, 3, 2]])
             self.surface(v, np.broadcast_to(vn[:, None, :], v.shape), tri, tint(material, 0.79))
-            self.lathe(
-                [0, 0, 0], [(h, hole), (-h, hole)], tint(material, 0.78), max(32, teeth * 2)
-            )
+            self.lathe([0, 0, 0], [(h, hole), (-h, hole)], tint(material, 0.78), max(32, teeth * 2))
             if spokes:
                 self.washer([0, 0, 0], hub * 1.95, hub, depth * 1.25, material, 24, b=bv)
                 for i in range(spokes):

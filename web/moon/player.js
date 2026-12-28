@@ -1,4 +1,5 @@
 import { pilot, paths } from '../../studies/moon/crossings.mjs'
+import { timing, moment } from './replay.js'
 import { Night } from './night.js'
 import { sites } from './dial.js'
 import { View } from './view.js'
@@ -82,8 +83,9 @@ const api = {
   capturePad: (e) => dialogs.capturePad(e),
   mapOpen: () => dialogs.name() === 'map',
   canScreen: () => document.fullscreenEnabled,
-  returned() {
-    if (scene === 'title') focus(byId('begin'))
+  returned(from) {
+    if (scene === 'title')
+      focus((from && front.querySelector('[data-cmd="' + from + '"]')) || byId('begin'))
     else if (scene === 'play') canvas.focus({ preventScroll: true })
     dirty = true
   },
@@ -227,6 +229,7 @@ function command(cmd) {
     fx.wake()
     apply()
   } else if (cmd === 'menu') switchTo('title', portrait())
+  else if (cmd === 'repeat' && timing(tour)) run('play', tour)
   else if (cmd === 'retry') switchTo('play', game.retry())
   else if (cmd === 'restart') run(game.mode)
   else if (cmd.startsWith('run-')) run(cmd.slice(4))
@@ -271,9 +274,7 @@ function advance(ms) {
   }
   ticks = schedule.advance(ms, (edit) => {
     if (game.finish) return
-    const request = path
-      ? { ...path(), bell: game.clock === (tour === 'early' ? 0 : tour === 'late' ? 90 : -1) }
-      : edit
+    const request = path ? { ...path(), bell: game.clock === moment(tour) } : edit
     const events = game.step(request)
     voices(game, events, fx.play)
     for (const event of events) {
@@ -395,11 +396,11 @@ canvas.addEventListener('webglcontextlost', (e) => {
 async function open() {
   let count = 0
   view = await View.load(canvas, () => {
-    const portion = ++count / 14
+    const portion = ++count / 15
     begin.style.setProperty('--progress', String(portion))
     write(
       byId('load'),
-      count === 14 ? 'Lighting the desk' : 'Loading · ' + Math.round(portion * 96) + '%',
+      count === 15 ? 'Lighting the desk' : 'Loading · ' + Math.round(portion * 96) + '%',
     )
   })
   if (failed) return false
@@ -415,9 +416,15 @@ async function open() {
   view.renderer.debug.onShaderError = () => {
     throw Error('Shader compilation failed')
   }
+  const drop = timing(query.get('drop'))
+  if (drop) run('play', drop)
   render()
   if (failed) return false
   canvas.hidden = false
+  if (drop) {
+    api.returned()
+    if (document.hidden || still()) dialogs.handle('pause')
+  }
   byId('poster').hidden = true
   write(byId('load'), 'Play')
   front.querySelectorAll('button:disabled').forEach((btn) => (btn.disabled = false))
@@ -455,7 +462,8 @@ window.render_game_to_text = () =>
     x: game.root.x,
     z: game.root.z,
     yaw: game.root.yaw,
-    target: sites[target()],
+    target: sites[game.reach ? game.next : target()],
+    tracked: sites[target()],
     moons: game.keys,
     lock: game.lock,
     wind: game.wind,

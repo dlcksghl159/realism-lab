@@ -19,6 +19,7 @@ function cost(a, b, axis, sign) {
 export function focusMap(items) {
   if (!items.length) throw RangeError('Empty scope')
   const edges = new Map()
+  const explicit = new Map()
   const rects = items.map(({ id, x, y, width, height }) => {
     if (typeof id !== 'string' || !id || edges.has(id)) throw RangeError('Use distinct names')
     if (
@@ -31,6 +32,7 @@ export function focusMap(items) {
   })
   items.forEach(({ id, links }, i) => {
     const row = edges.get(id)
+    explicit.set(id, new Set(Object.keys(links ?? {})))
     const n = items.length
     row.next = items[(i + 1) % n].id
     row.previous = items[(i + n - 1) % n].id
@@ -57,6 +59,21 @@ export function focusMap(items) {
     if (!row || !Object.hasOwn(row, dir)) throw RangeError('Unknown item or direction')
     return row[dir]
   }
+  // Optional one-step memory. Keep the result only across consecutive arrow
+  // moves in the same layout. Explicit neighbors and slider ownership win.
+  function walk(id, dir, previous = null) {
+    const regular = move(id, dir)
+    const k = directions.indexOf(dir)
+    const reverse =
+      k >= 0 &&
+      previous?.to === id &&
+      previous.dir === directions[(k + 2) % 4] &&
+      previous.from !== id &&
+      edges.has(previous.from) &&
+      !explicit.get(id).has(dir)
+    return { from: id, to: reverse ? previous.from : regular, dir }
+  }
+
   // Only arrows by default. Test the recovery route separately.
   function audit(start, steps = directions) {
     if (!edges.has(start)) throw RangeError('Unknown entry')
@@ -74,7 +91,7 @@ export function focusMap(items) {
     }
     return { unreachable: missing(forward), noReturn: missing(reverse) }
   }
-  return { move, audit }
+  return { move, walk, audit }
 }
 
 /** After changing input owners wait for a neutral sample. Time in milliseconds.

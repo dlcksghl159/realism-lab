@@ -43,6 +43,18 @@ export const focus = (el) => {
 }
 export const candidates = (root) =>
   all('a[href],button:enabled,input:enabled', root).filter((el) => el.getClientRects().length > 0)
+let lastMove
+if (typeof document !== 'undefined') {
+  for (const event of ['click', 'pointerdown', 'focusin', 'resize']) {
+    window.addEventListener(
+      event,
+      () => {
+        lastMove = null
+      },
+      true,
+    )
+  }
+}
 export function aim(root, dir, fallback) {
   const targets = candidates(root)
   const here = targets.indexOf(document.activeElement)
@@ -51,6 +63,7 @@ export function aim(root, dir, fallback) {
   const current = targets[here]
   const across = dir === 'left' || dir === 'right'
   if (across && current.type === 'range') {
+    lastMove = null
     if (dir === 'left') current.stepDown()
     else current.stepUp()
     current.dispatchEvent(new Event('input', { bubbles: true }))
@@ -58,10 +71,26 @@ export function aim(root, dir, fallback) {
   }
   const bounds = targets.map((t, i) => {
     const { x, y, width, height } = t.getBoundingClientRect()
-    return { id: String(i), x, y, width, height }
+    const host = t.closest('#contents')
+    return {
+      id: String(i),
+      x: x + (host?.scrollLeft ?? 0),
+      y: y + (host?.scrollTop ?? 0),
+      width,
+      height,
+      links: t.type === 'range' ? { left: null, right: null } : null,
+    }
   })
-  const target = focusMap(bounds).move(String(here), dir)
-  focus(targets[Number(target)])
+  const previous =
+    lastMove?.owner === root &&
+    lastMove.target === current &&
+    lastMove.source === targets[Number(lastMove.edge.from)]
+      ? lastMove.edge
+      : null
+  const edge = focusMap(bounds).walk(String(here), dir, previous)
+  const target = targets[Number(edge.to)]
+  focus(target)
+  lastMove = { owner: root, source: current, target, edge }
 }
 
 export function bindScreen() {

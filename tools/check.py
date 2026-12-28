@@ -130,6 +130,9 @@ CHECKS = (
     "studies/moon/polish_score.py",
     "studies/moon/framing_score.py",
     "studies/moon/pulse_score.py",
+    "studies/moon/menus_score.py",
+    "studies/moon/messages_score.py",
+    "studies/moon/timing_score.py",
 )
 
 

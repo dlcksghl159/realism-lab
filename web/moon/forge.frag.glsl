@@ -17,6 +17,7 @@ uniform float sun;
 uniform float ambient;
 uniform float vision;
 uniform float accent;
+uniform float bellSize;
 
 varying vec3 vP;
 varying vec3 vN;
@@ -199,6 +200,11 @@ void main(){
  float floorAO=1.;
 #ifndef ACTOR
  if(P.y<.18)floorAO=footShade();
+ if(kind==20. && bellSize>.001){
+   float dBell=length(P.xz-soundAt.xy)/bellSize;
+   floorAO*=.13+.87*smoothstep(.52,.96,dBell);
+   emit*=smoothstep(.69,.87,dBell);
+ }
 #endif
  float var=min(.035,curve*.026)*normalFilter;
  rough=clamp(rough,.105,.96);

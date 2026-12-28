@@ -1,3 +1,4 @@
+import { runName } from './replay.js'
 import { sites, range, degrees } from './dial.js'
 import { windTime } from './night.js'
 import { byId, all, icon, write, announce, changeIcon } from './ui.js'
@@ -60,10 +61,7 @@ export function indicators(plan) {
       .join('')
   }
   function reset(tour) {
-    write(
-      watch.firstElementChild,
-      'Run · ' + (tour === 'early' ? 'Bell at start' : tour === 'late' ? 'Bell at 0.75 s' : 'No bell'),
-    )
+    write(watch.firstElementChild, 'Run · ' + runName(tour))
     notice = subtitle = null
     legend(tour)
     caption.hidden = cue.hidden = action.hidden = alert.hidden = pace.hidden = true

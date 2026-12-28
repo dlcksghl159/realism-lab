@@ -1,0 +1,566 @@
+{
+  "panel": {
+    "rows": 576,
+    "results": {
+      "none": {
+        "wins": 171,
+        "warnings": 875,
+        "delivered": 0,
+        "on_first": {
+          "no_ring": 576
+        }
+      },
+      "first": {
+        "wins": 105,
+        "warnings": 830,
+        "delivered": 3198,
+        "on_first": {
+          "3": 576
+        }
+      },
+      "later": {
+        "wins": 142,
+        "warnings": 784,
+        "delivered": 2155,
+        "on_first": {
+          "1": 127,
+          "no_ring": 57,
+          "3": 392
+        }
+      },
+      "wait": {
+        "wins": 115,
+        "warnings": 846,
+        "delivered": 2408,
+        "on_first": {
+          "3": 519,
+          "no_ring": 57
+        }
+      },
+      "move": {
+        "wins": 131,
+        "warnings": 771,
+        "delivered": 2800,
+        "on_first": {
+          "1": 144,
+          "3": 432
+        }
+      }
+    },
+    "pairs": {
+      "none first": {
+        "gained": 22,
+        "lost": 88,
+        "both": 83,
+        "neither": 383
+      },
+      "none later": {
+        "gained": 32,
+        "lost": 61,
+        "both": 110,
+        "neither": 373
+      },
+      "first later": {
+        "gained": 37,
+        "lost": 0,
+        "both": 105,
+        "neither": 434
+      },
+      "first wait": {
+        "gained": 10,
+        "lost": 0,
+        "both": 105,
+        "neither": 461
+      },
+      "move later": {
+        "gained": 12,
+        "lost": 1,
+        "both": 130,
+        "neither": 433
+      },
+      "first move": {
+        "gained": 26,
+        "lost": 0,
+        "both": 105,
+        "neither": 445
+      },
+      "wait later": {
+        "gained": 27,
+        "lost": 0,
+        "both": 115,
+        "neither": 434
+      }
+    },
+    "interaction": [
+      0,
+      1,
+      573,
+      2,
+      0
+    ]
+  },
+  "routes": {
+    "west": {
+      "rows": 144,
+      "results": {
+        "none": {
+          "wins": 46,
+          "warnings": 206,
+          "delivered": 0,
+          "on_first": {
+            "no_ring": 144
+          }
+        },
+        "first": {
+          "wins": 0,
+          "warnings": 267,
+          "delivered": 796,
+          "on_first": {
+            "3": 144
+          }
+        },
+        "later": {
+          "wins": 27,
+          "warnings": 207,
+          "delivered": 253,
+          "on_first": {
+            "1": 127,
+            "no_ring": 17
+          }
+        },
+        "wait": {
+          "wins": 0,
+          "warnings": 269,
+          "delivered": 506,
+          "on_first": {
+            "3": 127,
+            "no_ring": 17
+          }
+        },
+        "move": {
+          "wins": 26,
+          "warnings": 205,
+          "delivered": 398,
+          "on_first": {
+            "1": 144
+          }
+        }
+      },
+      "pairs": {
+        "none first": {
+          "gained": 0,
+          "lost": 46,
+          "both": 0,
+          "neither": 98
+        },
+        "none later": {
+          "gained": 0,
+          "lost": 19,
+          "both": 27,
+          "neither": 98
+        },
+        "first later": {
+          "gained": 27,
+          "lost": 0,
+          "both": 0,
+          "neither": 117
+        },
+        "first wait": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 144
+        },
+        "move later": {
+          "gained": 2,
+          "lost": 1,
+          "both": 25,
+          "neither": 116
+        },
+        "first move": {
+          "gained": 26,
+          "lost": 0,
+          "both": 0,
+          "neither": 118
+        },
+        "wait later": {
+          "gained": 27,
+          "lost": 0,
+          "both": 0,
+          "neither": 117
+        }
+      },
+      "interaction": [
+        0,
+        1,
+        141,
+        2,
+        0
+      ]
+    },
+    "middle": {
+      "rows": 144,
+      "results": {
+        "none": {
+          "wins": 83,
+          "warnings": 277,
+          "delivered": 0,
+          "on_first": {
+            "no_ring": 144
+          }
+        },
+        "first": {
+          "wins": 105,
+          "warnings": 214,
+          "delivered": 788,
+          "on_first": {
+            "3": 144
+          }
+        },
+        "later": {
+          "wins": 105,
+          "warnings": 215,
+          "delivered": 482,
+          "on_first": {
+            "3": 126,
+            "no_ring": 18
+          }
+        },
+        "wait": {
+          "wins": 105,
+          "warnings": 215,
+          "delivered": 482,
+          "on_first": {
+            "3": 126,
+            "no_ring": 18
+          }
+        },
+        "move": {
+          "wins": 105,
+          "warnings": 214,
+          "delivered": 788,
+          "on_first": {
+            "3": 144
+          }
+        }
+      },
+      "pairs": {
+        "none first": {
+          "gained": 22,
+          "lost": 0,
+          "both": 83,
+          "neither": 39
+        },
+        "none later": {
+          "gained": 22,
+          "lost": 0,
+          "both": 83,
+          "neither": 39
+        },
+        "first later": {
+          "gained": 0,
+          "lost": 0,
+          "both": 105,
+          "neither": 39
+        },
+        "first wait": {
+          "gained": 0,
+          "lost": 0,
+          "both": 105,
+          "neither": 39
+        },
+        "move later": {
+          "gained": 0,
+          "lost": 0,
+          "both": 105,
+          "neither": 39
+        },
+        "first move": {
+          "gained": 0,
+          "lost": 0,
+          "both": 105,
+          "neither": 39
+        },
+        "wait later": {
+          "gained": 0,
+          "lost": 0,
+          "both": 105,
+          "neither": 39
+        }
+      },
+      "interaction": [
+        0,
+        0,
+        144,
+        0,
+        0
+      ]
+    },
+    "east": {
+      "rows": 144,
+      "results": {
+        "none": {
+          "wins": 42,
+          "warnings": 202,
+          "delivered": 0,
+          "on_first": {
+            "no_ring": 144
+          }
+        },
+        "first": {
+          "wins": 0,
+          "warnings": 156,
+          "delivered": 864,
+          "on_first": {
+            "3": 144
+          }
+        },
+        "later": {
+          "wins": 0,
+          "warnings": 186,
+          "delivered": 864,
+          "on_first": {
+            "3": 144
+          }
+        },
+        "wait": {
+          "wins": 0,
+          "warnings": 186,
+          "delivered": 864,
+          "on_first": {
+            "3": 144
+          }
+        },
+        "move": {
+          "wins": 0,
+          "warnings": 162,
+          "delivered": 864,
+          "on_first": {
+            "3": 144
+          }
+        }
+      },
+      "pairs": {
+        "none first": {
+          "gained": 0,
+          "lost": 42,
+          "both": 0,
+          "neither": 102
+        },
+        "none later": {
+          "gained": 0,
+          "lost": 42,
+          "both": 0,
+          "neither": 102
+        },
+        "first later": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 144
+        },
+        "first wait": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 144
+        },
+        "move later": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 144
+        },
+        "first move": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 144
+        },
+        "wait later": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 144
+        }
+      },
+      "interaction": [
+        0,
+        0,
+        144,
+        0,
+        0
+      ]
+    },
+    "north": {
+      "rows": 144,
+      "results": {
+        "none": {
+          "wins": 0,
+          "warnings": 190,
+          "delivered": 0,
+          "on_first": {
+            "no_ring": 144
+          }
+        },
+        "first": {
+          "wins": 0,
+          "warnings": 193,
+          "delivered": 750,
+          "on_first": {
+            "3": 144
+          }
+        },
+        "later": {
+          "wins": 10,
+          "warnings": 176,
+          "delivered": 556,
+          "on_first": {
+            "3": 122,
+            "no_ring": 22
+          }
+        },
+        "wait": {
+          "wins": 10,
+          "warnings": 176,
+          "delivered": 556,
+          "on_first": {
+            "3": 122,
+            "no_ring": 22
+          }
+        },
+        "move": {
+          "wins": 0,
+          "warnings": 190,
+          "delivered": 750,
+          "on_first": {
+            "3": 144
+          }
+        }
+      },
+      "pairs": {
+        "none first": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 144
+        },
+        "none later": {
+          "gained": 10,
+          "lost": 0,
+          "both": 0,
+          "neither": 134
+        },
+        "first later": {
+          "gained": 10,
+          "lost": 0,
+          "both": 0,
+          "neither": 134
+        },
+        "first wait": {
+          "gained": 10,
+          "lost": 0,
+          "both": 0,
+          "neither": 134
+        },
+        "move later": {
+          "gained": 10,
+          "lost": 0,
+          "both": 0,
+          "neither": 134
+        },
+        "first move": {
+          "gained": 0,
+          "lost": 0,
+          "both": 0,
+          "neither": 144
+        },
+        "wait later": {
+          "gained": 0,
+          "lost": 0,
+          "both": 10,
+          "neither": 134
+        }
+      },
+      "interaction": [
+        0,
+        0,
+        144,
+        0,
+        0
+      ]
+    }
+  },
+  "default": {
+    "west": {
+      "none": "won",
+      "first": "East",
+      "later": "won",
+      "wait": "East",
+      "move": "West"
+    },
+    "middle": {
+      "none": "won",
+      "first": "won",
+      "later": "won",
+      "wait": "won",
+      "move": "won"
+    },
+    "east": {
+      "none": "won",
+      "first": "East",
+      "later": "East",
+      "wait": "East",
+      "move": "East"
+    },
+    "north": {
+      "none": "West",
+      "first": "West",
+      "later": "West",
+      "wait": "West",
+      "move": "West"
+    }
+  },
+  "west": [
+    [
+      0,
+      15,
+      "East"
+    ],
+    [
+      16,
+      19,
+      "West"
+    ],
+    [
+      20,
+      29,
+      "East"
+    ],
+    [
+      30,
+      31,
+      "West"
+    ],
+    [
+      32,
+      52,
+      "East"
+    ],
+    [
+      53,
+      60,
+      "West"
+    ],
+    [
+      61,
+      83,
+      "East"
+    ],
+    [
+      84,
+      352,
+      "won"
+    ]
+  ]
+}

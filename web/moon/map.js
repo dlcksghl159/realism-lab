@@ -1,5 +1,6 @@
 import { warningTriangles } from '../../skills/realism-lab/scripts/footprint.mjs'
-import { sites, solids, chart, degrees, range } from './dial.js'
+import { chime } from './night.js'
+import { sites, solids, chart, degrees, range, scale } from './dial.js'
 import { button, icon } from './ui.js'
 
 export const marks = ['ease', 'half', 'phase', 'star']
@@ -49,7 +50,54 @@ function spot(p, i, done, target) {
    }
  </g>`
 }
+// The map shows acoustic reach at a fixed point. The guard can still be asleep at impact.
+export function reachAt(game) {
+  const b = game.bell
+  const placed = !!b && game.clock <= b.at + chime.delay + chime.period * (chime.count - 1)
+  const at = placed ? b.from : [scale(game.root.x), scale(game.root.z)]
+  const ears = []
+  for (const guard of game.eyes) {
+    if (!guard.ear.hear(at, chime.budget)) continue
+    const path = guard.ear.path(at)
+    ears.push({
+      name: guard.name,
+      points: path.points.map(([x, z]) => [x / 100, z / 100]),
+      length: path.length / 100,
+    })
+  }
+  return { placed, at: [at[0] / 100, at[1] / 100], ears }
+}
+function traces({ placed, at, ears }) {
+  const lines = ears
+    .map(
+      (e) =>
+        '<polyline points="' +
+        e.points.map((p) => p.join(',')).join(' ') +
+        '" stroke="#a1e1ff" stroke-width=".51" fill="none" stroke-dasharray="1.43 .74"/>',
+    )
+    .join('')
+  const pin = placed
+    ? '<g transform="translate(' +
+      at.join(' ') +
+      ')"><circle r="3" stroke="#a1e1ff" stroke-width=".36" fill="#142c38"/><use fill="none" stroke="#bfe8ff" stroke-width="2" x="-2.5" y="-2.5" width="5" height="5" href="glyphs.svg#bell"/></g>'
+    : ''
+  return lines + pin
+}
+function reachText({ placed, ears }) {
+  const whom = ears.length === 2 ? 'Both owls' : ears.length ? ears[0].name + ' owl' : 'Neither owl'
+  return (
+    '<div class="rangeNote">' +
+    icon('bell') +
+    '<span>' +
+    (placed ? 'Placed bell' : 'Bell range here') +
+    ' · ' +
+    whom +
+    '</span></div>'
+  )
+}
+
 export function map(game, target) {
+  const sound = reachAt(game)
   const { x, z, yaw } = game.root
   const pins = game.goals
     .map((i) =>
@@ -63,6 +111,7 @@ export function map(game, target) {
    ${game.eyes.map((e) => '<circle cx="' + e.x + '" cy="' + e.z + '" r="' + chart.brass + '" stroke="#a68150" stroke-width=".21" fill="#46301b" opacity=".48"/>').join('')}
    ${game.watching ? game.eyes.map(view).join('') : ''}
    ${solids.map(([a, b, c, d]) => '<rect x="' + a + '" y="' + b + '" rx=".83" width="' + (c - a) + '" height="' + (d - b) + '" fill="#2f4043" stroke="#778485" stroke-width=".24"/>').join('')}
+   ${traces(sound)}
    ${game.eyes.map(guard).join('')}
    ${sites.map((p, i) => spot(p, i, game.keys.includes(i), target)).join('')}
    ${
@@ -83,8 +132,9 @@ export function map(game, target) {
     <path d="M0-3.64 2.6 2.5 0 1.56 -2.6 2.5Z" fill="#70fff2" stroke="#f5fffa" stroke-width=".32"/>
    </g>
  </svg>
+ ${reachText(sound)}
  <div class="legend"><span>${icon('arrow')}You</span><span>${icon('eye')}Owl</span><span>${icon('star')}Home</span><span>▰ &nbsp;Cover</span></div>
  </div>
- <p>${game.keys.length === 3 ? 'Return to the sky clock.' : 'Choose a moon to track. The line shows direction. Go around cover.'}</p>
+ <p>${game.keys.length === 3 ? 'Return to the sky clock.' : 'Choose a moon. Gold points the way. Blue shows bell range.'}</p>
  <div class="pins">${pins}</div>`
 }

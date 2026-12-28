@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict'
+import { timing, moment } from '../web/moon/replay.js'
+import { reachAt } from '../web/moon/map.js'
+import { bellPose } from '../web/moon/chime.js'
 import { Night, legs, chime } from '../web/moon/night.js'
 import { look, eye, chart, boxes, blocked, scale, iris } from '../web/moon/dial.js'
 import { controller } from '../web/moon/walker.js'
@@ -128,6 +131,54 @@ for (const tick of [0, 1, 19, 130]) {
       false,
     )
   assert.equal(g.clock, tick + 64)
+}
+const drop = new Night('drift')
+const strikes = []
+for (let i = 0; i <= chime.reuse; i++) {
+  const events = drop.step({ bell: i === 0 })
+  const age = drop.clock - 1 - drop.bell.at
+  const { size, stroke } = bellPose(age, 8)
+  assert.equal(bellPose(age, 4.79).size, 0)
+  assert.equal(bellPose(age, 8, true).stroke, 0)
+  assert(size >= 0 && size <= 1 && stroke >= 0 && stroke <= 0.151)
+  if (stroke === 0.151) strikes.push(i)
+  assert.equal(
+    events.some((e) => e.type === 'ring'),
+    stroke === 0.151,
+  )
+}
+assert.deepEqual(strikes, [180, 252, 324])
+assert.equal(bellPose(-1, 7).size, 0)
+assert.equal(bellPose(500, 7).size, 0)
+for (const v of [
+  null,
+  undefined,
+  false,
+  0,
+  '',
+  ' 1',
+  '+1',
+  '-1',
+  '00',
+  'off<',
+  '353',
+  '1.0',
+  'early',
+  '9e1',
+])
+  assert.equal(timing(v), null)
+for (const c of ['0', '83', '84', '352', 'off'])
+  assert.equal(moment(timing(c)), c === 'off' ? -1 : Number(c))
+for (const t of [83, 84]) {
+  const g = new Night(),
+    run = pilot(g, paths.west)
+  for (let i = 0; i <= t; i++) g.step(run())
+  const info = reachAt(g)
+  assert(!info.placed)
+  assert.deepEqual(
+    info.ears.map((e) => e.name),
+    t === 83 ? ['West', 'East'] : ['West'],
+  )
 }
 const flight = new Night()
 const drive = pilot(flight, paths.west)

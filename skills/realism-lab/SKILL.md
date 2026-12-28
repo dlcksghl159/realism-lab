@@ -33,7 +33,8 @@ Read only the relevant pages. Prefer fixing lost information at its source.
 | A binding is lost or both the menu and player act | Trace the owner and profile for one action, then repeat after cancel and reload. | [Change controls](references/controls.md#change-bindings-safely) |
 | Snags on stairs, slide at corners, jump changes by frame | Log desired movement and actual sweep. Test a slope, edge and moving support. | [Movement](references/play.md#movement-and-collision) |
 | Camera cuts through walls or hides the goal | Plot the near-plane corners and recheck the smoothed pose. | [Camera clearance](references/camera.md) |
-| HUD is hard to read or menus lose focus | Check the brightest and darkest backgrounds, enlarged text and a complete device-only run. | [Text and focus](references/hud.md#check-the-background-under-the-letters) |
+| HUD is hard to read | Check the brightest and darkest backgrounds, enlarged text and simultaneous alerts. | [Text and prompts](references/hud.md#check-the-background-under-the-letters) |
+| Menus lose focus or Back lands on the wrong control | Replay one return trip, then audit the active layer with arrows alone. | [Menu navigation](references/menus.md) |
 | Waypoint hides the player or jumps across the screen | Project the carried item and arrow. Count gaps as well as overlaps. | [Place a marker](references/hud.md#place-one-world-marker) |
 | A guard ignores a visible target or detects a player after cover | Compare actual exposed pixels with sight checks. Shift a peek by every sensing phase. | [Partial cover and alert timing](references/detection.md) |
 | An attack or search light reaches outside its warning | Project a binary reference. Inspect false safe samples, shared edges and depth. | [Warning footprint](references/detection.md#draw-the-warning) |
@@ -90,6 +91,7 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 | `scripts/motor.mjs` | [Sweep and slide a disk on a flat plane](references/controls.md#stop-at-the-surface) | JavaScript modules |
 | `scripts/boom.mjs`, `scripts/lead.mjs`, `scripts/cover.mjs` | [Near-plane clearance, recovery and static coverage](references/camera.md) | JavaScript modules |
 | `scripts/bearing.gd`, `scripts/waypoint.gd` | [Project and place a direction cue](references/hud.md#stop-a-waypoint-flipping-near-the-camera) | Godot 4.8, perspective |
+| `scripts/focus.mjs` | [Directional focus, return paths and stick repeats](references/menus.md#check-the-graph) | JavaScript module |
 | `scripts/marker.mjs` | [Fit a label around other controls](references/hud.md#place-one-world-marker) | JavaScript module |
 | `scripts/hud.py` | [Check contrast under glyphs in captured frames](references/hud.md#check-the-background-under-the-letters) | NumPy, Pillow |
 | `scripts/ink.py` | [Compare scaled type or icon masks to an area-reduced reference](references/hud.md#check-the-glyphs-at-display-size) | Pillow |

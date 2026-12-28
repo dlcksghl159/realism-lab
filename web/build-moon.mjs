@@ -13,6 +13,7 @@ const assets = [
   'stage.bin',
   'globe.bin',
   'room.bin',
+  'chime.bin',
   ...[
     'dials',
     'grain',

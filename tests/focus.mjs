@@ -49,3 +49,17 @@ assert.equal(s.step(-1, 0, 9802), 'left')
 assert.throws(() => s.step(0, NaN, 2))
 assert.throws(() => new MenuStick({ interval: 0 }))
 console.log('Focus, explicit neighbors, held controls and recovery paths passed')
+
+const main = { id: 'start', x: 10, y: 0, width: 160, height: 46 }
+const fork = [main, tile('help', 30, 60), tile('watch', 96, 60)]
+const paired = focusMap(fork)
+const up = paired.walk('help', 'up')
+assert.equal(up.to, 'start')
+assert.equal(paired.move('start', 'down'), 'watch')
+assert.equal(paired.walk('start', 'down', up).to, 'help')
+assert.equal(paired.walk('watch', 'left', up).to, 'help')
+assert.equal(paired.walk('start', 'down', { ...up, from: 'removed' }).to, 'watch')
+for (const forced of [null, 'watch']) {
+  const change = focusMap([{ ...main, links: { down: forced } }, ...fork.slice(1)])
+  assert.equal(change.walk('start', 'down', up).to, forced ?? 'start')
+}
