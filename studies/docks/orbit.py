@@ -6,7 +6,7 @@ import re
 from shutil import which
 import subprocess
 
-from stage import ROOT, prepare
+from stage import ROOT, prepare_revision
 
 CACHE = ROOT / ".local/docks/orbit"
 
@@ -30,7 +30,9 @@ def silence(text):
 
 
 def project_for_test():
-    project = prepare(CACHE / "project", "orbit.gd")
+    project = prepare_revision(
+        CACHE / "project", "orbit.gd", "f1e2f7be35f0ee3f08b885e49066c497ee46f143"
+    )
     path = project / "src/panel.gd"
     data = silence(path.read_text(encoding="utf8"))
     line = "var pixels := Vector2(get_window().size)"

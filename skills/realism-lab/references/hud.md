@@ -30,6 +30,30 @@ Measure overlap, screen exits, hidden frames, longest gap, large returns after a
 | Unreal | Check player-relative projection and DPI in the owning local viewport. Test [UMG safe zones](https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-safe-zones-in-unreal-engine) with device presets. |
 | Web | Convert clip coordinates through the canvas rectangle in CSS pixels for DOM layout. Use drawing-buffer pixels for a screenshot. Test browser zoom, device scale, font fallback and landscape rotation. |
 
+### Stop a waypoint flipping near the camera
+
+Orbit past a target beside the lens. Log its signed forward depth, the raw screen anchor, whether the cue is clipped and its final centre. If the anchor itself crosses the entire screen for one frame, check the sign of the perspective divide **before tuning smoothing**.
+
+In [Godot 4.8](https://github.com/godotengine/godot/blob/4.8-stable/scene/3d/camera_3d.cpp#L431-L435), `is_position_behind` includes points in front of the eye but inside the near distance. Flipping an already divided position for every such point reverses the direction there. For a symmetric perspective projection keep undivided clip X and Y, flip Y for top-left coordinates and scale each by its own half viewport. Divide by positive W for a visible anchor. For the edge cue, scale that undivided direction uniformly to the first inset edge. Use a predictable fallback for a zero vector. Verify camera offsets, frustum shifts, stereo and orthographic modes separately.
+
+Copy `bearing.gd` and `waypoint.gd` into the project. In Godot 4.8 use one history value per player and target. Supply the final HUD size and an `Array[Rect2]` of blockers, all in the same local units.
+
+```gdscript
+const Bearing = preload("res://bearing.gd")
+const Waypoint = preload("res://waypoint.gd")
+var last := Vector2.INF
+
+func locate(cam: Camera3D, goal: Vector3, size_ui: Vector2, blocked: Array[Rect2]) -> Vector2:
+    var cue := Bearing.project(cam, goal, size_ui)
+    var edge := not Vector2(cue.z, cue.w).is_zero_approx()
+    last = Waypoint.place(size_ui, Vector2(cue.x, cue.y), edge, blocked, last)
+    return last
+```
+
+Draw only a finite centre. Use `cue.zw` as the outward direction on an edge. Test `Waypoint.clear_link` before drawing a connector. If the connector crosses a blocker, point from the centre toward the anchor instead. Clear history after hiding, resizing, switching targets or changing controls. Adapt the 42-unit half extent, 45-unit offset, edge inset and resistance to the actual art. Include shadows, tip and focus border. Check movement at different refresh rates. The example weights by update, so retune for a time-based response if needed.
+
+The [Farwater sweep](https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/guide.md) checked projection against a second calculation at 77,760 new orientations and layouts. All 306 direction errors disappeared. Some legal placements still moved abruptly around buttons.
+
 ## Check the background under the letters
 
 Capture the darkest and brightest views, particles, camera motion and the enlarged interface. For flat, solid text over scenes, keep the plate and remove only the glyphs. Export a background image and an 8-bit grayscale coverage mask at the same size. Alternatively make two more renders with all text forced to solid black and white, shadows off. Freeze time, history, exposure, dithering, resolution and animations. Keep different inks in non-overlapping mask regions or isolate a pass per ink.

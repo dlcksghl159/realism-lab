@@ -27,6 +27,7 @@ CONTENTS = (
     "scripts/advect.mjs",
     "scripts/allocate.py",
     "scripts/alpha_mips.py",
+    "scripts/bearing.gd",
     "scripts/bindings.mjs",
     "scripts/boom.mjs",
     "scripts/compare.py",
@@ -50,6 +51,7 @@ CONTENTS = (
     "scripts/temporal.py",
     "scripts/ticks.mjs",
     "scripts/visibility.py",
+    "scripts/waypoint.gd",
 )
 
 

@@ -2,6 +2,8 @@ extends "res://src/menu.gd"
 ## Diegetic numbers, a single world cue and a context action.
 ## Avoid the character and the active controls when laying out the marker.
 
+const Bearing = preload("res://src/bearing.gd")
+const Waypoint = preload("res://src/waypoint.gd")
 const JOBS := ["TAKE THE CELL", "CHARGE THE CELL", "LIGHT THE BEACON"]
 const PLACES := ["TENDER","GENERATOR","BEACON"]
 const VERBS := ["Take", "Charge", "Light"]
@@ -11,7 +13,11 @@ var elapsed := 0.
 var message := ""
 var hold := 0.
 var marker_box := Rect2()
-var previous_choice := 0
+var last_centre := Vector2.INF
+var last_bounds := Vector2.ZERO
+var last_device := -1
+var last_task := -1
+var show_link := false
 var hero_box := Rect2()
 var pointer := Vector2.ZERO
 var flash := 0.
@@ -54,6 +60,10 @@ func _draw() -> void:
 		return
 	layout()
 	marker_box = Rect2()
+	pointer = Vector2.ZERO
+	show_link = false
+	if page or not helm.options.guide or game.ready_to_work or game.wet>0. or game.stage>=3:
+		last_centre = Vector2.INF
 	if page:
 		menu()
 		return
@@ -206,48 +216,30 @@ func pointers() -> void:
 func marker() -> void:
 	var stage := game.stage
 	var at := game.port.port(stage,true)+Vector3.UP*(1.574 if stage==0 else 1.147)
-	var center := bounds*.5
-	var here := camera.unproject_position(at)/units
-	var behind := camera.is_position_behind(at)
-	if behind:
-		here = center-(here-center).normalized()*bounds.length()
-	var diff := here-center
-	var safe := center-Vector2(40.,42.)
-	var weight := maxf(absf(diff.x)/safe.x,absf(diff.y)/safe.y)
-	var clipped := weight>1. or behind
-	var target := center+diff/maxf(1.,weight)
-	var radius := 29.
-	var best := INF
-	var chosen := 0
-	var offsets := [Vector2(0,-45),Vector2(53,-32),Vector2(-53,-32),Vector2(0,47)]
-	if clipped:
-		offsets[0] = Vector2.ZERO
-	for ring in 5:
-		for i in offsets.size():
-			var offset: Vector2 = offsets[i]*(1.+float(ring)*.94)
-			var p := (target+offset).clamp(center-safe,center+safe)
-			var box := Rect2(p-Vector2.ONE*radius,Vector2.ONE*radius*2.)
-			var cost := p.distance_to(target)+i*8.0
-			for block in avoid:
-				cost += box.intersection(block.grow(4)).get_area()*7.
-			var id := i+4*ring
-			if id != previous_choice:
-				cost += 16.
-			if cost < best:
-				best = cost
-				chosen = id
-				marker_box = box
-		if best < 220.:
-			break
-	previous_choice = chosen
-	var c := marker_box.get_center()
+	var pos := Bearing.project(camera,at,bounds)
+	var target := Vector2(pos.x,pos.y)
+	var dir := Vector2(pos.z,pos.w)
+	var clipped := not dir.is_zero_approx()
+	if last_task!=stage or last_bounds!=bounds or last_device!=helm.scheme:
+		last_centre = Vector2.INF
+	var c := Waypoint.place(bounds,target,clipped,avoid,last_centre)
+	last_centre = c
+	last_task = stage
+	last_bounds = bounds
+	last_device = helm.scheme
 	pointer = target
-	if clipped:
-		var dir := diff.normalized()
+	if not c.is_finite():
+		return
+	var radius := 29.
+	marker_box = Rect2(c-Vector2.ONE*39.,Vector2.ONE*78.)
+	show_link = not clipped and c.distance_to(target)>radius and Waypoint.clear_link(c,target,avoid)
+	if not clipped and c.distance_to(target)>radius and not show_link:
+		dir = c.direction_to(target)
+	if not dir.is_zero_approx():
 		var tip := c+dir*34.
 		var v := dir.orthogonal()*10.
 		draw_colored_polygon(PackedVector2Array([tip+dir*5.,tip-dir*8.+v,tip-dir*8.-v]),SIGNAL)
-	elif c.distance_to(target)>radius:
+	elif show_link:
 		draw_line(c,target,INK,5.,true)
 		draw_line(c,target,SIGNAL,2.3,true)
 		draw_circle(target,5.,INK,true,-1.,true)

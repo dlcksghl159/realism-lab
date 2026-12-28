@@ -55,7 +55,7 @@ func observe(root: Node) -> void:
 		"photo":hud.photo.pick,"hidden":hud.photo.hidden,"page":hud.page,"focus":choice,"capture":hud.capture,"warning":hud.warning,
 		"notice":hud.message if hud.hold>0. else "",
 		"buttons":areas,"marker":area(hud.marker_box,hud.bounds),"avoid":obstacles,
-		"display":xy(hud.bounds),"hudScale":hud.units,
+		"anchor":xy(hud.pointer),"link":hud.show_link,"display":xy(hud.bounds),"hudScale":hud.units,
 		"device":["keyboard","pad","touch"][input.scheme],"pad":input.pad,
 		"keys":input.keys,"held":input.held.values(),"touch":input.owners.values(),
 		"stick":xy(input.thumb),"options":input.options,"best":input.best,

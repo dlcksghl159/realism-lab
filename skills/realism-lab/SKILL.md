@@ -70,6 +70,7 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 | `scripts/bindings.mjs`, `scripts/ticks.mjs` | [Conflict checks, fixed ticks and buffered jumps](references/controls.md) | JavaScript modules |
 | `scripts/motor.mjs` | [Sweep and slide a disk on a flat plane](references/controls.md#stop-at-the-surface) | JavaScript modules |
 | `scripts/boom.mjs`, `scripts/lead.mjs`, `scripts/cover.mjs` | [Near-plane clearance, recovery and static coverage](references/camera.md) | JavaScript modules |
+| `scripts/bearing.gd`, `scripts/waypoint.gd` | [Project and place a direction cue](references/hud.md#stop-a-waypoint-flipping-near-the-camera) | Godot 4.8, perspective |
 | `scripts/marker.mjs` | [Fit a label around other controls](references/hud.md#place-one-world-marker) | JavaScript module |
 | `scripts/hud.py` | [Check contrast under glyphs in captured frames](references/hud.md#check-the-background-under-the-letters) | NumPy, Pillow |
 | `scripts/ink.py` | [Compare scaled type or icon masks to an area-reduced reference](references/hud.md#check-the-glyphs-at-display-size) | Pillow |
