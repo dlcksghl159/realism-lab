@@ -178,3 +178,108 @@ export function rigidErrors(links, times, frames) {
     },
   }
 }
+// Measure a tree of moving joints with unit scale, linear local translations
+// and shortest-arc quaternion interpolation. One probe may have several
+// influences. Its point in each joint's bind space can be different.
+export function skinErrors(parents, probes, times, frames) {
+  const joints = parents?.length
+  if (
+    !Array.isArray(parents) ||
+    !joints ||
+    !Array.from(parents).every((p, i) => Number.isInteger(p) && p >= -1 && p < i)
+  )
+    throw RangeError('Put parents before children and use -1 for roots')
+  if (
+    !Array.isArray(times) ||
+    times.length < 2 ||
+    !Array.isArray(frames) ||
+    times.length !== frames.length ||
+    !Array.from(times).every((v, i) => Number.isFinite(v) && (!i || v > times[i - 1])) ||
+    !Number.isFinite(times.at(-1) - times[0])
+  )
+    throw RangeError('Supply an ordered time grid and a matching pose per instant')
+  if (!Array.isArray(probes) || !probes.length) throw RangeError('Supply one or more skin probes')
+  const vec = (a, n) => tuple(a, n) && Array.from(a).every(Number.isFinite)
+  const marks = Array.from(probes, (influences) => {
+    if (!Array.isArray(influences) || !influences.length) throw RangeError('Supply probe influences')
+    let total = 0
+    const row = Array.from(influences, (item) => {
+      if (
+        !item ||
+        !Number.isInteger(item.joint) ||
+        item.joint < 0 ||
+        item.joint >= joints ||
+        !vec(item.point, 3) ||
+        !Number.isFinite(item.weight) ||
+        item.weight < 0
+      )
+        throw RangeError('Expected a joint, local point and nonnegative weight')
+      total += item.weight
+      return { joint: item.joint, point: item.point.slice(), weight: item.weight }
+    })
+    if (Math.abs(total - 1) > 1e-5) throw RangeError('Skin weights must sum to one')
+    for (const entry of row) entry.weight /= total
+    return row
+  })
+  const poses = Array.from(frames, (row) => {
+    if (!Array.isArray(row) || row.length !== joints)
+      throw RangeError('Supply a local pose for every joint')
+    return Array.from(row, (m) => {
+      if (!m || !vec(m.p, 3) || !vec(m.q, 4)) throw RangeError('Expected p in XYZ and q in XYZW')
+      return { p: m.p.slice(), q: norm(m.q) }
+    })
+  })
+  const parent = parents.slice(),
+    grid = times.slice()
+  function place(local) {
+    const solved = []
+    for (let i = 0; i < joints; i++) {
+      const a = solved[parent[i]],
+        b = local[i]
+      solved.push(a ? { p: transform(a.p, a.q, b.p), q: compose(a.q, b.q) } : b)
+    }
+    return marks.map((row) => {
+      const r = [0, 0, 0]
+      for (const { joint, point, weight } of row) {
+        const { p, q } = solved[joint]
+        const v = transform(p, q, point)
+        for (let i = 0; i < 3; i++) r[i] += weight * v[i]
+      }
+      if (!r.every(Number.isFinite)) throw RangeError('Non-finite probe location')
+      return r
+    })
+  }
+  const source = poses.map(place)
+  const valid = (i) => Number.isInteger(i) && i >= 0 && i < grid.length
+  function between(a, b, time) {
+    if (!valid(a) || !valid(b) || a >= b || !Number.isFinite(time) || time < grid[a] || time > grid[b])
+      throw RangeError('Time must lie between ordered keys')
+    const t = (time - grid[a]) / (grid[b] - grid[a])
+    return place(
+      poses[a].map((m, j) => {
+        const u = poses[b][j]
+        return { p: m.p.map((x, k) => x * (1 - t) + u.p[k] * t), q: interpolate(m.q, u.q, t) }
+      }),
+    )
+  }
+  function errors(i, a, b) {
+    if (!valid(i)) throw RangeError('Invalid sample')
+    return between(a, b, grid[i]).map(([x, y, z], j) => {
+      const p = source[i][j]
+      return Math.hypot(x - p[0], y - p[1], z - p[2])
+    })
+  }
+  return {
+    between,
+    errors,
+    at(i) {
+      if (!valid(i)) throw RangeError('Invalid sample')
+      return source[i].map((p) => p.slice())
+    },
+    markers(i, a, b) {
+      let worst = 0
+      for (const d of errors(i, a, b)) worst = Math.max(worst, d)
+      return worst
+    },
+  }
+}

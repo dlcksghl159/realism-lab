@@ -1,0 +1,9 @@
+# Where did the empty hand go?
+
+The [initial export check](skin-pole.json) found a 168.7 mm error on a palm between two consecutive 120 Hz samples. At 240 Hz the remaining error reached 100.3 mm. Both are in the red guard's recovery at ticks 538–539 of a demonstration. The [viewer](../court/lens.mjs) draws a fresh IK solution from interpolated targets. The exporter must test more than the already-solved endpoints.
+
+In a two-link solve the direction from shoulder to wrist and the projected elbow guide span the bend plane. The guide loses most of its length when the arm lines up with it. Renormalizing makes tiny differences matter. See [Little Polygon on projecting the pole](https://blog.littlepolygon.com/posts/twobone/) and [Elias and Wen on reference directions](https://arxiv.org/abs/2307.13122). Their settings and models differ. Our problem is one animated chain and an authorable bend angle.
+
+Compare the current guide to a transported bend direction, first preserving all twenty authored keys, then reposing the steepest bends. Use the torso frame to carry the reference. Test the separation from its opposite direction as well as elbow and palm speed, visible upper-arm movement, clearance from the torso and interpolation error. Keep the wrist target and segment lengths fixed. Compare on the first 600 ticks and continuous authored action curves. Reserve a losing run, practice transitions and interruptions. Keep the final winning counter for the delivery check.
+
+An upper plate can concede a point. Do not change how a decorative arm moves without also checking its collision geometry. Run the same game traces and compare outcomes, timing and decision windows. Keep the older guide for reproducing the earlier experiments. Inspect a real game view, the opposing side, and a high view of the joints. Preserve outliers.
