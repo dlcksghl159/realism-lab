@@ -55,7 +55,7 @@ export function upper(p, fixed) {
   const wrist = on(fixed?.p ?? vec(p, 8), hand, 0, 0.081, -0.008)
   const arm = chain(base, wrist, vec(p, 17), 0.307, 0.263)
   const grip = on(arm.end, hand, 0, -0.081, 0.008)
-  return { pelvis, hipYaw, center, torso, hand, base, arm, grip }
+  return { pelvis, hipYaw, center, torso, hand, base, arm, grip, bend: fixed?.bend }
 }
 
 export function handInFrame(f) {
@@ -67,13 +67,27 @@ export function handInFrame(f) {
       .applyQuaternion(inv),
     q: inv.multiply(f.weapon.q),
     twist: f.twist,
+    bend: f.bend,
   }
+}
+// Carry a perpendicular elbow guide from the reference arm in torso space.
+// Degenerate only at the opposite direction. Check it over the animated range.
+export function swivel(torso, shoulder, target, degrees) {
+  const angle = (degrees * Math.PI) / 180
+  const reference = down.clone().applyQuaternion(torso)
+  const pole = v(Math.sin(angle), 0, -Math.cos(angle)).applyQuaternion(torso)
+  return pole.applyQuaternion(delta(reference, span(target, shoulder)))
 }
 function armPose(p, h, sign) {
   const dominant = sign === -1
   const { torso } = h
   const shoulder = dominant ? h.base : on(h.center, torso, 0.222, 0.283, 0)
-  const a = dominant ? h.arm : chain(shoulder, vec(p, 14), vec(p, 20), 0.307, 0.263)
+  let a = h.arm
+  if (!dominant) {
+    const target = vec(p, 14)
+    const pole = h.bend ? swivel(torso, shoulder, target, p[23]) : vec(p, 20)
+    a = chain(shoulder, target, pole, 0.307, 0.263)
+  }
   const elevate = span(a.mid, shoulder).normalize()
   const raise = delta(s(torso, 0, -1, 0), elevate)
   const sleeve = new Quaternion().slerp(raise, 0.66).multiply(torso)

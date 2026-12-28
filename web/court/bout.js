@@ -28,13 +28,14 @@ const listMix = (a, b, t) => a.map((x, i) => lerp(x, b[i], t))
 const rootAt = (f) => new Vector3(f.x, 0, f.z)
 const schedule = ['cross', 'high', 'cross', 'cross', 'high', 'high', 'cross', 'high']
 
-function fighter(npc, Legs, grasp) {
+function fighter(npc, Legs, grasp, bend) {
   const a = {
     x: 0,
     z: npc ? -1.32 : 1.32,
     yaw: npc ? 0 : Math.PI,
     npc,
     grasp,
+    bend,
     action: '',
     age: 0,
     blend: 0,
@@ -61,6 +62,7 @@ function current(a, elapsed) {
   const moving = a.walk.swings?.map(Boolean) ?? [0, 1].map((i) => a.walk.step?.i === i)
   return {
     ...f,
+    bend: a.bend,
     twist: a.grasp
       ? gloveTurn(
           f.pose,
@@ -112,6 +114,7 @@ export function blendFrame(a, b, t) {
     z,
     yaw,
     lockFloor: b.lockFloor,
+    bend: b.bend,
     twist: a.twist === undefined ? undefined : yawMix(a.twist, b.twist, t),
     flex: lerp(a.flex, b.flex, t),
     pose: mixPose(a.pose, b.pose, t),
@@ -235,11 +238,12 @@ export class Bout {
     resist = false,
     Legs = Walk,
     grasp = false,
+    bend = false,
   } = {}) {
     this.practice = practice
     this.park = park
-    this.player = fighter(false, Legs, grasp)
-    this.enemy = fighter(true, Legs, grasp)
+    this.player = fighter(false, Legs, grasp, bend)
+    this.enemy = fighter(true, Legs, grasp, bend)
     this.clock = new FightClock()
     this.reply = new Reply(10, policy, 4)
     this.hold = hold

@@ -14,6 +14,7 @@ const world = await landscape(stage, data, { bed: true, atlas: window.testAtlas 
 const fx = response(stage, world)
 function show({
   fitted = costume !== 'original',
+  bend = false,
   w = 1440,
   h = 944,
   t = 0,
@@ -29,7 +30,7 @@ function show({
   lens = {},
 } = {}) {
   for (const u of stage.figures) u.rig.fitted = fitted
-  const g = new Bout({ target, resist, grasp: fitted })
+  const g = new Bout({ target, resist, grasp: fitted, bend })
   const d = stage.director
   Object.assign(d, { range: 0, flank: 1.175, tilt: 0.201, shoulder: -1, mode: 'room' }, lens)
   stage.renderer.setSize(w, h)

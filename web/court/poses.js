@@ -85,6 +85,31 @@ const guards = {
     0.238, 0.759, 0.271, -0.62, -0.62, -0.77, 0.68, -0.87, -0.59,
   ],
 }
+// Authored swivel of the free elbow around the line to the wrist, in degrees.
+// Zero points back with a vertical arm. The angle stays continuous through cuts.
+const swivel = {
+  ready: 54,
+  poise: 65,
+  salute: 62,
+  across: 9,
+  release: 27,
+  cut: -8,
+  through: -38,
+  low: 12,
+  gather: 49,
+  overhead: 6,
+  fall: -45,
+  cleave: -37,
+  down: -31,
+  ward: 36,
+  shook: 20,
+  open: -42,
+  hurt: -17,
+  slip: 33,
+  lunge: -45,
+  bow: 45,
+}
+for (const [key, pose] of Object.entries(guards)) pose.push(swivel[key])
 export const poses = Object.freeze(guards)
 export function mixPose(lhs, rhs, k) {
   const a = typeof lhs === 'string' ? poses[lhs] : lhs

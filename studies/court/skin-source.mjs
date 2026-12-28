@@ -20,8 +20,8 @@ export async function model(key = 'guards') {
   }
   return m
 }
-export function capture(end = 794) {
-  const g = new Bout({ target: 'rim', resist: 'firm', grasp: true })
+export function capture(end = 794, bend = 'carry') {
+  const g = new Bout({ target: 'rim', resist: 'firm', grasp: true, bend: bend !== 'pole' })
   const ticks = [g.frames()]
   while (g.clock.wall < end) {
     assert.equal(g.status, 'fight')
