@@ -87,6 +87,30 @@ export function effectsBank(sampleRate) {
   }
 }
 
+export function soundEvent(e, play) {
+  const rate = 0.95 + ((e.id * 97) % 17) * 0.0069
+  if (e.key === 'foot') play('foot', e.npc ? 0.215 : 0.258, e.npc ? -0.48 : 0.44, rate)
+  if (e.key === 'windup') play('draw', 0.224, -0.52, e.kind === 'high' ? 0.78 : 1.3)
+  if (e.key === 'command') {
+    if (e.cmd === 'ward') play('ring', 0.18, 0.32, 0.78)
+    else play(e.cmd === 'slip' ? 'dodge' : 'rush', 0.66, 0.34, rate)
+  }
+  if (e.key === 'commit') play('rush', 0.5, -0.37, rate)
+  if (e.key === 'parry') {
+    play('clash', 0.79, -0.08, rate)
+    play('clash', 0.108, 0.42, 0.98, 0.076)
+  }
+  if (e.key === 'blocked') play('deflect', 0.571, -0.25, 0.862)
+  if (e.key === 'hit') {
+    play('hit', 0.8, 0.32, 0.82)
+    play('deflect', 0.42, 0.32, 0.75, 0.014)
+  }
+  if (e.key === 'score') {
+    play('hit', 0.65, -0.32, 1.21)
+    play('ring', 0.61, -0.32, 1, 0.011)
+  }
+}
+
 export function sound(options) {
   let ctx, bus, clips
   const voices = new Set()
@@ -136,29 +160,7 @@ export function sound(options) {
     s.onended = () => voices.delete(entry)
     s.start(ctx.currentTime + delay)
   }
-  function event(e) {
-    const rate = 0.95 + ((e.id * 97) % 17) * 0.0069
-    if (e.key === 'foot') play('foot', e.npc ? 0.215 : 0.258, e.npc ? -0.48 : 0.44, rate)
-    if (e.key === 'windup') play('draw', 0.224, -0.52, e.kind === 'high' ? 0.78 : 1.3)
-    if (e.key === 'command') {
-      if (e.cmd === 'ward') play('ring', 0.18, 0.32, 0.78)
-      else play(e.cmd === 'slip' ? 'dodge' : 'rush', 0.66, 0.34, rate)
-    }
-    if (e.key === 'commit') play('rush', 0.5, -0.37, rate)
-    if (e.key === 'parry') {
-      play('clash', 0.79, -0.08, rate)
-      play('clash', 0.108, 0.42, 0.98, 0.076)
-    }
-    if (e.key === 'blocked') play('deflect', 0.571, -0.25, 0.862)
-    if (e.key === 'hit') {
-      play('hit', 0.8, 0.32, 0.82)
-      play('deflect', 0.42, 0.32, 0.75, 0.014)
-    }
-    if (e.key === 'score') {
-      play('hit', 0.65, -0.32, 1.21)
-      play('ring', 0.61, -0.32, 1, 0.011)
-    }
-  }
+  const event = (e) => soundEvent(e, play)
   function signal(k) {
     if (!options.guide) return
     if (k === 'ward') play('knock', 0.77)
