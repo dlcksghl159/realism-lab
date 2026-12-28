@@ -7,6 +7,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/notes.py`](../scripts/notes.py) | [Search local field notes by problem, source or ID](playtest.md#find-a-relevant-test) | None |
 | [`scripts/signals.mjs`](../scripts/signals.mjs) | [Pass committed events to sound, effects and UI](feedback.md#one-event-several-clocks) | JavaScript module |
 | [`scripts/hitstop.mjs`](../scripts/hitstop.mjs) | [Pause local actors and cap the age of a queued reply](feedback.md#hitstop-and-commands) | JavaScript module |
+| [`scripts/prompts.py`](../scripts/prompts.py) | [Test tapping a button against waiting in the same state](playtest.md#should-this-prompt-still-be-on-screen) | None |
 | [`scripts/cues.py`](../scripts/cues.py) | [Compare the warning, press and handling deadline](playtest.md#measure-the-opportunity) | None |
 | [`scripts/sight.py`](../scripts/sight.py) | [Pick points on the actual surface](detection.md#choose-surface-points-offline) | NumPy |
 | [`scripts/footprint.mjs`](../scripts/footprint.mjs) | [Build a flat warning mesh with shared corners](detection.md#draw-the-warning) | JavaScript module and a radial fragment test |

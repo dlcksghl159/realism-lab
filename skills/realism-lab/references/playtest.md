@@ -51,6 +51,38 @@ The warning occupied one picture for 31 ms. There were 132 ms from its first app
 - Keep clock uncertainty. Record input sampling, output refresh, camera exposure and clock alignment. Shift the boundary both ways by the uncertainty. Do not turn a tie into a precision claim. Avoid accumulating rounded frame periods.
 - In the [paired timing study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/cues.md), changing the order of identical frame intervals could remove every picture of a short cue. Holding a cue recovered the picture in that fixture. A late poll could still miss the deadline.
 
+## Should this prompt still be on screen?
+
+A warning says what is happening. A button says what to do. Keep the warning while the threat continues. Remove the button when a new press can no longer help. A receipt like “Gate unlocked” may need to last longer than either. Do not extend an expired instruction to make it easier to read.
+
+| Situation | Branch on the same tick | Check the next consequence |
+| --- | --- | --- |
+| Pick up an item | Tap or wait while the target crosses the reticle. | Did that item enter the inventory exactly once? What if the inventory was full? |
+| Leap to a moving ledge | Tap jump or continue the same stick movement. | Was there a new launch and a stable landing? A queued jump may already be on its way. |
+| Parry or dodge | Press once or keep the same direction without pressing. | Did a new command cause the parry or avoid damage? Could the player have stayed safe without it? |
+| Puzzle hint | Offer the next *relationship* or let the player ask for help. | Does the player still discover the solution? Use different first-time players here. A simulator cannot answer that question. |
+
+**Branch offline first.** Replay to a boundary. Copy timers, queue, held axes, camera-dependent targeting, random state and relevant world state. Preserve the identity of the action and object. Run a single press and a matched no-press branch to a defined outcome. Check copied state against a fresh replay. Keep test branches away from saves, rewards, analytics, network sends, audio and the live random stream. For a networked interaction, log prediction, acknowledgment and any reversal separately.
+
+Put one uninterrupted recording per line in `probes.jsonl`. This example follows a moving pickup. Each row is **[tick, prompt shown, new command fired, desired outcome with tap, same outcome without tap]**. Use 0 or 1. Use `null` for an untested no-press branch. The tap is issued at the first input opportunity after the recorded state. Specify whether “shown” is a rule, submitted frame or observed display.
+
+```json
+{"id":"pickup-6","rows":[[10,0,1,1,0],[11,1,1,1,0],[12,1,0,1,1],[13,1,1,0,1],[14,1,1,0,null]]}
+```
+
+```sh
+python scripts/prompts.py probes.jsonl
+python scripts/prompts.py probes.jsonl --delay 1
+```
+
+Only tick 11 has both a visible invitation and a successful new command. Tick 10 was a hidden opportunity. At 12 the item arrived without another press. At 13 tapping made the outcome worse. At 14 we can only assess the tap. The same row can contribute to both the command and the paired comparison.
+
+- `worked`, `no_command`, `failed` and `unobserved` add up to `shown`. A successful new command outside the prompt counts as `successful_hidden`. Count these to detect a rule that almost never offers help.
+- `helped` counts shown taps with a new command and success where waiting failed. `helped_hidden` counts their hidden counterparts. `both_succeeded` and `worse` compare outcomes regardless of which command fired. `paired` and `unpaired` cover the observed prompts.
+- `--delay` keeps the prompt at the original tick and reads both branches that many ticks later, even if the prompt disappeared. Split at gaps, unrelated commands or changes to the control assumptions. The last delayed prompt in this example is unobserved. Report that count. `longest_run` counts consecutive shown probes with a successful new command. It cannot measure how long a person read a message.
+
+In the [duel experiment](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/prompts.md), direction alone missed a back against the boundary. Predicting a short movement before showing the button helped. Reuse the movement rule if cheap. For an unpredictable opponent, express danger, range or uncertainty and keep the player in control. Do not promise a result that depends on hidden state. See [teaching and practice](teaching.md) for the first few attempts.
+
 ## Test with people
 
 Ask permission for any recording. Let people use their preferred equipment and settings. Start with a neutral task, such as “reach the upper gate without taking a hit.” Let the first attempt run without coaching. Ask what signaled danger and whether the result made sense. Think-aloud is useful for finding misunderstandings. Talking during a timed response changes the task.

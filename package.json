@@ -14,6 +14,7 @@
     "test:moon": "node web/build-moon.mjs --check && node tests/focus.mjs && node tests/footprint.mjs && node tests/night.mjs && node studies/moon/diagram.mjs && node tests/moon.mjs && node tests/moonwinder.mjs",
     "build:route": "node web/build-route.mjs",
     "build:harbor": "node web/build-harbor.mjs",
+    "test:prompts": "node studies/court/advice.mjs && node studies/court/advice.mjs --analog && node studies/court/advice.mjs --fresh && node studies/court/advice.mjs --transfer && python -S studies/court/advice_score.py",
     "test:armour": "node tests/sweep-bounds.mjs && node studies/court/armour.mjs && node studies/court/armour.mjs --motion && python -S studies/court/armour_score.py && node studies/court/live-armour.mjs && node studies/court/retraction.mjs && node studies/court/events.mjs",
     "test:signals": "node tests/signals.mjs && node studies/court/foot-cues.mjs && node studies/court/foot-anchor.mjs && node studies/court/foot-anchor.mjs --resume",
     "test:plant": "node tests/landing.mjs && node studies/court/planted.mjs && node studies/court/planted.mjs --transfer && node studies/court/planted.mjs --fresh",

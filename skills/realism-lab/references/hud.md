@@ -2,6 +2,8 @@
 
 Start with the unassisted view. Identify the first target, threat, path or decision the player needs. Clear the silhouette and use the level's geometry, light or animation to direct attention. Add interface help at a point of uncertainty. For exploration, test whether the player can find the place again with guidance removed. [Wayfinding in blockouts](https://book.leveldesignbook.com/process/blockout/wayfinding) and [navigation assistance in 3D games](https://cjohanson.net/downloads/publications/2017%20-%20The%20Effects%20of%20Navigation%20Assistance%20on%20Spatial%20Learning%20and%20Performance%20in%20a%203D%20Game.pdf) suggest distinct checks for immediate progress and spatial learning.
 
+For action prompts, [tap once and compare with waiting](playtest.md#should-this-prompt-still-be-on-screen). A readable prompt may stay up long after its command can help.
+
 ## Place one world marker
 
 1. Project the interaction point through the final camera into the relevant player's viewport. Account for split screen, camera cuts, zoom, display scaling, letterboxing and safe insets. Decide how an occluded target should behave. Avoid revealing hidden opponents through walls.

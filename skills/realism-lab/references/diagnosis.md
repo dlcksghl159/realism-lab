@@ -4,7 +4,8 @@ Return to the [main workflow](../SKILL.md) after choosing the most relevant test
 
 | Observation | First test | Next |
 | --- | --- | --- |
-| Goal, retry or tutorial is unclear | Give a fresh player the goal. Observe the first action and first recovery without explaining the controls. | [Game loop and playtest](play.md) |
+| Goal, retry or tutorial is unclear | Give a fresh player the goal. Observe the first action and first recovery without explaining the controls. | [Game loop](play.md) · [Teaching](teaching.md) |
+| Following the prompt still fails | Probe a fresh tap and a no-press branch at the same boundary. | [Prompt coverage](playtest.md#should-this-prompt-still-be-on-screen) |
 | Slow response, missed tap, unwanted double action | Separate event, handler, tick, decision and presentation. Replay with a delayed edge. | [Input edges and timing](controls.md#carry-a-short-press-to-a-fixed-tick) |
 | The UI reports a miss and then the action succeeds | Track one press through eligibility, expiry, cancellation and consumption. | [Pending commands](controls.md#when-a-press-is-still-pending) |
 | A binding is lost or both the menu and player act | Trace the owner and profile for one action, then repeat after cancel and reload. | [Change controls](controls.md#change-bindings-safely) |
