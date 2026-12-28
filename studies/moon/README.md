@@ -6,7 +6,7 @@ A wind-up beetle crosses a clockmaker’s bench after closing time. Wake the sle
 | --- | --- |
 | [The missing middle frame](fit.md) · The lid clears the leg at both ends. | [Probe your own joint](../../skills/realism-lab/references/clearance.md) · Check what happens in between. |
 
-Blender Cycles inspection renders. The model has three mesh budgets and separately posed parts. It comes from [small parametric tools](bench.py), a [new inlay pattern](casework.py), [six mechanical legs](limbs.py) and a [watch movement](hero.py).
+[Watch the lid test](https://dlcksghl159.github.io/realism-lab/media/moon/hinge.mp4) · [Text track](../../docs/media/moon/hinge.vtt) · Blender Cycles inspection renders. The model has three mesh budgets and separately posed parts. It comes from [small parametric tools](bench.py), a [new inlay pattern](casework.py), [six mechanical legs](limbs.py) and a [watch movement](hero.py).
 
 ## What to borrow from a reference
 
@@ -57,4 +57,12 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python sk
 ```sh
 blender -b --factory-startup --python-exit-code 1 --python studies/moon/porch.py -- .local/moon/Ease2.glb beetle,15,13.5,11 --height-at 1 --frame 0 --width 1640 --height 1120 --exposure -0.8 --samples 48 --fstop 51 --pull -1.36
 blender -b --factory-startup --python-exit-code 1 --python studies/moon/porch.py -- .local/moon/Ease2.glb wings,12,-18,14 --height-at 1.22 --frame 60 --width 1640 --height 1120 --exposure -0.8 --samples 48 --fstop 51 --pull -1.36
+```
+
+Rebuild the two strips for the comparison, then assemble the 216-frame film with Pillow, FontTools with WOFF2 support and FFmpeg with x264. Text and timing come from the recorded observations. The render commands produce 122 PNGs in the local folder. `pair.py` replaces the generated film and poster under `docs/media/moon/`.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 --python studies/moon/porch.py -- .local/moon/Sweep2.glb Sweep-pair,10,-6,4 --strip 0 60 --height-at 1.67 --x 1.47 --y -1.25 --width 960 --height 922 --lens 98 --samples 18 --exposure -0.75
+blender -b --factory-startup --python-exit-code 1 --python studies/moon/porch.py -- .local/moon/Open2.glb Open-pair,10,-6,4 --strip 0 60 --height-at 1.67 --x 1.47 --y -1.25 --width 960 --height 922 --lens 98 --samples 18 --exposure -0.75
+python studies/moon/pair.py
 ```
