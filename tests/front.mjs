@@ -42,7 +42,7 @@ try {
   assert.equal(await q('html').getAttribute('lang'), 'en')
   assert.equal(
     new URL(await q('.primary').getAttribute('href'), base).pathname,
-    new URL('moon/', base).pathname,
+    new URL('court/', base).pathname,
   )
   const shot = async (name, fullPage = false) =>
     p.screenshot({
@@ -103,9 +103,21 @@ try {
   await q('[data-look=studio]').click()
   await q('.watch').click()
   await p.waitForFunction(() => document.querySelector('video').currentTime > 0)
-  assert.equal(await q('video').evaluate((e) => e.duration), 36.8)
+  assert.equal(await q('video').evaluate((e) => e.duration), 37.3)
   assert.equal(await q('video track[kind=captions]').count(), 1)
-  assert.equal(await q('dialog a[href="moonwinder.html"]').count(), 1)
+  await p.waitForFunction(() => document.querySelector('video').textTracks[0]?.cues?.length === 15)
+  assert(
+    await q('video').evaluate((v) =>
+      Array.from(v.textTracks[0].cues).every(
+        (c, i, all) =>
+          c.endTime <= v.duration &&
+          c.endTime > c.startTime &&
+          (i === 0 || c.startTime >= all[i - 1].endTime),
+      ),
+    ),
+  )
+  assert.equal(await q('dialog a[href="court/"]').count(), 1)
+  assert.equal(await q('dialog a[href="duel/"]').count(), 1)
   await p.keyboard.press('Escape')
   await q('dialog').waitFor({ state: 'hidden' })
   const prompts = new Set()
@@ -136,8 +148,10 @@ try {
     () => document.querySelector('[data-page=parry]').getAttribute('aria-pressed') === 'true',
   )
   assert.equal(await q('#place').innerText(), '36 / 36')
-  assert.equal(await q('.cases > a').count(), 18)
+  assert.equal(await q('.cases > a').count(), 20)
   for (const k of [
+    'duel/',
+    'studio/',
     'arc/',
     'timing/',
     'mesh.html',
@@ -160,7 +174,7 @@ try {
   assert.equal(new URL(p.url()).pathname, new URL('lab.html', base).pathname)
   assert.deepEqual(errors, [])
   console.log(
-    'Checked 14 widths, both focus settings, 36 prompts, video playback, install and archive links',
+    'Checked 14 widths, both grip poses, 36 prompts, video playback, install and archive links',
   )
 } finally {
   await b.close()

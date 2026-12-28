@@ -341,8 +341,8 @@ for (const button of $$('[data-look]'))
       $('#showcase').dataset.mode = name
       $('#description').textContent =
         name === 'basic'
-          ? 'Deep focus. Look at the instruments on the shelf.'
-          : 'Shallow focus. The shelf blurs behind the beetle.'
+          ? 'Before. The glove is locked to the sword and the wrist folds back.'
+          : 'After. The glove turns on the grip and the cuff follows the forearm.'
     } catch {
       if (button.getAttribute('aria-pressed') !== 'true') return
       const shown = $('#showcase').dataset.mode || 'studio'

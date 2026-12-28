@@ -182,13 +182,13 @@ nav {
 }
 .room img {
   object-fit: cover;
-  object-position: 43% 71%;
+  object-position: 51% 35%;
 }
 .room:after {
   content: '';
   background:
     linear-gradient(90deg, #051014fa, #050f13e2 21%, #071416ae 36%, #07141848 47%, transparent 56%),
-    linear-gradient(0deg, #0b0d0bf3 0, transparent 23%);
+    linear-gradient(0deg, #0b0d0bf3 0, transparent 26%);
 }
 #basic {
   opacity: 0;
@@ -280,7 +280,7 @@ h1 em {
 .switch {
   position: absolute;
   right: 0;
-  top: 34px;
+  bottom: 32px;
   gap: 14px;
   color: #fff9f0;
   font-weight: 600;
@@ -779,7 +779,7 @@ dialog span {
   .room:after {
     background:
       linear-gradient(0deg, #10110f, #10110f5c 13%, transparent 31%),
-      linear-gradient(#1113, transparent 15%);
+      linear-gradient(#06090dbc, transparent 22%);
   }
   .switch {
     top: 14px;
