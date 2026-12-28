@@ -12,6 +12,10 @@ In a [separate rules test](https://github.com/dlcksghl159/realism-lab/blob/main/
 
 In a [synthetic 60 Hz sequence](https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/cues.md), moving a single gap from recovery to warning onset erased a 25 ms warning at all 128 display offsets. The frame time distribution was identical. Holding until closure made the warning visible, but the next input could still arrive too late. [Test the cue and command separately](playtest.md#measure-the-opportunity). Exact poll ties were sensitive to clock rounding.
 
+## The wrist moved with the blade
+
+Across [190 pose pairs](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/reach.md), five key edits cut the number of interior poses needing arm correction from 534 to one. The last problem was a free hand **too close** to its shoulder. Blending the wrist offset changed one blade path by 99 mm. [Check both ends of reach](contact.md#a-grip-or-attached-prop-shifts) and the tip.
+
 ## The original animation already drifts
 
 In [25 short walks](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/keys.md), keeping the measured change from the full-rate animation below 0.1 mm still let 24 clips exceed that limit relative to the floor. [Measure both differences](keys.md). Check a joint halfway between two keys even when both key poses match.

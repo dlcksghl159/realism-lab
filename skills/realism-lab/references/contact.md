@@ -4,6 +4,12 @@
 
 Put a visible marker at the contact, draw its support frame, record timestamps for input, simulation, selected pose, final pose, rendered frame and observable response. Use separate clocks explicitly. A logged event may precede the heard sound or displayed frame. Avoid estimating end-to-end latency from the simulation log alone.
 
+### A grip or attached prop shifts
+
+Trace the wrist and a point near the tip of the object. For two links of lengths `a` and `b`, the distance from the shoulder to the wrist must stay between `abs(a-b)` and `a+b`. Leave some room at both limits. A shoulder can turn into the free hand during a blend. Watch for a pole flip and check the elbow against the torso.
+
+Sample **between** good keys. Compute the wrist from the intended grip and apply the actual chain solution. Then project the tip from the solved grip, including the hand rotation. Blending wrist offsets relative to the shoulder in common axes keeps feasible endpoints inside the outer ball, but the line can pass through the inner hole. It also changes the tip path. Compare the [contact query](impact.md) before changing an active cut. If the free hand folds into the chest, try a recovery pose on the outside.
+
 ### Sliding or locked feet
 
 For a procedural walk, [forecast the stance and check the solved ankle](stride.md) during turns, braking and glancing hits. Keep the underlying controller independent so you can replay one route with several rigs.
