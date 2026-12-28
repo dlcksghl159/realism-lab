@@ -120,7 +120,13 @@ func read_profile(profile: Variant) -> void:
 
 
 func web_profile():
-	return JavaScriptBridge.get_interface("farwaterProfile") if OS.has_feature("web") else null
+	if not OS.has_feature("web"):
+		return null
+	# A stock Web export has no launcher. Use Godot storage in that case.
+	var page = JavaScriptBridge.get_interface("window")
+	if page and page.hasOwnProperty("farwaterProfile"):
+		return page.farwaterProfile
+	return null
 
 
 func restore() -> void:

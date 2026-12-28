@@ -23,6 +23,8 @@ The render generator runs in [Blender](https://www.blender.org/), and video enco
 
 The worker, moving decks, beacon, conifers, procedural effects and game logic were created here. Farwater uses the CC0 [harbour inputs](#harbour) below and [Rock Moss Set 01](https://polyhaven.com/a/rock_moss_set_01) from the [grove](#grove). The scene tools reduce and instance the rocks, pack material channels and encode an afternoon sky. Lettering uses Barlow Condensed and Instrument Sans.
 
+[Play in the browser](https://dlcksghl159.github.io/realism-lab/harbor/) runs the single-threaded Godot 4.8 stable Web template. It includes the [Godot license](docs/harbor/GODOT-LICENSE.txt), [third-party notices](docs/harbor/GODOT-COPYRIGHT.txt) and [author list](docs/harbor/GODOT-AUTHORS.txt). The [packager](web/build-harbor.mjs) changes the JavaScript loader to read a preloaded engine and present directly to the WebKit drawing buffer. The compressed Wasm expands to the original template. See the [project credits](examples/harbor/CREDITS.md) before redistributing game art, fonts or exports.
+
 The distant terrain adapts [USGS 1/3 Arc Second n49w122, 2025-08-13](https://www.sciencebase.gov/catalog/item/689d4590d4be027ac1589938), courtesy of the U.S. Geological Survey, National Map, 3D Elevation Program. [Input ranges](studies/docks/ranges.json) identify the portion used. We resampled and scaled elevations and changed the shoreline for a fictional setting. See [USGS credits](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits). No USGS endorsement is implied.
 
 ## Last Dispatch

@@ -25,3 +25,5 @@ docs/media/route/frames.json linguist-generated=true
 *.wav binary
 *.tif binary
 examples/harbor/art/*-license.txt -whitespace
+docs/harbor/GODOT-*.txt -whitespace
+docs/harbor/far*.js -diff -whitespace linguist-vendored=true

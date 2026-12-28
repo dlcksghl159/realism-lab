@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Farwater · Inside the game · Realism Lab</title>
+    <meta
+      name="description"
+      content="Watch a lake rescue from two cameras. Change the moment you press Use, compare six matched shots and try the Godot game in your browser."
+    />
+    <meta name="theme-color" content="#0b1a20" />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/farwater.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Farwater · Inside the game" />
+    <meta property="og:url" content="https://dlcksghl159.github.io/realism-lab/farwater.html" />
+    <meta
+      property="og:description"
+      content="One crossing. Two cameras. See how a game answers a press just before landing."
+    />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/media/harbor/farwater.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/barlow.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="farwater.css" />
+    <script type="module" src="farwater.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#compare">Skip to the comparisons</a>
+    <svg class="definitions" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" /></symbol>
+      <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          d="M5 3a1 1 0 0 1 1.5-.8l14 8.9a1 1 0 0 1 0 1.8l-14 8.9A1 1 0 0 1 5 21Z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6" /></symbol>
+    </svg>
+    <header class="wrap">
+      <a class="logo" href="./"><img src="mark.svg" alt="" width="33" height="33" />Realism Lab</a>
+      <nav aria-label="Page sections">
+        <a href="#film">Film</a><a href="#compare">Compare</a><a href="#timing">Input timing</a>
+      </nav>
+      <a class="source" href="https://github.com/dlcksghl159/realism-lab/tree/main/examples/harbor"
+        >Game source <svg aria-hidden="true"><use href="#external" /></svg
+      ></a>
+    </header>
+    <main>
+      <section class="wrap stage" id="film" aria-labelledby="title">
+        <div class="story">
+          <p class="stamp"><i aria-hidden="true"></i> Inside the game <span>03</span></p>
+          <h1 id="title">Farwater</h1>
+          <p class="hook">
+            Take a power cell across the lake. Your first landing moves sideways. The next one turns.
+          </p>
+          <div class="actions">
+            <a class="start" href="harbor/"
+              ><svg aria-hidden="true"><use href="#play" /></svg>Play Farwater</a
+            >
+            <span>Godot 4.8 <br />WebGL 2 · 26.9 MB</span>
+          </div>
+        </div>
+        <figure class="reel" id="run">
+          <div class="modes" role="group" aria-label="Watch the crossing">
+            <button data-reel="film" aria-pressed="true">Short film <span>0:26</span></button>
+            <button data-reel="run" aria-pressed="false">Gameplay <span>0:11</span></button>
+          </div>
+          <div class="screen">
+            <video
+              id="movie"
+              aria-label="A continuous crossing seen from ten camera positions"
+              width="1920"
+              height="1080"
+              playsinline
+              controls
+              preload="none"
+              poster="media/harbor/trailer.webp"
+            >
+              <source src="media/harbor/farwater.mp4" type="video/mp4" />
+              <track kind="captions" src="media/harbor/farwater.vtt" label="English" srclang="en" />
+            </video>
+            <video
+              id="game"
+              aria-label="One crossing from the player camera with the game interface"
+              width="1920"
+              height="1080"
+              playsinline
+              controls
+              preload="none"
+              poster="media/harbor/crossing.webp"
+              hidden
+            >
+              <source src="media/harbor/crossing.mp4" type="video/mp4" />
+              <track kind="captions" src="media/harbor/crossing.vtt" label="English" srclang="en" />
+            </video>
+            <button type="button" id="posterPlay" aria-label="Play short film" hidden>
+              <span
+                ><svg aria-hidden="true"><use href="#play" /></svg
+              ></span>
+            </button>
+          </div>
+          <figcaption>
+            <div class="chapters" role="group" aria-label="Play from this jump">
+              <button data-tick="51">
+                <svg aria-hidden="true"><use href="#play" /></svg>Tender
+              </button>
+              <button data-tick="166">
+                <svg aria-hidden="true"><use href="#play" /></svg>Crane
+              </button>
+              <button data-tick="296">
+                <svg aria-hidden="true"><use href="#play" /></svg>Beacon
+              </button>
+            </div>
+            <a id="download" href="media/harbor/farwater.mp4" download
+              ><svg aria-hidden="true"><use href="#save" /></svg>MP4</a
+            >
+          </figcaption>
+          <p id="movieStatus" role="status"></p>
+        </figure>
+      </section>
+      <div class="wrap under">
+        <details>
+          <summary>How to cross</summary>
+          <p>
+            Run with WASD. Jump from the yellow arrows with Space. Press E at each gold prompt and C to
+            face ahead. Drag to look, hold Shift to walk or use R to return to a checkpoint. Use P to
+            rebind controls, turn on automatic use or explore the lake in photo mode.
+          </p>
+          <p>
+            On a standard pad, move with the left stick, jump with A and use X to interact. On touch,
+            drag the left half to move and the right half to look. Swap sides in the Controls menu.
+            <a href="https://github.com/dlcksghl159/realism-lab/tree/main/examples/harbor"
+              >All controls</a
+            >
+          </p>
+        </details>
+        <details>
+          <summary>About the footage</summary>
+          <p>
+            Both clips use the same input sequence in a Godot WebGL export. Change cameras during the
+            crossing to follow the same jump. Outside the shared interval the second player starts at the
+            nearest end of the run.
+          </p>
+          <p>
+            The film cuts between ten shots with the HUD hidden. Gameplay keeps the normal follow camera.
+            We captured every other simulation tick at 60 Hz and mixed the game's effects against their
+            tick log. A 30 fps clip cannot tell you the live frame rate.
+            <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/docks"
+              >Capture tools</a
+            >
+          </p>
+        </details>
+        <details>
+          <summary>Text description</summary>
+          <p>
+            Sunlight crosses a wooded basin. An orange rescue boat sits by the station. A deckhand in a
+            yellow suit jumps to a tender, takes a battery and rides the boat sideways. The second jump
+            reaches a rotating crane. The battery on the pack glows green. The last jump ends on a
+            concrete pier. The deckhand turns on the beacon and two beams sweep the lake.
+          </p>
+        </details>
+      </div>
+
+      <section class="light" id="compare" aria-labelledby="frames-title">
+        <div class="wrap">
+          <p class="stamp">
+            <i aria-hidden="true"></i> Frame comparison <span id="number">01 / 06</span>
+          </p>
+          <h2 id="frames-title">Change one thing.</h2>
+          <div class="views" role="group" aria-label="Choose a comparison">
+            <button data-view="reflection" aria-pressed="true">Reflection</button>
+            <button data-view="shore" aria-pressed="false">Waterline</button>
+            <button data-view="sun" aria-pressed="false">Sunlight</button>
+            <button data-view="trees" aria-pressed="false">Forest</button>
+            <button data-view="boots" aria-pressed="false">Boots</button>
+            <button data-view="marker" aria-pressed="false">Waypoint</button>
+          </div>
+          <div class="frames">
+            <figure>
+              <div class="wipe" id="wipe" style="--split: 46%">
+                <img
+                  id="right"
+                  src="media/harbor/reflection-b.webp"
+                  width="1600"
+                  height="900"
+                  alt="A buoy and a pier reflect in the lake."
+                />
+                <img
+                  id="left"
+                  src="media/harbor/reflection-a.webp"
+                  width="1600"
+                  height="900"
+                  alt="Only distant scenery appears on the water."
+                />
+                <div class="seam" aria-hidden="true">
+                  <span
+                    ><svg viewBox="0 0 36 16"><path d="m10 2-6 6 6 6m16-12 6 6-6 6" /></svg
+                  ></span>
+                </div>
+                <input
+                  id="split"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="46"
+                  aria-label="Width of the left image"
+                  aria-describedby="how"
+                />
+              </div>
+              <figcaption class="key" role="group" aria-label="Isolate either version">
+                <button id="showA"><span>A</span><b>Distant scene</b></button>
+                <button id="splitView" aria-label="Show both images" title="Show both images">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2v20M7 6H3v12h4M17 6h4v12h-4" />
+                  </svg>
+                </button>
+                <button id="showB"><b>Mirror pass</b><span>B</span></button>
+              </figcaption>
+              <p id="how">Drag the divider or use the arrow keys. Choose A or B for the full frame.</p>
+            </figure>
+            <aside class="study" aria-live="polite">
+              <h3 id="question">Where is the reflection?</h3>
+              <p id="description">
+                Watch the red stripe below the float. A second camera renders the pier and buoy from
+                below the water plane. The same waves distort both views.
+              </p>
+              <div class="finding">
+                <h4>What to test</h4>
+                <p id="finding">
+                  Tilt the camera. Look for submerged hardware leaking through the mirror, then time the
+                  extra pass on the device you plan to ship.
+                </p>
+              </div>
+              <a
+                id="study"
+                href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/water.md"
+                >Read the study <svg aria-hidden="true"><use href="#external" /></svg
+              ></a>
+              <div role="status" id="viewStatus"></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section id="timing" class="wrap timing" aria-labelledby="timing-title">
+        <div class="timing-head">
+          <div>
+            <p class="stamp"><i aria-hidden="true"></i> Input timing <span>60 Hz</span></p>
+            <h2 id="timing-title">Was I too early?</h2>
+          </div>
+          <p>
+            Try one press just before landing. The old game tells you to get closer, then hands you the
+            cell. Move the press and see exactly when that happens.
+          </p>
+        </div>
+        <div class="bench">
+          <div class="test">
+            <div class="selects">
+              <label
+                >Station
+                <select id="station">
+                  <option value="0">01 · Tender</option>
+                  <option value="1">02 · Crane</option>
+                  <option value="2">03 · Beacon</option>
+                </select></label
+              >
+              <label
+                >Jump timing
+                <select id="jump">
+                  <option value="0">Original</option>
+                  <option value="-9">9 ticks early</option>
+                  <option value="-4">4 ticks early</option>
+                  <option value="3">3 ticks late</option>
+                  <option value="6">6 ticks late</option>
+                  <option value="9">9 ticks late</option>
+                </select></label
+              >
+            </div>
+            <div class="reading">
+              <label for="press">Press Use</label><output id="delta" for="press">50 ms early</output>
+            </div>
+            <input
+              id="press"
+              type="range"
+              min="0"
+              max="30"
+              value="15"
+              step="1"
+              aria-describedby="context"
+            />
+            <div class="extremes"><span id="first">−300 ms</span><span id="last">+200 ms</span></div>
+            <p id="context">
+              Offsets refer to the original landing. Each step selects a recorded attempt.
+            </p>
+          </div>
+          <div class="results" aria-live="polite">
+            <div class="result" id="fast">
+              <h3>No buffer</h3>
+              <div><strong>Miss</strong><span>Rejected on press</span></div>
+            </div>
+            <div class="result" id="old">
+              <h3>Early message</h3>
+              <div><strong>Mixed</strong><span>Rejected, then accepted</span></div>
+            </div>
+            <div class="result" id="late">
+              <h3>Wait for expiry</h3>
+              <div><strong>Success</strong><span>Accepted 3 ticks later</span></div>
+            </div>
+          </div>
+        </div>
+        <p role="status" id="timingStatus"></p>
+        <div class="summary">
+          <p>
+            Across 288 timings, waiting removed 115 contradictory messages. Every successful buffered
+            action stayed on the same tick. Actual misses took <strong>200 ms longer</strong> to report.
+          </p>
+          <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/input.md"
+            >Check the replays <svg aria-hidden="true"><use href="#external" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="bottom" id="credits" aria-labelledby="takeaway">
+        <div class="wrap">
+          <div>
+            <p class="stamp"><i aria-hidden="true"></i> Build your own</p>
+            <h2 id="takeaway">Take it to your game.</h2>
+            <div class="foot-links">
+              <a class="start" href="./#install"
+                >Get the skill <svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              <a
+                class="plain"
+                href="https://github.com/dlcksghl159/realism-lab/tree/main/examples/harbor"
+                >Open the project <svg aria-hidden="true"><use href="#external" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <div>
+        <strong>Farwater · Realism Lab</strong>
+        <p>
+          Code under MIT. Original media under CC BY 4.0. Includes Poly Haven assets, adapted USGS
+          terrain, Instrument Sans and Barlow Condensed.
+        </p>
+      </div>
+      <div>
+        <a href="https://github.com/dlcksghl159/realism-lab/blob/main/examples/harbor/CREDITS.md"
+          >Asset credits</a
+        >
+        <a href="harbor/GODOT-LICENSE.txt">Godot</a>
+        <a href="harbor/GODOT-COPYRIGHT.txt">Third parties</a>
+        <a href="harbor/GODOT-AUTHORS.txt">Contributors</a>
+      </div>
+    </footer>
+  </body>
+</html>

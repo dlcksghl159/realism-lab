@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Farwater · A game by Realism Lab</title>
+    <meta
+      name="description"
+      content="Cross the lake on a moving tender and a rotating crane. Light the beacon in a small third-person Godot game from Realism Lab."
+    />
+    <meta name="theme-color" content="#0c1b20" />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/harbor/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Farwater · Play in your browser" />
+    <meta
+      property="og:description"
+      content="Three stops, one power cell. Race your best crossing or take a camera out on the water."
+    />
+    <meta property="og:url" content="https://dlcksghl159.github.io/realism-lab/harbor/" />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/media/harbor/farwater.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/barlow.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="launch.css?v=@@STAMP@@" />
+    <script defer src="launch.js?v=@@STAMP@@"></script>
+  </head>
+  <body>
+    <canvas id="canvas" tabindex="-1" aria-label="Farwater. Press P for controls and options."></canvas>
+    <main id="landing">
+      <picture aria-hidden="true">
+        <source media="(orientation:portrait)" srcset="../media/harbor/cover-tall.webp" />
+        <img class="scene" src="../media/harbor/cover.webp" alt="" fetchpriority="high" />
+      </picture>
+      <header>
+        <a class="brand" href="../"
+          ><img src="../mark.svg" alt="" width="36" height="36" />Realism Lab</a
+        >
+        <nav aria-label="Game links">
+          <a href="../farwater.html" class="watch"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M6 4v16l14-8z" fill="currentColor" /></svg
+            >Watch the run</a
+          >
+          <button id="expand" type="button" aria-label="Enter fullscreen" title="Fullscreen" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M3 10V3h7m4 0h7v7M3 14v7h7m4 0h7v-7"
+                stroke="currentColor"
+                stroke-width="2"
+                fill="none"
+              />
+            </svg>
+          </button>
+        </nav>
+      </header>
+      <section class="title" aria-labelledby="name">
+        <div class="flag" aria-hidden="true">
+          <svg viewBox="0 0 73 26" fill="none" width="73" height="26">
+            <path d="M14 2L4 24M29 2 19 24M44 2 34 24" stroke="currentColor" stroke-width="7" />
+          </svg>
+          <span>Lake rescue</span>
+        </div>
+        <h1 id="name">Farwater</h1>
+        <p class="task">Board the tender. Charge the cell on the crane. Light the beacon.</p>
+        <div class="entry">
+          <button type="button" id="start" aria-describedby="load">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path fill="currentColor" d="m6 3 15 9-15 9z" />
+            </svg>
+            <span>Play now</span>
+          </button>
+          <div id="load" aria-live="polite" role="status">@@MB@@ MB<span>WebGL 2</span></div>
+          <progress id="bar" value="0" max="1" aria-label="Game download" hidden></progress>
+        </div>
+        <noscript>Enable JavaScript to play. The video is also available separately.</noscript>
+      </section>
+      <footer>
+        <div class="keys">
+          <span><kbd>WASD</kbd> Move</span><span><kbd>Space</kbd> Jump</span><span><kbd>E</kbd> Use</span
+          ><span><kbd>P</kbd> Menu</span>
+        </div>
+        <div class="finger">Left thumb to move · Drag the right side to look</div>
+        <div class="legal">
+          <a href="https://github.com/dlcksghl159/realism-lab/tree/main/examples/harbor">Source</a>
+          <a href="../farwater.html#credits">Credits</a>
+          <a href="GODOT-LICENSE.txt">Godot 4.8</a>
+          <a href="GODOT-COPYRIGHT.txt">Licenses</a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
