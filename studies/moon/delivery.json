@@ -1,0 +1,412 @@
+{
+  "metrics": [
+    "change",
+    "joint",
+    "slip",
+    "height",
+    "seam"
+  ],
+  "selected": {
+    "Field": "Field.glb",
+    "Table": "Table.glb",
+    "Macro": "Macro.glb"
+  },
+  "models": [
+    {
+      "key": "Field",
+      "file": "FieldDense.glb",
+      "triangles": 33524,
+      "bytes": 1452728,
+      "sha256": "24947537d362a1bd0e792ba7b3bc0c5f63f8525daab3bf8a45f0887576076cb4",
+      "actions": {
+        "Across": {
+          "n": 3073,
+          "surfaces": 769,
+          "plants": 10374,
+          "mm": [
+            0,
+            0,
+            0.03516,
+            0.006434,
+            0
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Walk": {
+          "n": 385,
+          "surfaces": 97,
+          "plants": 1155,
+          "mm": [
+            0,
+            0,
+            0.011593,
+            0.002673,
+            1e-06
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Creep": {
+          "n": 385,
+          "surfaces": 97,
+          "plants": 1155,
+          "mm": [
+            0,
+            0,
+            0.002837,
+            0.000608,
+            1e-06
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Wake": {
+          "n": 2881,
+          "surfaces": 721,
+          "plants": 17286,
+          "mm": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hits": 0,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "key": "Field",
+      "file": "Field.glb",
+      "triangles": 33524,
+      "bytes": 1421348,
+      "sha256": "ed254f918d66e41efd456580e8594e6082ed7d6bf3595faa9bd6097c2c84b8eb",
+      "actions": {
+        "Across": {
+          "n": 3073,
+          "surfaces": 769,
+          "plants": 10374,
+          "mm": [
+            0.074424,
+            0,
+            0.08337,
+            0.017656,
+            0
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Walk": {
+          "n": 385,
+          "surfaces": 97,
+          "plants": 1155,
+          "mm": [
+            0.069147,
+            0,
+            0.077626,
+            0.01029,
+            1e-06
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Creep": {
+          "n": 385,
+          "surfaces": 97,
+          "plants": 1155,
+          "mm": [
+            0.074424,
+            0,
+            0.074422,
+            0.005283,
+            1e-06
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Wake": {
+          "n": 2881,
+          "surfaces": 721,
+          "plants": 17286,
+          "mm": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hits": 0,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "key": "Table",
+      "file": "TableDense.glb",
+      "triangles": 102516,
+      "bytes": 3602324,
+      "sha256": "a64b460187d1c4305c69f71c2923b0d8c37d4a033e131d96a54c8fc41641bee7",
+      "actions": {
+        "Across": {
+          "n": 3073,
+          "surfaces": 769,
+          "plants": 10374,
+          "mm": [
+            0,
+            0,
+            0.03516,
+            0.006434,
+            0
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Walk": {
+          "n": 385,
+          "surfaces": 97,
+          "plants": 1155,
+          "mm": [
+            0,
+            0,
+            0.011593,
+            0.002673,
+            1e-06
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Creep": {
+          "n": 385,
+          "surfaces": 97,
+          "plants": 1155,
+          "mm": [
+            0,
+            0,
+            0.002837,
+            0.000608,
+            1e-06
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Wake": {
+          "n": 2881,
+          "surfaces": 721,
+          "plants": 17286,
+          "mm": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hits": 0,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "key": "Table",
+      "file": "Table.glb",
+      "triangles": 102516,
+      "bytes": 3570948,
+      "sha256": "a9b200caedc0c63e437b217af6986e66eb0f05e2b6ab4cd5fda724e80b0ff5f1",
+      "actions": {
+        "Across": {
+          "n": 3073,
+          "surfaces": 769,
+          "plants": 10374,
+          "mm": [
+            0.074424,
+            0,
+            0.08337,
+            0.017656,
+            0
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Walk": {
+          "n": 385,
+          "surfaces": 97,
+          "plants": 1155,
+          "mm": [
+            0.069147,
+            0,
+            0.077626,
+            0.01029,
+            1e-06
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Creep": {
+          "n": 385,
+          "surfaces": 97,
+          "plants": 1155,
+          "mm": [
+            0.074424,
+            0,
+            0.074422,
+            0.005283,
+            1e-06
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Wake": {
+          "n": 2881,
+          "surfaces": 721,
+          "plants": 17286,
+          "mm": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hits": 0,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "key": "Macro",
+      "file": "MacroDense.glb",
+      "triangles": 199752,
+      "bytes": 6131824,
+      "sha256": "44e05a0223c3ae32080b2a9c3a42d6328299b01f93196ea15e50757b466504e6",
+      "actions": {
+        "Across": {
+          "n": 3073,
+          "surfaces": 769,
+          "plants": 10374,
+          "mm": [
+            0,
+            0,
+            0.03516,
+            0.006434,
+            0
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Walk": {
+          "n": 385,
+          "surfaces": 97,
+          "plants": 1155,
+          "mm": [
+            0,
+            0,
+            0.011593,
+            0.002673,
+            1e-06
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Creep": {
+          "n": 385,
+          "surfaces": 97,
+          "plants": 1155,
+          "mm": [
+            0,
+            0,
+            0.002837,
+            0.000608,
+            1e-06
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Wake": {
+          "n": 2881,
+          "surfaces": 721,
+          "plants": 17286,
+          "mm": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hits": 0,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "key": "Macro",
+      "file": "Macro.glb",
+      "triangles": 199752,
+      "bytes": 6100444,
+      "sha256": "376bec2c7a9c41c4320f247a7cac163afbbfd1425f81b6a300b65a9ef1a75a1e",
+      "actions": {
+        "Across": {
+          "n": 3073,
+          "surfaces": 769,
+          "plants": 10374,
+          "mm": [
+            0.074424,
+            0,
+            0.08337,
+            0.017656,
+            0
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Walk": {
+          "n": 385,
+          "surfaces": 97,
+          "plants": 1155,
+          "mm": [
+            0.069147,
+            0,
+            0.077626,
+            0.01029,
+            1e-06
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Creep": {
+          "n": 385,
+          "surfaces": 97,
+          "plants": 1155,
+          "mm": [
+            0.074424,
+            0,
+            0.074422,
+            0.005283,
+            1e-06
+          ],
+          "hits": 0,
+          "passed": true
+        },
+        "Wake": {
+          "n": 2881,
+          "surfaces": 721,
+          "plants": 17286,
+          "mm": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hits": 0,
+          "passed": true
+        }
+      },
+      "passed": true
+    }
+  ]
+}

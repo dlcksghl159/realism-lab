@@ -10,6 +10,11 @@ function shape(node) {
     indices = [],
     I = new Matrix4()
   node.traverse((child) => {
+    if (
+      child !== node &&
+      (child.parent !== node || !child.isMesh || /^(Foot|Shin)[LR][123]$/.test(child.name))
+    )
+      return
     if (child !== node) {
       child.updateMatrix()
       if (!child.matrix.equals(I)) throw Error('Unexpected bind hierarchy')
@@ -57,9 +62,13 @@ export { pairings }
 
 export async function fixtureModel(level, action = 'Ease') {
   const model = await loaded(new URL(action + level + '.glb', work), action)
+  return shapes(model, model.nodes[action + level].children)
+}
+
+export function shapes(model, objects) {
   const pivots = {},
     parts = {}
-  for (const obj of model.nodes[action + level].children) {
+  for (const obj of objects) {
     pivots[obj.name] = obj.position.clone().multiplyScalar(100).toArray()
     parts[obj.name] = shape(obj)
   }
@@ -89,5 +98,10 @@ export async function fixtureModel(level, action = 'Ease') {
     }
     return failures
   }
-  return { model, check, pivots }
+  return {
+    model,
+    check,
+    pivots,
+    triangles: rows.reduce((sum, [, v]) => sum + v.geometry.index.count / 3, 0),
+  }
 }
