@@ -52,6 +52,7 @@ CONTENTS = (
     "scripts/motor.mjs",
     "scripts/relief.py",
     "scripts/route_queue.gd",
+    "scripts/sight.py",
     "scripts/support.mjs",
     "scripts/temporal.py",
     "scripts/ticks.mjs",
