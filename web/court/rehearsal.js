@@ -43,7 +43,7 @@ function measure() {
   renderer.setPixelRatio(Math.min(1.6, devicePixelRatio))
 }
 function reset() {
-  bout = new Bout({ practice: query.has('practice') })
+  bout = new Bout({ practice: query.has('practice'), target: query.get('target') || 'end' })
   effects?.reset(bout)
   tick = 0
   director.range = 0

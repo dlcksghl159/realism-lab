@@ -1,6 +1,11 @@
 /** Express two rigid poses as the local span used by the portable query. */
 import { Vector3 } from 'three'
-import { swing } from '../../skills/realism-lab/scripts/swing.mjs'
+import {
+  swing,
+  sweepBounds,
+  targetBounds,
+  overlapBounds,
+} from '../../skills/realism-lab/scripts/swing.mjs'
 
 export function moving(base, end) {
   const delta = end.q.clone().multiply(base.q.clone().invert()).normalize()
@@ -54,12 +59,19 @@ export function cutSpan(prev, current, otherPrev, otherCurrent, guard = false, f
           radius: body.radius,
         },
       ]
+  return tracePieces(f, target, steel, from, to)
+}
+
+export function tracePieces(f, target, segments, from = 0, to = 1, prune = false) {
+  const boxes = prune ? target.map(targetBounds) : null
   let first = null,
     pending = Infinity,
     samples = 0
-  for (let i = 0; i < steel.length; i++) {
-    const piece = blade(f, steel[i])
+  for (let i = 0; i < segments.length; i++) {
+    const piece = blade(f, segments[i])
+    const bounds = prune ? sweepBounds({ ...f, blade: piece }) : null
     for (let j = 0; j < target.length; j++) {
+      if (bounds && !overlapBounds(bounds, boxes[j])) continue
       const hit = swing({ ...f, blade: piece, target: target[j] }).trace({
         start: from,
         end: first?.phase ?? to,

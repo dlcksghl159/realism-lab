@@ -249,3 +249,53 @@ export function swing({ hub, move = zero, turn, axis, blade, target }) {
   }
   return { at, trace }
 }
+/** Broad phase for the same motion as swing(). The motion path for each
+ * endpoint departs from its chord by at most radiusFromAxis * turn² / 8.
+ * Endpoint order is fixed. A changing pivot or eased angle needs new spans.
+ */
+export function sweepBounds({ hub, move = zero, turn, axis, blade }) {
+  const start = vector(hub),
+    shift = vector(move),
+    end = add(start, shift)
+  const u = direction(axis)
+  const a = vector(blade.a),
+    b = vector(blade.b),
+    r = blade.radius
+  const scale = Math.max(1, length(start), length(shift), length(a), length(b), r)
+  if (
+    !Number.isFinite(turn) ||
+    Math.abs(turn) > 2 * Math.PI ||
+    !Number.isFinite(r) ||
+    r < 0 ||
+    !Number.isFinite(scale) ||
+    scale > 1e12
+  )
+    throw new RangeError('Expected one turn or less and local coordinates')
+  const min = [Infinity, Infinity, Infinity],
+    max = [-Infinity, -Infinity, -Infinity]
+  const c = Math.cos(turn),
+    s = Math.sin(turn)
+  for (const p of [a, b]) {
+    const orbit = radial(p, u)
+    const q = orbit.rotate(c, s)
+    const margin = r + (orbit.radius * turn * turn) / 8 + scale * 128 * Number.EPSILON
+    for (let i = 0; i < 3; i++) {
+      const f = start[i] + p[i],
+        t = end[i] + q[i]
+      min[i] = Math.min(min[i], Math.min(f, t) - margin)
+      max[i] = Math.max(max[i], Math.max(f, t) + margin)
+    }
+  }
+  return { min, max }
+}
+
+export function targetBounds({ a, b, radius, move, spin }) {
+  const pivot = spin === undefined ? { hub: zero, turn: 0, axis: [1, 0, 0] } : spin
+  const h = vector(pivot.hub)
+  return sweepBounds({ ...pivot, move, blade: { a: sub(vector(a), h), b: sub(vector(b), h), radius } })
+}
+
+export function overlapBounds(a, b) {
+  for (let k = 0; k < 3; k++) if (a.max[k] < b.min[k] || b.max[k] < a.min[k]) return false
+  return true
+}

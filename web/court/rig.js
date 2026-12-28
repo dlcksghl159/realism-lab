@@ -57,6 +57,54 @@ export function upper(p, fixed) {
   return { pelvis, hipYaw, center, torso, hand, base, arm, grip }
 }
 
+export function handInFrame(f) {
+  const inv = new Quaternion().setFromAxisAngle(up, -f.yaw)
+  return {
+    p: f.weapon.p
+      .clone()
+      .sub(v(f.x, 0, f.z))
+      .applyQuaternion(inv),
+    q: inv.multiply(f.weapon.q),
+  }
+}
+function armPose(p, h, sign) {
+  const dominant = sign === -1
+  const { torso } = h
+  const shoulder = dominant ? h.base : on(h.center, torso, 0.222, 0.283, 0)
+  const a = dominant ? h.arm : chain(shoulder, vec(p, 14), vec(p, 20), 0.307, 0.263)
+  const elevate = span(a.mid, shoulder).normalize()
+  const raise = delta(s(torso, 0, -1, 0), elevate)
+  const sleeve = new Quaternion().slerp(raise, 0.66).multiply(torso)
+  const plate = on(shoulder, torso, sign * 0.019, 0.014, 0).addScaledVector(elevate, 0.019)
+  return { a, shoulder, elevate, raise, sleeve, plate }
+}
+const helmet = (p, h) => ({
+  p: on(h.center, h.torso, 0, 0.403, 0),
+  q: angles(p[5], p[2] * 0.179, 0.175 * p[4]),
+})
+export function targets(f, includeArms = true) {
+  const p = f.pose,
+    h = upper(p, handInFrame(f))
+  const map = {
+    hips: { p: h.pelvis, q: h.hipYaw },
+    chest: { p: h.center, q: h.torso },
+    head: helmet(p, h),
+  }
+  if (includeArms)
+    for (const sign of [-1, 1]) {
+      const side = sign === -1 ? 'R' : 'L'
+      const { plate, sleeve } = armPose(p, h, sign)
+      map['armour' + side] = { p: plate, q: sleeve }
+    }
+  const yaw = new Quaternion().setFromAxisAngle(up, f.yaw)
+  const root = v(f.x, 0, f.z)
+  for (const item of Object.values(map)) {
+    item.p = item.p.clone().applyQuaternion(yaw).add(root)
+    item.q = combine(yaw, item.q)
+  }
+  return map
+}
+
 export const neutralFeet = [
   [-0.227, 0.104, 0.237, -0.11, 0],
   [0.251, 0.104, -0.262, 0.97, 0],
@@ -92,19 +140,14 @@ export class Tailor {
   }
 
   arms(p, h, flex) {
-    const { base, center, torso, hand, arm, grip } = h
+    const { torso, hand, grip } = h
     for (const sign of [-1, 1]) {
       const dominant = sign === -1
       const side = dominant ? 'R' : 'L'
-      const shoulder = dominant ? base : on(center, torso, 0.222, 0.283, 0)
-      const a = dominant ? arm : chain(shoulder, vec(p, 14), vec(p, 20), 0.307, 0.263)
-      const elevate = span(a.mid, shoulder).normalize()
+      const { a, shoulder, elevate, raise, sleeve, plate } = armPose(p, h, sign)
       const forearm = span(a.end, a.mid).normalize()
-      const raise = delta(s(torso, 0, -1, 0), elevate)
       const swing = combine(raise, torso)
       this.put('upper' + side, shoulder, swing)
-      const sleeve = new Quaternion().slerp(raise, 0.66).multiply(torso)
-      const plate = on(shoulder, torso, sign * 0.019, 0.014, 0.0).addScaledVector(elevate, 0.019)
       this.put('armour' + side, plate, sleeve)
       const cuff = combine(delta(elevate, forearm), swing)
       this.put('lower' + side, a.mid, cuff)
@@ -163,8 +206,8 @@ export class Tailor {
     this.written.clear()
     this.put('hips', h.pelvis, h.hipYaw)
     this.put('chest', h.center, h.torso)
-    const head = on(h.center, h.torso, 0, 0.403, 0)
-    this.put('head', head, angles(p[5], p[2] * 0.179, 0.175 * p[4]))
+    const head = helmet(p, h)
+    this.put('head', head.p, head.q)
     this.follow('plume', 'head', angles(-0.067 + flex * 0.256, flex * 0.25, 0.034 * flex))
     this.follow('plumeEnd', 'plume', angles(0.05 + flex * 0.286, flex * 0.33, -0.032 * flex))
     this.arms(p, h, flex)

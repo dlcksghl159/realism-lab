@@ -1,14 +1,15 @@
 /** Local, deterministic sparring rules. The wall and action clocks advance at 120 Hz. */
-import { Vector3, Quaternion } from 'three'
+import { Vector3 } from 'three'
 import { FightClock, Reply } from '../../skills/realism-lab/scripts/hitstop.mjs'
 import { Walk, impulse, local, floorHeight } from './step.js'
 import { actions, poseAt, pointAt, clamp, angleTo, yawAngle, gap, translated } from './motion.js'
 import { poses, mixPose } from './poses.js'
+import { armour } from './plates.js'
 import { cutSpan } from './contact.js'
 
 export const HZ = 120
 export const radius = 4.85
-const yAxis = new Vector3(0, 1, 0)
+export { handInFrame } from './rig.js'
 const lerp = (a, b, t) => a + (b - a) * t
 const yawMix = (a, b, t) => a + yawAngle(b - a) * t
 const listMix = (a, b, t) => a.map((x, i) => lerp(x, b[i], t))
@@ -92,11 +93,6 @@ export function blendFrame(a, b, t) {
     feet,
     weapon: { p: a.weapon.p.clone().lerp(b.weapon.p, t), q: a.weapon.q.clone().slerp(b.weapon.q, t) },
   }
-}
-
-export function handInFrame(f) {
-  const inv = new Quaternion().setFromAxisAngle(yAxis, -f.yaw)
-  return { p: f.weapon.p.clone().sub(rootAt(f)).applyQuaternion(inv), q: inv.multiply(f.weapon.q) }
 }
 
 function play(a, action, blend = 7) {
@@ -209,6 +205,7 @@ export class Bout {
     park = false,
     recovery = 9,
     landing = 'resume',
+    target = 'end',
     Legs = Walk,
   } = {}) {
     this.practice = practice
@@ -220,6 +217,7 @@ export class Bout {
     this.hold = hold
     this.recovery = recovery
     this.landing = landing
+    this.target = target
     this.pendingFeet = []
     this.events = []
     this.ordinal = 0
@@ -314,7 +312,10 @@ export class Bout {
     const k = actions[a.action]
     const other = guard ? [from[1].weapon, to[1].weapon] : [{ p: rootAt(from[1]) }, { p: rootAt(to[1]) }]
     const start = a.age === k.start || (guard && b.age === actions.ward.start) ? 1 : 0
-    const result = cutSpan(from[0].weapon, to[0].weapon, ...other, guard, start)
+    const result =
+      !guard && this.target !== 'end'
+        ? armour(from[0].weapon, to[0].weapon, from[1], to[1], start, this.target)
+        : cutSpan(from[0].weapon, to[0].weapon, ...other, guard, start)
     this.checks += result.samples
     if (result.unresolved) this.unsure++
     if (!result.first) return null
