@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#080f13" />
+    <title>The Lacquer Court · Realism Lab</title>
+    <meta
+      name="description"
+      content="Read the blade. Parry, step and cut in a playable 3D duel. Rewind the last exchange, take the controls and try a different answer."
+    />
+    <meta property="og:title" content="The Lacquer Court" />
+    <meta
+      property="og:description"
+      content="A playable duel with a four-move lesson and instant replay."
+    />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/court/frames/heron.webp"
+    />
+    <link rel="icon" href="seal.svg" />
+    <link rel="preload" href="../fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="court.css" />
+  </head>
+  <body data-page="title">
+    <canvas
+      aria-label="The Lacquer Court. You are Heron in blue armour. Your opponent is Ember in red."
+      id="court"
+      hidden
+    ></canvas>
+    <div id="poster" aria-hidden="true">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="frames/mask.webp" />
+        <img src="frames/heron.webp" fetchpriority="high" alt="" />
+      </picture>
+      <div id="wind"></div>
+    </div>
+    <main id="title" data-scope>
+      <div class="desk">
+        <div class="titleBlock">
+          <div class="crown" aria-hidden="true"><i></i><img src="seal.svg" alt="" /><i></i></div>
+          <h1><small>The</small><span>Lacquer</span> <em>Court</em></h1>
+        </div>
+        <nav class="strokes" aria-label="Choose how to play">
+          <button data-mode="lesson" class="current">
+            <svg class="icon" aria-hidden="true"><use href="marks.svg#lesson"></use></svg><b>Lesson</b
+            ><span>Four guided moves</span>
+          </button>
+          <button data-mode="duel">
+            <svg class="icon" aria-hidden="true"><use href="marks.svg#duel"></use></svg><b>Duel</b
+            ><span>First to three</span>
+          </button>
+          <button data-mode="practice">
+            <svg class="icon" aria-hidden="true"><use href="marks.svg#practice"></use></svg
+            ><b>Practice</b><span>Unlimited sparring</span>
+          </button>
+          <button data-mode="streak">
+            <svg class="icon" aria-hidden="true"><use href="marks.svg#streak"></use></svg><b>Trial</b
+            ><span>Eight clean touches</span>
+          </button>
+          <button data-mode="watch">
+            <svg class="icon" aria-hidden="true"><use href="marks.svg#watch"></use></svg><b>Watch</b
+            ><span>A complete duel</span>
+          </button>
+        </nav>
+      </div>
+      <footer>
+        <button data-do="settings">
+          <svg class="icon" aria-hidden="true"><use href="marks.svg#settings"></use></svg>Options
+        </button>
+        <button data-do="help">
+          <svg class="icon" aria-hidden="true"><use href="marks.svg#help"></use></svg>How to play
+        </button>
+        <a href="../" class="home" aria-label="Back to Realism Lab"
+          ><svg class="icon" aria-hidden="true"><use href="marks.svg#logo"></use></svg>Realism Lab</a
+        >
+      </footer>
+      <div class="quick">
+        <button
+          type="button"
+          data-do="audio"
+          aria-label="Sound effects"
+          aria-pressed="true"
+          title="Sound effects"
+        >
+          <svg class="icon" aria-hidden="true"><use href="marks.svg#audio"></use></svg>
+        </button>
+        <button type="button" data-do="full" aria-label="Full screen" title="Full screen" hidden>
+          <svg class="icon" aria-hidden="true"><use href="marks.svg#expand"></use></svg>
+        </button>
+      </div>
+      <noscript
+        >Turn on JavaScript and WebGL 2 to play. <a href="../">Return to Realism Lab</a></noscript
+      >
+    </main>
+    <section id="load" data-scope class="layer" aria-label="Loading" hidden>
+      <div class="wait">
+        <img src="seal.svg" alt="" />
+        <h2 id="loadName">Opening the gate</h2>
+        <progress id="progress" max="24" aria-label="Loading the court"></progress>
+        <p id="loadMessage" role="status">Preparing the court</p>
+        <button class="quiet" data-do="back">
+          <svg class="icon" aria-hidden="true"><use href="marks.svg#back"></use></svg>Title screen
+        </button>
+      </div>
+    </section>
+    <section id="play" data-scope aria-label="Duel" hidden tabindex="-1">
+      <div id="score">
+        <div class="side ember">
+          <div class="name"><strong>Ember</strong><small id="leftLabel"></small></div>
+          <div id="marksLeft" class="marks"></div>
+        </div>
+        <button data-do="pause" aria-label="Pause" title="Pause (Escape)">
+          <svg class="icon" aria-hidden="true"><use href="marks.svg#pause"></use></svg>
+        </button>
+        <div class="side heron">
+          <div class="name"><strong>Heron</strong><small id="rightLabel">You</small></div>
+          <div id="marksRight" class="marks"></div>
+        </div>
+      </div>
+      <div id="read">
+        <div id="headline" hidden></div>
+        <div id="advice" hidden></div>
+        <div id="caption" hidden></div>
+      </div>
+      <div id="coach" hidden role="group" aria-label="Lesson">
+        <div>
+          <small id="lessonCount"></small>
+          <h2 id="lessonName"></h2>
+          <p id="lessonBody"></p>
+        </div>
+        <button id="answer" class="commit"></button>
+      </div>
+      <div id="hands">
+        <div class="moving">
+          <div id="stick" aria-hidden="true"><b></b></div>
+          <div id="moveKeys"></div>
+        </div>
+        <div id="actions">
+          <button data-key="ward">
+            <svg class="icon" aria-hidden="true"><use href="marks.svg#ward"></use></svg><span>Parry</span
+            ><kbd>K</kbd>
+          </button>
+          <button data-key="slip">
+            <svg class="icon" aria-hidden="true"><use href="marks.svg#slip"></use></svg><span>Step</span
+            ><kbd>Space</kbd>
+          </button>
+          <button data-key="slash">
+            <svg class="icon" aria-hidden="true"><use href="marks.svg#slash"></use></svg><span>Cut</span
+            ><kbd>J</kbd>
+          </button>
+        </div>
+      </div>
+      <div id="watchBar" hidden>
+        <button data-do="take">
+          <svg class="icon" aria-hidden="true"><use href="marks.svg#take"></use></svg>Take control
+        </button>
+        <button data-do="review">
+          <svg class="icon" aria-hidden="true"><use href="marks.svg#review"></use></svg>Review
+        </button>
+      </div>
+    </section>
+    <section
+      id="sheet"
+      class="layer"
+      data-scope
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sheetTitle"
+      hidden
+    >
+      <div class="sheetbox" id="panel">
+        <header>
+          <div>
+            <small id="sectionName"></small>
+            <h2 id="sheetTitle"></h2>
+          </div>
+          <button class="corner" data-do="back" aria-label="Back">
+            <svg class="icon" aria-hidden="true"><use href="marks.svg#close"></use></svg>
+          </button>
+        </header>
+        <div id="scroll"></div>
+        <div class="tail" id="tail"></div>
+      </div>
+    </section>
+    <section id="review" data-scope aria-label="Review the exchange" hidden>
+      <div class="rail">
+        <button data-do="back" class="glass">
+          <svg class="icon" aria-hidden="true"><use href="marks.svg#back"></use></svg>Back
+        </button>
+        <strong class="stamp">Replay</strong>
+        <button data-do="photo" class="glass">
+          <svg class="icon" aria-hidden="true"><use href="marks.svg#photo"></use></svg>Photo
+        </button>
+      </div>
+      <div class="timeline">
+        <div class="filmrow">
+          <small id="tape"></small><span id="moment"></span><small id="ticker"></small>
+        </div>
+        <div id="track">
+          <div id="dots" aria-hidden="true"></div>
+          <input id="cursor" type="range" aria-label="Replay position" step="1" min="0" max="120" />
+        </div>
+        <div class="operations">
+          <button data-do="prev" aria-label="Previous event" title="Previous event">
+            <svg class="icon" aria-hidden="true"><use href="marks.svg#prev"></use></svg>
+          </button>
+          <button data-do="film" aria-label="Play replay" title="Play replay">
+            <svg class="icon" aria-hidden="true"><use href="marks.svg#play"></use></svg>
+          </button>
+          <button data-do="next" aria-label="Next event" title="Next event">
+            <svg class="icon" aria-hidden="true"><use href="marks.svg#skip"></use></svg>
+          </button>
+          <button data-do="rate" title="Playback speed">0.5×</button>
+          <button class="commit" data-do="take" title="Practise from this moment">
+            <svg class="icon" aria-hidden="true"><use href="marks.svg#take"></use></svg>Take control
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="photo" data-scope aria-label="Photograph the scene" hidden>
+      <div class="rail">
+        <button data-do="back" class="glass">
+          <svg class="icon" aria-hidden="true"><use href="marks.svg#back"></use></svg>Back
+        </button>
+        <button data-do="save" class="glass">
+          <svg class="icon" aria-hidden="true"><use href="marks.svg#down"></use></svg>Save image
+        </button>
+      </div>
+      <div id="lens" aria-label="Drag to orbit"></div>
+      <div class="timeline">
+        <div class="filmrow">
+          <button data-do="subject">Both</button>
+          <small id="photoHelp">Drag or use arrows to orbit</small>
+          <button data-do="resetShot">
+            <svg class="icon" aria-hidden="true"><use href="marks.svg#restart"></use></svg>Reset
+          </button>
+        </div>
+        <div class="dials">
+          <label>Distance<input id="zoom" type="range" min="12" max="160" value="50" step="1" /></label>
+          <label>Height<input id="rise" type="range" min="1" max="32" value="12" step="1" /></label>
+          <label>Blur<input id="blur" type="range" min="0" max="60" value="0" step="1" /></label>
+        </div>
+      </div>
+    </section>
+    <div class="sr" role="status" id="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="notice" hidden></div>
+    <script type="module" src="lobby.js"></script>
+  </body>
+</html>

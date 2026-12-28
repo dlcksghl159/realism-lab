@@ -6,6 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "build:court": "node web/build-court.mjs",
     "build:arc": "node web/build-arc.mjs",
     "test:library": "node tests/catalog.mjs && node tests/library.mjs",
     "test:timing": "node studies/impact/cues.mjs && node tests/timing.mjs",

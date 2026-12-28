@@ -1,0 +1,318 @@
+.layer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--top) + var(--marg)) calc(var(--right) + var(--marg))
+    calc(var(--bottom) + var(--marg)) calc(var(--left) + var(--marg));
+  background: radial-gradient(ellipse at center, #090e1159, #021015a8 90%);
+  backdrop-filter: blur(7px) saturate(0.65);
+}
+#load {
+  background: #061117ca;
+}
+.wait {
+  text-align: center;
+  max-width: min(100%, 660px);
+}
+.wait img {
+  width: clamp(55px, 15vh, 130px);
+  aspect-ratio: 1;
+  margin-bottom: 2.4vh;
+  animation: turn 45s linear infinite;
+}
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.wait p {
+  margin: 8px 0 5vh;
+  font-size: 1.03em;
+  color: var(--muted);
+}
+progress {
+  width: min(66vw, 360px);
+  height: 5px;
+  accent-color: var(--gold);
+  appearance: none;
+  margin-top: 5vh;
+  border: 0;
+  background: #ddcd9452;
+}
+progress::-webkit-progress-bar {
+  background: #ddcd9452;
+}
+progress::-webkit-progress-value {
+  background: var(--gold);
+}
+progress::-moz-progress-bar {
+  background: var(--gold);
+}
+.sheetbox {
+  --in: clamp(21px, 4.35vmin, 47px);
+  width: min(100%, 36.5em);
+  font-size: calc(clamp(16px, 1.25vw, 22px) * var(--scale));
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  color: var(--paper);
+  background:
+    radial-gradient(ellipse at left top, #25404770, transparent 75%),
+    linear-gradient(115deg, #111d20f7, #070f13fa);
+  border: 1px solid #caad6f98;
+  box-shadow: 0 8px 64px #03080a88;
+  position: relative;
+  isolation: isolate;
+}
+.solid .sheetbox {
+  background: #040b0d;
+}
+.sheetbox:before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  pointer-events: none;
+  border: 1px solid #ceb8833b;
+  z-index: -1;
+}
+.sheetbox:after {
+  content: '';
+  width: 11px;
+  height: 11px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #ab803e;
+  box-shadow: inset 0 0 0 2px #0c1a1e;
+  border: 1px solid #ffe7b3;
+}
+.sheetbox header,
+.tail {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  flex: none;
+  padding: var(--in);
+}
+.sheetbox header {
+  justify-content: space-between;
+  padding-bottom: calc(var(--in) * 0.56);
+}
+.sheetbox h2 {
+  margin-top: 0.12em;
+}
+.corner {
+  padding: 0;
+  width: 44px;
+  flex: none;
+  align-self: flex-start;
+  border-radius: 50%;
+}
+.tail {
+  justify-content: space-between;
+  padding-top: calc(var(--in) * 0.68);
+  gap: 0.9em;
+}
+.tail button {
+  flex: auto;
+}
+#scroll {
+  min-height: 0;
+  flex: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 7px var(--in);
+  scroll-padding: 7px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #c6a46c #0003;
+}
+.entry {
+  width: 100%;
+  display: flex;
+  text-align: left;
+  gap: 1em;
+  justify-content: space-between;
+  padding: 0.75em 0.54em;
+  min-height: clamp(46px, 6.3vh, 68px);
+  border-bottom: 1px solid #94a5a63d;
+  color: var(--paper);
+  font-weight: 550;
+  line-height: 1.2;
+}
+.entry span {
+  margin-right: auto;
+}
+.entry > .icon {
+  color: var(--gold);
+  width: 1.26em;
+}
+.entry .icon:last-child {
+  margin-left: auto;
+  width: 1em;
+  opacity: 0.74;
+}
+.entry small {
+  font: 500 0.846em/1.2 var(--body);
+  letter-spacing: 0.008em;
+  text-transform: none;
+  color: var(--muted);
+  margin-left: 0.65em;
+}
+.pref b {
+  font-size: 1.02em;
+  color: var(--gold);
+  font-weight: 650;
+  white-space: nowrap;
+}
+.pref b:after {
+  content: '›';
+  margin-left: 0.64em;
+  color: var(--muted);
+}
+.entry:enabled:is(:focus-visible, :hover),
+[data-pad] .entry:focus,
+a.entry:is(:focus-visible, :hover) {
+  color: var(--gold);
+  background: #ecc78117;
+}
+.entry kbd {
+  font-size: 0.93em;
+  color: var(--gold);
+}
+.note,
+.hints {
+  line-height: 1.47;
+  color: var(--muted);
+  font-size: 0.967em;
+}
+.note + .entry,
+.entry + .note,
+.note + .note,
+.hints + .note {
+  margin-top: 0.89em;
+}
+.hints {
+  margin: 1em 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.9em;
+}
+.hints > li {
+  display: flex;
+  gap: 0.73em;
+  align-items: start;
+}
+.hints .icon {
+  margin-top: 0.1em;
+  color: var(--gold);
+}
+.hints strong {
+  color: var(--gold);
+  display: inline-block;
+  min-width: 4.25em;
+  font-size: 1.1em;
+}
+.hints p {
+  margin-top: 0.2em;
+}
+.stats {
+  display: flex;
+  justify-content: space-evenly;
+  padding: 0 0 1.15em;
+  text-align: center;
+}
+.stats div {
+  flex: 1;
+  display: grid;
+  gap: 0.07em;
+}
+.stats div + div {
+  border-left: 1px solid var(--line);
+}
+.stats b {
+  font: 600 2.2em/1 var(--display);
+  color: var(--gold);
+}
+#bindStatus {
+  color: var(--gold);
+  margin-top: 0.7em;
+}
+@media (max-width: 522px) {
+  .sheetbox {
+    --in: 21px;
+  }
+  .sheetbox h2 {
+    font-size: 2.02em;
+  }
+  .entry {
+    padding: 0.73em 0.24em;
+    gap: 0.64em;
+  }
+  .entry small {
+    display: block;
+    margin: 0.2em 0 0;
+  }
+  .tail {
+    gap: 0.57em;
+  }
+  .tail button {
+    padding: 0.55em 0.62em;
+    gap: 0.54em;
+  }
+  .tail button:nth-child(n + 2) .icon {
+    display: none;
+  }
+  .large .tail .icon {
+    display: none;
+  }
+}
+@media (max-height: 520px) {
+  .sheetbox {
+    width: min(86%, 640px);
+    --in: 19px;
+  }
+  .sheetbox header {
+    padding: 9px var(--in);
+    border-bottom: 1px solid var(--line);
+  }
+  .sheetbox header > div {
+    display: flex;
+    align-items: baseline;
+    gap: 1em;
+    flex-direction: row-reverse;
+  }
+  .sheetbox h2 {
+    font-size: 1.74em;
+    margin: 0;
+  }
+  .sheetbox .corner {
+    width: 40px;
+    min-height: 40px;
+  }
+  .tail {
+    padding: 10px var(--in);
+    border-top: 1px solid var(--line);
+  }
+  .tail button {
+    min-height: 40px;
+    padding: 0.43em 0.76em;
+  }
+  .entry {
+    min-height: 42px;
+    padding: 0.59em 0.45em;
+  }
+  .wait h2 {
+    font-size: 1.74em;
+  }
+}
+@media (max-height: 368px), (max-height: 530px) and (max-width: 640px) {
+  .sheetbox header small,
+  .tail button .icon {
+    display: none;
+  }
+  .sheetbox {
+    width: 100%;
+  }
+}

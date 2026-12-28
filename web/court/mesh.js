@@ -41,11 +41,14 @@ export async function decode(buffer) {
 export async function readAsset(base, key) {
   const r = await fetch(new URL(key + '.bin', base))
   if (!r.ok) throw new Error('Could not fetch ' + key)
-  return decode(await r.arrayBuffer())
+  const model = await decode(await r.arrayBuffer())
+  base?.loaded?.(key)
+  return model
 }
 
 export async function map(base, key, repeat = true) {
   const tex = await new T.TextureLoader().loadAsync(new URL(key + '.webp', base).href)
+  base?.loaded?.(key)
   tex.flipY = false
   if (repeat) {
     tex.wrapS = tex.wrapT = T.RepeatWrapping

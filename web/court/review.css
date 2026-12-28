@@ -1,0 +1,275 @@
+#review,
+#photo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  touch-action: none;
+  padding: calc(var(--top) + var(--marg) * 0.78) calc(var(--right) + var(--marg))
+    calc(var(--bottom) + var(--marg) * 0.8) calc(var(--left) + var(--marg));
+  font-size: calc(clamp(16px, 1.22vw, 24px) * var(--scale));
+  background: linear-gradient(180deg, #07111463, transparent 18%);
+}
+.rail,
+.filmrow,
+.operations,
+.dials {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  justify-content: space-between;
+}
+.rail,
+.timeline {
+  position: relative;
+}
+.rail {
+  pointer-events: none;
+}
+.rail button {
+  pointer-events: auto;
+}
+.rail .stamp {
+  text-shadow:
+    0 1px 4px #140d08,
+    0 2px 8px #080c0e;
+  font-size: 1.18em;
+  color: #fff0c7;
+}
+.timeline {
+  width: min(100%, 62em);
+  align-self: center;
+  display: grid;
+  gap: 0.66em;
+  padding: 0.95em 1.42em 1.08em;
+  background: #091318eb;
+  border: 1px solid var(--line);
+  box-shadow: 0 5px 24px #040a0d55;
+}
+.timeline small {
+  font: 550 0.93em/1.18 var(--body);
+  text-transform: none;
+  letter-spacing: 0.004em;
+  color: var(--muted);
+}
+#moment {
+  font-weight: 600;
+  color: var(--gold);
+}
+#track {
+  position: relative;
+  isolation: isolate;
+}
+#dots {
+  position: absolute;
+  inset: 0 9px;
+  z-index: -1;
+}
+#dots i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--gold);
+  border: 1px solid var(--ink);
+  transform: translate(-50%, -50%) rotate(45deg);
+  top: 50%;
+}
+#dots [data-key='score'] {
+  background: var(--jade);
+}
+#dots [data-key='hit'] {
+  background: var(--fire);
+}
+.timeline input {
+  width: 100%;
+  display: block;
+  margin: 0;
+  height: 2em;
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.timeline input::-webkit-slider-runnable-track {
+  height: 4px;
+  background: #ecd6a984;
+}
+.timeline input::-moz-range-track {
+  height: 4px;
+  background: #ecd6a984;
+}
+.timeline input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  background: #f6d08b;
+  border: 2px solid #261b0a;
+  outline: 1px solid #ffe0a3;
+  border-radius: 50%;
+}
+.timeline input::-moz-range-thumb {
+  background: #f6d08b;
+  border: 2px solid #261b0a;
+  outline: 1px solid #ffe0a3;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+}
+.operations {
+  justify-content: center;
+  gap: 0.55em;
+}
+.operations .commit {
+  margin-left: auto;
+}
+#photo .filmrow button,
+.operations button:not(.commit) {
+  border: 1px solid var(--line);
+  padding: 0.57em;
+  min-width: 46px;
+  min-height: 44px;
+}
+#photo .filmrow button {
+  min-width: 7em;
+}
+#photo .filmrow button:hover,
+.operations button:enabled:not(.commit):hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+#lens {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+#lens:active {
+  cursor: grabbing;
+}
+#photo .rail {
+  z-index: 1;
+}
+.dials label {
+  flex: 1 1 0;
+  font-size: 0.95em;
+  color: var(--gold);
+  min-width: 0;
+}
+.dials input {
+  min-height: 34px;
+}
+@media (max-height: 541px), (max-width: 850px) {
+  #review,
+  #photo {
+    font-size: calc(14px * var(--scale));
+    padding-top: calc(var(--top) + 7px);
+    padding-bottom: calc(var(--bottom) + 7px);
+  }
+  .timeline {
+    width: min(100%, 700px);
+    gap: 0.2em;
+    padding: 0.55em 0.9em 0.55em;
+  }
+  .rail,
+  .operations,
+  .filmrow {
+    gap: 0.56em;
+  }
+  .rail .glass {
+    padding: 0.47em 0.7em;
+    min-height: 41px;
+  }
+  .operations button:not(.commit),
+  #photo .filmrow button {
+    padding: 0.44em 0.64em;
+    min-height: 40px;
+    min-width: 41px;
+  }
+  #photo .filmrow button {
+    min-width: 5em;
+  }
+}
+@media (max-width: 520px) {
+  .timeline {
+    padding: 0.77em;
+    gap: 0.47em;
+  }
+  .operations {
+    gap: 0.28em;
+  }
+  .operations .commit {
+    padding: 0.59em 0.71em;
+    line-height: 1.07;
+  }
+  .operations button:not(.commit) {
+    padding: 0.21em 0.32em;
+  }
+  .operations button.commit .icon {
+    display: none;
+  }
+  .timeline .filmrow {
+    flex-wrap: wrap;
+  }
+  #moment {
+    order: 1;
+    flex-basis: 100%;
+    min-height: 1.32em;
+  }
+  #photoHelp {
+    order: 1;
+    flex-basis: 100%;
+  }
+  #ticker {
+    margin-left: auto;
+  }
+}
+@media (max-width: 355px) {
+  .rail .icon {
+    display: none;
+  }
+  .operations {
+    flex-wrap: wrap;
+  }
+  .operations .commit {
+    flex: 1 0 100%;
+  }
+}
+@media (max-height: 411px) {
+  .timeline {
+    gap: 0;
+    padding: 0.37em 0.63em 0.47em;
+  }
+  #review,
+  #photo {
+    font-size: calc(13px * var(--scale));
+  }
+  #review .timeline {
+    grid-template-columns: 1.12fr 1fr;
+    gap: 0 1em;
+  }
+  #review .filmrow {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+  #review #track {
+    align-self: center;
+  }
+  #review .operations button.commit {
+    padding: 0.46em 0.7em;
+    line-height: 1.08;
+    min-height: 40px;
+  }
+  #review .commit .icon {
+    display: none;
+  }
+  #photo .dials input {
+    min-height: 29px;
+  }
+}
+@media (max-height: 411px) and (max-width: 609px) {
+  #review .timeline {
+    display: block;
+  }
+}
