@@ -13,6 +13,12 @@ Use the same frame IDs or recorded timestamps. Disable dynamic resolution and au
 
 Compare native resolution and the production upscaler. Inspect motion vectors, depth and history rejection as well as final color. Repeat with an abrupt stop, camera cut or teleport. Keep the same jitter sequence and matched warm-up. Disabling temporal accumulation changes the sampling pattern. A prettier still does not settle a motion test.
 
+### Thin silhouettes
+
+At each matched camera pose, render coverage for a belt, wire, sign, hair or tree against a transparent background. Keep a detailed reference. Let `e = candidate − reference` in linear coverage, **before** taking absolute values. Check both `sum(abs(e)) / reference_area` and `sum(abs(e_now − e_previous)) / mean_reference_area`. Break the sequence on cuts, different objects or size changes. Report empty masks separately. Verify zero error with identical input and avoid dividing by tiny areas without reporting them.
+
+A static offset can have zero change error. A crisp outline can change in the wrong direction. Check regressions by angle, distance and projected size. Repeat after filtering, a hard cut, wind and real camera motion. Hold the previous-frame deformation constant across candidates. An angular sweep measures pose changes only. Check flicker in real time. In the [conifer study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/canopy.md), the hard cut reversed a result that survived smooth filtering.
+
 ### Glittering glints
 
 1. Hold the light and move slowly. Disable the normal map, then restore it and disable roughness detail. Inspect untextured geometric normals separately. A uniform roughness increase may hide a tangent problem.
