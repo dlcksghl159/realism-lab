@@ -86,6 +86,8 @@ python -S studies/moon/actor_score.py
 python -S tests/test_moon.py
 ```
 
+The [support vertices](hulls.json.gz) used by the wall, room and full actor tests travel with the replay. Run `python studies/moon/silhouette.py` with NumPy 1.26.4 and SciPy 1.15.3 to check them against the detailed geometry. Convex hull output order can depend on the library build.
+
 Run the movement and rig tests with Node 22. The commands below compare regenerated rows to the saved ones without changes to the repository. We used Node 22.17 on Windows x64. Tiny numeric differences in a math library may change a serialized row or the outcome of a grazing contact. If a comparison fails, examine the first difference. Only add `--write` to acquire a separate set of observations in a disposable copy.
 
 ```sh

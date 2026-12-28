@@ -1,10 +1,12 @@
 """Support vertices for each rigid part. Extrema along a plane survive a convex hull."""
 
 import json
+import gzip
+import sys
 
 import numpy as np
 from scipy.spatial import ConvexHull
-from bench import HERE, WORK, Y, norm
+from bench import HERE, Y, norm
 from hero import make
 from limbs import knee_at_rest
 
@@ -43,11 +45,13 @@ def main():
         if name not in moved:
             vertices = model.merge(name)[0][:, [0, 2]].astype("d")
             rigid[name] = hull(vertices).tolist()
-    out = WORK / "plane.json"
-    out.parent.mkdir(exist_ok=True, parents=True)
-    out.write_bytes(
-        (json.dumps(dict(legs=leg_data, fixed=rigid), separators=(",", ":")) + "\n").encode()
-    )
+    out = HERE / "hulls.json.gz"
+    records = (
+        json.dumps(dict(legs=leg_data, fixed=rigid), separators=(",", ":")) + "\n"
+    ).encode()
+    if "--write" in sys.argv:
+        out.write_bytes(gzip.compress(records, mtime=0))
+    assert records == gzip.decompress(out.read_bytes())
     print(
         [len(g) for g in leg_data[0].values()],
         sum(map(len, rigid.values())),

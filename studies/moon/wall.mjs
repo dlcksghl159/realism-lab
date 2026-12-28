@@ -5,7 +5,7 @@ import { approachXZ } from '../../skills/realism-lab/scripts/stride.mjs'
 import { legs } from './tripod.mjs'
 import { makeWalker, steer } from '../../web/moon/drive.js'
 
-const shapes = JSON.parse(readFileSync(new URL('../../.local/moon/plane.json', import.meta.url)))
+const shapes = JSON.parse(gunzipSync(readFileSync(new URL('./hulls.json.gz', import.meta.url))))
 const fixed = Object.entries(shapes.fixed)
 const rates = [60, 90, 120, 240]
 const brakes = [270, 540, 0]

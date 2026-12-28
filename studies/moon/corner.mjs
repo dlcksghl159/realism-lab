@@ -7,7 +7,7 @@ import { makeWalker, steer } from '../../web/moon/drive.js'
 import { schedule } from './paths.mjs'
 import { legs } from './tripod.mjs'
 
-const hull = JSON.parse(readFileSync(new URL('../../.local/moon/plane.json', import.meta.url)))
+const hull = JSON.parse(gunzipSync(readFileSync(new URL('./hulls.json.gz', import.meta.url))))
 const toe = Math.max(...hull.legs.flatMap((p) => p.Foot.map(([x, z]) => Math.hypot(x, z)))) + 0.01
 const rigidRadius = Math.max(
   ...Object.values(hull.fixed)
