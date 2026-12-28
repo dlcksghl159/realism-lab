@@ -1,0 +1,7 @@
+# The first request can return an empty path
+
+The first full [moving-guard run](moving-plan.md) produced complete initial paths at all twelve backend and rate combinations. A repeat changed two. At 30 and 90 Hz in GodotPhysics3D all 192 agents in each affected launch received an empty first path at tick zero. Both had already waited twelve physics steps and a nonzero navigation map iteration. We have kept those two files and the second manifest. This observation does not establish an engine bug or a rate effect.
+
+This follow-up precedes testing the remedy. Use the same script up to the first request. From a fresh process at each backend and rate ten times, measure whether all four start positions actually have a route to the centre target on the first eligible frame. Require at least two points, start and end within 1 mm and a clear detour round one side. Check every physics tick until these exist or 120 extra frames elapse. Report the number of early starts under the original condition and the added wait distribution. Do not expect a stable error rate across machines.
+
+Run the full movement test twice more with this condition before tick zero. Compare uncompressed rows against the original successful run at all twelve configurations. The new wait must not enter simulation time. Flag any mismatch including an invalid first path, time-out or new discrepancy. In a game a map may genuinely be disconnected. An expired wait needs its own failure state, fallback and diagnostic. Never spin until a path appears.
