@@ -2,6 +2,10 @@
 
 These are prior studies in [Realism Lab](https://github.com/dlcksghl159/realism-lab/tree/main/studies). Do not present them as measurements of the current project. Use them to choose a test or a stopping condition.
 
+## When a pursuit breaks
+
+The [hidden paths](https://github.com/dlcksghl159/realism-lab/tree/main/studies/watch) exposed steering, aim and UI that depended on unsensed coordinates. The same check accepted a silent actor. Verify reactions independently. In [moving trials](https://github.com/dlcksghl159/realism-lab/blob/main/studies/watch/moving.md), a stale return moved the guard a median 7.44 m after 96 delayed resets. A request number prevented that. Changing the number for every new position then prevented movement in all 576 [continuous pursuit trials](https://github.com/dlcksghl159/realism-lab/blob/main/studies/watch/follow.md). A queue and a checked join reached all 576 on this flat floor. A 30 cm rule also reached all 192 one-tick deliveries with fewer overall queries. Keep the old engagement distinct from a new observation in this one.
+
 ## When a jump goes missing
 
 In a [simulated delivery test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/handling.md), a 20 ms input delay left 3,810 of 28,800 intended jumps on the right tick when the game used receipt time. Original timestamps put 15,620 on target. The simulation had already committed some steps. 260 intended jumps still disappeared and 530 unintended ones fired. Trace both early and late edges before widening a timing window. These results describe clock ownership on a synthetic grid. Time the display and test with players separately.

@@ -76,6 +76,8 @@ These are measurements from specific scenes. [Rebuild the crossing](studies/dock
 
 | Symptom | Reproduce it | Bring it into your game |
 | --- | --- | --- |
+| A guard sees through walls | [Change a hidden turn](studies/watch) | [Separate observations from guesses](skills/realism-lab/references/actors.md) |
+| A companion keeps walking back | [See four chase paths](studies/watch/follow.md) | [Check the old route origin](skills/realism-lab/references/path.md) |
 | A jump disappears near an edge | [Delay a press](studies/route/handling.md) | [Queue one press per attempt](skills/realism-lab/references/controls.md#carry-a-short-press-to-a-fixed-tick) |
 | A key does two things | [Change a binding](https://dlcksghl159.github.io/realism-lab/route/) | [Resolve conflicts and restore profiles](skills/realism-lab/references/controls.md#change-bindings-safely) |
 | The camera snaps into the player | [Measure the turn](studies/route/camera.md) | [Test the lens and recovery](skills/realism-lab/references/camera.md) |

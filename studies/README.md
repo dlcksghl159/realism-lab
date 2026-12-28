@@ -4,6 +4,9 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [What did the guard see?](watch/) | 48 pairs of hidden turns and four implementations of finite memory | Insert a hidden turn, then deliver a new sight or sound |
+| [Why does a guard walk after reset?](watch/moving.md) | 2,304 paths, an interrupted request and two failed launches | Change the encounter before the old path returns |
+| [Why does the guard stand still?](watch/follow.md) | Four ways to receive paths across 576 moving target conditions | Keep the target moving and make delivery slower |
 | [Why did Use work after a rejection?](docks/input.md) | 288 press timings, three feedback rules and six interrupted attempts | Tap just before a moving target comes into range, pause and resume |
 | [What holds the shoe still?](docks/gait.md) | 22,464 sampled times with four gait rules, checked over 3,920 contact intervals | Walk straight, then turn while standing on a sliding or rotating surface |
 | [What makes an arrow flip?](docks/guide.md) | 51,840 layout positions plus a projection study revisiting those positions and adding 77,760 | Pass the camera plane in both directions and reserve the entire arrowhead |

@@ -1,6 +1,6 @@
 ---
 name: realism-lab
-description: Build, playtest and improve 3D games and interactive scenes in the user's engine. Use for playable prototypes, game feel, keyboard, controller and touch input, remapping, input latency, movement and collision, moving platforms, third-person cameras, HUD readability, wayfinding, menu UX and accessibility, feedback and sound timing, character contact, lighting, triangle budgets and LOD, glTF and PBR materials, photorealism, motion artifacts, frame pacing and controlled comparisons. Applies to WebGL, Three.js, Godot, Unity, Unreal and Blender asset work. Skip unrelated web layouts, general coding and image retouching.
+description: Build, playtest and improve 3D games and interactive scenes in the user's engine. Use for playable prototypes, game feel, keyboard, controller and touch input, remapping, input latency, movement and collision, moving platforms, NPC perception, pursuit, navigation and stealth, third-person cameras, HUD readability, wayfinding, menu UX and accessibility, feedback and sound timing, character contact, lighting, triangle budgets and LOD, glTF and PBR materials, photorealism, motion artifacts, frame pacing and controlled comparisons. Applies to WebGL, Three.js, Godot, Unity, Unreal and Blender asset work. Skip unrelated web layouts, general coding and image retouching.
 ---
 
 # Realism Lab
@@ -35,6 +35,8 @@ Read only the relevant pages. Prefer fixing lost information at its source.
 | Camera cuts through walls or hides the goal | Plot the near-plane corners and recheck the smoothed pose. | [Camera clearance](references/camera.md) |
 | HUD is hard to read or menus lose focus | Check the brightest and darkest backgrounds, enlarged text and a complete device-only run. | [Text and focus](references/hud.md#check-the-background-under-the-letters) |
 | Waypoint hides the player or jumps across the screen | Project the carried item and arrow. Count gaps as well as overlaps. | [Place a marker](references/hud.md#place-one-world-marker) |
+| A guard tracks through a wall or forgets a noise | Change only the hidden route. Compare aim and UI until the next observation. Check response separately. | [NPC evidence](references/actors.md) |
+| Chasing actor stalls, steps back or moves after reset | Compare the submission pose with the pose on reply. Keep the target moving and the requests delayed. | [Path following](references/path.md) |
 | Weak impact, late sound, implausible reaction | Record contact, state, sound, pose, aim and recovery on a common timeline. | [Feedback and actors](references/play.md#feedback-sound-and-animation) |
 | Detail vanishes or a mesh pops at distance | Check imported counts, object IDs, depth and support at the switch and on a new camera route. | [Geometry budget](references/geometry.md) |
 | Looks miniature, weightless or too clean | View a known-size reference and the unlit silhouette. Trace one load-bearing contact. | [Geometry and lighting](references/space.md) |
@@ -67,6 +69,9 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 
 | Tool | Purpose | Extras |
 | --- | --- | --- |
+| `scripts/witness.py` | [Check two hidden routes](references/actors.md#fork-a-recording) | None |
+| `scripts/track.mjs`, `track_xz.gd`, `TrackXZ.cs`, `track_xz.hpp` | [Finite memory for delivered reports](references/actors.md#one-example-of-finite-memory) | JavaScript, Godot 4.8, C# or C++17 |
+| `scripts/route_queue.gd` | [Keep a valid route while waiting for the next](references/path.md#godot-queue-example) | Godot 4.8 |
 | `scripts/input.mjs` | Ordered local action timestamps and pause accounting | JavaScript modules |
 | `scripts/intent.mjs` | [Keep one terminal result per interaction](references/controls.md#when-a-press-is-still-pending) | JavaScript modules |
 | `scripts/bindings.mjs`, `scripts/ticks.mjs` | [Conflict checks, fixed ticks and buffered jumps](references/controls.md) | JavaScript modules |

@@ -1,0 +1,1477 @@
+{
+  "1800/long": {
+    "join": {
+      "arrived": 96,
+      "attempts": 96,
+      "away_s": [
+        0.311111,
+        0.525,
+        0.708333
+      ],
+      "beyond_s": [
+        0.311111,
+        0.525,
+        0.708333
+      ],
+      "first_s": [
+        3.138889,
+        5.133333,
+        5.2
+      ],
+      "late_m": [
+        0.685458,
+        0.728375,
+        0.735522
+      ],
+      "totals": {
+        "applied": 3568,
+        "away": 4114,
+        "bad": 0,
+        "beyond": 4114,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 48,
+        "idle_motion": 0,
+        "issued": 3712,
+        "outstanding": 96,
+        "stale": 0
+      }
+    },
+    "queue": {
+      "arrived": 0,
+      "attempts": 96,
+      "away_s": [
+        4.25,
+        4.366667,
+        4.8
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_s": null,
+      "join_better": 96,
+      "join_minus_this_m": [
+        -5.226552,
+        -4.911328,
+        -4.710909
+      ],
+      "join_worse": 0,
+      "late_m": [
+        5.441815,
+        5.639828,
+        5.91201
+      ],
+      "totals": {
+        "applied": 3568,
+        "away": 33742,
+        "bad": 0,
+        "beyond": 0,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 48,
+        "idle_motion": 0,
+        "issued": 3712,
+        "outstanding": 96,
+        "stale": 0
+      }
+    },
+    "strict": {
+      "arrived": 0,
+      "attempts": 96,
+      "away_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_s": null,
+      "join_better": 96,
+      "join_minus_this_m": [
+        -5.467787,
+        -5.411445,
+        -5.355101
+      ],
+      "join_worse": 0,
+      "late_m": [
+        6.090621,
+        6.121934,
+        6.153245
+      ],
+      "totals": {
+        "applied": 0,
+        "away": 0,
+        "bad": 0,
+        "beyond": 0,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 71120,
+        "idle_motion": 0,
+        "issued": 73008,
+        "outstanding": 1888,
+        "stale": 0
+      }
+    },
+    "threshold": {
+      "arrived": 0,
+      "attempts": 96,
+      "away_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_s": null,
+      "join_better": 96,
+      "join_minus_this_m": [
+        -5.467787,
+        -5.411445,
+        -5.355101
+      ],
+      "join_worse": 0,
+      "late_m": [
+        6.090621,
+        6.121934,
+        6.153245
+      ],
+      "totals": {
+        "applied": 0,
+        "away": 0,
+        "bad": 0,
+        "beyond": 0,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 5520,
+        "idle_motion": 0,
+        "issued": 5616,
+        "outstanding": 96,
+        "stale": 0
+      }
+    }
+  },
+  "1800/short": {
+    "join": {
+      "arrived": 96,
+      "attempts": 96,
+      "away_s": [
+        0.15,
+        0.25,
+        0.355556
+      ],
+      "beyond_s": [
+        0.15,
+        0.25,
+        0.355556
+      ],
+      "first_s": [
+        3.027778,
+        3.7,
+        5.066667
+      ],
+      "late_m": [
+        0.330875,
+        0.382356,
+        0.400233
+      ],
+      "totals": {
+        "applied": 7128,
+        "away": 1972,
+        "bad": 0,
+        "beyond": 1972,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 48,
+        "idle_motion": 0,
+        "issued": 7272,
+        "outstanding": 96,
+        "stale": 0
+      }
+    },
+    "queue": {
+      "arrived": 0,
+      "attempts": 96,
+      "away_s": [
+        4.411111,
+        4.597222,
+        4.877778
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_s": null,
+      "join_better": 96,
+      "join_minus_this_m": [
+        -5.700824,
+        -5.443836,
+        -5.307391
+      ],
+      "join_worse": 0,
+      "late_m": [
+        5.707624,
+        5.807742,
+        6.031699
+      ],
+      "totals": {
+        "applied": 7128,
+        "away": 34958,
+        "bad": 0,
+        "beyond": 0,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 48,
+        "idle_motion": 0,
+        "issued": 7272,
+        "outstanding": 96,
+        "stale": 0
+      }
+    },
+    "strict": {
+      "arrived": 0,
+      "attempts": 96,
+      "away_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_s": null,
+      "join_better": 96,
+      "join_minus_this_m": [
+        -5.82237,
+        -5.756481,
+        -5.69039
+      ],
+      "join_worse": 0,
+      "late_m": [
+        6.090621,
+        6.121934,
+        6.153245
+      ],
+      "totals": {
+        "applied": 0,
+        "away": 0,
+        "bad": 0,
+        "beyond": 0,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 72048,
+        "idle_motion": 0,
+        "issued": 73008,
+        "outstanding": 960,
+        "stale": 0
+      }
+    },
+    "threshold": {
+      "arrived": 0,
+      "attempts": 96,
+      "away_s": [
+        0.0,
+        0.0,
+        0.333333
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_s": null,
+      "join_better": 96,
+      "join_minus_this_m": [
+        -3.868408,
+        -3.050014,
+        -2.079377
+      ],
+      "join_worse": 0,
+      "late_m": [
+        2.460658,
+        3.425646,
+        4.236808
+      ],
+      "totals": {
+        "applied": 5616,
+        "away": 226,
+        "bad": 0,
+        "beyond": 0,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 0,
+        "idle_motion": 0,
+        "issued": 5616,
+        "outstanding": 0,
+        "stale": 0
+      }
+    }
+  },
+  "1800/tick": {
+    "join": {
+      "arrived": 96,
+      "attempts": 96,
+      "away_s": [
+        0.0,
+        0.061111,
+        0.166667
+      ],
+      "beyond_s": [
+        0.0,
+        0.061111,
+        0.166667
+      ],
+      "first_s": [
+        2.641667,
+        3.219444,
+        3.708333
+      ],
+      "late_m": [
+        0.04249,
+        0.094189,
+        0.133583
+      ],
+      "totals": {
+        "applied": 17798,
+        "away": 336,
+        "bad": 0,
+        "beyond": 336,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 0,
+        "idle_motion": 0,
+        "issued": 17798,
+        "outstanding": 0,
+        "stale": 0
+      }
+    },
+    "queue": {
+      "arrived": 64,
+      "attempts": 96,
+      "away_s": [
+        0.590278,
+        1.555556,
+        4.966667
+      ],
+      "beyond_s": [
+        0.0,
+        0.379167,
+        1.416667
+      ],
+      "first_s": [
+        3.673611,
+        5.150694,
+        7.483333
+      ],
+      "join_better": 88,
+      "join_minus_this_m": [
+        -5.947263,
+        -0.117175,
+        0.017478
+      ],
+      "join_worse": 8,
+      "late_m": [
+        0.04249,
+        0.208108,
+        6.05453
+      ],
+      "totals": {
+        "applied": 16824,
+        "away": 10636,
+        "bad": 0,
+        "beyond": 3704,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 0,
+        "idle_motion": 0,
+        "issued": 16834,
+        "outstanding": 10,
+        "stale": 0
+      }
+    },
+    "strict": {
+      "arrived": 0,
+      "attempts": 96,
+      "away_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_s": null,
+      "join_better": 96,
+      "join_minus_this_m": [
+        -6.11072,
+        -6.042627,
+        -5.95711
+      ],
+      "join_worse": 0,
+      "late_m": [
+        6.090621,
+        6.121934,
+        6.153245
+      ],
+      "totals": {
+        "applied": 0,
+        "away": 0,
+        "bad": 0,
+        "beyond": 0,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 72912,
+        "idle_motion": 0,
+        "issued": 73008,
+        "outstanding": 96,
+        "stale": 0
+      }
+    },
+    "threshold": {
+      "arrived": 96,
+      "attempts": 96,
+      "away_s": [
+        0.013889,
+        0.0625,
+        0.2
+      ],
+      "beyond_s": [
+        0.013889,
+        0.0625,
+        0.2
+      ],
+      "first_s": [
+        2.888889,
+        3.630556,
+        5.291667
+      ],
+      "join_better": 46,
+      "join_minus_this_m": [
+        -0.145067,
+        0.0,
+        0.017478
+      ],
+      "join_worse": 26,
+      "late_m": [
+        0.042837,
+        0.088956,
+        0.252542
+      ],
+      "totals": {
+        "applied": 12460,
+        "away": 446,
+        "bad": 0,
+        "beyond": 446,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 0,
+        "idle_motion": 0,
+        "issued": 12460,
+        "outstanding": 0,
+        "stale": 0
+      }
+    }
+  },
+  "900/long": {
+    "join": {
+      "arrived": 96,
+      "attempts": 96,
+      "away_s": [
+        0.0,
+        0.083333,
+        0.375
+      ],
+      "beyond_s": [
+        0.0,
+        0.083333,
+        0.166667
+      ],
+      "first_s": [
+        2.875,
+        3.875,
+        4.7
+      ],
+      "late_m": [
+        0.327188,
+        0.352391,
+        0.355917
+      ],
+      "totals": {
+        "applied": 3552,
+        "away": 864,
+        "bad": 0,
+        "beyond": 642,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 48,
+        "idle_motion": 0,
+        "issued": 3696,
+        "outstanding": 96,
+        "stale": 0
+      }
+    },
+    "queue": {
+      "arrived": 0,
+      "attempts": 96,
+      "away_s": [
+        4.25,
+        4.472222,
+        4.8
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_s": null,
+      "join_better": 96,
+      "join_minus_this_m": [
+        -5.587392,
+        -5.270945,
+        -4.967008
+      ],
+      "join_worse": 0,
+      "late_m": [
+        5.317231,
+        5.626112,
+        5.91458
+      ],
+      "totals": {
+        "applied": 3552,
+        "away": 33748,
+        "bad": 0,
+        "beyond": 0,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 48,
+        "idle_motion": 0,
+        "issued": 3696,
+        "outstanding": 96,
+        "stale": 0
+      }
+    },
+    "strict": {
+      "arrived": 0,
+      "attempts": 96,
+      "away_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_s": null,
+      "join_better": 96,
+      "join_minus_this_m": [
+        -5.828707,
+        -5.779533,
+        -5.734354
+      ],
+      "join_worse": 0,
+      "late_m": [
+        6.090225,
+        6.12084,
+        6.155895
+      ],
+      "totals": {
+        "applied": 0,
+        "away": 0,
+        "bad": 0,
+        "beyond": 0,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 71120,
+        "idle_motion": 0,
+        "issued": 73008,
+        "outstanding": 1888,
+        "stale": 0
+      }
+    },
+    "threshold": {
+      "arrived": 0,
+      "attempts": 96,
+      "away_s": [
+        0.0,
+        0.0,
+        0.375
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_s": null,
+      "join_better": 96,
+      "join_minus_this_m": [
+        -3.610859,
+        -2.469119,
+        -1.912843
+      ],
+      "join_worse": 0,
+      "late_m": [
+        2.265235,
+        2.821725,
+        3.966776
+      ],
+      "totals": {
+        "applied": 2736,
+        "away": 544,
+        "bad": 0,
+        "beyond": 0,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 0,
+        "idle_motion": 0,
+        "issued": 2784,
+        "outstanding": 48,
+        "stale": 0
+      }
+    }
+  },
+  "900/short": {
+    "join": {
+      "arrived": 96,
+      "attempts": 96,
+      "away_s": [
+        0.016667,
+        0.041667,
+        0.066667
+      ],
+      "beyond_s": [
+        0.016667,
+        0.041667,
+        0.066667
+      ],
+      "first_s": [
+        2.655556,
+        3.395833,
+        3.8
+      ],
+      "late_m": [
+        0.150333,
+        0.177948,
+        0.187044
+      ],
+      "totals": {
+        "applied": 7104,
+        "away": 324,
+        "bad": 0,
+        "beyond": 324,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 48,
+        "idle_motion": 0,
+        "issued": 7248,
+        "outstanding": 96,
+        "stale": 0
+      }
+    },
+    "queue": {
+      "arrived": 0,
+      "attempts": 96,
+      "away_s": [
+        4.3,
+        4.704167,
+        4.933333
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_s": null,
+      "join_better": 96,
+      "join_minus_this_m": [
+        -5.884005,
+        -5.769298,
+        -5.417724
+      ],
+      "join_worse": 0,
+      "late_m": [
+        5.588049,
+        5.955804,
+        6.034338
+      ],
+      "totals": {
+        "applied": 7104,
+        "away": 35098,
+        "bad": 0,
+        "beyond": 0,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 48,
+        "idle_motion": 0,
+        "issued": 7248,
+        "outstanding": 96,
+        "stale": 0
+      }
+    },
+    "strict": {
+      "arrived": 0,
+      "attempts": 96,
+      "away_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_s": null,
+      "join_better": 96,
+      "join_minus_this_m": [
+        -6.005561,
+        -5.953103,
+        -5.903455
+      ],
+      "join_worse": 0,
+      "late_m": [
+        6.090225,
+        6.12084,
+        6.155895
+      ],
+      "totals": {
+        "applied": 0,
+        "away": 0,
+        "bad": 0,
+        "beyond": 0,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 72048,
+        "idle_motion": 0,
+        "issued": 73008,
+        "outstanding": 960,
+        "stale": 0
+      }
+    },
+    "threshold": {
+      "arrived": 96,
+      "attempts": 96,
+      "away_s": [
+        0.0,
+        0.030556,
+        0.1
+      ],
+      "beyond_s": [
+        0.0,
+        0.030556,
+        0.1
+      ],
+      "first_s": [
+        4.541667,
+        5.316667,
+        6.3
+      ],
+      "join_better": 96,
+      "join_minus_this_m": [
+        -0.095684,
+        -0.04599,
+        -0.039546
+      ],
+      "join_worse": 0,
+      "late_m": [
+        0.193583,
+        0.224796,
+        0.27599
+      ],
+      "totals": {
+        "applied": 3512,
+        "away": 208,
+        "bad": 0,
+        "beyond": 208,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 0,
+        "idle_motion": 0,
+        "issued": 3576,
+        "outstanding": 64,
+        "stale": 0
+      }
+    }
+  },
+  "900/tick": {
+    "join": {
+      "arrived": 96,
+      "attempts": 96,
+      "away_s": [
+        0.0,
+        0.0,
+        0.066667
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.066667
+      ],
+      "first_s": [
+        2.483333,
+        3.186111,
+        3.666667
+      ],
+      "late_m": [
+        0.009375,
+        0.02149,
+        0.077667
+      ],
+      "totals": {
+        "applied": 23962,
+        "away": 44,
+        "bad": 0,
+        "beyond": 44,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 8,
+        "idle_motion": 0,
+        "issued": 23988,
+        "outstanding": 18,
+        "stale": 0
+      }
+    },
+    "queue": {
+      "arrived": 88,
+      "attempts": 96,
+      "away_s": [
+        0.194444,
+        0.475,
+        3.291667
+      ],
+      "beyond_s": [
+        0.083333,
+        0.225,
+        1.791667
+      ],
+      "first_s": [
+        2.958333,
+        3.9875,
+        9.291667
+      ],
+      "join_better": 48,
+      "join_minus_this_m": [
+        -1.608401,
+        -2.3e-05,
+        0.017908
+      ],
+      "join_worse": 18,
+      "late_m": [
+        0.009344,
+        0.02149,
+        1.686068
+      ],
+      "totals": {
+        "applied": 22096,
+        "away": 4014,
+        "bad": 0,
+        "beyond": 1950,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 8,
+        "idle_motion": 0,
+        "issued": 22124,
+        "outstanding": 20,
+        "stale": 0
+      }
+    },
+    "strict": {
+      "arrived": 0,
+      "attempts": 96,
+      "away_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_s": null,
+      "join_better": 96,
+      "join_minus_this_m": [
+        -6.14426,
+        -6.081262,
+        -6.012558
+      ],
+      "join_worse": 0,
+      "late_m": [
+        6.090225,
+        6.12084,
+        6.155895
+      ],
+      "totals": {
+        "applied": 0,
+        "away": 0,
+        "bad": 0,
+        "beyond": 0,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 72912,
+        "idle_motion": 0,
+        "issued": 73008,
+        "outstanding": 96,
+        "stale": 0
+      }
+    },
+    "threshold": {
+      "arrived": 96,
+      "attempts": 96,
+      "away_s": [
+        0.0,
+        0.0,
+        0.058333
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.058333
+      ],
+      "first_s": [
+        2.590278,
+        3.391667,
+        4.0
+      ],
+      "join_better": 16,
+      "join_minus_this_m": [
+        -0.022583,
+        0.0,
+        0.02249
+      ],
+      "join_worse": 38,
+      "late_m": [
+        0.009344,
+        0.02149,
+        0.077667
+      ],
+      "totals": {
+        "applied": 22184,
+        "away": 112,
+        "bad": 0,
+        "beyond": 112,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 0,
+        "idle_motion": 0,
+        "issued": 22204,
+        "outstanding": 20,
+        "stale": 0
+      }
+    }
+  },
+  "all": {
+    "join": {
+      "arrived": 576,
+      "attempts": 576,
+      "away_s": [
+        0.0,
+        0.083333,
+        0.708333
+      ],
+      "beyond_s": [
+        0.0,
+        0.066667,
+        0.708333
+      ],
+      "first_s": [
+        2.483333,
+        3.458333,
+        5.2
+      ],
+      "late_m": [
+        0.009375,
+        0.257116,
+        0.735522
+      ],
+      "totals": {
+        "applied": 63112,
+        "away": 7654,
+        "bad": 0,
+        "beyond": 7432,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 200,
+        "idle_motion": 0,
+        "issued": 63714,
+        "outstanding": 402,
+        "stale": 0
+      }
+    },
+    "queue": {
+      "arrived": 152,
+      "attempts": 576,
+      "away_s": [
+        0.194444,
+        4.5,
+        4.966667
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        1.791667
+      ],
+      "first_s": [
+        2.958333,
+        4.6,
+        9.291667
+      ],
+      "join_better": 520,
+      "join_minus_this_m": [
+        -5.947263,
+        -5.182801,
+        0.017908
+      ],
+      "join_worse": 26,
+      "late_m": [
+        0.009344,
+        5.711679,
+        6.05453
+      ],
+      "totals": {
+        "applied": 60272,
+        "away": 152196,
+        "bad": 0,
+        "beyond": 5654,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 200,
+        "idle_motion": 0,
+        "issued": 60886,
+        "outstanding": 414,
+        "stale": 0
+      }
+    },
+    "strict": {
+      "arrived": 0,
+      "attempts": 576,
+      "away_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_s": null,
+      "join_better": 576,
+      "join_minus_this_m": [
+        -6.14426,
+        -5.866081,
+        -5.355101
+      ],
+      "join_worse": 0,
+      "late_m": [
+        6.090225,
+        6.12084,
+        6.155895
+      ],
+      "totals": {
+        "applied": 0,
+        "away": 0,
+        "bad": 0,
+        "beyond": 0,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 432160,
+        "idle_motion": 0,
+        "issued": 438048,
+        "outstanding": 5888,
+        "stale": 0
+      }
+    },
+    "threshold": {
+      "arrived": 288,
+      "attempts": 576,
+      "away_s": [
+        0.0,
+        0.0,
+        0.375
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.2
+      ],
+      "first_s": [
+        2.590278,
+        3.775,
+        6.3
+      ],
+      "join_better": 446,
+      "join_minus_this_m": [
+        -5.467787,
+        -1.028955,
+        0.02249
+      ],
+      "join_worse": 64,
+      "late_m": [
+        0.009344,
+        1.270612,
+        6.153245
+      ],
+      "totals": {
+        "applied": 46508,
+        "away": 1536,
+        "bad": 0,
+        "beyond": 766,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 5520,
+        "idle_motion": 0,
+        "issued": 52256,
+        "outstanding": 228,
+        "stale": 0
+      }
+    }
+  },
+  "constant": {
+    "join": {
+      "arrived": 288,
+      "attempts": 288,
+      "away_s": [
+        0.0,
+        0.083333,
+        0.708333
+      ],
+      "beyond_s": [
+        0.0,
+        0.083333,
+        0.708333
+      ],
+      "first_s": [
+        2.483333,
+        3.166667,
+        5.166667
+      ],
+      "late_m": [
+        0.009375,
+        0.257116,
+        0.735522
+      ],
+      "totals": {
+        "applied": 32520,
+        "away": 4126,
+        "bad": 0,
+        "beyond": 4126,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 0,
+        "idle_motion": 0,
+        "issued": 32722,
+        "outstanding": 202,
+        "stale": 0
+      }
+    },
+    "queue": {
+      "arrived": 76,
+      "attempts": 288,
+      "away_s": [
+        0.194444,
+        4.75,
+        4.966667
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        1.791667
+      ],
+      "first_s": [
+        2.958333,
+        4.170833,
+        8.791667
+      ],
+      "join_better": 252,
+      "join_minus_this_m": [
+        -5.947263,
+        -5.41108,
+        0.017908
+      ],
+      "join_worse": 14,
+      "late_m": [
+        0.009375,
+        5.867078,
+        6.05453
+      ],
+      "totals": {
+        "applied": 31110,
+        "away": 79452,
+        "bad": 0,
+        "beyond": 2864,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 0,
+        "idle_motion": 0,
+        "issued": 31312,
+        "outstanding": 202,
+        "stale": 0
+      }
+    },
+    "strict": {
+      "arrived": 0,
+      "attempts": 288,
+      "away_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_s": null,
+      "join_better": 288,
+      "join_minus_this_m": [
+        -6.14426,
+        -5.866081,
+        -5.355101
+      ],
+      "join_worse": 0,
+      "late_m": [
+        6.090225,
+        6.12084,
+        6.155895
+      ],
+      "totals": {
+        "applied": 0,
+        "away": 0,
+        "bad": 0,
+        "beyond": 0,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 221696,
+        "idle_motion": 0,
+        "issued": 224640,
+        "outstanding": 2944,
+        "stale": 0
+      }
+    },
+    "threshold": {
+      "arrived": 144,
+      "attempts": 288,
+      "away_s": [
+        0.0,
+        0.0,
+        0.333333
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.2
+      ],
+      "first_s": [
+        2.590278,
+        3.4625,
+        6.166667
+      ],
+      "join_better": 218,
+      "join_minus_this_m": [
+        -5.467787,
+        -1.112222,
+        0.02249
+      ],
+      "join_worse": 40,
+      "late_m": [
+        0.009375,
+        1.3566,
+        6.153245
+      ],
+      "totals": {
+        "applied": 24384,
+        "away": 900,
+        "bad": 0,
+        "beyond": 426,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 2832,
+        "idle_motion": 0,
+        "issued": 27308,
+        "outstanding": 92,
+        "stale": 0
+      }
+    }
+  },
+  "switch": {
+    "join": {
+      "arrived": 288,
+      "attempts": 288,
+      "away_s": [
+        0.0,
+        0.066667,
+        0.566667
+      ],
+      "beyond_s": [
+        0.0,
+        0.066667,
+        0.566667
+      ],
+      "first_s": [
+        3.048611,
+        3.790278,
+        5.2
+      ],
+      "late_m": [
+        0.009375,
+        0.256897,
+        0.730946
+      ],
+      "totals": {
+        "applied": 30592,
+        "away": 3528,
+        "bad": 0,
+        "beyond": 3306,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 200,
+        "idle_motion": 0,
+        "issued": 30992,
+        "outstanding": 200,
+        "stale": 0
+      }
+    },
+    "queue": {
+      "arrived": 76,
+      "attempts": 288,
+      "away_s": [
+        0.194444,
+        4.252778,
+        4.733333
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        1.666667
+      ],
+      "first_s": [
+        3.604167,
+        5.041667,
+        9.291667
+      ],
+      "join_better": 268,
+      "join_minus_this_m": [
+        -5.816444,
+        -5.096091,
+        0.00865
+      ],
+      "join_worse": 12,
+      "late_m": [
+        0.009344,
+        5.455234,
+        5.950027
+      ],
+      "totals": {
+        "applied": 29162,
+        "away": 72744,
+        "bad": 0,
+        "beyond": 2790,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 200,
+        "idle_motion": 0,
+        "issued": 29574,
+        "outstanding": 212,
+        "stale": 0
+      }
+    },
+    "strict": {
+      "arrived": 0,
+      "attempts": 288,
+      "away_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_s": null,
+      "join_better": 288,
+      "join_minus_this_m": [
+        -6.14426,
+        -5.866301,
+        -5.359711
+      ],
+      "join_worse": 0,
+      "late_m": [
+        6.090225,
+        6.12084,
+        6.155895
+      ],
+      "totals": {
+        "applied": 0,
+        "away": 0,
+        "bad": 0,
+        "beyond": 0,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 210464,
+        "idle_motion": 0,
+        "issued": 213408,
+        "outstanding": 2944,
+        "stale": 0
+      }
+    },
+    "threshold": {
+      "arrived": 144,
+      "attempts": 288,
+      "away_s": [
+        0.0,
+        0.0,
+        0.375
+      ],
+      "beyond_s": [
+        0.0,
+        0.0,
+        0.2
+      ],
+      "first_s": [
+        3.125,
+        3.941667,
+        6.3
+      ],
+      "join_better": 228,
+      "join_minus_this_m": [
+        -5.467787,
+        -1.028955,
+        0.02249
+      ],
+      "join_worse": 24,
+      "late_m": [
+        0.009344,
+        1.270612,
+        6.153245
+      ],
+      "totals": {
+        "applied": 22124,
+        "away": 636,
+        "bad": 0,
+        "beyond": 340,
+        "blocked": 0,
+        "collisions": 0,
+        "dropped": 2688,
+        "idle_motion": 0,
+        "issued": 24948,
+        "outstanding": 136,
+        "stale": 0
+      }
+    }
+  }
+}

@@ -90,7 +90,7 @@ Use cleared effects or original synthesis. Tie a continuous motor to state and s
 
 ## Other actors
 
-Give one NPC a perceivable cue, a decision, a path and an interruptible action. Keep the source of knowledge in the trace. Test a lost target, closed door, blocked route, crowded corner and return to idle. Separate navigation reachability from local avoidance. A perfect route through a hidden threat can give an agent implausible knowledge. In a multiplayer project identify the owner of each decision before changing the local presentation.
+Give one NPC [a perceivable cue and a decision](actors.md), [a path](path.md) and an interruptible action. Keep the source of knowledge in the trace. Test a lost target, closed door, blocked route, crowded corner and return to idle. Separate navigation reachability from local avoidance. A perfect route through a hidden threat can give an agent implausible knowledge. In a multiplayer project identify the owner of each decision before changing the local presentation.
 
 ## A first playtest
 

@@ -87,6 +87,10 @@ CHECKS = (
     "studies/docks/cards.py",
     "studies/docks/horizon.py",
     "studies/docks/payload.py",
+    "studies/watch/moving.py",
+    "studies/watch/ready.py",
+    "studies/watch/follow.py",
+    "studies/watch/figure.py",
 )
 
 
