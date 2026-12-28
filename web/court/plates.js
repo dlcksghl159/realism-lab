@@ -30,7 +30,7 @@ function rims(side, thin) {
     )
   return strips
 }
-const shoulder = Object.fromEntries(
+export const shoulder = Object.fromEntries(
   ['short', 'rim'].map((k) => [
     k,
     {

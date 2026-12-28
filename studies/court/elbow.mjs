@@ -33,7 +33,7 @@ for (const [name, p] of Object.entries(poses)) {
 }
 const { model, probes, motion, capture } = await import('./skin-source.mjs')
 const { actions } = await import('../../web/court/motion.js')
-const { Bout, blendFrame } = await import('../../web/court/bout.js')
+const { blendFrame } = await import('../../web/court/bout.js')
 const m = await model(),
   marks = probes(m)
 const rig = new Tailor({ spec: m.spec, bones: m.skin, indices: m.bones })
@@ -137,6 +137,48 @@ if (!check) {
     for (const [b, q] of Object.entries(poses))
       if (a < b) sweep.take(a + '-' + b, 10, (t) => measure(mixPose(p, q, t / 10)))
   output.pairs = report('pairs', sweep)
+}
+if (check) {
+  const { play } = await import('./elbow-play.mjs')
+  const runs = row()
+  const warnings = []
+  let left = null
+  for (let id = -1; id < 48; id++) {
+    const frames = []
+    play(id, method !== 'pole', (g) => frames.push(g.frames()))
+    for (const side of [0, 1]) {
+      let prev
+      runs.take(id + '.' + side, frames.length - 1, (t) => {
+        const j = Math.floor(t)
+        const f = Number.isInteger(t)
+          ? frames[j][side]
+          : blendFrame(frames[j][side], frames[j + 1][side], t - j)
+        const a = measure(f.pose, f)
+        const velocity = prev ? prev.palm.distanceTo(a.palm) * step * 120 : 0
+        if (
+          (velocity > 30 || a.clearance < 60 || a.avoid < 0.05) &&
+          (!left || left.id !== id || left.side !== side || t - left.t > 1)
+        ) {
+          left = {
+            id,
+            side,
+            t,
+            speed: velocity,
+            clearance: a.clearance,
+            avoid: a.avoid,
+            action: f.action,
+            age: f.age,
+          }
+          warnings.push(left)
+        }
+        prev = a
+        return a
+      })
+    }
+  }
+  output.held = report('held', runs)
+  output.warnings = warnings
+  console.log(warnings.length, warnings.slice(0, 2))
 }
 if (process.argv.includes('--write'))
   await writeFile(
