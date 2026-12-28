@@ -208,7 +208,7 @@ export class Bout {
     hold = 6,
     park = false,
     recovery = 9,
-    matchFoot = true,
+    landing = 'anchor',
     Legs = Walk,
   } = {}) {
     this.practice = practice
@@ -219,7 +219,7 @@ export class Bout {
     this.reply = new Reply(10, policy, 4)
     this.hold = hold
     this.recovery = recovery
-    this.matchFoot = matchFoot
+    this.landing = landing
     this.pendingFeet = []
     this.events = []
     this.ordinal = 0
@@ -325,6 +325,19 @@ export class Bout {
       b = this.enemy,
       clock = this.clock
     const contact = old.map((f, i) => blendFrame(f, now[i], entry.phase))
+    if (this.landing === 'anchor' && entry.phase < 1) {
+      // The soles finish their transfers. Root, arms and sword stay at
+      // the collision time. Never mutate a previous pose at phase zero.
+      for (const { npc, side } of this.pendingFeet) {
+        const i = Number(npc)
+        const held = contact[i]
+        const feet = held.feet.slice()
+        feet[side] = local(held, (npc ? b : a).walk.feet[side])
+        const moving = held.moving.slice()
+        moving[side] = false
+        contact[i] = { ...held, feet, moving }
+      }
+    }
     const impact = entry.bladePoint || entry.targetPoint || contact[entry.attacker].weapon.p.toArray()
     const info = {
       attacker: entry.attacker,
@@ -456,7 +469,7 @@ export class Bout {
     }
     const first = claims.filter(Boolean).sort((l, r) => l.phase - r.phase || l.priority - r.priority)[0]
     if (first) this.resolve(first, this.previous, now)
-    if (!this.matchFoot || !first || first.phase >= 1) {
+    if (this.landing !== 'late' || !first || first.phase >= 1) {
       for (const step of this.pendingFeet) this.event('foot', step)
       this.pendingFeet.length = 0
     }

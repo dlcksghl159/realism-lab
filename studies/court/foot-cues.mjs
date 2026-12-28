@@ -1,4 +1,5 @@
 /** Test the event clock against a solved boot in world space. */
+import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { Vector3, Quaternion } from 'three'
@@ -85,30 +86,35 @@ function pair(a, b, split) {
     pending: i ? pending : 0,
   }))
 }
-const variants = [false, true].map((matchFoot) => ({ Legs: Walk, matchFoot }))
-const start = variants.map((opt) => routes(opt))
-const rows = start[0].flatMap((r, i) => pair(r, start[1][i], 'authored'))
-for (const [split, first, n] of [
-  ['development', 187, 48],
-  ['held', 18001, 64],
-]) {
-  for (let j = first; j < first + n; j++)
-    rows.push(...pair(...variants.map((opt) => mixRoute(j, opt)), split))
-}
-const columns = Object.keys(rows[0])
-const csv = [columns.join(','), ...rows.map((r) => columns.map((k) => r[k]).join(','))].join('\n') + '\n'
-const path = new URL('foot-cues.csv', import.meta.url)
-if (process.argv.includes('--write')) writeFileSync(path, csv)
-else assert.equal(readFileSync(path, 'utf8').replaceAll('\r', ''), csv)
-const report = []
-for (const split of ['authored', 'development', 'held'])
-  for (const policy of ['transfer', 'resolved']) {
-    const list = rows.filter((r) => r.split === split && r.policy === policy)
-    const aggregate = { split, policy }
-    for (const k of columns.slice(3))
-      aggregate[k] = ['maxGap', 'maxXZ', 'wait'].includes(k)
-        ? Math.max(...list.map((r) => r[k]))
-        : list.reduce((n, r) => n + r[k], 0)
-    report.push(aggregate)
+// Exported scoring also supports the separately specified sole adjustment.
+export { record, score, rig }
+const variants = ['end', 'late'].map((landing) => ({ Legs: Walk, landing }))
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const start = variants.map((opt) => routes(opt))
+  const rows = start[0].flatMap((r, i) => pair(r, start[1][i], 'authored'))
+  for (const [split, first, n] of [
+    ['development', 187, 48],
+    ['held', 18001, 64],
+  ]) {
+    for (let j = first; j < first + n; j++)
+      rows.push(...pair(...variants.map((opt) => mixRoute(j, opt)), split))
   }
-console.table(report)
+  const columns = Object.keys(rows[0])
+  const csv =
+    [columns.join(','), ...rows.map((r) => columns.map((k) => r[k]).join(','))].join('\n') + '\n'
+  const path = new URL('foot-cues.csv', import.meta.url)
+  if (process.argv.includes('--write')) writeFileSync(path, csv)
+  else assert.equal(readFileSync(path, 'utf8').replaceAll('\r', ''), csv)
+  const report = []
+  for (const split of ['authored', 'development', 'held'])
+    for (const policy of ['transfer', 'resolved']) {
+      const list = rows.filter((r) => r.split === split && r.policy === policy)
+      const aggregate = { split, policy }
+      for (const k of columns.slice(3))
+        aggregate[k] = ['maxGap', 'maxXZ', 'wait'].includes(k)
+          ? Math.max(...list.map((r) => r[k]))
+          : list.reduce((n, r) => n + r[k], 0)
+      report.push(aggregate)
+    }
+  console.table(report)
+}

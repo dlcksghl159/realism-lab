@@ -3,7 +3,12 @@ import { Bout } from '../../web/court/bout.js'
 import { demonstrate } from '../../web/court/demo.js'
 
 export function runRoute(key, options = {}, choose) {
-  const bout = new Bout({ Legs: Rehearsal, practice: key !== 'win' && key !== 'loss', ...options })
+  const bout = new Bout({
+    Legs: Rehearsal,
+    landing: 'end',
+    practice: key !== 'win' && key !== 'loss',
+    ...options,
+  })
   const poses = []
   const inputs = []
   const events = []
