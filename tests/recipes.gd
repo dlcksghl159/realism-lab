@@ -3,6 +3,7 @@ const Damage = preload("res://strike.gd")
 const Cue = preload("res://hud.gd")
 const Play = preload("res://keys.gd")
 const Controller = preload("res://platforms.gd")
+const SkinRecipe = preload("res://skin.gd")
 const Swing = preload("res://impact.gd")
 
 
@@ -10,7 +11,42 @@ func _initialize() -> void:
 	run.call_deferred()
 
 
+# A synthetic bone path for the tiny triangle's translation channel.
+# The full skinned pair goes through GLTFDocument in studies/court/skin-read.gd.
+func check_skin() -> void:
+	var doc := GLTFDocument.new()
+	var state := GLTFState.new()
+	assert(doc.append_from_file("res://sample.glb", state) == OK)
+	var source := Animation.new()
+	source.length = 1.0
+	var i := source.add_track(Animation.TYPE_POSITION_3D)
+	source.track_set_path(i, "Skeleton3D:Probe")
+	source.track_insert_key(i, 0.0, Vector3.ZERO)
+	var lib := AnimationLibrary.new()
+	var player := AnimationPlayer.new()
+	assert(lib.add_animation("Original", source) == OK)
+	assert(player.add_animation_library("", lib) == OK)
+	var adapter = SkinRecipe.new()
+	var out: Animation = adapter.with_source_keys(state, player, "Original", 0, "Exact")
+	assert(out and out.track_get_key_count(0) == 2 and source.track_get_key_count(0) == 1)
+	assert(out.position_track_interpolate(0, 0.5).is_equal_approx(Vector3(0.5, 0, 0)))
+	assert(not adapter.with_source_keys(state, player, "Original", 0, "Exact"))
+	assert(not adapter.with_source_keys(state, player, "Original", 1, "Other"))
+	source.track_set_path(i, "Skeleton3D:Other")
+	assert(not adapter.with_source_keys(state, player, "Original", 0, "Other"))
+	source.track_set_path(i, "Skeleton3D:Probe")
+	source.track_set_key_value(i, 0, Vector3.UP)
+	assert(not adapter.with_source_keys(state, player, "Original", 0, "Other"))
+	source.track_set_key_value(i, 0, Vector3.ZERO)
+	var gltf := state.json
+	gltf.animations[0].samplers[0].interpolation = "STEP"
+	state.json = gltf
+	assert(not adapter.with_source_keys(state, player, "Original", 0, "Other"))
+	player.free()
+
+
 func run() -> void:
+	check_skin()
 	Swing.new().check_hit()
 	var two_parts: bool = Damage.new().two_parts()
 	assert(two_parts)

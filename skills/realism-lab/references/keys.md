@@ -53,6 +53,8 @@ Track the full-rate clip's error **against the goal** as well as the reduced cli
 
 The [nine exports and two reduction tests](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/keys.md) use a miniature clockwork animal. Choose tolerances for the target camera and scale. Finish with [moving mesh clearance](clearance.md) and a normal-speed gameplay capture. A stationary toe can coexist with a knee through the body.
 
+For a moving face, glove or sleeve with weighted vertices, compare [skinned markers](skin.md) between retained poses and after import.
+
 ## Restart a rigid action in Godot
 
 A clip can move the root or turn a hand and leave it there. A later clip may have no channel for that node. Compare the new action on a fresh instance, then after another action played halfway and again after its last frame. Inspect the first pose and the end, with no blends. Save the parent's transform separately.
