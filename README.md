@@ -4,7 +4,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/moon/"><b>Play Moonwinder</b></a> &nbsp; · &nbsp;
   <a href="https://dlcksghl159.github.io/realism-lab/moonwinder.html#film">Watch 37 seconds</a> &nbsp; · &nbsp;
   <a href="#install"><b>Install the skill</b></a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/#guide">Field guide</a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/library/">Search 400 notes</a> &nbsp; · &nbsp;
   <a href="https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip">Skill ZIP</a>
 </p>
 
@@ -30,7 +30,7 @@ Replay the same route without the decoy. Check the camera and
 captions at the narrowest screen size my project supports.
 ```
 
-[Choose from 30 prompts](https://dlcksghl159.github.io/realism-lab/#guide) · [Read the skill](skills/realism-lab/SKILL.md) · [Browse the guides](skills/realism-lab/references)
+[Choose from 36 prompts](https://dlcksghl159.github.io/realism-lab/#guide) · [Read the skill](skills/realism-lab/SKILL.md) · [Browse the guides](skills/realism-lab/references)
 
 <details>
 <summary>Manual install, other agents and dependencies</summary>
@@ -39,9 +39,19 @@ Download the [skill ZIP](https://github.com/dlcksghl159/realism-lab/releases/lat
 
 The install prompt follows main using a sparse Git checkout. The ZIP follows the latest release. Other agents that support `SKILL.md` can use the same folder at their own skill path.
 
-The instructions and reference pages work offline. The optional [tools](skills/realism-lab/SKILL.md#use-local-tools-when-they-answer-the-question) list their dependencies. The games, art and research archives stay out of the install. Our playable examples use Godot and Three.js. For other engines, adapt the tests to your own movement, camera and rendering APIs.
+The guides and field notes work offline. From the installed folder, try `python scripts/notes.py hitstop`. See [the tool list](skills/realism-lab/references/tools.md) for optional dependencies. The games, art and research archives stay out of the install. Our playable examples use Godot and Three.js. For other engines, adapt the tests to your own movement, camera and rendering APIs.
 
 </details>
+
+## Did it hit?
+
+[![A brass test arm sweeps over a target. The seven-point test reports a hit at 24 Hz and misses at 144 Hz.](docs/media/impact/arc.jpg)](https://dlcksghl159.github.io/realism-lab/arc/)
+
+[**Step through the swing**](https://dlcksghl159.github.io/realism-lab/arc/) · [Watch 26 seconds](https://dlcksghl159.github.io/realism-lab/arc/#film) · [Move the guard](https://dlcksghl159.github.io/realism-lab/arc/#parry) · [Try a missed warning](https://dlcksghl159.github.io/realism-lab/timing/)
+
+At 24 Hz the blade hits. At 144 Hz it misses. Why? The test follows seven points along straight lines. The real edge turns. Slow the replay to see how the 24 Hz test gets the right answer by accident.
+
+In [197,640 scheduled swings](studies/impact/arc.md) that shortcut missed 8,232 contacts and invented 2,154. Following the rotation fixed both errors on this test set. [Try a moving target](studies/impact/space.md), [measure the cost in a crowd](studies/impact/crowd.md) or [decide what happens when guard and contact coincide](studies/impact/windows.md).
 
 ## What gave you away?
 
@@ -99,13 +109,19 @@ These are measurements from specific scenes. [Rebuild the crossing](studies/dock
 | [**Move the rails**](https://dlcksghl159.github.io/realism-lab/sight.html) · Switch Surface to Spread, then [close a door just before the alert](https://dlcksghl159.github.io/realism-lab/sight.html#timing). | [**Play the knock**](https://dlcksghl159.github.io/realism-lab/echo.html) · Change from five samples to three. The distance gets worse and the direction gets better. |
 | [Guard decisions and pursuit](studies/watch) | [Hearing and caption tests](studies/echo) |
 
-## What feels off?
+## Find a test for your game
+
+Search [400 field notes](https://dlcksghl159.github.io/realism-lab/library/) by symptom, source or topic. Try [hitstop](https://dlcksghl159.github.io/realism-lab/library/?q=hitstop), [sliding feet](https://dlcksghl159.github.io/realism-lab/library/?q=foot%20sliding) or [interface design](https://dlcksghl159.github.io/realism-lab/library/?topic=interface). Each note links a source to a test you can try and a guide in the skill.
+
+Check the review label. A paper abstract, a caption segment and a production report give different kinds of evidence. The [study index](studies) lists the experiments we ran ourselves.
 
 <details>
 <summary>Find a test by symptom, from missing jumps to sliding reflections</summary>
 
 | Symptom | Reproduce it | Bring it into your game |
 | --- | --- | --- |
+| A swing passes through an enemy | [Change the sampling rate](https://dlcksghl159.github.io/realism-lab/arc/) | [Check the arc between poses](skills/realism-lab/references/impact.md) |
+| Guard looks early but fails | [Move a hitch](https://dlcksghl159.github.io/realism-lab/timing/) | [Trace the warning, press and decision](skills/realism-lab/references/playtest.md) |
 | A guard ignores a visible player | [Move the rails](https://dlcksghl159.github.io/realism-lab/sight.html) | [Compare a silhouette and nine checks](skills/realism-lab/references/detection.md) |
 | Sound points through a wall | [Listen to both doors](https://dlcksghl159.github.io/realism-lab/echo.html) | [Route a noise and caption its direction](skills/realism-lab/references/hearing.md) |
 | A guard sees through walls | [Change a hidden turn](studies/watch) | [Separate observations from guesses](skills/realism-lab/references/actors.md) |
@@ -122,7 +138,7 @@ These are measurements from specific scenes. [Rebuild the crossing](studies/dock
 
 </details>
 
-[Browse the 30 prompts](https://dlcksghl159.github.io/realism-lab/#guide) · [Study index](studies) · [Read the 300 source notes](https://dlcksghl159.github.io/realism-lab/lab.html#library) · [Contribute a counterexample](CONTRIBUTING.md)
+[Browse the 36 prompts](https://dlcksghl159.github.io/realism-lab/#guide) · [Study index](studies) · [Filter by topic](https://dlcksghl159.github.io/realism-lab/library/) · [Contribute a counterexample](CONTRIBUTING.md)
 
 ## Run it locally
 

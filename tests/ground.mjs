@@ -170,7 +170,7 @@ try {
   await arrive(bad)
   assert.equal(await q('measured').textContent(), '49.56')
   await page.locator('a.brand.home').click()
-  await page.locator('#experiments .text-link').click()
+  await page.locator('#experiments').getByRole('link', { name: 'Graphics lab', exact: true }).click()
   await page.waitForFunction(() =>
     document.querySelector('#groundEntry')?.href.endsWith('ground.html?lang=en'),
   )

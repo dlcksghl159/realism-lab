@@ -1,12 +1,13 @@
 {
   "name": "realism-lab",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Open agent skill for making 3D games, playable experiments and reproducible graphics studies.",
   "private": true,
   "license": "MIT",
   "type": "module",
   "scripts": {
     "build:arc": "node web/build-arc.mjs",
+    "test:library": "node tests/catalog.mjs && node tests/library.mjs",
     "test:timing": "node studies/impact/cues.mjs && node tests/timing.mjs",
     "test:arc": "node web/build-arc.mjs --check && node tests/arc.mjs",
     "build:moon": "node web/build-moon.mjs",
