@@ -156,6 +156,7 @@ CHECKS = (
     "studies/court/sampling_score.py",
     "studies/court/streams_score.py",
     "studies/court/lod_score.py",
+    "studies/court/skin_score.py",
 )
 
 

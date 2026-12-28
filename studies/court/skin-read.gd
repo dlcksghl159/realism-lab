@@ -3,6 +3,7 @@ extends SceneTree
 var home: String
 var fixture: Dictionary
 var report := []
+var solo: Dictionary
 var worst_rest := 0.0
 var worst_weight := 0.0
 
@@ -47,6 +48,43 @@ func probe(mesh: MeshInstance3D, mark: Dictionary) -> Array:
 		refs.append([skeleton,bone,local,w])
 	return refs
 
+func prepare(player: AnimationPlayer, state: GLTFState, key: String, rate: int) -> Array:
+	var names := []
+	var count := 0
+	var tracks := 0
+	var duration := 0.0
+	var library := AnimationLibrary.new()
+	for j in state.json.animations.size():
+		var name: String = state.json.animations[j].name
+		if not player.has_animation(name):
+			push_error("Missing " + name)
+			return []
+		names.append(name)
+		var clip := player.get_animation(name)
+		if rate == 0:
+			var helper: GDScript = load(OS.get_cmdline_user_args()[1])
+			clip = helper.restore(state,clip,j)
+			if not clip:
+				push_error("Failed to transfer " + key + " " + name)
+				return []
+			if library.add_animation(name,clip) != OK:
+				return []
+		tracks += clip.get_track_count()
+		duration += clip.length
+		for i in clip.get_track_count():
+			count += clip.track_get_key_count(i)
+	if rate == 0:
+		var path := home.path_join(key + "-moves.res")
+		if ResourceSaver.save(library,path,ResourceSaver.FLAG_COMPRESS) != OK:
+			return []
+		var restored := ResourceLoader.load(path,"AnimationLibrary",ResourceLoader.CACHE_MODE_IGNORE)
+		if player.add_animation_library("Source",restored) != OK:
+			return []
+	report.append([key,rate,duration,tracks,count,worst_rest,worst_weight])
+	print(report.back())
+	return names
+
+
 func read(key: String, rate: int) -> bool:
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
@@ -58,29 +96,13 @@ func read(key: String, rate: int) -> bool:
 		return false
 	root.add_child(model)
 	var players := model.find_children("*","AnimationPlayer",true,false)
-	if players.size()!=1:
+	if players.size() != 1:
 		return false
 	var player := players[0] as AnimationPlayer
-	var clip := player.get_animation("Duel")
-	var name := "Duel"
-	if rate < 1:
-		var helper: GDScript = load(OS.get_cmdline_user_args()[1])
-		var original: Animation = helper.restore(state,clip)
-		if not original:
-			push_error("Failed to transfer tracks")
-			return false
-		var path := home.path_join("motion.res")
-		if ResourceSaver.save(original,path,ResourceSaver.FLAG_COMPRESS) != OK:
-			return false
-		clip = ResourceLoader.load(path,"Animation",ResourceLoader.CACHE_MODE_IGNORE)
-		name = "Restored"
-		if player.get_animation_library("").add_animation(name,clip) != OK:
-			return false
-	var tracks := 0
-	for j in clip.get_track_count():
-		tracks += clip.track_get_key_count(j)
 	var probes := []
 	for actor in fixture.actors:
+		if key != "exchange" and actor.name.to_lower() != key:
+			continue
 		var mesh := model.find_child(actor.name+"_coat",true,false) as MeshInstance3D
 		if not mesh:
 			return false
@@ -89,45 +111,67 @@ func read(key: String, rate: int) -> bool:
 			if part.is_empty():
 				return false
 			probes.append(part)
+	var names := prepare(player, state, key, rate)
+	if names.is_empty() or probes.is_empty():
+		return false
 	var result := PackedFloat32Array()
-	result.resize(3*probes.size()*fixture.times.size())
-	player.play(name,0.0)
+	var total: int = fixture.times.size() if key == "exchange" else int(solo.total)
+	result.resize(3*probes.size()*total)
 	var offset := 0
-	for t in fixture.times:
-		player.seek(float(t)/float(fixture.rate),true,true)
-		for refs in probes:
-			var pos := Vector3.ZERO
-			for ref in refs:
-				var skel: Skeleton3D = ref[0]
-				pos += (skel.global_transform * skel.get_bone_global_pose(ref[1]) * ref[2])*ref[3]
-			result[offset] = pos.x
-			result[offset+1] = pos.y
-			result[offset+2] = pos.z
-			offset+=3
+	var runs: Array = [{"name":"Duel","times":fixture.times}] if key == "exchange" else solo.runs
+	for run in runs:
+		if run.name not in names:
+			return false
+		var name: String = ("Source/" if rate == 0 else "") + run.name
+		player.play(name,0.0)
+		for t in run.times:
+			player.seek(float(t)/float(fixture.rate),true,true)
+			for refs in probes:
+				var pos := Vector3.ZERO
+				for ref in refs:
+					var skel: Skeleton3D = ref[0]
+					pos += (skel.global_transform * skel.get_bone_global_pose(ref[1]) * ref[2])*ref[3]
+				result[offset] = pos.x
+				result[offset+1] = pos.y
+				result[offset+2] = pos.z
+				offset+=3
+	if offset != result.size():
+		return false
 	var out := FileAccess.open(home.path_join(key+"-godot-"+str(rate)+".bin"),FileAccess.WRITE)
 	out.store_buffer(result.to_byte_array())
 	out.close()
-	report.append([key,rate,clip.length,clip.get_track_count(),tracks,worst_rest,worst_weight])
-	print(report.back())
 	model.free()
 	return true
+
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	home=args[0]
 	fixture=JSON.parse_string(FileAccess.get_file_as_string(home.path_join("playback.json")))
 	var samples := [30,60,120,240,480,960,1920,0]
+	var file := "imports.json"
 	if "--quick" in args:
 		samples=[30,120,0]
+		file="imports-test.json"
 	if "--native-only" in args:
 		samples=[0]
+		file="imports-test.json"
+	if "--solo" in args:
+		solo=JSON.parse_string(FileAccess.get_file_as_string(home.path_join("solo.json")))
+		samples=[]
+		file="imports-solo.json"
+		for key in ["heron", "ember"]:
+			if not read(key,0):
+				push_error("Could not sample " + key)
+				quit(1)
+				return
 	for rate in samples:
 		if not read("exchange",rate):
 			push_error("Could not sample animation")
 			quit(1)
 			return
-	var file := "imports.json" if samples.size()==8 else "imports-test.json"
+	var output := {"version":Engine.get_version_info()["string"],"runs":report}
 	var log_file:=FileAccess.open(home.path_join(file),FileAccess.WRITE)
-	log_file.store_string(JSON.stringify({"version":Engine.get_version_info()["string"],"runs":report},"",true,true))
+	log_file.store_string(JSON.stringify(output,"",true,true))
 	log_file.close()
 	quit(0)

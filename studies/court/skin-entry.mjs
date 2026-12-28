@@ -1,9 +1,20 @@
 /** Unmodified Three GLTFLoader, including textures and skeleton binding. */
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { booth } from '../../web/court/booth.js'
+let light
+function photo({ t = 0, clip = 0, ...view }) {
+  if (!light) light = booth(document.querySelector('canvas'), bundle.f.scene)
+  seek(t / 120, clip)
+  return light.show(view)
+}
 const loader = new GLTFLoader()
 let bundle
 export async function read(tag) {
+  if (light) {
+    light.dispose()
+    light = null
+  }
   const f = await loader.loadAsync('kit/' + tag + '.glb')
   const meshes = []
   f.scene.traverse((o) => {
@@ -71,6 +82,7 @@ function record({ actors, times, rate }, clip = 0) {
 window.studio = {
   read,
   record,
+  photo,
   seek,
   get current() {
     return bundle

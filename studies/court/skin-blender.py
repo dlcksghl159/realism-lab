@@ -1,4 +1,5 @@
 """Import the kit in a fresh Blender process and read the evaluated mesh."""
+
 import json
 from pathlib import Path
 import sys
@@ -17,6 +18,8 @@ def read(path, base, quick):
     groups = []
     worst = 0
     for actor in info["actors"]:
+        if path.stem != "exchange" and actor["name"].lower() != path.stem:
+            continue
         obj = scene.objects[actor["name"] + "_coat"]
         verts = obj.data.vertices
         flat = np.empty(len(verts) * 3, dtype="f")
@@ -62,14 +65,24 @@ def read(path, base, quick):
         "weights": worst,
     }
     print(data, flush=True)
-    times = info["times"]
+    if path.stem == "exchange":
+        runs = [{"name": "Duel", "times": info["times"]}]
+    else:
+        runs = json.loads((base / "solo.json").read_bytes())["runs"]
+    (rig,) = [obj for obj in scene.objects if obj.type == "ARMATURE"]
+    motion = rig.animation_data
+    assert all(track.mute for track in motion.nla_tracks)
+    times = [(run["name"], t) for run in runs for t in run["times"]]
     samples = range(len(times))
     if quick:
         samples = list(samples[::16]) + list(samples[-9:])
     result = np.empty((len(samples), sum(len(u) for _, u in groups), 3), dtype="<f4")
     start = time.perf_counter()
     for j, index in enumerate(samples):
-        t = times[index]
+        name, t = times[index]
+        if motion.action.name != name:
+            motion.action = bpy.data.actions[name]
+            motion.action_slot = motion.action.slots[0]
         scene.frame_set(int(t), subframe=t % 1)
         deps = bpy.context.evaluated_depsgraph_get()
         k = 0
@@ -91,4 +104,6 @@ def read(path, base, quick):
 
 if __name__ == "__main__":
     folder = Path(__file__).resolve().parents[2] / ".local/court/kit"
-    read(folder / "exchange.glb", folder, "--quick" in sys.argv)
+    names = ["heron", "ember"] if "--solo" in sys.argv else ["exchange"]
+    for key in names:
+        read(folder / (key + ".glb"), folder, "--quick" in sys.argv)
