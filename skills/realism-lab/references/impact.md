@@ -14,7 +14,7 @@ See [resolve one attack](strike.md) for clipped queries, repeat suppression and 
 
 ## Trace the active span
 
-Use [swing.mjs](../scripts/swing.mjs) for a capsule turning about a fixed axis at constant angular speed. The pivot and target translate linearly. The target capsule keeps its orientation. These are narrow-phase queries for a single pair of shapes. Animation data rarely obeys this model for an entire attack. Refit shorter intervals from actual joint poses. Check points between keys and bound the error, including root motion. For independent target rotation, curved joint paths or deforming geometry, use an appropriate continuous query or document approximation and remaining uncertainty.
+Use [swing.mjs](../scripts/swing.mjs) for a capsule turning about a fixed axis at constant angular speed. The pivot and target translate linearly. The target capsule keeps its orientation unless you supply a second rotation in JavaScript. These are narrow-phase queries for a single pair of shapes. Animation data rarely obeys this model for an entire attack. Refit shorter intervals from actual joint poses. Check points between keys and bound the error, including root motion. For curved joint paths or deforming geometry, use an appropriate continuous query or document approximation and remaining uncertainty.
 
 ```js
 import { swing } from './scripts/swing.mjs'
@@ -42,6 +42,29 @@ The query uses normalized phase. `trace({ start: 0.2, end: 0.6 })` includes both
 | `uncertain` | A time span survived exclusion without a confirmed overlap. Inspect `limit`, increase the budget or refine that span. Keep this distinct from a confirmed hit. |
 
 The default tolerance is 0.00001 of the supplied motion and the default budget is 96 sampled poses per query. `at(phase)` returns a signed gap between the capsule surfaces along with the closest pair information. A near-zero gap deserves a scale and precision check. Conservative exclusion in real arithmetic does not guarantee exact floating-point results.
+
+## When both shapes turn
+
+The JavaScript reader accepts `target.spin`. The **blade** endpoints are offsets from the first hub. The **target** endpoints are world positions at the start. `target.move` translates its pivot, and `target.spin.turn` rotates the endpoints about that pivot over the whole interval.
+
+```js
+import { swing } from './scripts/swing.mjs'
+const rotation = Math.PI / 2
+const pair = swing({
+  hub: [0, 0, 0], axis: [0, 1, 0], turn: rotation,
+  blade: { a: [0.4, 0, 0], b: [1, 0, 0], radius: 0.01 },
+  target: {
+    a: [0, 0, -0.4], b: [0, 0, -1], radius: 0.01,
+    spin: { hub: [0, 0, 0], axis: [0, 1, 0], turn: -rotation }
+  }
+})
+const hit = pair.trace()
+console.assert(hit.state === 'hit' && hit.contact.phase > 0.48 && hit.contact.phase < 0.5)
+```
+
+Replay with the roles swapped. At the same time the contact points should trade places. Test a shared hub against relative angular speed. Split the path at the midpoint and compare the first interval. Keep a nearly tangent and a stationary example in the set. A resource limit can leave a possible contact unresolved.
+
+Use the same root paths, hand rotations and grip offsets for art and collision. If you infer the shortest turn from adjacent quaternion samples, check for more than half a revolution between them. The Godot example below assumes the target only translates.
 
 ## Filter candidates in Godot
 

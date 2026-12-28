@@ -1,6 +1,6 @@
 /**
- * Trace a capsule turning about one fixed axis against a translating capsule.
- * Both translations and the angle are linear in phase [0, 1]. Right-handed
+ * Trace two capsules. Each can rotate about a fixed axis at its own moving hub.
+ * Both translations and angles are linear in phase [0, 1]. Right-handed
  * radians, consistent length units. This is a narrow-phase reference.
  */
 const zero = [0, 0, 0]
@@ -61,6 +61,36 @@ function checkPhase(t) {
   if (!Number.isFinite(t) || t < 0 || t > 1) throw RangeError('Phase must lie in [0,1]')
 }
 
+function direction(axis) {
+  const k = vector(axis)
+  const size = length(k)
+  if (!(size > 0) || !Number.isFinite(1 / size) || !Number.isFinite(size))
+    throw RangeError('Zero or invalid turn axis')
+  return k.map((v) => v / size)
+}
+
+// target.a and .b are always world points at phase zero. Their offsets from
+// the second hub rotate. target.move translates that hub over the interval.
+function revolve({ hub, axis, turn }, a, b) {
+  const center = vector(hub)
+  const u = direction(axis)
+  if (!Number.isFinite(turn) || Math.abs(turn) > 2 * Math.PI) throw RangeError('Invalid target turn')
+  const start = sub(a, center)
+  const left = radial(start, u)
+  const right = radial(sub(b, center), u)
+  return {
+    turn,
+    scale: length(center),
+    accel: Math.max(left.radius, right.radius) * turn * turn,
+    at(t) {
+      const x = Math.cos(t * turn),
+        y = Math.sin(t * turn)
+      const first = left.rotate(x, y)
+      return { shift: sub(first, start), edge: sub(right.rotate(x, y), first) }
+    },
+  }
+}
+
 export function swing({ hub, move = zero, turn, axis, blade, target }) {
   const pivot = vector(hub)
   const start = vector(target.a)
@@ -68,11 +98,8 @@ export function swing({ hub, move = zero, turn, axis, blade, target }) {
   const change = vector(target.move === undefined ? zero : target.move)
   const base = sub(pivot, start)
   const relative = sub(vector(move), change)
-  const k = vector(axis)
-  const size = length(k)
-  if (!(size > 0) || !Number.isFinite(1 / size) || !Number.isFinite(size))
-    throw RangeError('Zero or invalid turn axis')
-  const unit = k.map((v) => v / size)
+  const unit = direction(axis)
+  const spin = target.spin === undefined ? null : revolve(target.spin, start, target.b)
   const left = radial(vector(blade.a), unit)
   const right = radial(vector(blade.b), unit)
   const reach = Math.max(left.radius, right.radius)
@@ -84,6 +111,7 @@ export function swing({ hub, move = zero, turn, axis, blade, target }) {
     length(pivot),
     length(start),
     length(e),
+    spin ? spin.scale : 0,
     length(change),
     length(relative),
     length(blade.a),
@@ -98,25 +126,29 @@ export function swing({ hub, move = zero, turn, axis, blade, target }) {
     scale > 1e12
   )
     throw RangeError('Use local coordinates, finite nonnegative radii and at most one turn per span')
-  const guard = 128 * Number.EPSILON * scale * (1 + Math.abs(turn))
-  const accel = reach * turn * turn
+  const guard = 128 * Number.EPSILON * scale * (1 + Math.abs(turn) + (spin ? Math.abs(spin.turn) : 0))
+  const accel = reach * turn * turn + (spin ? spin.accel : 0)
 
   function sample(t) {
-    const h = add(base, relative, t)
+    const pose = spin && t !== 0 && spin.turn !== 0 ? spin.at(t) : null
+    const shift = pose ? pose.shift : zero
+    const edge = pose ? pose.edge : e
+    const anchor = add(base, relative, t)
+    const h = pose ? sub(anchor, shift) : anchor
     const c = Math.cos(t * turn)
     const s = Math.sin(t * turn)
     const a = add(h, left.rotate(c, s))
     const b = add(h, right.rotate(c, s))
-    const pair = closest(a, b, e)
+    const pair = closest(a, b, edge)
     const distance = Math.sqrt(pair.distance2)
     const n = distance > guard ? pair.axis.map((x) => x / distance) : null
-    return { a, b, t, pair, n, gap: distance - radius }
+    return { a, b, t, pair, n, edge, shift, gap: distance - radius }
   }
 
   function describe(p) {
-    const centre = add(start, change, p.t)
+    const centre = add(add(start, change, p.t), p.shift)
     const onBlade = add(centre, p.pair.point)
-    const onTarget = add(centre, e, p.pair.v)
+    const onTarget = add(centre, p.edge, p.pair.v)
     const n = p.n
     return {
       phase: p.t,
@@ -140,21 +172,23 @@ export function swing({ hub, move = zero, turn, axis, blade, target }) {
     // On a fixed axis each rotating end differs from its chord by at most
     // max |second derivative| * width^2 / 8. Translation is already linear.
     const pad = guard + (accel * width * width) / 8
-    const back = Math.min(dot(n, l.a), dot(n, l.b), dot(n, r.a), dot(n, r.b))
-    return back - Math.max(0, dot(n, e)) > radius + pad
+    const startGap = Math.min(dot(n, l.a), dot(n, l.b)) - Math.max(0, dot(n, l.edge))
+    const endGap = Math.min(dot(n, r.a), dot(n, r.b)) - Math.max(0, dot(n, r.edge))
+    return Math.min(startGap, endGap) > radius + pad
   }
 
   function changingAxis(l, r) {
     if (!l.n || !r.n) return false
     const limit = radius + guard + (accel * (r.t - l.t) ** 2) / 8
-    const x = dot(l.n, e),
-      y = dot(r.n, e)
+    const x = dot(l.n, l.edge),
+      y = dot(r.n, r.edge)
     if (Math.min(dot(l.n, l.a), dot(l.n, l.b)) <= limit + Math.max(0, x)) return false
     if (Math.min(dot(r.n, r.a), dot(r.n, r.b)) <= limit + Math.max(0, y)) return false
     // A linearly varying direction and endpoint chord give a quadratic.
     // Check its middle Bernstein coefficient for every endpoint pairing.
     const across = Math.min(dot(l.n, r.a) + dot(r.n, l.a), dot(l.n, r.b) + dot(r.n, l.b))
-    return across > 2 * limit + Math.max(0, x + y)
+    const opposite = spin ? dot(l.n, r.edge) + dot(r.n, l.edge) : x + y
+    return across > 2 * limit + Math.max(0, opposite)
   }
 
   function trace({ start = 0, end = 1, tolerance = 1e-5, budget = 96, follow = true } = {}) {
