@@ -10,7 +10,7 @@ const data = new URL('gear/', location.href)
 const costume = new URLSearchParams(location.search).get('costume')
 if (window.beforeAssembly) window.beforeAssembly(data)
 const stage = await assemble(canvas, data, 'guards', costume === 'original' ? false : costume)
-const world = await landscape(stage, data, { bed: true })
+const world = await landscape(stage, data, { bed: true, atlas: window.testAtlas })
 const fx = response(stage, world)
 function show({
   fitted = costume !== 'original',

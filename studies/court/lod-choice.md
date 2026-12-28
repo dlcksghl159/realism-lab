@@ -1,0 +1,13 @@
+# Freeze the scenery and the moving shadow separately
+
+[Plan](lod-plan.md) · [First reductions](lod-fit.json) · [Shadow and trim](lod-shadow.json) · [GPU timer](lod-gpu.json) · [Software wall time](lod-cpu.json)
+
+Keep both visible actors at the original resolution. On the 24 paired poses, the mean absolute difference in the fighters' region fell from 9.77 to 5.09 when the attribute-aware simplifier got almost twice as many triangles. Even the special 102,577-triangle version without component pruning and with separate trim groups still scored 4.15. The shoulder loses its edge, the helmet becomes dark and the waist plates lose the alternating painted seams. All seven versions retain the exact same 28,218 protected triangles after decoding and adjusting the glove. The terrace view still exposes an extra sliver of the sword on several of them.
+
+Pick `fine/full/shared`. Keep the higher of the two scenery budgets. Use the `paint` actor reduction only for the directional shadow map. Store just its index list against the original attributes. In this particular view the moving averages for the two actor passes with full scenery differ by 0.03 luma codes. Scenery detail matters more here. Reducing the scenery from `fine` to `paint` as well changes the median 1024-wide GPU cost by only another 33 µs in this run, with about three times the mean absolute error outside the actors in the exchange. Keep the poor tail times and the negative software result for real-time play in the report.
+
+## Check before making this available
+
+- Reverse the camera. Record the last counter and a portrait exchange. Use the first subject photo preset, including its distance rounding and blur, at 1920 × 1080. Check a second close view with no blur. Run with a 2048-wide static atlas. No visible change in coverage of either actor or the steel is allowed. Require mean absolute luma difference under 1.5 codes on the actor region and 2 outside, with those same limits for frame changes when available. Inspect the photos at native resolution as well. A discontinuity on the guard or a newly distracting gap overrides the averages.
+- Keep the existing full download available for photos. Do not change the mesh during a round. Consider a selectable smaller download at launch if the held-out shots survive and the five substitutions and extra shadow indices save over 2 MB net. Verify the actual file requests and identical decisions on a replay. No automatic change to the full desktop path.
+- The test limits belong to this scene. They are not evidence of an imperceptible difference. The masked passes omit loose leaves in the foreground. Follow up with the game's actual photo controls.

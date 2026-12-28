@@ -15,6 +15,7 @@ export async function studio(
   entry = 'studies/court/lens.mjs',
   viewport = { width: 1280, height: 720 },
   costume = 'original',
+  prepare,
 ) {
   const bundle = await build({
     entryPoints: [entry],
@@ -26,7 +27,9 @@ export async function studio(
   })
   const b = await openBrowser({
     channel: 'chromium',
-    args: ['--enable-gpu', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'],
+    args: process.argv.includes('--software')
+      ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+      : ['--enable-gpu', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'],
   })
   const errors = []
   try {
@@ -54,6 +57,7 @@ export async function studio(
         return route.fulfill({ path: fileURLToPath(new URL(path, gear)) })
       return route.abort()
     })
+    if (prepare) await prepare(p)
     await p.goto('http://127.0.0.1/show?costume=' + encodeURIComponent(costume))
     await p.waitForFunction(() => window.studio, null, { timeout: 75000 })
     async function still(name, shot, quality = 0.947, dir = new URL('frames/', pub)) {
