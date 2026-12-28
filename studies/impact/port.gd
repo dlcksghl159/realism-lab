@@ -10,12 +10,14 @@ func decode_vectors(group: Dictionary, names: Array) -> void:
 
 func _initialize() -> void:
 	var cases = JSON.parse_string(FileAccess.get_file_as_string("res://cases.json"))
+	var use_vectors := not OS.get_cmdline_user_args().has("scalar")
 	var query = Sweep.new()
 	var result := []
 	for item in cases:
-		decode_vectors(item, ["hub", "move", "axis"])
-		decode_vectors(item.blade, ["a", "b"])
-		decode_vectors(item.target, ["a", "b", "move"])
+		if use_vectors:
+			decode_vectors(item, ["hub", "move", "axis"])
+			decode_vectors(item.blade, ["a", "b"])
+			decode_vectors(item.target, ["a", "b", "move"])
 		if not query.setup(item):
 			quit(1)
 			return

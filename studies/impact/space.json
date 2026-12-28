@@ -1,0 +1,1959 @@
+{
+  "moving": {
+    "verification": [],
+    "engine": "4.8.stable.official.6b1d9928d",
+    "work": {
+      "fewer": 149,
+      "more": 0,
+      "saved": 737
+    },
+    "rounded_changed": 0,
+    "rounded_max_ms": 0.000457763671875,
+    "original": {
+      "swing": {
+        "hits": 2836,
+        "clear": 1260,
+        "starts_in_contact": 1251,
+        "false_hit": 0,
+        "miss": 0,
+        "uncertain": 0,
+        "timing": 0,
+        "disjoint": 0,
+        "first": {},
+        "limits": {
+          "budget": 1
+        },
+        "wide": 1,
+        "absolute_ms": [
+          0.0001574,
+          0.0016594,
+          0.0033188
+        ],
+        "worst": 1597,
+        "window_ms": [
+          0.0018311,
+          0.0018311,
+          0.0040054
+        ],
+        "work": [
+          4.0,
+          21.0,
+          96.0
+        ]
+      },
+      "follow": {
+        "hits": 2836,
+        "clear": 1260,
+        "starts_in_contact": 1251,
+        "false_hit": 0,
+        "miss": 0,
+        "uncertain": 0,
+        "timing": 0,
+        "disjoint": 0,
+        "first": {},
+        "limits": {},
+        "wide": 0,
+        "absolute_ms": [
+          0.0001574,
+          0.0016594,
+          0.0018167
+        ],
+        "worst": 3728,
+        "window_ms": [
+          0.0018311,
+          0.0018311,
+          0.0018311
+        ],
+        "work": [
+          4.0,
+          20.0,
+          31.0
+        ]
+      },
+      "godot": {
+        "hits": 2836,
+        "clear": 1260,
+        "starts_in_contact": 1251,
+        "false_hit": 0,
+        "miss": 0,
+        "uncertain": 0,
+        "timing": 0,
+        "disjoint": 1,
+        "first": {
+          "disjoint": 3217
+        },
+        "limits": {
+          "precision": 983
+        },
+        "wide": 651,
+        "absolute_ms": [
+          0.0001574,
+          0.0016737,
+          0.014205
+        ],
+        "worst": 2433,
+        "window_ms": [
+          0.0018311,
+          0.003891,
+          0.0423431
+        ],
+        "work": [
+          4.0,
+          29.0,
+          96.0
+        ]
+      },
+      "scalar": {
+        "hits": 2836,
+        "clear": 1260,
+        "starts_in_contact": 1251,
+        "false_hit": 0,
+        "miss": 0,
+        "uncertain": 0,
+        "timing": 0,
+        "disjoint": 0,
+        "first": {},
+        "limits": {},
+        "wide": 0,
+        "absolute_ms": [
+          0.0001574,
+          0.0016594,
+          0.0018167
+        ],
+        "worst": 3728,
+        "window_ms": [
+          0.0018311,
+          0.0018311,
+          0.0018311
+        ],
+        "work": [
+          4.0,
+          21.0,
+          33.0
+        ]
+      },
+      "vector": {
+        "hits": 2836,
+        "clear": 1260,
+        "starts_in_contact": 1251,
+        "false_hit": 0,
+        "miss": 0,
+        "uncertain": 0,
+        "timing": 0,
+        "disjoint": 4,
+        "first": {
+          "disjoint": 1413
+        },
+        "limits": {},
+        "wide": 0,
+        "absolute_ms": [
+          0.0001717,
+          0.0016737,
+          0.0018883
+        ],
+        "worst": 1413,
+        "window_ms": [
+          0.0018311,
+          0.0018311,
+          0.0018311
+        ],
+        "work": [
+          4.0,
+          21.0,
+          33.0
+        ]
+      },
+      "sample": {
+        "hits": 2807,
+        "clear": 1260,
+        "starts_in_contact": 1251,
+        "false_hit": 0,
+        "miss": 29,
+        "uncertain": 0,
+        "timing": 1552,
+        "disjoint": 0,
+        "first": {
+          "miss": 4,
+          "timing": 0
+        },
+        "limits": {},
+        "wide": 0,
+        "absolute_ms": [
+          1.8172534,
+          14.9927171,
+          16.6609033
+        ],
+        "worst": 509,
+        "window_ms": null,
+        "work": [
+          8.0,
+          17.0,
+          17.0
+        ]
+      }
+    },
+    "rounded": {
+      "godot": {
+        "hits": 2836,
+        "clear": 1260,
+        "starts_in_contact": 1251,
+        "false_hit": 0,
+        "miss": 0,
+        "uncertain": 0,
+        "timing": 0,
+        "disjoint": 1,
+        "first": {
+          "disjoint": 3217
+        },
+        "limits": {
+          "precision": 983
+        },
+        "wide": 651,
+        "absolute_ms": [
+          0.0001645,
+          0.0016594,
+          0.0142622
+        ],
+        "worst": 2433,
+        "window_ms": [
+          0.0018311,
+          0.003891,
+          0.0423431
+        ],
+        "work": [
+          4.0,
+          29.0,
+          96.0
+        ]
+      },
+      "vector": {
+        "hits": 2836,
+        "clear": 1260,
+        "starts_in_contact": 1251,
+        "false_hit": 0,
+        "miss": 0,
+        "uncertain": 0,
+        "timing": 0,
+        "disjoint": 0,
+        "first": {},
+        "limits": {},
+        "wide": 0,
+        "absolute_ms": [
+          0.0001717,
+          0.0016737,
+          0.0018167
+        ],
+        "worst": 3976,
+        "window_ms": [
+          0.0018311,
+          0.0018311,
+          0.0018311
+        ],
+        "work": [
+          4.0,
+          21.0,
+          33.0
+        ]
+      }
+    },
+    "by_family": {
+      "interior": {
+        "swing": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 141,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0007796,
+            0.0017166,
+            0.0018167
+          ],
+          "worst": 932,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            19.0,
+            21.0,
+            41.0
+          ]
+        },
+        "follow": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 141,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0007796,
+            0.0017166,
+            0.0018167
+          ],
+          "worst": 932,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            19.0,
+            21.0,
+            24.0
+          ]
+        },
+        "godot": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 141,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {
+            "precision": 534
+          },
+          "wide": 330,
+          "absolute_ms": [
+            0.0007868,
+            0.0017166,
+            0.0018454
+          ],
+          "worst": 718,
+          "window_ms": [
+            0.0020599,
+            0.003891,
+            0.0157928
+          ],
+          "work": [
+            22.0,
+            31.0,
+            82.0
+          ]
+        },
+        "scalar": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 141,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0007796,
+            0.0017166,
+            0.0018167
+          ],
+          "worst": 932,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            19.0,
+            21.0,
+            26.0
+          ]
+        },
+        "vector": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 141,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 2,
+          "first": {
+            "disjoint": 718
+          },
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0007868,
+            0.0017166,
+            0.0018454
+          ],
+          "worst": 781,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            19.0,
+            21.0,
+            26.0
+          ]
+        },
+        "sample": {
+          "hits": 1014,
+          "clear": 0,
+          "starts_in_contact": 141,
+          "false_hit": 0,
+          "miss": 10,
+          "uncertain": 0,
+          "timing": 872,
+          "disjoint": 0,
+          "first": {
+            "miss": 1,
+            "timing": 0
+          },
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            7.1462838,
+            15.5220461,
+            16.6532644
+          ],
+          "worst": 457,
+          "window_ms": null,
+          "work": [
+            7.0,
+            13.0,
+            17.0
+          ]
+        }
+      },
+      "offset": {
+        "swing": {
+          "hits": 725,
+          "clear": 299,
+          "starts_in_contact": 76,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {
+            "budget": 1
+          },
+          "wide": 1,
+          "absolute_ms": [
+            0.0007582,
+            0.0017309,
+            0.0033188
+          ],
+          "worst": 399,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0040054
+          ],
+          "work": [
+            19.0,
+            22.0,
+            96.0
+          ]
+        },
+        "follow": {
+          "hits": 725,
+          "clear": 299,
+          "starts_in_contact": 76,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0007582,
+            0.0017166,
+            0.0018167
+          ],
+          "worst": 784,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            19.0,
+            21.0,
+            31.0
+          ]
+        },
+        "godot": {
+          "hits": 725,
+          "clear": 299,
+          "starts_in_contact": 76,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 1,
+          "first": {
+            "disjoint": 804
+          },
+          "limits": {
+            "precision": 417
+          },
+          "wide": 302,
+          "absolute_ms": [
+            0.0007725,
+            0.0017309,
+            0.014205
+          ],
+          "worst": 608,
+          "window_ms": [
+            0.0020599,
+            0.0054932,
+            0.0423431
+          ],
+          "work": [
+            20.0,
+            35.0,
+            96.0
+          ]
+        },
+        "scalar": {
+          "hits": 725,
+          "clear": 299,
+          "starts_in_contact": 76,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0007582,
+            0.0017166,
+            0.0018167
+          ],
+          "worst": 784,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            19.0,
+            22.0,
+            33.0
+          ]
+        },
+        "vector": {
+          "hits": 725,
+          "clear": 299,
+          "starts_in_contact": 76,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 2,
+          "first": {
+            "disjoint": 353
+          },
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0007725,
+            0.0017309,
+            0.0018883
+          ],
+          "worst": 353,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            19.0,
+            22.0,
+            33.0
+          ]
+        },
+        "sample": {
+          "hits": 706,
+          "clear": 299,
+          "starts_in_contact": 76,
+          "false_hit": 0,
+          "miss": 19,
+          "uncertain": 0,
+          "timing": 627,
+          "disjoint": 0,
+          "first": {
+            "miss": 130,
+            "timing": 0
+          },
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            6.7697064,
+            15.5784893,
+            16.6609033
+          ],
+          "worst": 127,
+          "window_ms": null,
+          "work": [
+            10.0,
+            17.0,
+            17.0
+          ]
+        }
+      },
+      "initial": {
+        "swing": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 1024,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worst": 1023,
+          "window_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "work": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        "follow": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 1024,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worst": 1023,
+          "window_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "work": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        "godot": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 1024,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worst": 1023,
+          "window_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "work": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        "scalar": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 1024,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worst": 1023,
+          "window_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "work": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        "vector": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 1024,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worst": 1023,
+          "window_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "work": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        "sample": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 1024,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worst": 1023,
+          "window_ms": null,
+          "work": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "random": {
+        "swing": {
+          "hits": 63,
+          "clear": 961,
+          "starts_in_contact": 10,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0006151,
+            0.0016165,
+            0.0017738
+          ],
+          "worst": 610,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            3.0,
+            19.0,
+            28.0
+          ]
+        },
+        "follow": {
+          "hits": 63,
+          "clear": 961,
+          "starts_in_contact": 10,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0006151,
+            0.0016165,
+            0.0017738
+          ],
+          "worst": 610,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            3.0,
+            19.0,
+            23.0
+          ]
+        },
+        "godot": {
+          "hits": 63,
+          "clear": 961,
+          "starts_in_contact": 10,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {
+            "precision": 32
+          },
+          "wide": 19,
+          "absolute_ms": [
+            0.0006151,
+            0.0016165,
+            0.0017738
+          ],
+          "worst": 610,
+          "window_ms": [
+            0.0020599,
+            0.003891,
+            0.005722
+          ],
+          "work": [
+            3.0,
+            19.0,
+            40.0
+          ]
+        },
+        "scalar": {
+          "hits": 63,
+          "clear": 961,
+          "starts_in_contact": 10,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0006151,
+            0.0016165,
+            0.0017738
+          ],
+          "worst": 610,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            3.0,
+            19.0,
+            23.0
+          ]
+        },
+        "vector": {
+          "hits": 63,
+          "clear": 961,
+          "starts_in_contact": 10,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0006151,
+            0.0016165,
+            0.0017738
+          ],
+          "worst": 610,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            3.0,
+            19.0,
+            23.0
+          ]
+        },
+        "sample": {
+          "hits": 63,
+          "clear": 961,
+          "starts_in_contact": 10,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 53,
+          "disjoint": 0,
+          "first": {
+            "timing": 13
+          },
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            7.3537683,
+            15.0136312,
+            15.5409495
+          ],
+          "worst": 587,
+          "window_ms": null,
+          "work": [
+            16.0,
+            17.0,
+            17.0
+          ]
+        }
+      }
+    }
+  },
+  "fresh": {
+    "verification": [
+      {
+        "index": 320,
+        "from_phase": 0.3868171572612482,
+        "additional_phase": 0.3868172072612482,
+        "gap_nm": -34.6261
+      }
+    ],
+    "engine": "4.8.stable.official.6b1d9928d",
+    "work": {
+      "fewer": 161,
+      "more": 0,
+      "saved": 752
+    },
+    "rounded_changed": 0,
+    "rounded_max_ms": 0.00015735626220703125,
+    "original": {
+      "swing": {
+        "hits": 2849,
+        "clear": 1247,
+        "starts_in_contact": 1228,
+        "false_hit": 0,
+        "miss": 0,
+        "uncertain": 0,
+        "timing": 0,
+        "disjoint": 0,
+        "first": {},
+        "limits": {},
+        "wide": 0,
+        "absolute_ms": [
+          0.0002146,
+          0.001688,
+          0.0018167
+        ],
+        "worst": 4080,
+        "window_ms": [
+          0.0018311,
+          0.0018311,
+          0.0018311
+        ],
+        "work": [
+          4.0,
+          21.0,
+          96.0
+        ]
+      },
+      "follow": {
+        "hits": 2849,
+        "clear": 1247,
+        "starts_in_contact": 1228,
+        "false_hit": 0,
+        "miss": 0,
+        "uncertain": 0,
+        "timing": 0,
+        "disjoint": 0,
+        "first": {},
+        "limits": {},
+        "wide": 0,
+        "absolute_ms": [
+          0.0002146,
+          0.001688,
+          0.0018167
+        ],
+        "worst": 4080,
+        "window_ms": [
+          0.0018311,
+          0.0018311,
+          0.0018311
+        ],
+        "work": [
+          4.0,
+          21.0,
+          27.0
+        ]
+      },
+      "godot": {
+        "hits": 2849,
+        "clear": 1247,
+        "starts_in_contact": 1228,
+        "false_hit": 0,
+        "miss": 0,
+        "uncertain": 0,
+        "timing": 1,
+        "disjoint": 2,
+        "first": {
+          "timing": 3716,
+          "disjoint": 1369
+        },
+        "limits": {
+          "precision": 958
+        },
+        "wide": 623,
+        "absolute_ms": [
+          0.0002146,
+          0.001688,
+          0.1054144
+        ],
+        "worst": 3716,
+        "window_ms": [
+          0.0018311,
+          0.003891,
+          0.1361847
+        ],
+        "work": [
+          4.0,
+          30.0,
+          96.0
+        ]
+      },
+      "scalar": {
+        "hits": 2849,
+        "clear": 1247,
+        "starts_in_contact": 1228,
+        "false_hit": 0,
+        "miss": 0,
+        "uncertain": 0,
+        "timing": 0,
+        "disjoint": 0,
+        "first": {},
+        "limits": {},
+        "wide": 0,
+        "absolute_ms": [
+          0.0002146,
+          0.001688,
+          0.0018167
+        ],
+        "worst": 4080,
+        "window_ms": [
+          0.0018311,
+          0.0018311,
+          0.0018311
+        ],
+        "work": [
+          4.0,
+          21.0,
+          29.0
+        ]
+      },
+      "vector": {
+        "hits": 2849,
+        "clear": 1247,
+        "starts_in_contact": 1228,
+        "false_hit": 0,
+        "miss": 0,
+        "uncertain": 0,
+        "timing": 0,
+        "disjoint": 2,
+        "first": {
+          "disjoint": 1369
+        },
+        "limits": {},
+        "wide": 0,
+        "absolute_ms": [
+          0.0002146,
+          0.001688,
+          0.0018311
+        ],
+        "worst": 2485,
+        "window_ms": [
+          0.0018311,
+          0.0018311,
+          0.0018311
+        ],
+        "work": [
+          4.0,
+          21.0,
+          29.0
+        ]
+      },
+      "sample": {
+        "hits": 2804,
+        "clear": 1247,
+        "starts_in_contact": 1228,
+        "false_hit": 0,
+        "miss": 45,
+        "uncertain": 0,
+        "timing": 1575,
+        "disjoint": 0,
+        "first": {
+          "miss": 37,
+          "timing": 1
+        },
+        "limits": {},
+        "wide": 0,
+        "absolute_ms": [
+          2.0150121,
+          15.2315378,
+          16.6574605
+        ],
+        "worst": 1636,
+        "window_ms": null,
+        "work": [
+          8.0,
+          17.0,
+          17.0
+        ]
+      }
+    },
+    "rounded": {
+      "godot": {
+        "hits": 2849,
+        "clear": 1247,
+        "starts_in_contact": 1228,
+        "false_hit": 0,
+        "miss": 0,
+        "uncertain": 0,
+        "timing": 1,
+        "disjoint": 0,
+        "first": {
+          "timing": 3716
+        },
+        "limits": {
+          "precision": 958
+        },
+        "wide": 623,
+        "absolute_ms": [
+          0.0002146,
+          0.001688,
+          0.1053286
+        ],
+        "worst": 3716,
+        "window_ms": [
+          0.0018311,
+          0.003891,
+          0.1361847
+        ],
+        "work": [
+          4.0,
+          30.0,
+          96.0
+        ]
+      },
+      "vector": {
+        "hits": 2849,
+        "clear": 1247,
+        "starts_in_contact": 1228,
+        "false_hit": 0,
+        "miss": 0,
+        "uncertain": 0,
+        "timing": 0,
+        "disjoint": 0,
+        "first": {},
+        "limits": {},
+        "wide": 0,
+        "absolute_ms": [
+          0.0002146,
+          0.001688,
+          0.0018167
+        ],
+        "worst": 4080,
+        "window_ms": [
+          0.0018311,
+          0.0018311,
+          0.0018311
+        ],
+        "work": [
+          4.0,
+          21.0,
+          29.0
+        ]
+      }
+    },
+    "by_family": {
+      "interior": {
+        "swing": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 123,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0007582,
+            0.0017309,
+            0.0018167
+          ],
+          "worst": 1020,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            19.0,
+            22.0,
+            44.0
+          ]
+        },
+        "follow": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 123,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0007582,
+            0.0017309,
+            0.0018167
+          ],
+          "worst": 1020,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            19.0,
+            21.0,
+            25.0
+          ]
+        },
+        "godot": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 123,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 1,
+          "disjoint": 1,
+          "first": {
+            "timing": 929,
+            "disjoint": 550
+          },
+          "limits": {
+            "precision": 521
+          },
+          "wide": 324,
+          "absolute_ms": [
+            0.0007582,
+            0.0017309,
+            0.1054144
+          ],
+          "worst": 929,
+          "window_ms": [
+            0.0020599,
+            0.0043488,
+            0.1361847
+          ],
+          "work": [
+            22.0,
+            32.0,
+            96.0
+          ]
+        },
+        "scalar": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 123,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0007582,
+            0.0017309,
+            0.0018167
+          ],
+          "worst": 1020,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            19.0,
+            21.0,
+            26.0
+          ]
+        },
+        "vector": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 123,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 1,
+          "first": {
+            "disjoint": 550
+          },
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0007582,
+            0.0017309,
+            0.0018311
+          ],
+          "worst": 560,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            19.0,
+            21.0,
+            26.0
+          ]
+        },
+        "sample": {
+          "hits": 1017,
+          "clear": 0,
+          "starts_in_contact": 123,
+          "false_hit": 0,
+          "miss": 7,
+          "uncertain": 0,
+          "timing": 893,
+          "disjoint": 0,
+          "first": {
+            "miss": 35,
+            "timing": 2
+          },
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            6.6511106,
+            15.7019011,
+            16.6574605
+          ],
+          "worst": 409,
+          "window_ms": null,
+          "work": [
+            6.0,
+            13.0,
+            17.0
+          ]
+        }
+      },
+      "offset": {
+        "swing": {
+          "hits": 744,
+          "clear": 280,
+          "starts_in_contact": 69,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0007439,
+            0.0017452,
+            0.0018167
+          ],
+          "worst": 934,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            19.0,
+            23.0,
+            96.0
+          ]
+        },
+        "follow": {
+          "hits": 744,
+          "clear": 280,
+          "starts_in_contact": 69,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0007439,
+            0.0017452,
+            0.0018167
+          ],
+          "worst": 934,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            19.0,
+            21.0,
+            27.0
+          ]
+        },
+        "godot": {
+          "hits": 744,
+          "clear": 280,
+          "starts_in_contact": 69,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 1,
+          "first": {
+            "disjoint": 342
+          },
+          "limits": {
+            "precision": 406
+          },
+          "wide": 280,
+          "absolute_ms": [
+            0.0007439,
+            0.0017452,
+            0.0018311
+          ],
+          "worst": 621,
+          "window_ms": [
+            0.0020599,
+            0.0050354,
+            0.0169373
+          ],
+          "work": [
+            19.0,
+            35.0,
+            89.0
+          ]
+        },
+        "scalar": {
+          "hits": 744,
+          "clear": 280,
+          "starts_in_contact": 69,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0007439,
+            0.0017452,
+            0.0018167
+          ],
+          "worst": 934,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            19.0,
+            22.0,
+            29.0
+          ]
+        },
+        "vector": {
+          "hits": 744,
+          "clear": 280,
+          "starts_in_contact": 69,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 1,
+          "first": {
+            "disjoint": 342
+          },
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0007439,
+            0.0017452,
+            0.0018311
+          ],
+          "worst": 621,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            19.0,
+            22.0,
+            29.0
+          ]
+        },
+        "sample": {
+          "hits": 712,
+          "clear": 280,
+          "starts_in_contact": 69,
+          "false_hit": 0,
+          "miss": 32,
+          "uncertain": 0,
+          "timing": 643,
+          "disjoint": 0,
+          "first": {
+            "miss": 9,
+            "timing": 0
+          },
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            7.5495839,
+            15.7284482,
+            16.6544437
+          ],
+          "worst": 597,
+          "window_ms": null,
+          "work": [
+            10.0,
+            17.0,
+            17.0
+          ]
+        }
+      },
+      "initial": {
+        "swing": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 1024,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worst": 1023,
+          "window_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "work": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        "follow": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 1024,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worst": 1023,
+          "window_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "work": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        "godot": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 1024,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worst": 1023,
+          "window_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "work": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        "scalar": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 1024,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worst": 1023,
+          "window_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "work": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        "vector": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 1024,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worst": 1023,
+          "window_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "work": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        "sample": {
+          "hits": 1024,
+          "clear": 0,
+          "starts_in_contact": 1024,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worst": 1023,
+          "window_ms": null,
+          "work": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "random": {
+        "swing": {
+          "hits": 57,
+          "clear": 967,
+          "starts_in_contact": 12,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0009441,
+            0.0017452,
+            0.0017881
+          ],
+          "worst": 559,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            3.0,
+            9.0,
+            22.0
+          ]
+        },
+        "follow": {
+          "hits": 57,
+          "clear": 967,
+          "starts_in_contact": 12,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0009441,
+            0.0017452,
+            0.0017881
+          ],
+          "worst": 559,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            3.0,
+            8.0,
+            22.0
+          ]
+        },
+        "godot": {
+          "hits": 57,
+          "clear": 967,
+          "starts_in_contact": 12,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {
+            "precision": 31
+          },
+          "wide": 19,
+          "absolute_ms": [
+            0.0009441,
+            0.0017452,
+            0.0017881
+          ],
+          "worst": 559,
+          "window_ms": [
+            0.0020599,
+            0.003891,
+            0.0064087
+          ],
+          "work": [
+            3.0,
+            9.0,
+            41.0
+          ]
+        },
+        "scalar": {
+          "hits": 57,
+          "clear": 967,
+          "starts_in_contact": 12,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0009441,
+            0.0017452,
+            0.0017881
+          ],
+          "worst": 559,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            3.0,
+            9.0,
+            23.0
+          ]
+        },
+        "vector": {
+          "hits": 57,
+          "clear": 967,
+          "starts_in_contact": 12,
+          "false_hit": 0,
+          "miss": 0,
+          "uncertain": 0,
+          "timing": 0,
+          "disjoint": 0,
+          "first": {},
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            0.0009441,
+            0.0017452,
+            0.0017881
+          ],
+          "worst": 559,
+          "window_ms": [
+            0.0018311,
+            0.0018311,
+            0.0018311
+          ],
+          "work": [
+            3.0,
+            9.0,
+            23.0
+          ]
+        },
+        "sample": {
+          "hits": 51,
+          "clear": 967,
+          "starts_in_contact": 12,
+          "false_hit": 0,
+          "miss": 6,
+          "uncertain": 0,
+          "timing": 39,
+          "disjoint": 0,
+          "first": {
+            "miss": 294,
+            "timing": 0
+          },
+          "limits": {},
+          "wide": 0,
+          "absolute_ms": [
+            6.1842903,
+            15.814743,
+            16.484321
+          ],
+          "worst": 154,
+          "window_ms": null,
+          "work": [
+            16.0,
+            17.0,
+            17.0
+          ]
+        }
+      }
+    }
+  },
+  "node_us": {
+    "swing": 4.15397,
+    "follow": 4.14201
+  },
+  "godot_us": {
+    "godot": 26.45959,
+    "vector": 99.44098,
+    "scalar": 98.12958
+  }
+}

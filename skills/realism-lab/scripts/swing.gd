@@ -1,15 +1,17 @@
 extends RefCounted
-## Capsule pair reference for Godot 4.8. Positions are Vector3, time is phase.
-## Call setup with blade ends relative to the pivot, target ends in world space.
-## Reuse the object only after a query finishes. Keep coordinates near the origin.
+## Reference for rotating capsule checks, Godot 4.8. Use on short candidate lists.
+## All vector fields accept a Vector3 or three scalar coordinates. The inner
+## calculation uses 64-bit scalars. Reuse only after the previous call returns.
+## A and B are blade offsets from the pivot. The target may only translate.
 
-var _base: Vector3
-var _relative: Vector3
+var _base: PackedFloat64Array
+var _velocity: PackedFloat64Array
 var _turn: float
-var _axis: Vector3
-var _a: Vector3
-var _b: Vector3
-var _edge: Vector3
+var _axis: PackedFloat64Array
+var _a: PackedFloat64Array
+var _b: PackedFloat64Array
+var _e: PackedFloat64Array
+var _zero := PackedFloat64Array([0.0, 0.0, 0.0])
 var _radius: float
 var _guard: float
 var _accel: float
@@ -21,68 +23,132 @@ var _pending: float
 var _limit: String
 
 
+static func _dot(a: PackedFloat64Array, b: PackedFloat64Array) -> float:
+	return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
+static func _cross(a: PackedFloat64Array, b: PackedFloat64Array) -> PackedFloat64Array:
+	return PackedFloat64Array(
+		[a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+	)
+
+
+static func _add(a: PackedFloat64Array, b: PackedFloat64Array, t := 1.0) -> PackedFloat64Array:
+	return PackedFloat64Array([a[0] + t * b[0], a[1] + t * b[1], a[2] + t * b[2]])
+
+
+static func _read(v: Variant) -> PackedFloat64Array:
+	if typeof(v) != TYPE_VECTOR3:
+		if (
+			typeof(v) not in [TYPE_ARRAY, TYPE_PACKED_FLOAT32_ARRAY, TYPE_PACKED_FLOAT64_ARRAY]
+			or v.size() != 3
+		):
+			return PackedFloat64Array()
+	for i in 3:
+		if typeof(v[i]) not in [TYPE_FLOAT, TYPE_INT] or not is_finite(v[i]):
+			return PackedFloat64Array()
+	return PackedFloat64Array([v[0], v[1], v[2]])
+
+
 func setup(spec: Dictionary) -> bool:
 	_ready = false
-	var blade: Dictionary = spec.blade
-	var target: Dictionary = spec.target
-	var hub: Vector3 = spec.hub
-	var move: Vector3 = spec.get("move", Vector3.ZERO)
-	var travel: Vector3 = target.get("move", Vector3.ZERO)
-	_turn = spec.turn
-	_axis = spec.axis
-	_a = blade.a
-	_b = blade.b
-	_edge = target.b - target.a
-	_base = hub - target.a
-	_relative = move - travel
-	_radius = blade.radius + target.radius
-	if not is_finite(_turn) or absf(_turn) > TAU:
+	var blade: Dictionary = spec.get("blade", {})
+	var target: Dictionary = spec.get("target", {})
+	var hub := _read(spec.get("hub"))
+	var move := _read(spec.get("move", _zero))
+	var travel := _read(target.get("move", _zero))
+	_turn = spec.get("turn", INF)
+	_axis = _read(spec.get("axis"))
+	_a = _read(blade.get("a"))
+	_b = _read(blade.get("b"))
+	var p := _read(target.get("a"))
+	var q := _read(target.get("b"))
+	var br: float = blade.get("radius", -1.0)
+	var tr: float = target.get("radius", -1.0)
+	_radius = br + tr
+	if not is_finite(_turn) or absf(_turn) > TAU or not is_finite(_radius) or minf(br, tr) < 0.0:
 		return false
-	if not is_finite(_radius) or minf(blade.radius, target.radius) < 0:
-		return false
-	if not _axis.is_finite() or not is_finite(_axis.length_squared()) or _axis.length() < 1.0e-12:
-		return false
-	_axis = _axis.normalized()
 	var scale := maxf(1.0, _radius)
-	for v: Vector3 in [hub, move, travel, target.a, target.b, _a, _b, _relative, _base, _edge]:
-		if not v.is_finite() or not is_finite(v.length()):
+	for v: PackedFloat64Array in [hub, move, travel, p, q, _a, _b, _axis]:
+		if v.size() != 3 or _dot(v, v) > 1.0e24:
 			return false
-		scale = maxf(scale, v.length())
-	# Local-coordinate allowance for a single-precision Vector3 build.
-	_guard = scale * 0.000002
-	_accel = maxf(_a.length(), _b.length()) * _turn * _turn
+		scale = maxf(scale, sqrt(_dot(v, v)))
+	var size := sqrt(_dot(_axis, _axis))
+	if size < 1.0e-12 or scale > 1.0e12:
+		return false
+	_axis = _add(_zero, _axis, 1.0 / size)
+	_base = _add(hub, p, -1.0)
+	_e = _add(q, p, -1.0)
+	_velocity = _add(move, travel, -1.0)
+	_guard = scale * 3.0e-14 * (1.0 + absf(_turn))
+	_accel = sqrt(maxf(_dot(_a, _a), _dot(_b, _b))) * _turn * _turn
 	_ready = true
 	return true
 
 
+func _rotate(p: PackedFloat64Array, c: float, s: float) -> PackedFloat64Array:
+	var x := _add(_zero, p, c)
+	x = _add(x, _cross(_axis, p), s)
+	return _add(x, _axis, _dot(_axis, p) * (1.0 - c))
+
+
+func _pair(a: PackedFloat64Array, b: PackedFloat64Array) -> PackedFloat64Array:
+	var d := _add(b, a, -1.0)
+	var dd := _dot(d, d)
+	var ee := _dot(_e, _e)
+	var de := _dot(d, _e)
+	var da := _dot(d, a)
+	var ea := _dot(_e, a)
+	var u := 0.0
+	# First minimize with respect to both lines. If the optimum lands past
+	# either end of the target, solve against that end on its own.
+	if dd > 0.0:
+		if ee == 0.0:
+			u = clampf(-da / dd, 0.0, 1.0)
+		else:
+			var n := _cross(d, _e)
+			var k := _dot(n, n)
+			if k > 0.0:
+				u = clampf(_dot(_cross(_e, a), n) / k, 0.0, 1.0)
+			var v := (de * u + ea) / ee
+			if v < 0.0:
+				u = clampf(-da / dd, 0.0, 1.0)
+			elif v > 1.0:
+				u = clampf((de - da) / dd, 0.0, 1.0)
+	var t := clampf((de * u + ea) / ee, 0.0, 1.0) if ee > 0.0 else 0.0
+	return _add(_add(a, d, u), _e, -t)
+
+
 func _at(t: float) -> Dictionary:
 	_samples += 1
-	var h := _base + _relative * t
-	var a := h + _a.rotated(_axis, _turn * t)
-	var b := h + _b.rotated(_axis, _turn * t)
-	var pair := Geometry3D.get_closest_points_between_segments(a, b, Vector3.ZERO, _edge)
-	var d := pair[0] - pair[1]
-	return {"a": a, "b": b, "n": d.normalized(), "t": t, "gap": d.length() - _radius}
+	var h := _add(_base, _velocity, t)
+	var c := cos(_turn * t)
+	var s := sin(_turn * t)
+	var a := _add(h, _rotate(_a, c, s))
+	var b := _add(h, _rotate(_b, c, s))
+	var delta := _pair(a, b)
+	var gap := sqrt(_dot(delta, delta))
+	var n := _add(_zero, delta, 1.0 / gap) if gap > _guard else _zero
+	return {"a": a, "b": b, "n": n, "t": t, "gap": gap - _radius}
 
 
-func _project(p: Dictionary, n: Vector3) -> float:
-	return minf(n.dot(p.a), n.dot(p.b)) - maxf(0.0, n.dot(_edge))
+func _project(p: Dictionary, n: PackedFloat64Array) -> float:
+	return minf(_dot(n, p.a), _dot(n, p.b)) - maxf(0.0, _dot(n, _e))
 
 
 func _excluded(l: Dictionary, r: Dictionary) -> bool:
 	var w: float = r.t - l.t
-	var threshold := _radius + _guard + _accel * w * w / 8.0
-	var n: Vector3 = l.n
-	var m: Vector3 = r.n
-	if _project(l, n) > threshold and _project(r, n) > threshold:
+	var limit := _radius + _guard + _accel * w * w / 8.0
+	var n: PackedFloat64Array = l.n
+	var m: PackedFloat64Array = r.n
+	if _project(l, n) > limit and _project(r, n) > limit:
 		return true
-	if _project(l, m) > threshold and _project(r, m) > threshold:
+	if _project(l, m) > limit and _project(r, m) > limit:
 		return true
-	if _project(l, n) <= threshold or _project(r, m) <= threshold:
+	if _project(l, n) <= limit or _project(r, m) <= limit:
 		return false
-	# Bound the quadratic in the interpolated direction.
-	var mixed := minf(n.dot(r.a) + m.dot(l.a), n.dot(r.b) + m.dot(l.b))
-	return mixed - maxf(0.0, n.dot(_edge) + m.dot(_edge)) > 2.0 * threshold
+	var mixed := minf(_dot(n, r.a) + _dot(m, l.a), _dot(n, r.b) + _dot(m, l.b))
+	return mixed - maxf(0.0, _dot(n, _e) + _dot(m, _e)) > 2.0 * limit
 
 
 func _search(l: Dictionary, r: Dictionary) -> Array:
@@ -93,7 +159,7 @@ func _search(l: Dictionary, r: Dictionary) -> Array:
 	var width: float = r.t - l.t
 	if r.gap <= 0.0 and width <= _tolerance:
 		return [l.t, r.t]
-	if _samples >= _budget or width <= maxf(_tolerance * 0.125, 1.0e-9):
+	if _samples >= _budget or width <= 1.0e-13:
 		_pending = minf(_pending, l.t)
 		if _limit == "":
 			_limit = "budget" if _samples >= _budget else "precision"
