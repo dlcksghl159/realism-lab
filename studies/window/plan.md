@@ -1,0 +1,18 @@
+# Can a tap select something behind a shutter?
+
+The [gap study](../choice/README.md) assumes a known set of visible shapes. Here we will build the visible set. A camera looks through a slotted shutter at several objects. Some are behind others, some are partly cut away, one is very narrow. A solid part of the shutter should block selection. An opening should pass it. The test is about a visual picking policy. A game may give collision, a tactical overlay or X-ray vision different rules.
+
+Sources for the questions include the [Three.js picking example](https://threejs.org/manual/pages/picking.html), [a small picking frustum](https://webgl2fundamentals.org/webgl/lessons/webgl-picking.html), [WebGL readback](https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/readPixels), [Godot viewports](https://docs.godotengine.org/en/stable/tutorials/rendering/viewports.html) and [Unity readback lifetime](https://docs.unity3d.com/ja/current/ScriptReference/Rendering.AsyncGPUReadbackRequest.html).
+
+## Before looking at the answer
+
+1. Create a 256 × 144 perspective image from planes at multiple depths. Translate the camera in both directions at several speeds. Include a stationary control. Use hard apertures with the same coverage rule for display and ID. Avoid pixel centres exactly on an edge. Keep the nearest opaque surface at the centre of each pixel as the requested answer. A blocker and a blank are distinct. Compare an independent CPU ray test at every pixel against an integer WebGL2 depth pass, in both draw orders.
+2. Compare the current answer with an intersected plane that ignores holes, the same camera one pose back, and an ID pass at half width and half height enlarged by nearest sampling. Also combine delay with that reduced resolution. Check a deliberately inverted Y address to show a coordinate failure. Keep the same pixel and reference. Count missed visible items, wrong items, items returned through a current blocker, items on a real blank and changes between blocker and blank. Report disagreements and denominators, including stationary frames. No player timing, deployment latency or frame rate is inferred.
+3. Compare an explicit stale result with accepting the old ID. Refusing a result has a cost. Report how often the rejected answer would actually have matched. In a real engine compare the result to the frame requested at **input**, then check the lifetime of the chosen action. A moving camera must not force a perpetual retry.
+4. In a separate check of a small ID neighbourhood, keep the centre if it has an item or blocker. For a blank centre compare visible sample centres by distance and require a strict lead over the second distinct ID, including blocked pixels. Count blank activations separately. Distinguish an abstention from a background action. Compare with no help and with an expanded list that still contains occluded items. Use the same limits for every frame. The main image measures exact identity, not intent.
+
+Start with a reach of four sample centres and a lead over two. Test the same small masks in JavaScript, C#, C++17 and GDScript. Check border taps, padded rows, duplicate IDs, a near tie outside reach, an old frame and a reused slot. Keep the script small enough to inspect. Then test whether a different interface can make the assisted pick unnecessary.
+
+## Scope
+
+A single centre sample is a convention. Transparent blends, outlines, motion blur, frame interpolation, temporal reconstruction, display scaling and stereoscopic views require a separate policy. Neither a perfect integer render target nor a complete set of ray tests establishes what a person saw. This test does not run an Unreal or Unity editor.
