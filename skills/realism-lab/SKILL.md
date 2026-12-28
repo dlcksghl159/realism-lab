@@ -13,7 +13,7 @@ Inspect the project, version, build instructions, target devices and existing ch
 
 - **New game or mechanic.** Define one player choice, the consequence and a way to try again. Build the smallest complete [playable loop](references/play.md) first. Put the route, camera, controls and readable feedback in the same build. Then develop the [scene](references/build.md) around the player's usual view.
 - **Existing problem.** Reproduce one failure. Trace a command through simulation, animation, camera, audio, UI and display until you find the earliest disagreement. For an image defect, trace the source asset through import, material, light and output. Start from the [symptom index](references/diagnosis.md) if the cause is unclear.
-- **Design, reference or review.** Describe one usable pattern, what makes it work, its cost, where it breaks and how to test it. Use the requested engine's terms. Leave project files alone for analysis-only requests. Use [prior findings](references/findings.md) as leads and distinguish their evidence from any test run here.
+- **Design, reference or review.** Describe one usable pattern, what makes it work, its cost, where it breaks and how to test it. Use the requested engine's terms. Leave project files alone for analysis-only requests. Use [prior findings](references/findings.md) as leads. For a source or a test idea search the [offline notes](references/field-notes.jsonl) with `python scripts/notes.py "hitstop"` from the skill directory. Read only relevant matches. Label proposed tests and cite the scope reviewed.
 
 ## Pick the relevant guide
 
@@ -24,6 +24,7 @@ Load only what the task needs. Each link opens an offline guide. Follow the proj
 | The action feels late or repeats | Follow one press across a tick, pause and retry. | [Input and remapping](references/controls.md) · [Movement](references/play.md#movement-and-collision) |
 | The view hides the goal or the menu traps focus | Repeat the return trip with the narrowest display and one input device at a time. | [Camera](references/camera.md) · [HUD](references/hud.md) · [Menus](references/menus.md) |
 | A swing misses, hits twice or beats a guard | Compare the moving shapes, then the time and order of damage. | [Contact query](references/impact.md) · [Combat rules](references/strike.md) |
+| A warning feels late or a tutorial does not stick | Compare the cue, decision, input and consequence. Test a second attempt without coaching. | [Playtesting and cue timing](references/playtest.md) |
 | A guard seems unfair | Compare what was visible or audible with what the actor knew. | [Detection](references/detection.md) · [Hearing and captions](references/hearing.md) · [Memory](references/actors.md) · [Pursuit](references/path.md) |
 | A character slides or loses footing | Track a planted point in its support's local coordinates. | [Contact](references/contact.md) · [Stride and wall response](references/stride.md) · [Platforms](references/platforms.md) |
 | A moving part clips or drifts | Inspect attachment points between keys and after import. | [Clearance](references/clearance.md) · [Animation export](references/keys.md) |

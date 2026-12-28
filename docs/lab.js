@@ -446,6 +446,11 @@ const topics = {
   character: 'Characters',
   motion: 'Motion',
   runtime: 'Performance',
+  combat: 'Combat',
+  input: 'Controls',
+  access: 'Accessibility',
+  interface: 'Interface & HUD',
+  feedback: 'Game feel',
 }
 const kinds = {
   all: 'All sources',
@@ -457,7 +462,7 @@ const kinds = {
   book: 'Book excerpt',
   guide: 'Technical notes',
   paper: 'Paper excerpt',
-  report: 'Developer report',
+  report: 'Studio or player report',
 }
 function filters() {
   for (const [id, items] of [
@@ -753,7 +758,9 @@ data('notebook.json')
   .then((rows) => {
     notebook = rows.map((r) => ({
       ...r,
-      needle: [r.source, r.en, r.tag, topics[r.topic], r.lang || ''].join(' ').toLowerCase(),
+      needle: [r.source, r.en, r.tag, r.keywords || '', topics[r.topic], r.lang || '']
+        .join(' ')
+        .toLowerCase(),
     }))
     // Show one entry from each collection on the opening page.
     const picks = ['n34', 'n113', 'n175', 'n45', 'n200', 'n99']

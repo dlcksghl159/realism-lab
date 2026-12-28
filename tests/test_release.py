@@ -119,7 +119,7 @@ class Release(unittest.TestCase):
 
     def test_notes_are_unique_and_scoped(self):
         notes = read(DOCS / "notebook.json")
-        self.assertEqual(len(notes), 300)
+        self.assertEqual(len(notes), 400)
         for key in ("id", "href"):
             self.assertEqual(len({r[key] for r in notes}), len(notes))
         for row in notes:

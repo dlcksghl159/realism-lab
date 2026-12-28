@@ -10,7 +10,7 @@ The most useful contribution is a small scene where the current advice fails. A 
 4. Include paired values, original units, per-run differences, omissions and a reproduction command. Show a counterexample if you found one. Separate cost from appearance and label offline footage.
 5. Propose a small update to one existing skill page if justified. Keep the installation independent of this repository and its asset downloads.
 
-A reading note in [the notebook](docs/notebook.json) needs a unique ID and source URL, topic, actual review scope, creator or publication, short searchable tag, and one test idea in English. Use the original source and a timestamp for a clip. Do not paste a transcript or present a translation as independent confirmation.
+A reading note in [the notebook](docs/notebook.json) needs a unique ID and source URL, topic, actual review scope, creator or publication, original language, short searchable tag, one test idea in English, a local guide name and a related example under `docs/`. Optional keywords should describe the proposed test. Use the original source and a timestamp for a clip. Do not paste a transcript or present a translation as independent confirmation. Run `python tools/notebook.py` to update the offline copy inside the skill. Add a search check for new terms and verify the related example and guide.
 
 ## Local checks
 

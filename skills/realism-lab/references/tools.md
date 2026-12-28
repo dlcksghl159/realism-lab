@@ -4,6 +4,8 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 
 | Tool | Purpose | Extras |
 | --- | --- | --- |
+| [`scripts/notes.py`](../scripts/notes.py) | [Search local field notes by problem, source or ID](playtest.md#find-a-relevant-test) | None |
+| [`scripts/cues.py`](../scripts/cues.py) | [Compare the warning, press and handling deadline](playtest.md#measure-the-opportunity) | None |
 | [`scripts/sight.py`](../scripts/sight.py) | [Pick points on the actual surface](detection.md#choose-surface-points-offline) | NumPy |
 | [`scripts/footprint.mjs`](../scripts/footprint.mjs) | [Build a flat warning mesh with shared corners](detection.md#draw-the-warning) | JavaScript module and a radial fragment test |
 | [`scripts/exposure.mjs`](../scripts/exposure.mjs) | [Integrate nine observations and confirm a first alert](detection.md#make-the-last-tick-count) | JavaScript modules |
