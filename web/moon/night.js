@@ -105,12 +105,13 @@ export class Night {
     this.events.push({ type, at: this.clock, ...body })
   }
   interrupt() {
-    this.action.interrupt(this.clock)
+    // The clock names the next unresolved tick. Interrupt the completed one.
+    if (this.clock > 0) this.action.interrupt(this.clock - 1)
   }
   pose(alpha = 1) {
     const body = present(rig, this.prev, this.now, alpha)
     const a = (this.wind + (this.wind && this.wind < windTime ? alpha - 1 : 0)) / windTime
-    const open = Math.max(0, Math.min(3 * a, 1, this.finish === 'won' ? 1 : 3 * (1 - a)))
+    const open = Math.max(0, Math.min(3 * a, 1, this.lock === 3 ? 1 : 3 * (1 - a)))
     const time = Math.max(0, this.clock + alpha - 1) * dt
     return { body, open, wind: this.spin, time, feel: this.wind ? Math.sin(Math.PI * a) ** 2 : 0 }
   }

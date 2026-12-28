@@ -1,0 +1,321 @@
+/* Menus keep their own scroll area. The header never covers a focused control. */
+dialog {
+  margin: auto;
+  border: 1px solid #e2bb7b88;
+  background: linear-gradient(152deg, #142931, #091418 75%);
+  color: var(--text);
+  padding: 6px;
+  overflow: hidden;
+  box-shadow:
+    0 1.4rem 4rem #020608ab,
+    inset 0 0 0 5px #102025,
+    inset 0 0 0 6px #e2bb7b3d;
+  width: min(31rem, 100% - var(--left) - var(--right));
+  max-width: none;
+  max-height: calc(100% - var(--top) - var(--bottom));
+  font-size: 1rem;
+  text-align: center;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog::backdrop {
+  background: #010810bc;
+  backdrop-filter: blur(7px);
+}
+dialog header {
+  flex: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 4.15em;
+  margin: 0.32em 0.65em 0;
+  border-bottom: 1px solid #efd2a435;
+}
+dialog h2 {
+  line-height: 1.02;
+  font-family: var(--display);
+  font-size: 2.06em;
+  color: #ffe1ae;
+  font-weight: 600;
+  padding: 0.25em 0;
+  text-wrap: balance;
+}
+dialog header:has(button) h2 {
+  padding: 0.25em 1.53em;
+}
+dialog .round {
+  position: absolute;
+  left: 0;
+  border-color: transparent;
+  color: var(--gold);
+  background: none;
+}
+#contents {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #a28e68 transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1em;
+  padding: 1.2em 1.5em 1.6em;
+  min-height: 0;
+  scroll-padding: 12px;
+}
+#contents > * {
+  flex: none;
+}
+#contents .note {
+  font-size: 1em;
+  line-height: 1.42;
+  text-wrap: pretty;
+  max-width: 35em;
+  color: #e8efeb;
+}
+#contents .pile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  width: 100%;
+}
+#contents .group,
+.pins {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em 0.75em;
+  width: 100%;
+}
+#contents .gold {
+  font-size: 1.02em;
+  min-height: max(3.1em, 48px);
+}
+#contents .group .gold {
+  min-width: 7em;
+}
+#contents .pile > .gold {
+  margin-bottom: 0.34em;
+}
+#contents .group > * {
+  flex: auto;
+  gap: 0.46em;
+}
+.pin,
+.setting,
+.option {
+  border: 1px solid var(--border);
+  padding: 0.6em 0.8em;
+  background: #020e1366;
+  border-radius: 3px;
+  font-weight: 600;
+}
+.pin {
+  min-height: max(44px, 2.9em);
+}
+.pin:hover:enabled,
+.setting:hover:enabled,
+.option:hover:enabled {
+  border-color: var(--gold);
+  background: #ffd2770d;
+}
+.setting,
+.option {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+}
+.setting strong,
+.option i,
+.pin i {
+  color: var(--gold);
+}
+.pin[aria-pressed='true'],
+.setting[aria-pressed='true'] strong {
+  color: var(--jade);
+}
+.pin[aria-pressed='true'],
+.option.chosen {
+  border-color: #9ee7db9c;
+  background: #5defe113;
+}
+.setting strong {
+  font-weight: 600;
+  text-align: right;
+}
+.setting[aria-pressed] strong:before {
+  content: '';
+  display: inline-block;
+  width: 0.52em;
+  height: 0.52em;
+  border: 1px solid;
+  border-radius: 50%;
+  margin-right: 0.45em;
+  vertical-align: 0.06em;
+}
+.setting[aria-pressed='true'] strong:before {
+  background: var(--jade);
+}
+.option {
+  padding: 0.95em 1em;
+}
+.option b {
+  display: block;
+  font: 700 1.48em/1.1 var(--display);
+  color: var(--gold);
+}
+.option small {
+  display: block;
+  font:
+    500 0.98em/1.28 Instrument,
+    sans-serif;
+  color: var(--sub);
+  margin-top: 0.32em;
+}
+#contents dl {
+  width: 100%;
+  margin: 0;
+}
+#contents dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.52em 0;
+  border-bottom: 1px solid #f8d18d33;
+}
+#contents dt {
+  color: var(--sub);
+  text-align: left;
+}
+#contents dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+  text-align: right;
+}
+#contents .lesson {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 0.5em;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.lesson span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.34em;
+  color: var(--sub);
+}
+.lesson span i {
+  font-size: 1.44em;
+  color: var(--gold);
+  width: 1.45em;
+  height: 1.45em;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+dialog[data-menu='map'],
+dialog[data-menu='help'],
+dialog[data-menu='settings'] {
+  width: min(36rem, 100% - var(--left) - var(--right));
+}
+dialog[data-menu='map'] {
+  width: min(43rem, 100% - var(--left) - var(--right));
+}
+.chart {
+  width: 100%;
+}
+.chart > svg {
+  display: block;
+  width: min(100%, 72dvh);
+  margin: auto;
+}
+.legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4em 1em;
+}
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+.legend > span:first-child,
+.legend > span:nth-child(2) i {
+  color: var(--jade);
+}
+.legend > span:nth-child(2) i {
+  color: #ffc481;
+}
+#badKey {
+  color: var(--gold);
+}
+#badKey:empty {
+  display: none;
+}
+.large dialog {
+  font-size: 1.2rem;
+  width: min(39rem, 100% - var(--left) - var(--right));
+}
+.large dialog h2 {
+  font-size: 1.8em;
+}
+@media (max-width: 560px), (max-height: 550px) {
+  #contents {
+    padding: 0.81em 0.9em 0.95em;
+    gap: 0.85em;
+  }
+  dialog header {
+    min-height: 3.45em;
+    margin: 0.15em 0.35em 0;
+  }
+  dialog h2,
+  .large dialog h2 {
+    font-size: 1.64em;
+  }
+  dialog header:has(button) h2 {
+    padding: 0.22em 0 0.22em 42px;
+  }
+  #contents .group {
+    gap: 0.46em;
+  }
+  .setting,
+  .pin {
+    padding: 0.46em 0.63em;
+  }
+  .option {
+    padding: 0.56em 0.76em;
+  }
+  .chart > svg {
+    width: min(100%, 92dvh);
+  }
+}
+@media (max-height: 490px) and (min-aspect-ratio: 14/10) {
+  dialog {
+    width: min(43rem, 100% - var(--left) - var(--right));
+  }
+  dialog[data-menu='start'] .pile {
+    flex-direction: row;
+  }
+  dialog[data-menu='start'] .option {
+    width: 33.33%;
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    gap: 0.3rem;
+  }
+  dialog[data-menu='start'] .option i {
+    display: none;
+  }
+}

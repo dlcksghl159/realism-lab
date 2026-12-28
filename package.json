@@ -6,6 +6,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "build:moon": "node web/build-moon.mjs",
+    "test:moon": "node web/build-moon.mjs --check && node tests/focus.mjs && node tests/footprint.mjs && node tests/night.mjs",
     "build:route": "node web/build-route.mjs",
     "build:harbor": "node web/build-harbor.mjs",
     "test:stride": "node tests/stride.mjs && node tests/keys.mjs && node tests/shells.mjs && node tests/framing.mjs",
@@ -27,6 +29,7 @@
     "serve": "python -m http.server 4178 --bind 127.0.0.1 --directory docs"
   },
   "devDependencies": {
+    "@fontsource-variable/cormorant-garamond": "6.0.1",
     "@fontsource-variable/instrument-sans": "6.0.0",
     "@fontsource/barlow-condensed": "6.0.1",
     "esbuild": "0.28.2",

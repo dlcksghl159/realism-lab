@@ -117,3 +117,27 @@ for (const [key, expected] of [
   assert.deepEqual(game.step({ use: true }), [])
 }
 console.log('Moonwinder | two bent chimes, conflicting reports, sleep, resets and both terminal states')
+
+for (const tick of [0, 1, 19, 130]) {
+  const g = new Night('drift')
+  for (let i = 0; i < tick; i++) g.step({ use: i === tick - 1 })
+  for (let j = 0; j < 4; j++) g.interrupt()
+  for (let i = 0; i < 64; i++)
+    assert.equal(
+      g.step().some((e) => e.type === 'miss' || e.type === 'lock'),
+      false,
+    )
+  assert.equal(g.clock, tick + 64)
+}
+const flight = new Night()
+const drive = pilot(flight, paths.west)
+let height = 0
+while (!flight.finish && flight.clock < 4800) {
+  flight.step(drive())
+  if (flight.lock === 3) {
+    const next = flight.pose().open
+    assert(next >= height)
+    height = next
+  }
+}
+assert.equal(height, 1)

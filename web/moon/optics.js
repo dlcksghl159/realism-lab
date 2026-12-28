@@ -87,11 +87,15 @@ void main(){
  float nearAmount=0.;
  vec2 stride=2./pixels;
  if(background>.45) {
-   vec4 accum=vec4(.55*centre.rgb,.55);
+   // A sparse disc can turn bright details into a ring of copies.
+   // Integrate a footprint comparable to the typical spacing between samples.
+   float lod=max(0.,log2(1.45*background/sqrt(float(POINTS))));
+   vec4 accum=vec4(.33*centre.rgb,.33);
    for(int i=0;i<POINTS;i++) {
      vec2 shift=offset[i]*background;
-     vec4 s=textureLod(plate,tx+shift*stride,0.);
+     vec4 s=textureLod(plate,tx+shift*stride,lod);
      float keep=smoothstep(-.6,.7,s.a-length(shift));
+     keep*=1.-smoothstep(.14,.46,(background-s.a)/background);
      accum+=vec4(s.rgb,1.)*keep;
    }
    summation=accum.rgb/accum.a;

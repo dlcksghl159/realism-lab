@@ -13,6 +13,7 @@
 
 | Font | Source | License |
 | --- | --- | --- |
+| Cormorant Garamond | [Catharsis Fonts](https://github.com/CatharsisFonts/Cormorant) via Fontsource | [SIL OFL](docs/fonts/cormorant-license.txt) |
 | Instrument Sans | [Instrument](https://github.com/Instrument/instrument-sans) via Fontsource | [SIL OFL](docs/fonts/instrument-license.txt) |
 | Barlow Condensed | [Jeremy Tribby](https://github.com/jpt/barlow) via Fontsource | [SIL OFL](docs/fonts/barlow-license.txt) |
 | Pretendard | [Kil Hyung-jin](https://github.com/orioncactus/pretendard) | [SIL OFL](docs/fonts/pretendard-license.txt) |

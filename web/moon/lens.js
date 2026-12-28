@@ -39,6 +39,8 @@ export class Lens {
     })
     const buffer = () => new T.WebGLRenderTarget(1, 1, { ...settings, depthBuffer: false })
     this.plate = buffer()
+    this.plate.texture.generateMipmaps = true
+    this.plate.texture.minFilter = T.LinearMipmapLinearFilter
     this.soft = buffer()
     this.tiles = buffer()
     this.spread = buffer()

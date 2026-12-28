@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 811 113" role="img" aria-label="Moonwinder">
+  <defs>
+    <linearGradient id="gold" x1=".35" y1="0" x2=".41" y2="1">
+      <stop stop-color="#fadd9e"/><stop offset=".34" stop-color="#fff9e6"/>
+      <stop offset=".72" stop-color="#ffecca"/><stop offset="1" stop-color="#edbb74"/>
+    </linearGradient>
+    <path id="n" d="M0 14H15L66 73V32C66 20 65 17 55 16V14H80V16C72 17 70 20 70 32V93H68L15 31V73C15 87 18 88 26 89V91H0V89C9 88 11 86 11 73V27C6 21 4 18 0 16Z"/>
+    <path id="o" fill-rule="evenodd" d="M38 12C60 12 75 27 75 51C75 75 60 93 37 93C15 93 0 76 0 54C0 31 15 12 38 12ZM35 15C19 15 11 31 11 50C11 73 22 90 40 90C58 90 64 72 64 55C64 31 54 15 35 15Z"/>
+    <path id="star" d="M0 -16Q1 -2 12 0Q1 1 0 16Q-1 2 -12 0Q-1 -2 0 -16Z"/>
+  </defs>
+  <g fill="url(#gold)">
+    <path d="M2 3H22L55 75L86 3H105V5Q95 5 96 14L101 77Q102 91 113 92V94H78V92Q91 92 90 79L85 17L52 95H50L16 19L12 77Q11 91 24 92V94H0V92Q7 91 8 77L13 13Q9 6 2 5Z"/>
+    <use href="#o" x="116"/>
+    <use href="#o" x="190"/>
+    <use href="#n" x="276"/>
+    <path transform="translate(19)" d="M333 6H362V8Q352 9 355 18L375 74L392 26L389 17Q386 9 379 8V6H410V8Q397 8 400 18L420 73L438 20Q441 9 429 8V6H454V8Q447 9 443 20L416 96H414L394 32L371 96H369L342 18Q338 8 333 8Z"/>
+    <path transform="translate(24)" d="M450 14H481V16Q471 16 471 26V79Q471 89 481 89V91H450V89Q460 89 460 79V26Q460 16 450 16Z"/>
+    <use href="#n" x="515"/>
+    <path transform="translate(35)" fill-rule="evenodd" d="M568 14H597C625 14 641 26 641 51C641 78 623 91 597 91H568V89Q578 89 578 79V26Q578 16 568 16ZM589 18V79Q589 88 599 88C620 88 629 76 629 54C629 26 617 15 589 18Z"/>
+    <path transform="translate(40)" d="M647 14H699L700 30H698Q695 18 685 18H668V48H680Q690 48 691 40H693V61H691Q690 52 681 52H668V79Q668 88 677 88H684Q699 88 702 73H704L701 91H647V89Q657 89 657 79V26Q657 16 647 16Z"/>
+    <path transform="translate(47)" fill-rule="evenodd" d="M707 14H731C747 14 756 21 756 33Q756 46 739 54L752 76Q758 87 763 91V94Q749 94 740 78L729 57H724V79Q724 89 734 89V91H705V89Q714 89 714 79V26Q714 17 707 16ZM724 18V54C739 54 745 47 745 35C745 19 736 16 724 18Z"/>
+    <use href="#star" transform="translate(153 56) scale(.86)"/>
+    <path transform="translate(8)" d="M222 35A19 19 0 1 1 208 70C228 71 235 49 222 35Z"/>
+  </g>
+  <g fill="none" stroke="#fbd590" stroke-width="1.35">
+    <path transform="translate(8)" d="M107 69C87 80 79 91 121 84S249 47 261 23Q266 11 229 17" opacity=".93"/>
+  </g>
+</svg>

@@ -48,6 +48,7 @@ CONTENTS = (
     "scripts/exposure.mjs",
     "scripts/footprint.mjs",
     "scripts/frames.py",
+    "scripts/focus.mjs",
     "scripts/framing.mjs",
     "scripts/gltf_audit.py",
     "scripts/ground.py",

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#10171a" />
+    <title>Moonwinder · Realism Lab</title>
+    <meta
+      name="description"
+      content="Guide a clockwork beetle across a moonlit desk, slip between two watchful owls and wind the sky clock. A small 3D stealth game from Realism Lab."
+    />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/moon/" />
+    <meta property="og:title" content="Moonwinder · Realism Lab" />
+    <meta property="og:url" content="https://dlcksghl159.github.io/realism-lab/moon/" />
+    <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/moon/moonTitle.webp" />
+    <meta
+      property="og:description"
+      content="A clockwork stealth game on a moonlit desk. Play with keys, touch or a controller."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="moon.css" />
+    <script type="module" src="moon.js"></script>
+  </head>
+  <body data-state="title" data-input="keys">
+    <picture id="poster" aria-hidden="true">
+      <source media="(max-aspect-ratio: 57/50)" srcset="moonSmall.webp" />
+      <img alt="" src="moonTitle.webp" fetchpriority="high" />
+    </picture>
+    <canvas id="surface" aria-label="A clockwork beetle on a wooden desk" hidden></canvas>
+    <main id="front">
+      <header class="edge top">
+        <a class="logo" href="../"><i data-icon="lab"></i>Realism Lab</a>
+        <div class="row">
+          <button class="round" data-cmd="mute" aria-label="Enable sound" title="Enable sound">
+            <i data-icon="mute"></i>
+          </button>
+          <button class="round" data-cmd="settings" title="Settings" aria-label="Settings">
+            <i data-icon="options"></i>
+          </button>
+          <button class="round" data-cmd="screen" title="Fullscreen" aria-label="Fullscreen">
+            <i data-icon="full"></i>
+          </button>
+        </div>
+      </header>
+      <div class="menu">
+        <div class="signature">
+          <img src="crest.svg" alt="" class="crest" />
+          <h1><img src="wordmark.svg" alt="Moonwinder" /></h1>
+          <p>Wind three moons. Slip past the owls.</p>
+        </div>
+        <div class="begin">
+          <button class="gold" id="begin" data-cmd="start" disabled>
+            <span id="load">Opening the workshop</span><i data-icon="next"></i>
+          </button>
+          <div class="selections">
+            <button data-cmd="help"><i data-icon="help"></i>How to play</button>
+            <span></span>
+            <button data-cmd="watch" disabled><i data-icon="play"></i>Watch a run</button>
+          </div>
+        </div>
+      </div>
+      <footer class="edge bottom">
+        <a href="../moonwinder.html">Inside the game<i data-icon="link"></i></a>
+        <button data-cmd="photo" disabled><i data-icon="lens"></i>Photo mode</button>
+      </footer>
+    </main>
+    <section id="failure" hidden>
+      <h1>Moonwinder</h1>
+      <p id="failNote"></p>
+      <a class="gold" href="../moonwinder.html#film">Watch the film<i data-icon="play"></i></a>
+      <button data-cmd="reload">Try again</button>
+      <a href="../">Back to Realism Lab</a>
+    </section>
+    <noscript
+      >Moonwinder needs JavaScript and WebGL 2.
+      <a href="../moonwinder.html#film">Watch the film</a></noscript
+    >
+    <section id="play" aria-label="In the workshop" hidden>
+      <div class="edge top">
+        <button class="route" data-cmd="map" aria-label="Open map">
+          <span class="medal"><i data-icon="arrow" id="needle"></i></span>
+          <span
+            ><span id="moons">
+              <i data-icon="ease"></i><i data-icon="half"></i><i data-icon="phase"></i>
+              <span id="score">0 / 3</span>
+            </span>
+            <span id="target"></span
+          ></span>
+        </button>
+        <div class="row">
+          <button class="round" data-cmd="map" title="Map" aria-label="Map">
+            <i data-icon="map"></i>
+          </button>
+          <button class="round" data-cmd="photo" title="Photo mode" aria-label="Photo mode">
+            <i data-icon="lens"></i>
+          </button>
+          <button class="round" data-cmd="pause" title="Pause" aria-label="Pause">
+            <i data-icon="pause"></i>
+          </button>
+        </div>
+      </div>
+      <div id="warning" hidden>
+        <i data-icon="eye"></i><span id="warningText"></span><span class="bar"><b></b></span>
+      </div>
+      <div id="cue" role="status" hidden></div>
+      <div id="action" hidden>
+        <span></span><span class="bar"><b></b></span>
+      </div>
+      <div id="caption" hidden></div>
+      <div id="pace" hidden></div>
+      <div id="keys"></div>
+      <div id="touch" hidden>
+        <div id="stick"><div id="nub"></div></div>
+        <button data-touch="bell"><i data-icon="bell"></i><span>Bell</span></button>
+        <button data-touch="quiet"><i data-icon="quiet"></i><span>Quiet</span></button>
+        <button data-touch="use"><i data-icon="wind"></i><span>Wind</span></button>
+      </div>
+      <div id="watch" hidden>
+        <span><i data-icon="play"></i>Recorded path</span>
+        <button data-cmd="menu">End run</button>
+      </div>
+    </section>
+    <section id="photo" hidden aria-label="Photo mode"></section>
+    <dialog id="panel" aria-labelledby="heading"></dialog>
+    <div id="announcement" class="sr" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

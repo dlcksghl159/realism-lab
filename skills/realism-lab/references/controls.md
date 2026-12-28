@@ -75,6 +75,12 @@ The first window keeps a press before landing. The second grants time after leav
 
 The queue counts late deliveries and clamps them to the next uncommitted tick. It cannot recover a press the device never reported. A batch limit exposes remaining work. Define a recovery policy for sustained overload. Interpolate only when caught up. Keep rollback and server reconciliation in the project's network model.
 
+### Test a winning route too
+
+Give a short successful crossing one held movement, a reversal and a press just inside reach. Keep the simulation rate fixed. Replay the same input times under steady, uneven and stalled display intervals. Vary arrival lag separately. Compare commands per tick, contact, alerts, completion time and maximum position difference even if every run succeeds. For each batch consume each press once, use the final held state at the boundary and keep releases. A sampled controller cannot tell you the time of a transition it never observed.
+
+Check which tick the gameplay clock names. If it names the **next** step, interrupt a pending action at the last resolved step. Skip that call before tick zero. Pause twice without advancing and then resume. Confirm that the very next step can still resolve and the old action cannot fire. On touch, log both pointer and synthetic click events. One tap that toggles a setting twice looks like a dropped press.
+
 ## When a press is still pending
 
 Trace one attempt by ID. A press near a door might arrive before the post-move reach test succeeds. If it is allowed to wait, a “too far” prompt on that same tick can contradict a later success. Show neutral feedback while it waits. On expiry, explain the actual reason. Compare both the accepted actions and the time to a definite rejection.

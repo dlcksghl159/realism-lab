@@ -120,6 +120,16 @@ CHECKS = (
     "studies/moon/delivery_score.py",
     "studies/moon/reader_score.py",
     "studies/moon/switch_score.py",
+    "studies/moon/patrol_score.py",
+    "studies/moon/bell_score.py",
+    "studies/moon/cone_score.py",
+    "studies/moon/seam_score.py",
+    "studies/moon/mesh_score.py",
+    "studies/moon/closure_score.py",
+    "studies/moon/turn_score.py",
+    "studies/moon/polish_score.py",
+    "studies/moon/framing_score.py",
+    "studies/moon/pulse_score.py",
 )
 
 

@@ -1,0 +1,107 @@
+{
+  "ticks": 3482,
+  "pairs": 160,
+  "sequences": 42,
+  "reference": {
+    "moon": 3,
+    "alerts": 3,
+    "clock": 3475,
+    "result": "won",
+    "peak": 0,
+    "changed": []
+  },
+  "lag_ms": {
+    "0": {
+      "latest": {
+        "exact": 0,
+        "edits": 1060,
+        "median_um": 3200.0,
+        "max_um": 6915,
+        "wins": 40,
+        "alerts_changed": 15,
+        "clock_changed": 40
+      },
+      "line": {
+        "exact": 40,
+        "edits": 0,
+        "median_um": 0.0,
+        "max_um": 0,
+        "wins": 40,
+        "alerts_changed": 0,
+        "clock_changed": 0
+      },
+      "pairs": 40,
+      "late": 0,
+      "stamped_worse": 0
+    },
+    "4": {
+      "latest": {
+        "exact": 4,
+        "edits": 793,
+        "median_um": 2524.0,
+        "max_um": 6915,
+        "wins": 40,
+        "alerts_changed": 7,
+        "clock_changed": 30
+      },
+      "line": {
+        "exact": 40,
+        "edits": 0,
+        "median_um": 0.0,
+        "max_um": 0,
+        "wins": 40,
+        "alerts_changed": 0,
+        "clock_changed": 0
+      },
+      "pairs": 40,
+      "late": 0,
+      "stamped_worse": 0
+    },
+    "13": {
+      "latest": {
+        "exact": 3,
+        "edits": 619,
+        "median_um": 1848.0,
+        "max_um": 6713,
+        "wins": 40,
+        "alerts_changed": 0,
+        "clock_changed": 25
+      },
+      "line": {
+        "exact": 12,
+        "edits": 243,
+        "median_um": 1017.5,
+        "max_um": 2222,
+        "wins": 40,
+        "alerts_changed": 0,
+        "clock_changed": 9
+      },
+      "pairs": 40,
+      "late": 239,
+      "stamped_worse": 0
+    },
+    "29": {
+      "latest": {
+        "exact": 0,
+        "edits": 1200,
+        "median_um": 3017.0,
+        "max_um": 9694,
+        "wins": 40,
+        "alerts_changed": 4,
+        "clock_changed": 40
+      },
+      "line": {
+        "exact": 0,
+        "edits": 1111,
+        "median_um": 3017.0,
+        "max_um": 6143,
+        "wins": 40,
+        "alerts_changed": 4,
+        "clock_changed": 36
+      },
+      "pairs": 40,
+      "late": 607,
+      "stamped_worse": 4
+    }
+  }
+}
