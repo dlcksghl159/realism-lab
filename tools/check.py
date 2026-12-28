@@ -115,6 +115,7 @@ CHECKS = (
     "studies/moon/bake_score.py",
     "studies/moon/keys_score.py",
     "studies/moon/limit_score.py",
+    "studies/moon/self_score.py",
 )
 
 

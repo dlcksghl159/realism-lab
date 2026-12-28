@@ -1,0 +1,1046 @@
+{
+  "walk": [
+    {
+      "style": "compact",
+      "n": 12,
+      "failed": 10,
+      "samples": 15852,
+      "crossed": 145,
+      "by": {
+        "pin": 0,
+        "case": 0,
+        "train": 0,
+        "lid": 0,
+        "feeler": 49,
+        "opposite": 0,
+        "same": 0,
+        "lower": 123,
+        "other": 28
+      }
+    },
+    {
+      "style": "bind",
+      "n": 12,
+      "failed": 5,
+      "samples": 15852,
+      "crossed": 18,
+      "by": {
+        "pin": 0,
+        "case": 0,
+        "train": 0,
+        "lid": 0,
+        "feeler": 0,
+        "opposite": 0,
+        "same": 0,
+        "lower": 18,
+        "other": 0
+      }
+    }
+  ],
+  "trials": [
+    {
+      "level": 0,
+      "action": "Sweep",
+      "style": "bind",
+      "seed": 0,
+      "samples": 241,
+      "affected": 241,
+      "crossed": 241,
+      "families": {
+        "case": 241,
+        "lid": 180,
+        "opposite": 232
+      },
+      "pairs": {
+        "WingL/Body": [
+          241,
+          0,
+          240
+        ],
+        "WingL/FemurL2": [
+          88,
+          126,
+          213
+        ],
+        "WingL/FemurL3": [
+          157,
+          34,
+          190
+        ],
+        "WingL/ShinL2": [
+          40,
+          162,
+          201
+        ],
+        "WingL/WingR": [
+          232,
+          9,
+          240
+        ],
+        "WingR/Body": [
+          241,
+          0,
+          240
+        ],
+        "WingR/FemurR2": [
+          88,
+          126,
+          213
+        ],
+        "WingR/FemurR3": [
+          157,
+          34,
+          190
+        ],
+        "WingR/ShinR2": [
+          40,
+          162,
+          201
+        ]
+      },
+      "leg_delta": 0
+    },
+    {
+      "level": 0,
+      "action": "Ease",
+      "style": "bind",
+      "seed": 0,
+      "samples": 241,
+      "affected": 0,
+      "crossed": 0,
+      "families": {},
+      "pairs": {},
+      "leg_delta": 0
+    },
+    {
+      "level": 0,
+      "action": "Open",
+      "style": "bind",
+      "seed": 0,
+      "samples": 241,
+      "affected": 0,
+      "crossed": 0,
+      "families": {},
+      "pairs": {}
+    },
+    {
+      "level": 0,
+      "action": "Open",
+      "style": "compact",
+      "seed": 0,
+      "samples": 241,
+      "affected": 15,
+      "crossed": 15,
+      "families": {
+        "lid": 15
+      },
+      "pairs": {
+        "WingL/FemurL3": [
+          15,
+          171,
+          185
+        ],
+        "WingR/FemurR3": [
+          15,
+          171,
+          185
+        ]
+      }
+    },
+    {
+      "level": 0,
+      "action": "Walk",
+      "style": "compact",
+      "seed": 0,
+      "samples": 769,
+      "affected": 11,
+      "crossed": 11,
+      "families": {
+        "feeler": 5,
+        "lower": 11
+      },
+      "pairs": {
+        "FeelR/FemurR1": [
+          5,
+          464,
+          468
+        ],
+        "FeelR/ShinR1": [
+          1,
+          466,
+          466
+        ],
+        "ShinR1/Body": [
+          11,
+          304,
+          468
+        ]
+      }
+    },
+    {
+      "level": 1,
+      "action": "Sweep",
+      "style": "bind",
+      "seed": 0,
+      "samples": 241,
+      "affected": 241,
+      "crossed": 241,
+      "families": {
+        "case": 241,
+        "lid": 184,
+        "opposite": 239
+      },
+      "pairs": {
+        "WingL/Body": [
+          241,
+          0,
+          240
+        ],
+        "WingL/FemurL2": [
+          93,
+          121,
+          213
+        ],
+        "WingL/FemurL3": [
+          161,
+          30,
+          190
+        ],
+        "WingL/ShinL2": [
+          41,
+          160,
+          200
+        ],
+        "WingL/WingR": [
+          239,
+          2,
+          240
+        ],
+        "WingR/Body": [
+          241,
+          0,
+          240
+        ],
+        "WingR/FemurR2": [
+          93,
+          121,
+          213
+        ],
+        "WingR/FemurR3": [
+          161,
+          30,
+          190
+        ],
+        "WingR/ShinR2": [
+          41,
+          160,
+          200
+        ]
+      },
+      "leg_delta": 0
+    },
+    {
+      "level": 1,
+      "action": "Ease",
+      "style": "bind",
+      "seed": 0,
+      "samples": 241,
+      "affected": 0,
+      "crossed": 0,
+      "families": {},
+      "pairs": {},
+      "leg_delta": 0
+    },
+    {
+      "level": 1,
+      "action": "Open",
+      "style": "bind",
+      "seed": 0,
+      "samples": 241,
+      "affected": 0,
+      "crossed": 0,
+      "families": {},
+      "pairs": {}
+    },
+    {
+      "level": 1,
+      "action": "Open",
+      "style": "compact",
+      "seed": 0,
+      "samples": 241,
+      "affected": 15,
+      "crossed": 15,
+      "families": {
+        "lid": 15
+      },
+      "pairs": {
+        "WingL/FemurL3": [
+          15,
+          171,
+          185
+        ],
+        "WingR/FemurR3": [
+          15,
+          171,
+          185
+        ]
+      }
+    },
+    {
+      "level": 1,
+      "action": "Walk",
+      "style": "compact",
+      "seed": 0,
+      "samples": 769,
+      "affected": 11,
+      "crossed": 11,
+      "families": {
+        "feeler": 5,
+        "lower": 11
+      },
+      "pairs": {
+        "FeelR/FemurR1": [
+          5,
+          464,
+          468
+        ],
+        "FeelR/ShinR1": [
+          2,
+          466,
+          467
+        ],
+        "ShinR1/Body": [
+          11,
+          304,
+          468
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "action": "Sweep",
+      "style": "bind",
+      "seed": 0,
+      "samples": 241,
+      "affected": 241,
+      "crossed": 241,
+      "families": {
+        "case": 241,
+        "lid": 185,
+        "opposite": 236
+      },
+      "pairs": {
+        "WingL/Body": [
+          241,
+          0,
+          240
+        ],
+        "WingL/FemurL2": [
+          102,
+          113,
+          214
+        ],
+        "WingL/FemurL3": [
+          161,
+          30,
+          190
+        ],
+        "WingL/ShinL2": [
+          41,
+          160,
+          200
+        ],
+        "WingL/WingR": [
+          236,
+          5,
+          240
+        ],
+        "WingR/Body": [
+          241,
+          0,
+          240
+        ],
+        "WingR/FemurR2": [
+          102,
+          113,
+          214
+        ],
+        "WingR/FemurR3": [
+          161,
+          30,
+          190
+        ],
+        "WingR/ShinR2": [
+          41,
+          160,
+          200
+        ]
+      },
+      "leg_delta": 0
+    },
+    {
+      "level": 2,
+      "action": "Ease",
+      "style": "bind",
+      "seed": 0,
+      "samples": 241,
+      "affected": 0,
+      "crossed": 0,
+      "families": {},
+      "pairs": {},
+      "leg_delta": 0
+    },
+    {
+      "level": 2,
+      "action": "Open",
+      "style": "bind",
+      "seed": 0,
+      "samples": 241,
+      "affected": 0,
+      "crossed": 0,
+      "families": {},
+      "pairs": {}
+    },
+    {
+      "level": 2,
+      "action": "Open",
+      "style": "compact",
+      "seed": 0,
+      "samples": 241,
+      "affected": 17,
+      "crossed": 17,
+      "families": {
+        "lid": 17
+      },
+      "pairs": {
+        "WingL/FemurL3": [
+          17,
+          170,
+          186
+        ],
+        "WingR/FemurR3": [
+          17,
+          170,
+          186
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "compact",
+      "seed": 0,
+      "samples": 769,
+      "affected": 11,
+      "crossed": 11,
+      "families": {
+        "feeler": 6,
+        "lower": 11
+      },
+      "pairs": {
+        "FeelR/FemurR1": [
+          6,
+          463,
+          468
+        ],
+        "FeelR/ShinR1": [
+          2,
+          466,
+          467
+        ],
+        "ShinR1/Body": [
+          11,
+          304,
+          468
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "compact",
+      "seed": 985,
+      "samples": 1321,
+      "affected": 1,
+      "crossed": 1,
+      "families": {
+        "other": 1
+      },
+      "pairs": {
+        "FootR2/FootR3": [
+          1,
+          712,
+          712
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "bind",
+      "seed": 985,
+      "samples": 1321,
+      "affected": 0,
+      "crossed": 0,
+      "families": {},
+      "pairs": {}
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "compact",
+      "seed": 986,
+      "samples": 1321,
+      "affected": 11,
+      "crossed": 11,
+      "families": {
+        "feeler": 1,
+        "lower": 7,
+        "other": 4
+      },
+      "pairs": {
+        "FeelL/FemurL1": [
+          1,
+          548,
+          548
+        ],
+        "FootR1/FootR2": [
+          4,
+          206,
+          209
+        ],
+        "ShinL1/Body": [
+          6,
+          543,
+          548
+        ],
+        "ShinR1/Body": [
+          1,
+          762,
+          762
+        ],
+        "ShinR1/FootR2": [
+          2,
+          208,
+          209
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "bind",
+      "seed": 986,
+      "samples": 1321,
+      "affected": 0,
+      "crossed": 0,
+      "families": {},
+      "pairs": {}
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "compact",
+      "seed": 987,
+      "samples": 1321,
+      "affected": 0,
+      "crossed": 0,
+      "families": {},
+      "pairs": {}
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "bind",
+      "seed": 987,
+      "samples": 1321,
+      "affected": 0,
+      "crossed": 0,
+      "families": {},
+      "pairs": {}
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "compact",
+      "seed": 988,
+      "samples": 1321,
+      "affected": 9,
+      "crossed": 9,
+      "families": {
+        "feeler": 5,
+        "lower": 9
+      },
+      "pairs": {
+        "FeelR/FemurR1": [
+          5,
+          687,
+          691
+        ],
+        "FeelR/ShinR1": [
+          3,
+          689,
+          691
+        ],
+        "ShinR1/Body": [
+          9,
+          686,
+          1010
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "bind",
+      "seed": 988,
+      "samples": 1321,
+      "affected": 3,
+      "crossed": 3,
+      "families": {
+        "lower": 3
+      },
+      "pairs": {
+        "ShinR1/Body": [
+          3,
+          996,
+          998
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "compact",
+      "seed": 989,
+      "samples": 1321,
+      "affected": 11,
+      "crossed": 11,
+      "families": {
+        "lower": 10,
+        "other": 1
+      },
+      "pairs": {
+        "FootL2/FootL3": [
+          1,
+          1144,
+          1144
+        ],
+        "ShinL1/Body": [
+          5,
+          664,
+          668
+        ],
+        "ShinR1/Body": [
+          5,
+          808,
+          812
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "bind",
+      "seed": 989,
+      "samples": 1321,
+      "affected": 0,
+      "crossed": 0,
+      "families": {},
+      "pairs": {}
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "compact",
+      "seed": 990,
+      "samples": 1321,
+      "affected": 13,
+      "crossed": 13,
+      "families": {
+        "feeler": 5,
+        "lower": 12,
+        "other": 1
+      },
+      "pairs": {
+        "FeelR/FemurR1": [
+          5,
+          111,
+          115
+        ],
+        "FeelR/ShinR1": [
+          3,
+          113,
+          115
+        ],
+        "FootL1/FootL2": [
+          1,
+          930,
+          930
+        ],
+        "ShinR1/Body": [
+          12,
+          110,
+          692
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "bind",
+      "seed": 990,
+      "samples": 1321,
+      "affected": 7,
+      "crossed": 7,
+      "families": {
+        "lower": 7
+      },
+      "pairs": {
+        "ShinL1/Body": [
+          7,
+          779,
+          1118
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "compact",
+      "seed": 991,
+      "samples": 1321,
+      "affected": 31,
+      "crossed": 31,
+      "families": {
+        "feeler": 7,
+        "lower": 24,
+        "other": 7
+      },
+      "pairs": {
+        "FeelR/FemurR1": [
+          7,
+          495,
+          1052
+        ],
+        "FeelR/ShinR1": [
+          2,
+          497,
+          498
+        ],
+        "FemurR1/ShinR2": [
+          1,
+          1144,
+          1144
+        ],
+        "FootL1/FootL2": [
+          6,
+          877,
+          882
+        ],
+        "FootL1/ShinL2": [
+          6,
+          877,
+          882
+        ],
+        "ShinL1/Body": [
+          8,
+          252,
+          259
+        ],
+        "ShinL1/FootL2": [
+          5,
+          878,
+          882
+        ],
+        "ShinL1/ShinL2": [
+          5,
+          878,
+          882
+        ],
+        "ShinR1/Body": [
+          16,
+          330,
+          1053
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "bind",
+      "seed": 991,
+      "samples": 1321,
+      "affected": 3,
+      "crossed": 3,
+      "families": {
+        "lower": 3
+      },
+      "pairs": {
+        "ShinR1/Body": [
+          3,
+          1164,
+          1166
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "compact",
+      "seed": 992,
+      "samples": 1321,
+      "affected": 24,
+      "crossed": 24,
+      "families": {
+        "feeler": 9,
+        "lower": 24
+      },
+      "pairs": {
+        "FeelL/FemurL1": [
+          6,
+          1023,
+          1028
+        ],
+        "FeelL/ShinL1": [
+          3,
+          1026,
+          1028
+        ],
+        "FeelR/FemurR1": [
+          3,
+          978,
+          980
+        ],
+        "ShinL1/Body": [
+          12,
+          1018,
+          1029
+        ],
+        "ShinR1/Body": [
+          12,
+          783,
+          980
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "bind",
+      "seed": 992,
+      "samples": 1321,
+      "affected": 0,
+      "crossed": 0,
+      "families": {},
+      "pairs": {}
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "compact",
+      "seed": 993,
+      "samples": 1321,
+      "affected": 0,
+      "crossed": 0,
+      "families": {},
+      "pairs": {}
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "bind",
+      "seed": 993,
+      "samples": 1321,
+      "affected": 0,
+      "crossed": 0,
+      "families": {},
+      "pairs": {}
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "compact",
+      "seed": 994,
+      "samples": 1321,
+      "affected": 19,
+      "crossed": 19,
+      "families": {
+        "feeler": 12,
+        "lower": 18,
+        "other": 7
+      },
+      "pairs": {
+        "FeelL/FemurL1": [
+          4,
+          448,
+          451
+        ],
+        "FeelL/ShinL1": [
+          1,
+          450,
+          450
+        ],
+        "FeelR/FemurR1": [
+          8,
+          1044,
+          1051
+        ],
+        "FeelR/ShinR1": [
+          5,
+          1046,
+          1050
+        ],
+        "FootL2/FootL3": [
+          7,
+          640,
+          1050
+        ],
+        "FootL2/ShinL3": [
+          5,
+          1046,
+          1050
+        ],
+        "ShinL1/Body": [
+          7,
+          446,
+          452
+        ],
+        "ShinL2/FootL3": [
+          6,
+          1045,
+          1050
+        ],
+        "ShinL2/ShinL3": [
+          5,
+          1046,
+          1050
+        ],
+        "ShinR1/Body": [
+          11,
+          1042,
+          1052
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "bind",
+      "seed": 994,
+      "samples": 1321,
+      "affected": 4,
+      "crossed": 4,
+      "families": {
+        "lower": 4
+      },
+      "pairs": {
+        "ShinR1/Body": [
+          4,
+          35,
+          38
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "compact",
+      "seed": 995,
+      "samples": 1321,
+      "affected": 17,
+      "crossed": 17,
+      "families": {
+        "feeler": 10,
+        "lower": 17
+      },
+      "pairs": {
+        "FeelL/FemurL1": [
+          10,
+          110,
+          762
+        ],
+        "FeelL/ShinL1": [
+          2,
+          114,
+          115
+        ],
+        "ShinL1/Body": [
+          17,
+          107,
+          1178
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "bind",
+      "seed": 995,
+      "samples": 1321,
+      "affected": 0,
+      "crossed": 0,
+      "families": {},
+      "pairs": {}
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "compact",
+      "seed": 996,
+      "samples": 1321,
+      "affected": 9,
+      "crossed": 9,
+      "families": {
+        "lower": 2,
+        "other": 7
+      },
+      "pairs": {
+        "FootR1/FootR2": [
+          7,
+          973,
+          979
+        ],
+        "FootR1/ShinR2": [
+          3,
+          976,
+          978
+        ],
+        "ShinR1/Body": [
+          2,
+          65,
+          66
+        ],
+        "ShinR1/FootR2": [
+          6,
+          973,
+          978
+        ],
+        "ShinR1/ShinR2": [
+          3,
+          976,
+          978
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "action": "Walk",
+      "style": "bind",
+      "seed": 996,
+      "samples": 1321,
+      "affected": 1,
+      "crossed": 1,
+      "families": {
+        "lower": 1
+      },
+      "pairs": {
+        "ShinR1/Body": [
+          1,
+          1190,
+          1190
+        ]
+      }
+    }
+  ]
+}
