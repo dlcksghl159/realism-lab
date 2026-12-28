@@ -149,6 +149,7 @@ CHECKS = (
     "studies/court/crossing_score.py",
     "studies/court/edge_score.py",
     "studies/court/scenery.py",
+    "studies/court/sprays.py",
 )
 
 

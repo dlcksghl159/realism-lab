@@ -41,7 +41,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/advect.mjs`](../scripts/advect.mjs) | Transport a periodic scalar field with a supplied displacement grid | WebGL 2 with float targets |
 | [`scripts/coat.glsl`](../scripts/coat.glsl) | [Blur a planar reflection by hit height and angle](environment.md#reflections-at-contact) | GLSL ES 3.00 |
 | [`scripts/light_match.py`](../scripts/light_match.py) | Rank captured or baked lighting states from paired gray and chrome probe crops | NumPy, Pillow for PNG |
-| [`scripts/alpha_mips.py`](../scripts/alpha_mips.py) | Predict alpha-test area loss and local occupancy error | NumPy, Pillow |
+| [`scripts/alpha_mips.py`](../scripts/alpha_mips.py) | [Check alpha loss and half-pixel motion on an atlas tile](evidence.md#surface-files) | NumPy, Pillow |
 | [`scripts/compare.py`](../scripts/compare.py) | Inspect two matching captures in an offline wipe, optionally conceal labels | Pillow |
 | [`scripts/temporal.py`](../scripts/temporal.py) | Score aligned RGB frames and signed change against a supplied reference, optionally inside masks | NumPy, Pillow |
 | [`scripts/framing.mjs`](../scripts/framing.mjs) | [Resize a chase view](camera.md#top-down-and-touch) or [fit a group with HUD margins](camera.md#frame-two-or-more-actors) | JavaScript module |

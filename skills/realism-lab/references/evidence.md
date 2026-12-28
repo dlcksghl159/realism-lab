@@ -115,13 +115,16 @@ For a triangle budget, follow the [geometry pass contract](geometry.md#measure-f
 python scripts/gltf_audit.py fern.gltf prop.glb
 python scripts/gltf_audit.py --lobe 0.10 0.36 90
 python scripts/alpha_mips.py opacity.png --channel gray --cutoff 0.5 --levels 6
+python scripts/alpha_mips.py leaves.webp --tile 1 2 4 4 --motion --candidate 0.45
 ```
 
 The optional `--lobe RX RY X_DEG` takes two positive roughnesses up to 1 and the angle of the first axis from the mesh tangent. Its output is a glTF material fragment for a constant two-width GGX test. It reads no model unless you give a path. See [direction and limitations](surface.md#when-the-reflection-stretches-along-a-surface).
 
 The glTF reader handles JSON documents or the first GLB 2.0 JSON chunk up to 48 MiB. It ignores binary dependencies, alternate material bindings, animation and full extension semantics. A malformed input returns a nonzero exit with per-file results. Descriptor signals are not format-validation failures.
 
-The mask tool uses NumPy and Pillow. Input is an alpha band by default, `--channel red` for a packed red mask or `gray` for 8-bit grayscale and 16-bit grayscale PNG. Supply linear power-of-two masks with each side at least 16 px, up to 16 MP. It averages 2×2 recursively in float, tests `alpha >= cutoff`, and fits the achievable area closest to mip-zero coverage without admitting empty texels. Its second test fits two diagonal quadrants and inspects the other two. Read both percentage-point area error and local MAE against per-cell occupancy. These are texture-space checks. Test the actual engine's filtering, atlas, shader, geometry and camera before changing an import preset.
+The mask tool uses NumPy and Pillow. Input is an alpha band by default, `--channel red` for a packed red mask or `gray` for 8-bit grayscale and 16-bit grayscale PNG. Supply linear masks up to 16 MP. For an evenly divided atlas, `--tile X Y COLUMNS ROWS` selects one cell with zero-based coordinates from the top left. Both sides of the selected mask must be even and at least 16 px. Exact reduction stops if either dimension becomes odd or falls below eight. It averages 2×2 recursively in float, tests `alpha >= cutoff`, and fits the achievable area closest to mip-zero coverage without admitting empty texels. Its second test fits two diagonal quadrants and inspects the other two. Read both percentage-point area error and local MAE against per-cell occupancy. With `--motion` the selected tile can be up to 4 MP. At each reduced level it compares eight half-texel shifts against an exact shifted box average of the mip-zero **binary** mask. Alpha uses bilinear sampling. A one-texel border is skipped. `change_mae` averages the absolute change in signed coverage error between the central position and each shifted one. `--candidate` adds a test cutoff for all reduced levels. Keep the base threshold fixed. A centered fit can fail on a moving branch.
+
+These are texture-space checks. Test the actual engine's filtering, atlas bleed, trilinear transitions, shader, geometry and camera before changing an import preset.
 
 ## Rigid support
 
