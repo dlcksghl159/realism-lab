@@ -1,5 +1,5 @@
 /** Sample the shipped game in metres, including sub-tick movement and the fitted cuff. */
-import { Quaternion, Vector3 } from 'three'
+import { Matrix4, Quaternion, Vector3 } from 'three'
 import { readFile } from 'node:fs/promises'
 import { decode } from '../../web/court/mesh.js'
 import { fitGlove, padSleeve } from '../../web/court/grip.js'
@@ -89,7 +89,12 @@ export function motion(m, ticks, side, origin = null) {
       return a.applyQuaternion(q).add(p).toArray()
     })
   }
-  return { frame, pose, skin }
+  function palette(t) {
+    const { p, q } = solve(t)
+    const root = new Matrix4().makeRotationFromQuaternion(q).setPosition(p)
+    return rig.bones.map((b) => new Matrix4().multiplyMatrices(root, b).elements)
+  }
+  return { frame, pose, skin, palette }
 }
 export function probes(m) {
   const { links, position } = m.geometry.attributes

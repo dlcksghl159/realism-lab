@@ -74,12 +74,66 @@ function record({ actors, times, rate }, clip = 0) {
       offset += 3
     }
   }
+  return encode(data)
+}
+function encode(data) {
   const bytes = new Uint8Array(data.buffer)
   let out = ''
   for (let i = 0; i < bytes.length; i += 8192) out += String.fromCharCode(...bytes.subarray(i, i + 8192))
   return btoa(out)
 }
+function palette(times, clip = 0) {
+  const { meshes } = bundle
+  const rigs = Array.from(new Set(meshes.map((m) => m.skeleton)))
+  for (const m of meshes)
+    if (!m.bindMatrix.equals(new T.Matrix4()) || m.bindMode !== 'attached')
+      throw Error('Only attached skins and identity binds in this fixture')
+  const joints = rigs.flatMap((skeleton) =>
+    skeleton.bones.map((bone, i) => [bone, skeleton.boneInverses[i]]),
+  )
+  const out = new Float64Array(times.length * joints.length * 12)
+  const transform = new T.Matrix4()
+  let j = 0
+  for (const sec of times) {
+    seek(sec, clip)
+    for (const [bone, inv] of joints) {
+      const a = transform.multiplyMatrices(bone.matrixWorld, inv).elements
+      for (const k of [0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14]) out[j++] = a[k]
+    }
+  }
+  return encode(out)
+}
+async function layout() {
+  async function digest(a) {
+    const data = new Uint8Array(a.buffer, a.byteOffset, a.byteLength)
+    const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', data))
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
+  }
+  return Promise.all(
+    bundle.meshes.map(async (m) => {
+      const a = m.geometry.attributes
+      return {
+        name: m.material.name,
+        bones: m.skeleton.bones.map((b) => b.name),
+        hash: await Promise.all(
+          [
+            m.geometry.index,
+            a.position,
+            a.normal,
+            a.tangent,
+            a.uv,
+            a.color,
+            a.skinIndex,
+            a.skinWeight,
+          ].map((v) => digest(v.array)),
+        ),
+      }
+    }),
+  )
+}
 window.studio = {
+  palette,
+  layout,
   read,
   record,
   photo,
