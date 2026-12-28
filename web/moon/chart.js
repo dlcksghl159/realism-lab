@@ -1,6 +1,6 @@
 import { Vector3, Vector4 } from 'three'
 import { chart, solids, degrees } from './dial.js'
-import { windTime } from './night.js'
+import { windTime, chime } from './night.js'
 
 const prop = (value) => ({ value })
 const index = [0, 1]
@@ -10,6 +10,12 @@ export function board() {
     home: prop(new Vector3(h.x, h.z, h.radius)),
     brass: prop(chart.brass),
     skyGlow: prop(0),
+    finale: prop(0),
+    motion: prop(1),
+    playerLight: prop(1),
+    stillness: prop(new Vector4()),
+    windSpot: prop(new Vector4(0, 0, -1, 0)),
+    soundAt: prop(new Vector4(0, 0, -1, 0)),
     guidance: prop(1),
     watch: prop(1),
     moons: prop(chart.phases.map((p) => new Vector4(p.x, p.z, p.radius, 0))),
@@ -25,6 +31,22 @@ export function board() {
 }
 export function sync(u, game) {
   const charge = (2 * game.wind) / windTime
+  u.stillness.value.set(
+    game.alert,
+    game.forceQuiet ? 1 : 0,
+    game.safe ? 1 : 0,
+    game.grace / game.graceSpan,
+  )
+  const b = game.bell
+  const age = b ? game.clock - 1 - b.at : -120
+  u.soundAt.value.set(b?.x ?? 0, b?.z ?? 0, age / chime.delay, (age - chime.delay) / chime.period)
+  const origin = game.lock === null ? null : game.lock === 3 ? chart.home : chart.phases[game.lock]
+  u.windSpot.value.set(
+    origin?.x ?? 0,
+    origin?.z ?? 0,
+    origin ? game.wind / windTime : -1,
+    origin?.radius ?? 0,
+  )
   for (let i = 0; i < 3; i++)
     u.moons.value[i].w = game.keys.includes(i)
       ? 1

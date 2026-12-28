@@ -37,6 +37,7 @@ varying vec2 vType;
 #include <movement_turning>
 #include <movement_air>
 #include <movement_beam>
+#include <movement_signals>
 #ifdef ROOM
 #include <movement_backdrop>
 #endif
@@ -188,6 +189,7 @@ void main(){
    dial(dx,dy,speck,base,N,metal,rough,coat,emit);
    float edge=max(.005,(length(dx.xz)+length(dy.xz))*.42);
    wash=warning(P.xz,edge,signals);
+   emit+=circleLight(P.xz,edge);
    coat*=mix(1.,.58,night);
    rough+=night*.115;
    base*=mix(vec3(1.),vec3(.61,.62,.69),night);
@@ -223,6 +225,17 @@ void main(){
  vec3 rim=normalize(vec3(-.91,.4,-.84));
  lit+=illuminate(m,N,V,R,rim,.075,vec3(.41,.65,.91)*.85*sun*blue*mix(.32,1.,mask.y));
  lit+=lanterns(m,P,N,V,R)*night*beam;
+ #ifdef ACTOR
+ float height=smoothstep(.11,1.71,P.y);
+ float halo=sqr(1.-sat(dot(geo,V)));
+ float colored=.021+.094*stillness.x;
+ vec3 tick=chargeHue()*playerLight;
+ emit+=tick*(colored*height+.013)*(halo*1.22+.12);
+ if(windSpot.z>=0.){
+    vec3 point=vec3(insect.x,1.83,insect.y);
+    lit+=closeLight(m,P,N,V,R,point,.851,vec3(1.,.682,.262)*7.13*sin(windSpot.z*PI));
+ }
+ #endif
  vec3 col=(lit*mix(.16,1.,ao)+bounce)*floorAO+emit+wash*watch;
  if(vision==6.)col=vec3(signals,0.);
  #include <movement_finish>

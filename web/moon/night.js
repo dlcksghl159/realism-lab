@@ -48,6 +48,7 @@ export class Night {
     this.finish = null
     this.forceQuiet = false
     this.grace = checkpoint ? 180 : 0
+    this.graceSpan = 180
     this.bell = null
     this.heardAt = null
     this.cool = 0
@@ -200,7 +201,7 @@ export class Night {
           this.push('phase', { index: this.lock })
           this.wind = 0
           this.lock = null
-          this.grace = 156
+          this.graceSpan = this.grace = 156
           this.closest()
         }
       }

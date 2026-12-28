@@ -55,3 +55,30 @@ console.assert(extra.missing === 1 && found.length > 0)
 ```
 
 Provide a finite bound per triangle and conservative query extents around all eye, near-plane and fallback positions. Leave the static boxes immutable. `maxCells` and `maxVisits` bound work. Split long diagonal triangles before forming bounds or use the native physics mesh. Small grid cells cannot recover detail lost in a large bounding box. Check coverage, false contacts, memory and query cost on a second route. [See an actual failure](https://dlcksghl159.github.io/realism-lab/dispatch.html?pan=78#camera).
+
+## Top-down and touch
+
+A centered player can be fully visible while the next decision is off-screen. Put a world-space marker one reaction distance along each clear exit. Choose that distance from the intended action, for example travel speed times the time to notice a turn plus braking distance. A projectile, dash or vehicle may need a different preview than walking. Check when the threat becomes recognizable, including when standing still.
+
+1. Reserve the actual occupied rectangles for the HUD, captions, touch zones and device insets. Include the player's fingers and enlarged text. Try both landscape directions. Check partially covered objectives separately from the actor.
+2. Project the moving **extent**, including carried items, ability windups and the reach of the next attack. Record the smallest useful size or silhouette. Measure the preview marker separately. A marker in the field of view can still be covered by a thumb, wall or effect.
+3. If only portrait fails, choose a minimum visible width in world units at the focus plane. For a perspective camera with vertical field of view `v`, set the distance to `max(verticalSpan, minimumWidth / aspect) / (2 tan(v/2))`. Recheck the smaller subject. In orthographic mode adjust the visible span directly.
+4. At every promising zoom and tilt, cast to one central and several outer markers on the actor. Report which ones disappear, and for how long. Retest during movement and behind tall cover. Try a higher inclination before hiding a useful foreground obstacle. Avoid automatic steering that changes movement axes without warning.
+
+This example uses the optional `scripts/framing.mjs` with world Y up, north along negative Z, and an untilted screen horizon. Supply positions relative to the same camera target. For a rotated board, first express offsets in its yaw frame. For off-axis or asymmetric projection, use the engine’s own viewport mapping.
+
+```js
+import { framing, projectedBounds } from './scripts/framing.mjs'
+
+const view = framing({
+  width: 390, height: 844, fov: 37, tilt: 62, vertical: 27, minimumWidth: 24
+})
+const aim = [0, 0.75, 0]
+const eye = [0, aim[1] + view.rise, view.back]
+const next = view.project(8.4, -aim[1], 0)
+const body = projectedBounds(view, cornersRelativeToAim)
+```
+
+The first two projection outputs are fractions of the viewport from the upper left. The third is positive eye depth. Check depth against near and far clip planes. A null result means at least one supplied point is at or behind the eye. Check homogeneous clipping for partial visibility.
+
+Use the [bench captures](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/framing.md) to see how the first two checks can disagree. Re-evaluate on the actual UI after screen rotation and safe-area changes. Offer a steady camera if lookahead, shake or close inspection can obscure the action.

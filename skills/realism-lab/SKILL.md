@@ -108,6 +108,7 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 | `scripts/alpha_mips.py` | Predict alpha-test area loss and local occupancy error | NumPy, Pillow |
 | `scripts/compare.py` | Inspect two matching captures in an offline wipe, optionally conceal labels | Pillow |
 | `scripts/temporal.py` | Score aligned RGB frames and signed change against a supplied reference, optionally inside masks | NumPy, Pillow |
+| `scripts/framing.mjs` | [Keep a player and preview in frame through a resize](references/camera.md#top-down-and-touch) | JavaScript module |
 | `scripts/frames.py` | Check paired intervals and tails, including frame-budget misses | None |
 | `scripts/contacts.py` | [Measure local slip and clearance from world markers or local coordinates](references/evidence.md#planted-markers) | None |
 | `scripts/deck_motor.gd` | [Sweep horizontal carry on a turning deck, with a handover test](references/platforms.md#godot-sample) | Godot 4.8 |

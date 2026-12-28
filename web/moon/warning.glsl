@@ -42,8 +42,14 @@ vec3 warning(vec2 point,float pixel,out vec2 rule){
    float small=lineAt(dst,.31,.023,pixel)*.65;
    float lines=lineAt(info.x-range,.87,.074,pixel)*.45;
    float stripe=1.-smoothstep(.15,.8,abs(local.y));
-   float fog=amount*(.223+shape*.84+stripe*.091);
-   lum+=hue*(fog+amount*(edge*1.52+small+lines))*blink;
+   float fraction=local.y/max(local.x,.081);
+   float front=lineAt(info.x-range,.402,.047,pixel);
+   float notches=1.-smoothstep(.102,.22,abs(fract(.5+fraction*31.4)-.5));
+   float ring=front*notches*1.62;
+   float brush=.68+.32*cos(6.6*fraction+.31*sin(.7*range));
+   float fog=amount*(.143+shape*.504+stripe*.051)*brush;
+   float inner=lineAt(dst,.237,.32,pixel)*.084;
+   lum+=hue*(fog+amount*(edge*1.76+inner+small+lines+ring))*blink;
  }
  return lum;
 }

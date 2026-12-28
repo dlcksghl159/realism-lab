@@ -18,12 +18,15 @@ import metal from './metal.glsl'
 import { Mirror } from './mirror.js'
 import lacquer from './lacquer.glsl'
 import coat from '../../skills/realism-lab/scripts/coat.glsl'
+import { motes } from './dust.js'
+import signals from './signals.glsl'
 import beam from './beam.glsl'
 import air from './air.glsl'
 import backdrop from './room.glsl'
 
 const prop = (value) => ({ value })
 const pieces = {
+  signals,
   coat,
   lacquer,
   beam,
@@ -152,15 +155,19 @@ export class View {
     this.scene.add(this.globe.root)
     this.room = assemble(room, material(u, { ROOM: 1 }))
     this.scene.add(this.room.root)
+    this.cloud = motes(u)
+    this.scene.add(this.cloud)
   }
   size(w, h, samples = 0) {
     this.lens.size(w, h, samples)
+    this.uniforms.dustSize.value = h * 0.5
     this.cam.aspect = w / h
     this.cam.updateProjectionMatrix()
   }
   sky(value, time, still = false) {
     universe(this.globe.pieces, value, time, still)
     this.uniforms.orb.value = (value.count + value.sky) / 4
+    this.uniforms.finale.value = value.finish ?? 0
   }
   state(game) {
     this.sky(clockState(game), game.clock / 120)
