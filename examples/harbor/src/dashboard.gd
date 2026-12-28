@@ -39,9 +39,13 @@ func signal_job(kind: String) -> void:
 			message = "Back at the "+["pier","tender","crane"][game.stage]
 			hold = 1.15
 		"light":
-			record = helm.best <= 0. or game.clock < helm.best
+			var best: float = helm.assisted_best if game.assisted else helm.best
+			record = best<=0. or game.clock<best
 			if record:
-				helm.best = game.clock
+				if game.assisted:
+					helm.assisted_best = game.clock
+				else:
+					helm.best = game.clock
 				write_profile()
 
 
@@ -186,6 +190,8 @@ func strip() -> void:
 
 func pointers() -> void:
 	var stick := Vector2(margin+92.,bounds.y-margin-95.)
+	if helm.options.swap:
+		stick.x = bounds.x-stick.x
 	if helm.owners.values().has("move"):
 		stick = helm.stick_at
 	draw_circle(stick,77.,Color(INK,.54),true,-1.,true)
@@ -206,6 +212,8 @@ func pointers() -> void:
 			c += Vector2(29.,-178.)
 			r = 38.
 			value = "AIM"
+		if helm.options.swap:
+			c.x = bounds.x-c.x
 		var lit: bool = (is_use and game.ready_to_work) or helm.held.values().has(key)
 		draw_circle(c,r,SIGNAL if lit else Color(INK,.78),true,-1.,true)
 		draw_circle(c,r-2.,SIGNAL if lit else WHITE,false,3.,true)

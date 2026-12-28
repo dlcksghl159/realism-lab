@@ -11,6 +11,19 @@ Follow one action from a button to its visible result in a controlled playtest. 
 - Give each touch contact its own owner and ID. Handle [capture](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture), release, [cancellation](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointercancel_event) and fingers leaving the canvas. Keep movement independent of jump and look. Check reach, occlusion by a thumb, left-handed play and a controller connecting mid-gesture.
 - Let players invert each axis. Offer alternatives to holding, repeating or pressing simultaneously. Verify pause, navigation, confirm, cancel and retry on each device alone. Include disabled players when assessing usability. [Xbox input guidance](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/107)
 
+### Interrupt an action
+
+In a disposable profile, hold forward, open the menu and release outside the window. Repeat with a stick deflected and with a second finger on a button. Record the tick, physical sources, command queue, menu focus and sound before leaving, on return and after resume.
+
+| Transition | Required observation |
+| --- | --- |
+| Lose focus while moving | Clear all transient owners and edges. In a local game, verify the clock and world stop together. In an online game, neutralize local commands while the simulation continues. |
+| Release elsewhere and return | One pause layer at most. No item spent, jump, stuck movement or new best time. Require an explicit resume where appropriate. |
+| Disconnect the active controller | A second device can reach Resume. Clear capture and old axes. A held button on reconnection needs a deliberate new edge. |
+| Cancel a rebind and reload | The previous mapping still works. Corrupt one device table and check that unrelated controls and records survive. |
+
+Check [window blur](https://developer.mozilla.org/en-US/docs/Web/API/Window/blur_event), [page visibility](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event), canvas focus and the engine separately. In Godot inspect both [window and application notifications](https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-constant-notification-wm-window-focus-out). Make repeated notifications safe. A browser test dispatching an event checks the handler. Also physically switch tabs or applications and unplug a real controller on target hardware.
+
 ## Change bindings safely
 
 Separate players, contexts and devices. Keep a reliable cancel path and a reset control. Show the conflicting action before changing either binding. Refresh the tutorial, HUD, control list and tooltips from the same mapping. A keyboard binding can follow position or typed symbol. On the web [code](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code) tracks physical position. A displayed letter can be wrong on another layout. Check the [gamepad mapping](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad/mapping) before using standard labels.

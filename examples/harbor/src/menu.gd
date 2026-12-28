@@ -53,7 +53,11 @@ func change(next: String, cursor := 0) -> void:
 			choices = []
 			photo.open(self)
 		SETUP: choices = SETTINGS.keys()+["back"]
-		MAPPING: choices = Helm.DEFAULTS.keys()+["reset","back"]
+		MAPPING:
+			match helm.scheme:
+				Helm.Scheme.PAD: choices = Helm.PAD_DEFAULTS.keys()+["reset","back"]
+				Helm.Scheme.TOUCH: choices = ["swap","assist","back"]
+				_: choices = Helm.DEFAULTS.keys()+["reset","back"]
 		FINISH: choices = ["retry"]
 	command.emit("mode")
 	queue_redraw()
@@ -84,8 +88,15 @@ func select(id: String) -> void:
 	if id == "back":
 		back()
 	elif page == MAPPING:
-		if id == "reset":
-			helm.keys = Helm.DEFAULTS.duplicate()
+		if id in ["swap","assist"]:
+			helm.options[id] = not helm.options[id]
+			write_profile()
+			command.emit("setup")
+		elif id == "reset":
+			if helm.scheme==Helm.Scheme.PAD:
+				helm.buttons = Helm.PAD_DEFAULTS.duplicate()
+			else:
+				helm.keys = Helm.DEFAULTS.duplicate()
 			capture = ""
 			write_profile()
 		else:
@@ -114,12 +125,21 @@ func keymap(event: InputEventKey) -> void:
 		write_profile()
 
 
+func use_device(scheme: Helm.Scheme) -> bool:
+	var switch := helm.scheme!=scheme and page==MAPPING
+	helm.scheme = scheme
+	if switch:
+		change(MAPPING)
+	return switch
+
+
 func menu_event(event: InputEvent) -> void:
 	if page == PHOTO:
 		photo.handle(self,event)
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		helm.scheme = Helm.Scheme.KEYS
+		if use_device(Helm.Scheme.KEYS) and event.physical_keycode not in [KEY_P,KEY_ESCAPE]:
+			return
 		if capture:
 			keymap(event)
 			return
@@ -131,8 +151,18 @@ func menu_event(event: InputEvent) -> void:
 			KEY_LEFT,KEY_A: shift(-1,true)
 			KEY_RIGHT,KEY_D: shift(1,true)
 	elif event is InputEventJoypadButton and event.pressed:
-		helm.scheme = Helm.Scheme.PAD
 		helm.pad = event.device
+		if use_device(Helm.Scheme.PAD) and event.button_index not in [JOY_BUTTON_B,JOY_BUTTON_START]:
+			return
+		if capture:
+			if event.button_index in [JOY_BUTTON_B,JOY_BUTTON_START]:
+				back()
+			else:
+				warning = helm.bind_pad(capture,event.button_index)
+				if not warning:
+					capture = ""
+					write_profile()
+			return
 		match event.button_index:
 			JOY_BUTTON_START,JOY_BUTTON_B: back()
 			JOY_BUTTON_A: select(choices[focus])
@@ -145,16 +175,30 @@ func menu_event(event: InputEvent) -> void:
 		if item >= 0 and not capture:
 			focus = item
 	elif event is InputEventScreenTouch and event.pressed:
-		helm.scheme = Helm.Scheme.TOUCH
-		select(hit(event.position))
+		if not use_device(Helm.Scheme.TOUCH):
+			select(hit(event.position))
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		select(hit(event.position))
+		if not use_device(Helm.Scheme.KEYS):
+			select(hit(event.position))
 
 
 func shift(step: int, side := false) -> void:
-	if (page == MAPPING or (page == SETUP and bounds.y < 635. and not narrow)) and not side:
-		step *= 2
-	focus = posmod(focus+step,choices.size())
+	var pair := (page==MAPPING and helm.scheme!=Helm.Scheme.TOUCH) or (page in [SETUP,PAUSE] and bounds.y<635. and not narrow)
+	if pair:
+		var back_row := choices.size()-1 if page!=PAUSE else -1
+		if side:
+			if focus!=back_row:
+				focus = focus+1 if focus%2==0 else focus-1
+		elif back_row<0:
+			focus = posmod(focus+step*2,choices.size())
+		elif focus==back_row:
+			focus = 0 if step>0 else back_row-2
+		else:
+			focus += step*2
+			if focus<0 or focus>=back_row:
+				focus = back_row
+	else:
+		focus = posmod(focus+step,choices.size())
 	capture = ""
 	warning = ""
 
@@ -191,7 +235,7 @@ func menu() -> void:
 	var complete := page == FINISH
 	var short := bounds.y < 635.
 	var device := "Touch" if touch else ("Gamepad" if pad else "Keyboard")
-	var wide := short and not narrow and page==SETUP
+	var wide := short and not narrow and page in [SETUP,PAUSE]
 	var w := minf(bounds.x-2.*margin,694. if wide else (635. if page==MAPPING else 504.))
 	var h := minf(bounds.y-2.*margin,434. if complete else (598. if page==PAUSE else 655.))
 	var center := bounds*.5
@@ -214,7 +258,11 @@ func menu() -> void:
 	if complete:
 		var score := timer(game.clock)
 		label(score,Vector2(x,y+47),80,SIGNAL,true)
-		label("Personal best" if record else "Best   "+timer(helm.best),Vector2(x,y+109),20,LIT)
+		var best: float = helm.assisted_best if game.assisted else helm.best
+		var line := "Personal best" if record else "Best   "+timer(best)
+		if game.assisted:
+			line += "   /   Automatic use"
+		label(line,Vector2(x,y+109),20,LIT,false,0,width)
 		ink(Rect2(Vector2(x,y+136),Vector2(width,1)),RIM)
 		var results := [game.jumps,game.falls,game.recalls]
 		for n in 3:
@@ -225,31 +273,33 @@ func menu() -> void:
 		return
 	var footer := 62. if page == PAUSE else 78.
 	if page == MAPPING:
+		if touch:
+			handed(origin,h,x,y,width)
+			return
 		var line := "Select an action to rebind. Arrow keys also move."
 		var extra := "Look with I J K L or drag. Press P to pause."
-		if touch:
-			line = "Move on the left. Drag on the right to look."
-			extra = "Tap Jump or Use. Pause to return to a checkpoint."
-		elif pad:
-			line = "Sticks move and look. A jumps. X uses."
-			extra = "Y aims. Hold LB to walk. Back recalls. Start pauses."
+		if pad:
+			line = "Select an action with A. Press B to go back."
+			extra = "Left stick moves. Right looks. Start pauses."
 		if capture:
-			line = "Press a key for "+Helm.NAMES[capture]+"."
-			extra = "Escape cancels. P and I J K L are reserved."
+			line = "Press a "+("button" if pad else "key")+" for "+Helm.NAMES[capture]+"."
+			extra = "B cancels. Menu controls stay fixed." if pad else "Escape cancels. P and I J K L are reserved."
 		label(line,Vector2(x,origin.y+h-51),17,WHITE,false,0,width)
 		label(warning if warning else extra,Vector2(x,origin.y+h-27),16,SIGNAL if warning else FAINT,false,0,width)
-		var row := (h-header-footer)/6.
+		var rows := 4 if pad else 6
+		var row := (h-header-footer)/rows
 		var col := (width-8.)*.5
-		for i in 10:
+		for i in choices.size()-1:
 			var id: String = choices[i]
 			var at := Vector2(x+(i%2)*(col+8.),y+(i/2)*row)
 			if id == "reset":
 				button(at,Vector2(col,row-5.),id,"Defaults")
 			else:
-				button(at,Vector2(col,row-5.),id,Helm.NAMES[id],"..." if capture==id else helm.label(id,true))
-		button(Vector2(x,y+row*5.),Vector2(width,row-5.),"back","Back")
+				button(at,Vector2(col,row-5.),id,Helm.NAMES[id],"..." if capture==id else helm.label(id))
+		button(Vector2(x,y+row*(rows-1)),Vector2(width,row-5.),"back","Cancel" if capture else "Back")
 		return
-	var item_h := (h-header-footer)/(4 if wide else choices.size())
+	var wide_rows := 3 if page==PAUSE else 4
+	var item_h := (h-header-footer)/(wide_rows if wide else choices.size())
 	for i in choices.size():
 		var id: String = choices[i]
 		var at := Vector2(x,y+i*item_h)
@@ -269,3 +319,22 @@ func menu() -> void:
 	if page == SETUP:
 		help = TIPS.get(choices[focus],"Return to the pause menu.")
 	label(warning if warning else help,Vector2(x,origin.y+h-footer*.52),17,FAINT,false,0,width)
+
+func handed(origin: Vector2,h: float,x: float,y: float,width: float) -> void:
+	var flipped: bool = helm.options.swap
+	var move := "right" if flipped else "left"
+	var look := "left" if flipped else "right"
+	var row := (h-(y-origin.y)-61.)/5.
+	var left := Vector2(x,y)
+	var size_ui := Vector2(width,row-7.)
+	button(left,size_ui,"swap","Swap sides","On" if flipped else "Off",true)
+	button(left+Vector2(0,row),size_ui,"assist","Automatic use","On" if helm.options.assist else "Off",true)
+	var notes := [
+		"Move   /   Drag on the "+move+". A short drag walks.",
+		"Look    /   Drag on the "+look+". Aim faces the route.",
+		"Jump to each deck. Tap Use at the gold prompt."
+	]
+	for j in notes.size():
+		label(notes[j],Vector2(x+4.,y+row*(2.35+j*.59)),17,WHITE,false,0,width-8.)
+	button(left+Vector2(0,row*4.),size_ui,"back","Back")
+	label(warning if warning else "Return to a checkpoint from the pause menu.",Vector2(x,origin.y+h-34.),16,SIGNAL if warning else FAINT,false,0,width)

@@ -57,8 +57,8 @@ func observe(root: Node) -> void:
 		"buttons":areas,"marker":area(hud.marker_box,hud.bounds),"avoid":obstacles,
 		"anchor":xy(hud.pointer),"link":hud.show_link,"display":xy(hud.bounds),"hudScale":hud.units,
 		"device":["keyboard","pad","touch"][input.scheme],"pad":input.pad,
-		"keys":input.keys,"held":input.held.values(),"touch":input.owners.values(),
+		"keys":input.keys,"bindings":input.buttons,"assisted":game.assisted,"autoBest":input.assisted_best,"held":input.held.values(),"touch":input.owners.values(),
 		"stick":xy(input.thumb),"options":input.options,"best":input.best,
 		"mirror":xy(root.world.mirror.size),"pixels":xy(root.get_window().size),
-		"frozen":root.world.locked,"muted":root.sound.stopped or not root.sound.available
+		"focused":root.focused,"frozen":root.world.locked,"muted":root.sound.stopped or not root.sound.available
 	})

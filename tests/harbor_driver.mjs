@@ -204,7 +204,7 @@ export async function fingers(t) {
       if (name === 'w') forward = down
       const left = name === 'a' && down
       if (!forward && !left) return send('touchEnd', 1)
-      const [x, y] = [0.238, 0.773]
+      const [x, y] = [state.options.swap ? 0.762 : 0.238, 0.773]
       if (!all.has(1)) await send('touchStart', 1, x, y)
       const power = 1.69 * 61
       return send(
@@ -223,7 +223,7 @@ export async function fingers(t) {
   return { action, send }
 }
 
-export function stick(t) {
+export function stick(t, jump = 0) {
   const pad = padInput(t)
   let x = 0,
     y = 0
@@ -236,6 +236,6 @@ export function stick(t) {
       const n = Math.max(1, Math.hypot(x, y))
       return pad({ axes: [x / n, y / n, 0, 0] })
     }
-    return pad({ key: name === 'Space' ? 0 : 2, down })
+    return pad({ key: name === 'Space' ? jump : 2, down })
   }
 }

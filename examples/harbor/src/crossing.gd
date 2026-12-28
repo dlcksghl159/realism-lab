@@ -16,6 +16,8 @@ var clock := 0.0
 var wet := 0.0
 var cooldown := 0.0
 var pending := 0.0
+var assisted := false
+var automatic := false
 var active := false
 var falls := 0
 var recalls := 0
@@ -37,6 +39,7 @@ func _ready() -> void:
 
 func restart() -> void:
 	stage = 0
+	assisted = false
 	clock = 0.
 	falls = 0
 	recalls = 0
@@ -52,6 +55,7 @@ func recover() -> void:
 	wet = 0.
 	cooldown = 0.
 	pending = 0.
+	automatic = false
 	floor_id = -1
 	here = false
 	ready_to_work = false
@@ -69,7 +73,7 @@ func update_range() -> void:
 	ready_to_work = here and Runner.horizontal(line).length() <= RANGE and absf(line.y)<1.13
 
 
-func advance(dt: float, direction: Vector3, walk: bool, jump: bool, use: bool, recall := false) -> void:
+func advance(dt: float, direction: Vector3, walk: bool, jump: bool, use: bool, recall := false, auto_use := false) -> void:
 	port.advance(dt if active or direction.length_squared() > .001 or jump else 0.)
 	if stage >= 3:
 		actor.step(dt,Vector3.ZERO,false,false)
@@ -88,7 +92,13 @@ func advance(dt: float, direction: Vector3, walk: bool, jump: bool, use: bool, r
 		recover()
 		return
 	cooldown = maxf(0.,cooldown-dt)
-	pending = .19 if use and cooldown == 0. else maxf(0.,pending-dt)
+	pending = maxf(0.,pending-dt)
+	if use and cooldown == 0.:
+		pending = .19
+		automatic = false
+	elif auto_use and ready_to_work and pending<=0. and cooldown==0.:
+		pending = dt
+		automatic = true
 	actor.step(dt,direction,walk,jump)
 	if actor.lifted:
 		jumps += 1
@@ -107,6 +117,7 @@ func advance(dt: float, direction: Vector3, walk: bool, jump: bool, use: bool, r
 	actor.contact(port.wharf)
 	update_range()
 	if pending > 0. and ready_to_work:
+		assisted = assisted or automatic
 		actor.interact(port.port(stage))
 		stage += 1
 		port.carry_cell(actor.pack,stage)

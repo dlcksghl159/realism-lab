@@ -19,6 +19,7 @@ var helm: Helm
 var inspector := preload("res://src/trace.gd").new()
 var ticks := 0
 var retry := false
+var focused := true
 var finished := 0.
 
 
@@ -66,7 +67,7 @@ func on_command(kind: String) -> void:
 			camera.reverse = helm.options.invert
 			sound.gate(helm.options.sound,world.locked)
 		"mode":
-			world.locked = hud.page not in [HUD.PLAY,HUD.FINISH]
+			world.locked = not focused or hud.page not in [HUD.PLAY,HUD.FINISH]
 			sound.gate(helm.options.sound,world.locked)
 		"again","retry":
 			retry = true
@@ -82,15 +83,21 @@ func on_cue(kind: String) -> void:
 
 
 func pad_changed(device: int, connected: bool) -> void:
-	if not connected and helm.pad == device and helm.scheme == Helm.Scheme.PAD:
+	var lost := not connected and helm.pad==device and helm.scheme==Helm.Scheme.PAD
+	if lost:
 		suspend()
 	helm.joystick(device,connected)
+	if lost and hud.page==HUD.MAPPING:
+		hud.change(HUD.MAPPING)
 
 
 func suspend() -> void:
 	if not is_instance_valid(hud):
 		return
 	helm.clear()
+	if hud.capture:
+		hud.capture = ""
+		hud.warning = ""
 	if hud.page == HUD.PHOTO:
 		hud.photo.reset_input()
 	if not hud.page and game.stage < 3:
@@ -98,12 +105,22 @@ func suspend() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and ticks>3:
-		suspend()
+	if not is_instance_valid(hud):
+		return
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+		focused = false
+		if ticks>3:
+			suspend()
+		hud.set_process(false)
+		on_command("mode")
+	elif what in [NOTIFICATION_APPLICATION_FOCUS_IN,NOTIFICATION_WM_WINDOW_FOCUS_IN]:
+		focused = true
+		hud.set_process(true)
+		on_command("mode")
 
 
 func _input(event: InputEvent) -> void:
-	if not is_instance_valid(hud):
+	if not focused or not is_instance_valid(hud):
 		return
 	if not sound.unlocked and (event is InputEventKey or event is InputEventScreenTouch or event is InputEventJoypadButton or event is InputEventMouseButton):
 		sound.start()
@@ -133,7 +150,7 @@ func _input(event: InputEvent) -> void:
 			suspend()
 			return
 		if not button:
-			button = "move" if pos.x < hud.bounds.x*.5 else "look"
+			button = "move" if (pos.x < hud.bounds.x*.5)!=bool(helm.options.swap) else "look"
 		helm.touch(event,pos,button)
 	elif event is InputEventScreenDrag:
 		helm.motion(event,hud.units)
@@ -157,8 +174,7 @@ func _physics_process(dt: float) -> void:
 		camera.home(game)
 	var direction := camera.stick(helm.move())
 	var slow := helm.held.values().has("slow")
-	var use: bool = helm.take("use") or (helm.options.assist and game.ready_to_work)
-	game.advance(dt,direction,slow,helm.take("jump"),use,helm.take("return"))
+	game.advance(dt,direction,slow,helm.take("jump"),helm.take("use"),helm.take("return"),helm.options.assist)
 	if not sound.unlocked and game.active:
 		sound.start()
 	sound.adjust(game,dt)

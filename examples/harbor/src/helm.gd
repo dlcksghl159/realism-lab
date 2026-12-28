@@ -11,19 +11,22 @@ const NAMES := {
 	"up":"Forward", "left":"Left", "down":"Back", "right":"Right", "jump":"Jump",
 	"use":"Use", "home":"Aim ahead", "return":"Checkpoint", "slow":"Walk"
 }
-const BUTTONS := {
-	JOY_BUTTON_A:"jump", JOY_BUTTON_X:"use", JOY_BUTTON_Y:"home",
-	JOY_BUTTON_BACK:"return", JOY_BUTTON_LEFT_SHOULDER:"slow"
+const PAD_DEFAULTS := {
+	"jump":JOY_BUTTON_A, "use":JOY_BUTTON_X, "home":JOY_BUTTON_Y,
+	"return":JOY_BUTTON_BACK, "slow":JOY_BUTTON_LEFT_SHOULDER
 }
 const GLYPHS := {
-	"jump":"A", "use":"X", "home":"Y", "return":"Back", "slow":"LB"
+	JOY_BUTTON_A:"A", JOY_BUTTON_X:"X", JOY_BUTTON_Y:"Y",
+	JOY_BUTTON_BACK:"Back", JOY_BUTTON_LEFT_SHOULDER:"LB",
+	JOY_BUTTON_RIGHT_SHOULDER:"RB", JOY_BUTTON_LEFT_STICK:"L3", JOY_BUTTON_RIGHT_STICK:"R3"
 }
 const EXTRA := {KEY_UP:"up", KEY_DOWN:"down", KEY_LEFT:"left", KEY_RIGHT:"right"}
 const SAVE := "user://crossing.json"
 var scheme := Scheme.KEYS
 var keys: Dictionary = DEFAULTS.duplicate()
+var buttons: Dictionary = PAD_DEFAULTS.duplicate()
 var options := {
-	"sound":true, "simple":false, "mirror":true, "guide":true, "invert":false, "assist":false
+	"sound":true, "simple":false, "mirror":true, "guide":true, "invert":false, "assist":false, "swap":false
 }
 var held := {}
 var edges := {}
@@ -34,6 +37,7 @@ var drag := Vector2.ZERO
 var pad := -1
 var waiting := false
 var best := 0.0
+var assisted_best := 0.0
 var mouse := false
 
 
@@ -68,33 +72,59 @@ func bind(action: String, k: int) -> String:
 	return ""
 
 
+func bind_pad(action: String, k: int) -> String:
+	if not PAD_DEFAULTS.has(action) or not GLYPHS.has(k):
+		return "Use A, X, Y, LB, RB, L3, R3 or Back."
+	for key in buttons:
+		if key != action and buttons[key] == k:
+			return "Already used for "+NAMES[key]+". Try another."
+	buttons[action] = k
+	return ""
+
+
+static func bindings(table: Variant, defaults: Dictionary, controller: bool) -> Dictionary:
+	var fallback := defaults.duplicate()
+	if not table is Dictionary or table.size()!=defaults.size():
+		return fallback
+	var fresh := {}
+	for action in defaults:
+		var item = table.get(action)
+		if not (item is float or item is int) or not is_finite(item):
+			return fallback
+		if item<0 or item>0x7fffffff or item!=floorf(item):
+			return fallback
+		var code := int(item)
+		var valid := GLYPHS.has(code) if controller else allowed(code)
+		if not valid or fresh.values().has(code):
+			return fallback
+		fresh[action] = code
+	return fresh
+
+
+func read_profile(profile: Variant) -> void:
+	if not profile is Dictionary:
+		return
+	for setting in options:
+		if profile.get(setting) is bool:
+			options[setting] = profile[setting]
+	for key in ["best","assisted_best"]:
+		var score = profile.get(key)
+		if (score is float or score is int) and is_finite(score) and score>0. and score<86400.:
+			if key=="best":
+				best = score
+			else:
+				assisted_best = score
+	keys = bindings(profile.get("keys"),DEFAULTS,false)
+	buttons = bindings(profile.get("buttons"),PAD_DEFAULTS,true)
+
+
 func restore() -> void:
 	if not FileAccess.file_exists(SAVE):
 		return
 	var file := FileAccess.open(SAVE,FileAccess.READ)
 	if file == null or file.get_length() > 8192:
 		return
-	var profile = JSON.parse_string(file.get_as_text())
-	if not profile is Dictionary:
-		return
-	for setting in options:
-		if profile.get(setting) is bool:
-			options[setting] = profile[setting]
-	var personal = profile.get("best")
-	if personal is float and is_finite(personal) and personal > 0. and personal < 86400.:
-		best = personal
-	var table = profile.get("keys")
-	if not table is Dictionary:
-		return
-	var fresh := {}
-	for action in DEFAULTS:
-		var item = table.get(action)
-		if not item is float or not is_finite(item) or item != floorf(item):
-			return
-		if not allowed(int(item)) or fresh.values().has(int(item)):
-			return
-		fresh[action] = int(item)
-	keys = fresh
+	read_profile(JSON.parse_string(file.get_as_text()))
 
 
 func save() -> bool:
@@ -103,6 +133,8 @@ func save() -> bool:
 		return false
 	var profile := options.duplicate()
 	profile["keys"] = keys
+	profile["buttons"] = buttons
+	profile["assisted_best"] = assisted_best
 	profile["best"] = best
 	file.store_string(JSON.stringify(profile))
 	file.close()
@@ -114,7 +146,7 @@ func save() -> bool:
 
 func label(action: String, keyboard := false) -> String:
 	if not keyboard and scheme == Scheme.PAD:
-		return GLYPHS.get(action,"Stick")
+		return GLYPHS.get(buttons.get(action,-1),"Stick")
 	var code: int = keys[action]
 	if code == KEY_SHIFT:
 		return "Shift"
@@ -151,11 +183,12 @@ func joystick(device: int, connected: bool) -> void:
 	elif device == pad:
 		clear()
 		pad = -1
-		scheme = Scheme.KEYS
+		if scheme == Scheme.PAD:
+			scheme = Scheme.TOUCH if DisplayServer.is_touchscreen_available() else Scheme.KEYS
 
 
 func axes(right := false) -> Vector2:
-	if pad < 0:
+	if pad < 0 or scheme!=Scheme.PAD:
 		return Vector2.ZERO
 	var x := JOY_AXIS_RIGHT_X if right else JOY_AXIS_LEFT_X
 	var y := JOY_AXIS_RIGHT_Y if right else JOY_AXIS_LEFT_Y
@@ -183,8 +216,9 @@ func process(event: InputEvent) -> void:
 				clear()
 			pad = event.device
 			scheme = Scheme.PAD
-			if BUTTONS.has(code):
-				press(id,BUTTONS[code])
+			var action = buttons.find_key(code)
+			if action:
+				press(id,action)
 		else:
 			held.erase(id)
 	elif event is InputEventJoypadMotion and absf(event.axis_value)>.32 and event.axis <= JOY_AXIS_RIGHT_Y:
