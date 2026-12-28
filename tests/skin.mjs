@@ -1,7 +1,7 @@
 /** Compare the dependency-free pose helper with independent Three matrix products. */
 import assert from 'node:assert/strict'
 import { Quaternion, Vector3, Matrix4 } from 'three'
-import { skinErrors, retainKeys } from '../skills/realism-lab/scripts/keys.mjs'
+import { skinErrors, retainKeys, skinBounds } from '../skills/realism-lab/scripts/keys.mjs'
 const close = (a, b) => assert(Math.abs(a - b) < 2e-10, 'Expected ' + a + ' near ' + b)
 const unit = { p: [0, 0, 0], q: [0, 0, 0, 1] },
   point = [1, 0, 0]
@@ -78,6 +78,13 @@ for (let repeat = 0; repeat < 180; repeat++) {
   const a = at(rows[0], rows[2], u),
     b = at(rows[1])
   const expected = a.map((x, i) => x.distanceTo(b[i]))
+  const vertices = marks.map((influences, k) => ({ influences, tolerance: ((k % 3) + 1) * 0.01 }))
+  const bounds = skinBounds(vertices)
+  const all = bounds.flatMap((box) => box.corners)
+  const limits = bounds.flatMap((box) => box.corners.map(() => box.tolerance))
+  const virtual = skinErrors(parents, all, [0, u, 1], rows)
+  const worst = Math.max(...virtual.errors(1, 0, 2).map((d, j) => d / limits[j]))
+  for (const [k, d] of expected.entries()) assert(d / vertices[k].tolerance <= worst + 1e-8)
   close(test.markers(1, 0, 2), Math.max(...expected))
   test.errors(1, 0, 2).forEach((err, i) => close(err, expected[i]))
   test.between(0, 2, u).forEach((p, i) => close(v(p).distanceTo(a[i]), 0))
@@ -85,3 +92,48 @@ for (let repeat = 0; repeat < 180; repeat++) {
 console.log(
   'Skinned probes match 2,340 independent matrix checks, including blended points and split roots.',
 )
+const small = { influences: [mark], tolerance: 2 }
+for (const v of [
+  [],
+  null,
+  [{}],
+  [{ ...small, tolerance: 0 }],
+  [{ ...small, tolerance: Infinity }],
+  [{ ...small, influences: [] }],
+  ...[
+    { joint: -1 },
+    { joint: 0.5 },
+    { point: [0, 0] },
+    { point: [NaN, 0, 0] },
+    { weight: -0.1 },
+    { weight: 0.2 },
+  ].map((candidate) => [{ tolerance: 1, influences: [{ ...mark, ...candidate }] }]),
+])
+  assert.throws(() => skinBounds(v), RangeError)
+const cases = skinBounds([
+  small,
+  {
+    influences: [
+      { ...mark, point: [0, -2, 0] },
+      { joint: 1, point, weight: 0 },
+    ],
+    tolerance: 0.2,
+  },
+])
+assert.equal(cases.length, 1)
+assert.deepEqual(cases[0].low, [0, -2, 0])
+assert.deepEqual(cases[0].high, [1, 0, 0])
+assert.equal(cases[0].corners.length, 4)
+assert.equal(cases[0].tolerance, 0.2)
+const free = skinBounds([
+  {
+    ...small,
+    influences: [
+      { ...mark, weight: 1e-10 },
+      { ...mark, joint: 1, weight: 1 - 1e-10 },
+    ],
+  },
+])
+assert.equal(free.length, 2)
+assert(free.every((b) => b.corners.length === 1))
+console.log('Corner limits cover every blended point for 180 random rigs and the degenerate fixtures.')

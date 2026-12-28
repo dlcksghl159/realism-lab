@@ -15,7 +15,7 @@ const work = clips.map((clip, index) => {
   assert.equal(clip.name, f.name)
   assert.equal(f.channels.length, 40)
   const ticks = new Set(Array.from({ length: 8 * clip.end + 1 }, (_, i) => i / 8))
-  const keys = Array.from(array(f.samplers[0].input), (t) => Math.round(t * rate * 16) / 16)
+  const keys = Array.from(array(f.samplers[0].input), (t) => Math.round(t * rate * 32) / 32)
   for (const [i, x] of keys.entries()) {
     ticks.add(x)
     if (i > 0)

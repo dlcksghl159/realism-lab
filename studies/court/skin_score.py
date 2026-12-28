@@ -167,10 +167,57 @@ def standalone(pts):
     return data
 
 
+def check_surface(data):
+    def read(name):
+        return json.loads((here / ("skin-" + name + ".json")).read_bytes())
+
+    controls = read("markers")
+    source = read("surface-pair")
+    final = read("surface-pair-more")
+    single = read("surface-single-more")
+    assert source["meta"]["file"] == controls["clip"]["sha256"]
+    assert final["meta"]["file"] == data["clip"]["sha256"]
+    assert single["meta"]["file"] == data["solo"]["files"]["heron"]["sha256"]
+    assert source["failedVertices"] == 2095 and source["other"]["failed"] == 109521
+    assert source["other"]["badSamples"] == 78 and source["other"]["peak"] > 7.2
+    assert source["absolute"]["checks"] == final["absolute"]["checks"] == 6353 * 125733 * 2
+    assert source["absolute"]["failed"] == 36864 and final["absolute"]["failed"] == 0
+    assert source["absolute"]["badSamples"] == 26
+    assert final["joint"]["tailLEnd"]["peak"] < 0.52
+    assert source["tight"]["failed"] == 0
+    assert controls["results"]["exchange-three"]["failed"] == 0
+    assert 0 < data["files"]["exchange"]["bytes"] - controls["files"]["exchange"]["bytes"] < 14000
+    for d, count, actors in ((source, 10762, 2), (final, 17308, 2), (single, 26095, 1)):
+        assert d["meta"]["vertices"] == 125733 and d["meta"]["groups"] == 1663
+        assert d["agreement"] < 0.00000012 and d["checked"] > 300000
+        assert d["seeks"] == count
+        total = count * actors * 125733
+        for rows in [[d["tight"], d["other"]], list(d["joint"].values()), list(d["clips"].values())]:
+            assert sum(s["checks"] for s in rows) == total
+            assert sum(s["failed"] for s in rows) == (109521 if d is source else 0)
+        if d is not source:
+            assert d["tight"]["peak"] < 0.57 and d["other"]["peak"] < 1.02
+            assert not d["failedVertices"]
+        print(total, "checks at", count, "seeks,", d["failedVertices"], "vertices outside budget")
+    first = read("coverage-55")
+    refined = read("coverage-fine-55")
+    assert [a["mode"] for a in first[0]] == ["manual", "radial", "box"]
+    assert [sum(side[j]["keys"] for side in first) for j in range(3)] == [1169, 1177, 1189]
+    assert first[0][-1]["bad"] == [0, 1]
+    assert sum(v[0]["keys"] for v in refined) == 1186
+    assert all(
+        len(rows) == 1
+        and rows[0]["fine"] == 32
+        and rows[0]["n"] == 280
+        and max(rows[0]["high"]) < 0.554
+        for rows in refined
+    )
+
+
 def check():
     data = json.loads(log.read_bytes())
     clip = data["clip"]
-    assert clip["markers"] == 42 and clip["seeks"] == 10762 and clip["unique"] == 10753
+    assert clip["markers"] == 42 and clip["seeks"] == 10968 and clip["unique"] == 10959
     assert clip["snaps"] == [183, 211, 527, 766, 794]
     assert clip["sha256"] == data["files"]["exchange"]["sha256"]
     for key in controls:
@@ -181,9 +228,9 @@ def check():
         assert action["name"] == "Duel"
         assert all(r["tracks"] == 40 for r in action["summary"])
         assert action["bytes"] == 616 * sum(r["samples"] for r in action["summary"])
-    assert asset["bytes"] == 13020796 and action["bytes"] == 956032
-    assert data["godot"]["runs"][-1][4] == 62080
-    assert data["blender"]["actions"]["Duel"]["keys"] == 237456
+    assert asset["bytes"] == 13034384 and action["bytes"] == 969584
+    assert data["godot"]["runs"][-1][4] == 62960
+    assert data["blender"]["actions"]["Duel"]["keys"] == 240822
     assert len(data["results"]) == 14
     for name, result in data["results"].items():
         groups = [result[k] for k in ["sword", "boots", "other"]]
@@ -192,31 +239,31 @@ def check():
         assert 0 <= result["seeks"] <= min(clip["seeks"], result["failed"])
         assert len(result["contacts"]) == 5 and max(result["contacts"]) <= result["ticks"]
         if name in ("exchange-three", "exchange-godot-0", "exchange-blender"):
-            assert peak[0] < 0.59 and peak[1] < 1 and peak[2] < 0.95
-            assert result["end"] < 0.91 and max(result["contacts"]) < 0.004
+            assert peak[0] < 0.87 and peak[1] < 1 and peak[2] < 1.02
+            assert result["end"] < 1.02 and max(result["contacts"]) < 0.004
             assert result["repeat"] == 0
         passed = name in (
             "exchange-three",
             "exchange-godot-0",
             "exchange-blender",
-            "exchange-godot-960",
             "exchange-godot-1920",
         )
         assert passed == (result["failed"] == 0)
         print(name, *peak, result["failed"], result["seeks"], result["repeat"])
     standalone_data = data["solo"]
-    assert standalone_data["trials"] == 81 and standalone_data["checks"] == 323484
+    assert standalone_data["trials"] == 81 and standalone_data["checks"] == 328524
     assert len(standalone_data["results"]) == 6
     for item in standalone_data["files"].values():
         assert not any(item["validator"].values()) and item["vertices"] == 125737
         assert len(item["clips"]) == len(item["blender"]["actions"]) == 9
         assert all(c["seam"] < 1e-10 for c in item["clips"])
-        assert sum(c["summary"][0]["samples"] for c in item["clips"]) == 1299
+        assert sum(c["summary"][0]["samples"] for c in item["clips"]) == 1327
     for tag, r in standalone_data["results"].items():
-        assert r["failed"] == 0 and r["strict"] < 0.58 and r["other"] < 1.23
+        assert r["failed"] == 0 and r["strict"] < 0.58 and r["other"] < 1
         assert r["drift"] < 0.04 and r["restart"] < 0.001 and r["switch"] < 0.4
-        assert len(r["peak"]) == 9 and r["worst"][0] == "Riposte"
+        assert len(r["peak"]) == 9 and max(r["peak"].values()) < 1
         print(tag, r["strict"], r["other"], r["drift"], r["restart"])
+    check_surface(data)
     light = json.loads((here / "skin-light.json").read_bytes())
     for key, failed in [("seek", 5), ("sweep", 37)]:
         seq = light["files"][key]

@@ -35,7 +35,7 @@ export async function exchange() {
   const samples = new Set(Array.from({ length: n * 8 + 1 }, (_, i) => i / 8))
   const near = new Set()
   for (const a of new Set(doc.animations[0].samplers.map((v) => v.input))) {
-    const grid = Array.from(array(a), (x) => Math.round(x * rate * 16) / 16)
+    const grid = Array.from(array(a), (x) => Math.round(x * rate * 32) / 32)
     for (const t of grid) samples.add(t)
     for (let i = 1; i < grid.length; i++) {
       const left = grid[i - 1],

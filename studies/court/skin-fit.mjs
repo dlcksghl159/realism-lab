@@ -4,9 +4,8 @@ import { skinErrors } from '../../skills/realism-lab/scripts/keys.mjs'
 import { writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
-export function grid(m, move, from, to, sub) {
-  const marks = probes(m),
-    times = Array.from({ length: Math.round((to - from) * sub) + 1 }, (_, i) => from + i / sub)
+export function grid(m, move, from, to, sub, marks = probes(m)) {
+  const times = Array.from({ length: Math.round((to - from) * sub) + 1 }, (_, i) => from + i / sub)
   const rows = times.map(move.pose)
   const test = skinErrors(
     m.spec.parents,

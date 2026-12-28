@@ -32,6 +32,30 @@ console.assert(skin.markers(1, 0, 2) < 1e-8)
 
 Pin mandatory samples with the fourth argument to `retainKeys`. A stop ratio below one leaves margin for other errors. A strict key budget can stop the search early. Recompute the error on fresh subframes from the actual file, separately on rigid and weighted points. Refit if needed. The helper uses local translation, shortest-path spherical interpolation and linear skinning. It does not model scale, shear, dual quaternions, morphs, cubic splines, constraints or a retargeting pass. Measure those in the receiving runtime. See [rigid clips](keys.md) and [clearance](clearance.md).
 
+## Cover the space between landmarks
+
+A passing blade tip and glove can still leave a coat flapping several millimetres away. For a low-cost screen over a whole linear skin, give [skinBounds](../scripts/keys.mjs) every bind vertex, including accessories and low-weight influences. For each vertex pass `{ influences, tolerance }` with the influence format above. Keep markers at the important contacts for independent import checks.
+
+```js
+import { skinBounds, skinErrors } from './scripts/keys.mjs'
+
+const rest = { p:[0,0,0], q:[0,0,0,1] }
+const verts = [[-0.1,0,0.04], [0.1,0.2,-0.04], [0,0.12,0]].map(point => ({
+  tolerance: 0.002, influences: [{ joint:0, point, weight:1 }]
+}))
+const boxes = skinBounds(verts)
+const corners = boxes.flatMap(b => b.corners)
+const limits = boxes.flatMap(b => b.corners.map(() => b.tolerance))
+const check = skinErrors([-1], corners, [0,1,2],
+  [[rest], [{ ...rest, p:[0.003,0,0] }], [rest]])
+const ratio = (i,a,b) => Math.max(...check.errors(i,a,b).map((d,k) => d/limits[k]))
+console.assert(corners.length === 8 && ratio(1,0,2) > 1.49)
+```
+
+A joint's box encloses every point it affects in that joint's bind space. It gets the strictest tolerance of those points. Every point inside is a weighted average of the corners. At **one time**, a difference of two affine transforms preserves that average. Its length is at most the largest corner displacement. Skin blending takes another weighted average. This bound requires identical bind points and identical, normalized, nonnegative weights. Use a safety margin for conversion and verify the final file. A thin shape or a distant low-weight influence can make a box unnecessarily expensive. A large error at an empty corner does not establish a visible error. Check the nearby vertices before spending more keys.
+
+Re-evaluate **between** the probe times. In the [court test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/skin.md), doubling the sample grid caught an excursion hidden between adjacent samples. For large assets process windows with shared endpoints and pinned contacts. Report the remaining worst times and locations.
+
 ## Check a resampled skeleton in Godot
 
 In the [paired exchange](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/skin.md), Godot 4.8's [runtime importer](https://docs.godotengine.org/en/stable/classes/class_gltfdocument.html) produced 200 keys on the first track at 30 Hz. The source had 621 unevenly spaced keys. Even a uniform 120 Hz import of that particular motion missed a point on the sword by 36 mm between ticks. Try the engine's normal import settings first and measure how many keys you need.

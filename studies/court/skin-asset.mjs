@@ -3,6 +3,7 @@ import { Matrix4 } from 'three'
 import { Asset } from './binary.mjs'
 import { addGuards, character } from './skin-geometry.mjs'
 import { keys, reduce, around } from './skin-tracks.mjs'
+import { select } from './skin-box.mjs'
 import { grid } from './skin-fit.mjs'
 import { names, kit, capture, model, motion, rate, probes } from './skin-source.mjs'
 import { writeFile, mkdir } from 'node:fs/promises'
@@ -95,12 +96,13 @@ export async function create(gear, sides, title) {
   }
   return { asset, add, actions }
 }
-export async function pair(gear, end, limits) {
+export async function pair(gear, end, limits, markers = false) {
   const { ticks, events, snaps, inputs } = capture(end, 'inset')
+  const marks = select(gear.m, markers ? 'manual' : 'box')
   const tracks = limits.map(() => [])
   for (const i of [0, 1]) {
     const u = motion(gear.m, ticks, i)
-    const samples = grid(gear.m, u, 0, end, 16)
+    const samples = grid(gear.m, u, 0, end, markers ? 16 : 32, marks)
     for (const [k, lim] of limits.entries()) {
       const idx = reduce(samples, around(events.map((r) => r.wall)), lim)
       tracks[k].push(keys(samples, idx))
@@ -125,5 +127,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const cases = process.argv.includes('--controls') ? [30, 60, 120, 240, 0.55] : [0.55]
   const end = process.argv.includes('--fit') ? 600 : 794
   await writeFile(new URL('probes.json', kit), JSON.stringify(gear.marks) + '\n')
-  await pair(gear, end, cases)
+  await pair(gear, end, cases, process.argv.includes('--markers'))
 }

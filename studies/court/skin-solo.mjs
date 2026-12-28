@@ -4,6 +4,7 @@ import { actions, pointAt } from '../../web/court/motion.js'
 import { poses } from '../../web/court/poses.js'
 import { neutralFeet, handInFrame, chain, upper } from '../../web/court/rig.js'
 import { gloveTurn } from '../../web/court/grip.js'
+import { select } from './skin-box.mjs'
 import { grid } from './skin-fit.mjs'
 import { keys, reduce, around } from './skin-tracks.mjs'
 import { motion, kit, names, rate } from './skin-source.mjs'
@@ -97,9 +98,9 @@ export function frames({ name, sample, end }) {
   }
   return ticks
 }
-export function action(m, clip) {
+export function action(m, clip, marks = select(m, 'box'), extent = 32) {
   const move = motion(m, frames(clip), 0)
-  const samples = grid(m, move, 0, clip.end, 16)
+  const samples = grid(m, move, 0, clip.end, extent, marks)
   const k = reduce(samples, around(Object.values(clip.markers)), 0.55)
   const result = keys(samples, k)
   const a = samples.test.at(0),
@@ -109,7 +110,9 @@ export function action(m, clip) {
 }
 async function bake() {
   const gear = await prepare()
-  const set = moves().map((c) => action(gear.m, c))
+  const before = process.argv.includes('--markers')
+  const marks = select(gear.m, before ? 'manual' : 'box')
+  const set = moves().map((c) => action(gear.m, c, marks, before ? 16 : 32))
   for (const item of set) console.log(item.clip.name, item.seam, item.result.ticks.length)
   for (const [i, name] of names.entries()) {
     const { asset, add, actions: motions } = await create(gear, [i], name)

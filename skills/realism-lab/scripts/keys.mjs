@@ -283,3 +283,69 @@ export function skinErrors(parents, probes, times, frames) {
     },
   }
 }
+/** Return one group of virtual markers per joint. Feed it the complete skin.
+ * The largest corner displacement bounds an affine point displacement at the
+ * same time. This requires fixed, nonnegative weights summing to one.
+ * Input points are already in each contributing joint's bind space.
+ */
+export function skinBounds(vertices) {
+  if (!vertices || typeof vertices[Symbol.iterator] !== 'function')
+    throw RangeError('Supply the skinned vertices')
+  const boxes = new Map()
+  for (const item of vertices) {
+    const influences = item?.influences,
+      tolerance = item?.tolerance
+    if (
+      !(tolerance > 0) ||
+      !Number.isFinite(tolerance) ||
+      !Array.isArray(influences) ||
+      !influences.length
+    )
+      throw RangeError('Supply a positive tolerance and influences per vertex')
+    let total = 0
+    for (const entry of influences) {
+      if (
+        !entry ||
+        !Number.isSafeInteger(entry.joint) ||
+        entry.joint < 0 ||
+        !tuple(entry.point, 3) ||
+        !Array.from(entry.point).every(Number.isFinite) ||
+        !Number.isFinite(entry.weight) ||
+        entry.weight < 0
+      )
+        throw RangeError('Invalid influence')
+      const { point, joint, weight } = entry
+      if (!weight) continue
+      total += weight
+      if (!boxes.has(joint))
+        boxes.set(joint, { joint, low: Array.from(point), high: Array.from(point), tolerance })
+      const box = boxes.get(joint)
+      for (let i = 0; i < 3; i++) {
+        box.low[i] = Math.min(box.low[i], point[i])
+        box.high[i] = Math.max(box.high[i], point[i])
+      }
+      box.tolerance = Math.min(box.tolerance, tolerance)
+    }
+    if (Math.abs(total - 1) > 1e-5) throw RangeError('Skin weights must sum to one')
+  }
+  if (!boxes.size) throw RangeError('Empty skin')
+  return Array.from(boxes.values())
+    .sort((a, b) => a.joint - b.joint)
+    .map(({ joint, low, high, tolerance }) => {
+      const points = [[]]
+      for (let i = 0; i < 3; i++) {
+        const n = points.length
+        for (let k = 0; k < n; k++) {
+          if (low[i] !== high[i]) points.push(points[k].concat(high[i]))
+          points[k].push(low[i])
+        }
+      }
+      return {
+        joint,
+        low,
+        high,
+        tolerance,
+        corners: points.map((point) => [{ joint, point, weight: 1 }]),
+      }
+    })
+}

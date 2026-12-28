@@ -3,7 +3,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { prepare } from './skin-asset.mjs'
-import { json, parse } from './skin-poses.mjs'
+import { parse } from './skin-poses.mjs'
 import { digest } from './binary.mjs'
 import { motion, kit, capture } from './skin-source.mjs'
 import { moves, frames } from './skin-solo.mjs'
@@ -140,10 +140,12 @@ function record(stats, v, g, info) {
 export async function sweep(solo = false, fresh = false, cut = false) {
   const key = solo ? 'heron' : 'exchange'
   const tag = key + '-' + (fresh ? 'more' : 'sample') + '-bones'
+  const folder = process.argv.includes('--archive') ? new URL('../seed-kit/', kit) : kit
+  const json = async (name) => JSON.parse(await readFile(new URL(name + '.json', folder)))
   const meta = await json(tag)
   const gear = await prepare()
-  const file = await readFile(new URL(key + '.glb', kit))
-  const data = await readFile(new URL(tag + '.bin', kit))
+  const file = await readFile(new URL(key + '.glb', folder))
+  const data = await readFile(new URL(tag + '.bin', folder))
   assert.equal(digest(file), meta.file)
   assert.equal(digest(data), meta.hash)
   const { doc, array } = parse(file)
@@ -159,6 +161,8 @@ export async function sweep(solo = false, fresh = false, cut = false) {
     joint: {},
     clips: {},
     agreement: 0,
+    checked: 0,
+    absolute: summary(),
     seeks: 0,
   }
   const ids = gear.marks.map(({ index }, id) => {
@@ -167,13 +171,16 @@ export async function sweep(solo = false, fresh = false, cut = false) {
     return { id, s: g.s.slice(i, i + 3), q: g.q.slice(i, i + 3), a: g.a, b: g.b, w: g.w }
   })
   const stream = async (name) => {
-    const b = await readFile(new URL(name + '.bin', kit))
+    const b = await readFile(new URL(name + '.bin', folder))
     return new Float32Array(b.buffer, b.byteOffset, b.length / 4)
   }
-  const reference = fresh ? null : await stream(solo ? 'solo-ref' : 'reference')
-  const posed = fresh ? null : await stream(key + '-three')
+  const reference = await stream(solo ? 'solo-ref' : 'reference')
+  const posed = await stream(key + '-three')
   const a = new Float64Array(12),
     b = new Float64Array(12)
+  const main = await json(solo ? 'solo' : 'playback')
+  const lookup = (solo ? main.runs.slice(0, 9) : [main]).map((r) => r.times)
+  let from = 0
   const start = Date.now()
   let total = 0
   for (const run of meta.runs) {
@@ -183,17 +190,30 @@ export async function sweep(solo = false, fresh = false, cut = false) {
       ? [motion(gear.m, ticks, 0)]
       : [motion(gear.m, ticks, 0), motion(gear.m, ticks, 1)]
     const perClip = (stats.clips[name] = summary())
+    const clock = new Map(lookup[run.index].map((t, i) => [t, i + from]))
+    from += lookup[run.index].length
+    const sampled = new Set()
     for (const t of run.times) {
+      const common = t * 8 === Math.round(t * 8) && !sampled.has(t)
+      sampled.add(t)
       let bad1 = false,
         bad2 = false
       for (const [side, u] of motions.entries()) {
         const base = total * source.length
         pack(u.palette(t), source)
-        if (!fresh)
+        if (clock.has(t)) {
+          stats.checked += 21
           stats.agreement = Math.max(
             stats.agreement,
-            check(ids, { source, target: actual, base }, total * 21, reference, posed),
+            check(
+              ids,
+              { source, target: actual, base },
+              (clock.get(t) * motions.length + side) * 21,
+              reference,
+              posed,
+            ),
           )
+        }
         total++
         if (cut && t > 600) continue
         const context = { clip: name, side, t }
@@ -210,24 +230,27 @@ export async function sweep(solo = false, fresh = false, cut = false) {
           const part = (stats.joint[g.label] ??= summary())
           record(part, v, g, context)
           record(perClip, v, g, context)
+          if (common) record(stats.absolute, v, g, context)
           record(g.test ? stats.tight : stats.other, v, g, context)
         }
       }
       if (cut && t > 600) continue
       if (bad1) stats.tight.badSamples++
       if (bad2) stats.other.badSamples++
+      if (common && (bad1 || bad2)) stats.absolute.badSamples++
       if (bad1 || bad2) perClip.badSamples++
       stats.seeks++
       if (stats.seeks % 3000 === 0) console.log(stats.seeks, (Date.now() - start) / 1e3)
     }
   }
   assert.equal(actual.length, total * source.length)
-  if (!fresh) assert(stats.agreement < 0.000001)
+  assert(stats.agreement < 0.000001 && stats.checked > 100000)
   for (const part of Object.values(stats.joint)) {
     delete part.badSamples
     delete part.worst
   }
-  for (const part of [stats.tight, stats.other, ...Object.values(stats.clips)]) delete part.worst
+  for (const part of [stats.tight, stats.other, stats.absolute, ...Object.values(stats.clips)])
+    delete part.worst
   stats.failedVertices = mask.reduce((s, x) => s + x, 0)
   most.sort()
   stats.tails = [0.5, 0.9, 0.95, 0.99, 0.999].map((q) => mm(most[Math.ceil(q * vertices) - 1]))
