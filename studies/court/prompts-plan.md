@@ -20,3 +20,10 @@ If the new rule removes more than half the failed fraction and preserves at leas
 The first 92 routes gave 13,942 probes. Keep `preview` in [coach.js](../../web/court/coach.js) intact for the analog comparison. Require an empty slot. Advise a parry at 39–77 within 2.4 m and a step at 66–107 within 3 m, with a facing and stick direction limit. Require idle for both defences. For a cut allow the parry recovery too. Leave 33 ticks and stay within 2.57 m, or 2.1 m during a possible thrust.
 
 The keyboard step cases already show trouble with the planned coverage criterion. A second step in a row can lead to a miss when standing still would also have worked. Keep that comparison. Separately count successful steps on boundaries where waiting with the stick held would take a hit. Use 80% coverage of these **across all recorded step probes** as a secondary target. Check new failures individually before selecting the shipping rule.
+## Revision after the first analog set
+
+The first analog run found a route with **no attack by tick 650**. We had allowed continued movement before the opponent started. Cap that part of the tape at 240 ticks, stand still until the opponent acts, then restore the scheduled stick. Keep every seed. Seventeen of 144 attacks began at or after 240. The keyboard set reproduced exactly. This setup tests a known attack. It cannot measure whether a player can circle indefinitely.
+
+The original rule failed to keep two thirds of the successful step probes previously prompted. It also found only 875 of 1,184 cases where tapping avoided an otherwise incoming hit. Directions just over the forward threshold accounted for many of the missed cases. The sole bad step on screen was a late forward diagonal. The sole bad cut fell short at almost 2.57 metres.
+
+Freeze `directed` before 144 more routes at seeds 17001–17144. Keep the parry rule, trim the maximum cut gap to 2.53 m, allow a slightly earlier retreat and give the forward diagonal a shorter window. Preserve the original coverage test and the separate 80% step check. Neither measures whether a person can use the time.

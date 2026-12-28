@@ -159,7 +159,7 @@ function gather(route) {
     if (g.number > 1 || (origin !== undefined && !['cross', 'high', 'open'].includes(b.action))) break
     if (b.action && origin === undefined) origin = g.clock.wall
     const t = origin === undefined ? Math.min(-1, g.clock.wall - 96) : g.clock.wall - origin
-    const axes = route.axes(t),
+    const axes = origin === undefined && g.clock.wall >= 240 ? { side: 0, forward: 0 } : route.axes(t),
       edges = origin === undefined ? [] : route.press(t)
     if (origin !== undefined) {
       if (b.hit) break
@@ -180,7 +180,7 @@ function gather(route) {
     tape.push(input)
     g.step(input)
   }
-  assert.notEqual(origin, undefined)
+  assert.notEqual(origin, undefined, route.id)
   return rows
 }
 function save(name, rows) {

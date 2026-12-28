@@ -43,8 +43,24 @@ export function decision(g, { forward = 0, side = 0 } = {}) {
     held: a.age,
     pending: g.reply.pending?.value.cmd || '-',
     dist: gap(a, b),
+    drift: a.vx * Math.cos(a.yaw) - a.vz * Math.sin(a.yaw),
+    push: a.vx * Math.sin(a.yaw) + a.vz * Math.cos(a.yaw),
     forward,
     side,
     incoming: yawAngle(angleTo(b, a) - b.yaw),
   }
+}
+// A diagonal step towards the opponent has a smaller margin than a retreat.
+export function directed(state) {
+  const { key, hero, pending, age, dist, incoming, drift, push, side, forward } = state
+  if (key !== 'slip') return preview(state) && (key !== 'slash' || dist <= 2.53)
+  if (pending !== '-' || hero !== '-' || dist > 3 || Math.abs(incoming) >= 0.42) return false
+  const n = Math.hypot(forward, side)
+  if (n <= 0.23) return age >= (Math.hypot(drift, push) < 0.001 ? 65 : 66) && age <= 107
+  const direction = forward / n
+  if (direction < -0.4) return age >= 59 && age <= 108
+  if (direction <= 0.5) return age >= 64 && age <= 107
+  if (direction <= 0.78) return age >= 65 && age <= 105
+  if (direction <= 0.92) return age >= 71 && age <= 100
+  return false
 }
