@@ -208,6 +208,7 @@ export class Bout {
     hold = 6,
     park = false,
     recovery = 9,
+    matchFoot = true,
     Legs = Walk,
   } = {}) {
     this.practice = practice
@@ -218,6 +219,8 @@ export class Bout {
     this.reply = new Reply(10, policy, 4)
     this.hold = hold
     this.recovery = recovery
+    this.matchFoot = matchFoot
+    this.pendingFeet = []
     this.events = []
     this.ordinal = 0
     this.resultAge = 0
@@ -396,6 +399,10 @@ export class Bout {
       }
     this.previous = this.frames()
     if (!moved) return
+    // A fractional contact froze the legs just before the sole landed.
+    // Release those markers on the first tick that can complete the action.
+    for (const step of this.pendingFeet) this.event('foot', step)
+    this.pendingFeet.length = 0
     const live = this.status === 'fight'
     if (live) {
       begin(a)
@@ -420,7 +427,7 @@ export class Bout {
           const { x, z, yaw } = end
           const velocity = from ? [((x - from.x) * HZ) / age, ((z - from.z) * HZ) / age] : [0, 0]
           // About halfway between the heel and the ball of the foot.
-          this.event('foot', {
+          this.pendingFeet.push({
             npc: f.npc,
             side: i,
             at: [x + 0.036 * Math.sin(yaw), 0, z + 0.036 * Math.cos(yaw)],
@@ -449,6 +456,10 @@ export class Bout {
     }
     const first = claims.filter(Boolean).sort((l, r) => l.phase - r.phase || l.priority - r.priority)[0]
     if (first) this.resolve(first, this.previous, now)
+    if (!this.matchFoot || !first || first.phase >= 1) {
+      for (const step of this.pendingFeet) this.event('foot', step)
+      this.pendingFeet.length = 0
+    }
   }
   image(fraction = 1) {
     return this.frames().map((f, i) => blendFrame(this.previous[i], f, fraction))
