@@ -29,16 +29,29 @@ function rims(side, thin, raised = false, lip = false) {
       capsule(x(124, -204, -23), x(124, -204, 23), 21),
     )
   // A thin rim follows both edges of the flare. Leave the hollow underneath clear.
-  if (lip) for (const z of [-1, 1]) strips.push(capsule(x(6, -110, 117 * z), x(93, -186, 80 * z), 6))
+  if (lip === 'inset')
+    for (const z of [-1, 1]) strips.push(capsule(x(15, -112, 109 * z), x(79, -168, 86 * z), 6))
+  else if (lip)
+    for (const z of [-1, 1]) strips.push(capsule(x(6, -110, 117 * z), x(93, -186, 80 * z), 6))
   return strips
 }
 export const shoulder = Object.fromEntries(
-  ['short', 'rim', 'lift', 'lip'].map((k) => [
+  ['short', 'rim', 'lift', 'lip', 'inset'].map((k) => [
     k,
     {
       ...zones,
-      armourR: rims(-1, k === 'short', k === 'lift' || k === 'lip', k === 'lip'),
-      armourL: rims(1, k === 'short', k === 'lift' || k === 'lip', k === 'lip'),
+      armourR: rims(
+        -1,
+        k === 'short',
+        ['lift', 'lip', 'inset'].includes(k),
+        k === 'lip' || k === 'inset' ? k : false,
+      ),
+      armourL: rims(
+        1,
+        k === 'short',
+        ['lift', 'lip', 'inset'].includes(k),
+        k === 'lip' || k === 'inset' ? k : false,
+      ),
     },
   ]),
 )

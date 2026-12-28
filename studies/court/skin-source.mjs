@@ -22,7 +22,7 @@ export async function model(key = 'guards') {
 }
 export function capture(end = 794, bend = 'carry') {
   const g = new Bout({
-    target: bend === 'ship' ? 'lift' : 'rim',
+    target: bend === 'inset' ? 'inset' : bend === 'lip' ? 'lip' : bend === 'ship' ? 'lift' : 'rim',
     resist: 'firm',
     grasp: true,
     bend: bend !== 'pole',

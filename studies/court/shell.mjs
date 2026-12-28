@@ -7,7 +7,8 @@ import { moving, grid, posesAt, predict, scan } from './armour.mjs'
 import { Vector3 } from 'three'
 import assert from 'node:assert/strict'
 const write = process.argv.includes('--write')
-const hold = process.argv.includes('--hold')
+const inset = process.argv.includes('--inset')
+const hold = process.argv.includes('--hold') || inset
 const lip = process.argv.includes('--lip') || hold
 const fresh = process.argv.includes('--fresh') || hold
 const tune = {
@@ -42,7 +43,7 @@ async function gameSet() {
   for (const tag of labels) {
     const sample = []
     for (let j = 0; j < count; j++) {
-      const id = (hold ? 512 : fresh ? 223 : 0) + j
+      const id = (inset ? 700 : hold ? 512 : fresh ? 223 : 0) + j
       const events = []
       play(
         id,
@@ -82,7 +83,7 @@ async function independent() {
   const rows = []
   let list = grid()
   if (process.argv.includes('--move') || fresh)
-    list = fresh ? moving(1024, hold ? 184321 : 7348074) : moving(768)
+    list = fresh ? moving(1024, inset ? 911240 : hold ? 184321 : 7348074) : moving(768)
   const ref = new URL('../../.local/court/fit-' + list.length + '.json', import.meta.url)
   const cache =
     lip && !hold
@@ -140,7 +141,10 @@ const data = mode === 'play' ? await gameSet() : await independent()
 if (write)
   await writeFile(
     new URL(
-      (lip ? 'lip-' : 'shell-') + mode + (hold ? '-hold' : fresh ? '-fresh' : '') + '.json',
+      (inset ? 'inset-' : lip ? 'lip-' : 'shell-') +
+        mode +
+        (hold ? '-hold' : fresh ? '-fresh' : '') +
+        '.json',
       import.meta.url,
     ),
     JSON.stringify(data) + '\n',

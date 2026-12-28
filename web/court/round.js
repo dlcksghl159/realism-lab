@@ -81,7 +81,8 @@ export class Round {
     this.prompt = null
     const attack = kind === 'streak' ? draw(seed) : this.practice ? attacks[pattern] : undefined
     this.bout = new Bout({
-      target: 'rim',
+      target: 'inset',
+      bend: true,
       resist: 'firm',
       grasp: true,
       practice: this.practice,
