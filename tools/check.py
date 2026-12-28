@@ -112,6 +112,7 @@ CHECKS = (
     "studies/moon/velocity_score.py",
     "studies/moon/exit_score.py",
     "studies/moon/actor_score.py",
+    "studies/moon/bake_score.py",
 )
 
 

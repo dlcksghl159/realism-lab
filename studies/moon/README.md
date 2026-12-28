@@ -102,3 +102,19 @@ node studies/moon/velocity.mjs
 node studies/moon/velocity.mjs --exit
 node studies/moon/actor.mjs
 ```
+
+## Check the exported walk
+
+Use the [plan](bake-plan.md), [ten result sets](bake.json) and [recorded poses](bake-runs.json.gz). The archive holds nine imported clips and the runtime solve. Each row starts with a turn flag and six leg records. The seven measurements are in millionths of a millimetre, listed in the order given in the results. A null reading is inapplicable. Sample number zero starts at time zero and the rate is 960 Hz.
+
+```sh
+python -S studies/moon/bake_score.py
+```
+
+To capture again, install the pinned npm packages with `npm ci --ignore-scripts` and use the NumPy setup above. The export creates local GLBs. The reader compares the loaded poses with the archived values. Pass `--write` to the reader only to make a separate capture. The scorer can also check the digest of each local model.
+
+```sh
+python studies/moon/bake.py
+node studies/moon/bake.mjs
+python -S studies/moon/bake_score.py --models
+```

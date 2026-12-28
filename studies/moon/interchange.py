@@ -65,7 +65,7 @@ def material(k, r, emission):
     return m
 
 
-def export(s, path, model=None, scale=0.01, animation=None):
+def export(s, path, model=None, scale=0.01, animation=None, parents=None):
     model = model or meshes(s)
     data = bytearray()
     doc = dict(
@@ -139,6 +139,13 @@ def export(s, path, model=None, scale=0.01, animation=None):
         doc["nodes"][0]["children"].append(ids[name])
         doc["nodes"].append(node)
         doc["meshes"].append(mesh)
+
+    for child, parent in (parents or {}).items():
+        index = ids[child]
+        doc["nodes"][0]["children"].remove(index)
+        doc["nodes"][ids[parent]].setdefault("children", []).append(index)
+        delta = np.subtract(s.pivots[child], s.pivots[parent])
+        doc["nodes"][index]["translation"] = (delta * scale).tolist()
 
     if animation:
         doc["animations"] = []
