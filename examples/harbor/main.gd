@@ -40,6 +40,7 @@ func _ready() -> void:
 	add_child(signal_light)
 	helm = Helm.new()
 	helm.restore()
+	helm.audio_device = sound.supported
 	var overlay := CanvasLayer.new()
 	add_child(overlay)
 	hud = HUD.new()
@@ -95,6 +96,8 @@ func suspend() -> void:
 	if not is_instance_valid(hud):
 		return
 	helm.clear()
+	game.pending = 0.
+	game.actor.queued = 0.
 	if hud.capture:
 		hud.capture = ""
 		hud.warning = ""

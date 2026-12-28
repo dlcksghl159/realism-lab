@@ -60,5 +60,5 @@ func observe(root: Node) -> void:
 		"keys":input.keys,"bindings":input.buttons,"assisted":game.assisted,"autoBest":input.assisted_best,"held":input.held.values(),"touch":input.owners.values(),
 		"stick":xy(input.thumb),"options":input.options,"best":input.best,
 		"mirror":xy(root.world.mirror.size),"pixels":xy(root.get_window().size),
-		"focused":root.focused,"frozen":root.world.locked,"muted":root.sound.stopped or not root.sound.available
+		"msaa":root.get_viewport().msaa_3d,"driver":AudioServer.get_driver_name(),"focused":root.focused,"frozen":root.world.locked,"muted":root.sound.stopped or not root.sound.available
 	})

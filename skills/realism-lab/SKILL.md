@@ -29,6 +29,7 @@ Read only the relevant pages. Prefer fixing lost information at its source.
 | --- | --- | --- |
 | Goal, retry or tutorial is unclear | Give a fresh player the goal. Observe the first action and first recovery without explaining the controls. | [Game loop and playtest](references/play.md) |
 | Slow response, missed tap, unwanted double action | Separate event, handler, tick, decision and presentation. Replay with a delayed edge. | [Input edges and timing](references/controls.md#carry-a-short-press-to-a-fixed-tick) |
+| The UI reports a miss and then the action succeeds | Track one press through eligibility, expiry, cancellation and consumption. | [Pending commands](references/controls.md#when-a-press-is-still-pending) |
 | A binding is lost or both the menu and player act | Trace the owner and profile for one action, then repeat after cancel and reload. | [Change controls](references/controls.md#change-bindings-safely) |
 | Snags on stairs, slide at corners, jump changes by frame | Log desired movement and actual sweep. Test a slope, edge and moving support. | [Movement](references/play.md#movement-and-collision) |
 | Camera cuts through walls or hides the goal | Plot the near-plane corners and recheck the smoothed pose. | [Camera clearance](references/camera.md) |
@@ -67,6 +68,7 @@ Run scripts relative to this skill directory. Use Python 3.10+ and the project's
 | Tool | Purpose | Extras |
 | --- | --- | --- |
 | `scripts/input.mjs` | Ordered local action timestamps and pause accounting | JavaScript modules |
+| `scripts/intent.mjs` | [Keep one terminal result per interaction](references/controls.md#when-a-press-is-still-pending) | JavaScript modules |
 | `scripts/bindings.mjs`, `scripts/ticks.mjs` | [Conflict checks, fixed ticks and buffered jumps](references/controls.md) | JavaScript modules |
 | `scripts/motor.mjs` | [Sweep and slide a disk on a flat plane](references/controls.md#stop-at-the-surface) | JavaScript modules |
 | `scripts/boom.mjs`, `scripts/lead.mjs`, `scripts/cover.mjs` | [Near-plane clearance, recovery and static coverage](references/camera.md) | JavaScript modules |

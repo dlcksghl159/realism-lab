@@ -28,6 +28,7 @@ var buttons: Dictionary = PAD_DEFAULTS.duplicate()
 var options := {
 	"sound":true, "simple":false, "mirror":true, "guide":true, "invert":false, "assist":false, "swap":false
 }
+var audio_device := true
 var held := {}
 var edges := {}
 var owners := {}
@@ -118,7 +119,17 @@ func read_profile(profile: Variant) -> void:
 	buttons = bindings(profile.get("buttons"),PAD_DEFAULTS,true)
 
 
+func web_profile():
+	return JavaScriptBridge.get_interface("farwaterProfile") if OS.has_feature("web") else null
+
+
 func restore() -> void:
+	var browser = web_profile()
+	if browser:
+		var text = browser.read()
+		if text is String and text.length()<=8192:
+			read_profile(JSON.parse_string(text))
+			return
 	if not FileAccess.file_exists(SAVE):
 		return
 	var file := FileAccess.open(SAVE,FileAccess.READ)
@@ -128,15 +139,19 @@ func restore() -> void:
 
 
 func save() -> bool:
-	var file := FileAccess.open(SAVE,FileAccess.WRITE)
-	if not file:
-		return false
 	var profile := options.duplicate()
 	profile["keys"] = keys
 	profile["buttons"] = buttons
 	profile["assisted_best"] = assisted_best
 	profile["best"] = best
-	file.store_string(JSON.stringify(profile))
+	var text := JSON.stringify(profile)
+	var browser = web_profile()
+	if browser and browser.store(text):
+		return true
+	var file := FileAccess.open(SAVE,FileAccess.WRITE)
+	if not file:
+		return false
+	file.store_string(text)
 	file.close()
 	if OS.has_feature("web"):
 		JavaScriptBridge.force_fs_sync()

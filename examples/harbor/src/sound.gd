@@ -22,6 +22,7 @@ signal fired(clip: String,gain: float)
 var decks := {}
 var available := true
 var stopped := false
+var supported := true
 var motor_gain := -15.
 var step_after := 0.
 var previous_step := 0
@@ -29,6 +30,7 @@ var unlocked := false
 
 
 func _ready() -> void:
+	supported = not OS.has_feature("web") or AudioServer.get_driver_name()!="Dummy"
 	for key in SAMPLES:
 		var output := AudioStreamPlayer.new()
 		output.stream = SAMPLES[key]
@@ -52,7 +54,7 @@ func start() -> void:
 
 
 func gate(allowed: bool, freeze: bool) -> void:
-	available = allowed
+	available = allowed and supported
 	stopped = freeze
 	for output in decks.values():
 		if available:

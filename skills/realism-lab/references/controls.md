@@ -75,6 +75,25 @@ The first window keeps a press before landing. The second grants time after leav
 
 The queue counts late deliveries and clamps them to the next uncommitted tick. It cannot recover a press the device never reported. A batch limit exposes remaining work. Define a recovery policy for sustained overload. Interpolate only when caught up. Keep rollback and server reconciliation in the project's network model.
 
+## When a press is still pending
+
+Trace one attempt by ID. A press near a door might arrive before the post-move reach test succeeds. If it is allowed to wait, a “too far” prompt on that same tick can contradict a later success. Show neutral feedback while it waits. On expiry, explain the actual reason. Compare both the accepted actions and the time to a definite rejection.
+
+```js
+import { Interaction } from './scripts/intent.mjs'
+const use = new Interaction(2)
+const target = 'door-9'
+use.step(70, { target, pressed: true })
+use.step(71, { target })
+const events = use.step(72, { target, ready: true })
+console.assert(events[0].result === 'accepted' && events[0].start === 70)
+use.interrupt(72)
+```
+
+- Create one instance per player and action slot. Supply a stable, unique target ID including its generation. Resolve exactly once per active tick after movement, range, visibility and permissions. Treat a target change as cancellation. Give immediate actions a zero window. Do not queue purchases or destructive interactions by default.
+- The last allowed age is inclusive. Age 2 checks ticks 70–72 and rejects on 73. A new press replaces a waiting one. A rejected old press and a fresh acceptance can share a tick. Keep separate IDs and give the current result priority on screen. Drive each local effect once from acceptance. Networked authority and rollback need their own confirmation rules.
+- Interrupt pending commands in their owners as well as clearing device state. Resume at a new tick. Repeat just before landing, on a lost controller and after a warp. Verify that a fresh press still works. Timeouts can prevent false success messages while making genuine misses feel late. Test both.
+
 ## Stop at the surface
 
 Test a thin post at top speed and a glancing corner. With an XZ disk on a flat surface, a sweep along the displacement catches thin barriers. Expanding a box by the radius on both axes creates square corners that steal space around a post.

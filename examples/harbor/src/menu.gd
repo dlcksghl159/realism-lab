@@ -102,6 +102,9 @@ func select(id: String) -> void:
 		else:
 			capture = id
 	elif page == SETUP:
+		if id=="sound" and not helm.audio_device:
+			warning = "This browser has no audio output."
+			return
 		helm.options[id] = not helm.options[id]
 		write_profile()
 		command.emit("setup")
@@ -313,6 +316,8 @@ func menu() -> void:
 			button(at,box,id,MENU[id])
 		elif id == "back":
 			button(at,box,id,"Back")
+		elif id=="sound" and not helm.audio_device:
+			button(at,box,id,"Audio unavailable","Off",true)
 		else:
 			button(at,box,id,SETTINGS[id],"On" if helm.options[id] else "Off",true)
 	var help := "Get the cell, charge it and light the beacon."

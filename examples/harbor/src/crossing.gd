@@ -92,6 +92,8 @@ func advance(dt: float, direction: Vector3, walk: bool, jump: bool, use: bool, r
 		recover()
 		return
 	cooldown = maxf(0.,cooldown-dt)
+	# A waiting press can still succeed. Reject it only once it expires.
+	var expiring := pending>0. and pending<=dt
 	pending = maxf(0.,pending-dt)
 	if use and cooldown == 0.:
 		pending = .19
@@ -127,5 +129,5 @@ func advance(dt: float, direction: Vector3, walk: bool, jump: bool, use: bool, r
 		last_time = clock
 		cue.emit(["","take","charge","light"][stage])
 		update_range()
-	elif use and cooldown == 0.:
+	elif expiring and pending<=0.:
 		cue.emit("far")

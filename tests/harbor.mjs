@@ -75,7 +75,8 @@ async function keyboard(t) {
   assert.equal(s.warning, '')
   s = await sequence(t, 'Escape', 'ArrowDown', 'Enter', 'Enter')
   assert.equal(s.page, 'Options')
-  assert.equal(s.options.sound, false)
+  if (s.driver === 'Dummy') assert.match(s.warning, /no audio output/)
+  else assert.equal(s.options.sound, false)
   assert.equal(s.muted, true)
   for (const option of ['mirror', 'simple', 'invert', 'guide', 'assist']) {
     s = await t.press('ArrowDown')
@@ -289,6 +290,7 @@ async function recovery(t) {
 }
 
 try {
+  await run('interrupt', interruptions)
   await run('keyboard', keyboard)
   if (engine === 'chromium') {
     await run('pad', controller, {}, fakeController)
@@ -304,4 +306,44 @@ try {
   await run('recovery', recovery)
 } finally {
   await browser.close()
+}
+
+async function interruptions(t) {
+  let s = await t.open()
+  for (const key of ['e', 'Space']) {
+    await timed(t, plan.slice(0, 3))
+    await t.step(49)
+    await t.page.keyboard.down(key)
+    s = await t.step(1)
+    near(s.seconds, 101 / 60)
+    assert(!s.notice.startsWith('Get closer'))
+    s = await t.press('p')
+    assert.equal(s.page, 'Paused')
+    await t.page.keyboard.up(key)
+    await t.page.keyboard.up('w')
+    await t.step(6)
+    s = await t.press('p', 8)
+    assert.equal(s.stage, 0)
+    assert(s.ready)
+    assert.equal(s.jumps, 1)
+    near(s.seconds, 109 / 60)
+    s = await t.press(key)
+    if (key === 'e') assert.equal(s.stage, 1)
+    else assert.equal(s.jumps, 2)
+    s = await sequence(t, 'p', 'ArrowUp', 'Enter')
+    assert.equal(s.stage, 0)
+    await t.step(6)
+  }
+  s = await t.press('e', 12)
+  assert(!s.notice.startsWith('Get closer'))
+  s = await t.step(1)
+  assert.match(s.notice, /Get closer/)
+  await timed(t, plan.slice(0, 3))
+  await t.step(49)
+  s = await t.press('e', 1)
+  assert(!s.notice.startsWith('Get closer'))
+  s = await t.step(3)
+  assert.equal(s.stage, 1)
+  assert.equal(s.notice, 'CELL SECURED')
+  await t.page.keyboard.up('w')
 }

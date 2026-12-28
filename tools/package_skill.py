@@ -41,6 +41,7 @@ CONTENTS = (
     "scripts/hud.py",
     "scripts/ink.py",
     "scripts/input.mjs",
+    "scripts/intent.mjs",
     "scripts/lead.mjs",
     "scripts/light_match.py",
     "scripts/marker.mjs",
