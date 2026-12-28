@@ -38,6 +38,7 @@ CONTENTS = (
     "scripts/gltf_audit.py",
     "scripts/ground.py",
     "scripts/hud.py",
+    "scripts/ink.py",
     "scripts/input.mjs",
     "scripts/lead.mjs",
     "scripts/light_match.py",

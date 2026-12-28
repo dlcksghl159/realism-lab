@@ -55,6 +55,17 @@ For opaque ink, `scrim` estimates the opacity of a black or white plate to put e
 
 Use [text contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) and [Xbox text display guidance](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101) to set targets appropriate to the product. A high ratio cannot establish legibility, comfort or compliance. Check line length, exposure time, apparent size at viewing distance and the ability to act before a prompt vanishes.
 
+## Check the glyphs at display size
+
+A crisp panel with fuzzy hints points to a different test from low contrast. Trace logical units, final transform, glyph atlas, viewport resolution and any scaling after composition. Compare the same crop at native zoom. If the entire panel is soft, check render resolution first. Keep UI out of a downsampled 3D pass when possible.
+
+1. Freeze text, weight, language, baseline, position, hinting and target size. Render an isolated white-on-black mask for the current and proposed glyph settings. Include a small key badge and a dense string. Use the actual output framebuffer and keep margin on every side.
+2. Make a reference by rendering the same outline at four times the linear resolution. Keep the layout fixed. Export the matching larger rectangle. Use grayscale 8-bit PNGs with ink at 255 and background at 0. Use `--ink black` to invert, or `--ink alpha` for independent transparent coverage. A thresholded screenshot loses subpixel coverage.
+3. Run `python scripts/ink.py reference.png current.png trial.png`. It compares summed absolute differences to total reference ink after exact area reduction. Zero is a match. A value above one is possible. Inspect ink ratio (near one preserves total coverage) and the fraction of ink in pixels with 10–90% coverage. A jagged edge can have very little partial ink. Do not optimize that statistic alone.
+4. Inspect the worst crop, the smallest display, a larger backing scale, a different script and a changed font. A displaced baseline can dominate the error. Verify position before changing raster quality. Check glyph cache pressure and first-use stalls separately.
+
+For [Godot custom drawing](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html), test `draw_string` oversampling under the actual draw transform. In a [small WebGL fixture](https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/type.md), a fixed 2 improved 44 of 48 held-out crops. All three labels at 1600 × 900 with device scale 2 got worse. Recheck at the desired size before changing the setting. A raster comparison cannot tell whether a player can read an instruction in time.
+
 ## Finish with a device-only route
 
 Navigate from title to settings, enter a subpanel, cancel a change, resume, lose, retry and return to the title. Test keyboard, controller and touch separately, then switch during a prompt. Check default focus, visible focus after scroll, wrap policy, focus restoration, no command behind a modal and a reliable back path. Check long translated strings, right-to-left text, localized numbers, reduced motion, color-independent cues, muted audio and large text. [Godot focus](https://docs.godotengine.org/en/stable/tutorials/ui/gui_navigation.html) · [Xbox UI navigation](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/112) · [Rebinding](controls.md)
