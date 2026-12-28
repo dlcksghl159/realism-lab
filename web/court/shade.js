@@ -18,6 +18,9 @@ export class SunMap {
       sunClip: value(new T.Matrix4()),
       castInfo: value(new T.Vector4(1 / n, 5 / n, 16, 0.03)),
       enabled: value(1),
+      courtDepth: value(null),
+      courtClip: value(new T.Matrix4()),
+      courtInfo: value(new T.Vector4()),
     })
     this.sources = []
   }

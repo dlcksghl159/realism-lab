@@ -2,7 +2,7 @@ uniform sampler2D sunDepth;
 uniform mat4 sunClip;
 uniform vec4 castInfo;
 uniform float enabled;
-float shadow(vec3 p,vec3 n){
+float figureShadow(vec3 p,vec3 n){
   if(enabled<.5)return 1.;
   float nl=dot(n,sun);
   vec3 a=p+n*(.74+.72*(1.-sat(nl)))*castInfo.y;
@@ -29,4 +29,27 @@ float shadow(vec3 p,vec3 n){
     d=rot*d;
   }
   return result*(1./12.);
+}
+uniform highp sampler2DShadow courtDepth;
+uniform mat4 courtClip;
+uniform vec4 courtInfo;
+float fixedShadow(vec3 p,vec3 n){
+  if(courtInfo.w<=0.)return 1.;
+  float k=1.-sat(dot(n,sun));
+  vec3 a=p+n*mix(.63,1.61,k)*courtInfo.z;
+  vec3 q=(courtClip*vec4(a,1.)).xyz*.5+.5;
+  if(any(lessThan(q,vec3(.002)))||any(greaterThan(q,vec3(.998))))return 1.;
+  q.z-=courtInfo.w*(.52+.34*k);
+  vec2 u=courtInfo.xy;
+  vec2 d=vec2(.69,.28);
+  float sum=texture(courtDepth,q)*.2;
+  sum+=texture(courtDepth,q+vec3(d*u,0.))*.2;
+  sum+=texture(courtDepth,q-vec3(d*u,0.))*.2;
+  d=vec2(-d.y,d.x);
+  sum+=texture(courtDepth,q+vec3(d*u,0.))*.2;
+  sum+=texture(courtDepth,q-vec3(d*u,0.))*.2;
+  return sum;
+}
+float shadow(vec3 p,vec3 n){
+  return fixedShadow(p,n)*figureShadow(p,n);
 }

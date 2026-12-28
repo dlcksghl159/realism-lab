@@ -8,6 +8,8 @@ import clouds from './cloud.glsl'
 import slab from './stone.glsl'
 import outside from './outside.vert.glsl'
 import far from './distance.glsl'
+import heritage from './heritage.glsl'
+import { staticSun } from './static.js'
 
 export async function loadMaps(base, list) {
   const assets = await Promise.all(list.map((k) => map(base, k)))
@@ -76,12 +78,14 @@ export function outdoors(l, model, source, defines = {}, settings = {}) {
 export async function landscape(stage, base, options = {}) {
   const bath = new Bath(stage, options)
   const { lights: l, scene } = stage
-  const [passes, firs, maps] = await Promise.all([
+  const [passes, firs, pavilion, maps] = await Promise.all([
     readAsset(base, 'granite-pass'),
     readAsset(base, 'conifers'),
+    readAsset(base, 'pavilion'),
     loadMaps(base, ['granite', 'chisel', 'patina', 'seal', 'heaven', 'cliff', 'fir']),
   ])
   Object.assign(l, maps, {
+    fire: value(1),
     rain: value(0.89),
     carving: value(1),
     ripples: value(1),
@@ -91,7 +95,14 @@ export async function landscape(stage, base, options = {}) {
   const paving = floor(l)
   const land = outdoors(l, passes, far)
   const pine = outdoors(l, firs, far, { TREE: 1 })
-  scene.add(vault, paving, land, pine)
+  const fixed = staticSun(stage, options.atlas)
+  const hall = fixed.include(outdoors(l, pavilion, shadow + heritage))
+  const theta = 1.967
+  hall.position.set(23.08 * Math.sin(theta), -1.02, 23.08 * Math.cos(theta))
+  hall.rotation.y = theta + Math.PI
+  hall.scale.setScalar(0.958)
+  scene.add(vault, paving, land, pine, hall)
+  fixed.draw()
   bath.excluded.push(paving)
   return {
     bath,
@@ -99,6 +110,8 @@ export async function landscape(stage, base, options = {}) {
     vault,
     land,
     pine,
+    hall,
+    fixed,
     draw(camera) {
       bath.draw(camera)
     },

@@ -1,4 +1,5 @@
 /** Isolated input and contact rehearsal on a plain floor. */
+import { inspect } from './orbit.js'
 import { landscape } from './world.js'
 import { assemble, greybox } from './stage.js'
 import { Bout, HZ, cue } from './bout.js'
@@ -117,13 +118,55 @@ function advance(g) {
       edges: list.splice(0),
     })
 }
+const exhibit = query.get('study')
+let spin = 0.742,
+  zoom = 1,
+  rise = 0.158,
+  pan = null
+if (world && exhibit) {
+  document.querySelectorAll('header,footer,#notice').forEach((e) => (e.style.display = 'none'))
+  canvas.style.cursor = 'grab'
+  canvas.style.touchAction = 'none'
+  canvas.addEventListener('pointerdown', (e) => {
+    canvas.setPointerCapture(e.pointerId)
+    pan = [e.clientX, e.clientY]
+    playing = false
+  })
+  canvas.addEventListener('lostpointercapture', () => (pan = null))
+  canvas.addEventListener('pointermove', (e) => {
+    if (!pan) return
+    spin -= (e.clientX - pan[0]) * 0.008
+    rise = Math.max(0.007, Math.min(1.47, rise + (e.clientY - pan[1]) * 0.006))
+    pan = [e.clientX, e.clientY]
+  })
+  canvas.addEventListener(
+    'wheel',
+    (e) => {
+      zoom = Math.max(0.25, Math.min(1.55, zoom * Math.exp(0.001 * e.deltaY)))
+      e.preventDefault()
+    },
+    { passive: false },
+  )
+}
 function draw(t = 1, dt = 0.016, snap = false) {
   const frames = bout.image(t)
   const camera = director.frame(frames, dt, innerWidth / innerHeight, snap)
   stage.set(frames, bout.clock.wall / HZ)
+  if (world && exhibit) {
+    if (playing) spin += dt * 0.118
+    const near = exhibit === 'bell'
+    inspect(camera, world.hall, {
+      yaw: near ? spin - 0.698 : spin,
+      distance: Math.max(near ? 2.14 : 7, (near ? 4.3 : 13.84) * zoom),
+      rise: near ? rise - 0.126 : rise,
+      focus: near ? 1.52 : 3.16,
+      fov: Math.max(37, Math.min(94, (37 * 1.36) / camera.aspect)),
+    })
+    stage.lights.time.value = performance.now() * 0.001
+  }
   if (world) world.draw(camera)
   else renderer.render(scene, camera)
-  hud()
+  if (!exhibit) hud()
 }
 function loop(time) {
   const elapsed = Math.min(0.083, Math.max(0, (time - previous) / 1000))
