@@ -4,6 +4,14 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [Why did Use work after a rejection?](docks/input.md) | 288 press timings, three feedback rules and six interrupted attempts | Tap just before a moving target comes into range, pause and resume |
+| [What holds the shoe still?](docks/gait.md) | 22,464 sampled times with four gait rules, checked over 3,920 contact intervals | Walk straight, then turn while standing on a sliding or rotating surface |
+| [What makes an arrow flip?](docks/guide.md) | 51,840 layout positions plus a projection study revisiting those positions and adding 77,760 | Pass the camera plane in both directions and reserve the entire arrowhead |
+| [Why are the letters soft?](docks/type.md) | Three font sampling policies and 48 held-out crops | Match the physical size at a different pixel density |
+| [Why is the water showing a submerged beam?](docks/water.md) | 165 classified WebGL frames including a matched-grid control | Clip the mirror pass and recount visible hardware above and below the surface |
+| [Can we afford the mirror?](docks/budget.md) | 24,192 callback intervals and a separate draw-time test of the same size | Repeat on the device, scene and quality tier you actually ship |
+| [Do extra tree layers help during motion?](docks/canopy.md) | 570 masks in the initial test and 1,848 in a follow-up | Move the camera, apply the game’s cutoff and repeat on other trees |
+| [What did the skyline cost?](docks/ridge.md) | Equal triangle counts and six held-out profiles at 4,096 directions each | Check surface error between the eye and the crest |
 | [Where did the ferry go?](landing/transfer.md) | Two controllers, two fault controls and 204 attempts per pass | Drop a centre ray past a ledge, stop at a wall and land on another deck |
 | [Why does the lift jump feel wrong?](landing/) | 1,920 rides and 1,296 jumps on two Godot physics backends | Place the target on the building, then move it onto the descending lift |
 | [Why did that jump disappear?](route/handling.md) | 24,576 swept paths and 142,080 input episodes per method | Change the press phase or hold time, then add delivery delay |
@@ -34,6 +42,8 @@ From the repository root, `python tools/check.py` runs the offline suite. The in
 | Goal | Dependencies | Additional inputs |
 | --- | --- | --- |
 | Recompute summaries and verify the package | Python 3.10+ | None |
+| Play or edit [Farwater](../examples/harbor) | Godot 4.8 | Source, project settings and assets included |
+| Rebuild the [Farwater art and footage](docks) | Separate [generation](docks#build-the-art-from-source) and [recording](docks#recreate-the-footage) steps | Optional survey and CC0 inputs for regeneration |
 | Rebuild [Last Dispatch](route) | Node, Python, NumPy, Pillow, SciPy, Numba, embreex, OpenCV and fontTools | Seven CC0 material sets, or [rescore the samples](route/lighting.md#reproduce-the-comparison) with NumPy alone |
 | Inspect the interactive lab | A local HTTP server and a modern browser | Already built under `docs/` |
 | Run image tools or re-evaluate maps | NumPy and Pillow | Your files or the specified group |

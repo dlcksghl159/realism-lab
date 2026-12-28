@@ -25,5 +25,5 @@ for (const name of files.filter((k) => ['controls.md', 'camera.md', 'hud.md'].in
     examples++
   }
 }
-assert.equal(examples, 6)
+assert.equal(examples, 7)
 console.log(examples, 'examples ran from the skill directory.')

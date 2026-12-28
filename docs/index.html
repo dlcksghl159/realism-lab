@@ -15,11 +15,11 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:description"
-      content="Play Last Dispatch, race a ghost and inspect the camera, the waypoints and the light."
+      content="Play Farwater in Godot. Compare six changes to one lake crossing, then try the techniques in your game."
     />
     <meta
       property="og:image"
-      content="https://dlcksghl159.github.io/realism-lab/media/route/realism-lab.jpg"
+      content="https://dlcksghl159.github.io/realism-lab/media/harbor/realism-lab.jpg"
     />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
@@ -78,21 +78,21 @@
       </div>
     </header>
     <main>
-      <section id="showcase" aria-label="Last Dispatch interactive lighting comparison">
+      <section id="showcase" aria-label="Farwater interactive sunlight comparison">
         <div class="room">
           <img
             id="studio"
-            src="route/dispatch.webp"
-            width="1920"
-            height="1080"
+            src="media/harbor/portrait-b.webp"
+            width="2240"
+            height="1260"
             fetchpriority="high"
-            alt="A small orange delivery robot waits in a sunlit parcel depot."
+            alt="A deckhand in a yellow jacket looks across a mountain lake in Farwater."
           />
           <img
             id="basic"
-            src="media/route/flat.webp"
-            width="1920"
-            height="1080"
+            src="media/harbor/portrait-a.webp"
+            width="2240"
+            height="1260"
             fetchpriority="low"
             alt=""
             aria-hidden="true"
@@ -103,23 +103,26 @@
             <p class="eyebrow"><i></i> Open source agent skill</p>
             <h1>Build 3D games<br />that <em>feel real.</em></h1>
             <p class="intro">
-              Drive a courier through a busy depot. Compare the camera, controls and lighting, then use
-              the same tests in your own game.
+              Leap from a moving boat and light a beacon. See how the controls, camera and light work
+              together, then try the techniques in your game.
             </p>
             <div class="row">
-              <a class="primary btn" href="route/"
-                ><svg><use href="#triangle" /></svg>Play Last Dispatch</a
+              <a class="primary btn" href="harbor/"
+                ><svg><use href="#triangle" /></svg>Play Farwater</a
               >
-              <a class="watch" href="media/route/last-dispatch.mp4"
-                ><span>Watch gameplay</span><small>0:23</small></a
+              <a class="watch" href="media/harbor/farwater.mp4"
+                ><span>Watch film</span><small>0:26</small></a
               >
             </div>
           </div>
           <div class="switch" role="group" aria-label="Compare the same frame with different lighting">
-            <span>Lighting</span>
+            <span>Direct sunlight</span>
             <div>
-              <button data-look="basic" aria-pressed="false">Flat</button
-              ><button data-look="studio" aria-pressed="true">Local</button>
+              <button data-look="basic" aria-pressed="false" aria-label="Hide direct sunlight">
+                Shade</button
+              ><button data-look="studio" aria-pressed="true" aria-label="Show direct sunlight">
+                Sun
+              </button>
             </div>
           </div>
         </div>
@@ -129,44 +132,234 @@
         <div class="label"><b>01</b> Field guide</div>
         <div class="section-title">
           <h2>What feels off?</h2>
-          <p>Pick a symptom. Check one cause at a time.</p>
+          <p>Pick a problem and copy a prompt into your project.</p>
         </div>
         <div class="guide-body">
-          <div class="directory" role="group" aria-label="Common game development problems">
-            <button data-page="controls" aria-pressed="true">
-              My jump never happens.<svg><use href="#next" /></svg>
-            </button>
-            <button data-page="camera" aria-pressed="false">
-              The camera clips through walls.<svg><use href="#next" /></svg>
-            </button>
-            <button data-page="readability" aria-pressed="false">
-              The HUD disappears in sunlight.<svg><use href="#next" /></svg>
-            </button>
-            <button data-page="marker" aria-pressed="false">
-              The marker covers my character.<svg><use href="#next" /></svg>
-            </button>
-            <button data-page="bindings" aria-pressed="false">
-              Remapping breaks a control.<svg><use href="#next" /></svg>
-            </button>
-            <button data-page="contact" aria-pressed="false">
-              Objects float above the floor.<svg><use href="#next" /></svg>
-            </button>
-            <button data-page="surface" aria-pressed="false">
-              Metal looks like plastic.<svg><use href="#next" /></svg>
-            </button>
-            <button data-page="budget" aria-pressed="false">
-              The silhouette pops at a distance.<svg><use href="#next" /></svg>
-            </button>
-            <button data-page="bounce" aria-pressed="false">
-              My room looks flat.<svg><use href="#next" /></svg>
-            </button>
-            <button data-page="history" aria-pressed="false">
-              Moving objects leave trails.<svg><use href="#next" /></svg>
-            </button>
+          <div class="lesson-choices">
+            <div role="group" class="topics" aria-label="Choose a topic">
+              <button data-topic="play" aria-pressed="true" aria-controls="symptoms">Gameplay</button>
+              <button data-topic="ui" aria-pressed="false" aria-controls="symptoms">
+                Camera &amp; UI
+              </button>
+              <button data-topic="world" aria-pressed="false" aria-controls="symptoms">3D world</button>
+              <button data-topic="graphics" aria-pressed="false" aria-controls="symptoms">
+                Rendering
+              </button>
+            </div>
+            <div
+              class="directory"
+              id="symptoms"
+              role="group"
+              aria-label="Common game development problems"
+            >
+              <button
+                data-page="controls"
+                data-group="play"
+                data-still="route/crossing"
+                aria-pressed="true"
+                aria-controls="recipe"
+              >
+                My jump never happens.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="interaction"
+                data-group="play"
+                data-still="harbor/transfer"
+                aria-pressed="false"
+                aria-controls="recipe"
+              >
+                A failed action still works.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="bindings"
+                data-group="play"
+                data-still="harbor/crossing"
+                aria-pressed="false"
+                aria-controls="recipe"
+              >
+                Remapping breaks a control.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="deck"
+                data-group="play"
+                data-still="harbor/shore-b"
+                aria-pressed="false"
+                aria-controls="recipe"
+              >
+                I slide off a moving deck.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="loop"
+                data-group="play"
+                data-still="play/bar"
+                aria-pressed="false"
+                aria-controls="recipe"
+              >
+                Players miss the goal.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="camera"
+                data-group="ui"
+                data-still="route/pairs/pan-78"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                The camera clips through walls.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="readability"
+                data-group="ui"
+                data-still="route/backed"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                The HUD disappears in sunlight.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="marker"
+                data-group="ui"
+                data-still="harbor/marker-a"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                The marker covers my character.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="glyph"
+                data-group="ui"
+                data-still="harbor/crossing"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Small text looks blurry.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="focus"
+                data-group="ui"
+                data-still="route/crossing"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                I get stuck in a menu.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="gait"
+                data-group="world"
+                data-still="harbor/boots-b"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                The feet skate in a turn.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="contact"
+                data-group="world"
+                data-still="ground/mesh-lit"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Objects float above the floor.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="surface"
+                data-group="world"
+                data-still="desk-mapped-sm"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Metal looks like plastic.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="budget"
+                data-group="world"
+                data-still="play/triangles"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                The silhouette pops at a distance.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="skyline"
+                data-group="world"
+                data-still="harbor/basin"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                The skyline loses its shape.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="bounce"
+                data-group="graphics"
+                data-still="lens/table-b-full-16"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                My room looks flat.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="water"
+                data-group="graphics"
+                data-still="harbor/reflection-b"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                The water reflects the wrong thing.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="trees"
+                data-group="graphics"
+                data-still="harbor/trees-b"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Trees shimmer when I move.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="history"
+                data-group="graphics"
+                data-still="motion/cover"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Moving objects leave trails.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="cost"
+                data-group="graphics"
+                data-still="harbor/shore-b"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A cheaper effect is still slow.<svg><use href="#next" /></svg>
+              </button>
+            </div>
+            <img
+              id="lesson-frame"
+              width="1920"
+              height="1080"
+              alt=""
+              src="media/route/crossing.webp"
+              loading="lazy"
+            />
           </div>
           <article aria-live="polite" id="recipe">
             <div class="recipe-title">
-              <span id="chapter">Controls</span><span id="place">01 / 10</span>
+              <span id="chapter">Controls</span><span id="place">01 / 20</span>
             </div>
             <h3 id="question">Where did the press go?</h3>
             <p id="answer">
@@ -205,6 +398,22 @@
           ></a>
         </div>
         <div class="cases">
+          <a class="feature" href="farwater.html">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/harbor/transfer.webp"
+                width="1248"
+                height="702"
+                alt="A deckhand with the battery on the rotating generator platform."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Inside Farwater</h3>
+            <p>
+              Switch cameras mid-jump. Slide between six pairs of frames and see what happens when you
+              press Use just before landing.
+            </p>
+          </a>
           <a class="feature" href="dispatch.html">
             <div class="thumbnail">
               <img
@@ -235,6 +444,22 @@
             <p>
               Stop the shot at 12 mL. Coffee still in the air counts, so release a little early. Switch
               cameras to watch the needle or the cup.
+            </p>
+          </a>
+          <a class="feature" href="farwater.html?view=shore&amp;split=52#compare">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/harbor/basin.webp"
+                width="1600"
+                height="900"
+                alt="Farwater's mountain lake, boats and tree-lined shore in the afternoon sun."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Build a lake in Godot</h3>
+            <p>
+              Look under the pier. Compare a rough waterline with a shoreline map, then turn off boat
+              reflections and remove the trees.
             </p>
           </a>
           <a href="mesh.html">
@@ -411,20 +636,20 @@
         >GitHub <svg><use href="#out" /></svg
       ></a>
     </footer>
-    <dialog aria-label="Last Dispatch gameplay replay">
-      <div><strong>Last Dispatch</strong><button id="dismiss" aria-label="Close film">×</button></div>
+    <dialog aria-label="Farwater in-engine film">
+      <div><strong>Farwater</strong><button id="dismiss" aria-label="Close film">×</button></div>
       <video
         controls
         playsinline
         preload="none"
-        aria-label="A courier jumps the belt, then races the ghost of the first trip across the bridge."
-        poster="media/route/crossing.webp"
+        aria-label="A deckhand boards a boat, charges a cell on a rotating crane and lights a beacon."
+        poster="media/harbor/trailer.webp"
       >
-        <track kind="captions" srclang="en" src="media/route/last-dispatch.vtt" label="English" />
+        <track kind="captions" srclang="en" src="media/harbor/farwater.vtt" label="English" />
       </video>
       <div>
-        <a class="text-link" href="dispatch.html">Inspect the frames</a
-        ><a class="text-link" href="route/"
+        <a class="text-link" href="farwater.html">Compare the cameras</a
+        ><a class="text-link" href="harbor/"
           >Play it <svg><use href="#next" /></svg
         ></a>
       </div>

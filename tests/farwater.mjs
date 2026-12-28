@@ -255,7 +255,12 @@ async function shell() {
   await Promise.all([p.waitForEvent('load'), p.locator('#start').click()])
   assert(!(await p.locator('#start').isDisabled()))
   await p.locator('#start').click()
-  await p.waitForSelector('body.in-game', { timeout: 90000 })
+  await p.waitForSelector('body.in-game,body.error', { timeout: process.env.LAB_URL ? 185000 : 90000 })
+  assert.equal(
+    await p.locator('body').getAttribute('class'),
+    'in-game',
+    await p.locator('#load').textContent(),
+  )
   assert.equal(await p.evaluate(() => document.activeElement.id), 'canvas')
   assert.equal(await p.evaluate(() => window.realismTrace === undefined), true)
   assert(network.some((u) => u.includes('far.wasm.gz')))

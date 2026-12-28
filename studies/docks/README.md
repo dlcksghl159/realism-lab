@@ -97,6 +97,8 @@ node studies/docks/plates.mjs --high
 
 A second run from a separate checkout on the same machine reproduced both event logs, both stereo mixes, the 326 player frames, all 49 cover candidates and all saved still pairs byte for byte. Two of the 768 film frames differed. Comparing decoded RGB at frames 525 and 633 (zero-based) found 3 and 16 changed pixels, respectively, with a maximum channel difference of 9 on a 0–255 scale. The higher-bitrate film file changed. The two site MP4 files matched. Treat the exact match as an observation on this build.
 
+Rebuild the short README edit from the published videos with `python -S studies/docks/teaser.py` and FFmpeg with libwebp. It alternates cameras on the same timeline. Run `node web/identity.mjs` for the repository masthead.
+
 ## Share an editable copy
 
 Run `python -S tools/package_farwater.py` from the repository root. Extract `dist/farwater-godot.zip` and open its `project.godot`. The [packager](../../tools/package_farwater.py) lists the project files explicitly. It includes the licenses, font notices, shaders, resource IDs and import settings. It leaves out local caches and credentials.
@@ -116,4 +118,6 @@ python -m http.server 4178 --bind 127.0.0.1 --directory docs
 
 For a content comparison with the published pack, run `python studies/docks/payload.py --rebuilt .local/docks/public/far.pck` with the optional `zstandard` module installed. Do this before replacing `docs/harbor`. On a fresh import of the ZIP we found 121 identical entries. The remaining 14 scenes matched after decoding and excluding the values of 33 generated node IDs. The [check](payload.py) rejects other changes. Expect differences if you edit the project, use a different engine build or change import settings.
 
-In a second terminal run `node tests/harbor.mjs` for the scripted course and `node tests/farwater.mjs` for the normal-speed launch, photo download, comparisons and films. They target the local server by default. Set `LAB_ENGINE` to `firefox` or `webkit` for another installed Playwright engine. Controller and touch input here are simulated. The tests do not cover physical mobile devices.
+In a second terminal run `node tests/harbor_load.mjs --course` to check the interrupted-download path, `node tests/harbor.mjs` for the scripted course and `node tests/farwater.mjs` for the normal-speed launch, photo download, comparisons and films. They target the local server by default. Set `LAB_ENGINE` to `firefox` or `webkit` for another installed Playwright engine. Controller and touch input here are simulated. The tests do not cover physical mobile devices.
+
+The launcher waits for Play before requesting the two large files. If a transfer stalls for 20 seconds without new data or ends early, it tries that file once more. For an incomplete gzip stream it requests the remaining bytes. A server can also return the entire file. The loader checks the length, signature and, where Web Crypto is available, the digest of the decoded bytes. Progress stays in the current tab. Reloading starts a new session. [The fixture](../../tests/harbor_load.mjs) covers ten simulated transfers and a real crossing after a cut at byte 3,500,117 of the game pack.

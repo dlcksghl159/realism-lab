@@ -72,10 +72,12 @@ From the repository root, check the saved decision and timing records with Pytho
 
 ```sh
 python -S studies/route/filter_scores.py
-python -S studies/route/cost_scores.py --sources --raw
+python -S studies/route/cost_scores.py --raw
 python -S studies/route/archive.py --file depot-samples.zip
 python studies/route/scatter.py --file depot-samples.zip
 ```
+
+To check every recorded source digest, including the versioned npm lock file, run `python -S studies/route/cost_scores.py --sources --raw` in a separate checkout of [v0.7.0](https://github.com/dlcksghl159/realism-lab/tree/v0.7.0). The main branch changes with each release.
 
 [The second implementation](scatter.py) uses double precision and accumulates both ends of each face edge directly. The original uses a single-precision SciPy sparse matrix. Across all methods, directions and groups the largest differences were below 5.2 × 10⁻¹⁰ for means, 3.5 × 10⁻⁸ for p95 and 7.6 × 10⁻⁷ for maxima on this machine. Tiny changes can flip the count of individual regressions. The independent check allows a rounding band of 10⁻⁵ for those comparisons.
 

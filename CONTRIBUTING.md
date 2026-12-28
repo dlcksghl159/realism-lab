@@ -17,6 +17,7 @@ A reading note in [the notebook](docs/notebook.json) needs a unique ID and sourc
 ```sh
 python tools/check.py
 python tools/package_skill.py
+python tools/package_farwater.py
 ```
 
 For web edits install the locked development dependencies. In one terminal run the server, then use a second for the test. Node.js 22 and Python 3.10 were used for this release.
@@ -29,12 +30,15 @@ npm run serve
 
 ```sh
 npm run test:controls
+npm run test:harbor
 npm run test:route
 npm run test:geometry
 npm run test:web
 npm run test:game
 npm run test:studio
 ```
+
+For [Farwater](examples/harbor), open the project in Godot 4.8 or use the [browser build](studies/docks#rebuild-the-browser-game). Verify controls and feedback on a first attempt, a return from pause and a reload. `tests/harbor_load.mjs --course` interrupts the pack and completes a crossing after resuming. `tests/harbor.mjs` uses fixed steps. `tests/farwater.mjs` exercises normal startup, photo export, captioned films, comparisons and the input table. Explain which devices were simulated and which you used in person.
 
 `tests/browser.mjs` checks comparison modes, material scores, search, device widths, the film, and WebGL state including a rendered pixel change. `tests/motion.mjs` checks synchronized seeking, scoring, overlays and small screens. `tests/prop.mjs` opens the original fan, checks that the guard and rotor change the displayed pixels, then closes and reopens it. Set `LAB_GPU=1` to use the full Chromium hardware path on the tested Windows configuration. Set `LAB_URL` to an existing deployment for a read-only smoke test. Some Linux Chromium builds need H.264 support. If unavailable, document any skipped media test.
 

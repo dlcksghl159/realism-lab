@@ -4,6 +4,86 @@ const repo = 'https://github.com/dlcksghl159/realism-lab/blob/main/'
 const guides = repo + 'skills/realism-lab/references/'
 const lessons = {
   controls: null,
+  interaction: [
+    'Interaction',
+    'Is the press still pending?',
+    'A short buffer can keep a press alive until landing. If the interface says “too far” on the first tick, the player can hear a failure and still pick up the item. Give the press a single outcome.',
+    'Trace a Use press from just before landing to its last eligible tick. Count contradictory messages and accidental actions after pause. Report what a real miss costs in time.',
+    'farwater.html?station=0&press=-3#timing',
+    'Move the press through 288 timings',
+  ],
+  deck: [
+    'Movement',
+    'When did the deck stop carrying you?',
+    'Log the final supported tick. At the edge, a capsule can still touch the boat after a ray from its center stops hitting. Check which system applies the last bit of motion.',
+    'Walk straight off a moving platform and jump from its edge. Compare support, relative drift, departure speed and landing position across tick rates and a turn.',
+    repo + 'studies/landing/transfer.md',
+    'Check the last six ticks',
+  ],
+  loop: [
+    'Game design',
+    'What does the player decide first?',
+    'Start at the first meaningful choice. Keep the result visible and the cost of trying again small. A new player’s first attempt can reveal a missing cue that an experienced developer never sees.',
+    'Build one playable decision in this project. Make the goal, outcome and retry clear with the game’s existing art direction. Try success, failure and an interrupted attempt. Leave a short first-play test.',
+    guides + 'play.md#start-with-one-decision',
+    'Build and test a first loop',
+  ],
+  glyph: [
+    'Typography',
+    'Where did the letter lose detail?',
+    'Compare the final display against a higher-resolution text render at the same size. Separate blur in the glyph from a blurry scale-up of the whole interface. Repeat at a different pixel density.',
+    'Capture the smallest key prompt in portrait and landscape at two pixel densities. Compare font rasterization at fixed display size. Report both sharper and worse cases, and check text fit after a rebind.',
+    repo + 'studies/docks/type.md',
+    'See the actual lettering',
+  ],
+  focus: [
+    'Menu navigation',
+    'Where does focus return?',
+    'Open a setting, change a value, cancel and close the menu. Follow the visible focus and the owner of the press at every step. Test disconnect while a stick is held.',
+    'Complete the options flow using only the controller. Restore focus after Back, let a second device recover from disconnect, and check that closing the menu cannot fire a gameplay action.',
+    guides + 'hud.md#finish-with-a-device-only-route',
+    'Try a device-only playthrough',
+  ],
+  gait: [
+    'Animation',
+    'Which surface owns the foot?',
+    'Mark one point on the sole during stance. Track it in the deck’s coordinates while the boat turns. A foot that is perfectly still in world space can slide straight off the support.',
+    'Compare speed-matched strides and a planted foot on a moving platform. Measure local slip through a straight walk and a turn. Check toe-off, a step off the edge and the knee at full extension.',
+    repo + 'studies/docks/gait.md',
+    'Follow a planted boot',
+  ],
+  skyline: [
+    'Terrain',
+    'Can the distant mesh serve the player?',
+    'Move triangles toward the ridgeline and inspect the horizon from several new viewpoints. Then measure how far the surface moved. A convincing silhouette can hide metres of height error.',
+    'Keep the terrain triangle count fixed. Compare the skyline from the landing point and two new viewpoints. Measure walkable surface errors separately before choosing the mesh.',
+    repo + 'studies/docks/ridge.md',
+    'Check the mountain profile',
+  ],
+  trees: [
+    'Foliage',
+    'What changes as the camera passes?',
+    'Take the same two steps past a reference tree and a cheaper version. Measure where coverage changes. More layers can make one silhouette closer while the movement gets worse.',
+    'Compare flat and layered foliage at the actual pixel height. Match alpha cutoffs, scrub a short pan and evaluate still coverage and frame changes separately.',
+    repo + 'studies/docks/canopy.md',
+    'Compare the tree masks',
+  ],
+  water: [
+    'Water',
+    'What can the reflection camera see?',
+    'Color the submerged part of a pier in a diagnostic pass. The mirror camera can pick it up before its ray reaches the water. Keep shadows and the regular view intact when clipping the reflection.',
+    'Check a planar reflection from low, high and oblique views. Isolate submerged geometry and confirm that a clip keeps every visible part above water. Test the regular view and shadow pass too.',
+    'farwater.html?view=reflection&split=45#compare',
+    'Compare both reflections',
+  ],
+  cost: [
+    'Performance',
+    'Which part of the frame got cheaper?',
+    'Replay the same camera and alternate the settings. Measure GPU draw time separately from script work and presentation. A smaller window on a desktop still uses a desktop GPU.',
+    'Record alternating performance samples on a repeatable game route. Compare GPU work, full frame intervals and missed budgets. Include the worst scene, the image tradeoff and any untested hardware.',
+    repo + 'studies/docks/budget.md',
+    'Inspect the paired timings',
+  ],
   camera: [
     'Camera',
     'Can the lens fit through the gap?',
@@ -77,15 +157,27 @@ const lessons = {
     'Scrub the fan footage',
   ],
 }
-const order = Object.keys(lessons)
+const pages = $$('[data-page]')
+const order = pages.map((b) => b.dataset.page)
+const tabs = $$('[data-topic]')
+for (const tab of tabs)
+  tab.onclick = () => {
+    if (tab.getAttribute('aria-pressed') === 'true') return
+    openLesson(pages.find((b) => b.dataset.group === tab.dataset.topic).dataset.page, true, false)
+  }
 lessons.controls = ['chapter', 'question', 'answer', 'prompt'].map((k) => $('#' + k).textContent)
 lessons.controls.push($('#more').href, $('#more').textContent.trim())
 const initial = lessons.controls[3].replace(/\s+/g, ' ').trim()
-function openLesson(id, link = false) {
+function openLesson(id, link = false, scroll = true) {
   if (!Object.hasOwn(lessons, id)) return
   const [chapter, title, answer, prompt, href, label] = lessons[id]
-  for (const button of $$('[data-page]'))
-    button.setAttribute('aria-pressed', String(id === button.dataset.page))
+  const page = pages[order.indexOf(id)]
+  for (const b of tabs) b.setAttribute('aria-pressed', String(page.dataset.group === b.dataset.topic))
+  for (const b of pages) {
+    b.hidden = b.dataset.group !== page.dataset.group
+    b.setAttribute('aria-pressed', String(page === b))
+  }
+  $('#lesson-frame').src = 'media/' + page.dataset.still + '.webp'
   $('#chapter').textContent = chapter
   $('#place').textContent =
     String(order.indexOf(id) + 1).padStart(2, '0') + ' / ' + String(order.length).padStart(2, '0')
@@ -101,6 +193,7 @@ function openLesson(id, link = false) {
     u.hash = 'guide'
     history.replaceState(null, '', u)
     if (
+      scroll &&
       matchMedia('(max-width: 700px)').matches &&
       $('#recipe').getBoundingClientRect().bottom > innerHeight
     ) {
@@ -120,8 +213,8 @@ for (const button of $$('[data-look]'))
       $('#showcase').dataset.mode = name
       $('#description').textContent =
         name === 'basic'
-          ? 'Uniform fill replaces local bounce, reflections and occlusion.'
-          : 'Local light, reflection, occlusion and atmosphere enabled.'
+          ? 'Direct sunlight off. The sky still lights the jacket.'
+          : 'Direct sunlight on. Look at the stripes on the sleeve.'
     } catch {
       $('#description').textContent = 'The comparison image could not be loaded.'
     }

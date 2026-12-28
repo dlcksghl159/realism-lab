@@ -228,7 +228,16 @@ h1 {
 #start svg {
   width: 21px;
 }
+#load .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 #load {
+  font-variant-numeric: tabular-nums;
   font-size: 15px;
   line-height: 1.42;
   font-weight: 600;

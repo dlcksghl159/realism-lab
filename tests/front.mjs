@@ -30,7 +30,7 @@ try {
   assert.equal(await q('html').getAttribute('lang'), 'en')
   assert.equal(
     new URL(await q('.primary').getAttribute('href'), base).pathname,
-    new URL('route/', base).pathname,
+    new URL('harbor/', base).pathname,
   )
   const shot = async (name, fullPage = false) =>
     p.screenshot({
@@ -91,14 +91,23 @@ try {
   await q('[data-look=studio]').click()
   await q('.watch').click()
   await p.waitForFunction(() => document.querySelector('video').currentTime > 0)
-  assert.equal(await q('video').evaluate((e) => e.duration), 23)
+  assert.equal(await q('video').evaluate((e) => e.duration), 25.6)
   assert.equal(await q('video track[kind=captions]').count(), 1)
-  assert.equal(await q('dialog a[href="dispatch.html"]').count(), 1)
+  assert.equal(await q('dialog a[href="farwater.html"]').count(), 1)
   await p.keyboard.press('Escape')
   await q('dialog').waitFor({ state: 'hidden' })
   const prompts = new Set()
+  assert.equal(await q('[data-topic]').count(), 4)
   for (const button of await q('[data-page]').all()) {
+    const group = await button.getAttribute('data-group')
+    if (await button.isHidden()) await q('[data-topic=' + group + ']').click()
     await button.click()
+    assert.equal(await q('[data-page]:visible').count(), 5)
+    assert.equal(await q('[data-topic][aria-pressed=true]').getAttribute('data-topic'), group)
+    await q('#lesson-frame').evaluate((e) => e.decode())
+    assert(
+      (await q('#lesson-frame').getAttribute('src')).includes(await button.getAttribute('data-still')),
+    )
     const prompt = await q('#prompt').innerText()
     assert(prompt.startsWith('$realism-lab '))
     prompts.add(prompt)
@@ -109,9 +118,14 @@ try {
     )
     assert.equal(await p.evaluate(() => navigator.clipboard.readText()), prompt)
   }
-  assert.equal(prompts.size, 10)
-  assert.equal(await q('.cases > a').count(), 10)
-  for (const k of ['mesh.html', 'lens.html', 'dispatch.html', 'play/'])
+  assert.equal(prompts.size, 20)
+  await p.reload()
+  await p.waitForFunction(
+    () => document.querySelector('[data-page=cost]').getAttribute('aria-pressed') === 'true',
+  )
+  assert.equal(await q('#place').innerText(), '20 / 20')
+  assert.equal(await q('.cases > a').count(), 12)
+  for (const k of ['mesh.html', 'lens.html', 'dispatch.html', 'play/', 'farwater.html'])
     assert.equal(await q('.cases a[href="' + k + '"]').count(), 1)
   await q('[data-copy=command]').click()
   await p.waitForFunction(
@@ -123,7 +137,7 @@ try {
   assert.equal(new URL(p.url()).pathname, new URL('lab.html', base).pathname)
   assert.deepEqual(errors, [])
   console.log(
-    'Checked 14 widths, both lighting states, ten prompts, video playback, install and archive links',
+    'Checked 14 widths, both lighting states, twenty prompts, video playback, install and archive links',
   )
 } finally {
   await b.close()

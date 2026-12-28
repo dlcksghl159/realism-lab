@@ -12,7 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 WEB = ROOT / "docs/harbor"
 sys.path.insert(0, str(ROOT / "tools"))
-from package_farwater import SOURCE, members, read
+from package_farwater import SOURCE, members, read  # noqa: E402
 
 
 def entries(data):
@@ -47,7 +47,11 @@ def verify():
     raw = decompress(blob)
     assert sha256(raw).hexdigest() == info["raw"]
     files = entries(raw)
-    expected = {".godot/uid_cache.bin", ".godot/global_script_class_cache.cfg", "project.binary"}
+    expected = {
+        ".godot/uid_cache.bin",
+        ".godot/global_script_class_cache.cfg",
+        "project.binary",
+    }
     for member in members():
         if member.endswith((".gdshader", ".json")):
             expected.add(member)
@@ -62,14 +66,18 @@ def verify():
             elif member.endswith(".import"):
                 assert path.startswith(".godot/imported/" + Path(member).stem + "-")
             else:
-                assert path.startswith(".godot/exported/") and path.endswith("-main.scn")
+                assert path.startswith(".godot/exported/") and path.endswith(
+                    "-main.scn"
+                )
             assert path not in expected
             expected.update((source, path))
     assert set(files) == expected, sorted(set(files) ^ expected)
     for script in ("deck_motor", "bearing", "waypoint"):
         folder = SOURCE if script == "deck_motor" else SOURCE / "src"
         path = script + ".gd"
-        assert (folder / path).read_bytes() == (ROOT / "skills/realism-lab/scripts" / path).read_bytes()
+        assert (folder / path).read_bytes() == (
+            ROOT / "skills/realism-lab/scripts" / path
+        ).read_bytes()
     print(len(files), "pack entries match the project inventory")
     return files
 
@@ -113,12 +121,19 @@ def compare(files, rebuilt):
         assert x[:start] == y[:start] and x[end:] == y[end:], name
         changed += 1
         ids += count
-    print(changed, "scene files differ on disk.", ids, "node ID slots excluded after decoding.")
+    print(
+        changed,
+        "scene files differ on disk.",
+        ids,
+        "node ID slots excluded after decoding.",
+    )
 
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--rebuilt", type=Path, help="Optional fresh far.pck from this project")
+    parser.add_argument(
+        "--rebuilt", type=Path, help="Optional fresh far.pck from this project"
+    )
     args = parser.parse_args()
     files = verify()
     if args.rebuilt:

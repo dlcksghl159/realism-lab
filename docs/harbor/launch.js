@@ -61,15 +61,13 @@ window.farwaterProfile = {
 const label = start.querySelector('span')
 let timeout
 let loading = false,
-  failed = false,
-  transferred = 0,
-  total = 0,
-  lastUpdate = -1
+  failed = false
 function problem(error) {
   if (failed) return
   clearTimeout(timeout)
   console.warn('Farwater could not start', error)
   failed = true
+  for (const controller of pending) controller.abort()
   panel.hidden = false
   document.body.className = 'error'
   meter.hidden = true
@@ -86,40 +84,114 @@ async function get(path) {
   if (!response.ok || !response.body) throw new Error('Missing game resource ' + path)
   return response
 }
-function count(bytes) {
-  transferred += bytes
-  meter.value = Math.min(0.995, transferred / total)
-  const pc = Math.round(meter.value * 100)
-  if (lastUpdate !== pc) {
-    statusText.textContent = pc + '% downloaded'
-    lastUpdate = pc
-  }
+// Progress accounts for the two large files separately. Keep a partial
+// gzip stream in memory while this tab is open. Never persist game data.
+const pending = new Set()
+const progress = []
+let figures, detail
+function showDownload() {
+  if (failed) return
+  const [engine, scene] = progress
+  const fraction = ({ offset, expected, verified }) => (verified ? 1 : Math.min(0.99, offset / expected))
+  const label = (part) => (part.retry ? 'retry' : Math.floor(fraction(part) * 100) + '%')
+  meter.value =
+    (fraction(engine) * engine.size + fraction(scene) * scene.size) / (engine.size + scene.size)
+  const a = 'Engine ' + label(engine),
+    b = 'Scene ' + label(scene)
+  if (figures.data !== a) figures.data = a
+  if (detail.textContent !== b) detail.textContent = b
 }
-async function read(info, signature) {
-  const response = await get(info.path + '?v=' + info.hash.slice(0, 12))
-  const stream = response.body.pipeThrough(
-    new TransformStream({
-      transform(value, controller) {
-        count(value.byteLength)
-        controller.enqueue(value)
-      },
-    }),
-  )
-  const compressed = await new Response(stream).arrayBuffer()
-  const bytes = new Uint8Array(compressed)
-  // Some servers decompress .gz files before they reach fetch.
-  const decoded =
-    bytes[0] === 31 && bytes[1] === 139
-      ? await new Response(
-          new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip')),
-        ).arrayBuffer()
-      : compressed
+function beginDownload(engine, scene) {
+  // Only announce changes of phase. The progress element carries the live value.
+  const wrapper = document.createElement('div')
+  wrapper.setAttribute('aria-hidden', 'true')
+  figures = document.createTextNode('')
+  detail = document.createElement('span')
+  wrapper.append(figures, detail)
+  const voice = document.createElement('span')
+  voice.className = 'sr'
+  voice.textContent = 'Downloading the engine and scene'
+  statusText.replaceChildren(voice, wrapper)
+  for (const file of [engine, scene]) {
+    if (!(file.size > 0 && file.size < file.unpacked && file.unpacked < 40000000))
+      throw new Error('Unexpected game size')
+    progress.push({ size: file.size, expected: file.size, offset: 0, retry: false, verified: false })
+  }
+  showDownload()
+}
+async function read(info, signature, part) {
+  const path = info.path + '?v=' + info.hash.slice(0, 12)
+  // Allow both raw gzip on Pages and servers that decode it for us.
+  let buffer = new Uint8Array(info.size)
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const request = new AbortController()
+    pending.add(request)
+    let idle
+    const watch = () => {
+      clearTimeout(idle)
+      idle = setTimeout(() => request.abort(), 20000)
+    }
+    watch()
+    try {
+      // Ranges refer to the encoded file. Never resume at an offset taken
+      // from a browser-decoded response.
+      const resume = part.offset >= 2 && part.offset < info.size && buffer[0] === 31 && buffer[1] === 139
+      const headers = resume ? { Range: 'bytes=' + part.offset + '-' } : {}
+      const response = await fetch(path, { signal: request.signal, headers })
+      if (!response.ok || !response.body) throw new Error('Game file unavailable')
+      if (response.status === 206) {
+        const expected = 'bytes ' + part.offset + '-' + (info.size - 1) + '/' + info.size
+        if (!resume || response.headers.get('content-range') !== expected)
+          throw new Error('Unexpected game range')
+      } else {
+        part.offset = 0
+        part.expected = info.size
+      }
+      part.retry = false
+      showDownload()
+      const reader = response.body.getReader()
+      for (;;) {
+        const { value, done } = await reader.read()
+        if (done) break
+        if (!value.length) continue
+        watch()
+        if (!part.offset && value[0] !== 31 && buffer.length < info.unpacked)
+          buffer = new Uint8Array(info.unpacked)
+        buffer.set(value, part.offset)
+        part.offset += value.length
+        if (part.offset >= 2)
+          part.expected = buffer[0] === 31 && buffer[1] === 139 ? info.size : info.unpacked
+        if (part.offset > part.expected) throw new Error('Oversized game file')
+        showDownload()
+      }
+      if (part.offset !== part.expected) throw new Error('Incomplete game file')
+      break
+    } catch (error) {
+      request.abort()
+      if (failed || attempt) throw error
+      part.retry = true
+      showDownload()
+    } finally {
+      clearTimeout(idle)
+      pending.delete(request)
+    }
+  }
+  const encoded = part.expected === info.size
+  const decoded = encoded
+    ? await new Response(
+        new Blob([buffer.subarray(0, part.offset)])
+          .stream()
+          .pipeThrough(new DecompressionStream('gzip')),
+      ).arrayBuffer()
+    : buffer.buffer
   assertModule(new Uint8Array(decoded), signature, info.unpacked)
   if (globalThis.crypto?.subtle) {
     const digest = await crypto.subtle.digest('SHA-256', decoded)
     const value = Array.from(new Uint8Array(digest), (v) => v.toString(16).padStart(2, '0')).join('')
     if (value !== info.raw) throw new Error('Incomplete game file')
   }
+  part.verified = true
+  showDownload()
   return decoded
 }
 function assertModule(bytes, signature, length) {
@@ -169,10 +241,11 @@ async function boot() {
   if (!test) throw new SupportError('Enable hardware acceleration and WebGL 2, or watch the run.')
   test.getExtension('WEBGL_lose_context')?.loseContext()
   const { pack } = await (await get('bundle.json' + revision)).json()
-  total = pack['far.wasm'].size + pack['far.pck'].size
+  if (failed) return
+  beginDownload(pack['far.wasm'], pack['far.pck'])
   const [wasm, pck] = await Promise.all([
-    read(pack['far.wasm'], [0, 97, 115, 109]),
-    read(pack['far.pck'], [71, 68, 80, 67]),
+    read(pack['far.wasm'], [0, 97, 115, 109], progress[0]),
+    read(pack['far.pck'], [71, 68, 80, 67], progress[1]),
     runtime(pack['far.js']),
   ])
   if (failed) return

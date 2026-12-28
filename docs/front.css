@@ -15,7 +15,7 @@
   --line: #383935;
   --paper: #faf7ef;
   --ink: #181913;
-  --orange: #ff7043;
+  --orange: #ffb443;
   --muted: #bbbcb4;
   --gutter: max(5.3vw, 24px);
   font:
@@ -46,7 +46,7 @@ button {
   padding: 0;
 }
 :focus-visible {
-  outline: 3px solid #ffb696;
+  outline: 3px solid #ffe099;
   outline-offset: 5px;
 }
 button:disabled {
@@ -182,12 +182,12 @@ nav {
 }
 .room img {
   object-fit: cover;
-  object-position: 55% 40%;
+  object-position: 55% 23%;
 }
 .room:after {
   content: '';
   background:
-    linear-gradient(90deg, #081015f7, #0c1419ed 22%, #0e141bd9 33%, #0e151d91 46%, transparent 59%),
+    linear-gradient(90deg, #061217f2, #061319df 21%, #07171cbd 32%, #08171d71 45%, transparent 59%),
     linear-gradient(0deg, #0b0d0bf3 0, transparent 23%);
 }
 #basic {
@@ -351,10 +351,43 @@ h2 {
   grid-template-columns: 0.85fr 1.25fr;
   gap: clamp(48px, 6vw, 120px);
 }
+.lesson-choices {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(14px, 1.4vw, 26px);
+  border-bottom: 1px solid var(--line);
+}
+.topics button {
+  font-weight: 610;
+  font-size: clamp(14px, 1.08vw, 19px);
+  color: var(--muted);
+  min-height: 46px;
+  border-bottom: 2px solid transparent;
+  letter-spacing: -0.02em;
+}
+.topics button[aria-pressed='true'] {
+  color: var(--paper);
+  border-color: var(--orange);
+}
+#lesson-frame {
+  margin-top: 24px;
+  width: 100%;
+  object-fit: cover;
+  height: clamp(145px, 13vw, 325px);
+  border-radius: 8px;
+}
+.directory [hidden] {
+  display: none;
+}
 .directory {
   display: grid;
   grid-auto-rows: minmax(51px, auto);
-  border-top: 1px solid var(--line);
 }
 .directory button {
   justify-content: space-between;
@@ -392,7 +425,7 @@ h2 {
   color: var(--muted);
 }
 #chapter {
-  color: #ff926e;
+  color: #ffc571;
 }
 h3 {
   font-size: clamp(24px, 2.5vw, 42px);
@@ -424,7 +457,7 @@ code {
 .snippet button {
   gap: 8px;
   font-size: 15px;
-  color: #ff9974;
+  color: #ffc571;
   margin-top: 14px;
   font-weight: 620;
   min-height: 32px;
@@ -575,17 +608,17 @@ dialog span {
   a:hover,
   .snippet button:hover,
   .directory button:hover {
-    color: #ffa583;
+    color: #ffd27f;
   }
   .primary:hover,
   .install:hover {
     color: var(--ink);
     background: var(--paper);
-    box-shadow: 0 2px 0 #ff7542;
+    box-shadow: 0 2px 0 #ffb443;
   }
   .install:hover,
   .switch button[aria-pressed='false']:hover {
-    background: #ffb496;
+    background: #ffd27f;
     color: var(--ink);
   }
   .cases a:hover .thumbnail svg {
@@ -641,7 +674,7 @@ dialog span {
     display: none;
   }
   .room img {
-    object-position: 56% 50%;
+    object-position: 61% 28%;
   }
   .headline {
     width: 58%;
@@ -727,7 +760,7 @@ dialog span {
     height: clamp(298px, 82vw, 478px);
   }
   .room img {
-    object-position: 74% 42%;
+    object-position: 88% 26%;
   }
   .room:after {
     background:
@@ -736,7 +769,8 @@ dialog span {
   }
   .switch {
     top: 14px;
-    right: 0;
+    left: 0;
+    right: auto;
     bottom: auto;
   }
   .switch span {
@@ -802,6 +836,9 @@ dialog span {
     grid-template-columns: 100%;
     gap: 25px;
   }
+  #lesson-frame {
+    display: none;
+  }
   .directory {
     display: flex;
     flex-direction: column;
@@ -863,6 +900,16 @@ dialog span {
   }
   dialog span {
     font-size: 13px;
+  }
+}
+@media (min-width: 701px) and (max-width: 1060px), (max-width: 450px) {
+  .topics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 8px;
+  }
+  .topics button {
+    text-align: left;
   }
 }
 @media (max-width: 390px) {

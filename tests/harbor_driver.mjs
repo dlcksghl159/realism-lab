@@ -72,13 +72,30 @@ export async function setup(browser, opts = {}, init = null) {
     return step(n)
   }
   const wait = async () => {
+    const begin = Date.now()
     if (!stock) await page.locator('#start').click()
     await page
-      .waitForFunction(() => window.realismTrace, null, { polling: 100, timeout: 45000 })
-      .catch((e) => {
-        console.error(errors.slice(0, 5))
+      .waitForFunction(() => window.realismTrace || document.body.classList.contains('error'), null, {
+        polling: 100,
+        timeout: process.env.LAB_URL ? 185000 : 45000,
+      })
+      .catch(async (e) => {
+        console.error(
+          await page.evaluate(() => document.querySelector('#load')?.textContent),
+          errors.slice(0, 5),
+        )
         throw e
       })
+    const result = await page.evaluate(() => ({
+      ready: Boolean(window.realismTrace),
+      message: document.querySelector('#load')?.textContent,
+      files: performance
+        .getEntriesByType('resource')
+        .filter((r) => /far[.](?:pck|wasm)/.test(r.name))
+        .map((r) => [r.encodedBodySize, Math.round(r.duration)]),
+    }))
+    if (process.env.LAB_URL) console.log('Open (ms)', Date.now() - begin, result.files)
+    assert(result.ready, result.message)
     const a = await step(12),
       b = await step(4)
     assert.equal(b.tick - a.tick, 4, 'Expected one physics tick per released browser frame')

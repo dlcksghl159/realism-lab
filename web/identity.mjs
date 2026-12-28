@@ -16,7 +16,7 @@ try {
   })
   assert.deepEqual(errors, [])
   const shot = await page.screenshot({
-    path: fileURLToPath(new URL('../docs/media/route/realism-lab.jpg', import.meta.url)),
+    path: fileURLToPath(new URL('../docs/media/harbor/realism-lab.jpg', import.meta.url)),
     quality: 94,
   })
   assert(shot.length > 70000 && shot.length < 1000000)
