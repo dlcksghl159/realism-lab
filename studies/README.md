@@ -4,6 +4,9 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [Can you solve a puzzle from what you see?](tea/) | 24 combinations of stock and visible information, an independent count and [a rule that breaks](tea/variety.md) | [Turn over the last order](https://dlcksghl159.github.io/realism-lab/teahouse/#order) |
+| [Does the cup look right in motion?](tea/optics.md) | 60 Cycles frames, [fitted supports](tea/placement.md), [a visible landing](tea/pouring.md) and [two readers](tea/kit.md) | [Orbit and compare materials](https://dlcksghl159.github.io/realism-lab/tea/?inspect&compare) |
+| [What changes when you have one button?](tea/switch.md) | Four services with recovery, [larger text](tea/lettering.md) and [first-use timing](tea/stalls.md) | [Read and play at your own pace](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) |
 | [Does the piston stay attached after import?](line/transfer/) | 737 times per clip, a [three-key control](line/transfer/paths.md) and [23 model readbacks](line/transfer/materials.md) | [Stop the wheel and change clips](https://dlcksghl159.github.io/realism-lab/bench/?camera=piston) |
 | [Can an effect survive one more lap?](line/cycle.md) | [Six paired views](line/film.md), eight camera positions in the loop test and [a separate event check](line/events.md) | [Watch the water and the steam together](https://dlcksghl159.github.io/realism-lab/line/?tour=bridge) |
 | [What counts as the same move?](line/) | [Level graph](line/puzzles.md), [touch targets](line/controls.md) and [the state history](../tests/turns.mjs) | Play a job on the [map](https://dlcksghl159.github.io/realism-lab/line/?map) and undo in motion |

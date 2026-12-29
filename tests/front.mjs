@@ -129,6 +129,7 @@ try {
   await p.keyboard.press('Escape')
   await q('dialog').waitFor({ state: 'hidden' })
   assert.deepEqual(await q('.game').evaluateAll((a) => a.map((e) => e.getAttribute('href'))), [
+    'tea/',
     'line/',
     'pixel/',
     'court/',
@@ -164,7 +165,7 @@ try {
   }
   await p.setViewportSize({ width: 1280, height: 800 })
   const prompts = new Set()
-  assert.equal(await q('[data-topic]').count(), 9)
+  assert.equal(await q('[data-topic]').count(), 12)
   for (const button of await q('[data-page]').all()) {
     const group = await button.getAttribute('data-group')
     if (await button.isHidden()) await q('[data-topic=' + group + ']').click()
@@ -185,14 +186,17 @@ try {
     )
     assert.equal(await p.evaluate(() => navigator.clipboard.readText()), prompt)
   }
-  assert.equal(prompts.size, 54)
+  assert.equal(prompts.size, 72)
   await p.reload()
   await p.waitForFunction(
     () => document.querySelector('[data-page=parry]').getAttribute('aria-pressed') === 'true',
   )
-  assert.equal(await q('#place').innerText(), '54 / 54')
+  assert.equal(await q('#place').innerText(), '72 / 72')
+  for (const url of ['teahouse/', 'teahouse/#order', 'tea/?inspect&compare'])
+    assert.equal(await q('.tea-callout a[href=\"' + url + '\"]').count(), 1)
   assert.equal(await q('.cases > a').count(), 24)
-  for(const url of ['bench/','bench/?camera=piston','bench/#kit'])assert.equal(await q('.bench-callout a[href="'+url+'"]').count(),1)
+  for (const url of ['bench/', 'bench/?camera=piston', 'bench/#kit'])
+    assert.equal(await q('.bench-callout a[href="' + url + '"]').count(), 1)
   for (const k of [
     'frame/',
     'pick/',
@@ -220,7 +224,7 @@ try {
   await q('[data-install=terminal]').click()
   assert.equal(
     await q('#command').textContent(),
-    'npx skills add dlcksghl159/realism-lab/skills/realism-lab --agent codex',
+    'npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab --agent codex',
   )
   await q('[data-copy=command]').click()
   await p.waitForFunction(
@@ -228,7 +232,10 @@ try {
   )
   assert.equal(await p.evaluate(() => navigator.clipboard.readText()), await q('#command').textContent())
   await q('[data-install=codex]').click()
-  assert.match(await q('#command').textContent(), /^\$skill-installer install https:/)
+  assert.equal(
+    await q('#command').textContent(),
+    '$skill-installer install https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab',
+  )
   await q('#search').fill('art direction')
   await q('#search').press('Enter')
   await p.waitForURL('**/library/**')
@@ -239,7 +246,7 @@ try {
   assert.deepEqual(errors, [])
   console.log(
     engine +
-      ' 14 widths, 7 games, render switch, 54 prompts, film and captions, both installs and library search',
+      ' 14 widths, 8 games, render switch, 72 prompts, film and captions, both installs and library search',
   )
 } finally {
   await b.close()

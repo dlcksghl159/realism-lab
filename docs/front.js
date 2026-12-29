@@ -381,6 +381,150 @@ const lessons = {
     'sight.html#pursuit',
     'Race four pursuit rules',
   ],
+  wager: [
+    'Information',
+    'Could the player know?',
+    'Find two starts with the same visible clues and different winning moves. Reveal just one clue. See if it separates the two cases at the moment of commitment.',
+    'Find one choice in this project that can feel like a guess. Compare the legal moves and the information the player has at commitment. Try one extra clue and replay both outcomes without a hint.',
+    'teahouse/#order',
+    'Choose Bori’s first cup',
+  ],
+  shortage: [
+    'Inventory',
+    'What needs to be kept?',
+    'Two recipes may allow the same substitutes. Check what the group needs after a purchase. Subtracting one allowance from every bin at once can spend the same option twice.',
+    'Reproduce one crafting or shopping decision that blocks the next task. Find the smallest group competing for the remaining items. Show the shortage before payment, then try an alternative and a refund.',
+    guides + 'inventory.md',
+    'Explain a stock conflict',
+  ],
+  practice: [
+    'Generation',
+    'What changed in the plan?',
+    'Keep the first meaningful decision. Group variants that differ only by interchangeable names or order. Test how quickly the next set of levels repeats those decisions.',
+    'Compare my level generator at three scales. Count unique seeds, unique play spaces and unique decisions under explicit rules. Check one false match. Compare a history-based selector with independent draws and show the change in difficulty.',
+    guides + 'variety.md',
+    'Build a practice cycle',
+  ],
+  tactic: [
+    'Strategy',
+    'Where does the shortcut break?',
+    'Try a simple rule with visible information. Separate a strict preference for the wrong move from a tie. Keep following the rule all the way to the outcome.',
+    'Write down a shortcut a player could use in this game. Compare it with checked solutions on small cases. Trace the first irreversible error. Change one constraint and show me a case that defeats the shortcut fairly.',
+    repo + 'studies/tea/variety.md',
+    'Look for a counterexample',
+  ],
+  promise: [
+    'Story',
+    'Who remembers the favor?',
+    'Carry one small choice into a later encounter. Give the response an author, a reason to remember and a visible detail that changes. Check what happens on replay.',
+    'Make one earlier choice matter in a later encounter. Keep both paths playable. Trace what the character can know, test undo and replay, then load an older save with no choice recorded.',
+    guides + 'stories.md',
+    'Plan a callback',
+  ],
+  invite: [
+    'Save data',
+    'When is it safe to switch?',
+    'Start a shared challenge over an unfinished one. Cancel, refresh and check the actual save. Accept and refresh again. Look for lost inventory, duplicated rewards or a repeated start.',
+    'Test entering an invitation or replay over an unfinished level. Compare cancel and accept through a reload, a repeated link and a bad ID. Keep the old checkpoint until the new start is accepted.',
+    guides + 'history.md',
+    'Protect the checkpoint',
+  ],
+  switch: [
+    'Input access',
+    'Can one button reach the ending?',
+    'Walk the real route from launch through a bad choice and recovery. Include settings, reading time and exit. Check the held press when the next menu appears.',
+    'Make the main route playable with one button in this project. Include failure, undo, changed settings and the last screen. Test a held press and interrupted focus. Report simulated coverage and what still needs a person.',
+    'tea/?scan&still',
+    'Play with Space',
+  ],
+  large: [
+    'Text size',
+    'What moves when type grows?',
+    'Use the smallest target display. Increase text size, then line and word spacing. Separate the parts that should grow, stack or scroll. Keep the current action visible.',
+    'Test the smallest supported display with larger text and long translated labels. Reflow one crowded screen while keeping the active value, consequence and way back together. Check keyboard and touch.',
+    'tea/?read&still',
+    'Open the large print view',
+  ],
+  paperink: [
+    'Contrast',
+    'Where does the image get bright?',
+    'Sample the background directly under the letters. Keep the same camera, pose and wording. Try a local shadow, stronger ink or a small backing and inspect the next view too.',
+    'Find a moment where moving scenery hides an instruction. Measure the background behind the glyphs if possible. Compare two local fixes at the same camera time, then retest an unedited scene and disabled controls.',
+    'teahouse/#ink',
+    'Flip between the two screens',
+  ],
+  reader: [
+    'Reading',
+    'Who sets the pace?',
+    'Give longer text a stable reading state. Stop the scan while reading. Reveal the next section without skipping and let the player restart at the current control.',
+    'Trace the longest message, scroll, skip and resume in this game. Let me control reading speed with my existing input. Check focus after opening settings, returning and finishing the last line.',
+    repo + 'studies/tea/switch.md',
+    'Follow the complete route',
+  ],
+  quiet: [
+    'Motion',
+    'Which cue should survive?',
+    'Separate camera travel, flashing effects and time pressure. Hold the camera steady first. Check that the player can still spot the consequence, interruption and recovery.',
+    'Add a reduced-motion route to one existing sequence. Keep decisions and cues intact when the camera stops or a transition is skipped. Test switching mid-action, pausing and retrying with sound off.',
+    guides + 'access.md',
+    'Plan a comfortable alternative',
+  ],
+  words: [
+    'Hearing',
+    'Can I act in time when muted?',
+    'Identify what the sound communicates. Show the necessary cue at its original time and avoid giving away information through a wall. Check two overlapping warnings.',
+    'Reproduce one timed warning with sound muted. Preserve identity, urgency and direction where relevant. Compare the time left to act, caption collisions and the behavior behind cover.',
+    'echo.html',
+    'Listen from both sides',
+  ],
+  seating: [
+    'Placement',
+    'What touches first?',
+    'Choose the direction of placement. Project the supporting surface and the underside into the same plane. Find the first contact and recheck on the mesh the game uses.',
+    'Seat a loose prop on a curved surface in this scene. Compare a pivot placement and a triangle contact fit. Show the contact from a low angle. Check the exported mesh, a simpler LOD and whether the pose could tip.',
+    repo + 'studies/tea/placement.md',
+    'Fit a prop to a curved dish',
+  ],
+  jet: [
+    'Physical cues',
+    'When should the splash start?',
+    'Separate release, flight and arrival. Track how much has left, reached the container and remains in the air. Place the sound at contact. Try skipping the effect mid-flight.',
+    'Follow one moving effect from release to impact in my game. Keep the timing of the visible path, sound and amount received consistent. Check pause, slow playback, a missed target and skipping without paying twice.',
+    repo + 'studies/tea/pouring.md',
+    'Follow a stream into the cup',
+  ],
+  fold: [
+    'Blend shapes',
+    'Did the normals turn inward?',
+    'At one bad frame, compare imported vertex positions and surface directions. A good fit can still leave the renderer shading from a poor base mesh.',
+    'Inspect a deforming object after export. Compare positions and normals in the source and target engine at the same times. Try a different base pose if appropriate. Check the nearest view, two times between keys and the cost.',
+    'teahouse/#stream',
+    'Examine the highlight',
+  ],
+  joints: [
+    'Animation',
+    'Which keys protect the joint?',
+    'Mark matching sockets in both parts. Sample between imported keys and at full speed. Protect the times that matter and check again through a full loop.',
+    'Reduce a rigid animation in this project without losing a contact. Compare all keys, automatic reduction and a few protected events in the actual destination. Report the worst gap and the frame it occurs on.',
+    'bench/?camera=piston',
+    'Stop the wheel at the joint',
+  ],
+  flare: [
+    'Materials',
+    'Which surface cue helps?',
+    'Lock the camera, lighting and exposure. Compare a smooth surface with the small-scale detail at game distance. Make the same move under a different light.',
+    'Separate color, roughness, normal detail and reflection in the material that draws the most attention. Keep exposure fixed. Show a comparison at game distance, in motion and under a second light.',
+    'tea/?inspect&compare',
+    'Move the material divider',
+  ],
+  warmup: [
+    'Frame pacing',
+    'What happened just this once?',
+    'Measure first use on a cold start. Mark the animation, shader preparation and UI change. Try them separately and together. Include any delay moved to launch.',
+    'Capture the first use and the next use of one frame hitch. Follow the worst gap into the game, UI and rendering work around it. Compare two likely causes separately. Report startup and memory costs alongside frame timing.',
+    'teahouse/#timing',
+    'Compare four preparations',
+  ],
   swing: [
     'Hit detection',
     'What did the test sweep?',
@@ -532,7 +676,7 @@ for (const button of $$('[data-install]'))
     const cli = button.dataset.install === 'terminal'
     for (const el of $$('[data-install]')) el.setAttribute('aria-pressed', String(el === button))
     $('#command').textContent = cli
-      ? 'npx skills add dlcksghl159/realism-lab/skills/realism-lab --agent codex'
+      ? 'npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab --agent codex'
       : codexCommand
     $('#method').textContent = cli
       ? 'Run from your project root with Node 22.20 or later. Change the agent flag for another client.'
@@ -579,7 +723,7 @@ modal.onclose = () => {
   video.removeAttribute('src')
   video.load()
 }
-// A scrollable shelf keeps all seven links reachable with touch, keyboard or a pointer.
+// A scrollable shelf keeps all eight links reachable with touch, keyboard or a pointer.
 const rail = $('#rail')
 const ends = () => {
   $('#back').setAttribute('aria-disabled', String(rail.scrollLeft < 2))

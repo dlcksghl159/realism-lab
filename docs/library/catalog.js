@@ -89,12 +89,12 @@ export const guides = {
 }
 
 // The related project is a way to explore the topic. A note is a proposed test.
-export const exampleArt = (path) => (path.startsWith('tea/') ? '../' : '../media/') + path
+export const exampleArt = (path) => '../media/' + path
 
 export const examples = {
-  'tea/': ['Serve a cup at Yuja House', 'tea/art/house.webp'],
-  'tea/?scan': ['Play with one switch', 'tea/art/house-bloom.webp'],
-  'tea/?inspect': ['Inspect the tea service', 'tea/art/house-mint.webp'],
+  'tea/': ['Serve a cup at Yuja House', 'tea/counter.webp'],
+  'tea/?scan': ['Play with one switch', 'tea/switch.webp'],
+  'tea/?inspect': ['Inspect the tea service', 'tea/drop.webp'],
   'court/': ['Parry in The Lacquer Court', 'line/court.webp'],
   'line/': ['Play The Orchard Line', 'line/rail.webp'],
   'pick/': ['Pick a moving target', 'line/pick.webp'],
