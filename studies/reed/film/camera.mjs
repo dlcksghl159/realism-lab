@@ -40,15 +40,21 @@ export function movie(w, h) {
       grade = 1,
       diameter = 0.29,
       gem = 0,
+      connected = true,
+      hardCamera = false,
     } = {},
   ) {
     const shot = take(frame)
-    const amount = (degrees ?? point(shot, frame).degrees) / 360
+    const amount = (degrees ?? point(shot, frame, 0, connected).degrees) / 360
     const series = schedule(n, ticks, { order, turn, jitter })
     lights.value = diameter
     lens.reset()
     for (const { fraction, points } of series) {
-      const state = match(point(shot, frame, amount * fraction))
+      const pose = point(shot, frame, amount * fraction, connected)
+      // Isolate the camera change by holding source time and shutter fixed.
+      const state = match(
+        hardCamera ? { ...point(shot, frame, amount * fraction, false), time: pose.time } : pose,
+      )
       for (const [i, position] of points.entries()) {
         lens.sample({ ...state, ...position, reusePose: i > 0, gem })
       }

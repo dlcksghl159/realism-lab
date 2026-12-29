@@ -12,9 +12,11 @@ const flag = (key, fallback) =>
 const folder = flag('out')
 if (!folder) throw Error('Supply --out=path/to/frames')
 const preview = args.includes('--preview')
-const [w, h, skip] = preview ? [960, 540, 2] : [1920, 1080, 1]
-const n = Number(flag('samples', preview ? 72 : 384))
-const ticks = Number(flag('poses', preview ? 12 : 48))
+const contact = args.includes('--study')
+if (preview && contact) throw Error('Choose preview or study')
+const [w, h, skip] = contact ? [704, 396, 1] : preview ? [960, 540, 2] : [1920, 1080, 1]
+const n = Number(flag('samples', contact ? 96 : preview ? 72 : 384))
+const ticks = Number(flag('poses', preview || contact ? 12 : 48))
 if (!Number.isInteger(n) || !Number.isInteger(ticks) || n <= 0 || ticks <= 0 || n % ticks)
   throw Error('Check the sample counts')
 const start = Number(flag('start', 0)),
@@ -53,6 +55,8 @@ const settings = {
   fps: fps / skip,
   gpu,
   grade: 2,
+  connected: !args.includes('--unjoined'),
+  hardCamera: args.includes('--hard-camera'),
   diameter: 0.3,
   gem: 3.15,
   build: createHash('sha256').update(outputFiles[0].contents).digest('hex'),
