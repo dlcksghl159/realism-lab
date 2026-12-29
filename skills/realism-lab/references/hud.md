@@ -62,6 +62,8 @@ The [Farwater sweep](https://github.com/dlcksghl159/realism-lab/blob/main/studie
 
 ## Check the background under the letters
 
+For an initial spot check, [open two captures offline](direction.md#compare-screenshots-offline). Use the mask procedure below when you need to know where a whole label fails.
+
 Capture the darkest and brightest views, particles, camera motion and the enlarged interface. For flat, solid text over scenes, keep the plate and remove only the glyphs. Export a background image and an 8-bit grayscale coverage mask at the same size. Alternatively make two more renders with all text forced to solid black and white, shadows off. Freeze time, history, exposure, dithering, resolution and animations. Keep different inks in non-overlapping mask regions or isolate a pass per ink.
 
 Save this as `labels.json` beside the images. Use your own rectangle in capture pixels from the top left, in the order X, Y, width, height. For paired renders replace `"mask":"ink.png"` with `"black":"black.png","white":"white.png"`.

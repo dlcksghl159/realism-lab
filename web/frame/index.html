@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src blob: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#191a1c" />
+    <title>Frame Check · Inspect game screenshots | Realism Lab</title>
+    <meta
+      name="description"
+      content="Try a one-pixel outline, compare two game captures, and inspect color, shape and contrast in your browser. Your screenshots stay on your device."
+    />
+    <meta property="og:title" content="Frame Check · Realism Lab" />
+    <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/pixel/postcard.png" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff6333' d='M1 1h9v4H5v5H1zm22 0h-9v4h5v5h4zM1 23h9v-4H5v-5H1zm22 0h-9v-4h5v-5h4zM9 9h6v6H9z'/%3E%3C/svg%3E"
+    />
+    <style>
+      /* layout */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <h1>
+          <a id="home" aria-label="Realism Lab home" href="https://dlcksghl159.github.io/realism-lab/"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m2 6 10-5 10 5v11l-10 6-10-6zm0 0 10 6 10-6M12 12v11M7 3.5l10 5.6" /></svg
+            >Realism Lab</a
+          ><span aria-hidden="true">/</span>Frame Check
+        </h1>
+        <div class="actions">
+          <button id="reset" aria-label="Reset demo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6" /></svg
+            ><span id="resetText">Reset demo</span>
+          </button>
+          <button class="primary" id="open">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 15v5h18v-5M12 4v12m-6-6 6-6 6 6" /></svg
+            >Open images
+          </button>
+          <input id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden />
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="load" role="status" aria-live="polite"></div>
+      <noscript>Turn on JavaScript to open images and compare samples locally.</noscript>
+      <section class="workspace" aria-label="Image comparison">
+        <div class="desk">
+          <div class="tray">
+            <div class="file">
+              <h2 id="name">Rooftop Post</h2>
+              <span id="dimensions">320 × 180</span>
+            </div>
+            <div role="group" class="seg" id="tabs" aria-label="Compare images"></div>
+          </div>
+          <div id="mat">
+            <div id="drawing">
+              <canvas
+                id="image"
+                width="320"
+                height="180"
+                aria-label="Game image. Set the active point here or use the coordinate controls."
+                role="img"
+              ></canvas>
+              <div id="markers" hidden aria-hidden="true"><i>A</i><i>B</i></div>
+            </div>
+          </div>
+          <div class="tools">
+            <div class="seg" id="filters" role="group" aria-label="View">
+              <button data-view="color">Color</button>
+              <button data-view="gray">Grayscale</button>
+              <button data-view="four">4 tones</button>
+              <button data-view="blur">Blur</button>
+            </div>
+            <div class="seg" id="scale" role="group" aria-label="Sampling">
+              <button data-half="0">Full</button>
+              <button data-half="1">Half size</button>
+            </div>
+            <label id="alignment" hidden
+              >Grid<select id="phase">
+                <option value="0">0, 0</option>
+                <option value="1">1, 0</option>
+                <option value="2">0, 1</option>
+                <option value="3">1, 1</option>
+              </select></label
+            >
+            <label id="pin"><input type="checkbox" id="pins" />Points</label>
+          </div>
+          <div class="caption"><span id="tip"></span><span id="raster"></span></div>
+        </div>
+        <section class="inspector" aria-label="Pixel inspector">
+          <div class="badge">
+            <h2>Pixel contrast</h2>
+            <button
+              id="save"
+              title="Save the two sample colors and coordinates as JSON"
+              aria-label="Save readings as JSON"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 16v4h18v-4M12 3v12m-6-6 6 6 6-6" /></svg
+              >JSON
+            </button>
+          </div>
+          <div class="ratio" role="status" aria-live="polite" aria-atomic="true">
+            <strong id="ratio">…</strong><span> : 1</span>
+            <small id="context"></small>
+          </div>
+          <div id="probe" role="group" aria-label="Choose point">
+            <button id="a" aria-pressed="true">
+              <span class="swatch">A</span><span class="hex"></span><small></small>
+            </button>
+            <button id="b" aria-pressed="false">
+              <span class="swatch">B</span><span class="hex"></span><small></small>
+            </button>
+          </div>
+          <div class="coords">
+            <b id="target">Move A</b>
+            <label>X<input type="number" id="cx" inputmode="numeric" min="0" step="1" /></label>
+            <label>Y<input type="number" id="cy" inputmode="numeric" min="0" step="1" /></label>
+          </div>
+          <canvas
+            width="420"
+            height="220"
+            id="loupe"
+            tabindex="0"
+            role="group"
+            aria-label="Magnifier. Move the active point with arrow keys, or select a pixel."
+            aria-describedby="move"
+          ></canvas>
+          <p id="move">
+            Choose A or B. Tap the image or magnifier to sample a pixel. Use arrow keys here to
+            fine-tune.
+          </p>
+        </section>
+      </section>
+      <section class="foot" aria-label="Using Frame Check">
+        <div class="local">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="12" rx="2" />
+            <path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2" />
+          </svg>
+          <div>
+            <h2>Your images stay on this device.</h2>
+            <p>
+              Drop, paste or open one or two screenshots. PNG, JPEG or WebP. Up to 32 MiB and 9 million
+              pixels each. Maximum side 8,192 px.
+            </p>
+          </div>
+        </div>
+        <details id="about">
+          <summary>How to read the results</summary>
+          <h3>Check the question first</h3>
+          <p>
+            Where should a player look now? Try blur for the largest shapes and grayscale for separation.
+            Check at normal size in motion before making a decision. Neither view predicts attention or
+            simulates a vision condition.
+          </p>
+          <h3>Compare the same part</h3>
+          <p>
+            Open two images together. Points carry over at the same relative positions. Use matching
+            dimensions and cameras to measure the same pixels. X and Y start at zero in the top left of
+            the selected source. Use Tab to reach the magnifier. Shift and the arrows move ten source
+            pixels.
+          </p>
+          <h3>Inspect the actual colors</h3>
+          <p>
+            The ratio compares two pixels in the selected view before display scaling and point markers.
+            Sample solid interiors, a busy background and another moment. One pair cannot certify text
+            legibility, game accessibility or compliance. Check the source colors, all states and the
+            player experience.
+          </p>
+          <p>
+            The browser draws into 8-bit sRGB over black. Export opaque SDR PNGs for matched comparisons.
+            Color profiles, transparency, compression and tone mapping can affect the values.
+          </p>
+          <h3>Change the scale</h3>
+          <p>
+            Half size averages blocks of four pixels in linear light and encodes the result back to sRGB.
+            Grid shifts the first block left or up one source pixel. Edge samples repeat. The preview
+            expands to fit the same area. Grayscale encodes relative luminance. Four tones rounds that
+            gray to one of four display values. Blur uses two box passes in linear light. All filters
+            follow resizing.
+          </p>
+          <p>
+            JSON saves coordinates, colors, ratios and settings. It omits filenames and image data.
+            Switching away from your images clears them from this tool. Keep your original files.
+          </p>
+          <p>
+            <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+              >Contrast calculation</a
+            >
+            ·
+            <a
+              href="https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/102"
+              >Xbox contrast guidance</a
+            >
+            ·
+            <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/frame"
+              >Read the outline study</a
+            >
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer class="wrap">
+      <small
+        >Frame Check by
+        <a href="https://github.com/dlcksghl159/realism-lab">Realism Lab contributors</a> ·
+        <a href="https://github.com/dlcksghl159/realism-lab/blob/main/LICENSE">MIT code</a> ·
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 example art</a></small
+      >
+      <a href="https://dlcksghl159.github.io/realism-lab/pixel/">Play Rooftop Post ↗</a>
+    </footer>
+    <script>
+      /* program */
+    </script>
+  </body>
+</html>

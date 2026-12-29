@@ -30,6 +30,16 @@ Make the choices specific to **this** game. A quiet horror game might combine lo
 
 A thumbnail is a diagnostic. A grayscale view does not simulate a particular visual impairment. Neither tells you where a person looked. Use the full view for the decision.
 
+## Compare screenshots offline
+
+Open [Frame Check](../scripts/frame.html) in a browser directly from the installed skill. It is a single file with an embedded example and no network dependencies. Choose one or two still screenshots together. Use opaque SDR PNGs with the same dimensions, camera and settings for a matched pair. Files stay in this tab.
+
+1. Pick A and sample the interior of a stroke. Pick B and sample the surface it crosses. Use the magnifier or enter the source coordinates. Toggle between the two images. A point can land on a different object after motion or a layout change.
+2. Check full color before using grayscale, four tones or blur to examine value groups. Half size uses linear box filtering. Move the grid by a pixel. Watch for two points collapsing to one sample. In very small art an outline can disappear this way.
+3. Save the JSON if useful. It records the points, ratios and transform for one selected frame. The source is the browser's 8-bit sRGB raster. The view is the filtered raster before page scaling. The tool rounds the displayed ratio to two decimals. Use the unrounded values for comparisons.
+
+Try the sample envelope at (211, 76) and (212, 76). Turning on one pixel of dark ink changes the pair from 1.58 to 15.55. Halving the image at grid (0, 0) leaves 4.83. At (1, 0) the samples share a pixel. Verify [text across the whole background](hud.md#check-the-background-under-the-letters) and test recognition in motion before deciding.
+
 ## Find one characteristic detail
 
 - **Naturalistic 3D.** Put a known object next to a measured opening. Check its size, weight, contact and shadow under a moving light. Vary the width of a highlight with the surface finish. Give a repair a reason to be there. Try the same asset on an overcast day. See [scale](space.md), [materials](surface.md), [water and weather](environment.md) and [scene construction](build.md).
