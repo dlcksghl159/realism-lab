@@ -1,0 +1,23 @@
+# Can you photograph a wingbeat?
+
+## Evidence for the model
+
+Build a male common kingfisher (*Alcedo atthis*). A black bill, pale throat and nape, orange cheek and breast and small green-blue crown marks should stay recognizable from a moving camera. Use separate materials for the throat, breast, back and flight feathers. Start with a 35 mm exposed bill and a spread close to 250 mm. A bird at rest, a bird with its head turned and a flying bird have different projected lengths. Measure the geometry in its own frame before comparing silhouettes.
+
+- [Academy of Korean Studies](https://encykorea.aks.ac.kr/Article/E0075075) reports bill, tarsus and wing lengths. [The Wildlife Trusts](https://www.wildlifetrusts.org/wildlife-explorer/birds/woodpeckers-cuckoo-kingfisher-and-waxwing/kingfisher) and [EAZA](https://media.eaza.net/SPECIES_FACT_SHEET_Alcedo_atthis_6e766010e9.pdf) describe size and hunting behavior.
+- [Stavenga et al.](https://pure.rug.nl/ws/files/6770003/2011JExpBiolStavenga.pdf) report angular scattering from differently colored barbs. Model a broad colored response with a narrower highlight and a restrained hue shift on blue regions. This is an RGB art model. It cannot predict spectra or avian perception.
+- [Houdini feather clumping](https://www.sidefx.com/docs/houdini/feathers/clumping.html), [DreamWorks on managing overlap](https://history.siggraph.org/wp-content/uploads/2022/09/2019-Talks-Augello_Hummingbird.pdf) and [Pixar on separating volume, pattern and orientation](https://research.pixar.com/docs/2026.SiggraphTalks.PCB.pdf) suggest inspecting silhouettes and individual overlaps before adding finer marks. Build the mesh and shading here from scratch.
+- Compare head, eye, bill and folded wing proportions visually in public photographs by [Frédéric Pelsy](https://www.oiseaux.net/photos/frederic.pelsy/martin-pecheur.d.europe.2.html), [Leif Bolding](https://boldings.dk/fugle/art.asp?navn=Isfugl), [WWT](https://www.wwt.org.uk/discover-wetlands/blog/the-king-of-fishers), [Reiner Kistowski](https://www.rkistowski.de/o18227-bunt%20schillernd...%20Eisvogel%20%2AAlcedo%20atthis%2A%2C%20adultes%20M%C3%A4nnchen), [a Japanese field journal](https://cello0501.hatenablog.com/entry/2026/05/16/082224) and [Junior Ranger](https://junior-ranger.de/lexikon/eisvogel/). The photographs stay with their authors.
+
+## Timing estimate before animation
+
+We viewed a [high-speed return to a perch by Phonon.b](https://commons.wikimedia.org/wiki/File:Alcedo_atthis_return_foothold.webm) from September 2019 ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The uploaded video plays at about 24 fps. Its author reports a 960 fps camera and about 40× slow motion. [The optional measurement](arrival.py) reads a local copy with OpenCV and NumPy. No video, extracted frames or tracked performance are included here.
+
+In video frames 100–389 we followed the horizontal distance between a cluster of cyan pixels and the left edge of a larger cool-colored region. A moving window excluded most of the dark wood and water. We averaged over nine frames. There were five separate excursions above 125 pixels. The centers fell at frame indices 129.5, 186.5, 248, 307.5 and 366. The four intervals give **16.24 cycles/s** if the source frames are consecutive at 960 fps. Thresholds of 105, 145 and 155 gave 16.13, 16.31 and 16.41. These are exploratory thresholds selected after looking at one shot. The projected extent varies with heading, occlusion and rolling posture. The estimate only sets a tempo for an approach.
+
+## Comparison to run
+
+1. Generate a nominal 16 Hz wing cycle. Compare sampling at 24, 30, 32, 48, 60, 90 and 120 Hz. Use several starting phases, a steady rate and a short fluctuation in frequency. Track a geometric phase marker and a visible wing separately. Log reversal and ambiguous or nearly stationary views. Dropped frames and a longer exposure may hide a wing even above twice the nominal frequency.
+2. Compare a single pose, a fixed shutter interval and player-controlled slow playback. Separate readability from temporal direction and show any extra render cost. Never change simulation time just for a camera effect without describing the change.
+3. Mark a visible eye and a wing tip in the live view. Change field of view and input on either side of a shutter event. Check the requested frame, the saved crop and the scoring pose against the selected promise. Include a case where a target is inside the frame but hidden.
+4. Inspect a moving highlight under more than one angle. Match the light, framing and exposure during the material comparison. Check both a close view and the actual play size. Preserve the limits of each comparison.
