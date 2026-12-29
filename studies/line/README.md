@@ -50,3 +50,8 @@ An early sweep caught intersections between the rear driver and sand pipe, betwe
 | Reduced | 46,703 | 0.03394 mm |
 
 The tread test uses the horizontal plane at rail height. It measures faceting and quantization separately from [lateral error](rail.md). The intersection pass checks different rigid groups at discrete angles. It can miss full containment or contact between samples. It does not check internal joins of a single cast assembly, the strength of a model, a person's ability to see a gap, or suitability for manufacturing.
+## Landscape and small silhouettes
+
+After `track` and `freight`, run `python studies/line/patterns.py` once per group in this order, `field`, `scatter` and `grove`. Terrain, two bridges, grit, undergrowth and fruit trees share a coordinate system. The small scatter projects onto the actual coarser triangle grid. Views of the canopy use the same procedural mask on all branches. See [the shrinking-mask and moving-tree comparison](foliage.md).
+
+Bundle `studies/line/layout.js` like the bench entry and copy [its HTML](layout.html) into the same local site. Open `layout.html?ride` for a reversible loop or add `&near`. Open `layout.html?foliage` for a moving close-up. Pause it and use the last button to switch between normal fields. The label shows the current field. Keep `&small` for the reduced geometry and single-sample colour path.

@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { decode } from '../court/mesh.js'
+import { sprigMips } from './sprig.mjs'
 import vertexShader from './finish.vert.glsl'
 import fragmentShader from './finish.frag.glsl'
 
@@ -51,9 +52,26 @@ function fibre() {
   return tile
 }
 
-export function paint(fine = true) {
+function leafMap() {
+  const mipmaps = sprigMips()
+  const { data, width, height } = mipmaps[0]
+  const tile = new T.DataTexture(data, width, height)
+  tile.mipmaps = mipmaps
+  tile.magFilter = T.LinearFilter
+  tile.minFilter = T.LinearMipmapLinearFilter
+  tile.needsUpdate = true
+  return tile
+}
+
+export function paint(fine = true, multisample = false) {
   const common = {
     fibre: { value: fibre() },
+    seconds: { value: 0 },
+    wind: { value: 1 },
+    sprig: { value: null },
+    trimMask: { value: multisample ? 0 : 1 },
+    sampleMask: { value: multisample ? 3 : 0 },
+    leafMode: { value: 3 },
     sun: { value: new T.Vector3(-0.92, 1.36, -0.51).normalize() },
     dome: { value: new T.Vector3(0.352, 0.409, 0.473) },
     bounce: { value: new T.Vector3(0.157, 0.103, 0.069) },
@@ -119,6 +137,11 @@ export function paint(fine = true) {
       units: { value: 1 / spec.pitch },
       accent: { value: new T.Vector3() },
     }
+    if (spec.crown) {
+      defs.CROWN = 1
+      common.sprig.value ??= leafMap()
+      uniforms.crown = { value: spec.crown }
+    }
     if (skin.length) {
       defs.RIG = skin.length
       uniforms.bones = { value: skin }
@@ -126,13 +149,24 @@ export function paint(fine = true) {
     const coat = new T.ShaderMaterial({
       vertexShader,
       fragmentShader,
+      alphaToCoverage: Boolean(spec.crown && multisample),
       side: T.DoubleSide,
       uniforms,
       defines: defs,
     })
     const depth = new T.ShaderMaterial({
       vertexShader,
-      fragmentShader: 'void main(){gl_FragColor=vec4(0.);}',
+      fragmentShader: spec.crown
+        ? `
+        uniform sampler2D sprig;
+        uniform float trimMask;
+        varying vec3 branch;
+        void main(){
+          vec2 mask=texture2D(sprig,branch.xy).rg;
+          if(branch.z>.5&&mix(mask.r,mask.g,trimMask)<128./255.)discard;
+          gl_FragColor=vec4(0.);
+        }`
+        : 'void main(){gl_FragColor=vec4(0.);}',
       colorWrite: false,
       side: T.DoubleSide,
       uniforms,
@@ -152,6 +186,7 @@ export function paint(fine = true) {
       )
     for (const m of materials) m.dispose()
     common.fibre.value.dispose()
+    common.sprig.value?.dispose()
     common.contact.value?.dispose()
     materials.clear()
     data.clear()

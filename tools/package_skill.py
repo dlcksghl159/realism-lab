@@ -59,6 +59,7 @@ CONTENTS = (
     "scripts/bindings.mjs",
     "scripts/boom.mjs",
     "scripts/carriage.mjs",
+    "scripts/cutout.mjs",
     "scripts/checkpoint.mjs",
     "scripts/clearance.py",
     "scripts/coat.glsl",

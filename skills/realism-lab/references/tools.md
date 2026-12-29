@@ -54,6 +54,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/alpha_mips.py`](../scripts/alpha_mips.py) | [Check alpha loss and half-pixel motion on an atlas tile](evidence.md#surface-files) | NumPy, Pillow |
 | [`scripts/compare.py`](../scripts/compare.py) | Inspect two matching captures in an offline wipe, optionally conceal labels | Pillow |
 | [`scripts/sequence.mjs`](../scripts/sequence.mjs) | [Stream matched RGBA8 frames](temporal.md#edges-that-brighten-or-disappear) and compare error, temporal change and local contrast | JavaScript module |
+| [`scripts/cutout.mjs`](../scripts/cutout.mjs) | [Build and check cutout mask mip levels](temporal.md#shrinking-cutouts) | JavaScript module |
 | [`scripts/edge_filter.glsl`](../scripts/edge_filter.glsl) | [Test a local contrast filter](temporal.md#edges-that-brighten-or-disappear) on linear RGB before tone mapping | GLSL ES 3.00 |
 | [`scripts/temporal.py`](../scripts/temporal.py) | Score aligned RGB frames and signed change against a supplied reference, optionally inside masks | NumPy, Pillow |
 | [`scripts/framing.mjs`](../scripts/framing.mjs) | [Resize a chase view](camera.md#top-down-and-touch) or [fit a group with HUD margins](camera.md#frame-two-or-more-actors) | JavaScript module |

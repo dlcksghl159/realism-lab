@@ -81,4 +81,6 @@ for (const { lane, start } of switches) {
 }
 const end = stop - 2
 const stops = [[head + 2, 0, -1], ...routes.map((r) => [end, r.point(r.station(end))[1], 1])]
-console.log(JSON.stringify({ lines, ties, beds, clips, switches, stops, head, stop, home, disc }))
+console.log(
+  JSON.stringify({ lines, ties, beds, clips, switches, stops, head, stop, home, disc, routes }),
+)

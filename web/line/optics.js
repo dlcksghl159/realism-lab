@@ -34,7 +34,8 @@ export function optics(
   const floating = renderer.extensions.has('EXT_color_buffer_float')
   const gain = floating ? 1 : 0.255
   const format = floating ? T.HalfFloatType : T.UnsignedByteType
-  const shop = paint(fine),
+  const msaa = Math.min(samples, gl.getParameter(gl.MAX_SAMPLES))
+  const shop = paint(fine, msaa >= 4),
     { common } = shop
   common.inverseGain.value = gain
   const scene = new T.Scene()
@@ -56,7 +57,7 @@ export function optics(
   }
   const view = new T.WebGLRenderTarget(1, 1, {
     ...lighting,
-    samples: Math.min(samples, gl.getParameter(gl.MAX_SAMPLES)),
+    samples: msaa,
   })
   const average = new T.WebGLRenderTarget(1, 1, { ...lighting, depthBuffer: false })
   const display = new T.Vector2()

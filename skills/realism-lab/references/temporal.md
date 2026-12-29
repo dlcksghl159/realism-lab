@@ -25,6 +25,32 @@ At each matched camera pose, render coverage for a belt, wire, sign, hair or tre
 
 A static offset can have zero change error. A crisp outline can change in the wrong direction. Check regressions by angle, distance and projected size. Repeat after filtering, a hard cut, wind and real camera motion. Hold the previous-frame deformation constant across candidates. An angular sweep measures pose changes only. Check flicker in real time. In the [conifer study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/canopy.md), the hard cut reversed a result that survived smooth filtering.
 
+### Shrinking cutouts
+
+A thin fence can vanish when the mip chain averages its strands with the gaps. Start by deciding what has to survive. For a hedge it may be broad mass. For a sight or a lane marker it may be a specific hole or stroke. Keep gameplay masks independent where players depend on the distinction.
+
+1. Check texture import, linear mask sampling, sampler wrap, clip reference and the inequality in every pass. Use the same geometry, animation and cutout convention for directional shadows and IDs. An MSAA coverage resolve and a single depth sample differ at edges. Document the rule for targets behind foliage.
+2. Separate opacity from edge colour. For a reduction in linear light, average colour multiplied by alpha, then divide by the mean alpha where it is positive. Fill the colour of transparent neighbours from valid borders. Handle atlas gutters before downsampling.
+3. Compare an ordinary box chain against [cutout.mjs](../scripts/cutout.mjs). Start with a single raw 8-bit channel. The module estimates the visible area of a bilinearly filtered mask and adjusts a monotonic two-segment curve at each level. It assumes a clamped texture, area-weighted reduction and one fixed threshold. Use as an import step for small, independent masks. A large texture can make repeated subpixel sampling expensive.
+
+```js
+import { coverage, cutoutMips } from './scripts/cutout.mjs'
+
+const w = 33, h = 19
+const mask = Uint8Array.from({ length: w * h }, (_, i) =>
+  i % w % 7 < 2 || Math.floor(i / w) % 6 < 1 ? 255 : 0)
+const levels = cutoutMips(mask, w, h, { cut: 128, sub: 4 })
+const target = levels[0].area
+for (const { width, height, data, area, unadjusted } of levels) {
+  console.assert(Math.abs(area - target) <= Math.abs(unadjusted - target))
+  console.log(width, height, coverage(data, width, height, { cut: 128, sub: 11 }))
+}
+```
+
+Use `data` as the corrected bytes, `raw` for the ordinary reduction. Match the shader test `mask >= 128.0 / 255.0`. Upload all levels and disable auto-generation. Evaluate a different sample grid, fractional mip levels, oblique views and compressed assets. One texel can only pass or fail. A matched area can preserve the wrong pixels. In the [railway test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/foliage.md), the area calibration helped a distant grate stay visible but increased its motion error. If you have MSAA, test alpha-to-coverage with linear opacity. Compare an authored low-detail proxy too. Record the cost, sort order, edge stability and colour changes.
+
+For an unlit diagnostic, view the mask in white. For a lit one, restore the material and vary the normal field. On dense cards, try lighting by the surface of each surrounding cluster. Also try one direction field over the full crown. Keep the stem fixed in the vertex shader and copy any deformation into depth, motion and ID passes. Check the silhouette from the side. A front-facing card normal can reverse as it crosses the view direction. Confirm the exported normals survive import, nonuniform instance scale and double-sided shading.
+
 ### Glittering glints
 
 1. Hold the light and move slowly. Disable the normal map, then restore it and disable roughness detail. Inspect untextured geometric normals separately. A uniform roughness increase may hide a tangent problem.

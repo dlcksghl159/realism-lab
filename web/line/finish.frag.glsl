@@ -7,7 +7,15 @@ uniform mat4 lightMatrix;
 uniform highp sampler2DShadow shade;
 uniform vec3 pixel;
 uniform float inverseGain;
+uniform float seconds;
 uniform float wear;
+#ifdef CROWN
+uniform float leafMode;
+uniform float trimMask;
+uniform float sampleMask;
+uniform sampler2D sprig;
+varying vec3 branch;
+#endif
 uniform float occlusion;
 uniform float shadow;
 uniform vec3 accent;
@@ -153,11 +161,29 @@ void main(){
   vec3 norm=normalize(normalWorld);
   vec3 n=gl_FrontFacing?norm:-norm;
   float k=floor(indexOfPaint+.5);
+  float visible=1.;
+  #ifdef CROWN
+    vec3 shape=texture2D(sprig,branch.xy).rgb;
+    float value=mix(shape.r,shape.g,trimMask);
+    float span=max(.051,fwidth(value));
+    float area=abs(determinant(mat2(dFdx(branch.xy),dFdy(branch.xy))));
+    if(branch.z>.5){
+      float ramp=clamp(.5+(value-.502)/span,0.,1.);
+      visible=sampleMask>1.5?ramp:value;
+      if(sampleMask>2.5)visible=mix(ramp,value,smoothstep(.009,.067,area));
+      if(visible<(sampleMask>.5?.031:128./255.))discard;
+      if(sampleMask<.5)visible=1.;
+    }
+    if(k>=16.)n=leafMode<.5?normalize(cross(dFdx(point),dFdy(point))):norm;
+  #endif
   vec4 g=detail(rest,k)*wear;
   float cavities=1.-recipe.g;
   float patina=recipe.w;
   float metal=recipe.b;
   vec3 base=pow(max(finish,vec3(.001)),vec3(2.2));
+  #ifdef CROWN
+    if(branch.z>.5)base*=.208+shape.b*1.092;
+  #endif
   float rough=recipe.r;
   float bump=.04;
   float gain=.13;
@@ -179,7 +205,7 @@ void main(){
     gain=k==13.?.91:(k==5.?.435:.67);
     age=.183;
     bump=.54;
-  }else if(k==8.){
+  }else if(k==8.||k>=16.){
     gain=.21;
     bump=.153;
   }else if(k==11.){
@@ -194,14 +220,22 @@ void main(){
   base=mix(base,base*vec3(.54,.38,.25),soil);
   vec3 nick=vec3(g.z,g.w,g.y);
   vec3 nb=normalize(n+nick*bump);
+  if(k==15.){
+    vec2 uv=point.xz*vec2(.011,.025);
+    vec2 wave=texture2D(fibre,uv-vec2(.073,seconds*.103)).rg-.5;
+    wave+=.47*(texture2D(fibre,uv*vec2(.413,1.241)-vec2(0.,seconds*.147)).rb-.5);
+    nb=normalize(nb+vec3(wave.x*.213,0.,wave.y*.346));
+    rough=.224+wave.y*.119;
+  }
   float nv=max(.015,dot(nb,v));
   float nl=sat(dot(nb,sun));
   vec3 f=mix(vec3(.042),base,metal);
   vec3 diff=base*(1.-metal)*(1.-f);
-  float ao=mix(1.,pow(max(recipe.g,k==5.?.437:.085),1.42),occlusion);
+  float ao=mix(1.,pow(max(recipe.g,k==5.?.437:(k>=16.?.26:.085)),1.42),occlusion);
   #ifdef GROUND
     ao*=carriedShadow(point,n);
   #endif
+  if(k>=16.)nv=max(.417,abs(dot(nb,v)));
   vec3 spec=ggx(nb,v,nv,sun,nl,f,rough);
   float visibility=eclipse(point,n,nl);
   vec3 key=(diff/PI+spec)*nl*visibility*direct;
@@ -216,9 +250,16 @@ void main(){
   vec3 R=reflect(-v,nb);
   vec3 reflection=workshop(R,rough)*ambientSpecular(f,nv,rough);
   reflection*=sat(ao*1.33-.195+nv*.12);
-  if(k==8.)soft+=base*(.13+.41*sat(dot(sun,-nb)))*visibility;
+  if(k==8.||k>=16.)soft+=base*(.13+.41*sat(dot(sun,-nb)))*visibility;
   vec3 color=key+soft+reflection;
   if(k==9.)color+=base*4.41;
+  if(k==14.){
+    vec2 q=abs(point.xz)-vec2(525.,224.);
+    float d=length(max(q,0.))-38.;
+    float under=1.-smoothstep(-7.,63.,d);
+    color=base*vec3(.74,.89,.87)*(.86+g.x*.48+g.z*.24+nl*visibility*.298);
+    color*=1.-under*.59;
+  }
   color+=accent*(.17+fresnel(nv)*.76);
-  gl_FragColor=vec4(max(vec3(0.),color)*inverseGain,1.);
+  gl_FragColor=vec4(max(vec3(0.),color)*inverseGain,visible);
 }
