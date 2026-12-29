@@ -1,133 +1,422 @@
 /* A scrollable receipt for enlarged type, custom spacing and short windows. */
-#measure{
-  position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;
-  font:normal 1rem/1.15 Instrument,sans-serif;white-space:nowrap;
-  width:max-content;max-width:100%;overflow:hidden
+#measure {
+  position: fixed;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  font:
+    normal 1rem/1.15 Instrument,
+    sans-serif;
+  white-space: nowrap;
+  width: max-content;
+  max-width: 100%;
+  overflow: hidden;
 }
-body.reading:not(.touring) #game{
-  --pad:clamp(10px,3vw,36px);--leaf:clamp(57px,16vw,110px);
-  display:grid;grid-template-columns:minmax(0,1fr);
-  grid-template-areas:"head" "room" "tray" "paper";
-  height:auto;min-height:100dvh;padding:var(--pad) var(--pad) max(18px,env(safe-area-inset-bottom));
-  align-content:start;justify-items:center;gap:1rem;
-  background:linear-gradient(#241408,#352010 19rem,#1d1008);overflow:visible;
-  font-size:max(18px,1.15rem);overflow-wrap:anywhere
+body.reading:not(.touring) #game {
+  --pad: clamp(10px, 3vw, 36px);
+  --leaf: clamp(57px, 16vw, 110px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'head' 'room' 'tray' 'paper';
+  height: auto;
+  min-height: 100dvh;
+  padding: var(--pad) var(--pad) max(18px, env(safe-area-inset-bottom));
+  align-content: start;
+  justify-items: center;
+  gap: 1rem;
+  background: linear-gradient(#241408, #352010 19rem, #1d1008);
+  overflow: visible;
+  font-size: max(18px, 1.15rem);
+  overflow-wrap: anywhere;
 }
-body.reading:not(.touring) #shade{display:none}
-body.reading:not(.touring) #masthead{
-  position:static;grid-area:head;width:100%;gap:.5em;flex-wrap:wrap
+body.reading:not(.touring) #shade {
+  display: none;
 }
-body.reading #masthead h1{font-size:1.45em;flex-wrap:wrap}
-body.reading nav{gap:10px}
-body.reading:not(.touring) #counter{
-  grid-area:room;position:relative;width:min(100%,960px);height:clamp(192px,62vw,428px);
-  mask-image:none;z-index:0;border:1px solid #ffefc32e;border-radius:14px
+body.reading:not(.touring) #masthead {
+  position: static;
+  grid-area: head;
+  width: 100%;
+  gap: 0.5em;
+  flex-wrap: wrap;
 }
-body.reading:not(.touring) #centerpiece{
-  grid-area:tray;position:static;width:100%;align-self:start;gap:.8em;margin-block:.2em .5em
+body.reading #masthead h1 {
+  font-size: 1.45em;
+  flex-wrap: wrap;
 }
-body.reading #mediaNote{font-size:.85em;text-align:center}
-body.reading #dishes{width:100%;gap:.8em}
-body.reading #dishes h2{font-size:1em}
-body.reading #dishes h2:before,body.reading #dishes h2:after{display:none}
-body.reading #row{width:min(100%,32em);align-items:stretch;justify-content:center;gap:1em;flex-wrap:wrap}
-body.reading .dish{justify-content:start;min-width:0;max-width:100%;padding:.42em .18em;--diameter:var(--leaf)}
-body.reading .name{font-size:1em;flex-wrap:wrap;justify-content:center}
-body.reading .count{font-size:.88em;width:1.88em;top:-4%}
-body.reading #game :is(.tools,.dish,#primary) kbd{display:none}
-body.reading:not(.touring) #order{
-  grid-area:paper;position:static;align-self:start;width:min(100%,38em);height:auto;
-  transform:none;font-size:inherit;line-height:1.5
+body.reading nav {
+  gap: 10px;
 }
-body.reading .paper,body.reading .card{height:auto}
-body.reading .card{padding:clamp(18px,4vw,34px)}
-body.reading .line,body.reading .sequence,body.reading .tools{
-  display:flex;flex-wrap:wrap;align-items:center;gap:.5em;justify-content:space-between
+body.reading:not(.touring) #counter {
+  grid-area: room;
+  position: relative;
+  width: min(100%, 960px);
+  height: clamp(192px, 62vw, 428px);
+  mask-image: none;
+  z-index: 0;
+  border: 1px solid #ffefc32e;
+  border-radius: 14px;
 }
-body.reading .line,body.reading .sequence h3{font-size:.86em}
-body.reading #game #caller{height:auto;min-height:0;gap:.9em;padding:1em 0;flex-wrap:wrap}
-body.reading #game #caller>.art{width:min(24%,6em);margin:0;max-height:none}
-body.reading #caller .request{flex:1 1 10em}
-body.reading #caller .request h2{font-size:1.6em}
-body.reading #caller .request .trade{display:block;font-size:.96em}
-body.reading #game #caller .request p{display:block;font-size:1.07em;line-height:1.5}
-body.reading #plan{flex:auto;padding-bottom:.4em}
-body.reading #game .sequence{min-height:3.5em;margin:.48em 0}
-body.reading .quiet,body.reading #book{font-size:1em}
-body.reading #game #queue,body.reading #game #queue:is(.many,.crowded){
-  display:flex;flex-direction:column;align-items:stretch;font-size:1em;gap:0;flex:auto
+body.reading:not(.touring) #centerpiece {
+  grid-area: tray;
+  position: static;
+  width: 100%;
+  align-self: start;
+  gap: 0.8em;
+  margin-block: 0.2em 0.5em;
 }
-body.reading #queue li:not(.message){
-  display:grid;grid-template-columns:auto minmax(0,1fr);gap:.08em .8em;
-  align-items:center;align-content:center;justify-items:start;
-  max-height:none;min-height:0;flex:auto;
-  font-size:1em;line-height:1.5;border-top:1px dashed #8862346e;padding:.65em 0
+body.reading #mediaNote {
+  font-size: 0.85em;
+  text-align: center;
 }
-body.reading #game #queue li .art{display:block;width:2.7em;height:auto;max-height:none;grid-row:span 2}
-body.reading #queue li .leader{display:none}
-body.reading #queue li b{display:block;font-size:1.05em}
-body.reading #queue li .orderText{
- display:flex;flex-wrap:wrap;justify-content:start;font-size:1em;line-height:1.42;
- min-height:0;text-align:left;gap:.12em .4em;min-width:0
+body.reading #dishes {
+  width: 100%;
+  gap: 0.8em;
 }
-body.reading #queue li .orderText span{display:inline-flex;line-height:inherit}
-body.reading #queue li .orderText span:after,body.reading #queue li .orderText small:after{display:none}
-body.reading #queue li .orderText small{position:static;clip-path:none;width:auto;font-size:.88em}
-body.reading #game #queue li.message{
-  width:100%;font-size:1.18em;line-height:1.5;padding:.5em 0;max-height:none
+body.reading #dishes h2 {
+  font-size: 1em;
 }
-body.reading .buttons{display:block}
-body.reading #game #order #instruction{display:block;font-size:1em;margin:.8em 0}
-body.reading #primary{font-size:1.1em;padding:.75em .4em;min-height:48px}
-body.reading .tools{padding:0;gap:.22em}
-body.reading .tools .quiet{width:auto;min-width:0;font-size:1em;border:0;gap:.28em}
-body.reading .tools .quiet:disabled{text-decoration:line-through}
-body.reading .tools .rosette{display:none}
-body.reading #game button{scroll-margin-block:16px}
-body.reading #page{font-size:max(18px,1.1rem);width:min(94vw,35em);overflow-wrap:anywhere}
-body.reading #page .dialogHead{font-size:.87em;position:static}
-body.reading #page .close{flex-shrink:0}
-body.reading #page :is(.stores,#shuffle div){flex-wrap:wrap;white-space:normal}
-body.reading #page .link{gap:.4em;white-space:normal}
-body.reading #page .link>span{min-width:0}
-body.reading #page .link>svg{flex-shrink:0}
-body.reading #page .stores li{flex:1 1 5em}
-body.reading #page tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:.96em}
-body.reading #page table,body.reading #page tbody,body.reading #page thead{display:block}
-body.reading #page .entries .leader{display:none}
-body.reading #page .entries li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.14em .65em;padding:.73em .25em}
-body.reading #page .entries .art{width:2.5em;grid-row:1/3}
-body.reading #page .entries small{font-size:.85em}
-body.reading #page .entries li>span:not(.orderText,.leader){display:flex;align-items:baseline;flex-wrap:wrap;gap:.15em .4em}
-body.reading #page .entries li.prior>svg:last-child{grid-column:3;grid-row:1}
-body.reading #page .entries li>.leader{display:none}
-body.reading #page .entries li>.orderText{grid-column:2/-1;flex-wrap:wrap;justify-content:start;gap:.28em;font-size:1em}
-body.reading #page .entries li>.orderText small{font-size:.88em}
-body.reading #page #shuffle :is(button,input){max-width:100%;flex:1 1 9em;white-space:normal}
-body.reading #page .keepsake{grid-template-columns:minmax(50px,21%) minmax(0,1fr)}
-body.reading #page .trinket{flex-shrink:0}
-@media(min-width:1000px) and (min-height:590px){
-  body.reading:not(.touring) #game{
-    grid-template-areas:"head head" "room paper" "tray paper" ". paper";
-    grid-template-columns:minmax(0,1fr) minmax(395px,42%);grid-template-rows:auto auto auto 1fr;
-    column-gap:var(--pad)
+body.reading #dishes h2:before,
+body.reading #dishes h2:after {
+  display: none;
+}
+body.reading #row {
+  width: min(100%, 32em);
+  align-items: stretch;
+  justify-content: center;
+  gap: 1em;
+  flex-wrap: wrap;
+}
+body.reading .dish {
+  justify-content: start;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.42em 0.18em;
+  --diameter: var(--leaf);
+}
+body.reading .name {
+  font-size: 1em;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+body.reading .count {
+  font-size: 0.88em;
+  width: 1.88em;
+  top: -4%;
+}
+body.reading #game :is(.tools, .dish, #primary) kbd {
+  display: none;
+}
+body.reading:not(.touring) #order {
+  grid-area: paper;
+  position: static;
+  align-self: start;
+  width: min(100%, 38em);
+  height: auto;
+  transform: none;
+  font-size: inherit;
+  line-height: 1.5;
+}
+body.reading .paper,
+body.reading .card {
+  height: auto;
+}
+body.reading .card {
+  padding: clamp(18px, 4vw, 34px);
+}
+body.reading .line,
+body.reading .sequence,
+body.reading .tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  justify-content: space-between;
+}
+body.reading .line,
+body.reading .sequence h3 {
+  font-size: 0.86em;
+}
+body.reading #game #caller {
+  height: auto;
+  min-height: 0;
+  gap: 0.9em;
+  padding: 1em 0;
+  flex-wrap: wrap;
+}
+body.reading #game #caller > .art {
+  width: min(24%, 6em);
+  margin: 0;
+  max-height: none;
+}
+body.reading #caller .request {
+  flex: 1 1 10em;
+}
+body.reading #caller .request h2 {
+  font-size: 1.6em;
+}
+body.reading #caller .request .trade {
+  display: block;
+  font-size: 0.96em;
+}
+body.reading #game #caller .request p {
+  display: block;
+  font-size: 1.07em;
+  line-height: 1.5;
+}
+body.reading #plan {
+  flex: auto;
+  padding-bottom: 0.4em;
+}
+body.reading #game .sequence {
+  min-height: 3.5em;
+  margin: 0.48em 0;
+}
+body.reading .quiet,
+body.reading #book {
+  font-size: 1em;
+}
+body.reading #game #queue,
+body.reading #game #queue:is(.many, .crowded) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  font-size: 1em;
+  gap: 0;
+  flex: auto;
+}
+body.reading #queue li:not(.message) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.08em 0.8em;
+  align-items: center;
+  align-content: center;
+  justify-items: start;
+  max-height: none;
+  min-height: 0;
+  flex: auto;
+  font-size: 1em;
+  line-height: 1.5;
+  border-top: 1px dashed #8862346e;
+  padding: 0.65em 0;
+}
+body.reading #game #queue li .art {
+  display: block;
+  width: 2.7em;
+  height: auto;
+  max-height: none;
+  grid-row: span 2;
+}
+body.reading #queue li .leader {
+  display: none;
+}
+body.reading #queue li b {
+  display: block;
+  font-size: 1.05em;
+}
+body.reading #queue li .orderText {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: start;
+  font-size: 1em;
+  line-height: 1.42;
+  min-height: 0;
+  text-align: left;
+  gap: 0.12em 0.4em;
+  min-width: 0;
+}
+body.reading #queue li .orderText span {
+  display: inline-flex;
+  line-height: inherit;
+}
+body.reading #queue li .orderText span:after,
+body.reading #queue li .orderText small:after {
+  display: none;
+}
+body.reading #queue li .orderText small {
+  position: static;
+  clip-path: none;
+  width: auto;
+  font-size: 0.88em;
+}
+body.reading #game #queue li.message {
+  width: 100%;
+  font-size: 1.18em;
+  line-height: 1.5;
+  padding: 0.5em 0;
+  max-height: none;
+}
+body.reading .buttons {
+  display: block;
+}
+body.reading #game #order #instruction {
+  display: block;
+  font-size: 1em;
+  margin: 0.8em 0;
+}
+body.reading #primary {
+  font-size: 1.1em;
+  padding: 0.75em 0.4em;
+  min-height: 48px;
+}
+body.reading .tools {
+  padding: 0;
+  gap: 0.22em;
+}
+body.reading .tools .quiet {
+  width: auto;
+  min-width: 0;
+  font-size: 1em;
+  border: 0;
+  gap: 0.28em;
+}
+body.reading .tools .quiet:disabled {
+  text-decoration: line-through;
+}
+body.reading .tools .rosette {
+  display: none;
+}
+body.reading #game button {
+  scroll-margin-block: 16px;
+}
+body.reading #page {
+  font-size: max(18px, 1.1rem);
+  width: min(94vw, 35em);
+  overflow-wrap: anywhere;
+}
+body.reading #page .dialogHead {
+  font-size: 0.87em;
+  position: static;
+}
+body.reading #page .close {
+  flex-shrink: 0;
+}
+body.reading #page :is(.stores, #shuffle div) {
+  flex-wrap: wrap;
+  white-space: normal;
+}
+body.reading #page .link {
+  gap: 0.4em;
+  white-space: normal;
+}
+body.reading #page .link > span {
+  min-width: 0;
+}
+body.reading #page .link > svg {
+  flex-shrink: 0;
+}
+body.reading #page .stores li {
+  flex: 1 1 5em;
+}
+body.reading #page tr {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  font-size: 0.96em;
+}
+body.reading #page table,
+body.reading #page tbody,
+body.reading #page thead {
+  display: block;
+}
+body.reading #page .entries .leader {
+  display: none;
+}
+body.reading #page .entries li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.14em 0.65em;
+  padding: 0.73em 0.25em;
+}
+body.reading #page .entries .art {
+  width: 2.5em;
+  grid-row: 1/3;
+}
+body.reading #page .entries small {
+  font-size: 0.85em;
+}
+body.reading #page .entries li > span:not(.orderText, .leader) {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15em 0.4em;
+}
+body.reading #page .entries li.prior > svg:last-child {
+  grid-column: 3;
+  grid-row: 1;
+}
+body.reading #page .entries li > .leader {
+  display: none;
+}
+body.reading #page .entries li > .orderText {
+  grid-column: 2/-1;
+  flex-wrap: wrap;
+  justify-content: start;
+  gap: 0.28em;
+  font-size: 1em;
+}
+body.reading #page .entries li > .orderText small {
+  font-size: 0.88em;
+}
+body.reading #page #shuffle :is(button, input) {
+  max-width: 100%;
+  flex: 1 1 9em;
+  white-space: normal;
+}
+body.reading #page .keepsake {
+  grid-template-columns: minmax(50px, 21%) minmax(0, 1fr);
+}
+body.reading #page .trinket {
+  flex-shrink: 0;
+}
+@media (min-width: 1000px) and (min-height: 590px) {
+  body.reading:not(.touring) #game {
+    grid-template-areas: 'head head' 'room paper' 'tray paper' '. paper';
+    grid-template-columns: minmax(0, 1fr) minmax(395px, 42%);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: var(--pad);
   }
-  body.reading:not(.touring) #counter{height:clamp(300px,36vw,560px)}
+  body.reading:not(.touring) #counter {
+    height: clamp(300px, 36vw, 560px);
+  }
 }
-#page:has(#stepPage:not([hidden])):not([data-reading]) .dialogHead{
-  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.65em;
+#page:has(#stepPage:not([hidden])):not([data-reading]) .dialogHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65em;
 }
-#page .dialogHead #stepPage{
-  grid-column:1/-1;justify-self:start;font-size:.97em;color:var(--green);
-  border:1px solid #856e4c99;min-height:44px;padding:.4em .75em;border-radius:.5em;
+#page .dialogHead #stepPage {
+  grid-column: 1/-1;
+  justify-self: start;
+  font-size: 0.97em;
+  color: var(--green);
+  border: 1px solid #856e4c99;
+  min-height: 44px;
+  padding: 0.4em 0.75em;
+  border-radius: 0.5em;
 }
-body #page[open][data-reading] .dialogHead{
-  position:sticky;top:0;display:flex;flex-direction:row-reverse;flex-wrap:nowrap;
-  padding:.72em 1em;z-index:5
+body #page[open][data-reading] .dialogHead {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: nowrap;
+  padding: 0.72em 1em;
+  z-index: 5;
 }
-#page[data-reading] .dialogHead h2{
-  position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden
+#page[data-reading] .dialogHead h2 {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
-#page[data-reading] .dialogHead #stepPage{flex:1}
-#page[data-reading] .inside{padding-bottom:1.5em}
-#page:has(#stepPage:not([hidden])):not([data-reading]) .dialogHead{position:static}
+#page[data-reading] .dialogHead #stepPage {
+  flex: 1;
+}
+#page[data-reading] .inside {
+  padding-bottom: 1.5em;
+}
+#page:has(#stepPage:not([hidden])):not([data-reading]) .dialogHead {
+  position: static;
+}

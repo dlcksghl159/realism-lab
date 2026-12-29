@@ -91,7 +91,7 @@ def settle(floor, items, quiet=False):
 
     bpy.context.view_layer.update()
     if DIAGNOSTIC:
-        print('BEFORE',floor.name)
+        print("BEFORE", floor.name)
         inspect([floor, *items], True)
     support = triangles(floor)
     for item in items:

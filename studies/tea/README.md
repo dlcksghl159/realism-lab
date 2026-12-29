@@ -1,5 +1,9 @@
 # Two good deals, one impossible decision
 
+[Play Yuja House](https://dlcksghl159.github.io/realism-lab/tea/) · [Watch the 14-second film](https://dlcksghl159.github.io/realism-lab/teahouse/#film) · [Download or rebuild the model](kit.md)
+
+**Inside the game** &nbsp; [Playing with one switch](switch.md) · [Reading over a 3D scene](lettering.md) · [Changing the practice deck](variety.md) · [First-use stalls](stalls.md) · [A visible pour](pouring.md)
+
 [See what survives a change of camera](optics.md) · [Try the exercise in your own game](../../skills/realism-lab/references/economy.md) · [Plan written before the counts](plan.md) · [Results and counterexamples](results.json)
 
 A café has **two A, one B and one C**. Each guest takes one garnish. AB means that either A or B will do.

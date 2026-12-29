@@ -200,7 +200,7 @@ def jar(center):
         (46, 8),
         (47, 12),
         (47.5, 18),
-        *((47.5,h) for h in (21.4,24,36,48,53,78,91.5,93.8,98.7)),
+        *((47.5, h) for h in (21.4, 24, 36, 48, 53, 78, 91.5, 93.8, 98.7)),
         (47.5, 101),
         (46.9, 106),
         (46, 109),
@@ -344,7 +344,8 @@ def bowl():
 
 def setting(args):
     import fit
-    fit.DIAGNOSTIC=args.fit
+
+    fit.DIAGNOSTIC = args.fit
     core.plane("Tea table", (0, 0, 0), 1.2, M["table"], -0.17)
     materials()
     tray()

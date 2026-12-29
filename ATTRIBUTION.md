@@ -21,9 +21,9 @@
 
 The render generator runs in [Blender](https://www.blender.org/), and video encoding uses [FFmpeg](https://ffmpeg.org/). Neither executable is distributed here. Python and npm development dependencies retain their own licenses.
 
-## Tea room
+## Yuja House
 
-The pottery profiles, cane handle, inlay, fruit cross-section and bubble placements for the [lighting comparison](studies/tea/optics.md) were created for Realism Lab. The comparison frames and original art are CC BY 4.0. The [tea inputs](studies/fetch.py) reuse four CC0 entries in the [lock](studies/assets.lock.json). The museum photographs linked from the study were used as visual references only.
+The pottery profiles, cane handle, inlay, fruit cross-section and bubble placements for the [lighting comparison](studies/tea/optics.md) were created for Realism Lab. The original [animated service](studies/tea/kit.md), game layout, illustrated guests and keepsakes, lettering comparisons, comparison frames, film, motion, writing and synthesized tea room sound effects are CC BY 4.0. Credit Yuja House by Realism Lab with the link to this study. The [tea inputs](studies/fetch.py) reuse four CC0 entries in the [lock](studies/assets.lock.json). The museum photographs linked from the study were used as visual references only.
 
 | Source | Artist | Use |
 | --- | --- | --- |

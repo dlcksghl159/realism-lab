@@ -1,0 +1,5 @@
+# Environment for the recorded production run on CPython 3.10.
+# Use a disposable environment for these exact versions and the locked assets.
+-r ../line/requirements.txt
+Pillow==9.5.0
+opencv-python-headless==4.10.0.84
