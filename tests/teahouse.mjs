@@ -47,6 +47,10 @@ try {
     ok((await read())[0])
     eq(await q('#movie').evaluate((v) => v.duration), 14)
     await q('#seek').focus()
+    // Simulate a first timeupdate that has not arrived yet.
+    await q('#seek').evaluate((el) => {
+      el.value = '0'
+    })
     await p.keyboard.press('Home')
     await p.waitForFunction(
       () =>
@@ -70,7 +74,27 @@ try {
     ok(await q('#cinema.wide').isVisible())
     await p.keyboard.press('Escape')
     eq(await q('#cinema.wide').count(), 0)
-    return 'seek and expand'
+    await p.reload()
+    await q('#seek').evaluate((el) => {
+      for (const t of ['2', '8.5']) {
+        el.value = t
+        el.dispatchEvent(new Event('input'))
+      }
+    })
+    await p.waitForFunction(() => {
+      const v = document.querySelector('video')
+      return v?.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - 8.5) < 0.05
+    })
+    ok((await read())[0])
+    eq(await text('#reel'), 'Chrysanthemum')
+    await q('#seek').focus()
+    await p.keyboard.press('End')
+    await p.waitForFunction(() => {
+      const v = document.querySelector('video')
+      return !v.seeking && v.currentTime >= 13.95
+    })
+    ok((await read())[0])
+    return 'play, scrub before play, Home, End and expand'
   }
   const mode = await checkFilm()
   eq(await text('#ticket'), 'Covered')

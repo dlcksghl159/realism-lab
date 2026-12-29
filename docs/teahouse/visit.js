@@ -135,8 +135,10 @@ function player() {
   film.controls = false
   film.muted = true
   bar.hidden = false
+  let requested = null,
+    retried = false
   const clock = () => {
-    const t = film.currentTime
+    const t = requested ?? film.currentTime
     const value = '0:' + String(Math.floor(t)).padStart(2, '0')
     seek.value = String(t)
     seek.style.setProperty('--pos', (100 * t) / 14 + '%')
@@ -152,15 +154,57 @@ function player() {
       if (film.error) unavailable()
       else sync()
     })
+  film.addEventListener('playing', () => {
+    requested = null
+    clock()
+  })
   film.addEventListener('play', sync)
   film.addEventListener('pause', sync)
   film.addEventListener('timeupdate', clock)
-  seek.addEventListener('input', () => {
-    film.pause()
-    film.currentTime = Number(seek.value)
+  film.addEventListener('loadedmetadata', () => {
+    if (requested !== null) film.currentTime = requested
+  })
+  film.addEventListener('seeked', () => {
+    if (requested === null || film.seeking) return
+    // WebKit can acknowledge the first seek with the poster's timestamp.
+    // Allow one correction to the latest request while paused.
+    if (film.paused && !retried && Math.abs(film.currentTime - requested) > 0.05) {
+      retried = true
+      film.currentTime = requested
+      return
+    }
+    requested = null
     clock()
   })
-  run.addEventListener('click', () => (film.paused ? play() : film.pause()))
+  function jump(t) {
+    film.pause()
+    // Aim End at the last encoded frame so a loop cannot wrap back to zero.
+    requested = Math.min(t, Number(seek.max) - 1 / 60)
+    retried = false
+    if (film.readyState) film.currentTime = requested
+    else if (film.preload === 'none') {
+      // Reveal a frame even before Play with preload="none".
+      film.preload = 'auto'
+      film.load()
+    }
+    clock()
+  }
+  seek.addEventListener('input', () => jump(seek.valueAsNumber))
+  seek.addEventListener('keydown', (event) => {
+    // A native range already at zero emits no input for Home. The last
+    // timeupdate can lag the playhead, especially during the first 250 ms.
+    if (event.key === 'Home' || event.key === 'End') {
+      event.preventDefault()
+      jump(event.key === 'Home' ? 0 : Number(seek.max))
+    } else if (/^(Arrow|Page)/.test(event.key)) clock()
+  })
+  run.addEventListener('click', () => {
+    if (film.paused) play()
+    else {
+      film.pause()
+      clock()
+    }
+  })
   const track = film.textTracks[0]
   const line = document.createElement('div')
   line.className = 'subtitle'
