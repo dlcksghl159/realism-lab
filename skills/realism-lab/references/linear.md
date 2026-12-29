@@ -1,0 +1,65 @@
+# Did we lose a turn?
+
+Use this for a moving platform, animation path, or scripted target that takes a shortcut, skips a stop or never returns. Keep the original clip and import settings for comparison.
+
+## Start with three keys
+
+Set positions at 0, 0.5 and 1 second. Give the first two positions (0, 0) and (1, 0). Change just the last one.
+
+| End | What should happen | What to check at 0.5 s |
+| --- | --- | --- |
+| (2, 0) | Keep going straight | The middle position can be reconstructed from the endpoints |
+| (1, 1) | Turn a corner | A shortcut reaches (0.5, 0.5) and misses the corner |
+| (0, 0) | Go back | Joining the ends deletes the entire excursion |
+| (1, 1.125) | Leave faster | Does a change in speed unexpectedly rescue a turn? |
+
+Make a second test with a pause. A point can remain on the right line while arriving early. Log the position at the time the player is meant to land, fire or interact. Check the path after export, engine import and playback. A trigger crossing or occlusion can change even when the measured position error is small.
+
+## Compare two paths in the same space
+
+The [JavaScript helper](../scripts/linear.mjs) expects straight segments, strictly increasing times and equally sized position vectors. Use one unit. It checks both sets of key times, even if an importer adds new ones. Between those times the difference moves along a straight segment. Its length cannot exceed the larger of the two endpoint lengths. This gives the peak for those two mathematical paths up to numerical precision.
+
+```js
+import { linearPeak, thinLinear } from './scripts/linear.mjs'
+
+const step = { times: [0, .25, .5, 1], values: [[0,0], [.5,0], [1,0], [1,1]] }
+const cut = { times: [0, 1], values: [[0,0], [1,1]] }
+const gap = linearPeak(step, cut)
+console.assert(gap.time === .5 && gap.error > .70)
+const safe = thinLinear(step, .01)
+console.assert(safe.keep.join() === '0,2,3')
+console.assert(linearPeak(step, safe).error === 0)
+// Keep the landing key even when its position would be reproducible.
+console.assert(thinLinear(step, .01, [1]).keep.length === 4)
+```
+
+`thinLinear` finds a smallest subset of the supplied keys for the chosen position tolerance. It tests possible shortcuts and follows a shortest path through valid ones. Both endpoints and optional pinned keys are required. Matching a callback time is a separate requirement. Run the search offline on short clips. Its worst case is cubic in the key count. Reserve some tolerance for numeric storage and measure the final blend in the target engine.
+
+## In Godot
+
+Compare the original import with a copy using the authored sample rate and the AnimationPlayer optimizer disabled. Inspect the actual key counts and pose. If the problem is in the source curve, increasing the import rate cannot recover the missing motion. On the test versions of Godot, even a tight optimizer setting could lose an equal-speed reversal. [Repeat the three-key case](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/transfer/corner.gd).
+
+Copy [linear_track.gd](../scripts/linear_track.gd) into `res://scripts/`. Try a duplicate of a single, uncompressed position track spanning the entire clip. The helper rejects loops, easing, missing endpoints and non-linear interpolation. It returns a separate animation or `null`. Review the duplicate before using it.
+
+```gdscript
+extends RefCounted
+const Linear = preload("res://scripts/linear_track.gd")
+
+static func check_corner() -> void:
+    var clip := Animation.new()
+    var t := clip.add_track(Animation.TYPE_POSITION_3D)
+    clip.track_set_path(t, NodePath("Platform"))
+    clip.position_track_insert_key(t, 0.0, Vector3.ZERO)
+    clip.position_track_insert_key(t, 0.5, Vector3.RIGHT)
+    clip.position_track_insert_key(t, 1.0, Vector3.ZERO)
+    var trial := Linear.reduced_copy(clip, t, 0.01)
+    assert(trial != null and trial != clip)
+    assert(trial.position_track_interpolate(t, 0.5) == Vector3.RIGHT)
+    assert(clip.track_get_key_count(t) == 3)
+```
+
+## A rotating part needs another check
+
+Do not apply the linear result to quaternions, eased segments, blends, compressed interpolation or a moving parent. A wheel centre stays put while its crank pin moves. Put a marker on that pin and another on its mate in the rod. Compare their projected centres on the plane of motion. Measure the entire surface separately, including the remote end of the connecting rod. Test [between keys](keys.md), [event timing](markers.md), [seams](temporal.md#close-a-loop) and [the space swept during motion](clearance.md).
+
+[Reproduce the miniature engine and path studies](https://github.com/dlcksghl159/realism-lab/tree/main/studies/line/transfer)

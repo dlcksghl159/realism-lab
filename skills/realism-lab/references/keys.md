@@ -2,6 +2,8 @@
 
 Scrub through a planted turn **between** animation keys. A wrist can miss the grip, a knee can separate, and a shoe can appear to slide even if every saved transform is exact. Use this check when shipping a rigid clip, changing a skeleton or reducing animation data.
 
+When a whole turn, pause or reversal disappears, [test a three-key path](linear.md). Compare equal and unequal speeds before increasing the sample rate.
+
 For a reach problem in the source pose, start with [hand contacts and secondary motion](animation.md).
 
 ## Separate four errors
