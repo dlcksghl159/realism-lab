@@ -14,3 +14,9 @@ The game sets focal length against the short axis of a virtual gate. The first b
 Set a fixed view on the entry and another on the exit. Compare a sky-color approximation to a mirrored scene in the actual shot, preserving surface ripples and spray. Check for a visible contribution from objects that should be below water using a paired probe with an emissive marker. A mirror camera without an oblique clip plane is a diagnostic control. Include above-water and below-water cases. Measure what reaches the reflection target separately from what survives the Fresnel mix, ripple distortion and lens pass.
 
 Use [GPUOpen on depth of field](https://gpuopen.com/manuals/fidelityfx_sdk/techniques/depth-of-field/), [GPU Gems on foreground handling](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-28-practical-post-process-depth-field), the lab's [mirror projection](../../skills/realism-lab/references/mirror.md) and inspection of the rendered frames. Preserve both measurements and the assumptions behind the gate.
+
+## Follow-up after the first pass
+
+Most of the residual in the 105 mm, f/22 picture moved when we changed the bank resolution or disabled reflection. Test a half-resolution bank, a half-resolution reflection and 40% dimensions for foreground and bright points. Also express the surface distortion relative to the short axis. Test each change separately. Check the final pair on all 16 initial settings. The control and corrected camera in each comparison share the same gate policy except for the explicit fixed-height condition.
+
+Try the previous and revised grids at 1,920 × 1,080, 1,366 × 768, 844 × 390, 926 × 428 and 1,024 × 768, each swapped to portrait, with the short-side gate. Keep 105 and 235 mm at f/6.3 and f/22. Report each size even if it gets worse. These dimensions test the portability of a sampling choice after using the 1,280 × 720 image to tune it.
