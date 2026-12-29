@@ -19,6 +19,25 @@ A miniature railway puzzle with one state machine and two ways to play. Pick a d
 | Can a stream cost as much as the full view? | [Mill and mirror](reflection.md) | [Reflections](../../skills/realism-lab/references/mirror.md) |
 | Does the metal reflect the workshop? | [Probe and integration test](probe.md) | [Room lighting](../../skills/realism-lab/references/surface.md#does-the-reflection-belong-to-the-room) |
 
+## Play and test locally
+
+The repository includes both detail levels, the map, the film and the comparison frames. Run `python tools/serve.py` from the root, then [open the yard](http://127.0.0.1:4178/line/). In job one pick **B**, then **A**. Watch the coupling, undo the move and try it on [the map](http://127.0.0.1:4178/line/?map). Use [practice mode](http://127.0.0.1:4178/line/?practice&play) to leave saved progress alone.
+
+Leave the server running. In a second terminal run these from the root.
+
+```sh
+npm ci
+npx playwright install chromium
+npm run test:line
+npm run test:turns
+npm run test:rail
+npm run test:scenery
+```
+
+Change [the game source](../../web/line/) and run `npm run build:line` to rebuild its scripts, styles and manifest. `node web/build-line.mjs --check` compares the generated files and checks the packed resources without writing. Only use `node web/build-line.mjs --assets` after a complete model build. It replaces both published sets of geometry from `.local/line/site/gear`. The [film and frame viewer](film.md) has its own build.
+
+For the project introduction, `node studies/line/gallery.mjs` makes small WebP previews. `node studies/line/banner.mjs` makes the still. Add `--motion` with FFmpeg and the title sequence from the film render for the four-second animation. Use the [full frames](https://dlcksghl159.github.io/realism-lab/orchard/) for visual comparisons.
+
 ## Rebuild the locomotive
 
 The skill and the browser game do not need the model toolchain. To change the geometry, use an isolated Python environment and run the following from the repository root. The reference machine used Python 3.10 and Node.js 22. The [shop](parts.py) extends the [court generator](../court/loom.py) and uses its 24-byte vertex record, explicit colour and surface channels, and meshoptimizer packing. The shapes, dimensions, markings and running gear are original.
@@ -66,6 +85,7 @@ The tread test uses the horizontal plane at rail height. It measures faceting an
 After `track` and `freight`, run `python studies/line/patterns.py` once per group in this order, `field`, `scatter` and `grove`. Terrain, two bridges, grit, undergrowth and fruit trees share a coordinate system. The small scatter projects onto the actual coarser triangle grid. Views of the canopy use the same procedural mask on all branches. See [the shrinking-mask and moving-tree comparison](foliage.md).
 
 Bundle `studies/line/layout.js` like the bench entry and copy [its HTML](layout.html) into the same local site. Open `layout.html?ride` for a reversible loop or add `&near`. Open `layout.html?foliage` for a moving close-up. Pause it and use the last button to switch between normal fields. The label shows the current field. Keep `&small` for the reduced geometry and single-sample colour path.
+
 ## Build the layout
 
 For a complete build, start from the dependencies above. Run the following in order. Keep each named pattern group in its own invocation. `market` reads the quantized terrain grid and the assembly bake reads both the raw geometry and the packed placements.

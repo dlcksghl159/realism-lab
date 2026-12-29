@@ -4,6 +4,11 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [Can an effect survive one more lap?](line/cycle.md) | [Six paired views](line/film.md), eight camera positions in the loop test and [a separate event check](line/events.md) | [Watch the water and the steam together](https://dlcksghl159.github.io/realism-lab/line/?tour=bridge) |
+| [What counts as the same move?](line/) | [Level graph](line/puzzles.md), [touch targets](line/controls.md) and [the state history](../tests/turns.mjs) | Play a job on the [map](https://dlcksghl159.github.io/realism-lab/line/?map) and undo in motion |
+| [Which item did the player select?](choice/) | [Overlapping targets](choice/border.md), [a moving shutter](window/) and four implementations | [Try one address in two frames](https://dlcksghl159.github.io/realism-lab/pick/#shutter) |
+| [Why does a still sprite jitter?](pixel/) | Four rounding rules, a fixed-speed sweep and a playable mail route | [Lock the camera](https://dlcksghl159.github.io/realism-lab/pixel/#study) and check the nearest ledge |
+| [Does an outline survive a resize?](frame/) | 411 envelopes at four alignments | [Sample your own image](https://dlcksghl159.github.io/realism-lab/frame/) then inspect the other three alignments |
 | [Which angle hides the miss?](court/) | [216 cameras](court/view.md), two scoring rules, two grid sizes and a WebGL comparison | [Judge the same call](https://dlcksghl159.github.io/realism-lab/duel/) from both sides |
 | [Did the hint tell the truth?](court/prompts.md) | 35,660 one-press opportunities on 384 additional paths | Compare a press with simply waiting at the edge |
 | [Can a keyframe be accurate and the motion be wrong?](court/skin.md) | Five exports, three readers and [a full-surface check](court/skin-surface.md) | [Drag to half a tick](https://dlcksghl159.github.io/realism-lab/studio/#exchange/0/0/120/154.5) then seek backwards |

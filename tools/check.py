@@ -160,6 +160,7 @@ CHECKS = (
     "studies/court/skin_score.py",
     "studies/court/elbow_score.py",
     "studies/court/view_score.py",
+    "studies/choice/score.py",
 )
 
 

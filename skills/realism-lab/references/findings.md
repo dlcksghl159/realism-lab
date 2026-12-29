@@ -2,6 +2,18 @@
 
 These are prior studies in [Realism Lab](https://github.com/dlcksghl159/realism-lab/tree/main/studies). Do not present them as measurements of the current project. Use them to choose a test or a stopping condition.
 
+## A frame can be right and still be too old
+
+With a [shutter moving by four pixels](https://dlcksghl159.github.io/realism-lab/pick/#shutter), using the previous full-resolution image chose a hidden object at 15,701 of 203,094 blocked addresses. The [test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/window) uses opaque or cutout surfaces and a single sample per pixel. Verify [which image the player saw](visible.md), including the camera, before tuning [hit expansion](selection.md).
+
+## A smooth background can make the hero shake
+
+In a [locked sprite test](https://dlcksghl159.github.io/realism-lab/pixel/#study), keeping the camera remainder reduced stalls on a scenery landmark from 553,690 to 226,513 across 934,500 steps. The hero changed position 664,707 times. Rounding the final relative position on the display grid kept that landmark result and held the hero still. Check a [moving platform and nearby ledge](pixels.md) too. On a [small envelope](https://dlcksghl159.github.io/realism-lab/frame/), a one-pixel outline raised a local contrast ratio from 1.58 to 15.55. At half size one grid alignment merged both samples. [Inspect the final image](direction.md#compare-screenshots-offline).
+
+## A short event can fall between frames
+
+On [a miniature railway](https://dlcksghl159.github.io/realism-lab/line/), fast playback leaves about 45 ms to see the locomotive attach. At a 100 ms update interval the phase can pass entirely between observations. [Collect crossings](markers.md) and decide what to play after a seek or undo. Check [the wrap separately](temporal.md#close-a-loop). A mill wheel, a steam trail and a stream all return to the same view on different schedules.
+
 ## A faster test loses an actual hit
 
 In [one turning attack](https://dlcksghl159.github.io/realism-lab/arc/) a seven-point test hits at 24 Hz and misses at 144 Hz. Shorter intervals reduce the error of a straight sweep between poses and leave a gap along the blade. The contact itself starts at 59.54 ms. [Test the inside and outside of the arc](impact.md). On [moving 3D targets](https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/space.md) an apparently small rounding change also shifted a shallow entry. Check the data that actually reaches the solver.
