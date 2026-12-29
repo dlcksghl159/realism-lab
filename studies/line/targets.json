@@ -1,0 +1,323 @@
+{
+  "sizes": [
+    [
+      266,
+      242
+    ],
+    [
+      320,
+      214
+    ],
+    [
+      360,
+      349
+    ],
+    [
+      390,
+      480
+    ],
+    [
+      430,
+      600
+    ],
+    [
+      551,
+      325
+    ],
+    [
+      600,
+      252
+    ],
+    [
+      768,
+      810
+    ],
+    [
+      810,
+      365
+    ],
+    [
+      744,
+      222
+    ],
+    [
+      888,
+      411
+    ],
+    [
+      980,
+      357
+    ],
+    [
+      1366,
+      522
+    ],
+    [
+      2490,
+      697
+    ]
+  ],
+  "steps": 61,
+  "omitted": 371,
+  "cases": {
+    "map-source": {
+      "targets": 287721,
+      "gaps": 13664,
+      "rail": 2128,
+      "changedByOrder": 0,
+      "directChanges": 0,
+      "stats": {
+        "exact": {
+          "correct": 174055,
+          "wrong": 74,
+          "miss": 113592,
+          "gaps": 0,
+          "rail": 0
+        },
+        "first": {
+          "correct": 251383,
+          "wrong": 1689,
+          "miss": 34649,
+          "gaps": 0,
+          "rail": 0
+        },
+        "reverse": {
+          "correct": 251383,
+          "wrong": 1689,
+          "miss": 34649,
+          "gaps": 0,
+          "rail": 0
+        },
+        "lead": {
+          "correct": 251383,
+          "wrong": 1446,
+          "miss": 34892,
+          "gaps": 0,
+          "rail": 0
+        },
+        "track": {
+          "correct": 269463,
+          "wrong": 3165,
+          "miss": 15093,
+          "gaps": 0,
+          "rail": 2128
+        }
+      }
+    },
+    "map-destination": {
+      "targets": 287756,
+      "gaps": 13664,
+      "rail": 2072,
+      "changedByOrder": 0,
+      "directChanges": 0,
+      "stats": {
+        "exact": {
+          "correct": 174055,
+          "wrong": 54,
+          "miss": 113647,
+          "gaps": 0,
+          "rail": 0
+        },
+        "first": {
+          "correct": 251383,
+          "wrong": 1277,
+          "miss": 35096,
+          "gaps": 0,
+          "rail": 0
+        },
+        "reverse": {
+          "correct": 251383,
+          "wrong": 1277,
+          "miss": 35096,
+          "gaps": 0,
+          "rail": 0
+        },
+        "lead": {
+          "correct": 251383,
+          "wrong": 1101,
+          "miss": 35272,
+          "gaps": 0,
+          "rail": 0
+        },
+        "track": {
+          "correct": 269688,
+          "wrong": 3066,
+          "miss": 15002,
+          "gaps": 0,
+          "rail": 2072
+        }
+      }
+    },
+    "model-source": {
+      "targets": 287721,
+      "gaps": 13664,
+      "rail": 2128,
+      "changedByOrder": 0,
+      "directChanges": 0,
+      "stats": {
+        "exact": {
+          "correct": 141668,
+          "wrong": 56,
+          "miss": 145997,
+          "gaps": 0,
+          "rail": 0
+        },
+        "first": {
+          "correct": 238059,
+          "wrong": 1738,
+          "miss": 47924,
+          "gaps": 0,
+          "rail": 0
+        },
+        "reverse": {
+          "correct": 238059,
+          "wrong": 1738,
+          "miss": 47924,
+          "gaps": 0,
+          "rail": 0
+        },
+        "lead": {
+          "correct": 238037,
+          "wrong": 1738,
+          "miss": 47946,
+          "gaps": 0,
+          "rail": 0
+        },
+        "track": {
+          "correct": 264769,
+          "wrong": 4883,
+          "miss": 18069,
+          "gaps": 0,
+          "rail": 2128
+        }
+      }
+    },
+    "model-destination": {
+      "targets": 287756,
+      "gaps": 13664,
+      "rail": 2072,
+      "changedByOrder": 0,
+      "directChanges": 0,
+      "stats": {
+        "exact": {
+          "correct": 141936,
+          "wrong": 36,
+          "miss": 145784,
+          "gaps": 0,
+          "rail": 0
+        },
+        "first": {
+          "correct": 238244,
+          "wrong": 1292,
+          "miss": 48220,
+          "gaps": 0,
+          "rail": 0
+        },
+        "reverse": {
+          "correct": 238244,
+          "wrong": 1292,
+          "miss": 48220,
+          "gaps": 0,
+          "rail": 0
+        },
+        "lead": {
+          "correct": 238222,
+          "wrong": 1292,
+          "miss": 48242,
+          "gaps": 0,
+          "rail": 0
+        },
+        "track": {
+          "correct": 264987,
+          "wrong": 4819,
+          "miss": 17950,
+          "gaps": 0,
+          "rail": 2072
+        }
+      }
+    }
+  },
+  "examples": {
+    "wrong": {
+      "job": 1,
+      "rows": [
+        "m",
+        "a",
+        "l"
+      ],
+      "stage": "source",
+      "name": "model",
+      "travel": {
+        "from": 1,
+        "to": 0,
+        "n": 1
+      },
+      "w": 266,
+      "h": 242,
+      "x": 212.8483812848788,
+      "y": 89.2916983776663,
+      "expected": 1,
+      "choices": [
+        null,
+        null,
+        null,
+        null,
+        0
+      ]
+    },
+    "track": {
+      "job": 1,
+      "rows": [
+        "m",
+        "a",
+        "l"
+      ],
+      "stage": "source",
+      "name": "map",
+      "travel": {
+        "from": 1,
+        "to": 0,
+        "n": 1
+      },
+      "w": 266,
+      "h": 242,
+      "x": 180.41797457919623,
+      "y": 139.36880475352433,
+      "expected": 1,
+      "choices": [
+        null,
+        null,
+        null,
+        null,
+        1
+      ]
+    },
+    "lead": {
+      "job": 2,
+      "rows": [
+        "pl",
+        "a",
+        "m"
+      ],
+      "stage": "destination",
+      "name": "model",
+      "travel": {
+        "from": 0,
+        "to": 2,
+        "n": 2
+      },
+      "w": 266,
+      "h": 242,
+      "x": 141.3747189798249,
+      "y": 153.23178402277435,
+      "expected": 2,
+      "choices": [
+        null,
+        2,
+        2,
+        2,
+        null
+      ]
+    }
+  }
+}
