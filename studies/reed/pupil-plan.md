@@ -16,3 +16,13 @@ Use a higher-sample reference and at least two smaller budgets. Estimate how muc
 ## Useful output
 
 Provide a matched visual comparison, replayable tests and a portable projection recipe. Choose a practical route for the playable camera and one for a short film. A movie frame can integrate a finite shutter interval. A scored still must keep its contract with the presented pose.
+
+## Fixed shots and numeric checks
+
+The first visual pass through the entrance pupil used a 900 × 600 view. It showed repeating lines on the bank with 24 samples and much smoother defocus with 256. A camera scout through the marsh found a diagonal blade crossing a perched bird. Before collecting the error table, use these fixed views.
+
+- Perch at 0.100 s with the original 235 mm view. Reeds at 0.452 s near (640, 21, 1810) looking at the same mark with 169 mm.
+- Landing at 9.741 s with 285 mm. Spray at 7.947 s with 172 mm.
+- 960 × 600, 4 samples for MSAA on the subject, full resolution for all layers, f/3.5, f/6.3 and f/16. Use the left eye's axial distance throughout each capture. Disable grain, color grade, dew sprites and extra brightening. Compare a depth lookup at full resolution and accumulations of 24, 64 and 256 samples against 1,024 positions, then rotate the latter pattern by 0.173 turns. Include the ordinary reduced helper resolutions as a separate row. Check each view in a pinhole limit. Count absolute channel error, the 95th percentile of maximum-channel pixel error, large differences, and the worst local tile. Inspect results at play size. Compare costs in a separate warm run.
+
+The [spray check](lens.md#where-does-the-spray-read-the-background) changed one texture address before this run. The shader now scales the visible screen region and the camera-relative offset together.
