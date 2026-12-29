@@ -55,6 +55,26 @@ do
 done
 ```
 
+### Render the two matched films
+
+Use the model, background and shell variables from the previous test. Render each 1,440 × 1,152 half separately at the same camera and time. The [script](player/takes.gd) joins the halves before encoding. Use an empty output folder and FFmpeg with x264 and ImageMagick.
+
+```sh
+mkdir -p "$r/frames"
+for shot in clock light tuck
+do
+  "$GODOT" --rendering-method forward_plus --path "$q" --script "$q/takes.gd" -- \
+    "$r/match.glb" "$helper" "$r/bank.webp" "$r/frames" "$shot"
+done
+python "$s/film.py" "$r/frames" "$r/cinema"
+```
+
+- [Clock](https://dlcksghl159.github.io/realism-lab/reed/flight-clock.mp4) · Sample (2,196 + frame) / 240 seconds for frames 0 through 143. Show at 24 fps. Left uses the 30 Hz bake and right the direct clock, both on the same imported meshes. The poster uses frame 80. The lens follows the same body pivot on both sides.
+- [Light](https://dlcksghl159.github.io/realism-lab/reed/flight-light.mp4) · Hold the pose at 9.275 s and swing a rim light around the vertical axis over 120 frames. Its angle in radians is 1.2 times the sine of the cycle. Left uses direct playback, right uses paired normals. The poster uses frame zero.
+- [Folded](https://dlcksghl159.github.io/realism-lab/reed/stills/flight-tuck.webp) · One still at 7.8 s using native playback on the left and the two corrections together on the right.
+
+These silent clips use a wider and a tighter view than the article stills. The lighting clip also uses a stronger rim. Recalculate the tables from the specified original passes. The clips use 1,920 × 768, 4:2:0 and lossy compression.
+
 ## Build from the original
 
 Example shell commands, using a private output directory. Set `OPENBLAS_NUM_THREADS=1` for the fits. A different SVD sign convention, linear algebra backend or PNG encoder can produce different binary hashes. Compare reconstructed points.

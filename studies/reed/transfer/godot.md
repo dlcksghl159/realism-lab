@@ -14,6 +14,8 @@ The wing should be overhead. A faster display cannot recover a pose already lost
 
 Look at the pale stripe across these tips. This second comparison holds the clock fixed. The difference comes from how the surface faces the light. Both pictures are crops from a Godot render. Open either for the full image.
 
+[Watch the clock change · 6 s](https://dlcksghl159.github.io/realism-lab/reed/flight-clock.mp4) · [Follow the light · 5 s](https://dlcksghl159.github.io/realism-lab/reed/flight-light.mp4) · [Render the clips](run.md#render-the-two-matched-films)
+
 ## Which step helped?
 
 The [download](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) is the 16,288,124-byte clip used in the [browser test](viewer.md). We ran Godot 4.8 Forward+ on one Windows machine with Vulkan and a GeForce RTX 4060. We kept the [previous observation clock](samples.py). It samples 245 distinct instants, 227 in the wing window, with 11 repeats in reverse. We compare to the original performance and independently to a [reader of the exported bytes](read_glb.py). The latter isolates the loss during playback.
