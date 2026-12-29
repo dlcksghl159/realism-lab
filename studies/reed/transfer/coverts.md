@@ -117,4 +117,4 @@ blender -b --disable-autoexec "$r/feathers.blend" --python-exit-code 2 \
 python "$s/plates.py" "$r" "$r/fitted/detail.csv"
 ```
 
-The extra cameras here are inspection views. A wing can leave the picture. Check full animation framing separately, keep the asset's license with it, and look at the result in the renderer you plan to ship.
+The extra cameras here are inspection views. A wing can leave the picture. [Check full animation framing separately](take.md), keep the asset's license with it, and look at the result in the renderer you plan to ship.
