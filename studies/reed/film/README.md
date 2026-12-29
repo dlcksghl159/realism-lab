@@ -99,4 +99,6 @@ python studies/reed/film/delivery.py print reedlight.wav reedlight.mp4 --crf 16 
 
 The installation includes the portable [lens sampler](../../../skills/realism-lab/scripts/aperture.mjs), [event mapper](../../../skills/realism-lab/scripts/conform.mjs) and [particle handoff](../../../skills/realism-lab/scripts/release.mjs). It omits this film, its scene and the render dependencies.
 
+The [nine language editions](editions.md) compare the first text and layout with the published film. One button fit its box while its last letter fell onto a separate line. See how to test a label and a caption using the [portable reading checks](../../../skills/realism-lab/references/locale.md#check-space-and-time-separately).
+
 The [delivery study](delivery.md) compares the final file to the PNGs and stereo mix. It also covers captions, rapid seeks, missing files, video priming and what the different browsers reported.

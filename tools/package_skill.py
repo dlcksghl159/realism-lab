@@ -146,6 +146,7 @@ CONTENTS = (
     "scripts/prompts.py",
     "scripts/puzzle.mjs",
     "scripts/radiance.mjs",
+    "scripts/reading.mjs",
     "scripts/relief.py",
     "scripts/repeat_delta.py",
     "scripts/rigid_player.gd",

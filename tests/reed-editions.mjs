@@ -235,7 +235,28 @@ async function live() {
     v.textTracks[0].mode = 'showing'
     window.loadCount = window.reloads
   })
-  await p.waitForFunction(() => document.querySelector('#reel').textTracks[0].activeCues?.length === 1)
+  // The requested media time can differ from the paused position the browser
+  // settles on. Record both, waiting for the intended fourth cue before changing.
+  await p.waitForFunction(() => {
+    const v = window.originalVideo,
+      t = v.textTracks[0]
+    return (
+      v.paused &&
+      !v.seeking &&
+      v.readyState >= 2 &&
+      t?.cues?.length === 10 &&
+      t.activeCues?.length === 1 &&
+      t.activeCues[0] === t.cues[3]
+    )
+  })
+  const settled = await p.locator('video').evaluate((v) => {
+    window.landed = v.currentTime
+    window.seeks = 0
+    v.addEventListener('seeking', () => window.seeks++)
+    return v.currentTime
+  })
+  console.log(engine, 'requested 10.500 s, paused at', settled, 's')
+  assert(settled >= 10.025 && settled < 11.515)
   for (const lang of [...languages.slice(1), 'en']) {
     const words = catalog[lang]
     await choose(p, lang)
@@ -254,11 +275,25 @@ async function live() {
       const v = q('video'),
         t = v.textTracks[0]
       return {
+        playback: [
+          v === window.originalVideo,
+          v.paused,
+          v.muted,
+          window.landed,
+          v.currentTime,
+          v.seeking,
+          v.readyState,
+          window.reloads,
+          window.loadCount,
+          window.seeks,
+        ],
         unchanged:
           v === window.originalVideo &&
           v.paused &&
           v.muted &&
-          Math.abs(v.currentTime - 10.5) < 0.01 &&
+          v.currentTime === window.landed &&
+          !v.seeking &&
+          window.seeks === 0 &&
           window.reloads === window.loadCount,
         selected: [
           q('.transport').dataset.move,
@@ -281,7 +316,7 @@ async function live() {
         descriptions: Array.from(document.querySelectorAll('.prints img'), (a) => a.alt),
       }
     })
-    assert(read.unchanged, lang + ' seek or reload')
+    assert(read.unchanged, lang + ' seek or reload ' + JSON.stringify(read.playback))
     assert.deepEqual(read.selected, ['rise', '793', '23', true, 'flight'])
     assert.deepEqual(read.copy, [
       words.riseHint,
@@ -293,12 +328,12 @@ async function live() {
     ])
     assert.deepEqual(read.descriptions, [words.flightA, words.flightB])
     assert.equal(read.captions, 'showing')
+    assert.equal(read.sound, read.values[3])
     if (lang !== 'en') {
       assert.deepEqual(
         read.values,
         words.sounds.map((s) => '[' + s + ']'),
       )
-      assert.equal(read.sound, read.values[3])
     }
   }
   await p.click('#cc')
@@ -311,7 +346,7 @@ async function live() {
     await p.evaluate(
       () =>
         !window.originalVideo.paused &&
-        window.originalVideo.currentTime >= 10.5 &&
+        window.originalVideo.currentTime >= window.landed &&
         window.reloads === window.loadCount,
     ),
   )
@@ -336,7 +371,7 @@ async function live() {
   await p.close()
   console.log(
     engine,
-    'Live switches, a paused cue at 10.5 s, keyboard return, caption on/off, water, camera, URL and no reload',
+    'Live switches, the paused splash cue, keyboard return, caption on/off, water, camera, URL and no reload',
   )
 }
 try {

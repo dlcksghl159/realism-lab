@@ -73,7 +73,7 @@ Take over [the courier’s run](https://dlcksghl159.github.io/realism-lab/pixel/
 
 The head, light and camera stay put across these views. First give the bird a neutral material. Restore the feather and eye shaders. Finally integrate light across the lens, focused on the nearer eye. [Rebuild the three images](web/reed/hero.mjs) or [move the light yourself](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage).
 
-[**Watch 24 seconds**](https://dlcksghl159.github.io/realism-lab/reed/film.html) · [Compare three cuts](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts) · [Inspect the splash](https://dlcksghl159.github.io/realism-lab/reed/film.html#spray) · [Study the game](studies/reed/)
+[**Watch 24 seconds**](https://dlcksghl159.github.io/realism-lab/reed/film.html) · [Compare three cuts](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts) · [Inspect the splash](https://dlcksghl159.github.io/realism-lab/reed/film.html#spray) · [Study the game](studies/reed/) · [Test the captions in nine languages](studies/reed/film/editions.md)
 
 ## See what changed
 
@@ -166,6 +166,7 @@ Each note links a source to an exercise, a guide and an example. The review labe
 | A jump disappears near an edge | [Delay a press](studies/route/handling.md) | [Queue one press per attempt](skills/realism-lab/references/controls.md#carry-a-short-press-to-a-fixed-tick) |
 | A key does two things | [Change a binding](https://dlcksghl159.github.io/realism-lab/route/) | [Resolve conflicts and restore profiles](skills/realism-lab/references/controls.md#change-bindings-safely) |
 | The camera snaps into the player | [Measure the turn](studies/route/camera.md) | [Test the lens and recovery](skills/realism-lab/references/camera.md) |
+| A short button fits but a letter wraps | [See two header rules](studies/reed/film/editions.md) | [Test label lines and timed text](skills/realism-lab/references/locale.md#check-space-and-time-separately) |
 | The objective disappears in sunlight | [See the text samples](studies/route/wayfinding.md#can-the-words-survive-the-light) | [Reserve space and test contrast](skills/realism-lab/references/hud.md) |
 | A tire floats | [Scrub the wheel](https://dlcksghl159.github.io/realism-lab/ground.html) | [Measure contact](studies/ground) |
 | A moving edge smears | [Compare the fan](https://dlcksghl159.github.io/realism-lab/lab.html#motion) | [Find a bad history sample](studies/motion) |
