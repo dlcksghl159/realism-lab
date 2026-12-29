@@ -96,6 +96,7 @@ try {
       click('album')
       click('forget')
       click('forget')
+      while (read().storage.active) await new Promise((r) => setTimeout(r, 3))
       get('book').close()
       advanceTime(0)
       stale = {

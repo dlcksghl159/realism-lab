@@ -103,7 +103,10 @@ export function journal(choose, onChange, pending) {
     writable = true,
     queue = Promise.resolve(),
     current = 'last',
-    confirm = false
+    confirm = false,
+    clearing = false,
+    clearFailed = false
+  const privacy = by('privacy').textContent
   let serial = 0,
     processed = 0,
     active = 0
@@ -131,7 +134,14 @@ export function journal(choose, onChange, pending) {
     for (const [k, button] of slots)
       if (photos.has(k)) button.setAttribute('aria-pressed', String(k === key))
     by('recent').hidden = !shot
-    if (!shot) return
+    if (!shot) {
+      by('preview').removeAttribute('src')
+      by('save').removeAttribute('href')
+      by('save').removeAttribute('download')
+      put('shot-name', '')
+      put('details', '')
+      return
+    }
     put(
       'label',
       key === 'last' ? 'Last photograph' : entry(key).extra ? 'Bonus photograph' : 'Journal photograph',
@@ -151,7 +161,7 @@ export function journal(choose, onChange, pending) {
   }
   function resetConfirm() {
     confirm = false
-    put('forget', 'Clear journal')
+    put('forget', clearing ? 'Clearing…' : 'Clear journal')
   }
   function paint() {
     const last = photos.get('last')
@@ -160,6 +170,7 @@ export function journal(choose, onChange, pending) {
     if (last?.url) img.src = last.url
     else img.removeAttribute('src')
     for (const [key, b] of slots) {
+      b.disabled = clearing
       const p = photos.get(key)
       const slot = b.firstElementChild
       const title = entry(key).name
@@ -179,10 +190,14 @@ export function journal(choose, onChange, pending) {
       n === assignments.length
         ? 'The set is complete. Save a contact sheet or keep shooting.'
         : 'Select a blank entry to track it. First matches stay in the journal. Waterline is a bonus.'
-    put('summary', pending() ? 'Developing the latest photographs…' : t)
-    by('sheet').disabled = !remember().some((k) => photos.get(k).url) || active > 0 || pending() > 0
+    put(
+      'summary',
+      clearing ? 'Clearing this journal…' : pending() ? 'Developing the latest photographs…' : t,
+    )
+    by('sheet').disabled =
+      clearing || !remember().some((k) => photos.get(k).url) || active > 0 || pending() > 0
     by('forget').hidden = photos.size === 0
-    by('forget').disabled = pending() > 0 || active > 0
+    by('forget').disabled = clearing || pending() > 0 || active > 0
     view(current)
   }
   for (const item of assignments) {
@@ -205,22 +220,42 @@ export function journal(choose, onChange, pending) {
     collection.append(b)
     slots.set(item.key, b)
   }
-  by('forget').onclick = () => {
+  by('forget').onclick = async () => {
+    if (clearing || pending() || active || !photos.size) return
     if (!confirm) {
       put('forget', 'Delete all photos?')
       confirm = true
       return
     }
+    clearing = true
     resetConfirm()
+    paint()
+    try {
+      // The confirm button is unavailable while a previous photo is being saved.
+      // The old set stays usable until the complete event of the clear transaction.
+      if (database) await use(database, 'readwrite', (s) => s.clear())
+    } catch {
+      clearing = false
+      clearFailed = true
+      resetConfirm()
+      paint()
+      put(
+        'privacy',
+        'Could not clear the journal. Your photos are still here. Try again or check site storage.',
+      )
+      return
+    }
+    if (clearFailed) {
+      if (writable) put('privacy', privacy)
+      else transient()
+      clearFailed = false
+    }
     for (const k of [...photos.keys()]) revoke(k)
     current = 'last'
+    clearing = false
+    resetConfirm()
     paint()
     onChange(true)
-    queue = queue
-      .then(async () => {
-        if (database) await use(database, 'readwrite', (s) => s.clear())
-      })
-      .catch(() => put('privacy', 'Browser storage could not be cleared. Check site settings.'))
   }
   book.addEventListener('close', resetConfirm)
   by('sheet').onclick = async () => {
@@ -306,7 +341,7 @@ export function journal(choose, onChange, pending) {
     has: (k) => photos.has(k),
     remember,
     last: () => photos.get('last'),
-    stats: () => ({ serial, processed, active, writable }),
+    stats: () => ({ serial, processed, active: active + Number(clearing), clearing, writable }),
   }
 }
 

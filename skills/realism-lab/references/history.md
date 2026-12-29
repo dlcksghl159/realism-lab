@@ -94,6 +94,12 @@ console.assert(reload.snapshot().turn === 4)
 - Both payloads share a storage record. A malformed outer record, quota failure, revoked permission or storage loss may defeat both. A local journal is no substitute for a separate backup or a cloud conflict policy.
 - Test lifecycle boundaries. A browser can close without a final event. Checkpoint at useful decisions. Pause input on [visibility change](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event) and recheck the session on return. Wait for the [transaction](https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction) before displaying success. A [storage limit](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) is a normal failure path.
 
+## Test a destructive change between request and commit
+
+For a deleted slot, spent resource or replaced checkpoint, keep the old state recoverable while the write is unresolved. Show progress. Prevent a second incompatible action during that window. Support closing the panel. If the operation aborts, preserve the previous entries, explain the failure and offer a retry. On completion, clear stale results, cached links, previews and completion flags together.
+
+In a disposable test profile, stop at request success **before** transaction completion. Check the UI and a second action. Resume one run and abort the other. Reopen, reload, retry, then make another save. Test the memory-only path separately. [Reedlight's test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/clear.md) reproduced an empty album that restored a photograph on reload. Browser IndexedDB uses the transaction's [complete event](https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/complete_event) to signal a commit. A remote service may also need a durable operation ID to reconcile an ambiguous response.
+
 ## Adapt to the project
 
 | Engine | What to verify |

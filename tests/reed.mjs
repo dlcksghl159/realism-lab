@@ -157,6 +157,7 @@ async function matched() {
   await click(p, 'forget')
   assert.equal((await status(p)).count, 3)
   await click(p, 'forget')
+  await settle(p)
   assert.equal((await status(p)).count, 0)
   await p.reload()
   await ready(p)

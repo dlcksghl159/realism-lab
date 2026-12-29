@@ -171,6 +171,10 @@ function openBook() {
 }
 function take() {
   if (!last || blocked() || modal()) return
+  if (film.stats().clearing) {
+    receipt('Clearing journal')
+    return
+  }
   if (pending + film.stats().active >= 4) {
     tell('Saving photos', 'Wait for the current burst to finish.')
     return

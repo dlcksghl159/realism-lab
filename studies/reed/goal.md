@@ -35,6 +35,8 @@ On the two taller screens 192 of 192 immediate confirmations also displayed the 
 
 In each CSV `order` uses 0 for portrait, 1 for flight, 2 for touchdown and 3 for the bonus. `count` excludes the bonus. `ack` includes any visible message. `stale` is filled only after a separate duplicate and a clear at the end of an order.
 
+The first runner checked the count in memory. A [separate regression](clear.md) exposed a failure on reload. The current runner waits for transaction completion before inspecting the cleared state. The six archived tables describe the original HUD comparison.
+
 ## Look for another way to fail
 
 [Layout checks](../../tests/reed-layout.mjs) cover the first view, success, expiry, choosing a different goal, jumping near the landing, missing underwater and viewing the recorded comparison. The first pass found an oversized “Touchdown” at wide sizes. After the first change WebKit still exceeded the text column by 19 pixels in four sizes. We widened the allowance and retested. Geometry checks use 54 viewport sizes with web fonts and again with the font requests blocked. A hit at a button's center does not establish that the button is easy to press.
