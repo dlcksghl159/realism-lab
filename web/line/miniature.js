@@ -101,9 +101,8 @@ export async function miniature(canvas, small = false, progress = () => {}) {
     lab.studio?.show(!!environment)
     rail.pose(shot, lit)
     land.time(time)
-    const repeat = cycle ? time : 0
-    weather(common, repeat)
-    steam.set(time, history, amount, repeat)
+    weather(common, time, cycle)
+    steam.set(time, history, amount, cycle)
     const full = frame.width > 641
     const width = frame.lightWidth ?? (full ? 1150 : Math.max(220, frame.width * 1.34))
     lab.illuminate(key ?? (full ? [0, 0, 0] : frame.at), width)

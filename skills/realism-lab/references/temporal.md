@@ -1,5 +1,29 @@
 # Motion stability
 
+## Close a loop
+
+When a menu backdrop, tiled current, tree crown or exhaust effect pops at the cut, compare the same time one lap apart. Render `t` and `t + duration` for a few **non-grid times** near both ends and in the middle. Let the second clock run unwrapped. Also compare the step across the join with an ordinary moving step. Copying the first frame over the last adds a hold and can hide the problem in a pair of stills.
+
+1. Freeze the pose and camera. Let materials, simulation state and emission history cross the join one at a time. Run the same frame twice as a noise check. Bring movement back for the final comparison.
+2. Write out the final argument of every sine and texture lookup. If a sine consumes 0.39 times a wind angle plus 0.36 times elapsed seconds, its effective rate is `0.39 * windRate + 0.36`. Closing the wind angle alone can leave the second oscillation open. Check all octaves, both texture axes and **gradients** at tile edges.
+3. If the speed can change, fit each final phase to whole periods. For a fixed speed change the clip length, tile spacing or method. Never slow gameplay to close a background loop. For a finite emitter, include old particles still alive at the start.
+4. Reduce in turns before sending an angle to a lower-precision shader. Pass a wrapped coordinate only to a periodic consumer. Keep an unwrapped playhead for [events](markers.md) and an unwrapped position for motion vectors. Derivatives of a wrapped coordinate can explode at a seam.
+
+```js
+import { periodic } from './scripts/periodic.mjs'
+// A 24-second menu background. Use from the skill root.
+const sway = periodic(.39 * 2.13 + .36, 24, 2 * Math.PI)
+const foam = periodic(-.015, 24, 1, { slow: 'swing' })
+const sample = seconds => ({
+  angle: sway.wrapped(seconds),
+  offsetU: foam.wrapped(seconds)
+})
+```
+
+[Periodic fitting](../scripts/periodic.mjs) rounds half-period ties away from zero. Inspect `count` and `average`. A small drift may round to zero. The optional swing reverses during a cycle and matches the requested speed at the join. Use it for a sideways eddy. A forward conveyor needs a one-way phase. Use `at(t)` for the continuous coordinate or `adjust(t)` for the correction to an existing rate. Test at large project times too.
+
+**Changing speed.** A trail needs its source pose at each birth. Multiplying the age of an old particle by the current playback rate can move it across the map. Store actual birth positions, or keep the previous playhead segments for one maximum lifetime. Start a segment at each speed change, preserve time on pause and decide when a seek or undo should clear history. Compare these positions with the ones logged during a live rate switch. [Eight views and 281 changes](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/cycle.md)
+
 ## Check the first draw after a seek
 
 Jump A → B → A. Capture the first draw of each A, then the next identical draw. A shadow can stay at B for one frame even when the character has reached A. Disable history, directional shadows and contact shading separately. Inspect the skeleton palette and the world transforms seen by the **first** pass that needs them. Updating the pose in the colour pass may be too late. Repeat with a respawn, a camera cut, a pause and a skipped frame. Keep the initial draw in the test even when a warm-up makes the problem disappear.

@@ -1,11 +1,13 @@
 # The Orchard Line
 
-[Play in your browser](https://dlcksghl159.github.io/realism-lab/line/) · [Take a ride](https://dlcksghl159.github.io/realism-lab/line/?tour) · [Play without 3D](https://dlcksghl159.github.io/realism-lab/line/?map) · [Start a playtest](handoff.md)
+[Play in your browser](https://dlcksghl159.github.io/realism-lab/line/) · [Take a ride](https://dlcksghl159.github.io/realism-lab/line/?tour) · [Play without 3D](https://dlcksghl159.github.io/realism-lab/line/?map) · [Compare six frames](https://dlcksghl159.github.io/realism-lab/orchard/) · [Watch the film](https://dlcksghl159.github.io/realism-lab/orchard/#film) · [Start a playtest](handoff.md)
 
 A miniature railway puzzle with one state machine and two ways to play. Pick a decision, change the presentation and check the result from a second point of view.
 
 | Question | Record | Portable guide |
 | --- | --- | --- |
+| How do the game and the short film differ? | [Exposure, capture and stills](film.md) | [Camera](../../skills/realism-lab/references/camera.md) |
+| Why does the steam jump? | [Loops and playback speed](cycle.md) | [Periodic effects](../../skills/realism-lab/references/temporal.md#close-a-loop) |
 | How much of a track should I be able to tap? | [1,150,954 requests followed by 288 new moves](controls.md) | [Target selection](../../skills/realism-lab/references/selection.md) |
 | Does an opening teach the intended move? | [Level audit](puzzles.md) · [Design plan](plan.md) | [Level design](../../skills/realism-lab/references/levels.md) |
 | Why did a sound disappear at high speed? | [Skipped phases](events.md) | [Crossing markers](../../skills/realism-lab/references/markers.md) |

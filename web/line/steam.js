@@ -74,6 +74,7 @@ uniform float gain;
 uniform float strength;
 uniform vec3 drift;
 uniform vec4 noiseShift;
+uniform vec2 bulkShift;
 uniform vec3 sun;
 varying vec2 q;
 varying vec2 weight;
@@ -90,7 +91,7 @@ void main(){
     vec3 u=inv*vec3(q,depth*(.167+.333*float(i)-1.));
     vec3 w=centre.xyz+u*centre.w;
     vec3 uv=(w-drift)*vec3(.0057,.0063,.0051);
-    float n=textureLod(cloud,uv,0.).r;
+    float n=textureLod(cloud,uv+bulkShift.xyx,0.).r;
     float fine=textureLod(cloud,uv*2.34+vec3(.791,.471,.724)+n*.026+noiseShift.xyx,0.).r;
     float fuzz=textureLod(cloud,uv*4.499+n*.077+noiseShift.zwz,0.).r;
     float h=smoothstep(51.28,53.39,w.y);
@@ -118,6 +119,7 @@ export function plume(lab) {
     gain: lab.shop.common.inverseGain,
     sun: lab.shop.common.sun,
     drift: { value: new T.Vector3() },
+    bulkShift: { value: new T.Vector2() },
     noiseShift: { value: new T.Vector4() },
     strength: { value: 1 },
   }
@@ -134,7 +136,7 @@ export function plume(lab) {
   mesh.visible = false
   mesh.userData.noMirror = true
   lab.scene.add(mesh)
-  function set(t, source, amount = 1, repeat = 0) {
+  function set(t, source, amount = 1, cycle = false) {
     mesh.visible = amount > 0 && !!source
     if (!mesh.visible) return
     const p = cloud(t, source)
@@ -148,8 +150,7 @@ export function plume(lab) {
     g.instanceCount = p.length
     u.strength.value = amount
     // The base drift repeats. The two detail samples have independent frequencies.
-    vapour(u, repeat)
-    u.drift.value.set(t / (24 * 0.0057), (6 * t) / (24 * 0.0063), t / (24 * 0.0051))
+    vapour(u, t, cycle)
     pose.needsUpdate = opacity.needsUpdate = true
   }
   function dispose() {

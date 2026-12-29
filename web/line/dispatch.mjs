@@ -18,6 +18,7 @@ export class Dispatch {
     this.animation = null
     this.revision = 0
     this.speed = 'standard'
+    this.trail = []
     this.coach = true
     this.resetSelection()
   }
@@ -48,7 +49,8 @@ export class Dispatch {
     this.solution = null
     return result('job', '', true)
   }
-  stop() {
+  stop(clearTrail = true) {
+    if (clearTrail) this.trail.length = 0
     this.animation = null
     this.paused = false
     this.resetSelection()
@@ -108,7 +110,7 @@ export class Dispatch {
     if (travel && (this.animation || !transfer(this.rows, action))) return result('same')
     const turn = this.game.move(action)
     if (!turn) return result('same')
-    this.stop()
+    this.stop(!travel || !pace[this.speed])
     if (travel && pace[this.speed]) {
       const take = journey(turn)
       const cues = markerTrack(take.phases.slice(1).map((p) => ({ id: p.name, at: p.at })))
@@ -198,27 +200,45 @@ export class Dispatch {
     this.revision++
     return result('pause', this.paused ? 'Paused.' : 'Moving.')
   }
-  finish() {
+  finish(natural = false) {
     if (!this.animation) return result('same')
-    this.stop()
+    this.stop(!natural)
     return result(this.game.won ? 'win' : 'arrive', this.game.won ? 'Order complete.' : 'Move complete.')
   }
   tick(seconds, events) {
     if (!Number.isFinite(seconds) || seconds < 0) throw RangeError('Non-negative seconds')
     if (this.paused) return
+    const from = this.time
     this.time += seconds
+    while (this.trail[0]?.to < this.time - 1) this.trail.shift()
     const a = this.animation
     if (!a) return
     const rate = pace[this.speed]
     const old = a.t
+    if (rate && seconds) {
+      // A one-second trail covers the full lifetime of a steam parcel. Each piece
+      // maps elapsed seconds to this take's playhead at the rate in use at emission.
+      const tail = this.trail.at(-1)
+      const to = Math.min(this.time, from + (a.take.duration - old) / rate)
+      if (tail?.take === a.take && tail.rate === rate) tail.to = to
+      else this.trail.push({ from, to, rate, old, take: a.take })
+    }
     a.t += rate * seconds
     // Return values to the caller. A cue cannot re-enter and change the pending turn.
     if (events && rate) events.push(...a.cues.between(old, a.t))
-    if (!rate || a.t >= a.take.duration) return this.finish()
+    if (!rate || a.t >= a.take.duration) return this.finish(!!rate)
   }
   frame(age = 0) {
     const a = this.animation
-    return a ? a.take.frame(a.t - age * pace[this.speed]) : parked(this.rows)
+    if (!age) return a ? a.take.frame(a.t) : parked(this.rows)
+    const birth = this.time - age
+    for (let i = this.trail.length - 1; i >= 0; i--) {
+      const interval = this.trail[i]
+      if (interval.from > birth) continue
+      if (interval.to < birth) break
+      return interval.take.frame(interval.old + (birth - interval.from) * interval.rate)
+    }
+    return parked(this.rows)
   }
   describe() {
     const { game } = this
