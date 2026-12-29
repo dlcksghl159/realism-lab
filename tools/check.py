@@ -161,6 +161,7 @@ CHECKS = (
     "studies/court/elbow_score.py",
     "studies/court/view_score.py",
     "studies/choice/score.py",
+    "studies/line/transfer/score.py",
 )
 
 

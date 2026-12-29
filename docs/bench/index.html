@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0e1b19" />
+    <title>The missing turn · Realism Lab</title>
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/bench/" />
+    <meta
+      name="description"
+      content="A moving miniature railway, a 1.25 mm gap and three keys that explain a lost turn. Inspect animation imports in Godot and Blender."
+    />
+    <meta property="og:title" content="The missing turn · Realism Lab" />
+    <meta
+      property="og:description"
+      content="Watch a piston come apart. Compare eleven real imports and three edits, then take home the engine and a Godot project."
+    />
+    <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/bench/workshop.webp" />
+    <meta property="og:url" content="https://dlcksghl159.github.io/realism-lab/bench/" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../line/signal.svg" />
+    <link rel="stylesheet" href="bench.css" />
+  </head>
+  <body>
+    <a class="skip" href="#test">Skip to the experiment</a>
+    <svg class="defs" viewBox="0 0 24 24" aria-hidden="true">
+      <symbol viewBox="0 0 24 24" id="arrow"><path d="M4 12h15m-6-6 6 6-6 6" /></symbol>
+      <symbol viewBox="0 0 24 24" id="down"><path d="M12 3v12m6-6-6 6-6-6M4 16v4h16v-4" /></symbol>
+      <symbol viewBox="0 0 24 24" id="loupe">
+        <circle cx="10" cy="10" r="6.8" />
+        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="reset"><path d="M3 10a9 9 0 1 1 2 7M3 4v6h6" /></symbol>
+      <symbol viewBox="0 0 24 24" id="left"><path d="M6 5v14m12-14-9 7 9 7Z" /></symbol>
+      <symbol viewBox="0 0 24 24" id="go"><path d="M6 4v16l13-8Z" fill="currentColor" /></symbol>
+      <symbol viewBox="0 0 24 24" id="halt">
+        <path d="M6 5h4v14H6Zm8 0h4v14h-4Z" fill="currentColor" />
+      </symbol>
+      <symbol viewBox="0 0 32 32" id="wheel">
+        <circle cx="16" cy="16" r="14.4" />
+        <circle cx="16" cy="16" r="10.9" />
+        <path d="M16 5v22M5 16h22M8.2 8.2l15.6 15.6m0-15.6L8.2 23.8" />
+        <circle cx="16" cy="16" r="2.9" fill="currentColor" />
+      </symbol>
+    </svg>
+    <header class="wrap">
+      <a class="home" href="../"
+        ><svg aria-hidden="true"><use href="#wheel" /></svg>Realism Lab</a
+      >
+      <nav aria-label="Main">
+        <a href="#corner">Three keys</a><a href="#film">Watch 23.5 s</a
+        ><a href="#kit" class="topKit">Godot kit</a
+        ><a href="../line/"
+          >Play the game <svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+      </nav>
+    </header>
+    <main>
+      <section class="wrap" id="test" aria-labelledby="title">
+        <div class="heading">
+          <h1 id="title">The missing turn<span>.</span></h1>
+          <p>
+            A piston should stay connected through every turn.<br class="wide" />
+            Can you spot the gap after import?
+          </p>
+        </div>
+        <div class="unit">
+          <div class="machine">
+            <div class="window" id="window">
+              <img
+                id="poster"
+                src="engine.webp"
+                alt="Brass and green scale locomotive with red driving wheels on a short stretch of track."
+              />
+              <canvas
+                id="scene"
+                tabindex="0"
+                aria-label="Inspect Engine No. 27. Drag or use arrow keys to orbit, plus and minus to zoom. Home restores the camera."
+                hidden
+              ></canvas>
+              <svg id="markers" class="layer" aria-hidden="true" hidden>
+                <g id="leader">
+                  <path />
+                  <path />
+                </g>
+                <g id="dots">
+                  <circle r="5" />
+                  <circle r="5" />
+                </g>
+              </svg>
+              <div class="leftTools" id="lenses" role="group" aria-label="Camera" hidden>
+                <button data-cam="full">Engine</button><button data-cam="rod">Rods</button
+                ><button data-cam="piston">Piston</button><button data-cam="pin">Wheel</button>
+              </div>
+              <div id="orbit" hidden>
+                <button id="homeView" title="Reset this camera" aria-label="Reset camera">
+                  <svg aria-hidden="true"><use href="#reset" /></svg>
+                </button>
+                <button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+                <button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+              </div>
+              <span class="chin" id="caption">No. 27 &nbsp; / &nbsp; The Orchard Line</span>
+              <span id="status" role="status">Still image</span>
+            </div>
+            <div id="transport" hidden>
+              <div class="player">
+                <button id="play" aria-label="Play" title="Play or pause">
+                  <svg aria-hidden="true"><use href="#go" /></svg>
+                </button>
+                <div class="step">
+                  <button id="previous" aria-label="Previous sample" title="Previous sample">
+                    <svg aria-hidden="true"><use href="#left" /></svg>
+                  </button>
+                  <button id="next" aria-label="Next sample" title="Next sample">
+                    <svg aria-hidden="true"><use href="#left" /></svg>
+                  </button>
+                </div>
+                <span id="stamp">0.7833 s</span>
+                <button id="rate" title="Change playback speed" aria-label="Change playback speed">
+                  ¼×
+                </button>
+              </div>
+              <div class="track">
+                <svg id="trace" viewBox="0 0 1000 72" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="ruler" d="M0 68H1000M250 3V71M500 3V71M750 3V71" />
+                  <path id="area" />
+                  <path id="curve" />
+                </svg>
+                <div class="needle"></div>
+                <input
+                  id="time"
+                  aria-label="Time in one wheel turn"
+                  type="range"
+                  min="0"
+                  max="736"
+                  value="577"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="console" id="panel">
+            <p class="kicker" id="name">Godot 4.8 &nbsp; / &nbsp; 60 Hz import</p>
+            <h2 id="result">Piston offset</h2>
+            <div class="readout" role="group" aria-labelledby="result">
+              <span id="gap">1.2534</span> <span>mm</span>
+            </div>
+            <p id="explain">At 47/60 of a turn, the shaft and the crosshead have drifted apart.</p>
+            <button id="find" class="loud" hidden>
+              <svg aria-hidden="true"><use href="#loupe" /></svg><span id="action">Inspect the gap</span>
+            </button>
+            <div id="compare" hidden>
+              <div class="tabs" role="group" aria-label="Import comparison">
+                <button id="short" aria-pressed="true">Optimized</button
+                ><button id="full" aria-pressed="false">All keys</button
+                ><button id="pinned" aria-pressed="false" title="Keep contact times and quarter turns">
+                  Pinned
+                </button>
+              </div>
+              <label for="take">Import or edit</label>
+              <select id="take">
+                <optgroup label="Godot 4.8">
+                  <option value="godot-p3">60 Hz · precision 3</option>
+                  <option value="godot-full60">60 Hz · optimizer off</option>
+                  <option value="godot-automatic">Default import</option>
+                  <option value="godot-full30">30 Hz · optimizer off</option>
+                  <option value="godot-p4">60 Hz · precision 4</option>
+                  <option value="godot-p5">60 Hz · precision 5</option>
+                  <option value="godot-p6">60 Hz · precision 6</option>
+                  <option value="godot-full120">120 Hz · optimizer off</option>
+                </optgroup>
+                <optgroup label="Godot 4.8 · after import">
+                  <option value="godot-largeBoth">60 Hz · pinned + wheels</option>
+                  <option value="godot-largeStrict">60 Hz · strict optimization</option>
+                  <option value="godot-largeLoose">60 Hz · loose positions</option>
+                </optgroup>
+                <optgroup label="Blender 4.5.11 LTS">
+                  <option value="blender-sparse">Sparse wheels · 24 fps</option>
+                  <option value="blender-automatic">All keys · 24 fps</option>
+                  <option value="blender-full60">All keys · 60 fps</option>
+                </optgroup>
+              </select>
+              <div class="field">
+                <span id="count">311 keys</span><span id="goal">Outside target</span>
+              </div>
+            </div>
+            <noscript
+              ><a href="piston.webp">See the offset</a> ·
+              <a href="aligned.webp">See the repair</a></noscript
+            >
+          </div>
+        </div>
+        <div class="notes">
+          <div>
+            <p class="eyebrow">How to read the trace</p>
+            <p>
+              Drag along the gold line to inspect the largest vertex displacement from the original
+              mechanism. Switch imports at the same instant. Each wheel turn lasts one second.
+            </p>
+          </div>
+          <div class="metrics" id="scores" hidden>
+            <button id="surface">
+              <span>Furthest vertex</span><strong></strong
+              ><small
+                >Jump to peak <svg aria-hidden="true"><use href="#arrow" /></svg
+              ></small>
+            </button>
+            <button id="joint">
+              <span>Largest joint gap</span><strong></strong
+              ><small
+                >Jump to peak <svg aria-hidden="true"><use href="#arrow" /></svg
+              ></small>
+            </button>
+          </div>
+          <a href="#kit" class="kitlink"
+            ><svg aria-hidden="true"><use href="#down" /></svg>Get the models</a
+          >
+        </div>
+        <details>
+          <summary>What was measured?</summary>
+          <div>
+            <p>
+              We sampled the same wheel at 737 instants in Godot 4.8 and Blender 4.5.11 LTS. The browser
+              draws our original mesh at recorded transforms. A lighter mesh may be shown on small
+              screens. The numbers always use the full model. Pinned keeps two contact times on position
+              tracks and a key every quarter turn on the wheels.
+            </p>
+            <p>
+              We measured every original vertex against its position on the mathematical linkage.
+              Separately, we checked ten pairs of attachment points in side view. The live offset is just
+              the far piston. The gold trace shows vertex displacement on a fixed 0–1.3 mm scale. A line
+              between samples is a visual guide.
+            </p>
+            <p>
+              Our miniature allows 0.020 mm of total error. We reserved 0.003 mm for vertex storage and
+              tested repeat seeks and the loop seam separately. A pass applies to these checks and times
+              on this model.
+              <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/line/transfer"
+                >Inspect the data and code</a
+              >.
+            </p>
+          </div>
+        </details>
+      </section>
+      <div class="sheet">
+        <section class="wrap" id="corner" aria-labelledby="corner-title">
+          <div class="inside">
+            <p class="eyebrow">An isolated test &nbsp; / &nbsp; Godot</p>
+            <h2 id="corner-title">
+              Three keys and<br />
+              a lost corner.
+            </h2>
+            <p>
+              A platform travels east, then north at the same speed. The middle key holds the corner. In
+              five tested Godot builds, calling <code>Animation.optimize()</code> left a shortcut across
+              the diagonal.
+            </p>
+            <p>
+              Change the exit speed or send the platform back to the start. Scrub the clock. Where should
+              the rider land at half a second?
+            </p>
+            <p class="small">
+              This controlled path isolates one failure. The train combines position, rotation and scale
+              tracks. Several effects can move a piston.
+            </p>
+            <a
+              class="textlink"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/transfer/corner.gd"
+              >Run the three-key test <svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+          <div class="chart">
+            <div role="group" aria-label="Test path" id="paths">
+              <button data-path="bend" aria-pressed="true">Turn</button
+              ><button data-path="return">Return</button><button data-path="longer">Faster exit</button
+              ><button data-path="straight">Straight</button>
+            </div>
+            <svg id="plot" viewBox="0 0 450 252" role="img" aria-labelledby="alt">
+              <title id="alt">
+                The intended path turns at the second key. The reduced path runs straight to the last
+                key.
+              </title>
+              <defs>
+                <pattern id="grid" x="71" y="47" width="18" height="18" patternUnits="userSpaceOnUse">
+                  <path d="M0 18V0H18" fill="none" stroke="#536b5a" stroke-opacity=".23" />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" rx="6" fill="url(#grid)" />
+              <g id="intended">
+                <path id="route" d="M71 191H215V47" />
+                <circle cx="71" cy="191" r="6" />
+                <circle cx="215" cy="191" r="6" />
+                <circle id="last" cx="215" cy="47" r="6" />
+              </g>
+              <path id="shortcut" d="M71 191 215 47" />
+              <path id="diff" d="M215 191 143 119" />
+              <circle id="point" r="11" cx="215" cy="191" />
+              <path id="actual" d="M0-8 8 0 0 8-8 0Z" transform="translate(143,119)" />
+              <text x="71" y="223" id="firstTxt">0</text>
+              <text x="215" y="223" id="turnTxt">0.5 s</text>
+              <text id="endTxt" x="248" y="52">1 s</text>
+            </svg>
+            <div class="legend">
+              <span>Original</span><span>Optimized</span
+              ><output id="error" for="scrub">0.707 units apart</output>
+            </div>
+            <div class="mini">
+              <input
+                id="scrub"
+                aria-label="Time along the three-key path"
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+              />
+              <output for="scrub" id="second">0.50 s</output>
+              <button id="half">Midpoint</button>
+            </div>
+            <p id="takeaway">The shortcut leaves the rider 0.707 units from the corner at 0.50 s.</p>
+          </div>
+        </section>
+        <section class="wrap" id="brass" aria-labelledby="finish-title">
+          <div class="chip">
+            <div class="chipControls" role="group" aria-label="Display mode" hidden>
+              <button data-mode="lit">Lighting</button>
+              <button data-mode="metal" aria-pressed="true">Material channels</button>
+            </div>
+            <div class="comparison">
+              <img
+                id="map"
+                loading="lazy"
+                alt="The visibility, roughness and metalness channels of the engine with mipmaps forced on."
+                width="1024"
+                height="576"
+                src="metal-mip.png"
+              />
+            </div>
+            <div class="chipControls" role="group" aria-label="Sampler" hidden>
+              <button data-mip="mip" aria-pressed="true">Forced mipmaps</button>
+              <button data-mip="linear">Base level</button>
+            </div>
+            <p id="sample-note" aria-live="polite">
+              145,657 of 223,814 covered pixels differ by more than one byte value from the per-material
+              render.
+            </p>
+          </div>
+          <div class="inside">
+            <p class="eyebrow">An import test &nbsp; / &nbsp; Materials</p>
+            <h2 id="finish-title">What happened to the brass?</h2>
+            <p>
+              We grouped the engine’s materials into a tiny lookup texture. Draw calls fell from 75 to 14
+              in our WebGL test. Each row stores a different finish.
+            </p>
+            <p>
+              Try the base level. Now force mipmaps. The smaller levels blend unrelated rows. Look at the
+              chimney and the boiler. Switch to lighting to see what reaches the player.
+            </p>
+            <p class="small">
+              Red shows visibility, green shows roughness and blue shows metalness. These are matched
+              WebGL captures. Our Godot kit uses linear sampling on this lookup. Regular painted textures
+              can still benefit from mipmaps.
+            </p>
+            <a
+              class="textlink"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/transfer/materials.md"
+              >Compare all twelve views <svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </section>
+        <section class="wrap" id="kit" aria-labelledby="kit-title">
+          <div class="shots" id="film">
+            <video
+              aria-label="The missing turn. A silent film from Godot 4.8."
+              poster="turn.webp"
+              src="turn.mp4"
+              controls
+              playsinline
+              preload="none"
+              width="1280"
+              height="720"
+              id="clip"
+              aria-describedby="film-description"
+            >
+              <track kind="descriptions" src="turn.vtt" srclang="en" label="English description" />
+            </video>
+            <img
+              hidden
+              id="shot"
+              loading="lazy"
+              width="1440"
+              height="900"
+              src="workshop.webp"
+              alt="Engine No. 27 on a tabletop in the Godot project."
+            />
+            <div id="gallery" role="group" aria-label="Godot film and screenshots" hidden>
+              <button data-photo="film" aria-pressed="true">Film</button>
+              <button data-photo="workshop" aria-pressed="false">Workshop</button
+              ><button data-photo="piston">Reduced</button><button data-photo="aligned">Intact</button
+              ><button data-photo="pinned">Pinned</button><button data-photo="train">Full train</button>
+            </div>
+            <p class="small" id="film-description">
+              A silent, 23.5-second recording from Godot 4.8. At 10.5 s the shaft meets its socket again.
+              At 13.5 s the 618-key clip holds the same pose before the train sets off.
+              <a href="https://github.com/dlcksghl159/realism-lab/releases/download/v0.14.0/turn.mp4"
+                >Download 1080p60</a
+              >.
+            </p>
+          </div>
+          <div class="inside">
+            <p class="eyebrow">Download &nbsp; / &nbsp; Godot 4.8</p>
+            <h2 id="kit-title">Take it apart.</h2>
+            <p>
+              A working engine, a flatbed, eight loads and a stretch of track. Both model sizes include
+              the moving parts. The kit also contains an engine with individually editable materials.
+            </p>
+            <p>
+              Open <code>project.godot</code>, run the scene and press <kbd>G</kbd>. Toggle
+              <kbd>O</kbd> to compare clips. Press <kbd>K</kbd> for the pinned version.
+            </p>
+            <div class="downloads">
+              <a
+                class="loud"
+                href="https://github.com/dlcksghl159/realism-lab/releases/download/v0.14.0/rolling-stock.zip"
+                ><svg aria-hidden="true"><use href="#down" /></svg>Godot kit · ZIP</a
+              >
+              <a
+                class="textlink"
+                href="https://github.com/dlcksghl159/realism-lab/releases/download/v0.14.0/no27.glb"
+                >Engine · GLB <svg aria-hidden="true"><use href="#down" /></svg
+              ></a>
+            </div>
+            <p class="small">
+              Original work by Realism Lab contributors. Models, images and text under
+              <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code under MIT.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <a href="../" class="home"
+        ><svg aria-hidden="true"><use href="#wheel" /></svg>Realism Lab</a
+      ><a href="../orchard/">Behind the game</a
+      ><a href="https://github.com/dlcksghl159/realism-lab">GitHub</a>
+    </footer>
+    <script src="bench.js" type="module"></script>
+  </body>
+</html>
