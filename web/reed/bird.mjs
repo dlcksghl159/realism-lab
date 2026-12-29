@@ -169,6 +169,29 @@ function coverage(f, shape, head, random, detail) {
     f.idx.push(first, first + 1, first + 2)
   }
 }
+export function eyeSurface(side) {
+  const x = -15.25,
+    y = 77.27
+  const center = V(x, y, side * 16.55)
+  const outward = V(-0.384, 0.135, side * 0.903).normalize()
+  const along = V(0, 1, 0).cross(outward).normalize().multiplyScalar(side)
+  const vertical = outward.clone().cross(along).normalize().multiplyScalar(side)
+  const spot = (a, r, depth) => {
+    const j = Math.cos(a)
+    const p = center
+      .clone()
+      .addScaledVector(along, j * r * 3.44)
+      .addScaledVector(vertical, r * (Math.sin(a) * 2.63 * (1 - 0.27 * j * j) - 0.11 * j))
+      .addScaledVector(outward, depth)
+    const n = outward
+      .clone()
+      .addScaledVector(along, j * 0.8 * r)
+      .addScaledVector(vertical, Math.sin(a) * r * 0.74)
+      .normalize()
+    return { p, n }
+  }
+  return spot
+}
 function face(f) {
   const base = -26.8
   const line = (t) => 74.55 - 1.0 * t + 0.26 * Math.sin(t * 3.7)
@@ -225,26 +248,7 @@ function face(f) {
   )
   for (const side of [-1, 1]) {
     f.sphere(V(-30.42, 76.49, side * 3.45), V(1.67, 0.56, 0.45), 0x100c0e, 6)
-    const x = -15.25,
-      y = 77.27
-    const center = V(x, y, side * 16.55)
-    const outward = V(-0.384, 0.135, side * 0.903).normalize()
-    const along = V(0, 1, 0).cross(outward).normalize().multiplyScalar(side)
-    const vertical = outward.clone().cross(along).normalize().multiplyScalar(side)
-    const spot = (a, r, depth) => {
-      const j = Math.cos(a)
-      const p = center
-        .clone()
-        .addScaledVector(along, j * r * 3.44)
-        .addScaledVector(vertical, r * (Math.sin(a) * 2.63 * (1 - 0.27 * j * j) - 0.11 * j))
-        .addScaledVector(outward, depth)
-      const n = outward
-        .clone()
-        .addScaledVector(along, j * 0.8 * r)
-        .addScaledVector(vertical, Math.sin(a) * r * 0.74)
-        .normalize()
-      return { p, n }
-    }
+    const spot = eyeSurface(side)
     f.grid(
       64,
       14,

@@ -62,14 +62,17 @@ export function spreadPlan(row, t, u, v, seed) {
 export function stations(side, phase, reach = 1, flare = 0) {
   const phaseRad = (phase + (side === 1 ? 0.002 : -0.002)) * TAU
   const upstroke = smooth(-0.06, 0.94, -Math.sin(phaseRad - 0.17))
-  const folding = upstroke * (1 - 0.65 * flare)
-  const base = (56 + 7 * flare) * Math.cos(phaseRad) + 7 + 5 * flare
-  const flex = 12 * Math.sin(phaseRad) - 31 * upstroke + 6 * Math.cos(phaseRad)
-  const tip = 13 * Math.sin(phaseRad + 0.46) - 24 * upstroke
+  const driven = smooth(0.42, 0.98, reach)
+  const folding = upstroke * (1 - 0.65 * flare) * driven
+  const target = (56 + 7 * flare) * Math.cos(phaseRad) + 7 + 5 * flare
+  const base = reach === 1 ? target : mix(-90, mix(-4, target, driven), smooth(0, 0.83, reach))
+  const flex = (12 * Math.sin(phaseRad) - 31 * upstroke + 6 * Math.cos(phaseRad)) * driven
+  const tip = (13 * Math.sin(phaseRad + 0.46) - 24 * upstroke) * driven
   const B = V(0.319, -0.94775, 0).normalize(),
     D = V(-B.y, B.x, 0)
   const Z = V(0, 0, side)
   const knots = []
+  knots.angle = (base + 90) * rad
   const p = V(4.7, 0.68, -2 * side)
   for (let i = 0; i <= 116; i++) {
     const arm = smooth(0, 33, i),
@@ -118,6 +121,16 @@ export function actuate(mesh, plan, side) {
     n = V(),
     c = V(),
     initial = V()
+  const D = V(0.94775, 0.319, 0).normalize()
+  const hinge = V(4.7, 0.68, -2 * side)
+  // Rotate the folded volume into the shoulder frame before opening the fan.
+  // A straight path through world space can invert the entire outer wing.
+  const orient = (p, cs, sn) => {
+    const d = p.dot(D),
+      z = side * p.z
+    p.z = side * (cs * z - sn * d)
+    return p.addScaledVector(D, (cs - 1) * d + sn * z)
+  }
   const wave = (phase = 0, reach = 0, flare = 0) => {
     const open = clamp(reach)
     if (!open && !last) return
@@ -127,6 +140,8 @@ export function actuate(mesh, plan, side) {
     } else {
       const curve = stations(side, phase, open, flare)
       const space = Math.sin(open * Math.PI)
+      const cs = Math.cos(curve.angle),
+        sn = Math.sin(curve.angle)
       for (let i = 0; i < position.count; i++) {
         const [s, t, h, slant, edge] = plan[i]
         const a = curve[Math.floor(s)],
@@ -143,10 +158,13 @@ export function actuate(mesh, plan, side) {
             .addScaledVector(a.span, -slant * 0.7)
             .normalize()
         initial.fromArray(closed, 3 * i)
+        if (open < 1) orient(initial.sub(hinge), cs, sn).add(hinge)
         p.lerp(initial, 1 - open)
-        p.z += side * space * (4.5 + 0.13 * s)
+        p.z += side * space * (5.7 + 0.084 * s)
         p.x += space * 0.052 * s
-        n.lerp(initial.fromArray(closedN, 3 * i), 1 - open).normalize()
+        initial.fromArray(closedN, 3 * i)
+        if (open < 1) orient(initial, cs, sn)
+        n.lerp(initial, 1 - open).normalize()
         position.setXYZ(i, p.x, p.y, p.z)
         normal.setXYZ(i, n.x, n.y, n.z)
       }
