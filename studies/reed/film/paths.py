@@ -25,7 +25,19 @@ def pack(root, dest, record):
     flags = [json.loads((folder / "settings.json").read_text()) for folder in paths]
     assert [item["connected"] for item in flags] == [False, True, True]
     assert [item.get("hardCamera", False) for item in flags] == [False, True, False]
-    for k in ["n", "ticks", "grade", "gem", "diameter", "w", "h", "skip", "fps"]:
+    for k in [
+        "n",
+        "ticks",
+        "grade",
+        "gem",
+        "diameter",
+        "w",
+        "h",
+        "skip",
+        "fps",
+        "splash",
+        "build",
+    ]:
         assert len({f[k] for f in flags}) == 1
     if dest:
         dest.mkdir(exist_ok=True, parents=True)
