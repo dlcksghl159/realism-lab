@@ -90,6 +90,7 @@ CONTENTS = (
     "scripts/lead.mjs",
     "scripts/light_match.py",
     "scripts/marker.mjs",
+    "scripts/periodic.mjs",
     "scripts/playhead.mjs",
     "scripts/mask-gap.mjs",
     "scripts/mesh_read.py",

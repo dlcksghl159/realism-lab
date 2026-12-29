@@ -1,5 +1,6 @@
 /** A loose density field over a few recently emitted parcels. Seek from the pose
  * history instead of advancing a particle system on the display clock. */
+import { vapour } from './cycles.mjs'
 import * as T from 'three'
 import { driveAngle } from './drive.mjs'
 
@@ -72,6 +73,7 @@ uniform sampler3D cloud;
 uniform float gain;
 uniform float strength;
 uniform vec3 drift;
+uniform vec4 noiseShift;
 uniform vec3 sun;
 varying vec2 q;
 varying vec2 weight;
@@ -89,8 +91,8 @@ void main(){
     vec3 w=centre.xyz+u*centre.w;
     vec3 uv=(w-drift)*vec3(.0057,.0063,.0051);
     float n=textureLod(cloud,uv,0.).r;
-    float fine=textureLod(cloud,uv*2.34+vec3(.791,.471,.724)+n*.026,0.).r;
-    float fuzz=textureLod(cloud,uv*4.499+n*.077,0.).r;
+    float fine=textureLod(cloud,uv*2.34+vec3(.791,.471,.724)+n*.026+noiseShift.xyx,0.).r;
+    float fuzz=textureLod(cloud,uv*4.499+n*.077+noiseShift.zwz,0.).r;
     float h=smoothstep(51.28,53.39,w.y);
     float d=h*max(0.,1.-dot(u,u))*
        smoothstep(.252,.884,.676*n+.294*fine+.176*fuzz-.145*weight.y);
@@ -116,6 +118,7 @@ export function plume(lab) {
     gain: lab.shop.common.inverseGain,
     sun: lab.shop.common.sun,
     drift: { value: new T.Vector3() },
+    noiseShift: { value: new T.Vector4() },
     strength: { value: 1 },
   }
   const shader = new T.ShaderMaterial({
@@ -131,7 +134,7 @@ export function plume(lab) {
   mesh.visible = false
   mesh.userData.noMirror = true
   lab.scene.add(mesh)
-  function set(t, source, amount = 1) {
+  function set(t, source, amount = 1, repeat = 0) {
     mesh.visible = amount > 0 && !!source
     if (!mesh.visible) return
     const p = cloud(t, source)
@@ -144,7 +147,8 @@ export function plume(lab) {
     }
     g.instanceCount = p.length
     u.strength.value = amount
-    // Whole texture periods over the 24-second inspection loop.
+    // The base drift repeats. The two detail samples have independent frequencies.
+    vapour(u, repeat)
     u.drift.value.set(t / (24 * 0.0057), (6 * t) / (24 * 0.0063), t / (24 * 0.0051))
     pose.needsUpdate = opacity.needsUpdate = true
   }

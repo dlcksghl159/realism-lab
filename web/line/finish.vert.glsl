@@ -11,6 +11,7 @@ uniform float jointVisibility;
 #ifdef CROWN
 varying vec3 branch;
 uniform float crown,seconds,wind,leafMode;
+uniform vec3 swayShift;
 #endif
 varying vec3 point;
 varying vec3 rest;
@@ -36,8 +37,8 @@ void main(){
     branch=vec3(uv*.25,step(16.5/255.,paint.w));
     float phase=dot(m[3].xz,vec2(.0217,-.036))+seconds*2.13;
     float spring=clamp(rest.y/crown,0.,1.31);
-    float pulse=sin(phase)*.76+sin(phase*.39+seconds*.36)*.44;
-    float flutter=sin(phase*1.68+dot(rest,vec3(.426,.277,.492))+seconds*1.67);
+    float pulse=sin(phase+swayShift.x)*.76+sin(phase*.39+seconds*.36+swayShift.y)*.44;
+    float flutter=sin(phase*1.68+dot(rest,vec3(.426,.277,.492))+seconds*1.67+swayShift.z);
     float sway=spring*spring*min(crown*.0125,1.)*pulse;
     world.xz+=wind*(vec2(sway,.246*sway)+spring*vec2(.098,.079)*flutter);
   #endif

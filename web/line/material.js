@@ -68,6 +68,9 @@ export function paint(fine = true, multisample = false, room = false) {
   const common = {
     fibre: { value: fibre() },
     seconds: { value: 0 },
+    swayShift: { value: new T.Vector3() },
+    streamShift: { value: new T.Vector4() },
+    crestShift: { value: new T.Vector2() },
     studio: { value: null },
     finiteRoom: { value: 1 },
     probeWeight: { value: 1 },

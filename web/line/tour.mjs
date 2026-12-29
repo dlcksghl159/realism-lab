@@ -61,7 +61,7 @@ export function exhibit(index, time, aspect, layer = true) {
   const a = (time * Math.PI) / 12,
     u = Math.sin(a),
     c = Math.cos(a)
-  const params = { time, steam: 1, aperture: 1.24 }
+  const params = { time, cycle: true, steam: 1, aperture: 1.24 }
   const size = (min, h) => Math.max(min, h * aspect)
   let moving,
     frame,

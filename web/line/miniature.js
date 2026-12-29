@@ -1,4 +1,5 @@
 /** Loaded on demand. A browser without WebGL2 can play all orders on the diagram. */
+import { weather } from './cycles.mjs'
 import { optics } from './optics.js'
 import { valley } from './valley.js'
 import { railway } from './railway.js'
@@ -56,6 +57,7 @@ export async function miniature(canvas, small = false, progress = () => {}) {
       shot,
       frame,
       time = 0,
+      cycle = false,
       contact = 1,
       assembly = 1,
       shadow = 1,
@@ -99,7 +101,9 @@ export async function miniature(canvas, small = false, progress = () => {}) {
     lab.studio?.show(!!environment)
     rail.pose(shot, lit)
     land.time(time)
-    steam.set(time, history, amount)
+    const repeat = cycle ? time : 0
+    weather(common, repeat)
+    steam.set(time, history, amount, repeat)
     const full = frame.width > 641
     const width = frame.lightWidth ?? (full ? 1150 : Math.max(220, frame.width * 1.34))
     lab.illuminate(key ?? (full ? [0, 0, 0] : frame.at), width)

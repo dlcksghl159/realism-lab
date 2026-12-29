@@ -8,6 +8,8 @@ uniform highp sampler2DShadow shade;
 uniform vec3 pixel;
 uniform float inverseGain;
 uniform float seconds;
+uniform vec4 streamShift;
+uniform vec2 crestShift;
 #ifdef BROOK
   uniform mat4 riverMatrix;
   uniform sampler2D riverMap;
@@ -256,15 +258,15 @@ void main(){
   #ifdef BROOK
     vec2 wake=point.xz-vec2(-373.426,-144.23);
     vec2 drift=point.xz-vec2(2.89,16.35)*seconds;
-    vec4 slow=texture2D(fibre,drift*vec2(.0051,.0173));
-    vec4 fast=texture2D(fibre,(drift-vec2(2.16,1.97)*seconds)*vec2(.0146,.0364)+.021*slow.rg);
+    vec4 slow=texture2D(fibre,drift*vec2(.0051,.0173)+streamShift.xy);
+    vec4 fast=texture2D(fibre,(drift-vec2(2.16,1.97)*seconds)*vec2(.0146,.0364)+.021*slow.rg+streamShift.zw);
     vec2 wave=(slow.rr+fast.ag*.41-.705);
     wave.x=slow.g-.5+.34*(fast.r-.5);
     float wakeWeight=(1.-smoothstep(6.,26.,abs(wake.x-.1*wake.y)))*
       (1.-smoothstep(3.,67.,wake.y))*smoothstep(-16.,0.,wake.y);
     float arc=abs(wake.x)*smoothstep(.0,8.,abs(wake.x));
     float crest=sin(wake.y*.681-seconds*10.472+3.9*fast.r+
-      .234*arc+4.6*slow.b+sin(.23*wake.x+1.52*seconds));
+      .234*arc+4.6*slow.b+crestShift.x+sin(.23*wake.x+1.52*seconds+crestShift.y));
     wave.y+=wakeWeight*crest*.492;
     nb=normalize(n+vec3(.127*wave.x,.0,.212*wave.y));
     rough=.236+.043*wave.x+.136*wakeWeight;
