@@ -33,6 +33,7 @@ npm run test:front
 npm run test:frame
 npm run test:pixel
 npm run test:line
+npm run test:bench
 npm run test:pick
 npm run test:turns
 npm run test:rail
@@ -61,6 +62,8 @@ npm run test:web
 npm run test:game
 npm run test:studio
 ```
+
+For [The missing turn](studies/line/transfer/), `npm run test:transfer` checks the path helper, recorded poses and measurements without a browser. To rebuild the kit use `npm run build:stock`. Include a turn, a return, a straight control and the times of any contact keys when submitting a new reduction rule. Record the reader version and every change to its import settings. [Full procedure](studies/line/transfer/reproduce.md)
 
 For [The Orchard Line](studies/line), check the same transfer in 3D and on the map. Try undo during travel and a reload after arrival. The short Python replay in `npm run test:line` requires Node for the input table. Remove `--short` from the Python command for all twelve jobs. For a change to picking, check [empty space](studies/choice) and [a moving blocker](studies/window). The latter includes optional C++, C# and Godot runners.
 

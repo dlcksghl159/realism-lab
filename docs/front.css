@@ -1402,3 +1402,24 @@ dialog span {
     gap: 5px;
   }
 }
+.bench-callout {
+  display:grid;
+  align-items:center;
+  gap:clamp(24px,4vw,70px);
+  grid-template-columns: minmax(0,1.25fr) minmax(0,1fr);
+  padding-bottom:clamp(32px,4.4vw,82px);
+  margin-bottom:clamp(32px,4.4vw,82px);
+  border-bottom:1px solid var(--line);
+}
+.bench-callout .thumbnail {display:block; aspect-ratio:16/9;}
+.bench-callout span{font-weight:640;color:var(--orange);text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+.bench-callout h3{font-size:clamp(38px,3.68vw,70px);line-height:1.02;margin:20px 0 16px;}
+.bench-callout p{font-size:clamp(17px,1.37vw,23px);max-width:42ch;color:var(--muted)}
+.bench-callout>div>div{display:flex;align-items:center;gap:6px 28px;flex-wrap:wrap;margin-top:20px}
+.bench-callout .text-link{min-height:42px}
+.bench-callout .text-link:last-child{color:var(--paper)}
+@media(max-width:880px){
+ .bench-callout{grid-template-columns:1fr}
+ .bench-callout p{max-width:62ch}
+ .bench-callout>div>div{margin-top:14px}
+}

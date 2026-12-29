@@ -1,11 +1,15 @@
 {
   "name": "realism-lab",
-  "version": "0.13.1",
+  "version": "0.14.0",
   "description": "An open agent skill for building 2D and 3D games, with playable examples and reproducible studies.",
   "private": true,
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "build:bench": "node web/build-bench.mjs",
+    "test:bench": "node web/build-bench.mjs --check && node tests/bench.mjs",
+    "test:transfer": "node tests/linear.mjs && node tests/recordings.mjs && python -S studies/line/transfer/score.py",
+    "build:stock": "node studies/line/transfer/kit.mjs && python -S tools/package_line.py",
     "build:line": "node web/build-line.mjs",
     "build:frame": "node web/build-frame.mjs",
     "build:pixel": "node web/build-pixel.mjs",

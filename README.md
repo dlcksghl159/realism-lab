@@ -17,6 +17,8 @@
 
 Take a jump. Did the player press too late? Did the engine miss a short tap? Did the camera move the ledge? Each calls for a different fix. [Trace the press](skills/realism-lab/references/controls.md), [play the route](https://dlcksghl159.github.io/realism-lab/pixel/?watch) or [test four camera rules](https://dlcksghl159.github.io/realism-lab/pixel/#study).
 
+**New · [The missing turn](https://dlcksghl159.github.io/realism-lab/bench/)** &nbsp; Inspect a moving linkage, [watch the Godot capture](https://dlcksghl159.github.io/realism-lab/bench/#film) or [download the working models](https://github.com/dlcksghl159/realism-lab/releases/download/v0.14.0/rolling-stock.zip).
+
 ## Install
 
 Paste this into Codex. You can also [download the skill ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) and read the guides offline.
@@ -60,6 +62,22 @@ mailbox. Replay a late jump at two frame rates and show me what changed.
 | [![Two lacquered guards meet in the garden](docs/media/court/film.webp)](https://dlcksghl159.github.io/realism-lab/duel/) | [![Map of islands with overlapping targets](docs/pick/cover.webp)](https://dlcksghl159.github.io/realism-lab/pick/) |
 | **Combat** · [Would you award the hit?](https://dlcksghl159.github.io/realism-lab/duel/?angle=75) The first rule awarded a point with 114 mm between sword and mask. [Look from the side](https://dlcksghl159.github.io/realism-lab/duel/?angle=-15) or [inspect the moving armor](studies/court/armour.md). | **Controls** · [Tap near a moving target](https://dlcksghl159.github.io/realism-lab/pick/#shutter). Enlarge the hit area. Which missed taps become hits, and which select the wrong object? [Change the price of a mistake](https://dlcksghl159.github.io/realism-lab/orchard/#study). |
 
+### Can you remove 236 keys without breaking the linkage?
+
+[![The Godot railway workbench with the working engine, loaded wagon and playback controls](docs/bench/workshop.webp)](https://dlcksghl159.github.io/realism-lab/bench/?camera=piston)
+
+[Stop the wheel](https://dlcksghl159.github.io/realism-lab/bench/?camera=piston) at 47/60 of a turn. Choose **Optimized**, **All keys** or **Pinned**. The same engine looks intact in a wide shot. On the piston, one edit leaves a 1.25 mm gap.
+
+| Native clip in Godot 4.8 | Keys | Largest joint gap across 737 samples |
+| --- | ---: | ---: |
+| Default optimization at 60 Hz | 311 | 1.2534 mm |
+| All imported keys at 60 Hz | 854 | 0.0059 mm |
+| Two protected times and quarter turns on the wheels | 618 | 0.0059 mm |
+
+This edit relies on constant-speed wheels. [Test your own markers](skills/realism-lab/references/transfer.md), [check a three-key corner](studies/line/transfer/paths.md) or [compare the material filters](https://dlcksghl159.github.io/realism-lab/bench/#brass).
+
+[Animated GLB](https://github.com/dlcksghl159/realism-lab/releases/download/v0.14.0/no27.glb) · [Godot kit](https://github.com/dlcksghl159/realism-lab/releases/download/v0.14.0/rolling-stock.zip) · [1080p60 clip](https://github.com/dlcksghl159/realism-lab/releases/download/v0.14.0/turn.mp4) · [Study and raw results](studies/line/transfer/)
+
 ### A bigger button can make the wrong move easier
 
 In [The Orchard Line](https://dlcksghl159.github.io/realism-lab/line/?play&practice), send the apples to the train. Tap **B**, then **A**. Try the [map](https://dlcksghl159.github.io/realism-lab/line/?practice&map&job=1) and [3D yard](https://dlcksghl159.github.io/realism-lab/line/?practice&3d&job=1). Which parts of a track should respond?
@@ -72,7 +90,7 @@ In [The Orchard Line](https://dlcksghl159.github.io/realism-lab/line/?play&pract
 
 We kept the whole track for this puzzle. Undo is cheap. If one wrong move costs 16 missed taps, the middle rule wins. The [1,150,954 test inputs](studies/line/controls.md) are scripted offsets across 12 jobs. The [playtest plan](studies/line/handoff.md) asks how people actually learn the controls.
 
-[Watch the film](https://dlcksghl159.github.io/realism-lab/orchard/#film) · [1080p60 MP4](https://github.com/dlcksghl159/realism-lab/releases/download/v0.13.0/orchard.mp4) · [How we filmed the game and the close-ups](studies/line/film.md) · [Source](web/line)
+[Watch the film](https://dlcksghl159.github.io/realism-lab/orchard/#film) · [1080p60 MP4](https://github.com/dlcksghl159/realism-lab/releases/download/v0.14.0/orchard.mp4) · [How we filmed the game and the close-ups](studies/line/film.md) · [Source](web/line)
 
 ## Seven games to take apart
 

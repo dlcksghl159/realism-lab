@@ -192,6 +192,7 @@ try {
   )
   assert.equal(await q('#place').innerText(), '54 / 54')
   assert.equal(await q('.cases > a').count(), 24)
+  for(const url of ['bench/','bench/?camera=piston','bench/#kit'])assert.equal(await q('.bench-callout a[href="'+url+'"]').count(),1)
   for (const k of [
     'frame/',
     'pick/',

@@ -4,6 +4,7 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [Does the piston stay attached after import?](line/transfer/) | 737 times per clip, a [three-key control](line/transfer/paths.md) and [23 model readbacks](line/transfer/materials.md) | [Stop the wheel and change clips](https://dlcksghl159.github.io/realism-lab/bench/?camera=piston) |
 | [Can an effect survive one more lap?](line/cycle.md) | [Six paired views](line/film.md), eight camera positions in the loop test and [a separate event check](line/events.md) | [Watch the water and the steam together](https://dlcksghl159.github.io/realism-lab/line/?tour=bridge) |
 | [What counts as the same move?](line/) | [Level graph](line/puzzles.md), [touch targets](line/controls.md) and [the state history](../tests/turns.mjs) | Play a job on the [map](https://dlcksghl159.github.io/realism-lab/line/?map) and undo in motion |
 | [Which item did the player select?](choice/) | [Overlapping targets](choice/border.md), [a moving shutter](window/) and four implementations | [Try one address in two frames](https://dlcksghl159.github.io/realism-lab/pick/#shutter) |

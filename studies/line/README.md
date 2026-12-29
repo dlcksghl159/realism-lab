@@ -1,5 +1,7 @@
 # The Orchard Line
 
+[Take apart the locomotive](https://dlcksghl159.github.io/realism-lab/bench/) · [Use the Godot kit](../../examples/line/) · [Read the import study](transfer/)
+
 [Play in your browser](https://dlcksghl159.github.io/realism-lab/line/) · [Take a ride](https://dlcksghl159.github.io/realism-lab/line/?tour) · [Play without 3D](https://dlcksghl159.github.io/realism-lab/line/?map) · [Compare six frames](https://dlcksghl159.github.io/realism-lab/orchard/) · [Watch the film](https://dlcksghl159.github.io/realism-lab/orchard/#film) · [Start a playtest](handoff.md)
 
 A miniature railway puzzle with one state machine and two ways to play. Pick a decision, change the presentation and check the result from a second point of view.
