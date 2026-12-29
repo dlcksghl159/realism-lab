@@ -68,6 +68,7 @@ export function wetland(renderer, { detail = 1, samples = 4, backing = false } =
     grade: { value: 1 },
     dewBoost: { value: 1.21 },
   }
+  const frontPasses = [[front, foreground, fields.frontFit.value]]
   const lights = lightSpots(land.shore, fields, common.wind)
   const end = new T.Mesh(
     new T.PlaneGeometry(2, 2),
@@ -148,7 +149,7 @@ export function wetland(renderer, { detail = 1, samples = 4, backing = false } =
       [background, bank, fields.bankFit.value],
       [points, lights, fields.dotsFit.value],
       [subject, hero],
-      [front, foreground, fields.frontFit.value],
+      ...frontPasses,
       [destination, art],
     ]) {
       renderer.setRenderTarget(pass)
@@ -192,6 +193,7 @@ export function wetland(renderer, { detail = 1, samples = 4, backing = false } =
     hero,
     art,
     foreground,
+    frontPasses,
     subject,
     points,
     background,
