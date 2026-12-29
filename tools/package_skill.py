@@ -74,6 +74,7 @@ CONTENTS = (
     "scripts/bearing.gd",
     "scripts/bindings.mjs",
     "scripts/boom.mjs",
+    "scripts/cadence.mjs",
     "scripts/carriage.mjs",
     "scripts/cutout.mjs",
     "scripts/checkpoint.mjs",

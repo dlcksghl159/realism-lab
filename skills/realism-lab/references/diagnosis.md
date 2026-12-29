@@ -42,6 +42,7 @@ Return to the [main workflow](../SKILL.md) after choosing the most relevant test
 | Wrong brushed reflection, rotating streaks | Check the tangent frame, a quarter turn and a new light before fitting another lobe. | [Directional response](surface.md#when-the-reflection-stretches-along-a-surface) |
 | Square leaves, shrinking tree line, waxy plants | Split near opacity, distance filtering, backlight and motion into separate checks. | [Surface intake](surface.md) |
 | Constant wet gloss or reflections swimming | Separate porous darkening, water coverage and reflection validity. | [Water and landscape](environment.md) |
+| A fan runs backwards, a wheel stops or a wing disappears | Compare the continuous turn, the presented interval and the visible silhouette. Test a missed frame. | [Repeated motion](temporal.md#when-a-wheel-turns-backwards) |
 | Glints, trails, ghost limbs, disocclusion | Compare stationary and moving clips, history reset and velocity passes. | [Motion stability](temporal.md) |
 | Sliding on a lift, missing a ferry, thrown off a turntable | Check the support frame, then carry, departure and reacquisition. Give motion one owner. | [Platforms](platforms.md) |
 | A lid, lever or armor plate clips only while moving | Check the path between keys, a known bad pose and a connection that must survive the fix. | [Joint clearance](clearance.md) |

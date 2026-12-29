@@ -18,20 +18,27 @@ float smoothNoise(float x){
 void main(){
   vec3 n=normalize(normalWS);
   vec3 v=normalize(cameraPosition-place),h=normalize(v+sun);
-  float k=coat.x,rnd=coat.y;
+  bool wing=coat.x>9.5;
+  float k=coat.x-(coat.x>19.5?20.:wing?10.:0.),rnd=coat.y;
+  bool underside=wing&&(!gl_FrontFacing||coat.x>19.5);
+  if(wing&&!gl_FrontFacing&&k>.5)n=-n;
   float a=local.x*2.-1.,b=local.y;
-  float x=abs(a), span=length(fwidth(local));
+  float x=abs(a);
   vec3 c=base;
+  if(underside)c= ((k>2.5&&k<3.5)||(k<.5&&rnd>.48)) ? mix(vec3(.29,.225,.18),vec3(.51,.48,.419),rnd) : mix(vec3(.639,.278,.069),vec3(.931,.59,.22),rnd);
   float spec=.026,gloss=24.,ao=coat.w;
+  // Derivatives must be available before any cutout discards a lane.
+  bool longWing=k>2.5&&k<3.5;
+  float cuts=longWing?98.:26.;
+  float arc=b-.22*x+.075*x*x+.03*sin(11.*b+rnd*6.28)*x;
+  float s=arc*cuts+1034.25*rnd+(a>0.?0.:414.);
+  float fibers=10.*(a+.09*sin(b*4.+rnd*4.)*(1.-x))+57.*rnd;
+  float detail=1.-smoothstep(.52,1.9,fwidth(fibers));
+  float comb = smoothstep(.5,1.5,fwidth(s));
   if ((k>.5&&k<1.5)||(k>2.5&&k<5.5)) {
-    bool longWing=k>2.5&&k<3.5;
-    float cuts=longWing?98.:26.;
-    float arc=b-.22*x+.075*x*x+.03*sin(11.*b+rnd*6.28)*x;
-    float s=arc*cuts+1034.25*rnd+(a>0.?0.:414.);
     float tooth=smoothNoise(s);
     float stem=smoothNoise(s*.29+224.);
     float fuzz = smoothstep(.15,1.,x);
-    float comb = smoothstep(.5,1.5,fwidth(s));
     float line=hash(floor(s*2.25));
     float tip=1.-(longWing?.11:.21)*x*x;
     float edge=1.-(longWing?.11:.29)*smoothstep(.0,.7,1.-b);
@@ -45,7 +52,7 @@ void main(){
       c*=.59+.43*stem;
       c=mix(c,mix(vec3(.11,.60,.67),vec3(.77,.96,.98),rnd),spots*mix(.65,.97,rnd));
     }
-    else if(k>3.5){
+    else if(k>3.5&&!underside){
       float dotty=1.-smoothstep(.18,.45,length(vec2(a*1.38,(b-.75)*3.4))+.23*(tooth-.5));
       c=mix(c,vec3(.37,.83,.93),dotty*smoothstep(.01,.60,rnd)*.76);
     }
@@ -56,9 +63,8 @@ void main(){
       c=mix(c,vec3(.07,.25,.29),.69*(1.-smoothstep(.012,.046,x)));
     }
     c*= .941+.127*stem + (1.-comb)*(.31*(tooth-.5)+.155*(line-.5));
-    float fibers=10.*(a+.09*sin(b*4.+rnd*4.)*(1.-x))+57.*rnd;
     float hair=smoothNoise(fibers);
-    c*=.991+.28*(hair-.5)*(1.-smoothstep(.52,1.9,fwidth(fibers)));
+    c*=.991+.28*(hair-.5)*detail;
     c*=1.-.13*fuzz;
     spec=.026+.023*tooth;
   } else if(k>5.5&&k<6.5){
@@ -89,7 +95,7 @@ void main(){
     gl_FragColor=vec4(c,1.);
     return;
   }
-  if(coat.z>0.){
+  if(coat.z>0.&&!underside){
     float sep=(1.-dot(v,sun))*.5;
     vec3 shifted=vec3(c.r*.88,c.g*(1.2-.63*sep),c.b*(.96+.39*sep));
     c=mix(c,shifted,colorShift*coat.z*.81);
