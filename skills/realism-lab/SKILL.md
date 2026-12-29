@@ -21,6 +21,7 @@ Load only what the task needs. Each link opens an offline guide. Follow the proj
 
 | Player experience | First check | Guides |
 | --- | --- | --- |
+| Undo loses an item or a saved game resumes twice | Interrupt before acceptance, during presentation and after one restore. | [Undo and saves](references/history.md) |
 | A level is confusing or a puzzle can be skipped | Test the cheapest route, the route without the intended mechanic and recovery. | [Level design](references/levels.md) |
 | The action feels late or repeats | Follow one press across a tick, pause and retry. | [Input and remapping](references/controls.md) · [Movement](references/play.md#movement-and-collision) |
 | A tap opens the wrong item | Check the visible region, candidate order, intended action on a gap and the pose at input. | [Picking and drag](references/selection.md) · [Visible IDs](references/visible.md) |
