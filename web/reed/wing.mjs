@@ -173,5 +173,7 @@ export function actuate(mesh, plan, side) {
     position.needsUpdate = normal.needsUpdate = true
   }
   const tip = () => V().fromBufferAttribute(position, marker).applyMatrix4(mesh.matrixWorld)
-  return { wave, tip, marker }
+  // Distance along the authored open wing. The offline skin study uses these labels.
+  const span = () => Float32Array.from(plan, (row) => row[0])
+  return { wave, tip, marker, span }
 }
