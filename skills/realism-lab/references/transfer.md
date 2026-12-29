@@ -28,10 +28,10 @@ sample,time_s,marker,x_m,y_m,z_m
 Use this as `before.csv`. For `after.csv`, change the platform X at sample 1 to `0.099`. From the skill directory run
 
 ```sh
-python -S scripts/transfer.py before.csv after.csv --pair Platform Target xy --max-mm 0.25
+python -S scripts/marker_compare.py before.csv after.csv --pair Platform Target xy --max-mm 0.25
 ```
 
-The [reader](../scripts/transfer.py) reports the largest shift of a marker in 3D and the change in the vector from the first point to the second. This case fails by reaching a 1 mm error at 0.50 s. Reading just the largest gap would hide it, since the target starts 100 mm away. Repeat `--pair` for other pairs. Use `xy`, `xz`, `yz` or `xyz`. A plane is appropriate only when the omitted offset is intentional.
+The [reader](../scripts/marker_compare.py) reports the largest shift of a marker in 3D and the change in the vector from the first point to the second. This case fails by reaching a 1 mm error at 0.50 s. Reading just the largest gap would hide it, since the target starts 100 mm away. Repeat `--pair` for other pairs. Use `xy`, `xz`, `yz` or `xyz`. A plane is appropriate only when the omitted offset is intentional.
 
 - **Exit 0** means a readable comparison, within the optional change budget if supplied. **1** means a position or pair-vector change exceeded the budget. **2** indicates invalid input.
 - The reference and trial gap maxima and repeated-time shifts are separate diagnostics. Apply their own criteria if exact contact or deterministic seeking matters. Large gaps that already existed in the reference need independent review. Exact equality of a reference and a copy proves nothing about the reference's accuracy.

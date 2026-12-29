@@ -13,7 +13,7 @@ import unittest
 
 SKILL = Path(__file__).resolve().parents[1] / "skills/realism-lab"
 sys.path.insert(0, str(SKILL / "scripts"))
-transfer = import_module("transfer")
+transfer = import_module("marker_compare")
 
 EXAMPLE = (
     (SKILL / "references/transfer.md")
@@ -121,7 +121,7 @@ class Samples(unittest.TestCase):
                 [
                     sys.executable,
                     "-S",
-                    str(SKILL / "scripts/transfer.py"),
+                    str(SKILL / "scripts/marker_compare.py"),
                     str(self.a),
                     str(self.b),
                     "--pair",

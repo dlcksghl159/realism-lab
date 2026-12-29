@@ -72,7 +72,7 @@ CONTENTS = (
     "scripts/coat.glsl",
     "scripts/compare.py",
     "scripts/contacts.py",
-    "scripts/transfer.py",
+    "scripts/marker_compare.py",
     "scripts/controls.py",
     "scripts/cues.py",
     "scripts/deck_motor.gd",
