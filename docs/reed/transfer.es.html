@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f5ee" />
+    <title>El ala que desapareció · Godot · Realism Lab</title>
+    <meta name="description" content="Compara dos maneras de importar un mismo modelo 3D de martín pescador. Avanza fotograma a fotograma para ver cómo cambian el aleteo y los reflejos en las plumas." />
+    <meta property="og:title" content="El ala que desapareció · Godot · Realism Lab" />
+    <meta property="og:description" content="Compara dos maneras de importar un mismo modelo 3D de martín pescador. Avanza fotograma a fotograma para ver cómo cambian el aleteo y los reflejos en las plumas." />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/reed/stills/flight-clock.webp"
+    />
+    <link rel="alternate" hreflang="en" href="transfer.html" />
+    <link rel="alternate" hreflang="ko" href="transfer.ko.html" />
+    <link rel="alternate" hreflang="ja" href="transfer.ja.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="transfer.zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="transfer.zh-Hant.html" />
+    <link rel="alternate" hreflang="es" href="transfer.es.html" />
+    <link rel="alternate" hreflang="pt-BR" href="transfer.pt-BR.html" />
+    <link rel="alternate" hreflang="de" href="transfer.de.html" />
+    <link rel="alternate" hreflang="fr" href="transfer.fr.html" />
+    <link rel="icon" href="crest.svg" />
+    <link rel="preload" as="font" crossorigin href="../fonts/lab-book.woff2" type="font/woff2" />
+    <link rel="stylesheet" href="transfer.css" />
+    <link rel="stylesheet" href="region.css" />
+    <script type="module" src="transfer.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#compare"><span data-word="skipStudy">Ir a la comparación</span></a>
+    <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="i-run" d="M6.5 3.8 20 12 6.5 20.2Z" fill="currentColor" />
+        <path id="i-pause" d="M6 4.5h3.5v15H6zm8.5 0H18v15h-3.5z" fill="currentColor" />
+        <path id="i-prev" d="M5 5v14m13-14-10 7 10 7Z" />
+        <path id="i-next" d="M19 5v14M6 5l10 7-10 7Z" />
+
+        <path id="i-down" d="M12 2v13m-5-5 5 5 5-5M4 16v4c0 .55.45 1 1 1h14a1 1 0 0 0 1-1v-4" />
+        <path id="i-open" d="M5 19 19 5M6 5h13v13" />
+        <path id="i-key" d="M5 21V3h14l-4 5 4 5H5" />
+        <path
+          id="i-copy"
+          d="m10.5 6.8 2.4-2.4a4.75 4.75 0 1 1 6.72 6.72l-3.4 3.4a4.75 4.75 0 0 1-6.72 0M13.5 17.2l-2.4 2.4a4.75 4.75 0 1 1-6.72-6.72l3.4-3.4a4.75 4.75 0 0 1 6.72 0"
+        />
+      </defs>
+    </svg>
+    <header class="rail">
+      <a class="mark" href="../"
+        ><img src="crest.svg" alt="" width="43" height="33" />Realism Lab</a
+      >
+      <nav>
+        <a href="film.es.html"><span data-word="film">Corto</span></a>
+        <a href="model.es.html"><span data-word="model">Modelo 3D</span></a>
+      </nav>
+      <details id="languages">
+        <summary data-label="language" aria-label="Cambiar idioma">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/>
+          </svg>
+          <span data-word="short">ES</span>
+        </summary>
+        <div><a lang="en" hreflang="en" href="transfer.html">English</a>
+          <a lang="ko" hreflang="ko" href="transfer.ko.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="transfer.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="transfer.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="transfer.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="transfer.es.html" aria-current="page">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="transfer.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="transfer.de.html">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="transfer.fr.html">Français</a></div>
+      </details>
+      <a class="source" href="https://github.com/dlcksghl159/realism-lab"
+        >GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-open" /></svg
+      ></a>
+    </header>
+    <main class="rail">
+      <div class="signature">
+        <div>
+          <p class="eyebrow"><span>Reedlight</span> Godot 4.8</p>
+          <h1><span data-word="title">El ala que desapareció</span></h1>
+        </div>
+        <nav id="tabs" aria-label="Elige una comparación">
+          <a href="#clock" id="tab-clock" aria-controls="clock"
+            ><small aria-hidden="true">01</small><span data-word="clock">Tiempo</span></a
+          >
+          <a href="#light" id="tab-light" aria-controls="light"
+            ><small aria-hidden="true">02</small><span data-word="light">Luz</span></a
+          >
+          <a href="#tuck" id="tab-tuck" aria-controls="tuck"
+            ><small aria-hidden="true">03</small><span data-word="tuck">Alas plegadas</span></a
+          >
+        </nav>
+      </div>
+      <div id="compare" tabindex="-1">
+        <section id="clock" data-count="144" data-mark="81" aria-labelledby="tab-clock">
+          <div class="exhibit">
+            <div class="plain">
+              <noscript
+                ><video
+                  width="1920"
+                  height="768"
+                  preload="none"
+                  playsinline
+                  muted
+                  loop
+                  controls
+                  aria-label="Dos vistas del martín pescador en vuelo. En A, el ala casi roza el lomo. En B, se alza por encima de la cabeza."
+                  poster="stills/flight-clock.webp"
+                  src="flight-clock.mp4"
+                ></video
+              ></noscript>
+            </div>
+            <div class="pair">
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-clock.webp" alt="" width="1920" height="768" /><canvas
+                    width="960"
+                    height="768"
+                  ></canvas>
+                </div>
+                <p><b>A</b><span data-word="native">Muestreo a 30 Hz</span></p>
+              </div>
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-clock.webp" alt="" width="1920" height="768" /><canvas
+                    width="960"
+                    height="768"
+                  ></canvas>
+                </div>
+                <p><b>B</b><span data-word="direct">Tiempos originales</span></p>
+              </div>
+            </div>
+            <div class="slot"></div>
+          </div>
+          <p class="description" hidden><span data-word="clockDesc">Dos vistas del martín pescador en vuelo. En A, el ala casi roza el lomo. En B, se alza por encima de la cabeza.</span></p>
+          <div class="notes">
+            <h2><span data-word="watchClock">Sigue el ala por encima de la cabeza.</span></h2>
+            <p><span data-word="seeClock">Ambas vistas usan la misma malla. A registra las transformaciones 30 veces por segundo. B usa los tiempos originales de los fotogramas clave. Alargamos 0,6 segundos de vuelo a seis para que puedas avanzar paso a paso.</span></p>
+            <a class="save" href="flight-clock.mp4" download
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg
+              ><span data-word="download">Descargar MP4</span></a
+            >
+          </div>
+        </section>
+        <section id="light" data-count="120" data-mark="1" aria-labelledby="tab-light">
+          <div class="exhibit">
+            <div class="plain">
+              <noscript
+                ><video
+                  width="1920"
+                  height="768"
+                  preload="none"
+                  playsinline
+                  muted
+                  loop
+                  controls
+                  aria-label="Detalle de las puntas de las plumas. La franja clara de A se estrecha en B."
+                  poster="stills/flight-light.webp"
+                  src="flight-light.mp4"
+                ></video
+              ></noscript>
+            </div>
+            <div class="pair">
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-light.webp" alt="" width="1920" height="768" /><canvas
+                    width="960"
+                    height="768"
+                  ></canvas>
+                </div>
+                <p><b>A</b><span data-word="imported">Normales importadas</span></p>
+              </div>
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-light.webp" alt="" width="1920" height="768" /><canvas
+                    width="960"
+                    height="768"
+                  ></canvas>
+                </div>
+                <p><b>B</b><span data-word="paired">Normales por pares</span></p>
+              </div>
+            </div>
+            <div class="slot"></div>
+          </div>
+          <p class="description" hidden><span data-word="lightDesc">Detalle de las puntas de las plumas. La franja clara de A se estrecha en B.</span></p>
+          <div class="notes">
+            <h2><span data-word="watchLight">Fíjate en la franja clara.</span></h2>
+            <p><span data-word="seeLight">Fijamos la postura en el segundo 9,275 y movemos una sola luz. Solo en B recuperamos la forma original de combinar las normales de las plumas. Compara el ancho de la franja al pasar la luz por detrás.</span></p>
+            <a class="save" href="flight-light.mp4" download
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg
+              ><span data-word="download">Descargar MP4</span></a
+            >
+          </div>
+        </section>
+        <section id="tuck" data-count="1" data-mark="1" aria-labelledby="tab-tuck">
+          <div class="exhibit">
+            <div class="plain">
+              <img width="1920" height="768" src="stills/flight-tuck.webp" alt="Dos vistas casi idénticas del martín pescador en picado con las alas plegadas." />
+            </div>
+            <div class="pair">
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-tuck.webp" alt="" width="1920" height="768" />
+                </div>
+                <p><b>A</b><span data-word="native">Muestreo a 30 Hz</span></p>
+              </div>
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-tuck.webp" alt="" width="1920" height="768" />
+                </div>
+                <p><b>B</b><span data-word="corrected">Ambas correcciones</span></p>
+              </div>
+            </div>
+            <div class="slot"></div>
+          </div>
+          <p class="description" hidden><span data-word="tuckDesc">Dos vistas casi idénticas del martín pescador en picado con las alas plegadas.</span></p>
+          <div class="notes">
+            <h2><span data-word="watchTuck">¿Cambiarías esta toma?</span></h2>
+            <p><span data-word="seeTuck">A los 7,8 segundos, el ave pliega las alas. Las dos correcciones apenas se aprecian. Antes de elegir una solución más costosa, prueba tanto el giro más rápido como una postura habitual.</span></p>
+            <a class="save" href="stills/flight-tuck.webp" download
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg>WebP</a
+            >
+          </div>
+        </section>
+      </div>
+      <div id="tools" hidden data-error="No se pudieron cargar las dos imágenes. Vuelve a seleccionarlas.">
+        <div class="transport">
+          <button
+            id="run"
+            aria-label="Reproducir"
+            title="Reproducir"
+            data-run="Reproducir"
+            data-pause="Pausar"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-run" /></svg>
+          </button>
+          <button id="prev" aria-label="Fotograma anterior" title="Fotograma anterior">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-prev" /></svg>
+          </button>
+          <button id="next" aria-label="Fotograma siguiente" title="Fotograma siguiente">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next" /></svg>
+          </button>
+          <input
+            aria-label="Fotograma de comparación"
+            id="scrub"
+            type="range"
+            min="1"
+            max="144"
+            value="81"
+            step="1"
+          />
+          <span id="count" aria-hidden="true"><strong>081</strong> / <span>144</span></span>
+          <button id="key" aria-label="Momento clave" title="Momento clave">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-key" /></svg><span data-word="mark">Momento clave</span>
+          </button>
+        </div>
+        <div class="options">
+          <div role="group" aria-label="Elige una vista">
+            <button data-view="both" aria-pressed="true"><span data-word="both">Ambas</span></button>
+            <button data-view="a" aria-pressed="false">A</button>
+            <button data-view="b" aria-pressed="false">B</button>
+          </div>
+          <button id="copy" aria-label="Copiar enlace al fotograma" title="Copiar enlace al fotograma" data-shared="Enlace copiado">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy" /></svg>
+          </button>
+        </div>
+        <p role="status" id="message"></p>
+        <label hidden id="address"><span data-word="manual">Copia este enlace</span><input readonly type="url" /></label>
+        <p id="notice" hidden><span data-word="unavailable">No se puede reproducir el vídeo aquí.</span></p>
+      </div>
+      <div class="actions">
+        <a
+          class="strong"
+          href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/transfer/godot.md"
+          ><span data-word="study">Consultar las mediciones</span> <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-open" /></svg
+        ></a>
+        <a
+          id="project"
+          href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/transfer/player"
+          ><span data-word="getTest">Ver el código de Godot</span> <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-open" /></svg
+        ></a>
+      </div>
+    </main>
+    <footer class="rail">
+      <a class="mark" href="../"
+        ><img src="crest.svg" alt="" width="40" height="31" />Realism Lab</a
+      >
+      <a href="model.es.html"><span data-word="model">Modelo 3D</span></a>
+      <a href="film.es.html"><span data-word="film">Corto</span></a>
+      <a href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/es/README.md#install"><span data-word="install">Instalar la skill</span></a>
+      <a href="https://creativecommons.org/licenses/by/4.0/"><span data-word="license">Corto · CC BY 4.0</span></a>
+    </footer>
+  </body>
+</html>

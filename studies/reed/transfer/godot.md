@@ -14,7 +14,7 @@ The wing should be overhead. A faster display cannot recover a pose already lost
 
 Look at the pale stripe across these tips. This second comparison holds the clock fixed. The difference comes from how the surface faces the light. Both pictures are crops from a Godot render. Open either for the full image.
 
-[Watch the clock change · 6 s](https://dlcksghl159.github.io/realism-lab/reed/flight-clock.mp4) · [Follow the light · 5 s](https://dlcksghl159.github.io/realism-lab/reed/flight-light.mp4) · [Render the clips](run.md#render-the-two-matched-films)
+[Step through both imports in your browser](https://dlcksghl159.github.io/realism-lab/reed/transfer.html) · [Watch the clock change · 6 s](https://dlcksghl159.github.io/realism-lab/reed/flight-clock.mp4) · [Follow the light · 5 s](https://dlcksghl159.github.io/realism-lab/reed/flight-light.mp4) · [Render the clips](run.md#render-the-two-matched-films)
 
 ## Which step helped?
 

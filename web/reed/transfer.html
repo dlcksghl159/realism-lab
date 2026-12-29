@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="[[lang]]">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f5ee" />
+    <title>[[title]] · Godot · Realism Lab</title>
+    <meta name="description" content="[[meta]]" />
+    <meta property="og:title" content="[[title]] · Godot · Realism Lab" />
+    <meta property="og:description" content="[[meta]]" />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/reed/stills/flight-clock.webp"
+    />
+    <!-- alternate -->
+    <link rel="icon" href="crest.svg" />
+    <link rel="preload" as="font" crossorigin href="../fonts/lab-book.woff2" type="font/woff2" />
+    <link rel="stylesheet" href="transfer.css" />
+    <link rel="stylesheet" href="region.css" />
+    <script type="module" src="transfer.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#compare">{{:skipStudy}}</a>
+    <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="i-run" d="M6.5 3.8 20 12 6.5 20.2Z" fill="currentColor" />
+        <path id="i-pause" d="M6 4.5h3.5v15H6zm8.5 0H18v15h-3.5z" fill="currentColor" />
+        <path id="i-prev" d="M5 5v14m13-14-10 7 10 7Z" />
+        <path id="i-next" d="M19 5v14M6 5l10 7-10 7Z" />
+
+        <path id="i-down" d="M12 2v13m-5-5 5 5 5-5M4 16v4c0 .55.45 1 1 1h14a1 1 0 0 0 1-1v-4" />
+        <path id="i-open" d="M5 19 19 5M6 5h13v13" />
+        <path id="i-key" d="M5 21V3h14l-4 5 4 5H5" />
+        <path
+          id="i-copy"
+          d="m10.5 6.8 2.4-2.4a4.75 4.75 0 1 1 6.72 6.72l-3.4 3.4a4.75 4.75 0 0 1-6.72 0M13.5 17.2l-2.4 2.4a4.75 4.75 0 1 1-6.72-6.72l3.4-3.4a4.75 4.75 0 0 1 6.72 0"
+        />
+      </defs>
+    </svg>
+    <header class="rail">
+      <a class="mark" href="../"
+        ><img src="crest.svg" alt="" width="43" height="33" />Realism Lab</a
+      >
+      <nav>
+        <a href="[[watch]]">{{:film}}</a>
+        <a href="[[studio]]">{{:model}}</a>
+      </nav>
+      <!-- languages -->
+      <a class="source" href="https://github.com/dlcksghl159/realism-lab"
+        >GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-open" /></svg
+      ></a>
+    </header>
+    <main class="rail">
+      <div class="signature">
+        <div>
+          <p class="eyebrow"><span>Reedlight</span> Godot 4.8</p>
+          <h1>{{:title}}</h1>
+        </div>
+        <nav id="tabs" aria-label="{{tabs}}">
+          <a href="#clock" id="tab-clock" aria-controls="clock"
+            ><small aria-hidden="true">01</small>{{:clock}}</a
+          >
+          <a href="#light" id="tab-light" aria-controls="light"
+            ><small aria-hidden="true">02</small>{{:light}}</a
+          >
+          <a href="#tuck" id="tab-tuck" aria-controls="tuck"
+            ><small aria-hidden="true">03</small>{{:tuck}}</a
+          >
+        </nav>
+      </div>
+      <div id="compare" tabindex="-1">
+        <section id="clock" data-count="144" data-mark="81" aria-labelledby="tab-clock">
+          <div class="exhibit">
+            <div class="plain">
+              <noscript
+                ><video
+                  width="1920"
+                  height="768"
+                  preload="none"
+                  playsinline
+                  muted
+                  loop
+                  controls
+                  aria-label="{{clockDesc}}"
+                  poster="stills/flight-clock.webp"
+                  src="flight-clock.mp4"
+                ></video
+              ></noscript>
+            </div>
+            <div class="pair">
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-clock.webp" alt="" width="1920" height="768" /><canvas
+                    width="960"
+                    height="768"
+                  ></canvas>
+                </div>
+                <p><b>A</b>{{:native}}</p>
+              </div>
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-clock.webp" alt="" width="1920" height="768" /><canvas
+                    width="960"
+                    height="768"
+                  ></canvas>
+                </div>
+                <p><b>B</b>{{:direct}}</p>
+              </div>
+            </div>
+            <div class="slot"></div>
+          </div>
+          <p class="description" hidden>{{:clockDesc}}</p>
+          <div class="notes">
+            <h2>{{:watchClock}}</h2>
+            <p>{{:seeClock}}</p>
+            <a class="save" href="flight-clock.mp4" download
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg
+              >{{:download}}</a
+            >
+          </div>
+        </section>
+        <section id="light" data-count="120" data-mark="1" aria-labelledby="tab-light">
+          <div class="exhibit">
+            <div class="plain">
+              <noscript
+                ><video
+                  width="1920"
+                  height="768"
+                  preload="none"
+                  playsinline
+                  muted
+                  loop
+                  controls
+                  aria-label="{{lightDesc}}"
+                  poster="stills/flight-light.webp"
+                  src="flight-light.mp4"
+                ></video
+              ></noscript>
+            </div>
+            <div class="pair">
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-light.webp" alt="" width="1920" height="768" /><canvas
+                    width="960"
+                    height="768"
+                  ></canvas>
+                </div>
+                <p><b>A</b>{{:imported}}</p>
+              </div>
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-light.webp" alt="" width="1920" height="768" /><canvas
+                    width="960"
+                    height="768"
+                  ></canvas>
+                </div>
+                <p><b>B</b>{{:paired}}</p>
+              </div>
+            </div>
+            <div class="slot"></div>
+          </div>
+          <p class="description" hidden>{{:lightDesc}}</p>
+          <div class="notes">
+            <h2>{{:watchLight}}</h2>
+            <p>{{:seeLight}}</p>
+            <a class="save" href="flight-light.mp4" download
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg
+              >{{:download}}</a
+            >
+          </div>
+        </section>
+        <section id="tuck" data-count="1" data-mark="1" aria-labelledby="tab-tuck">
+          <div class="exhibit">
+            <div class="plain">
+              <img width="1920" height="768" src="stills/flight-tuck.webp" alt="{{tuckDesc}}" />
+            </div>
+            <div class="pair">
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-tuck.webp" alt="" width="1920" height="768" />
+                </div>
+                <p><b>A</b>{{:native}}</p>
+              </div>
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-tuck.webp" alt="" width="1920" height="768" />
+                </div>
+                <p><b>B</b>{{:corrected}}</p>
+              </div>
+            </div>
+            <div class="slot"></div>
+          </div>
+          <p class="description" hidden>{{:tuckDesc}}</p>
+          <div class="notes">
+            <h2>{{:watchTuck}}</h2>
+            <p>{{:seeTuck}}</p>
+            <a class="save" href="stills/flight-tuck.webp" download
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg>WebP</a
+            >
+          </div>
+        </section>
+      </div>
+      <div id="tools" hidden data-error="{{error}}">
+        <div class="transport">
+          <button
+            id="run"
+            aria-label="{{run}}"
+            title="{{run}}"
+            data-run="{{run}}"
+            data-pause="{{pause}}"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-run" /></svg>
+          </button>
+          <button id="prev" aria-label="{{prev}}" title="{{prev}}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-prev" /></svg>
+          </button>
+          <button id="next" aria-label="{{next}}" title="{{next}}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next" /></svg>
+          </button>
+          <input
+            aria-label="{{compare}}"
+            id="scrub"
+            type="range"
+            min="1"
+            max="144"
+            value="81"
+            step="1"
+          />
+          <span id="count" aria-hidden="true"><strong>081</strong> / <span>144</span></span>
+          <button id="key" aria-label="{{mark}}" title="{{mark}}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-key" /></svg>{{:mark}}
+          </button>
+        </div>
+        <div class="options">
+          <div role="group" aria-label="{{layout}}">
+            <button data-view="both" aria-pressed="true">{{:both}}</button>
+            <button data-view="a" aria-pressed="false">A</button>
+            <button data-view="b" aria-pressed="false">B</button>
+          </div>
+          <button id="copy" aria-label="{{share}}" title="{{share}}" data-shared="{{shared}}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy" /></svg>
+          </button>
+        </div>
+        <p role="status" id="message"></p>
+        <label hidden id="address">{{:manual}}<input readonly type="url" /></label>
+        <p id="notice" hidden>{{:unavailable}}</p>
+      </div>
+      <div class="actions">
+        <a
+          class="strong"
+          href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/transfer/godot.md"
+          >{{:study}} <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-open" /></svg
+        ></a>
+        <a
+          id="project"
+          href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/transfer/player"
+          >{{:getTest}} <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-open" /></svg
+        ></a>
+      </div>
+    </main>
+    <footer class="rail">
+      <a class="mark" href="../"
+        ><img src="crest.svg" alt="" width="40" height="31" />Realism Lab</a
+      >
+      <a href="[[studio]]">{{:model}}</a>
+      <a href="[[watch]]">{{:film}}</a>
+      <a href="[[github]]">{{:install}}</a>
+      <a href="https://creativecommons.org/licenses/by/4.0/">{{:license}}</a>
+    </footer>
+  </body>
+</html>

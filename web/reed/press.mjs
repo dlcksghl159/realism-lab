@@ -9,7 +9,11 @@ const subtitles = (lang) => (lang === 'en' ? 'reedlight.vtt' : 'reedlight.' + la
 const install = (lang) =>
   git + (lang === 'en' ? '' : '/blob/main/i18n/' + lang + '/README.md') + '#install'
 const escape = (s) =>
-  s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+  s
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
 
 function languageMenu(choices, current, route) {
   const links = Object.entries(choices).map(([k, item]) => {
@@ -66,8 +70,15 @@ export async function printFilm(output) {
     keys ??= Object.keys(entries).sort()
     assert.deepEqual(Object.keys(entries).sort(), keys, lang)
     for (const [name, value] of Object.entries(entries)) {
-      assert.ok(typeof value === 'string' && value.trim() && value === value.trim(), lang + '/' + name)
-      assert.equal(value.split('{n}').length, ['earlier', 'later', 'frame'].includes(name) ? 2 : 1, name)
+      assert.ok(
+        typeof value === 'string' && value.trim() && value === value.trim(),
+        lang + '/' + name,
+      )
+      assert.equal(
+        value.split('{n}').length,
+        ['earlier', 'later', 'frame'].includes(name) ? 2 : 1,
+        name,
+      )
     }
     let text = timings
     if (lang !== 'en') {
@@ -101,6 +112,7 @@ function poses() {
 
 export async function printModel(output, words) {
   const data = JSON.parse(await read('words/view.json'))
+  const imports = await takes()
   const entries = {}
   assert.deepEqual(Object.keys(data), Object.keys(words))
   const source = (await read('model.html')).replace('<!-- poses -->', poses())
@@ -125,6 +137,8 @@ export async function printModel(output, words) {
       bytes,
       watch: page(lang),
       numbered: words[lang].frame,
+      importTest: transfer(lang),
+      importName: imports[lang].link,
     }
   }
   for (const lang of Object.keys(words)) {
@@ -144,3 +158,23 @@ const active = new Set([
   'alt4',
   'embed',
 ])
+
+const transfer = (lang) => (lang === 'en' ? 'transfer.html' : 'transfer.' + lang + '.html')
+const takes = () => read('words/transfer.json').then(JSON.parse)
+export async function printTransfer(output, words, view) {
+  const data = await takes()
+  assert.deepEqual(Object.keys(data), Object.keys(words))
+  const source = await read('transfer.html')
+  const choices = {}
+  for (const [lang, v] of Object.entries(data)) {
+    assert.deepEqual(Object.keys(v).sort(), Object.keys(data.en).sort(), lang)
+    for (const [k, s] of Object.entries(v)) {
+      assert.ok(typeof s === 'string' && s && s === s.trim(), lang + '/' + k)
+      assert.ok(source.includes(k) || k === 'link', lang + '/' + k)
+    }
+    const { run, pause } = view[lang]
+    choices[lang] = { ...words[lang], run, pause, ...v, watch: page(lang) }
+  }
+  for (const lang of Object.keys(words))
+    await output(transfer(lang), render(source, choices, lang, transfer))
+}

@@ -76,6 +76,8 @@ $realism-lab 快速转向时，下一处屋顶会从画面里消失。请保留�
 
 [**在 3D 中旋转翠鸟**](https://dlcksghl159.github.io/realism-lab/reed/model.zh-Hans.html) · 观察下方翅膀末端的光影变化。 [下载 GLB · 16.3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [9 秒视频](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [下载 Blender 场景 · 23.9 MB](https://github.com/dlcksghl159/realism-lab/releases/download/v0.16.0/Reedlight.blend) · [Blender 实验](../../studies/reed/transfer/take.md)
 
+[**逐帧对比 Godot 导入效果**](https://dlcksghl159.github.io/realism-lab/reed/transfer.zh-Hans.html) · 第 81 帧里，同一只鸟的翅膀在 A 中贴着背，在 B 中却举过了头顶。 [查看测量结果](../../studies/reed/transfer/godot.md)
+
 [观看 24 秒短片](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hans.html) · [对比三种剪辑](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hans.html#cuts) · [放大水花](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hans.html#spray) · [制作与验证](../../studies/reed/)
 
 ## 动手比较

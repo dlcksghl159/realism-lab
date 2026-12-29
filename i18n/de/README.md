@@ -76,6 +76,8 @@ Pose, Licht und Kamera bleiben gleich. Zuerst zeigt ein neutrales Material die F
 
 [**Den Eisvogel in 3D drehen**](https://dlcksghl159.github.io/realism-lab/reed/model.de.html) · Vergleiche das Licht an der Spitze des unteren Flügels. [GLB herunterladen · 16,3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [9 Sekunden im Flug](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Blender-Szene herunterladen · 23,9 MB](https://github.com/dlcksghl159/realism-lab/releases/download/v0.16.0/Reedlight.blend) · [Studie in Blender](../../studies/reed/transfer/take.md)
 
+[**Zwei Importe in Godot vergleichen**](https://dlcksghl159.github.io/realism-lab/reed/transfer.de.html) · In Bild 81 liegt derselbe Flügel in einer Ansicht fast am Rücken an und ragt in der anderen über den Kopf hinaus. [Messwerte ansehen](../../studies/reed/transfer/godot.md)
+
 [24 Sekunden ansehen](https://dlcksghl159.github.io/realism-lab/reed/film.de.html) · [Drei Schnittfassungen vergleichen](https://dlcksghl159.github.io/realism-lab/reed/film.de.html#cuts) · [Spritzwasser vergrößern](https://dlcksghl159.github.io/realism-lab/reed/film.de.html#spray) · [Zur Entstehung](../../studies/reed/)
 
 ## Unterschiede selbst ausprobieren

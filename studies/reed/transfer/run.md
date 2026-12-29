@@ -75,6 +75,28 @@ python "$s/film.py" "$r/frames" "$r/cinema"
 
 These silent clips use a wider and a tighter view than the article stills. The lighting clip also uses a stronger rim. Recalculate the tables from the specified original passes. The clips use 1,920 × 768, 4:2:0 and lossy compression.
 
+### Compare individual frames
+
+[Open the comparison](https://dlcksghl159.github.io/realism-lab/reed/transfer.html#clock/81) · [Look at the light](https://dlcksghl159.github.io/realism-lab/reed/transfer.html#light/1) · [Check the folded pose](https://dlcksghl159.github.io/realism-lab/reed/transfer.html#tuck)
+
+Frame numbers in the interface start at **1**. The first link is frame 80 in the render script. Use the flag to return to that frame. Left and right arrow keys step once the viewer has focus. The chain icon copies the frame and view. Share a single side by selecting A or B first. Switching languages also carries those choices across.
+
+Playing uses a single MP4. Both halves come from the same decoded picture. A paused seek in the Windows WebKit test sometimes returned the previous exposure, even after `seeked`. To reproduce the issue in a port, step by 31 frames modulo the clip length and compare what reaches the canvas with an independent decode. Also try crossing the loop boundary twice. With native looping in the Firefox test the playhead wrapped but the presented frame time passed six seconds. Windows WebKit paused on the wrap. The player now restarts at the end and checks the presented time against the playhead.
+
+Paused comparisons use WebP sheets, four frames to a sheet, loaded on demand. Changing the playhead during a load skips intermediate requests. The lamp passes through only 61 distinct angles. The packer checks that the duplicate PNGs match before writing one copy of each. A paused frame can differ slightly from the MP4 due to compression. The measurements use the separate engine passes described above.
+
+```sh
+python "$s/film.py" "$r/frames" "$r/cinema" --prints
+npm ci
+npm run build:reed
+npm run serve
+```
+
+In another terminal with Playwright and FFmpeg installed, run `npm run test:flight` and `npm run test:flight-frames`. Set `LAB_ENGINE=firefox` or `LAB_ENGINE=webkit` for the other engines. By default these read the checked-in site. To try a fresh render, use a scratch copy of the site containing both new videos and the matching stills and sheets. Set `LAB_URL` to that server's root URL and keep the matching MP4s under `docs/reed` for FFmpeg.
+
+- [Interface](../../../tests/flight.mjs) checks nine languages at 16 viewport sizes with scripts and at 320 px without them, delayed clipboard results, rapid changes of frame, both clips, repeats and recovery from unavailable media.
+- [Frames](../../../tests/flight-frames.mjs) checks each address on both sides against the expected source and region, including the two separately encoded posters. It allows up to two RGB code values for different canvas conversion paths. It also compares 16 × 16 pixel averages to FFmpeg's luma plane after removing a constant offset at each cell across time. All 144 wing frames had their own frame as the nearest match. On the lighting clip the same pose recurs. Several frames near a reversal have almost the same luma. The nearest MP4 index alone cannot verify those addresses.
+
 ## Build from the original
 
 Example shell commands, using a private output directory. Set `OPENBLAS_NUM_THREADS=1` for the fits. A different SVD sign convention, linear algebra backend or PNG encoder can produce different binary hashes. Compare reconstructed points.

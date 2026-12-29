@@ -51,6 +51,7 @@ async function markup(p, lang) {
     links: [...document.querySelectorAll('link[rel=alternate]')].map((t) => t.href),
     model: document.getElementById('bird').textContent,
     film: document.getElementById('watch').href,
+    transfer: document.getElementById('engine').href,
     video: document.querySelector('video').src,
     words: [...document.querySelectorAll('[data-word]')].map((t) => [t.dataset.word, t.textContent]),
     size: document.documentElement.scrollWidth - innerWidth,
@@ -67,6 +68,7 @@ async function markup(p, lang) {
   assert.equal(info.files, 2)
   assert.equal(info.poses, 5)
   assert.equal(info.film, resource('film', lang))
+  assert.equal(info.transfer, resource('transfer', lang))
   assert.equal(info.video, new URL('return.mp4', prefix).href)
   assert.deepEqual(info.links, editions.map(path))
   for (const [k, v] of info.words) if (k in d && k !== 'loading') assert.equal(v, d[k], lang + ' ' + k)

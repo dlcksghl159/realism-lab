@@ -115,6 +115,7 @@ function translate(link) {
     }
     $('watch').href = words.watch
     $('viewFilm').href = words.watch
+    $('engine').href = words.importTest
     $('install').href = words.github
     try {
       history.replaceState(

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f5ee" />
+    <title>消えた翼 · Godot · Realism Lab</title>
+    <meta name="description" content="同じカワセミの3Dモデルを2通りの方法で読み込み、羽ばたきの時刻と羽先の光がどう変わるか、1コマずつ比べます。" />
+    <meta property="og:title" content="消えた翼 · Godot · Realism Lab" />
+    <meta property="og:description" content="同じカワセミの3Dモデルを2通りの方法で読み込み、羽ばたきの時刻と羽先の光がどう変わるか、1コマずつ比べます。" />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/reed/stills/flight-clock.webp"
+    />
+    <link rel="alternate" hreflang="en" href="transfer.html" />
+    <link rel="alternate" hreflang="ko" href="transfer.ko.html" />
+    <link rel="alternate" hreflang="ja" href="transfer.ja.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="transfer.zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="transfer.zh-Hant.html" />
+    <link rel="alternate" hreflang="es" href="transfer.es.html" />
+    <link rel="alternate" hreflang="pt-BR" href="transfer.pt-BR.html" />
+    <link rel="alternate" hreflang="de" href="transfer.de.html" />
+    <link rel="alternate" hreflang="fr" href="transfer.fr.html" />
+    <link rel="icon" href="crest.svg" />
+    <link rel="preload" as="font" crossorigin href="../fonts/lab-book.woff2" type="font/woff2" />
+    <link rel="stylesheet" href="transfer.css" />
+    <link rel="stylesheet" href="region.css" />
+    <script type="module" src="transfer.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#compare"><span data-word="skipStudy">比較画面へ</span></a>
+    <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="i-run" d="M6.5 3.8 20 12 6.5 20.2Z" fill="currentColor" />
+        <path id="i-pause" d="M6 4.5h3.5v15H6zm8.5 0H18v15h-3.5z" fill="currentColor" />
+        <path id="i-prev" d="M5 5v14m13-14-10 7 10 7Z" />
+        <path id="i-next" d="M19 5v14M6 5l10 7-10 7Z" />
+
+        <path id="i-down" d="M12 2v13m-5-5 5 5 5-5M4 16v4c0 .55.45 1 1 1h14a1 1 0 0 0 1-1v-4" />
+        <path id="i-open" d="M5 19 19 5M6 5h13v13" />
+        <path id="i-key" d="M5 21V3h14l-4 5 4 5H5" />
+        <path
+          id="i-copy"
+          d="m10.5 6.8 2.4-2.4a4.75 4.75 0 1 1 6.72 6.72l-3.4 3.4a4.75 4.75 0 0 1-6.72 0M13.5 17.2l-2.4 2.4a4.75 4.75 0 1 1-6.72-6.72l3.4-3.4a4.75 4.75 0 0 1 6.72 0"
+        />
+      </defs>
+    </svg>
+    <header class="rail">
+      <a class="mark" href="../"
+        ><img src="crest.svg" alt="" width="43" height="33" />Realism Lab</a
+      >
+      <nav>
+        <a href="film.ja.html"><span data-word="film">映像</span></a>
+        <a href="model.ja.html"><span data-word="model">3D モデル</span></a>
+      </nav>
+      <details id="languages">
+        <summary data-label="language" aria-label="言語を切り替える">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/>
+          </svg>
+          <span data-word="short">JA</span>
+        </summary>
+        <div><a lang="en" hreflang="en" href="transfer.html">English</a>
+          <a lang="ko" hreflang="ko" href="transfer.ko.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="transfer.ja.html" aria-current="page">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="transfer.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="transfer.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="transfer.es.html">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="transfer.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="transfer.de.html">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="transfer.fr.html">Français</a></div>
+      </details>
+      <a class="source" href="https://github.com/dlcksghl159/realism-lab"
+        >GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-open" /></svg
+      ></a>
+    </header>
+    <main class="rail">
+      <div class="signature">
+        <div>
+          <p class="eyebrow"><span>Reedlight</span> Godot 4.8</p>
+          <h1><span data-word="title">消えた翼</span></h1>
+        </div>
+        <nav id="tabs" aria-label="比較する場面を選択">
+          <a href="#clock" id="tab-clock" aria-controls="clock"
+            ><small aria-hidden="true">01</small><span data-word="clock">タイミング</span></a
+          >
+          <a href="#light" id="tab-light" aria-controls="light"
+            ><small aria-hidden="true">02</small><span data-word="light">光</span></a
+          >
+          <a href="#tuck" id="tab-tuck" aria-controls="tuck"
+            ><small aria-hidden="true">03</small><span data-word="tuck">畳んだ翼</span></a
+          >
+        </nav>
+      </div>
+      <div id="compare" tabindex="-1">
+        <section id="clock" data-count="144" data-mark="81" aria-labelledby="tab-clock">
+          <div class="exhibit">
+            <div class="plain">
+              <noscript
+                ><video
+                  width="1920"
+                  height="768"
+                  preload="none"
+                  playsinline
+                  muted
+                  loop
+                  controls
+                  aria-label="飛んでいるカワセミの同じ瞬間です。A では翼が背中に沿い、B では頭より高く上がっています。"
+                  poster="stills/flight-clock.webp"
+                  src="flight-clock.mp4"
+                ></video
+              ></noscript>
+            </div>
+            <div class="pair">
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-clock.webp" alt="" width="1920" height="768" /><canvas
+                    width="960"
+                    height="768"
+                  ></canvas>
+                </div>
+                <p><b>A</b><span data-word="native">30 Hz でベイク</span></p>
+              </div>
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-clock.webp" alt="" width="1920" height="768" /><canvas
+                    width="960"
+                    height="768"
+                  ></canvas>
+                </div>
+                <p><b>B</b><span data-word="direct">元のキー時刻</span></p>
+              </div>
+            </div>
+            <div class="slot"></div>
+          </div>
+          <p class="description" hidden><span data-word="clockDesc">飛んでいるカワセミの同じ瞬間です。A では翼が背中に沿い、B では頭より高く上がっています。</span></p>
+          <div class="notes">
+            <h2><span data-word="watchClock">翼が頭の上を通る瞬間</span></h2>
+            <p><span data-word="seeClock">同じメッシュを使い、A では位置や回転を毎秒30回記録し直し、B では元のキー時刻を使いました。0.6秒の飛行を6秒に引き伸ばしてあります。1コマずつ進めてみてください。</span></p>
+            <a class="save" href="flight-clock.mp4" download
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg
+              ><span data-word="download">MP4 を保存</span></a
+            >
+          </div>
+        </section>
+        <section id="light" data-count="120" data-mark="1" aria-labelledby="tab-light">
+          <div class="exhibit">
+            <div class="plain">
+              <noscript
+                ><video
+                  width="1920"
+                  height="768"
+                  preload="none"
+                  playsinline
+                  muted
+                  loop
+                  controls
+                  aria-label="同じ羽先の拡大図です。A の明るい帯が B では細く見えます。"
+                  poster="stills/flight-light.webp"
+                  src="flight-light.mp4"
+                ></video
+              ></noscript>
+            </div>
+            <div class="pair">
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-light.webp" alt="" width="1920" height="768" /><canvas
+                    width="960"
+                    height="768"
+                  ></canvas>
+                </div>
+                <p><b>A</b><span data-word="imported">読み込んだ法線</span></p>
+              </div>
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-light.webp" alt="" width="1920" height="768" /><canvas
+                    width="960"
+                    height="768"
+                  ></canvas>
+                </div>
+                <p><b>B</b><span data-word="paired">対で補正した法線</span></p>
+              </div>
+            </div>
+            <div class="slot"></div>
+          </div>
+          <p class="description" hidden><span data-word="lightDesc">同じ羽先の拡大図です。A の明るい帯が B では細く見えます。</span></p>
+          <div class="notes">
+            <h2><span data-word="watchLight">羽先の明るい帯</span></h2>
+            <p><span data-word="seeLight">9.275秒の姿勢で止め、光源を1つ動かします。B だけ、羽の法線を元の方法で合成しています。光が後ろを通るときの帯の幅を比べてください。</span></p>
+            <a class="save" href="flight-light.mp4" download
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg
+              ><span data-word="download">MP4 を保存</span></a
+            >
+          </div>
+        </section>
+        <section id="tuck" data-count="1" data-mark="1" aria-labelledby="tab-tuck">
+          <div class="exhibit">
+            <div class="plain">
+              <img width="1920" height="768" src="stills/flight-tuck.webp" alt="翼を畳んで水に向かうカワセミ。A と B にほとんど違いはありません。" />
+            </div>
+            <div class="pair">
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-tuck.webp" alt="" width="1920" height="768" />
+                </div>
+                <p><b>A</b><span data-word="native">30 Hz でベイク</span></p>
+              </div>
+              <div class="take">
+                <div class="screen">
+                  <img src="stills/flight-tuck.webp" alt="" width="1920" height="768" />
+                </div>
+                <p><b>B</b><span data-word="corrected">両方を補正</span></p>
+              </div>
+            </div>
+            <div class="slot"></div>
+          </div>
+          <p class="description" hidden><span data-word="tuckDesc">翼を畳んで水に向かうカワセミ。A と B にほとんど違いはありません。</span></p>
+          <div class="notes">
+            <h2><span data-word="watchTuck">ここでも補正は必要でしょうか</span></h2>
+            <p><span data-word="seeTuck">7.8秒で翼を畳んだ姿には、両方の補正を加えてもほとんど差が出ません。処理を増やす前に、最も速い旋回と普段の姿勢の両方を確かめてください。</span></p>
+            <a class="save" href="stills/flight-tuck.webp" download
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg>WebP</a
+            >
+          </div>
+        </section>
+      </div>
+      <div id="tools" hidden data-error="比較画像を読み込めませんでした。もう一度選んでください。">
+        <div class="transport">
+          <button
+            id="run"
+            aria-label="再生"
+            title="再生"
+            data-run="再生"
+            data-pause="一時停止"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-run" /></svg>
+          </button>
+          <button id="prev" aria-label="前のフレーム" title="前のフレーム">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-prev" /></svg>
+          </button>
+          <button id="next" aria-label="次のフレーム" title="次のフレーム">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next" /></svg>
+          </button>
+          <input
+            aria-label="比較するフレーム"
+            id="scrub"
+            type="range"
+            min="1"
+            max="144"
+            value="81"
+            step="1"
+          />
+          <span id="count" aria-hidden="true"><strong>081</strong> / <span>144</span></span>
+          <button id="key" aria-label="注目のコマ" title="注目のコマ">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-key" /></svg><span data-word="mark">注目のコマ</span>
+          </button>
+        </div>
+        <div class="options">
+          <div role="group" aria-label="表示を選択">
+            <button data-view="both" aria-pressed="true"><span data-word="both">並べて表示</span></button>
+            <button data-view="a" aria-pressed="false">A</button>
+            <button data-view="b" aria-pressed="false">B</button>
+          </div>
+          <button id="copy" aria-label="このコマのリンクをコピー" title="このコマのリンクをコピー" data-shared="リンクをコピーしました">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy" /></svg>
+          </button>
+        </div>
+        <p role="status" id="message"></p>
+        <label hidden id="address"><span data-word="manual">このリンクをコピーしてください</span><input readonly type="url" /></label>
+        <p id="notice" hidden><span data-word="unavailable">ここでは映像を再生できません。</span></p>
+      </div>
+      <div class="actions">
+        <a
+          class="strong"
+          href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/transfer/godot.md"
+          ><span data-word="study">測定結果を読む</span> <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-open" /></svg
+        ></a>
+        <a
+          id="project"
+          href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/transfer/player"
+          ><span data-word="getTest">Godot のソースを見る</span> <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-open" /></svg
+        ></a>
+      </div>
+    </main>
+    <footer class="rail">
+      <a class="mark" href="../"
+        ><img src="crest.svg" alt="" width="40" height="31" />Realism Lab</a
+      >
+      <a href="model.ja.html"><span data-word="model">3D モデル</span></a>
+      <a href="film.ja.html"><span data-word="film">映像</span></a>
+      <a href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/ja/README.md#install"><span data-word="install">スキルを導入</span></a>
+      <a href="https://creativecommons.org/licenses/by/4.0/"><span data-word="license">映像 · CC BY 4.0</span></a>
+    </footer>
+  </body>
+</html>

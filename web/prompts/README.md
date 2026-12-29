@@ -8,7 +8,7 @@ Give a coding agent one scene and a visible failure. Keep the player's goal, the
 
 - The [home page](../../docs/index.html) sets the order, English titles and illustrations. The [English lessons](../../docs/lessons.js) supply the longer commands and source links. Keep an existing ID even when a better title comes along. The same ID works on the front page, in every edition, in the GitHub document and on a shared link.
 - [Translation files](words/) have interface text, 15 topic names and, outside English, one title and one command per ID. Leave out the `$realism-lab` prefix. Preserve the action, constraints, comparison and difficult cases. Use the device and engine terms a developer in that language would use. Keep feedback about a translation with the language tag and entry number.
-- Run `npm run build:prompts` to print the Markdown and HTML. Review both. The [reader](../../docs/prompts/guide.js) and [styles](../../docs/prompts/guide.css) are plain source files. Run `npm run serve`, then `npm run test:prompts` in a second terminal with Playwright installed. Use `LAB_ENGINE=firefox` and `LAB_ENGINE=webkit` to check the other desktop engines.
+- Run `npm run build:prompts` to print the Markdown and HTML. Review both. The [reader](../../docs/prompts/guide.js) and [styles](../../docs/prompts/guide.css) are plain source files. Run `npm run serve`, then `npm run test:prompt-library` in a second terminal with Playwright installed. Use `LAB_ENGINE=firefox` and `LAB_ENGINE=webkit` to check the other desktop engines.
 
 ## A menu can change before the command does
 

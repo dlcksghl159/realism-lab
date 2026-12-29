@@ -111,7 +111,7 @@ class Editions(unittest.TestCase):
                         )
                 suffix = "" if tag == "en" else f".{tag}"
                 body = links(page.split("</p>", 1)[1])
-                for name in ("film", "model"):
+                for name in ("film", "model", "transfer"):
                     stem = f"reed/{name}"
                     path = f"{stem}{suffix}.html"
                     url = SITE + path
@@ -122,7 +122,7 @@ class Editions(unittest.TestCase):
                         Counter(actual),
                         Counter([url, url, url + "#cuts", url + "#spray"])
                         if name == "film"
-                        else Counter([url, url]),
+                        else Counter([url, url] if name == "model" else [url]),
                     )
                     document = (ROOT / "docs" / path).read_text(encoding="utf8")
                     self.assertIn(f'<html lang="{tag}">', document)
@@ -159,6 +159,8 @@ class Editions(unittest.TestCase):
                 web = SITE + "prompts/" + ("" if tag == "en" else f"{tag}.html")
                 self.assertIn(web, links(index))
                 self.assertIn(web, links(doc))
+                ext = "" if tag == "en" else "." + tag
+                self.assertIn(SITE + f"reed/transfer{ext}.html", links(index))
                 name = "index" if tag == "en" else tag
                 html = (ROOT / f"docs/prompts/{name}.html").read_text(encoding="utf8")
                 self.assertIn(f'<html lang="{tag}">', html)

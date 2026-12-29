@@ -9,6 +9,38 @@ SCALE = (
 )
 
 
+def pack(frames, out):
+    """Four exposures per contact print for players without frame callbacks."""
+    from hashlib import sha256
+
+    out = out / "frames"
+    out.mkdir(parents=True, exist_ok=True)
+    for take, count in (("clock", 144), ("light", 120)):
+        photos = [frames / f"{take}-{i:03d}.png" for i in range(count)]
+        if take == "light":
+            # The lamp swings back through the same angles. Store -90° to +90°.
+            digests = [sha256(f.read_bytes()).digest() for f in photos]
+            for i, value in enumerate(digests):
+                if value != digests[(60 - i) % 120]:
+                    raise ValueError(f"Lighting pass is no longer symmetric at {i}.")
+            photos = photos[90:] + photos[:31]
+        for i in range(0, len(photos), 4):
+            run(
+                [
+                    "magick",
+                    *photos[i : i + 4],
+                    "-resize",
+                    "1920x768",
+                    "-append",
+                    "-strip",
+                    "-quality",
+                    "85",
+                    out / f"{take}-{i // 4}.webp",
+                ],
+                check=True,
+            )
+
+
 def publish(frames, out):
     (out / "stills").mkdir(parents=True, exist_ok=True)
     for take, count, index, quality in (
@@ -106,5 +138,9 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("frames", type=Path)
     cli.add_argument("out", type=Path)
+    cli.add_argument("--prints", action="store_true", help="Only write the random-access stills")
     args = cli.parse_args()
-    publish(args.frames, args.out)
+    if args.prints:
+        pack(args.frames, args.out)
+    else:
+        publish(args.frames, args.out)

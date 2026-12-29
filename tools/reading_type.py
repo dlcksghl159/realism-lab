@@ -1,4 +1,4 @@
-"""Build the small regional typefaces for the film and interactive viewer.
+"""Build the small regional typefaces for the film, 3D viewer and Godot comparisons.
 
 Install fonttools[woff] 4.63 and Brotli. Run with --fetch once for upstream OTFs.
 Local inputs live under .local/reed/type. Output faces stay under the SIL OFL.
@@ -46,7 +46,8 @@ def read(locale):
     def codes(words):
         return {ord(c) for c in words if ord(c) >= 0x2E80}
 
-    body = codes(json.dumps([load(locale), load("view")[locale]], ensure_ascii=False))
+    comparison = load("transfer")[locale]
+    body = codes(json.dumps([load(locale), load("view")[locale], comparison], ensure_ascii=False))
     # Both the subheadings of the film and the larger names in the model.
     headings = {"intro", "movie", "compare", "subject"}
     import re
@@ -55,6 +56,7 @@ def read(locale):
     for heading in re.findall(r"<h[12]\b.*?</h[12]>", html, re.S):
         headings.update(re.findall(r"\{\{:(\w+)", heading))
     title = codes("".join(all_words[k] for k in headings))
+    title |= codes("".join(comparison[k] for k in ("title", "watchClock", "watchLight", "watchTuck")))
     return body, title
 
 

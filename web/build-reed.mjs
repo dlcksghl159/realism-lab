@@ -1,5 +1,5 @@
 import { build } from 'esbuild'
-import { printFilm, printModel } from './reed/press.mjs'
+import { printFilm, printModel, printTransfer } from './reed/press.mjs'
 import { fileURLToPath } from 'node:url'
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -19,11 +19,13 @@ for (const key of [
   'camera.css',
   'crest.svg',
   'film.css',
-  'model.css',
   'region.css',
+  'transfer.js',
 ])
   await output(key, await readFile(new URL(key, source)))
 const load = (key) => readFile(new URL(key, source), 'utf8')
+const rail = await load('rail.css')
+for (const key of ['model.css', 'transfer.css']) await output(key, rail + (await load(key)))
 const icons = await load('icons.svg')
 await output(
   'index.html',
@@ -31,8 +33,11 @@ await output(
 )
 const words = await printFilm(output)
 const viewWords = await printModel(output, words)
+await printTransfer(output, words, viewWords)
 const cuts = {}
-for (const row of (await readFile(new URL('../studies/reed/film/paths.csv', import.meta.url), 'utf8'))
+for (const row of (
+  await readFile(new URL('../studies/reed/film/paths.csv', import.meta.url), 'utf8')
+)
   .trim()
   .split(/\r?\n/)
   .slice(1)) {
