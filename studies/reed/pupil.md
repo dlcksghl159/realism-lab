@@ -8,6 +8,8 @@ At f/6.3 the same near reeds can look like a dark smudge or reveal several disti
 
 The left column uses [the original fast lens](lens.md), with its three layers and approximate blur. Both columns use 960 × 600 for the unpadded frame and full-resolution auxiliary passes. The live game normally renders those passes at smaller resolutions. Both omit grade, grain, point sprites and extra highlight gain. These choices make it easier to isolate the blur. The figures are resized for display.
 
+The [follow-up](layers.md) takes these differences back into the real-time game and counts their cost.
+
 ## Keep the focus mark still
 
 The [thin lens construction in GPU Gems](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-28-practical-post-process-depth-field) relates object and image distances. [Physically Based Rendering](https://pbr-book.org/4ed/Cameras_and_Film/Projective_Camera_Models) describes sampling a lens and aiming at a plane of focus. Here a complete raster view takes the place of a set of rays from a single point on that disk.

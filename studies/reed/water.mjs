@@ -5,7 +5,7 @@ import { WATER } from '../../web/reed/track.mjs'
 const width = 1200,
   height = 750
 const renderer = new WebGLRenderer({ preserveDrawingBuffer: true, antialias: false })
-const v = wetland(renderer),
+const v = wetland(renderer, { layered: LIVE_LENS }),
   gl = renderer.getContext()
 v.size(width, height)
 v.camera.fov = 9.4

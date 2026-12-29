@@ -24,7 +24,7 @@ const studies = {
     title: 'Keep the barbs in view',
     explain:
       'Watch the bright stripes near the tips. The right side compresses the strongest reflections before they reach the color limit.',
-    note: 'At 10° in our fixed close view, 1,842 wing pixels reached 254 or higher in a color channel. The softer curve brought that down to 63.',
+    note: 'At 10° in our fixed close view, 1,627 wing pixels reached 254 or higher in a color channel. The softer curve brought that down to 60.',
     names: ['Direct output', 'Soft highlights'],
     page: 'light',
     label: 'Light direction',
@@ -37,9 +37,9 @@ const studies = {
     title: 'From bank to bokeh',
     explain:
       'Open the lens to a smaller f-number. The left side keeps the reeds sharp. On the right, watch the bright points spread behind the feathers.',
-    note: 'The scene separates the distant bank, the kingfisher and the reeds in front. Exposure stays fixed as you change the aperture.',
+    note: 'The scene separates the bank, the kingfisher and two groups of reeds. Exposure stays fixed as you change the aperture.',
     names: ['Deep focus', 'Lens blur'],
-    page: 'lens',
+    page: 'layers',
     label: 'Aperture',
     unit: '',
     play: 'Vary aperture',
@@ -343,7 +343,7 @@ try {
     fallback()
   } else {
     const renderer = new WebGLRenderer({ canvas, preserveDrawingBuffer: true, antialias: false })
-    scene = wetland(renderer, { backing: true })
+    scene = wetland(renderer, { backing: true, layered: true })
     resize()
     new ResizeObserver(resize).observe(pair)
     document.body.dataset.mode = 'live'

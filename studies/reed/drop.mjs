@@ -2,7 +2,7 @@ import { WebGLRenderer } from 'three'
 import { wetland } from '../../web/reed/wetland.mjs'
 import { span } from '../../skills/realism-lab/scripts/look.mjs'
 const renderer = new WebGLRenderer({ antialias: false, preserveDrawingBuffer: true })
-const v = wetland(renderer, { samples: 0 })
+const v = wetland(renderer, { samples: 0, layered: LIVE_LENS })
 const { camera, subject, material, tree, spray } = v
 const probe = spray.drops.material
 probe.transparent = false

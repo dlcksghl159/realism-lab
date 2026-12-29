@@ -42,11 +42,19 @@ vec4 blurred(sampler2D image,vec2 q,float radius,float scale,bool bg,vec2 fit){
  }
  return result;
 }
+/* aperture */
 void main(){
  vec2 q=uvPhoto;
  float z=axial(texture2D(bankDepth,.5+(q-.5)*bankFit).x);
  float rad=max(blur(z),enabled*.0041*shortScale);
  vec4 bank=blurred(bankPhoto,q,rad,scales.x,true,bankFit);
+ #ifdef LAYERED
+ vec4 near=screenReeds();
+ vec4 bird=feathersAndWood(q);
+ bank.rgb+=textureLod(glints,.5+(q-.5)*dotsFit,0.).rgb*gem;
+ vec3 sceneLight=bird.rgb+(1.-bird.a)*bank.rgb*bank.rgb;
+ vec3 c=sqrt(max(vec3(0.),near.rgb+(1.-near.a)*sceneLight));
+ #else
  vec4 near=blurred(frontPhoto,q,blur(1120.),scales.y,false,frontFit);
  vec4 bird=texture2D(birdPhoto,q);
  float depth=axial(texture2D(birdDepth,q).x);
@@ -58,6 +66,7 @@ void main(){
  bank.rgb+=texture2D(glints,.5+(q-.5)*dotsFit).rgb*gem;
  vec3 c=bank.rgb*(1.-bird.a)+bird.rgb;
  c=near.rgb+c*(1.-near.a);
+ #endif
  if(effect<.5){c=texture2D(bankPhoto,.5+(q-.5)*bankFit).rgb;}
  if(effect>1.5){c=vec3(rad*10.,bird.a,.04);}
  float luma=dot(c,vec3(.23,.66,.11));

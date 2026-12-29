@@ -42,6 +42,27 @@ export function pond(uniforms) {
   )
   const cover = new T.Mesh(geometry, new T.MeshBasicMaterial({ colorWrite: false }))
   cover.renderOrder = -100
+  // The oblique projection changes how the reflection encodes depth.
+  // Recover reciprocal axial distance with the last row of its inverse.
+  const row = new T.Vector4(),
+    inverse = new T.Matrix4()
+  const filter = ({ focal, focus, fStop, frame, scales, shortScale, enabled }) => {
+    mirror.texture.generateMipmaps = true
+    mirror.texture.minFilter = T.LinearMipmapLinearFilter
+    mirror.depthTexture = new T.DepthTexture(1, 1, T.UnsignedIntType)
+    water.material.defines.LAYERED = 1
+    Object.assign(water.material.uniforms, {
+      riverDepth: { value: mirror.depthTexture },
+      reciprocal: { value: row },
+      focal,
+      focus,
+      fStop,
+      frame,
+      scales,
+      shortScale,
+      enabled,
+    })
+  }
   const ripple = (seconds) => {
     fields.drops.value.set(
       wrap(seconds - RELEASE - 0.175),
@@ -70,6 +91,10 @@ export function pond(uniforms) {
     if (clip) projection.fromArray(p)
     cam.projectionMatrixInverse.copy(projection).invert()
     fields.mirrorVP.value.multiplyMatrices(projection, cam.matrixWorldInverse)
+    if (mirror.depthTexture) {
+      const m = inverse.copy(fields.mirrorVP.value).invert().elements
+      row.set(m[3], m[7], m[11], m[15])
+    }
     mirror.setSize(width, height)
     const last = renderer.getRenderTarget(),
       auto = renderer.autoClear
@@ -86,5 +111,5 @@ export function pond(uniforms) {
       fields.mirrorOn.value = 1
     }
   }
-  return { sky, water, cover, ripple, reflect, mirror, fields }
+  return { sky, water, cover, ripple, reflect, mirror, fields, filter }
 }

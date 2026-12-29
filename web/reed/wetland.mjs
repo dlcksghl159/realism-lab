@@ -9,6 +9,8 @@ import { lightSpots } from './dew.mjs'
 import { wake } from './spray.mjs'
 import { pond } from './pond.mjs'
 import { perch } from './wood.mjs'
+import { divide } from './intervals.mjs'
+import aperture from './aperture.glsl'
 import develop from './develop.glsl'
 
 function buffer(depth, samples = 0) {
@@ -19,7 +21,7 @@ function buffer(depth, samples = 0) {
     depthTexture: depth ? new T.DepthTexture(1, 1, T.UnsignedIntType) : null,
   })
 }
-export function wetland(renderer, { detail = 1, samples = 4, backing = false } = {}) {
+export function wetland(renderer, { detail = 1, samples = 4, backing = false, layered = false } = {}) {
   const bank = new T.Scene(),
     hero = new T.Scene(),
     foreground = new T.Scene(),
@@ -69,6 +71,14 @@ export function wetland(renderer, { detail = 1, samples = 4, backing = false } =
     dewBoost: { value: 1.21 },
   }
   const frontPasses = [[front, foreground, fields.frontFit.value]]
+  if (layered) {
+    const outer = buffer(false),
+      scene = new T.Scene()
+    scene.add(divide(land.front, camera.position))
+    fields.outerPhoto = { value: outer.texture }
+    frontPasses.push([outer, scene, fields.frontFit.value])
+    pool.filter(fields)
+  }
   const lights = lightSpots(land.shore, fields, common.wind)
   const end = new T.Mesh(
     new T.PlaneGeometry(2, 2),
@@ -77,7 +87,9 @@ export function wetland(renderer, { detail = 1, samples = 4, backing = false } =
       depthTest: false,
       depthWrite: false,
       vertexShader: 'varying vec2 uvPhoto; void main(){uvPhoto=uv;gl_Position=vec4(position.xy,0.,1.);}',
-      fragmentShader: develop,
+      fragmentShader: layered
+        ? '#define LAYERED\n' + develop.replace('/* aperture */', aperture)
+        : develop,
     }),
   )
   art.add(end)
@@ -102,7 +114,8 @@ export function wetland(renderer, { detail = 1, samples = 4, backing = false } =
       pass.setSize(box.width, box.height)
     }
     buffer(background, fields.bankFit, target(s.x, lod))
-    buffer(front, fields.frontFit, target(s.y, lod))
+    const frontBox = target(s.y, lod)
+    for (const [pass] of frontPasses) buffer(pass, fields.frontFit, frontBox)
     buffer(points, fields.dotsFit, target(s.z))
     lake = target(s.w)
     subject.setSize(w, h)
@@ -193,6 +206,7 @@ export function wetland(renderer, { detail = 1, samples = 4, backing = false } =
     hero,
     art,
     foreground,
+    layered,
     frontPasses,
     subject,
     points,

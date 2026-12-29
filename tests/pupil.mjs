@@ -91,6 +91,11 @@ for (const [w, h] of [
                 .clone()
                 .setY(-390 - p.y)
                 .project(cam)
+              const inv = new Matrix4().fromArray(cut).multiply(view).invert().elements
+              const observed =
+                reflected.x * inv[3] + reflected.y * inv[7] + reflected.z * inv[11] + inv[15]
+              const d = -p.clone().applyMatrix4(view).z
+              compare(observed * d, 1)
               compare(reflected.x, -virtual.x)
               compare(reflected.y, virtual.y)
               mirror++

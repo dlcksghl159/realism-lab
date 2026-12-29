@@ -82,7 +82,7 @@ function stats(image, ids) {
 window.measure = (rolloff = 1) => {
   const renderer = new WebGLRenderer({ preserveDrawingBuffer: true, antialias: false })
   const gl = renderer.getContext()
-  const v = wetland(renderer)
+  const v = wetland(renderer, { layered: LIVE_LENS })
   v.size(width, height)
   v.material.uniforms.rolloff.value = rolloff
   const clock = 0.1

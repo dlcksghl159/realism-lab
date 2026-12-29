@@ -41,6 +41,7 @@ window.variantsTest = ({
   cameras = views,
   treatments = options,
   fresh = false,
+  followup = false,
   width = 960,
   height = 600,
 } = {}) => {
@@ -50,6 +51,10 @@ window.variantsTest = ({
     treatments = Object.fromEntries(
       ['original', 'two', 'fine', 'pair', 'auto', 'residual', 'extra'].map((key) => [key, options[key]]),
     )
+  }
+  if (followup) {
+    cameras = holdout
+    treatments = { fixed: options.fixed, residual: options.residual }
   }
   const variant = variants(view),
     water = reflection(view),

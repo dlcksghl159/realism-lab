@@ -18,6 +18,22 @@ vec2 ripple(vec2 center,float t,float power){
  float wake=smoothstep(-244.,-6.,d);
  return (p/max(1.,r))*power*attenuation*front*wake*cos(phase)*life;
 }
+#ifdef LAYERED
+uniform sampler2D riverDepth;
+uniform vec4 reciprocal,scales;
+uniform vec2 frame;
+uniform float focal,focus,fStop,shortScale,enabled;
+vec3 reflectionAt(vec2 uv){
+ if(mirrorOn<.5)return vec3(0.);
+ if(enabled<.5)return textureLod(riverMap,uv,0.).rgb;
+ float d=textureLod(riverDepth,uv,0.).r;
+ float virtualInvZ=max(0.,dot(reciprocal,vec4(vec3(uv,d)*2.-1.,1.)));
+ float projected=.5*.9*focal*focal*shortScale*frame.y*scales.w*focus/(24.*fStop*max(1.,focus-focal));
+ // The bank pass will already soften the surface itself.
+ float extra=max(0.,abs(virtualInvZ-1./focus)-abs(gl_FragCoord.w-1./focus));
+ return textureLod(riverMap,uv,log2(max(1.,.9*projected*extra))).rgb;
+}
+#endif
 void main(){
  vec3 v=normalize(cameraPosition-place);
  vec2 p=place.xz;
@@ -40,7 +56,11 @@ void main(){
  uv+=slope*shift;
  float edge=max(abs(uv.x-.5),abs(uv.y-.5));
  vec3 haze=mix(vec3(.19,.28,.178),vec3(.58,.65,.396),.21+.67*large);
+ #ifdef LAYERED
+ vec3 reflectedColor=mix(haze,reflectionAt(uv),mirrorOn*(1.-smoothstep(.464,.5,edge)));
+ #else
  vec3 reflectedColor=mix(haze,texture2D(riverMap,uv).rgb,mirrorOn*(1.-smoothstep(.464,.5,edge)));
+ #endif
  vec3 silt=mix(vec3(.029,.155,.149),vec3(.142,.257,.17),.16+.5*large+.16*grain);
  vec3 energy=mix(silt*silt,reflectedColor*reflectedColor,.22+.78*fresnel);
  vec3 key=normalize(vec3(.055,.123,-1.));

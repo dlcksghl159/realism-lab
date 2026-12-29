@@ -34,6 +34,8 @@ After seeing the first sweep, we added a soft shoulder to bright blue regions. I
 
 At a fixed 10°, close view, the count fell from 1,842 to 63. The shoulder is a follow-up adjustment selected using these images. The two highest code values indicate little remaining range. They are not a direct measure of lost detail, physical accuracy or appeal. Inspect shadows, the crown, the painted color direction and motion on another display before adopting the curve.
 
+For the [new game lens](layers.md#other-checks), we repeated both sweeps using `--layered`. At the same 10° setting the counts became 1,627 and 60. The comparison above keeps the original edge filter throughout.
+
 ## Reproduce
 
 ```sh

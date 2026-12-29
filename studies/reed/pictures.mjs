@@ -7,10 +7,10 @@ export const views = [
   { name: 'landing', time: 9.741, focal: 285, target: [12, 45, 0] },
   { name: 'spray', time: 7.947, focal: 172, target: [-531, -149, 32] },
 ]
-export function lab(w = 960, h = 600) {
+export function lab(w = 960, h = 600, options = {}) {
   const renderer = new WebGLRenderer({ preserveDrawingBuffer: true, antialias: false })
   const gl = renderer.getContext()
-  const view = wetland(renderer)
+  const view = wetland(renderer, options)
   const { camera, bird } = view
   const shot = exposure(view)
   const size = (full = true) => view.size(w, h, full ? [1, 1, 1, 1] : undefined)

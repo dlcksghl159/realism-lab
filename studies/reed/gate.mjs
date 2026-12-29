@@ -5,7 +5,7 @@ import { radius } from '../../skills/realism-lab/scripts/optics.mjs'
 import develop from '../../web/reed/develop.glsl'
 
 const renderer = new WebGLRenderer({ preserveDrawingBuffer: true, antialias: false })
-const scene = wetland(renderer)
+const scene = wetland(renderer, { layered: LIVE_LENS })
 const gl = renderer.getContext()
 let edge = 720,
   long = 1280
@@ -51,7 +51,7 @@ function capture(focal, stop, mode, blur, trial = {}) {
   for (const k of ['background', 'front', 'points'])
     if (trial[k]) scene[k].setSize(Math.ceil(w * trial[k]), Math.ceil(h * trial[k]))
   fields.gem.value = trial.gem ?? 1
-  scene.foreground.visible = trial.show ?? true
+  for (const [, group] of scene.frontPasses) group.visible = trial.show ?? true
   control.apply(camera, 0)
   fields.enabled.value = +blur
   fields.fStop.value = stop

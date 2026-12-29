@@ -37,7 +37,7 @@ export function variants(v) {
       'vec4 near=hedge(q);',
     )
     .replace('float depth=axial', 'if(edgeMode>=1.)bird=subject(q,bird);else { float depth=axial')
-    .replace('bank.rgb+=', '} bank.rgb+=')
+    .replace('bank.rgb+=texture2D', '} bank.rgb+=texture2D')
     .replace(
       'c=near.rgb+c*(1.-near.a);',
       'if(edgeMode>1.5)c=sqrt(max(vec3(0.),bird.rgb+(1.-bird.a)*bank.rgb*bank.rgb));if(bands==0.)c=near.rgb+c*(1.-near.a);else c=sqrt(max(vec3(0.),near.rgb+c*c*(1.-near.a)));',

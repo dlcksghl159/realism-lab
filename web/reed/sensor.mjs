@@ -1,6 +1,5 @@
 import { DoubleSide, MeshBasicMaterial, NearestFilter, ShaderMaterial, WebGLRenderTarget } from 'three'
 import { patch } from '../../skills/realism-lab/scripts/shutter.mjs'
-import develop from './develop.glsl'
 
 // The probe repeats the geometry draw with the same depth and cutouts.
 // Color channels hold part IDs and the coverage of the blurred near reeds.
@@ -11,6 +10,7 @@ export function sensor(view) {
   const target = new WebGLRenderTarget(1, 1, { minFilter: NearestFilter, magFilter: NearestFilter })
   const solid = new MeshBasicMaterial({ color: 0, side: DoubleSide })
   const palette = new Map()
+  const develop = view.art.children[0].material.fragmentShader
   const prelude = develop.slice(0, develop.indexOf('void main()'))
   const cut = 'float nv=sat'
   if (!material.fragmentShader.includes(cut)) throw Error('Check the ID cutout location')
@@ -21,7 +21,11 @@ export function sensor(view) {
      else if(k>5.5&&k<6.5)id=3.;
    }
    vec2 coord=gl_FragCoord.xy/frame;
-   float reeds=blurred(frontPhoto,coord,blur(1120.),scales.y,false,frontFit).a;
+   #ifdef LAYERED
+    float reeds=screenReeds().a;
+   #else
+    float reeds=blurred(frontPhoto,coord,blur(1120.),scales.y,false,frontFit).a;
+   #endif
    gl_FragColor=vec4(id/255.,reeds,0.,1.);
    return;
  `

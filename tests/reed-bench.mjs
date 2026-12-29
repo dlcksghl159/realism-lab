@@ -33,7 +33,7 @@ async function seen(p, key, mode) {
   assert.equal(await p.locator('#offline').isVisible(), mode === 'recorded')
   assert.equal(await p.locator('#loading').isVisible(), false)
   const paper = await p.locator('#paper').getAttribute('href')
-  const file = ['light', 'light', 'lens', 'lens', 'shape'][keys.indexOf(key)]
+  const file = ['light', 'light', 'layers', 'lens', 'shape'][keys.indexOf(key)]
   assert(paper.endsWith('/studies/reed/' + file + '.md'))
   if (mode === 'recorded') {
     assert.deepEqual(
