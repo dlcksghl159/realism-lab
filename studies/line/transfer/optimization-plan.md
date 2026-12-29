@@ -1,0 +1,9 @@
+# How much can we keep simplifying?
+
+The [first trial](../transfer-plan.md) sent the large engine at 60 keys per second plus the last key. In Godot 4.8, sampling the imported model with its default options displaced one vertex by 0.970 mm. At 60 Hz with optimization still enabled, the largest sampled error grew to 1.254 mm. Without the optimizer at 60 Hz, it was 0.0062 mm. All three fit a one-second clip. Were all the extra keys needed?
+
+Compare precision settings 3, 4, 5 and 6 at a 60 Hz import rate, holding the velocity and angle thresholds at 0.01. Include the variant with the optimizer off. Use the same file. Count the actual keys. Choose the fewest keys that stay under the original 0.02 mm target for both the full-vertex motion and the coincident joint test. Reserve 0.003 mm for position storage and treat exact loop and seek repetition within 0.0001 mm as additional conditions. Break a tie by the lower peak displacement. If the chosen settings do not carry to the reduced engine and the wagon, use the original unsimplified candidate and say so.
+
+In [the importer](https://github.com/godotengine/godot/blob/4.8-stable/editor/import/3d/resource_importer_scene.cpp#L2231-L2234) this field is named `optimizer/max_precision_error`. The [optimizer](https://github.com/godotengine/godot/blob/4.8-stable/scene/resources/animation.cpp#L4335-L4346) passes a power of 0.1 into the individual track algorithms. This parameter is not a bound on the distance between two animated pieces. Keep the target on the resulting motion.
+
+For independent checks, read the default Blender import at 24 fps and 60 fps. Also test wheel rotation authored at four intervals and a different mechanism. A reader may blend quaternions differently from the [prescribed interpolation](https://github.khronos.org/glTF-Tutorials/gltfTutorial/gltfTutorial_007_Animations.html) between identical keys. Inspect the outer rim as well as the rotation pivot.
