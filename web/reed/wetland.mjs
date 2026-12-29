@@ -21,9 +21,10 @@ function buffer(depth, samples = 0) {
     depthTexture: depth ? new T.DepthTexture(1, 1, T.UnsignedIntType) : null,
   })
 }
+export const fieldCamera = Object.freeze({ layered: true, portrait: true, eyeGrid: 3 })
 export function wetland(
   renderer,
-  { detail = 1, samples = 4, backing = false, layered = false, portrait = false } = {},
+  { detail = 1, samples = 4, backing = false, layered = false, portrait = false, eyeGrid = 1 } = {},
 ) {
   const bank = new T.Scene(),
     hero = new T.Scene(),
@@ -36,6 +37,7 @@ export function wetland(
   const common = { ...light, wind: { value: 0 }, air: { value: 0.63 }, dew: { value: 1 } }
   const material = feathers(light, portrait),
     shadow = sunlight(light, detail < 0.8 ? 880 : 1536)
+  material.uniforms.eyeGrid.value = eyeGrid
   const bird = kingfisher(material, detail, backing, portrait),
     tree = perch(light, detail)
   const land = reeds(common, detail),

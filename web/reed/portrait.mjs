@@ -1,4 +1,4 @@
-import { V, TAU, tone, rgb, mix, blend, rng, smooth, clamp } from './form.mjs'
+import { V, TAU, tone, rgb, mix, blend, rng, smooth } from './form.mjs'
 
 // Keep the rows attached to the head as it turns. The density changes
 // along the crown. The last few millimetres of a vane catch most light.

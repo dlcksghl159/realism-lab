@@ -1,6 +1,6 @@
 import { WebGLRenderer } from 'three'
 import { span } from '../../skills/realism-lab/scripts/look.mjs'
-import { wetland } from './wetland.mjs'
+import { wetland, fieldCamera } from './wetland.mjs'
 import { behavior, RELEASE, TOUCH } from './track.mjs'
 import { mix, smooth, rad } from './form.mjs'
 
@@ -343,7 +343,7 @@ try {
     fallback()
   } else {
     const renderer = new WebGLRenderer({ canvas, preserveDrawingBuffer: true, antialias: false })
-    scene = wetland(renderer, { backing: true, layered: true })
+    scene = wetland(renderer, { backing: true, ...fieldCamera })
     resize()
     new ResizeObserver(resize).observe(pair)
     document.body.dataset.mode = 'live'

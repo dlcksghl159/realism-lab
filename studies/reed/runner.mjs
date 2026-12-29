@@ -9,7 +9,11 @@ export async function run(fn, data, { gpu = false, entry = 'raster.mjs', scale =
     entryPoints: [fileURLToPath(new URL(entry, import.meta.url))],
     bundle: true,
     format: 'iife',
-    define: { SIZE_FACTOR: String(scale), LIVE_LENS: String(process.argv.includes('--layered')) },
+    define: {
+      SIZE_FACTOR: String(scale),
+      LIVE_LENS: String(process.argv.includes('--layered')),
+      LIVE_FACE: String(process.argv.includes('--portrait')),
+    },
     loader: { '.glsl': 'text' },
     write: false,
   })

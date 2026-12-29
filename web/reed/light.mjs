@@ -36,6 +36,7 @@ export function feathers(light, portrait = false) {
     uniforms: {
       ...light,
       shade: { value: 1 },
+      eyeGrid: { value: 1 },
       colorShift: { value: 1 },
       rolloff: { value: 1 },
       spread: { value: 0 },

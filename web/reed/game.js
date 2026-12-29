@@ -1,5 +1,5 @@
 import { WebGLRenderer } from 'three'
-import { wetland } from './wetland.mjs'
+import { wetland, fieldCamera } from './wetland.mjs'
 import { sensor, inspect } from './sensor.mjs'
 import { evaluate, assignments, entry, goalCount, prompt } from './requests.mjs'
 import { controls } from './camera.mjs'
@@ -409,7 +409,7 @@ async function start() {
   if (!scene.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true }))
     return error('This camera needs WebGL 2. Explore the recorded pairs instead.')
   const renderer = new WebGLRenderer({ canvas: scene, antialias: false, preserveDrawingBuffer: true })
-  v = wetland(renderer, { detail: 1, samples: 4, layered: true })
+  v = wetland(renderer, fieldCamera)
   probe = sensor(v)
   await load
   connect()

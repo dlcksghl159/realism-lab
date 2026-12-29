@@ -110,6 +110,16 @@ For an unlit diagnostic, view the mask in white. For a lit one, restore the mate
 3. For geometric curvature, investigate slope-space filtering from coarse normal derivatives. Test tangent seams, grazing angles and extreme derivatives at neighboring triangles. A geometric limiter need not address variance inside a normal texture.
 4. Compare bright and dark patches, both tangent axes, a slow orbit and a distant view. Track linear radiance error against a supersampled reference **and** streak width and temporal instability in displayed frames. Record a material that lost a crisp highlight. See [the failed transfer](findings.md) before using a global constant.
 
+#### A small reflection blinks at play size
+
+Freeze animation, exposure, focus, the shadow map and any stochastic patterns. Leave the camera in place. Apply a projection offset of `(i / 8, j / 8)` **pixels** for every integer pair from 0 through 7. Use a fixed crop with a guard around the moving highlight. In a perspective camera this is a shift of the film window. Reframing toward another point can change the reflection itself. With a temporal renderer, compare a fresh frame and a settled history separately.
+
+1. Save the isolated object, the scene with occluders, and the object with just the highlight removed. Selection can return an eye behind glass or a bumper under smoke. The bright contribution must come from the surface you are testing.
+2. Use linear values where possible. For each phase, subtract the control per pixel, then sum within the crop. Compare minimum, maximum, standard deviation and the number of missing spots. Also compare the brightest pixel and the sum of absolute pixel differences against a much larger render reduced with an area filter. A stable sum can hide a smear.
+3. Start with the engine's coverage AA. Test its material filtering with that same AA state. If a tiny authored sun reflection still jumps between samples, estimate how the reflection vector changes across a pixel. Obtain derivatives in uniform control flow, before discards. For a diagnostic, try a 3 × 3 grid of midpoint offsets in the pixel. Normalize each adjusted direction, evaluate only the sharp lobe, and average energy. Check a silhouette, a grazing view and a glossy surface with changing roughness. Profile at the maximum screen area occupied by that material.
+
+The [kingfisher example](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/portrait.md) includes a failed measurement through reeds, two poses, both eyes and the difference between a surface highlight and coverage. Its custom filter handles one authored light in a tiny area. For a general BRDF, investigate the engine's distribution filtering and normal variance first.
+
 ### Edges that brighten or disappear
 
 Test the line players rely on, such as a racing line or a blade, separately from the whole actor. Try the same pose at eight offsets spaced 0.25 px apart and repeat in another direction. If available, draw a reference at four times the width and height, average in linear light and apply the same exposure and display transform. Check a higher rate on a few frames. Grid alignment, mip choice and derivative changes make the reference approximate.

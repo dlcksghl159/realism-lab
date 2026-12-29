@@ -5,7 +5,7 @@ import { radius } from '../../skills/realism-lab/scripts/optics.mjs'
 import develop from '../../web/reed/develop.glsl'
 
 const renderer = new WebGLRenderer({ preserveDrawingBuffer: true, antialias: false })
-const scene = wetland(renderer, { layered: LIVE_LENS })
+const scene = wetland(renderer, { layered: LIVE_LENS, portrait: LIVE_FACE, eyeGrid: LIVE_FACE ? 3 : 1 })
 const gl = renderer.getContext()
 let edge = 720,
   long = 1280

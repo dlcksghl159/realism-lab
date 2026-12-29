@@ -75,8 +75,8 @@ function survey({ gl, read, view: v, w, h }, pose, probe) {
     tip: m.tip.pixels,
   }
 }
-window.faceTest = ({ portrait = true, detail = 1, images = false, through = false }) => {
-  const L = lab(864, 432, { detail, portrait, layered: true, samples: 0 })
+window.faceTest = ({ portrait = true, detail = 1, images = false, through = false, eyeGrid = 1 }) => {
+  const L = lab(864, 432, { detail, portrait, layered: true, samples: 0, eyeGrid })
   const { view: v } = L,
     probe = sensor(v)
   L.size(false)

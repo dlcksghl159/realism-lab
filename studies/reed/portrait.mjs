@@ -12,6 +12,7 @@ for (const portrait of [false, true]) {
       {
         portrait,
         detail,
+        eyeGrid: process.argv.includes('--filter') ? 3 : 1,
         through: process.argv.includes('--through'),
         images: !!folder && detail === 1,
       },
