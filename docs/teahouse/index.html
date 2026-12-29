@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Yuja House · A puzzle in porcelain · Realism Lab</title>
+    <meta
+      name="description"
+      content="Serve tea to six neighbors. Play a decision twice, inspect a moving stream and see where the text disappeared. An open game study with an animated glTF model."
+    />
+    <meta name="theme-color" content="#211a13" />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/teahouse/" />
+    <meta property="og:url" content="https://dlcksghl159.github.io/realism-lab/teahouse/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Yuja House · A puzzle in porcelain" />
+    <meta
+      property="og:description"
+      content="Play four days in a tea shop, take the animated model and try the same tests in your game."
+    />
+    <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/teahouse/pour.jpg" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="900" />
+    <meta
+      property="og:image:alt"
+      content="A celadon teapot pours tea onto a slice of yuja in a flower-shaped cup."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../tea/seal.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="pour.jpg" />
+    <link rel="stylesheet" href="visit.css" />
+    <script type="module" src="visit.js"></script>
+  </head>
+  <body>
+    <a href="#order" class="skip">Skip to the puzzle</a>
+    <svg class="symbols" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" /></symbol>
+      <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M3 8h17L15 3M21 16H4l5 5" /></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor" /></symbol>
+      <symbol id="full" viewBox="0 0 24 24"><path d="M3 10V4h7m4 0h7v6m0 4v6h-7m-4 0H3v-6" /></symbol>
+      <symbol id="closed" viewBox="0 0 24 24"><path d="M10 3v7H3m11-7v7h7m0 4h-7v7M3 14h7v7" /></symbol>
+      <symbol id="spool" viewBox="0 0 32 32"><path d="m11 10-6 6 6 6m10-12 6 6-6 6" /></symbol>
+      <symbol id="sprig" viewBox="0 0 64 44">
+        <path
+          d="M30 40Q26 28 34 15M29 34Q25 8 3 7q4 22 26 27zm2-12Q46-3 62 3 57 25 31 22ZM9 12l20 21m2-11L55 7"
+        />
+      </symbol>
+    </svg>
+    <main>
+      <section class="opening" id="film" aria-labelledby="name">
+        <div id="cinema">
+          <video
+            id="movie"
+            poster="pour.jpg"
+            src="yuja.mp4"
+            preload="none"
+            muted
+            playsinline
+            loop
+            controls
+            width="1920"
+            height="1080"
+            aria-label="A silent, fourteen-second tour of Yuja House"
+            aria-describedby="transcript"
+          >
+            <track src="yuja.vtt" kind="captions" label="Scene descriptions" srclang="en" />
+          </video>
+          <div class="shade"></div>
+          <div class="transport" hidden>
+            <button class="icon" id="run" aria-controls="movie" aria-label="Play film">
+              <svg aria-hidden="true"><use href="#play" /></svg>
+            </button>
+            <span class="time" id="at">0:00</span>
+            <input
+              id="seek"
+              type="range"
+              min="0"
+              max="14"
+              step=".01"
+              value="0"
+              aria-label="Film time in seconds"
+              aria-controls="movie"
+            />
+            <span class="time">0:14</span>
+            <button class="icon" id="caption" aria-pressed="false" aria-label="CC, scene descriptions">
+              CC
+            </button>
+            <button class="icon" id="expand" aria-label="Expand film">
+              <svg aria-hidden="true"><use href="#full" /></svg>
+            </button>
+          </div>
+          <a class="file" href="yuja.mp4" hidden
+            >Open film file · 17.7 MB <svg aria-hidden="true"><use href="#open" /></svg
+          ></a>
+        </div>
+        <header class="mast wrap">
+          <a href="../" class="brand"
+            ><img src="../mark.svg" alt="" width="30" height="30" />Realism Lab</a
+          >
+          <nav aria-label="Study">
+            <a href="#order">Puzzle</a><a href="#stream">3D</a><a href="#ink">Interface</a
+            ><a class="out" href="https://github.com/dlcksghl159/realism-lab"
+              >GitHub <svg aria-hidden="true"><use href="#open" /></svg
+            ></a>
+          </nav>
+        </header>
+        <div class="intro wrap">
+          <div class="hand">
+            <div class="tag">
+              <img alt="" src="../tea/seal.svg" width="37" height="37" />A puzzle in porcelain
+            </div>
+            <h1 id="name">
+              Yuja<br />
+              House
+            </h1>
+            <p>
+              Four guests. One last flower.<br />
+              Who needs it most?
+            </p>
+            <div class="actions">
+              <a class="cta" href="../tea/"
+                >Play Yuja House <svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              <a class="studio" href="../tea/?inspect&amp;compare"
+                >Inspect in 3D <svg aria-hidden="true"><use href="#open" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="filmLabel"><b>01 — 04</b> <span id="reel">The pour</span></div>
+        <p id="transcript" class="sr">
+          A celadon pot tips over a cup. Tea falls around a slice of yuja. Mint leaves and three flowers
+          float in two close views. Back at the citrus cup, the tea rises and the slice settles.
+        </p>
+      </section>
+
+      <div class="strip">
+        <div class="wrap">
+          <span>Filmed in the game’s WebGL renderer</span>
+          <a href="yuja.mp4" download>Download the silent film · 1080p60</a>
+          <a href="yuja.vtt" download>Descriptions</a>
+        </div>
+      </div>
+      <section id="order" class="paper">
+        <div class="wrap duo">
+          <div class="lead">
+            <span class="tag">01 <i></i> Decisions</span>
+            <h2>One ticket changes everything.</h2>
+            <p>
+              Bori will take yuja or a flower. You have
+              <b>two slices of yuja, one bloom and one sprig of mint.</b> Each guest needs one garnish.
+            </p>
+            <p>Choose Bori’s cup. Then change the last ticket and see if your plan still works.</p>
+            <a
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/README.md"
+              class="jump"
+              >How much should a game reveal? <svg aria-hidden="true"><use href="#open" /></svg
+            ></a>
+          </div>
+          <div class="slip">
+            <div class="tickethead"><span>Order book</span><span id="page">Day 01</span></div>
+            <ol class="line" aria-label="What each guest accepts">
+              <li>
+                <svg aria-hidden="true"><use href="guests.svg#rabbit" /></svg><b>Bori</b
+                ><span>Yuja or Bloom</span>
+              </li>
+              <li>
+                <svg aria-hidden="true"><use href="guests.svg#cat" /></svg><b>Nabi</b><span>Yuja</span>
+              </li>
+              <li>
+                <svg aria-hidden="true"><use href="guests.svg#bear" /></svg><b>Duru</b><span>Mint</span>
+              </li>
+              <li>
+                <svg aria-hidden="true"><use href="guests.svg#fox" /></svg><b>Sol</b
+                ><span id="ticket">Covered</span>
+              </li>
+            </ol>
+            <div class="picks" role="group" aria-label="Serve Bori">
+              <button id="yuja" aria-pressed="false">
+                <img src="../tea/art/pick-yuja.webp" alt="" width="52" height="52" />Pour Yuja
+              </button>
+              <button id="bloom" aria-pressed="false">
+                <img src="../tea/art/pick-bloom.webp" alt="" width="52" height="52" />Pour Bloom
+              </button>
+            </div>
+            <div class="status" role="status" aria-atomic="true">
+              <strong id="answer">Which will you spend first?</strong>
+              <span id="explain">Pick a garnish to uncover the last ticket.</span>
+            </div>
+            <div class="edit">
+              <button class="ink" id="swap">
+                <svg aria-hidden="true"><use href="#next" /></svg><span>Reveal last ticket</span>
+              </button>
+              <button class="ink" id="reset">Start over</button>
+            </div>
+            <noscript
+              ><a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/tea"
+                >Read both orders and the solutions</a
+              >. The interactive version needs JavaScript.</noscript
+            >
+          </div>
+        </div>
+        <div class="wrap bottom">
+          <svg aria-hidden="true"><use href="#sprig" /></svg>
+          <div>
+            <h3>How far can a rule of thumb take you?</h3>
+            <p>
+              One shortcut got the opening move right in all 2,940 practice queues. It still lost 87
+              times by breaking a tie the wrong way.
+            </p>
+          </div>
+          <div class="stack">
+            <a class="jump" href="../tea/?table=145"
+              >Play table 145 <svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+            <a
+              class="sub"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/variety.md"
+              >Find the first mistake</a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="stream" class="dark">
+        <div class="wrap">
+          <div class="aside">
+            <div>
+              <span class="tag">02 <i></i> Animation</span>
+              <h2>
+                Where did the<br />
+                light go?
+              </h2>
+            </div>
+            <p>
+              The stream moved correctly in Blender, but the lower half went dark. Drag the divider. The
+              original is on the left. We kept the motion, light and material and changed the base shape
+              used for shading.
+            </p>
+          </div>
+          <figure>
+            <div id="comparison" class="pair">
+              <img
+                src="outward.png"
+                alt="The corrected surface carries the bright reflection all the way down."
+                width="1280"
+                height="720"
+                loading="lazy"
+              />
+              <img
+                class="original"
+                src="inward.png"
+                alt="In the first export the highlight disappears halfway down the jet."
+                width="1280"
+                height="720"
+                loading="lazy"
+              />
+              <div class="rule">
+                <svg aria-hidden="true"><use href="#spool" /></svg>
+              </div>
+              <input
+                id="wipe"
+                aria-label="Original image coverage in percent"
+                type="range"
+                min="0"
+                max="100"
+                value="54"
+                step="1"
+              />
+            </div>
+            <figcaption>
+              <div class="group" role="group" aria-label="Compare stream shading">
+                <button aria-pressed="false" data-show="100">Original</button>
+                <button aria-pressed="true" data-show="54">Split</button>
+                <button aria-pressed="false" data-show="0">Revised</button>
+              </div>
+              <button id="magnify" class="ink" aria-pressed="false" aria-controls="comparison">
+                Zoom in
+              </button>
+              <span>Cycles · Frame 87 · 1.45 s</span>
+            </figcaption>
+          </figure>
+          <div class="result">
+            <div>
+              <span class="stat"
+                >13,609 <svg aria-label="to" role="img"><use href="#arrow" /></svg> 0</span
+              >
+              <h3>Inward-facing normals</h3>
+            </div>
+            <div>
+              <p>
+                We measured 17,856 surface directions over 31 frames after import. Moving the base closer
+                to an open stream restored the reflection. The largest change in sampled vertex position
+                was just 0.000047 mm.
+              </p>
+              <a
+                class="jump"
+                href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/kit.md"
+                >See the equations and import checks <svg aria-hidden="true"><use href="#open" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ink" class="paper">
+        <div class="wrap reading">
+          <div class="lead">
+            <span class="tag">03 <i></i> Interface</span>
+            <h2>Read the room.</h2>
+            <p>
+              Find “Choose one garnish” over the saucer. The first word disappears in the reflection. A
+              short shadow behind the letters preserves the view. The inactive controls now keep their
+              ink.
+            </p>
+            <p>
+              In 60 matched pairs, <b>44 of 1,680 text samples</b> missed our contrast target of 4.5.
+              After the edits, all 1,680 met it. Most misses came from dimmed controls. Comfort still
+              needs a player’s judgment.
+            </p>
+            <a
+              class="jump"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/lettering.md"
+              >Read the contrast test <svg aria-hidden="true"><use href="#open" /></svg
+            ></a>
+          </div>
+          <figure class="screen">
+            <div class="phone">
+              <img
+                src="ink/after.png"
+                alt="Stronger ink for Undo and Hint, with a shadow on the garnish instruction."
+                width="320"
+                height="568"
+                loading="lazy"
+              />
+              <img
+                id="early"
+                src="ink/before.png"
+                alt="Pale ink on the buttons and low contrast over the dish."
+                width="320"
+                height="568"
+                loading="lazy"
+                hidden
+              />
+            </div>
+            <figcaption>
+              <div class="group" role="group" aria-label="Compare the small screen">
+                <button aria-pressed="false" data-ink="before">Original</button>
+                <button aria-pressed="true" data-ink="after">Revised</button>
+              </div>
+              <span>320 × 568</span>
+            </figcaption>
+          </figure>
+          <div class="tips">
+            <div>
+              <h3>Play with one button.</h3>
+              <p>
+                Use Space to pick the highlighted action. Read the order book at your own pace and change
+                the scan speed. You can serve all four days this way.
+              </p>
+              <a class="jump" href="../tea/?scan&amp;still"
+                >Try switch play <svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </div>
+            <div>
+              <h3>Need more room?</h3>
+              <p>
+                Large print moves the order card below the scene. The still camera and the short pour are
+                separate choices.
+              </p>
+              <a class="jump" href="../tea/?read&amp;still"
+                >Try large print <svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="timing" class="lake">
+        <div class="wrap duo">
+          <div class="lead">
+            <span class="tag">04 <i></i> Performance</span>
+            <h2>Mind the first cup.</h2>
+            <p>
+              When the first guest answered, the game seemed to hesitate. Our usual frame statistic
+              stayed at 8.1 ms. Measuring just the first reply exposed a long gap.
+            </p>
+            <p>
+              We drew a hidden pour before play and gave the changing queue its own transform. The reply
+              improved, while the median wait for the live view grew by <b>217 ms</b>. The still view is
+              playable during setup.
+            </p>
+            <a
+              class="jump"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/stalls.md"
+              >Inspect all 32 runs <svg aria-hidden="true"><use href="#open" /></svg
+            ></a>
+          </div>
+          <figure class="chart">
+            <h3>At the first reply</h3>
+            <p>Median longest frame callback gap, in milliseconds</p>
+            <ol>
+              <li><span>Original</span><b>206.7</b><i style="--width: 100%"></i></li>
+              <li><span>Draw first</span><b>169.5</b><i style="--width: 82%"></i></li>
+              <li><span>Isolate queue</span><b>8.45</b><i style="--width: 4.09%"></i></li>
+              <li><span>Both</span><b>8.5</b><i style="--width: 4.11%"></i></li>
+            </ol>
+            <figcaption>
+              Chromium · RTX 4060 · 8 fresh runs per version<br />95th percentile over each full run,
+              median 8.1 ms
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="end paper" id="kit">
+        <div class="wrap">
+          <img src="../tea/seal.svg" alt="" width="56" height="56" />
+          <h2>Take the set home.</h2>
+          <p>
+            One scene, three pours. Bring the kettle into your engine, or take the same tests to your own
+            game.
+          </p>
+          <div class="actions">
+            <a
+              class="cta"
+              href="https://github.com/dlcksghl159/realism-lab/releases/download/v0.15.0/yuja-house.glb"
+              >Get the GLB · 28.2 MB <svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+            <a class="studio" href="https://github.com/dlcksghl159/realism-lab#install"
+              >Install the skill <svg aria-hidden="true"><use href="#open" /></svg
+            ></a>
+          </div>
+          <div class="resources">
+            <a href="https://github.com/dlcksghl159/realism-lab/tree/main/web/tea">Game source</a>
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/kit.md"
+              >Rebuild the model</a
+            >
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/optics.md"
+              >60 lighting tests</a
+            >
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/switch.md"
+              >Switch controls</a
+            >
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/ATTRIBUTION.md"
+              >Art &amp; asset credits</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="../"
+          ><img src="../mark.svg" alt="" width="26" height="26" />Realism Lab</a
+        >
+        <span>Code under MIT · Original art and film under CC BY 4.0</span>
+        <a href="../library/">Field notes</a>
+        <a href="#film">Back to film ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

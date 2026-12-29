@@ -36,3 +36,15 @@ We wrote the [second plan](type-plan.md) after tuning the first set and before c
 4. Run `node studies/tea/type.mjs --challenge` and `python studies/tea/lettering.py --challenge`. Use `--save` on a Python command only to replace the corresponding report. Full captures stay local. [Download one complete pair of label inputs](../../docs/teahouse/ink/labels.json) with its adjacent PNG files or run `python skills/realism-lab/scripts/hud.py docs/teahouse/ink/labels.json` from a checkout.
 
 We measure an intended solid foreground over the actual local backing. Thin strokes, blur, outlines, group compositing, subpixel position, clipped text, icons, CSS-generated separators, labels inside a canvas, HDR, motion and reading comfort need their own checks. A high ratio cannot guarantee that a player can follow a request. Test the [accessible controls](switch.md) and observe a person playing.
+
+## One more use for the same check
+
+The [film page](https://dlcksghl159.github.io/realism-lab/teahouse/#film) places controls over an MP4. We captured the poster, five paused times (0, 2.85, 5.7, 8.1 and 11.9 seconds) and a deliberate white replacement for the whole movie area. There were five viewport sizes from 390 × 844 to 1440 × 910, with the same time, layout and label text in each pair. We widened the side shade, backed the chapter label and added short shadows to the timer and eyebrow. Some label positions move slightly with padding. We used a 25% stroke cutoff and the same target of 4.5 throughout.
+
+| Background | Earlier misses | Revised misses | Earlier low | Revised low |
+| --- | ---: | ---: | ---: | ---: |
+| Poster | 2 / 79 | 0 / 79 | 4.006 | 9.130 |
+| Decoded video samples | 4 / 395 | 0 / 395 | 3.071 | 6.884 |
+| White replacement | 17 / 79 | 0 / 79 | 2.118 | 4.668 |
+
+[Readings and worst points](titles.json). With the same loopback setup, run `node studies/tea/titles.mjs --before`, then `node studies/tea/titles.mjs`, then `python studies/tea/titles.py`. The browser must support H.264. This samples the resting controls and chapter names. Other movie frames, active subtitles and keyboard focus need their own inspection. The white plate tests a possible bright surface. Keep it separate from actual film exposures.
