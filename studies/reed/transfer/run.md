@@ -54,3 +54,38 @@ python "$s/samples.py" "$r" --out "$r/observed"
 The raw files start each pose with four XYZ vectors, the head's three local axes and its origin in the scene. For each mesh in [capture order](player/sample.gd) follow with world positions in meters, then world normal vectors. All are little-endian float32. Normalize the directions after reading. The Blender probe transforms Z-up coordinates back to Y-up. The comparisons assume that each moving mesh retains vertex order. Recheck that assumption if the importer merges, sorts or subdivides, or if you add modifiers.
 
 The sample rates describe the input data and the interpolation tests. They do not measure game performance.
+
+## Check the web download
+
+Use the [Solo download](../../../docs/reed/kingfisher.glb) with the tinted feathers. Set `s` and `r` as above and generate `audit` and `times.txt` first. The [harness](browser.mjs) bundles [the probe](probe.mjs) offline and reads the local GLB. A full run needs about 710 MB for nine raw files and a WebGL 2 context with float color buffers. To check the CPU path alone append `cpu` after `match`. These commands use a POSIX shell.
+
+```sh
+cp docs/reed/kingfisher.glb "$r/match.glb"
+for engine in chromium firefox webkit
+do
+  LAB_ENGINE="$engine" node "$s/browser.mjs" "$r" match
+done
+python "$s/samples.py" "$r" --out "$r/browser" --variants match --readers \
+  chromiumcpu chromiumgpu chromiumfixed firefoxcpu firefoxgpu firefoxfixed \
+  webkitcpu webkitgpu webkitfixed
+```
+
+See [the definitions and results](viewer.md#did-the-wing-actually-get-there). Compare `browser/readers.csv` with [web-readers.csv](web-readers.csv) and `browser/reverse.csv` with [web-reverse.csv](web-reverse.csv). For the Windows run here `LAB_GPU=1` selected Chromium's D3D11 path. Different graphics drivers and float backends can change the last digits.
+
+### Rebuild the seven viewer photographs
+
+```sh
+node "$s/browser.mjs" "$r" match plates
+p="$r/plates-chromium"
+for i in 0 1 2 3 4
+do
+  magick "$p/view-$i.png" -strip -quality 91 "$p/view-$i.webp"
+  magick "$p/view-$i.png" -strip -resize 384x240 -quality 89 "$p/card-$i.webp"
+done
+for k in before after
+do
+  magick "$p/wing-$k.png" -strip -quality 92 "$p/wing-$k.webp"
+done
+```
+
+The screenshots use [bank.webp](../../../docs/reed/stills/bank.webp). To recreate this background, open a fresh copy of the [finished Blender scene](take.md) in background mode, run [bank.py](bank.py) with an output PNG after `--`, resize the result to 2016 × 1260 and encode as WebP at quality 93. The script changes visibility, lens and render settings for that session.

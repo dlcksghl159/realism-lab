@@ -10,6 +10,26 @@ Open the light study under the five poses. Choose **Try this pose in 3D** and to
 
 The camera is at frame **1113**, 9.275 seconds into the clip. I picked it after looking at 13 poses to find a clear example. Freezing the lighting directions is a deliberate error for teaching. The [measured Blender import](studio.md) has its own error pattern.
 
+## Did the wing actually get there?
+
+The [first comparison](#turn-the-bird) holds the wing normals at their local base directions as the mesh deforms. We also ran this switch on a clock chosen for the [earlier import study](README.md). Each row for one wing covers 2,995 vertices at 227 distinct times. Compare the actual values going into lighting with the original actor at those times.
+
+| WebGL vertex result | Largest position error | Normal error, 95th percentile | Directions off by over 90° |
+| :--- | ---: | ---: | ---: |
+| Left, frozen | 0.212 mm | 63.81° | 16,982 |
+| Left, animated | 0.212 mm | 0.40° | 0 |
+| Right, frozen | 0.224 mm | 64.59° | 17,288 |
+| Right, animated | 0.224 mm | 0.40° | 0 |
+
+Freezing changed **zero** position components in the readback. The angle describes a vertex direction. Both hidden vertices and large visible feathers count. A few very sharp turns can fall between these observations. Check [the denser audit](studio.md) too.
+
+[180 measurement rows](web-readers.csv) · [Repeat seeks](web-reverse.csv) · [Probe](probe.mjs) · [Rebuild](run.md#check-the-web-download)
+
+- We loaded the same 16,288,124-byte download with Three.js r180 in Playwright Chromium 145, Firefox 146 and WebKit 26 on one Windows machine. All three returned identical binary snapshots for a given method here. They share a platform and can share drivers.
+- `cpu` uses `getVertexPosition` and sums normal deltas in JavaScript. `gpu` uses the [viewer vertex shader](../../../web/reed/mount.vert.glsl). `fixed` runs the same shader with frozen wing normals. Each uses the viewer's loader, mixer and world transforms. The header for eye and bill always uses the CPU head matrix.
+- For the shader runs, draw one point per vertex. Replace the last projection with a unique pixel address. Write world position and direction to two 32-bit float targets with a coverage bit in alpha. Read both back. Reject missing points, GL errors and non-finite values. This measures the WebGL path before triangle interpolation, texture sampling, shadows or lens blur. It also works with a software WebGL implementation.
+- For each of 245 times plus 11 repeat seeks we captured **12,826 vertices** across five moving parts. The repeated samples agreed exactly within each run. To isolate the reader, compare `ref=file` against the independent [Python GLB reader](read_glb.py). The largest left wing position difference in the animated shader was 0.00014 mm. The larger numbers in the table use `ref=source` and include the original animation fit and export timing.
+
 ## Controls
 
 - Drag the bird, tap the four arrows or focus the scene and press the arrow keys. Use the circular arrow or R to reset the camera without changing the time.
