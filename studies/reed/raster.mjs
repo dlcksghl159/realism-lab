@@ -16,7 +16,6 @@ export function camera(yaw, pitch, ratio) {
 }
 export function silhouette(value) {
   const m = feathers(daylight())
-  m.uniforms.supportMM.value = 0
   // Run the same vane cutouts before writing the binary ID.
   const cut = 'float nv=sat'
   if (!m.fragmentShader.includes(cut)) throw Error('Check discard path')
@@ -27,10 +26,9 @@ export function silhouette(value) {
   return m
 }
 export function setup(m) {
-  // Preserve the original wing depth for the archived cadence experiment.
-  m.uniforms.supportMM.value = 0
+  // Preserve the original backing for the archived cadence experiment.
   const stage = new Scene()
-  const { model, pose, wings, fly } = bird(m)
+  const { model, pose, wings, fly } = bird(m, 1, true)
   stage.add(model)
   model.rotation.z = 57 * radians
   model.position.set(0, 32, 0).sub(new Vector3(0, 32, 0).applyQuaternion(model.quaternion))

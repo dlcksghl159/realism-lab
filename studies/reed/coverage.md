@@ -6,6 +6,8 @@
 
 At 9.741 seconds, a millisecond after touchdown, a brown shape appears beyond the orange underwing coverts. There are flight feathers behind it. A flexible sheet inside the wing was winning the depth test. We tried deleting it. That also made parts of the bird disappear at other points in the dive.
 
+**What shipped.** We initially tried to preserve every occupied pixel. The [shape follow-up](shape.md) showed that almost all the lost samples were on the exterior. The game uses the simpler mesh without this sheet. The [live comparison](https://dlcksghl159.github.io/realism-lab/reed/bench.html#wing) shows this final choice. The pair above shows the intermediate shader experiment.
+
 ## Draw the identities first
 
 We kept the ordinary geometry and cutout tests. The final color became one of four labels indicating empty space, another part of the bird, a wing surface or the inner sheet. In an isolated view, render the same pose with the sheet in place, removed or given lower priority. Compare labels at the same sample. Removing an opaque surface could reveal the ground, a different body part or the feather behind it. Only the last outcome is the intended repair. Here the other wing label includes the rounded leading edge.
@@ -14,7 +16,7 @@ Each run used [31 poses and six viewpoints](poses.mjs), a 13° lens, 600 × 450 
 
 ## Keep the projected outline
 
-In the [vertex shader](../../web/reed/bird.vert.glsl), compute a second depth with the sheet a few millimeters farther from the current camera. Reuse the original clip-space x, y and w. Fade the offset to zero at rest. The color, feature-ID and light cameras use the same rule in their own views. The model and collisions don't move.
+In the [experimental vertex shader](lining.mjs), compute a second depth with the sheet a few millimeters farther from the current camera. Reuse the original clip-space x, y and w. Fade the offset to zero at rest. The color, feature-ID and light cameras use the same rule in their own views. The model and collisions don't move.
 
 | Maximum offset | Sheet still visible | Replaced by wing | Replaced by other part | Lost outline |
 | --- | ---: | ---: | ---: | ---: |
@@ -60,4 +62,4 @@ node studies/reed/bridge.mjs --d3d11 --taper --extra --half lower.csv
 node studies/reed/cast.mjs --d3d11 shadows.csv
 ```
 
-The [cadence atlas](cadence.md) fixes the depth adjustment at zero. Rebuilding its 2,160 masks on the reference setup reproduced the archived gzip byte for byte. A GLB viewer will not inherit this WebGL shader. Inspect the geometry separately in the target renderer.
+The [cadence atlas](cadence.md) fixes the depth adjustment at zero. Rebuilding its 2,160 masks on the reference setup reproduced the archived gzip byte for byte. The experimental shader lives in the study. The production wing needs no depth adjustment in the target renderer.

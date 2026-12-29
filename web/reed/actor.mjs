@@ -118,8 +118,8 @@ function fanTail(mesh) {
   }
 }
 
-export function kingfisher(material, detail = 1) {
-  const { model, pose, wings, fly } = bird(material, detail)
+export function kingfisher(material, detail = 1, backing = false) {
+  const { model, pose, wings, fly } = bird(material, detail, backing)
   const blink = lids(pose.head),
     tail = fanTail(pose.tail),
     tarsus = legs(pose.legs, model)

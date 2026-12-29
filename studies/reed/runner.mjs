@@ -4,11 +4,12 @@ import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { writeFileSync } from 'node:fs'
 
-export async function run(fn, data, { gpu = false, entry = 'raster.mjs' } = {}) {
+export async function run(fn, data, { gpu = false, entry = 'raster.mjs', scale = 1 } = {}) {
   const { outputFiles } = await build({
     entryPoints: [fileURLToPath(new URL(entry, import.meta.url))],
     bundle: true,
     format: 'iife',
+    define: { SIZE_FACTOR: String(scale) },
     loader: { '.glsl': 'text' },
     write: false,
   })

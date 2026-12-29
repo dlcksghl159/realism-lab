@@ -41,7 +41,7 @@ Load only what the task needs. Each link opens an offline guide. Follow the proj
 | A wrist folds or a hand drifts | Check the elbow, socket and prop on a quick reversal. | [Grip and secondary motion](references/animation.md) |
 | A moving part clips or drifts | Inspect attachment points between keys and after import. | [Clearance](references/clearance.md) · [Animation export](references/keys.md) · [Compare imports](references/transfer.md) · [Lost turns](references/linear.md) · [Skinned meshes](references/skin.md) · [Blend shapes](references/morphs.md) |
 | A scene feels weightless or too clean | Establish scale and grounding. Move a light across one surface. | [Space and light](references/space.md) · [PBR and glTF](references/surface.md) · [Pouring liquids](references/pouring.md) · [Water and weather](references/environment.md) · [Reflections](references/mirror.md) |
-| The still looks good but motion breaks | Check a reversal, a change in distance and a newly revealed edge. | [Geometry and LOD](references/geometry.md) · [Temporal artifacts](references/temporal.md) · [Measurement](references/evidence.md) |
+| The still looks good but motion breaks | Check a reversal, a change in distance and a newly revealed edge. | [Overlapping surfaces](references/layers.md) · [Geometry and LOD](references/geometry.md) · [Temporal artifacts](references/temporal.md) · [Measurement](references/evidence.md) |
 
 ## Make and test the change
 

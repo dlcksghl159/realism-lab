@@ -1,15 +1,18 @@
 import { Scene, WebGLRenderer } from 'three'
-import { daylight, feathers } from '../../web/reed/light.mjs'
+import { priority, fitLining } from './lining.mjs'
+import { holes, layerMask } from './voids.mjs'
+import { daylight } from '../../web/reed/light.mjs'
 import { kingfisher } from '../../web/reed/actor.mjs'
 import { poseTimes, views } from './poses.mjs'
 import { camera } from './raster.mjs'
 
-const width = 600,
-  height = 450
+const scale = typeof SIZE_FACTOR === 'undefined' ? 1 : SIZE_FACTOR
+const width = 600 * scale,
+  height = 450 * scale
 const renderer = new WebGLRenderer({ antialias: false, preserveDrawingBuffer: true })
 renderer.setSize(width, height, false)
 const gl = renderer.getContext()
-const material = feathers(daylight()),
+const material = priority(daylight()),
   stage = new Scene()
 material.fragmentShader = material.fragmentShader.replace(
   'float nv=sat',
@@ -72,7 +75,7 @@ function count(ref, shot, removed) {
   return { bird, wing, base, sheet, cover, body, lost, gained, needed }
 }
 window.measureBridge = ({ taper, extra, detail }) => {
-  actor = kingfisher(material, detail)
+  actor = kingfisher(material, detail, true)
   stage.add(actor.model)
   const rows = []
   const times = poseTimes(extra)
@@ -102,6 +105,48 @@ window.measureBridge = ({ taper, extra, detail }) => {
           spread: +state.spread.toFixed(5),
           value,
           ...count(ref, test, removed),
+        })
+      }
+    }
+  }
+  if (gl.getError()) throw Error('WebGL error')
+  return rows
+}
+window.measureShape = ({ extra, detail, which }) => {
+  actor = kingfisher(material, detail, true)
+  const fit = [actor.pose.left, actor.pose.right].map(fitLining)
+  stage.add(actor.model)
+  const rows = []
+  for (const time of poseTimes(extra)) {
+    const state = actor.step(time / 1000)
+    const middle = actor.markers().center
+    const update = (length) => {
+      actor.step(time / 1000)
+      for (const w of fit) {
+        w.setting.length = length
+        if (state.spread > 0) w.apply(state.spread)
+      }
+    }
+    for (const [yaw, pitch] of views(extra)) {
+      const cam = camera(yaw, pitch, width / height)
+      cam.position.add(middle)
+      cam.position.y -= 32
+      cam.lookAt(middle)
+      cam.updateMatrixWorld()
+      update(0)
+      const ref = mask(cam, 6, 40),
+        removed = mask(cam, -1)
+      const background = holes(removed, width).ext
+      for (const value of which) {
+        if (value > 0) update(value)
+        const test = value < 0 ? removed : value === 0 ? ref : mask(cam, 6, 40)
+        rows.push({
+          time,
+          yaw,
+          pitch,
+          spread: +state.spread.toFixed(5),
+          value,
+          ...layerMask(test, ref, removed, background, width),
         })
       }
     }

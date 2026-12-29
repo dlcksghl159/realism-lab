@@ -1,6 +1,6 @@
 import { run } from './runner.mjs'
 import { writeFileSync } from 'node:fs'
-const rows = await run(() => window.compareCasters(), null, {
+const rows = await run((cut) => window.compareCasters(cut), process.argv.includes('--cut'), {
   entry: 'caster.mjs',
   gpu: process.argv.includes('--d3d11'),
 })

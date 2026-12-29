@@ -1,6 +1,6 @@
 # Spending a geometry budget
 
-Use this when a mesh must fit a smaller budget, an object pops at distance or a level of detail (LOD) switch changes a contact. Start with the player's regular route and one awkward turn. For a cutscene, include the cut and the first moving frames.
+Use this when a mesh must fit a smaller budget, an object pops at distance or a level of detail (LOD) switch changes a contact. Start with the player's regular route and one awkward turn. For a cutscene, include the cut and the first moving frames. For holes, blank patches and layers showing through each other, [identify the visible surfaces](layers.md).
 
 ## First isolate the limit
 

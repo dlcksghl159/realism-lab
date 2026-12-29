@@ -35,8 +35,6 @@ export function feathers(light) {
       colorShift: { value: 1 },
       rolloff: { value: 1 },
       spread: { value: 0 },
-      supportMM: { value: 6 },
-      taper: { value: 40 },
     },
   })
   m.defaultAttributeValues.contact = [0]

@@ -7,7 +7,9 @@ import {
   ShaderMaterial,
   Vector3,
 } from 'three'
-import { daylight, feathers, sunlight } from '../../web/reed/light.mjs'
+import { holes } from './voids.mjs'
+import { priority } from './lining.mjs'
+import { daylight, sunlight } from '../../web/reed/light.mjs'
 import { perch } from '../../web/reed/wood.mjs'
 import { kingfisher } from '../../web/reed/actor.mjs'
 import { camera } from './raster.mjs'
@@ -19,10 +21,10 @@ const width = 600,
 const renderer = new WebGLRenderer({ antialias: false, preserveDrawingBuffer: true })
 const gl = renderer.getContext()
 const light = daylight(new Vector3(-0.68, 0.76, 0.48).normalize())
-const material = feathers(light),
+const material = priority(light),
   stage = new Scene(),
   shadow = sunlight(light, resolution)
-const actor = kingfisher(material)
+const actor = kingfisher(material, 1, true)
 stage.add(actor.model, perch(light))
 renderer.setClearColor(0x342c21)
 
@@ -44,10 +46,15 @@ plane.add(
 )
 const ortho = new OrthographicCamera(-1, 1, 1, -1, 0, 1)
 const bias = material.uniforms.supportMM
-const choice = bias.value
+let choice = bias.value
+function geometry(k) {
+  bias.value = Math.max(0, k)
+  for (const wing of [actor.pose.left, actor.pose.right])
+    wing.geometry.setDrawRange(k < 0 ? 40 * 14 * 6 : 0, Infinity)
+}
 const depthBytes = new Uint8Array(4 * resolution * resolution)
 function caster(state, k, mid) {
-  bias.value = k
+  geometry(k)
   renderer.setSize(resolution, resolution, false)
   const span = state.spread > 0.05 ? 308 : 185
   shadow.render(renderer, stage, mid, span)
@@ -55,7 +62,7 @@ function caster(state, k, mid) {
   gl.readPixels(0, 0, resolution, resolution, gl.RGBA, gl.UNSIGNED_BYTE, depthBytes)
   const out = new Uint16Array(resolution * resolution)
   for (let i = 0; i < out.length; i++) out[i] = depthBytes[4 * i] * 256 + depthBytes[4 * i + 1]
-  bias.value = choice
+  geometry(choice)
   return out
 }
 function compareDepth(first, second, state) {
@@ -110,7 +117,8 @@ function render(yaw, pitch, middle) {
   gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, dst)
   return dst
 }
-window.compareCasters = () => {
+window.compareCasters = (cut) => {
+  choice = cut ? -1 : 6
   const rows = []
   for (const time of poseTimes(false)) {
     const state = actor.step(time / 1000)
@@ -121,6 +129,18 @@ window.compareCasters = () => {
     const ref = directions.map(([yaw, pitch]) => render(yaw, pitch, middle))
     const current = caster(state, choice, middle)
     const depth = compareDepth(base, current, state)
+    if (cut) {
+      const classification = holes(
+        Uint8Array.from(current, (v) => +(v !== 65535)),
+        resolution,
+      ).ext
+      depth.external = depth.internal = 0
+      for (let j = 0; j < current.length; j++)
+        if (base[j] !== 65535 && current[j] === 65535) {
+          if (classification[j] === 1) depth.external++
+          else depth.internal++
+        }
+    }
     renderer.setSize(width, height, false)
     directions.forEach(([yaw, pitch], i) => {
       const second = render(yaw, pitch, middle)

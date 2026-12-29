@@ -325,19 +325,21 @@ function folded(u, v, side) {
   const a = u * 2 - 1
   return V(mid + w * a, h - (4.5 + 1.6 * a) * a * a * (1 - v), side * (z - edge * a * a - 0.68 * a))
 }
-function wing(f, side, random) {
+function wing(f, side, random, backing) {
   const plan = []
-  f.grid(
-    40,
-    14,
-    (u, v) => {
-      const p = folded(0.145 + u * 0.675, 0.043 + v * 0.41, side)
-      p.z -= side * 1.8
-      f.put(p, V(0, 0, side), 0x124657, u, v, 10, 0.5, 0.25, 0.89)
-      plan.push(spreadPlan(6, 0, u, v, 0.5))
-    },
-    side > 0,
-  )
+  // The original backing is used only by controlled comparisons.
+  if (backing)
+    f.grid(
+      40,
+      14,
+      (u, v) => {
+        const p = folded(0.145 + u * 0.675, 0.043 + v * 0.41, side)
+        p.z -= side * 1.8
+        f.put(p, V(0, 0, side), 0x124657, u, v, 10, 0.5, 0.25, 0.89)
+        plan.push(spreadPlan(6, 0, u, v, 0.5))
+      },
+      side > 0,
+    )
   f.grid(
     24,
     8,
@@ -477,7 +479,7 @@ function part(name, g, material, offset = V()) {
   return mesh
 }
 
-export function bird(mat, detail = 1) {
+export function bird(mat, detail = 1, backing = false) {
   const model = new Group()
   model.name = 'Alcedo'
   const body = new Fabric(),
@@ -491,8 +493,8 @@ export function bird(mat, detail = 1) {
   face(head)
   grip(legs)
   tail(rectrices, rng(385006))
-  const planA = wing(left, 1, rng(411302))
-  const planB = wing(right, -1, rng(452566))
+  const planA = wing(left, 1, rng(411302), backing)
+  const planB = wing(right, -1, rng(452566), backing)
   const pose = {
     head: part('Head', head, mat, V(-3, 63, 0)),
     body: part('Breast', body, mat),
