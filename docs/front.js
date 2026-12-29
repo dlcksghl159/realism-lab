@@ -4,12 +4,12 @@ const repo = 'https://github.com/dlcksghl159/realism-lab/blob/main/'
 const guides = repo + 'skills/realism-lab/references/'
 const lessons = {
   prototype: [
-    'First playable',
-    'What would you try twice?',
-    'Start with a decision the player can see. Give it a consequence and a quick way to make another attempt. Watch what changes on the second try.',
-    'Build a short playable challenge in this project. Give me two approaches, a clear result and a quick retry. Follow the existing art direction and controls. Show the opening, one mistake and a different way through.',
-    guides + 'genres.md',
-    'Start by genre',
+    'A close review',
+    'What breaks in motion?',
+    'Play one action at full speed with the HUD on. Trace the first place the image, control or response disagrees with what the player expects.',
+    'Polish one moment in my game. Keep its rules and visual identity. Find the first problem with the image, controls or feedback at play speed. Compare one change with the original at the same camera and test a reversal.',
+    guides + 'polish.md',
+    'Review one moment',
   ],
   look: [
     'Art direction',

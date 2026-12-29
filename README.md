@@ -1,7 +1,7 @@
 <a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
   <picture>
     <source media="(prefers-reduced-motion: no-preference)" srcset="docs/reed/stills/cover.webp">
-    <img width="100%" src="docs/reed/stills/realism-lab.jpg" alt="Realism Lab. An open agent skill for 2D and 3D games. Watch a kingfisher dive in Reedlight, a 24-second film.">
+    <img width="100%" src="docs/reed/stills/realism-lab.jpg" alt="Realism Lab. An open agent skill for game graphics, controls and UX. Watch a kingfisher dive in Reedlight, a 24-second film.">
   </picture>
 </a>
 
@@ -13,7 +13,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/library/">Search 1,000 notes</a>
 </p>
 
-**Realism Lab** gives your coding agent a way to build and test games in your engine. Ask for a playable scene, a camera that keeps up on tight turns, or a menu you can finish with one button. The skill connects each change to a way to try it in play.
+**Realism Lab** helps a coding agent refine **game graphics, controls and UX** in your own 2D or 3D project. Keep your rules and art direction. Pick one moment, like losing sight of a landing or missing a button press. Compare a small change in motion and [check where it breaks](skills/realism-lab/references/polish.md).
 
 **Try the shutter.** [Take a photograph](https://dlcksghl159.github.io/realism-lab/reed/) just before the bird blinks. Should the game save the frame you aimed at or the next one it draws? In [42 of 54 deliberately tricky pairs](studies/reed/shutter.md), that choice changed the verdict on the shot.
 
@@ -31,7 +31,7 @@ Or run the [Skills CLI](https://github.com/vercel-labs/skills#quick-start) in yo
 npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab --agent codex
 ```
 
-[Download the skill ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) · [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256) · [Read the instructions](skills/realism-lab/SKILL.md) · [Browse 59 guides](skills/realism-lab/references/)
+[Download the skill ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) · [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256) · [Read the instructions](skills/realism-lab/SKILL.md) · [Browse 60 guides](skills/realism-lab/references/)
 
 <details>
 <summary>Manual install, other agents and engine support</summary>
@@ -43,12 +43,12 @@ npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/re
 
 </details>
 
-## Give it a moment to build
+## Try it in your project
 
 ```text
-$realism-lab Make a short rooftop delivery route in this project.
-Let me see the landing before I jump and retry from the last mailbox.
-Replay a late jump at two frame rates. Show me where the press went.
+$realism-lab The next roof disappears on a fast turn. Keep the jump and the art style.
+Try one camera change. Replay the same approach with the HUD on at two frame rates.
+Show me the landing before and after, then test a sudden reversal.
 ```
 
 Take over [the courier’s run](https://dlcksghl159.github.io/realism-lab/pixel/?watch), compare [four camera rules](https://dlcksghl159.github.io/realism-lab/pixel/#study) or pick one of [90 starting prompts](https://dlcksghl159.github.io/realism-lab/#guide). For an existing game, describe the failure in your own words and include the shortest way to reproduce it.

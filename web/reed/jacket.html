@@ -112,6 +112,25 @@
       height: 45px;
       fill: var(--signal);
     }
+    html[lang='ko'] body {
+      font-family: Instrument, 'Noto Sans KR', sans-serif;
+    }
+    html[lang='ja'] body {
+      font-family: Instrument, 'Yu Gothic', sans-serif;
+    }
+    html[lang='zh-Hans'] body {
+      font-family: Instrument, 'Microsoft YaHei', sans-serif;
+    }
+    html[lang='zh-Hant'] body {
+      font-family: Instrument, 'Microsoft JhengHei', sans-serif;
+    }
+    html:is([lang='ko'], [lang='ja'], [lang^='zh']) .type {
+      letter-spacing: 0.06em;
+      font-size: 21px;
+    }
+    html[lang='fr'] .dek {
+      max-width: 460px;
+    }
     body[data-poster='film'] h1 {
       font-size: 134px;
       line-height: 1;
@@ -125,7 +144,7 @@
   <main>
     <p class="type"><img alt="" id="brand" src="/mark.svg" /><span>Open source agent skill</span></p>
     <h1>Realism<br />Lab<span>.</span></h1>
-    <p class="dek">Build and test 2D and 3D games.</p>
+    <p class="dek">Game graphics, controls and UX.</p>
     <p class="cta">
       <svg viewBox="0 0 44 44" aria-hidden="true">
         <path fill-rule="evenodd" d="M22 1a21 21 0 1 1 0 42 21 21 0 1 1 0-42ZM17 12v20l16-10Z" />

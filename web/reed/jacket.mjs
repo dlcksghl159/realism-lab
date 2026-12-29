@@ -16,6 +16,9 @@ const paths = {
   '/fonts/fraunces.woff2': [join(root, 'fonts/fraunces.woff2'), 'font/woff2'],
   '/fonts/instrument.woff2': [join(root, 'fonts/instrument.woff2'), 'font/woff2'],
 }
+const lang = process.argv.find((a) => a.startsWith('--lang='))?.slice(7) ?? 'en'
+const labels = JSON.parse(await readFile(new URL('editions.json', import.meta.url), 'utf8'))[lang]
+if (!Array.isArray(labels)) throw Error('Unknown language')
 const b = await chromium.launch({ channel: 'chromium' })
 const token = (i) => String(i).padStart(4, '0') + '.png'
 try {
@@ -38,10 +41,24 @@ try {
     }
   })
   await p.goto('https://jacket.test/')
-  await p.evaluate(async () => {
-    await document.fonts.ready
-    await Promise.all([...document.images].map((i) => i.decode()))
-  })
+  await p.evaluate(
+    async ([lang, labels]) => {
+      document.documentElement.lang = lang
+      const nodes = ['.type span', '.dek', '.cta span'].map((selector) =>
+        document.querySelector(selector),
+      )
+      nodes.forEach((n, i) => (n.textContent = labels[i]))
+      await document.fonts.ready
+      await Promise.all([...document.images].map((i) => i.decode()))
+      for (const n of nodes) {
+        if (n.getBoundingClientRect().right > 624) n.style.letterSpacing = '.045em'
+        if (n.getBoundingClientRect().right > 624) throw Error('Line extends into the bird')
+      }
+      if (nodes[1].getBoundingClientRect().bottom + 10 > nodes[2].getBoundingClientRect().top)
+        throw Error('Not enough space below the title')
+    },
+    [lang, labels],
+  )
   const change = (i, x, y, width) =>
     p.evaluate(
       async ([i, x, y, width]) => {
@@ -57,7 +74,7 @@ try {
   const still = (name) =>
     p.screenshot({ path: join(destination, name + '.jpg'), type: 'jpeg', quality: 94 })
   await still('realism-lab')
-  if (work) {
+  if (work && !work.startsWith('--')) {
     await mkdir(work, { recursive: true })
     const sections = [
       [200, 340, 160, -12, 1174],
@@ -107,16 +124,18 @@ try {
     }
     console.log(n, 'frames')
   }
-  await change(264, 176, -8, 1168)
-  await p.evaluate(async () => {
-    document.body.dataset.poster = 'film'
-    document.querySelector('h1').textContent = 'Reedlight'
-    document.querySelector('.type span').textContent = 'Realism Lab'
-    document.querySelector('.dek').textContent = 'A kingfisher in six shots.'
-    document.querySelector('.cta span').textContent = 'Watch the film'
-    await document.fonts.ready
-  })
-  await still('cover')
+  if (lang === 'en') {
+    await change(264, 176, -8, 1168)
+    await p.evaluate(async () => {
+      document.body.dataset.poster = 'film'
+      document.querySelector('h1').textContent = 'Reedlight'
+      document.querySelector('.type span').textContent = 'Realism Lab'
+      document.querySelector('.dek').textContent = 'A kingfisher in six shots.'
+      document.querySelector('.cta span').textContent = 'Watch the film'
+      await document.fonts.ready
+    })
+    await still('cover')
+  }
   assert.deepEqual(errors, [])
 } finally {
   await b.close()
