@@ -1,11 +1,11 @@
 /** Check the English front page, game link, guide controls, video, navigation and deep links. */
 import { strict as assert } from 'node:assert'
-import { chromium } from 'playwright'
+import { engine, openBrowser } from './engines.mjs'
 import { mkdir } from 'node:fs/promises'
 const base = process.env.LAB_URL || 'http://127.0.0.1:4178/'
 const path = new URL('../.local/qa/front/', import.meta.url)
 await mkdir(path, { recursive: true })
-const b = await chromium.launch({ args: ['--disable-accelerated-2d-canvas'] })
+const b = await openBrowser({ args: ['--disable-accelerated-2d-canvas'] })
 const errors = []
 try {
   const ctx = await b.newContext({
@@ -42,11 +42,13 @@ try {
   assert.equal(await q('html').getAttribute('lang'), 'en')
   assert.equal(
     new URL(await q('.primary').getAttribute('href'), base).pathname,
-    new URL('court/', base).pathname,
+    new URL('line/', base).pathname,
   )
   const shot = async (name, fullPage = false) =>
     p.screenshot({
-      path: decodeURIComponent(new URL(name + '.jpg', path).pathname.replace(/^\/([A-Za-z]:)/, '$1')),
+      path: decodeURIComponent(
+        new URL(engine + '-' + name + '.jpg', path).pathname.replace(/^\/([A-Za-z]:)/, '$1'),
+      ),
       quality: 91,
       fullPage,
     })
@@ -103,9 +105,10 @@ try {
   await q('[data-look=studio]').click()
   await q('.watch').click()
   await p.waitForFunction(() => document.querySelector('video').currentTime > 0)
-  assert.equal(await q('video').evaluate((e) => e.duration), 37.3)
+  assert.ok(Math.abs((await q('video').evaluate((e) => e.duration)) - 1580 / 30) < 0.12)
   assert.equal(await q('video track[kind=captions]').count(), 1)
-  await p.waitForFunction(() => document.querySelector('video').textTracks[0]?.cues?.length === 15)
+  if ((await q('#cc').getAttribute('aria-pressed')) !== 'true') await q('#cc').click()
+  await p.waitForFunction(() => document.querySelector('video').textTracks[0]?.cues?.length === 16)
   assert(
     await q('video').evaluate((v) =>
       Array.from(v.textTracks[0].cues).every(
@@ -116,12 +119,52 @@ try {
       ),
     ),
   )
-  assert.equal(await q('dialog a[href="court/"]').count(), 1)
-  assert.equal(await q('dialog a[href="duel/"]').count(), 1)
+  assert.equal(await q('#cc').getAttribute('aria-pressed'), 'true')
+  await q('#cc').click()
+  assert.equal(await q('video').evaluate((e) => e.textTracks[0].mode), 'disabled')
+  await q('#cc').click()
+  assert.equal(await q('video').evaluate((e) => e.textTracks[0].mode), 'showing')
+  assert.equal(await q('dialog a[href="line/"]').count(), 1)
+  assert.equal(await q('dialog a[href="orchard/"]').count(), 1)
   await p.keyboard.press('Escape')
   await q('dialog').waitFor({ state: 'hidden' })
+  assert.deepEqual(await q('.game').evaluateAll((a) => a.map((e) => e.getAttribute('href'))), [
+    'line/',
+    'pixel/',
+    'court/',
+    'moon/',
+    'harbor/',
+    'route/',
+    'play/',
+  ])
+  for (const width of [320, 810, 1500]) {
+    await p.setViewportSize({ width, height: 785 })
+    await q('#rail').evaluate((e) => (e.scrollLeft = 0))
+    await p.evaluate(
+      () => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok()))),
+    )
+    for (const [button, dir] of [
+      ['forward', 1],
+      ['back', -1],
+    ]) {
+      let turns = 0
+      const node = q('#' + button)
+      while ((await node.getAttribute('aria-disabled')) === 'false') {
+        const before = await q('#rail').evaluate((e) => e.scrollLeft)
+        await node.click()
+        await p.evaluate(
+          () => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok()))),
+        )
+        const d = (await q('#rail').evaluate((e) => e.scrollLeft)) - before
+        assert.ok(d * dir > 0, button + ' did not advance at ' + width)
+        assert.ok(++turns < 10)
+      }
+      assert.ok(turns > 0)
+    }
+  }
+  await p.setViewportSize({ width: 1280, height: 800 })
   const prompts = new Set()
-  assert.equal(await q('[data-topic]').count(), 6)
+  assert.equal(await q('[data-topic]').count(), 9)
   for (const button of await q('[data-page]').all()) {
     const group = await button.getAttribute('data-group')
     if (await button.isHidden()) await q('[data-topic=' + group + ']').click()
@@ -142,14 +185,18 @@ try {
     )
     assert.equal(await p.evaluate(() => navigator.clipboard.readText()), prompt)
   }
-  assert.equal(prompts.size, 36)
+  assert.equal(prompts.size, 54)
   await p.reload()
   await p.waitForFunction(
     () => document.querySelector('[data-page=parry]').getAttribute('aria-pressed') === 'true',
   )
-  assert.equal(await q('#place').innerText(), '36 / 36')
-  assert.equal(await q('.cases > a').count(), 20)
+  assert.equal(await q('#place').innerText(), '54 / 54')
+  assert.equal(await q('.cases > a').count(), 24)
   for (const k of [
+    'frame/',
+    'pick/',
+    'orchard/',
+    'pixel/#study',
     'duel/',
     'studio/',
     'arc/',
@@ -169,12 +216,29 @@ try {
     () => document.querySelector('[data-copy=command] span').innerText === 'Copied',
   )
   assert.equal(await p.evaluate(() => navigator.clipboard.readText()), await q('#command').innerText())
+  await q('[data-install=terminal]').click()
+  assert.equal(
+    await q('#command').textContent(),
+    'npx skills add dlcksghl159/realism-lab/skills/realism-lab --agent codex',
+  )
+  await q('[data-copy=command]').click()
+  await p.waitForFunction(
+    () => document.querySelector('[data-copy=command] span').textContent === 'Copied',
+  )
+  assert.equal(await p.evaluate(() => navigator.clipboard.readText()), await q('#command').textContent())
+  await q('[data-install=codex]').click()
+  assert.match(await q('#command').textContent(), /^\$skill-installer install https:/)
+  await q('#search').fill('art direction')
+  await q('#search').press('Enter')
+  await p.waitForURL('**/library/**')
+  assert.equal(new URL(p.url()).searchParams.get('q'), 'art direction')
   await p.goto(base + '?scene=desk#compare')
   await q('#imageB').waitFor()
   assert.equal(new URL(p.url()).pathname, new URL('lab.html', base).pathname)
   assert.deepEqual(errors, [])
   console.log(
-    'Checked 14 widths, both grip poses, 36 prompts, video playback, install and archive links',
+    engine +
+      ' 14 widths, 7 games, render switch, 54 prompts, film and captions, both installs and library search',
   )
 } finally {
   await b.close()

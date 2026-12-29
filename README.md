@@ -1,115 +1,99 @@
-[![Realism Lab. An open source agent skill for building 3D games. Play The Lacquer Court.](docs/media/court/realism-lab.jpg)](https://dlcksghl159.github.io/realism-lab/court/)
+<a href="https://dlcksghl159.github.io/realism-lab/line/">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="docs/media/line/arrival.webp">
+    <img width="100%" src="docs/media/line/realism-lab.jpg" alt="Realism Lab. An open source agent skill for building and testing 2D and 3D games. Play The Orchard Line.">
+  </picture>
+</a>
 
 <p align="center">
-  <a href="https://dlcksghl159.github.io/realism-lab/court/"><b>Play the duel</b></a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/duel/#film">Watch 37 seconds</a> &nbsp; · &nbsp;
-  <a href="#install"><b>Install the skill</b></a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/library/">Search 400 notes</a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/">Open the lab</a>
+  <a href="#install"><b>Install</b></a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/"><b>Play seven games</b></a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/orchard/#film">Watch 53 seconds</a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/frame/">Check a screenshot</a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/library/">Search 700 notes</a>
 </p>
 
-**Realism Lab** helps a coding agent build and test games in your project. Give it a scene to make or a moment that feels wrong. It follows the player’s input through movement, animation, camera, sound and UI, then replays the same move to check the change.
+**Realism Lab** is a game development skill for coding agents. Ask for a playable scene or show it a moment that feels wrong. It works in your engine, follows an input through the game and replays the same move after a change.
 
-[**Would you award this point?**](https://dlcksghl159.github.io/realism-lab/duel/) Both pictures show the same instant. Only the camera moved.
-
-| [![The sword seems to enter the mask](docs/duel/frames/early-a.webp)](https://dlcksghl159.github.io/realism-lab/duel/?angle=75) | [![A visible gap opens up when you look from the side](docs/duel/frames/early-s.webp)](https://dlcksghl159.github.io/realism-lab/duel/?angle=-15) |
-| --- | --- |
-| **Down the blade** · [Inspect the silhouettes](https://dlcksghl159.github.io/realism-lab/duel/?angle=75&show=masks) | **From the side** · [Try the revised rule](https://dlcksghl159.github.io/realism-lab/duel/?call=b&angle=-15&show=result) |
+Take a jump. Did the player press too late? Did the engine miss a short tap? Did the camera move the ledge? Each calls for a different fix. [Trace the press](skills/realism-lab/references/controls.md), [play the route](https://dlcksghl159.github.io/realism-lab/pixel/?watch) or [test four camera rules](https://dlcksghl159.github.io/realism-lab/pixel/#study).
 
 ## Install
 
-Paste this into Codex or [download the skill ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip). The skill fits in one folder. The games and art stay here.
+Paste this into Codex. You can also [download the skill ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) and read the guides offline.
 
 ```text
 $skill-installer install https://github.com/dlcksghl159/realism-lab/tree/main/skills/realism-lab using --method git
 ```
 
-Open your game project and try a request like this.
+Or install into a project with the [Skills CLI](https://github.com/vercel-labs/skills#quick-start) and Node 22.20 or later. Run this at the project root.
 
-```text
-$realism-lab Make one enemy attack I can learn to parry.
-Give me time to read the windup with sound off. Record my press,
-the first accepted contact and the frame where I saw the hit.
-Replay my closest miss from the side. Let me retry from that pose.
+```sh
+npx skills add dlcksghl159/realism-lab/skills/realism-lab --agent codex
 ```
 
-[Choose from 36 prompts](https://dlcksghl159.github.io/realism-lab/#guide) · [Read the skill](skills/realism-lab/SKILL.md) · [Browse the guides](skills/realism-lab/references) · [See the tools](skills/realism-lab/references/tools.md)
+**Try it in your game.** Start with a movement, a decision and a way to try again.
+
+```text
+$realism-lab Build a short rooftop delivery route in this project.
+Make the landing readable before I jump. Let me retry from the last
+mailbox. Replay a late jump at two frame rates and show me what changed.
+```
+
+[Choose a prompt](https://dlcksghl159.github.io/realism-lab/#guide) · [Read the skill](skills/realism-lab/SKILL.md) · [Start by genre](skills/realism-lab/references/genres.md) · [Set an art direction](skills/realism-lab/references/direction.md) · [Browse the tools](skills/realism-lab/references/tools.md)
 
 <details>
-<summary>Manual install, other agents and dependencies</summary>
+<summary>Other agents, manual installation and requirements</summary>
 
-Download the [release ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) and [SHA-256 checksum](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256). Extract the folder into `~/.agents/skills/` for your account or `.agents/skills/` in a project. Look for `realism-lab/SKILL.md`. Restart Codex if needed. [Codex skill locations](https://learn.chatgpt.com/docs/build-skills)
-
-The install prompt follows main using a sparse Git checkout. The ZIP follows the latest release. Agents that support `SKILL.md` can use the same folder at their own skill path. You can also use the guides without an agent.
-
-The guides and notes work offline. From the skill folder try `python scripts/notes.py hitstop`. The tools are optional. Our playable examples use Three.js and Godot. For other engines, adapt the tests to the project’s movement, camera, controls and rendering APIs.
+- Choose one install method. The two install commands follow the skill folder on `main`. The [ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) and [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256) follow the latest release.
+- For Codex, extract the folder into `.agents/skills/` in your project or `~/.agents/skills/` for your account. Look for `realism-lab/SKILL.md`. Restart Codex if needed. [Skill locations](https://learn.chatgpt.com/docs/build-skills)
+- Other [Agent Skills](https://agentskills.io/specification) clients can use the same folder. Place it at the client's skill path or change the CLI agent flag. See the [supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+- The guides, examples in the text and source index work offline. The skill includes [Frame Check](https://dlcksghl159.github.io/realism-lab/frame/), a single HTML file you can open offline. The games, films and engine projects live separately. Individual scripts list their own requirements.
+- The examples use browser APIs, Three.js and Godot. In Unity, Unreal or another engine, use the project's own input, physics and rendering APIs. Engine-specific tests and their limits are listed with each [study](studies).
 
 </details>
 
-## One duel, three ways to inspect it
+## Try a change before you ship it
 
-<a href="https://dlcksghl159.github.io/realism-lab/duel/#film">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/court/film.webp">
-    <img src="docs/media/court/preview.webp" width="100%" alt="Heron turns a sword to catch Ember’s cut on a rain-dark courtyard. Sparks cross the two blades.">
-  </picture>
-</a>
+| [![A train crossing a bridge over water](docs/orchard/current.webp)](https://dlcksghl159.github.io/realism-lab/orchard/?view=current) | [![A courier jumps toward a letter just above a rooftop](docs/pixel/postcard.png)](https://dlcksghl159.github.io/realism-lab/frame/) |
+| --- | --- |
+| **3D lighting** · [Move the divider](https://dlcksghl159.github.io/realism-lab/orchard/?view=current&mask=1) across a reflection. Look below the bridge. The gold overlay marks changed pixels. [Read the rendering test](studies/line/reflection.md). | **2D readability** · [Turn off a one-pixel outline](https://dlcksghl159.github.io/realism-lab/frame/), then halve the image. Both sample points can land in the same pixel. [See all four alignments](studies/frame). |
+| [![Two lacquered guards meet in the garden](docs/media/court/film.webp)](https://dlcksghl159.github.io/realism-lab/duel/) | [![Map of islands with overlapping targets](docs/pick/cover.webp)](https://dlcksghl159.github.io/realism-lab/pick/) |
+| **Combat** · [Would you award the hit?](https://dlcksghl159.github.io/realism-lab/duel/?angle=75) The first rule awarded a point with 114 mm between sword and mask. [Look from the side](https://dlcksghl159.github.io/realism-lab/duel/?angle=-15) or [inspect the moving armor](studies/court/armour.md). | **Controls** · [Tap near a moving target](https://dlcksghl159.github.io/realism-lab/pick/#shutter). Enlarge the hit area. Which missed taps become hits, and which select the wrong object? [Change the price of a mistake](https://dlcksghl159.github.io/realism-lab/orchard/#study). |
 
-[**Play The Lacquer Court**](https://dlcksghl159.github.io/realism-lab/court/) · [Captioned film](https://dlcksghl159.github.io/realism-lab/duel/#film) · [1080p60 MP4](https://github.com/dlcksghl159/realism-lab/releases/download/v0.12.0/court.mp4) · [Game source](web/court) · [Experiments](studies/court)
+### A bigger button can make the wrong move easier
 
-1. **Take over.** Choose **Watch**, pause an exchange and rewind. Try **K** to parry, **J** to cut or **Space** to step. Move with **WASD** or the arrows. The game has touch and controller layouts. The [film](studies/court/film.md) includes the player view and separately rendered close-ups.
-2. **Question the call.** In the first rule the game awarded a point with 114 mm of air between sword and mask. The gap disappears in [64 of 216 camera directions](studies/court/view.md) at 960 × 540. Switch to [moving armour](studies/court/armour.md) and inspect the same commands two ticks later.
-3. **Open the model.** Move halfway between two keys in [the 3D viewer](https://dlcksghl159.github.io/realism-lab/studio/#exchange/0/0/120/154.5). Switch to [fitted keys](https://dlcksghl159.github.io/realism-lab/studio/#exchange/0/0/fit/154.5). On the exported pair, [peak sword error](studies/court/skin.md) fell from 36.176 mm to 0.544 mm with a slightly smaller animation.
+In [The Orchard Line](https://dlcksghl159.github.io/realism-lab/line/?play&practice), send the apples to the train. Tap **B**, then **A**. Try the [map](https://dlcksghl159.github.io/realism-lab/line/?practice&map&job=1) and [3D yard](https://dlcksghl159.github.io/realism-lab/line/?practice&3d&job=1). Which parts of a track should respond?
 
-[Download the Godot project and three GLBs](https://github.com/dlcksghl159/realism-lab/releases/download/v0.12.0/court-kit.zip) · [Use the import helper](skills/realism-lab/references/skin.md) · [Rebuild the models](studies/court#rebuild-the-art)
+| Target rule | Intended action | Wrong action | No action |
+| --- | ---: | ---: | ---: |
+| Cargo and empty slots | 631,714 | 220 | 519,020 |
+| Nearby target with a clear lead | 979,025 | 5,577 | 166,352 |
+| Whole track | **1,068,907** | 15,933 | 66,114 |
 
-## What would you change?
+We kept the whole track for this puzzle. Undo is cheap. If one wrong move costs 16 missed taps, the middle rule wins. The [1,150,954 test inputs](studies/line/controls.md) are scripted offsets across 12 jobs. The [playtest plan](studies/line/handoff.md) asks how people actually learn the controls.
 
-| In the game | What we found | Try this in your project |
+[Watch the film](https://dlcksghl159.github.io/realism-lab/orchard/#film) · [1080p60 MP4](https://github.com/dlcksghl159/realism-lab/releases/download/v0.13.0/orchard.mp4) · [How we filmed the game and the close-ups](studies/line/film.md) · [Source](web/line)
+
+## Seven games to take apart
+
+| Play in your browser | Pick a moment | Bring the technique into your game |
 | --- | --- | --- |
-| **Controls** · [A cut after a parry](studies/court/trading.md) | An input sent right after the parry was too early for the reply. | [Keep the press through hitstop](skills/realism-lab/references/feedback.md), then test two quick presses. |
-| **UI** · [A step at the edge](studies/court/prompts.md) | Checking future movement removed bad prompts and also hid 315 useful chances to dodge. | [Tap once and compare with waiting](skills/realism-lab/references/playtest.md#should-this-prompt-still-be-on-screen). Count the help you lost. |
-| **Animation** · [A planted boot](studies/court/planted.md) | The target stayed still while the ankle missed by 214 mm. | [Measure the contact on the mesh](skills/realism-lab/references/contact.md) during a turn. |
-| **Rendering** · [The missing edge](studies/court/edges.md) | A bright blade could vanish against a bright wall. | [Check the last actionable frame](skills/realism-lab/references/clarity.md) with effects off, then on. |
-| **Performance** · [The same triangles](studies/court/streams.md) | Different views of one CPU buffer triggered extra uploads. Repacking cut vertex storage by 55.9%. | [Count GPU allocations](skills/realism-lab/references/geometry.md) separately from file size. |
+| [The Orchard Line](https://dlcksghl159.github.io/realism-lab/line/) | [Follow the train through a bend](https://dlcksghl159.github.io/realism-lab/line/?tour=bridge) | [Linked motion and rolling wheels](skills/realism-lab/references/miniatures.md) |
+| [Rooftop Post](https://dlcksghl159.github.io/realism-lab/pixel/) | [Take over the courier’s run](https://dlcksghl159.github.io/realism-lab/pixel/?watch) | [Pixel cameras and ledges](skills/realism-lab/references/pixels.md) |
+| [The Lacquer Court](https://dlcksghl159.github.io/realism-lab/court/) | [Stop a duel between keys](https://dlcksghl159.github.io/realism-lab/studio/#exchange/0/0/120/154.5) | [Animation export](skills/realism-lab/references/skin.md) · [Godot and GLBs](https://github.com/dlcksghl159/realism-lab/releases/download/v0.12.0/court-kit.zip) |
+| [Moonwinder](https://dlcksghl159.github.io/realism-lab/moon/) | [Distract the owl one tick later](https://dlcksghl159.github.io/realism-lab/moonwinder.html?drop=83#bell) | [NPC memory](skills/realism-lab/references/actors.md) · [Animated GLBs](https://github.com/dlcksghl159/realism-lab/releases/download/v0.10.0/moonwinder-kit.zip) |
+| [Farwater](https://dlcksghl159.github.io/realism-lab/harbor/) | [Leave a boat before it turns](https://dlcksghl159.github.io/realism-lab/farwater.html#timing) | [Moving platforms](skills/realism-lab/references/platforms.md) · [Godot project](https://github.com/dlcksghl159/realism-lab/releases/download/v0.8.0/farwater-godot.zip) |
+| [Last Dispatch](https://dlcksghl159.github.io/realism-lab/route/) | [Keep an arrow off the parcel](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#loupe) | [HUD placement and text](skills/realism-lab/references/hud.md) |
+| [Morning Shift](https://dlcksghl159.github.io/realism-lab/play/) | [Count the drops already in the air](https://dlcksghl159.github.io/realism-lab/flow.html) | [Player timing and feedback](studies/play/input.md) |
 
-## Four more games to take apart
+## Research you can use
 
-| [![A clockwork beetle avoids an owl on a workbench](docs/media/moon/film.webp)](https://dlcksghl159.github.io/realism-lab/moon/) | [![A courier boards a boat to restore a beacon](docs/media/harbor/crossing.webp)](https://dlcksghl159.github.io/realism-lab/harbor/) |
-| --- | --- |
-| [**Moonwinder**](https://dlcksghl159.github.io/realism-lab/moon/) · [Film](https://dlcksghl159.github.io/realism-lab/moonwinder.html#film) · [Animated GLBs](https://github.com/dlcksghl159/realism-lab/releases/download/v0.10.0/moonwinder-kit.zip) | [**Farwater**](https://dlcksghl159.github.io/realism-lab/harbor/) · [Player view](https://dlcksghl159.github.io/realism-lab/farwater.html#run) · [Godot project](https://github.com/dlcksghl159/realism-lab/releases/download/v0.8.0/farwater-godot.zip) |
-| Wind three moons and escape. [Drop a bell one tick later](https://dlcksghl159.github.io/realism-lab/moonwinder.html?drop=83#bell), then try **No bell**. A distraction saved 32 of [576 scripted starts](studies/moon/timing.md) and lost 61. | Restore a light across the lake. [Change the camera](https://dlcksghl159.github.io/realism-lab/farwater.html#compare), then watch [a planted foot](studies/docks/gait.md) on a moving deck. |
+Search [700 notes](https://dlcksghl159.github.io/realism-lab/library/) from sources in nine languages. Start with [art direction](https://dlcksghl159.github.io/realism-lab/library/?q=art%20direction), [hitstop](https://dlcksghl159.github.io/realism-lab/library/?q=hitstop), [lighting](https://dlcksghl159.github.io/realism-lab/library/?topic=light) or [interface design](https://dlcksghl159.github.io/realism-lab/library/?topic=interface). From an installed skill folder, use `python scripts/notes.py "foot sliding"`.
 
-| [![A courier jumps a conveyor in Last Dispatch](docs/media/route/crossing.webp)](https://dlcksghl159.github.io/realism-lab/route/) | [![An espresso machine in Morning Shift](docs/media/play/bar.webp)](https://dlcksghl159.github.io/realism-lab/play/) |
-| --- | --- |
-| [**Last Dispatch**](https://dlcksghl159.github.io/realism-lab/route/) · [23 s replay](https://dlcksghl159.github.io/realism-lab/dispatch.html) | [**Morning Shift**](https://dlcksghl159.github.io/realism-lab/play/) · [14 s replay](https://dlcksghl159.github.io/realism-lab/media/play/first-pour.mp4) |
-| Carry the parcel. Beat your ghost. [Inspect two faint pixels](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#loupe) where the original arrow meets the cargo. | Stop the pump at 12 mL. Coffee in the air still counts. [Change the input clock](studies/play/input.md) or [inspect the machine](https://dlcksghl159.github.io/realism-lab/mesh.html). |
-
-## Did the blade miss at 144 Hz?
-
-[![A brass test arm sweeps over a target. The seven-point test reports a hit at 24 Hz and misses at 144 Hz.](docs/media/impact/arc.jpg)](https://dlcksghl159.github.io/realism-lab/arc/)
-
-[**Step through the swing**](https://dlcksghl159.github.io/realism-lab/arc/) · [Watch 26 seconds](https://dlcksghl159.github.io/realism-lab/arc/#film) · [Move the guard](https://dlcksghl159.github.io/realism-lab/arc/#parry) · [Try a missed warning](https://dlcksghl159.github.io/realism-lab/timing/)
-
-At 24 Hz the blade hits. At 144 Hz it misses. The test follows seven points along straight lines. The real edge turns. Slow the replay to see how the 24 Hz test gets the right answer by accident.
-
-In [197,640 scheduled swings](studies/impact/arc.md) that shortcut missed 8,232 contacts and invented 2,154. Following the rotation fixed both errors on this test set. [Try a moving target](studies/impact/space.md) or [measure the cost in a crowd](studies/impact/crowd.md).
-
-## What can the guard tell?
-
-| [![A battery behind bars. The silhouette is 67% visible, but all nine checks miss.](docs/media/watch/sight.jpg)](https://dlcksghl159.github.io/realism-lab/sight.html) | [![A knock follows two different paths with a 106 degree bearing gap.](docs/media/echo/doors.jpg)](https://dlcksghl159.github.io/realism-lab/echo.html) |
-| --- | --- |
-| [**Move the rails**](https://dlcksghl159.github.io/realism-lab/sight.html) · Switch Surface to Spread, then [close a door just before the alert](https://dlcksghl159.github.io/realism-lab/sight.html#timing). | [**Play the knock**](https://dlcksghl159.github.io/realism-lab/echo.html) · Change from five samples to three. The distance gets worse and the direction gets better. |
-| [Guard decisions and pursuit](studies/watch) | [Hearing and caption tests](studies/echo) |
-
-## Find a test for your game
-
-Search [400 field notes](https://dlcksghl159.github.io/realism-lab/library/) by symptom, source or topic. Try [hitstop](https://dlcksghl159.github.io/realism-lab/library/?q=hitstop), [sliding feet](https://dlcksghl159.github.io/realism-lab/library/?q=foot%20sliding) or [interface design](https://dlcksghl159.github.io/realism-lab/library/?topic=interface). Each note links a source to a test you can try and a guide in the skill.
-
-Check the review label. A paper abstract, a caption segment and a production report give different kinds of evidence. The [study index](studies) lists the experiments we ran ourselves.
+Each note links a source to an exercise, a guide and an example. The review label tells you whether we used a caption segment, an abstract, a technical guide or another kind of material. For measurements we made ourselves, open the [study index](studies). Each result belongs to its test conditions.
 
 <details>
-<summary>Find a test by symptom, from missing jumps to sliding reflections</summary>
+<summary>Find an experiment by symptom</summary>
 
 | Symptom | Reproduce it | Bring it into your game |
 | --- | --- | --- |
@@ -131,20 +115,23 @@ Check the review label. A paper abstract, a caption segment and a production rep
 
 </details>
 
-[Browse the 36 prompts](https://dlcksghl159.github.io/realism-lab/#guide) · [Study index](studies) · [Filter by topic](https://dlcksghl159.github.io/realism-lab/library/) · [Contribute a counterexample](CONTRIBUTING.md)
+## Run the examples locally
 
-## Run it locally
-
-From a clone, use Python 3.10+ and Node 22. The site is already built.
+The site is already built. Serve it with Python 3.10+ and [open the lab](http://127.0.0.1:4178/).
 
 ```sh
-npm ci
-npm run test:controls
-npm run test:angles
-python -S tools/check.py
 python tools/serve.py
 ```
 
-[Open locally](http://127.0.0.1:4178/) · [Rebuild The Lacquer Court](studies/court) · [Rebuild Moonwinder](studies/moon/workshop.md) · [Rebuild Farwater](studies/docks) · [Rebuild Last Dispatch](studies/route) · [Rebuild Morning Shift](studies/play) · [Releases](https://github.com/dlcksghl159/realism-lab/releases)
+For development use Node 22 and the locked dependencies. These checks run without starting a browser.
 
-Software and instructions are [MIT](LICENSE). Original writing, models and comparisons are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [credits and third-party licenses](ATTRIBUTION.md).
+```sh
+npm ci
+node tests/pixelgrid.mjs
+node tests/frame-samples.mjs
+python -S tools/check.py
+```
+
+[Build instructions](CONTRIBUTING.md) · [Report a problem](https://github.com/dlcksghl159/realism-lab/issues) · [Show a case where the advice fails](CONTRIBUTING.md#report) · [Releases](https://github.com/dlcksghl159/realism-lab/releases)
+
+Maintained by [@dlcksghl159](https://github.com/dlcksghl159) and [contributors](https://github.com/dlcksghl159/realism-lab/graphs/contributors). Code and agent instructions are [MIT](LICENSE). Original writing, artwork and comparisons are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [credits and third-party licenses](ATTRIBUTION.md).

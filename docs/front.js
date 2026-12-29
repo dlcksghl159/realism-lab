@@ -3,6 +3,151 @@ const $$ = (s) => [...document.querySelectorAll(s)]
 const repo = 'https://github.com/dlcksghl159/realism-lab/blob/main/'
 const guides = repo + 'skills/realism-lab/references/'
 const lessons = {
+  prototype: [
+    'First playable',
+    'What would you try twice?',
+    'Start with a decision the player can see. Give it a consequence and a quick way to make another attempt. Watch what changes on the second try.',
+    'Build a short playable challenge in this project. Give me two approaches, a clear result and a quick retry. Follow the existing art direction and controls. Show the opening, one mistake and a different way through.',
+    guides + 'genres.md',
+    'Start by genre',
+  ],
+  look: [
+    'Art direction',
+    'Where should I look next?',
+    'Name the mood and one action the player must notice. Try a different arrangement of light, silhouettes and negative space at the same playable camera.',
+    'Find two visual directions for the first encounter. Show both at play distance with the HUD on. Carry one through movement, a failure and the retry. Keep one counterexample where the other version works better.',
+    guides + 'direction.md',
+    'Compare two directions',
+  ],
+  screen: [
+    'Interface',
+    'What can I do right away?',
+    'Put one real decision and its cost on screen. Design its quiet, focused, pressed and unavailable states. Test a return from the next menu with a different device.',
+    'Build the first usable screen in my game. Show me the decision and its cost. Check focus, long text, one-handed navigation and the way back from an unavailable action. Capture the result at my smallest target size.',
+    'frame/',
+    'Inspect your own screen',
+  ],
+  tutorial: [
+    'Learning',
+    'Did the lesson transfer?',
+    'Give a new move a safe first use, a different second use and a reason to choose it. Remove the prompt and look for an easier way around the lesson.',
+    'Teach one action through the level layout. Build an unfamiliar follow-up without the hint and try to finish without using that action. Give me a short plan to test it with a new player.',
+    guides + 'teaching.md',
+    'Teach through play',
+  ],
+  pair: [
+    'Cooperation',
+    'What can only my partner do?',
+    'Give each player one useful observation and one action. Test the shared decision from both roles, including time spent waiting for the other player.',
+    'Sketch a two-player objective in this game. Give each role a meaningful action. Try it with voice muted, reverse the roles, then interrupt the partner carrying the essential item. State which checks need two people.',
+    guides + 'genres.md#cooperative-and-online-play',
+    'Compare both roles',
+  ],
+  speed: [
+    'Level layout',
+    'How far ahead can I see?',
+    'Trace the fastest approach from the earliest readable bend to the apex. Leave enough room to react, turn and recover. Try it again with a rival in front.',
+    'Build a bend that works at the fastest intended approach. Mark the first view of the exit, the last useful braking point and the line on a slower approach. Check the camera with tilt and zoom reduced.',
+    guides + 'genres.md#racing-and-vehicles',
+    'Measure an approach',
+  ],
+  snap: [
+    '2D cameras',
+    'Which position was rounded?',
+    'Run the character and camera at exactly the same speed. Round their positions separately, then round the final difference. Keep the collision path fixed.',
+    'Reproduce the wobble in my sprite camera. Hold a foot still on the screen. Compare rounding world positions with rounding after camera subtraction. Test a negative coordinate, a slow pan and a resize.',
+    'pixel/#study',
+    'Try all four grids',
+  ],
+  edge: [
+    'Traversal',
+    'Was the jump still possible?',
+    'Check where a foot is drawn, where it is supported and when the camera reveals the landing. Repeat from a stop and at full speed.',
+    'Test a short and a held jump on the tightest gap. Mark the takeoff window and try both ends from rest and at full speed. Report the input conditions each hint assumes.',
+    'pixel/?auto&full&marks&pace=.7',
+    'Run with takeoff markers',
+  ],
+  stamp: [
+    'Readability',
+    'Can one pixel do the job?',
+    'Change the backing behind a small icon. Keep its center fixed, then shrink the frame and move the sampling grid one pixel. A useful outline can disappear.',
+    'Compare my pickup with no border and two outline widths. Try full size and half size over the brightest frame. Explain what the measured contrast can tell us and what still needs a player.',
+    'frame/',
+    'Try three outlines',
+  ],
+  tiles: [
+    '2D rendering',
+    'Who owns the last pixel?',
+    'Check whether two tiles agree on their shared edge when the camera pans left. Inspect the atlas border, the render scale and texture filtering separately.',
+    'Trace one seam through the tile draw, atlas border and final display scale. Check a negative world position and the smallest zoom. Preserve the collision grid and show where the gap first appears.',
+    guides + 'pixels.md',
+    'Inspect the pixel grid',
+  ],
+  attachment: [
+    'Sprite animation',
+    'Does the bag belong to the pose?',
+    'Check whether the arm, accessory and shadow follow different rounding or interpolation rules. Flip direction on the frame that changes the stance.',
+    'Attach my accessory to a named anchor in each sprite pose. Compare walking, turning, landing and a mirrored frame at two zoom levels. Mark the largest unintended separation.',
+    guides + 'pixels.md',
+    'Keep parts together',
+  ],
+  hint: [
+    'Touch layout',
+    'Can both thumbs stay down?',
+    'Touch movement and jump at the same time while approaching a ledge. Leave room for large captions, then change the device orientation during a hold.',
+    'Give the touch layout a safe view of the next landing. Check two touches in both orders, a canceled gesture, a resize during a jump and a held button on resume.',
+    guides + 'controls.md',
+    'Check the input path',
+  ],
+  first: [
+    'Puzzle design',
+    'Can I win without it?',
+    'Remove the mechanic you meant to teach from the legal moves. Look for a winning route, count the remaining exits and inspect the easiest shortcut.',
+    'Check one puzzle with and without its main mechanic. Find the shortest solution, an unintended shortcut and any reachable dead end. Keep the intended difficulty explicit when revising the opening.',
+    repo + 'studies/line/puzzles.md',
+    'Inspect 12 openings',
+  ],
+  target: [
+    'Picking',
+    'Who gets the tap?',
+    'A larger target accepts extra presses, including ones aimed at its neighbor. Compare what happens when no object is intended and when one is clearly visible.',
+    'Replay direct taps, near misses and deliberate gaps on my busiest layout. Count wrong actions separately from no action. Reverse candidate order and vary the cost of a wrong choice.',
+    'pick/',
+    'Test crowded targets',
+  ],
+  costs: [
+    'Interaction cost',
+    'Is one big control enough?',
+    'If a wagon, its icon and a rail all mean the same action, give the player a single choice. Test the same rule where a wrong move is expensive to reverse.',
+    'Compare the actual selectable object and a larger region for this action. Count correct, wrong and missed choices under the same offsets. Show where increasing the cost of a wrong tap reverses the decision.',
+    'orchard/#study',
+    'Change the cost of a mistake',
+  ],
+  markers: [
+    'Animation events',
+    'What happened between frames?',
+    'Run the move faster than the interval between its cues. Collect the markers crossed by the time span. Test pause, a reverse seek and a second loop.',
+    'Trigger my movement cues exactly once through slow frames and a speed change. Compare the old and new event traces, including seek, resume and an interrupted animation.',
+    repo + 'studies/line/events.md',
+    'Count the missing cues',
+  ],
+  undo: [
+    'Turn history',
+    'When is a move final?',
+    'Separate the committed board from the animation showing the change. Interrupt at the start, middle and end. Verify both the current state and the next legal action.',
+    'Add undo and redo for one real move. Interrupt during animation, branch after undo and restart from a checkpoint. Verify board state, currency, turn counter and one-time effects.',
+    guides + 'history.md',
+    'Check a turn and a save',
+  ],
+  rails: [
+    'Linked motion',
+    'Can both axles follow the track?',
+    'Two wheel sets on a rigid frame have a fixed separation. Fit the chord on a tight turn and verify each wheel against the surface of its own rail.',
+    'Track both axles and the connecting rod on my tightest curve. Measure slip and contact at speed, then reverse across the join. Keep the real mesh and the collision proxy separate.',
+    guides + 'miniatures.md',
+    'Test linked parts',
+  ],
+
   controls: null,
   interrupt: [
     'Feedback',
@@ -312,7 +457,7 @@ function openLesson(id, link = false, scroll = true) {
   $('#question').textContent = title
   $('#answer').textContent = answer
   $('#prompt').textContent = id === 'controls' ? initial : '$realism-lab ' + prompt
-  $('#more').firstChild.textContent = label + ' '
+  $('#more span').textContent = label
   $('#more').href = href
   $('[data-copy=prompt] span').textContent = 'Copy prompt'
   if (link) {
@@ -330,7 +475,8 @@ function openLesson(id, link = false, scroll = true) {
   }
 }
 for (const button of $$('[data-page]')) button.onclick = () => openLesson(button.dataset.page, true)
-openLesson(new URLSearchParams(location.search).get('guide') || 'controls')
+const requested = new URLSearchParams(location.search).get('guide')
+openLesson(order.includes(requested) ? requested : 'prototype')
 for (const button of $$('[data-look]'))
   button.onclick = async () => {
     const name = button.dataset.look
@@ -341,8 +487,8 @@ for (const button of $$('[data-look]'))
       $('#showcase').dataset.mode = name
       $('#description').textContent =
         name === 'basic'
-          ? 'Before. The glove is locked to the sword and the wrist folds back.'
-          : 'After. The glove turns on the grip and the cuff follows the forearm.'
+          ? 'Off. Eight rendering effects are disabled. Notice the even light under the train.'
+          : 'On. Look below the wheels, at the finish on the tank and in the water.'
     } catch {
       if (button.getAttribute('aria-pressed') !== 'true') return
       const shown = $('#showcase').dataset.mode || 'studio'
@@ -369,16 +515,58 @@ for (const button of $$('[data-copy]')) {
       caption.textContent = 'Text selected. Use Copy.'
     }
     timer = setTimeout(() => {
-      caption.textContent = label
+      if (caption.textContent === 'Copied' || caption.textContent === 'Text selected. Use Copy.')
+        caption.textContent =
+          button.dataset.copy === 'command' &&
+          $('[data-install=terminal]').getAttribute('aria-pressed') === 'true'
+            ? 'Copy command'
+            : label
     }, 2400)
   }
 }
+const codexCommand = $('#command').textContent.trim().replace(/\s+/g, ' ')
+const codexHelp = $('#method').textContent
+$('#command').textContent = codexCommand
+for (const button of $$('[data-install]'))
+  button.onclick = () => {
+    const cli = button.dataset.install === 'terminal'
+    for (const el of $$('[data-install]')) el.setAttribute('aria-pressed', String(el === button))
+    $('#command').textContent = cli
+      ? 'npx skills add dlcksghl159/realism-lab/skills/realism-lab --agent codex'
+      : codexCommand
+    $('#method').textContent = cli
+      ? 'Run from your project root with Node 22.20 or later. Change the agent flag for another client.'
+      : codexHelp
+    $('[data-copy=command] span').textContent = cli ? 'Copy command' : 'Copy install prompt'
+  }
 const modal = $('dialog'),
   video = $('video')
+const cc = $('#cc')
+const subtitle = $('video track')
+function showCaptionSetting() {
+  cc.setAttribute('aria-pressed', String(subtitle.track?.mode === 'showing'))
+}
+if (subtitle.track && video.textTracks && subtitle.readyState !== 3) {
+  cc.hidden = false
+  cc.onclick = () => {
+    subtitle.track.mode = subtitle.track.mode === 'showing' ? 'disabled' : 'showing'
+    showCaptionSetting()
+  }
+  video.textTracks.addEventListener('change', showCaptionSetting)
+  subtitle.addEventListener('error', () => {
+    cc.hidden = true
+    $('#problem').hidden = false
+  })
+  showCaptionSetting()
+}
+video.addEventListener('error', () => {
+  if (modal.open && video.getAttribute('src')) $('#problem').hidden = false
+})
 $('.watch').onclick = (event) => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || !modal.showModal) return
   event.preventDefault()
   modal.showModal()
+  $('#problem').hidden = !cc.hidden
   video.src = event.currentTarget.href
   video.play().catch(() => {})
 }
@@ -391,3 +579,26 @@ modal.onclose = () => {
   video.removeAttribute('src')
   video.load()
 }
+// A scrollable shelf keeps all seven links reachable with touch, keyboard or a pointer.
+const rail = $('#rail')
+const ends = () => {
+  $('#back').setAttribute('aria-disabled', String(rail.scrollLeft < 2))
+  $('#forward').setAttribute(
+    'aria-disabled',
+    String(rail.scrollWidth - rail.clientWidth - rail.scrollLeft <= 2),
+  )
+}
+const games = $$('.game')
+function browse(step) {
+  const pitch = games[1].offsetLeft - games[0].offsetLeft
+  const count = Math.max(1, Math.floor(rail.clientWidth / pitch))
+  rail.scrollBy({
+    left: step * count * pitch,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+  })
+}
+$('#back').onclick = () => browse(-1)
+$('#forward').onclick = () => browse(1)
+rail.addEventListener('scroll', ends, { passive: true })
+new ResizeObserver(ends).observe(rail)
+ends()

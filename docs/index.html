@@ -3,23 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Realism Lab · Build 3D games that feel real</title>
+    <title>Realism Lab · An open skill for game development</title>
     <meta
       name="description"
-      content="An open agent skill for 3D games. Play five games and try fixes for movement, animation, camera, UI, sound and lighting."
+      content="Build and test 2D and 3D games with one open agent skill. Play seven games, compare frames and explore 700 research notes."
     />
     <meta name="theme-color" content="#10110f" />
     <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/" />
     <meta property="og:url" content="https://dlcksghl159.github.io/realism-lab/" />
-    <meta property="og:title" content="Realism Lab · An open skill for building 3D games" />
+    <meta property="og:title" content="Realism Lab · An open skill for building 2D and 3D games" />
     <meta property="og:type" content="website" />
     <meta
       property="og:description"
-      content="Parry a blade, replay the same move and fix the contact. Explore five playable games and bring the tests into your own project."
+      content="Play a miniature railway puzzle or run across the rooftops. Bring the controls, camera, UI and lighting tests into your own game."
     />
     <meta
       property="og:image"
-      content="https://dlcksghl159.github.io/realism-lab/media/court/realism-lab.jpg"
+      content="https://dlcksghl159.github.io/realism-lab/media/line/realism-lab.jpg"
     />
     <meta property="og:image:width" content="1600" />
     <meta property="og:image:height" content="800" />
@@ -36,7 +36,7 @@
         location.replace('lab.html' + location.search + location.hash)
       }
     </script>
-    <link rel="preload" href="fonts/barlow.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="front.css" />
     <script type="module" src="front.js"></script>
@@ -66,7 +66,7 @@
     <header class="frame">
       <a class="wordmark" href="#top"><img src="mark.svg" width="37" height="37" alt="" />Realism Lab</a>
       <nav aria-label="Main">
-        <a href="#guide">Field guide</a><a href="#experiments">Experiments</a
+        <a href="#games">Games</a><a href="#guide">Field guide</a><a href="#experiments">Experiments</a
         ><a href="library/">Library</a>
       </nav>
       <div class="links">
@@ -78,21 +78,21 @@
       </div>
     </header>
     <main>
-      <section id="showcase" aria-label="The Lacquer Court grip comparison">
+      <section id="showcase" aria-label="The Orchard Line rendering comparison">
         <div class="room">
           <img
             id="studio"
-            src="media/court/cover.webp"
-            width="2240"
-            height="1260"
+            src="media/line/cover.webp"
+            width="1600"
+            height="900"
             fetchpriority="high"
-            alt="Heron raises a sword in a maple courtyard. The glove turns around the grip as the blade rises."
+            alt="A green steam train crosses a bridge beside an apple orchard."
           />
           <img
             id="basic"
-            src="media/court/rigid.webp"
-            width="2240"
-            height="1260"
+            src="media/line/base.webp"
+            width="1600"
+            height="900"
             fetchpriority="low"
             alt=""
             aria-hidden="true"
@@ -101,48 +101,158 @@
         <div class="frame stage">
           <div class="headline">
             <p class="eyebrow"><i></i> Open source agent skill</p>
-            <h1>Build 3D games<br />that <em>feel real.</em></h1>
+            <h1>Build games<br />that <em>feel real.</em></h1>
             <p class="intro">
-              Give your coding agent a field guide to controls, cameras, animation and light. Try it in
-              five playable games.
+              Give your coding agent a field guide to 2D and 3D games. Build a playable scene, then test
+              the controls, camera, UI and lighting.
             </p>
             <div class="row">
-              <a class="primary btn" href="court/"
-                ><svg><use href="#triangle" /></svg>Play the duel</a
+              <a class="primary btn" href="line/"
+                ><svg><use href="#triangle" /></svg>Play The Orchard Line</a
               >
-              <a class="watch" href="media/court/duel.mp4"><span>Watch film</span><small>0:37</small></a>
+              <a class="watch" href="orchard/film.mp4"><span>Watch film</span><small>0:53</small></a>
             </div>
           </div>
-          <div class="switch" role="group" aria-label="Compare two grips on the same sword">
-            <span>Sword grip</span>
+          <div class="switch" role="group" aria-label="Switch eight rendering effects together">
+            <a class="inspect" href="orchard/"
+              >Eight effects <svg aria-hidden="true"><use href="#out" /></svg
+            ></a>
             <div>
               <button
                 data-look="basic"
                 aria-pressed="false"
-                aria-label="Show the grip before the wrist fix"
+                aria-label="Show the base render without the eight effects"
               >
-                Before</button
+                Off</button
               ><button
                 data-look="studio"
                 aria-pressed="true"
-                aria-label="Show the grip after the wrist fix"
+                aria-label="Show the final render with all eight effects"
               >
-                After
+                On
               </button>
             </div>
           </div>
         </div>
         <span class="sr" id="description" role="status"></span>
       </section>
+      <section id="games" class="frame" aria-labelledby="arcade">
+        <div class="section-title">
+          <div>
+            <h2 id="arcade">Seven games to play</h2>
+            <p>Try them in your browser. No install needed.</p>
+          </div>
+          <div role="group" class="browse" aria-label="Browse games">
+            <button
+              type="button"
+              id="back"
+              aria-label="Previous games"
+              aria-controls="rail"
+              aria-disabled="true"
+            >
+              <svg aria-hidden="true"><use href="#next" /></svg>
+            </button>
+            <button type="button" id="forward" aria-label="Next games" aria-controls="rail">
+              <svg aria-hidden="true"><use href="#next" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="rail" id="rail">
+          <a class="game" href="line/">
+            <div class="still">
+              <img src="media/line/crossing.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>The Orchard Line</h3>
+            <p>Railway puzzle<i aria-hidden="true"></i>Route the cargo</p>
+          </a>
+          <a class="game" href="pixel/">
+            <div class="still">
+              <img src="pixel/postcard.png" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>Rooftop Post</h3>
+            <p>Pixel platformer<i aria-hidden="true"></i>Deliver three letters</p>
+          </a>
+          <a class="game" href="court/">
+            <div class="still">
+              <img src="media/line/exchange.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>The Lacquer Court</h3>
+            <p>Sword duel<i aria-hidden="true"></i>Parry a cut</p>
+          </a>
+          <a class="game" href="moon/">
+            <div class="still">
+              <img src="media/line/moon.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>Moonwinder</h3>
+            <p>Clockwork stealth<i aria-hidden="true"></i>Trick the owl</p>
+          </a>
+          <a class="game" href="harbor/">
+            <div class="still">
+              <img src="media/line/ferry.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>Farwater</h3>
+            <p>Island traversal<i aria-hidden="true"></i>Light the beacon</p>
+          </a>
+          <a class="game" href="route/">
+            <div class="still">
+              <img src="media/line/courier.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>Last Dispatch</h3>
+            <p>Time trial<i aria-hidden="true"></i>Race your ghost</p>
+          </a>
+          <a class="game" href="play/">
+            <div class="still">
+              <img src="media/line/pour.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>Morning Shift</h3>
+            <p>Timing game<i aria-hidden="true"></i>Stop the pump</p>
+          </a>
+        </div>
+      </section>
       <section id="guide" class="frame block">
         <div class="label"><b>01</b> Field guide</div>
         <div class="section-title">
-          <h2>What feels off?</h2>
-          <p>Pick a problem and copy a prompt into your project.</p>
+          <h2>What are you making?</h2>
+          <p>Pick a task and copy a prompt for your project.</p>
         </div>
         <div class="guide-body">
           <div class="lesson-choices">
             <div role="group" class="topics" aria-label="Choose a topic">
+              <button data-topic="design" aria-pressed="false" aria-controls="symptoms">
+                Start here
+              </button>
+              <button data-topic="paper" aria-pressed="false" aria-controls="symptoms">
+                2D &amp; sprites
+              </button>
+              <button data-topic="yard" aria-pressed="false" aria-controls="symptoms">Puzzles</button>
               <button data-topic="play" aria-pressed="true" aria-controls="symptoms">Gameplay</button>
               <button data-topic="ui" aria-pressed="false" aria-controls="symptoms">
                 Camera &amp; UI
@@ -154,12 +264,187 @@
               <button data-topic="npc" aria-pressed="false" aria-controls="symptoms">NPCs</button>
               <button data-topic="combat" aria-pressed="false" aria-controls="symptoms">Combat</button>
             </div>
-            <div
-              class="directory"
-              id="symptoms"
-              role="group"
-              aria-label="Common game development problems"
-            >
+            <div class="directory" id="symptoms" role="group" aria-label="Things to build or improve">
+              <button
+                data-page="prototype"
+                data-group="design"
+                data-still="line/crossing"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Build a small game.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="look"
+                data-group="design"
+                data-still="line/mill"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Find an art direction.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="screen"
+                data-group="design"
+                data-still="line/inspector"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Design the first screen.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="tutorial"
+                data-group="design"
+                data-still="line/rail"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Teach one move.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="pair"
+                data-group="design"
+                data-still="line/exchange"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Design a co-op task.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="speed"
+                data-group="design"
+                data-still="route/crossing"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Build a fast corner.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="snap"
+                data-group="paper"
+                data-still="line/pixel"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A sprite jitters during a pan.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="edge"
+                data-group="paper"
+                data-still="line/pixel"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                I miss the edge of a roof.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="stamp"
+                data-group="paper"
+                data-still="line/inspector"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A pickup fades into the sky.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="tiles"
+                data-group="paper"
+                data-still="line/creek"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                The tiles have seams.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="attachment"
+                data-group="paper"
+                data-still="line/pixel"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                An accessory shakes loose.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="hint"
+                data-group="paper"
+                data-still="line/courier"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                The controls hide a landing.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="first"
+                data-group="yard"
+                data-still="line/rail"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Players skip the lesson.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="target"
+                data-group="yard"
+                data-still="line/pick"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A tap selects the wrong item.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="costs"
+                data-group="yard"
+                data-still="line/crossing"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                The target is too small.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="markers"
+                data-group="yard"
+                data-still="line/gear"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A fast move loses its sound.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="undo"
+                data-group="yard"
+                data-still="line/mill"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Undo repeats a reward.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="rails"
+                data-group="yard"
+                data-still="line/gear"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                The wheels slide on a curve.<svg><use href="#next" /></svg>
+              </button>
               <button
                 data-page="controls"
                 data-group="play"
@@ -515,18 +800,23 @@
                 A late guard saves me.<svg><use href="#next" /></svg>
               </button>
             </div>
-            <img
-              id="lesson-frame"
-              width="1920"
-              height="1080"
-              alt=""
-              src="media/route/crossing.webp"
-              loading="lazy"
-            />
+            <form class="lookup" method="get" action="library/" role="search">
+              <label for="search">Search 700 field notes</label>
+              <div>
+                <input
+                  id="search"
+                  type="search"
+                  name="q"
+                  placeholder="Try hitstop or art direction"
+                /><button aria-label="Search the library">
+                  <svg aria-hidden="true"><use href="#next" /></svg>
+                </button>
+              </div>
+            </form>
           </div>
           <article aria-live="polite" id="recipe">
             <div class="recipe-title">
-              <span id="chapter">Controls</span><span id="place">01 / 36</span>
+              <span id="chapter">Controls</span><span id="place">19 / 54</span>
             </div>
             <h3 id="question">Where did the press go?</h3>
             <p id="answer">
@@ -546,7 +836,13 @@
               id="more"
               class="text-link"
               href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/handling.md"
-              >Inspect the jump tests <svg><use href="#out" /></svg
+              ><img
+                id="lesson-frame"
+                width="1920"
+                height="1080"
+                alt=""
+                src="media/route/crossing.webp"
+                loading="lazy" /><span>Inspect the jump tests</span><svg><use href="#out" /></svg
             ></a>
           </article>
         </div>
@@ -565,6 +861,62 @@
           ></a>
         </div>
         <div class="cases">
+          <a class="feature" href="orchard/"
+            ><div class="thumbnail">
+              <img
+                src="media/line/creek.webp"
+                alt="The engine and its reflection over the mill stream."
+                loading="lazy"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>The light under the bridge</h3>
+            <p>
+              Drag a divider across the river. Turn reflections on and off, then inspect five more
+              changes on the railway.
+            </p></a
+          >
+          <a class="feature" href="frame/"
+            ><div class="thumbnail">
+              <img
+                src="media/line/inspector.webp"
+                alt="The contrast inspector sampling a pale envelope on the skyline."
+                loading="lazy"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Open a frame of your own</h3>
+            <p>
+              Inspect an outline at half size, then try the same test on two of your own screenshots.
+              Your images stay on this device.
+            </p></a
+          >
+          <a class="feature" href="pick/"
+            ><div class="thumbnail">
+              <img
+                src="pick/cover.webp"
+                alt="Two selection areas overlap on an island map."
+                loading="lazy"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Who gets the tap?</h3>
+            <p>
+              Try to hit a small island, then find a moving target through a gap. See how many accidental
+              taps each rule accepts.
+            </p></a
+          >
+          <a class="feature" href="pixel/#study"
+            ><div class="thumbnail">
+              <img
+                src="pixel/postcard.png"
+                alt="A white cat crossing a gap between two tiled roofs."
+                loading="lazy"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>A one-pixel wobble</h3>
+            <p>
+              Freeze the stride and change the way the camera rounds positions. Watch the courier’s
+              buckle against a fixed guide.
+            </p></a
+          >
           <a class="feature" href="duel/">
             <div class="thumbnail">
               <img
@@ -899,16 +1251,22 @@
       <section id="install" class="frame block">
         <div>
           <div class="label"><b>03</b> Install</div>
-          <h2>Take it into <br />your game.</h2>
+          <h2>Use it in <br />your game.</h2>
           <p>
-            Use the skill in your project or read the
+            One skill folder. The examples stay here. You can also browse the
             <a href="https://github.com/dlcksghl159/realism-lab/tree/main/skills/realism-lab/references"
-              >guides on their own</a
+              >43 guides online</a
             >.
           </p>
         </div>
         <div class="install-copy">
-          <h3>Paste this into Codex</h3>
+          <div role="group" class="installer" aria-label="Installation method">
+            <button data-install="codex" aria-pressed="true" aria-controls="command">Codex</button>
+            <button data-install="terminal" aria-pressed="false" aria-controls="command">
+              Terminal
+            </button>
+          </div>
+          <p id="method">Paste this request into Codex to install the skill from GitHub.</p>
           <div class="snippet">
             <code id="command"
               >$skill-installer install
@@ -941,22 +1299,27 @@
         >GitHub <svg><use href="#out" /></svg
       ></a>
     </footer>
-    <dialog aria-label="The Lacquer Court film">
+    <dialog aria-label="The Orchard Line film">
       <div>
-        <strong>The Lacquer Court</strong><button id="dismiss" aria-label="Close film">×</button>
+        <strong>The Orchard Line</strong
+        ><button id="cc" aria-label="English captions" aria-pressed="false" hidden>CC</button
+        ><button id="dismiss" aria-label="Close film">×</button>
       </div>
       <video
         controls
         playsinline
         preload="none"
-        aria-label="Two guards trade three points. Compare the wrist, elbow and blade contact before and after."
-        poster="media/court/film.webp"
+        aria-label="Follow a tiny train through the orchard, play a move and compare four lighting changes."
+        poster="orchard/crossing.webp"
       >
-        <track kind="captions" srclang="en" default src="media/court/duel.vtt" label="English" />
+        <track kind="captions" srclang="en" default src="orchard/film.vtt" label="English" />
       </video>
+      <p id="problem" role="status" hidden>
+        <a class="text-link" href="orchard/#film">Open the film and transcript ↗</a>
+      </p>
       <div>
-        <a class="text-link" href="duel/">Inspect the hit</a
-        ><a class="text-link" href="court/"
+        <a class="text-link" href="orchard/">Compare the frames</a
+        ><a class="text-link" href="line/"
           >Play it <svg><use href="#next" /></svg
         ></a>
       </div>
