@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#12201a" />
+    <meta
+      name="description"
+      content="A small 3D wildlife photography game. Frame a kingfisher, follow its dive and bring home a set of photographs."
+    />
+    <title>Reedlight · A field camera game</title>
+    <link rel="icon" href="crest.svg" />
+    <link rel="stylesheet" href="camera.css" />
+    <script type="module" src="game.js"></script>
+  </head>
+  <body data-page="loading">
+    <!-- icons -->
+    <main id="app" aria-label="Reedlight">
+      <canvas
+        id="scene"
+        tabindex="0"
+        aria-label="Viewfinder. Drag to aim or use arrow keys. Zoom with plus and minus. Space takes a photo."
+      ></canvas>
+      <div class="shade"></div>
+      <div class="grid" id="thirds" hidden><i></i><i></i><i></i><i></i></div>
+      <div class="brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <header class="bar">
+        <div class="name">
+          <svg><use href="#i-seal" /></svg>Reedlight
+        </div>
+        <div class="tools">
+          <button
+            class="icon toggle"
+            id="audio"
+            aria-label="Sound"
+            aria-pressed="false"
+            title="Sound (M)"
+          >
+            <svg><use href="#i-off" /></svg>
+          </button>
+          <button
+            class="icon toggle"
+            id="guides"
+            aria-label="Composition grid"
+            aria-pressed="false"
+            title="Composition grid (G)"
+          >
+            <svg><use href="#i-grid" /></svg>
+          </button>
+          <button
+            class="icon"
+            id="help"
+            aria-label="Controls and settings"
+            title="Controls and settings (?)"
+          >
+            <svg><use href="#i-info" /></svg>
+          </button>
+          <button class="album" id="album" aria-label="Field journal">
+            <svg><use href="#i-photos" /></svg><span>Journal</span><b id="tally">0 / 3</b>
+          </button>
+        </div>
+      </header>
+      <div class="request">
+        <div class="kicker"><i></i><span id="index">Field note 01</span></div>
+        <h1 id="assignment">Portrait</h1>
+        <p id="brief">Frame an open eye and the whole bill on the perch.</p>
+        <div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+      </div>
+      <button id="last" hidden aria-label="Open latest photograph">
+        <img alt="" /><svg><use href="#i-photos" /></svg>
+      </button>
+      <div class="lower">
+        <div class="message">
+          <span id="pending" role="status" hidden>Saving…</span><span id="now"></span
+          ><span id="hint"></span>
+        </div>
+        <div id="timeline" hidden>
+          <button id="jump" aria-label="Jump near the assignment" title="Jump near the assignment (T)">
+            <svg><use href="#i-flag" /></svg><span>Approach</span>
+          </button>
+          <button id="prev" aria-label="Step back 10 milliseconds">
+            <svg><use href="#i-prev" /></svg>
+          </button>
+          <input
+            id="position"
+            type="range"
+            min="0"
+            max="11199"
+            value="100"
+            step="1"
+            aria-label="Time in the bird's flight cycle"
+          />
+          <output for="position" id="moment">0.100 s</output>
+          <button id="next" aria-label="Step forward 10 milliseconds">
+            <svg><use href="#i-next" /></svg>
+          </button>
+        </div>
+        <div class="rack">
+          <div class="zoom">
+            <button id="out" aria-label="Zoom out" title="Zoom out (−)">
+              <svg><use href="#i-minus" /></svg>
+            </button>
+            <div>
+              <output for="lens" id="focal">235 mm</output
+              ><input
+                id="lens"
+                type="range"
+                min="53"
+                max="399"
+                step="1"
+                value="235"
+                aria-label="Lens in millimeters"
+              />
+            </div>
+            <button id="in" aria-label="Zoom in" title="Zoom in (+)">
+              <svg><use href="#i-add" /></svg>
+            </button>
+          </div>
+          <div class="shutter">
+            <button id="snap" aria-label="Take a photo" title="Take a photo (Space)">
+              <i
+                ><svg><use href="#i-snap" /></svg
+              ></i>
+            </button>
+          </div>
+          <div class="field">
+            <button id="find" title="Find the bird (F)" aria-label="Find the bird">
+              <svg><use href="#i-focus" /></svg><span>Find</span>
+            </button>
+            <button id="slow" aria-label="Quarter speed" title="Quarter speed (S)" aria-pressed="false">
+              <b>¼×</b><span>Slow</span>
+            </button>
+            <button id="pause" title="Freeze time (P)" aria-label="Freeze time" aria-pressed="false">
+              <svg><use href="#i-pause" /></svg><span>Freeze</span>
+            </button>
+          </div>
+        </div>
+        <small id="how">Drag to aim · Scroll to zoom · Space to shoot</small>
+      </div>
+      <div class="flash" id="flash" hidden></div>
+    </main>
+
+    <dialog id="manual" aria-labelledby="help-title">
+      <div class="paper">
+        <div class="top">
+          <span class="stamp">Field guide</span
+          ><button class="icon close" aria-label="Close controls">
+            <svg><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <h2 id="help-title">Photograph the kingfisher</h2>
+        <p>
+          Take three photographs in any order. The bird repeats its flight. Slow down or freeze the scene
+          at any time, then move the time slider for a precise shot.
+        </p>
+        <dl>
+          <dt>Aim</dt>
+          <dd>
+            Drag, use arrow keys or move the right stick. <kbd>F</kbd> finds the bird.
+            <kbd>R</kbd> returns to the branch.
+          </dd>
+          <dt>Zoom</dt>
+          <dd>Pinch, scroll, press <kbd>−</kbd> or <kbd>+</kbd>, or use the triggers.</dd>
+          <dt>Shoot</dt>
+          <dd>Tap the shutter, press <kbd>Space</kbd> or use the bottom face button.</dd>
+          <dt>Time</dt>
+          <dd>
+            <kbd>P</kbd> freezes or resumes. <kbd>S</kbd> toggles quarter speed. While frozen,
+            <kbd>T</kbd> jumps near the shot you are tracking. <kbd>,</kbd> and <kbd>.</kbd> step 10 ms.
+          </dd>
+          <dt>Camera</dt>
+          <dd>
+            Hold <kbd>Shift</kbd> for finer keyboard turns. <kbd>G</kbd> toggles the grid.
+            <kbd>M</kbd> toggles sound. <kbd>J</kbd> opens the journal.
+          </dd>
+          <dt>Gamepad</dt>
+          <dd>
+            Left face button to find, top to freeze, right to slow. While frozen, press the right stick
+            to jump near the action and a shoulder button to step. Menu opens the journal. View opens
+            this guide. Use the D-pad and bottom button in menus.
+          </dd>
+        </dl>
+        <label class="check"><input type="checkbox" id="grid-pref" /> Show composition grid</label>
+        <label class="check"><input type="checkbox" id="steady" /> Reduce motion and start frozen</label>
+        <label class="check"><input type="checkbox" id="lite" /> Lighter rendering</label>
+        <button class="outline" id="home">Return to the branch</button>
+        <div class="foot">
+          <a href="bench.html"
+            >Compare the rendering <svg><use href="#i-exit" /></svg></a
+          ><button class="primary close">Back to camera</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="book" aria-labelledby="album-title">
+      <div class="paper">
+        <div class="top">
+          <span class="stamp">Reedlight</span
+          ><button class="icon close" aria-label="Close field journal">
+            <svg><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <h2 id="album-title">Field journal</h2>
+        <p id="summary">Take the first three photographs in any order. Waterline is a bonus.</p>
+        <div id="collection"></div>
+        <div class="recent" id="recent" hidden>
+          <img id="preview" alt="Your photograph" />
+          <div>
+            <span class="stamp" id="label">Last photograph</span><strong id="shot-name"></strong>
+            <p id="details"></p>
+            <a class="download" id="save" download
+              ><svg><use href="#i-save" /></svg>Save PNG</a
+            >
+          </div>
+        </div>
+        <div class="privacy">
+          <p id="privacy">Only your latest photo and first match for each entry stay in this browser.</p>
+          <button id="forget" hidden>Clear journal</button>
+        </div>
+        <div class="foot">
+          <button class="outline" id="sheet" disabled>
+            <svg><use href="#i-sheet" /></svg>Save contact sheet</button
+          ><button class="primary close">Back to camera</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="wait" role="status">
+      <svg><use href="#i-seal" /></svg><strong>Reedlight</strong>
+      <span id="wait-note">Preparing the field camera…</span>
+      <a hidden href="../teahouse/" id="fallback">Try another study</a>
+      <noscript>Enable JavaScript to use this camera.</noscript>
+    </div>
+  </body>
+</html>

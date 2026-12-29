@@ -1,0 +1,2 @@
+/*! Realism Lab | MIT | Includes Three.js (../live/THREE-LICENSE.txt) */
+if(typeof OffscreenCanvas<"u"){let e=new OffscreenCanvas(1,1);e.convertToBlob&&e.getContext("bitmaprenderer")&&postMessage({ready:!0})}self.onmessage=async e=>{let{id:s,image:a}=e.data,n;try{let t=new OffscreenCanvas(a.width,a.height);t.getContext("bitmaprenderer").transferFromImageBitmap(a),n=await t.convertToBlob({type:"image/png"})}catch{n=null}finally{a.close(),postMessage({id:s,blob:n})}};

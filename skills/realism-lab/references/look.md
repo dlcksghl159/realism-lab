@@ -90,4 +90,19 @@ The same operations are in [GDScript](../scripts/look.gd) and [C#](../scripts/Lo
 - If you poll a controller, the next reading cannot tell you exactly when a change happened. Decide how to handle a long gap. Holding the old rate, using the new one retroactively and limiting catch-up each have costs. Record raw readings separately from the rendered path. On focus loss clear pending movement, stop the rate and explicitly rearm on return.
 - Check a held turn, an equal-distance drag, a reversal at the pitch stop and a shutter between two updates at several refresh rates. Include a second touch, an interrupted zoom and a second attempt with the controls remapped. Test a digital or step alternative and a steady camera with reduced motion. Keep a player judgment separate from the arithmetic.
 
+## Keep the center of a pinch still
+
+Two fingers can move in opposite directions while their midpoint stays fixed. If the input layer sends two events and the first event changes the focal length, adding half of each displacement at its own gain can move the camera. Check both event orders. Include a pinch close to a zoom stop.
+
+For a rectilinear view near its center, measure the finger midpoint relative to the viewport center in the same units before and after the event. Let `old` and `next` be those two signed offsets along one axis. After setting the **clamped** zoom, the content drag in new screen units is
+
+```text
+ratio = tan(oldFov / 2) / tan(newFov / 2)
+drag = next - old * ratio
+```
+
+Apply the same equation on the other axis. This maps the old offset into the new lens before taking the difference. With a fixed sensor the ratio is also new focal length divided by old focal length. Convert the drag through the new screen gain, with the sign appropriate for moving content. A world-space anchor and a ray through the new pixel are more appropriate for a wide field, oblique board or constrained camera. Rebase when a finger lifts, the viewport changes or gesture ownership moves. The [Reedlight input adapter](https://github.com/dlcksghl159/realism-lab/blob/main/web/reed/input.mjs) uses this local approximation.
+
+After closing a menu, clear held directions and disarm face buttons **at the transition**. A later notification may arrive after the next controller poll. Try a cancel immediately followed by a held confirm, a controller that disappears mid-turn and another pad taking its place without an empty poll. Require a neutral sample on the newly active device before accepting its rate.
+
 [Comparison and measured limits](https://github.com/dlcksghl159/realism-lab/tree/main/studies/look) · [Stick wear](https://blog.hypersect.com/interpreting-analog-sticks/) · [Accessible analog settings](https://specialeffectdevkit.info/input/4_analog_sensitivity/) · [Focal length scaling](https://www.kovaak.com/sens-scaling/)

@@ -47,6 +47,12 @@ console.assert(patch(plane, 8, 1, 1, 1, 5) === null)
 
 Tune on examples the player can inspect. Try a readable silhouette, a clipped feature, a hidden feature and one the size of a pixel at two view distances. Separate the action rule from aesthetics. If an entry needs a landing, check both foot contact and the remaining wing extension. A long landing animation may include a second of ordinary standing.
 
+## Step through a boundary from both directions
+
+Use one timebase for scrubbing, labels and scoring. On a timeline marked in milliseconds, step an integer cursor, wrap it as an integer, then convert once to the time the animation expects. Keep normal playback at its own precision. Compare direct seek, repeated forward steps, repeated reverse steps and a step across the loop seam. For a rational frame rate, step the frame index and use the declared rate.
+
+In Reedlight, `9.69` plus five additions of `0.01` gave `9.739999999999998` seconds. The display rounded it to 9.740 s, but the feet had yet to land at that instant. Setting the cursor to 9,740 ms directly produced a different verdict. A single conversion from integer ticks made the two paths agree. Extending the hit window would have changed the rule for every other approach.
+
 ## Locate the wait
 
 Measure submission, GPU completion, CPU transfer, processing, encoding, storage and feedback separately. Time the first request as well as a warm burst. In a browser, [canvas PNG encoding](https://html.spec.whatwg.org/multipage/canvas.html#dom-canvas-toblob-dev) can complete later even when the initial copy is costly. Test a [bitmap](https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap) handed to a worker with [OffscreenCanvas](https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas/convertToBlob). A following synchronous ID read can still stall that same thread. Try [a deferred read](https://threejs.org/docs/pages/WebGLRenderer.html#readRenderTargetPixelsAsync) or a staging buffer and a completion fence. Include the cost of retrieving its bytes later.

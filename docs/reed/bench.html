@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Reedlight · The field camera · Realism Lab</title>
+    <meta
+      name="description"
+      content="Move the light over a kingfisher. Compare feather color, lens blur and water reflections in a live 3D scene."
+    />
+    <link rel="icon" href="crest.svg" />
+    <link rel="stylesheet" href="bench.css" />
+    <script type="module" src="bench.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../"><img src="crest.svg" alt="" width="54" height="42" />Realism Lab</a>
+      <div class="word">Reedlight <span>/</span> Field studies</div>
+      <a class="play" href="./"
+        >Play Reedlight
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M2 10h15m-6-6 6 6-6 6" /></svg
+      ></a>
+    </header>
+    <main>
+      <nav aria-label="Choose a comparison">
+        <button data-study="plumage" aria-pressed="true"><small>01</small> Feather color</button>
+        <button data-study="shine" aria-pressed="false"><small>02</small> Highlights</button>
+        <button data-study="lens" aria-pressed="false"><small>03</small> Lens depth</button>
+        <button data-study="water" aria-pressed="false"><small>04</small> Reflection</button>
+      </nav>
+      <div class="desk">
+        <figure>
+          <div class="film" id="pair">
+            <canvas id="after" aria-hidden="true"></canvas>
+            <canvas id="before" aria-hidden="true"></canvas>
+            <div class="marks" aria-hidden="true">
+              <span id="lhs">Base shading</span><span id="rhs">Feather response</span>
+            </div>
+            <div class="split" aria-hidden="true">
+              <b
+                ><svg viewBox="0 0 40 40"><path d="m15 14-6 6 6 6m10-12 6 6-6 6" /></svg
+              ></b>
+            </div>
+            <input
+              type="range"
+              id="line"
+              min="0"
+              max="100"
+              step=".5"
+              value="53"
+              aria-label="Reveal left image"
+              aria-describedby="compare"
+            />
+            <output id="loading">Preparing the kingfisher…</output>
+          </div>
+          <figcaption id="compare">
+            <span>Drag or use arrow keys to compare.</span><span id="pixels"></span>
+          </figcaption>
+        </figure>
+        <section class="controls" aria-labelledby="title">
+          <div class="kicker"><i></i><span id="number">Alcedo atthis · 01</span></div>
+          <h1 id="title">Where blue begins</h1>
+          <p id="explain">
+            Both wings catch the light. Only the right image changes color with the angle of the feather
+            barbs.
+          </p>
+          <div class="adjust">
+            <div class="read">
+              <label for="amount" id="label">Light direction</label
+              ><output id="reading" for="amount"></output>
+            </div>
+            <input id="amount" type="range" min="-80" max="130" step="1" value="25" />
+            <div class="actions">
+              <button id="run">
+                <svg viewBox="0 0 20 20"><path d="M5 3 16 10 5 17Z" /></svg><span>Sweep light</span>
+              </button>
+              <button id="zoom">
+                <svg viewBox="0 0 20 20">
+                  <circle cx="8.4" cy="8.4" r="6.25" />
+                  <path d="m13 13 5 5M5.5 8.5h6M8.5 5.5v6" /></svg
+                ><span>Closer</span>
+              </button>
+            </div>
+          </div>
+          <div class="fact">
+            <p id="note"></p>
+            <a
+              id="paper"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/light.md"
+              >Methods and data <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <span>Made in real time with WebGL 2</span
+      ><a href="https://github.com/dlcksghl159/realism-lab">Get the skill ↗</a>
+    </footer>
+    <noscript
+      ><p>
+        This live comparison needs JavaScript. Read the linked study for the measurements.
+      </p></noscript
+    >
+  </body>
+</html>
