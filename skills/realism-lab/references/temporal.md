@@ -27,6 +27,31 @@ console.assert(Math.abs(a.offsetU - b.offsetU) < 1e-12 && a.offsetU < 0)
 
 **Changing speed.** A trail needs its source pose at each birth. Multiplying the age of an old particle by the current playback rate can move it across the map. Store actual birth positions, or keep the previous playhead segments for one maximum lifetime. Start a segment at each speed change, preserve time on pause and decide when a seek or undo should clear history. Compare these positions with the ones logged during a live rate switch. [Eight views and 281 changes](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/cycle.md)
 
+## When a wheel turns backwards
+
+Add one distinctive mark and log its **unwrapped** orientation at each presented frame. Trace the simulation, the last pose uploaded and the frame that reached the player. A video encoder or a frame limiter can introduce a second sampling step.
+
+```js
+import { sampledTurn, shutter, compareCoverage } from './scripts/cadence.mjs'
+// From the skill root. At 16 turns per second, a double interval at 60 Hz
+// advances 0.533 turns. The shorter way around goes in reverse.
+const gap = sampledTurn(0, 16 * 2 / 60)
+const rim = sampledTurn(0, 16 / 60, 6) // Six identical spokes
+const times = shutter(1, 1 / 120, 8) // Trailing exposure ending at 1 s
+const pair = compareCoverage([1, .5, 0], [0, .5, 1])
+console.assert(gap.state === 'reversed' && rim.state === 'reversed')
+console.assert(times.length === 8 && pair.similarity === .2)
+```
+
+[Cadence](../scripts/cadence.mjs) works in complete turns. Supply the number of **visually identical** repetitions. A half-feature turn is ambiguous. A full feature repeats. A smaller apparent step can keep the right sign and lose whole turns. Compare `actual` with `apparent` even when `state` is `same`. The model assumes a viewer matches the nearest features. For a wing or foot, measure the projected path and visible area as well. Self-occlusion can remove the mark.
+
+- **Touching the ground.** Keep tire travel and foot planting tied to the simulated distance. Break a repeated pattern with a valve, tread change or patch of wear. Check it survives the actual mip level. Avoid changing wheel speed to repair the image.
+- **Moving too fast.** Integrate several poses in linear light, test the moving silhouette against the background and record the extra draws. Preserve collision and camera timing. If a pause or time scale changes inside `shutter`, evaluate every tap from the same recorded clock history. Forbid a trailing sample from crossing a cut into a different shot.
+- **Timing a player action.** Slow playback or a longer readable wind-up may help. Check the input window, sound, AI and recovery after changing the clock. Include normal speed, a missed frame and a low-power device. If a player must photograph a wing, offer a second pass or a way to inspect a held pose.
+- **Quantifying the difference.** Render depth-tested masks in the same crop, including the material's cutouts. Give `compareCoverage` two arrays of linear coverage and a common full value. It returns integrated area, solid pixel count, their ratio and weighted intersection over union. The default solid threshold is 7/8. This ratio can exceed one near the threshold. A zero denominator gives `null`. Keep a separate count of empty views and test more than one threshold.
+
+[Three views of a wingbeat](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/cadence.md) show why an exposure change can reduce solid area while leaving the shortest signed step unchanged. The phase test measures a sampling risk. A viewer study would be needed to claim what people actually saw.
+
 ## Check the first draw after a seek
 
 Jump A → B → A. Capture the first draw of each A, then the next identical draw. A shadow can stay at B for one frame even when the character has reached A. Disable history, directional shadows and contact shading separately. Inspect the skeleton palette and the world transforms seen by the **first** pass that needs them. Updating the pose in the colour pass may be too late. Repeat with a respawn, a camera cut, a pause and a skipped frame. Keep the initial draw in the test even when a warm-up makes the problem disappear.
@@ -84,6 +109,16 @@ For an unlit diagnostic, view the mask in white. For a lit one, restore the mate
 2. For minified normal detail, compare the average of finely shaded samples against shading a single filtered normal. Normalizing a short mean vector discards dispersion information. Preserve its length **before** renormalization, store a roughness adjustment per mip, or investigate a distribution or moment representation. Two-channel reconstructed normals may have already lost the original length.
 3. For geometric curvature, investigate slope-space filtering from coarse normal derivatives. Test tangent seams, grazing angles and extreme derivatives at neighboring triangles. A geometric limiter need not address variance inside a normal texture.
 4. Compare bright and dark patches, both tangent axes, a slow orbit and a distant view. Track linear radiance error against a supersampled reference **and** streak width and temporal instability in displayed frames. Record a material that lost a crisp highlight. See [the failed transfer](findings.md) before using a global constant.
+
+#### A small reflection blinks at play size
+
+Freeze animation, exposure, focus, the shadow map and any stochastic patterns. Leave the camera in place. Apply a projection offset of `(i / 8, j / 8)` **pixels** for every integer pair from 0 through 7. Use a fixed crop with a guard around the moving highlight. In a perspective camera this is a shift of the film window. Reframing toward another point can change the reflection itself. With a temporal renderer, compare a fresh frame and a settled history separately.
+
+1. Save the isolated object, the scene with occluders, and the object with just the highlight removed. Selection can return an eye behind glass or a bumper under smoke. The bright contribution must come from the surface you are testing.
+2. Use linear values where possible. For each phase, subtract the control per pixel, then sum within the crop. Compare minimum, maximum, standard deviation and the number of missing spots. Also compare the brightest pixel and the sum of absolute pixel differences against a much larger render reduced with an area filter. A stable sum can hide a smear.
+3. Start with the engine's coverage AA. Test its material filtering with that same AA state. If a tiny authored sun reflection still jumps between samples, estimate how the reflection vector changes across a pixel. Obtain derivatives in uniform control flow, before discards. For a diagnostic, try a 3 × 3 grid of midpoint offsets in the pixel. Normalize each adjusted direction, evaluate only the sharp lobe, and average energy. Check a silhouette, a grazing view and a glossy surface with changing roughness. Profile at the maximum screen area occupied by that material.
+
+The [kingfisher example](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/portrait.md) includes a failed measurement through reeds, two poses, both eyes and the difference between a surface highlight and coverage. Its custom filter handles one authored light in a tiny area. For a general BRDF, investigate the engine's distribution filtering and normal variance first.
 
 ### Edges that brighten or disappear
 

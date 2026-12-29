@@ -7,6 +7,7 @@ Return to the [main workflow](../SKILL.md) after choosing the most relevant test
 | Rewatching or restarting changes a result | Check a snapshot, the first applied tick, random streams and side effects. | [Replay and takeover](replay.md) |
 | Goal, retry or tutorial is unclear | Give a fresh player the goal. Observe the first action and first recovery without explaining the controls. | [Game loop](play.md) · [Teaching](teaching.md) |
 | Following the prompt still fails | Probe a fresh tap and a no-press branch at the same boundary. | [Prompt coverage](playtest.md#should-this-prompt-still-be-on-screen) |
+| Fine aim disappears | Compare the unshaped pair with the action value and the final rate. Repeat at a second zoom. | [First-person look](look.md) |
 | A tap chooses a neighbour | Try the same point with reversed order. Test disabled slots and deliberate empty taps. | [Target selection](selection.md) |
 | A hidden item opens after a camera pan | Compare the displayed view, ID pass, requested pose and returned item generation. | [Visible objects](visible.md) |
 | Slow response, missed tap, unwanted double action | Separate event, handler, tick, decision and presentation. Replay with a delayed edge. | [Input edges and timing](controls.md#carry-a-short-press-to-a-fixed-tick) |
@@ -41,6 +42,7 @@ Return to the [main workflow](../SKILL.md) after choosing the most relevant test
 | Wrong brushed reflection, rotating streaks | Check the tangent frame, a quarter turn and a new light before fitting another lobe. | [Directional response](surface.md#when-the-reflection-stretches-along-a-surface) |
 | Square leaves, shrinking tree line, waxy plants | Split near opacity, distance filtering, backlight and motion into separate checks. | [Surface intake](surface.md) |
 | Constant wet gloss or reflections swimming | Separate porous darkening, water coverage and reflection validity. | [Water and landscape](environment.md) |
+| A fan runs backwards, a wheel stops or a wing disappears | Compare the continuous turn, the presented interval and the visible silhouette. Test a missed frame. | [Repeated motion](temporal.md#when-a-wheel-turns-backwards) |
 | Glints, trails, ghost limbs, disocclusion | Compare stationary and moving clips, history reset and velocity passes. | [Motion stability](temporal.md) |
 | Sliding on a lift, missing a ferry, thrown off a turntable | Check the support frame, then carry, departure and reacquisition. Give motion one owner. | [Platforms](platforms.md) |
 | A lid, lever or armor plate clips only while moving | Check the path between keys, a known bad pose and a connection that must survive the fix. | [Joint clearance](clearance.md) |

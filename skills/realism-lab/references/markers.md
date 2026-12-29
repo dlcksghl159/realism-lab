@@ -67,3 +67,28 @@ Use the [hearing guide](hearing.md) for direction, occlusion and a second way of
 - **Browser.** [Audio time](https://web.dev/articles/audio-scheduling) and the display loop can drift apart. Keep a short schedule that overlaps the expected display jitter. When available, [getOutputTimestamp](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/getOutputTimestamp) estimates the correspondence of two clocks. [Base latency](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/baseLatency) covers only part of the path. Verify end-to-end delay with a capture of the actual response.
 
 In [the railway test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/events.md), observing the phase at the end of a 100 ms update missed 63 of 183 short cues at high speed. Tracking crossings delivered all of them. The latest still arrived 92.30 ms after its intended time in that run. No microphone, speaker or controller measurements are implied.
+
+## Match a replay to a new camera edit
+
+A speed ramp changes the relationship between source and output time. At one-quarter speed, an 11 ms disagreement between a visual marker and an audio marker becomes 44 ms. Find the physical event first. For water, solve for a crossing of a signed distance to the surface. For a step, check the foot relative to its support. For a flap, project tip velocity onto the downstroke axis **after** removing body motion. Record the intended artistic offset separately from the measured time.
+
+A replay can keep its visuals at 30 or 60 fps and still schedule point events at audio resolution. For each uninterrupted interval of the edit, define `source(outputSeconds)` from the actual retiming curve. Invert it for each source cue. Don't stretch the entire audio mix with a changing clock unless that effect is intentional. Wind and room tone can run in output time. Impacts can start on the retimed contact and decay over a separately chosen duration.
+
+```js
+import { conform } from './scripts/conform.mjs'
+
+const drops = [{ id: 'splash', at: 3.25 }]
+const edit = [
+  { start: 0, end: 2, source: t => 3 + (t / 2) ** 2 },
+  { start: 2, end: 3, source: t => 6 - t },
+]
+const sounds = conform(drops, edit, 48000)
+console.assert(sounds[0].time === 1 && sounds[0].sample === 48000)
+console.assert(sounds[1].direction === -1 && sounds[1].sample === 132000)
+```
+
+- Supply nonoverlapping output intervals and **continuous, strictly monotone** source time within each one. Split at reversals and cuts. Leave gaps for holds. The helper checks a few probes. A narrow reversal can evade them. Check extrema analytically on a cubic or inspect the source time curve independently. Unwrap a looping source clock before solving.
+- An edit includes its start and excludes its end, so the first sound of a shot belongs to the arriving clip. This differs from traversing an already active playhead. Test both sides of the cut and each reappearance of a repeated section. Decide which reverse or repeated cues to admit. For a continuous camera move, keep a continuous interval across changes of lens or tracking logic.
+- Use `sample` as a zero-based index. Near an edit boundary, `limited` flags a sample kept inside the shot instead of rounded past the cut. Accumulate before limiting. Check clustered events, voice counts, peaks and stereo balance. Decode the actual deliverable and check before and after the edit. A precise index in a buffer establishes neither loudspeaker latency nor synchronization on a particular display.
+
+Reedlight's [timing experiment](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/sound.md) compares presentation timestamps to audio samples and shows which cosmetic events can share one accent in the game.

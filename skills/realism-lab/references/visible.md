@@ -106,6 +106,8 @@ int main() {
 }
 ```
 
+For a photograph, compare the exported image and coverage at several landmarks in the [same frame](shutter.md). Test the jaw of a tool, an open eye or the end of a wing through partial occlusion.
+
 ## Check an adversarial view
 
 In our [shutter experiment](https://github.com/dlcksghl159/realism-lab/tree/main/studies/window), checking direct hits first still let a completely hidden item win 118 blank requests when we expanded the uncut rectangles. Querying the visible samples avoided those hidden hits, but selected an item on 46,164 of 284,516 blank points in that group. Treating every empty point as a request for help would harm a board that uses empty space.

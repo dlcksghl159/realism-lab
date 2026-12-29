@@ -10,6 +10,12 @@ Trace the wrist and a point near the tip of the object. For two links of lengths
 
 Sample **between** good keys. Compute the wrist from the intended grip and apply the actual chain solution. Then project the tip from the solved grip, including the hand rotation. Blending wrist offsets relative to the shoulder in common axes keeps feasible endpoints inside the outer ball, but the line can pass through the inner hole. It also changes the tip path. Compare the [contact query](impact.md) before changing an active cut. If the free hand folds into the chest, try a recovery pose on the outside.
 
+### Gripping a curved surface
+
+Record a point on each pad in the support's local space. For each displayed pose, move that point by the new support transform, then by the inverse of the current limb parent. Constrain the tip to that target and distribute the correction toward the next free joint. Inspect reach, stretch and deformation. A finger resting on the far side of a lip may need to uncurl **before** the wrist can move away.
+
+Measure three things separately. Did the required contacts persist? Did any other surface cross the prop? Did the contact points slide while both surfaces still touched? Test at least one deliberately deeper motion. In the [kingfisher landing](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/grip.md) a small change to the body motion led to 65 sampled crossings with a dense coat and none on the lighter mesh. Check the detailed model before relying on a passing proxy.
+
 ### Sliding or locked feet
 
 For a procedural walk, [forecast the stance and check the solved ankle](stride.md) during turns, braking and glancing hits. Keep the underlying controller independent so you can replay one route with several rigs.

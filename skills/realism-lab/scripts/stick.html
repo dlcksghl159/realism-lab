@@ -1,0 +1,2298 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by web/build-stick.mjs.
+https://github.com/dlcksghl159/realism-lab
+MIT License
+
+Copyright (c) 2026 dlcksghl159 and Realism Lab contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#eef0e8" />
+    <title>Stick Check · Realism Lab</title>
+    <meta
+      name="description"
+      content="Compare controller dead zones, aim curves and drift in a local stick tester. Try a sample, draw a path or connect a gamepad."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23122626'/%3E%3Cpath stroke='%23c4ff63' stroke-width='3' d='M16 16L25 7'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c4ff63'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+  color-scheme: light;
+  --paper: #f2f3eb;
+  --ink: #152920;
+  --line: #c2c8be;
+  --mint: #68e0c8;
+  --lime: #d5ff6d;
+  --dark: #112727;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    100%/1.45 'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+input,
+button,
+select,
+label,
+summary {
+  touch-action: manipulation;
+}
+button,
+.sample,
+select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: none;
+  border: 1px solid var(--line);
+  font-size: 0.89rem;
+  line-height: 1.2;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 0.45rem;
+  padding: 0.6rem 0.95rem;
+  min-height: 2.65rem;
+}
+button:not(:disabled):hover,
+select:hover,
+.sample:hover {
+  background: #1529200c;
+  border-color: currentColor;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+button:disabled,
+input:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+select {
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+button svg,
+.sample svg,
+.brand svg {
+  height: 1.23em;
+  width: 1.23em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+:focus-visible {
+  outline: 3px solid #994418;
+  outline-offset: 3px;
+}
+.wrap {
+  width: min(90%, 78rem);
+  margin: auto;
+}
+header,
+footer,
+.row,
+.intro,
+.heads,
+.sources,
+.brand,
+nav,
+.pad-bar,
+.caption,
+.rail,
+figcaption,
+.sliders label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+header {
+  min-height: 4.45rem;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-size: 0.9rem;
+  color: #475448;
+}
+.brand a {
+  display: flex;
+  gap: 0.42rem;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.06rem;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  align-items: center;
+}
+.brand svg {
+  height: 1.37em;
+  width: 1.37em;
+}
+.brand a:hover {
+  text-decoration: underline;
+}
+.divider {
+  width: 1px;
+  height: 1.1rem;
+  background: #b6bcae;
+}
+#help,
+#reset {
+  border-color: transparent;
+}
+#download,
+#record {
+  background: var(--ink);
+  color: white;
+  border-color: transparent;
+}
+#download:hover,
+#record:hover {
+  background: #314c41;
+}
+.intro {
+  padding: clamp(1.6rem, 4vh, 2.85rem) 0 clamp(1.25rem, 3.2vh, 2.4rem);
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+h1 {
+  font-size: clamp(2.45rem, 4.7vw, 3.85rem);
+  line-height: 1.01;
+  letter-spacing: -0.073em;
+  font-weight: 600;
+}
+h2 {
+  font-size: 1.44rem;
+  letter-spacing: -0.046em;
+  line-height: 1.12;
+}
+h3 {
+  font-size: 1.02rem;
+  margin-top: 1.35rem;
+}
+.intro p,
+.analysis .readings > p,
+details p {
+  color: #475448;
+  margin-top: 0.46rem;
+}
+.sources {
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.sample {
+  padding: 0;
+  border: none;
+  position: relative;
+  background: #e0e5d9;
+}
+.sample select {
+  padding-left: 2.35rem;
+  border-color: transparent;
+  background: transparent;
+}
+.sample svg {
+  position: absolute;
+  left: 0.76rem;
+  pointer-events: none;
+}
+#notice:not(:empty) {
+  font-size: 0.92rem;
+  padding: 0.3rem 0 0.95rem;
+  color: #803615;
+  font-weight: 600;
+}
+.pad-bar {
+  justify-content: start;
+  flex-wrap: wrap;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 0.5rem;
+  background: #e0e6d8;
+  gap: 0.65rem;
+}
+.pad-bar label {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+}
+.pad-bar select {
+  background: var(--paper);
+}
+#close {
+  margin-left: auto;
+}
+.instrument,
+.analysis {
+  display: grid;
+  gap: clamp(1.6rem, 3.25vw, 3.25rem);
+  grid-template-columns: minmax(0, 2.1fr) minmax(20rem, 1fr);
+}
+.screen {
+  --gutter: clamp(1.1rem, 2.2vw, 2.2rem);
+  background: radial-gradient(ellipse at 46% 52%, #1a3836, #142e2e 56%, #102526);
+  border-radius: 0.85rem;
+  color: #eef7ea;
+  padding: 0.88rem var(--gutter) 1.28rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  justify-content: space-between;
+  box-shadow: inset 0 1px 0 #ffffff23;
+}
+.screen :focus-visible {
+  outline-color: var(--lime);
+}
+.heads {
+  color: #c8ded4;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+#loupe {
+  color: inherit;
+  border-color: #5b7471;
+  padding: 0.32rem 0.62rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  min-height: 2.15rem;
+}
+#loupe[aria-pressed='true'],
+#loupe:hover {
+  background: #e0ffef16;
+  border-color: var(--lime);
+  color: var(--lime);
+}
+.plots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5%;
+  position: relative;
+  margin: 1.18rem 0 1.4rem;
+}
+figure {
+  margin: auto;
+  width: 100%;
+  max-width: 24rem;
+  --accent: var(--mint);
+}
+figure + figure {
+  --accent: var(--lime);
+}
+figcaption {
+  font-size: 1.22rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  justify-content: flex-start;
+  gap: 0.48rem;
+  padding: 0 4%;
+}
+figcaption b {
+  margin-left: auto;
+  font: 500 1.35rem var(--mono);
+  color: var(--accent);
+  letter-spacing: -0.055em;
+}
+.pip {
+  width: 0.56rem;
+  height: 0.56rem;
+  background: var(--accent);
+  border-radius: 50%;
+}
+figure + figure .pip {
+  border-radius: 1px;
+}
+canvas {
+  display: block;
+  width: 100%;
+}
+figure canvas {
+  aspect-ratio: 1;
+  margin: 0.35rem 0;
+}
+#input {
+  cursor: crosshair;
+  touch-action: none;
+}
+.coords,
+#counter,
+#delta,
+.curve div,
+.sliders label span,
+td {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.coords {
+  font-size: 0.84rem;
+  color: #d4e3db;
+  text-align: center;
+  white-space: pre-wrap;
+}
+.rail {
+  gap: 1rem;
+  border-top: 1px solid #4b6361;
+  padding-top: 0.85rem;
+}
+#go {
+  flex: none;
+  font-size: 1rem;
+  padding: 0;
+  background: var(--lime);
+  color: #102320;
+  border-color: transparent;
+  width: 2.55rem;
+  min-height: 2.55rem;
+  border-radius: 50%;
+}
+#go:hover {
+  background: #e5ffa4;
+}
+#counter {
+  font-size: 0.85rem;
+  text-align: right;
+  white-space: nowrap;
+}
+.caption {
+  font-size: 0.83rem;
+  color: #c2d2cc;
+  margin-top: 0.85rem;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+#delta {
+  color: var(--lime);
+}
+.settings {
+  align-self: center;
+  min-width: 0;
+}
+.methods {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #dfe4da;
+  border-radius: 0.52rem;
+  padding: 0.26rem;
+  margin: 0.85rem 0 0;
+  gap: 0.18rem;
+}
+.methods button {
+  border: none;
+  font-size: 0.83rem;
+  letter-spacing: -0.015em;
+  min-height: 2.28rem;
+  border-radius: 0.36rem;
+  padding: 0.38rem 0.15rem;
+  overflow-wrap: anywhere;
+}
+.methods button[aria-pressed='true'] {
+  background: #fff;
+  color: #122a20;
+  box-shadow: 0 1px 4px #0526102b;
+}
+.describe {
+  font-size: 0.94rem;
+  color: #49594f;
+  min-height: 4.3em;
+  margin-top: 0.84rem;
+}
+#reset {
+  padding: 0 0.45rem;
+  font-size: 0.85rem;
+}
+.sliders {
+  display: grid;
+  gap: 0;
+  margin: 0.4rem 0 1.28rem;
+}
+.sliders label {
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+.sliders label + input {
+  margin: 0.02rem 0 0.77rem;
+}
+.sliders label span {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.sliders input:last-child {
+  margin-bottom: 0;
+}
+input[type='range'] {
+  --value: 0%;
+  --thumb: var(--ink);
+  --pending: #cbd2c7;
+  width: 100%;
+  margin-inline: 0;
+  padding: 0;
+  cursor: pointer;
+  appearance: none;
+  border: none;
+  display: block;
+  height: 2.18rem;
+  background: linear-gradient(to right, var(--thumb) var(--value), var(--pending) var(--value)) center /
+    100% 0.26rem no-repeat;
+}
+input[type='range']::-webkit-slider-thumb {
+  border-radius: 50%;
+  border: none;
+  background: var(--thumb);
+  appearance: none;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+input[type='range']::-moz-range-thumb {
+  border-radius: 50%;
+  border: none;
+  background: var(--thumb);
+  width: 1.05rem;
+  height: 1.05rem;
+}
+input[type='range']:focus-visible {
+  outline-offset: 0;
+}
+input#point {
+  --pending: #5e746b;
+  --thumb: #defd8e;
+  margin: 0;
+}
+.curve {
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  position: relative;
+  padding: 0.67rem 0.7rem;
+}
+.curve canvas {
+  aspect-ratio: 3/1;
+  max-height: 9rem;
+}
+.curve div {
+  position: absolute;
+  left: 1.45rem;
+  top: 1.18rem;
+  font-size: 0.77rem;
+  display: flex;
+  gap: 0.9rem;
+}
+.curve span {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+.curve span:before {
+  content: '';
+  width: 1.1rem;
+  border-top: 3px solid #00624a;
+}
+.curve span + span:before {
+  border-top: 2px dashed #b84714;
+}
+.analysis {
+  margin-top: 2.35rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+.readings > p {
+  font-size: 0.94rem;
+}
+table {
+  font-size: 0.9rem;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  margin-top: 1rem;
+}
+td,
+th {
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid #cdd3c8;
+}
+th {
+  font-weight: 500;
+  color: #46554c;
+  font-size: 0.85rem;
+}
+th:first-child {
+  text-align: left;
+}
+tbody th {
+  padding: 0;
+}
+tbody tr:has([aria-pressed='true']) {
+  background: #dfe9da;
+}
+table button {
+  display: flex;
+  min-height: 2.6rem;
+  border: none;
+  padding: 0.5rem 0.6rem;
+  gap: 0.6rem;
+}
+table button:before {
+  content: '';
+  border-radius: 50%;
+  width: 0.61rem;
+  height: 0.61rem;
+  box-shadow: 0 0 0 1px #6c7971;
+}
+table button[aria-pressed='true']:before {
+  background: var(--ink);
+  box-shadow:
+    0 0 0 2px #dfe9da,
+    0 0 0 3px var(--ink);
+}
+.comment {
+  background: #e3e8d9;
+  border-radius: 0.75rem;
+  padding: clamp(1.2rem, 2.2vw, 2.1rem);
+}
+.comment p {
+  margin: 0.85rem 0 1.35rem;
+  font-size: 1.05rem;
+  line-height: 1.47;
+  letter-spacing: -0.012em;
+}
+.comment button {
+  border-color: #88988a;
+}
+details {
+  border-top: 1px solid var(--line);
+}
+details p {
+  max-width: 47rem;
+}
+summary {
+  cursor: pointer;
+  font-size: 1.09rem;
+  letter-spacing: -0.024em;
+  font-weight: 600;
+  padding: 1.22rem 0;
+}
+#compass {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin: 1.3rem 0 2rem;
+}
+#compass span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 0.51rem;
+}
+#compass b {
+  font: 500 0.94rem var(--mono);
+}
+footer {
+  padding: 1.2rem 0 2.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  color: #435048;
+  flex-wrap: wrap;
+}
+dialog {
+  width: min(92vw, 38rem);
+  border: none;
+  border-radius: 0.75rem;
+  padding: clamp(1.25rem, 3vw, 2.2rem);
+  background: var(--paper);
+  color: inherit;
+  max-height: 88dvh;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #001811aa;
+}
+dialog p {
+  margin-top: 0.6rem;
+}
+pre {
+  padding: 0.8rem 1rem;
+  background: #dfe8d6;
+  white-space: pre-wrap;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (max-width: 66rem) {
+  .wrap {
+    width: 93%;
+  }
+  .instrument,
+  .analysis {
+    grid-template-columns: minmax(0, 1.7fr) minmax(18rem, 1fr);
+    gap: 1.6rem;
+  }
+  .screen {
+    --gutter: 1.18rem;
+  }
+  .plots {
+    gap: 1%;
+  }
+  .coords {
+    font-size: 0.76rem;
+  }
+  .methods button {
+    font-size: 0.79rem;
+  }
+}
+@media (max-width: 54rem) {
+  .wrap {
+    width: min(92%, 45rem);
+  }
+  .instrument,
+  .analysis {
+    grid-template-columns: 1fr;
+  }
+  .intro {
+    gap: 1.12rem;
+  }
+  .settings {
+    display: grid;
+    grid-template-columns: 1.16fr 1fr;
+    column-gap: 1.52rem;
+    align-items: start;
+  }
+  .settings .row,
+  .methods,
+  .describe {
+    grid-column: 1/-1;
+  }
+  .describe {
+    min-height: auto;
+  }
+  .sliders,
+  .curve {
+    margin: 1.35rem 0 0;
+  }
+  .curve {
+    align-self: center;
+  }
+  .methods button {
+    font-size: 0.94rem;
+  }
+  .comment {
+    order: -1;
+  }
+  .analysis {
+    margin-top: 1.85rem;
+    padding-top: 1.5rem;
+  }
+  #compass {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 38rem) {
+  .brand .divider,
+  .brand span {
+    display: none;
+  }
+  header {
+    min-height: 3.9rem;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    padding: 0.48rem 0;
+  }
+  nav {
+    gap: 0.15rem;
+  }
+  .brand a {
+    font-size: 0.98rem;
+    gap: 0.3rem;
+  }
+  button,
+  select,
+  #reset {
+    font-size: 0.83rem;
+    padding-inline: 0.63rem;
+  }
+  #help {
+    font-size: 0.8rem;
+    padding-inline: 0.39rem;
+  }
+  .intro {
+    padding: 1.6rem 0 1.02rem;
+  }
+  .intro p {
+    font-size: 0.95rem;
+  }
+  .sources {
+    gap: 0.38rem;
+    width: 100%;
+  }
+  .sample {
+    flex: 1;
+  }
+  .sample select {
+    width: 100%;
+    padding-left: 1.92rem;
+  }
+  .sample svg {
+    left: 0.54rem;
+  }
+  .settings {
+    display: block;
+  }
+  .sliders,
+  .curve {
+    margin-top: 1.1rem;
+  }
+  .screen {
+    --gutter: 0.92rem;
+    padding-bottom: 0.94rem;
+  }
+  .heads {
+    font-size: 0.7rem;
+    gap: 0.4rem;
+  }
+  #loupe {
+    font-size: 0.73rem;
+  }
+  .plots {
+    margin: 1.04rem -0.32rem;
+    gap: 2%;
+  }
+  figcaption {
+    padding: 0 0.28rem;
+    font-size: 0.94rem;
+    gap: 0.33rem;
+  }
+  figcaption b {
+    font-size: 1rem;
+  }
+  .pip {
+    width: 0.38rem;
+    height: 0.38rem;
+  }
+  .coords {
+    font-size: 0.72rem;
+    letter-spacing: -0.035em;
+  }
+  .rail {
+    gap: 0.78rem;
+    padding-top: 0.65rem;
+  }
+  #counter {
+    font-size: 0.76rem;
+  }
+  .caption {
+    font-size: 0.78rem;
+    gap: 0.5rem;
+  }
+  .methods button {
+    font-size: 0.83rem;
+  }
+  td,
+  th {
+    padding: 0.4rem 0.28rem;
+    font-size: 0.79rem;
+  }
+  table button {
+    padding-inline: 0.45rem;
+  }
+  .pad-bar {
+    padding: 0.78rem;
+  }
+}
+@media (max-width: 25em) {
+  .sources button svg,
+  #download svg {
+    display: none;
+  }
+  .sample select {
+    min-width: 6.6rem;
+  }
+  #download,
+  #help {
+    font-size: 0.78rem;
+    padding-inline: 0.4rem;
+  }
+  .brand a {
+    font-size: 0.89rem;
+  }
+  figcaption {
+    font-size: 0.87rem;
+  }
+  figcaption b {
+    font-size: 0.9rem;
+  }
+  .coords {
+    font-size: 0.67rem;
+  }
+  .methods {
+    grid-template-columns: 1fr 1fr;
+  }
+  table button {
+    font-size: 0.79rem;
+    padding-inline: 0.24rem;
+  }
+}
+@media (max-width: 20em) {
+  .coords {
+    white-space: pre-line;
+  }
+  #compass {
+    grid-template-columns: 1fr;
+  }
+}
+@media (forced-colors: active) {
+  input[type='range'] {
+    appearance: auto;
+  }
+  [aria-pressed='true'] {
+    outline: 2px solid ButtonText;
+  }
+  .methods button {
+    border: 1px solid ButtonText;
+  }
+  canvas {
+    forced-color-adjust: none;
+  }
+  figure canvas {
+    background: #102526;
+  }
+  .curve {
+    background: #f2f3eb;
+    forced-color-adjust: none;
+  }
+}
+@media (min-width: 54.01rem) and (max-height: 54rem) {
+  header {
+    min-height: 3.65rem;
+  }
+  .intro {
+    padding: 1.24rem 0 1.16rem;
+  }
+  h1 {
+    font-size: clamp(2.65rem, 6.5vh, 3.6rem);
+  }
+  .intro p {
+    margin-top: 0.28rem;
+  }
+  .plots {
+    margin: 0.74rem 0 1rem;
+    gap: 0.86rem;
+  }
+  figure {
+    max-width: clamp(17rem, 43vh, 23.4rem);
+  }
+  .screen {
+    padding-block: 0.8rem 1.02rem;
+  }
+  .caption {
+    margin-top: 0.55rem;
+  }
+  .rail {
+    padding-top: 0.64rem;
+  }
+  .curve canvas {
+    max-height: 14vh;
+  }
+  .describe {
+    min-height: 3em;
+  }
+  .sliders {
+    margin: 0.95rem 0;
+  }
+}
+@media (max-width: 30rem) {
+  .sources .sample {
+    max-width: none;
+  }
+  .coords {
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+  .methods button {
+    min-height: 2.65rem;
+  }
+  #loupe {
+    min-height: 2.5rem;
+  }
+}
+/* Respond to available text space even when only the root font size changes. */
+.wrap {
+  container: tool / inline-size;
+}
+.screen {
+  container: scope / inline-size;
+}
+.readings {
+  container: scores / inline-size;
+  min-width: 0;
+}
+header,
+nav,
+.heads,
+.row {
+  flex-wrap: wrap;
+}
+header {
+  row-gap: 0.45rem;
+}
+.sample,
+.sources,
+nav,
+.sample select,
+.pad-bar label {
+  max-width: 100%;
+  min-width: 0;
+}
+.plots {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+figure {
+  min-width: 0;
+}
+@container tool (width < 51rem) {
+  .instrument,
+  .analysis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings {
+    display: block;
+  }
+  .sliders,
+  .curve {
+    margin-top: 1.1rem;
+  }
+  .comment {
+    order: -1;
+  }
+  header {
+    padding: 0.65rem 0;
+  }
+}
+@container tool (width < 27rem) {
+  .brand .divider,
+  .brand span {
+    display: none;
+  }
+  header {
+    gap: 0.32rem;
+  }
+  button,
+  select {
+    padding-inline: 0.58rem;
+  }
+  .sample select {
+    padding-left: 2.04rem;
+    min-width: min(100%, 7.4rem);
+  }
+  .sample {
+    flex: 1 1 6.65rem;
+  }
+  .sample svg {
+    left: 0.53rem;
+  }
+  .methods {
+    grid-template-columns: 1fr 1fr;
+  }
+  .screen {
+    --gutter: 0.85rem;
+  }
+  #compass {
+    grid-template-columns: 1fr;
+  }
+}
+@container tool (width < 15rem) {
+  h1 {
+    font-size: 2.05rem;
+  }
+  h1,
+  h2,
+  h3,
+  button,
+  summary,
+  footer {
+    overflow-wrap: anywhere;
+  }
+  .sources {
+    flex-wrap: wrap;
+  }
+  .sources button,
+  .sources label {
+    flex: 1 1 100%;
+  }
+  .intro {
+    width: 100%;
+  }
+  .sample select {
+    width: 100%;
+  }
+  .brand a {
+    font-size: 0.96rem;
+  }
+  .methods {
+    grid-template-columns: 1fr 1fr;
+    font-size: 0.86rem;
+  }
+  .methods button {
+    font-size: 0.75rem;
+  }
+  .curve div {
+    position: static;
+    justify-content: center;
+    margin-top: 0.42rem;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .sliders label {
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+  .comment {
+    padding: 0.77rem;
+  }
+  .pad-bar {
+    padding: 0.43rem;
+  }
+  #reset {
+    padding: 0;
+  }
+}
+@container scope (width < 14.4rem) {
+  .plots {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+  figcaption,
+  .heads,
+  .rail {
+    flex-wrap: wrap;
+  }
+  .coords {
+    white-space: normal;
+  }
+  .rail {
+    gap: 0.41rem;
+  }
+  input#point {
+    order: -1;
+    flex: 1 1 100%;
+  }
+}
+@container scores (width < 16.25rem) {
+  table,
+  tbody,
+  tr,
+  td,
+  th {
+    display: block;
+  }
+  thead {
+    position: absolute;
+    clip-path: inset(100%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+  tbody tr {
+    padding: 0.43rem;
+    border-bottom: 1px solid var(--line);
+  }
+  td,
+  th {
+    border: 0;
+    padding: 0.25rem 0.19rem;
+  }
+  td {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.36rem;
+    font-size: 0.86rem;
+    flex-wrap: wrap;
+  }
+  td:before {
+    content: attr(data-name);
+    font-family: Arial, sans-serif;
+    color: #475448;
+  }
+}
+@container scores (16.25rem <= width < 23rem) {
+  td,
+  th {
+    padding-inline: 0.18rem;
+    font-size: 0.76rem;
+  }
+  table button {
+    padding-inline: 0.28rem;
+    font-size: 0.76rem;
+    gap: 0.34rem;
+  }
+}
+@container scope (width < 20rem) {
+  figcaption {
+    flex-wrap: wrap;
+    gap: 0.28rem;
+    padding: 0 0.12rem;
+    font-size: 0.87rem;
+  }
+  figcaption b {
+    font-size: 0.92rem;
+  }
+  .coords {
+    font-size: 0.71rem;
+    white-space: normal;
+  }
+}
+@container scope (width < 9rem) {
+  #go {
+    flex-basis: 2.55rem;
+  }
+  #counter {
+    font-size: 0.76rem;
+  }
+}
+@media (max-width: 23rem) {
+  dialog {
+    padding: 1rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="out" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></symbol>
+      <symbol id="in" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 16v4h16v-4" /></symbol>
+      <symbol id="controller" viewBox="0 0 24 24">
+        <path
+          d="M8 6h8c3 0 4 1 5 6l1 5c.3 2-2 3-3.5 1L16 15H8l-2.5 3c-1.5 2-3.8 1-3.5-1l1-5c1-5 2-6 5-6zM8 9v4M6 11h4m5 1h.2M18 10h.2"
+        />
+      </symbol>
+      <symbol id="disk" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" />
+        <path d="M12 12l5-5m-5 4v2m-1-1h2" />
+      </symbol>
+      <symbol id="restore" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 6" /></symbol>
+      <symbol id="start" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l12-8z" /></symbol>
+      <symbol id="pause" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M7 5h3v14H7zm7 0h3v14h-3z" />
+      </symbol>
+    </svg>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <a href="https://dlcksghl159.github.io/realism-lab/" aria-label="Realism Lab home"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m2 6 10-5 10 5v11l-10 6-10-6zm0 0 10 6 10-6M12 12v11M7 3.5l10 5.6" /></svg
+            >Realism Lab</a
+          >
+          <span class="divider"></span>
+          <span>Input tools</span>
+        </div>
+        <nav aria-label="File">
+          <button id="help">How to read</button
+          ><button id="download">
+            <svg aria-hidden="true"><use href="#out" /></svg>Export CSV
+          </button>
+        </nav>
+      </header>
+      <main>
+        <div class="intro">
+          <div>
+            <h1>Stick Check</h1>
+            <p>See how a controller turns a camera.</p>
+          </div>
+          <div class="sources" role="group" aria-label="Input">
+            <label class="sample"
+              ><svg aria-hidden="true"><use href="#disk" /></svg
+              ><select aria-label="Sample path" id="sample">
+                <option value="spiral">Spiral</option>
+                <option value="circle">Fine circle</option>
+                <option value="rim">Worn rim</option>
+                <option value="ledge">Ledge</option>
+                <option value="drift">Drift</option>
+                <option value="other" disabled hidden>Samples</option>
+              </select></label
+            >
+            <button id="pad">
+              <svg aria-hidden="true"><use href="#controller" /></svg>Gamepad
+            </button>
+            <button id="browse">
+              <svg aria-hidden="true"><use href="#in" /></svg>Open CSV
+            </button>
+            <input hidden type="file" id="file" accept=".csv,text/csv" />
+          </div>
+        </div>
+        <div id="notice" role="status" aria-atomic="true"></div>
+        <div class="pad-bar" id="live" hidden>
+          <label>Controller<select id="port" aria-label="Controller"></select></label>
+          <label
+            >Stick<select id="which">
+              <option value="2">Right</option>
+              <option value="0">Left</option>
+            </select></label
+          >
+          <button id="record">Record</button><button id="close">Close gamepad</button>
+        </div>
+        <noscript>This offline tool needs JavaScript for the dials and comparisons.</noscript>
+        <div class="instrument">
+          <section class="screen" aria-label="Live comparison">
+            <div class="heads">
+              <span id="source">Sample · Spiral</span
+              ><button id="loupe" aria-pressed="false">Center ×3</button>
+            </div>
+            <div class="plots">
+              <figure>
+                <figcaption><span class="pip"></span> Input <b id="raw">0.00</b></figcaption>
+                <canvas
+                  id="input"
+                  width="500"
+                  height="500"
+                  tabindex="0"
+                  role="group"
+                  aria-label="Input dial. Drag or use the arrow keys to trace a path. Home centers the stick."
+                ></canvas>
+                <div class="coords" id="before"></div>
+              </figure>
+              <figure>
+                <figcaption><span class="pip"></span> Output <b id="processed">0.00</b></figcaption>
+                <canvas
+                  id="output"
+                  width="500"
+                  height="500"
+                  role="img"
+                  aria-label="Movement after mapping."
+                ></canvas>
+                <div class="coords" id="after"></div>
+              </figure>
+            </div>
+            <div class="rail">
+              <button id="go" aria-label="Play path">
+                <svg aria-hidden="true"><use href="#start" /></svg>
+              </button>
+              <input
+                id="point"
+                aria-label="Reading"
+                type="range"
+                min="1"
+                max="720"
+                value="637"
+                step="1"
+              />
+              <span id="counter"></span>
+            </div>
+            <div class="caption">
+              <span id="hint">Drag on the input dial or play the path.</span><span id="delta"></span>
+            </div>
+          </section>
+          <section class="settings" aria-labelledby="mapping">
+            <div class="row">
+              <h2 id="mapping">Response</h2>
+              <button id="reset">
+                <svg aria-hidden="true"><use href="#restore" /></svg>Reset
+              </button>
+            </div>
+            <div class="methods" role="group" aria-label="Mapping">
+              <button data-map="radial" aria-pressed="true">Radial</button>
+              <button data-map="axes" aria-pressed="false">Per axis</button>
+              <button data-map="twice" aria-pressed="false">Double</button>
+              <button data-map="cut" aria-pressed="false">Cutoff</button>
+            </div>
+            <p class="describe" id="explain">
+              Filter by distance from center. Keep the direction of each movement.
+            </p>
+            <div class="sliders">
+              <label for="inner">Inner dead zone <span id="inn"></span></label>
+              <input type="range" min="0" max="65" id="inner" value="18" />
+              <label for="outer">Outer limit <span id="outv"></span></label>
+              <input type="range" min="20" max="100" id="outer" value="94" />
+              <label for="power">Exponent <span id="pow"></span></label>
+              <input type="range" min="50" max="300" id="power" value="140" step="5" />
+            </div>
+            <div class="curve">
+              <canvas
+                id="curve"
+                width="600"
+                height="196"
+                role="img"
+                aria-label="Output versus travel for a straight push and a diagonal."
+              ></canvas>
+              <div><span>0°</span><span>45°</span></div>
+            </div>
+          </section>
+        </div>
+        <section class="analysis" aria-labelledby="results">
+          <div class="readings">
+            <h2 id="results">Across the path</h2>
+            <p>Choose a row to see its response on the dials.</p>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Mapping</th>
+                  <th scope="col">Silent</th>
+                  <th scope="col">Max error</th>
+                  <th scope="col">Peak</th>
+                </tr>
+              </thead>
+              <tbody id="compare"></tbody>
+            </table>
+          </div>
+          <div class="comment">
+            <h2>Try this</h2>
+            <p id="prompt"></p>
+            <button id="demo">Compare fine aim</button>
+          </div>
+        </section>
+        <details id="travel">
+          <summary>Travel by direction</summary>
+          <p>
+            Each spoke uses the largest input radius in its 45° sector. An empty sector means no reading
+            in that direction. Push all the way around, then repeat in reverse. Check a drift trace
+            separately.
+          </p>
+          <div id="compass"></div>
+        </details>
+      </main>
+      <footer>
+        <span>Processed in this tab. No uploads or saved input history.</span
+        ><a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/look"
+          >Study and test cases ↗</a
+        >
+      </footer>
+    </div>
+    <dialog aria-labelledby="title" id="manual">
+      <div class="row">
+        <h2 id="title">Reading the dials</h2>
+        <button id="dismiss">Close</button>
+      </div>
+      <p>
+        Choose <strong>Fine circle</strong>. The sample holds the stick at one quarter of full travel for
+        a complete turn. Try <strong>Per axis</strong> and then <strong>Double</strong>. Use the slider
+        under the dials to examine a reading. Drag on the input dial to replace the sample. There is no
+        timer.
+      </p>
+      <h3>Readings</h3>
+      <p>
+        The left dial is the input to this tool. A device, driver or engine may already have changed it.
+        Right is positive X. Down is positive Y. Each axis ranges from −1 to 1, so the distance at a
+        corner can exceed one. The numbers above the dials are vector lengths. A triangle at the rim
+        marks a point beyond the view.
+      </p>
+      <p>
+        The output represents a fraction of full turn rate. <strong>Silent</strong> counts nonzero inputs
+        with no output, including intended drift suppression. <strong>Max error</strong> is the largest
+        direction change among moving outputs. A dash means there was no direction to compare.
+        <strong>Peak</strong> is the largest output length.
+      </p>
+      <h3>Filters</h3>
+      <p>
+        The inner dead zone stops small movements. The outer limit is where the response reaches full
+        speed. Higher exponents slow the start. The small graph plots output length against travel from
+        zero to one for straight and diagonal pushes. The solid and dashed lines may overlap.
+      </p>
+      <h3>Gamepad</h3>
+      <p>
+        Select Gamepad, focus this page and press a controller button. Pick a standard controller and a
+        stick. Record with the stick released, then make a separate recording of a full sweep. Recording
+        starts a new trace and stops on focus loss, disconnection or after 8,192 readings. Samples follow
+        browser frames, not physical polling intervals.
+      </p>
+      <h3>CSV</h3>
+      <p>
+        Open a local UTF-8 file with the header <code>x,y</code> followed by one pair per line. Use up to
+        8,192 rows and 1 MiB. An export includes step numbers and current output coordinates. Opening an
+        export again uses only the input columns. Set the filters separately. Playback shows the readings
+        in order at a demonstration pace.
+      </p>
+      <pre>
+x,y
+0,0
+0.175,0.175
+0.25,0</pre
+      >
+    </dialog>
+    <script>
+      (() => {
+  // skills/realism-lab/scripts/look.mjs
+  var radians = Math.PI / 180;
+  function demand(ok) {
+    if (!ok) throw new RangeError("Invalid look sample, clock or calibration");
+  }
+  function pair(x, y) {
+    demand(Number.isFinite(x) && Number.isFinite(y));
+  }
+  function radial(x, y, inner, outer, exponent = 1) {
+    pair(x, y);
+    demand(
+      Math.abs(x) <= 1 && Math.abs(y) <= 1 && 0 <= inner && inner < outer && outer <= 1 && Number.isFinite(inner) && Number.isFinite(outer) && Number.isFinite(exponent) && exponent > 0
+    );
+    const r = Math.hypot(x, y);
+    if (r <= inner) return [0, 0];
+    const magnitude = Math.min(1, (r - inner) / (outer - inner)) ** exponent;
+    return [x / r * magnitude, y / r * magnitude];
+  }
+
+  // web/look/trace.mjs
+  var MAX = 8192;
+  var bytes = 2 ** 20;
+  var clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  var methods = ["radial", "axes", "cut", "twice"];
+  var tau = 2 * Math.PI;
+  function mapped(x, y, { inner, outer, power }, method2) {
+    const once = (a, b) => radial(a, b, inner, outer, power);
+    if (method2 === "radial") return once(x, y);
+    if (method2 === "twice") return once(...once(x, y));
+    if (method2 !== "axes" && method2 !== "cut") throw new RangeError("Unknown mapping");
+    const axis = (c) => method2 === "axes" ? once(c, 0)[0] : Math.abs(c) < inner ? 0 : c;
+    const u = axis(x), v = axis(y), r = Math.max(1, Math.hypot(u, v));
+    return [u / r, v / r];
+  }
+  function measure(points, prefs2, method2) {
+    const data = {
+      rows: [],
+      peak: null,
+      loss: 0,
+      moving: 0,
+      stopped: 0,
+      reach: Array(8).fill(0),
+      input: 0,
+      output: 0
+    };
+    for (const point of points) append(data, point, prefs2, method2);
+    return data;
+  }
+  function append(data, [x, y], prefs2, method2) {
+    const [u, v] = mapped(x, y, prefs2, method2);
+    const src = Math.hypot(x, y), dst = Math.hypot(u, v);
+    const angle = dst > 0 ? Math.atan2(x * v - y * u, x * u + y * v) * 360 / tau : null;
+    if (src > 0) {
+      if (!dst) data.stopped++;
+      else {
+        data.peak = Math.max(data.peak ?? 0, Math.abs(angle));
+        data.moving++;
+      }
+      if (src > prefs2.inner && !dst) data.loss++;
+      const i = (Math.floor(Math.atan2(y, x) * 8 / tau + 0.5) + 8) % 8;
+      data.reach[i] = Math.max(data.reach[i], src);
+    }
+    data.input = Math.max(data.input, src);
+    data.output = Math.max(data.output, dst);
+    data.rows.push({ x, y, u, v, src, dst, angle });
+  }
+  function example(name) {
+    const n = name === "ledge" ? 41 : name === "spiral" ? 720 : 360;
+    return Array.from({ length: n }, (_, i) => {
+      const f = i / (n - 1);
+      if (name === "ledge") return [0.65, (i - 20) * 5e-3];
+      let a = tau * i / n, r = 0.25;
+      if (name === "spiral") {
+        a = f * tau * 3.15 - 0.15;
+        r = 0.045 + f * 0.93;
+      } else if (name === "rim") r = 0.9 - 0.1 * Math.cos(a);
+      else if (name === "drift") r = 0.055 + 0.021 * Math.sin(a * 13) + 8e-3 * Math.cos(a * 39);
+      else if (name !== "circle") throw new RangeError("Unknown path");
+      return [r * Math.cos(a) + (name === "drift" ? 0.05 : 0), r * Math.sin(a)];
+    });
+  }
+  function traceCSV(points, settings2, method2) {
+    const lines = measure(points, settings2, method2).rows.map(
+      ({ x, y, u, v }, i) => [i, x, y, u, v].join(",")
+    );
+    return ["step,x,y,out_x,out_y", ...lines, ""].join("\r\n");
+  }
+  function number(raw, i) {
+    const s = raw.trim();
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,3})?$/.test(s) || !Number.isFinite(Number(s)))
+      throw new Error("Expected numbers on line " + i + ".");
+    return Number(s);
+  }
+  function parseCSV(text) {
+    if (text.length > bytes) throw new Error("Use a CSV up to 1 MiB.");
+    const lines = text.replace(/^\uFEFF/, "").trim().split(/\r\n?|\n/);
+    const header = lines[0].toLowerCase().split(",").map((s) => s.trim()).join(",");
+    const start = header === "x,y" ? 0 : header === "step,x,y,out_x,out_y" ? 1 : -1;
+    if (start < 0) throw new Error("Use the header x,y or a Stick Check export.");
+    if (lines.length < 2 || lines.length > MAX + 1) throw new Error("Include 1 to 8,192 readings.");
+    return lines.slice(1).map((line2, i) => {
+      const fields = line2.split(",");
+      if (fields.length !== (start ? 5 : 2))
+        throw new Error("Check the column count on line " + (i + 2) + ".");
+      const values = fields.map((s) => number(s, i + 2));
+      if (start && values[0] !== i) throw new Error("Keep step numbers in order from zero.");
+      const [x, y] = values.slice(start);
+      if (values.slice(start).some((v) => Math.abs(v) > 1))
+        throw new Error("Use −1 to 1 per axis on line " + (i + 2) + ".");
+      return [x, y];
+    });
+  }
+
+  // web/look/plots.js
+  var tau2 = 2 * Math.PI;
+  var settings = /* @__PURE__ */ new WeakMap();
+  function raster(canvas) {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(3, window.devicePixelRatio || 1);
+    const w = Math.max(2, Math.round(rect.width * dpr)), h = Math.max(2, Math.round(rect.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    return canvas.getContext("2d");
+  }
+  function line(c, x, y, x1, y1) {
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(x1, y1);
+    c.stroke();
+  }
+  function disc(c, r, fill, stroke) {
+    c.beginPath();
+    c.arc(0, 0, r, 0, tau2);
+    if (fill) {
+      c.fillStyle = fill;
+      c.fill();
+    }
+    if (stroke) {
+      c.strokeStyle = stroke;
+      c.stroke();
+    }
+  }
+  function backdrop(size, raw, zoom2, method2, s) {
+    const b = document.createElement("canvas");
+    b.width = b.height = size;
+    const c = b.getContext("2d");
+    const units = 400 / size;
+    c.translate(size / 2, size / 2);
+    c.scale(1 / units, 1 / units);
+    const R = 172, r = R * zoom2;
+    const shade = c.createRadialGradient(0, 0, R * 0.1, 0, 0, R);
+    shade.addColorStop(0, "#142f30");
+    shade.addColorStop(0.82, "#0e2729");
+    shade.addColorStop(1, "#0b2024");
+    c.lineWidth = 1.2;
+    disc(c, R, shade, "#738983");
+    c.save();
+    c.clip();
+    if (raw) {
+      const stop2 = method2 === "twice" ? s.inner + (s.outer - s.inner) * s.inner ** (1 / s.power) : s.inner;
+      const full = method2 === "twice" ? s.inner + (s.outer - s.inner) * s.outer ** (1 / s.power) : s.outer;
+      c.fillStyle = "#dbebc508";
+      if (method2 !== "cut" && full * zoom2 < 1) {
+        c.beginPath();
+        c.rect(-R, -R, 2 * R, 2 * R);
+        if (method2 === "axes") {
+          const f = full * r;
+          c.rect(-f, -f, 2 * f, 2 * f);
+        } else c.arc(0, 0, full * r, 0, tau2);
+        c.fill("evenodd");
+      }
+      if (stop2 > 0) {
+        c.save();
+        if (method2 === "axes" || method2 === "cut") {
+          const a = stop2 * r;
+          c.beginPath();
+          c.rect(-a, -a, 2 * a, 2 * a);
+          c.fillStyle = "#c3856657";
+          c.fill();
+          c.strokeStyle = "#de9a709c";
+          c.stroke();
+        } else disc(c, stop2 * r, "#c3856645", "#de9a709c");
+        c.clip();
+        c.strokeStyle = "#ffa86e38";
+        for (let i = -350; i < 350; i += 9) line(c, i - 180, -180, i + 180, 180);
+        c.restore();
+      }
+    }
+    c.lineWidth = 1.15;
+    for (let k = 1; k < 10; k++) {
+      c.setLineDash(k === 5 ? [] : [1.5, 5]);
+      disc(c, k * 0.1 * R, null, k === 5 ? "#a6d0b951" : "#a6d0b940");
+    }
+    c.setLineDash([]);
+    for (let i = 0; i < 6; i++) {
+      const a = i * tau2 / 12;
+      c.strokeStyle = i % 3 === 0 ? "#aac2b86e" : "#a1c8b826";
+      line(c, -Math.cos(a) * R, -Math.sin(a) * R, Math.cos(a) * R, Math.sin(a) * R);
+    }
+    if (raw && method2 !== "cut") {
+      c.setLineDash([4, 5]);
+      c.strokeStyle = "#dbeae874";
+      const limit = (method2 === "twice" ? s.inner + (s.outer - s.inner) * s.outer ** (1 / s.power) : s.outer) * r;
+      if (method2 === "axes") c.strokeRect(-limit, -limit, limit * 2, limit * 2);
+      else disc(c, limit, null, c.strokeStyle);
+      c.setLineDash([]);
+    }
+    c.restore();
+    for (let i = 0; i < 120; i++) {
+      const a = tau2 * i / 120, k = i % 10 === 0 ? 12 : i % 5 === 0 ? 8 : 4.5;
+      c.strokeStyle = i % 10 === 0 ? "#b8cec2" : i % 5 === 0 ? "#8eaaa5" : "#607f7b";
+      c.lineWidth = i % 10 === 0 ? 2 : 1.2;
+      line(
+        c,
+        Math.cos(a) * (R + 5),
+        Math.sin(a) * (R + 5),
+        Math.cos(a) * (R + 5 + k),
+        Math.sin(a) * (R + 5 + k)
+      );
+    }
+    c.lineWidth = 1.4;
+    for (const x of [-1, 1])
+      for (const y of [-1, 1]) {
+        c.strokeStyle = "#92aaa890";
+        line(c, 183 * x, 183 * y, 173 * x, 183 * y);
+        line(c, 183 * x, 183 * y, 183 * x, 173 * y);
+      }
+    return b;
+  }
+  function inputPoint(canvas, x, y, zoom2) {
+    const r = canvas.getBoundingClientRect();
+    return [x - r.left, y - r.top].map(
+      (d, i) => clamp((d / (i ? r.height : r.width) - 0.5) / 0.43 / zoom2, -1, 1)
+    );
+  }
+  function dial(canvas, raw, rows, i, s, method2, zoom2) {
+    const c = raster(canvas);
+    const size = canvas.width;
+    const version = [size, raw, zoom2, s.inner, s.outer, s.power, method2].join();
+    if (settings.get(canvas)?.version !== version)
+      settings.set(canvas, { version, b: backdrop(size, raw, zoom2, method2, s) });
+    c.clearRect(0, 0, size, size);
+    c.drawImage(settings.get(canvas).b, 0, 0);
+    const keyX = raw ? "x" : "u", keyY = raw ? "y" : "v", R = 172, r = R * zoom2;
+    const color = raw ? "#66ead1" : "#d1ff62";
+    c.save();
+    c.translate(size / 2, size / 2);
+    c.scale(size / 400, size / 400);
+    c.save();
+    disc(c, R + 1);
+    c.clip();
+    c.lineWidth = size < 470 ? 3.6 : 3.1;
+    c.lineJoin = "round";
+    c.lineCap = "round";
+    for (const [first, last, alpha] of [
+      [i, rows.length - 1, 0.31],
+      [0, i, 1]
+    ]) {
+      c.strokeStyle = color;
+      c.globalAlpha = alpha;
+      c.beginPath();
+      for (let k = first; k <= last; k++) {
+        const x = r * rows[k][keyX], y = r * rows[k][keyY];
+        if (k === first) c.moveTo(x, y);
+        else if (Math.hypot(x - r * rows[k - 1][keyX], y - r * rows[k - 1][keyY]) > 54) {
+          c.moveTo(x, y);
+          c.lineTo(x + 0.05, y);
+        } else c.lineTo(x, y);
+      }
+      c.stroke();
+    }
+    c.restore();
+    const a = r * rows[i][keyX], b = r * rows[i][keyY];
+    const dist = Math.hypot(a, b);
+    c.lineWidth = 1.55;
+    if (dist > 0) {
+      c.rotate(Math.atan2(b, a));
+      c.strokeStyle = color;
+      c.setLineDash([5, 4]);
+      line(c, 0, 0, Math.min(R, dist), 0);
+      c.setLineDash([]);
+    }
+    disc(c, 3.5, "#c6d9cf");
+    c.translate(Math.min(R, dist), 0);
+    c.lineWidth = 3.5;
+    if (dist > R + 0.01) {
+      c.beginPath();
+      c.moveTo(5, 0);
+      c.lineTo(-11, 10);
+      c.lineTo(-11, -10);
+      c.closePath();
+      c.strokeStyle = "#001812";
+      c.stroke();
+      c.fillStyle = color;
+      c.fill();
+    } else {
+      disc(c, 14, color + "32");
+      disc(c, 8.2, color, "#082324");
+      disc(c, 3.3, "#082324");
+    }
+    c.restore();
+  }
+  function curve(canvas, s, method2) {
+    const c = raster(canvas);
+    const w = c.canvas.width, h = c.canvas.height;
+    c.clearRect(0, 0, w, h);
+    c.save();
+    c.translate(3, h - 3);
+    c.scale((w - 6) / 600, -(h - 6) / 200);
+    c.lineWidth = 1.35;
+    for (let i = 0; i <= 10; i++) {
+      c.strokeStyle = i === 0 ? "#8c9f8f" : "#d5dacd";
+      line(c, i * 60, 0, i * 60, 200);
+      if (i % 2 === 0) line(c, 0, i * 20, 600, i * 20);
+    }
+    c.strokeStyle = "#95aa9d";
+    c.setLineDash([3, 5]);
+    line(c, 0, 0, 600, 200);
+    for (const diagonal of [false, true]) {
+      c.beginPath();
+      for (let i = 0; i <= 600; i++) {
+        const r = diagonal ? i / 600 * Math.SQRT1_2 : i / 600;
+        const value = Math.hypot(...mapped(r, diagonal ? r : 0, s, method2));
+        if (i === 0) c.moveTo(i, value * 200);
+        else c.lineTo(i, value * 200);
+      }
+      c.strokeStyle = diagonal ? "#a84315" : "#00624a";
+      c.setLineDash(diagonal ? [10, 8] : []);
+      c.lineWidth = diagonal ? 3 : 5;
+      c.stroke();
+    }
+    c.restore();
+  }
+
+  // web/look/panel.js
+  var $ = (id) => document.getElementById(id);
+  function label(id, text) {
+    const el = $(id);
+    if (el.textContent !== text) el.textContent = text;
+  }
+  var tell = (s) => label("notice", s);
+  var names = { radial: "Radial", axes: "Per axis", twice: "Double", cut: "Cutoff" };
+  var descriptions = {
+    radial: "Filter by distance from center. Keep the direction of each movement.",
+    axes: "Filter each axis independently. A diagonal can turn into a straight line.",
+    twice: "Run the same radial filter twice. Check what disappears after a second pass.",
+    cut: "Stop each component below the threshold. Keep the rest and limit the final length to one."
+  };
+  var instructions = {
+    spiral: "Follow the spiral from center to rim. Raise the exponent to slow small corrections. Check how much room remains for a fast turn.",
+    circle: "At one quarter of full travel, switch to Per axis. Some diagonals go quiet. Double can silence the whole circle. Which numbers changed?",
+    ledge: "Imagine walking a narrow ledge to the right. A little vertical motion might be a mistake. Which filter keeps the line perfectly horizontal?",
+    drift: "These small motions imitate a released stick. Lower the inner dead zone until the output moves. Try the same test with the stick at rest on your controller.",
+    rim: "The stick reaches only 0.80 to the right. Reduce the outer limit to 0.80. Check where full output starts on the healthy side.",
+    trace: "Try a straight push, a slow circle and a small correction. Check when the output begins to move. Record rest and travel separately."
+  };
+  var aboutFile = "Files stay in this tab. Use x,y as the first line.";
+  var padInfo = "Press a button on a standard gamepad, then choose a stick.";
+  var mapRows = {};
+  var arrows = {
+    ArrowUp: [0, -1],
+    ArrowDown: [0, 1],
+    ArrowLeft: [-1, 0],
+    ArrowRight: [1, 0],
+    Home: [0, 0]
+  };
+  var compass = [];
+  var method = "radial";
+  var zoom = 1;
+  var trace = [];
+  var report;
+  var position = 0;
+  var title = "";
+  var caseName = "";
+  var pending = 0;
+  var prefs = { inner: 0.18, outer: 0.94, power: 1.4 };
+  var fresh = true;
+  var running = false;
+  var startAt = 0;
+  var offset = 0;
+  var cursor = null;
+  var recording = null;
+  var tick = 0;
+  var ports = "";
+  var pollId = 0;
+  function element(type, parent, text) {
+    const el = document.createElement(type);
+    if (text != null) el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  for (const key of methods) {
+    const tr = element("tr", $("compare"));
+    const th = element("th", tr);
+    th.scope = "row";
+    const button = element("button", th, names[key]);
+    button.dataset.map = key;
+    mapRows[key] = [element("td", tr), element("td", tr), element("td", tr)];
+  }
+  for (const cells of Object.values(mapRows))
+    cells.forEach((cell, i) => cell.dataset.name = ["Silent", "Max error", "Peak"][i]);
+  for (const dir of ["Right", "Down-right", "Down", "Down-left", "Left", "Up-left", "Up", "Up-right"]) {
+    const el = element("span", $("compass"), dir);
+    compass.push(element("b", el));
+  }
+  var buttons = Array.from(document.querySelectorAll("[data-map]"));
+  function bar(id) {
+    const el = $(id), f = (el.valueAsNumber - Number(el.min)) / (Number(el.max) - Number(el.min) || 1);
+    el.style.setProperty("--value", 100 * clamp(f, 0, 1) + "%");
+  }
+  var signed = (v) => (v < -5e-4 ? "−" : "+") + Math.abs(v).toFixed(3);
+  var pair2 = (x, y) => "X " + signed(x) + "   Y " + signed(y);
+  var degrees = (v) => v == null ? "—" : Math.abs(v).toFixed(1) + "°";
+  function draw() {
+    const rows = report[method].rows;
+    $("point").max = rows.length;
+    const d = rows[position];
+    dial($("input"), true, rows, position, prefs, method, zoom);
+    dial($("output"), false, rows, position, prefs, method, zoom);
+    label("raw", d.src.toFixed(3));
+    label("processed", d.dst.toFixed(3));
+    label("before", pair2(d.x, d.y));
+    label("after", pair2(d.u, d.v));
+    label("delta", d.angle == null ? d.src ? "Silent" : "Centered" : "Error " + degrees(d.angle));
+    label("counter", position + 1 + " / " + rows.length);
+    $("point").value = position + 1;
+    $("point").setAttribute(
+      "aria-valuetext",
+      "Reading " + (position + 1) + " of " + rows.length + ". Input " + pair2(d.x, d.y) + ". Output " + pair2(d.u, d.v) + "."
+    );
+    bar("point");
+  }
+  function summary() {
+    for (const key of methods) {
+      const m = report[key];
+      const [silent, error, peak] = mapRows[key];
+      silent.textContent = String(m.stopped);
+      error.textContent = degrees(m.peak);
+      peak.textContent = m.output.toFixed(3);
+    }
+    compass.forEach((el, i) => {
+      const max = report.radial.reach[i];
+      el.textContent = max ? max.toFixed(3) : "—";
+    });
+  }
+  function transport() {
+    const locked = !!recording || cursor !== null;
+    $("point").max = trace.length;
+    $("point").disabled = $("go").disabled = locked || trace.length === 1;
+    $("go").querySelector("use").setAttribute("href", running ? "#pause" : "#start");
+    $("go").setAttribute("aria-label", running ? "Pause path" : "Play path");
+    label("source", title);
+    label(
+      "hint",
+      recording ? "Move the stick. Stop to inspect the path." : caseName === "trace" ? "Drag on the input dial to start a new path." : "Drag on the input dial or play the path."
+    );
+  }
+  function select(key) {
+    method = key;
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.map === key)));
+    label("explain", descriptions[method]);
+    $("outer").disabled = $("power").disabled = key === "cut";
+    label("outv", key === "cut" ? "Off" : prefs.outer.toFixed(2));
+    label("pow", key === "cut" ? "Off" : prefs.power.toFixed(2));
+    curve($("curve"), prefs, method);
+    draw();
+  }
+  function rebuild() {
+    report = Object.fromEntries(methods.map((key) => [key, measure(trace, prefs, key)]));
+    summary();
+    select(method);
+  }
+  function update(event) {
+    const a = $("inner"), b = $("outer");
+    if (a.valueAsNumber >= b.valueAsNumber) {
+      if (event?.target === b) a.value = b.valueAsNumber - 1;
+      else b.value = a.valueAsNumber + 1;
+    }
+    for (const id of ["inner", "outer", "power"]) {
+      prefs[id] = $(id).valueAsNumber / 100;
+      $(id).setAttribute("aria-valuetext", prefs[id].toFixed(2));
+      bar(id);
+    }
+    label("inn", prefs.inner.toFixed(2));
+    rebuild();
+  }
+  function defaults(linear = false) {
+    $("inner").value = 18;
+    $("outer").value = 94;
+    $("power").value = linear ? 100 : 140;
+    method = "radial";
+    zoom = 1;
+    $("loupe").setAttribute("aria-pressed", "false");
+    update();
+  }
+  function stop() {
+    running = false;
+    cancelAnimationFrame(tick);
+    tick = 0;
+    transport();
+  }
+  function replace(points, name, kind = "trace", index = 0) {
+    fresh = true;
+    trace = points;
+    title = name;
+    caseName = kind;
+    position = index;
+    label("prompt", instructions[kind]);
+    $("sample").value = kind === "trace" ? "other" : kind;
+    stop();
+    rebuild();
+  }
+  function sample(key) {
+    const val = example(key);
+    zoom = key === "circle" || key === "drift" ? 3 : 1;
+    $("loupe").setAttribute("aria-pressed", String(zoom === 3));
+    $("sample").value = key;
+    replace(
+      val,
+      "Sample · " + $("sample").selectedOptions[0].textContent,
+      key,
+      Math.floor((val.length - 1) * (key === "spiral" ? 0.926 : key === "circle" ? 0.119 : 0.5))
+    );
+  }
+  function playback(now) {
+    if (!running) return;
+    const n = Math.min(
+      trace.length - 1,
+      offset + Math.floor(Math.max(0, now - startAt) * (trace.length - 1) / 5500)
+    );
+    position = n;
+    draw();
+    if (n === trace.length - 1) stop();
+    else tick = requestAnimationFrame(playback);
+  }
+  $("go").addEventListener("click", () => {
+    if (running) return stop();
+    position = fresh || position === trace.length - 1 ? 0 : position;
+    fresh = false;
+    draw();
+    startAt = performance.now();
+    offset = position;
+    running = true;
+    transport();
+    tick = requestAnimationFrame(playback);
+  });
+  $("point").addEventListener("input", () => {
+    fresh = false;
+    position = $("point").valueAsNumber - 1;
+    stop();
+    draw();
+  });
+  for (const b of buttons) b.addEventListener("click", () => select(b.dataset.map));
+  for (const id of ["inner", "outer", "power"]) $(id).addEventListener("input", update);
+  $("reset").addEventListener("click", () => defaults());
+  $("loupe").addEventListener("click", () => {
+    zoom = zoom === 1 ? 3 : 1;
+    $("loupe").setAttribute("aria-pressed", String(zoom !== 1));
+    draw();
+  });
+  function pointNext(point, refresh = true) {
+    if (trace.length >= MAX) return;
+    trace.push(point);
+    for (const key of methods) append(report[key], point, prefs, key);
+    position = trace.length - 1;
+    if (refresh) {
+      $("point").max = trace.length;
+      draw();
+      summary();
+    }
+  }
+  function endPad(text = "") {
+    if (recording) {
+      recording = null;
+      label("record", "Record");
+      $("port").disabled = $("which").disabled = false;
+      transport();
+      summary();
+      draw();
+    }
+    if (text) tell(text);
+  }
+  function closePad() {
+    cancelAnimationFrame(pollId);
+    endPad();
+    ports = "";
+    $("port").replaceChildren();
+    $("live").hidden = true;
+    $("pad").setAttribute("aria-expanded", "false");
+  }
+  function available() {
+    const all = Array.from(navigator.getGamepads());
+    return all.filter((p) => p?.connected && p.mapping === "standard" && p.axes?.length >= 4);
+  }
+  function chosen(pads) {
+    return pads.find((p) => String(p.index) === $("port").value);
+  }
+  function samplePad(p) {
+    const i = Number($("which").value);
+    const pair3 = [p.axes[i], p.axes[i + 1]];
+    if (!pair3.every((v) => Number.isFinite(v) && Math.abs(v) <= 1)) throw new RangeError("Invalid axis");
+    return pair3;
+  }
+  function padError() {
+    closePad();
+    tell("Controller access is unavailable here. Try a secure page with gamepad access, or open a CSV.");
+  }
+  function poll(now) {
+    if ($("live").hidden) return;
+    try {
+      const pads = available();
+      const list = pads.map((p) => p.index).join(",") || "none";
+      if (recording) {
+        const p = chosen(pads);
+        if (!p || recording.index !== p.index || recording.id !== p.id)
+          endPad("Controller changed. Trace stopped.");
+        else {
+          const refresh = now - recording.draw >= 32;
+          pointNext(samplePad(p), refresh);
+          if (refresh) recording.draw = now;
+          if (trace.length === MAX) endPad("8,192 readings captured. Recording stopped.");
+        }
+      }
+      if (ports !== list) {
+        const old = $("port").value;
+        const wasWaiting = ports === "none";
+        ports = list;
+        $("port").replaceChildren();
+        if (pads.length === 0) {
+          element("option", $("port"), "Waiting…").value = "";
+          tell("No standard gamepad detected. " + padInfo);
+        } else {
+          for (const p of pads) element("option", $("port"), "Pad " + (p.index + 1)).value = p.index;
+          if (pads.some((p) => String(p.index) === old)) $("port").value = old;
+          if (wasWaiting || $("notice").textContent === padInfo) tell("Ready. Record starts a new trace.");
+        }
+        $("record").disabled = !pads.length;
+      }
+    } catch {
+      return padError();
+    }
+    pollId = requestAnimationFrame(poll);
+  }
+  function disarm() {
+    pending++;
+    release();
+    closePad();
+    tell("");
+  }
+  $("pad").setAttribute("aria-expanded", "false");
+  $("pad").setAttribute("aria-controls", "live");
+  $("pad").addEventListener("click", () => {
+    const opening = $("live").hidden;
+    disarm();
+    if (opening) {
+      stop();
+      tell(padInfo);
+      $("live").hidden = false;
+      $("pad").setAttribute("aria-expanded", "true");
+      poll(performance.now());
+    }
+  });
+  $("record").addEventListener("click", () => {
+    if (recording) return endPad("Recording stopped. Use the slider to inspect it.");
+    try {
+      const p = chosen(available());
+      if (!p) {
+        tell(padInfo);
+        return;
+      }
+      const xy = samplePad(p);
+      pending++;
+      release();
+      tell("");
+      recording = { index: p.index, id: p.id, draw: performance.now() };
+      $("port").disabled = $("which").disabled = true;
+      label("record", "Stop");
+      replace([xy], "Pad " + (p.index + 1) + " · " + ($("which").value === "2" ? "Right" : "Left"));
+    } catch {
+      padError();
+    }
+  });
+  $("close").addEventListener("click", () => {
+    disarm();
+    $("pad").focus();
+  });
+  window.addEventListener("gamepaddisconnected", (e) => {
+    if (recording?.index === e.gamepad?.index && recording)
+      endPad("Gamepad disconnected. Recording stopped.");
+  });
+  function interrupt() {
+    release();
+    if (!$("live").hidden) {
+      const text = recording ? "Recording stopped." : "Polling stopped.";
+      closePad();
+      tell(text + " Choose Gamepad to reconnect.");
+    }
+    stop();
+  }
+  window.addEventListener("blur", interrupt);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) interrupt();
+  });
+  var pad = $("input");
+  function release() {
+    if (cursor === null) return;
+    const id = cursor;
+    cursor = null;
+    if (pad.hasPointerCapture(id)) pad.releasePointerCapture(id);
+    transport();
+  }
+  function finger(e) {
+    return inputPoint(pad, e.clientX, e.clientY, zoom);
+  }
+  pad.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || cursor !== null || recording) return;
+    disarm();
+    try {
+      pad.setPointerCapture(e.pointerId);
+    } catch {
+      return;
+    }
+    cursor = e.pointerId;
+    replace([finger(e)], "Hand · Drag");
+  });
+  pad.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== cursor) return;
+    pointNext(finger(e));
+    if (trace.length >= MAX) {
+      release();
+      tell("Trace full. Drag again for a new path.");
+    }
+  });
+  for (const type of ["lostpointercapture", "pointerup", "pointercancel"])
+    pad.addEventListener(type, (e) => {
+      if (e.pointerId !== cursor) return;
+      if (type === "pointerup") {
+        const p = finger(e), last = trace.at(-1);
+        if (p[0] !== last[0] || p[1] !== last[1]) pointNext(p);
+      }
+      release();
+    });
+  pad.addEventListener("keydown", (e) => {
+    if (cursor !== null || recording || !Object.hasOwn(arrows, e.key) || e.ctrlKey || e.metaKey || e.altKey)
+      return;
+    e.preventDefault();
+    disarm();
+    stop();
+    if (title !== "Hand · Keys" || e.key === "Home" || trace.length >= MAX)
+      replace([[0, 0]], "Hand · Keys");
+    if (e.key !== "Home") {
+      const speed = e.shiftKey ? 0.1 : 0.01;
+      const p = trace.at(-1).map((v, i) => Math.round(clamp(v + speed * arrows[e.key][i], -1, 1) * 100) / 100);
+      pointNext(p);
+      transport();
+    }
+  });
+  $("sample").addEventListener("change", () => {
+    disarm();
+    sample($("sample").value);
+  });
+  $("demo").addEventListener("click", () => {
+    disarm();
+    defaults(true);
+    sample("circle");
+    select("axes");
+    document.querySelector(".instrument").scrollIntoView({ block: "start" });
+    $("point").focus({ preventScroll: true });
+  });
+  $("help").addEventListener("click", () => {
+    interrupt();
+    $("manual").showModal();
+  });
+  $("manual").addEventListener("close", () => $("help").focus({ preventScroll: true }));
+  $("dismiss").addEventListener("click", () => $("manual").close());
+  $("browse").addEventListener("click", () => {
+    disarm();
+    stop();
+    tell(aboutFile);
+    $("file").value = "";
+    $("file").click();
+  });
+  $("file").addEventListener("change", async () => {
+    const file = $("file").files?.[0];
+    if (!file) return;
+    const id = ++pending;
+    if (file.size > bytes) return tell("Use a CSV up to 1 MiB.");
+    try {
+      const body = await file.text();
+      if (id !== pending) return;
+      const points = parseCSV(body);
+      replace(points, "CSV · Local");
+      tell("Imported " + points.length + " readings. Check your filters.");
+    } catch (e) {
+      if (id === pending) tell(e instanceof DOMException ? "Unable to read this file." : e.message);
+    } finally {
+      $("file").value = "";
+    }
+  });
+  $("download").addEventListener("click", () => {
+    if (recording) endPad("Recording stopped for export.");
+    const data = traceCSV(trace, prefs, method);
+    const file = URL.createObjectURL(new Blob([data], { type: "text/csv" }));
+    const a = element("a", document.body);
+    a.download = "stick-" + method + ".csv";
+    a.href = file;
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(file), 5e3);
+  });
+  sample("spiral");
+  update();
+  var observer = new ResizeObserver(() => {
+    curve($("curve"), prefs, method);
+    draw();
+  });
+  for (const id of ["input", "output", "curve"]) observer.observe($(id));
+})();
+
+    </script>
+  </body>
+</html>

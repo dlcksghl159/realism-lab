@@ -31,6 +31,37 @@ Start with a pseudo-locale for stress, including text expansion and marked edges
 3. Take a screenshot at each extreme. Inspect both outer overflow and inner clipping. A canvas can fit perfectly while its last line is clipped. Check world-space labels at the furthest playable camera. Include the frame while the controller hint or error banner is changing.
 4. Log the build, locale, fallback, font, display, safe area, UI scale, input and tested string keys. List actual locale reviews separately from simulated inputs.
 
+## Check space and time separately
+
+A control can fit its box while its last letter drops onto another line. A caption can fit one line and still leave too little time to read. A third failure appears when two individually reasonable messages compete for the same second.
+
+For a short label expected to stay on one line, inspect the actual rendered fragments after fallback fonts load. In a browser, select the **text** with a Range and pass its [client rectangles](https://developer.mozilla.org/en-US/docs/Web/API/Range/getClientRects) to [labelLines](../scripts/reading.mjs). For vertical text pass `true` as the second argument. In an engine, prefer the shaped line index if available. A glyph quad, one script run and a whole line are different units. The helper groups nearby fragment centers on the cross axis. It is a heuristic for flat, unrotated, single-style labels. Ignore hidden labels. Check unusual baselines, ruby text, projected labels and intentional line breaks by eye.
+
+For timed text, log the fully visible string after substitution and the interval in **milliseconds** where it is usable. Use one ID per message. Include punctuation and spaces. Exclude markup. Decide what counts as a repeat if a subtitle stays on screen across updates. Do not grant the whole fade or typewriter animation to a word that appears at the end.
+
+```js
+import { labelLines, readingWindows } from './scripts/reading.mjs'
+
+// Two pieces of one line, then the last glyph below them.
+const boxes = [[0, 0, 28, 15], [28, 1, 19, 14], [0, 18, 7, 15]]
+console.assert(labelLines(boxes.map(([left, top, width, height]) =>
+  ({ left, top, width, height }))) === 2)
+
+// Deliberately slow test rate. Both cues fit separately.
+const result = readingWindows([
+  { id: 'radio', text: 'North', startMs: 0, endMs: 600 },
+  { id: 'door', text: 'Close', startMs: 200, endMs: 800 },
+], { locale: 'en', perSecond: 10 })
+console.assert(result.rows.every(r => !r.tight))
+console.assert(result.overlaps[0].slackMs === -200)
+```
+
+`perSecond` is a project assumption in grapheme clusters per real second. Use a speed agreed with the team or sweep a range and ask readers. [Segmentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter) keeps combined characters together. A cluster is a counting unit. Its meaning, width and reading effort depend on the script and context. Optional `speed` is media seconds per real second, default 1. `overheadMs` adds a fixed real-time allowance per message, default 0. Leave both at their defaults for logs that already measure real exposure and include the desired overhead.
+
+The tool subtracts an assumed reading time from the available interval. Negative slack flags a case to review. In each group of overlapping messages it also looks for a window with insufficient shared time for at least two cues **wholly inside it**. It reports the largest shortfall per group. The reader in this model can switch instantly. A comfortable experience might need much more space. Scan a representative passage at a time. Work grows quadratically with the largest connected group. Test stricter assumptions, an interrupted line, a second caption channel and faster playback. Reserve a critical cue, abbreviate without dropping its meaning, move a secondary message to the journal or allow a player-controlled pause. Keep the original timing when stretching one line would tell the player about a sound too early.
+
+When switching languages in place, preserve focus, the current object, media time, caption visibility and the chosen example. Test rapid consecutive requests and a switch while paused. Check the **active cue and its language** after the last request completes. A visible checkmark and a successful file fetch do not tell you what the player can read.
+
 ## Engine leads
 
 - In Godot inspect [translated messages and placeholders](https://docs.godotengine.org/en/stable/tutorials/i18n/internationalizing_games.html) and [pseudolocalization](https://docs.godotengine.org/en/4.8/tutorials/i18n/pseudolocalization.html).

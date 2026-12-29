@@ -13,6 +13,17 @@ Pick a decision that depends on the result. A parry can create a counter, a land
 
 If you need more weight, compare a larger anticipation, a sharper change of speed, recoil, a short pause in the actors' motion and a better matched sound **one at a time**. Then check promising pairs. Keep a no-shake, no-flash path. A screen effect that hides the opponent's next move costs the player information. Check camera comfort with players. A correct trace cannot measure comfort or satisfaction.
 
+## A result and the next objective
+
+In a collection, quest or combo, a successful action can change the active target before its feedback disappears. Ask what the new instruction refers to. Try this sequence.
+
+1. Capture the old target, action and resolved result together. If completion is asynchronous, try finishing a second action first. Check which action gets credit, which is most recent and whether a later player selection should change.
+2. Show a short confirmation beside the active objective. Give the new objective a name and the condition for earning it. Suppress any ambiguous correction until its subject is clear. If the action fails, keep the relevant reason and a retry instruction. Reopen the history after the message fades. Important outcomes must still be recoverable.
+3. Include a duplicate, a bonus earned first, the last required action, the very last optional item and a reset during a notice. Verify visible text and focus with time frozen and the sound off. Read between the event and the next animation tick. Check at the exact expiration boundary.
+4. Measure what remains visible. Then ask a player what happened and what they will try next. Accurate words can be too far apart or too brief to use.
+
+For example, a [photography game](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/goal.md) displayed a future instruction to widen the view while celebrating a portrait. A small check and a named flight goal kept both results readable in the layout test. The journal preserved the successful frame. When checking the same pattern in a driving game, try saving a best lap as the next sector begins or a restart clears the session.
+
 ## Hitstop and commands
 
 A contact pause is often called **hitstop**. Specify which systems wait. For two local actors on a shared clock, advance the input queue every fixed update. Hold both actors and their combat timers together. Resolve a hit once. Preserve the event ID and sample the effect on the presentation clock. If only one actor freezes, test the active third actor, projectiles, moving ground and attacks already in flight against both clocks.

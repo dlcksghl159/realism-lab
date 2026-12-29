@@ -8,11 +8,22 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/decisions.mjs`](../scripts/decisions.mjs) | [Find how many deals one policy can win from visible clues](economy.md#check-a-small-decision-tree) | JavaScript module |
 | [`scripts/pour.mjs`](../scripts/pour.mjs) | [Keep emission, flight and fill in step](pouring.md) | JavaScript module |
 | [`scripts/variety.mjs`](../scripts/variety.mjs) | [Test rules of thumb, count opening patterns and build practice cycles](variety.md) | JavaScript module |
+| [`scripts/carrier.py`](../scripts/carrier.py) | [Fit rotating parts and shared shape changes, then test fresh poses](carrier.md) | NumPy |
+| [`scripts/surface_points.py`](../scripts/surface_points.py) | [Bind fine detail to a deforming triangle and check the lift](layers.md#fine-detail-slips-over-the-surface) | NumPy |
+| [`scripts/normal_field.py`](../scripts/normal_field.py) | [Drive local normals from relative shape keys](carrier.md#the-outline-matches-but-the-highlight-moves) | Blender 4.5, bundled NumPy |
 | [`scripts/morphs.mjs`](../scripts/morphs.mjs) | [Fit additive position targets and change the base shape](morphs.md) | JavaScript module |
 | [`scripts/stock.mjs`](../scripts/stock.mjs) · [`stock.gd`](../scripts/stock.gd) | [Explain a shortage when players can choose substitutes](inventory.md#show-a-shortage-a-player-can-check) | JavaScript module or Godot 4 |
+| [`scripts/stick.html`](../scripts/stick.html) | [Check a controller or an exported trace](look.md#compare-a-trace-offline) | One browser file, gamepad optional |
 | [`scripts/frame.html`](../scripts/frame.html) | [Inspect two screenshots, their values and contrast](direction.md#compare-screenshots-offline) | Browser, opens offline |
 | [`scripts/pixelgrid.mjs`](../scripts/pixelgrid.mjs) | [Project a moving sprite or fit an integer frame to a display](pixels.md#a-small-calculation) | JavaScript module |
+| [`scripts/layers.mjs`](../scripts/layers.mjs) | [Separate covered detail, enclosed gaps and exterior changes between part masks](layers.md) | JavaScript module |
+| [`scripts/aperture.mjs`](../scripts/aperture.mjs) | [Separate lens samples and shutter time](optics.md) | JavaScript module |
+| [`scripts/optics.mjs`](../scripts/optics.mjs) | [Match framing, blur radius and padded targets to the active sensor](optics.md) | JavaScript module |
+| [`scripts/shutter.mjs`](../scripts/shutter.mjs) | [Measure a feature through partial occlusion in a tagged RGBA8 image](shutter.md#test-the-feature-the-player-cares-about) | JavaScript module |
+| [`scripts/cadence.mjs`](../scripts/cadence.mjs) | [Check repeated motion](temporal.md#when-a-wheel-turns-backwards), exposure taps and visible mask overlap | JavaScript module |
 | [`scripts/periodic.mjs`](../scripts/periodic.mjs) | [Fit the last sampling phase of wind, water or particles to a loop](temporal.md#close-a-loop) | JavaScript module |
+| [`scripts/release.mjs`](../scripts/release.mjs) | [Inherit a moving point’s velocity and sample its flight](release.md) | JavaScript module |
+| [`scripts/conform.mjs`](../scripts/conform.mjs) | [Place event cues on a retimed edit](markers.md) | JavaScript module |
 | [`scripts/playhead.mjs`](../scripts/playhead.mjs) | [Collect points crossed in a clip, loop or reverse traversal](markers.md) | JavaScript module |
 | [`scripts/signals.mjs`](../scripts/signals.mjs) | [Pass committed events to sound, effects and UI](feedback.md#one-event-several-clocks) | JavaScript module |
 | [`scripts/hitstop.mjs`](../scripts/hitstop.mjs) | [Pause local actors and cap the age of a queued reply](feedback.md#hitstop-and-commands) | JavaScript module |
@@ -26,6 +37,8 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/track.mjs`](../scripts/track.mjs), [`track_xz.gd`](../scripts/track_xz.gd), [`TrackXZ.cs`](../scripts/TrackXZ.cs), [`track_xz.hpp`](../scripts/track_xz.hpp) | [Finite memory for delivered reports](actors.md#one-example-of-finite-memory) | JavaScript, Godot 4.8, C# or C++17 |
 | [`scripts/route_queue.gd`](../scripts/route_queue.gd) | [Keep a valid route while waiting for the next](path.md#godot-queue-example) | Godot 4.8 |
 | [`scripts/frame.mjs`](../scripts/frame.mjs) | Bound a browser timestamp at entry or resume | JavaScript module |
+| [`scripts/look.mjs`](../scripts/look.mjs) · [`look.gd`](../scripts/look.gd) · [`Look.cs`](../scripts/Look.cs) | [Trace stick direction, zoom, turns and gestures](look.md) | JavaScript module, Godot 4 or C# |
+| [`scripts/reading.mjs`](../scripts/reading.mjs) | [Check line fragments, short cues and overlapping messages](locale.md#check-space-and-time-separately) | JavaScript modules with Intl.Segmenter |
 | [`scripts/input.mjs`](../scripts/input.mjs) | Ordered local action timestamps and pause accounting | JavaScript modules |
 | [`scripts/turns.mjs`](../scripts/turns.mjs), [`checkpoint.mjs`](../scripts/checkpoint.mjs) | [Undo a turn, test a late save and recover a local session](history.md) | JavaScript modules, IndexedDB for the optional browser adapter |
 | [`scripts/carriage.mjs`](../scripts/carriage.mjs) | [Fit supports and pivots to a curved route](miniatures.md#fit-the-supports) | JavaScript module |
