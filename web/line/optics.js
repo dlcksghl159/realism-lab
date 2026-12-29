@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { paint } from './material.js'
 import { river } from './river.js'
+import { interior } from './interior.js'
 import film from './film.glsl'
 
 const fullscreen = `varying vec2 st;
@@ -22,7 +23,7 @@ function halton(i, base) {
 const V = (...p) => new T.Vector3(...p)
 export function optics(
   canvas,
-  { fine = true, map = fine ? 2048 : 1024, samples = fine ? 4 : 0, keep = false } = {},
+  { fine = true, map = fine ? 2048 : 1024, samples = fine ? 4 : 0, keep = false, room = false } = {},
 ) {
   const renderer = new T.WebGLRenderer({
     canvas,
@@ -36,10 +37,11 @@ export function optics(
   const gain = floating ? 1 : 0.255
   const format = floating ? T.HalfFloatType : T.UnsignedByteType
   const msaa = Math.min(samples, gl.getParameter(gl.MAX_SAMPLES))
-  const shop = paint(fine, msaa >= 4),
+  const shop = paint(fine, msaa >= 4, room),
     { common } = shop
   common.inverseGain.value = gain
   const scene = new T.Scene()
+  const studio = room ? interior(scene, common) : null
   const camera = new T.PerspectiveCamera(24, 1, 2, 3800)
   const light = new T.OrthographicCamera(-1, 1, 1, -1, 2, 2402)
   const projection = common.lightMatrix.value
@@ -190,10 +192,12 @@ export function optics(
     if (last) show(average.texture)
   }
   function dispose() {
+    studio?.dispose()
     reflection?.dispose()
     for (const f of [shadow, view, average, quad.geometry, sum, print, shop, renderer]) f.dispose()
   }
   return {
+    studio,
     enableRiver,
     renderReflection,
     get reflection() {

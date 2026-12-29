@@ -57,3 +57,30 @@ For rigid props moving over mostly level surfaces, try a tiny field of indirect 
 Compare the minimum and product of the two visibilities to the combined reference. One may darken overlapping blockers twice. The other can miss different blockers in separate directions. Check the wheels, nearby steps and the ground that was just vacated separately. Move the camera to see which samples are actually visible. Include a jump or bank beyond the authored range. Fade the field, change its height model or replace it where the assumption fails.
 
 In a [model railway test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/occlusion.md), a single plane reduced mean error overall but lost to a simple ellipse on visible stone below rail level. A second height helped there. When the vehicle was lifted, using the unchanged field did more harm than omitting it. Use the failure to decide which cases to test for your own scene.
+## Does the reflection belong to the room?
+
+Use a mirror sphere, a rough floor and a small brushed metal part in the same shot. Record a neutral image, move the object toward a wall, then move the camera alone. Inspect the sign of travel, shape and contrast of a window. Lock exposure. Keep a seam, a pole, a bright light and a deep recess in the test.
+
+- **Highlights face the wrong way.** Put an asymmetric marker on each axis before converting a panorama. Check image row order, orientation, handedness, normal map convention and the sign of the view vector. Compare scene-linear values before applying the display transform. A clamped eight-bit background loses much of a small bright source.
+- **All surfaces reflect the same patch.** Follow the roughness channel through import, decode and shading. Match the prefilter's roughness map. Ordinary image mips average neighbouring texels. A specular convolution has a lobe in solid angle. Use the engine's own prefilter, visibility and integrated BRDF when available. Check very bright pins for fireflies. A split approximation can miss stretched glints at grazing angles.
+- **The room follows the camera.** A distant sky is nearly translation invariant. For a rectangular room try intersecting the reflected ray from the surface with the wall proxy, then sampling toward that hit **from the probe centre**. Fade the correction near exits. Move a prop halfway across the room. A foreground object projected onto the wall can jump or stretch. Keep blend weights separate from the proxy dimensions. A [planar pass](mirror.md) can be a better fit for a moving train in a flat canal.
+- **Too expensive to refresh.** Separate the static room, moving subjects and high-frequency direct lights. Test a baked room, a limited dynamic reflection and a cheaper fallback from the actual gameplay camera. Watch memory, GPU work and CPU preparation. An emissive window in a probe and a direct light can count the same energy twice. Inspect one source at a time.
+
+### Small offline reference
+
+[radiance.mjs](../scripts/radiance.mjs) samples a complete **2:1** scene-linear RGB panorama. Consecutive triplets start at the lower left. In a right-handed Y-up frame the centre faces −Z and three quarters across faces +X. Reverse a top-first image by rows before calling it. Use positive, finite RGB and a nonzero direction. Memory scales with pixels. Start small and reuse each kernel. This is for a CPU check or asset build.
+
+```js
+import { panorama, direction, rgb9e5, linearRGB } from './scripts/radiance.mjs'
+
+const rgb = Float32Array.from({ length: 32 * 16 * 3 }, (_, i) => [1, .5, 2][i % 3])
+const env = panorama(rgb, 32, 16)
+const rough = env.kernel(.6, { samples: 128 })
+const value = rough(direction(.5, .5))
+console.assert(Math.abs(value[0] - 1) < 1e-8)
+console.assert(linearRGB(rgb9e5(value))[2] === 2)
+```
+
+The helper filters the incident radiance for an isotropic GGX distribution with `alpha = roughness²` and view aligned to normal. It weights incoming light by the cosine and normalizes by accumulated weight. Set `footprint: false` for raw bilinear samples. The default also selects source levels by sample and texel solid angle. The helper halves dimensions only while both are even. A single level can leave sparse bright sources noisy. Use a constant map as a unit test and an independent integral to check a directional input. The optional three-channel shared-exponent packing loses dim values next to a very bright channel and saturates at 65,408. No BRDF, exposure, occlusion, diffuse field or material tint is included.
+
+See [the original room and measurements](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/probe.md), [Lagarde on probe placement](https://seblagarde.wordpress.com/2012/09/29/image-based-lighting-approaches-and-parallax-corrected-cubemap/), [Filament's implementation](https://github.com/google/filament/blob/main/libs/ibl/src/CubemapIBL.cpp), [the split-sum approximation](https://bruop.github.io/ibl/) and [the Three.js prefilter](https://threejs.org/docs/pages/PMREMGenerator.html). Inspect your installed revision before matching level numbers.

@@ -58,7 +58,7 @@ for (const name of files.filter((k) => k.endsWith('.md')).sort()) {
     examples++
   }
 }
-assert.equal(examples, 45)
+assert.equal(examples, 46)
 assert.equal(graphics, 1)
 console.log(
   examples,

@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { decode } from '../court/mesh.js'
 import { sprigMips } from './sprig.mjs'
+import roomShader from './room.glsl'
 import vertexShader from './finish.vert.glsl'
 import fragmentShader from './finish.frag.glsl'
 
@@ -63,10 +64,15 @@ function leafMap() {
   return tile
 }
 
-export function paint(fine = true, multisample = false) {
+export function paint(fine = true, multisample = false, room = false) {
   const common = {
     fibre: { value: fibre() },
     seconds: { value: 0 },
+    studio: { value: null },
+    finiteRoom: { value: 1 },
+    probeWeight: { value: 1 },
+    softness: { value: 0.95 },
+    backgroundGain: { value: 0.287 },
     mirror: { value: 0 },
     riverMap: { value: null },
     riverMatrix: { value: new T.Matrix4() },
@@ -138,6 +144,7 @@ export function paint(fine = true, multisample = false) {
     const { spec, geometry, bones } = asset
     const skin = spec.rests.map(() => new T.Matrix4())
     const defs = {}
+    if (room) defs.ROOM = 1
     if (water) defs.BROOK = 1
     if (spec.assembled) defs.ASSEMBLY = 1
     if (fine) defs.FINE = 1
@@ -158,7 +165,7 @@ export function paint(fine = true, multisample = false) {
     }
     const coat = new T.ShaderMaterial({
       vertexShader,
-      fragmentShader,
+      fragmentShader: room ? roomShader + '\n' + fragmentShader : fragmentShader,
       alphaToCoverage: Boolean(spec.crown && multisample),
       side: T.DoubleSide,
       uniforms,

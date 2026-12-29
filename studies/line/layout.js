@@ -20,14 +20,21 @@ function moving(rows, index) {
 async function main() {
   const query = new URLSearchParams(location.search)
   const small = query.has('small')
+  const workshop = query.has('workshop')
+  const room = query.has('room') || workshop
   const lab = optics(document.querySelector('canvas'), {
     fine: !small,
     keep: true,
+    room,
     samples: query.has('single') ? 0 : undefined,
     map: small ? 1536 : 3072,
   })
   const { shop, renderer, scene } = lab
-  const [rail, land] = await Promise.all([railway(lab, { small }), valley(lab, { small })])
+  const [rail, land] = await Promise.all([
+    railway(lab, { small }),
+    valley(lab, { small }),
+    lab.studio?.load(),
+  ])
   const { common } = shop
   renderer.setClearColor(new T.Color(0.133, 0.102, 0.061))
 
@@ -39,6 +46,10 @@ async function main() {
     fov = 21,
     depth,
     exposure = 1.06,
+    environment = 1,
+    box = 1,
+    blur = 0.95,
+    roomGain = 0.287,
     shadow = 1,
     wear = 1,
     ao = 1,
@@ -88,6 +99,13 @@ async function main() {
     } else shot = parked(rows)
     if (points) shot.points = points
     rail.pose(shot, lit)
+    if (room) {
+      lab.studio.show(environment > 0)
+      common.probeWeight.value = environment
+      common.finiteRoom.value = box
+      common.softness.value = blur
+      common.backgroundGain.value = roomGain
+    }
     common.sampleMask.value = sample
     common.trimMask.value = trim
     common.leafMode.value = leaf
@@ -119,12 +137,22 @@ async function main() {
     river = query.has('water')
   const depot = query.has('depot'),
     market = query.has('market')
-  if (query.has('ride') || foliage || works || river || depot || market) {
+  if (query.has('ride') || foliage || works || river || depot || market || workshop) {
     let viewId = 0
     const player = document.querySelector('footer')
     const seek = player.querySelector('input')
     const [toggle, wide] = player.querySelectorAll('button')
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (workshop) {
+      document.title = 'Reflected light · The Orchard Line'
+      wide.title = 'Switch the background and the source of specular reflections'
+      document
+        .querySelector('canvas')
+        .setAttribute(
+          'aria-label',
+          'A miniature locomotive in a room with shelves and windows. Compare two treatments of reflected light.',
+        )
+    }
     if (works)
       document
         .querySelector('canvas')
@@ -183,7 +211,25 @@ async function main() {
         el: 1.053,
         fov: 13,
       }
-      if (market) {
+      if (workshop) {
+        const s = 69 - 35 * Math.cos(a)
+        const [x, z] = S(2).point(s)
+        const [back, y] = S(2).point(s + 83)
+        view({
+          at: [x + 0.389 * (back - x), 20.572, z + 0.421 * (y - z)],
+          az: -0.371 + 0.171 * Math.cos(a - 0.145),
+          el: 0.119 + 0.026 * Math.sin(a + 0.017),
+          width: Math.max(213, (innerWidth / innerHeight) * 115),
+          fov: 24,
+          environment: board ? 0 : 1,
+          station: s,
+          lane: 2,
+          load: 'a',
+          steps: playing ? 1 : 18,
+          dof: 0.846,
+          clock: t,
+        })
+      } else if (market) {
         const ar = innerWidth / innerHeight
         const frame = [
           {
@@ -294,8 +340,11 @@ async function main() {
       seek.value = Math.round(t * 1000)
       seek.setAttribute('aria-valuetext', t.toFixed(1) + ' seconds')
       toggle.textContent = playing ? 'Pause' : 'Play'
-      wide.textContent =
-        depot || market
+      wide.textContent = workshop
+        ? board
+          ? 'Simple'
+          : 'Workshop'
+        : depot || market
           ? tour[viewId]
           : river
             ? board

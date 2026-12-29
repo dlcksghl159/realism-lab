@@ -11,6 +11,7 @@ A miniature railway puzzle with one state machine and two ways to play. Pick a d
 | Is the tractor sitting on real ground? Does the camera lose the train? | [Grounding, light and camera](earth.md) | [Miniatures](../../skills/realism-lab/references/miniatures.md#four-wheels-on-uneven-ground) |
 | Does a tree hold together in motion? | [Foliage](foliage.md) | [Temporal artifacts](../../skills/realism-lab/references/temporal.md) |
 | Can a stream cost as much as the full view? | [Mill and mirror](reflection.md) | [Reflections](../../skills/realism-lab/references/mirror.md) |
+| Does the metal reflect the workshop? | [Probe and integration test](probe.md) | [Room lighting](../../skills/realism-lab/references/surface.md#does-the-reflection-belong-to-the-room) |
 
 ## Rebuild the locomotive
 

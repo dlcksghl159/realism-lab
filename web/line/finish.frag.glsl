@@ -291,7 +291,15 @@ void main(){
   env+=east*dome*.392+west*vec3(.196,.154,.103);
   vec3 soft=diff*env*ao;
   vec3 R=reflect(-v,nb);
-  vec3 reflection=workshop(R,rough)*ambientSpecular(f,nv,rough);
+  vec3 incident=workshop(R,rough);
+  #ifdef ROOM
+    if(probeWeight>.001){
+      vec3 d=probeDirection(point,R);
+      vec3 local=filteredRoom(d,10.*rough);
+      incident=mix(incident,local*vec3(.728,.764,.808),probeWeight);
+    }
+  #endif
+  vec3 reflection=incident*ambientSpecular(f,nv,rough);
   reflection*=sat(ao*1.33-.195+nv*.12);
   if(k==8.||(k==16.||k==17.))soft+=base*(.13+.41*sat(dot(sun,-nb)))*visibility;
   vec3 color=key+soft+reflection;
@@ -332,6 +340,9 @@ void main(){
     float under=1.-smoothstep(-7.,63.,d);
     color=base*vec3(.74,.89,.87)*(.86+g.x*.48+g.z*.24+nl*visibility*.298);
     color*=1.-under*.59;
+    #ifdef ROOM
+      if(d>190.)color=mix(color,roomBackdrop(-v),smoothstep(191.,872.,d)*probeWeight);
+    #endif
   }
   color+=accent*(.17+fresnel(nv)*.76);
   gl_FragColor=vec4(max(vec3(0.),color)*inverseGain,visible);

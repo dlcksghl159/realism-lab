@@ -28,6 +28,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/twist.mjs`](../scripts/twist.mjs) | [Plan the turn of a hand along a moving grip](animation.md#anticipate-a-turn) | JavaScript modules |
 | [`scripts/stride.mjs`](../scripts/stride.mjs), [`scripts/planes.mjs`](../scripts/planes.mjs) | [Plan steps, redirect a foot, solve two links and resolve contacts](stride.md) | JavaScript modules |
 | [`scripts/motor.mjs`](../scripts/motor.mjs) | [Sweep and slide a disk on a flat plane](controls.md#stop-at-the-surface) | JavaScript modules |
+| [`scripts/radiance.mjs`](../scripts/radiance.mjs) | [Check a linear panorama, rough reflections and RGB9_E5 packing](surface.md#small-offline-reference) | JavaScript module, offline |
 | [`scripts/mirror.mjs`](../scripts/mirror.mjs) | [Reflect a camera and crop a planar capture](mirror.md) | JavaScript module, OpenGL clip coordinates |
 | [`scripts/boom.mjs`](../scripts/boom.mjs), [`scripts/lead.mjs`](../scripts/lead.mjs), [`scripts/cover.mjs`](../scripts/cover.mjs) | [Near-plane clearance, recovery and static coverage](camera.md) | JavaScript modules |
 | [`scripts/bearing.gd`](../scripts/bearing.gd), [`scripts/waypoint.gd`](../scripts/waypoint.gd) | [Project and place a direction cue](hud.md#stop-a-waypoint-flipping-near-the-camera) | Godot 4.8, perspective |

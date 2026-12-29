@@ -98,6 +98,7 @@ CONTENTS = (
     "scripts/planes.mjs",
     "scripts/prompts.py",
     "scripts/puzzle.mjs",
+    "scripts/radiance.mjs",
     "scripts/relief.py",
     "scripts/rigid_player.gd",
     "scripts/route_queue.gd",
