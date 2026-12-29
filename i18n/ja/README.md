@@ -1,13 +1,13 @@
 <p align="center">
-  <a href="../../README.md">English</a> ·
-  <a href="../ko/README.md">한국어</a> ·
-  <strong>日本語</strong> ·
-  <a href="../zh-Hans/README.md">简体中文</a> ·
-  <a href="../zh-Hant/README.md">繁體中文</a> ·
-  <a href="../es/README.md">Español</a> ·
-  <a href="../pt-BR/README.md">Português (Brasil)</a> ·
-  <a href="../de/README.md">Deutsch</a> ·
-  <a href="../fr/README.md">Français</a>
+  <a lang="en" href="../../README.md">English</a> &ensp;
+  <a lang="ko" href="../ko/README.md">한&#8288;국&#8288;어</a> &ensp;
+  <strong lang="ja">日&#8288;本&#8288;語</strong> &ensp;
+  <a lang="zh-Hans" href="../zh-Hans/README.md">简&#8288;体&#8288;中&#8288;文</a> &ensp;
+  <a lang="zh-Hant" href="../zh-Hant/README.md">繁&#8288;體&#8288;中&#8288;文</a> &ensp;
+  <a lang="es" href="../es/README.md">Español</a> &ensp;
+  <a lang="pt-BR" href="../pt-BR/README.md">Português&nbsp;(Brasil)</a> &ensp;
+  <a lang="de" href="../de/README.md">Deutsch</a> &ensp;
+  <a lang="fr" href="../fr/README.md">Français</a>
 </p>
 
 <a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
@@ -18,10 +18,10 @@
 </a>
 
 <p align="center">
-  <a href="#install"><b>インストール</b></a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Reedlight を遊ぶ</b></a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/#guide">依頼文の例 90 件</a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/library/">研究ノート 1,000 件</a>
+  <a href="#install"><b>イ&#8288;ン&#8288;ス&#8288;ト&#8288;ー&#8288;ル</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Reedlight&nbsp;を&#8288;遊&#8288;ぶ</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/#guide">依&#8288;頼&#8288;文&#8288;の&#8288;例&nbsp;90&nbsp;件</a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/library/">研&#8288;究&#8288;ノ&#8288;ー&#8288;ト&nbsp;1,000&nbsp;件</a>
 </p>
 
 **Realism Lab** は、コーディングエージェントと一緒に、2D・3D ゲームの**画づくり、操作感、UI と UX**を磨くためのスキルです。ルールや作風はそのままに、着地点が見えなくなる瞬間や、ボタンを押しても反応が遅れる場面を再現し、ひとつずつ変更を試します。

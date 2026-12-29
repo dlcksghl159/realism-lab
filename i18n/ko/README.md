@@ -1,13 +1,13 @@
 <p align="center">
-  <a href="../../README.md">English</a> ·
-  <strong>한국어</strong> ·
-  <a href="../ja/README.md">日本語</a> ·
-  <a href="../zh-Hans/README.md">简体中文</a> ·
-  <a href="../zh-Hant/README.md">繁體中文</a> ·
-  <a href="../es/README.md">Español</a> ·
-  <a href="../pt-BR/README.md">Português (Brasil)</a> ·
-  <a href="../de/README.md">Deutsch</a> ·
-  <a href="../fr/README.md">Français</a>
+  <a lang="en" href="../../README.md">English</a> &ensp;
+  <strong lang="ko">한&#8288;국&#8288;어</strong> &ensp;
+  <a lang="ja" href="../ja/README.md">日&#8288;本&#8288;語</a> &ensp;
+  <a lang="zh-Hans" href="../zh-Hans/README.md">简&#8288;体&#8288;中&#8288;文</a> &ensp;
+  <a lang="zh-Hant" href="../zh-Hant/README.md">繁&#8288;體&#8288;中&#8288;文</a> &ensp;
+  <a lang="es" href="../es/README.md">Español</a> &ensp;
+  <a lang="pt-BR" href="../pt-BR/README.md">Português&nbsp;(Brasil)</a> &ensp;
+  <a lang="de" href="../de/README.md">Deutsch</a> &ensp;
+  <a lang="fr" href="../fr/README.md">Français</a>
 </p>
 
 <a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
@@ -18,10 +18,10 @@
 </a>
 
 <p align="center">
-  <a href="#install"><b>설치</b></a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Reedlight 플레이</b></a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/#guide">요청 예시 90개</a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/library/">연구 노트 1,000개</a>
+  <a href="#install"><b>설&#8288;치</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Reedlight&nbsp;플&#8288;레&#8288;이</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/#guide">요&#8288;청&nbsp;예&#8288;시&nbsp;90&#8288;개</a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/library/">연&#8288;구&nbsp;노&#8288;트&nbsp;1,000&#8288;개</a>
 </p>
 
 **Realism Lab** 스킬은 코딩 에이전트가 2D·3D 게임의 **그래픽과 조작감, UI와 UX**를 다듬도록 돕습니다. 어떤 재미를 줄지는 만드는 사람이 정합니다. 달리다가 착지할 곳이 시야에서 사라지거나 버튼을 눌러도 반응이 늦다면, 그 순간을 똑같이 재현하고 한 가지씩 바꿔 봅니다.

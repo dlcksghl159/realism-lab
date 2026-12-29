@@ -1,13 +1,13 @@
 <p align="center">
-  <a href="../../README.md">English</a> ·
-  <a href="../ko/README.md">한국어</a> ·
-  <a href="../ja/README.md">日本語</a> ·
-  <a href="../zh-Hans/README.md">简体中文</a> ·
-  <a href="../zh-Hant/README.md">繁體中文</a> ·
-  <a href="../es/README.md">Español</a> ·
-  <strong>Português (Brasil)</strong> ·
-  <a href="../de/README.md">Deutsch</a> ·
-  <a href="../fr/README.md">Français</a>
+  <a lang="en" href="../../README.md">English</a> &ensp;
+  <a lang="ko" href="../ko/README.md">한&#8288;국&#8288;어</a> &ensp;
+  <a lang="ja" href="../ja/README.md">日&#8288;本&#8288;語</a> &ensp;
+  <a lang="zh-Hans" href="../zh-Hans/README.md">简&#8288;体&#8288;中&#8288;文</a> &ensp;
+  <a lang="zh-Hant" href="../zh-Hant/README.md">繁&#8288;體&#8288;中&#8288;文</a> &ensp;
+  <a lang="es" href="../es/README.md">Español</a> &ensp;
+  <strong lang="pt-BR">Português&nbsp;(Brasil)</strong> &ensp;
+  <a lang="de" href="../de/README.md">Deutsch</a> &ensp;
+  <a lang="fr" href="../fr/README.md">Français</a>
 </p>
 
 <a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
@@ -18,10 +18,10 @@
 </a>
 
 <p align="center">
-  <a href="#install"><b>Instalar</b></a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Jogar Reedlight</b></a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/#guide">90 exemplos de pedidos</a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/library/">1.000 notas de pesquisa</a>
+  <a href="#install"><b>Instalar</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Jogar&nbsp;Reedlight</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/#guide">90&nbsp;exemplos&nbsp;de&nbsp;pedidos</a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/library/">1.000&nbsp;notas&nbsp;de&nbsp;pesquisa</a>
 </p>
 
 **Realism Lab** é uma skill de código aberto que ajuda seu agente de programação a aprimorar **os gráficos, os controles e a experiência de quem joga** em projetos 2D e 3D. Você define as regras e o estilo visual. Se o ponto de aterrissagem some numa curva ou um botão demora a responder, reproduza esse momento e teste uma mudança por vez.

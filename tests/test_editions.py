@@ -33,7 +33,9 @@ def local(tag, link):
 class Editions(unittest.TestCase):
     def test_language_switch(self):
         names = {
-            tag: re.search(r"<strong>([^<]+)</strong>", s.split("</p>", 1)[0])[1]
+            tag: re.search(
+                r"<strong lang=\"[^\"]+\">([^<]+)</strong>", s.split("</p>", 1)[0]
+            )[1]
             for tag, s in READ.items()
         }
         self.assertEqual(len(set(names.values())), len(names))
@@ -42,7 +44,9 @@ class Editions(unittest.TestCase):
                 nav = page.split("</p>", 1)[0]
                 actual = [
                     (local(tag, href), name)
-                    for href, name in re.findall(r'<a href="([^"]+)">([^<]+)</a>', nav)
+                    for href, name in re.findall(
+                        r'<a lang="[^"]+" href="([^"]+)">([^<]+)</a>', nav
+                    )
                 ]
                 self.assertEqual(
                     actual, [(FILES[k], names[k]) for k in FILES if k != tag]

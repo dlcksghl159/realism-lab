@@ -1,13 +1,13 @@
 <p align="center">
-  <strong>English</strong> ·
-  <a href="i18n/ko/README.md">한국어</a> ·
-  <a href="i18n/ja/README.md">日本語</a> ·
-  <a href="i18n/zh-Hans/README.md">简体中文</a> ·
-  <a href="i18n/zh-Hant/README.md">繁體中文</a> ·
-  <a href="i18n/es/README.md">Español</a> ·
-  <a href="i18n/pt-BR/README.md">Português (Brasil)</a> ·
-  <a href="i18n/de/README.md">Deutsch</a> ·
-  <a href="i18n/fr/README.md">Français</a>
+  <strong lang="en">English</strong> &ensp;
+  <a lang="ko" href="i18n/ko/README.md">한&#8288;국&#8288;어</a> &ensp;
+  <a lang="ja" href="i18n/ja/README.md">日&#8288;本&#8288;語</a> &ensp;
+  <a lang="zh-Hans" href="i18n/zh-Hans/README.md">简&#8288;体&#8288;中&#8288;文</a> &ensp;
+  <a lang="zh-Hant" href="i18n/zh-Hant/README.md">繁&#8288;體&#8288;中&#8288;文</a> &ensp;
+  <a lang="es" href="i18n/es/README.md">Español</a> &ensp;
+  <a lang="pt-BR" href="i18n/pt-BR/README.md">Português&nbsp;(Brasil)</a> &ensp;
+  <a lang="de" href="i18n/de/README.md">Deutsch</a> &ensp;
+  <a lang="fr" href="i18n/fr/README.md">Français</a>
 </p>
 
 <a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
@@ -18,11 +18,11 @@
 </a>
 
 <p align="center">
-  <a href="#install"><b>Install</b></a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Play Reedlight</b></a> &nbsp; · &nbsp;
-  <a href="#nine-games-to-take-apart">All nine games</a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/#guide">Pick a prompt</a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/library/">Search 1,000 notes</a>
+  <a href="#install"><b>Install</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Play&nbsp;Reedlight</b></a> &ensp;
+  <a href="#nine-games-to-take-apart">All&nbsp;nine&nbsp;games</a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/#guide">Pick&nbsp;a&nbsp;prompt</a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/library/">Search&nbsp;1,000&nbsp;notes</a>
 </p>
 
 **Realism Lab** helps a coding agent refine **game graphics, controls and UX** in your own 2D or 3D project. Keep your rules and art direction. Pick one moment, like losing sight of a landing or missing a button press. Compare a small change in motion and [check where it breaks](skills/realism-lab/references/polish.md).

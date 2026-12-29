@@ -1,13 +1,13 @@
 <p align="center">
-  <a href="../../README.md">English</a> ·
-  <a href="../ko/README.md">한국어</a> ·
-  <a href="../ja/README.md">日本語</a> ·
-  <strong>简体中文</strong> ·
-  <a href="../zh-Hant/README.md">繁體中文</a> ·
-  <a href="../es/README.md">Español</a> ·
-  <a href="../pt-BR/README.md">Português (Brasil)</a> ·
-  <a href="../de/README.md">Deutsch</a> ·
-  <a href="../fr/README.md">Français</a>
+  <a lang="en" href="../../README.md">English</a> &ensp;
+  <a lang="ko" href="../ko/README.md">한&#8288;국&#8288;어</a> &ensp;
+  <a lang="ja" href="../ja/README.md">日&#8288;本&#8288;語</a> &ensp;
+  <strong lang="zh-Hans">简&#8288;体&#8288;中&#8288;文</strong> &ensp;
+  <a lang="zh-Hant" href="../zh-Hant/README.md">繁&#8288;體&#8288;中&#8288;文</a> &ensp;
+  <a lang="es" href="../es/README.md">Español</a> &ensp;
+  <a lang="pt-BR" href="../pt-BR/README.md">Português&nbsp;(Brasil)</a> &ensp;
+  <a lang="de" href="../de/README.md">Deutsch</a> &ensp;
+  <a lang="fr" href="../fr/README.md">Français</a>
 </p>
 
 <a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
@@ -18,10 +18,10 @@
 </a>
 
 <p align="center">
-  <a href="#install"><b>安装</b></a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>试玩 Reedlight</b></a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/#guide">90 个提示词示例</a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/library/">1,000 篇研究笔记</a>
+  <a href="#install"><b>安&#8288;装</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>试&#8288;玩&nbsp;Reedlight</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/#guide">90&nbsp;个&#8288;提&#8288;示&#8288;词&#8288;示&#8288;例</a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/library/">1,000&nbsp;篇&#8288;研&#8288;究&#8288;笔&#8288;记</a>
 </p>
 
 **Realism Lab** 是一项开源技能，让编程智能体在你的 2D 或 3D 游戏中打磨**画面、操控手感和界面体验**。玩法和美术风格由你决定。快速转身时看不见落脚点，或按下按钮后迟迟没有反馈？先复现那一刻，再逐项调整，边玩边比较。

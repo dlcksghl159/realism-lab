@@ -1,13 +1,13 @@
 <p align="center">
-  <a href="../../README.md">English</a> ·
-  <a href="../ko/README.md">한국어</a> ·
-  <a href="../ja/README.md">日本語</a> ·
-  <a href="../zh-Hans/README.md">简体中文</a> ·
-  <a href="../zh-Hant/README.md">繁體中文</a> ·
-  <a href="../es/README.md">Español</a> ·
-  <a href="../pt-BR/README.md">Português (Brasil)</a> ·
-  <a href="../de/README.md">Deutsch</a> ·
-  <strong>Français</strong>
+  <a lang="en" href="../../README.md">English</a> &ensp;
+  <a lang="ko" href="../ko/README.md">한&#8288;국&#8288;어</a> &ensp;
+  <a lang="ja" href="../ja/README.md">日&#8288;本&#8288;語</a> &ensp;
+  <a lang="zh-Hans" href="../zh-Hans/README.md">简&#8288;体&#8288;中&#8288;文</a> &ensp;
+  <a lang="zh-Hant" href="../zh-Hant/README.md">繁&#8288;體&#8288;中&#8288;文</a> &ensp;
+  <a lang="es" href="../es/README.md">Español</a> &ensp;
+  <a lang="pt-BR" href="../pt-BR/README.md">Português&nbsp;(Brasil)</a> &ensp;
+  <a lang="de" href="../de/README.md">Deutsch</a> &ensp;
+  <strong lang="fr">Français</strong>
 </p>
 
 <a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
@@ -18,10 +18,10 @@
 </a>
 
 <p align="center">
-  <a href="#install"><b>Installation</b></a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Jouer à Reedlight</b></a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/#guide">90 exemples de demandes</a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/library/">1 000 notes de recherche</a>
+  <a href="#install"><b>Installation</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Jouer&nbsp;à&nbsp;Reedlight</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/#guide">90&nbsp;exemples&nbsp;de&nbsp;demandes</a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/library/">1 000&nbsp;notes&nbsp;de&nbsp;recherche</a>
 </p>
 
 **Realism Lab** est un skill open source qui aide votre agent de programmation à affiner **les graphismes, les commandes et l’expérience de jeu** de vos projets 2D et 3D. Vous gardez la main sur les règles et la direction artistique. Si la zone d’atterrissage disparaît dans un virage ou si un bouton tarde à réagir, rejouez cet instant et modifiez un seul détail à la fois.
