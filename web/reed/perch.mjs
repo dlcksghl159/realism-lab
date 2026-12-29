@@ -33,7 +33,7 @@ export function bark(s, t) {
     0.158 * Math.sin(q * 23 + s * 0.085) +
     0.14 * Math.sin(q * 38 - s * 0.14) +
     0.15 * Math.sin(s * 0.55 + t * 7)
-  const r = R + (0.47 * Math.sin(t * 2 + s * 0.08) + 1.5 * knot + relief) * e
+  const r = R - 10.2*smooth(138,254,s) + (0.47 * Math.sin(t * 2 + s * 0.08) + 1.5 * knot + relief) * e
   const x = e * (0.037 * u + 3.6 * Math.sin(u * 0.045) + 1.52 * Math.sin(u * 0.096))
   const y = axialHeight(s)
   return central(s, x + r * Math.sin(t), y + r * Math.cos(t))
@@ -43,7 +43,7 @@ export function axialHeight(s) {
   const d = Math.max(0, Math.abs(s) - 12.5),
     e = smooth(0, 33, d)
   const u = s < 0 ? -d : d
-  const fall = s < 0 ? 15.4 * smooth(0, 22, d) : 27.4 * smooth(8, 92, d)
+  const fall = s < 0 ? 15.4 * smooth(0, 22, d) + 228*smooth(148,534,d) : 27.4 * smooth(8, 92, d)
   return e * (-0.103 * d + 5.2 * Math.sin(u * 0.038) + 0.6 * Math.sin(s * 0.15)) - fall
 }
 export function uncurl(p, alpha) {

@@ -15,7 +15,7 @@ The [actor](../../web/reed/actor.mjs) stores the 4,435 lower vertices that start
 | Run | Full | Lower detail |
 | --- | ---: | ---: |
 | Detail setting | 1 | 0.55 |
-| Six body meshes / support triangles | 167,259 / 66,560 | 115,057 / 31,658 |
+| Six body meshes / support triangles | 167,259 / 66,960 | 115,057 / 31,878 |
 | Sampling step | 1 ms | 1 ms |
 | Poses | 11,200 | 11,200 |
 | Poses with planned foot contact | 9,011 | 9,011 |

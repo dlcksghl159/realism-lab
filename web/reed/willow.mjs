@@ -1,13 +1,14 @@
 import { Fabric, V, TAU, blend, tone, mix, rng, smooth } from './form.mjs'
 import { bark } from './perch.mjs'
 
+const split=a=>1.5*Math.sin(4*a)+.72*Math.cos(a*9)+.38*Math.sin(a*15)
 function trunk(f, quality) {
   const sections = [
     [-555, -172, 44, 40],
     [-172, -52, 81, 56],
     [-52, 47, 155, 72],
     [47, 178, 84, 56],
-    [178, 555, 44, 40],
+    [178, 254, 44, 40],
   ]
   for (const [start, end, count, width] of sections) {
     const detail = width === 72 ? width : Math.round(width * quality)
@@ -15,8 +16,8 @@ function trunk(f, quality) {
       detail,
       Math.round(quality * count),
       (u, v) => {
-        const s = mix(start, end, v),
-          a = TAU * u,
+        const a = TAU * u,
+          s=mix(start,end,v)+(end===254?split(a)*smooth(.88,1,v):0),
           p = bark(s, a)
         const along = bark(s + 0.079, a).sub(bark(s - 0.079, a))
         const across = bark(s, a + 0.033).sub(bark(s, a - 0.033))
@@ -31,6 +32,16 @@ function trunk(f, quality) {
   }
 }
 
+function broken(f,quality){
+  const n=Math.round(40*quality)
+  const center=bark(254,0).lerp(bark(254,Math.PI),.5)
+  const axis=V(-.724,-.11,.681).normalize()
+  f.grid(n,5,(u,v)=>{
+    const a=TAU*u
+    const p=bark(254+split(a),a).lerp(center,v)
+    f.put(p,axis,blend(0x865937,0xc59662,v),u,v,1,.41)
+  })
+}
 function spur(f, s, a, random) {
   const base = bark(s, a),
     out = base
@@ -108,6 +119,7 @@ export function willow(detail = 1) {
   const f = new Fabric(),
     random = rng(1234821)
   trunk(f, detail)
+  broken(f, detail)
   spur(f, 68, 1.44, random)
   spur(f, -84, -0.52, random)
   flecks(f, random, Math.round(360 * detail))
