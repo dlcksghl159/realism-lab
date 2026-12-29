@@ -215,6 +215,7 @@ export function wetland(
     frontPasses,
     subject,
     points,
+    lights,
     background,
     front,
     fields,
