@@ -13,6 +13,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/stick.html`](../scripts/stick.html) | [Check a controller or an exported trace](look.md#compare-a-trace-offline) | One browser file, gamepad optional |
 | [`scripts/frame.html`](../scripts/frame.html) | [Inspect two screenshots, their values and contrast](direction.md#compare-screenshots-offline) | Browser, opens offline |
 | [`scripts/pixelgrid.mjs`](../scripts/pixelgrid.mjs) | [Project a moving sprite or fit an integer frame to a display](pixels.md#a-small-calculation) | JavaScript module |
+| [`scripts/shutter.mjs`](../scripts/shutter.mjs) | [Measure a feature through partial occlusion in a tagged RGBA8 image](shutter.md#test-the-feature-the-player-cares-about) | JavaScript module |
 | [`scripts/cadence.mjs`](../scripts/cadence.mjs) | [Check repeated motion](temporal.md#when-a-wheel-turns-backwards), exposure taps and visible mask overlap | JavaScript module |
 | [`scripts/periodic.mjs`](../scripts/periodic.mjs) | [Fit the last sampling phase of wind, water or particles to a loop](temporal.md#close-a-loop) | JavaScript module |
 | [`scripts/playhead.mjs`](../scripts/playhead.mjs) | [Collect points crossed in a clip, loop or reverse traversal](markers.md) | JavaScript module |
