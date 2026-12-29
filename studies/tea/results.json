@@ -1,0 +1,442 @@
+[
+  {
+    "id": "Counter",
+    "n": 4,
+    "stock": [
+      2,
+      1,
+      1
+    ],
+    "all": 1296,
+    "feasible": 684,
+    "greedy": 459,
+    "counts": {
+      "Now": 459,
+      "Next": 567,
+      "Singles": 588,
+      "Next + singles": 644,
+      "Ledger": 684,
+      "Full": 684
+    },
+    "witnesses": {
+      "Now": [
+        {
+          "queue": [
+            "AB",
+            "A",
+            "A",
+            "C"
+          ],
+          "action": "B"
+        },
+        {
+          "queue": [
+            "AB",
+            "A",
+            "B",
+            "C"
+          ],
+          "action": "A"
+        }
+      ],
+      "Next": [
+        {
+          "queue": [
+            "AB",
+            "A",
+            "A",
+            "C"
+          ],
+          "action": "B"
+        },
+        {
+          "queue": [
+            "AB",
+            "A",
+            "B",
+            "C"
+          ],
+          "action": "A"
+        }
+      ],
+      "Singles": [
+        {
+          "queue": [
+            "AB",
+            "A",
+            "C",
+            "AC"
+          ],
+          "action": "B"
+        },
+        {
+          "queue": [
+            "AB",
+            "A",
+            "C",
+            "BC"
+          ],
+          "action": "A"
+        }
+      ],
+      "Next + singles": [
+        {
+          "queue": [
+            "AB",
+            "A",
+            "C",
+            "AC"
+          ],
+          "action": "B"
+        },
+        {
+          "queue": [
+            "AB",
+            "A",
+            "C",
+            "BC"
+          ],
+          "action": "A"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Afternoon",
+    "n": 5,
+    "stock": [
+      2,
+      2,
+      1
+    ],
+    "all": 7776,
+    "feasible": 4265,
+    "greedy": 2610,
+    "counts": {
+      "Now": 2610,
+      "Next": 3283,
+      "Singles": 3526,
+      "Next + singles": 3883,
+      "Ledger": 4265,
+      "Full": 4265
+    },
+    "witnesses": {
+      "Now": [
+        {
+          "queue": [
+            "AB",
+            "A",
+            "A",
+            "B",
+            "C"
+          ],
+          "action": "B"
+        },
+        {
+          "queue": [
+            "AB",
+            "A",
+            "B",
+            "B",
+            "C"
+          ],
+          "action": "A"
+        }
+      ],
+      "Next": [
+        {
+          "queue": [
+            "AB",
+            "A",
+            "A",
+            "B",
+            "C"
+          ],
+          "action": "B"
+        },
+        {
+          "queue": [
+            "AB",
+            "A",
+            "B",
+            "B",
+            "C"
+          ],
+          "action": "A"
+        }
+      ],
+      "Singles": [
+        {
+          "queue": [
+            "AB",
+            "A",
+            "B",
+            "C",
+            "AC"
+          ],
+          "action": "B"
+        },
+        {
+          "queue": [
+            "AB",
+            "A",
+            "B",
+            "C",
+            "BC"
+          ],
+          "action": "A"
+        }
+      ],
+      "Next + singles": [
+        {
+          "queue": [
+            "AB",
+            "A",
+            "B",
+            "C",
+            "AC"
+          ],
+          "action": "B"
+        },
+        {
+          "queue": [
+            "AB",
+            "A",
+            "B",
+            "C",
+            "BC"
+          ],
+          "action": "A"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Evening",
+    "n": 6,
+    "stock": [
+      2,
+      2,
+      2
+    ],
+    "all": 46656,
+    "feasible": 29535,
+    "greedy": 15660,
+    "counts": {
+      "Now": 15660,
+      "Next": 20577,
+      "Singles": 23526,
+      "Next + singles": 26079,
+      "Ledger": 29535,
+      "Full": 29535
+    },
+    "witnesses": {
+      "Now": [
+        {
+          "queue": [
+            "AB",
+            "A",
+            "A",
+            "B",
+            "C",
+            "C"
+          ],
+          "action": "B"
+        },
+        {
+          "queue": [
+            "AB",
+            "A",
+            "B",
+            "B",
+            "C",
+            "C"
+          ],
+          "action": "A"
+        }
+      ],
+      "Next": [
+        {
+          "queue": [
+            "AB",
+            "A",
+            "A",
+            "B",
+            "C",
+            "C"
+          ],
+          "action": "B"
+        },
+        {
+          "queue": [
+            "AB",
+            "A",
+            "B",
+            "B",
+            "C",
+            "C"
+          ],
+          "action": "A"
+        }
+      ],
+      "Singles": [
+        {
+          "queue": [
+            "AB",
+            "A",
+            "B",
+            "C",
+            "C",
+            "AC"
+          ],
+          "action": "B"
+        },
+        {
+          "queue": [
+            "AB",
+            "A",
+            "B",
+            "C",
+            "C",
+            "BC"
+          ],
+          "action": "A"
+        }
+      ],
+      "Next + singles": [
+        {
+          "queue": [
+            "AB",
+            "A",
+            "B",
+            "C",
+            "C",
+            "AC"
+          ],
+          "action": "B"
+        },
+        {
+          "queue": [
+            "AB",
+            "A",
+            "B",
+            "C",
+            "C",
+            "BC"
+          ],
+          "action": "A"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Spare",
+    "n": 5,
+    "stock": [
+      2,
+      2,
+      2
+    ],
+    "all": 7776,
+    "feasible": 6525,
+    "greedy": 5220,
+    "counts": {
+      "Now": 5220,
+      "Next": 5961,
+      "Singles": 6474,
+      "Next + singles": 6510,
+      "Ledger": 6525,
+      "Full": 6525
+    },
+    "witnesses": {
+      "Now": [
+        {
+          "queue": [
+            "AB",
+            "A",
+            "A",
+            "B",
+            "C"
+          ],
+          "action": "B"
+        },
+        {
+          "queue": [
+            "AB",
+            "A",
+            "B",
+            "B",
+            "C"
+          ],
+          "action": "A"
+        }
+      ],
+      "Next": [
+        {
+          "queue": [
+            "AB",
+            "A",
+            "A",
+            "B",
+            "C"
+          ],
+          "action": "B"
+        },
+        {
+          "queue": [
+            "AB",
+            "A",
+            "B",
+            "B",
+            "C"
+          ],
+          "action": "A"
+        }
+      ],
+      "Singles": [
+        {
+          "queue": [
+            "AB",
+            "C",
+            "C",
+            "AC",
+            "AC"
+          ],
+          "action": "B"
+        },
+        {
+          "queue": [
+            "AB",
+            "C",
+            "C",
+            "BC",
+            "BC"
+          ],
+          "action": "A"
+        }
+      ],
+      "Next + singles": [
+        {
+          "queue": [
+            "AB",
+            "C",
+            "C",
+            "AC",
+            "AC"
+          ],
+          "action": "B"
+        },
+        {
+          "queue": [
+            "AB",
+            "C",
+            "C",
+            "BC",
+            "BC"
+          ],
+          "action": "A"
+        }
+      ]
+    }
+  }
+]
