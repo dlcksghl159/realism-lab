@@ -18,6 +18,9 @@ const sample = seconds => ({
   angle: sway.wrapped(seconds),
   offsetU: foam.wrapped(seconds)
 })
+const a = sample(1.5), b = sample(25.5)
+console.assert(Math.abs(a.angle - b.angle) < 1e-12)
+console.assert(Math.abs(a.offsetU - b.offsetU) < 1e-12 && a.offsetU < 0)
 ```
 
 [Periodic fitting](../scripts/periodic.mjs) rounds half-period ties away from zero. Inspect `count` and `average`. A small drift may round to zero. The optional swing reverses during a cycle and matches the requested speed at the join. Use it for a sideways eddy. A forward conveyor needs a one-way phase. Use `at(t)` for the continuous coordinate or `adjust(t)` for the correction to an existing rate. Test at large project times too.

@@ -23,6 +23,7 @@ Using [pixelgrid.mjs](../scripts/pixelgrid.mjs) from the installed skill folder,
 ```js
 import { pixelFit, pixelGrid } from './scripts/pixelgrid.mjs'
 const fit = pixelFit(1281, 731, 320, 180)
+console.assert(fit?.scale === 4 && fit.left === 0 && fit.top === 5)
 if (fit) {
   const row = pixelGrid(53.25, fit.scale, 'output')
   const belt = fit.left + row.project(160.625)
@@ -32,7 +33,8 @@ if (fit) {
     // Draw the entire tile at left with width 16 * fit.scale, clipped to the viewport.
   }
   const cell = fit.cell(12, 22)
-  console.log(belt, cell)
+  console.assert(belt === 430 && first === 2 && end === 25)
+  console.assert(cell[0] === 3 && cell[1] === 4)
 }
 ```
 

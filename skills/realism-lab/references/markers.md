@@ -25,10 +25,15 @@ const feet = markerTrack(
   { period: 12 }
 )
 // From tick 7 to tick 15. Cross tick 8 on lap 0 and tick 14 on lap 1.
+const startSeconds = 1, endSeconds = 1.125
+const queue = []
 for (const e of feet.between(7, 15)) {
   const when = startSeconds + (endSeconds - startSeconds) * e.fraction
-  present(clipInstance, e.id, e.lap, e.direction, when)
+  queue.push({ id: e.id, lap: e.lap, direction: e.direction, when })
 }
+console.assert(queue.length === 2)
+console.assert(queue[0].id === 'heel-R' && queue[0].lap === 0 && queue[0].when === 1.015625)
+console.assert(queue[1].id === 'heel-L' && queue[1].lap === 1 && queue[1].when === 1.109375)
 ```
 
 - Give each marker a unique ID. For a non-looping track omit `period`. In a loop, author the seam once at zero. Use whole ticks where available. Negative laps are allowed.
