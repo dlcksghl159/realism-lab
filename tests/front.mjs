@@ -194,6 +194,7 @@ try {
   assert.equal(await q('#place').innerText(), '72 / 72')
   for (const url of ['teahouse/', 'teahouse/#order', 'tea/?inspect&compare'])
     assert.equal(await q('.tea-callout a[href=\"' + url + '\"]').count(), 1)
+  for (const n of ['frame/', 'look/']) assert.equal(await q('#install a[href="' + n + '"]').count(), 1)
   assert.equal(await q('.cases > a').count(), 24)
   for (const url of ['bench/', 'bench/?camera=piston', 'bench/#kit'])
     assert.equal(await q('.bench-callout a[href="' + url + '"]').count(), 1)

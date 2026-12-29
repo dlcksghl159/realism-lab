@@ -31,14 +31,14 @@ Or run the [Skills CLI](https://github.com/vercel-labs/skills#quick-start) in yo
 npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab --agent codex
 ```
 
-[Download the skill ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) · [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256) · [Read the instructions](skills/realism-lab/SKILL.md) · [Browse 53 guides](skills/realism-lab/references/)
+[Download the skill ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) · [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256) · [Read the instructions](skills/realism-lab/SKILL.md) · [Browse 54 guides](skills/realism-lab/references/)
 
 <details>
 <summary>Manual install, other agents and engine support</summary>
 
 - For Codex, extract the `realism-lab` folder into `.agents/skills/` in your project or `~/.agents/skills/` for your account. Verify that `realism-lab/SKILL.md` exists. Restart Codex if it does not appear. [Skill locations](https://learn.chatgpt.com/docs/build-skills)
 - For Claude Code or Cursor, change `--agent codex` to `--agent claude-code` or `--agent cursor`. Other [Agent Skills](https://agentskills.io/specification) clients can use the same folder. [Supported CLI targets](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
-- Choose one install method. The guides, source notes and [Frame Check](https://dlcksghl159.github.io/realism-lab/frame/) work offline. The games, films, model files and development dependencies stay outside the skill. The [tool catalog](skills/realism-lab/references/tools.md) lists requirements for optional scripts.
+- Choose one install method. The guides, source notes, [Stick Check](https://dlcksghl159.github.io/realism-lab/look/) and [Frame Check](https://dlcksghl159.github.io/realism-lab/frame/) work offline. The games, films, model files and development dependencies stay outside the skill. The [tool catalog](skills/realism-lab/references/tools.md) lists requirements for optional scripts.
 - The examples use browser APIs, Three.js, Blender and Godot. In Unity, Unreal or another engine, use the existing project’s input, physics and rendering APIs. A cross-language fixture checks the supplied functions. It cannot validate an editor, hardware driver or device we have not run.
 
 </details>
@@ -60,6 +60,12 @@ Take over [the courier’s run](https://dlcksghl159.github.io/realism-lab/pixel/
 | **3D lighting** · [Move the divider](https://dlcksghl159.github.io/realism-lab/orchard/?view=current&mask=1) across the water. Look below the bridge. Gold marks changed pixels. [Reproduce the test](studies/line/reflection.md). | **Interface** · [Flip between two screens](https://dlcksghl159.github.io/realism-lab/teahouse/#ink). Of 1,680 matched labels, 44 missed our contrast target before the edit and none after. [Inspect the samples](studies/tea/lettering.md). |
 | [![Two guards cross blades in a garden](docs/media/court/film.webp)](https://dlcksghl159.github.io/realism-lab/duel/) | [![A courier jumps toward a letter above a rooftop](docs/pixel/postcard.png)](https://dlcksghl159.github.io/realism-lab/frame/) |
 | **Combat** · [Would you award the hit?](https://dlcksghl159.github.io/realism-lab/duel/?angle=75) One rule gave a point with 114 mm between sword and mask. [Check the side view](https://dlcksghl159.github.io/realism-lab/duel/?angle=-15). | **Pixel art** · [Remove a one-pixel outline](https://dlcksghl159.github.io/realism-lab/frame/), then halve the image. Both sample points can land in the same pixel. [Check your own screenshot](studies/frame). |
+
+### Where did the diagonal go?
+
+[Open Stick Check](https://dlcksghl159.github.io/realism-lab/look/) and choose **Compare fine aim**. One short circle lost 12 of 360 directions under a separate dead zone on each axis. A single circular mapping kept all 360. Running it twice silenced the entire circle. [Repeat the test in your engine](studies/look/) with the [JavaScript, GDScript and C# examples](skills/realism-lab/references/look.md).
+
+Both [Stick Check](skills/realism-lab/scripts/stick.html) and [Frame Check](skills/realism-lab/scripts/frame.html) come with the skill. Open either HTML file locally. Your input traces and screenshots stay in the tab.
 
 ### The pour that turned inside out
 

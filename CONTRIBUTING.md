@@ -70,6 +70,8 @@ For [The missing turn](studies/line/transfer/), `npm run test:transfer` checks t
 
 For [The Orchard Line](studies/line), check the same transfer in 3D and on the map. Try undo during travel and a reload after arrival. The short Python replay in `npm run test:line` requires Node for the input table. Remove `--short` from the Python command for all twelve jobs. For a change to picking, check [empty space](studies/choice) and [a moving blocker](studies/window). The latter includes optional C++, C# and Godot runners.
 
+For [first-person input](studies/look/), run `npm run test:look`. To compare engines, supply `GODOT` or `CSC` in the environment. For [Stick Check](web/look/), run `npm run build:stick`, then `npm run test:stick` with the server running. Keep the offline and served files identical. A gamepad is optional.
+
 When editing [Rooftop Post](studies/pixel), send the same controls through all four camera modes. Check [Frame Check](studies/frame) on both the served page and a local file. The offline tool is also shipped inside the skill. Rebuild it with `npm run build:frame` and compare the exported data.
 
 For [The Lacquer Court](studies/court), choose the [targeted checks](studies/court#play-and-test-locally) for your change. Compare the same input in the game, the review and the export where applicable. Use `python tools/package_court.py` for the three models and Godot example. Rebuilding [the scenery](studies/court#rebuild-the-art) is optional for input, UI and animation changes.

@@ -97,6 +97,7 @@ CONTENTS = (
     "scripts/exposure.mjs",
     "scripts/footprint.mjs",
     "scripts/frame.html",
+    "scripts/stick.html",
     "scripts/frame.mjs",
     "scripts/frames.py",
     "scripts/focus.mjs",

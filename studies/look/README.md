@@ -1,6 +1,6 @@
 # The shutter caught the wrong frame
 
-[Bring the controls to your project](../../skills/realism-lab/references/look.md) · [Plan written before the sweeps](plan.md) · [Numbers](results.json) · [Independent arithmetic](verify.py)
+[Open Stick Check](https://dlcksghl159.github.io/realism-lab/look/) · [Bring the controls to your project](../../skills/realism-lab/references/look.md) · [Plan written before the sweeps](plan.md) · [Numbers](results.json) · [Independent arithmetic](verify.py)
 
 Two frames end with the camera facing **6.75°** to the right. In one of them the photographer pressed the shutter at **5°**. Even a perfect comparison of the final poses misses this fault.
 

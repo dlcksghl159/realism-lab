@@ -36,6 +36,14 @@ Use the project's native path if it already does the job.
 - [Unreal Enhanced Input](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/EnhancedInput/UInputModifierDeadZone) exposes lower and upper thresholds and a type. Inspect modifiers in their actual order. Test the active context with a menu held open.
 - [Browser](https://www.w3.org/TR/gamepad/) axes are the readings the page can see. Check the mapping before assuming a stick layout. If a slot is replaced or input disappears, release its held actions. Wait for neutral before accepting another rate.
 
+## Compare a trace offline
+
+Open [Stick Check](../scripts/stick.html) directly in a browser. Choose **Compare fine aim** for the 0.25-radius example. Step across the diagonal with the slider under the dials. Compare **Silent** with the peak direction error. A silent output has no direction. Then try **Ledge** and see which setting holds exactly horizontal.
+
+- For a controller, choose **Gamepad**, press a button on the desired device, select the stick and record the release separately from the outer sweep. Stop before switching windows. Inspect **Travel by direction**. A sector reports the maximum among observed samples. It may miss a peak. Empty means unobserved.
+- If the browser or mapping is unsupported, use a local CSV with header `x,y` and up to 8,192 readings in order, one pair per line, each component between −1 and 1. Capture both sides of your game's processing separately. Remove identifiers before sharing. No network connection is required.
+- Export preserves step, input and output. Reopening an export uses just the input pair. Save your method, inner and outer limits and exponent alongside the file. The playback speed is illustrative. Use timestamps in the engine log for a rate or latency measurement.
+
 ## Choose a zoom rule
 
 Use the actual field of view after lens, crop and aspect. For a symmetric perspective camera, a ray at a fraction `d` of the half-width has an angle of `atan(d × tan(horizontal FOV / 2))`. Use radians in trigonometric functions.
