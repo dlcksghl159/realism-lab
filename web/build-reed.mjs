@@ -50,7 +50,7 @@ for (const key of ['bench.js', 'game.js', 'encode.js', 'film.js']) {
     target: 'es2022',
     loader: { '.glsl': 'text' },
     legalComments: 'none',
-    define: { __CURVES__: JSON.stringify(cuts) },
+    define: key === 'film.js' ? { __CURVES__: JSON.stringify(cuts) } : undefined,
     banner: {
       js:
         key === 'film.js'
