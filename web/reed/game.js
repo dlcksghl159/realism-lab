@@ -247,7 +247,10 @@ function connect() {
   }
   by('pause').onclick = () => {
     still = !still
-    if (still) nudge(0)
+    if (still) {
+      nudge(0)
+      sound.reset()
+    }
     previous = null
     iconography()
   }
@@ -265,6 +268,7 @@ function connect() {
     save('steady', (steady = e.target.checked))
     if (steady) {
       still = true
+      sound.reset()
       nudge(0)
     }
     by('flash').hidden = true
@@ -334,7 +338,6 @@ function draw() {
   const pose = c.apply(v.camera, clock())
   const { mark, state } = v.draw(seconds)
   last = { time: state.clock, pose, state, mark, id: ++serial }
-  sound.motion(state, still)
   dirty = false
   const mm = Math.round(pose.lens)
   const time = millis()
@@ -354,7 +357,11 @@ function update(delta) {
   if (until && clock() > until) {
     expire()
   }
-  if (!still && delta) seek(seconds + delta * (slow ? 0.00025 : 0.001))
+  if (!still && delta) {
+    const end = seconds + delta * (slow ? 0.00025 : 0.001)
+    sound.motion(seconds, end)
+    seek(end)
+  }
   if (dirty || io.moving() || scene.clientWidth !== displayedW || scene.clientHeight !== displayedH)
     draw()
 }
