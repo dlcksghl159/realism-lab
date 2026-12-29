@@ -5,6 +5,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | Tool | Purpose | Extras |
 | --- | --- | --- |
 | [`scripts/notes.py`](../scripts/notes.py) | [Search local field notes by problem, source or ID](playtest.md#find-a-relevant-test) | None |
+| [`scripts/pixelgrid.mjs`](../scripts/pixelgrid.mjs) | [Project a moving sprite or fit an integer frame to a display](pixels.md#a-small-calculation) | JavaScript module |
 | [`scripts/periodic.mjs`](../scripts/periodic.mjs) | [Fit the last sampling phase of wind, water or particles to a loop](temporal.md#close-a-loop) | JavaScript module |
 | [`scripts/playhead.mjs`](../scripts/playhead.mjs) | [Collect points crossed in a clip, loop or reverse traversal](markers.md) | JavaScript module |
 | [`scripts/signals.mjs`](../scripts/signals.mjs) | [Pass committed events to sound, effects and UI](feedback.md#one-event-several-clocks) | JavaScript module |

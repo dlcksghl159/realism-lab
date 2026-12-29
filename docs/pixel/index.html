@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101228" />
+    <title>Rooftop Post · A pixel platformer | Realism Lab</title>
+    <meta
+      name="description"
+      content="Deliver three letters across a lantern-lit skyline. Play a pixel platformer and test four ways to keep a scrolling camera steady."
+    />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/pixel/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rooftop Post · Take the night shift" />
+    <meta
+      property="og:description"
+      content="Leap across the rooftops with Miso. Deliver three letters, then find the source of a one-pixel wobble."
+    />
+    <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/pixel/postcard.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="mail.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="night.css" />
+    <script type="module" src="post.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <defs>
+        <symbol id="left" viewBox="0 0 24 24">
+          <path d="M2 10h3V7h3V4h4v4H9v2h13v4H9v2h3v4H8v-3H5v-3H2z" />
+        </symbol>
+        <symbol id="p" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z" /></symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path d="M6 3h3v2h3v2h3v2h3v2h3v3h-3v2h-3v2h-3v2H9v2H6Z" />
+        </symbol>
+        <symbol id="quiet" viewBox="0 0 24 24">
+          <path
+            d="M2 9h4V7h2V5h3v14H8v-2H6v-2H2ZM14 8h2v2h-2zm6 0h2v2h-2zm-4 2h4v4h-4zm-2 4h2v2h-2zm6 0h2v2h-2z"
+          />
+        </symbol>
+        <symbol id="loud" viewBox="0 0 24 24">
+          <path
+            d="M2 9h4V7h2V5h3v14H8v-2H6v-2H2zm12-1h2v2h-2zm2 2h2v4h-2zm-2 4h2v2h-2zm4-9h2v3h-2zm2 3h2v8h-2zm-2 8h2v3h-2z"
+          />
+        </symbol>
+        <symbol id="wide" viewBox="0 0 24 24">
+          <path d="M3 3h7v3H6v4H3zm11 0h7v7h-3V6h-4zM3 14h3v4h4v3H3zm15 0h3v7h-7v-3h4z" />
+        </symbol>
+        <symbol id="small" viewBox="0 0 24 24">
+          <path d="M7 3h3v7H3V7h4zm7 0h3v4h4v3h-7zM3 14h7v7H7v-4H3zm11 0h7v3h-4v4h-3z" />
+        </symbol>
+        <symbol id="gear" viewBox="0 0 24 24">
+          <path
+            fill-rule="evenodd"
+            d="M10 2h4v3h3V4h2v2h2v3h-2v1h3v4h-3v2h2v2h-2v2h-3v-2h-2v4h-4v-4H8v2H5v-2H3v-2h2v-2H2v-4h3V8H3V6h2V4h3v2h2zM9 9v6h6V9z"
+          />
+        </symbol>
+        <symbol id="x" viewBox="0 0 24 24">
+          <path d="M4 4h4v4H4zm12 0h4v4h-4zM8 8h8v8H8zm8 8h4v4h-4zM4 16h4v4H4z" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#study">Skip to the camera test</a>
+    <main>
+      <section id="arcade" aria-label="Rooftop Post game">
+        <header>
+          <a href="../" class="home" aria-label="Realism Lab"
+            ><img src="../mark.svg" width="30" height="30" alt="" /><span>Realism Lab</span></a
+          >
+          <h1>
+            <img src="mail.svg" alt="" width="38" height="38" /><span class="logo">Rooftop Post</span>
+          </h1>
+          <nav aria-label="Game tools">
+            <button class="square" id="sound" aria-label="Sound" title="Sound" aria-pressed="false">
+              <svg><use href="#quiet" /></svg>
+            </button>
+            <button class="square" id="options" aria-label="Game settings" title="Game settings">
+              <svg><use href="#gear" /></svg>
+            </button>
+            <button
+              class="square"
+              id="size"
+              aria-label="Full screen"
+              title="Full screen (F)"
+              aria-pressed="false"
+            >
+              <svg><use href="#wide" /></svg>
+            </button>
+          </nav>
+        </header>
+        <div class="cabinet">
+          <div id="field">
+            <canvas
+              width="1024"
+              height="540"
+              id="view"
+              tabindex="0"
+              aria-label="Miso the cat carries three letters over the roofs. Move right and hold jump to cross a gap."
+              aria-describedby="rules"
+              >Rooftop Post needs JavaScript and a browser with Canvas 2D.</canvas
+            >
+            <div class="hud" aria-label="Letters delivered">
+              <div id="mail">
+                <img src="mail.svg" width="24" height="24" alt="" /><strong id="count">0 / 3</strong>
+              </div>
+              <div class="journey"><span id="paws"></span><i></i><i></i><i></i></div>
+            </div>
+            <div id="upper">
+              <span id="clock" role="timer" aria-label="Run time">0:00</span>
+              <button class="square" id="pause" aria-label="Pause run" title="Pause (P)" disabled>
+                <svg><use href="#p" /></svg>
+              </button>
+            </div>
+            <div id="subtitle" hidden></div>
+          </div>
+          <div class="dock">
+            <div class="keys" role="group" aria-label="Move">
+              <button
+                data-key="left"
+                aria-label="Move left"
+                aria-keyshortcuts="ArrowLeft A"
+                title="Left arrow or A"
+              >
+                <svg><use href="#left" /></svg>
+              </button>
+              <button
+                data-key="right"
+                aria-label="Move right"
+                aria-keyshortcuts="ArrowRight D"
+                title="Right arrow or D"
+              >
+                <svg class="flip"><use href="#left" /></svg>
+              </button>
+            </div>
+            <p id="rules">Run right to deliver 3 letters. Hold jump for distance.</p>
+            <button
+              data-key="jump"
+              class="gold"
+              aria-keyshortcuts="Space ArrowUp W"
+              title="Space, W or Up"
+            >
+              <svg class="up"><use href="#left" /></svg>Jump
+            </button>
+          </div>
+        </div>
+        <div class="utility">
+          <div class="hint" id="help"><kbd>←</kbd><kbd>→</kbd> Run &ensp; <kbd>Space</kbd> Jump</div>
+          <button id="watch" class="alt">
+            <svg><use href="#play" /></svg><span>Watch route</span>
+          </button>
+          <a id="lab" href="#study">Camera test ↓</a>
+        </div>
+        <p id="report" class="sr" role="status"></p>
+        <dialog id="menu" aria-labelledby="menu-title">
+          <div class="menu-top">
+            <img src="mail.svg" alt="" width="42" height="42" /><button
+              class="square"
+              id="close"
+              aria-label="Close"
+            >
+              <svg><use href="#x" /></svg>
+            </button>
+          </div>
+          <h2 id="menu-title">Paused</h2>
+          <p id="summary"></p>
+          <div id="settings">
+            <label
+              >Pixel grid
+              <select id="grid">
+                <option value="output">Output</option>
+                <option value="view">View</option>
+                <option value="remainder">Camera remainder</option>
+                <option value="world">World</option>
+              </select>
+            </label>
+            <label
+              >Game speed
+              <select id="pace">
+                <option value="1">Normal</option>
+                <option value=".7">70%</option>
+                <option value=".45">45%</option>
+              </select></label
+            >
+            <label>Run right automatically <input type="checkbox" id="auto" /></label>
+            <label>Mark takeoff areas <input type="checkbox" id="marks" /></label>
+            <label>Always jump full height <input type="checkbox" id="full" /></label>
+            <label>Reduce scenery motion <input type="checkbox" id="gentle" /></label>
+            <label>Show time <input type="checkbox" id="showtime" checked /></label>
+          </div>
+          <div class="decide">
+            <button id="continue" class="gold" autofocus>Resume</button>
+            <button id="again" class="soft">Restart</button>
+            <button id="return" class="soft" hidden>Return to my run</button>
+          </div>
+          <p class="small" id="menu-hint">
+            Left / Right or A / D to run. Space or Up to jump. P to pause. On a controller, use the
+            stick, bottom button and Start.
+          </p>
+        </dialog>
+      </section>
+      <section id="study" class="study" aria-labelledby="learn">
+        <div class="lesson">
+          <p class="eyebrow">Camera test &nbsp; / &nbsp; Pixel art</p>
+          <h2 id="learn">Why is Miso moving?</h2>
+          <p>
+            The camera and the courier travel at the same speed. Watch the bag and scarf against the
+            dotted line. Step through the same run with a different rounding rule.
+          </p>
+        </div>
+        <div class="boards">
+          <figure>
+            <canvas id="before" width="448" height="272" aria-label="World grid example"></canvas>
+            <figcaption>World <output id="base"></output></figcaption>
+          </figure>
+          <figure>
+            <canvas id="after" width="448" height="272" aria-label="Selected grid example"></canvas>
+            <figcaption>
+              <label
+                >Compare
+                <select id="case">
+                  <option value="output">Output</option>
+                  <option value="view">View</option>
+                  <option value="remainder">Camera remainder</option>
+                </select></label
+              ><output id="result"></output>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="timeline">
+          <button id="prev" aria-label="Previous frame">
+            <svg><use href="#left" /></svg>
+          </button>
+          <button id="roll" aria-label="Play test" aria-pressed="false">
+            <svg><use href="#play" /></svg>
+          </button>
+          <button id="next" aria-label="Next frame">
+            <svg class="flip"><use href="#left" /></svg>
+          </button>
+          <input id="cursor" type="range" min="0" max="119" value="5" aria-label="Camera test frame" />
+          <output id="step" for="cursor"></output>
+        </div>
+        <div class="lesson bottom">
+          <p id="idea"></p>
+          <p id="findings" role="status"></p>
+          <p class="small">
+            Each art pixel spans four output pixels. Both views freeze the stride and use the same poses.
+            The line marks the intended screen position of the courier’s anchor. Each test runs for two
+            seconds at 60 frames per second.
+          </p>
+          <p>
+            <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/pixel"
+              >See the measurements</a
+            >
+            ·
+            <a
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/pixels.md"
+              >Use this in your game</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="../">Realism Lab</a><a href="../library/?q=pixel%20art">Field notes</a
+      ><a href="https://github.com/dlcksghl159/realism-lab">Get the skill</a
+      ><a href="#arcade">Back to Miso ↑</a>
+    </footer>
+  </body>
+</html>

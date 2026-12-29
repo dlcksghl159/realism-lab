@@ -21,6 +21,10 @@
 
 The render generator runs in [Blender](https://www.blender.org/), and video encoding uses [FFmpeg](https://ffmpeg.org/). Neither executable is distributed here. Python and npm development dependencies retain their own licenses.
 
+## Rooftop Post
+
+The [game and camera test](web/pixel/) draw the original courier, bitmap title, skyline and roof tiles procedurally in Canvas 2D. The jump, landing and delivery effects are synthesized in the browser. The scene uses no downloaded sprite sheets, textures or audio. Instrument Sans is credited above.
+
 ## The Orchard Line
 
 The [miniature railway](studies/line/) uses original geometry, colour finishes, vegetation, figures and running gear. A [procedurally built workroom](studies/line/workroom.py) supplies its own filtered radiance. The [game](web/line/) uses our track diagrams, cargo drawings, interface icons and synthesized sound effects. No downloaded photos, textures, models, recordings or music are needed for the railway. The browser bundles use Three.js and the meshoptimizer decoder credited above.

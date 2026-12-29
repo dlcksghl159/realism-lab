@@ -1,0 +1,105 @@
+{
+  "runs": 1800,
+  "results": {
+    "base": {
+      "world": {
+        "samples": 187200,
+        "steps": 186900,
+        "jumps": 48425,
+        "stalls": 110738,
+        "worst": 0.875,
+        "absolute": 0.281239,
+        "gap": 0.25,
+        "peakGap": 0.5,
+        "lost": 93600,
+        "onRoof": 186580
+      },
+      "view": {
+        "samples": 187200,
+        "steps": 186900,
+        "jumps": 0,
+        "stalls": 110738,
+        "worst": 0.5,
+        "absolute": 0.225,
+        "gap": 0.334325,
+        "peakGap": 0.999132,
+        "lost": 97636,
+        "onRoof": 186580
+      },
+      "remainder": {
+        "samples": 187200,
+        "steps": 186900,
+        "jumps": 48425,
+        "stalls": 110738,
+        "worst": 0.875,
+        "absolute": 0.281239,
+        "gap": 0.25,
+        "peakGap": 0.5,
+        "lost": 93600,
+        "onRoof": 186580
+      },
+      "output": {
+        "samples": 187200,
+        "steps": 186900,
+        "jumps": 0,
+        "stalls": 110738,
+        "worst": 0.5,
+        "absolute": 0.225,
+        "gap": 0.334325,
+        "peakGap": 0.999132,
+        "lost": 97636,
+        "onRoof": 186580
+      }
+    },
+    "above": {
+      "world": {
+        "samples": 936000,
+        "steps": 934500,
+        "jumps": 242125,
+        "stalls": 553690,
+        "worst": 5.25,
+        "absolute": 1.124957,
+        "gap": 1,
+        "peakGap": 3,
+        "lost": 468000,
+        "onRoof": 932900
+      },
+      "view": {
+        "samples": 936000,
+        "steps": 934500,
+        "jumps": 0,
+        "stalls": 553690,
+        "worst": 3,
+        "absolute": 0.9,
+        "gap": 1.3373,
+        "peakGap": 5.994792,
+        "lost": 488180,
+        "onRoof": 932900
+      },
+      "remainder": {
+        "samples": 936000,
+        "steps": 934500,
+        "jumps": 664707,
+        "stalls": 226513,
+        "worst": 3.25,
+        "absolute": 1.018604,
+        "gap": 1,
+        "peakGap": 3,
+        "lost": 468000,
+        "onRoof": 932900
+      },
+      "output": {
+        "samples": 936000,
+        "steps": 934500,
+        "jumps": 0,
+        "stalls": 226513,
+        "worst": 0.5,
+        "absolute": 0.23,
+        "gap": 0.337752,
+        "peakGap": 0.999132,
+        "lost": 159180,
+        "onRoof": 932900
+      }
+    }
+  }
+}
