@@ -1,6 +1,6 @@
 ---
 name: realism-lab
-description: Make, design, playtest and improve 2D or 3D games in the user's engine. Use for prototypes, game feel, controls, movement, combat, AI, puzzles, levels, camera, sound, game UI and UX, HUD, menus, accessibility, pixel art, animation, physical contact, photorealism, art direction, assets, lighting, materials, rendering or performance. Includes guides and optional tests for Godot, Unity, Unreal, Three.js, WebGL, Blender and glTF. Skip unrelated UI, image retouching and general coding.
+description: Make, design, playtest and improve 2D or 3D games in the user's engine. Use for prototypes, game feel, controls, movement, combat, AI, puzzles, levels, first-person camera, gamepad and touch, sound, game UI and UX, HUD, menus, accessibility, pixel art, animation, physical contact, photorealism, art direction, assets, lighting, materials, rendering or performance. Includes guides and optional tests for Godot, Unity, Unreal, Three.js, WebGL, Blender and glTF. Skip unrelated UI, image retouching and general coding.
 ---
 
 # Realism Lab
@@ -26,6 +26,7 @@ Load only what the task needs. Each link opens an offline guide. Follow the proj
 | A market stalls or a choice feels like a guess | Find two indistinguishable situations that need opposite moves. Follow one payment into the next turn. | [Decisions and game economies](references/economy.md) · [Inventory and crafting](references/inventory.md) |
 | Undo loses an item or a saved game resumes twice | Interrupt before acceptance, during presentation and after one restore. | [Undo and saves](references/history.md) · [Story choices and callbacks](references/stories.md) |
 | A level is confusing or a puzzle can be skipped | Test the cheapest route, the route without the intended mechanic and recovery. | [Level design](references/levels.md) · [Practice and variety](references/variety.md) |
+| Aiming drifts or zoom changes the turn | Trace a diagonal through each input layer and take a snapshot between two turns. | [First-person controls and zoom](references/look.md) |
 | The action feels late or repeats | Follow one press across a tick, pause and retry. | [Input and remapping](references/controls.md) · [Movement](references/play.md#movement-and-collision) |
 | A model looks weightless or its wheels slide | Fit the supports, inspect the tightest bend and check the actual contact geometry. | [Miniatures and linked motion](references/miniatures.md) |
 | A tap opens the wrong item | Check the visible region, candidate order, intended action on a gap and the pose at input. | [Picking and drag](references/selection.md) · [Visible IDs](references/visible.md) |

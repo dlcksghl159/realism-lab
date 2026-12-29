@@ -164,6 +164,7 @@ CHECKS = (
     "studies/line/transfer/score.py",
     "studies/tea/verify.py",
     "studies/tea/proofs.py",
+    "studies/look/verify.py",
 )
 
 
