@@ -50,3 +50,23 @@ Try `passes=3` or more to update the alignment against the last reconstruction. 
 - Check zero weights, default weights, the largest turn, a reverse seek, crossing the seam and a real engine import. Blend rotations by the intended shortest arc and [preserve any deliberate long turn](linear.md). Measure loaded bytes and active targets in that renderer. A file validator can check encoding without evaluating a pose.
 
 In the [Reedlight wing study](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/transfer), solving the left wing's 16 scores at the intermediate poses missed by at most 0.27 mm. Linearly interpolating 120 Hz scores missed by over 7 mm, even with an exact rigid frame on both sides. The figures apply to this authored 16 Hz flight. See [the glTF morph and skin rules](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#morph-targets) when budgeting position and normal attributes.
+
+## The outline matches but the highlight moves
+
+Record the same screen point, vertex ID and incident corner in two readers. First compare world positions, then the **direction** at that corner. If the base and each target are unit normals, a weighted sum can still have a very different direction after normalizing intermediate results. Test a pair of simultaneous changes, a reverse seek, the all-zero state and the actual rest pose. Watch the back of a folded surface and the moment it turns toward the light.
+
+In Blender 4.5 the [Set Mesh Normal node](https://docs.blender.org/manual/en/4.5/modeling/geometry_nodes/mesh/write/set_mesh_normal.html) can store free directions on points. For an editable single-user mesh with relative shape keys, try [normal_field.py](../scripts/normal_field.py) on a copy. Pass arrays of V × 3 vectors in **Blender object space**. Scale position units appropriately. Transform normals using the inverse transpose of the basis change. Use the same per-vertex scale for the rest direction and its deltas. A delta may have any length. Normalize the final sum once.
+
+```python
+# Inside Blender with the skill scripts folder on sys.path.
+from normal_field import install
+
+modifier = install(fin, basis_xyz, unit_normals, {
+    "Fold": normal_change_on_fold,
+    "Twist": normal_change_on_twist,
+})
+```
+
+- Each key in the mapping must move relative to the basis with no group mask. Leave out targets that have no normal change. Keep the keys enabled. Use the node editor to see the terms. Each driver reads a single key value. The tool adds attributes, a node group and one modifier. Save a new file, close it and test again.
+- Supply one correct normal per vertex, split at hard edges before fitting. A position check cannot distinguish coincident vertices at a seam. Compare source IDs, UVs, winding and the attribute domain. Skip this example for skinned meshes, split corner directions on shared points, changing topology or an existing modifier stack. Check for a sum near zero anywhere in the clip. A singular direction needs an authored path.
+- In the [kingfisher transfer](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/transfer/studio.md), the left wing's 95th percentile error on the Blender sample fell from 115.78° to 0.40°. The silhouette stayed put. The import also exposed a smooth strip needing a separate material decision. Always review the final lit image.

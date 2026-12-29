@@ -140,6 +140,7 @@ CONTENTS = (
     "scripts/mesh_read.py",
     "scripts/mirror.mjs",
     "scripts/motor.mjs",
+    "scripts/normal_field.py",
     "scripts/notes.py",
     "scripts/pan.mjs",
     "scripts/planes.mjs",
