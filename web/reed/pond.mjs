@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { mirrorPose, inView, oblique } from '../../skills/realism-lab/scripts/mirror.mjs'
 import { WATER, RELEASE, wrap, LOOP } from './track.mjs'
+import { ENTER, EMERGE } from './waves.mjs'
 import noise from './noise.glsl'
 import waterVS from './water.vert.glsl'
 import waterFS from './water.frag.glsl'
@@ -65,8 +66,8 @@ export function pond(uniforms) {
   }
   const ripple = (seconds) => {
     fields.drops.value.set(
-      wrap(seconds - RELEASE - 0.175),
-      wrap(seconds - RELEASE - 0.322),
+      wrap(seconds - RELEASE - ENTER),
+      wrap(seconds - RELEASE - EMERGE),
       wrap(seconds - 1.53, LOOP * 0.5),
       wrap(seconds - 0.19, LOOP * 0.5),
     )

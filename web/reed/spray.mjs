@@ -2,6 +2,8 @@ import * as T from 'three'
 import { TAU, V, rng, clamp, smooth } from './form.mjs'
 import { WATER, RELEASE, wrap } from './track.mjs'
 
+import { ENTER, EMERGE } from './waves.mjs'
+
 // Ballistic tracers in mm. Return the first descending crossing of the plane.
 export const GRAVITY = 9810
 export function flightTime(y, vy) {
@@ -13,8 +15,8 @@ export function trace(s, t, p) {
   return p
 }
 const entries = [
-  { x: -312, z: 93, t: 0.175, speed: 1 },
-  { x: -506, z: 36, t: 0.322, speed: 1.26 },
+  { x: -312, z: 93, t: ENTER, speed: 1 },
+  { x: -506, z: 36, t: EMERGE, speed: 1.26 },
 ]
 export function tracers(seed = 69020) {
   const rand = rng(seed),
