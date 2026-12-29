@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f9f5e9" />
+    <title>The Orchard Line · Inside a miniature railway | Realism Lab</title>
+    <meta
+      name="description"
+      content="Slide between six pairs of railway renders, watch No. 27 in motion and find out how much of a train should respond to a tap."
+    />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/orchard/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="How a model railway comes to life · The Orchard Line" />
+    <meta
+      property="og:description"
+      content="Six comparisons, one short film and a puzzle about putting apples in front of milk."
+    />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/orchard/crossing.webp"
+    />
+    <meta
+      property="og:image:alt"
+      content="Green steam engine No. 27 brings a wagon of apples over a river."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="../line/signal.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="../fonts/instrument.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="../fonts/fraunces.woff2" crossorigin />
+    <link rel="stylesheet" href="inside.css" />
+    <script type="module" src="inside.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#compare">Skip to the images</a>
+    <svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol viewBox="0 0 24 24" id="right"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
+        <symbol viewBox="0 0 24 24" id="watch"><path d="m7 4 13 8-13 8Z" fill="currentColor" /></symbol>
+        <symbol viewBox="0 0 24 24" id="zoom">
+          <path d="m15 15 6 6M6 10h8m-4 4V6" />
+          <circle cx="10" cy="10" r="7.5" />
+        </symbol>
+        <symbol viewBox="0 0 24 24" id="diff">
+          <circle cx="9" cy="12" r="7.5" />
+          <circle cx="15" cy="12" r="7.5" />
+          <path d="M13 5 8 11m7.5-2-7 8m8-4-5 5.5" />
+        </symbol>
+        <symbol viewBox="0 0 24 24" id="close"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+        <symbol viewBox="0 0 24 24" id="chevrons"><path d="m8 8-4 4 4 4m8-8 4 4-4 4" /></symbol>
+      </defs>
+    </svg>
+    <header class="wrap top">
+      <a href="../" class="brand"
+        ><img src="../line/signal.svg" alt="" width="36" height="36" />Realism Lab</a
+      >
+      <nav aria-label="Inside the railway">
+        <a href="#film"
+          ><svg aria-hidden="true"><use href="#watch" /></svg>Watch<span>0:53</span></a
+        >
+        <a class="mid" href="#controls">Touch study</a>
+        <a class="go" href="../line/"
+          >Play<span> the puzzle</span><svg aria-hidden="true"><use href="#right" /></svg
+        ></a>
+      </nav>
+    </header>
+    <main>
+      <section class="wrap" aria-labelledby="title">
+        <div class="mast">
+          <h1 id="title">The Orchard Line</h1>
+          <div class="tail" aria-hidden="true">
+            <svg viewBox="0 0 202 54" fill="none">
+              <path
+                d="M2 50H200M7 53h174M8 49V28l-5 4 7-15-4 3L14 5l8 15-4-3 7 15-6-4v21m-6 0V29m13 20V35l4-8 2 5 3 6-3-1v12"
+              />
+              <path
+                d="M43 49V23h20v26M40 24l13-10 13 10m-18 9h9v16h-9zm1-13h6M46 28h14m-12 8 8 9m0-9-8 9m25 3V36l-3 2 6-12 5 12-3-2v12"
+              />
+              <path
+                d="M180 48V22l-4 4 6-12-2 1 6-13 7 13-3-2 7 13-4-3v25h-6V29M165 48V35l-3 3 6-16 6 16-4-2v12"
+              />
+              <g fill="currentColor" stroke="none">
+                <path
+                  d="M85 36h26v7H85zm29 6v-7h2V21h-2v-2h18v2h-2v6h13v-5l-2-2h8l-2 2v5h3l2 3v6l5 6zm5-19v7h8v-7z"
+                  fill-rule="evenodd"
+                />
+                <circle cx="92" cy="46" r="3" />
+                <circle cx="104" cy="46" r="3" />
+                <circle cx="120" cy="45" r="4" />
+                <circle cx="134" cy="45" r="4" />
+                <circle cx="148" cy="46" r="3" />
+              </g>
+              <path d="M146 16c1-9-12-3-13-9m-2 5c-11 0-8-9-21-7m-3 4h-5" />
+            </svg>
+          </div>
+          <span class="stamp">Inside a miniature railway</span>
+        </div>
+        <noscript
+          ><p>
+            Enable JavaScript to slide between images and try the controls. You can still
+            <a href="#film">watch the film</a> or see the
+            <a href="frames/title-on.webp">finished still</a>.
+          </p></noscript
+        >
+        <div class="bench" id="compare" tabindex="-1">
+          <div class="viewer">
+            <div class="plate" id="plate" aria-busy="true">
+              <div id="layers" role="img" aria-label="Loading the railway"></div>
+              <span class="flag left" aria-hidden="true">On</span
+              ><span class="flag right" aria-hidden="true">Off</span>
+              <span class="blade" aria-hidden="true"
+                ><i
+                  ><svg><use href="#chevrons" /></svg></i
+              ></span>
+              <input
+                class="wipe"
+                id="wipe"
+                type="range"
+                min="0"
+                max="100"
+                value="80"
+                aria-label="Amount of the image with the effect on"
+                aria-describedby="how"
+              />
+              <div id="loading" role="status">Loading both views…</div>
+              <div id="failure" hidden>
+                <p role="alert" id="message"></p>
+                <button type="button" id="retry">Try again</button>
+              </div>
+            </div>
+            <div class="tools">
+              <div class="group" role="group" aria-label="Reveal the effect">
+                <button data-split="100">On</button>
+                <button data-split="50" aria-pressed="true">Split</button>
+                <button data-split="0">Off</button>
+              </div>
+              <button id="changes" aria-pressed="false">
+                <svg aria-hidden="true"><use href="#diff" /></svg>Changes
+              </button>
+              <button id="enlarge" aria-label="Enlarge this image">
+                <svg aria-hidden="true"><use href="#zoom" /></svg><span>Enlarge</span>
+              </button>
+            </div>
+            <p class="hint" id="how">
+              Drag the line or use the arrow keys. The left side has the effect on.
+            </p>
+            <p class="hint" id="legend" hidden></p>
+          </div>
+          <div class="essay">
+            <div class="intro">
+              <p class="eyebrow" id="number">01 / 06</p>
+              <h2 id="subject">Eight layers</h2>
+              <p id="note">
+                Start under the bridge. Follow the light up the wheels and into the brass dome.
+              </p>
+              <div class="links">
+                <a
+                  id="method"
+                  href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/film.md"
+                  >How it works</a
+                >
+                <a id="tour" href="../line/?tour=orchard"
+                  >See in 3D <svg aria-hidden="true"><use href="#right" /></svg
+                ></a>
+              </div>
+            </div>
+            <nav class="cards" aria-label="Choose a comparison">
+              <a href="?view=title" data-view="title" aria-current="true"
+                ><img src="title.webp" width="256" height="144" alt="" />All layers</a
+              >
+              <a href="?view=contact" data-view="contact"
+                ><img src="contact.webp" width="256" height="144" alt="" />Contact</a
+              >
+              <a href="?view=shade" data-view="shade"
+                ><img src="shade.webp" width="256" height="144" alt="" />Sun</a
+              >
+              <a href="?view=current" data-view="current"
+                ><img src="current.webp" width="256" height="144" alt="" />Water</a
+              >
+              <a href="?view=room" data-view="room"
+                ><img src="room.webp" width="256" height="144" alt="" />Room</a
+              >
+              <a href="?view=mill" data-view="mill"
+                ><img src="mill.webp" width="256" height="144" alt="" />Mill</a
+              >
+            </nav>
+          </div>
+        </div>
+        <div role="status" class="sr" id="report"></div>
+        <details id="methodology">
+          <summary>What exactly changes?</summary>
+          <p>
+            The train, camera, focus and time stay fixed. Each 1600 × 900 frame uses 64 lens samples. The
+            first pair changes eight settings together. They control moving contact shade, shade between
+            scenery pieces, sun shadows, wear, local occlusion, leaf normals, the water reflection and
+            the room. Each remaining pair covers one feature. Room lighting also changes the background.
+          </p>
+          <p>
+            Choose <strong>Changes</strong> to highlight pixels whose red, green or blue value moves by
+            at least 8 on a 0–255 scale. The percentage describes how much of this frame changed. It says
+            nothing about which view people prefer or how long either one takes to draw.
+          </p>
+          <p>
+            We captured On, Off and On again. All six repeats matched their first capture byte for byte
+            in RGB. <a href="changes.json">See counts</a> or
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/film.md"
+              >repeat the experiment</a
+            >.
+          </p>
+        </details>
+      </section>
+      <section class="night" aria-labelledby="movie" id="film">
+        <div class="wrap cinema">
+          <div class="intro">
+            <p class="eyebrow">Short film &ensp; / &ensp; 52.67 seconds</p>
+            <h2 id="movie">A run with No. 27</h2>
+            <p>The driver has one job. Put the apples in front of the milk.</p>
+            <nav class="chapters" aria-label="Play a chapter">
+              <a href="film.mp4#t=0" data-at="0"
+                ><time>0:00</time>Over the river<svg aria-hidden="true"><use href="#watch" /></svg
+              ></a>
+              <a href="film.mp4#t=11.72" data-at="11.72"
+                ><time>0:12</time>Play the first job<svg aria-hidden="true"><use href="#watch" /></svg
+              ></a>
+              <a href="film.mp4#t=20.72" data-at="20.72"
+                ><time>0:21</time>Under the wheels<svg aria-hidden="true"><use href="#watch" /></svg
+              ></a>
+              <a href="film.mp4#t=25.04" data-at="25.04"
+                ><time>0:25</time>The market canopy<svg aria-hidden="true"><use href="#watch" /></svg
+              ></a>
+              <a href="film.mp4#t=29.24" data-at="29.24"
+                ><time>0:29</time>In the stream<svg aria-hidden="true"><use href="#watch" /></svg
+              ></a>
+              <a href="film.mp4#t=33.67" data-at="33.67"
+                ><time>0:34</time>Workshop light<svg aria-hidden="true"><use href="#watch" /></svg
+              ></a>
+              <a href="film.mp4#t=38.17" data-at="38.17"
+                ><time>0:38</time>Back to the mill<svg aria-hidden="true"><use href="#watch" /></svg
+              ></a>
+            </nav>
+          </div>
+          <div class="player">
+            <video
+              controls
+              playsinline
+              preload="none"
+              poster="crossing.webp"
+              src="film.mp4"
+              width="1280"
+              height="720"
+              aria-label="The Orchard Line, a miniature railway puzzle"
+            >
+              <track default kind="captions" src="film.vtt" srclang="en" label="English" />
+              <a href="film.mp4">Watch the film</a>
+            </video>
+            <p role="status" id="video-status"></p>
+            <div class="downloads">
+              <button hidden id="captions" aria-pressed="false" aria-label="English captions">
+                CC <span>Off</span>
+              </button>
+              <a href="https://github.com/dlcksghl159/realism-lab/releases/download/v0.13.0/orchard.mp4"
+                >1080p at 60 fps · 88 MB</a
+              ><a href="film.mp4" download="orchard-web.mp4">720p · 29 MB</a
+              ><a href="film.vtt" download="orchard.vtt">English VTT</a>
+            </div>
+            <details>
+              <summary>Transcript &amp; capture notes</summary>
+              <p>
+                Two bells ring. No. 27 crosses the bridge. A linking rod turns between two red wheels.
+                Apples and flowers follow with a clatter. Steam quickens around the bend.
+              </p>
+              <p>
+                A player taps B on the map, switches to 3D and taps A. The engine couples to the apple
+                wagon and draws it to the front of the milk. Two bells signal a complete order.
+              </p>
+              <p>
+                With each click, the view changes. Shade gathers beneath the wheels, a canopy casts a
+                shadow, the stream catches a reflection of red wheels and a workshop lights the brass. A
+                wheel churns in the water. The engine passes the station, the camera pulls back to a
+                tabletop and two bells ring. The Orchard Line, a miniature railway puzzle from Realism
+                Lab.
+              </p>
+              <p>
+                Nine seconds show the playing view with a pointer added. We rendered the close shots
+                offline with the same 3D models and movement. The film’s frame rate describes the
+                recording. Your device may run at a different speed. All sound effects are synthesized.
+                <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/film.md"
+                  >Read the production notes</a
+                >.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="controls" class="wrap cost" aria-labelledby="study">
+        <div class="intro">
+          <p class="eyebrow">Input study &ensp; / &ensp; Touch targets</p>
+          <h2 id="study">Tap the apple or the track?</h2>
+          <p>
+            In this puzzle, every tap on track B means the same thing. Take its first wagon. Making the
+            whole track tappable saves retries. It also makes it easier to send the wrong train.
+          </p>
+          <p>
+            Suppose a miss costs one more tap. What would an unwanted move cost, including the time to
+            spot it and undo it?
+          </p>
+          <div class="links">
+            <a href="../line/?practice&amp;play"
+              >Try the first job <svg aria-hidden="true"><use href="#right" /></svg
+            ></a>
+            <a href="../pick/">Test overlaps</a>
+          </div>
+        </div>
+        <div class="chart">
+          <label for="weight"
+            >Cost of a wrong move <output for="weight" id="price">4 taps</output></label
+          >
+          <input type="range" id="weight" min="1" max="20" value="4" aria-describedby="sample" />
+          <div id="bars" aria-label="Total cost in taps" role="group">
+            <div data-rule="track">Whole track <b>129,846</b><i></i></div>
+            <div data-rule="lead">Nearby wagon with a clear lead <b>188,660</b><i></i></div>
+            <div data-rule="proxy">Small target only <b>519,900</b><i></i></div>
+          </div>
+          <p id="answer" role="status"></p>
+          <p id="sample">
+            Total cost across 1,150,954 synthetic requests for a source or destination in 12 jobs.
+            Deliberate taps on empty space were tested separately.
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/controls.md"
+              >Rules, raw counts and a follow-up test</a
+            >.
+          </p>
+          <details>
+            <summary>Use this in another game</summary>
+            <p>
+              The small target wraps a wagon or its empty slot. The nearby rule also accepts a target
+              within 16 CSS pixels if the next one is over 8 pixels farther away. A whole track works
+              only when all its parts mean the same action.
+            </p>
+            <p>
+              List the actions a player could intend, including clearing a selection. Replay the same
+              points for each layout. Count misses separately from wrong actions. Then watch real players
+              recover. Their costs may change which layout you keep.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="../">Realism Lab</a><a href="https://github.com/dlcksghl159/realism-lab">Get the skill</a
+      ><a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/line">Build notes</a
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+    <dialog aria-labelledby="bigtitle">
+      <div id="upper">
+        <h2 id="bigtitle">Enlarged image</h2>
+        <button id="dismiss" autofocus>
+          <svg aria-hidden="true"><use href="#close" /></svg>Close
+        </button>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Zoomed image, scroll to pan">
+        <div id="copy"></div>
+      </div>
+      <div class="bar">
+        <div class="group" role="group" aria-label="Compare in detail">
+          <button data-split="100">On</button><button data-split="50">Split</button
+          ><button data-split="0">Off</button>
+        </div>
+        <label>Zoom <input id="mag" type="range" min="1" max="4" value="1" step="0.25" /></label>
+      </div>
+      <input
+        id="reveal"
+        type="range"
+        min="0"
+        max="100"
+        value="80"
+        aria-label="Amount of the enlarged image with the effect on"
+      />
+      <p class="hint">Scroll to pan a magnified image. The lower slider moves the dividing line.</p>
+    </dialog>
+  </body>
+</html>
