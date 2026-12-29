@@ -1,3 +1,15 @@
+<p align="center">
+  <strong>English</strong> ·
+  <a href="i18n/ko/README.md">한국어</a> ·
+  <a href="i18n/ja/README.md">日本語</a> ·
+  <a href="i18n/zh-Hans/README.md">简体中文</a> ·
+  <a href="i18n/zh-Hant/README.md">繁體中文</a> ·
+  <a href="i18n/es/README.md">Español</a> ·
+  <a href="i18n/pt-BR/README.md">Português (Brasil)</a> ·
+  <a href="i18n/de/README.md">Deutsch</a> ·
+  <a href="i18n/fr/README.md">Français</a>
+</p>
+
 <a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
   <picture>
     <source media="(prefers-reduced-motion: no-preference)" srcset="docs/reed/stills/cover.webp">

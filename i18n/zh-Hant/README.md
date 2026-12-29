@@ -1,0 +1,116 @@
+<p align="center">
+  <a href="../../README.md">English</a> ·
+  <a href="../ko/README.md">한국어</a> ·
+  <a href="../ja/README.md">日本語</a> ·
+  <a href="../zh-Hans/README.md">简体中文</a> ·
+  <strong>繁體中文</strong> ·
+  <a href="../es/README.md">Español</a> ·
+  <a href="../pt-BR/README.md">Português (Brasil)</a> ·
+  <a href="../de/README.md">Deutsch</a> ·
+  <a href="../fr/README.md">Français</a>
+</p>
+
+<a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="cover.webp">
+    <img width="100%" src="realism-lab.jpg" alt="Realism Lab · 遊戲畫面、操作手感與介面體驗 · 觀看 24 秒短片 Reedlight，看翠鳥俯衝入水">
+  </picture>
+</a>
+
+<p align="center">
+  <a href="#install"><b>安裝</b></a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>試玩 Reedlight</b></a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/#guide">90 個提示詞範例</a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/library/">1,000 篇研究筆記</a>
+</p>
+
+**Realism Lab** 是一套開源技能，讓程式開發用的 AI 代理在你的 2D 或 3D 遊戲中細修**畫面、操作手感與介面體驗**。玩法與美術風格由你決定。快速轉身時看不到落腳處，或按下按鈕後遲遲沒有回饋？先重現那一刻，每次只改一個細節，邊玩邊比較。
+
+**按下快門時，該存下哪個畫面？** [試著在翠鳥眨眼前拍下牠](https://dlcksghl159.github.io/realism-lab/reed/)。我們比較了兩種做法，一種儲存剛繪製完成的畫面，另一種等到下一個畫面。在刻意挑選、容易看出差異的場景中，[54 組有 42 組的照片判定跟著改變](../../studies/reed/shutter.md)。這個比例無法用來推算實際遊玩時的出錯率。
+
+<a id="install"></a>
+
+## 安裝技能
+
+將以下這行貼到 Codex。`install` 分支只包含技能與相關文件。
+
+```text
+$skill-installer install https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab
+```
+
+也可以在專案資料夾中，透過 Node.js 22.20 或更新版本執行 [Skills CLI](https://github.com/vercel-labs/skills#quick-start)。兩種安裝方式擇一即可。
+
+```sh
+npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab --agent codex
+```
+
+[下載技能 ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) · [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256) · [技能說明](../../skills/realism-lab/SKILL.md) · [60 篇指南](../../skills/realism-lab/references/)
+
+<details>
+<summary>手動安裝、其他 AI 代理與遊戲引擎支援</summary>
+
+- 將 ZIP 裡的 `realism-lab` 資料夾解壓縮到專案的 `.agents/skills/` 或個人的 `~/.agents/skills/`。確認 `realism-lab/SKILL.md` 存在。若清單中找不到這項技能，請重新啟動 Codex。
+- 使用 Claude Code 或 Cursor 時，將 `--agent codex` 改為 `--agent claude-code` 或 `--agent cursor`。[支援清單](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+- 範例使用瀏覽器、Three.js、Blender 和 Godot。在 Unity 或 Unreal 中，請配合既有專案的輸入、物理和渲染 API 調整。跨語言的程式碼比對無法驗證其他編輯器或實機上的表現。
+
+</details>
+
+## 在自己的專案裡試試看
+
+```text
+$realism-lab 快速轉向時，下一個屋頂會從畫面消失。請保留跳躍規則和原本的畫風。
+只調整一項攝影機設定，開啟 HUD，以兩種影格率重播相同路線。
+比較調整前後何時能看見落腳處，再試一次突然折返。
+```
+
+[接手操控快遞員](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [比較四種攝影機規則](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [更多提示詞](https://dlcksghl159.github.io/realism-lab/#guide) · [仔細檢視一個場景](../../skills/realism-lab/references/polish.md)
+
+## 同一隻翠鳥，三個算圖階段
+
+| [![使用單色材質查看鳥喙和羽毛輪廓](../../docs/media/reed/clay.webp)](../../docs/media/reed/clay.webp) | [![恢復顏色後，羽毛和蘆葦都很清晰](../../docs/media/reed/color.webp)](../../docs/media/reed/color.webp) | [![焦點落在靠近鏡頭的眼睛上，背景柔化](../../docs/media/reed/lens.webp)](../../docs/media/reed/lens.webp) |
+| :---: | :---: | :---: |
+| [造型與輪廓](../../studies/reed/shape.md) | [色彩與光照](../../studies/reed/light.md) | [鏡頭與對焦](../../studies/reed/pupil.md) |
+
+固定翠鳥的姿勢、光線和攝影機。先用單色材質看輪廓，再換回羽毛和眼睛的著色器。最後合成穿過鏡頭不同位置的光線，對焦在靠近鏡頭的那隻眼睛上。[自己移動光源看看](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage)
+
+[觀看 24 秒短片](https://dlcksghl159.github.io/realism-lab/reed/film.html) · [比較三種剪輯](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts) · [放大水花](https://dlcksghl159.github.io/realism-lab/reed/film.html#spray) · [製作與驗證](../../studies/reed/)
+
+## 動手比較差異
+
+| [![蒸汽火車駛過橋梁](../../docs/orchard/current.webp)](https://dlcksghl159.github.io/realism-lab/orchard/?view=current&mask=1) | [![第一位客人、點單簿和三種配料](../../docs/media/tea/ticket.webp)](https://dlcksghl159.github.io/realism-lab/teahouse/#ink) |
+| --- | --- |
+| **水面反射** · [拖曳分隔線](https://dlcksghl159.github.io/realism-lab/orchard/?view=current&mask=1)，觀察橋下的水面。金色標示出改變的像素。[重現實驗](../../studies/line/reflection.md) | **文字可讀性** · [切換兩個畫面](https://dlcksghl159.github.io/realism-lab/teahouse/#ink)。在相同條件下比對 1,680 個標籤樣本，未達對比度目標的樣本從 44 個降為 0 個。[查看測量方式](../../studies/tea/lettering.md) |
+
+**斜向輸入怎麼不見了？** 在 [Stick Check](https://dlcksghl159.github.io/realism-lab/look/) 選擇 **Compare fine aim**。模擬搖桿畫小圓時，分別設定兩軸的死區，會讓 360 個方向中有 12 個沒有反應。套用一次圓形死區，所有方向都有反應。重複套用兩次，所有方向都失效。[重現同一組輸入](../../studies/look/)
+
+直接開啟技能內附的 [Stick Check](../../skills/realism-lab/scripts/stick.html) 和 [Frame Check](../../skills/realism-lab/scripts/frame.html) 的 HTML 檔案即可離線使用。輸入紀錄和螢幕截圖只在目前的分頁中處理。遊戲、影片與模型另外提供。
+
+## 九款能直接試玩的網頁遊戲
+
+| 遊戲 | 動手試試 | 用在自己的遊戲 |
+| --- | --- | --- |
+| [Reedlight](https://dlcksghl159.github.io/realism-lab/reed/) | [暫停拍翅的瞬間](https://dlcksghl159.github.io/realism-lab/reed/bench.html#wing) | [快門與畫面同步](../../skills/realism-lab/references/shutter.md) |
+| [Yuja House](https://dlcksghl159.github.io/realism-lab/tea/) | [用單一開關上茶](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) | [無障礙操作](../../skills/realism-lab/references/access.md) |
+| [The Orchard Line](https://dlcksghl159.github.io/realism-lab/line/) | [跟著火車轉彎](https://dlcksghl159.github.io/realism-lab/line/?tour=bridge) | [連桿與車輪](../../skills/realism-lab/references/miniatures.md) |
+| [Rooftop Post](https://dlcksghl159.github.io/realism-lab/pixel/) | [接手操控快遞員](https://dlcksghl159.github.io/realism-lab/pixel/?watch) | [像素畫與攝影機](../../skills/realism-lab/references/pixels.md) |
+| [The Lacquer Court](https://dlcksghl159.github.io/realism-lab/court/) | [在兩個關鍵影格之間暫停決鬥](https://dlcksghl159.github.io/realism-lab/studio/#exchange/0/0/120/154.5) | [蒙皮與匯出](../../skills/realism-lab/references/skin.md) |
+| [Moonwinder](https://dlcksghl159.github.io/realism-lab/moon/) | [讓鈴聲慢一個邏輯更新週期](https://dlcksghl159.github.io/realism-lab/moonwinder.html?drop=83#bell) | [聲音方向與字幕](../../skills/realism-lab/references/hearing.md) |
+| [Farwater](https://dlcksghl159.github.io/realism-lab/harbor/) | [趁船轉彎前跳下](https://dlcksghl159.github.io/realism-lab/farwater.html#timing) | [移動平台](../../skills/realism-lab/references/platforms.md) |
+| [Last Dispatch](https://dlcksghl159.github.io/realism-lab/route/) | [讓箭頭避開包裹](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#loupe) | [HUD 與文字](../../skills/realism-lab/references/hud.md) |
+| [Morning Shift](https://dlcksghl159.github.io/realism-lab/play/) | [數數空中還有幾滴水](https://dlcksghl159.github.io/realism-lab/flow.html) | [操作回饋](../../skills/realism-lab/references/feedback.md) |
+
+## 研究筆記與本機執行方式
+
+[1,000 篇研究筆記](https://dlcksghl159.github.io/realism-lab/library/) 收錄九種語言的原始資料連結、查閱範圍、練習與相關指南。只看過部分字幕的內容和[實際驗證過的實驗](../../studies/)分開標示。技能本文、詳細研究和展示介面為英文。你可以用繁體中文提出需求。
+
+在技能資料夾執行 `python scripts/notes.py "foot sliding"` 即可離線搜尋。若要執行全部範例，請下載完整儲存庫，在根目錄使用 Python 3.10 或更新版本執行以下指令。
+
+```sh
+python tools/serve.py
+```
+
+[開啟本機網站](http://127.0.0.1:4178/) · [選用工具與需求](../../skills/realism-lab/references/tools.md)
+
+[參與貢獻](../../CONTRIBUTING.md) · [回報問題](https://github.com/dlcksghl159/realism-lab/issues) · [發行版本](https://github.com/dlcksghl159/realism-lab/releases) · [完整英文版](../../README.md)
+
+程式碼與 AI 代理指令採用 [MIT](../../LICENSE) 授權。原創文章、圖像和比較資料採用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授權。[署名與第三方授權](../../ATTRIBUTION.md)

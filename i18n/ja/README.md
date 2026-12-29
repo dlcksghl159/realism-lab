@@ -1,0 +1,116 @@
+<p align="center">
+  <a href="../../README.md">English</a> ·
+  <a href="../ko/README.md">한국어</a> ·
+  <strong>日本語</strong> ·
+  <a href="../zh-Hans/README.md">简体中文</a> ·
+  <a href="../zh-Hant/README.md">繁體中文</a> ·
+  <a href="../es/README.md">Español</a> ·
+  <a href="../pt-BR/README.md">Português (Brasil)</a> ·
+  <a href="../de/README.md">Deutsch</a> ·
+  <a href="../fr/README.md">Français</a>
+</p>
+
+<a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="cover.webp">
+    <img width="100%" src="realism-lab.jpg" alt="Realism Lab · ゲームの映像、操作感、UI · カワセミが水に飛び込む24秒の映像「Reedlight」を見る">
+  </picture>
+</a>
+
+<p align="center">
+  <a href="#install"><b>インストール</b></a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Reedlight を遊ぶ</b></a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/#guide">依頼文の例 90 件</a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/library/">研究ノート 1,000 件</a>
+</p>
+
+**Realism Lab** は、コーディングエージェントと一緒に、2D・3D ゲームの**画づくり、操作感、UI と UX**を磨くためのスキルです。ルールや作風はそのままに、着地点が見えなくなる瞬間や、ボタンを押しても反応が遅れる場面を再現し、ひとつずつ変更を試します。
+
+**シャッターを切ると、どの瞬間が写るでしょうか。** [カワセミがまばたきする直前を狙ってみてください](https://dlcksghl159.github.io/realism-lab/reed/)。最後に描画を終えた画面を保存する場合と、次の描画を待つ場合を比べました。差が出やすい場面を選んだところ、[54 組のうち 42 組で写真の判定が変わりました](../../studies/reed/shutter.md)。通常のプレイでこの頻度で起きるという意味ではありません。
+
+<a id="install"></a>
+
+## インストール
+
+次の 1 行を Codex に貼り付けます。`install` ブランチにはスキルと関連ドキュメントだけが入っています。
+
+```text
+$skill-installer install https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab
+```
+
+または、Node.js 22.20 以降でプロジェクトのフォルダーから [Skills CLI](https://github.com/vercel-labs/skills#quick-start) を実行します。どちらか一方で十分です。
+
+```sh
+npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab --agent codex
+```
+
+[スキルの ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) · [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256) · [スキルの指示書](../../skills/realism-lab/SKILL.md) · [ガイド 60 本](../../skills/realism-lab/references/)
+
+<details>
+<summary>手動インストール、ほかのエージェント、ゲームエンジンへの対応</summary>
+
+- ZIP 内の `realism-lab` フォルダーをプロジェクトの `.agents/skills/` か、ユーザー用の `~/.agents/skills/` に展開します。`realism-lab/SKILL.md` があることを確認し、一覧に出ない場合は Codex を再起動します。
+- Claude Code や Cursor では `--agent codex` を `--agent claude-code` または `--agent cursor` に変更します。[対応一覧](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+- 作例にはブラウザー、Three.js、Blender、Godot を使っています。Unity や Unreal ではプロジェクトの入力、物理、描画 API に合わせてください。コードの比較だけでは、別のエディターや実機での動作までは確認できません。
+
+</details>
+
+## 自分のプロジェクトで試す
+
+```text
+$realism-lab 急に方向を変えると、次の屋根が画面から消えます。ジャンプの仕様と絵柄は維持してください。
+カメラの設定をひとつだけ変え、HUD を表示したまま同じ経路を 2 種類のフレームレートで再生してください。
+変更前後でいつ着地点が見えるかを示し、急に引き返したときも確認してください。
+```
+
+[配達員を操作する](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [カメラ 4 種を比較](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [ほかの依頼例](https://dlcksghl159.github.io/realism-lab/#guide) · [ひとつの場面を見直す手順](../../skills/realism-lab/references/polish.md)
+
+## 同じカワセミを 3 段階で描く
+
+| [![単色でくちばしと羽の輪郭を確認](../../docs/media/reed/clay.webp)](../../docs/media/reed/clay.webp) | [![色と光を戻した羽と背景の葦](../../docs/media/reed/color.webp)](../../docs/media/reed/color.webp) | [![手前の目にピントを合わせ、背景をぼかした画面](../../docs/media/reed/lens.webp)](../../docs/media/reed/lens.webp) |
+| :---: | :---: | :---: |
+| [形と輪郭](../../studies/reed/shape.md) | [色と光](../../studies/reed/light.md) | [レンズとピント](../../studies/reed/pupil.md) |
+
+鳥の姿勢、照明、カメラを固定しました。まず単色の素材で形を確認し、次に羽と目のシェーダーを戻します。最後にレンズ上の複数の点を通る光を合成し、手前の目にピントを合わせます。[光源を動かしてみる](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage)
+
+[24 秒の映像](https://dlcksghl159.github.io/realism-lab/reed/film.html) · [3 通りの編集を比較](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts) · [水しぶきを拡大](https://dlcksghl159.github.io/realism-lab/reed/film.html#spray) · [制作と検証](../../studies/reed/)
+
+## 操作しながら違いを確かめる
+
+| [![橋を渡る蒸気機関車](../../docs/orchard/current.webp)](https://dlcksghl159.github.io/realism-lab/orchard/?view=current&mask=1) | [![最初のお客さん、注文帳、3 種類の薬味](../../docs/media/tea/ticket.webp)](https://dlcksghl159.github.io/realism-lab/teahouse/#ink) |
+| --- | --- |
+| **水面の反射** · [境界線を動かして](https://dlcksghl159.github.io/realism-lab/orchard/?view=current&mask=1)橋の下を見てください。変化したピクセルを金色で示しています。[再現手順](../../studies/line/reflection.md) | **文字の読みやすさ** · [画面を切り替えて比較](https://dlcksghl159.github.io/realism-lab/teahouse/#ink)。同じ条件で調べたラベル 1,680 件のうち、目標のコントラストを下回ったものは 44 件から 0 件になりました。[測定方法](../../studies/tea/lettering.md) |
+
+**斜め入力はどこへ？** [Stick Check](https://dlcksghl159.github.io/realism-lab/look/) で **Compare fine aim** を選びます。スティックで小さな円を描くテストでは、軸ごとにデッドゾーンを設けると 360 方向のうち 12 方向が無反応になりました。円形のデッドゾーンを 1 回適用すると全方向で反応し、2 回適用すると全方向で反応がなくなりました。[同じテストを試す](../../studies/look/)
+
+同梱の [Stick Check](../../skills/realism-lab/scripts/stick.html) と [Frame Check](../../skills/realism-lab/scripts/frame.html) は HTML ファイルを開くだけでオフラインで使えます。入力記録やスクリーンショットはタブ内で処理します。ゲーム、映像、モデルは別途公開しています。
+
+## ブラウザーで遊べる 9 本のゲーム
+
+| ゲーム | 試せること | 開発ガイド |
+| --- | --- | --- |
+| [Reedlight](https://dlcksghl159.github.io/realism-lab/reed/) | [羽ばたきを止める](https://dlcksghl159.github.io/realism-lab/reed/bench.html#wing) | [撮影と描画のタイミング](../../skills/realism-lab/references/shutter.md) |
+| [Yuja House](https://dlcksghl159.github.io/realism-lab/tea/) | [スイッチひとつでお茶を出す](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) | [操作のアクセシビリティ](../../skills/realism-lab/references/access.md) |
+| [The Orchard Line](https://dlcksghl159.github.io/realism-lab/line/) | [カーブを曲がる列車を追う](https://dlcksghl159.github.io/realism-lab/line/?tour=bridge) | [連結部と車輪](../../skills/realism-lab/references/miniatures.md) |
+| [Rooftop Post](https://dlcksghl159.github.io/realism-lab/pixel/) | [配達員の操作を引き継ぐ](https://dlcksghl159.github.io/realism-lab/pixel/?watch) | [ドット絵とカメラ](../../skills/realism-lab/references/pixels.md) |
+| [The Lacquer Court](https://dlcksghl159.github.io/realism-lab/court/) | [キーの間で決闘を止める](https://dlcksghl159.github.io/realism-lab/studio/#exchange/0/0/120/154.5) | [スキニングと書き出し](../../skills/realism-lab/references/skin.md) |
+| [Moonwinder](https://dlcksghl159.github.io/realism-lab/moon/) | [鈴の音を 1 ティック遅らせる](https://dlcksghl159.github.io/realism-lab/moonwinder.html?drop=83#bell) | [音の方向と字幕](../../skills/realism-lab/references/hearing.md) |
+| [Farwater](https://dlcksghl159.github.io/realism-lab/harbor/) | [船が曲がる直前に飛び降りる](https://dlcksghl159.github.io/realism-lab/farwater.html#timing) | [動く足場](../../skills/realism-lab/references/platforms.md) |
+| [Last Dispatch](https://dlcksghl159.github.io/realism-lab/route/) | [矢印が荷物に重ならないようにする](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#loupe) | [HUD と文字](../../skills/realism-lab/references/hud.md) |
+| [Morning Shift](https://dlcksghl159.github.io/realism-lab/play/) | [空中の水滴を数える](https://dlcksghl159.github.io/realism-lab/flow.html) | [操作への反応](../../skills/realism-lab/references/feedback.md) |
+
+## 研究ノートとローカルでの実行
+
+[研究ノート 1,000 件](https://dlcksghl159.github.io/realism-lab/library/) には 9 言語の資料へのリンク、調査した範囲、演習とガイドがあります。字幕の一部を読んだ場合と[実際に検証した場合](../../studies/)を区別しています。スキル本体、詳細な研究資料、デモの UI は英語です。エージェントには日本語で依頼できます。
+
+スキルのフォルダーで `python scripts/notes.py "foot sliding"` を実行するとオフラインで検索できます。作例をすべて試すには、リポジトリ本体のルートで Python 3.10 以降を使い、次のコマンドを実行します。
+
+```sh
+python tools/serve.py
+```
+
+[ローカルで開く](http://127.0.0.1:4178/) · [追加ツールと動作条件](../../skills/realism-lab/references/tools.md)
+
+[貢献方法](../../CONTRIBUTING.md) · [不具合の報告](https://github.com/dlcksghl159/realism-lab/issues) · [リリース](https://github.com/dlcksghl159/realism-lab/releases) · [英語版の全文](../../README.md)
+
+コードとエージェントへの指示は [MIT](../../LICENSE)、独自の文章・画像・比較資料は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) で公開しています。[クレジットと第三者ライセンス](../../ATTRIBUTION.md)

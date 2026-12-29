@@ -1,0 +1,141 @@
+"""Keep the entry points to one skill consistent across the README editions."""
+
+from collections import Counter
+import json
+from pathlib import Path
+import re
+import unittest
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+CAPTIONS = json.loads((ROOT / "web/reed/editions.json").read_text(encoding="utf8"))
+FILES = {
+    tag: ROOT / ("README.md" if tag == "en" else f"i18n/{tag}/README.md")
+    for tag in CAPTIONS
+}
+READ = {tag: page.read_text(encoding="utf8") for tag, page in FILES.items()}
+SITE = "https://dlcksghl159.github.io/realism-lab/"
+GITHUB = "https://github.com/dlcksghl159/realism-lab"
+INSTALL = GITHUB + "/tree/install/skills/realism-lab"
+
+
+def links(page):
+    return re.findall(r'(?:\]\(|(?:href|src|srcset)=")([^\s")]+)', page)
+
+
+def local(tag, link):
+    path = urlsplit(link)
+    if path.scheme or path.netloc or not path.path:
+        return None
+    return (FILES[tag].parent / unquote(path.path)).resolve()
+
+
+class Editions(unittest.TestCase):
+    def test_language_switch(self):
+        names = {
+            tag: re.search(r"<strong>([^<]+)</strong>", s.split("</p>", 1)[0])[1]
+            for tag, s in READ.items()
+        }
+        self.assertEqual(len(set(names.values())), len(names))
+        for tag, page in READ.items():
+            with self.subTest(tag=tag):
+                nav = page.split("</p>", 1)[0]
+                actual = [
+                    (local(tag, href), name)
+                    for href, name in re.findall(r'<a href="([^"]+)">([^<]+)</a>', nav)
+                ]
+                self.assertEqual(
+                    actual, [(FILES[k], names[k]) for k in FILES if k != tag]
+                )
+                self.assertIn('href="#install"', page)
+                self.assertIn("## Install" if tag == "en" else 'id="install"', page)
+
+    def test_installs_and_examples(self):
+        prompts = set()
+        n = len(list((ROOT / "skills/realism-lab/references").glob("*.md")))
+        for tag, page in READ.items():
+            with self.subTest(tag=tag):
+                self.assertEqual(
+                    page.count(f"\n$skill-installer install {INSTALL}\n"), 1
+                )
+                self.assertEqual(
+                    page.count(f"\nnpx skills add {INSTALL} --agent codex\n"), 1
+                )
+                self.assertIn("python tools/serve.py", page)
+                self.assertIn("python scripts/notes.py", page)
+                self.assertIn("`--agent claude-code`", page)
+                self.assertIn("`--agent cursor`", page)
+                self.assertRegex(page, rf"\[[^\]]*{n}[^\]]*\]\([^)]*/references/\)")
+                samples = re.findall(r"(?s)```text\n\$realism-lab (.*?)\n```", page)
+                self.assertEqual(len(samples), 1)
+                prompts.update(samples)
+                for ext in ("", ".sha256"):
+                    self.assertIn(
+                        GITHUB + "/releases/latest/download/realism-lab.zip" + ext,
+                        links(page),
+                    )
+                for path in (
+                    "reed",
+                    "tea",
+                    "line",
+                    "pixel",
+                    "court",
+                    "moon",
+                    "harbor",
+                    "route",
+                    "play",
+                ):
+                    self.assertIn(SITE + path + "/", links(page))
+        self.assertEqual(len(prompts), len(READ))
+
+    def test_destinations(self):
+        common = None
+        for tag, page in READ.items():
+            with self.subTest(tag=tag):
+                self.assertNotIn("\ufffd", page)
+                self.assertNotIn("](@/", page)
+                self.assertNotIn("](~/", page)
+                for href in links(page):
+                    dest = local(tag, href)
+                    if dest:
+                        self.assertTrue(
+                            dest.is_relative_to(ROOT) and dest.exists(), (tag, href)
+                        )
+                if tag == "en":
+                    continue
+                # All translations have the same scope. The English edition also has long studies.
+                targets = Counter(links(page.split("</p>", 1)[1]))
+                if common is None:
+                    common = targets
+                self.assertEqual(targets, common)
+
+    def test_cover(self):
+        for tag, page in READ.items():
+            with self.subTest(tag=tag):
+                cover = page.split("<picture>")[1].split("</picture>")[0]
+                self.assertIn(
+                    CAPTIONS[tag][1].rstrip(".。").casefold(), cover.casefold()
+                )
+                self.assertIn('media="(prefers-reduced-motion: no-preference)"', cover)
+                motion, still = (local(tag, path) for path in links(cover))
+                self.assertEqual(motion.name, "cover.webp")
+                self.assertEqual(still.name, "realism-lab.jpg")
+                root = ROOT / "docs/reed/stills" if tag == "en" else FILES[tag].parent
+                self.assertEqual(motion.parent, root)
+                self.assertEqual(still.parent, root)
+                self.assertTrue(still.read_bytes().startswith(b"\xff\xd8"))
+                data = motion.read_bytes()
+                self.assertEqual(data[8:12], b"WEBP")
+                pos = 12
+                chunks = []
+                while pos < len(data):
+                    chunks.append(data[pos : pos + 4])
+                    size = int.from_bytes(data[pos + 4 : pos + 8], "little")
+                    pos += 8 + size + (size & 1)
+                self.assertEqual(pos, len(data))
+                self.assertIn(b"ANIM", chunks)
+                self.assertEqual(chunks.count(b"ANMF"), 102)
+
+
+if __name__ == "__main__":
+    unittest.main()

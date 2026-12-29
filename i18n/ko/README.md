@@ -1,0 +1,116 @@
+<p align="center">
+  <a href="../../README.md">English</a> ·
+  <strong>한국어</strong> ·
+  <a href="../ja/README.md">日本語</a> ·
+  <a href="../zh-Hans/README.md">简体中文</a> ·
+  <a href="../zh-Hant/README.md">繁體中文</a> ·
+  <a href="../es/README.md">Español</a> ·
+  <a href="../pt-BR/README.md">Português (Brasil)</a> ·
+  <a href="../de/README.md">Deutsch</a> ·
+  <a href="../fr/README.md">Français</a>
+</p>
+
+<a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="cover.webp">
+    <img width="100%" src="realism-lab.jpg" alt="Realism Lab · 게임 그래픽과 조작감, UI와 UX · 물총새가 물속으로 뛰어드는 24초 영상 Reedlight 보기">
+  </picture>
+</a>
+
+<p align="center">
+  <a href="#install"><b>설치</b></a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Reedlight 플레이</b></a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/#guide">요청 예시 90개</a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/library/">연구 노트 1,000개</a>
+</p>
+
+**Realism Lab** 스킬은 코딩 에이전트가 2D·3D 게임의 **그래픽과 조작감, UI와 UX**를 다듬도록 돕습니다. 어떤 재미를 줄지는 만드는 사람이 정합니다. 달리다가 착지할 곳이 시야에서 사라지거나 버튼을 눌러도 반응이 늦다면, 그 순간을 똑같이 재현하고 한 가지씩 바꿔 봅니다.
+
+**셔터를 누른 순간, 어떤 사진이 남아야 할까요?** [물총새가 눈을 감기 직전에 찍어 보세요](https://dlcksghl159.github.io/realism-lab/reed/). 게임이 마지막으로 그린 화면을 저장할 때와 다음 화면을 기다릴 때를 비교했습니다. 일부러 차이가 나기 쉬운 상황을 골랐더니 [54쌍 중 42쌍에서 사진 판정이 달라졌습니다](../../studies/reed/shutter.md). 실제 플레이에서 실수가 생길 확률을 뜻하지는 않습니다.
+
+<a id="install"></a>
+
+## 설치하기
+
+Codex에 아래 한 줄을 붙여 넣으세요. `install` 브랜치에는 스킬과 관련 문서만 들어 있습니다.
+
+```text
+$skill-installer install https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab
+```
+
+또는 프로젝트 폴더에서 Node.js 22.20 이상으로 [Skills CLI](https://github.com/vercel-labs/skills#quick-start)를 실행하세요. 한 가지 방법만 쓰면 됩니다.
+
+```sh
+npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab --agent codex
+```
+
+[스킬 ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) · [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256) · [스킬 지침](../../skills/realism-lab/SKILL.md) · [가이드 60개](../../skills/realism-lab/references/)
+
+<details>
+<summary>직접 설치하기 · 다른 에이전트와 게임 엔진에서 쓰기</summary>
+
+- ZIP 안의 `realism-lab` 폴더를 프로젝트의 `.agents/skills/` 또는 개인용 `~/.agents/skills/`에 풀어 주세요. `realism-lab/SKILL.md`가 있는지 확인하고, 목록에 안 보이면 Codex를 다시 시작하세요.
+- Claude Code나 Cursor에서는 `--agent codex`를 `--agent claude-code` 또는 `--agent cursor`로 바꾸세요. [지원 목록](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+- 예제는 브라우저, Three.js, Blender, Godot에서 만들었습니다. Unity나 Unreal에서는 프로젝트의 입력·물리·렌더링 API에 맞춰 적용하세요. 코드 비교만으로 다른 엔진이나 실제 기기에서의 동작까지 확인할 수는 없습니다.
+
+</details>
+
+## 내 프로젝트에 바로 써 보기
+
+```text
+$realism-lab 빠르게 방향을 틀면 다음 지붕이 안 보여. 점프 규칙과 그림체는 그대로 둬.
+카메라 설정 하나만 바꿔서 HUD를 켠 채 같은 경로를 두 가지 프레임률로 재생해 줘.
+바꾸기 전후에 착지 지점이 언제 보이는지 보여주고, 급하게 돌아설 때도 확인해 줘.
+```
+
+[직접 달려 보기](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [카메라 4종 비교](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [다른 예시 고르기](https://dlcksghl159.github.io/realism-lab/#guide) · [한 장면을 검토하는 법](../../skills/realism-lab/references/polish.md)
+
+## 물총새 한 마리, 세 가지 렌더링
+
+| [![색을 빼고 본 부리와 깃털의 윤곽](../../docs/media/reed/clay.webp)](../../docs/media/reed/clay.webp) | [![색과 빛이 들어간 깃털과 뒤쪽 갈대](../../docs/media/reed/color.webp)](../../docs/media/reed/color.webp) | [![가까운 쪽 눈에 초점을 맞추고 흐려진 배경](../../docs/media/reed/lens.webp)](../../docs/media/reed/lens.webp) |
+| :---: | :---: | :---: |
+| [형태와 실루엣](../../studies/reed/shape.md) | [색과 빛](../../studies/reed/light.md) | [렌즈와 초점](../../studies/reed/pupil.md) |
+
+새의 자세와 조명, 카메라를 고정했습니다. 단색 재질로 형태를 살피고, 깃털과 눈의 셰이더를 복원한 뒤, 렌즈의 여러 지점을 통과한 빛을 합쳐 가까운 쪽 눈에 초점을 맞췄습니다. [조명을 직접 움직여 보세요](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage).
+
+[24초 영상 보기](https://dlcksghl159.github.io/realism-lab/reed/film.html) · [편집본 3개 비교](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts) · [물보라 확대](https://dlcksghl159.github.io/realism-lab/reed/film.html#spray) · [제작 과정](../../studies/reed/)
+
+## 직접 바꿔 보면 보이는 차이
+
+| [![다리 위를 지나는 증기 기관차](../../docs/orchard/current.webp)](https://dlcksghl159.github.io/realism-lab/orchard/?view=current&mask=1) | [![첫 손님과 주문서, 고명 세 가지](../../docs/media/tea/ticket.webp)](https://dlcksghl159.github.io/realism-lab/teahouse/#ink) |
+| --- | --- |
+| **반사광** · [경계선을 움직여](https://dlcksghl159.github.io/realism-lab/orchard/?view=current&mask=1) 다리 아래를 보세요. 금색은 달라진 픽셀입니다. [실험 방법](../../studies/line/reflection.md) | **글자 가독성** · [두 화면을 번갈아 보세요](https://dlcksghl159.github.io/realism-lab/teahouse/#ink). 같은 조건의 글자 표본 1,680개 중 대비 목표에 못 미친 표본은 44개에서 0개로 줄었습니다. [측정 기준](../../studies/tea/lettering.md) |
+
+**대각선 입력이 왜 사라질까요?** [Stick Check](https://dlcksghl159.github.io/realism-lab/look/)에서 **Compare fine aim**을 누르세요. 스틱을 작은 원으로 돌리는 테스트에서 축마다 데드존을 따로 적용하면 360방향 중 12방향이 사라졌습니다. 원형 데드존을 한 번 적용하면 모두 남았지만, 두 번 적용하면 전부 사라졌습니다. [같은 입력으로 재현하기](../../studies/look/)
+
+스킬에 들어 있는 [Stick Check](../../skills/realism-lab/scripts/stick.html)와 [Frame Check](../../skills/realism-lab/scripts/frame.html)는 HTML 파일을 직접 열어 오프라인으로 쓸 수 있습니다. 입력 기록과 화면 캡처는 브라우저 탭 안에서만 처리합니다. 게임·영상·모델은 별도로 제공합니다.
+
+## 브라우저에서 해보는 게임 아홉 편
+
+| 게임 | 해볼 것 | 내 게임에 적용하기 |
+| --- | --- | --- |
+| [Reedlight](https://dlcksghl159.github.io/realism-lab/reed/) | [날갯짓 멈춰 보기](https://dlcksghl159.github.io/realism-lab/reed/bench.html#wing) | [셔터와 화면 시점](../../skills/realism-lab/references/shutter.md) |
+| [Yuja House](https://dlcksghl159.github.io/realism-lab/tea/) | [스위치 하나로 차 대접하기](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) | [입력 접근성](../../skills/realism-lab/references/access.md) |
+| [The Orchard Line](https://dlcksghl159.github.io/realism-lab/line/) | [기차가 커브 도는 모습 따라가기](https://dlcksghl159.github.io/realism-lab/line/?tour=bridge) | [연결부와 바퀴](../../skills/realism-lab/references/miniatures.md) |
+| [Rooftop Post](https://dlcksghl159.github.io/realism-lab/pixel/) | [배달원 이어서 조작하기](https://dlcksghl159.github.io/realism-lab/pixel/?watch) | [픽셀 카메라](../../skills/realism-lab/references/pixels.md) |
+| [The Lacquer Court](https://dlcksghl159.github.io/realism-lab/court/) | [키프레임 사이에서 결투 멈추기](https://dlcksghl159.github.io/realism-lab/studio/#exchange/0/0/120/154.5) | [스키닝과 내보내기](../../skills/realism-lab/references/skin.md) |
+| [Moonwinder](https://dlcksghl159.github.io/realism-lab/moon/) | [종소리 한 틱 늦추기](https://dlcksghl159.github.io/realism-lab/moonwinder.html?drop=83#bell) | [방향과 소리 자막](../../skills/realism-lab/references/hearing.md) |
+| [Farwater](https://dlcksghl159.github.io/realism-lab/harbor/) | [회전하기 전 배에서 뛰어내리기](https://dlcksghl159.github.io/realism-lab/farwater.html#timing) | [움직이는 발판](../../skills/realism-lab/references/platforms.md) |
+| [Last Dispatch](https://dlcksghl159.github.io/realism-lab/route/) | [화살표가 소포를 가리지 않게 하기](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#loupe) | [HUD와 글자](../../skills/realism-lab/references/hud.md) |
+| [Morning Shift](https://dlcksghl159.github.io/realism-lab/play/) | [공중에 있는 물방울 세기](https://dlcksghl159.github.io/realism-lab/flow.html) | [행동과 피드백](../../skills/realism-lab/references/feedback.md) |
+
+## 연구 노트와 로컬 실행
+
+[연구 노트 1,000개](https://dlcksghl159.github.io/realism-lab/library/)에는 9개 언어로 발표된 자료의 원문 링크, 확인한 범위, 실습과 관련 가이드가 있습니다. 영상의 자막 일부를 읽은 경우와 [직접 실험한 경우](../../studies/)를 구분합니다. 이 페이지는 한국어 안내서입니다. 스킬 본문과 상세 연구, 데모 화면은 영어이며 에이전트에는 한국어로 요청할 수 있습니다.
+
+설치한 스킬 폴더에서 `python scripts/notes.py "foot sliding"`으로 오프라인 검색이 가능합니다. 예제 전체를 실행하려면 메인 저장소를 내려받고 루트에서 Python 3.10 이상으로 아래 명령을 실행하세요.
+
+```sh
+python tools/serve.py
+```
+
+[내 컴퓨터에서 열기](http://127.0.0.1:4178/) · [선택 도구와 준비물](../../skills/realism-lab/references/tools.md)
+
+[기여 방법](../../CONTRIBUTING.md) · [문제 제보](https://github.com/dlcksghl159/realism-lab/issues) · [릴리스](https://github.com/dlcksghl159/realism-lab/releases) · [영어판 전체 보기](../../README.md)
+
+코드와 에이전트 지침은 [MIT](../../LICENSE), 직접 만든 글·이미지·비교 자료는 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)으로 제공합니다. [출처와 외부 자료의 라이선스](../../ATTRIBUTION.md)

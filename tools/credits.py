@@ -30,7 +30,7 @@ The render generator runs in [Blender](https://www.blender.org/), and video enco
 
 ## Reedlight
 
-The [kingfisher, perch, landscape and water](web/reed/) are original procedural meshes and shaders. The [film and stills](studies/reed/film/) use the same scene. Wind, calls, wingbeats, shutter and splashes use [original synthesized effects](studies/reed/film/sound.md). The three study views on the home page use a neutral bird material, the full plumage and a sampled lens. Lettering uses Fraunces and Instrument Sans. Code is MIT. The original character, imagery and effects are CC BY 4.0.
+The [kingfisher, perch, landscape and water](web/reed/) are original procedural meshes and shaders. The [film and stills](studies/reed/film/) use the same scene. Wind, calls, wingbeats, shutter and splashes use [original synthesized effects](studies/reed/film/sound.md). The three study views on the home page use a neutral bird material, the full plumage and a sampled lens. Lettering uses Fraunces and Instrument Sans. The [localized covers](web/reed/jacket.html) use local fallbacks for the rendered lettering, including Noto Sans KR, Yu Gothic, Microsoft YaHei and Microsoft JhengHei. The covers include only the rendered pixels of these faces. Code is MIT. The original character, imagery and effects are CC BY 4.0.
 
 The [reference log](studies/reed/plan.md) includes an observation of [Phonon.b’s high-speed video](https://commons.wikimedia.org/wiki/File:Alcedo_atthis_return_foothold.webm) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)) to estimate a wingbeat tempo. The poses and path were authored here. No photographs, video frames, tracked poses or recordings from those references are distributed.
 
