@@ -190,7 +190,7 @@ class Part:
     points: object
 
 
-def load(path, rest=False):
+def load(path, rest=False, *, triangles=False):
     """Return the JSON document and one world-coordinate point array per active primitive."""
     import numpy as np
 
@@ -252,7 +252,9 @@ def load(path, rest=False):
                 indices = array(doc, raw, p["indices"], False).ravel()
                 if indices.size % 3 or indices.max() >= len(points):
                     raise ValueError("Invalid triangle index list")
-                points = points[np.unique(indices)]
+                if triangles and count + len(indices) > MAX_POINTS:
+                    raise ValueError("Too many expanded corners")
+                points = points[indices if triangles else np.unique(indices)]
             elif len(points) % 3:
                 raise ValueError("Incomplete last triangle")
             count += len(points)

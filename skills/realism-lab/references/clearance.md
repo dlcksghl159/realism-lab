@@ -62,3 +62,19 @@ console.assert(Math.abs(radialGap(inside, outside) - 0.0098) < 1e-10)
 A vertex-only test can miss a face cutting through the ball. The script bounds the **whole** face using its box and its projections onto a common direction. Optional last argument `(face, a, b, c) => boolean` skips a triangle by its face number or vertex indices. Inspect `omitted` and `kept`. A closed solid occupying the center may still contain an inner object without a surface crossing. Check that the empty space really is hollow.
 
 When gears have **different** pivots, inspect phase and pitch first. For two external wheels with `a` and `b` teeth, derive both angles from a single clock. If the first advances by `t`, the second advances by `-t * a / b`. Check a tooth against a gap and keep an intentionally wrong phase as a control. Compare changing the mesh at fixed spacing against changing the spacing at fixed mesh. After compression the teeth may lose exact symmetry. A full indexed repeat takes `lcm(a, b)` tooth pitches. Score overlap **and** unattractive daylight, then check the surrounding mechanism. See the [clock sweep and a failed first bound](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/mesh.md).
+
+## Stack props on a curved surface
+
+A low point against a plane works for a mug on a flat desk. A coin in a saucer may touch the curved wall first. Keep the chosen orientation and lower the coin from above. Find where the **first** surface pair would meet, then translate the whole coin together.
+
+Use `scripts/seat.py` with NumPy on a trusted local, rigid, uncompressed triangle GLB at rest. Identify the node indices in the active scene. Each selection includes descendants. Here node 5 is a dish and 8 is one garnish. The file stays unchanged.
+
+```sh
+python scripts/seat.py service.glb --support 5 --prop 8 --clearance 0.00002
+```
+
+Read the signed `distance` along normalized `--up` (default Y) and the world-space `translation` vector in model units. A negative value lowers the piece. The two witness points refer to the original surfaces. Apply the translation in world space once. Convert through the parent transform for a local offset. Include only the intended supports. An overhanging lid would catch an object lowered from above. A null contact means no projected pair was found.
+
+For a custom importer call `seat(support, prop, up, clearance)` on two arrays of world-space triangle corners with shape `(faces, 3, 3)`. In Blender use `(0, 0, 1)` for up and evaluate the actual loop triangles. Triangulating a twisted quad along the other diagonal changes the result. For a stack, append the moved piece to the supports before adding the next. Keep a small axial allowance through export. Check the imported triangles again and inspect a low side view.
+
+The algorithm checks projected edge crossings as well as vertices inside triangles. The first contact can be far from the center of mass. Check the support polygon or run a rigid-body settle before claiming a stable stack. Axial clearance differs from shortest distance on a slope. Thin tangencies, extreme scales, deformed meshes and changing orientations need separate tests. See the [tea service and independent comparison](https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/placement.md).

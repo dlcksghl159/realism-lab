@@ -72,6 +72,7 @@ CONTENTS = (
     "scripts/cutout.mjs",
     "scripts/checkpoint.mjs",
     "scripts/clearance.py",
+    "scripts/seat.py",
     "scripts/coat.glsl",
     "scripts/compare.py",
     "scripts/contacts.py",

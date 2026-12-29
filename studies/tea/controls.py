@@ -44,7 +44,7 @@ def capture(args, stage, subject, illuminate, camera):
     args.width = W
     args.light = 18
     args.window = True
-    args.flat = args.live = False
+    args.set = args.flat = args.live = False
     args.garnish = "yuja"
     args.stop = 0
     args.samples = max(48, args.samples)

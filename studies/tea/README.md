@@ -66,3 +66,7 @@ node tests/stock.mjs /path/to/godot
 ```
 
 See the [inventory guide](../../skills/realism-lab/references/inventory.md) for the copyable helper and the limits of this model.
+
+## How can a garnish rest on a curved dish?
+
+Try [first contact along one axis](placement.md) on a prop of your own. The worked scene uses two triangle budgets and checks the result independently.

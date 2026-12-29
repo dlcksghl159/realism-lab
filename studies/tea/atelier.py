@@ -12,6 +12,8 @@ sys.path.insert(0, str(HERE))
 import kiln as k
 import potter
 import botanical
+import garden
+import setting
 from kiln import core, m, M, TEMP
 
 
@@ -27,6 +29,8 @@ def settings():
     parser.add_argument("--window", action="store_true")
     parser.add_argument("--test", action="store_true")
     parser.add_argument("--repeat", action="store_true")
+    parser.add_argument("--fit", action="store_true")
+    parser.add_argument("--set", action="store_true")
     parser.add_argument("--flat", action="store_true")
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--save", action="store_true")
@@ -50,16 +54,21 @@ def stage(args):
     core.sky("artist_workshop", 0.186, 2.18)
     k.setup_materials()
     botanical.citrus_materials()
+    if args.set or args.garnish in ("mint", "bloom"):
+        garden.materials()
     return scene
 
 
 def subject(args):
+    if args.set:
+        return setting.setting(args)
     core.plane("Tea table", (0, 0, 0), 1.2, M["table"], -0.17)
     k.pedestal()
     k.GROUP = k.group("Set", (0, 0, 28.9), -0.02)
     k.cup()
     k.liquor(args.garnish)
     botanical.in_cup(args.garnish)
+    garden.infusion(args.garnish)
     k.GROUP = None
     if args.view in ("room", "service", "pot"):
         potter.kettle()
@@ -95,6 +104,12 @@ def illuminate(args):
 
 def camera(args):
     eye, target, focal, stop, focus = {
+        "spoon": ((186, -288, 300), (147, -24, 4), 58, 14, (139, -31, 6)),
+        "bowl": ((-92, -272, 265), (-163, -54, 13), 85, 10, (-164, -52, 13)),
+        "counter": ((46, -594, 466), (-44, 14, 52), 52, 10, (0, -14, 76)),
+        "still": ((12, -506, 389), (24, 5, 51), 56, 10, (0, -16, 76)),
+        "eye": ((-48, -553, 301), (-31, 31, 74), 50, 7.1, (0, -20, 69)),
+        "order": ((0, -394, 428), (18, 0, 33), 52, 8.7, (0, -15, 84)),
         "glaze": ((0, -391, 242), (0, 0, 40), 65, 14, (0, -32, 57)),
         "macro": ((100, -164, 293), (0, 0, 68.7), 87, 11, (0, -10, 74)),
         "pot": ((-83, -306, 192), (-131, 88, 83), 49, 14, (-119, 38, 70)),
@@ -117,6 +132,10 @@ def main(args):
     scene.render.filepath = str(folder / (args.label + ".png"))
     objects = [o for o in scene.objects if o.type == "MESH"]
     print("ROOM", len(objects), sum(len(o.data.vertices) for o in objects), args)
+    if args.fit:
+        import fit
+
+        fit.report()
     if args.save:
         bpy.ops.wm.save_as_mainfile(filepath=str(folder / (args.label + ".blend")))
     if not args.skip:
