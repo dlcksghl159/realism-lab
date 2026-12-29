@@ -1,0 +1,14 @@
+# Can the viewer go around twice?
+
+The inspection clock wraps at 24 seconds. A returning camera and vehicle do not imply the same state of the scene. The wind uses three nested sine phases. The stream uses two moving texture lookups and two wake phases. Steam particles have a periodic emission pattern and drift through a wrapping volume with two further scales. A fixed derivative in texture space can fail to travel an integer number of repeats.
+
+## Comparison
+
+1. Use the eight published views of [the railway](../../web/line/tour.mjs) at 960 × 540. Keep the higher detail models, one lens sample and the usual mirror, shadows, room, leaves, steam and water. No title, controls or video compression. The test uses the original shader rates with the clock allowed to continue as a control.
+2. Apply a separate phase correction to each nested sample so each covers a whole number of periods over the loop. If the nearest whole period is zero, allow bounded lateral drift. Keep the location and derivative continuous across the seam. Leave the ordinary game alone.
+3. For each view, pair times at offsets of −2, −1, −0.31, 0, 0.71 and 1 frame at 60 Hz with the same offsets plus 24 seconds. Render a pair with identical camera, vehicle and source history. Allow the effects clock to advance without wrapping it. This catches a modulo operation that hides a discontinuity exactly at 24. Count pixels where the largest absolute difference in final RGB bytes is at least 8. Report the sum, maximum and mean across all pixels. Include unmarked pixels in the mean.
+4. For the offset of zero, capture the first frame again after the other renders. Keep any difference as a separate repeat check. At −1 frame, compare the actual last step across the wrap with an ordinary continuous step to zero. A moving camera will change many pixels. Compare the two distances instead of testing for a black difference image.
+5. Include a second pass varying camera, vehicles and emitters as well as the shaders. Compute all of them from each unwrapped time. Check that fixing a material did not leave a separate movement jump. Repeat this check with the reduced models.
+6. Keep the correction if it reduces the combined marked count by at least 95% in the paired fixed-pose test, if each view has fewer than 0.05% marked pixels on average with the full clock, and if the two draws at time zero in each repeat check have fewer than 0.005% marked pixels. Record any failures before changing the method. Also check stills on both sides of the boundary. An exact match can be achieved by stopping all motion. Require a positive change in the corrected material alone over an ordinary two-second interval in the stream and orchard views.
+
+These are regression thresholds for this scene and this backend. They are not perceptual thresholds. A short test cannot exclude a flickering pixel at another speed or at another point in the cycle.
