@@ -167,6 +167,21 @@ try {
       n += expected.length
     }
   }
+  const faults = [
+    ['Blocked', 'Item 9', [31, 49, 52], [246, 80, 40]],
+    ['Blocked', 'Item 2', [31, 49, 52], [84, 153, 152]],
+    ['Gap', 'Item 9', [229, 216, 183], [229, 216, 183]],
+  ]
+  for (const [i, [label, err, actual, expected]] of faults.entries()) {
+    await tap('[data-fault="' + i + '"]')
+    assert.equal(await q('#ref').textContent(), label)
+    assert.equal(await q('#err').textContent(), err)
+    assert((await q('#compare').textContent()).includes(err))
+    const pixel = async (k) =>
+      q(k).evaluate((c) => Array.from(c.getContext('2d').getImageData(788, 280, 1, 1).data).slice(0, 3))
+    assert.deepEqual(await pixel('#live'), actual)
+    assert.deepEqual(await pixel('#fault'), expected)
+  }
   await tap('#probe summary')
   for (const width of [280, 320, 360, 393, 489, 744, 791, 812, 986, 1024, 1380]) {
     await p.setViewportSize({ width, height: 770 })

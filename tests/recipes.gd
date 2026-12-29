@@ -1,4 +1,5 @@
 extends SceneTree
+const Picking = preload("res://visible.gd")
 const Damage = preload("res://strike.gd")
 const Cue = preload("res://hud.gd")
 const Play = preload("res://keys.gd")
@@ -46,6 +47,7 @@ func check_skin() -> void:
 
 
 func run() -> void:
+	Picking.new().check_pick()
 	check_skin()
 	Swing.new().check_hit()
 	var two_parts: bool = Damage.new().two_parts()
@@ -90,5 +92,5 @@ func run() -> void:
 		platform.position.x += 0.01
 		await physics_frame
 	assert(player.is_on_floor() and player.position.x - x > 0.18)
-	print("Passed HUD, animation, contact, strike and deck samples")
+	print("Passed HUD, animation, contact, strike, deck and picking samples")
 	quit(0)

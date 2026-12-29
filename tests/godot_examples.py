@@ -58,7 +58,7 @@ def test(engine, skill):
             if p.stem in snippets:
                 raise ValueError("Add a separate sample test")
             snippets[p.stem] = block
-    if set(snippets) != {"impact", "hud", "keys", "platforms", "skin", "strike"}:
+    if set(snippets) != {"impact", "hud", "keys", "platforms", "skin", "strike", "visible"}:
         raise ValueError("GDScript coverage")
     snippets["impact"] = "extends RefCounted\nfunc check_hit() -> void:\n" + indent(
         snippets["impact"], "    "

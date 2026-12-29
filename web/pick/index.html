@@ -284,6 +284,43 @@
           ></a>
         </details>
       </section>
+      <section id="shutter" aria-labelledby="shutter-title">
+        <div class="sh-head">
+          <div>
+            <p class="kicker">Input study <span></span> 03</p>
+            <h2 id="shutter-title">Behind a shutter</h2>
+            <p>
+              A small object hides behind a moving screen. Each colour stands for a different item. The
+              dark slats stop a tap. Compare the same pixel in two views.
+            </p>
+          </div>
+          <div class="choices" role="group" aria-label="Picking error">
+            <button type="button" data-fault="0" aria-pressed="true">Old frame</button>
+            <button type="button" data-fault="1" aria-pressed="false">Half size</button>
+            <button type="button" data-fault="2" aria-pressed="false">Hidden box</button>
+          </div>
+        </div>
+        <div class="pairs">
+          <figure>
+            <canvas aria-hidden="true" id="live" width="1024" height="576"></canvas>
+            <figcaption><span>Displayed frame</span><strong id="ref"></strong></figcaption>
+          </figure>
+          <figure>
+            <canvas aria-hidden="true" id="fault" width="1024" height="576"></canvas>
+            <figcaption><span id="cause"></span><strong id="err"></strong></figcaption>
+          </figure>
+        </div>
+        <div class="describe" role="status" id="compare"></div>
+        <div class="how">
+          <p>
+            These diagrams replay a 256 × 144 perspective test. The inset magnifies 11 × 11 samples. The
+            graphics use flat colours so you can see which object owns each pixel.
+          </p>
+          <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/window"
+            >Reproduce the camera test <svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+      </section>
     </main>
     <footer>
       <nav class="width" aria-label="More">

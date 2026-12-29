@@ -1,4 +1,5 @@
 import './cost.js'
+import './shutter.js'
 import { setup, rules, scenes, headline, scenesText, explain } from './probes.js'
 import { paintScene } from './scene.js'
 import { draw } from './overlay.js'
