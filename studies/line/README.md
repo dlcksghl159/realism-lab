@@ -32,6 +32,10 @@ node -e "require('node:fs').copyFileSync('studies/line/bench.html','.local/line/
 python -m http.server 4193 --bind 127.0.0.1 --directory .local/line/site
 ```
 
+Use `python studies/line/patterns.py freight` for the common chassis, eight loads, their low-detail alternatives and the coupling. Then use `python studies/line/under.py --atlas --wagon` to include both engine and wagon in the contact atlas. Open `/bench.html?car=a` for an individual load. The keys are `a` apples, `m` milk, `p` mail, `l` logs, `b` cider, `c` coal, `h` hay and `f` flowers.
+
+[The payload check](cargo.mjs) uses the same packed data. Run `node studies/line/cargo.mjs --local`. All sixteen payloads meet the deck. Across 720 sampled axle angles per quality, the only crossings of axle groups with the underframe were inside the four bearing sockets. The largest sampled tread gaps above a flat plane were 0.01264 and 0.04392 mm. The complete loaded wagons, including buffers and wheel flanges, fit inside the same plan envelope. A separate check rotates the 14 mm link through 360 headings and measures both pin centres.
+
 ## Check what actually turns
 
 [No. 27](engine.py) has two drivers per side, counterweights, a quarter turn between sides, a side rod, crosshead, moving piston shaft and a connecting rod to the rear driving pin. The wheels are circular in the kinematic model. Their visible tyres are polygons. Evaluate [the browser transforms](../../web/line/pose.mjs) on [decoded triangles](solids.mjs).

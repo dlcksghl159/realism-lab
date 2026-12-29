@@ -127,7 +127,10 @@ vec4 detail(vec3 p,float k){
   vec2 tc=planar*.036+oblique*.073;
   if(k>1.5&&k<4.5){
     vec3 a=k<2.5?p.xyz:(k<3.5?p.yzx:p.zxy);
-    tc=vec2(a.x*.0201,(a.y+.743*a.z)*.171);
+    float across=a.y*.697+a.z*.943;
+    vec2 rings=texture2D(fibre,vec2(a.x*.0017,across*.0047)).rg-.5;
+    float w=across+1.34*rings.x+.34*rings.y+.217*sin(.0321*a.x+.62*across);
+    tc=vec2(a.x*.0061+across*.00031,w*.0602);
   }
   if(k>5.5&&k<6.5)tc=p.zy*.133;
   if(k>6.5&&k<7.5)tc=planar*.062;
@@ -137,6 +140,11 @@ vec4 detail(vec3 p,float k){
     vec4 hi=texture2D(fibre,vec2(-.61*planar.x+oblique.y,.83*planar.y+oblique.x)*.245);
     layer=layer*vec4(.84,.81,.56,.71)+hi*vec4(.16,.19,.44,.29);
   #endif
+  if(k>1.5&&k<4.5){
+    float phase=tc.y*92.1+2.21*layer.y+layer.r;
+    float late=pow(.5+.5*cos(phase),4.);
+    layer.r-=(late-.27)*(1.-smoothstep(.8,3.1,fwidth(phase)))*.222;
+  }
   return layer-.5;
 }
 
@@ -165,10 +173,10 @@ void main(){
   }else if(k<4.5){
     bump=.168;
     age=.215;
-    gain=.53;
+    gain=.72;
     base*=1.+.317*g.r;
   }else if(k<7.5||k==10.||k==13.){
-    gain=k==13.?.91:.67;
+    gain=k==13.?.91:(k==5.?.435:.67);
     age=.183;
     bump=.54;
   }else if(k==8.){
@@ -177,7 +185,10 @@ void main(){
   }else if(k==11.){
     bump=.008;
   }
-  rough=clamp(rough+g.y*age+patina*(g.w*.22+cavities*.13),.083,.98);
+  rough=clamp(rough+g.y*age+patina*(g.w*.22+cavities*.13),.103,.98);
+  vec3 dx=dFdx(n),dy=dFdy(n);
+  float slope=dot(dx,dx)+dot(dy,dy);
+  rough=sqrt(min(1.,rough*rough+min(.124,slope*.195)));
   base*=max(.39,1.+gain*(g.r*1.13+g.g*.86+g.a*.51));
   float soil=patina*wear*(.57*cavities+smoothstep(.16,.28,-g.x)*.31);
   base=mix(base,base*vec3(.54,.38,.25),soil);
@@ -187,7 +198,7 @@ void main(){
   float nl=sat(dot(nb,sun));
   vec3 f=mix(vec3(.042),base,metal);
   vec3 diff=base*(1.-metal)*(1.-f);
-  float ao=mix(1.,pow(max(recipe.g,.0),1.42),occlusion);
+  float ao=mix(1.,pow(max(recipe.g,k==5.?.437:.085),1.42),occlusion);
   #ifdef GROUND
     ao*=carriedShadow(point,n);
   #endif
