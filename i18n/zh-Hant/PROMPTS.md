@@ -1,4 +1,4 @@
-[English](../en/PROMPTS.md) · [한국어](../ko/PROMPTS.md) · [日本語](../ja/PROMPTS.md) · [简体中文](../zh-Hans/PROMPTS.md) · **繁體中文**
+[English](../en/PROMPTS.md) · [한국어](../ko/PROMPTS.md) · [日本語](../ja/PROMPTS.md) · [简体中文](../zh-Hans/PROMPTS.md) · **繁體中文** · [Español](../es/PROMPTS.md) · [Português (Brasil)](../pt-BR/PROMPTS.md)
 
 # 遊戲開發提示詞
 
