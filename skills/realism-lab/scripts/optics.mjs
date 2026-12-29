@@ -69,3 +69,50 @@ export function padded(width, height, scale, border = 0, level = 0) {
     throw RangeError('Unsupported target size')
   return { width: w, height: h, x: (width * scale) / w, y: (height * scale) / h }
 }
+// A physical image plane moves when we focus. With fixed game framing,
+// enlarge the sampled disk instead so the projected blur radius still agrees.
+export function pupil(focal, fNumber, focus, framing = 'fixed') {
+  check(focal, fNumber, focus)
+  if (focus <= focal) throw RangeError('Focus must be beyond the focal length')
+  if (!['fixed', 'thin'].includes(framing)) throw RangeError('Choose fixed or thin framing')
+  const ratio = focus / (focus - focal)
+  const image = focal * ratio
+  const aperture = focal / (2 * fNumber)
+  const projection = framing === 'fixed' ? focal : image
+  const sampleRadius = framing === 'fixed' ? aperture * ratio : aperture
+  check(ratio, image, aperture, projection, sampleRadius)
+  return { image, aperture, projection, sampleRadius }
+}
+
+// Equal-area radial strata and a golden-angle spiral. Turn is in revolutions.
+export function disk(i, count, turn = 0) {
+  if (
+    !Number.isSafeInteger(count) ||
+    !Number.isSafeInteger(i) ||
+    i < 0 ||
+    i >= count ||
+    !Number.isFinite(turn)
+  )
+    throw RangeError('Invalid sample')
+  const r = Math.sqrt((i + 0.5) / count),
+    a = Math.PI * 2 * ((i * 0.3819660112501051 + (turn % 1)) % 1)
+  return [Math.cos(a) * r, Math.sin(a) * r]
+}
+
+// Move the camera in its local XY plane by (x,y) using the same units as focus.
+// Return a NEW column-major 4x4 projection. The camera looks along local -Z.
+// Optional image displacement in NDC uses +Y up. Keep the orientation fixed.
+export function offAxis(matrix, focus, x, y, dx = 0, dy = 0) {
+  check(focus)
+  if (matrix?.length !== 16 || ![x, y, dx, dy].every(Number.isFinite))
+    throw RangeError('Invalid camera shift')
+  const p = Array.from(matrix)
+  if (!p.every(Number.isFinite)) throw RangeError('Invalid projection')
+  for (let j = 0; j < 4; j++) p[j + 8] -= (x * p[j] + y * p[j + 4]) / focus
+  for (let j = 0; j < 16; j += 4) {
+    p[j] += dx * p[j + 3]
+    p[j + 1] += dy * p[j + 3]
+  }
+  if (!p.every(Number.isFinite)) throw RangeError('Projection overflow')
+  return p
+}

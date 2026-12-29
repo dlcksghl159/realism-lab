@@ -50,3 +50,36 @@ An intermediate target can straddle its center on one axis and hit a texel cente
 Check all the materials that read a cropped image. A glass prop, transparent droplet or heat haze can still sample the wrong part of the bank after the camera and blur are fixed. For offsets driven by a normal, transform it into the intended basis before applying the displacement. Rotate the camera about its view axis. Encode the computed UV and the expected offset in separate test draws. Convert both back to full-size pixels and compare at the same sample.
 
 In [Reedlight](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/lens.md), a first change helped one size and made four additional cases worse. A centered projection with a border improved all 32 follow-up pairs on the tested scene. It cost about 42% more base pixels in four auxiliary targets at 1080p. A low orientation difference alone can reward excessive blur. Verify the eye, the play space and the action in motion.
+
+## Inspect an edge through the aperture
+
+A foreground blade can hide water and a wing behind it. A single depth sample cannot describe all those surfaces. For an offline comparison, draw the real geometry from several points over a disk. Lock orientation. Shift the projection with each camera position so every point on the focus plane stays on the same pixel. A camera that turns toward one fixed point keeps only that point fixed.
+
+Choose what to preserve. This model uses the same units for all distances.
+
+- **Fixed framing** keeps the game's perspective distance `f`. To match the blur radius above, sample a virtual pupil with radius `f / (2 N) × s / (s − f)` at focus distance `s`. The extra factor is an artistic adjustment.
+- **Thin lens** uses the nominal radius `f / (2 N)` and a projection distance of `f × s / (s − f)`. Refocusing changes the angle. Real lenses may move internal groups and breathe differently. Calibrate to footage when available.
+
+```js
+import { gate, pupil, disk, offAxis, angle } from './scripts/optics.mjs'
+
+const g = gate(1280, 720)
+const focus = 1828.49
+const fixed = pupil(235, 6.3, focus)
+const optical = pupil(235, 6.3, focus, 'thin')
+console.assert(Math.abs(angle(g.y, optical.projection) - 5.0961) < 0.001)
+console.assert(Math.abs(fixed.projection * fixed.sampleRadius -
+                        optical.projection * optical.sampleRadius) < 1e-8)
+
+const [u, v] = disk(9, 64)
+const x = u * fixed.sampleRadius, y = v * fixed.sampleRadius
+const a = 2 * fixed.projection / g.x, b = 2 * fixed.projection / g.y
+const base = [a,0,0,0, 0,b,0,0, 0,0,-1.01,-1, 0,0,-20,0]
+const moved = offAxis(base, focus, x, y)
+const clippedX = (17 - x) * moved[0] - focus * moved[8]
+console.assert(Math.abs(clippedX - 17 * a) < 1e-8)
+```
+
+1. Start at the original pose and projection for every draw. Translate by `x` along camera right and `y` along camera up. The helper assumes column-major matrices multiplying column vectors, a camera facing local −Z and screen +Y up. It returns a new projection. Update inverses, clipping and reflection projections. If your engine uses a different basis, derive the shift from the stationary focus-plane constraint.
+2. Average the samples in a linear signal. Hold the shutter time, exposure and pose fixed. Disable artificial glow and grain first. Then check a separately sampled exposure interval if motion blur is required. An aperture and a shutter describe different effects.
+3. Inspect a foreground edge against a bright background, both sides of the focus plane and a reflection. Try a second disk rotation to see how much structure comes from the pattern. Compare with a higher count. A spiral can leave repeated lines when too few samples cover a large disk. A still can tolerate a cost that would be unacceptable in play.

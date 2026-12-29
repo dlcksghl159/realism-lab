@@ -112,12 +112,21 @@ export function wetland(renderer, { detail = 1, samples = 4, backing = false } =
   function draw(
     time = 0,
     focus = null,
-    { mirror = true, fit = 'short', normalizeWater = true, clip = true } = {},
+    {
+      mirror = true,
+      fit = 'short',
+      normalizeWater = true,
+      clip = true,
+      destination = null,
+      reusePose = false,
+    } = {},
   ) {
-    state = bird.step(time)
-    common.wind.value = (time / LOOP) * TAU
-    pool.ripple(time)
-    spray.update(time)
+    if (!reusePose) {
+      state = bird.step(time)
+      common.wind.value = (time / LOOP) * TAU
+      pool.ripple(time)
+      spray.update(time)
+    }
     const mark = bird.markers()
     camera.updateMatrixWorld()
     const opening = gate(frame.x, frame.y, 24, fit)
@@ -125,7 +134,7 @@ export function wetland(renderer, { detail = 1, samples = 4, backing = false } =
     fields.focal.value = focalLength(opening.y, camera.fov)
     fields.focus.value = focus || -mark.a.clone().applyMatrix4(camera.matrixWorldInverse).z
     renderer.setClearColor(0x000000, 0)
-    shadow.render(renderer, hero, mark.center, state.spread > 0.05 ? 308 : 185)
+    if (!reusePose) shadow.render(renderer, hero, mark.center, state.spread > 0.05 ? 308 : 185)
     pool.fields.mirrorOn.value = 0
     const { width, height, x, y } = lake
     const shift = pool.fields.shift.value
@@ -140,25 +149,32 @@ export function wetland(renderer, { detail = 1, samples = 4, backing = false } =
       [points, lights, fields.dotsFit.value],
       [subject, hero],
       [front, foreground, fields.frontFit.value],
-      [null, art],
+      [destination, art],
     ]) {
       renderer.setRenderTarget(pass)
       if (fit) {
         const m = camera.projectionMatrix
         const px = m.elements[0],
-          py = m.elements[5]
+          py = m.elements[5],
+          ox = m.elements[8],
+          oy = m.elements[9]
         try {
           m.elements[0] *= fit.x
           m.elements[5] *= fit.y
+          m.elements[8] *= fit.x
+          m.elements[9] *= fit.y
           camera.projectionMatrixInverse.copy(m).invert()
           renderer.render(scene, camera)
         } finally {
           m.elements[0] = px
           m.elements[5] = py
+          m.elements[8] = ox
+          m.elements[9] = oy
           camera.projectionMatrixInverse.copy(m).invert()
         }
-      } else renderer.render(scene, pass ? camera : screen)
+      } else renderer.render(scene, scene === art ? screen : camera)
     }
+    if (destination) renderer.setRenderTarget(null)
     return { state, mark }
   }
   return {

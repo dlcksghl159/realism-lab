@@ -59,7 +59,8 @@ export function pond(uniforms) {
     const projection = cam.projectionMatrix.copy(eye.projectionMatrix)
     projection.elements[0] *= 0.9 * x
     projection.elements[5] *= 0.9 * y
-    projection.elements[8] *= -1
+    projection.elements[8] *= -0.9 * x
+    projection.elements[9] *= 0.9 * y
     const p = oblique(
       projection.elements,
       cam.projectionMatrixInverse.copy(projection).invert().elements,
