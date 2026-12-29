@@ -14,7 +14,7 @@ export function camera(yaw, pitch, ratio) {
   cam.updateMatrixWorld()
   return cam
 }
-function silhouette(value) {
+export function silhouette(value) {
   const m = feathers(daylight())
   // Run the same vane cutouts before writing the binary ID.
   const cut = 'float nv=sat'

@@ -29,7 +29,13 @@ export function feathers(light) {
     fragmentShader: shaded(plumage),
     vertexColors: true,
     side: DoubleSide,
-    uniforms: { ...light, shade: { value: 1 }, colorShift: { value: 1 }, spread: { value: 0 } },
+    uniforms: {
+      ...light,
+      shade: { value: 1 },
+      colorShift: { value: 1 },
+      rolloff: { value: 1 },
+      spread: { value: 0 },
+    },
   })
   m.defaultAttributeValues.contact = [0]
   return m

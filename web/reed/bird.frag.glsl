@@ -4,6 +4,7 @@ varying vec4 coat;
 uniform vec3 sun;
 uniform float colorShift;
 uniform float shade;
+uniform float rolloff;
 /* shadow */
 float sat(float x){return clamp(x,0.,1.);}
 float hash(float p){
@@ -33,6 +34,14 @@ void main(){
   float arc=b-.22*x+.075*x*x+.03*sin(11.*b+rnd*6.28)*x;
   float s=arc*cuts+1034.25*rnd+(a>0.?0.:414.);
   float fibers=10.*(a+.09*sin(b*4.+rnd*4.)*(1.-x))+57.*rnd;
+  // Local shaft direction reconstructed from the surface parameterization.
+  // Only its axis matters for the two-sided narrow response.
+  vec3 dp=dFdy(place)*dFdx(local.x)-dFdx(place)*dFdy(local.x);
+  vec3 du=dFdx(place)*dFdy(local.y)-dFdy(place)*dFdx(local.y);
+  vec3 shaft=dp*inversesqrt(max(1e-15,dot(dp,dp)));
+  vec3 vane=du*inversesqrt(max(1e-15,dot(du,du)));
+  vec3 axis=shaft*.67+sign(a)*vane*.74;
+  axis*=inversesqrt(max(1e-10,dot(axis,axis)));
   float detail=1.-smoothstep(.52,1.9,fwidth(fibers));
   float comb = smoothstep(.5,1.5,fwidth(s));
   if ((k>.5&&k<1.5)||(k>2.5&&k<5.5)) {
@@ -50,17 +59,17 @@ void main(){
     if(k>4.5){
       float spots=1.-smoothstep(.52,.95,length(vec2(a*1.35,(b-.78)*7.1))+.21*(tooth-.5));
       c*=.59+.43*stem;
-      c=mix(c,mix(vec3(.11,.60,.67),vec3(.77,.96,.98),rnd),spots*mix(.65,.97,rnd));
+      c=mix(c,mix(vec3(.11,.60,.67),vec3(.62,.90,.96),rnd),spots*mix(.65,.97,rnd));
     }
     else if(k>3.5&&!underside){
       float dotty=1.-smoothstep(.18,.45,length(vec2(a*1.38,(b-.75)*3.4))+.23*(tooth-.5));
       c=mix(c,vec3(.37,.83,.93),dotty*smoothstep(.01,.60,rnd)*.76);
     }
     if(longWing){
-      c*=1.-.61*smoothstep(.585,.98,x);
+      c*=1.-.68*smoothstep(.54,.98,x);
       c*=1.-.49*smoothstep(.89,.968,b);
       c*=1.+.08*sign(a);
-      c=mix(c,vec3(.07,.25,.29),.69*(1.-smoothstep(.012,.046,x)));
+      c=mix(c,vec3(.07,.187,.21),.73*(1.-smoothstep(.012,.046,x)));
     }
     c*= .941+.127*stem + (1.-comb)*(.31*(tooth-.5)+.155*(line-.5));
     float hair=smoothNoise(fibers);
@@ -95,18 +104,36 @@ void main(){
     gl_FragColor=vec4(c,1.);
     return;
   }
-  if(coat.z>0.&&!underside){
-    float sep=(1.-dot(v,sun))*.5;
-    vec3 shifted=vec3(c.r*.88,c.g*(1.2-.63*sep),c.b*(.96+.39*sep));
-    c=mix(c,shifted,colorShift*coat.z*.81);
+  float blue=underside?0.:coat.z;
+  float sep=sat((1.-dot(v,sun))*.5);
+  float tilting=dot(axis,h);
+  float off=tilting*tilting;
+  float sheen=exp(-32.*off)*sqrt(nh)*direct;
+  if(blue>0.){
+    // A wider response for blue and a narrower response for green.
+    float broad=.83+.43*exp(-1.83*off);
+    float narrow=.74+.57*exp(-4.32*off);
+    vec3 shifted=vec3(c.r*.91,c.g*(1.19-.54*sep)*narrow,c.b*(.906+.32*sep)*broad);
+    c=mix(c,shifted,colorShift*blue*.81);
   }
   vec3 lighting=mix(vec3(.245,.21,.167),vec3(.52,.68,.87),sky);
   lighting+=vec3(1.02,.911,.795)*lit;
   vec3 radiance=pow(max(c,vec3(.0)),vec3(2.2))*lighting*ao;
   vec3 glint=vec3(1.,.94,.80)*spec*reflectance + vec3(.82,.91,1.)*spec*env*(.12+.79*rim);
   if(k<5.5){
-    radiance+=c*c*rim*(.127+.48*lit)*vec3(1.05,.96,.88);
+    radiance+=c*c*rim*(.117+.54*lit)*vec3(1.05,.96,.88);
+    if(k>.5){
+       float cortex=sheen*colorShift*(.012+.036*blue)*(.34+.91*rnd);
+       glint+=vec3(.96,.975,1.)*cortex;
+       float filament=(k>1.5&&k<2.5)?1.:.18;
+       radiance+=filament*vec3(1.,.68,.28)*rim*sep*sep*max(0.,dot(n,sun)+.4)*.49;
+    }
   }
   vec3 result=pow(radiance+glint*shade*ao,vec3(1./2.2));
+  // Apply a soft shoulder before the 8-bit color target. Preserve ratios.
+  float peak=max(result.r,max(result.g,result.b));
+  float over=max(peak-.695,0.);
+  float shoulder=peak-over+.216*(1.-exp(-over/.216));
+  if(blue>.3)result*=mix(1.,shoulder/max(1e-6,peak),rolloff);
   gl_FragColor=vec4(result,1.);
 }

@@ -1,0 +1,50 @@
+varying vec3 place;
+varying vec4 reflected;
+uniform float wind,dew,mirrorOn;
+uniform vec3 sun;
+uniform vec4 drops;
+uniform sampler2D riverMap;
+/* noise */
+
+vec2 ripple(vec2 center,float t,float power){
+ vec2 p=place.xz-center;
+ float r=length(p);
+ float d=r-374.*t;
+ float phase=d*.214-.0005*d*d;
+ float life=(1.-smoothstep(.42,2.34,t))*smoothstep(-.01,.042,t);
+ float attenuation=38./(38.+r);
+ float front=1.-smoothstep(0.,51.,d);
+ float wake=smoothstep(-244.,-6.,d);
+ return (p/max(1.,r))*power*attenuation*front*wake*cos(phase)*life;
+}
+void main(){
+ vec3 v=normalize(cameraPosition-place);
+ vec2 p=place.xz;
+ vec2 q=vec2(cos(wind),sin(wind));
+ float grain=noise(vec2(.019,.042)*p+q*.47);
+ float fine=noise(vec2(.04,.107)*p-q);
+ float large=noise(.0042*p+q*.93);
+ vec2 slope=vec2(.19*sin(dot(p,vec2(.032,.059))+wind*5.)+.27*sin(.092*p.x+grain*8.+wind*3.),
+     .54*sin(.059*p.y+large*9.-wind*4.)+.32*sin(dot(p,vec2(.094,.084))+grain*4.+wind*7.));
+ slope=(slope+vec2(.37,.54)*(fine-.5)+vec2(.67,.82)*(grain-.5))*.016;
+ slope+=ripple(vec2(-312.,93.),drops.x,.165);
+ slope+=ripple(vec2(-506.,36.),drops.y,.24);
+ slope+=ripple(vec2(-738.,-33.),drops.z,.045);
+ slope+=ripple(vec2(322.,-504.),drops.w,.034);
+ vec3 n=normalize(vec3(slope.x,1.,slope.y));
+ vec3 bounced=reflect(-v,n);
+ float angle=max(dot(n,v),0.);
+ float fresnel=.028+.94*pow(1.-angle,5.);
+ vec2 uv=reflected.xy/reflected.w*.5+.5;
+ uv+=slope*vec2(1.19,-2.21);
+ float edge=max(abs(uv.x-.5),abs(uv.y-.5));
+ vec3 haze=mix(vec3(.19,.28,.178),vec3(.58,.65,.396),.21+.67*large);
+ vec3 reflectedColor=mix(haze,texture2D(riverMap,uv).rgb,mirrorOn*(1.-smoothstep(.464,.5,edge)));
+ vec3 silt=mix(vec3(.029,.155,.149),vec3(.142,.257,.17),.16+.5*large+.16*grain);
+ vec3 energy=mix(silt*silt,reflectedColor*reflectedColor,.22+.78*fresnel);
+ vec3 key=normalize(vec3(.055,.123,-1.));
+ float spot=pow(max(dot(key,bounced),0.),4490.);
+ energy+=spot*vec3(1.02,.82,.314)*(.045+.49*dew);
+ energy+=vec3(.04,.051,.044)*max(0.,.098-angle);
+ gl_FragColor=vec4(sqrt(energy),1.);
+}
