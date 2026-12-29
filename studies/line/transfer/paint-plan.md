@@ -1,0 +1,7 @@
+# After the importer, what is in the material?
+
+In the Godot 4.8 workshop, the vertex buffer returned a V coordinate near 0.359365 for a row centred on 0.359375. Check all 23 model files. The target is unambiguous roughness and metalness at linear level zero. Round the sampled values to their original byte. Compare colour and visibility separately. Record the maximum differences and the count outside one byte. The lookup is deliberately continuous along U. Check exact texel data as well as addressing.
+
+1. Extract a fresh kit, import and read back the material settings, original image levels, vertex attributes and indices. Repeat with mesh compression explicitly disabled. Record triangle counts and compare the two readers with the same GLBs.
+2. Evaluate the actual Godot material channels at every indexed vertex in software. Use the returned coordinates. Verify the RGB bytes and that every triangle's corners use the same material row. Compare referenced vertices in both directions within 0.003 mm per position component and one byte per colour, visibility and material component. Include the light meshes, static props and independent factor version.
+3. If the data do not survive, change the preset or representation and repeat. If both presets pass, retain the existing preset and report the difference. Do not use the test to infer lighting, on-screen sampling precision, topology or performance. Rendered comparisons of material groups in the separate Three.js experiment serve a different purpose.
