@@ -290,6 +290,7 @@ function connect() {
   })
   scene.addEventListener('webglcontextrestored', () => location.reload())
 }
+let drawnLite
 function size() {
   const w = Math.max(1, scene.clientWidth),
     h = Math.max(1, scene.clientHeight)
@@ -303,8 +304,9 @@ function size() {
   )
   const a = Math.max(1, Math.round(w * scale)),
     b = Math.max(1, Math.round(h * scale))
-  if (scene.width !== a || scene.height !== b || !last) {
-    v.size(a, b)
+  if (scene.width !== a || scene.height !== b || !last || drawnLite !== lite) {
+    drawnLite = lite
+    v.size(a, b, undefined, lite ? 'center' : 'border')
     c.set(clock(), c.lens, a / b)
   }
 }

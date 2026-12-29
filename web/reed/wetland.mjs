@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { gate, focalLength, padded } from '../../skills/realism-lab/scripts/optics.mjs'
 import { daylight, feathers, sunlight } from './light.mjs'
 import { V, TAU } from './form.mjs'
 import { LOOP } from './track.mjs'
@@ -56,6 +57,11 @@ export function wetland(renderer, { detail = 1, samples = 4 } = {}) {
     focus: { value: 1840 },
     fStop: { value: 6.3 },
     focal: { value: 120 },
+    shortScale: { value: 1 },
+    scales: { value: new T.Vector4(0.5, 0.4, 0.4, 0.5) },
+    bankFit: { value: new T.Vector2(1, 1) },
+    dotsFit: { value: new T.Vector2(1, 1) },
+    frontFit: { value: new T.Vector2(1, 1) },
     enabled: { value: 1 },
     effect: { value: 1 },
     grain: { value: 0.016 },
@@ -78,40 +84,80 @@ export function wetland(renderer, { detail = 1, samples = 4 } = {}) {
   const spray = wake(light.sun, background.texture, frame)
   hero.add(...spray.parts)
   camera.layers.enable(2)
-  function size(w, h) {
+  let lake
+  function size(w, h, ratios = [0.5, 0.4, 0.4, 0.5], alignment = 'border') {
+    const s = fields.scales.value.fromArray(ratios)
     frame.set(w, h)
     renderer.setSize(w, h, false)
-    background.setSize(Math.ceil(w * 0.52), Math.ceil(h * 0.52))
+    const short = Math.min(w, h)
+    const border = alignment === 'border' ? Math.ceil(0.096 * short) + 2 : 0
+    const target = (k, lod = 0) =>
+      alignment === 'free'
+        ? { width: Math.ceil(w * k), height: Math.ceil(h * k), x: 1, y: 1 }
+        : padded(w, h, k, border, lod)
+    const lod = short > 960 ? 5 : 4
+    const buffer = (pass, fit, box) => {
+      fit.value.set(box.x, box.y)
+      pass.setSize(box.width, box.height)
+    }
+    buffer(background, fields.bankFit, target(s.x, lod))
+    buffer(front, fields.frontFit, target(s.y, lod))
+    buffer(points, fields.dotsFit, target(s.z))
+    lake = target(s.w)
     subject.setSize(w, h)
-    points.setSize(Math.ceil(w * 0.41), Math.ceil(h * 0.41))
-    front.setSize(Math.ceil(w * 0.42), Math.ceil(h * 0.42))
     camera.aspect = fields.aspect.value = w / h
     camera.updateProjectionMatrix()
   }
   let state
-  function draw(time = 0, focus = null, { mirror = true } = {}) {
+  function draw(
+    time = 0,
+    focus = null,
+    { mirror = true, fit = 'short', normalizeWater = true, clip = true } = {},
+  ) {
     state = bird.step(time)
     common.wind.value = (time / LOOP) * TAU
     pool.ripple(time)
     spray.update(time)
     const mark = bird.markers()
     camera.updateMatrixWorld()
-    fields.focal.value = 12 / Math.tan((camera.fov * Math.PI) / 360)
+    const opening = gate(frame.x, frame.y, 24, fit)
+    fields.shortScale.value = 24 / opening.y
+    fields.focal.value = focalLength(opening.y, camera.fov)
     fields.focus.value = focus || -mark.a.clone().applyMatrix4(camera.matrixWorldInverse).z
     renderer.setClearColor(0x000000, 0)
     shadow.render(renderer, hero, mark.center, state.spread > 0.05 ? 308 : 185)
     pool.fields.mirrorOn.value = 0
-    if (mirror)
-      pool.reflect(renderer, camera, bank, hero, Math.ceil(frame.x * 0.46), Math.ceil(frame.y * 0.46))
-    for (const [pass, scene] of [
-      [background, bank],
-      [points, lights],
+    const { width, height, x, y } = lake
+    const shift = pool.fields.shift.value
+    if (normalizeWater)
+      shift.set(2.21 * Math.min(1, frame.y / frame.x), -2.21 * Math.min(1, frame.x / frame.y))
+    else shift.set(1.19, -2.21)
+    shift.x *= x
+    shift.y *= y
+    if (mirror) pool.reflect(renderer, camera, bank, hero, width, height, clip, x, y)
+    for (const [pass, scene, fit] of [
+      [background, bank, fields.bankFit.value],
+      [points, lights, fields.dotsFit.value],
       [subject, hero],
-      [front, foreground],
+      [front, foreground, fields.frontFit.value],
       [null, art],
     ]) {
       renderer.setRenderTarget(pass)
-      renderer.render(scene, pass ? camera : screen)
+      if (fit) {
+        const m = camera.projectionMatrix
+        const px = m.elements[0],
+          py = m.elements[5]
+        try {
+          m.elements[0] *= fit.x
+          m.elements[5] *= fit.y
+          camera.projectionMatrixInverse.copy(m).invert()
+          renderer.render(scene, camera)
+        } finally {
+          m.elements[0] = px
+          m.elements[5] = py
+          camera.projectionMatrixInverse.copy(m).invert()
+        }
+      } else renderer.render(scene, pass ? camera : screen)
     }
     return { state, mark }
   }
@@ -131,6 +177,7 @@ export function wetland(renderer, { detail = 1, samples = 4 } = {}) {
     art,
     foreground,
     subject,
+    points,
     background,
     front,
     fields,

@@ -13,6 +13,7 @@ export function pond(uniforms) {
   const fields = {
     ...uniforms,
     mirrorOn: { value: 0 },
+    shift: { value: new T.Vector2(1.19, -2.21) },
     mirrorVP: { value: new T.Matrix4() },
     riverMap: { value: mirror.texture },
     drops: { value: new T.Vector4() },
@@ -49,15 +50,15 @@ export function pond(uniforms) {
       wrap(seconds - 0.19, LOOP * 0.5),
     )
   }
-  const reflect = (renderer, eye, bank, hero, width, height) => {
+  const reflect = (renderer, eye, bank, hero, width, height, clip = true, x = 1, y = 1) => {
     fields.mirrorOn.value = 0
     if (eye.position.y <= WATER) return
     const view = mirrorPose(eye.matrixWorld.elements, plane)
     cam.matrix.fromArray(view)
     cam.updateMatrixWorld(true)
     const projection = cam.projectionMatrix.copy(eye.projectionMatrix)
-    projection.elements[0] *= 0.9
-    projection.elements[5] *= 0.9
+    projection.elements[0] *= 0.9 * x
+    projection.elements[5] *= 0.9 * y
     projection.elements[8] *= -1
     const p = oblique(
       projection.elements,
@@ -65,7 +66,7 @@ export function pond(uniforms) {
       inView(view, plane),
     )
     if (!p) return
-    projection.fromArray(p)
+    if (clip) projection.fromArray(p)
     cam.projectionMatrixInverse.copy(projection).invert()
     fields.mirrorVP.value.multiplyMatrices(projection, cam.matrixWorldInverse)
     mirror.setSize(width, height)

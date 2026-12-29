@@ -21,7 +21,7 @@ export function sensor(view) {
      else if(k>5.5&&k<6.5)id=3.;
    }
    vec2 coord=gl_FragCoord.xy/frame;
-   float reeds=blurred(frontPhoto,coord,blur(1120.),.42,false).a;
+   float reeds=blurred(frontPhoto,coord,blur(1120.),scales.y,false,frontFit).a;
    gl_FragColor=vec4(id/255.,reeds,0.,1.);
    return;
  `

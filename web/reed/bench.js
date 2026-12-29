@@ -1,4 +1,5 @@
 import { WebGLRenderer } from 'three'
+import { span } from '../../skills/realism-lab/scripts/look.mjs'
 import { wetland } from './wetland.mjs'
 import { mix, smooth, rad } from './form.mjs'
 
@@ -158,7 +159,7 @@ function frame(now) {
   const sunAngle = (water || lens ? -55 : number) * rad
   common.sun.value.set(Math.sin(sunAngle), 0.72, Math.cos(sunAngle)).normalize()
   camera.fov = water ? (closest ? 5.8 : 9.4) : lens ? (closest ? 4.1 : 7.56) : closest ? 2.95 : 5.84
-  camera.fov *= Math.max(1, 1 / camera.aspect)
+  camera.fov = span(camera.fov, Math.max(1, 1 / camera.aspect))
   if (water) {
     const q = smooth(42, 182, number)
     camera.lookAt(mix(-306, -557, q), -160 + 137 * smooth(168, 314, number), mix(94, -63, q))

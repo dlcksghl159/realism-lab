@@ -3,21 +3,24 @@ uniform sampler2D glints;
 uniform float gem;
 uniform sampler2D bankPhoto,bankDepth,birdPhoto,birdDepth,frontPhoto;
 uniform vec2 frame,planes;
-uniform float focus,fStop,focal,enabled,effect,aspect,grain,grade,dewBoost;
+uniform vec4 scales;
+uniform vec2 dotsFit,bankFit,frontFit;
+uniform float focus,fStop,focal,shortScale,enabled,effect,aspect,grain,grade,dewBoost;
 float axial(float d){
  return planes.x*planes.y/(planes.y-(planes.y-planes.x)*d);
 }
 float blur(float z){
   float r=.5*focal*focal*abs(z-focus)/(24.*fStop*z*max(1.,focus-focal));
-  return min(r,.096)*enabled;
+  return min(r,.096)*enabled*shortScale;
 }
 float rand(vec2 p){
  vec3 a=fract(p.xyx*vec3(.1634,.1291,.1345));
  a+=dot(a,a.yzx+19.19);
  return fract((a.x+a.y)*a.z);
 }
-vec4 blurred(sampler2D image,vec2 q,float radius,float scale,bool bg){
- vec2 span=vec2(1./aspect,1.)*radius;
+vec4 blurred(sampler2D image,vec2 q,float radius,float scale,bool bg,vec2 fit){
+ q=.5+(q-.5)*fit;
+ vec2 span=vec2(1./aspect,1.)*radius*fit;
  float width=frame.y*radius*scale;
  vec4 result=textureLod(image,q,0.);
  if(width>=.91){
@@ -41,21 +44,21 @@ vec4 blurred(sampler2D image,vec2 q,float radius,float scale,bool bg){
 }
 void main(){
  vec2 q=uvPhoto;
- float z=axial(texture2D(bankDepth,q).x);
- float rad=max(blur(z),enabled*.0041);
- vec4 bank=blurred(bankPhoto,q,rad,.52,true);
- vec4 near=blurred(frontPhoto,q,blur(1120.),.42,false);
+ float z=axial(texture2D(bankDepth,.5+(q-.5)*bankFit).x);
+ float rad=max(blur(z),enabled*.0041*shortScale);
+ vec4 bank=blurred(bankPhoto,q,rad,scales.x,true,bankFit);
+ vec4 near=blurred(frontPhoto,q,blur(1120.),scales.y,false,frontFit);
  vec4 bird=texture2D(birdPhoto,q);
  float depth=axial(texture2D(birdDepth,q).x);
- float rad2=min(blur(depth),.006);
+ float rad2=min(blur(depth),.006*shortScale);
  if(bird.a>.1&&rad2*frame.y>.9){
-   vec4 soft=blurred(birdPhoto,q,rad2,1.,false);
+   vec4 soft=blurred(birdPhoto,q,rad2,1.,false,vec2(1.));
    bird=mix(bird,soft,smoothstep(.92,2.44,frame.y*rad2)*.67);
  }
- bank.rgb+=texture2D(glints,q).rgb*gem;
+ bank.rgb+=texture2D(glints,.5+(q-.5)*dotsFit).rgb*gem;
  vec3 c=bank.rgb*(1.-bird.a)+bird.rgb;
  c=near.rgb+c*(1.-near.a);
- if(effect<.5){c=texture2D(bankPhoto,q).rgb;}
+ if(effect<.5){c=texture2D(bankPhoto,.5+(q-.5)*bankFit).rgb;}
  if(effect>1.5){c=vec3(rad*10.,bird.a,.04);}
  float luma=dot(c,vec3(.23,.66,.11));
  vec2 pos=q*2.-1.;

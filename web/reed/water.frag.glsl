@@ -2,6 +2,7 @@ varying vec3 place;
 varying vec4 reflected;
 uniform float wind,dew,mirrorOn;
 uniform vec3 sun;
+uniform vec2 shift;
 uniform vec4 drops;
 uniform sampler2D riverMap;
 /* noise */
@@ -36,7 +37,7 @@ void main(){
  float angle=max(dot(n,v),0.);
  float fresnel=.028+.94*pow(1.-angle,5.);
  vec2 uv=reflected.xy/reflected.w*.5+.5;
- uv+=slope*vec2(1.19,-2.21);
+ uv+=slope*shift;
  float edge=max(abs(uv.x-.5),abs(uv.y-.5));
  vec3 haze=mix(vec3(.19,.28,.178),vec3(.58,.65,.396),.21+.67*large);
  vec3 reflectedColor=mix(haze,texture2D(riverMap,uv).rgb,mirrorOn*(1.-smoothstep(.464,.5,edge)));

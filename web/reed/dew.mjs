@@ -14,7 +14,9 @@ const vertexShader = `
  attribute vec3 variation;
  uniform sampler2D bankDepth;
  uniform vec2 planes,frame;
- uniform float wind,fStop,focal,focus,enabled;
+ uniform vec4 scales;
+ uniform vec2 dotsFit,bankFit;
+ uniform float wind,fStop,focal,focus,enabled,shortScale;
  varying vec3 energy;
  varying float rim;
  float blade(vec3 p){
@@ -25,13 +27,13 @@ const vertexShader = `
    vec3 p=position;
    p.x+=variation.z*blade(p);
    vec4 clip=projectionMatrix*modelViewMatrix*vec4(p,1.);
-   vec2 uv=.5+clip.xy/clip.w*.5;
+   vec2 uv=.5+clip.xy/clip.w*.5*bankFit/dotsFit;
    float d=textureLod(bankDepth,clamp(uv,0.,1.),0.).r;
    float visible=planes.x*planes.y/(planes.y-(planes.y-planes.x)*d);
    float gate=1.-smoothstep(85.,483.,clip.w-visible);
    float spot=.5*focal*focal*abs(clip.w-focus)/(24.*fStop*max(10.,clip.w)*max(1.,focus-focal));
    float radius=min(spot,.096)*enabled;
-   float size=2.*radius*ceil(frame.y*.41);
+   float size=2.*radius*shortScale*ceil(frame.y*scales.z);
    float attn=1./(1.+radius*radius*1308.);
    float glint=.13+.87*pow(.5+.5*cos(wind*4.+variation.x*46.),3.);
    energy=vec3(.95,.76,.365)*glint*variation.y*gate*attn;
@@ -63,7 +65,19 @@ export function lightSpots(shore, fields, wind) {
   }
   g.setAttribute('position', new Float32BufferAttribute(p, 3))
   g.setAttribute('variation', new Float32BufferAttribute(v, 3))
-  const { bankDepth, planes, frame, focal, fStop, focus, enabled } = fields
+  const {
+    bankDepth,
+    planes,
+    frame,
+    scales,
+    dotsFit,
+    bankFit,
+    focal,
+    fStop,
+    focus,
+    enabled,
+    shortScale,
+  } = fields
   const m = new ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -71,7 +85,20 @@ export function lightSpots(shore, fields, wind) {
     blending: AdditiveBlending,
     vertexShader,
     fragmentShader,
-    uniforms: { bankDepth, planes, frame, focal, fStop, focus, enabled, wind },
+    uniforms: {
+      bankDepth,
+      planes,
+      frame,
+      scales,
+      dotsFit,
+      bankFit,
+      focal,
+      fStop,
+      focus,
+      enabled,
+      shortScale,
+      wind,
+    },
   })
   const layer = new Scene()
   layer.add(new Points(g, m))
