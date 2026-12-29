@@ -2,6 +2,10 @@
 
 Start from a shot the player can actually reach. List three cues visible at that distance, including one that changes as the player moves. Choose a physical or photographic reference per cue. A beautiful source photo may have unknown lens, light and grading. Match proportions and behavior first.
 
+## Test the first appearance
+
+Trigger the first visible effect and its first UI response from a clean launch. Keep the longest interval crossing each event as well as a whole-run percentile. In the [tea room comparison](https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/stalls.md), every treatment had a median p95 callback gap of 8.1 ms. A single 200 ms interruption near the reply could still hide in that summary. Check the same moment without the 3D layer. Isolate a costly UI repaint and the first material compilation separately. Repeat them together, count startup time and test the weakest supported device before keeping either fix.
+
 ## Block, inspect, refine
 
 1. Put a known measurement, gravity direction, player eye, collision hull and destination in the blockout. Check the export/import unit conversion with a ruler in the engine. Record vertical or horizontal FOV, aspect, expected speed and any head motion.

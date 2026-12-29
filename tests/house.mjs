@@ -159,6 +159,153 @@ async function story(){
   console.log('Four days, book, hints, clue modes, day replacement, practice and reload OK')
 }
 
+// Only Space to commit. Waiting for targets advances a test clock, never focus.
+async function oneKey(){
+  const {go,p,read,hit,step,act,panel}=await tab(null,{viewport:{width:320,height:568},reducedMotion:'reduce'})
+  await go('?still&day=1&scan')
+  eq((await read()).scan.period,1.75)
+  const first=await p.locator('#queue').ariaSnapshot()
+  for(const name of ['Yuja','Bloom','Mint',...(await p.locator('#queue .sr').allTextContents()).map(s=>s.split(' ')[0])])ok(first.includes(name),first)
+  eq(await p.locator('#queue .sr').count(),3)
+  const dishes=await p.locator('#row').ariaSnapshot()
+  for(const name of ['Yuja 2 left','Bloom 1 left','Mint 1 left'])ok(dishes.includes(name),dishes)
+  eq(await p.getByRole('button',{name:'Undo',exact:true}).count(),1)
+  eq(await p.getByRole('button',{name:'Hint',exact:true}).count(),1)
+  let presses=0
+  async function find(key){
+    for(let i=0;i<20;i++){
+      const state=(await read()).scan
+      eq(state.paused,false)
+      if(state.target===key){
+        const shown=await p.evaluate(()=>{
+          const el=document.activeElement,r=el.getBoundingClientRect()
+          const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)
+          return [el.dataset.action||'pick-'+el.dataset.pick,el.classList.contains('scanned'),el.contains(hit),r.top>=0&&r.bottom<=innerHeight+1]
+        })
+        eq(shown,[key,true,true,true],key+' '+shown)
+        return
+      }
+      await step(state.target?state.period*1000:400)
+    }
+    throw Error(key+' not reached '+JSON.stringify(await read()))
+  }
+  async function use(key){
+    await find(key)
+    await hit('Space')
+    await step(0)
+    presses++
+  }
+  await find('primary')
+  await p.evaluate(()=>{
+    window.dispatchEvent(new Event('blur'))
+    Object.defineProperty(document,'hidden',{configurable:true,value:true})
+    document.dispatchEvent(new Event('visibilitychange'))
+    advanceTime(35000)
+  })
+  eq((await read()).scan.paused,true)
+  await p.evaluate(()=>{
+    delete document.hidden
+    document.dispatchEvent(new Event('visibilitychange'))
+    window.dispatchEvent(new Event('focus'))
+  })
+  await step(0)
+  await hit('Space')
+  eq((await read()).history,[])
+  await use('book')
+  await panel('book')
+  await use('close')
+  await use('pick-1')
+  await find('primary')
+  await p.keyboard.down('Space')
+  await step(6000)
+  await p.keyboard.down('Space')
+  eq((await read()).scan.held,true)
+  eq((await read()).phase,'short')
+  eq((await read()).history,[1])
+  await p.keyboard.up('Space')
+  presses++
+  await step(0)
+  await use('primary')
+  eq((await read()).history,[])
+  await use('hint')
+  await use('choose-0')
+  eq((await read()).seenHint,true)
+  await use('menu')
+  await use('controls')
+  await use('rate')
+  eq((await read()).scan.period,2.5)
+  await use('scan')
+  await panel('stop')
+  await use('back-scan')
+  await panel('controls')
+  await use('close')
+  for(const [i,d] of days.entries()){
+    eq((await read()).title,d.name)
+    const plan=paths(d)[0]
+    for(const [j,n] of plan.entries()){
+      if(j)await use('primary')
+      eq((await read()).guest,j+1)
+      await use('pick-'+n)
+      await use('primary')
+      eq((await read()).history,plan.slice(0,j+1))
+      if(i===2&&j===0){
+        await use('undo')
+        eq((await read()).history,[])
+        await use('pick-'+n)
+        await use('primary')
+      }
+    }
+    eq((await read()).phase,'won')
+    await use('post')
+    await use('close')
+    await use('primary')
+  }
+  eq((await read()).stamps,[1,2,3,4])
+  eq((await read()).practice,1)
+  console.log(presses,'Space activations including a shortage, hints, menus, undo, four wins, keepsakes and practice.')
+  // Reload a switch URL. Form editing must belong to the input.
+  ok(p.url().includes('scan=2.5'))
+  await go(p.url())
+  eq((await read()).scan.period,2.5)
+  await use('menu')
+  await use('days')
+  await p.locator('#tableNo').fill('840')
+  await step(31000)
+  eq((await read()).scan.paused,true)
+  eq(await p.evaluate(()=>document.activeElement.id),'tableNo')
+  await hit('Enter')
+  eq((await read()).table,840)
+  await use('menu')
+  await use('controls')
+  await use('scan')
+  await use('stop-scan')
+  eq((await read()).scan.on,false)
+  ok(!p.url().includes('scan='))
+  await act('shortcuts')
+  await act('close')
+  const before=(await read()).choice
+  await hit('h')
+  await hit('m')
+  await hit('b')
+  await hit(before==='bloom'?'1':'2')
+  eq((await read()).choice,before)
+  eq((await read()).panel,'')
+  eq((await read()).options.sound,false)
+  await go(p.url())
+  eq((await read()).options.shortcuts,false)
+  await act('menu')
+  await act('controls')
+  await act('scan')
+  eq((await read()).scan.on,true)
+  await hit('Tab')
+  await step(3000)
+  eq((await read()).scan.paused,true)
+  await hit('Escape')
+  await panel('menu')
+  await use('close')
+  await p.close()
+}
+
 async function portable(){
   const {go,p,read,panel,act}=await tab(()=>{
     Object.defineProperty(window,'localStorage',{get(){throw Error('Unavailable')}})
@@ -192,7 +339,7 @@ async function portable(){
 }
 
 async function controller(){
-  const {go,p,read,focus,panel}=await tab(()=>{
+  const {go,p,read,focus,panel,step}=await tab(()=>{
     window.held=[0]
     Object.defineProperty(navigator,'getGamepads',{value:()=>[{
       connected:true,index:0,mapping:'standard',axes:[0,0],
@@ -232,6 +379,26 @@ async function controller(){
   await panel('hint')
   await press(1)
   await panel('')
+  await go('?day=1&still&scan=1')
+  await frames([])
+  await step(400)
+  eq((await read()).scan.target,'pick-0')
+  await frames([0])
+  await step(5100)
+  eq((await read()).scan.held,true)
+  eq((await read()).history,[])
+  await frames([])
+  await step(400)
+  eq((await read()).scan.target,'primary')
+  await frames([0])
+  eq((await read()).history,[0])
+  // A lost release, another frame with A down and a context change.
+  await p.evaluate(()=>window.dispatchEvent(new Event('blur')))
+  await frames([0])
+  await step(5000)
+  eq((await read()).history,[0])
+  eq((await read()).phase,'thanks')
+  await frames([])
   await p.close()
   console.log('Synthetic standard gamepad, held input and menu transitions OK')
 }
@@ -382,6 +549,7 @@ async function camera(){
 }
 try{
   if(!process.argv.includes('--only-gl')){
+    await oneKey()
     await story()
     await portable()
     await controller()

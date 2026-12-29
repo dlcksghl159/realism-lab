@@ -4,12 +4,13 @@ export const $=id=>document.getElementById(id)
 export const icon=(name,css='')=>`<svg class="${css}" aria-hidden="true"><use href="#i-${name}"/></svg>`
 export const art=name=>`<svg class="art" viewBox="0 0 132 140" aria-hidden="true"><use href="#${name}"/></svg>`
 const symbol=['citrus','flower','leaf']
-const keycap=s=>s?'<kbd>'+s+'</kbd>':''
-export const options=indices=>'<span class="orderText">'+indices.map(i=>`<span class="${leaves[i]}">${icon(symbol[i])}${leaves[i]}</span>`).join('<small>or</small>')+'</span>'
+const keycap=s=>s?'<kbd aria-hidden="true">'+s+'</kbd>':''
+export const options=(indices,hidden=false)=>'<span class="orderText"'+(hidden?' aria-hidden="true"':'')+'>'+indices.map(i=>`<span class="${leaves[i]}">${icon(symbol[i])}${leaves[i]}</span>`).join('<small>or</small>')+'</span>'
 export function initialize(){
   $('row').innerHTML=leaves.map((name,i)=>`<button data-pick="${i}" class="dish" title="${details[i]} (${i+1})" aria-pressed="false">
+    <span class="name"><kbd aria-hidden="true">${i+1}</kbd>${name}</span>
     <span class="ceramic"><img alt="" draggable="false" src="art/pick-${garnishes[i]}.webp"><span class="count"></span></span>
-    <span class="name"><kbd>${i+1}</kbd>${name}</span></button>`).join('')
+    <span class="sr"> left. ${details[i]}.</span></button>`).join('')
 }
 export function upcoming(s){
   return s.deal.queue.map((_,i)=>i>current(s)?ticket(s,i):null).filter(Boolean)
@@ -49,7 +50,7 @@ export function paint(s,prefs,pages){
   const info=ending?'<strong>'+deal.stamp+'</strong> '+deal.letter:phase==='short'?shortage(s):reply(s,pages)
   const wait=queue.length?'Open the book to see the remaining orders.':'One cup to go. You’ve saved enough for the last guest.'
   $('queue').innerHTML=!live&&!serving?'<li class="message">'+info+'</li>':
-    rows.length?rows.map(q=>`<li>${art(q.animal)}<b>${q.name}</b><span class="leader"></span>${options(q.wants)}</li>`).join(''):'<li class="message">'+wait+'</li>'
+    rows.length?rows.map(q=>`<li><span class="sr">${q.name} wants ${q.request}.</span>${art(q.animal)}<b aria-hidden="true">${q.name}</b><span class="leader"></span>${options(q.wants,true)}</li>`).join(''):'<li class="message">'+wait+'</li>'
   const reason=blocked(s)
   $('instruction').textContent=reason||(live?
     (last?'Pour the last cup.':'Save one garnish for each guest.'):
@@ -60,7 +61,7 @@ export function paint(s,prefs,pages){
   primary.setAttribute('aria-disabled',String(Boolean(reason)))
   const label=live?'Pour '+leaves[pick]:serving?'Skip pour':phase==='short'?'Undo pour':ending?day===days.length||deal.seed?'Practice':'Next day':'Next guest'
   primary.innerHTML=icon(live?'pot':serving?'next':phase==='short'?'undo':'right')+
-    '<span>'+label+'</span>'+keycap(prefs.pad?'A':'Enter')
+    '<span>'+label+'</span>'+keycap(prefs.pad?'A':prefs.scan?'Space':'Enter')
   $('hint').disabled=!live
   $('back').disabled=log.length===0
   $('back').querySelector('kbd').textContent=prefs.pad?'X':'U'
@@ -70,10 +71,18 @@ export function paint(s,prefs,pages){
     el.setAttribute('aria-pressed',String(i===pick))
     el.classList.toggle('used',stock[i]===0)
     el.querySelector('.count').textContent=stock[i]
-    el.setAttribute('aria-label',leaves[i]+', '+stock[i]+' left. '+details[i]+'.')
+    el.title=details[i]+(prefs.shortcuts?' ('+(i+1)+')':'')
+    if(prefs.shortcuts)el.setAttribute('aria-keyshortcuts',String(i+1))
+    else el.removeAttribute('aria-keyshortcuts')
     el.disabled=!live
   }
-  $('dishes').querySelector('h2 span').textContent=live?'Choose one garnish':ending?'Service complete':serving?'Pouring '+leaves[pick]:'Garnishes left'
+  for(const [id,label,key] of [['back','Undo','U'],['hint','Hint','H'],['camera','Inspect the tea','V'],['sound','Sound','M']]){
+    const el=$(id)
+    el.title=label+(prefs.shortcuts?' ('+key+')':'')
+    if(prefs.shortcuts)el.setAttribute('aria-keyshortcuts',key)
+    else el.removeAttribute('aria-keyshortcuts')
+  }
+  $('dishes').querySelector('h2 span').textContent=prefs.scan?(prefs.pad?'Switch · A to choose':'Switch · Space to choose'):live?'Choose one garnish':ending?'Service complete':serving?'Pouring '+leaves[pick]:'Garnishes left'
   if(prefs.pad)for(const el of $('row').querySelectorAll('kbd'))el.hidden=true
   else for(const el of $('row').querySelectorAll('kbd'))el.hidden=false
 }

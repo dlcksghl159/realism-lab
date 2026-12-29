@@ -6,6 +6,7 @@ import {look} from './framing.mjs'
 import {length} from './ritual.mjs'
 import {restore,save,key} from './bookmark.mjs'
 import {gamepad} from './pad.mjs'
+import {switchDesk,rates} from './switch.js'
 import {folio} from './folio.js'
 import {studio} from './photo.js'
 import {audioDesk} from './foley.js'
@@ -26,6 +27,8 @@ if(s!==bookmark.s)albumPages=file(bookmark.s,albumPages)
 if(params.has('covered'))opts.clues='covered'
 if(params.has('still'))opts.still=true
 if(reduced.matches)opts.fast=true
+opts.scan=params.has('scan')
+opts.rate=opts.scan&&rates.includes(Number(params.get('scan')))?Number(params.get('scan')):1.75
 let room=null,status='loading',seconds=0,manual=false,prev=0,painted=-1,pending=true
 let mode='game',beforePhoto=null,waiting=null,generation=0,timer,hideTimer
 let autoPhoto=params.has('watch')||params.has('inspect')
@@ -33,6 +36,10 @@ let soundRun=0,queuedSound=false
 const invalidate=()=>{pending=true}
 const book=folio({pause,resume,context:()=>({s,opts,stamps,status,recent,pages:file(s,albumPages)}),selectTable:n=>ask(shuffle(n),'tableNo')})
 const album=studio({leave,notify,invalidate,click:()=>desk.play('put'),freeze:()=>opts.fixed})
+const switches=switchDesk(opts,()=>({
+  panel:book.panel,photo:mode==='photo',clean:album.state.clean,movie:album.state.movie,
+  phase:s.phase,title:s.deal.name,index:s.log.length
+}),()=>album.input('hide'))
 initialize()
 function notify(text){$('notice').textContent=text}
 function toast(text){
@@ -77,6 +84,8 @@ async function toggleSound(){
 }
 function refresh(){
   document.body.classList.toggle('contrast',!!opts.contrast)
+  document.body.classList.toggle('shortcuts-off',!opts.shortcuts)
+  document.body.classList.toggle('switches',opts.scan)
   paint(s,opts,albumPages)
   if(status!=='live'){
     const poster=['house','house-bloom','house-mint'][s.pick]
@@ -130,6 +139,7 @@ function animate(t){
   if(!document.hidden&&document.hasFocus()&&padEnabled)readPad()
   if(!manual)advance(dt)
   else if(pending)draw()
+  switches.reconcile(manual?0:dt)
   requestAnimationFrame(animate)
 }
 
@@ -190,6 +200,16 @@ function leave(){
   resume()
   if(beforePhoto?.isConnected&&beforePhoto!==document.body)beforePhoto.focus({preventScroll:true})
 }
+function configureScan(on,rate){
+  opts.scan=on
+  opts.rate=rate
+  if(on)params.set('scan',String(rate))
+  else params.delete('scan')
+  try{history.replaceState(null,'',location.pathname+(params.size?'?'+params:'')+location.hash)}catch{}
+  switches.unpark()
+  refresh()
+  book.refresh(on?'rate':'scan')
+}
 function setting(k){
   if(k==='still'){
     if(status==='loading')return
@@ -219,7 +239,11 @@ function intent(k){
     }
     return book.open(k,k)
   }
-  if(['fast','fixed','contrast','still'].includes(k))return setting(k)
+  if(k==='scan')return opts.scan?book.open('stop',k):configureScan(true,opts.rate)
+  if(k==='rate')return configureScan(true,rates[(rates.indexOf(opts.rate)+1)%rates.length])
+  if(k==='stop-scan'){book.back();return configureScan(false,opts.rate)}
+  if(k==='back-scan')return book.back()
+  if(['fast','fixed','contrast','still','shortcuts'].includes(k))return setting(k)
   const actions={
     primary,close:book.close,back:book.back,undo:takeBack,
     sound:toggleSound,camera:()=>enter(),random:()=>ask(random(),k),practice:()=>ask(practice(recent),k),
@@ -243,9 +267,12 @@ function readPad(){
   try{devices=Array.from(navigator.getGamepads())}
   catch{padEnabled=false;return}
   if(opts.pad&&!devices.some(p=>p?.connected&&p.mapping==='standard'))source('keyboard')
-  for(const command of pad.poll(devices)){
+  const commands=pad.poll(devices)
+  if(!pad.selecting)switches.release('pad')
+  for(const command of commands){
     source('gamepad')
-    if(book.panel)book.navigate(command)
+    if(command==='confirm'&&opts.scan&&!switches.snapshot().paused)switches.press('pad')
+    else if(book.panel)book.navigate(command)
     else if(mode==='photo')album.input(command)
     else if(['left','right','up','down'].includes(command))select((s.pick+(['left','up'].includes(command)?2:1))%3)
     else intent(({start:'menu',cancel:'menu',confirm:'primary'})[command]||command)
@@ -260,11 +287,14 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('pointerdown',e=>source(e.pointerType==='pen'?'touch':e.pointerType))
 document.addEventListener('keydown',e=>{
-  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey)return
+  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return
   source('keyboard')
+  if(switches.keyDown(e))return
+  if(!opts.shortcuts && /^[0-9a-z]$/i.test(e.key))return
   const k=e.key.toLowerCase()
   const confirm=k==='enter'||k===' '
   if(e.repeat&&(confirm||k==='escape')){e.preventDefault();return}
+  if(book.panel&&k==='escape'){e.preventDefault();book.back();return}
   if(book.panel||k==='tab')return
   if(mode==='photo'){
     if(k==='enter'&&e.target.closest('button'))return
@@ -365,10 +395,10 @@ reduced.addEventListener('change',()=>{
   invalidate()
 })
 window.render_game_to_text=()=>JSON.stringify({mode,status,phase:s.phase,guest:current(s)+1,
-  title:s.deal.name,queue:s.deal.queue,stock:remaining(s),history:s.log,choice:garnishes[s.pick],
+  title:s.deal.name,queue:s.deal.queue,stock:remaining(s),history:s.log,choice:garnishes[s.pick],scan:switches.snapshot(),
   caller:ticket(s).name,flow:s.flow,options:opts,panel:book.panel,summary:summary(s,albumPages),
   stamps:[...stamps],letters:file(s,albumPages).map(Boolean),practice:recent.length,seenHint:s.seenHint,table:s.deal.seed,photo:mode==='photo'?album.state:null})
-window.advanceTime=ms=>{if(!Number.isFinite(ms)||ms<0)return;manual=true;advance(ms/1000);draw()}
+window.advanceTime=ms=>{if(!Number.isFinite(ms)||ms<0)return;manual=true;advance(ms/1000);draw();switches.reconcile(ms/1000)}
 refresh()
 notify(summary(s,albumPages))
 animate(0)

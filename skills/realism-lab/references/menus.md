@@ -2,6 +2,8 @@
 
 Use this when a menu looks right in a screenshot but a player cannot undo a step, reach a button or see where the next input will go. Inspect [one action and its owner](controls.md) first if two handlers fire.
 
+For one-input navigation, start with [the switch route](access.md#when-a-single-button-is-available). Test a modal opened from a shortcut with no button focused. On close, remove or make the old contents inert, find a live return target and activate once. Include browsers where a dialog cancellation arrives after another key event.
+
 ## Find the first wrong step
 
 Use the smallest problematic input route. For instance, start on Help, press Up to reach the wide Play button, then Down. If Watch now has focus, all three buttons may pass a reachability test. The missed expectation was the return trip. Decide whether the group needs fixed neighbors, a remembered column or a deliberately consistent default. Ask the player where they expected to land before showing the change.

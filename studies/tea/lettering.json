@@ -1,0 +1,1462 @@
+{
+  "browser": "145.0.7632.6",
+  "target": 4.5,
+  "omittedGroupAlpha": 48,
+  "cutoffs": {
+    "0.25": {
+      "before": {
+        "n": 1680,
+        "pixels": 613150,
+        "misses": 44,
+        "below": 5588,
+        "minimum": 2.96238
+      },
+      "after": {
+        "n": 1728,
+        "pixels": 623902,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.0729
+      },
+      "paired": {
+        "n": 1680,
+        "pixels": 614061,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.0729
+      },
+      "recovered": 44,
+      "regressed": 0,
+      "missed": {
+        "Undo": 8,
+        "U": 8,
+        "Hint": 12,
+        "H": 12,
+        "Choose one garnish": 1,
+        "Pouring Yuja": 1,
+        "Yuja House": 2
+      }
+    },
+    "0.5": {
+      "before": {
+        "n": 1680,
+        "pixels": 485028,
+        "misses": 44,
+        "below": 4338,
+        "minimum": 3.01193
+      },
+      "after": {
+        "n": 1728,
+        "pixels": 493406,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.0729
+      },
+      "paired": {
+        "n": 1680,
+        "pixels": 485456,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.0729
+      },
+      "recovered": 44,
+      "regressed": 0,
+      "missed": {
+        "Undo": 8,
+        "U": 8,
+        "Hint": 12,
+        "H": 12,
+        "Choose one garnish": 1,
+        "Pouring Yuja": 1,
+        "Yuja House": 2
+      }
+    },
+    "0.75": {
+      "before": {
+        "n": 1680,
+        "pixels": 382542,
+        "misses": 44,
+        "below": 3371,
+        "minimum": 3.01193
+      },
+      "after": {
+        "n": 1728,
+        "pixels": 389050,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.11029
+      },
+      "paired": {
+        "n": 1680,
+        "pixels": 382754,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.11029
+      },
+      "recovered": 44,
+      "regressed": 0,
+      "missed": {
+        "Undo": 8,
+        "U": 8,
+        "Hint": 12,
+        "H": 12,
+        "Choose one garnish": 1,
+        "Pouring Yuja": 1,
+        "Yuja House": 2
+      }
+    }
+  },
+  "frames": {
+    "still-320-order-normal": {
+      "before": {
+        "n": 32,
+        "pixels": 8257,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.22113
+      },
+      "after": {
+        "n": 32,
+        "pixels": 8260,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.22113
+      },
+      "low": []
+    },
+    "still-320-order-strong": {
+      "before": {
+        "n": 32,
+        "pixels": 8206,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "after": {
+        "n": 32,
+        "pixels": 8208,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": []
+    },
+    "still-320-note-normal": {
+      "before": {
+        "n": 19,
+        "pixels": 7619,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.69638
+      },
+      "after": {
+        "n": 19,
+        "pixels": 7622,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.69638
+      },
+      "low": []
+    },
+    "still-320-note-strong": {
+      "before": {
+        "n": 19,
+        "pixels": 7584,
+        "misses": 0,
+        "below": 0,
+        "minimum": 9.95089
+      },
+      "after": {
+        "n": 19,
+        "pixels": 7585,
+        "misses": 0,
+        "below": 0,
+        "minimum": 9.95089
+      },
+      "low": []
+    },
+    "still-390-order-normal": {
+      "before": {
+        "n": 32,
+        "pixels": 9158,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.22518
+      },
+      "after": {
+        "n": 32,
+        "pixels": 9160,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.22518
+      },
+      "low": []
+    },
+    "still-390-order-strong": {
+      "before": {
+        "n": 32,
+        "pixels": 9094,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "after": {
+        "n": 32,
+        "pixels": 9094,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": []
+    },
+    "still-390-note-normal": {
+      "before": {
+        "n": 19,
+        "pixels": 8437,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.65271
+      },
+      "after": {
+        "n": 19,
+        "pixels": 8439,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.65271
+      },
+      "low": []
+    },
+    "still-390-note-strong": {
+      "before": {
+        "n": 19,
+        "pixels": 8383,
+        "misses": 0,
+        "below": 0,
+        "minimum": 9.95089
+      },
+      "after": {
+        "n": 19,
+        "pixels": 8384,
+        "misses": 0,
+        "below": 0,
+        "minimum": 9.95089
+      },
+      "low": []
+    },
+    "still-740-order-normal": {
+      "before": {
+        "n": 32,
+        "pixels": 8198,
+        "misses": 0,
+        "below": 0,
+        "minimum": 4.60357
+      },
+      "after": {
+        "n": 32,
+        "pixels": 8208,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.21098
+      },
+      "low": []
+    },
+    "still-740-order-strong": {
+      "before": {
+        "n": 32,
+        "pixels": 8161,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "after": {
+        "n": 32,
+        "pixels": 8161,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": []
+    },
+    "still-740-note-normal": {
+      "before": {
+        "n": 19,
+        "pixels": 7577,
+        "misses": 0,
+        "below": 0,
+        "minimum": 4.60357
+      },
+      "after": {
+        "n": 19,
+        "pixels": 7583,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.64802
+      },
+      "low": []
+    },
+    "still-740-note-strong": {
+      "before": {
+        "n": 19,
+        "pixels": 7553,
+        "misses": 0,
+        "below": 0,
+        "minimum": 9.95089
+      },
+      "after": {
+        "n": 19,
+        "pixels": 7553,
+        "misses": 0,
+        "below": 0,
+        "minimum": 9.95089
+      },
+      "low": []
+    },
+    "still-800-order-normal": {
+      "before": {
+        "n": 32,
+        "pixels": 9588,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.12213
+      },
+      "after": {
+        "n": 32,
+        "pixels": 9591,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.12213
+      },
+      "low": []
+    },
+    "still-800-order-strong": {
+      "before": {
+        "n": 32,
+        "pixels": 9537,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "after": {
+        "n": 32,
+        "pixels": 9538,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": []
+    },
+    "still-800-note-normal": {
+      "before": {
+        "n": 19,
+        "pixels": 8353,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.63796
+      },
+      "after": {
+        "n": 19,
+        "pixels": 8357,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.63796
+      },
+      "low": []
+    },
+    "still-800-note-strong": {
+      "before": {
+        "n": 19,
+        "pixels": 8320,
+        "misses": 0,
+        "below": 0,
+        "minimum": 9.95089
+      },
+      "after": {
+        "n": 19,
+        "pixels": 8322,
+        "misses": 0,
+        "below": 0,
+        "minimum": 9.95089
+      },
+      "low": []
+    },
+    "still-1366-order-normal": {
+      "before": {
+        "n": 46,
+        "pixels": 13410,
+        "misses": 2,
+        "below": 250,
+        "minimum": 3.33468
+      },
+      "after": {
+        "n": 46,
+        "pixels": 13411,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.12142
+      },
+      "low": [
+        [
+          "Undo",
+          995,
+          680,
+          3.34028,
+          5.50998
+        ],
+        [
+          "U",
+          1038,
+          682,
+          3.33468,
+          5.50073
+        ]
+      ]
+    },
+    "still-1366-order-strong": {
+      "before": {
+        "n": 46,
+        "pixels": 13350,
+        "misses": 2,
+        "below": 247,
+        "minimum": 4.26141
+      },
+      "after": {
+        "n": 46,
+        "pixels": 13350,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": [
+        [
+          "Undo",
+          988,
+          673,
+          4.26141,
+          7.02943
+        ],
+        [
+          "U",
+          1037,
+          675,
+          4.26141,
+          7.02943
+        ]
+      ]
+    },
+    "still-1366-note-normal": {
+      "before": {
+        "n": 25,
+        "pixels": 12250,
+        "misses": 2,
+        "below": 206,
+        "minimum": 3.15603
+      },
+      "after": {
+        "n": 25,
+        "pixels": 12251,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.20604
+      },
+      "low": [
+        [
+          "Hint",
+          1245,
+          682,
+          3.21723,
+          5.30699
+        ],
+        [
+          "H",
+          1262,
+          676,
+          3.15603,
+          5.20604
+        ]
+      ]
+    },
+    "still-1366-note-strong": {
+      "before": {
+        "n": 25,
+        "pixels": 12203,
+        "misses": 2,
+        "below": 205,
+        "minimum": 4.26141
+      },
+      "after": {
+        "n": 25,
+        "pixels": 12203,
+        "misses": 0,
+        "below": 0,
+        "minimum": 7.02943
+      },
+      "low": [
+        [
+          "Hint",
+          1221,
+          673,
+          4.26141,
+          7.02943
+        ],
+        [
+          "H",
+          1262,
+          675,
+          4.26141,
+          7.02943
+        ]
+      ]
+    },
+    "still-1920-order-normal": {
+      "before": {
+        "n": 46,
+        "pixels": 19283,
+        "misses": 2,
+        "below": 361,
+        "minimum": 3.30512
+      },
+      "after": {
+        "n": 46,
+        "pixels": 19284,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.0729
+      },
+      "low": [
+        [
+          "Undo",
+          1480,
+          924,
+          3.33468,
+          5.50073
+        ],
+        [
+          "U",
+          1517,
+          926,
+          3.30512,
+          5.45197
+        ]
+      ]
+    },
+    "still-1920-order-strong": {
+      "before": {
+        "n": 46,
+        "pixels": 19214,
+        "misses": 2,
+        "below": 355,
+        "minimum": 4.26141
+      },
+      "after": {
+        "n": 46,
+        "pixels": 19214,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": [
+        [
+          "Undo",
+          1448,
+          920,
+          4.26141,
+          7.02943
+        ],
+        [
+          "U",
+          1509,
+          921,
+          4.26141,
+          7.02943
+        ]
+      ]
+    },
+    "still-1920-note-normal": {
+      "before": {
+        "n": 25,
+        "pixels": 17580,
+        "misses": 2,
+        "below": 293,
+        "minimum": 3.15776
+      },
+      "after": {
+        "n": 25,
+        "pixels": 17580,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.20889
+      },
+      "low": [
+        [
+          "Hint",
+          1752,
+          928,
+          3.18654,
+          5.25636
+        ],
+        [
+          "H",
+          1788,
+          925,
+          3.15776,
+          5.20889
+        ]
+      ]
+    },
+    "still-1920-note-strong": {
+      "before": {
+        "n": 25,
+        "pixels": 17527,
+        "misses": 2,
+        "below": 293,
+        "minimum": 4.26141
+      },
+      "after": {
+        "n": 25,
+        "pixels": 17527,
+        "misses": 0,
+        "below": 0,
+        "minimum": 7.02943
+      },
+      "low": [
+        [
+          "Hint",
+          1747,
+          919,
+          4.26141,
+          7.02943
+        ],
+        [
+          "H",
+          1784,
+          921,
+          4.26141,
+          7.02943
+        ]
+      ]
+    },
+    "live-320-order-normal": {
+      "before": {
+        "n": 31,
+        "pixels": 7764,
+        "misses": 1,
+        "below": 10,
+        "minimum": 2.96238
+      },
+      "after": {
+        "n": 31,
+        "pixels": 7771,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.22113
+      },
+      "low": [
+        [
+          "Choose one garnish",
+          98,
+          136,
+          2.96238,
+          5.88065
+        ]
+      ]
+    },
+    "live-320-order-strong": {
+      "before": {
+        "n": 31,
+        "pixels": 7741,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "after": {
+        "n": 31,
+        "pixels": 7779,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": []
+    },
+    "live-320-pour-normal": {
+      "before": {
+        "n": 23,
+        "pixels": 6219,
+        "misses": 1,
+        "below": 4,
+        "minimum": 3.90125
+      },
+      "after": {
+        "n": 27,
+        "pixels": 6913,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.21535
+      },
+      "low": [
+        [
+          "Pouring Yuja",
+          182,
+          136,
+          3.90125,
+          5.76224
+        ]
+      ]
+    },
+    "live-320-pour-strong": {
+      "before": {
+        "n": 23,
+        "pixels": 6211,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "after": {
+        "n": 27,
+        "pixels": 6929,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": []
+    },
+    "live-320-note-normal": {
+      "before": {
+        "n": 18,
+        "pixels": 7084,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.29869
+      },
+      "after": {
+        "n": 18,
+        "pixels": 7087,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.69638
+      },
+      "low": []
+    },
+    "live-320-note-strong": {
+      "before": {
+        "n": 18,
+        "pixels": 7055,
+        "misses": 0,
+        "below": 0,
+        "minimum": 9.95089
+      },
+      "after": {
+        "n": 18,
+        "pixels": 7084,
+        "misses": 0,
+        "below": 0,
+        "minimum": 9.95089
+      },
+      "low": []
+    },
+    "live-390-order-normal": {
+      "before": {
+        "n": 31,
+        "pixels": 8650,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.22518
+      },
+      "after": {
+        "n": 31,
+        "pixels": 8688,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.22518
+      },
+      "low": []
+    },
+    "live-390-order-strong": {
+      "before": {
+        "n": 31,
+        "pixels": 8607,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "after": {
+        "n": 31,
+        "pixels": 8647,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": []
+    },
+    "live-390-pour-normal": {
+      "before": {
+        "n": 23,
+        "pixels": 6994,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.0674
+      },
+      "after": {
+        "n": 27,
+        "pixels": 7697,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.22518
+      },
+      "low": []
+    },
+    "live-390-pour-strong": {
+      "before": {
+        "n": 23,
+        "pixels": 6997,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "after": {
+        "n": 27,
+        "pixels": 7722,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": []
+    },
+    "live-390-note-normal": {
+      "before": {
+        "n": 18,
+        "pixels": 7935,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.65271
+      },
+      "after": {
+        "n": 18,
+        "pixels": 7974,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.65271
+      },
+      "low": []
+    },
+    "live-390-note-strong": {
+      "before": {
+        "n": 18,
+        "pixels": 7885,
+        "misses": 0,
+        "below": 0,
+        "minimum": 9.95089
+      },
+      "after": {
+        "n": 18,
+        "pixels": 7920,
+        "misses": 0,
+        "below": 0,
+        "minimum": 9.95089
+      },
+      "low": []
+    },
+    "live-740-order-normal": {
+      "before": {
+        "n": 31,
+        "pixels": 7758,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.21098
+      },
+      "after": {
+        "n": 31,
+        "pixels": 7763,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.21098
+      },
+      "low": []
+    },
+    "live-740-order-strong": {
+      "before": {
+        "n": 31,
+        "pixels": 7718,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "after": {
+        "n": 31,
+        "pixels": 7742,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": []
+    },
+    "live-740-pour-normal": {
+      "before": {
+        "n": 23,
+        "pixels": 6230,
+        "misses": 1,
+        "below": 105,
+        "minimum": 3.22638
+      },
+      "after": {
+        "n": 27,
+        "pixels": 6916,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.21098
+      },
+      "low": [
+        [
+          "Yuja House",
+          106,
+          37,
+          3.22638,
+          6.28387
+        ]
+      ]
+    },
+    "live-740-pour-strong": {
+      "before": {
+        "n": 23,
+        "pixels": 6219,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "after": {
+        "n": 27,
+        "pixels": 6924,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": []
+    },
+    "live-740-note-normal": {
+      "before": {
+        "n": 18,
+        "pixels": 7136,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.16238
+      },
+      "after": {
+        "n": 18,
+        "pixels": 7142,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.37384
+      },
+      "low": []
+    },
+    "live-740-note-strong": {
+      "before": {
+        "n": 18,
+        "pixels": 7097,
+        "misses": 0,
+        "below": 0,
+        "minimum": 9.95089
+      },
+      "after": {
+        "n": 18,
+        "pixels": 7124,
+        "misses": 0,
+        "below": 0,
+        "minimum": 9.95089
+      },
+      "low": []
+    },
+    "live-800-order-normal": {
+      "before": {
+        "n": 31,
+        "pixels": 9194,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.12213
+      },
+      "after": {
+        "n": 31,
+        "pixels": 9203,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.12213
+      },
+      "low": []
+    },
+    "live-800-order-strong": {
+      "before": {
+        "n": 31,
+        "pixels": 9111,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "after": {
+        "n": 31,
+        "pixels": 9164,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": []
+    },
+    "live-800-pour-normal": {
+      "before": {
+        "n": 23,
+        "pixels": 7597,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.12213
+      },
+      "after": {
+        "n": 27,
+        "pixels": 8313,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.12213
+      },
+      "low": []
+    },
+    "live-800-pour-strong": {
+      "before": {
+        "n": 23,
+        "pixels": 7521,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "after": {
+        "n": 27,
+        "pixels": 8291,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": []
+    },
+    "live-800-note-normal": {
+      "before": {
+        "n": 18,
+        "pixels": 7957,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.63796
+      },
+      "after": {
+        "n": 18,
+        "pixels": 7962,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.63796
+      },
+      "low": []
+    },
+    "live-800-note-strong": {
+      "before": {
+        "n": 18,
+        "pixels": 7885,
+        "misses": 0,
+        "below": 0,
+        "minimum": 9.95089
+      },
+      "after": {
+        "n": 18,
+        "pixels": 7933,
+        "misses": 0,
+        "below": 0,
+        "minimum": 9.95089
+      },
+      "low": []
+    },
+    "live-1366-order-normal": {
+      "before": {
+        "n": 45,
+        "pixels": 12930,
+        "misses": 2,
+        "below": 253,
+        "minimum": 3.33468
+      },
+      "after": {
+        "n": 45,
+        "pixels": 12935,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.12142
+      },
+      "low": [
+        [
+          "Undo",
+          995,
+          680,
+          3.34028,
+          5.50998
+        ],
+        [
+          "U",
+          1038,
+          682,
+          3.33468,
+          5.50073
+        ]
+      ]
+    },
+    "live-1366-order-strong": {
+      "before": {
+        "n": 45,
+        "pixels": 12834,
+        "misses": 2,
+        "below": 248,
+        "minimum": 4.26141
+      },
+      "after": {
+        "n": 45,
+        "pixels": 12883,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": [
+        [
+          "Undo",
+          988,
+          673,
+          4.26141,
+          7.02943
+        ],
+        [
+          "U",
+          1037,
+          675,
+          4.26141,
+          7.02943
+        ]
+      ]
+    },
+    "live-1366-pour-normal": {
+      "before": {
+        "n": 34,
+        "pixels": 10746,
+        "misses": 3,
+        "below": 216,
+        "minimum": 3.15603
+      },
+      "after": {
+        "n": 38,
+        "pixels": 11631,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.12142
+      },
+      "low": [
+        [
+          "Yuja House",
+          271,
+          59,
+          4.06609,
+          8.30858
+        ],
+        [
+          "Hint",
+          1245,
+          682,
+          3.21723,
+          5.30699
+        ],
+        [
+          "H",
+          1262,
+          676,
+          3.15603,
+          5.20604
+        ]
+      ]
+    },
+    "live-1366-pour-strong": {
+      "before": {
+        "n": 34,
+        "pixels": 10717,
+        "misses": 2,
+        "below": 206,
+        "minimum": 4.26141
+      },
+      "after": {
+        "n": 38,
+        "pixels": 11648,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": [
+        [
+          "Hint",
+          1221,
+          673,
+          4.26141,
+          7.02943
+        ],
+        [
+          "H",
+          1262,
+          675,
+          4.26141,
+          7.02943
+        ]
+      ]
+    },
+    "live-1366-note-normal": {
+      "before": {
+        "n": 24,
+        "pixels": 11739,
+        "misses": 2,
+        "below": 206,
+        "minimum": 3.15603
+      },
+      "after": {
+        "n": 24,
+        "pixels": 11742,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.20604
+      },
+      "low": [
+        [
+          "Hint",
+          1245,
+          682,
+          3.21723,
+          5.30699
+        ],
+        [
+          "H",
+          1262,
+          676,
+          3.15603,
+          5.20604
+        ]
+      ]
+    },
+    "live-1366-note-strong": {
+      "before": {
+        "n": 24,
+        "pixels": 11648,
+        "misses": 2,
+        "below": 206,
+        "minimum": 4.26141
+      },
+      "after": {
+        "n": 24,
+        "pixels": 11693,
+        "misses": 0,
+        "below": 0,
+        "minimum": 7.02943
+      },
+      "low": [
+        [
+          "Hint",
+          1221,
+          673,
+          4.26141,
+          7.02943
+        ],
+        [
+          "H",
+          1262,
+          675,
+          4.26141,
+          7.02943
+        ]
+      ]
+    },
+    "live-1920-order-normal": {
+      "before": {
+        "n": 45,
+        "pixels": 18826,
+        "misses": 2,
+        "below": 364,
+        "minimum": 3.30512
+      },
+      "after": {
+        "n": 45,
+        "pixels": 18841,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.0729
+      },
+      "low": [
+        [
+          "Undo",
+          1480,
+          924,
+          3.33468,
+          5.50073
+        ],
+        [
+          "U",
+          1517,
+          926,
+          3.30512,
+          5.45197
+        ]
+      ]
+    },
+    "live-1920-order-strong": {
+      "before": {
+        "n": 45,
+        "pixels": 18736,
+        "misses": 2,
+        "below": 358,
+        "minimum": 4.26141
+      },
+      "after": {
+        "n": 45,
+        "pixels": 18763,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": [
+        [
+          "Undo",
+          1448,
+          920,
+          4.26141,
+          7.02943
+        ],
+        [
+          "U",
+          1509,
+          921,
+          4.26141,
+          7.02943
+        ]
+      ]
+    },
+    "live-1920-pour-normal": {
+      "before": {
+        "n": 34,
+        "pixels": 15773,
+        "misses": 2,
+        "below": 308,
+        "minimum": 3.15776
+      },
+      "after": {
+        "n": 38,
+        "pixels": 17038,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.0729
+      },
+      "low": [
+        [
+          "Hint",
+          1752,
+          928,
+          3.18654,
+          5.25636
+        ],
+        [
+          "H",
+          1788,
+          925,
+          3.15776,
+          5.20889
+        ]
+      ]
+    },
+    "live-1920-pour-strong": {
+      "before": {
+        "n": 34,
+        "pixels": 15694,
+        "misses": 2,
+        "below": 293,
+        "minimum": 4.26141
+      },
+      "after": {
+        "n": 38,
+        "pixels": 17017,
+        "misses": 0,
+        "below": 0,
+        "minimum": 6.65173
+      },
+      "low": [
+        [
+          "Hint",
+          1747,
+          919,
+          4.26141,
+          7.02943
+        ],
+        [
+          "H",
+          1784,
+          921,
+          4.26141,
+          7.02943
+        ]
+      ]
+    },
+    "live-1920-note-normal": {
+      "before": {
+        "n": 24,
+        "pixels": 17091,
+        "misses": 2,
+        "below": 308,
+        "minimum": 3.15776
+      },
+      "after": {
+        "n": 24,
+        "pixels": 17104,
+        "misses": 0,
+        "below": 0,
+        "minimum": 5.20889
+      },
+      "low": [
+        [
+          "Hint",
+          1752,
+          928,
+          3.18654,
+          5.25636
+        ],
+        [
+          "H",
+          1788,
+          925,
+          3.15776,
+          5.20889
+        ]
+      ]
+    },
+    "live-1920-note-strong": {
+      "before": {
+        "n": 24,
+        "pixels": 17009,
+        "misses": 2,
+        "below": 293,
+        "minimum": 4.26141
+      },
+      "after": {
+        "n": 24,
+        "pixels": 17034,
+        "misses": 0,
+        "below": 0,
+        "minimum": 7.02943
+      },
+      "low": [
+        [
+          "Hint",
+          1747,
+          919,
+          4.26141,
+          7.02943
+        ],
+        [
+          "H",
+          1784,
+          921,
+          4.26141,
+          7.02943
+        ]
+      ]
+    }
+  }
+}

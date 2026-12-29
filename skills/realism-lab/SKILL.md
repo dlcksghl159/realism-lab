@@ -29,6 +29,7 @@ Load only what the task needs. Each link opens an offline guide. Follow the proj
 | The action feels late or repeats | Follow one press across a tick, pause and retry. | [Input and remapping](references/controls.md) · [Movement](references/play.md#movement-and-collision) |
 | A model looks weightless or its wheels slide | Fit the supports, inspect the tightest bend and check the actual contact geometry. | [Miniatures and linked motion](references/miniatures.md) |
 | A tap opens the wrong item | Check the visible region, candidate order, intended action on a gap and the pose at input. | [Picking and drag](references/selection.md) · [Visible IDs](references/visible.md) |
+| A player cannot reach an action or loses context | Trace the whole trip with their input, including failure, recovery and changing settings. | [Accessible play and switch input](references/access.md) |
 | The view hides the goal or the menu traps focus | Repeat the return trip with the narrowest display and one input device at a time. | [Camera](references/camera.md) · [Scene readability](references/clarity.md) · [HUD](references/hud.md) · [Menus](references/menus.md) · [Localization](references/locale.md) |
 | A swing misses, hits twice or beats a guard | Compare the moving shapes, then the time and order of damage. | [Contact query](references/impact.md) · [Combat rules](references/strike.md) · [Impact and hitstop](references/feedback.md) |
 | A footfall, sound, haptic or particle effect repeats or disappears | Check the interval between updates and which animation owns the cue. | [Animation events and audio clocks](references/markers.md) |
@@ -37,7 +38,7 @@ Load only what the task needs. Each link opens an offline guide. Follow the proj
 | A character slides or loses footing | Track a planted point in its support's local coordinates. | [Contact](references/contact.md) · [Stride and wall response](references/stride.md) · [Platforms](references/platforms.md) |
 | A wrist folds or a hand drifts | Check the elbow, socket and prop on a quick reversal. | [Grip and secondary motion](references/animation.md) |
 | A moving part clips or drifts | Inspect attachment points between keys and after import. | [Clearance](references/clearance.md) · [Animation export](references/keys.md) · [Compare imports](references/transfer.md) · [Lost turns](references/linear.md) · [Skinned meshes](references/skin.md) |
-| A scene feels weightless or too clean | Establish scale and grounding. Move a light across one surface. | [Space and light](references/space.md) · [PBR and glTF](references/surface.md) · [Water and weather](references/environment.md) · [Reflections](references/mirror.md) |
+| A scene feels weightless or too clean | Establish scale and grounding. Move a light across one surface. | [Space and light](references/space.md) · [PBR and glTF](references/surface.md) · [Pouring liquids](references/pouring.md) · [Water and weather](references/environment.md) · [Reflections](references/mirror.md) |
 | The still looks good but motion breaks | Check a reversal, a change in distance and a newly revealed edge. | [Geometry and LOD](references/geometry.md) · [Temporal artifacts](references/temporal.md) · [Measurement](references/evidence.md) |
 
 ## Make and test the change

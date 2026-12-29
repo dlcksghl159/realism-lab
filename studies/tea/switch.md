@@ -1,0 +1,26 @@
+# Four shifts with one button
+
+[Play in still view](https://dlcksghl159.github.io/realism-lab/tea/?day=1&scan&still) · [Try live 3D](https://dlcksghl159.github.io/realism-lab/tea/?day=1&scan) · [Use the method in another game](../../skills/realism-lab/references/access.md)
+
+Wait for the double outline. Tap Space, Enter or the primary button on a standard mapped gamepad. Release to make another choice. Select a garnish to preview it, then choose Pour to spend it. The selected dish has its own rim, separate from the moving outline. You can wait for the outline to come back. Missing a lap spends nothing.
+
+## Try it
+
+- On the first day choose Bloom and pour. Open the book or read the shortage. Undo the cup. Choose Yuja this time.
+- Open the menu, choose **Table settings**, then change **Time per item**. The four intervals are 1, 1.75, 2.5 and 4 seconds. A new context also has a 350 ms settling time. We chose those options for this prototype. Individual needs differ.
+- The link remembers the mode and speed. `?scan=4` starts the slowest option. Turning off the mode takes a separate confirmation. The puzzle also works without automatic scanning. Leave it off if your own assistive software already handles item scanning.
+- Tab pauses scanning for manual navigation. Click, tap or press Escape to resume. Letter and number shortcuts have their own setting. Use the book to read all requests, including in the experimental mode with future orders covered.
+
+## What we exercised
+
+[An automated trip](../../tests/house.mjs) runs in Chromium, Firefox and WebKit using a 320 × 568 viewport. Test time moves to a command but the test never assigns focus. Each press acts on a real focused button, checked for visibility, hit testing and identity. **81 Space activations** include the book, a mistake, holding and repeating Space on a pour, undo, a hint, changing speed, declining to turn the mode off, all four successful days, inspecting four keepsakes and reaching practice. These are one scripted route and its deliberate detours. The count is neither a lower bound nor the number of steps a person would take.
+
+The suite also tests an attempted input on return from a simulated interruption, menu replacement, a typed number field, disabling shortcuts, reloading and a synthetic standard gamepad. The 3D test covers the live pour, pause and restoration separately. [Clock tests](../../tests/scan.mjs) exercise 448,800 sampled updates at ten refresh rates and four intervals plus simultaneous holds, lost contexts and long gaps. The [focus implementation](../../web/tea/switch.js) checks the current button before dispatch. The [portable clock](../../skills/realism-lab/scripts/scan.mjs) knows only the ordered commands, time and held sources.
+
+At the smallest width the upcoming guests were represented visually by pictures. The names had disappeared from the accessibility tree. A dedicated text equivalent now carries the name and complete request. Visible dish labels precede the counts and details in reading order. We checked the exposed names in browser snapshots. A local axe-core 4.14.1 pass in Chromium across eight views at 320 × 568 and 1366 × 768 found mismatches between printed and accessible labels before the change. The retest reported no violations in those views and left color contrast for [separate investigation](lettering.md).
+
+## What remains open
+
+The single-button path covers solving, undo, hints, story selection and practice. Typing an arbitrary table number, following external links, direct manipulation of the 3D camera and continuous scrub values still use their normal inputs. A physical switch, system scanning, speech input, controller firmware, a mobile device, screen readers and comfort over a session need tests with people and their actual setups. Keyboard automation cannot establish accessible play for everyone.
+
+For a session, ask the player to set their own pace, take a break whenever they want and find a way back after an error. Record missed targets and the cost of an extra lap separately from puzzle mistakes. Invite them to compare a predictable loop with groups. [Study the effect of hidden clues](README.md) separately from changing the control method.

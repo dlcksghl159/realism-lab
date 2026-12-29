@@ -6,16 +6,16 @@ export function save(s,opts,stamps,recent=[],pages=[]){
   return JSON.stringify({
     day:days.indexOf(s.deal)+1,seed:s.deal.seed,orders:s.log,
     ready:s.phase==='order',pick:s.pick,seenHint:s.seenHint,
-    contrast:opts.contrast,still:opts.still,fixed:opts.fixed,fast:opts.fast,clues:opts.clues,stamps:[...stamps],recent,pages
+    shortcuts:opts.shortcuts,contrast:opts.contrast,still:opts.still,fixed:opts.fixed,fast:opts.fast,clues:opts.clues,stamps:[...stamps],recent,pages
   })
 }
 export function restore(raw,reduced){
-  const defaults={fixed:reduced,fast:false,still:false,contrast:false,clues:'full',sound:false,pad:false}
+  const defaults={fixed:reduced,fast:false,still:false,contrast:false,shortcuts:true,clues:'full',sound:false,pad:false}
   const empty={s:begin(),opts:defaults,stamps:new Set()}
   if(!raw)return empty
   try{
     const d=JSON.parse(raw)
-    const opts={...defaults,fixed:reduced||d.fixed===true,fast:d.fast===true,contrast:d.contrast===true,still:d.still===true,
+    const opts={...defaults,fixed:reduced||d.fixed===true,fast:d.fast===true,contrast:d.contrast===true,shortcuts:d.shortcuts!==false,still:d.still===true,
       clues:['full','next','covered'].includes(d.clues)?d.clues:'full'}
     const stamps=new Set(d.stamps.filter(k=>Number.isInteger(k)&&k>=1&&k<=days.length))
     const deal=d.seed?shuffle(d.seed):(Number.isInteger(d.day)&&days[d.day-1])

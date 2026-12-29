@@ -8,7 +8,8 @@
   "scripts": {
     "build:bench": "node web/build-bench.mjs",
     "test:bench": "node web/build-bench.mjs --check && node tests/bench.mjs",
-    "test:tea": "node tests/stock.mjs && node tests/decisions.mjs && node studies/tea/score.mjs --check && python -S studies/tea/verify.py",
+    "test:tea": "node tests/stock.mjs && node tests/decisions.mjs && node studies/tea/score.mjs --check && python -S studies/tea/verify.py && node tests/pour.mjs && node studies/tea/flow.mjs && node tests/orders.mjs && node tests/post.mjs && node tests/morphs.mjs && node tests/variety.mjs && node tests/scan.mjs && node tests/stalls.mjs",
+    "test:house": "node web/build-tea.mjs --check && node tests/house.mjs && node tests/tea-layout.mjs && node tests/mattes.mjs",
     "test:transfer": "node tests/linear.mjs && node tests/recordings.mjs && python -S studies/line/transfer/score.py",
     "build:stock": "node studies/line/transfer/kit.mjs && python -S tools/package_line.py",
     "build:line": "node web/build-line.mjs",

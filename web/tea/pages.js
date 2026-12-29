@@ -4,7 +4,7 @@ import {icon,art,options} from './receipt.js'
 export const titles={
   menu:'Yuja House', post:'Keepsakes', book:'Order book', hint:'A little help',
   help:'How to play', days:'Choose a day', test:'Cover the orders',
-  controls:'Table settings', resume:'Ready to return?', replace:'Start a new round?'
+  stop:'Turn off switch play?', controls:'Table settings', resume:'Ready to return?', replace:'Start a new round?'
 }
 
 const link=(a,text,detail='')=>`<button class="link" data-action="${a}"><span>${text}${detail?'<small>'+detail+'</small>':''}</span>${icon('right')}</button>`
@@ -78,7 +78,12 @@ function settings(opts,status){
     ${toggle('fixed','Still camera',opts.fixed)}
     ${toggle('fast','Skip pouring motion',opts.fast)}
     ${toggle('contrast','High contrast',!!opts.contrast)}
+    ${toggle('shortcuts','Letter and number keys',opts.shortcuts)}
+    ${toggle('scan','Single switch',opts.scan)}
+    ${opts.scan?'<button class="link setting" data-action="rate">Time per item<span>'+opts.rate+' s</span></button>':''}
     ${toggle('still','Use still pictures',status==='still')}</div>
+    <p class="footnote">With Single switch on, wait for the double outline. Press Space, Enter or gamepad A once to choose. Release before choosing again. The scan loops and waits while you hold. Tab pauses it for manual navigation. Click, tap or use Escape to resume.</p>
+    <p class="footnote">This page’s link keeps switch play and its speed. You can also open <a href="?scan">the switch edition</a> directly.</p>
     <p class="footnote">The still view uses less graphics power. The same orders and stock rules apply. Changing the view keeps your place.</p>
     <p class="footnote">This browser remembers your day and display choices when local storage is available. Sound starts off each visit.</p>
     ${close()}`
@@ -94,6 +99,7 @@ function guide(){
     <p>In practice, each set of 16 numbered tables uses a different opening pattern each time. Direct links and random tables are separate. You can switch between them in Choose a day.</p>
     <table><thead><tr><th>Action</th><th>Keyboard</th><th>Gamepad</th></tr></thead>
     <tbody>${keys.map(row=>'<tr>'+row.map(key=>'<td>'+key+'</td>').join('')+'</tr>').join('')}</tbody></table>
+    <p class="footnote">Single switch play is in Table settings. With letter and number keys off, use Tab and Enter for the same actions.</p>
     <p class="footnote">Use Tab to focus a control and Enter to activate it. In a menu use the D-pad and A, with B to return. Your gamepad needs a standard browser mapping.</p>${close('Got it')}`
 }
 
@@ -106,6 +112,7 @@ export function pageBody(panel,{s,opts,stamps,status,recent,pages}){
     case 'test':return experiment(s,opts)
     case 'days':return calendar(s,stamps,recent)
     case 'controls':return settings(opts,status)
+    case 'stop':return `<p>To play again with one button, turn Single switch on in Table settings or open the switch edition.</p>${link('back-scan','Keep scanning')}<button class="action" data-action="stop-scan">Turn off</button>`
     case 'replace':return `<p>This will replace the cups on your current table. Finished days stay in your collection.</p><button class="action" data-action="confirm">Start the round</button>${link('close','Keep this table')}`
     case 'resume':return `<p>The pour is paused. Continue from this moment or serve the cup right away.</p>${close('Resume pour')}${link('finish','Finish pouring')}`
     default:return `<p class="signature">${s.deal.name} · ${s.log.length} of ${s.deal.queue.length} cups served</p>

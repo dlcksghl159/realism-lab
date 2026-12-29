@@ -224,3 +224,17 @@ body.contrast{--ink:#17130e;--paper:#fffbee;--green:#043f2c;--muted:#3d2717}
 .trinket{filter:drop-shadow(0 4px 5px #945c2933)}
 .emptySlot{color:#b18650;border:1px dashed;border-radius:50%;display:grid;place-items:center}
 .emptySlot svg{width:40%;height:40%;stroke-width:1.1}
+/* A light and a dark edge stay distinct on paper, wood and glazed dishes. */
+.shortcuts-off:not([data-input=gamepad]) :is(.tools,.dish) kbd,.switches :is(.tools,.dish) kbd{display:none}
+body.switches #game button.scanned{
+  outline:3px solid #fff5cd;outline-offset:0;box-shadow:0 0 0 6px #072e29,0 0 0 8px #ffcc69;
+  transition:none;position:relative;z-index:2
+}
+body.switches #page button.scanned,body.switches #order button.scanned{
+  outline:3px solid #083e35;outline-offset:1px;box-shadow:0 0 0 7px #ffe097
+}
+body.switches .dish{border-radius:16px}
+body.switches #dishes h2:before,body.switches #dishes h2:after{width:1.2em}
+@media(forced-colors:active){
+  body.switches #game button.scanned{outline:4px double Highlight;outline-offset:3px}
+}

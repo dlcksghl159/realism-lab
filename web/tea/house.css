@@ -47,7 +47,7 @@ body[data-input=touch] kbd{display:none}
  linear-gradient(to bottom,#130b07ba 0%,transparent 19%,transparent 58%,#1309054a 70%,#130705da 101%),
  linear-gradient(to left,#15080355,transparent 36%)}
 #masthead{position:absolute;inset:var(--nav) var(--rim) auto;display:flex;justify-content:space-between;align-items:center;z-index:1;pointer-events:none}
-h1{display:flex;gap:.36em;align-items:center;font:550 clamp(29px,2.57vw,45px)/1.14 var(--serif);letter-spacing:-.042em;color:#fff5db;text-shadow:0 2px 14px #12080494}
+h1{display:flex;gap:.36em;align-items:center;font:550 clamp(29px,2.57vw,45px)/1.14 var(--serif);letter-spacing:-.042em;color:#fff5db;text-shadow:0 0 2px #130804df,0 2px 4px #140702cd,0 2px 14px #12080494}
 h1 img{width:1.28em;height:1.28em;filter:drop-shadow(0 2px 6px #1b0e054d);transform:rotate(-5deg)}
 nav{display:flex;align-items:center;gap:12px;pointer-events:auto}
 .coin{width:clamp(44px,5.6svh,54px);aspect-ratio:1;border-radius:50%;color:#fff6e3;background:#21130c9e;border:1px solid #f5d39e62;box-shadow:0 3px 8px #29110931;font-size:18px;backdrop-filter:blur(6px)}
@@ -55,7 +55,7 @@ nav{display:flex;align-items:center;gap:12px;pointer-events:auto}
 #centerpiece{position:absolute;inset:auto calc(var(--rim) + var(--paperWidth)) max(3.8svh,22px) var(--rim);display:flex;flex-direction:column;gap:14px;align-items:center;pointer-events:none}
 #mediaNote{font-size:14px;line-height:1.4;border-radius:14px;padding:5px 13px;color:#fff2d7;background:#26140cd6;pointer-events:auto}
 #dishes{pointer-events:auto;display:flex;align-items:center;flex-direction:column;text-align:center;gap:clamp(12px,1.97svh,21px);text-shadow:0 1px 5px #0008}
-#dishes h2{font:600 clamp(15px,1.17vw,20px)/1.32 Instrument,sans-serif;letter-spacing:.014em;display:flex;gap:15px;align-items:center;text-shadow:0 2px 8px #000,0 2px 4px #1206059c}
+#dishes h2{font:600 clamp(15px,1.17vw,20px)/1.32 Instrument,sans-serif;letter-spacing:.014em;display:flex;gap:15px;align-items:center;text-shadow:0 0 2px #110400ef,0 2px 8px #000,0 2px 4px #1206059c}
 #dishes h2:before,#dishes h2:after{content:"";height:1px;width:3.4em;background:linear-gradient(90deg,transparent,#f4d59a)}
 #dishes h2:after{transform:rotate(180deg)}
 #row{display:flex;align-items:center;gap:clamp(26px,3.2vw,64px)}
@@ -69,7 +69,7 @@ nav{display:flex;align-items:center;gap:12px;pointer-events:auto}
 .dish[aria-pressed=true] .ceramic:after{border-color:#ffde89;outline:1px solid #82521b;outline-offset:2px;box-shadow:0 0 18px #ec991752,inset 0 0 0 3px #a87134}
 .dish[aria-pressed=true]{color:#ffdc94}
 .count{position:absolute;z-index:2;top:-1%;right:-4%;background:var(--paper);color:#442a18;display:grid;place-items:center;width:clamp(26px,2.16vw,34px);aspect-ratio:1;border-radius:50%;border:2px solid #644527;font:650 16px/1 var(--serif);font-variant-numeric:lining-nums;box-shadow:0 3px 4px #28140757}
-.name{display:flex;align-items:center;gap:.42em;font:650 clamp(16px,1.29vw,22px)/1.4 Instrument;text-shadow:0 2px 6px #0e0702,0 1px 2px #0e0702}
+.name{order:1;display:flex;align-items:center;gap:.42em;font:650 clamp(16px,1.29vw,22px)/1.4 Instrument;text-shadow:0 2px 6px #0e0702,0 1px 2px #0e0702}
 .name kbd{background:#120c0887;color:#fbe9c6;border-color:#f8d59882}
 .dish.used img{filter:saturate(.3) brightness(.58)}
 .dish.used .count{background:#472218;color:#fff3d7;border-color:#d0a776}
@@ -98,7 +98,9 @@ nav{display:flex;align-items:center;gap:12px;pointer-events:auto}
 .sequence h3{font:700 .77em/1.2 Instrument;text-transform:uppercase;letter-spacing:.112em;color:#755434}
 .quiet{color:#3c4a32;font-weight:650;min-height:44px;padding-inline:.23em;font-size:.945em}
 .quiet:not(:disabled):hover{color:var(--red);text-decoration:underline;text-underline-offset:.31em}
-.quiet:disabled{color:#887560}
+.quiet:disabled{color:#67533f}
+.quiet:disabled kbd{border-style:dashed}
+.tools .quiet:disabled{border-style:dashed}
 #book{font-size:.87em;text-decoration:underline;text-underline-offset:.21em}
 /* Promote only the small region where the guest list changes into a letter. */
 #queue{transform:translateZ(0);display:flex;flex-direction:column;justify-content:center;gap:.48em;list-style:none;flex:1;min-height:0}
@@ -134,7 +136,7 @@ nav{display:flex;align-items:center;gap:12px;pointer-events:auto}
 #queue .message{font:500 1.26em/1.5 var(--serif);color:#553b25;display:block;max-height:none;flex:0 1 auto;text-wrap:pretty}
 #queue .message strong{display:block;color:var(--green);margin-bottom:.5em}
 #game:not([data-phase=order]) .dish{cursor:default}
-#game[data-phase=pour] .dish:not([aria-pressed=true]){opacity:.65}
+#game[data-phase=pour] .dish:not([aria-pressed=true]) img{opacity:.65}
 #game:not([data-phase=order]) .ceramic{transform:none}
 #game:not([data-phase=order]) .name kbd{visibility:hidden}
 @media(min-aspect-ratio:21/10) and (min-width:1500px){

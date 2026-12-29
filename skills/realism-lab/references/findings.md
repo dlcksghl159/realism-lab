@@ -2,6 +2,10 @@
 
 These are prior studies in [Realism Lab](https://github.com/dlcksghl159/realism-lab/tree/main/studies). Do not present them as measurements of the current project. Use them to choose a test or a stopping condition.
 
+## A label can fail when the camera moves
+
+In [Yuja House](https://dlcksghl159.github.io/realism-lab/tea/), a heading crossed pale pottery. The minimum intended-ink contrast under its sampled strokes reached 2.96. A short shadow helped retain the ceramics. Changing the appearance of inactive commands and fading only the dish image also kept the counts readable. In [60 pairs of captures](https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/lettering.md), 44 of 1,680 matched label occurrences initially missed the internal 4.5 target. None missed it after the changes. These [pixel checks](hud.md) say little about [whether someone can reach the next task](access.md).
+
 ## A smaller clip can keep the better motion
 
 At 60 Hz in Godot 4.8, two edits of [the same locomotive](https://dlcksghl159.github.io/realism-lab/bench/?camera=piston) retained 311 or 618 keys. One opened a 1.253 mm gap. The second kept two event times and quarter turns on constant-speed wheels. Its ten joint offsets stayed under 0.006 mm in 737 samples. The intact clip had 854 keys. A four-interval wheel in the **source file** also passed a browser trial, yet missed the rim by 0.177 mm in Blender 4.5.11 LTS. [Check imported motion](transfer.md) at an off-axis point, using [separate tests for rotation](keys.md) and [linear position](linear.md).

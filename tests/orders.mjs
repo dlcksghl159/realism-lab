@@ -6,7 +6,7 @@ import {gamepad} from '../web/tea/pad.mjs'
 import {length} from '../web/tea/ritual.mjs'
 
 const {deepEqual:eq,equal:is}=assert
-const display={fixed:true,fast:true,clues:'next',sound:true,pad:true,contrast:true,still:false}
+const display={fixed:true,fast:true,shortcuts:false,clues:'next',sound:true,pad:true,contrast:true,still:false}
 const visits=new Set([2,4])
 let checked=0,wins=0,shorts=0,invalid=0,bookmarks=0
 function roundTrip(s,want=s){
@@ -101,6 +101,11 @@ for(const n of seeds){
   visit({...open,seenHint:true})
 }
 const template=JSON.parse(save(begin(),display,visits))
+const legacy={...template}
+delete legacy.shortcuts
+is(restore(JSON.stringify(legacy),false).opts.shortcuts,true)
+is(restore(JSON.stringify({...legacy,shortcuts:'false'}),false).opts.shortcuts,true)
+is(restore(JSON.stringify(template),false).opts.shortcuts,false)
 for(const value of [null,'junk','{}','[]',...[{day:999},{orders:[0,0,2,1,0]},{orders:[2]},
   {orders:[1,0]},{orders:[0,1]},{orders:[0,'0']},{seed:-2},{orders:[null]},{orders:[0,0,0]}]
   .map(x=>JSON.stringify({...template,...x}))]){

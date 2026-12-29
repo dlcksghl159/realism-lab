@@ -22,5 +22,5 @@ export function gamepad(){
     if(commands.length>1)return []
     return commands
   }
-  return {poll,clear}
+  return {poll,clear,get selecting(){return held.has('confirm')}}
 }

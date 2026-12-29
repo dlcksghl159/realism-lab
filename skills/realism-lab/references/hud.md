@@ -83,6 +83,24 @@ Save this as `labels.json` beside the images. Use your own rectangle in capture 
 
 Run `python scripts/hud.py path/to/labels.json --scrim` with NumPy and Pillow. Use flattened 8-bit sRGB PNGs. The tool compares the intended ink with each background pixel under the mask. It reports minimum, first percentile, median, failing pixel count and worst point. Change `--cutoff` from 0.25 to 0.5 and 0.75 to check sensitivity. `--strict` exits with status 1 on any miss. An empty mask is an input error.
 
+For a frozen HTML game, [`captureLabels`](../scripts/mattes.mjs) can prepare the captures from a trusted local Playwright page. Wait for the app, camera, fonts and images. Stop simulation, scroll, hover changes and CSS motion. Use a separate local directory for each run. Store only captures you have permission to keep. The helper captures the **whole viewport** and visible strings even when `scope` selects a small part of it.
+
+```text
+const { captureLabels } = await import('./scripts/mattes.mjs')
+const { writeFile, mkdir } = await import('node:fs/promises')
+const output = 'hud-samples'
+await mkdir(output)
+const { frame, files, issues } = await captureLabels(page, {
+  name: 'first-purchase', scope: 'main', target: 4.5
+})
+for (const [name, bytes] of Object.entries(files))
+  await writeFile(output + '/' + name, bytes)
+await writeFile(output + '/labels.json', JSON.stringify({frames: [frame]}))
+console.log(issues)
+```
+
+Run this in a Node test with an existing `page`. Use `python scripts/hud.py hud-samples/labels.json --scrim`. Choose a scope matching one element. The optional `omit` selector defaults to `.sr,svg,script,style,noscript,template`. The helper walks ordinary DOM text runs, uses their clipping rectangles at device scale and changes only text fill. Check reported exclusions such as grouped opacity. Inspect for obscured, rotated, clipped or overlapping labels and content drawn by pseudo-elements, canvas, SVG or shadow DOM. These need a separate mask. A rejected capture needs a stable page. Identical first and last frames cannot rule out all changes in between. [See a matched comparison and a second test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/lettering.md).
+
 For opaque ink, `scrim` estimates the opacity of a black or white plate to put every sampled background on the same side of the target. A null estimate means that endpoint cannot meet the target. Round up, render again and test another view. Optional label `opacity` assumes sRGB-space blending. For linear blending, HDR, gradient type or outlined text, sample the actual compositor separately.
 
 Use [text contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) and [Xbox text display guidance](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101) to set targets appropriate to the product. A high ratio cannot establish legibility, comfort or compliance. Check line length, exposure time, apparent size at viewing distance and the ability to act before a prompt vanishes.

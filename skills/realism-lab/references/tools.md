@@ -6,6 +6,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | --- | --- | --- |
 | [`scripts/notes.py`](../scripts/notes.py) | [Search local field notes by problem, source or ID](playtest.md#find-a-relevant-test) | None |
 | [`scripts/decisions.mjs`](../scripts/decisions.mjs) | [Find how many deals one policy can win from visible clues](economy.md#check-a-small-decision-tree) | JavaScript module |
+| [`scripts/pour.mjs`](../scripts/pour.mjs) | [Keep emission, flight and fill in step](pouring.md) | JavaScript module |
 | [`scripts/stock.mjs`](../scripts/stock.mjs) · [`stock.gd`](../scripts/stock.gd) | [Explain a shortage when players can choose substitutes](inventory.md#show-a-shortage-a-player-can-check) | JavaScript module or Godot 4 |
 | [`scripts/frame.html`](../scripts/frame.html) | [Inspect two screenshots, their values and contrast](direction.md#compare-screenshots-offline) | Browser, opens offline |
 | [`scripts/pixelgrid.mjs`](../scripts/pixelgrid.mjs) | [Project a moving sprite or fit an integer frame to a display](pixels.md#a-small-calculation) | JavaScript module |
@@ -38,8 +39,10 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/mirror.mjs`](../scripts/mirror.mjs) | [Reflect a camera and crop a planar capture](mirror.md) | JavaScript module, OpenGL clip coordinates |
 | [`scripts/boom.mjs`](../scripts/boom.mjs), [`scripts/lead.mjs`](../scripts/lead.mjs), [`scripts/cover.mjs`](../scripts/cover.mjs) | [Near-plane clearance, recovery and static coverage](camera.md) | JavaScript modules |
 | [`scripts/bearing.gd`](../scripts/bearing.gd), [`scripts/waypoint.gd`](../scripts/waypoint.gd) | [Project and place a direction cue](hud.md#stop-a-waypoint-flipping-near-the-camera) | Godot 4.8, perspective |
+| [`scripts/scan.mjs`](../scripts/scan.mjs) | [Select commands with one switch](access.md#try-the-clock) | JavaScript module |
 | [`scripts/focus.mjs`](../scripts/focus.mjs) | [Directional focus, return paths and stick repeats](menus.md#check-the-graph) | JavaScript module |
 | [`scripts/marker.mjs`](../scripts/marker.mjs) | [Fit a label around other controls](hud.md#place-one-world-marker) | JavaScript module |
+| [`scripts/mattes.mjs`](../scripts/mattes.mjs) | [Prepare frozen DOM text for a contrast check](hud.md#check-the-background-under-the-letters) | Node with a Playwright page |
 | [`scripts/hud.py`](../scripts/hud.py) | [Check contrast under glyphs in captured frames](hud.md#check-the-background-under-the-letters) | NumPy, Pillow |
 | [`scripts/ink.py`](../scripts/ink.py) | [Compare scaled type or icon masks to an area-reduced reference](hud.md#check-the-glyphs-at-display-size) | Pillow |
 | [`scripts/skin_tracks.gd`](../scripts/skin_tracks.gd) | [Rebuild a matching skinned clip at original key times](skin.md#check-a-resampled-skeleton-in-godot) | Godot 4.8 |
