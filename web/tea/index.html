@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yuja House · A tea puzzle by Realism Lab</title>
+<meta name="description" content="Four guests. Four garnishes. Read the orders and give everyone a cup of tea. A little 3D puzzle about what the player gets to see.">
+<meta name="theme-color" content="#24180f">
+<meta property="og:title" content="Yuja House">
+<meta property="og:description" content="Save a garnish for your last guest. A 3D tea puzzle from Realism Lab.">
+<meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/tea/art/house.webp">
+<link rel="icon" type="image/svg+xml" href="seal.svg">
+<link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="house.css">
+</head>
+<body>
+<div hidden><!-- artwork --></div>
+<main id="game">
+  <div id="counter" aria-hidden="true">
+    <img id="still" src="art/house.webp" alt="" fetchpriority="high">
+    <canvas id="table"></canvas>
+  </div>
+  <div id="shade"></div>
+  <header id="masthead">
+    <h1><img width="44" height="44" src="seal.svg" alt="">Yuja House</h1>
+    <nav aria-label="Game controls">
+      <button id="sound" class="coin" data-action="sound" aria-label="Sound" aria-pressed="false" title="Sound (M)"><svg aria-hidden="true"><use href="#i-mute"/></svg></button>
+      <button id="camera" class="coin" data-action="camera" aria-label="Inspect the tea" title="Inspect the tea (V)"><svg aria-hidden="true"><use href="#i-camera"/></svg></button>
+      <button id="menu" class="coin" data-action="menu" aria-label="Game menu" title="Menu (Esc)"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </nav>
+  </header>
+  <div id="centerpiece">
+    <div id="mediaNote" role="status" hidden></div>
+    <section id="dishes" aria-label="Choose one garnish">
+      <h2><span>Choose one garnish</span></h2>
+      <div id="row"></div>
+    </section>
+  </div>
+  <section id="order" aria-label="Today’s orders">
+    <div class="paper">
+      <div class="card">
+        <div class="line"><span id="day"></span><span id="progress"></span></div>
+        <div id="caller"></div>
+        <div id="plan">
+          <div class="sequence"><h3 id="groupName">Next guests</h3>
+          <button type="button" class="quiet" data-action="book" id="book"><svg aria-hidden="true"><use href="#i-book"/></svg>Order book</button></div>
+          <ol id="queue"></ol>
+        </div>
+        <div class="buttons">
+          <p id="instruction">Save enough for everyone.</p>
+          <button id="primary" data-action="primary" class="action"></button>
+          <div class="tools">
+            <button type="button" data-action="undo" class="quiet" id="back" aria-label="Undo" title="Undo (U)"><svg aria-hidden="true"><use href="#i-undo"/></svg>Undo<kbd>U</kbd></button>
+            <span class="rosette" aria-hidden="true"></span>
+            <button type="button" data-action="hint" class="quiet" id="hint" aria-label="Hint" title="Hint (H)"><svg aria-hidden="true"><use href="#i-hint"/></svg>Hint<kbd>H</kbd></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section hidden id="tour" aria-label="Inspect the table"></section>
+  <p id="notice" role="status" class="sr" aria-atomic="true"></p>
+  <div id="toast" hidden></div>
+  <dialog id="page" aria-labelledby="title"></dialog>
+  <noscript>This puzzle uses JavaScript. <a href="../">Return to the lab</a>.</noscript>
+</main>
+<script type="module" src="house.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "sha256": "ff5a4db0ef612cd1ba60214c72cd84b79a70fde42c48365a3088ec5a34e48ba3",
+  "tickRate": 60,
+  "samples": 181,
+  "flowSamples": 78,
+  "vertices": 612,
+  "unit": "mm",
+  "blender": {
+    "version": "4.5.11 LTS",
+    "lip": 0.000045,
+    "lift": 0,
+    "jetRMS": 0.163352,
+    "jetMax": 0.480081
+  },
+  "godot": {
+    "version": "4.8-stable (official)",
+    "lip": 0.00002,
+    "lift": 0,
+    "jetRMS": 0.16335,
+    "jetMax": 0.480081
+  },
+  "vertexGap": 0.006056,
+  "componentGap": 0.0045,
+  "normals": {
+    "before": {
+      "frames": [
+        81,
+        111
+      ],
+      "tested": 17856,
+      "inward": 13609,
+      "mean": -0.430035,
+      "minimum": -1,
+      "ring28at87": -0.99862
+    },
+    "after": {
+      "frames": [
+        81,
+        111
+      ],
+      "tested": 17856,
+      "inward": 0,
+      "mean": 0.999883,
+      "minimum": 0.999585,
+      "ring28at87": 0.999897
+    },
+    "positionChange": 0.000047
+  }
+}

@@ -200,6 +200,7 @@ def jar(center):
         (46, 8),
         (47, 12),
         (47.5, 18),
+        *((47.5,h) for h in (21.4,24,36,48,53,78,91.5,93.8,98.7)),
         (47.5, 101),
         (46.9, 106),
         (46, 109),
@@ -222,7 +223,7 @@ def jar(center):
         sides=336,
         segments=140,
         deform=flute,
-        assign=lambda i: 1 if i in (4, 6, 13) else 2 if i in (5, 12) else 0,
+        assign=lambda i: 1 if i in (4, 6, 22) else 2 if i in (5, 21) else 0,
     )
     k.ring(
         "Caddy lid",

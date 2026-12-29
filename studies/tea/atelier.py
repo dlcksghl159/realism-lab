@@ -29,6 +29,7 @@ def settings():
     parser.add_argument("--window", action="store_true")
     parser.add_argument("--test", action="store_true")
     parser.add_argument("--repeat", action="store_true")
+    parser.add_argument("--pack", action="store_true")
     parser.add_argument("--fit", action="store_true")
     parser.add_argument("--set", action="store_true")
     parser.add_argument("--flat", action="store_true")
@@ -123,6 +124,9 @@ def camera(args):
 
 
 def main(args):
+    if args.pack:
+        args.set = args.live = args.skip = True
+        args.garnish, args.flat, args.light = "yuja", False, 19
     scene = stage(args)
     subject(args)
     illuminate(args)
@@ -136,6 +140,10 @@ def main(args):
         import fit
 
         fit.report()
+    if args.pack:
+        import transfer
+
+        transfer.write()
     if args.save:
         bpy.ops.wm.save_as_mainfile(filepath=str(folder / (args.label + ".blend")))
     if not args.skip:
