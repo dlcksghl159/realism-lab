@@ -81,7 +81,7 @@ export function wetland(renderer, { detail = 1, samples = 4, backing = false } =
   )
   art.add(end)
   const frame = fields.frame.value
-  const spray = wake(light.sun, background.texture, frame)
+  const spray = wake(light.sun, background.texture, frame, fields.bankFit)
   hero.add(...spray.parts)
   camera.layers.enable(2)
   let lake

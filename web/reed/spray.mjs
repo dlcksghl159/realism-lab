@@ -72,7 +72,7 @@ const fragmentShader = `
  varying vec3 n,p;
  uniform sampler2D behind;
  uniform vec3 sun;
- uniform vec2 pixels;
+ uniform vec2 pixels,behindFit;
  void main(){
    vec3 v=normalize(cameraPosition-p);
    vec3 normal=normalize(n);
@@ -81,7 +81,10 @@ const fragmentShader = `
    float rim=pow(1.-facing,2.);
    vec3 r=reflect(-v,normal);
    vec2 uv=gl_FragCoord.xy/pixels;
-   vec3 c=textureLod(behind,uv+normal.xy*vec2(.009,.013),.8).rgb;
+   // Offset in the current camera basis. Map to the padded bank only once.
+   vec2 delta=(mat3(viewMatrix)*normal).xy*.013*min(pixels.x,pixels.y)/pixels;
+   vec2 bankUV=.5+(uv-.5+delta)*behindFit;
+   vec3 c=textureLod(behind,bankUV,.8).rgb;
    vec3 sky=mix(vec3(.13,.225,.229),vec3(1.,1.,.96),smoothstep(-.13,.62,r.y));
    float sheen=pow(max(0.,dot(r,sun)),9.);
    c=mix(c*vec3(.79,.93,1.06),sky,.35+.61*rim);
@@ -133,9 +136,9 @@ function curtain(entry, material, rand) {
   return { wall, update }
 }
 
-export function wake(sun, texture, pixels) {
+export function wake(sun, texture, pixels, behindFit) {
   const mat = new T.ShaderMaterial({
-    uniforms: { behind: { value: texture }, pixels: { value: pixels }, sun },
+    uniforms: { behind: { value: texture }, pixels: { value: pixels }, sun, behindFit },
     vertexShader,
     fragmentShader,
     side: T.DoubleSide,

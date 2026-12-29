@@ -67,7 +67,7 @@ Each size used the six orders of the three conditions. Each run had six setup dr
 
 ## What should the river reflect?
 
-We placed a bright sphere of radius 13 mm at 28 mm above or below the water plane. Only the mirrored camera could draw it. We recorded a reference with the probe hidden, then counted pixels with any changed RGB channel in the 674 × 450 reflection and the 1,200 × 750 image. Here are the [probe results](water.csv).
+We placed a bright sphere of radius 13 mm at 28 mm above or below the water plane. Only the mirrored camera could draw it. We recorded a reference with the probe hidden, then counted pixels with any changed RGB channel in the 674 × 450 reflection and the 1,200 × 750 image. Here are the [initial probe results](water.csv), before correcting a separate offset in the spray.
 
 | Probe and shot | Mirror without clip | Mirror with clip | Final without clip | Final with clip |
 | --- | ---: | ---: | ---: | ---: |
@@ -79,6 +79,16 @@ We placed a bright sphere of radius 13 mm at 28 mm above or below the water plan
 Repeated controls had zero changed pixels. Changing from the sky-color approximation to a clipped mirror altered at least one channel by eight or more codes on 770,730 final pixels at entry and 564,025 at exit. That comparison measures the extent of a change. The hidden marker tests whether the change respects the water plane.
 
 The reflection uses a [second camera and oblique clip](../../skills/realism-lab/references/mirror.md), a surface slope, a Fresnel-like weight and an edge fade. The surface approximates reflected light above water. It has no underwater refraction. We tested 7.737 and 7.913 s with a fixed focus distance of 1,920 mm. The live comparison changes the composition as the bird moves.
+
+## Where does the spray read the background?
+
+The water surface and the drops have different materials. A [review for the film](pupil-plan.md) caught a texture lookup that still assumed the bank image occupied exactly one screen. Tilting the camera also revealed that the offset used the world normal's x and y components. The [revised material](../../web/reed/spray.mjs) transforms the normal to view coordinates, scales the offset by 1.3% of the short screen dimension, then maps the displaced lookup through the padded bank rectangle. The strength is an art choice.
+
+We kept the drop and sheet geometry, its depth test and the opaque foreground. For a single-sample diagnostic draw we encoded each component of the view-space normal in 16 bits, then did the same for the old and current sample coordinates. We converted both addresses to full-size pixel displacements using the actual target dimensions. The reference is the fragment center plus the specified normal offset. Each pass used the same time, camera and draw order. The old address is saturated at the texture boundary. Quantization remains in the readback.
+
+[Twenty-four views](drops.csv) cover 1,200 × 750 and 641 × 409, both orientations, camera rolls of 0° and 31°, and three moments in the spray. The 152,248 locations had per-view median errors of 8.79 to 24.53 pixels before and 0.0037 to 0.0071 pixels after. Peak error across the shots fell from 134.8229 to 0.0131 pixels. This checks address registration. The view normal is still a proxy for distortion, and the texture does not contain all the color behind the drop.
+
+The [repeated marker test](registered.csv) leaves the mirror counts unchanged. In the final image at exit, the submerged marker without clipping changes 1,297 pixels. With clipping it changes zero. The above-water marker changes 6,283 and 6,284 pixels respectively. At entry the corresponding counts stay unchanged.
 
 ## Repeat
 
@@ -92,5 +102,6 @@ node studies/reed/optics.mjs --sizes extra.csv
 node studies/reed/optics.mjs --sizes --pad sizes-and-padding.csv
 node studies/reed/optics.mjs --pad padded-lens.csv
 node studies/reed/overdraw.mjs cost.csv
+node studies/reed/drops.mjs spray.csv
 node studies/reed/mirror.mjs markers.csv
 ```
