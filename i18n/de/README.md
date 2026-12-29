@@ -20,6 +20,7 @@
 <p align="center">
   <a href="#install"><b>Installation</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Reedlight&nbsp;spielen</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/model.de.html"><b>3D-Ansicht</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/#guide">90&nbsp;Beispielaufträge</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1.000&nbsp;Forschungsnotizen</a>
 </p>
@@ -72,6 +73,8 @@ Zeig mir, wann der Landeplatz vorher und nachher sichtbar ist. Prüfe auch einen
 | [Form und Silhouette](../../studies/reed/shape.md) | [Farbe und Licht](../../studies/reed/light.md) | [Objektiv und Schärfe](../../studies/reed/pupil.md) |
 
 Pose, Licht und Kamera bleiben gleich. Zuerst zeigt ein neutrales Material die Form. Danach kommen die Shader für Federn und Augen hinzu. Zum Schluss werden Lichtstrahlen durch verschiedene Punkte der Linse kombiniert. Der Fokus liegt auf dem näheren Auge. [Licht selbst bewegen](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage).
+
+[**Den Eisvogel in 3D drehen**](https://dlcksghl159.github.io/realism-lab/reed/model.de.html) · Vergleiche das Licht an der Spitze des unteren Flügels. [GLB herunterladen · 16,3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [9 Sekunden im Flug](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Studie in Blender](../../studies/reed/transfer/take.md)
 
 [24 Sekunden ansehen](https://dlcksghl159.github.io/realism-lab/reed/film.de.html) · [Drei Schnittfassungen vergleichen](https://dlcksghl159.github.io/realism-lab/reed/film.de.html#cuts) · [Spritzwasser vergrößern](https://dlcksghl159.github.io/realism-lab/reed/film.de.html#spray) · [Zur Entstehung](../../studies/reed/)
 

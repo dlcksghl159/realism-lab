@@ -20,6 +20,7 @@
 <p align="center">
   <a href="#install"><b>安&#8288;裝</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>試&#8288;玩&nbsp;Reedlight</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/model.zh-Hant.html"><b>3&#8288;D&nbsp;體&#8288;驗</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/#guide">90&nbsp;個&#8288;提&#8288;示&#8288;詞&#8288;範&#8288;例</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1,000&nbsp;篇&#8288;研&#8288;究&#8288;筆&#8288;記</a>
 </p>
@@ -72,6 +73,8 @@ $realism-lab 快速轉向時，下一個屋頂會從畫面消失。請保留跳�
 | [造型與輪廓](../../studies/reed/shape.md) | [色彩與光照](../../studies/reed/light.md) | [鏡頭與對焦](../../studies/reed/pupil.md) |
 
 固定翠鳥的姿勢、光線和攝影機。先用單色材質看輪廓，再換回羽毛和眼睛的著色器。最後合成穿過鏡頭不同位置的光線，對焦在靠近鏡頭的那隻眼睛上。[自己移動光源看看](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage)
+
+[**在 3D 中旋轉翠鳥**](https://dlcksghl159.github.io/realism-lab/reed/model.zh-Hant.html) · 觀察下方翅膀末端的光影變化。 [下載 GLB · 16.3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [9 秒影片](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Blender 實驗](../../studies/reed/transfer/take.md)
 
 [觀看 24 秒短片](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hant.html) · [比較三種剪輯](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hant.html#cuts) · [放大水花](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hant.html#spray) · [製作與驗證](../../studies/reed/)
 

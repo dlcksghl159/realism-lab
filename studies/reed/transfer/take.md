@@ -1,10 +1,12 @@
 # A camera for the full turn
 
-[**Watch the uncut turn · 9 s, 1080p60, 10 MB**](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Download the game character · 16.3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [Play Reedlight](https://dlcksghl159.github.io/realism-lab/reed/) · [Build the character](run.md) · [Restore the light](studio.md) · [Follow a moving surface](coverts.md)
+[**Turn the bird in 3D**](https://dlcksghl159.github.io/realism-lab/reed/model.html) · [**Watch the uncut turn · 9 s, 1080p60, 10 MB**](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Download the game character · 16.3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [Play Reedlight](https://dlcksghl159.github.io/realism-lab/reed/) · [Build the character](run.md) · [Restore the light](studio.md) · [Follow a moving surface](coverts.md)
 
 [![Watch the half-speed take. A blue and orange kingfisher sits on a willow branch against a soft green backdrop.](plates/full-00.webp)](https://dlcksghl159.github.io/realism-lab/reed/return.mp4)
 
 The eye is a good focus target on a still bird. Chasing it with the whole camera moves the ground every time the bird glances down. Here the camera follows a point in the chest, keeps its orientation and focuses on the near eye. It opens up just before the bird takes off. The branch stays put. The lights travel with the bird, like the lights on a small turntable.
+
+[See what the web viewer adds to the model](viewer.md).
 
 ## Open the studio
 

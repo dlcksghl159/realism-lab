@@ -20,6 +20,7 @@
 <p align="center">
   <a href="#install"><b>Install</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Play&nbsp;Reedlight</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/model.html"><b>Explore&nbsp;3D</b></a> &ensp;
   <a href="#nine-games-to-take-apart">All&nbsp;nine&nbsp;games</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/#guide">Pick&nbsp;a&nbsp;prompt</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">Search&nbsp;1,000&nbsp;notes</a>
@@ -72,6 +73,8 @@ Take over [the courier’s run](https://dlcksghl159.github.io/realism-lab/pixel/
 | **Clay** · [Silhouette](studies/reed/shape.md) | **Color** · [Moving light](studies/reed/light.md) | **Lens** · [Depth and focus](studies/reed/pupil.md) |
 
 The head, light and camera stay put across these views. First give the bird a neutral material. Restore the feather and eye shaders. Finally integrate light across the lens, focused on the nearer eye. [Rebuild the three images](web/reed/hero.mjs) or [move the light yourself](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage).
+
+[**Turn the bird in 3D**](https://dlcksghl159.github.io/realism-lab/reed/model.html) · Compare how the light falls on the tips of the lower wing. [Download the GLB · 16.3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [Watch the 9 s take](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Open the Blender study](studies/reed/transfer/take.md)
 
 [**Watch 24 seconds**](https://dlcksghl159.github.io/realism-lab/reed/film.html) · [Compare three cuts](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts) · [Inspect the splash](https://dlcksghl159.github.io/realism-lab/reed/film.html#spray) · [Study the game](studies/reed/) · [Test the captions in nine languages](studies/reed/film/editions.md)
 

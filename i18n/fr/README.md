@@ -20,6 +20,7 @@
 <p align="center">
   <a href="#install"><b>Installation</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Jouer&nbsp;à&nbsp;Reedlight</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/model.fr.html"><b>Vue&nbsp;3D</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/#guide">90&nbsp;exemples&nbsp;de&nbsp;demandes</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1 000&nbsp;notes&nbsp;de&nbsp;recherche</a>
 </p>
@@ -72,6 +73,8 @@ Montre à quel moment je vois la zone d’atterrissage avant et après. Vérifie
 | [Forme et silhouette](../../studies/reed/shape.md) | [Couleur et lumière](../../studies/reed/light.md) | [Objectif et mise au point](../../studies/reed/pupil.md) |
 
 La pose, la lumière et la caméra restent fixes. Un matériau neutre permet d’abord d’étudier la forme. On rétablit ensuite les shaders des plumes et des yeux. Enfin, on combine la lumière qui passe par différents points de la lentille, avec une mise au point sur l’œil le plus proche. [Déplacez la lumière](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage).
+
+[**Faites pivoter l’oiseau en 3D**](https://dlcksghl159.github.io/realism-lab/reed/model.fr.html) · Observez la lumière au bout de l’aile du bas. [Télécharger le GLB · 16,3 Mo](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [Prise de 9 s](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Étude sous Blender](../../studies/reed/transfer/take.md)
 
 [Voir le film de 24 s](https://dlcksghl159.github.io/realism-lab/reed/film.fr.html) · [Comparer trois montages](https://dlcksghl159.github.io/realism-lab/reed/film.fr.html#cuts) · [Agrandir les éclaboussures](https://dlcksghl159.github.io/realism-lab/reed/film.fr.html#spray) · [Coulisses du jeu](../../studies/reed/)
 

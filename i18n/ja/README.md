@@ -20,6 +20,7 @@
 <p align="center">
   <a href="#install"><b>イ&#8288;ン&#8288;ス&#8288;ト&#8288;ー&#8288;ル</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Reedlight&nbsp;を&#8288;遊&#8288;ぶ</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/model.ja.html"><b>3&#8288;D&nbsp;で&#8288;見&#8288;る</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/#guide">依&#8288;頼&#8288;文&#8288;の&#8288;例&nbsp;90&nbsp;件</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">研&#8288;究&#8288;ノ&#8288;ー&#8288;ト&nbsp;1,000&nbsp;件</a>
 </p>
@@ -72,6 +73,8 @@ $realism-lab 急に方向を変えると、次の屋根が画面から消えま�
 | [形と輪郭](../../studies/reed/shape.md) | [色と光](../../studies/reed/light.md) | [レンズとピント](../../studies/reed/pupil.md) |
 
 鳥の姿勢、照明、カメラを固定しました。まず単色の素材で形を確認し、次に羽と目のシェーダーを戻します。最後にレンズ上の複数の点を通る光を合成し、手前の目にピントを合わせます。[光源を動かしてみる](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage)
+
+[**カワセミを 3D で回転**](https://dlcksghl159.github.io/realism-lab/reed/model.ja.html) · 下側の翼の先で光がどう変わるか見比べてください。 [GLB をダウンロード · 16.3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [9 秒の映像](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Blender での実験](../../studies/reed/transfer/take.md)
 
 [24 秒の映像](https://dlcksghl159.github.io/realism-lab/reed/film.ja.html) · [3 通りの編集を比較](https://dlcksghl159.github.io/realism-lab/reed/film.ja.html#cuts) · [水しぶきを拡大](https://dlcksghl159.github.io/realism-lab/reed/film.ja.html#spray) · [制作と検証](../../studies/reed/)
 

@@ -11,10 +11,10 @@ const install = (lang) =>
 const escape = (s) =>
   s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 
-function languageMenu(choices, current) {
+function languageMenu(choices, current, route) {
   const links = Object.entries(choices).map(([k, item]) => {
     const state = k === current ? ' aria-current="page"' : ''
-    return `<a lang="${k}" hreflang="${k}" href="${page(k)}"${state}>${escape(item.name)}</a>`
+    return `<a lang="${k}" hreflang="${k}" href="${route(k)}"${state}>${escape(item.name)}</a>`
   })
   return `<details id="languages">
         <summary data-label="language" aria-label="{{language}}">
@@ -27,15 +27,15 @@ function languageMenu(choices, current) {
       </details>`
 }
 
-function render(source, choices, lang) {
+function render(source, choices, lang, route = page) {
   const alternate = Object.keys(choices).map(
-    (k) => `<link rel="alternate" hreflang="${k}" href="${page(k)}" />`,
+    (k) => `<link rel="alternate" hreflang="${k}" href="${route(k)}" />`,
   )
   const words = choices[lang]
   const keys = {
     ...words,
     lang,
-    initial: words.frame.replace('{n}', '651'),
+    initial: words.frame?.replace('{n}', '651'),
   }
   function insert(key) {
     assert.ok(Object.hasOwn(keys, key) && keys[key], lang + '/' + key)
@@ -43,7 +43,7 @@ function render(source, choices, lang) {
   }
   const html = source
     .replace('<!-- alternate -->', () => alternate.join('\n    '))
-    .replace('<!-- languages -->', () => languageMenu(choices, lang))
+    .replace('<!-- languages -->', () => languageMenu(choices, lang, route))
     .replace(/\[\[(\w+)\]\]|\{\{(:?)(\w+)\}\}/g, (_, meta, mark, term) => {
       const value = insert(meta || term)
       return mark ? `<span data-word="${term}">${value}</span>` : value
@@ -80,8 +80,67 @@ export async function printFilm(output) {
       })
     }
     await output(subtitles(lang), text)
-    words[lang] = { ...entries, vtt: subtitles(lang), github: install(lang) }
+    words[lang] = { ...entries, vtt: subtitles(lang), github: install(lang), studio: studio(lang) }
   }
   for (const lang of languages) await output(page(lang), render(source, words, lang))
   return words
 }
+const studio = (lang) => (lang === 'en' ? 'model.html' : 'model.' + lang + '.html')
+const keys = ['onBranch', 'iris', 'leap', 'crossing', 'contact']
+
+function poses() {
+  return keys
+    .map(
+      (name, i) => `<a data-pose="${i}" href="stills/view-${i}.webp">
+        <img src="stills/card-${i}.webp" width="384" height="240" alt="">
+        <span><small aria-hidden="true">0${i + 1}</small>{{:${name}}}</span>
+      </a>`,
+    )
+    .join('\n')
+}
+
+export async function printModel(output, words) {
+  const data = JSON.parse(await read('words/view.json'))
+  const entries = {}
+  assert.deepEqual(Object.keys(data), Object.keys(words))
+  const source = (await read('model.html')).replace('<!-- poses -->', poses())
+  for (const [lang, v] of Object.entries(data)) {
+    assert.deepEqual(Object.keys(v).sort(), Object.keys(data.en).sort(), lang)
+    for (const [k, s] of Object.entries(v)) {
+      assert.ok(typeof s === 'string' && s && s === s.trim(), lang + '/' + k)
+      assert.ok(source.includes(k) || active.has(k), lang + '/' + k)
+    }
+    const { name, short, language, film, play, github, install, model } = words[lang]
+    assert.equal(v.model, model)
+    const bytes = Intl.NumberFormat(lang).format(16.3) + (lang === 'fr' ? ' Mo' : ' MB')
+    entries[lang] = {
+      ...v,
+      name,
+      short,
+      language,
+      film,
+      play,
+      install,
+      github,
+      bytes,
+      watch: page(lang),
+      numbered: words[lang].frame,
+    }
+  }
+  for (const lang of Object.keys(words)) {
+    await output(studio(lang), render(source, entries, lang, studio))
+  }
+  return entries
+}
+
+const active = new Set([
+  'pause',
+  'replay',
+  'shrink',
+  'fallback',
+  'alt1',
+  'alt2',
+  'alt3',
+  'alt4',
+  'embed',
+])

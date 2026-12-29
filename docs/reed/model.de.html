@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f5ee" />
+    <title>Eisvogel · 3D-Modell · Realism Lab</title>
+    <meta name="description" content="Drehe den Eisvogel und sieh dir einen Flügelschlag Bild für Bild an. Vergleiche das Licht auf den Federn und lade das animierte 3D-Modell herunter." />
+    <meta property="og:title" content="Eisvogel · 3D-Modell · Realism Lab" />
+    <meta property="og:description" content="Drehe den Eisvogel und sieh dir einen Flügelschlag Bild für Bild an. Vergleiche das Licht auf den Federn und lade das animierte 3D-Modell herunter." />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/reed/stills/view-0.webp"
+    />
+    <link rel="alternate" hreflang="en" href="model.html" />
+    <link rel="alternate" hreflang="ko" href="model.ko.html" />
+    <link rel="alternate" hreflang="ja" href="model.ja.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="model.zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="model.zh-Hant.html" />
+    <link rel="alternate" hreflang="es" href="model.es.html" />
+    <link rel="alternate" hreflang="pt-BR" href="model.pt-BR.html" />
+    <link rel="alternate" hreflang="de" href="model.de.html" />
+    <link rel="alternate" hreflang="fr" href="model.fr.html" />
+    <link rel="icon" href="crest.svg" />
+    <link rel="preload" as="font" crossorigin href="../fonts/lab-book.woff2" type="font/woff2" />
+    <link rel="stylesheet" href="model.css" />
+    <link rel="stylesheet" href="region.css" />
+    <script type="module" src="model.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#poses"><span data-word="skip">Zur Auswahl der Posen</span></a>
+    <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="i-down" d="M12 2v13m-5-5 5 5 5-5M4 16v4c0 .55.45 1 1 1h14a1 1 0 0 0 1-1v-4" />
+        <path id="i-plus" d="M5 12h14M12 5v14" />
+        <path id="i-minus" d="M5 12h14" />
+        <path id="i-left" d="m15 5-7 7 7 7" />
+        <path id="i-right" d="m9 5 7 7-7 7" />
+        <path id="i-up" d="m5 15 7-7 7 7" />
+        <path id="i-low" d="m5 9 7 7 7-7" />
+        <path id="i-fit" d="M3 9a9 9 0 1 1 1 8M3 3v6h6" />
+        <path id="i-expand" d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" />
+        <path id="i-shrink" d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6" />
+        <path id="i-run" d="M6.5 3.8 20 12 6.5 20.2Z" fill="currentColor" />
+        <path id="i-pause" d="M6 4.5h3.5v15H6zm8.5 0H18v15h-3.5z" fill="currentColor" />
+        <path id="i-prev" d="M5 5v14m13-14-10 7 10 7Z" />
+        <path id="i-next" d="M19 5v14M6 5l10 7-10 7Z" />
+        <path
+          id="i-orbit"
+          d="M8 4c1.2-1.5 2.3-2 4-2s3 1.1 4 2m0 15c-1 2-2.2 3-4 3s-3-1-4-3M6.1 15.4C3.6 14.8 1 13 1 11c0-3 5-5 11-5s11 2 11 5-5 5-11 5h-1m3-3-3 3 3 3"
+        />
+        <path id="i-open" d="M5 19 19 5M6 5h13v13" />
+        <path id="i-angle" d="M5 9l7 7 7-7" />
+      </defs>
+    </svg>
+    <header class="rail">
+      <a class="mark" href="../"><img src="crest.svg" alt="" width="43" height="33" />Realism Lab</a>
+      <nav>
+        <a href="film.de.html" id="watch"><span data-word="film">Film</span></a>
+        <a href="./"><span data-word="play">Spielen</span></a>
+      </nav>
+      <details id="languages">
+        <summary data-label="language" aria-label="Sprache wechseln">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/>
+          </svg>
+          <span data-word="short">DE</span>
+        </summary>
+        <div><a lang="en" hreflang="en" href="model.html">English</a>
+          <a lang="ko" hreflang="ko" href="model.ko.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="model.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="model.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="model.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="model.es.html">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="model.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="model.de.html" aria-current="page">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="model.fr.html">Français</a></div>
+      </details>
+      <a
+        href="kingfisher.glb"
+        download
+        class="strong"
+        data-label="fileLabel"
+        aria-label="Animierte GLB-Datei herunterladen"
+        title="Animierte GLB-Datei herunterladen"
+        ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg><span>GLB</span>
+        <small><span data-word="bytes">16,3 MB</span></small></a
+      >
+    </header>
+    <main class="rail">
+      <div id="dock">
+        <div id="wide" data-label="model" aria-label="3D-Modell" role="group">
+          <section class="viewer" id="viewer" aria-labelledby="bird">
+            <div id="board">
+              <div id="bank"></div>
+              <img id="poster" src="stills/view-0.webp" alt="Ein blau und orange gefiederter Eisvogel auf einem krummen Ast" width="1680" height="1050" />
+              <canvas
+                id="bird3d"
+                aria-label="3D-Modell"
+                aria-describedby="keys"
+                data-label="model"
+                tabindex="0"
+                hidden
+              ></canvas>
+              <div class="signature">
+                <div>Reedlight <span>/</span> 3D</div>
+                <h1 id="bird"><span data-word="subject">Eisvogel</span></h1>
+                <i lang="la">Alcedo atthis</i>
+              </div>
+              <div class="orbit controls">
+                <button
+                  type="button"
+                  id="up"
+                  data-label="tiltUp"
+                  aria-label="Von oben ansehen"
+                  title="Von oben ansehen"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up" /></svg>
+                </button>
+                <button
+                  type="button"
+                  id="left"
+                  data-label="turnLeft"
+                  aria-label="Nach links drehen"
+                  title="Nach links drehen"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left" /></svg>
+                </button>
+                <button
+                  type="button"
+                  id="reset"
+                  data-label="reset"
+                  aria-label="Ansicht zurücksetzen"
+                  title="Ansicht zurücksetzen"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-fit" /></svg>
+                </button>
+                <button
+                  type="button"
+                  id="right"
+                  data-label="turnRight"
+                  aria-label="Nach rechts drehen"
+                  title="Nach rechts drehen"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right" /></svg>
+                </button>
+                <button
+                  type="button"
+                  id="low"
+                  data-label="tiltDown"
+                  aria-label="Von unten ansehen"
+                  title="Von unten ansehen"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-low" /></svg>
+                </button>
+              </div>
+              <div class="magnify controls">
+                <button
+                  type="button"
+                  id="minus"
+                  data-label="farther"
+                  aria-label="Verkleinern"
+                  title="Verkleinern"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg></button
+                ><button
+                  type="button"
+                  id="plus"
+                  data-label="closer"
+                  aria-label="Vergrößern"
+                  title="Vergrößern"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus" /></svg>
+                </button>
+              </div>
+              <div id="notice" role="status" hidden>
+                <span id="status" data-word="loading">Eisvogel wird geladen</span>
+                <progress id="loading" max="1" data-label="loading" aria-label="Eisvogel wird geladen"></progress>
+                <button id="retry" hidden><span data-word="retry">Erneut versuchen</span></button>
+              </div>
+              <div class="hint controls">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-orbit" /></svg><span data-word="move">Zum Drehen ziehen</span>
+              </div>
+            </div>
+            <div id="transport" class="controls">
+              <button type="button" id="play" data-label="run" aria-label="Abspielen" title="Abspielen">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-run" /></svg>
+              </button>
+              <div class="stepper">
+                <button type="button" id="prev" data-label="prev" aria-label="Vorheriges Bild" title="Vorheriges Bild">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-prev" /></svg></button
+                ><button
+                  type="button"
+                  id="next"
+                  data-label="next"
+                  aria-label="Nächstes Bild"
+                  title="Nächstes Bild"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next" /></svg>
+                </button>
+              </div>
+              <span class="clock"
+                ><span id="clock">0.000</span
+                ><span class="total"> / <span id="total">11.200</span></span></span
+              >
+              <input
+                id="seek"
+                type="range"
+                min="0"
+                max="1344"
+                step="1"
+                value="0"
+                data-label="time"
+                aria-label="Wiedergabezeit in Sekunden"
+              />
+              <label class="speed"
+                ><select id="rate" data-label="speed" aria-label="Geschwindigkeit">
+                  <option value=".125">⅛×</option>
+                  <option value=".25">¼×</option>
+                  <option value=".5">½×</option>
+                  <option value="1" selected>1×</option></select
+                ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-angle" /></svg
+              ></label>
+              <button
+                type="button"
+                id="expand"
+                data-label="expand"
+                aria-label="Ansicht erweitern"
+                title="Ansicht erweitern"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-expand" /></svg>
+              </button>
+            </div>
+            <div class="mode controls">
+              <div class="layers" role="group" data-label="layers" aria-label="Oberfläche">
+                <button data-layer="color" aria-pressed="true">
+                  <span class="chip"></span><span data-word="color">Gefieder</span>
+                </button>
+                <button data-layer="clay" aria-pressed="false">
+                  <span class="chip"></span><span data-word="clay">Ton</span>
+                </button>
+                <button data-layer="normals" aria-pressed="false">
+                  <span class="chip"></span><span data-word="normals">Normalen</span>
+                </button>
+              </div>
+              <span id="frame" aria-hidden="true">#0000</span>
+              <label class="fixed"><input id="lock" type="checkbox" /><span data-word="fixed">Flügelnormalen fixieren</span></label>
+            </div>
+            <p id="keys" class="hide"><span data-word="keys">Mit den Pfeiltasten drehen, mit + und − zoomen. R setzt die Ansicht zurück. Die Leertaste startet und pausiert die Wiedergabe.</span></p>
+          </section>
+        </div>
+      </div>
+      <section id="poses" aria-labelledby="poseHeading">
+        <h2 id="poseHeading"><span data-word="intro">Ein Flug in fünf Ansichten</span></h2>
+        <div class="strip" role="group" data-label="poses" aria-label="Fünf Posen">
+          <a data-pose="0" href="stills/view-0.webp">
+        <img src="stills/card-0.webp" width="384" height="240" alt="">
+        <span><small aria-hidden="true">01</small><span data-word="onBranch">Auf dem Ast</span></span>
+      </a>
+<a data-pose="1" href="stills/view-1.webp">
+        <img src="stills/card-1.webp" width="384" height="240" alt="">
+        <span><small aria-hidden="true">02</small><span data-word="iris">Auge</span></span>
+      </a>
+<a data-pose="2" href="stills/view-2.webp">
+        <img src="stills/card-2.webp" width="384" height="240" alt="">
+        <span><small aria-hidden="true">03</small><span data-word="leap">Abflug</span></span>
+      </a>
+<a data-pose="3" href="stills/view-3.webp">
+        <img src="stills/card-3.webp" width="384" height="240" alt="">
+        <span><small aria-hidden="true">04</small><span data-word="crossing">Kurve</span></span>
+      </a>
+<a data-pose="4" href="stills/view-4.webp">
+        <img src="stills/card-4.webp" width="384" height="240" alt="">
+        <span><small aria-hidden="true">05</small><span data-word="contact">Landung</span></span>
+      </a>
+        </div>
+        <p id="helper" class="controls"><span data-word="helper">Wähle eine Ansicht oder ziehe den Vogel, um ihn zu drehen.</span></p>
+      </section>
+
+      <section class="study" aria-labelledby="compare">
+        <figure>
+          <div class="samples">
+            <img
+              src="stills/wing-after.webp"
+              alt="Bewegte Normalen"
+              data-alt="b"
+              loading="lazy"
+              width="1376"
+              height="920"
+            />
+            <img
+              src="stills/wing-before.webp"
+              alt="Feste Normalen"
+              data-alt="a"
+              loading="lazy"
+              width="1376"
+              height="920"
+            />
+          </div>
+          <figcaption>
+            <button id="old" aria-pressed="false"><span data-word="a">Feste Normalen</span></button>
+            <button id="follow" aria-pressed="true"><span data-word="b">Bewegte Normalen</span></button>
+          </figcaption>
+        </figure>
+        <div>
+          <p class="kicker"><span data-word="lesson">Lichtstudie</span> <span> / 1113</span></p>
+          <h2 id="compare"><span data-word="compare">Wohin zeigt die Feder?</span></h2>
+          <p><span data-word="lightText">Achte auf die dunklen Spitzen des unteren Flügels. Die Normalen geben an, wie die Oberfläche zum Licht ausgerichtet ist. Halte sie erst fest und lass sie dann dem Flügel folgen. Form, Kamera und Lichtquelle bleiben gleich.</span></p>
+          <div class="options">
+            <button class="strong controls" id="try">
+              <span data-word="tryIt">Diese Pose in 3D ansehen</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up" /></svg>
+            </button>
+            <a
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/transfer/studio.md"
+              ><span data-word="inspect">Messwerte ansehen</span> <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-open" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="study second" aria-labelledby="movie">
+        <div>
+          <p class="kicker">Blender <span> / 1080p60</span></p>
+          <h2 id="movie"><span data-word="movie">Studioaufnahme ansehen</span></h2>
+          <p id="flight"><span data-word="flight">Neun Sekunden bei halber Geschwindigkeit, in Blender gerendert. Ohne Ton.</span></p>
+          <p class="source"><span data-word="gameText">Die Datei enthält den Vogel, seine Texturen und eine Animation. Ast und Licht kommen in der 3D-Ansicht hinzu.</span></p>
+          <div class="options">
+            <a class="strong" href="kingfisher.glb" download
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg> <span data-word="file">Herunterladen</span> GLB</a
+            >
+            <a href="return.mp4" download
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg> MP4</a
+            >
+          </div>
+        </div>
+        <figure>
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="stills/return.webp"
+            width="1920"
+            height="1080"
+            src="return.mp4"
+            aria-describedby="flight"
+            aria-labelledby="movie"
+          ></video>
+          <figcaption><span data-word="from">Animation von Realism Lab</span></figcaption>
+        </figure>
+      </section>
+    </main>
+    <footer class="rail">
+      <a class="mark" href="../"><img src="crest.svg" alt="" width="40" height="31" />Realism Lab</a>
+      <a href="./"><span data-word="play">Spielen</span></a>
+      <a id="viewFilm" href="film.de.html"><span data-word="film">Film</span></a>
+      <a id="install" href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/de/README.md#install"><span data-word="install">Skill installieren</span></a>
+      <a href="https://creativecommons.org/licenses/by/4.0/"><span data-word="credit">Modell und Bilder</span> · CC BY 4.0</a>
+    </footer>
+  </body>
+</html>

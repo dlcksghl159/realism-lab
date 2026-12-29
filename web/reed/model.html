@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="[[lang]]">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f5ee" />
+    <title>[[subject]] · [[model]] · Realism Lab</title>
+    <meta name="description" content="[[meta]]" />
+    <meta property="og:title" content="[[subject]] · [[model]] · Realism Lab" />
+    <meta property="og:description" content="[[meta]]" />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/reed/stills/view-0.webp"
+    />
+    <!-- alternate -->
+    <link rel="icon" href="crest.svg" />
+    <link rel="preload" as="font" crossorigin href="../fonts/lab-book.woff2" type="font/woff2" />
+    <link rel="stylesheet" href="model.css" />
+    <link rel="stylesheet" href="region.css" />
+    <script type="module" src="model.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#poses">{{:skip}}</a>
+    <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="i-down" d="M12 2v13m-5-5 5 5 5-5M4 16v4c0 .55.45 1 1 1h14a1 1 0 0 0 1-1v-4" />
+        <path id="i-plus" d="M5 12h14M12 5v14" />
+        <path id="i-minus" d="M5 12h14" />
+        <path id="i-left" d="m15 5-7 7 7 7" />
+        <path id="i-right" d="m9 5 7 7-7 7" />
+        <path id="i-up" d="m5 15 7-7 7 7" />
+        <path id="i-low" d="m5 9 7 7 7-7" />
+        <path id="i-fit" d="M3 9a9 9 0 1 1 1 8M3 3v6h6" />
+        <path id="i-expand" d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" />
+        <path id="i-shrink" d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6" />
+        <path id="i-run" d="M6.5 3.8 20 12 6.5 20.2Z" fill="currentColor" />
+        <path id="i-pause" d="M6 4.5h3.5v15H6zm8.5 0H18v15h-3.5z" fill="currentColor" />
+        <path id="i-prev" d="M5 5v14m13-14-10 7 10 7Z" />
+        <path id="i-next" d="M19 5v14M6 5l10 7-10 7Z" />
+        <path
+          id="i-orbit"
+          d="M8 4c1.2-1.5 2.3-2 4-2s3 1.1 4 2m0 15c-1 2-2.2 3-4 3s-3-1-4-3M6.1 15.4C3.6 14.8 1 13 1 11c0-3 5-5 11-5s11 2 11 5-5 5-11 5h-1m3-3-3 3 3 3"
+        />
+        <path id="i-open" d="M5 19 19 5M6 5h13v13" />
+        <path id="i-angle" d="M5 9l7 7 7-7" />
+      </defs>
+    </svg>
+    <header class="rail">
+      <a class="mark" href="../"><img src="crest.svg" alt="" width="43" height="33" />Realism Lab</a>
+      <nav>
+        <a href="[[watch]]" id="watch">{{:film}}</a>
+        <a href="./">{{:play}}</a>
+      </nav>
+      <!-- languages -->
+      <a
+        href="kingfisher.glb"
+        download
+        class="strong"
+        data-label="fileLabel"
+        aria-label="{{fileLabel}}"
+        title="{{fileLabel}}"
+        ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg><span>GLB</span>
+        <small>{{:bytes}}</small></a
+      >
+    </header>
+    <main class="rail">
+      <div id="dock">
+        <div id="wide" data-label="model" aria-label="{{model}}" role="group">
+          <section class="viewer" id="viewer" aria-labelledby="bird">
+            <div id="board">
+              <div id="bank"></div>
+              <img id="poster" src="stills/view-0.webp" alt="{{image}}" width="1680" height="1050" />
+              <canvas
+                id="bird3d"
+                aria-label="{{model}}"
+                aria-describedby="keys"
+                data-label="model"
+                tabindex="0"
+                hidden
+              ></canvas>
+              <div class="signature">
+                <div>Reedlight <span>/</span> 3D</div>
+                <h1 id="bird">{{:subject}}</h1>
+                <i lang="la">Alcedo atthis</i>
+              </div>
+              <div class="orbit controls">
+                <button
+                  type="button"
+                  id="up"
+                  data-label="tiltUp"
+                  aria-label="{{tiltUp}}"
+                  title="{{tiltUp}}"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up" /></svg>
+                </button>
+                <button
+                  type="button"
+                  id="left"
+                  data-label="turnLeft"
+                  aria-label="{{turnLeft}}"
+                  title="{{turnLeft}}"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left" /></svg>
+                </button>
+                <button
+                  type="button"
+                  id="reset"
+                  data-label="reset"
+                  aria-label="{{reset}}"
+                  title="{{reset}}"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-fit" /></svg>
+                </button>
+                <button
+                  type="button"
+                  id="right"
+                  data-label="turnRight"
+                  aria-label="{{turnRight}}"
+                  title="{{turnRight}}"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right" /></svg>
+                </button>
+                <button
+                  type="button"
+                  id="low"
+                  data-label="tiltDown"
+                  aria-label="{{tiltDown}}"
+                  title="{{tiltDown}}"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-low" /></svg>
+                </button>
+              </div>
+              <div class="magnify controls">
+                <button
+                  type="button"
+                  id="minus"
+                  data-label="farther"
+                  aria-label="{{farther}}"
+                  title="{{farther}}"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg></button
+                ><button
+                  type="button"
+                  id="plus"
+                  data-label="closer"
+                  aria-label="{{closer}}"
+                  title="{{closer}}"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus" /></svg>
+                </button>
+              </div>
+              <div id="notice" role="status" hidden>
+                <span id="status" data-word="loading">{{loading}}</span>
+                <progress id="loading" max="1" data-label="loading" aria-label="{{loading}}"></progress>
+                <button id="retry" hidden>{{:retry}}</button>
+              </div>
+              <div class="hint controls">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-orbit" /></svg>{{:move}}
+              </div>
+            </div>
+            <div id="transport" class="controls">
+              <button type="button" id="play" data-label="run" aria-label="{{run}}" title="{{run}}">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-run" /></svg>
+              </button>
+              <div class="stepper">
+                <button type="button" id="prev" data-label="prev" aria-label="{{prev}}" title="{{prev}}">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-prev" /></svg></button
+                ><button
+                  type="button"
+                  id="next"
+                  data-label="next"
+                  aria-label="{{next}}"
+                  title="{{next}}"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next" /></svg>
+                </button>
+              </div>
+              <span class="clock"
+                ><span id="clock">0.000</span
+                ><span class="total"> / <span id="total">11.200</span></span></span
+              >
+              <input
+                id="seek"
+                type="range"
+                min="0"
+                max="1344"
+                step="1"
+                value="0"
+                data-label="time"
+                aria-label="{{time}}"
+              />
+              <label class="speed"
+                ><select id="rate" data-label="speed" aria-label="{{speed}}">
+                  <option value=".125">⅛×</option>
+                  <option value=".25">¼×</option>
+                  <option value=".5">½×</option>
+                  <option value="1" selected>1×</option></select
+                ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-angle" /></svg
+              ></label>
+              <button
+                type="button"
+                id="expand"
+                data-label="expand"
+                aria-label="{{expand}}"
+                title="{{expand}}"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-expand" /></svg>
+              </button>
+            </div>
+            <div class="mode controls">
+              <div class="layers" role="group" data-label="layers" aria-label="{{layers}}">
+                <button data-layer="color" aria-pressed="true">
+                  <span class="chip"></span>{{:color}}
+                </button>
+                <button data-layer="clay" aria-pressed="false">
+                  <span class="chip"></span>{{:clay}}
+                </button>
+                <button data-layer="normals" aria-pressed="false">
+                  <span class="chip"></span>{{:normals}}
+                </button>
+              </div>
+              <span id="frame" aria-hidden="true">#0000</span>
+              <label class="fixed"><input id="lock" type="checkbox" />{{:fixed}}</label>
+            </div>
+            <p id="keys" class="hide">{{:keys}}</p>
+          </section>
+        </div>
+      </div>
+      <section id="poses" aria-labelledby="poseHeading">
+        <h2 id="poseHeading">{{:intro}}</h2>
+        <div class="strip" role="group" data-label="poses" aria-label="{{poses}}">
+          <!-- poses -->
+        </div>
+        <p id="helper" class="controls">{{:helper}}</p>
+      </section>
+
+      <section class="study" aria-labelledby="compare">
+        <figure>
+          <div class="samples">
+            <img
+              src="stills/wing-after.webp"
+              alt="{{b}}"
+              data-alt="b"
+              loading="lazy"
+              width="1376"
+              height="920"
+            />
+            <img
+              src="stills/wing-before.webp"
+              alt="{{a}}"
+              data-alt="a"
+              loading="lazy"
+              width="1376"
+              height="920"
+            />
+          </div>
+          <figcaption>
+            <button id="old" aria-pressed="false">{{:a}}</button>
+            <button id="follow" aria-pressed="true">{{:b}}</button>
+          </figcaption>
+        </figure>
+        <div>
+          <p class="kicker">{{:lesson}} <span> / 1113</span></p>
+          <h2 id="compare">{{:compare}}</h2>
+          <p>{{:lightText}}</p>
+          <div class="options">
+            <button class="strong controls" id="try">
+              {{:tryIt}}<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up" /></svg>
+            </button>
+            <a
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/transfer/studio.md"
+              >{{:inspect}} <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-open" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="study second" aria-labelledby="movie">
+        <div>
+          <p class="kicker">Blender <span> / 1080p60</span></p>
+          <h2 id="movie">{{:movie}}</h2>
+          <p id="flight">{{:flight}}</p>
+          <p class="source">{{:gameText}}</p>
+          <div class="options">
+            <a class="strong" href="kingfisher.glb" download
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg> {{:file}} GLB</a
+            >
+            <a href="return.mp4" download
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg> MP4</a
+            >
+          </div>
+        </div>
+        <figure>
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="stills/return.webp"
+            width="1920"
+            height="1080"
+            src="return.mp4"
+            aria-describedby="flight"
+            aria-labelledby="movie"
+          ></video>
+          <figcaption>{{:from}}</figcaption>
+        </figure>
+      </section>
+    </main>
+    <footer class="rail">
+      <a class="mark" href="../"><img src="crest.svg" alt="" width="40" height="31" />Realism Lab</a>
+      <a href="./">{{:play}}</a>
+      <a id="viewFilm" href="[[watch]]">{{:film}}</a>
+      <a id="install" href="[[github]]">{{:install}}</a>
+      <a href="https://creativecommons.org/licenses/by/4.0/">{{:credit}} · CC BY 4.0</a>
+    </footer>
+  </body>
+</html>

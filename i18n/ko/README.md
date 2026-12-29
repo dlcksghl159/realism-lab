@@ -20,6 +20,7 @@
 <p align="center">
   <a href="#install"><b>설&#8288;치</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Reedlight&nbsp;플&#8288;레&#8288;이</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/model.ko.html"><b>3&#8288;D&nbsp;체&#8288;험</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/#guide">요&#8288;청&nbsp;예&#8288;시&nbsp;90&#8288;개</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">연&#8288;구&nbsp;노&#8288;트&nbsp;1,000&#8288;개</a>
 </p>
@@ -72,6 +73,8 @@ $realism-lab 빠르게 방향을 틀면 다음 지붕이 안 보여. 점프 규�
 | [형태와 실루엣](../../studies/reed/shape.md) | [색과 빛](../../studies/reed/light.md) | [렌즈와 초점](../../studies/reed/pupil.md) |
 
 새의 자세와 조명, 카메라를 고정했습니다. 단색 재질로 형태를 살피고, 깃털과 눈의 셰이더를 복원한 뒤, 렌즈의 여러 지점을 통과한 빛을 합쳐 가까운 쪽 눈에 초점을 맞췄습니다. [조명을 직접 움직여 보세요](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage).
+
+[**물총새를 3D로 돌려 보기**](https://dlcksghl159.github.io/realism-lab/reed/model.ko.html) · 아래쪽 날개 끝의 빛이 어떻게 달라지는지 비교해 보세요. [GLB 받기 · 16.3MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [9초 영상](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Blender 실험 보기](../../studies/reed/transfer/take.md)
 
 [24초 영상 보기](https://dlcksghl159.github.io/realism-lab/reed/film.ko.html) · [편집본 3개 비교](https://dlcksghl159.github.io/realism-lab/reed/film.ko.html#cuts) · [물보라 확대](https://dlcksghl159.github.io/realism-lab/reed/film.ko.html#spray) · [제작 과정](../../studies/reed/)
 

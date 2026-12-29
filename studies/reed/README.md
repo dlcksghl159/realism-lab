@@ -1,6 +1,6 @@
 # Reedlight
 
-[**Play in your browser**](https://dlcksghl159.github.io/realism-lab/reed/) · [Watch the 24-second film](https://dlcksghl159.github.io/realism-lab/reed/film.html) · [Change five rendering choices](https://dlcksghl159.github.io/realism-lab/reed/bench.html) · [Source](../../web/reed/)
+[**Play in your browser**](https://dlcksghl159.github.io/realism-lab/reed/) · [Explore the bird in 3D](https://dlcksghl159.github.io/realism-lab/reed/model.html) · [Watch the 24-second film](https://dlcksghl159.github.io/realism-lab/reed/film.html) · [Change five rendering choices](https://dlcksghl159.github.io/realism-lab/reed/bench.html) · [Source](../../web/reed/)
 
 [![A kingfisher on the bank, the eye and blue crown held in focus](../../docs/media/reed/lens.webp)](https://dlcksghl159.github.io/realism-lab/reed/)
 

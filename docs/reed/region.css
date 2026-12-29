@@ -1,0 +1,87 @@
+/* Regional cuts from Noto CJK. See ../fonts/reed-license.txt. */
+@font-face {
+  font-family: ReedTextKR;
+  src: url(../fonts/reed-kr-text.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2E80-FFFF;
+}
+@font-face {
+  font-family: ReedBookKR;
+  src: url(../fonts/reed-kr-book.woff2) format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+2E80-FFFF;
+}
+html:lang(ko) {
+  --copy: ReedTextKR;
+  --headline: ReedBookKR;
+}
+@font-face {
+  font-family: ReedTextJP;
+  src: url(../fonts/reed-jp-text.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2E80-FFFF;
+}
+@font-face {
+  font-family: ReedBookJP;
+  src: url(../fonts/reed-jp-book.woff2) format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+2E80-FFFF;
+}
+html:lang(ja) {
+  --copy: ReedTextJP;
+  --headline: ReedBookJP;
+}
+@font-face {
+  font-family: ReedTextSC;
+  src: url(../fonts/reed-sc-text.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2E80-FFFF;
+}
+@font-face {
+  font-family: ReedBookSC;
+  src: url(../fonts/reed-sc-book.woff2) format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+2E80-FFFF;
+}
+html:lang(zh-Hans) {
+  --copy: ReedTextSC;
+  --headline: ReedBookSC;
+}
+@font-face {
+  font-family: ReedTextTC;
+  src: url(../fonts/reed-tc-text.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2E80-FFFF;
+}
+@font-face {
+  font-family: ReedBookTC;
+  src: url(../fonts/reed-tc-book.woff2) format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+2E80-FFFF;
+}
+html:lang(zh-Hant) {
+  --copy: ReedTextTC;
+  --headline: ReedBookTC;
+}
+html:is(:lang(ko), :lang(ja), :lang(zh)) body {
+  font-family: Instrument, var(--copy), sans-serif;
+}
+html:is(:lang(ko), :lang(ja), :lang(zh)) body #poses h2,
+html:is(:lang(ko), :lang(ja), :lang(zh)) body .signature h1,
+html:is(:lang(ko), :lang(ja), :lang(zh)) body h2 {
+  font-family: var(--headline), Georgia, serif;
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.037em;
+}
+html:is(:lang(ko), :lang(ja), :lang(zh)) video::cue {
+  font-family: Instrument, var(--copy), sans-serif;
+}

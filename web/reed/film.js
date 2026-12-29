@@ -366,6 +366,7 @@ function translate(link) {
   for (const node of all('[data-label]')) node.setAttribute('aria-label', text[node.dataset.label])
   for (const node of all('[data-alt]')) node.alt = text[node.dataset.alt]
   get('install').href = text.github
+    get('studio').href = text.studio
   updateTrack(lang)
   plate.querySelector('img').alt = text[key] + '. ' + text.fallbackAlt
   plate.querySelector('figcaption').textContent = text[key] + ' · ' + text.plate

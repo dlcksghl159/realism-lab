@@ -42,5 +42,8 @@ void main(){
   vec3 lighting=mix(vec3(.17,.162,.13),vec3(.49,.59,.69),n.y*.5+.5)+vec3(.99,.85,.69)*lit;
   vec3 energy=pow(c,vec3(2.2))*lighting*coat.w;
   energy+=vis*shine*vec3(1.,.98,.86)*pow(max(dot(h,n),0.),18.);
+  #ifdef WILLOW_VIEW
+    energy *= vec3(.63,.66,.665);
+  #endif
   gl_FragColor=vec4(pow(energy,vec3(1./2.2)),1.);
 }

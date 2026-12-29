@@ -1,5 +1,5 @@
 import { build } from 'esbuild'
-import { printFilm } from './reed/press.mjs'
+import { printFilm, printModel } from './reed/press.mjs'
 import { fileURLToPath } from 'node:url'
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -13,7 +13,15 @@ async function output(name, data) {
   if (check) assert.ok((await readFile(to)).equals(Buffer.from(data)), name)
   else await writeFile(to, data)
 }
-for (const key of ['bench.html', 'bench.css', 'camera.css', 'crest.svg', 'film.css'])
+for (const key of [
+  'bench.html',
+  'bench.css',
+  'camera.css',
+  'crest.svg',
+  'film.css',
+  'model.css',
+  'region.css',
+])
   await output(key, await readFile(new URL(key, source)))
 const load = (key) => readFile(new URL(key, source), 'utf8')
 const icons = await load('icons.svg')
@@ -22,6 +30,7 @@ await output(
   (await load('index.html')).replace('<!-- icons -->', () => icons),
 )
 const words = await printFilm(output)
+const viewWords = await printModel(output, words)
 const cuts = {}
 for (const row of (await readFile(new URL('../studies/reed/film/paths.csv', import.meta.url), 'utf8'))
   .trim()
@@ -33,7 +42,7 @@ for (const row of (await readFile(new URL('../studies/reed/film/paths.csv', impo
   item.values.push([Number(original), Number(revised)])
 }
 for (const key of ['dive', 'rise', 'home']) assert.equal(cuts[key].values.length, 47)
-for (const key of ['bench.js', 'game.js', 'encode.js', 'film.js']) {
+for (const key of ['bench.js', 'game.js', 'encode.js', 'film.js', 'model.js']) {
   const result = await build({
     entryPoints: [fileURLToPath(new URL(key, source))],
     bundle: true,
@@ -47,7 +56,9 @@ for (const key of ['bench.js', 'game.js', 'encode.js', 'film.js']) {
     define:
       key === 'film.js'
         ? { __CURVES__: JSON.stringify(cuts), __WORDS__: JSON.stringify(words) }
-        : undefined,
+        : key === 'model.js'
+          ? { __VIEW_WORDS__: JSON.stringify(viewWords) }
+          : undefined,
     banner: {
       js:
         key === 'film.js'

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f5ee" />
+    <title>普通翠鸟 · 3D 模型 · Realism Lab</title>
+    <meta name="description" content="旋转翠鸟，逐帧观察振翅动作，比较羽毛上的光影变化，还可以下载带动画的 3D 模型。" />
+    <meta property="og:title" content="普通翠鸟 · 3D 模型 · Realism Lab" />
+    <meta property="og:description" content="旋转翠鸟，逐帧观察振翅动作，比较羽毛上的光影变化，还可以下载带动画的 3D 模型。" />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/reed/stills/view-0.webp"
+    />
+    <link rel="alternate" hreflang="en" href="model.html" />
+    <link rel="alternate" hreflang="ko" href="model.ko.html" />
+    <link rel="alternate" hreflang="ja" href="model.ja.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="model.zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="model.zh-Hant.html" />
+    <link rel="alternate" hreflang="es" href="model.es.html" />
+    <link rel="alternate" hreflang="pt-BR" href="model.pt-BR.html" />
+    <link rel="alternate" hreflang="de" href="model.de.html" />
+    <link rel="alternate" hreflang="fr" href="model.fr.html" />
+    <link rel="icon" href="crest.svg" />
+    <link rel="preload" as="font" crossorigin href="../fonts/lab-book.woff2" type="font/woff2" />
+    <link rel="stylesheet" href="model.css" />
+    <link rel="stylesheet" href="region.css" />
+    <script type="module" src="model.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#poses"><span data-word="skip">跳转到姿势选择</span></a>
+    <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="i-down" d="M12 2v13m-5-5 5 5 5-5M4 16v4c0 .55.45 1 1 1h14a1 1 0 0 0 1-1v-4" />
+        <path id="i-plus" d="M5 12h14M12 5v14" />
+        <path id="i-minus" d="M5 12h14" />
+        <path id="i-left" d="m15 5-7 7 7 7" />
+        <path id="i-right" d="m9 5 7 7-7 7" />
+        <path id="i-up" d="m5 15 7-7 7 7" />
+        <path id="i-low" d="m5 9 7 7 7-7" />
+        <path id="i-fit" d="M3 9a9 9 0 1 1 1 8M3 3v6h6" />
+        <path id="i-expand" d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" />
+        <path id="i-shrink" d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6" />
+        <path id="i-run" d="M6.5 3.8 20 12 6.5 20.2Z" fill="currentColor" />
+        <path id="i-pause" d="M6 4.5h3.5v15H6zm8.5 0H18v15h-3.5z" fill="currentColor" />
+        <path id="i-prev" d="M5 5v14m13-14-10 7 10 7Z" />
+        <path id="i-next" d="M19 5v14M6 5l10 7-10 7Z" />
+        <path
+          id="i-orbit"
+          d="M8 4c1.2-1.5 2.3-2 4-2s3 1.1 4 2m0 15c-1 2-2.2 3-4 3s-3-1-4-3M6.1 15.4C3.6 14.8 1 13 1 11c0-3 5-5 11-5s11 2 11 5-5 5-11 5h-1m3-3-3 3 3 3"
+        />
+        <path id="i-open" d="M5 19 19 5M6 5h13v13" />
+        <path id="i-angle" d="M5 9l7 7 7-7" />
+      </defs>
+    </svg>
+    <header class="rail">
+      <a class="mark" href="../"><img src="crest.svg" alt="" width="43" height="33" />Realism Lab</a>
+      <nav>
+        <a href="film.zh-Hans.html" id="watch"><span data-word="film">短片</span></a>
+        <a href="./"><span data-word="play">开始游戏</span></a>
+      </nav>
+      <details id="languages">
+        <summary data-label="language" aria-label="切换语言">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/>
+          </svg>
+          <span data-word="short">简中</span>
+        </summary>
+        <div><a lang="en" hreflang="en" href="model.html">English</a>
+          <a lang="ko" hreflang="ko" href="model.ko.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="model.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="model.zh-Hans.html" aria-current="page">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="model.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="model.es.html">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="model.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="model.de.html">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="model.fr.html">Français</a></div>
+      </details>
+      <a
+        href="kingfisher.glb"
+        download
+        class="strong"
+        data-label="fileLabel"
+        aria-label="下载带动画的 GLB"
+        title="下载带动画的 GLB"
+        ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg><span>GLB</span>
+        <small><span data-word="bytes">16.3 MB</span></small></a
+      >
+    </header>
+    <main class="rail">
+      <div id="dock">
+        <div id="wide" data-label="model" aria-label="3D 模型" role="group">
+          <section class="viewer" id="viewer" aria-labelledby="bird">
+            <div id="board">
+              <div id="bank"></div>
+              <img id="poster" src="stills/view-0.webp" alt="一只蓝橙相间的翠鸟停在弯曲的树枝上" width="1680" height="1050" />
+              <canvas
+                id="bird3d"
+                aria-label="3D 模型"
+                aria-describedby="keys"
+                data-label="model"
+                tabindex="0"
+                hidden
+              ></canvas>
+              <div class="signature">
+                <div>Reedlight <span>/</span> 3D</div>
+                <h1 id="bird"><span data-word="subject">普通翠鸟</span></h1>
+                <i lang="la">Alcedo atthis</i>
+              </div>
+              <div class="orbit controls">
+                <button
+                  type="button"
+                  id="up"
+                  data-label="tiltUp"
+                  aria-label="从上方看"
+                  title="从上方看"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up" /></svg>
+                </button>
+                <button
+                  type="button"
+                  id="left"
+                  data-label="turnLeft"
+                  aria-label="向左旋转"
+                  title="向左旋转"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left" /></svg>
+                </button>
+                <button
+                  type="button"
+                  id="reset"
+                  data-label="reset"
+                  aria-label="重置视角"
+                  title="重置视角"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-fit" /></svg>
+                </button>
+                <button
+                  type="button"
+                  id="right"
+                  data-label="turnRight"
+                  aria-label="向右旋转"
+                  title="向右旋转"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right" /></svg>
+                </button>
+                <button
+                  type="button"
+                  id="low"
+                  data-label="tiltDown"
+                  aria-label="从下方看"
+                  title="从下方看"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-low" /></svg>
+                </button>
+              </div>
+              <div class="magnify controls">
+                <button
+                  type="button"
+                  id="minus"
+                  data-label="farther"
+                  aria-label="缩小"
+                  title="缩小"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus" /></svg></button
+                ><button
+                  type="button"
+                  id="plus"
+                  data-label="closer"
+                  aria-label="放大"
+                  title="放大"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus" /></svg>
+                </button>
+              </div>
+              <div id="notice" role="status" hidden>
+                <span id="status" data-word="loading">正在加载翠鸟</span>
+                <progress id="loading" max="1" data-label="loading" aria-label="正在加载翠鸟"></progress>
+                <button id="retry" hidden><span data-word="retry">重试</span></button>
+              </div>
+              <div class="hint controls">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-orbit" /></svg><span data-word="move">拖动旋转</span>
+              </div>
+            </div>
+            <div id="transport" class="controls">
+              <button type="button" id="play" data-label="run" aria-label="播放" title="播放">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-run" /></svg>
+              </button>
+              <div class="stepper">
+                <button type="button" id="prev" data-label="prev" aria-label="上一帧" title="上一帧">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-prev" /></svg></button
+                ><button
+                  type="button"
+                  id="next"
+                  data-label="next"
+                  aria-label="下一帧"
+                  title="下一帧"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next" /></svg>
+                </button>
+              </div>
+              <span class="clock"
+                ><span id="clock">0.000</span
+                ><span class="total"> / <span id="total">11.200</span></span></span
+              >
+              <input
+                id="seek"
+                type="range"
+                min="0"
+                max="1344"
+                step="1"
+                value="0"
+                data-label="time"
+                aria-label="播放时间（秒）"
+              />
+              <label class="speed"
+                ><select id="rate" data-label="speed" aria-label="播放速度">
+                  <option value=".125">⅛×</option>
+                  <option value=".25">¼×</option>
+                  <option value=".5">½×</option>
+                  <option value="1" selected>1×</option></select
+                ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-angle" /></svg
+              ></label>
+              <button
+                type="button"
+                id="expand"
+                data-label="expand"
+                aria-label="放大视图"
+                title="放大视图"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-expand" /></svg>
+              </button>
+            </div>
+            <div class="mode controls">
+              <div class="layers" role="group" data-label="layers" aria-label="表面显示">
+                <button data-layer="color" aria-pressed="true">
+                  <span class="chip"></span><span data-word="color">羽毛</span>
+                </button>
+                <button data-layer="clay" aria-pressed="false">
+                  <span class="chip"></span><span data-word="clay">黏土</span>
+                </button>
+                <button data-layer="normals" aria-pressed="false">
+                  <span class="chip"></span><span data-word="normals">法线</span>
+                </button>
+              </div>
+              <span id="frame" aria-hidden="true">#0000</span>
+              <label class="fixed"><input id="lock" type="checkbox" /><span data-word="fixed">固定翅膀法线</span></label>
+            </div>
+            <p id="keys" class="hide"><span data-word="keys">用方向键旋转，按 + 和 − 缩放，按 R 重置视角，按空格键播放或暂停。</span></p>
+          </section>
+        </div>
+      </div>
+      <section id="poses" aria-labelledby="poseHeading">
+        <h2 id="poseHeading"><span data-word="intro">从五个瞬间看一次飞行</span></h2>
+        <div class="strip" role="group" data-label="poses" aria-label="五个姿势">
+          <a data-pose="0" href="stills/view-0.webp">
+        <img src="stills/card-0.webp" width="384" height="240" alt="">
+        <span><small aria-hidden="true">01</small><span data-word="onBranch">栖息</span></span>
+      </a>
+<a data-pose="1" href="stills/view-1.webp">
+        <img src="stills/card-1.webp" width="384" height="240" alt="">
+        <span><small aria-hidden="true">02</small><span data-word="iris">眼睛</span></span>
+      </a>
+<a data-pose="2" href="stills/view-2.webp">
+        <img src="stills/card-2.webp" width="384" height="240" alt="">
+        <span><small aria-hidden="true">03</small><span data-word="leap">起飞</span></span>
+      </a>
+<a data-pose="3" href="stills/view-3.webp">
+        <img src="stills/card-3.webp" width="384" height="240" alt="">
+        <span><small aria-hidden="true">04</small><span data-word="crossing">转弯</span></span>
+      </a>
+<a data-pose="4" href="stills/view-4.webp">
+        <img src="stills/card-4.webp" width="384" height="240" alt="">
+        <span><small aria-hidden="true">05</small><span data-word="contact">落脚</span></span>
+      </a>
+        </div>
+        <p id="helper" class="controls"><span data-word="helper">选择下方的姿势，或拖动翠鸟进行旋转。</span></p>
+      </section>
+
+      <section class="study" aria-labelledby="compare">
+        <figure>
+          <div class="samples">
+            <img
+              src="stills/wing-after.webp"
+              alt="随翅膀转动"
+              data-alt="b"
+              loading="lazy"
+              width="1376"
+              height="920"
+            />
+            <img
+              src="stills/wing-before.webp"
+              alt="固定法线"
+              data-alt="a"
+              loading="lazy"
+              width="1376"
+              height="920"
+            />
+          </div>
+          <figcaption>
+            <button id="old" aria-pressed="false"><span data-word="a">固定法线</span></button>
+            <button id="follow" aria-pressed="true"><span data-word="b">随翅膀转动</span></button>
+          </figcaption>
+        </figure>
+        <div>
+          <p class="kicker"><span data-word="lesson">光影实验</span> <span> / 1113</span></p>
+          <h2 id="compare"><span data-word="compare">羽毛朝向哪里？</span></h2>
+          <p><span data-word="lightText">留意下方翅膀末端的深色羽毛。先固定用于计算光照的表面朝向，也就是法线，再让法线随翅膀转动。翅膀的形状、相机和光源保持不变。</span></p>
+          <div class="options">
+            <button class="strong controls" id="try">
+              <span data-word="tryIt">在 3D 中查看这个姿势</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up" /></svg>
+            </button>
+            <a
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/transfer/studio.md"
+              ><span data-word="inspect">查看测量结果</span> <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-open" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="study second" aria-labelledby="movie">
+        <div>
+          <p class="kicker">Blender <span> / 1080p60</span></p>
+          <h2 id="movie"><span data-word="movie">观看棚拍效果</span></h2>
+          <p id="flight"><span data-word="flight">用 Blender 渲染的 9 秒无声视频，以半速播放。</span></p>
+          <p class="source"><span data-word="gameText">文件包含翠鸟模型、纹理和一段动画。树枝和灯光由查看器添加。</span></p>
+          <div class="options">
+            <a class="strong" href="kingfisher.glb" download
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg> <span data-word="file">下载</span> GLB</a
+            >
+            <a href="return.mp4" download
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down" /></svg> MP4</a
+            >
+          </div>
+        </div>
+        <figure>
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="stills/return.webp"
+            width="1920"
+            height="1080"
+            src="return.mp4"
+            aria-describedby="flight"
+            aria-labelledby="movie"
+          ></video>
+          <figcaption><span data-word="from">动画制作 Realism Lab</span></figcaption>
+        </figure>
+      </section>
+    </main>
+    <footer class="rail">
+      <a class="mark" href="../"><img src="crest.svg" alt="" width="40" height="31" />Realism Lab</a>
+      <a href="./"><span data-word="play">开始游戏</span></a>
+      <a id="viewFilm" href="film.zh-Hans.html"><span data-word="film">短片</span></a>
+      <a id="install" href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/zh-Hans/README.md#install"><span data-word="install">安装技能</span></a>
+      <a href="https://creativecommons.org/licenses/by/4.0/"><span data-word="credit">模型与图像</span> · CC BY 4.0</a>
+    </footer>
+  </body>
+</html>

@@ -20,6 +20,7 @@
 <p align="center">
   <a href="#install"><b>安&#8288;装</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>试&#8288;玩&nbsp;Reedlight</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/model.zh-Hans.html"><b>3&#8288;D&nbsp;体&#8288;验</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/#guide">90&nbsp;个&#8288;提&#8288;示&#8288;词&#8288;示&#8288;例</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1,000&nbsp;篇&#8288;研&#8288;究&#8288;笔&#8288;记</a>
 </p>
@@ -72,6 +73,8 @@ $realism-lab 快速转向时，下一处屋顶会从画面里消失。请保留�
 | [造型与轮廓](../../studies/reed/shape.md) | [颜色与光照](../../studies/reed/light.md) | [镜头与对焦](../../studies/reed/pupil.md) |
 
 固定翠鸟的姿势、光照和相机。先用单色材质看轮廓，再恢复羽毛和眼睛的着色器，最后合成穿过镜头上不同位置的光线，将焦点放在离镜头较近的眼睛上。[亲手移动光源](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage)
+
+[**在 3D 中旋转翠鸟**](https://dlcksghl159.github.io/realism-lab/reed/model.zh-Hans.html) · 观察下方翅膀末端的光影变化。 [下载 GLB · 16.3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [9 秒视频](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Blender 实验](../../studies/reed/transfer/take.md)
 
 [观看 24 秒短片](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hans.html) · [对比三种剪辑](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hans.html#cuts) · [放大水花](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hans.html#spray) · [制作与验证](../../studies/reed/)
 

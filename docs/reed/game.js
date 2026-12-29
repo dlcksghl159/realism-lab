@@ -4476,6 +4476,9 @@ void main(){
   vec3 lighting=mix(vec3(.17,.162,.13),vec3(.49,.59,.69),n.y*.5+.5)+vec3(.99,.85,.69)*lit;
   vec3 energy=pow(c,vec3(2.2))*lighting*coat.w;
   energy+=vis*shine*vec3(1.,.98,.86)*pow(max(dot(h,n),0.),18.);
+  #ifdef WILLOW_VIEW
+    energy *= vec3(.63,.66,.665);
+  #endif
   gl_FragColor=vec4(pow(energy,vec3(1./2.2)),1.);
 }
 `;function Md(i,e=1){let t=new it({vertexShader:ya,fragmentShader:Ma(yd).replace("/* noise */",ni),side:yt,vertexColors:!0,uniforms:{...i,spread:{value:0}}});t.defaultAttributeValues.contact=[0];let n=new Ze(vd(e),t);return n.name="Willow",n.layers.enable(1),n}function bd(i,e,t=1360){let n=i.geometry,{ink:s,position:r}=n.attributes,o=new Uint8Array(r.count),a=0;for(;a<r.count;){let u=a,p=0,g=0,x=0,m=s.getY(a);do p+=r.getX(u),g+=r.getY(u),x+=r.getZ(u),u++;while(u<r.count&&s.getY(u)===m);let f=u-a;Math.hypot(p/f-e.x,g/f-e.y,x/f-e.z)>=t&&o.fill(1,a,u),a=u}let l=new Ft;for(let[u,p]of Object.entries(n.attributes))l.setAttribute(u,p);let c=[[],[]],h=n.index.array;for(let u=0;u<h.length;u+=3){let p=h[u],g=h[u+1],x=h[u+2];if(o[p]!==o[g]||o[p]!==o[x])throw Error("A stem spans both draws");c[o[p]].push(p,g,x)}n.setIndex(c[0]),l.setIndex(c[1]);let d=new Ze(l,i.material);return d.name="Outer reeds",d}var Sd=`uniform sampler2D outerPhoto;
