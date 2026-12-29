@@ -1,0 +1,7 @@
+# Is the backing in the right place?
+
+The [depth experiment](coverage.md) left two obvious triangles at 7.660 s when the bird is viewed from below at 118° azimuth and −14° elevation. 544 of the sheet samples in this view would disappear with the inner sheet deleted. Some may sit along the outside edge rather than filling an internal hole.
+
+1. Use the same two pose sets. Hold depth priority at 6 mm with a 40 mm taper. Compare the current backing against removal and replacement by a strip that interpolates between the shafts of neighboring long feathers in their current pose. Try several lengths. Keep the original folded pose at rest. Measure the full detail level first.
+2. Flood empty pixels from the border using four neighbors. For each backing, count sheet pixels that cover the exterior of the sheet-free silhouette and those that fill internal holes. Measure new enclosed holes, size of the largest hole and sheet visibility. Report exterior changes rather than defining every change as damage. Loss of a thin connection can turn a hole into exterior space. Check the actual outlines at the original worst angles and on an intermediate frame.
+3. Favor a shape with substantially less exposed backing on the exterior and fewer visible blank regions. Inspect the effects on the front edge of a fully open wing, the approach and the folded pose. Report residual defects. If a new backing ships, keep a way to select the old geometry for the depth and cadence studies. Recheck the branch and the normal game cameras.
