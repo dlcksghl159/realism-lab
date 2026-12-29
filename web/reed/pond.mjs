@@ -7,10 +7,11 @@ import waterVS from './water.vert.glsl'
 import waterFS from './water.frag.glsl'
 import hazeFS from './haze.frag.glsl'
 const plane = [0, 1, 0, -WATER]
-export function pond(uniforms) {
+export function pond(uniforms, detailed = false) {
   const mirror = new T.WebGLRenderTarget(1, 1)
   const cam = new T.PerspectiveCamera()
   cam.matrixAutoUpdate = false
+  if (detailed) cam.layers.enable(2)
   const fields = {
     ...uniforms,
     mirrorOn: { value: 0 },
@@ -37,7 +38,7 @@ export function pond(uniforms) {
     geometry,
     new T.ShaderMaterial({
       vertexShader: waterVS,
-      fragmentShader: waterFS.replace('/* noise */', noise),
+      fragmentShader: (detailed ? '#define CONTACT\n' : '') + waterFS.replace('/* noise */', noise),
       uniforms: fields,
     }),
   )

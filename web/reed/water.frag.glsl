@@ -7,6 +7,15 @@ uniform vec4 drops;
 uniform sampler2D riverMap;
 /* noise */
 
+#ifdef CONTACT
+float wash(vec2 pos,float t,float strength) {
+  float rad=length(pos);
+  float spread=17.+362.*t;
+  float width=16.+t*95.;
+  float back=1.-smoothstep(.114,.395,t);
+  return strength*back*smoothstep(.003,.061,t)*(1.-smoothstep(spread,spread+width,rad));
+}
+#endif
 vec2 ripple(vec2 center,float t,float power){
  vec2 p=place.xz-center;
  float r=length(p);
@@ -48,6 +57,19 @@ void main(){
  slope+=ripple(vec2(-506.,36.),drops.y,.24);
  slope+=ripple(vec2(-738.,-33.),drops.z,.045);
  slope+=ripple(vec2(322.,-504.),drops.w,.034);
+ #ifdef CONTACT
+ float turbulence=max(wash(p-vec2(-312.,93.),drops.x,.93),wash(p-vec2(-506.,36.),drops.y,1.));
+ float foam=0.;
+ if(turbulence>0.){
+   vec2 drift=vec2(3.,-6.)*wind;
+   vec2 q=p*.315+drift;
+   vec2 micro=vec2(noise(q),noise(q.yx+57.36))-.5;
+   float patches=fBm(p*.083+drift*.6);
+   float m=turbulence*smoothstep(.19,.61,patches);
+   slope+=micro*(.11*m);
+   foam=m*smoothstep(.527,.875,noise(p*.64+drift+micro));
+ }
+ #endif
  vec3 n=normalize(vec3(slope.x,1.,slope.y));
  vec3 bounced=reflect(-v,n);
  float angle=max(dot(n,v),0.);
@@ -67,5 +89,8 @@ void main(){
  float spot=pow(max(dot(key,bounced),0.),4490.);
  energy+=spot*vec3(1.02,.82,.314)*(.045+.49*dew);
  energy+=vec3(.04,.051,.044)*max(0.,.098-angle);
+ #ifdef CONTACT
+ energy+=vec3(.32,.476,.555)*(.25*foam+.75*foam*foam)+vec3(.004,.009,.014)*turbulence;
+ #endif
  gl_FragColor=vec4(sqrt(energy),1.);
 }

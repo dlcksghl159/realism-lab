@@ -6,9 +6,9 @@ import { exposure } from '../exposure.mjs'
 import { schedule } from '../../../skills/realism-lab/scripts/aperture.mjs'
 import { take, point } from './timeline.mjs'
 
-export function movie(w, h) {
+export function movie(w, h, splash = 'legacy') {
   const renderer = new WebGLRenderer({ preserveDrawingBuffer: true, antialias: false })
-  const v = wetland(renderer, { portrait: true })
+  const v = wetland(renderer, { portrait: true, splash })
   const { camera } = v
   v.size(w, h, [1, 1, 1, 1], 'free')
   const lens = exposure(v)

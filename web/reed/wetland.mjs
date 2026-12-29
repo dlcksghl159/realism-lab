@@ -24,7 +24,15 @@ function buffer(depth, samples = 0) {
 export const fieldCamera = Object.freeze({ layered: true, portrait: true, eyeGrid: 3 })
 export function wetland(
   renderer,
-  { detail = 1, samples = 4, backing = false, layered = false, portrait = false, eyeGrid = 1 } = {},
+  {
+    detail = 1,
+    samples = 4,
+    backing = false,
+    layered = false,
+    portrait = false,
+    eyeGrid = 1,
+    splash = 'legacy',
+  } = {},
 ) {
   const bank = new T.Scene(),
     hero = new T.Scene(),
@@ -41,7 +49,7 @@ export function wetland(
   const bird = kingfisher(material, detail, backing, portrait),
     tree = perch(light, detail)
   const land = reeds(common, detail),
-    pool = pond(common)
+    pool = pond(common, splash === 'fine' || splash === 'all')
   hero.add(pool.cover, bird.model, tree)
   bank.add(pool.sky, land.shore, pool.water)
   foreground.add(land.front)
@@ -99,7 +107,7 @@ export function wetland(
   )
   art.add(end)
   const frame = fields.frame.value
-  const spray = wake(light.sun, background.texture, frame, fields.bankFit)
+  const spray = wake(light.sun, background.texture, frame, fields.bankFit, splash)
   hero.add(...spray.parts)
   camera.layers.enable(2)
   let lake

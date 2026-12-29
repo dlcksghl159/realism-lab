@@ -4,6 +4,10 @@ import { WATER, RELEASE, wrap } from './track.mjs'
 
 import { ENTER, EMERGE } from './waves.mjs'
 
+import { rim, mist } from './rim.mjs'
+import { droplet } from './droplet.mjs'
+import { skinDepth } from './surface.mjs'
+
 // Ballistic tracers in mm. Return the first descending crossing of the plane.
 export const GRAVITY = 9810
 export function flightTime(y, vy) {
@@ -138,11 +142,13 @@ function curtain(entry, material, rand) {
   return { wall, update }
 }
 
-export function wake(sun, texture, pixels, behindFit) {
+export function wake(sun, texture, pixels, behindFit, treatment = 'legacy') {
+  const smoothWater = treatment === 'fine' || treatment === 'all'
+  const exterior = treatment === 'fine' || treatment === 'single'
   const mat = new T.ShaderMaterial({
     uniforms: { behind: { value: texture }, pixels: { value: pixels }, sun, behindFit },
     vertexShader,
-    fragmentShader,
+    fragmentShader: smoothWater ? droplet : fragmentShader,
     side: T.DoubleSide,
     transparent: true,
     depthWrite: false,
@@ -150,12 +156,15 @@ export function wake(sun, texture, pixels, behindFit) {
   })
   const rows = tracers(),
     rand = rng(721364)
-  const drops = new T.InstancedMesh(new T.IcosahedronGeometry(1, 0), mat, rows.length)
+  if (smoothWater) rows.push(...mist(flightTime))
+  const drops = new T.InstancedMesh(new T.IcosahedronGeometry(1, smoothWater ? 1 : 0), mat, rows.length)
   drops.name = 'Spray'
   drops.layers.set(2)
   drops.frustumCulled = false
   drops.instanceMatrix.setUsage(T.DynamicDrawUsage)
-  const sheets = entries.map((s) => curtain(s, mat, rand))
+  const sheets = entries.map((s) => (smoothWater ? rim(s, mat, GRAVITY) : curtain(s, mat, rand)))
+  const visible = [drops, ...sheets.map((s) => s.wall)]
+  const skin = exterior ? skinDepth(visible) : null
   const transform = new T.Object3D()
   const along = V(),
     up = V(0, 1, 0)
@@ -166,17 +175,19 @@ export function wake(sun, texture, pixels, behindFit) {
     for (const s of rows) {
       const t = time - s.time
       if (t < 0 || t >= s.life) continue
-      const r = s.size * (0.16 + 0.84 * smooth(0, 0.008, t))
+      const weight = smoothWater ? (s.mist ? 1 : 0.689) * smooth(0, 0.003, s.life - t) : 1
+      const r = s.size * weight * (0.16 + 0.84 * smooth(0, 0.008, t))
       trace(s, t, transform.position)
       along.copy(s.velocity)
       along.y -= GRAVITY * t
-      transform.scale.set(r, r * (1 + clamp(along.length() * 0.00074)), r)
+      transform.scale.set(r, r * (1 + clamp(along.length() * (smoothWater ? 0.00048 : 0.00074))), r)
       transform.quaternion.setFromUnitVectors(up, along.normalize())
       transform.updateMatrix()
       drops.setMatrixAt(drops.count++, transform.matrix)
     }
     drops.visible = drops.count > 0
     if (drops.visible) drops.instanceMatrix.needsUpdate = true
+    skin?.sync()
   }
-  return { parts: [drops, ...sheets.map((s) => s.wall)], update, drops }
+  return { parts: [...visible, ...(skin?.proxies || [])], visible, update, drops }
 }
