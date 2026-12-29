@@ -1,0 +1,17 @@
+mode,metric,n,median,p95,maximum
+direct,seek_us,1920,54.0,64.0,161.0
+direct,interval_us,1920,562.0,621.05,1230.0
+direct,view_cpu_ms,1920,0.089,0.108,0.205
+direct,view_gpu_ms,1920,0.536,0.584,1.196
+keys,seek_us,1920,29.0,37.0,174.0
+keys,interval_us,1920,552.0,623.05,1395.0
+keys,view_cpu_ms,1920,0.09,0.11,0.234
+keys,view_gpu_ms,1920,0.526,0.587,0.968
+native,seek_us,1920,28.0,35.0,133.0
+native,interval_us,1920,558.0,801.0,2747.0
+native,view_cpu_ms,1920,0.09,0.109,0.249
+native,view_gpu_ms,1920,0.532,0.77305,0.944
+paired,seek_us,1920,61.0,75.0,172.0
+paired,interval_us,1920,577.0,657.15,1980.0
+paired,view_cpu_ms,1920,0.09,0.109,0.226
+paired,view_gpu_ms,1920,0.55,0.6,0.967

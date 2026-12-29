@@ -11,6 +11,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/carrier.py`](../scripts/carrier.py) | [Fit rotating parts and shared shape changes, then test fresh poses](carrier.md) | NumPy |
 | [`scripts/surface_points.py`](../scripts/surface_points.py) | [Bind fine detail to a deforming triangle and check the lift](layers.md#fine-detail-slips-over-the-surface) | NumPy |
 | [`scripts/normal_field.py`](../scripts/normal_field.py) | [Drive local normals from relative shape keys](carrier.md#the-outline-matches-but-the-highlight-moves) | Blender 4.5, bundled NumPy |
+| [`scripts/morph_clip.gd`](../scripts/morph_clip.gd) | [Sample a rigid hierarchy directly and preserve morph normals](carrier.md#a-moving-prop-in-godot) | Godot 4.8 |
 | [`scripts/morphs.mjs`](../scripts/morphs.mjs) | [Fit additive position targets and change the base shape](morphs.md) | JavaScript module |
 | [`scripts/stock.mjs`](../scripts/stock.mjs) · [`stock.gd`](../scripts/stock.gd) | [Explain a shortage when players can choose substitutes](inventory.md#show-a-shortage-a-player-can-check) | JavaScript module or Godot 4 |
 | [`scripts/stick.html`](../scripts/stick.html) | [Check a controller or an exported trace](look.md#compare-a-trace-offline) | One browser file, gamepad optional |

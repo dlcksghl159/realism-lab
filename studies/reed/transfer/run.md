@@ -4,6 +4,57 @@
 
 Run from the repository root with `npm ci` completed. The captures here used Node 22.17, Python 3.10, NumPy 1.26.4, SciPy 1.15.3, Pillow 9.5.0, Blender 4.5.11 and Godot 4.8. These identify the run. Use supported dependencies in your own environment. Leave several GB free for actor samples and snapshots. The asset uses only the project's code, color functions and geometry.
 
+## Godot time and shading
+
+See [the clock and direction comparison](godot.md). Use Godot 4.8 with a rendering driver for the image and GPU runs. Set `GODOT` to its executable. Make the `audit` folder as in [Build from the original](#build-from-the-original) first. The desktop GPU probe requires Vulkan Forward+, a 4 × 4 point and a readable floating-point view. It is a synchronous test. Allow about 600 MB for the binary results and output images in addition to the actor samples.
+
+```sh
+s=studies/reed/transfer
+r="$PWD/.local/reed/rig"
+q="$PWD/$s/player"
+helper="$PWD/skills/realism-lab/scripts/morph_clip.gd"
+mkdir -p "$r/godot"
+cp docs/reed/kingfisher.glb "$r/match.glb"
+cp docs/reed/stills/bank.webp "$r/bank.webp"
+python "$s/samples.py" "$r"
+for mode in native keys direct paired
+do
+  for pass in cpu gpu
+  do
+    "$GODOT" --rendering-method forward_plus --path "$q" --script "$q/record.gd" -- \
+      "$r/match.glb" "$helper" "$mode" "$pass" "$r/times.txt" "$r/wing$pass-match-$mode.bin"
+  done
+done
+python "$s/playback.py" "$r" "$r/godot"
+"$GODOT" --headless --path "$q" --script "$q/edge.gd" -- "$r/match.glb" "$helper" "$r/godot"
+for run in frames time
+do
+  "$GODOT" --rendering-method forward_plus --path "$q" --script "$q/measure.gd" -- \
+    "$r/match.glb" "$helper" "$r/bank.webp" "$r/godot" "$run"
+done
+python "$s/display.py" "$r/godot" "$r/godot"
+python tests/godot_examples.py
+```
+
+Compare [the eight tables](godot/) with your results. Do not expect identical timings across runs. `timing.csv` contains the per-frame trace on your machine. The timing order and camera path are in [measure.gd](player/measure.gd). The light, shadow, exposure and camera setup are in [light.gd](player/light.gd).
+
+For the WebP figures, run the following in the scratch output directory with ImageMagick.
+
+```sh
+cd "$r/godot"
+for frame in 914 936 1113
+do
+  for run in native direct paired
+  do
+    magick "$run-$frame.png" -strip -quality 94 "$run-$frame.webp"
+  done
+done
+for run in direct paired
+do
+  magick "$run-1113.png" -crop 352x228+456+511 +repage -strip -quality 96 "$run-detail.webp"
+done
+```
+
 ## Build from the original
 
 Example shell commands, using a private output directory. Set `OPENBLAS_NUM_THREADS=1` for the fits. A different SVD sign convention, linear algebra backend or PNG encoder can produce different binary hashes. Compare reconstructed points.

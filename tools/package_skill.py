@@ -159,6 +159,7 @@ CONTENTS = (
     "scripts/signals.mjs",
     "scripts/silhouette.py",
     "scripts/skin_tracks.gd",
+    "scripts/morph_clip.gd",
     "scripts/stock.gd",
     "scripts/stock.mjs",
     "scripts/stride.mjs",

@@ -1,6 +1,6 @@
 # Turn the bird
 
-[**Open the model**](https://dlcksghl159.github.io/realism-lab/reed/model.html) · [한국어](https://dlcksghl159.github.io/realism-lab/reed/model.ko.html) · [GLB · 16.3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [Watch the Blender shot](https://dlcksghl159.github.io/realism-lab/reed/return.mp4)
+[**Open the model**](https://dlcksghl159.github.io/realism-lab/reed/model.html) · [한국어](https://dlcksghl159.github.io/realism-lab/reed/model.ko.html) · [GLB · 16.3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [Watch the Blender shot](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Compare the Godot import](godot.md)
 
 | [![On the lower wing, the outer feathers are grey](../../../docs/reed/stills/wing-before.webp)](../../../docs/reed/stills/wing-before.webp) | [![The same tips turn dark blue](../../../docs/reed/stills/wing-after.webp)](../../../docs/reed/stills/wing-after.webp) |
 | :---: | :---: |

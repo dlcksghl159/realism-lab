@@ -13,11 +13,18 @@ def normalize(x):
     return x / np.maximum(np.linalg.norm(x, axis=-1, keepdims=True), 1e-12)
 
 
-def sample(t, x, times, kind):
+def sample(t, x, times, kind, *, match_ahead=0.0):
     if len(t) == 1:
         return np.repeat(x, len(times), axis=0)
     clock = np.clip(times, t[0], t[-1])
     i = np.clip(t.searchsorted(clock, "right") - 1, 0, len(t) - 2)
+    if match_ahead:
+        # Diagnostic in playback.py only. Mimic an early match to the next
+        # key but keep the query time for interpolation, even on a turn.
+        early = (t[i + 1] - clock) < np.maximum(1.0, abs(clock)) * match_ahead
+        if kind == "STEP":
+            return x[i + early.astype(int)]
+        i = np.where(early & (i < len(t) - 2), i + 1, i)
     a, b = x[i], x[i + 1]
     u = ((clock - t[i]) / (t[i + 1] - t[i]))[:, None]
     if kind == "STEP":
@@ -128,7 +135,7 @@ class GLB:
         self.meshes[key] = out
         return out
 
-    def pose(self, times, rate=None, defaults=False):
+    def pose(self, times, rate=None, defaults=False, *, match_ahead=0.0):
         self.world = {}
         self.weights = {}
         t = np.asarray(times)
@@ -141,7 +148,7 @@ class GLB:
                 keys = np.arange(round(rate * 11.2) + 1) / rate
                 x = sample(tick, x, keys, kind)
                 tick = keys
-            return sample(tick, x, t, kind)
+            return sample(tick, x, t, kind, match_ahead=match_ahead)
 
         for i, node in enumerate(self.nodes):
             p = channel(i, "translation", node.get("translation", [0, 0, 0]))

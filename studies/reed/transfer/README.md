@@ -1,6 +1,6 @@
 # Where the wing went
 
-[Explore the model in 3D](https://dlcksghl159.github.io/realism-lab/reed/model.html) · [Play the source](https://dlcksghl159.github.io/realism-lab/reed/) · [Study plan](plan.md) · [Skill guide](../../../skills/realism-lab/references/carrier.md) · [Rebuild](run.md) · [Repair the light](studio.md) · [Geometry or texture](coverts.md) · [Frame the full turn](take.md)
+[Explore the model in 3D](https://dlcksghl159.github.io/realism-lab/reed/model.html) · [Play the source](https://dlcksghl159.github.io/realism-lab/reed/) · [Study plan](plan.md) · [Skill guide](../../../skills/realism-lab/references/carrier.md) · [Rebuild](run.md) · [Blender normals](studio.md) · [Godot timing and light](godot.md) · [Geometry or texture](coverts.md) · [Frame the full turn](take.md)
 
 [Viewer controls and tests](viewer.md) · [**Watch the full turn in Blender**](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · 9 seconds, half speed, no cuts, silent
 
@@ -34,6 +34,8 @@ This is an original character transfer test. Preserve the photographer's view of
 Each GLB has 204,020 vertices, 171,403 triangles, 11 primitives, six materials and one animation, `Return`. A timestamp on a weights channel keys all of that channel's targets. The colors and feather cutouts are original approximations. The game has a [different response to light](../light.md), eye shader, contact shading, water and depth of field. An engine may merge, split or resample the contents. Budget the loaded result. This close-up model is expensive for a flock.
 
 ### Check the receiver
+
+[**Godot follow-up**](godot.md) · The downloadable model gave a 108.93 mm miss on the left wing at the default bake rate. Direct sampling brought it down to 0.212 mm. A separate change corrected the lighting directions. [Try the helper](../../../skills/realism-lab/references/carrier.md#a-moving-prop-in-godot)
 
 Same 227 distinct wing poses in each row below. Distances here use the **actor** as reference. The [full data](readers.csv) also compares the import to a second, independent reading of the GLB, including both wing meshes, the eye, bill, moving eyelid edge, feet and tail. These are measurements on one Windows machine. The two readers take different routes to a shading normal.
 

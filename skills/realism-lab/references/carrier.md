@@ -72,3 +72,37 @@ modifier = install(fin, basis_xyz, unit_normals, {
 - Each key in the mapping must move relative to the basis with no group mask. Leave out targets that have no normal change. Keep the keys enabled. Use the node editor to see the terms. Each driver reads a single key value. The tool adds attributes, a node group and one modifier. Save a new file, close it and test again.
 - Supply one correct normal per vertex, split at hard edges before fitting. A position check cannot distinguish coincident vertices at a seam. Compare source IDs, UVs, winding and the attribute domain. Skip this example for skinned meshes, split corner directions on shared points, changing topology or an existing modifier stack. Check for a sum near zero anywhere in the clip. A singular direction needs an authored path.
 - In the [kingfisher transfer](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/transfer/studio.md), the left wing's 95th percentile error on the Blender sample fell from 115.78° to 0.40°. The silhouette stayed put. The import also exposed a smooth strip needing a separate material decision. Always review the final lit image.
+
+## A moving prop in Godot
+
+First test a regular import. Check one fast turn twice at different bake rates. Watch a hard visibility cut a frame before and after its key. Compare vertex position and shading direction separately. If the native pipeline looks right on the target hardware, keep it.
+
+For a diagnostic copy or a single close subject, try [morph_clip.gd](../scripts/morph_clip.gd). It plays the source samples on an isolated node hierarchy. There is no AnimationPlayer on this copy. Keep the scene alive and call `clock.seek(seconds)` from your own clock. Negative times hold the first sample. Times past a channel's last key hold that key. A backward seek to the same time reads the same pose. Looping, events, sound and gameplay belong to the caller.
+
+```gdscript
+const MorphClip = preload("res://scripts/morph_clip.gd")
+
+func read_motion(parent: Node3D, path: String, pairs := false):
+    var doc := GLTFDocument.new()
+    var state := GLTFState.new()
+    state.create_animations = false
+    state.set_handle_binary_image(3) # Embed the trusted GLB's images uncompressed.
+    if doc.append_from_file(path, state) != OK:
+        return null
+    var stage := doc.generate_scene(state, 30, false, false)
+    if not stage:
+        return null
+    var clock = MorphClip.bind_clip(state, stage, pairs)
+    if not clock:
+        stage.free()
+        return null
+    parent.add_child(stage)
+    return clock
+```
+
+Use a trusted, validated GLB with a fresh, unchanged scene. Use meters, a named tree under the scene root, positive uniform scales, local translation, rotation and scale, tightly packed float channels, LINEAR or STEP and one clip at a time. For each morph mesh supply a weights channel, one triangle surface and matching `extras.targetNames`. The tool assumes the source and imported vertices correspond. Skip skins, retargeting, matrices, cubic curves, sparse data and material animation. It rejects many mismatches and cannot validate arbitrary files.
+
+1. Try the default `pairs = false` first. Compare the native and direct clocks. Look just before a late key as well as on the key. A key search with a tolerance can take the next segment early. A short interval then amplifies the difference. Test an early and a late copy of one movement.
+2. Only try `pairs = true` if the direction is still wrong. Use standard materials without normal maps, a unit base normal, no tangent deltas, the same vertex order, additive changes up to length two and no singular final sum. Check the imported shape names, source positions and directions. Try signed weights in the actual renderer.
+3. Each affected shape now has a second shape on this instance. The two have unit normals whose difference is the requested delta. Applying weights `w` and `−w` cancels their shared part. The partner stays at the rest position. Tiny weights can still fall below a renderer cutoff. Check culling, first load, memory and frame time on your target. Keep these meshes and this clock together.
+4. Inspect one difficult pose and one ordinary pose with the same materials. Compare [the Godot measurements](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/transfer/godot.md). In a crowd, for a skeleton or for animation blending, fix the export or use the project's native animation tools. This example gives one caller exclusive control of one prop.
