@@ -74,7 +74,7 @@ Muéstrame cuándo se ve el aterrizaje antes y después. Prueba también un camb
 
 La pose, la iluminación y la cámara permanecen fijas. Primero se aprecia la forma con un material neutro. Después se recuperan los sombreadores de las plumas y los ojos. Por último se combina la luz que pasa por distintos puntos de la lente para enfocar el ojo más cercano. [Mueve la luz](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage).
 
-[**Gira el ave en 3D**](https://dlcksghl159.github.io/realism-lab/reed/model.es.html) · Observa cómo cambia la luz en la punta del ala inferior. [Descargar el GLB · 16,3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [Toma de 9 s](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Estudio en Blender](../../studies/reed/transfer/take.md)
+[**Gira el ave en 3D**](https://dlcksghl159.github.io/realism-lab/reed/model.es.html) · Observa cómo cambia la luz en la punta del ala inferior. [Descargar el GLB · 16,3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [Toma de 9 s](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Descargar la escena de Blender · 23,9 MB](https://github.com/dlcksghl159/realism-lab/releases/download/v0.16.0/Reedlight.blend) · [Estudio en Blender](../../studies/reed/transfer/take.md)
 
 [Ver el corto de 24 s](https://dlcksghl159.github.io/realism-lab/reed/film.es.html) · [Comparar tres montajes](https://dlcksghl159.github.io/realism-lab/reed/film.es.html#cuts) · [Ampliar la salpicadura](https://dlcksghl159.github.io/realism-lab/reed/film.es.html#spray) · [Cómo se hizo](../../studies/reed/)
 

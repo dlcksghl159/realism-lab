@@ -8,6 +8,8 @@
 
 The same German page at 406 CSS pixels, 150% root font size, in Chromium. Before the edit, every control fit its box. The language code broke in half. The last letter of **Spielen** dropped to a line of its own.
 
+[Download the film](https://github.com/dlcksghl159/realism-lab/releases/download/v0.16.0/reedlight.mp4) and [nine WebVTT files](https://github.com/dlcksghl159/realism-lab/releases/download/v0.16.0/reedlight-captions.zip) for offline use. Extract the ZIP into the same directory as the video. Select a subtitle file in your player if it doesn't find the language automatically.
+
 ## Read the glyphs inside the control
 
 Our first test checked for overflowing elements. That caught a separate problem with the open language list. The left edge of the English list sat 64 pixels offscreen at 406 pixels with enlarged text. We attached the open list to the available header area at narrow widths.

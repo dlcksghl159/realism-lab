@@ -74,7 +74,7 @@ Mostre quando consigo ver o ponto de aterrissagem antes e depois. Teste também 
 
 Mantivemos a pose, a luz e a câmera fixas. Primeiro, usamos um material neutro para examinar a forma. Depois, restauramos os shaders das penas e dos olhos. Por fim, combinamos a luz que passa por diferentes pontos da lente com o foco no olho mais próximo. [Mova a luz](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage).
 
-[**Gire a ave em 3D**](https://dlcksghl159.github.io/realism-lab/reed/model.pt-BR.html) · Observe como a luz muda na ponta da asa de baixo. [Baixar o GLB · 16,3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [Cena de 9 s](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Estudo no Blender](../../studies/reed/transfer/take.md)
+[**Gire a ave em 3D**](https://dlcksghl159.github.io/realism-lab/reed/model.pt-BR.html) · Observe como a luz muda na ponta da asa de baixo. [Baixar o GLB · 16,3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [Cena de 9 s](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Baixar a cena do Blender · 23,9 MB](https://github.com/dlcksghl159/realism-lab/releases/download/v0.16.0/Reedlight.blend) · [Estudo no Blender](../../studies/reed/transfer/take.md)
 
 [Assistir ao curta de 24 s](https://dlcksghl159.github.io/realism-lab/reed/film.pt-BR.html) · [Comparar três montagens](https://dlcksghl159.github.io/realism-lab/reed/film.pt-BR.html#cuts) · [Ampliar os respingos](https://dlcksghl159.github.io/realism-lab/reed/film.pt-BR.html#spray) · [Ver os bastidores](../../studies/reed/)
 

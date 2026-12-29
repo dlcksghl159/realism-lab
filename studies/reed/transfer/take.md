@@ -10,6 +10,8 @@ The eye is a good focus target on a still bird. Chasing it with the whole camera
 
 ## Open the studio
 
+[**Download Reedlight.blend**](https://github.com/dlcksghl159/realism-lab/releases/download/v0.16.0/Reedlight.blend) · 23,878,385 bytes · [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/download/v0.16.0/Reedlight.blend.sha256) · [CC BY 4.0](../../../ATTRIBUTION.md)
+
 The packed **Reedlight.blend** scene was made in Blender 4.5.11 LTS. Open it with the saved layout to start inside the camera. It works with script execution disabled. Use the timeline or render a frame with F12. For faster scrubbing try solid shading. The text named *Reedlight · Start here* also lives in the file.
 
 | Frame at 120 fps | Try this |
