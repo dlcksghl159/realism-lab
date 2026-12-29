@@ -10,7 +10,7 @@
   <a lang="fr" href="../fr/README.md">Français</a>
 </p>
 
-<a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
+<a href="https://dlcksghl159.github.io/realism-lab/reed/film.ja.html">
   <picture>
     <source media="(prefers-reduced-motion: no-preference)" srcset="cover.webp">
     <img width="100%" src="realism-lab.jpg" alt="Realism Lab · ゲームの映像、操作感、UI · カワセミが水に飛び込む24秒の映像「Reedlight」を見る">
@@ -73,7 +73,7 @@ $realism-lab 急に方向を変えると、次の屋根が画面から消えま�
 
 鳥の姿勢、照明、カメラを固定しました。まず単色の素材で形を確認し、次に羽と目のシェーダーを戻します。最後にレンズ上の複数の点を通る光を合成し、手前の目にピントを合わせます。[光源を動かしてみる](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage)
 
-[24 秒の映像](https://dlcksghl159.github.io/realism-lab/reed/film.html) · [3 通りの編集を比較](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts) · [水しぶきを拡大](https://dlcksghl159.github.io/realism-lab/reed/film.html#spray) · [制作と検証](../../studies/reed/)
+[24 秒の映像](https://dlcksghl159.github.io/realism-lab/reed/film.ja.html) · [3 通りの編集を比較](https://dlcksghl159.github.io/realism-lab/reed/film.ja.html#cuts) · [水しぶきを拡大](https://dlcksghl159.github.io/realism-lab/reed/film.ja.html#spray) · [制作と検証](../../studies/reed/)
 
 ## 操作しながら違いを確かめる
 

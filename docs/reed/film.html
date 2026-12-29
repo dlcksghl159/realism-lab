@@ -5,19 +5,22 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#f6f3e9" />
     <title>Reedlight · A kingfisher in six shots · Realism Lab</title>
-    <meta
-      name="description"
-      content="Watch a kingfisher dive, step through three camera moves and try the wildlife photography game. A short film made with the game's 3D scene."
-    />
+    <meta name="description" content="Watch a kingfisher dive, step through three camera moves and try the wildlife photography game. A short film made with the game’s 3D scene." />
     <meta property="og:title" content="Reedlight · Realism Lab" />
-    <meta
-      property="og:description"
-      content="A kingfisher in six shots. Watch the film, study the camera and take your own photograph."
-    />
+    <meta property="og:description" content="Watch a kingfisher dive, step through three camera moves and try the wildlife photography game. A short film made with the game’s 3D scene." />
     <meta
       property="og:image"
       content="https://dlcksghl159.github.io/realism-lab/reed/stills/cover.jpg"
     />
+    <link rel="alternate" hreflang="en" href="film.html" />
+    <link rel="alternate" hreflang="ko" href="film.ko.html" />
+    <link rel="alternate" hreflang="ja" href="film.ja.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="film.zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="film.zh-Hant.html" />
+    <link rel="alternate" hreflang="es" href="film.es.html" />
+    <link rel="alternate" hreflang="pt-BR" href="film.pt-BR.html" />
+    <link rel="alternate" hreflang="de" href="film.de.html" />
+    <link rel="alternate" hreflang="fr" href="film.fr.html" />
     <link rel="icon" href="crest.svg" />
     <link rel="preload" as="image" href="stills/look.webp" />
     <link rel="preload" as="font" crossorigin href="../fonts/lab-book.woff2" type="font/woff2" />
@@ -25,16 +28,33 @@
     <script type="module" src="film.js"></script>
   </head>
   <body>
-    <a class="skip" href="#cuts">Skip to camera study</a>
+    <a class="skip" href="#cuts"><span data-word="skip">Skip to camera study</span></a>
     <header class="rail">
       <a class="mark" href="../"><img alt="" width="48" height="37" src="crest.svg" />Realism Lab</a>
-      <nav aria-label="On this page">
-        <a href="#film">Film</a>
-        <a href="#cuts">Camera</a>
-        <a href="#spray">Water</a>
-        <a href="bench.html">Field tests</a>
+      <nav data-label="links" aria-label="On this page">
+        <a href="#film"><span data-word="film">Film</span></a>
+        <a href="#cuts"><span data-word="camera">Camera</span></a>
+        <a href="#spray"><span data-word="water">Water</span></a>
+        <a href="bench.html"><span data-word="tests">Field tests</span></a>
       </nav>
-      <a class="pill dark" href="./">Play the game <span aria-hidden="true">↗</span></a>
+      <details id="languages">
+        <summary data-label="language" aria-label="Change language">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/>
+          </svg>
+          <span data-word="short">EN</span>
+        </summary>
+        <div><a lang="en" hreflang="en" href="film.html" aria-current="page">English</a>
+          <a lang="ko" hreflang="ko" href="film.ko.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="film.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="film.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="film.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="film.es.html">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="film.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="film.de.html">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="film.fr.html">Français</a></div>
+      </details>
+      <a class="pill dark" href="./"><span data-word="play">Play the game</span> <span aria-hidden="true">↗</span></a>
     </header>
     <main>
       <section id="film" aria-labelledby="title" class="rail">
@@ -48,138 +68,120 @@
             width="1920"
             height="1080"
             src="reedlight.mp4"
+            data-label="video"
             aria-label="Reedlight. A kingfisher in six shots"
           >
             <track default kind="captions" label="English" srclang="en" src="reedlight.vtt" />
-            <a href="reedlight.mp4">Open the film</a>
+            <a href="reedlight.mp4"><span data-word="open">Open the film</span></a>
           </video>
           <div class="credit">
-            <p class="plate">A film in six shots</p>
+            <p class="plate"><span data-word="tag">A film in six shots</span></p>
             <h1 id="title">Reedlight</h1>
             <button id="watch" class="pill" type="button" hidden>
-              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1 15 8 3 15Z" /></svg>Play film
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1 15 8 3 15Z" /></svg><span data-word="watch">Play film</span>
               <span>0:24</span>
             </button>
           </div>
           <p hidden role="status" id="notice">
-            Video playback is unavailable here. <a href="reedlight.mp4">Open the MP4</a> or
-            <a href="#description">read the transcript</a>.
+            <span data-word="unavailable">Video playback is unavailable here.</span> <a href="reedlight.mp4"><span data-word="mp4">Open the MP4</span></a> · <a href="#description"><span data-word="read">Read the transcript</span></a>
           </p>
         </div>
-        <ol class="shots" aria-label="Play from a shot" hidden>
+        <ol class="shots" data-label="chapters" aria-label="Play from a shot" hidden>
           <li>
             <button data-frame="0">
               <img src="stills/shot-1.webp" alt="" width="352" height="198" /><span
-                ><small>0:00</small>The perch</span
+                ><small>0:00</small><span data-word="chapter1">The perch</span></span
               >
             </button>
           </li>
           <li>
             <button data-frame="180">
               <img src="stills/shot-2.webp" alt="" width="352" height="198" /><span
-                ><small>0:03</small>A closer look</span
+                ><small>0:03</small><span data-word="chapter2">A closer look</span></span
               >
             </button>
           </li>
           <li>
             <button data-frame="360">
               <img src="stills/shot-3.webp" alt="" width="352" height="198" /><span
-                ><small>0:06</small>The dive</span
+                ><small>0:06</small><span data-word="chapter3">The dive</span></span
               >
             </button>
           </li>
           <li>
             <button data-frame="686">
               <img src="stills/shot-4.webp" alt="" width="352" height="198" /><span
-                ><small>0:11</small>Resurface</span
+                ><small>0:11</small><span data-word="chapter4">Resurface</span></span
               >
             </button>
           </li>
           <li>
             <button data-frame="933">
               <img src="stills/shot-5.webp" alt="" width="352" height="198" /><span
-                ><small>0:15</small>The turn</span
+                ><small>0:15</small><span data-word="chapter5">The turn</span></span
               >
             </button>
           </li>
           <li>
             <button data-frame="1075">
               <img src="stills/shot-6.webp" alt="" width="352" height="198" /><span
-                ><small>0:17</small>Touchdown</span
+                ><small>0:17</small><span data-word="chapter6">Touchdown</span></span
               >
             </button>
           </li>
         </ol>
         <div class="below">
-          <p>
-            The same bird and marsh as <a href="./">the game</a>, rendered offline at 60 frames per
-            second. Original sound, no dialogue.
-          </p>
+          <p><span data-word="about">The same bird and marsh as the game, rendered offline at 60 frames per second. Original sound, no dialogue.</span></p>
           <button id="cc" type="button" aria-controls="reel" aria-pressed="false" hidden>
-            English captions <span>Off</span>
+            <span data-word="cc">English captions</span> <span>Off</span>
           </button>
-          <a href="reedlight.mp4" download>Download MP4 <span aria-hidden="true">↓</span></a>
+          <a href="reedlight.mp4" download><span data-word="download">Download MP4</span> <span aria-hidden="true">↓</span></a>
         </div>
         <details id="description">
-          <summary>Descriptive transcript</summary>
+          <summary><span data-word="transcript">Descriptive transcript</span></summary>
           <ol>
             <li>
               <time>0:00</time>
-              <p>
-                A blue and orange kingfisher balances on a crooked branch. Wind moves the reeds behind
-                it. Birds call across the water.
-              </p>
+              <p><span data-word="line1">A blue and orange kingfisher balances on a crooked branch. Wind moves the reeds behind it. Birds call across the water.</span></p>
             </li>
             <li>
               <time>0:03</time>
-              <p>
-                In close view, a bright dot catches in the eye. The head turns and the long dark bill
-                angles down. One high chirp carries over the breeze.
-              </p>
+              <p><span data-word="line2">In close view, a bright dot catches in the eye. The head turns and the long dark bill angles down. One high chirp carries over the breeze.</span></p>
             </li>
             <li>
               <time>0:06</time>
-              <p>
-                The kingfisher crouches, pushes off and opens both wings with a soft rush of air. It
-                folds into a dive towards its own reflection. At ten seconds a sharp splash gives way to
-                bubbles.
-              </p>
+              <p><span data-word="line3">The kingfisher crouches, pushes off and opens both wings with a soft rush of air. It folds into a dive towards its own reflection. At ten seconds a sharp splash gives way to bubbles.</span></p>
             </li>
             <li>
               <time>0:11</time>
-              <p>
-                The bill reappears just left of the falling spray. A second splash rolls away. The bird
-                climbs with its blue back towards us. Drops scatter between the first slow wingbeats.
-              </p>
+              <p><span data-word="line4">The bill reappears just left of the falling spray. A second splash rolls away. The bird climbs with its blue back towards us. Drops scatter between the first slow wingbeats.</span></p>
             </li>
             <li>
               <time>0:15</time>
-              <p>
-                Quicker wingbeats carry the bird past the brown reed heads. It banks away to the right. A
-                distant call sounds through the flutter.
-              </p>
+              <p><span data-word="line5">Quicker wingbeats carry the bird past the brown reed heads. It banks away to the right. A distant call sounds through the flutter.</span></p>
             </li>
             <li>
               <time>0:17</time>
-              <p>
-                The orange breast turns towards us. The wings cup the air and the red feet reach forward.
-                A soft tap on the branch and one last rustle. Wind and a chirp remain.
-              </p>
+              <p><span data-word="line6">The orange breast turns towards us. The wings cup the air and the red feet reach forward. A soft tap on the branch and one last rustle. Wind and a chirp remain.</span></p>
             </li>
           </ol>
         </details>
       </section>
 
       <section class="rail study" id="cuts" aria-labelledby="motion">
-        <p class="plate">01 &nbsp; / &nbsp; Camera movement</p>
-        <h2 id="motion">Did the bird jump?</h2>
-        <p class="lead">
-          Watch the branch as the bird lands. Both cameras follow the same animation at the same instant.
-          One changes position in a single frame. The other travels through the turn.
-        </p>
-        <div class="choices" id="moves" role="group" aria-label="Choose a camera move" hidden>
-          <button data-move="dive">Dive</button><button data-move="rise">Rise</button
-          ><button data-move="home" aria-pressed="true">Landing</button>
+        <p class="plate">01 &nbsp; / &nbsp; <span data-word="motion">Camera movement</span></p>
+        <h2 id="motion"><span data-word="jump">Did the bird jump?</span></h2>
+        <p class="lead"><span data-word="look">Watch the branch as the bird lands. Both cameras follow the same animation at the same instant. One changes position in a single frame. The other travels through the turn.</span></p>
+        <div
+          class="choices"
+          id="moves"
+          role="group"
+          data-label="selectMove"
+          aria-label="Choose a camera move"
+          hidden
+        >
+          <button data-move="dive"><span data-word="dive">Dive</span></button><button data-move="rise"><span data-word="rise">Rise</span></button
+          ><button data-move="home" aria-pressed="true"><span data-word="home">Landing</span></button>
         </div>
         <figure class="fallback" id="board">
           <img
@@ -187,11 +189,10 @@
             width="1408"
             height="792"
             loading="lazy"
-            alt="Two adjoining frames. In the top row the branch jumps downward. In the bottom row it stays in place."
+            data-alt="fallbackAlt"
+            alt="Two adjacent frames at the camera change. Top row, an abrupt shift. Bottom row, a continuous move."
           />
-          <figcaption>
-            Two frames at landing. Top row, a sudden change of camera. Bottom row, a continuous move.
-          </figcaption>
+          <figcaption>Two adjacent frames. Top row, a sudden change of camera. Bottom row, a continuous move.</figcaption>
         </figure>
         <div class="transport" hidden>
           <div class="viewer pair">
@@ -200,13 +201,20 @@
                 width="608"
                 height="342"
                 role="img"
+                data-label="hardAlt"
                 aria-label="Camera switches in a single frame"
               ></canvas>
-              <figcaption><i></i>Hard switch <span class="reading"></span></figcaption>
+              <figcaption><i></i><span data-word="cut">Hard switch</span> <span class="reading"></span></figcaption>
             </figure>
             <figure>
-              <canvas width="608" height="342" role="img" aria-label="Continuous camera move"></canvas>
-              <figcaption><i></i>Continuous move <span class="reading"></span></figcaption>
+              <canvas
+                width="608"
+                height="342"
+                role="img"
+                data-label="smoothAlt"
+                aria-label="Continuous camera move"
+              ></canvas>
+              <figcaption><i></i><span data-word="continuous">Continuous move</span> <span class="reading"></span></figcaption>
             </figure>
           </div>
           <div class="scope">
@@ -217,6 +225,7 @@
             </svg>
             <input
               id="scrub"
+              data-label="compare"
               aria-label="Comparison frame"
               type="range"
               min="0"
@@ -228,43 +237,37 @@
           <div class="controls">
             <button id="loop" class="pill dark">Play at ¼ speed</button>
             <div class="jog">
-              <button id="minus" aria-label="Previous frame">−</button>
+              <button id="minus" data-label="prev" aria-label="Previous frame">−</button>
               <span id="number"></span>
-              <button id="plus" aria-label="Next frame">+</button>
+              <button id="plus" data-label="next" aria-label="Next frame">+</button>
             </div>
-            <button id="join">Go to switch</button>
+            <button id="join"><span data-word="switch">Go to switch</span></button>
           </div>
           <p role="status" id="moveNote" class="result"></p>
-          <p class="measure">
-            Each line shows the average change in red, green and blue from the previous frame, on a scale
-            from 0 to 255. The dashed mark is the switch. Motion can be intentional. A single spike is
-            worth checking.
-          </p>
+          <p class="measure"><span data-word="measure">Each line shows the average change in red, green and blue from the previous frame, on a scale from 0 to 255. The dashed mark is the switch. Motion can be intentional. A single spike is worth checking.</span></p>
         </div>
         <p class="study-link">
           <a
             href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/film#matching-the-camera"
-            >Reproduce the camera test <span aria-hidden="true">↗</span></a
+            ><span data-word="repeat">Reproduce the camera test</span> <span aria-hidden="true">↗</span></a
           >
         </p>
       </section>
       <section class="wet" id="spray" aria-labelledby="water">
         <div class="rail study">
-          <p class="plate">02 &nbsp; / &nbsp; Water and light</p>
-          <h2 id="water">What leaves the water?</h2>
-          <p class="lead">
-            A sheet of water curls around the bird. Some drops fall back into the pond. Others travel
-            with the feathers before breaking free.
-          </p>
+          <p class="plate">02 &nbsp; / &nbsp; <span data-word="wet">Water and light</span></p>
+          <h2 id="water"><span data-word="leaves">What leaves the water?</span></h2>
+          <p class="lead"><span data-word="drops">A sheet of water curls around the bird. Some drops fall back into the pond. Others travel with the feathers before breaking free.</span></p>
           <div
             class="choices"
             role="group"
             id="moments"
+            data-label="selectWater"
             aria-label="Choose a moment in the splash"
             hidden
           >
-            <button data-shot="crown" aria-pressed="true">Entry</button
-            ><button data-shot="leave">Emergence</button><button data-shot="flight">Flight</button>
+            <button data-shot="crown" aria-pressed="true"><span data-word="entry">Entry</span></button
+            ><button data-shot="leave"><span data-word="exit">Emergence</span></button><button data-shot="flight"><span data-word="flying">Flight</span></button>
           </div>
           <div class="pair prints">
             <figure>
@@ -273,9 +276,10 @@
                 src="stills/crown-a.webp"
                 width="672"
                 height="448"
+                data-alt="crownA"
                 alt="A triangular wall of water surrounds the folded wings."
               />
-              <figcaption>First render</figcaption>
+              <figcaption><span data-word="first">First render</span></figcaption>
             </figure>
             <figure>
               <img
@@ -283,26 +287,20 @@
                 src="stills/crown-b.webp"
                 width="672"
                 height="448"
+                data-alt="crownB"
                 alt="A curved rim and small highlights gather around the folded wings."
               />
-              <figcaption>Film <span id="markTime">Frame 651</span></figcaption>
+              <figcaption><span data-word="film">Film</span> <span id="markTime">Frame 651</span></figcaption>
             </figure>
           </div>
-          <p class="result" id="glimpse" role="status">
-            Follow the rim from side to side. The film uses a curved lip, finer drops and a depth pass
-            that keeps the nearest surface.
-          </p>
-          <p class="measure">
-            The same camera, time and exposure, with several water changes together. In a separate test
-            we measured which surface was in front. The depth pass kept the nearer kind of surface at all
-            42,882 overlaps. It can hide light from a second layer.
-          </p>
+          <p class="result" id="glimpse" role="status">Follow the rim from side to side. The film uses a curved lip, finer drops and a depth pass that keeps the nearest surface.</p>
+          <p class="measure"><span data-word="overlap">The same camera, time and exposure, with several water changes together. In a separate test we measured which surface was in front. The depth pass kept the nearer kind of surface at all 42,882 overlaps. It can hide light from a second layer.</span></p>
           <p class="study-link">
             <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/order.md"
-              >Test the draw order <span aria-hidden="true">↗</span></a
+              ><span data-word="order">Test the draw order</span> <span aria-hidden="true">↗</span></a
             >
             <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/release.md"
-              >Trace a single drop <span aria-hidden="true">↗</span></a
+              ><span data-word="trace">Trace a single drop</span> <span aria-hidden="true">↗</span></a
             >
           </p>
         </div>
@@ -310,6 +308,7 @@
 
       <section class="rail last">
         <img
+          data-alt="gameAlt"
           alt="Kingfisher balanced on the branch in the photography game"
           width="1440"
           height="900"
@@ -317,21 +316,19 @@
           src="frames/lens-right.webp"
         />
         <div>
-          <p class="plate">The photography game</p>
-          <h2>Take your shot.</h2>
-          <p>Pick a lens, slow the dive and make three photographs for your field journal.</p>
-          <a class="pill dark" href="./">Open the camera <span aria-hidden="true">↗</span></a>
-          <a class="text" href="bench.html">Compare the rendering</a>
+          <p class="plate"><span data-word="photo">The photography game</span></p>
+          <h2><span data-word="invitation">Take your shot.</span></h2>
+          <p><span data-word="journal">Pick a lens, slow the dive and make three photographs for your field journal.</span></p>
+          <a class="pill dark" href="./"><span data-word="openCamera">Open the camera</span> <span aria-hidden="true">↗</span></a>
+          <a class="text" href="bench.html"><span data-word="rendering">Compare the rendering</span></a>
         </div>
       </section>
     </main>
     <footer class="rail">
       <a class="mark" href="../"><img alt="" width="44" height="34" src="crest.svg" />Realism Lab</a>
-      <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/film"
-        >Film &amp; sound notes</a
-      >
-      <a href="https://github.com/dlcksghl159/realism-lab#install">Install the skill</a>
-      <a href="https://creativecommons.org/licenses/by/4.0/">Film · CC BY 4.0</a>
+      <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/film"><span data-word="notes">Film &amp; sound notes</span></a>
+      <a id="install" href="https://github.com/dlcksghl159/realism-lab#install"><span data-word="install">Install the skill</span></a>
+      <a href="https://creativecommons.org/licenses/by/4.0/"><span data-word="license">Film · CC BY 4.0</span></a>
     </footer>
   </body>
 </html>

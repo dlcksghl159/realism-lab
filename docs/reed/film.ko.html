@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f3e9" />
+    <title>Reedlight · 여섯 장면으로 만나는 물총새 · Realism Lab</title>
+    <meta name="description" content="물총새가 물에 뛰어드는 순간을 보고 세 가지 카메라 움직임을 한 프레임씩 비교해 보세요. 게임의 3D 장면으로 만든 짧은 영상입니다." />
+    <meta property="og:title" content="Reedlight · Realism Lab" />
+    <meta property="og:description" content="물총새가 물에 뛰어드는 순간을 보고 세 가지 카메라 움직임을 한 프레임씩 비교해 보세요. 게임의 3D 장면으로 만든 짧은 영상입니다." />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/reed/stills/cover.jpg"
+    />
+    <link rel="alternate" hreflang="en" href="film.html" />
+    <link rel="alternate" hreflang="ko" href="film.ko.html" />
+    <link rel="alternate" hreflang="ja" href="film.ja.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="film.zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="film.zh-Hant.html" />
+    <link rel="alternate" hreflang="es" href="film.es.html" />
+    <link rel="alternate" hreflang="pt-BR" href="film.pt-BR.html" />
+    <link rel="alternate" hreflang="de" href="film.de.html" />
+    <link rel="alternate" hreflang="fr" href="film.fr.html" />
+    <link rel="icon" href="crest.svg" />
+    <link rel="preload" as="image" href="stills/look.webp" />
+    <link rel="preload" as="font" crossorigin href="../fonts/lab-book.woff2" type="font/woff2" />
+    <link rel="stylesheet" href="film.css" />
+    <script type="module" src="film.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#cuts"><span data-word="skip">카메라 비교로 건너뛰기</span></a>
+    <header class="rail">
+      <a class="mark" href="../"><img alt="" width="48" height="37" src="crest.svg" />Realism Lab</a>
+      <nav data-label="links" aria-label="이 페이지의 메뉴">
+        <a href="#film"><span data-word="film">영상</span></a>
+        <a href="#cuts"><span data-word="camera">카메라</span></a>
+        <a href="#spray"><span data-word="water">물보라</span></a>
+        <a href="bench.html"><span data-word="tests">렌더링 실험</span></a>
+      </nav>
+      <details id="languages">
+        <summary data-label="language" aria-label="언어 변경">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/>
+          </svg>
+          <span data-word="short">KO</span>
+        </summary>
+        <div><a lang="en" hreflang="en" href="film.html">English</a>
+          <a lang="ko" hreflang="ko" href="film.ko.html" aria-current="page">한국어</a>
+          <a lang="ja" hreflang="ja" href="film.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="film.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="film.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="film.es.html">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="film.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="film.de.html">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="film.fr.html">Français</a></div>
+      </details>
+      <a class="pill dark" href="./"><span data-word="play">게임 시작</span> <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+      <section id="film" aria-labelledby="title" class="rail">
+        <div class="screen">
+          <video
+            id="reel"
+            controls
+            playsinline
+            preload="none"
+            poster="stills/look.webp"
+            width="1920"
+            height="1080"
+            src="reedlight.mp4"
+            data-label="video"
+            aria-label="Reedlight. 여섯 장면으로 만나는 물총새"
+          >
+            <track default kind="captions" label="한국어" srclang="ko" src="reedlight.ko.vtt" />
+            <a href="reedlight.mp4"><span data-word="open">영상 열기</span></a>
+          </video>
+          <div class="credit">
+            <p class="plate"><span data-word="tag">물총새를 담은 여섯 장면</span></p>
+            <h1 id="title">Reedlight</h1>
+            <button id="watch" class="pill" type="button" hidden>
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1 15 8 3 15Z" /></svg><span data-word="watch">영상 재생</span>
+              <span>0:24</span>
+            </button>
+          </div>
+          <p hidden role="status" id="notice">
+            <span data-word="unavailable">여기서는 영상을 재생할 수 없습니다.</span> <a href="reedlight.mp4"><span data-word="mp4">MP4 열기</span></a> · <a href="#description"><span data-word="read">장면 설명 읽기</span></a>
+          </p>
+        </div>
+        <ol class="shots" data-label="chapters" aria-label="원하는 장면부터 재생" hidden>
+          <li>
+            <button data-frame="0">
+              <img src="stills/shot-1.webp" alt="" width="352" height="198" /><span
+                ><small>0:00</small><span data-word="chapter1">나뭇가지</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="180">
+              <img src="stills/shot-2.webp" alt="" width="352" height="198" /><span
+                ><small>0:03</small><span data-word="chapter2">눈맞춤</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="360">
+              <img src="stills/shot-3.webp" alt="" width="352" height="198" /><span
+                ><small>0:06</small><span data-word="chapter3">입수</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="686">
+              <img src="stills/shot-4.webp" alt="" width="352" height="198" /><span
+                ><small>0:11</small><span data-word="chapter4">물 밖으로</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="933">
+              <img src="stills/shot-5.webp" alt="" width="352" height="198" /><span
+                ><small>0:15</small><span data-word="chapter5">방향 전환</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="1075">
+              <img src="stills/shot-6.webp" alt="" width="352" height="198" /><span
+                ><small>0:17</small><span data-word="chapter6">착지</span></span
+              >
+            </button>
+          </li>
+        </ol>
+        <div class="below">
+          <p><span data-word="about">게임 속 물총새와 습지를 초당 60프레임으로 미리 렌더링했습니다. 소리는 직접 만들었고 대사는 없습니다.</span></p>
+          <button id="cc" type="button" aria-controls="reel" aria-pressed="false" hidden>
+            <span data-word="cc">한국어 자막</span> <span>꺼짐</span>
+          </button>
+          <a href="reedlight.mp4" download><span data-word="download">MP4 다운로드</span> <span aria-hidden="true">↓</span></a>
+        </div>
+        <details id="description">
+          <summary><span data-word="transcript">장면과 소리 설명</span></summary>
+          <ol>
+            <li>
+              <time>0:00</time>
+              <p><span data-word="line1">파란 등과 주황빛 가슴을 가진 물총새가 굽은 가지 위에서 균형을 잡는다. 뒤쪽 갈대가 바람에 흔들리고 물 건너편에서 새들이 운다.</span></p>
+            </li>
+            <li>
+              <time>0:03</time>
+              <p><span data-word="line2">가까이 다가가자 눈에 작은 빛이 맺힌다. 고개를 돌리며 길고 검은 부리를 아래로 기울인다. 바람 사이로 높은 울음소리가 한 번 들린다.</span></p>
+            </li>
+            <li>
+              <time>0:06</time>
+              <p><span data-word="line3">물총새가 몸을 웅크렸다가 가지를 박차며 양 날개를 펼친다. 가볍게 바람을 가르는 소리. 수면에 비친 제 모습를 향해 날개를 접고 내리꽂힌다. 10초쯤 물을 가르는 날카로운 소리 뒤로 물거품이 보글거린다.</span></p>
+            </li>
+            <li>
+              <time>0:11</time>
+              <p><span data-word="line4">쏟아지는 물보라 바로 왼쪽에 부리가 다시 보인다. 물이 한 번 더 튄다. 파란 등을 보이며 솟구치는 새가 천천히 날개를 칠 때마다 물방울이 흩어진다.</span></p>
+            </li>
+            <li>
+              <time>0:15</time>
+              <p><span data-word="line5">날갯짓이 빨라지고 갈색 갈대 이삭을 스쳐 지나간다. 물총새가 몸을 오른쪽으로 기울이며 멀어진다. 날갯소리 사이로 먼 새소리가 들린다.</span></p>
+            </li>
+            <li>
+              <time>0:17</time>
+              <p><span data-word="line6">주황빛 가슴이 이쪽을 향한다. 양 날개를 오므려 공기를 받치고 붉은 발을 앞으로 내민다. 가지에 살짝 닿는 소리와 마지막으로 깃이 스치는 소리. 바람 소리와 짧은 새소리만 남는다.</span></p>
+            </li>
+          </ol>
+        </details>
+      </section>
+
+      <section class="rail study" id="cuts" aria-labelledby="motion">
+        <p class="plate">01 &nbsp; / &nbsp; <span data-word="motion">카메라 이동</span></p>
+        <h2 id="motion"><span data-word="jump">새가 갑자기 튀어 보이나요?</span></h2>
+        <p class="lead"><span data-word="look">착지할 때 나뭇가지를 보세요. 두 카메라는 같은 시각에 같은 동작을 담습니다. 한쪽은 한 프레임 만에 위치가 바뀌고 다른 쪽은 방향을 틀며 계속 움직입니다.</span></p>
+        <div
+          class="choices"
+          id="moves"
+          role="group"
+          data-label="selectMove"
+          aria-label="카메라 움직임 선택"
+          hidden
+        >
+          <button data-move="dive"><span data-word="dive">입수</span></button><button data-move="rise"><span data-word="rise">상승</span></button
+          ><button data-move="home" aria-pressed="true"><span data-word="home">착지</span></button>
+        </div>
+        <figure class="fallback" id="board">
+          <img
+            src="moves/home.webp"
+            width="1408"
+            height="792"
+            loading="lazy"
+            data-alt="fallbackAlt"
+            alt="전환 시점의 연속된 두 프레임. 위는 갑자기 구도가 달라지고 아래는 동작이 이어집니다."
+          />
+          <figcaption>연속된 두 프레임입니다. 위는 카메라가 갑자기 바뀌고 아래는 움직임이 이어집니다.</figcaption>
+        </figure>
+        <div class="transport" hidden>
+          <div class="viewer pair">
+            <figure>
+              <canvas
+                width="608"
+                height="342"
+                role="img"
+                data-label="hardAlt"
+                aria-label="한 프레임 만에 바뀌는 카메라"
+              ></canvas>
+              <figcaption><i></i><span data-word="cut">즉시 전환</span> <span class="reading"></span></figcaption>
+            </figure>
+            <figure>
+              <canvas
+                width="608"
+                height="342"
+                role="img"
+                data-label="smoothAlt"
+                aria-label="계속 움직이는 카메라"
+              ></canvas>
+              <figcaption><i></i><span data-word="continuous">연속 이동</span> <span class="reading"></span></figcaption>
+            </figure>
+          </div>
+          <div class="scope">
+            <svg viewBox="0 0 470 52" preserveAspectRatio="none" aria-hidden="true">
+              <path class="join" d="M240 0V52" />
+              <path class="curve" id="orange" />
+              <path class="curve" id="teal" />
+            </svg>
+            <input
+              id="scrub"
+              data-label="compare"
+              aria-label="비교할 프레임"
+              type="range"
+              min="0"
+              max="47"
+              step="1"
+              value="24"
+            />
+          </div>
+          <div class="controls">
+            <button id="loop" class="pill dark">¼배속 재생</button>
+            <div class="jog">
+              <button id="minus" data-label="prev" aria-label="이전 프레임">−</button>
+              <span id="number"></span>
+              <button id="plus" data-label="next" aria-label="다음 프레임">+</button>
+            </div>
+            <button id="join"><span data-word="switch">전환점으로</span></button>
+          </div>
+          <p role="status" id="moveNote" class="result"></p>
+          <p class="measure"><span data-word="measure">두 선은 이전 프레임에서 빨강·초록·파랑 값이 평균적으로 얼마나 변했는지 0~255 범위로 나타냅니다. 점선은 카메라를 전환한 순간입니다. 움직임은 의도한 연출일 수 있습니다. 한 번만 크게 튀는 지점을 살펴보세요.</span></p>
+        </div>
+        <p class="study-link">
+          <a
+            href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/film#matching-the-camera"
+            ><span data-word="repeat">카메라 실험 재현하기</span> <span aria-hidden="true">↗</span></a
+          >
+        </p>
+      </section>
+      <section class="wet" id="spray" aria-labelledby="water">
+        <div class="rail study">
+          <p class="plate">02 &nbsp; / &nbsp; <span data-word="wet">물과 빛</span></p>
+          <h2 id="water"><span data-word="leaves">물방울은 언제 떨어질까요?</span></h2>
+          <p class="lead"><span data-word="drops">물총새를 감싼 얇은 물막이 둥글게 말립니다. 어떤 방울은 바로 연못으로 돌아가고 어떤 방울은 깃털에 맺혀 함께 움직이다가 떨어집니다.</span></p>
+          <div
+            class="choices"
+            role="group"
+            id="moments"
+            data-label="selectWater"
+            aria-label="물보라 장면 선택"
+            hidden
+          >
+            <button data-shot="crown" aria-pressed="true"><span data-word="entry">입수</span></button
+            ><button data-shot="leave"><span data-word="exit">물 밖으로</span></button><button data-shot="flight"><span data-word="flying">비행</span></button>
+          </div>
+          <div class="pair prints">
+            <figure>
+              <img
+                loading="lazy"
+                src="stills/crown-a.webp"
+                width="672"
+                height="448"
+                data-alt="crownA"
+                alt="접힌 날개를 삼각형 모양의 물벽이 둘러쌉니다."
+              />
+              <figcaption><span data-word="first">첫 렌더링</span></figcaption>
+            </figure>
+            <figure>
+              <img
+                loading="lazy"
+                src="stills/crown-b.webp"
+                width="672"
+                height="448"
+                data-alt="crownB"
+                alt="접힌 날개 주위에 휘어진 물막과 작은 빛이 맺힙니다."
+              />
+              <figcaption><span data-word="film">영상</span> <span id="markTime">프레임 651</span></figcaption>
+            </figure>
+          </div>
+          <p class="result" id="glimpse" role="status">물보라 테두리를 따라가 보세요. 완성본은 둥글게 휘는 가장자리와 더 작은 물방울을 만들고, 깊이 정보를 이용해 가장 앞에 보이는 표면을 남겼습니다.</p>
+          <p class="measure"><span data-word="overlap">시간과 카메라, 노출을 고정하고 물 표현 여러 가지를 함께 바꿨습니다. 앞뒤 순서를 따로 시험했을 때는 겹치는 42,882곳에서 모두 가까운 쪽의 표면이 남았습니다. 이 방식은 뒤쪽 표면의 빛까지 가릴 수 있습니다.</span></p>
+          <p class="study-link">
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/order.md"
+              ><span data-word="order">그리는 순서 실험하기</span> <span aria-hidden="true">↗</span></a
+            >
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/release.md"
+              ><span data-word="trace">물방울 하나 따라가기</span> <span aria-hidden="true">↗</span></a
+            >
+          </p>
+        </div>
+      </section>
+
+      <section class="rail last">
+        <img
+          data-alt="gameAlt"
+          alt="촬영 게임에서 가지에 앉아 균형을 잡는 물총새"
+          width="1440"
+          height="900"
+          loading="lazy"
+          src="frames/lens-right.webp"
+        />
+        <div>
+          <p class="plate"><span data-word="photo">야생 사진 게임</span></p>
+          <h2><span data-word="invitation">직접 찍어 보세요.</span></h2>
+          <p><span data-word="journal">렌즈를 고르고 물총새의 움직임을 늦춰 관찰 일지에 넣을 사진 세 장을 찍어 보세요.</span></p>
+          <a class="pill dark" href="./"><span data-word="openCamera">카메라 열기</span> <span aria-hidden="true">↗</span></a>
+          <a class="text" href="bench.html"><span data-word="rendering">렌더링 비교</span></a>
+        </div>
+      </section>
+    </main>
+    <footer class="rail">
+      <a class="mark" href="../"><img alt="" width="44" height="34" src="crest.svg" />Realism Lab</a>
+      <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/film"><span data-word="notes">영상과 소리 제작기</span></a>
+      <a id="install" href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/ko/README.md#install"><span data-word="install">스킬 설치</span></a>
+      <a href="https://creativecommons.org/licenses/by/4.0/"><span data-word="license">영상 · CC BY 4.0</span></a>
+    </footer>
+  </body>
+</html>

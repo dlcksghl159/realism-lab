@@ -177,7 +177,7 @@ footer a:hover {
   border-radius: 100px;
   line-height: 1.18;
 }
-.pill span {
+.pill span[aria-hidden] {
   font-size: 1.2em;
   font-weight: 400;
 }
@@ -259,7 +259,7 @@ header .pill {
 .plate,
 .shots small,
 #number,
-.measure + .study-link span {
+.measure + .study-link span[aria-hidden] {
   font-family: var(--mono);
 }
 .plate {
@@ -298,7 +298,7 @@ h1 {
   height: 15px;
   fill: currentColor;
 }
-#watch span {
+#watch span:last-child {
   font: 0.86em var(--mono);
   padding-left: 14px;
   border-left: 1px solid #5c705e85;
@@ -337,7 +337,7 @@ h1 {
   aspect-ratio: 1.55;
   min-height: 50px;
 }
-.shots button span {
+.shots button > span {
   overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
@@ -381,14 +381,14 @@ h1 {
   font-weight: 600;
   color: var(--ink);
 }
-#cc span {
+#cc span:last-child {
   min-width: 3.1em;
   border: 1px solid var(--edge);
   border-radius: 4px;
   padding: 1px 5px;
   font-size: 0.85em;
 }
-#cc[aria-pressed='true'] span {
+#cc[aria-pressed='true'] span:last-child {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--paper);
@@ -484,7 +484,7 @@ details li time {
   padding: 11px 0;
   font-weight: 600;
 }
-.pair figcaption span {
+.pair figcaption span:not([data-word]) {
   margin-left: auto;
   font: 0.93rem var(--mono);
   font-weight: 400;
@@ -637,7 +637,7 @@ details li time {
 .prints img {
   aspect-ratio: 3/2;
 }
-.prints figcaption span {
+.prints figcaption span:not([data-word]) {
   color: var(--muted);
 }
 .last {
@@ -681,7 +681,7 @@ footer .mark {
   .shots button {
     flex-wrap: wrap;
   }
-  .shots button span {
+  .shots button > span {
     justify-content: start;
   }
   .shots img {
@@ -700,7 +700,7 @@ footer .mark {
   header nav a:last-child {
     display: none;
   }
-  .shots button span {
+  .shots button > span {
     font-size: 0.91rem;
   }
   .shots {
@@ -825,7 +825,7 @@ footer .mark {
     font-size: 0.9rem;
     padding: 6px 0;
   }
-  .pair figcaption span {
+  .pair figcaption span:not([data-word]) {
     font-size: 0.8rem;
   }
   .scope svg {
@@ -873,7 +873,7 @@ footer .mark {
   .mark {
     font-size: 1rem;
   }
-  .shots button span {
+  .shots button > span {
     font-size: 0.83rem;
   }
   .shots {
@@ -912,5 +912,215 @@ footer .mark {
   }
   .scope path {
     stroke: CanvasText !important;
+  }
+}
+header .mark {
+  margin-right: auto;
+}
+header nav {
+  margin-right: auto;
+}
+#languages {
+  position: relative;
+  z-index: 12;
+  padding: 0;
+}
+#languages summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  font:
+    600 0.82rem/1.4 Instrument,
+    Arial,
+    sans-serif;
+  justify-content: center;
+  list-style: none;
+}
+#languages summary::-webkit-details-marker {
+  display: none;
+}
+#languages summary:hover,
+#languages[open] summary {
+  color: var(--rust);
+}
+#languages > div {
+  position: absolute;
+  top: 100%;
+  right: -0.9rem;
+  min-width: min(12rem, 83vw);
+  max-height: min(70svh, 32rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  box-shadow: 0 14px 36px #102b2438;
+}
+#languages a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0.8rem;
+  line-height: 1.25;
+  font-size: 0.92rem;
+  font-weight: 500;
+  border-radius: 7px;
+}
+#languages a[aria-current] {
+  background: var(--pine);
+  color: var(--paper);
+  font-weight: 650;
+}
+#languages a:focus-visible {
+  outline-offset: -3px;
+}
+#languages a:hover:not([aria-current]) {
+  background: #e3e8d9;
+}
+:lang(ko) body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+:is(:lang(ko), :lang(ja), :lang(zh)) h2 {
+  line-height: 1.24;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  font-family: ui-serif, serif;
+}
+:is(:lang(ko), :lang(ja), :lang(zh)) .plate {
+  letter-spacing: 0.08em;
+}
+.study h2,
+.last h2,
+summary,
+.pair figcaption,
+.pill,
+.choices button,
+#join,
+footer a,
+#notice {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.shots button > span {
+  hyphens: auto;
+}
+.pair i {
+  flex-shrink: 0;
+}
+.pair figcaption {
+  flex-wrap: wrap;
+}
+.controls button {
+  overflow-wrap: anywhere;
+}
+.choices {
+  row-gap: 0;
+}
+@media (max-width: 1030px) {
+  header nav a:first-child,
+  header nav a:last-child {
+    display: none;
+  }
+}
+@media (max-width: 790px) {
+  header nav {
+    display: none;
+  }
+}
+@media (max-width: 490px) {
+  header.rail {
+    gap: 10px;
+  }
+  header .pill {
+    padding-inline: 14px;
+    gap: 7px;
+  }
+  #languages summary {
+    gap: 4px;
+  }
+}
+@media (max-width: 650px) {
+  #notice {
+    font-size: min(1rem, 5vw);
+    line-height: 1.35;
+  }
+  .screen:has(#notice:not([hidden])) {
+    aspect-ratio: auto;
+  }
+  .screen:has(#notice:not([hidden])) video {
+    position: relative;
+    height: auto;
+  }
+  #notice {
+    position: relative;
+  }
+}
+/* Account for the chosen text size as well as the viewport. */
+header.rail {
+  container: topbar / inline-size;
+  position: relative;
+  z-index: 12;
+}
+header .mark,
+header .pill,
+#languages summary {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@container topbar (max-width: 58rem) {
+  header nav a:first-child,
+  header nav a:last-child {
+    display: none;
+  }
+}
+@container topbar (max-width: 45rem) {
+  header nav {
+    display: none;
+  }
+  #languages {
+    position: static;
+  }
+  #languages > div {
+    right: 0;
+    left: auto;
+    max-width: 100%;
+  }
+}
+@container topbar (max-width: 25rem) {
+  header .mark {
+    font-size: 0;
+    gap: 0;
+    margin-right: 0;
+  }
+  header .mark img {
+    width: 42px;
+  }
+  header .pill {
+    margin-left: auto;
+  }
+}
+@container topbar (max-width: 15rem) {
+  header .pill [aria-hidden] {
+    display: none;
+  }
+  header .pill {
+    padding-inline: 12px;
+  }
+  header .mark img {
+    width: 34px;
+  }
+}
+@container topbar (max-width: 12rem) {
+  header .pill {
+    white-space: normal;
+    flex-shrink: 1;
+    overflow-wrap: normal;
+  }
+  #languages svg {
+    display: none;
   }
 }

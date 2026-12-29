@@ -10,7 +10,7 @@
   <a lang="fr" href="../fr/README.md">Français</a>
 </p>
 
-<a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
+<a href="https://dlcksghl159.github.io/realism-lab/reed/film.de.html">
   <picture>
     <source media="(prefers-reduced-motion: no-preference)" srcset="cover.webp">
     <img width="100%" src="realism-lab.jpg" alt="Realism Lab · Spielgrafik, Steuerung und UX · Reedlight ansehen, ein 24 Sekunden langer Kurzfilm über den Sturzflug eines Eisvogels">
@@ -73,7 +73,7 @@ Zeig mir, wann der Landeplatz vorher und nachher sichtbar ist. Prüfe auch einen
 
 Pose, Licht und Kamera bleiben gleich. Zuerst zeigt ein neutrales Material die Form. Danach kommen die Shader für Federn und Augen hinzu. Zum Schluss werden Lichtstrahlen durch verschiedene Punkte der Linse kombiniert. Der Fokus liegt auf dem näheren Auge. [Licht selbst bewegen](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage).
 
-[24 Sekunden ansehen](https://dlcksghl159.github.io/realism-lab/reed/film.html) · [Drei Schnittfassungen vergleichen](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts) · [Spritzwasser vergrößern](https://dlcksghl159.github.io/realism-lab/reed/film.html#spray) · [Zur Entstehung](../../studies/reed/)
+[24 Sekunden ansehen](https://dlcksghl159.github.io/realism-lab/reed/film.de.html) · [Drei Schnittfassungen vergleichen](https://dlcksghl159.github.io/realism-lab/reed/film.de.html#cuts) · [Spritzwasser vergrößern](https://dlcksghl159.github.io/realism-lab/reed/film.de.html#spray) · [Zur Entstehung](../../studies/reed/)
 
 ## Unterschiede selbst ausprobieren
 

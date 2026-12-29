@@ -10,7 +10,7 @@
   <a lang="fr" href="../fr/README.md">Français</a>
 </p>
 
-<a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
+<a href="https://dlcksghl159.github.io/realism-lab/reed/film.ko.html">
   <picture>
     <source media="(prefers-reduced-motion: no-preference)" srcset="cover.webp">
     <img width="100%" src="realism-lab.jpg" alt="Realism Lab · 게임 그래픽과 조작감, UI와 UX · 물총새가 물속으로 뛰어드는 24초 영상 Reedlight 보기">
@@ -73,7 +73,7 @@ $realism-lab 빠르게 방향을 틀면 다음 지붕이 안 보여. 점프 규�
 
 새의 자세와 조명, 카메라를 고정했습니다. 단색 재질로 형태를 살피고, 깃털과 눈의 셰이더를 복원한 뒤, 렌즈의 여러 지점을 통과한 빛을 합쳐 가까운 쪽 눈에 초점을 맞췄습니다. [조명을 직접 움직여 보세요](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage).
 
-[24초 영상 보기](https://dlcksghl159.github.io/realism-lab/reed/film.html) · [편집본 3개 비교](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts) · [물보라 확대](https://dlcksghl159.github.io/realism-lab/reed/film.html#spray) · [제작 과정](../../studies/reed/)
+[24초 영상 보기](https://dlcksghl159.github.io/realism-lab/reed/film.ko.html) · [편집본 3개 비교](https://dlcksghl159.github.io/realism-lab/reed/film.ko.html#cuts) · [물보라 확대](https://dlcksghl159.github.io/realism-lab/reed/film.ko.html#spray) · [제작 과정](../../studies/reed/)
 
 ## 직접 바꿔 보면 보이는 차이
 

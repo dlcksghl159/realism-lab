@@ -108,7 +108,13 @@ class Editions(unittest.TestCase):
                 if tag == "en":
                     continue
                 # All translations have the same scope. The English edition also has long studies.
-                targets = Counter(links(page.split("</p>", 1)[1]))
+                edition = f"reed/film.{tag}.html"
+                self.assertIn(SITE + edition, links(page))
+                self.assertTrue((ROOT / "docs" / edition).is_file())
+                targets = Counter(
+                    href.replace(edition, "reed/film.html")
+                    for href in links(page.split("</p>", 1)[1])
+                )
                 if common is None:
                     common = targets
                 self.assertEqual(targets, common)

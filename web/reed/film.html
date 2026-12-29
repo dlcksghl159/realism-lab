@@ -1,23 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="[[lang]]">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#f6f3e9" />
-    <title>Reedlight · A kingfisher in six shots · Realism Lab</title>
-    <meta
-      name="description"
-      content="Watch a kingfisher dive, step through three camera moves and try the wildlife photography game. A short film made with the game's 3D scene."
-    />
+    <title>Reedlight · [[title]] · Realism Lab</title>
+    <meta name="description" content="[[meta]]" />
     <meta property="og:title" content="Reedlight · Realism Lab" />
-    <meta
-      property="og:description"
-      content="A kingfisher in six shots. Watch the film, study the camera and take your own photograph."
-    />
+    <meta property="og:description" content="[[meta]]" />
     <meta
       property="og:image"
       content="https://dlcksghl159.github.io/realism-lab/reed/stills/cover.jpg"
     />
+    <!-- alternate -->
     <link rel="icon" href="crest.svg" />
     <link rel="preload" as="image" href="stills/look.webp" />
     <link rel="preload" as="font" crossorigin href="../fonts/lab-book.woff2" type="font/woff2" />
@@ -25,16 +20,17 @@
     <script type="module" src="film.js"></script>
   </head>
   <body>
-    <a class="skip" href="#cuts">Skip to camera study</a>
+    <a class="skip" href="#cuts">{{:skip}}</a>
     <header class="rail">
       <a class="mark" href="../"><img alt="" width="48" height="37" src="crest.svg" />Realism Lab</a>
-      <nav aria-label="On this page">
-        <a href="#film">Film</a>
-        <a href="#cuts">Camera</a>
-        <a href="#spray">Water</a>
-        <a href="bench.html">Field tests</a>
+      <nav data-label="links" aria-label="{{links}}">
+        <a href="#film">{{:film}}</a>
+        <a href="#cuts">{{:camera}}</a>
+        <a href="#spray">{{:water}}</a>
+        <a href="bench.html">{{:tests}}</a>
       </nav>
-      <a class="pill dark" href="./">Play the game <span aria-hidden="true">↗</span></a>
+      <!-- languages -->
+      <a class="pill dark" href="./">{{:play}} <span aria-hidden="true">↗</span></a>
     </header>
     <main>
       <section id="film" aria-labelledby="title" class="rail">
@@ -48,138 +44,120 @@
             width="1920"
             height="1080"
             src="reedlight.mp4"
-            aria-label="Reedlight. A kingfisher in six shots"
+            data-label="video"
+            aria-label="{{video}}"
           >
-            <track default kind="captions" label="English" srclang="en" src="reedlight.vtt" />
-            <a href="reedlight.mp4">Open the film</a>
+            <track default kind="captions" label="[[name]]" srclang="[[lang]]" src="[[vtt]]" />
+            <a href="reedlight.mp4">{{:open}}</a>
           </video>
           <div class="credit">
-            <p class="plate">A film in six shots</p>
+            <p class="plate">{{:tag}}</p>
             <h1 id="title">Reedlight</h1>
             <button id="watch" class="pill" type="button" hidden>
-              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1 15 8 3 15Z" /></svg>Play film
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1 15 8 3 15Z" /></svg>{{:watch}}
               <span>0:24</span>
             </button>
           </div>
           <p hidden role="status" id="notice">
-            Video playback is unavailable here. <a href="reedlight.mp4">Open the MP4</a> or
-            <a href="#description">read the transcript</a>.
+            {{:unavailable}} <a href="reedlight.mp4">{{:mp4}}</a> · <a href="#description">{{:read}}</a>
           </p>
         </div>
-        <ol class="shots" aria-label="Play from a shot" hidden>
+        <ol class="shots" data-label="chapters" aria-label="{{chapters}}" hidden>
           <li>
             <button data-frame="0">
               <img src="stills/shot-1.webp" alt="" width="352" height="198" /><span
-                ><small>0:00</small>The perch</span
+                ><small>0:00</small>{{:chapter1}}</span
               >
             </button>
           </li>
           <li>
             <button data-frame="180">
               <img src="stills/shot-2.webp" alt="" width="352" height="198" /><span
-                ><small>0:03</small>A closer look</span
+                ><small>0:03</small>{{:chapter2}}</span
               >
             </button>
           </li>
           <li>
             <button data-frame="360">
               <img src="stills/shot-3.webp" alt="" width="352" height="198" /><span
-                ><small>0:06</small>The dive</span
+                ><small>0:06</small>{{:chapter3}}</span
               >
             </button>
           </li>
           <li>
             <button data-frame="686">
               <img src="stills/shot-4.webp" alt="" width="352" height="198" /><span
-                ><small>0:11</small>Resurface</span
+                ><small>0:11</small>{{:chapter4}}</span
               >
             </button>
           </li>
           <li>
             <button data-frame="933">
               <img src="stills/shot-5.webp" alt="" width="352" height="198" /><span
-                ><small>0:15</small>The turn</span
+                ><small>0:15</small>{{:chapter5}}</span
               >
             </button>
           </li>
           <li>
             <button data-frame="1075">
               <img src="stills/shot-6.webp" alt="" width="352" height="198" /><span
-                ><small>0:17</small>Touchdown</span
+                ><small>0:17</small>{{:chapter6}}</span
               >
             </button>
           </li>
         </ol>
         <div class="below">
-          <p>
-            The same bird and marsh as <a href="./">the game</a>, rendered offline at 60 frames per
-            second. Original sound, no dialogue.
-          </p>
+          <p>{{:about}}</p>
           <button id="cc" type="button" aria-controls="reel" aria-pressed="false" hidden>
-            English captions <span>Off</span>
+            {{:cc}} <span>{{off}}</span>
           </button>
-          <a href="reedlight.mp4" download>Download MP4 <span aria-hidden="true">↓</span></a>
+          <a href="reedlight.mp4" download>{{:download}} <span aria-hidden="true">↓</span></a>
         </div>
         <details id="description">
-          <summary>Descriptive transcript</summary>
+          <summary>{{:transcript}}</summary>
           <ol>
             <li>
               <time>0:00</time>
-              <p>
-                A blue and orange kingfisher balances on a crooked branch. Wind moves the reeds behind
-                it. Birds call across the water.
-              </p>
+              <p>{{:line1}}</p>
             </li>
             <li>
               <time>0:03</time>
-              <p>
-                In close view, a bright dot catches in the eye. The head turns and the long dark bill
-                angles down. One high chirp carries over the breeze.
-              </p>
+              <p>{{:line2}}</p>
             </li>
             <li>
               <time>0:06</time>
-              <p>
-                The kingfisher crouches, pushes off and opens both wings with a soft rush of air. It
-                folds into a dive towards its own reflection. At ten seconds a sharp splash gives way to
-                bubbles.
-              </p>
+              <p>{{:line3}}</p>
             </li>
             <li>
               <time>0:11</time>
-              <p>
-                The bill reappears just left of the falling spray. A second splash rolls away. The bird
-                climbs with its blue back towards us. Drops scatter between the first slow wingbeats.
-              </p>
+              <p>{{:line4}}</p>
             </li>
             <li>
               <time>0:15</time>
-              <p>
-                Quicker wingbeats carry the bird past the brown reed heads. It banks away to the right. A
-                distant call sounds through the flutter.
-              </p>
+              <p>{{:line5}}</p>
             </li>
             <li>
               <time>0:17</time>
-              <p>
-                The orange breast turns towards us. The wings cup the air and the red feet reach forward.
-                A soft tap on the branch and one last rustle. Wind and a chirp remain.
-              </p>
+              <p>{{:line6}}</p>
             </li>
           </ol>
         </details>
       </section>
 
       <section class="rail study" id="cuts" aria-labelledby="motion">
-        <p class="plate">01 &nbsp; / &nbsp; Camera movement</p>
-        <h2 id="motion">Did the bird jump?</h2>
-        <p class="lead">
-          Watch the branch as the bird lands. Both cameras follow the same animation at the same instant.
-          One changes position in a single frame. The other travels through the turn.
-        </p>
-        <div class="choices" id="moves" role="group" aria-label="Choose a camera move" hidden>
-          <button data-move="dive">Dive</button><button data-move="rise">Rise</button
-          ><button data-move="home" aria-pressed="true">Landing</button>
+        <p class="plate">01 &nbsp; / &nbsp; {{:motion}}</p>
+        <h2 id="motion">{{:jump}}</h2>
+        <p class="lead">{{:look}}</p>
+        <div
+          class="choices"
+          id="moves"
+          role="group"
+          data-label="selectMove"
+          aria-label="{{selectMove}}"
+          hidden
+        >
+          <button data-move="dive">{{:dive}}</button><button data-move="rise">{{:rise}}</button
+          ><button data-move="home" aria-pressed="true">{{:home}}</button>
         </div>
         <figure class="fallback" id="board">
           <img
@@ -187,11 +165,10 @@
             width="1408"
             height="792"
             loading="lazy"
-            alt="Two adjoining frames. In the top row the branch jumps downward. In the bottom row it stays in place."
+            data-alt="fallbackAlt"
+            alt="{{fallbackAlt}}"
           />
-          <figcaption>
-            Two frames at landing. Top row, a sudden change of camera. Bottom row, a continuous move.
-          </figcaption>
+          <figcaption>{{plate}}</figcaption>
         </figure>
         <div class="transport" hidden>
           <div class="viewer pair">
@@ -200,13 +177,20 @@
                 width="608"
                 height="342"
                 role="img"
-                aria-label="Camera switches in a single frame"
+                data-label="hardAlt"
+                aria-label="{{hardAlt}}"
               ></canvas>
-              <figcaption><i></i>Hard switch <span class="reading"></span></figcaption>
+              <figcaption><i></i>{{:cut}} <span class="reading"></span></figcaption>
             </figure>
             <figure>
-              <canvas width="608" height="342" role="img" aria-label="Continuous camera move"></canvas>
-              <figcaption><i></i>Continuous move <span class="reading"></span></figcaption>
+              <canvas
+                width="608"
+                height="342"
+                role="img"
+                data-label="smoothAlt"
+                aria-label="{{smoothAlt}}"
+              ></canvas>
+              <figcaption><i></i>{{:continuous}} <span class="reading"></span></figcaption>
             </figure>
           </div>
           <div class="scope">
@@ -217,7 +201,8 @@
             </svg>
             <input
               id="scrub"
-              aria-label="Comparison frame"
+              data-label="compare"
+              aria-label="{{compare}}"
               type="range"
               min="0"
               max="47"
@@ -226,45 +211,39 @@
             />
           </div>
           <div class="controls">
-            <button id="loop" class="pill dark">Play at ¼ speed</button>
+            <button id="loop" class="pill dark">{{slow}}</button>
             <div class="jog">
-              <button id="minus" aria-label="Previous frame">−</button>
+              <button id="minus" data-label="prev" aria-label="{{prev}}">−</button>
               <span id="number"></span>
-              <button id="plus" aria-label="Next frame">+</button>
+              <button id="plus" data-label="next" aria-label="{{next}}">+</button>
             </div>
-            <button id="join">Go to switch</button>
+            <button id="join">{{:switch}}</button>
           </div>
           <p role="status" id="moveNote" class="result"></p>
-          <p class="measure">
-            Each line shows the average change in red, green and blue from the previous frame, on a scale
-            from 0 to 255. The dashed mark is the switch. Motion can be intentional. A single spike is
-            worth checking.
-          </p>
+          <p class="measure">{{:measure}}</p>
         </div>
         <p class="study-link">
           <a
             href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/film#matching-the-camera"
-            >Reproduce the camera test <span aria-hidden="true">↗</span></a
+            >{{:repeat}} <span aria-hidden="true">↗</span></a
           >
         </p>
       </section>
       <section class="wet" id="spray" aria-labelledby="water">
         <div class="rail study">
-          <p class="plate">02 &nbsp; / &nbsp; Water and light</p>
-          <h2 id="water">What leaves the water?</h2>
-          <p class="lead">
-            A sheet of water curls around the bird. Some drops fall back into the pond. Others travel
-            with the feathers before breaking free.
-          </p>
+          <p class="plate">02 &nbsp; / &nbsp; {{:wet}}</p>
+          <h2 id="water">{{:leaves}}</h2>
+          <p class="lead">{{:drops}}</p>
           <div
             class="choices"
             role="group"
             id="moments"
-            aria-label="Choose a moment in the splash"
+            data-label="selectWater"
+            aria-label="{{selectWater}}"
             hidden
           >
-            <button data-shot="crown" aria-pressed="true">Entry</button
-            ><button data-shot="leave">Emergence</button><button data-shot="flight">Flight</button>
+            <button data-shot="crown" aria-pressed="true">{{:entry}}</button
+            ><button data-shot="leave">{{:exit}}</button><button data-shot="flight">{{:flying}}</button>
           </div>
           <div class="pair prints">
             <figure>
@@ -273,9 +252,10 @@
                 src="stills/crown-a.webp"
                 width="672"
                 height="448"
-                alt="A triangular wall of water surrounds the folded wings."
+                data-alt="crownA"
+                alt="{{crownA}}"
               />
-              <figcaption>First render</figcaption>
+              <figcaption>{{:first}}</figcaption>
             </figure>
             <figure>
               <img
@@ -283,26 +263,20 @@
                 src="stills/crown-b.webp"
                 width="672"
                 height="448"
-                alt="A curved rim and small highlights gather around the folded wings."
+                data-alt="crownB"
+                alt="{{crownB}}"
               />
-              <figcaption>Film <span id="markTime">Frame 651</span></figcaption>
+              <figcaption>{{:film}} <span id="markTime">[[initial]]</span></figcaption>
             </figure>
           </div>
-          <p class="result" id="glimpse" role="status">
-            Follow the rim from side to side. The film uses a curved lip, finer drops and a depth pass
-            that keeps the nearest surface.
-          </p>
-          <p class="measure">
-            The same camera, time and exposure, with several water changes together. In a separate test
-            we measured which surface was in front. The depth pass kept the nearer kind of surface at all
-            42,882 overlaps. It can hide light from a second layer.
-          </p>
+          <p class="result" id="glimpse" role="status">{{crown}}</p>
+          <p class="measure">{{:overlap}}</p>
           <p class="study-link">
             <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/order.md"
-              >Test the draw order <span aria-hidden="true">↗</span></a
+              >{{:order}} <span aria-hidden="true">↗</span></a
             >
             <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/release.md"
-              >Trace a single drop <span aria-hidden="true">↗</span></a
+              >{{:trace}} <span aria-hidden="true">↗</span></a
             >
           </p>
         </div>
@@ -310,28 +284,27 @@
 
       <section class="rail last">
         <img
-          alt="Kingfisher balanced on the branch in the photography game"
+          data-alt="gameAlt"
+          alt="{{gameAlt}}"
           width="1440"
           height="900"
           loading="lazy"
           src="frames/lens-right.webp"
         />
         <div>
-          <p class="plate">The photography game</p>
-          <h2>Take your shot.</h2>
-          <p>Pick a lens, slow the dive and make three photographs for your field journal.</p>
-          <a class="pill dark" href="./">Open the camera <span aria-hidden="true">↗</span></a>
-          <a class="text" href="bench.html">Compare the rendering</a>
+          <p class="plate">{{:photo}}</p>
+          <h2>{{:invitation}}</h2>
+          <p>{{:journal}}</p>
+          <a class="pill dark" href="./">{{:openCamera}} <span aria-hidden="true">↗</span></a>
+          <a class="text" href="bench.html">{{:rendering}}</a>
         </div>
       </section>
     </main>
     <footer class="rail">
       <a class="mark" href="../"><img alt="" width="44" height="34" src="crest.svg" />Realism Lab</a>
-      <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/film"
-        >Film &amp; sound notes</a
-      >
-      <a href="https://github.com/dlcksghl159/realism-lab#install">Install the skill</a>
-      <a href="https://creativecommons.org/licenses/by/4.0/">Film · CC BY 4.0</a>
+      <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/film">{{:notes}}</a>
+      <a id="install" href="[[github]]">{{:install}}</a>
+      <a href="https://creativecommons.org/licenses/by/4.0/">{{:license}}</a>
     </footer>
   </body>
 </html>

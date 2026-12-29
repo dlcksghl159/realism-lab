@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f3e9" />
+    <title>Reedlight · 6 カットで追うカワセミ · Realism Lab</title>
+    <meta name="description" content="カワセミの飛び込みを見て、3 通りのカメラの動きをコマ送りで比較し、野鳥撮影ゲームを体験できます。ゲームの 3D シーンで制作した短編です。" />
+    <meta property="og:title" content="Reedlight · Realism Lab" />
+    <meta property="og:description" content="カワセミの飛び込みを見て、3 通りのカメラの動きをコマ送りで比較し、野鳥撮影ゲームを体験できます。ゲームの 3D シーンで制作した短編です。" />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/reed/stills/cover.jpg"
+    />
+    <link rel="alternate" hreflang="en" href="film.html" />
+    <link rel="alternate" hreflang="ko" href="film.ko.html" />
+    <link rel="alternate" hreflang="ja" href="film.ja.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="film.zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="film.zh-Hant.html" />
+    <link rel="alternate" hreflang="es" href="film.es.html" />
+    <link rel="alternate" hreflang="pt-BR" href="film.pt-BR.html" />
+    <link rel="alternate" hreflang="de" href="film.de.html" />
+    <link rel="alternate" hreflang="fr" href="film.fr.html" />
+    <link rel="icon" href="crest.svg" />
+    <link rel="preload" as="image" href="stills/look.webp" />
+    <link rel="preload" as="font" crossorigin href="../fonts/lab-book.woff2" type="font/woff2" />
+    <link rel="stylesheet" href="film.css" />
+    <script type="module" src="film.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#cuts"><span data-word="skip">カメラの比較へ移動</span></a>
+    <header class="rail">
+      <a class="mark" href="../"><img alt="" width="48" height="37" src="crest.svg" />Realism Lab</a>
+      <nav data-label="links" aria-label="ページ内メニュー">
+        <a href="#film"><span data-word="film">映像</span></a>
+        <a href="#cuts"><span data-word="camera">カメラ</span></a>
+        <a href="#spray"><span data-word="water">水しぶき</span></a>
+        <a href="bench.html"><span data-word="tests">描画テスト</span></a>
+      </nav>
+      <details id="languages">
+        <summary data-label="language" aria-label="言語を切り替える">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/>
+          </svg>
+          <span data-word="short">JA</span>
+        </summary>
+        <div><a lang="en" hreflang="en" href="film.html">English</a>
+          <a lang="ko" hreflang="ko" href="film.ko.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="film.ja.html" aria-current="page">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="film.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="film.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="film.es.html">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="film.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="film.de.html">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="film.fr.html">Français</a></div>
+      </details>
+      <a class="pill dark" href="./"><span data-word="play">ゲームを遊ぶ</span> <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+      <section id="film" aria-labelledby="title" class="rail">
+        <div class="screen">
+          <video
+            id="reel"
+            controls
+            playsinline
+            preload="none"
+            poster="stills/look.webp"
+            width="1920"
+            height="1080"
+            src="reedlight.mp4"
+            data-label="video"
+            aria-label="Reedlight。6 カットで追うカワセミ"
+          >
+            <track default kind="captions" label="日本語" srclang="ja" src="reedlight.ja.vtt" />
+            <a href="reedlight.mp4"><span data-word="open">映像を開く</span></a>
+          </video>
+          <div class="credit">
+            <p class="plate"><span data-word="tag">カワセミを追う 6 カット</span></p>
+            <h1 id="title">Reedlight</h1>
+            <button id="watch" class="pill" type="button" hidden>
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1 15 8 3 15Z" /></svg><span data-word="watch">映像を再生</span>
+              <span>0:24</span>
+            </button>
+          </div>
+          <p hidden role="status" id="notice">
+            <span data-word="unavailable">ここでは映像を再生できません。</span> <a href="reedlight.mp4"><span data-word="mp4">MP4 を開く</span></a> · <a href="#description"><span data-word="read">場面の説明を読む</span></a>
+          </p>
+        </div>
+        <ol class="shots" data-label="chapters" aria-label="選んだ場面から再生" hidden>
+          <li>
+            <button data-frame="0">
+              <img src="stills/shot-1.webp" alt="" width="352" height="198" /><span
+                ><small>0:00</small><span data-word="chapter1">止まり木</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="180">
+              <img src="stills/shot-2.webp" alt="" width="352" height="198" /><span
+                ><small>0:03</small><span data-word="chapter2">まなざし</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="360">
+              <img src="stills/shot-3.webp" alt="" width="352" height="198" /><span
+                ><small>0:06</small><span data-word="chapter3">飛び込み</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="686">
+              <img src="stills/shot-4.webp" alt="" width="352" height="198" /><span
+                ><small>0:11</small><span data-word="chapter4">浮上</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="933">
+              <img src="stills/shot-5.webp" alt="" width="352" height="198" /><span
+                ><small>0:15</small><span data-word="chapter5">旋回</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="1075">
+              <img src="stills/shot-6.webp" alt="" width="352" height="198" /><span
+                ><small>0:17</small><span data-word="chapter6">着地</span></span
+              >
+            </button>
+          </li>
+        </ol>
+        <div class="below">
+          <p><span data-word="about">ゲームと同じカワセミと湿地を毎秒 60 フレームでオフラインレンダリングしました。音は独自に制作し、せりふはありません。</span></p>
+          <button id="cc" type="button" aria-controls="reel" aria-pressed="false" hidden>
+            <span data-word="cc">日本語字幕</span> <span>オフ</span>
+          </button>
+          <a href="reedlight.mp4" download><span data-word="download">MP4 を保存</span> <span aria-hidden="true">↓</span></a>
+        </div>
+        <details id="description">
+          <summary><span data-word="transcript">場面と音の説明</span></summary>
+          <ol>
+            <li>
+              <time>0:00</time>
+              <p><span data-word="line1">青い背とオレンジ色の胸を持つカワセミが、曲がった枝の上でバランスを取っている。背後の葦が風に揺れ、水面の向こうから鳥の声が聞こえる。</span></p>
+            </li>
+            <li>
+              <time>0:03</time>
+              <p><span data-word="line2">近くで見ると、目に小さな光が映っている。頭を回し、長く黒いくちばしを下に向ける。そよ風に乗って高い鳴き声が一度響く。</span></p>
+            </li>
+            <li>
+              <time>0:06</time>
+              <p><span data-word="line3">カワセミが身をかがめて枝を蹴り、軽く風を切って両翼を広げる。翼をたたみ、水面に映った自分の姿に向かって急降下する。10 秒あたりで鋭い水音がして、泡の音に変わる。</span></p>
+            </li>
+            <li>
+              <time>0:11</time>
+              <p><span data-word="line4">降り注ぐしぶきのすぐ左にくちばしが再び現れる。もう一度、水が跳ねる。青い背をこちらに向けて舞い上がり、初めのゆっくりとした羽ばたきの合間に水滴が飛び散る。</span></p>
+            </li>
+            <li>
+              <time>0:15</time>
+              <p><span data-word="line5">羽ばたきが速くなり、茶色い葦の穂のそばを通り過ぎる。右に傾いて旋回し、遠ざかる。羽音の向こうから遠くの鳴き声が聞こえる。</span></p>
+            </li>
+            <li>
+              <time>0:17</time>
+              <p><span data-word="line6">オレンジ色の胸がこちらを向く。翼を丸めて空気を受け、赤い足を前に伸ばす。枝に触れる小さな音。最後に羽がこすれ、風と短い鳴き声が残る。</span></p>
+            </li>
+          </ol>
+        </details>
+      </section>
+
+      <section class="rail study" id="cuts" aria-labelledby="motion">
+        <p class="plate">01 &nbsp; / &nbsp; <span data-word="motion">カメラの動き</span></p>
+        <h2 id="motion"><span data-word="jump">鳥の位置が飛んだ？</span></h2>
+        <p class="lead"><span data-word="look">着地の瞬間、枝に注目してください。2 台のカメラは同じ時刻の同じ動きを追っています。一方は 1 フレームで位置が変わり、もう一方は旋回しながら滑らかに移動します。</span></p>
+        <div
+          class="choices"
+          id="moves"
+          role="group"
+          data-label="selectMove"
+          aria-label="カメラの動きを選択"
+          hidden
+        >
+          <button data-move="dive"><span data-word="dive">飛び込み</span></button><button data-move="rise"><span data-word="rise">上昇</span></button
+          ><button data-move="home" aria-pressed="true"><span data-word="home">着地</span></button>
+        </div>
+        <figure class="fallback" id="board">
+          <img
+            src="moves/home.webp"
+            width="1408"
+            height="792"
+            loading="lazy"
+            data-alt="fallbackAlt"
+            alt="カメラを切り替える前後の 2 フレーム。上段は構図が急変し、下段は動きが続きます。"
+          />
+          <figcaption>隣り合う 2 フレームです。上段はカメラが一瞬で切り替わり、下段は連続して動きます。</figcaption>
+        </figure>
+        <div class="transport" hidden>
+          <div class="viewer pair">
+            <figure>
+              <canvas
+                width="608"
+                height="342"
+                role="img"
+                data-label="hardAlt"
+                aria-label="1 フレームでカメラが切り替わる映像"
+              ></canvas>
+              <figcaption><i></i><span data-word="cut">瞬時に切り替え</span> <span class="reading"></span></figcaption>
+            </figure>
+            <figure>
+              <canvas
+                width="608"
+                height="342"
+                role="img"
+                data-label="smoothAlt"
+                aria-label="カメラが連続して動く映像"
+              ></canvas>
+              <figcaption><i></i><span data-word="continuous">連続して移動</span> <span class="reading"></span></figcaption>
+            </figure>
+          </div>
+          <div class="scope">
+            <svg viewBox="0 0 470 52" preserveAspectRatio="none" aria-hidden="true">
+              <path class="join" d="M240 0V52" />
+              <path class="curve" id="orange" />
+              <path class="curve" id="teal" />
+            </svg>
+            <input
+              id="scrub"
+              data-label="compare"
+              aria-label="比較するフレーム"
+              type="range"
+              min="0"
+              max="47"
+              step="1"
+              value="24"
+            />
+          </div>
+          <div class="controls">
+            <button id="loop" class="pill dark">¼ 倍速で再生</button>
+            <div class="jog">
+              <button id="minus" data-label="prev" aria-label="前のフレーム">−</button>
+              <span id="number"></span>
+              <button id="plus" data-label="next" aria-label="次のフレーム">+</button>
+            </div>
+            <button id="join"><span data-word="switch">切替点へ</span></button>
+          </div>
+          <p role="status" id="moveNote" class="result"></p>
+          <p class="measure"><span data-word="measure">各線は直前のフレームからの赤・緑・青の変化量の平均を 0〜255 で示します。破線はカメラの切替点です。意図した動きでも値は変わります。1 回だけ急に跳ね上がる所を見てください。</span></p>
+        </div>
+        <p class="study-link">
+          <a
+            href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/film#matching-the-camera"
+            ><span data-word="repeat">カメラのテストを再現</span> <span aria-hidden="true">↗</span></a
+          >
+        </p>
+      </section>
+      <section class="wet" id="spray" aria-labelledby="water">
+        <div class="rail study">
+          <p class="plate">02 &nbsp; / &nbsp; <span data-word="wet">水と光</span></p>
+          <h2 id="water"><span data-word="leaves">水滴はいつ離れる？</span></h2>
+          <p class="lead"><span data-word="drops">鳥を包む薄い水の膜が丸まります。すぐに池に戻る水滴もあれば、羽と一緒に動いてから離れる水滴もあります。</span></p>
+          <div
+            class="choices"
+            role="group"
+            id="moments"
+            data-label="selectWater"
+            aria-label="水しぶきの場面を選択"
+            hidden
+          >
+            <button data-shot="crown" aria-pressed="true"><span data-word="entry">入水</span></button
+            ><button data-shot="leave"><span data-word="exit">浮上</span></button><button data-shot="flight"><span data-word="flying">飛行</span></button>
+          </div>
+          <div class="pair prints">
+            <figure>
+              <img
+                loading="lazy"
+                src="stills/crown-a.webp"
+                width="672"
+                height="448"
+                data-alt="crownA"
+                alt="たたんだ翼を三角形の水の壁が取り囲んでいます。"
+              />
+              <figcaption><span data-word="first">最初の描画</span></figcaption>
+            </figure>
+            <figure>
+              <img
+                loading="lazy"
+                src="stills/crown-b.webp"
+                width="672"
+                height="448"
+                data-alt="crownB"
+                alt="たたんだ翼の周りに丸い水の縁と小さな光が集まっています。"
+              />
+              <figcaption><span data-word="film">映像</span> <span id="markTime">フレーム 651</span></figcaption>
+            </figure>
+          </div>
+          <p class="result" id="glimpse" role="status">水の縁を端から端までたどってください。完成版では縁を丸くし、水滴を細かくし、深度パスで一番手前の面を残しています。</p>
+          <p class="measure"><span data-word="overlap">カメラ、時刻、露出を固定し、水の表現を数か所まとめて変更しました。前後関係を別途調べたところ、重なった 42,882 か所すべてで手前側の面が残りました。奥の層からの光も隠れてしまう場合があります。</span></p>
+          <p class="study-link">
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/order.md"
+              ><span data-word="order">描画順を検証</span> <span aria-hidden="true">↗</span></a
+            >
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/release.md"
+              ><span data-word="trace">水滴をひとつ追う</span> <span aria-hidden="true">↗</span></a
+            >
+          </p>
+        </div>
+      </section>
+
+      <section class="rail last">
+        <img
+          data-alt="gameAlt"
+          alt="撮影ゲームで枝の上にとまるカワセミ"
+          width="1440"
+          height="900"
+          loading="lazy"
+          src="frames/lens-right.webp"
+        />
+        <div>
+          <p class="plate"><span data-word="photo">野鳥撮影ゲーム</span></p>
+          <h2><span data-word="invitation">あなたも一枚。</span></h2>
+          <p><span data-word="journal">レンズを選び、飛び込みをスローにして、観察日誌に残す写真を 3 枚撮りましょう。</span></p>
+          <a class="pill dark" href="./"><span data-word="openCamera">カメラを開く</span> <span aria-hidden="true">↗</span></a>
+          <a class="text" href="bench.html"><span data-word="rendering">描画を比較</span></a>
+        </div>
+      </section>
+    </main>
+    <footer class="rail">
+      <a class="mark" href="../"><img alt="" width="44" height="34" src="crest.svg" />Realism Lab</a>
+      <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/film"><span data-word="notes">映像と音の制作記録</span></a>
+      <a id="install" href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/ja/README.md#install"><span data-word="install">スキルを導入</span></a>
+      <a href="https://creativecommons.org/licenses/by/4.0/"><span data-word="license">映像 · CC BY 4.0</span></a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f3e9" />
+    <title>Reedlight · Un martin-pêcheur en six plans · Realism Lab</title>
+    <meta name="description" content="Observez le plongeon, comparez trois mouvements de caméra image par image et essayez le jeu de photographie animalière. Ce court métrage utilise la scène 3D du jeu." />
+    <meta property="og:title" content="Reedlight · Realism Lab" />
+    <meta property="og:description" content="Observez le plongeon, comparez trois mouvements de caméra image par image et essayez le jeu de photographie animalière. Ce court métrage utilise la scène 3D du jeu." />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/reed/stills/cover.jpg"
+    />
+    <link rel="alternate" hreflang="en" href="film.html" />
+    <link rel="alternate" hreflang="ko" href="film.ko.html" />
+    <link rel="alternate" hreflang="ja" href="film.ja.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="film.zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="film.zh-Hant.html" />
+    <link rel="alternate" hreflang="es" href="film.es.html" />
+    <link rel="alternate" hreflang="pt-BR" href="film.pt-BR.html" />
+    <link rel="alternate" hreflang="de" href="film.de.html" />
+    <link rel="alternate" hreflang="fr" href="film.fr.html" />
+    <link rel="icon" href="crest.svg" />
+    <link rel="preload" as="image" href="stills/look.webp" />
+    <link rel="preload" as="font" crossorigin href="../fonts/lab-book.woff2" type="font/woff2" />
+    <link rel="stylesheet" href="film.css" />
+    <script type="module" src="film.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#cuts"><span data-word="skip">Aller à l’étude des mouvements de caméra</span></a>
+    <header class="rail">
+      <a class="mark" href="../"><img alt="" width="48" height="37" src="crest.svg" />Realism Lab</a>
+      <nav data-label="links" aria-label="Sur cette page">
+        <a href="#film"><span data-word="film">Film</span></a>
+        <a href="#cuts"><span data-word="camera">Caméra</span></a>
+        <a href="#spray"><span data-word="water">Eau</span></a>
+        <a href="bench.html"><span data-word="tests">Essais</span></a>
+      </nav>
+      <details id="languages">
+        <summary data-label="language" aria-label="Changer de langue">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/>
+          </svg>
+          <span data-word="short">FR</span>
+        </summary>
+        <div><a lang="en" hreflang="en" href="film.html">English</a>
+          <a lang="ko" hreflang="ko" href="film.ko.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="film.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="film.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="film.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="film.es.html">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="film.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="film.de.html">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="film.fr.html" aria-current="page">Français</a></div>
+      </details>
+      <a class="pill dark" href="./"><span data-word="play">Jouer</span> <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+      <section id="film" aria-labelledby="title" class="rail">
+        <div class="screen">
+          <video
+            id="reel"
+            controls
+            playsinline
+            preload="none"
+            poster="stills/look.webp"
+            width="1920"
+            height="1080"
+            src="reedlight.mp4"
+            data-label="video"
+            aria-label="Reedlight. Un martin-pêcheur en six plans"
+          >
+            <track default kind="captions" label="Français" srclang="fr" src="reedlight.fr.vtt" />
+            <a href="reedlight.mp4"><span data-word="open">Ouvrir le film</span></a>
+          </video>
+          <div class="credit">
+            <p class="plate"><span data-word="tag">Un film en six plans</span></p>
+            <h1 id="title">Reedlight</h1>
+            <button id="watch" class="pill" type="button" hidden>
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1 15 8 3 15Z" /></svg><span data-word="watch">Voir le film</span>
+              <span>0:24</span>
+            </button>
+          </div>
+          <p hidden role="status" id="notice">
+            <span data-word="unavailable">La lecture est indisponible ici.</span> <a href="reedlight.mp4"><span data-word="mp4">Ouvrir le MP4</span></a> · <a href="#description"><span data-word="read">Lire la description</span></a>
+          </p>
+        </div>
+        <ol class="shots" data-label="chapters" aria-label="Lire à partir d’un plan" hidden>
+          <li>
+            <button data-frame="0">
+              <img src="stills/shot-1.webp" alt="" width="352" height="198" /><span
+                ><small>0:00</small><span data-word="chapter1">La branche</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="180">
+              <img src="stills/shot-2.webp" alt="" width="352" height="198" /><span
+                ><small>0:03</small><span data-word="chapter2">De près</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="360">
+              <img src="stills/shot-3.webp" alt="" width="352" height="198" /><span
+                ><small>0:06</small><span data-word="chapter3">Le plongeon</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="686">
+              <img src="stills/shot-4.webp" alt="" width="352" height="198" /><span
+                ><small>0:11</small><span data-word="chapter4">À la surface</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="933">
+              <img src="stills/shot-5.webp" alt="" width="352" height="198" /><span
+                ><small>0:15</small><span data-word="chapter5">Le virage</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="1075">
+              <img src="stills/shot-6.webp" alt="" width="352" height="198" /><span
+                ><small>0:17</small><span data-word="chapter6">Retour</span></span
+              >
+            </button>
+          </li>
+        </ol>
+        <div class="below">
+          <p><span data-word="about">L’oiseau et le marais sont ceux du jeu. Le film a été précalculé à 60 images par seconde. Son original, sans dialogue.</span></p>
+          <button id="cc" type="button" aria-controls="reel" aria-pressed="false" hidden>
+            <span data-word="cc">Sous-titres français</span> <span>Non</span>
+          </button>
+          <a href="reedlight.mp4" download><span data-word="download">Télécharger le MP4</span> <span aria-hidden="true">↓</span></a>
+        </div>
+        <details id="description">
+          <summary><span data-word="transcript">Description des images et des sons</span></summary>
+          <ol>
+            <li>
+              <time>0:00</time>
+              <p><span data-word="line1">Un martin-pêcheur au dos bleu et à la poitrine orange tient en équilibre sur une branche tordue. Le vent agite les roseaux derrière lui. Des oiseaux se répondent de l’autre côté de l’eau.</span></p>
+            </li>
+            <li>
+              <time>0:03</time>
+              <p><span data-word="line2">En gros plan, un point lumineux se reflète dans l’œil. L’oiseau tourne la tête et incline son long bec sombre vers le bas. Un cri aigu traverse la brise.</span></p>
+            </li>
+            <li>
+              <time>0:06</time>
+              <p><span data-word="line3">L’oiseau se ramasse, prend son élan et ouvre les ailes dans un léger souffle. Il les replie et plonge vers son reflet. À dix secondes, un claquement sec à la surface de l’eau laisse place au bruit des bulles.</span></p>
+            </li>
+            <li>
+              <time>0:11</time>
+              <p><span data-word="line4">Le bec réapparaît juste à gauche des gouttes qui retombent. Une deuxième gerbe d’eau s’éloigne. L’oiseau s’élève, le dos bleu tourné vers nous. Les gouttes se dispersent entre les premiers battements d’ailes, encore lents.</span></p>
+            </li>
+            <li>
+              <time>0:15</time>
+              <p><span data-word="line5">Les ailes battent plus vite. L’oiseau frôle les épis bruns des roseaux, s’incline vers la droite et s’éloigne. Un appel lointain perce le bruissement des ailes.</span></p>
+            </li>
+            <li>
+              <time>0:17</time>
+              <p><span data-word="line6">La poitrine orange se tourne vers nous. Les ailes se creusent pour retenir l’air. Les pattes rouges se tendent vers l’avant. Un petit choc sur la branche, un dernier froissement. Il ne reste que le vent et un cri bref.</span></p>
+            </li>
+          </ol>
+        </details>
+      </section>
+
+      <section class="rail study" id="cuts" aria-labelledby="motion">
+        <p class="plate">01 &nbsp; / &nbsp; <span data-word="motion">Mouvement de caméra</span></p>
+        <h2 id="motion"><span data-word="jump">L’oiseau a sauté ?</span></h2>
+        <p class="lead"><span data-word="look">Regardez la branche quand il se pose. Les deux caméras suivent la même animation au même instant. L’une change de position en une seule image. L’autre accompagne le virage.</span></p>
+        <div
+          class="choices"
+          id="moves"
+          role="group"
+          data-label="selectMove"
+          aria-label="Choisir un mouvement de caméra"
+          hidden
+        >
+          <button data-move="dive"><span data-word="dive">Plongeon</span></button><button data-move="rise"><span data-word="rise">Remontée</span></button
+          ><button data-move="home" aria-pressed="true"><span data-word="home">Retour</span></button>
+        </div>
+        <figure class="fallback" id="board">
+          <img
+            src="moves/home.webp"
+            width="1408"
+            height="792"
+            loading="lazy"
+            data-alt="fallbackAlt"
+            alt="Deux images au changement de caméra. En haut, un saut brusque. En bas, un mouvement continu."
+          />
+          <figcaption>Deux images consécutives. En haut, changement brusque de caméra. En bas, mouvement continu.</figcaption>
+        </figure>
+        <div class="transport" hidden>
+          <div class="viewer pair">
+            <figure>
+              <canvas
+                width="608"
+                height="342"
+                role="img"
+                data-label="hardAlt"
+                aria-label="Changement de caméra en une image"
+              ></canvas>
+              <figcaption><i></i><span data-word="cut">Coupe franche</span> <span class="reading"></span></figcaption>
+            </figure>
+            <figure>
+              <canvas
+                width="608"
+                height="342"
+                role="img"
+                data-label="smoothAlt"
+                aria-label="Mouvement de caméra continu"
+              ></canvas>
+              <figcaption><i></i><span data-word="continuous">Mouvement continu</span> <span class="reading"></span></figcaption>
+            </figure>
+          </div>
+          <div class="scope">
+            <svg viewBox="0 0 470 52" preserveAspectRatio="none" aria-hidden="true">
+              <path class="join" d="M240 0V52" />
+              <path class="curve" id="orange" />
+              <path class="curve" id="teal" />
+            </svg>
+            <input
+              id="scrub"
+              data-label="compare"
+              aria-label="Image de comparaison"
+              type="range"
+              min="0"
+              max="47"
+              step="1"
+              value="24"
+            />
+          </div>
+          <div class="controls">
+            <button id="loop" class="pill dark">Lire à ¼ de vitesse</button>
+            <div class="jog">
+              <button id="minus" data-label="prev" aria-label="Image précédente">−</button>
+              <span id="number"></span>
+              <button id="plus" data-label="next" aria-label="Image suivante">+</button>
+            </div>
+            <button id="join"><span data-word="switch">Aller à la coupe</span></button>
+          </div>
+          <p role="status" id="moveNote" class="result"></p>
+          <p class="measure"><span data-word="measure">Chaque courbe indique la variation moyenne du rouge, du vert et du bleu par rapport à l’image précédente, de 0 à 255. Les pointillés marquent la coupe. Le mouvement peut être voulu. Un pic isolé mérite un coup d’œil.</span></p>
+        </div>
+        <p class="study-link">
+          <a
+            href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/film#matching-the-camera"
+            ><span data-word="repeat">Reproduire le test de caméra</span> <span aria-hidden="true">↗</span></a
+          >
+        </p>
+      </section>
+      <section class="wet" id="spray" aria-labelledby="water">
+        <div class="rail study">
+          <p class="plate">02 &nbsp; / &nbsp; <span data-word="wet">Eau et lumière</span></p>
+          <h2 id="water"><span data-word="leaves">Quand les gouttes se détachent-elles ?</span></h2>
+          <p class="lead"><span data-word="drops">Une nappe d’eau s’enroule autour de l’oiseau. Des gouttes retombent dans l’étang. D’autres suivent les plumes avant de s’en détacher.</span></p>
+          <div
+            class="choices"
+            role="group"
+            id="moments"
+            data-label="selectWater"
+            aria-label="Choisir un instant de l’éclaboussure"
+            hidden
+          >
+            <button data-shot="crown" aria-pressed="true"><span data-word="entry">Entrée</span></button
+            ><button data-shot="leave"><span data-word="exit">Sortie</span></button><button data-shot="flight"><span data-word="flying">Vol</span></button>
+          </div>
+          <div class="pair prints">
+            <figure>
+              <img
+                loading="lazy"
+                src="stills/crown-a.webp"
+                width="672"
+                height="448"
+                data-alt="crownA"
+                alt="Un mur d’eau triangulaire entoure les ailes repliées."
+              />
+              <figcaption><span data-word="first">Premier rendu</span></figcaption>
+            </figure>
+            <figure>
+              <img
+                loading="lazy"
+                src="stills/crown-b.webp"
+                width="672"
+                height="448"
+                data-alt="crownB"
+                alt="Un bord incurvé et de petits reflets se forment autour des ailes repliées."
+              />
+              <figcaption><span data-word="film">Film</span> <span id="markTime">Image 651</span></figcaption>
+            </figure>
+          </div>
+          <p class="result" id="glimpse" role="status">Suivez le bord d’un côté à l’autre. Le film emploie un rebord incurvé, des gouttes plus fines et une passe de profondeur qui garde la surface la plus proche.</p>
+          <p class="measure"><span data-word="overlap">Même caméra, même instant, même exposition. Plusieurs réglages de l’eau changent ensemble. Dans un essai séparé, la passe de profondeur a conservé le type de surface le plus proche aux 42 882 points de recouvrement. Elle peut masquer la lumière d’une seconde couche.</span></p>
+          <p class="study-link">
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/order.md"
+              ><span data-word="order">Tester l’ordre de dessin</span> <span aria-hidden="true">↗</span></a
+            >
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/release.md"
+              ><span data-word="trace">Suivre une goutte</span> <span aria-hidden="true">↗</span></a
+            >
+          </p>
+        </div>
+      </section>
+
+      <section class="rail last">
+        <img
+          data-alt="gameAlt"
+          alt="Martin-pêcheur en équilibre sur une branche dans le jeu de photographie"
+          width="1440"
+          height="900"
+          loading="lazy"
+          src="frames/lens-right.webp"
+        />
+        <div>
+          <p class="plate"><span data-word="photo">Jeu de photographie</span></p>
+          <h2><span data-word="invitation">À vous de jouer.</span></h2>
+          <p><span data-word="journal">Choisissez un objectif, ralentissez le plongeon et prenez trois photos pour votre carnet de terrain.</span></p>
+          <a class="pill dark" href="./"><span data-word="openCamera">Ouvrir l’appareil</span> <span aria-hidden="true">↗</span></a>
+          <a class="text" href="bench.html"><span data-word="rendering">Comparer les rendus</span></a>
+        </div>
+      </section>
+    </main>
+    <footer class="rail">
+      <a class="mark" href="../"><img alt="" width="44" height="34" src="crest.svg" />Realism Lab</a>
+      <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/film"><span data-word="notes">Notes sur l’image et le son</span></a>
+      <a id="install" href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/fr/README.md#install"><span data-word="install">Installer le skill</span></a>
+      <a href="https://creativecommons.org/licenses/by/4.0/"><span data-word="license">Film · CC BY 4.0</span></a>
+    </footer>
+  </body>
+</html>

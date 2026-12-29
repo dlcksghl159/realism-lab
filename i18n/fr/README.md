@@ -10,7 +10,7 @@
   <strong lang="fr">Français</strong>
 </p>
 
-<a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
+<a href="https://dlcksghl159.github.io/realism-lab/reed/film.fr.html">
   <picture>
     <source media="(prefers-reduced-motion: no-preference)" srcset="cover.webp">
     <img width="100%" src="realism-lab.jpg" alt="Realism Lab · Graphismes, commandes et interface · Voir Reedlight, un film de 24 secondes sur le plongeon d’un martin-pêcheur">
@@ -73,7 +73,7 @@ Montre à quel moment je vois la zone d’atterrissage avant et après. Vérifie
 
 La pose, la lumière et la caméra restent fixes. Un matériau neutre permet d’abord d’étudier la forme. On rétablit ensuite les shaders des plumes et des yeux. Enfin, on combine la lumière qui passe par différents points de la lentille, avec une mise au point sur l’œil le plus proche. [Déplacez la lumière](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage).
 
-[Voir le film de 24 s](https://dlcksghl159.github.io/realism-lab/reed/film.html) · [Comparer trois montages](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts) · [Agrandir les éclaboussures](https://dlcksghl159.github.io/realism-lab/reed/film.html#spray) · [Coulisses du jeu](../../studies/reed/)
+[Voir le film de 24 s](https://dlcksghl159.github.io/realism-lab/reed/film.fr.html) · [Comparer trois montages](https://dlcksghl159.github.io/realism-lab/reed/film.fr.html#cuts) · [Agrandir les éclaboussures](https://dlcksghl159.github.io/realism-lab/reed/film.fr.html#spray) · [Coulisses du jeu](../../studies/reed/)
 
 ## Comparer les changements en jouant
 

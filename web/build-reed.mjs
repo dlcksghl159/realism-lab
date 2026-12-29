@@ -1,4 +1,5 @@
 import { build } from 'esbuild'
+import { printFilm } from './reed/press.mjs'
 import { fileURLToPath } from 'node:url'
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -12,15 +13,7 @@ async function output(name, data) {
   if (check) assert.ok((await readFile(to)).equals(Buffer.from(data)), name)
   else await writeFile(to, data)
 }
-for (const key of [
-  'bench.html',
-  'bench.css',
-  'camera.css',
-  'crest.svg',
-  'film.html',
-  'film.css',
-  'reedlight.vtt',
-])
+for (const key of ['bench.html', 'bench.css', 'camera.css', 'crest.svg', 'film.css'])
   await output(key, await readFile(new URL(key, source)))
 const load = (key) => readFile(new URL(key, source), 'utf8')
 const icons = await load('icons.svg')
@@ -28,6 +21,7 @@ await output(
   'index.html',
   (await load('index.html')).replace('<!-- icons -->', () => icons),
 )
+const words = await printFilm(output)
 const cuts = {}
 for (const row of (await readFile(new URL('../studies/reed/film/paths.csv', import.meta.url), 'utf8'))
   .trim()
@@ -50,7 +44,10 @@ for (const key of ['bench.js', 'game.js', 'encode.js', 'film.js']) {
     target: 'es2022',
     loader: { '.glsl': 'text' },
     legalComments: 'none',
-    define: key === 'film.js' ? { __CURVES__: JSON.stringify(cuts) } : undefined,
+    define:
+      key === 'film.js'
+        ? { __CURVES__: JSON.stringify(cuts), __WORDS__: JSON.stringify(words) }
+        : undefined,
     banner: {
       js:
         key === 'film.js'

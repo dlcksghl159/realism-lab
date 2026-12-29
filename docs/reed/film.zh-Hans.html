@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f3e9" />
+    <title>Reedlight · 六个镜头里的翠鸟 · Realism Lab</title>
+    <meta name="description" content="看翠鸟俯冲入水，逐帧比较三段运镜，再亲手体验野生动物摄影游戏。短片由游戏中的 3D 场景制作而成。" />
+    <meta property="og:title" content="Reedlight · Realism Lab" />
+    <meta property="og:description" content="看翠鸟俯冲入水，逐帧比较三段运镜，再亲手体验野生动物摄影游戏。短片由游戏中的 3D 场景制作而成。" />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/reed/stills/cover.jpg"
+    />
+    <link rel="alternate" hreflang="en" href="film.html" />
+    <link rel="alternate" hreflang="ko" href="film.ko.html" />
+    <link rel="alternate" hreflang="ja" href="film.ja.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="film.zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="film.zh-Hant.html" />
+    <link rel="alternate" hreflang="es" href="film.es.html" />
+    <link rel="alternate" hreflang="pt-BR" href="film.pt-BR.html" />
+    <link rel="alternate" hreflang="de" href="film.de.html" />
+    <link rel="alternate" hreflang="fr" href="film.fr.html" />
+    <link rel="icon" href="crest.svg" />
+    <link rel="preload" as="image" href="stills/look.webp" />
+    <link rel="preload" as="font" crossorigin href="../fonts/lab-book.woff2" type="font/woff2" />
+    <link rel="stylesheet" href="film.css" />
+    <script type="module" src="film.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#cuts"><span data-word="skip">跳到运镜对比</span></a>
+    <header class="rail">
+      <a class="mark" href="../"><img alt="" width="48" height="37" src="crest.svg" />Realism Lab</a>
+      <nav data-label="links" aria-label="本页导航">
+        <a href="#film"><span data-word="film">短片</span></a>
+        <a href="#cuts"><span data-word="camera">运镜</span></a>
+        <a href="#spray"><span data-word="water">水花</span></a>
+        <a href="bench.html"><span data-word="tests">渲染测试</span></a>
+      </nav>
+      <details id="languages">
+        <summary data-label="language" aria-label="切换语言">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/>
+          </svg>
+          <span data-word="short">简中</span>
+        </summary>
+        <div><a lang="en" hreflang="en" href="film.html">English</a>
+          <a lang="ko" hreflang="ko" href="film.ko.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="film.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="film.zh-Hans.html" aria-current="page">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="film.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="film.es.html">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="film.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="film.de.html">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="film.fr.html">Français</a></div>
+      </details>
+      <a class="pill dark" href="./"><span data-word="play">开始游戏</span> <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+      <section id="film" aria-labelledby="title" class="rail">
+        <div class="screen">
+          <video
+            id="reel"
+            controls
+            playsinline
+            preload="none"
+            poster="stills/look.webp"
+            width="1920"
+            height="1080"
+            src="reedlight.mp4"
+            data-label="video"
+            aria-label="Reedlight，六个镜头里的翠鸟"
+          >
+            <track default kind="captions" label="简体中文" srclang="zh-Hans" src="reedlight.zh-Hans.vtt" />
+            <a href="reedlight.mp4"><span data-word="open">打开短片</span></a>
+          </video>
+          <div class="credit">
+            <p class="plate"><span data-word="tag">六个镜头里的翠鸟</span></p>
+            <h1 id="title">Reedlight</h1>
+            <button id="watch" class="pill" type="button" hidden>
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1 15 8 3 15Z" /></svg><span data-word="watch">播放短片</span>
+              <span>0:24</span>
+            </button>
+          </div>
+          <p hidden role="status" id="notice">
+            <span data-word="unavailable">这里无法播放视频。</span> <a href="reedlight.mp4"><span data-word="mp4">打开 MP4</span></a> · <a href="#description"><span data-word="read">阅读场景描述</span></a>
+          </p>
+        </div>
+        <ol class="shots" data-label="chapters" aria-label="从指定镜头开始播放" hidden>
+          <li>
+            <button data-frame="0">
+              <img src="stills/shot-1.webp" alt="" width="352" height="198" /><span
+                ><small>0:00</small><span data-word="chapter1">枝头</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="180">
+              <img src="stills/shot-2.webp" alt="" width="352" height="198" /><span
+                ><small>0:03</small><span data-word="chapter2">特写</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="360">
+              <img src="stills/shot-3.webp" alt="" width="352" height="198" /><span
+                ><small>0:06</small><span data-word="chapter3">俯冲</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="686">
+              <img src="stills/shot-4.webp" alt="" width="352" height="198" /><span
+                ><small>0:11</small><span data-word="chapter4">出水</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="933">
+              <img src="stills/shot-5.webp" alt="" width="352" height="198" /><span
+                ><small>0:15</small><span data-word="chapter5">转向</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="1075">
+              <img src="stills/shot-6.webp" alt="" width="352" height="198" /><span
+                ><small>0:17</small><span data-word="chapter6">落脚</span></span
+              >
+            </button>
+          </li>
+        </ol>
+        <div class="below">
+          <p><span data-word="about">短片使用游戏里的翠鸟和湿地场景，以每秒 60 帧离线渲染。音效为原创，没有对白。</span></p>
+          <button id="cc" type="button" aria-controls="reel" aria-pressed="false" hidden>
+            <span data-word="cc">简体中文字幕</span> <span>关</span>
+          </button>
+          <a href="reedlight.mp4" download><span data-word="download">下载 MP4</span> <span aria-hidden="true">↓</span></a>
+        </div>
+        <details id="description">
+          <summary><span data-word="transcript">画面与声音描述</span></summary>
+          <ol>
+            <li>
+              <time>0:00</time>
+              <p><span data-word="line1">一只蓝背、橙胸的翠鸟在弯曲的树枝上稳住身体。风吹动身后的芦苇，水面那头传来鸟鸣。</span></p>
+            </li>
+            <li>
+              <time>0:03</time>
+              <p><span data-word="line2">镜头拉近，眼睛里映出一个亮点。翠鸟转过头，细长的黑色鸟喙斜指下方。微风中传来一声清脆的鸟鸣。</span></p>
+            </li>
+            <li>
+              <time>0:06</time>
+              <p><span data-word="line3">翠鸟蹲下，蹬离树枝，双翼展开时传来轻轻的破风声。它收拢翅膀，朝水中自己的倒影俯冲。约第十秒，一声尖锐的入水声过后，气泡咕噜作响。</span></p>
+            </li>
+            <li>
+              <time>0:11</time>
+              <p><span data-word="line4">落下的水花左边又露出鸟喙。水花再次溅起。翠鸟蓝色的背朝向镜头，向上飞起。开头几次缓慢振翅的间隙，水珠四散。</span></p>
+            </li>
+            <li>
+              <time>0:15</time>
+              <p><span data-word="line5">翠鸟加快振翅，掠过棕色的芦苇穗。它向右倾斜，转弯飞远。扑翅声中夹着一声遥远的鸟鸣。</span></p>
+            </li>
+            <li>
+              <time>0:17</time>
+              <p><span data-word="line6">橙色的胸脯转向镜头。翅膀弯曲兜住空气，红色的双脚向前伸。轻轻碰到树枝，羽毛最后沙沙一响。只剩风声和短促的鸟鸣。</span></p>
+            </li>
+          </ol>
+        </details>
+      </section>
+
+      <section class="rail study" id="cuts" aria-labelledby="motion">
+        <p class="plate">01 &nbsp; / &nbsp; <span data-word="motion">运镜</span></p>
+        <h2 id="motion"><span data-word="jump">翠鸟突然跳了一下？</span></h2>
+        <p class="lead"><span data-word="look">留意落脚时的树枝。两个镜头拍的是同一个时刻的同一段动作。一个镜头在一帧内换了位置，另一个镜头则跟着转弯连续移动。</span></p>
+        <div
+          class="choices"
+          id="moves"
+          role="group"
+          data-label="selectMove"
+          aria-label="选择运镜片段"
+          hidden
+        >
+          <button data-move="dive"><span data-word="dive">俯冲</span></button><button data-move="rise"><span data-word="rise">上升</span></button
+          ><button data-move="home" aria-pressed="true"><span data-word="home">落脚</span></button>
+        </div>
+        <figure class="fallback" id="board">
+          <img
+            src="moves/home.webp"
+            width="1408"
+            height="792"
+            loading="lazy"
+            data-alt="fallbackAlt"
+            alt="镜头切换前后的两帧。上排画面突然跳动，下排连续移动。"
+          />
+          <figcaption>相邻的两帧。上排突然切换相机，下排连续移动。</figcaption>
+        </figure>
+        <div class="transport" hidden>
+          <div class="viewer pair">
+            <figure>
+              <canvas
+                width="608"
+                height="342"
+                role="img"
+                data-label="hardAlt"
+                aria-label="在一帧内切换相机"
+              ></canvas>
+              <figcaption><i></i><span data-word="cut">瞬间切换</span> <span class="reading"></span></figcaption>
+            </figure>
+            <figure>
+              <canvas
+                width="608"
+                height="342"
+                role="img"
+                data-label="smoothAlt"
+                aria-label="相机连续移动"
+              ></canvas>
+              <figcaption><i></i><span data-word="continuous">连续移动</span> <span class="reading"></span></figcaption>
+            </figure>
+          </div>
+          <div class="scope">
+            <svg viewBox="0 0 470 52" preserveAspectRatio="none" aria-hidden="true">
+              <path class="join" d="M240 0V52" />
+              <path class="curve" id="orange" />
+              <path class="curve" id="teal" />
+            </svg>
+            <input
+              id="scrub"
+              data-label="compare"
+              aria-label="对比帧"
+              type="range"
+              min="0"
+              max="47"
+              step="1"
+              value="24"
+            />
+          </div>
+          <div class="controls">
+            <button id="loop" class="pill dark">¼ 倍速播放</button>
+            <div class="jog">
+              <button id="minus" data-label="prev" aria-label="上一帧">−</button>
+              <span id="number"></span>
+              <button id="plus" data-label="next" aria-label="下一帧">+</button>
+            </div>
+            <button id="join"><span data-word="switch">跳到切换点</span></button>
+          </div>
+          <p role="status" id="moveNote" class="result"></p>
+          <p class="measure"><span data-word="measure">两条线分别表示相对上一帧，红、绿、蓝三个通道数值的平均变化量，范围为 0 到 255。虚线标出切换点。画面运动可能是有意安排的，可以重点检查孤立的尖峰。</span></p>
+        </div>
+        <p class="study-link">
+          <a
+            href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/film#matching-the-camera"
+            ><span data-word="repeat">复现运镜测试</span> <span aria-hidden="true">↗</span></a
+          >
+        </p>
+      </section>
+      <section class="wet" id="spray" aria-labelledby="water">
+        <div class="rail study">
+          <p class="plate">02 &nbsp; / &nbsp; <span data-word="wet">水与光</span></p>
+          <h2 id="water"><span data-word="leaves">水珠何时离开羽毛？</span></h2>
+          <p class="lead"><span data-word="drops">一层薄薄的水膜沿着翠鸟的身体卷起。有些水珠直接落回池塘，有些随羽毛一起运动一段距离才脱离。</span></p>
+          <div
+            class="choices"
+            role="group"
+            id="moments"
+            data-label="selectWater"
+            aria-label="选择水花片段"
+            hidden
+          >
+            <button data-shot="crown" aria-pressed="true"><span data-word="entry">入水</span></button
+            ><button data-shot="leave"><span data-word="exit">出水</span></button><button data-shot="flight"><span data-word="flying">飞行</span></button>
+          </div>
+          <div class="pair prints">
+            <figure>
+              <img
+                loading="lazy"
+                src="stills/crown-a.webp"
+                width="672"
+                height="448"
+                data-alt="crownA"
+                alt="三角形的水墙包围收拢的翅膀。"
+              />
+              <figcaption><span data-word="first">初次渲染</span></figcaption>
+            </figure>
+            <figure>
+              <img
+                loading="lazy"
+                src="stills/crown-b.webp"
+                width="672"
+                height="448"
+                data-alt="crownB"
+                alt="收拢的翅膀周围出现弯曲的水膜边缘和细小的亮点。"
+              />
+              <figcaption><span data-word="film">短片</span> <span id="markTime">第 651 帧</span></figcaption>
+            </figure>
+          </div>
+          <p class="result" id="glimpse" role="status">沿着水花边缘从一侧看到另一侧。成片让边缘弯曲，细化了水滴，并通过深度渲染保留最近的表面。</p>
+          <p class="measure"><span data-word="overlap">固定相机、时间和曝光，同时调整了多处水面效果。我们另做了一次前后遮挡测试。在 42,882 处重叠位置，深度渲染都保留了更靠前的那类表面。这也可能挡住第二层的光。</span></p>
+          <p class="study-link">
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/order.md"
+              ><span data-word="order">测试绘制顺序</span> <span aria-hidden="true">↗</span></a
+            >
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/release.md"
+              ><span data-word="trace">追踪一颗水珠</span> <span aria-hidden="true">↗</span></a
+            >
+          </p>
+        </div>
+      </section>
+
+      <section class="rail last">
+        <img
+          data-alt="gameAlt"
+          alt="摄影游戏里在树枝上保持平衡的翠鸟"
+          width="1440"
+          height="900"
+          loading="lazy"
+          src="frames/lens-right.webp"
+        />
+        <div>
+          <p class="plate"><span data-word="photo">野生动物摄影游戏</span></p>
+          <h2><span data-word="invitation">轮到你拍了。</span></h2>
+          <p><span data-word="journal">选择镜头，放慢翠鸟俯冲的速度，给观察日记拍三张照片。</span></p>
+          <a class="pill dark" href="./"><span data-word="openCamera">打开相机</span> <span aria-hidden="true">↗</span></a>
+          <a class="text" href="bench.html"><span data-word="rendering">比较渲染效果</span></a>
+        </div>
+      </section>
+    </main>
+    <footer class="rail">
+      <a class="mark" href="../"><img alt="" width="44" height="34" src="crest.svg" />Realism Lab</a>
+      <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/film"><span data-word="notes">影像与声音制作笔记</span></a>
+      <a id="install" href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/zh-Hans/README.md#install"><span data-word="install">安装技能</span></a>
+      <a href="https://creativecommons.org/licenses/by/4.0/"><span data-word="license">短片 · CC BY 4.0</span></a>
+    </footer>
+  </body>
+</html>

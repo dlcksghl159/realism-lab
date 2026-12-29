@@ -43,7 +43,7 @@ async function screens() {
   assert.equal(await p.locator('video track').count(), 1)
   await p.locator('#cuts').evaluate((n) => n.scrollIntoView())
   await view(p, 1242)
-  await p.locator('summary').click()
+  await p.locator('#description summary').click()
   let tested = 0
   for (const font of [1, 1.5]) {
     await p.evaluate((r) => {
@@ -237,7 +237,7 @@ async function fallback() {
   assert(await p.locator('#board').isVisible())
   assert(await p.locator('video[controls]').isVisible())
   assert(await p.locator('#watch').isHidden())
-  await click(p, 'summary')
+  await click(p, '#description summary')
   assert(await p.locator('details li').first().isVisible())
   await shut(p)
   const f = await page({}, '**/moves/home-4.webp')

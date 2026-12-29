@@ -1,7 +1,7 @@
 {
   "name": "realism-lab",
   "version": "0.15.0",
-  "description": "An open agent skill for building 2D and 3D games, with playable examples and reproducible studies.",
+  "description": "An open agent skill for game graphics, controls and UX in 2D and 3D, with playable comparisons.",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -59,6 +59,8 @@
     "test:actors": "node tests/exposure.mjs && node studies/watch/notice.mjs && node studies/watch/notice.mjs --edges && node tests/track.mjs && python -S studies/watch/memory.py && python -S studies/watch/ports.py",
     "build:stick": "node web/build-stick.mjs",
     "test:stick": "node web/build-stick.mjs --check && node tests/stick-data.mjs && node tests/stick.mjs",
+    "test:reed": "node web/build-reed.mjs --check && node tests/reed.mjs && node tests/reed-input.mjs && node tests/reed-storage.mjs && node tests/reed-sound.mjs && node tests/reed-bench.mjs && node tests/reed-layout.mjs",
+    "test:film": "node web/build-reed.mjs --check && node tests/reed-gallery.mjs && node tests/reed-editions.mjs",
     "test:look": "node tests/look.mjs && node studies/look/score.mjs && python -S studies/look/verify.py",
     "test:controls": "node tests/track.mjs && node tests/intent.mjs && node tests/waypoint.mjs && node tests/recipes.mjs && node tests/bindings.mjs && node tests/handling.mjs && node studies/route/camera_cost.mjs --check && node tests/cover.mjs && node tests/marker.mjs",
     "test:route": "node web/build-route.mjs --check && node tests/route.mjs && node tests/remap.mjs && node tests/dispatch.mjs",

@@ -10,7 +10,7 @@
   <a lang="fr" href="../fr/README.md">Français</a>
 </p>
 
-<a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
+<a href="https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hant.html">
   <picture>
     <source media="(prefers-reduced-motion: no-preference)" srcset="cover.webp">
     <img width="100%" src="realism-lab.jpg" alt="Realism Lab · 遊戲畫面、操作手感與介面體驗 · 觀看 24 秒短片 Reedlight，看翠鳥俯衝入水">
@@ -73,7 +73,7 @@ $realism-lab 快速轉向時，下一個屋頂會從畫面消失。請保留跳�
 
 固定翠鳥的姿勢、光線和攝影機。先用單色材質看輪廓，再換回羽毛和眼睛的著色器。最後合成穿過鏡頭不同位置的光線，對焦在靠近鏡頭的那隻眼睛上。[自己移動光源看看](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage)
 
-[觀看 24 秒短片](https://dlcksghl159.github.io/realism-lab/reed/film.html) · [比較三種剪輯](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts) · [放大水花](https://dlcksghl159.github.io/realism-lab/reed/film.html#spray) · [製作與驗證](../../studies/reed/)
+[觀看 24 秒短片](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hant.html) · [比較三種剪輯](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hant.html#cuts) · [放大水花](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hant.html#spray) · [製作與驗證](../../studies/reed/)
 
 ## 動手比較差異
 

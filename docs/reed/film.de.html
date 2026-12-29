@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f3e9" />
+    <title>Reedlight · Ein Eisvogel in sechs Einstellungen · Realism Lab</title>
+    <meta name="description" content="Beobachte den Sturzflug, vergleiche drei Kamerabewegungen Bild für Bild und probiere das Naturfotografie-Spiel aus. Ein Kurzfilm aus der 3D-Szene des Spiels." />
+    <meta property="og:title" content="Reedlight · Realism Lab" />
+    <meta property="og:description" content="Beobachte den Sturzflug, vergleiche drei Kamerabewegungen Bild für Bild und probiere das Naturfotografie-Spiel aus. Ein Kurzfilm aus der 3D-Szene des Spiels." />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/reed/stills/cover.jpg"
+    />
+    <link rel="alternate" hreflang="en" href="film.html" />
+    <link rel="alternate" hreflang="ko" href="film.ko.html" />
+    <link rel="alternate" hreflang="ja" href="film.ja.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="film.zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="film.zh-Hant.html" />
+    <link rel="alternate" hreflang="es" href="film.es.html" />
+    <link rel="alternate" hreflang="pt-BR" href="film.pt-BR.html" />
+    <link rel="alternate" hreflang="de" href="film.de.html" />
+    <link rel="alternate" hreflang="fr" href="film.fr.html" />
+    <link rel="icon" href="crest.svg" />
+    <link rel="preload" as="image" href="stills/look.webp" />
+    <link rel="preload" as="font" crossorigin href="../fonts/lab-book.woff2" type="font/woff2" />
+    <link rel="stylesheet" href="film.css" />
+    <script type="module" src="film.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#cuts"><span data-word="skip">Zum Kameravergleich</span></a>
+    <header class="rail">
+      <a class="mark" href="../"><img alt="" width="48" height="37" src="crest.svg" />Realism Lab</a>
+      <nav data-label="links" aria-label="Auf dieser Seite">
+        <a href="#film"><span data-word="film">Film</span></a>
+        <a href="#cuts"><span data-word="camera">Kamera</span></a>
+        <a href="#spray"><span data-word="water">Wasser</span></a>
+        <a href="bench.html"><span data-word="tests">Bildtests</span></a>
+      </nav>
+      <details id="languages">
+        <summary data-label="language" aria-label="Sprache wechseln">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/>
+          </svg>
+          <span data-word="short">DE</span>
+        </summary>
+        <div><a lang="en" hreflang="en" href="film.html">English</a>
+          <a lang="ko" hreflang="ko" href="film.ko.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="film.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="film.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="film.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="film.es.html">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="film.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="film.de.html" aria-current="page">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="film.fr.html">Français</a></div>
+      </details>
+      <a class="pill dark" href="./"><span data-word="play">Spielen</span> <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+      <section id="film" aria-labelledby="title" class="rail">
+        <div class="screen">
+          <video
+            id="reel"
+            controls
+            playsinline
+            preload="none"
+            poster="stills/look.webp"
+            width="1920"
+            height="1080"
+            src="reedlight.mp4"
+            data-label="video"
+            aria-label="Reedlight. Ein Eisvogel in sechs Einstellungen"
+          >
+            <track default kind="captions" label="Deutsch" srclang="de" src="reedlight.de.vtt" />
+            <a href="reedlight.mp4"><span data-word="open">Film öffnen</span></a>
+          </video>
+          <div class="credit">
+            <p class="plate"><span data-word="tag">Sechs Einstellungen</span></p>
+            <h1 id="title">Reedlight</h1>
+            <button id="watch" class="pill" type="button" hidden>
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1 15 8 3 15Z" /></svg><span data-word="watch">Film abspielen</span>
+              <span>0:24</span>
+            </button>
+          </div>
+          <p hidden role="status" id="notice">
+            <span data-word="unavailable">Der Film kann hier nicht abgespielt werden.</span> <a href="reedlight.mp4"><span data-word="mp4">MP4 öffnen</span></a> · <a href="#description"><span data-word="read">Beschreibung lesen</span></a>
+          </p>
+        </div>
+        <ol class="shots" data-label="chapters" aria-label="Ab einer Einstellung abspielen" hidden>
+          <li>
+            <button data-frame="0">
+              <img src="stills/shot-1.webp" alt="" width="352" height="198" /><span
+                ><small>0:00</small><span data-word="chapter1">Der Ast</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="180">
+              <img src="stills/shot-2.webp" alt="" width="352" height="198" /><span
+                ><small>0:03</small><span data-word="chapter2">Ganz nah</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="360">
+              <img src="stills/shot-3.webp" alt="" width="352" height="198" /><span
+                ><small>0:06</small><span data-word="chapter3">Sturzflug</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="686">
+              <img src="stills/shot-4.webp" alt="" width="352" height="198" /><span
+                ><small>0:11</small><span data-word="chapter4">Auftauchen</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="933">
+              <img src="stills/shot-5.webp" alt="" width="352" height="198" /><span
+                ><small>0:15</small><span data-word="chapter5">Die Kurve</span></span
+              >
+            </button>
+          </li>
+          <li>
+            <button data-frame="1075">
+              <img src="stills/shot-6.webp" alt="" width="352" height="198" /><span
+                ><small>0:17</small><span data-word="chapter6">Landung</span></span
+              >
+            </button>
+          </li>
+        </ol>
+        <div class="below">
+          <p><span data-word="about">Der Eisvogel und das Schilf stammen aus dem Spiel. Der Film wurde mit 60 Bildern pro Sekunde vorgerendert. Eigene Klänge, keine Dialoge.</span></p>
+          <button id="cc" type="button" aria-controls="reel" aria-pressed="false" hidden>
+            <span data-word="cc">Deutsche Untertitel</span> <span>Aus</span>
+          </button>
+          <a href="reedlight.mp4" download><span data-word="download">MP4 laden</span> <span aria-hidden="true">↓</span></a>
+        </div>
+        <details id="description">
+          <summary><span data-word="transcript">Bild- und Tonbeschreibung</span></summary>
+          <ol>
+            <li>
+              <time>0:00</time>
+              <p><span data-word="line1">Ein Eisvogel mit blauem Rücken und orangefarbener Brust balanciert auf einem krummen Ast. Der Wind bewegt das Schilf hinter ihm. Vom anderen Ufer sind Vögel zu hören.</span></p>
+            </li>
+            <li>
+              <time>0:03</time>
+              <p><span data-word="line2">Aus der Nähe sieht man einen hellen Punkt im Auge. Der Vogel dreht den Kopf und neigt den langen dunklen Schnabel nach unten. Ein hoher Ruf klingt durch die Brise.</span></p>
+            </li>
+            <li>
+              <time>0:06</time>
+              <p><span data-word="line3">Der Eisvogel duckt sich, stößt sich ab und breitet mit einem leisen Luftzug die Flügel aus. Er legt sie an und stürzt auf sein Spiegelbild zu. Nach zehn Sekunden hört man ein scharfes Platschen, dann Blubbern.</span></p>
+            </li>
+            <li>
+              <time>0:11</time>
+              <p><span data-word="line4">Links neben der fallenden Gischt taucht der Schnabel wieder auf. Es platscht ein zweites Mal. Der Vogel steigt auf, den blauen Rücken zu uns gewandt. Zwischen den ersten langsamen Flügelschlägen fliegen Tropfen umher.</span></p>
+            </li>
+            <li>
+              <time>0:15</time>
+              <p><span data-word="line5">Mit schnelleren Flügelschlägen fliegt er an den braunen Schilfköpfen vorbei. Er neigt sich nach rechts und dreht ab. Durch das Flattern klingt ein ferner Ruf.</span></p>
+            </li>
+            <li>
+              <time>0:17</time>
+              <p><span data-word="line6">Die orangefarbene Brust dreht sich zu uns. Die Flügel wölben sich und fangen die Luft auf. Die roten Füße strecken sich vor. Ein leises Klopfen auf dem Ast, ein letztes Rascheln. Wind und ein Zwitschern bleiben.</span></p>
+            </li>
+          </ol>
+        </details>
+      </section>
+
+      <section class="rail study" id="cuts" aria-labelledby="motion">
+        <p class="plate">01 &nbsp; / &nbsp; <span data-word="motion">Kamerabewegung</span></p>
+        <h2 id="motion"><span data-word="jump">Springt der Vogel?</span></h2>
+        <p class="lead"><span data-word="look">Achte bei der Landung auf den Ast. Beide Kameras zeigen dieselbe Animation zum selben Zeitpunkt. Eine wechselt in einem Bild die Position. Die andere folgt der Kurve.</span></p>
+        <div
+          class="choices"
+          id="moves"
+          role="group"
+          data-label="selectMove"
+          aria-label="Kamerabewegung wählen"
+          hidden
+        >
+          <button data-move="dive"><span data-word="dive">Sturzflug</span></button><button data-move="rise"><span data-word="rise">Aufstieg</span></button
+          ><button data-move="home" aria-pressed="true"><span data-word="home">Landung</span></button>
+        </div>
+        <figure class="fallback" id="board">
+          <img
+            src="moves/home.webp"
+            width="1408"
+            height="792"
+            loading="lazy"
+            data-alt="fallbackAlt"
+            alt="Zwei Bilder am Kamerawechsel. Oben springt der Bildausschnitt. Unten bleibt die Bewegung fließend."
+          />
+          <figcaption>Zwei aufeinanderfolgende Bilder. Oben wechselt die Kamera abrupt, unten bewegt sie sich durchgehend.</figcaption>
+        </figure>
+        <div class="transport" hidden>
+          <div class="viewer pair">
+            <figure>
+              <canvas
+                width="608"
+                height="342"
+                role="img"
+                data-label="hardAlt"
+                aria-label="Kamerawechsel innerhalb eines Bildes"
+              ></canvas>
+              <figcaption><i></i><span data-word="cut">Harter Schnitt</span> <span class="reading"></span></figcaption>
+            </figure>
+            <figure>
+              <canvas
+                width="608"
+                height="342"
+                role="img"
+                data-label="smoothAlt"
+                aria-label="Durchgehende Kamerabewegung"
+              ></canvas>
+              <figcaption><i></i><span data-word="continuous">Fließende Bewegung</span> <span class="reading"></span></figcaption>
+            </figure>
+          </div>
+          <div class="scope">
+            <svg viewBox="0 0 470 52" preserveAspectRatio="none" aria-hidden="true">
+              <path class="join" d="M240 0V52" />
+              <path class="curve" id="orange" />
+              <path class="curve" id="teal" />
+            </svg>
+            <input
+              id="scrub"
+              data-label="compare"
+              aria-label="Vergleichsbild"
+              type="range"
+              min="0"
+              max="47"
+              step="1"
+              value="24"
+            />
+          </div>
+          <div class="controls">
+            <button id="loop" class="pill dark">¼ Tempo</button>
+            <div class="jog">
+              <button id="minus" data-label="prev" aria-label="Vorheriges Bild">−</button>
+              <span id="number"></span>
+              <button id="plus" data-label="next" aria-label="Nächstes Bild">+</button>
+            </div>
+            <button id="join"><span data-word="switch">Zum Schnitt</span></button>
+          </div>
+          <p role="status" id="moveNote" class="result"></p>
+          <p class="measure"><span data-word="measure">Jede Linie zeigt, wie stark sich Rot, Grün und Blau seit dem letzten Bild im Mittel verändert haben, auf einer Skala von 0 bis 255. Die gestrichelte Markierung markiert den Schnitt. Bewegung kann gewollt sein. Ein einzelner Ausschlag lohnt einen genaueren Blick.</span></p>
+        </div>
+        <p class="study-link">
+          <a
+            href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/film#matching-the-camera"
+            ><span data-word="repeat">Kameratest nachstellen</span> <span aria-hidden="true">↗</span></a
+          >
+        </p>
+      </section>
+      <section class="wet" id="spray" aria-labelledby="water">
+        <div class="rail study">
+          <p class="plate">02 &nbsp; / &nbsp; <span data-word="wet">Wasser und Licht</span></p>
+          <h2 id="water"><span data-word="leaves">Wann lösen sich die Tropfen?</span></h2>
+          <p class="lead"><span data-word="drops">Eine dünne Wasserhaut wölbt sich um den Vogel. Einige Tropfen fallen gleich in den Teich zurück. Andere fliegen ein Stück mit den Federn mit, bevor sie sich lösen.</span></p>
+          <div
+            class="choices"
+            role="group"
+            id="moments"
+            data-label="selectWater"
+            aria-label="Moment im Spritzwasser wählen"
+            hidden
+          >
+            <button data-shot="crown" aria-pressed="true"><span data-word="entry">Eintauchen</span></button
+            ><button data-shot="leave"><span data-word="exit">Auftauchen</span></button><button data-shot="flight"><span data-word="flying">Flug</span></button>
+          </div>
+          <div class="pair prints">
+            <figure>
+              <img
+                loading="lazy"
+                src="stills/crown-a.webp"
+                width="672"
+                height="448"
+                data-alt="crownA"
+                alt="Eine dreieckige Wasserwand umgibt die angelegten Flügel."
+              />
+              <figcaption><span data-word="first">Erstes Rendering</span></figcaption>
+            </figure>
+            <figure>
+              <img
+                loading="lazy"
+                src="stills/crown-b.webp"
+                width="672"
+                height="448"
+                data-alt="crownB"
+                alt="Eine gebogene Kante und kleine Lichtreflexe umgeben die angelegten Flügel."
+              />
+              <figcaption><span data-word="film">Film</span> <span id="markTime">Bild 651</span></figcaption>
+            </figure>
+          </div>
+          <p class="result" id="glimpse" role="status">Folge dem Rand von einer Seite zur anderen. Im Film ist die Kante runder, die Tropfen sind feiner und ein Tiefenpass erhält die vorderste Oberfläche.</p>
+          <p class="measure"><span data-word="overlap">Kamera, Zeitpunkt und Belichtung sind gleich. Am Wasser haben wir mehrere Dinge auf einmal geändert. In einem separaten Test blieb bei allen 42.882 Überlappungen die näher gelegene Oberflächenart erhalten. Der Tiefenpass kann Licht aus einer zweiten Schicht verdecken.</span></p>
+          <p class="study-link">
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/order.md"
+              ><span data-word="order">Zeichenreihenfolge prüfen</span> <span aria-hidden="true">↗</span></a
+            >
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/release.md"
+              ><span data-word="trace">Einem Tropfen folgen</span> <span aria-hidden="true">↗</span></a
+            >
+          </p>
+        </div>
+      </section>
+
+      <section class="rail last">
+        <img
+          data-alt="gameAlt"
+          alt="Ein Eisvogel balanciert im Fotospiel auf einem Ast."
+          width="1440"
+          height="900"
+          loading="lazy"
+          src="frames/lens-right.webp"
+        />
+        <div>
+          <p class="plate"><span data-word="photo">Das Fotospiel</span></p>
+          <h2><span data-word="invitation">Jetzt bist du dran.</span></h2>
+          <p><span data-word="journal">Wähle ein Objektiv, verlangsame den Sturzflug und mach drei Fotos für dein Beobachtungsbuch.</span></p>
+          <a class="pill dark" href="./"><span data-word="openCamera">Kamera öffnen</span> <span aria-hidden="true">↗</span></a>
+          <a class="text" href="bench.html"><span data-word="rendering">Rendering vergleichen</span></a>
+        </div>
+      </section>
+    </main>
+    <footer class="rail">
+      <a class="mark" href="../"><img alt="" width="44" height="34" src="crest.svg" />Realism Lab</a>
+      <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/film"><span data-word="notes">Notizen zu Bild und Ton</span></a>
+      <a id="install" href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/de/README.md#install"><span data-word="install">Skill installieren</span></a>
+      <a href="https://creativecommons.org/licenses/by/4.0/"><span data-word="license">Film · CC BY 4.0</span></a>
+    </footer>
+  </body>
+</html>

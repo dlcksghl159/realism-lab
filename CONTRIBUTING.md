@@ -23,7 +23,7 @@ node web/reed/jacket.mjs print .local/ko .local/ko-frames --lang=ko
 python -m unittest discover -s tests -p "test_editions.py"
 ```
 
-Review both `realism-lab.jpg` and `cover.webp` at narrow width. Keep a static fallback. Publish the two files alongside the translation. Technical links and the installed skill stay shared across editions.
+Review both `realism-lab.jpg` and `cover.webp` at narrow width. Keep a static fallback. Publish the two files alongside the translation. Technical links and the installed skill stay shared across editions. For the localized film, supply the same keys as the [English catalog](web/reed/words/en.json) and ten short sound descriptions under `sounds`. The [Korean catalog](web/reed/words/ko.json) shows the structure. Run `node web/build-reed.mjs` and open the new page with scripts both enabled and disabled. Check fast switches, text zoom and the original cue timing.
 
 ## Local checks
 
@@ -43,6 +43,9 @@ npm run serve
 
 ```sh
 npm run test:front
+npm run test:look
+npm run test:reed
+npm run test:film
 npm run test:tea
 npm run test:tables
 npm run test:house

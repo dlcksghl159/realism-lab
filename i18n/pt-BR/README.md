@@ -10,7 +10,7 @@
   <a lang="fr" href="../fr/README.md">Français</a>
 </p>
 
-<a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
+<a href="https://dlcksghl159.github.io/realism-lab/reed/film.pt-BR.html">
   <picture>
     <source media="(prefers-reduced-motion: no-preference)" srcset="cover.webp">
     <img width="100%" src="realism-lab.jpg" alt="Realism Lab · Gráficos, controles e interface · Assistir a Reedlight, um curta de 24 segundos que acompanha o mergulho de um martim-pescador">
@@ -73,7 +73,7 @@ Mostre quando consigo ver o ponto de aterrissagem antes e depois. Teste também 
 
 Mantivemos a pose, a luz e a câmera fixas. Primeiro, usamos um material neutro para examinar a forma. Depois, restauramos os shaders das penas e dos olhos. Por fim, combinamos a luz que passa por diferentes pontos da lente com o foco no olho mais próximo. [Mova a luz](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage).
 
-[Assistir ao curta de 24 s](https://dlcksghl159.github.io/realism-lab/reed/film.html) · [Comparar três montagens](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts) · [Ampliar os respingos](https://dlcksghl159.github.io/realism-lab/reed/film.html#spray) · [Ver os bastidores](../../studies/reed/)
+[Assistir ao curta de 24 s](https://dlcksghl159.github.io/realism-lab/reed/film.pt-BR.html) · [Comparar três montagens](https://dlcksghl159.github.io/realism-lab/reed/film.pt-BR.html#cuts) · [Ampliar os respingos](https://dlcksghl159.github.io/realism-lab/reed/film.pt-BR.html#spray) · [Ver os bastidores](../../studies/reed/)
 
 ## Compare as mudanças enquanto joga
 

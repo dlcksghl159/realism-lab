@@ -10,7 +10,7 @@
   <a lang="fr" href="../fr/README.md">Français</a>
 </p>
 
-<a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
+<a href="https://dlcksghl159.github.io/realism-lab/reed/film.es.html">
   <picture>
     <source media="(prefers-reduced-motion: no-preference)" srcset="cover.webp">
     <img width="100%" src="realism-lab.jpg" alt="Realism Lab · Gráficos, controles e interfaz · Ver Reedlight, un cortometraje de 24 segundos en el que un martín pescador se lanza al agua">
@@ -73,7 +73,7 @@ Muéstrame cuándo se ve el aterrizaje antes y después. Prueba también un camb
 
 La pose, la iluminación y la cámara permanecen fijas. Primero se aprecia la forma con un material neutro. Después se recuperan los sombreadores de las plumas y los ojos. Por último se combina la luz que pasa por distintos puntos de la lente para enfocar el ojo más cercano. [Mueve la luz](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage).
 
-[Ver el corto de 24 s](https://dlcksghl159.github.io/realism-lab/reed/film.html) · [Comparar tres montajes](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts) · [Ampliar la salpicadura](https://dlcksghl159.github.io/realism-lab/reed/film.html#spray) · [Cómo se hizo](../../studies/reed/)
+[Ver el corto de 24 s](https://dlcksghl159.github.io/realism-lab/reed/film.es.html) · [Comparar tres montajes](https://dlcksghl159.github.io/realism-lab/reed/film.es.html#cuts) · [Ampliar la salpicadura](https://dlcksghl159.github.io/realism-lab/reed/film.es.html#spray) · [Cómo se hizo](../../studies/reed/)
 
 ## Compara los cambios mientras juegas
 
