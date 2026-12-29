@@ -12,7 +12,15 @@ async function output(name, data) {
   if (check) assert.ok((await readFile(to)).equals(Buffer.from(data)), name)
   else await writeFile(to, data)
 }
-for (const key of ['bench.html', 'bench.css', 'camera.css', 'crest.svg'])
+for (const key of [
+  'bench.html',
+  'bench.css',
+  'camera.css',
+  'crest.svg',
+  'film.html',
+  'film.css',
+  'reedlight.vtt',
+])
   await output(key, await readFile(new URL(key, source)))
 const load = (key) => readFile(new URL(key, source), 'utf8')
 const icons = await load('icons.svg')
@@ -20,7 +28,18 @@ await output(
   'index.html',
   (await load('index.html')).replace('<!-- icons -->', () => icons),
 )
-for (const key of ['bench.js', 'game.js', 'encode.js']) {
+const cuts = {}
+for (const row of (await readFile(new URL('../studies/reed/film/paths.csv', import.meta.url), 'utf8'))
+  .trim()
+  .split(/\r?\n/)
+  .slice(1)) {
+  const [move, frame, , original, revised] = row.split(',')
+  const item = (cuts[move] ??= { at: Number(frame) + 23, values: [] })
+  assert.equal(item.at - 23 + item.values.length, Number(frame))
+  item.values.push([Number(original), Number(revised)])
+}
+for (const key of ['dive', 'rise', 'home']) assert.equal(cuts[key].values.length, 47)
+for (const key of ['bench.js', 'game.js', 'encode.js', 'film.js']) {
   const result = await build({
     entryPoints: [fileURLToPath(new URL(key, source))],
     bundle: true,
@@ -31,7 +50,13 @@ for (const key of ['bench.js', 'game.js', 'encode.js']) {
     target: 'es2022',
     loader: { '.glsl': 'text' },
     legalComments: 'none',
-    banner: { js: '/*! Realism Lab | MIT | Includes Three.js (../live/THREE-LICENSE.txt) */' },
+    define: { __CURVES__: JSON.stringify(cuts) },
+    banner: {
+      js:
+        key === 'film.js'
+          ? '/*! Realism Lab | MIT */'
+          : '/*! Realism Lab | MIT | Includes Three.js (../live/THREE-LICENSE.txt) */',
+    },
   })
   await output(key, result.outputFiles[0].contents)
 }
