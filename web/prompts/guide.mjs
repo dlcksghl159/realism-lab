@@ -35,7 +35,7 @@ const approved = await json('web/reed/editions.json')
 const ready = await readdir(file('web/prompts/words/'))
 export const languages = {}
 for (const tag of Object.keys(approved)) {
-  if (!ready.includes(tag + '.json')) continue
+  assert(ready.includes(tag + '.json'), 'Missing prompt edition for ' + tag)
   const { name, short } = await json('web/reed/words/' + tag + '.json')
   languages[tag] = { name, short }
 }
