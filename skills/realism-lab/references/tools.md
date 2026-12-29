@@ -1,0 +1,84 @@
+# Optional tools in this skill
+
+Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this file. Use Python 3.10+ and the project's existing environment. All tools are local and opt-in. See [input formats and examples](evidence.md) before preparing data.
+
+| Tool | Purpose | Extras |
+| --- | --- | --- |
+| [`scripts/notes.py`](../scripts/notes.py) | [Search local field notes by problem, source or ID](playtest.md#find-a-relevant-test) | None |
+| [`scripts/decisions.mjs`](../scripts/decisions.mjs) | [Find how many deals one policy can win from visible clues](economy.md#check-a-small-decision-tree) | JavaScript module |
+| [`scripts/pour.mjs`](../scripts/pour.mjs) | [Keep emission, flight and fill in step](pouring.md) | JavaScript module |
+| [`scripts/variety.mjs`](../scripts/variety.mjs) | [Test rules of thumb, count opening patterns and build practice cycles](variety.md) | JavaScript module |
+| [`scripts/morphs.mjs`](../scripts/morphs.mjs) | [Fit additive position targets and change the base shape](morphs.md) | JavaScript module |
+| [`scripts/stock.mjs`](../scripts/stock.mjs) · [`stock.gd`](../scripts/stock.gd) | [Explain a shortage when players can choose substitutes](inventory.md#show-a-shortage-a-player-can-check) | JavaScript module or Godot 4 |
+| [`scripts/frame.html`](../scripts/frame.html) | [Inspect two screenshots, their values and contrast](direction.md#compare-screenshots-offline) | Browser, opens offline |
+| [`scripts/pixelgrid.mjs`](../scripts/pixelgrid.mjs) | [Project a moving sprite or fit an integer frame to a display](pixels.md#a-small-calculation) | JavaScript module |
+| [`scripts/periodic.mjs`](../scripts/periodic.mjs) | [Fit the last sampling phase of wind, water or particles to a loop](temporal.md#close-a-loop) | JavaScript module |
+| [`scripts/playhead.mjs`](../scripts/playhead.mjs) | [Collect points crossed in a clip, loop or reverse traversal](markers.md) | JavaScript module |
+| [`scripts/signals.mjs`](../scripts/signals.mjs) | [Pass committed events to sound, effects and UI](feedback.md#one-event-several-clocks) | JavaScript module |
+| [`scripts/hitstop.mjs`](../scripts/hitstop.mjs) | [Pause local actors and cap the age of a queued reply](feedback.md#hitstop-and-commands) | JavaScript module |
+| [`scripts/prompts.py`](../scripts/prompts.py) | [Test tapping a button against waiting in the same state](playtest.md#should-this-prompt-still-be-on-screen) | None |
+| [`scripts/cues.py`](../scripts/cues.py) | [Compare the warning, press and handling deadline](playtest.md#measure-the-opportunity) | None |
+| [`scripts/sight.py`](../scripts/sight.py) | [Pick points on the actual surface](detection.md#choose-surface-points-offline) | NumPy |
+| [`scripts/footprint.mjs`](../scripts/footprint.mjs) | [Build a flat warning mesh with shared corners](detection.md#draw-the-warning) | JavaScript module and a radial fragment test |
+| [`scripts/exposure.mjs`](../scripts/exposure.mjs) | [Integrate nine observations and confirm a first alert](detection.md#make-the-last-tick-count) | JavaScript modules |
+| [`scripts/hearing.mjs`](../scripts/hearing.mjs), [`scripts/pan.mjs`](../scripts/pan.mjs) | [Trace a sound and pan one mono cue](hearing.md) | JavaScript modules, Web Audio for playback |
+| [`scripts/witness.py`](../scripts/witness.py) | [Check two hidden routes](actors.md#fork-a-recording) | None |
+| [`scripts/track.mjs`](../scripts/track.mjs), [`track_xz.gd`](../scripts/track_xz.gd), [`TrackXZ.cs`](../scripts/TrackXZ.cs), [`track_xz.hpp`](../scripts/track_xz.hpp) | [Finite memory for delivered reports](actors.md#one-example-of-finite-memory) | JavaScript, Godot 4.8, C# or C++17 |
+| [`scripts/route_queue.gd`](../scripts/route_queue.gd) | [Keep a valid route while waiting for the next](path.md#godot-queue-example) | Godot 4.8 |
+| [`scripts/frame.mjs`](../scripts/frame.mjs) | Bound a browser timestamp at entry or resume | JavaScript module |
+| [`scripts/input.mjs`](../scripts/input.mjs) | Ordered local action timestamps and pause accounting | JavaScript modules |
+| [`scripts/turns.mjs`](../scripts/turns.mjs), [`checkpoint.mjs`](../scripts/checkpoint.mjs) | [Undo a turn, test a late save and recover a local session](history.md) | JavaScript modules, IndexedDB for the optional browser adapter |
+| [`scripts/carriage.mjs`](../scripts/carriage.mjs) | [Fit supports and pivots to a curved route](miniatures.md#fit-the-supports) | JavaScript module |
+| [`scripts/puzzle.mjs`](../scripts/puzzle.mjs) | [Find shortest openings, trapped paths and lessons a player can skip](levels.md#audit-a-small-decision-graph) | JavaScript module |
+| [`scripts/selection.mjs`](../scripts/selection.mjs) | [Measure visible edges and commit a tap once](selection.md) | JavaScript module |
+| [`scripts/visible.mjs`](../scripts/visible.mjs), [`visible_id.gd`](../scripts/visible_id.gd), [`VisibleId.cs`](../scripts/VisibleId.cs), [`visible_id.hpp`](../scripts/visible_id.hpp) | [Query a visible ID patch for the requested pose](visible.md) | JavaScript, Godot 4.8, C# or C++17 |
+| [`scripts/intent.mjs`](../scripts/intent.mjs) | [Keep one terminal result per interaction](controls.md#when-a-press-is-still-pending) | JavaScript modules |
+| [`scripts/bindings.mjs`](../scripts/bindings.mjs), [`scripts/ticks.mjs`](../scripts/ticks.mjs) | [Conflict checks, fixed ticks and buffered jumps](controls.md) | JavaScript modules |
+| [`scripts/twist.mjs`](../scripts/twist.mjs) | [Plan the turn of a hand along a moving grip](animation.md#anticipate-a-turn) | JavaScript modules |
+| [`scripts/stride.mjs`](../scripts/stride.mjs), [`scripts/planes.mjs`](../scripts/planes.mjs) | [Plan steps, redirect a foot, solve two links and resolve contacts](stride.md) | JavaScript modules |
+| [`scripts/motor.mjs`](../scripts/motor.mjs) | [Sweep and slide a disk on a flat plane](controls.md#stop-at-the-surface) | JavaScript modules |
+| [`scripts/radiance.mjs`](../scripts/radiance.mjs) | [Check a linear panorama, rough reflections and RGB9_E5 packing](surface.md#small-offline-reference) | JavaScript module, offline |
+| [`scripts/mirror.mjs`](../scripts/mirror.mjs) | [Reflect a camera and crop a planar capture](mirror.md) | JavaScript module, OpenGL clip coordinates |
+| [`scripts/boom.mjs`](../scripts/boom.mjs), [`scripts/lead.mjs`](../scripts/lead.mjs), [`scripts/cover.mjs`](../scripts/cover.mjs) | [Near-plane clearance, recovery and static coverage](camera.md) | JavaScript modules |
+| [`scripts/bearing.gd`](../scripts/bearing.gd), [`scripts/waypoint.gd`](../scripts/waypoint.gd) | [Project and place a direction cue](hud.md#stop-a-waypoint-flipping-near-the-camera) | Godot 4.8, perspective |
+| [`scripts/scan.mjs`](../scripts/scan.mjs) | [Select commands with one switch](access.md#try-the-clock) | JavaScript module |
+| [`scripts/focus.mjs`](../scripts/focus.mjs) | [Directional focus, return paths and stick repeats](menus.md#check-the-graph) | JavaScript module |
+| [`scripts/marker.mjs`](../scripts/marker.mjs) | [Fit a label around other controls](hud.md#place-one-world-marker) | JavaScript module |
+| [`scripts/mattes.mjs`](../scripts/mattes.mjs) | [Prepare frozen DOM text for a contrast check](hud.md#check-the-background-under-the-letters) | Node with a Playwright page |
+| [`scripts/hud.py`](../scripts/hud.py) | [Check contrast under glyphs in captured frames](hud.md#check-the-background-under-the-letters) | NumPy, Pillow |
+| [`scripts/ink.py`](../scripts/ink.py) | [Compare scaled type or icon masks to an area-reduced reference](hud.md#check-the-glyphs-at-display-size) | Pillow |
+| [`scripts/skin_tracks.gd`](../scripts/skin_tracks.gd) | [Rebuild a matching skinned clip at original key times](skin.md#check-a-resampled-skeleton-in-godot) | Godot 4.8 |
+| [`scripts/mask-gap.mjs`](../scripts/mask-gap.mjs) | [Measure overlap or the closest pair of pixel centres](clarity.md#measure-a-gap-on-screen) | JavaScript module |
+| [`scripts/rigid_player.gd`](../scripts/rigid_player.gd) | [Reset a reused rigid model without moving its owner](keys.md#restart-a-rigid-action-in-godot) | Godot 4.8 |
+| [`scripts/marker_compare.py`](../scripts/marker_compare.py) | [Compare two marker captures](transfer.md) after a change in export, import or playback | Python standard library |
+| [`scripts/linear.mjs`](../scripts/linear.mjs), [`scripts/linear_track.gd`](../scripts/linear_track.gd) | [Check a lost turn and preserve timed positions](linear.md) | JavaScript module or Godot 4 |
+| [`scripts/keys.mjs`](../scripts/keys.mjs) | [Choose keys by local angle or marker position and preserve events](keys.md#choose-which-keys-to-keep) | JavaScript module |
+| [`scripts/swing.mjs`](../scripts/swing.mjs) · [`scripts/swing.gd`](../scripts/swing.gd) · [`scripts/swing_gate.gd`](../scripts/swing_gate.gd) | [Trace a turning capsule and filter candidates](impact.md#trace-the-active-span) | JavaScript or Godot 4.8 |
+| [`scripts/strike.mjs`](../scripts/strike.mjs) · [`scripts/StrikeLedger.cs`](../scripts/StrikeLedger.cs) · [`scripts/strike_ledger.hpp`](../scripts/strike_ledger.hpp) · [`scripts/strike_ledger.gd`](../scripts/strike_ledger.gd) | [Order contacts, spend one hit per actor and stop on a wall or parry](strike.md) | JavaScript for queries, C#, C++17 or Godot 4.8 for integer spans |
+| [`scripts/shells.mjs`](../scripts/shells.mjs) | [Bound nested surfaces around a fixed pivot](clearance.md#nested-rigid-parts) | JavaScript module |
+| [`scripts/clearance.py`](../scripts/clearance.py) | [Sample evaluated mesh pairs and list unchecked pairs](clearance.md#sample-surfaces-in-blender) | Blender 4.5.11 |
+| [`scripts/gltf_audit.py`](../scripts/gltf_audit.py) | Descriptor signals, UVs, tangents and anisotropic widths | None |
+| [`scripts/allocate.py`](../scripts/allocate.py) | Pick one measured geometry level per group under a triangle cap | None |
+| [`scripts/silhouette.py`](../scripts/silhouette.py) | [Separate a blocked target from a weak edge](clarity.md#measure-one-frame) | Pillow for PNGs, standard library for buffers |
+| [`scripts/visibility.py`](../scripts/visibility.py) | Score matched depth and ID passes and build a [tier table](geometry.md#measure-from-captures) | NumPy |
+| [`scripts/ground.py`](../scripts/ground.py) | Rigid glTF plane gap, optional placed copy or support points for [`scripts/support.mjs`](../scripts/support.mjs) | NumPy, optional SciPy for hulls |
+| [`scripts/relief.py`](../scripts/relief.py) | Sample the gap under an extruded logo or type on a named carrier | Blender with Python |
+| [`scripts/advect.mjs`](../scripts/advect.mjs) | Transport a periodic scalar field with a supplied displacement grid | WebGL 2 with float targets |
+| [`scripts/coat.glsl`](../scripts/coat.glsl) | [Blur a planar reflection by hit height and angle](environment.md#reflections-at-contact) | GLSL ES 3.00 |
+| [`scripts/light_match.py`](../scripts/light_match.py) | Rank captured or baked lighting states from paired gray and chrome probe crops | NumPy, Pillow for PNG |
+| [`scripts/alpha_mips.py`](../scripts/alpha_mips.py) | [Check alpha loss and half-pixel motion on an atlas tile](evidence.md#surface-files) | NumPy, Pillow |
+| [`scripts/compare.py`](../scripts/compare.py) | Inspect two matching captures in an offline wipe, optionally conceal labels | Pillow |
+| [`scripts/sequence.mjs`](../scripts/sequence.mjs) | [Stream matched RGBA8 frames](temporal.md#edges-that-brighten-or-disappear) and compare error, temporal change and local contrast | JavaScript module |
+| [`scripts/cutout.mjs`](../scripts/cutout.mjs) | [Build and check cutout mask mip levels](temporal.md#shrinking-cutouts) | JavaScript module |
+| [`scripts/edge_filter.glsl`](../scripts/edge_filter.glsl) | [Test a local contrast filter](temporal.md#edges-that-brighten-or-disappear) on linear RGB before tone mapping | GLSL ES 3.00 |
+| [`scripts/repeat_delta.py`](../scripts/repeat_delta.py) | [Check if a signed change repeats in the same pixels](evidence.md#two-matched-pairs) | NumPy, Pillow |
+| [`scripts/temporal.py`](../scripts/temporal.py) | Score aligned RGB frames and signed change against a supplied reference, optionally inside masks | NumPy, Pillow |
+| [`scripts/framing.mjs`](../scripts/framing.mjs) | [Resize a chase view](camera.md#top-down-and-touch) or [fit a group with HUD margins](camera.md#frame-two-or-more-actors) | JavaScript module |
+| [`scripts/frames.py`](../scripts/frames.py) | Check paired intervals and tails, including frame-budget misses | None |
+| [`scripts/seat.py`](../scripts/seat.py) | [Fit props along a chosen axis on a triangulated surface](clearance.md#stack-props-on-a-curved-surface) | NumPy |
+| [`scripts/contacts.py`](../scripts/contacts.py) | [Measure local slip and clearance from world markers or local coordinates](evidence.md#planted-markers) | None |
+| [`scripts/deck_motor.gd`](../scripts/deck_motor.gd) | [Sweep horizontal carry on a turning deck, with a handover test](platforms.md#godot-sample) | Godot 4.8 |
+
+Keep two helper modules beside the scripts that import them. [`scripts/controls.py`](../scripts/controls.py) validates capture and timing metadata. [`scripts/mesh_read.py`](../scripts/mesh_read.py) loads local, uncompressed rigid geometry for support checks.
+
+Do not install dependencies globally, upload a project, fetch assets or publish captures just to run the skill. When a tool is unavailable, use an equivalent engine view or manual check and name the limitation.

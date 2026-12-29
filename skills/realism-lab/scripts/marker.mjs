@@ -1,0 +1,65 @@
+/**
+ * Closest integer center for one floating HUD label among rectangular obstacles.
+ * Top-left origin. Rectangles are [left, top, right, bottom] in one coordinate
+ * system. Include all arrow directions and any desired gap in the half extents.
+ * The closed footprint may touch edges. Null means no valid placement.
+ */
+export function slot(view, ideal, half, occupied = [], previous = null, resistance = 0) {
+  function point(p) {
+    return Array.isArray(p) && p.length === 2 && Array.from(p).every(Number.isFinite)
+  }
+  const valid = (b) =>
+    Array.isArray(b) &&
+    b.length === 4 &&
+    Array.from(b).every(Number.isFinite) &&
+    b[0] <= b[2] &&
+    b[1] <= b[3]
+  if (
+    !valid(view) ||
+    !point(ideal) ||
+    !point(half) ||
+    Math.min(...half) <= 0 ||
+    !Array.isArray(occupied) ||
+    !Array.from(occupied).every(valid) ||
+    (previous !== null && !point(previous)) ||
+    !Number.isFinite(resistance) ||
+    resistance < 0
+  )
+    throw new RangeError('Expected finite bounds, positive half extents and nonnegative resistance')
+  const [a, b] = half
+  const l = Math.ceil(view[0] + a),
+    t = Math.ceil(view[1] + b)
+  const r = Math.floor(view[2] - a),
+    d = Math.floor(view[3] - b)
+  if (r < l || d < t) return null
+  const w = previous ? resistance : 0
+  const [x0, y0] = ideal.map((q, i) => (previous ? q / (1 + w) + previous[i] * (w / (1 + w)) : q))
+  const x = Math.min(r, Math.max(l, Math.round(x0))),
+    y = Math.min(d, Math.max(t, Math.round(y0)))
+  const fits = (x, y) =>
+    !occupied.some(([u, v, s, f]) => x > u - a && x < s + a && y > v - b && y < f + b)
+  if (fits(x, y)) return [x, y]
+  // Each axis has a constant set of blockers between adjacent inflated edges.
+  // Only the unconstrained minimum and the first legal integers at boundaries
+  // can minimize a separable strictly convex cost in each region.
+  const xs = new Set([x]),
+    ys = new Set([y])
+  for (const [u, v, s, f] of occupied) {
+    xs.add(Math.floor(u - a)).add(Math.ceil(s + a))
+    ys.add(Math.floor(v - b)).add(Math.ceil(f + b))
+  }
+  let best = null,
+    score = Infinity
+  for (const i of xs) {
+    if (i < l || i > r) continue
+    for (const j of ys) {
+      if (j < t || j > d) continue
+      const cost = (i - x0) ** 2 + (j - y0) ** 2
+      if (cost < score && fits(i, j)) {
+        best = [i, j]
+        score = cost
+      }
+    }
+  }
+  return best
+}

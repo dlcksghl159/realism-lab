@@ -1,0 +1,96 @@
+# Did the player have a choice?
+
+Start with one sentence a player could say, such as “I saw the lunge, pressed guard and took damage anyway.” Pick a successful attempt and a failure on the same encounter. The cheapest useful change depends on where those two accounts diverge.
+
+## Find a relevant test
+
+Use the [local index](field-notes.jsonl) one line at a time. Search from the installed skill directory. No web request or package install is needed.
+
+```sh
+python scripts/notes.py hitstop
+python scripts/notes.py --topic interface --limit 3
+python scripts/notes.py p340 --json
+```
+
+Search words are combined. Limit to a language (`--lang ko`) or a review scope (`--scope paper`) where useful. Run `--help` for available filters. Without Python, search the file for a tag or a quoted ID. The local guide is `references/<guide>.md`. Each `related` example explores a nearby technique. It may use a different engine or omit the problem entirely.
+
+A note is our test proposal. Cite the linked source and the scope actually reviewed if you use its ideas. An abstract supplies a lead. A selected caption segment can be mistranscribed. Treat a studio report as a description of that production. Read the relevant material before extending a claim. Keep notes, published observations and measurements in this project separate.
+
+## Locate the first disagreement
+
+For a guard, draw these rows on one time axis. For a puzzle substitute the prompt and its action, for a vehicle use a turn indication and the steering decision.
+
+| Row | What to record | First intervention |
+| --- | --- | --- |
+| Rule | First valid response, last accepted input, event order on equality | Test one step to either side and the exact boundary. Verify [the hit itself](impact.md) first. |
+| Presentation | First identifiable pose, direction, contrast, caption and sound from the play camera | Mute, remove shake and disable optional particles in separate passes. Test under occlusion. |
+| Decision | What the player thought was possible and what they meant to do | Replay the frame after the timed run and ask what they saw. Avoid explaining the answer first. |
+| Device | Press, release, action mapping, queue, simulation consumption | Follow a [single press](controls.md) through a hitch and a pause. Split invalid presses from late handling. |
+| Consequence | First visible or audible result, actual damage, recovery and retry | Separate the [rule](strike.md) from extra emphasis. Verify the interrupted path too. |
+
+A bright hit spark can communicate a result perfectly and still provide no advance warning. Preserve a readable anticipation pose and an alternative cue before the decision. Check the muted game and the [audio route](hearing.md) separately.
+
+## Measure the opportunity
+
+Use [cues.py](../scripts/cues.py) for events with an opening and a deadline. Each picture lasts until the next. The tool counts distinct warning pictures and sums their visible time within the window. It also measures time from the first picture to the deadline, even if the warning disappears sooner. These answer different questions.
+
+Save one JSON object per line as `warnings.jsonl`. All times for an event are integer microseconds on the same clock. Use `model` for synthetic schedules, `submitted` for render submissions and `capture` for observed output. Distinguish a camera recording from a screen capture in the accompanying run log. A submitted frame can be dropped.
+
+```json
+{"id":"lane-7","basis":"model","start_us":0,"close_us":150000,"pictures":[[-1000,false],[18000,true],[49000,false],[122000,false],[155000,false]],"sound_us":20000,"press_us":124000,"handled_us":155000}
+```
+
+```sh
+python scripts/cues.py warnings.jsonl
+```
+
+The warning occupied one picture for 31 ms. There were 132 ms from its first appearance to closure. The button was pressed with 26 ms left. The action reached the handler 5 ms after closure. Find out whether this game uses original timestamps, polls or another authority before changing a deadline.
+
+- Include a picture at or before `start_us` and at or after `close_us`. Mark each picture `[time, visible]` using the actual cue in that picture. Identify the same event throughout. A warning already present before the start needs a wider interval.
+- Supply `sound_us`, `press_us` and `handled_us` only if known. Omit absent channels. A zero lead means no opportunity detected on that channel in this interval. A missing press stays missing. An exact closing timestamp is late in this report.
+- Keep clock uncertainty. Record input sampling, output refresh, camera exposure and clock alignment. Shift the boundary both ways by the uncertainty. Do not turn a tie into a precision claim. Avoid accumulating rounded frame periods.
+- In the [paired timing study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/cues.md), changing the order of identical frame intervals could remove every picture of a short cue. Holding a cue recovered the picture in that fixture. A late poll could still miss the deadline.
+
+## Should this prompt still be on screen?
+
+A warning says what is happening. A button says what to do. Keep the warning while the threat continues. Remove the button when a new press can no longer help. A receipt like “Gate unlocked” may need to last longer than either. Do not extend an expired instruction to make it easier to read.
+
+| Situation | Branch on the same tick | Check the next consequence |
+| --- | --- | --- |
+| Pick up an item | Tap or wait while the target crosses the reticle. | Did that item enter the inventory exactly once? What if the inventory was full? |
+| Leap to a moving ledge | Tap jump or continue the same stick movement. | Was there a new launch and a stable landing? A queued jump may already be on its way. |
+| Parry or dodge | Press once or keep the same direction without pressing. | Did a new command cause the parry or avoid damage? Could the player have stayed safe without it? |
+| Puzzle hint | Offer the next *relationship* or let the player ask for help. | Does the player still discover the solution? Use different first-time players here. A simulator cannot answer that question. |
+
+**Branch offline first.** Replay to a boundary. Copy timers, queue, held axes, camera-dependent targeting, random state and relevant world state. Preserve the identity of the action and object. Run a single press and a matched no-press branch to a defined outcome. Check copied state against a fresh replay. Keep test branches away from saves, rewards, analytics, network sends, audio and the live random stream. For a networked interaction, log prediction, acknowledgment and any reversal separately.
+
+Put one uninterrupted recording per line in `probes.jsonl`. This example follows a moving pickup. Each row is **[tick, prompt shown, new command fired, desired outcome with tap, same outcome without tap]**. Use 0 or 1. Use `null` for an untested no-press branch. The tap is issued at the first input opportunity after the recorded state. Specify whether “shown” is a rule, submitted frame or observed display.
+
+```json
+{"id":"pickup-6","rows":[[10,0,1,1,0],[11,1,1,1,0],[12,1,0,1,1],[13,1,1,0,1],[14,1,1,0,null]]}
+```
+
+```sh
+python scripts/prompts.py probes.jsonl
+python scripts/prompts.py probes.jsonl --delay 1
+```
+
+Only tick 11 has both a visible invitation and a successful new command. Tick 10 was a hidden opportunity. At 12 the item arrived without another press. At 13 tapping made the outcome worse. At 14 we can only assess the tap. The same row can contribute to both the command and the paired comparison.
+
+- `worked`, `no_command`, `failed` and `unobserved` add up to `shown`. A successful new command outside the prompt counts as `successful_hidden`. Count these to detect a rule that almost never offers help.
+- `helped` counts shown taps with a new command and success where waiting failed. `helped_hidden` counts their hidden counterparts. `both_succeeded` and `worse` compare outcomes regardless of which command fired. `paired` and `unpaired` cover the observed prompts.
+- `--delay` keeps the prompt at the original tick and reads both branches that many ticks later, even if the prompt disappeared. Split at gaps, unrelated commands or changes to the control assumptions. The last delayed prompt in this example is unobserved. Report that count. `longest_run` counts consecutive shown probes with a successful new command. It cannot measure how long a person read a message.
+
+In the [duel experiment](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/prompts.md), direction alone missed a back against the boundary. Predicting a short movement before showing the button helped. Reuse the movement rule if cheap. For an unpredictable opponent, express danger, range or uncertainty and keep the player in control. Do not promise a result that depends on hidden state. See [teaching and practice](teaching.md) for the first few attempts.
+
+## Test with people
+
+Ask permission for any recording. Let people use their preferred equipment and settings. Start with a neutral task, such as “reach the upper gate without taking a hit.” Let the first attempt run without coaching. Ask what signaled danger and whether the result made sense. Think-aloud is useful for finding misunderstandings. Talking during a timed response changes the task.
+
+1. **Pick one contrast.** Add a pose hold, change a binding or move the warning. Keep mechanics, route, opponent and camera constant unless one is the contrast.
+2. **Control practice.** Alternate which version comes first across players. Pair routes of comparable difficulty when the solution can be learned. Only one introduction can be a player's first. Test first-use onboarding with separate newcomers.
+3. **Keep different questions separate.** Collect task success, recognition, comfort and preference. Include abandoned attempts. Show individual changes and count participants separately from repeated attempts. A preferred effect can reduce accuracy.
+4. **Test the trade.** A longer warning might hide a second threat. A toggle might survive a menu transition. A slower opponent might expose an animation seam. Repeat a previously successful route before keeping the fix.
+5. **Report who was missing.** Say which input, language, experience level and access needs the session actually covered. Simulated controls and a muted playthrough can find defects. Invite affected players to judge the result.
+
+For further contrasts, see [Juul and Begy's preliminary comparison](https://www.jesperjuul.net/text/juiciness.pdf), [Andersen and colleagues on tutorial complexity](https://grail.cs.washington.edu/wp-content/uploads/2015/08/andersen2012tio.pdf) and [a collaborative prototype evaluation with visually impaired players](https://educa.fcc.org.br/scielo.php?pid=S1413-65382021000100337&script=sci_arttext).

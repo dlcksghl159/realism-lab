@@ -1,0 +1,152 @@
+# Make a third-person camera fit
+
+Start with a doorway, a low overhang and a manual turn next to a wall. Carry the largest item, change aspect ratio, zoom while backing up, then repeat at a different frame rate. Save the target, desired and actual camera transforms, near distance, field of view, obstruction ID and recovery state. Check manual aim separately from automatic steering.
+
+## Diagnose a bad view
+
+| Symptom | Isolate it |
+| --- | --- |
+| A corner of the screen cuts inside the wall | Draw the eye, the four near corners and the path they sweep. Test near-plane coverage at the final pose. |
+| The math says clear but a light fitting fills the view | Trace the actual rendered solids. Check for missing proxies, child transforms, a moving door, cutouts, camera layers or an unaccounted shoulder offset. |
+| The camera jumps inward or pumps | Graph radius separately from yaw and target position. Mark contact changes and one-frame clearances. Compare peak inward speed, acceleration, time near the player and recovery time. |
+| The player is clear but the goal is hidden | Sample visibility to the head, hips, carried item, reticle and next interaction separately. Try a shoulder change, composition shift or an optional [guide](hud.md). Preserve aim. |
+| A fast turn still cuts through the corner | Check intermediate orientations. More fixed-orientation casts help only at the sampled poses. Consider a continuous engine sweep over a conservative envelope. |
+
+## Fit the projection
+
+First use the active engine's camera rig. Verify layers, exclusion of the player, near plane and update order. In [Godot](https://docs.godotengine.org/en/stable/tutorials/3d/spring_arm.html) the direct camera child and shape settings affect what the arm casts. Check [Cinemachine Third Person Follow](https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineThirdPersonFollow.html) for radius and damping, and [Deoccluder](https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineDeoccluder.html) for line of sight. In [Unreal Spring Arm](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/USpringArmComponent?application_version=5.5) inspect probe channel, size, lag and offsets. Verify the project's installed versions.
+
+For a centered perspective camera the near half-height is `near × tan(verticalFov / 2)`. Multiply by viewport aspect for half-width. Use the actual projection for lens shift, asymmetric stereo, oblique clipping or an orthographic camera. A point cast can miss a surface beside the optical axis. A sphere that encloses the corners may force a narrow camera in too soon.
+
+```js
+import { castBoom, followBoom, gate } from './scripts/boom.mjs'
+const spec = { anchor:[0,0,0], back:[0,0,1], vFov:Math.PI/2, aspect:1, near:0.2, length:4 }
+const post = { min:[0.15,-1,2], max:[0.2,1,2.25] }
+const cast = castBoom(spec, [post], {skin:0.03})
+console.assert(!cast.blocked && Math.abs(cast.distance-2.12) < 1e-8)
+const spring = followBoom({distance:4, velocity:0}, cast, 1/60)
+const eye = spec.anchor.map((x,i) => x + spring.distance * gate(spec).back[i])
+console.assert(eye[2] === cast.distance)
+```
+
+The module holds orientation fixed. It translates the pyramid between the eye and the near rectangle against static, world-axis-aligned boxes. `back` points from anchor to eye. Pass radians and consistent world units. For the example the center ray misses the post. The moving pyramid first touches at 2.15 units and the skin retracts it by 0.03. See [separating axes for moving convex shapes](https://www.geometrictools.com/Documentation/MethodOfSeparatingAxes.pdf).
+
+When `blocked` is true, even the shortest pose failed. Choose another anchor and recast. If the depth budget permits, `resolveBoom(spec, boxes, minimumNear, options)` can try a shorter near plane. Use its returned near value in the renderer that same frame. Set a precision floor, check for depth fighting and handle another failure. A previously valid pose can be inside a moving obstacle now. Supply an explicit close or alternate view when no candidate works.
+
+## Recover without crossing the limit
+
+1. Update the target after movement. Build the desired view including look input, offsets and shake. Remove player collisions and use the current transforms of moving blockers.
+2. Resolve the current clearance. When the radius must shrink, enforce the new limit immediately. For extension, pass the last spring state to `followBoom` with elapsed seconds. Its half-time describes a step from rest. Build the eye from the returned distance. Reset on cuts and respawns.
+3. If inward steps are large, test `anticipate(spec, boxes, cast, previousSpec, previousDistance, dt, options)` from [lead.mjs](../scripts/lead.mjs) before the spring. It extrapolates recent Y-up anchor and angular motion. Pass the whole forecast corridor to the broad phase. Revalidate the actual pose even when the prediction looks safe. Measure the extra time spent close, especially around a reversal. A speed limit on prediction cannot override a real obstruction.
+4. For shoulder swaps, shake or positional smoothing applied later, validate the final lens volume and target sight again. Play the result without debug overlays at normal speed. Check discomfort, orientation and aim with people.
+
+## Cover missing fixtures
+
+Compare the collision layer with the decoded, transformed mesh. For a static scene the optional supplement below subdivides uncovered triangle bounds into grid cells and merges compatible runs. Exclude triggers and transparent cards deliberately. Evaluate animated solids separately at runtime.
+
+```js
+import { coverBounds, staticQuery } from './scripts/cover.mjs'
+const authored = [{min:[-2,0,-3],max:[-1,1,2]}]
+const geometry = [{min:[0.16,1.7,1.4],max:[0.23,1.9,1.6]}]
+const extra = coverBounds(geometry, authored, {cell:0.16})
+const query = staticQuery([...authored,...extra.boxes])
+const found = query({min:[0,0,0],max:[1,2,2]})
+console.assert(extra.missing === 1 && found.length > 0)
+```
+
+Provide a finite bound per triangle and conservative query extents around all eye, near-plane and fallback positions. Leave the static boxes immutable. `maxCells` and `maxVisits` bound work. Split long diagonal triangles before forming bounds or use the native physics mesh. Small grid cells cannot recover detail lost in a large bounding box. Check coverage, false contacts, memory and query cost on a second route. [See an actual failure](https://dlcksghl159.github.io/realism-lab/dispatch.html?pan=78#camera).
+
+## Top-down and touch
+
+A centered player can be fully visible while the next decision is off-screen. Put a world-space marker one reaction distance along each clear exit. Choose that distance from the intended action, for example travel speed times the time to notice a turn plus braking distance. A projectile, dash or vehicle may need a different preview than walking. Check when the threat becomes recognizable, including when standing still.
+
+1. Reserve the actual occupied rectangles for the HUD, captions, touch zones and device insets. Include the player's fingers and enlarged text. Try both landscape directions. Check partially covered objectives separately from the actor.
+2. Project the moving **extent**, including carried items, ability windups and the reach of the next attack. Record the smallest useful size or silhouette. Measure the preview marker separately. A marker in the field of view can still be covered by a thumb, wall or effect.
+3. If only portrait fails, choose a minimum visible width in world units at the focus plane. For a perspective camera with vertical field of view `v`, set the distance to `max(verticalSpan, minimumWidth / aspect) / (2 tan(v/2))`. Recheck the smaller subject. In orthographic mode adjust the visible span directly.
+4. At every promising zoom and tilt, cast to one central and several outer markers on the actor. Report which ones disappear, and for how long. Retest during movement and behind tall cover. Try a higher inclination before hiding a useful foreground obstacle. Avoid automatic steering that changes movement axes without warning.
+
+This example uses the optional `scripts/framing.mjs` with world Y up, north along negative Z, and an untilted screen horizon. Supply positions relative to the same camera target. For a rotated board, first express offsets in its yaw frame. For off-axis or asymmetric projection, use the engine’s own viewport mapping.
+
+```js
+import { framing, projectedBounds } from './scripts/framing.mjs'
+
+const view = framing({
+  width: 390, height: 844, fov: 37, tilt: 62, vertical: 27, minimumWidth: 24
+})
+const aim = [0, 0.75, 0]
+const eye = [0, aim[1] + view.rise, view.back]
+const next = view.project(8.4, -aim[1], 0)
+const cornersRelativeToAim = []
+for (const x of [-0.7, 0.7]) for (const y of [-0.75, 0.5])
+  for (const z of [-1, 1]) cornersRelativeToAim.push([x, y, z])
+const body = projectedBounds(view, cornersRelativeToAim)
+console.assert(eye[1] > aim[1] && Math.abs(view.across - 24) < 1e-6)
+console.assert(body.x0 > 0 && body.x1 < next[0] && next[0] < 1)
+```
+
+The first two projection outputs are fractions of the viewport from the upper left. The third is positive eye depth. Check depth against near and far clip planes. A null result means at least one supplied point is at or behind the eye. Check homogeneous clipping for partial visibility.
+
+Use the [bench captures](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/framing.md) to see how the first two checks can disagree. Re-evaluate on the actual UI after screen rotation and safe-area changes. Offer a steady camera if lookahead, shake or close inspection can obscure the action.
+## Frame two or more actors
+
+Try this when a co-op partner, ball, boss or off-hand tool leaves the picture. Start with a pair of recorded moves, including one that shifts toward the lens. Mark three things separately.
+
+- **Must fit.** Heads, supporting feet, the active hand or the next landing. Use spheres for regions and points for markers. Reserve the actual HUD space. A rectangle is conservative around a short button, so test overlap with the real layout too.
+- **Would like to fit.** A reaching weapon, a forwarded pass, a jump arc or an effect. Estimate upcoming points from already known animation or level geometry. Do not let the camera reveal an unseen enemy or future choice. A long, moving tip can make a strict fit snap back and forth.
+- **Must be visible.** Trace the player's view to the actual interaction. Check important edges, occlusion duration, apparent size and separation of projected motion. A perfect projection can still put two hands over one another.
+
+Use [Cinemachine Target Group](https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineTargetGroup.html) and [Group Framing](https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineGroupFraming.html) in compatible Unity projects. Check damping, framing size, center offset and the limits for dolly and zoom. If implementing, hold the field of view, yaw, tilt and roll fixed during one solve. This small helper in `scripts/framing.mjs` fits a symmetric perspective lens. Express each point relative to a shared origin by dotting the offset with camera right, up and **back** unit vectors. The eye looks along minus Z.
+
+```js
+import { fitGroup } from './scripts/framing.mjs'
+
+const lens = { fov:42, aspect:16/9, near:0.08, far:50,
+  margins:[0.04,0.12,0.04,0.14] } // left, top, right, bottom
+const actors = [[-1,0,0,0.8], [1,0,0.75,0.8]]
+const required = fitGroup({ ...lens, subjects:actors })
+if (!required) throw Error('Check far clip, orientation or split the view')
+const preview = fitGroup({ ...lens, subjects:[...actors,[1.6,1.5,1,0.12]] })
+const desired = (preview ?? required).place([0,0,4])
+const last = [0,0,4]
+const mix = 1 - Math.exp(-8/60)
+const eye = required.place(last.map((x,i) => x + mix*(desired[i]-x)))
+console.assert(eye[2] >= required.nearest)
+```
+
+Each subject holds X, Y, Z and an optional radius. FOV is vertical in degrees. The solver intersects the constraints from the six clipping planes. `nearest` and `farthest` are feasible eye Z coordinates. `place` clamps Z first, then X and Y at that depth. Convert the result back with `origin + right*x + up*y + back*z`. Keep the rotation fixed. A second look-at changes the projection. Reject infeasible views and check [physical clearance](#fit-the-projection) separately.
+
+For a moving group, let the optional points influence a smoothed target. Limit the added distance and return slowly. Constrain the final eye to keep critical points in view. If the orbit already lags behind turning actors, smooth the lateral offset in the camera basis. Reprojecting the previous world eye into the new axes can create another sideways lag. Compare the closest and farthest subjects, the largest single camera move, and how long the actionable part of each animation actually stays visible. Check the same move with the opposite shoulder. [Duel measurements and limits](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/framing.md).
+
+## Leave different space for different parts
+
+A dialogue panel can cover a sleeve while the actor's face must stay above it. In a duel, keep both bodies clear of the controls. The tips may reach closer to the sides. In a platform game, the landing zone may need most of the space ahead of the player.
+
+Use `fitZones` for one fixed lens with different rectangles per group. It expects the same coordinates as `fitGroup`. Fit each group to a rectangular part of the final viewport. Measure actual prompts after localization, rebinding and text scaling. Show the longest likely cue at the same time as a caption. Some layouts need a different interface arrangement.
+
+```js
+import { fitZones } from './scripts/framing.mjs'
+
+// Dialogue. Pair the speaker on the left with a listener on the right.
+// At a great distance both faces would slide into the middle.
+const shots = fitZones({
+  fov:90, aspect:1, near:0.25,
+  groups:[
+    { subjects:[[-1,0,0]], margins:[0,0,0.7,0] },
+    { subjects:[[ 1,0,0]], margins:[0.7,0,0,0] },
+  ],
+})
+console.assert(Math.abs(shots.nearest-1) < 1e-8)
+console.assert(Math.abs(shots.place([0,0,8])[2]-2.5) < 1e-8)
+```
+
+A shared lens can have both a near and a far limit even with infinite far clip. When two rectangles no longer share the middle, pulling back too far can put both speakers in the gap. A null result means the proposed view cannot meet those constraints. Reverse the shot, reposition the actors, relax a lower priority constraint or cut to a wider composition.
+
+For fast action, solve once with the body alone and again with the tips. As a starting point, limit the length of the second solution's displacement from the previous eye in camera coordinates. Scale the budget by depth and elapsed time. Then clamp against the body fit. Report three costs separately.
+
+- Count important markers clipped by the viewport or hidden by a [HUD element](hud.md). Include the duration of the longest failure while a player can still respond.
+- Track projected character height at each display size. Keeping everything in shot can leave too few pixels to read a gesture.
+- Measure actual camera motion after the final clamp. A pivot change, orbit or emergency correction can exceed the preferred limit. Review at full playback speed, including a surprise interruption.
+
+A useful test for a dash or lunge is to compare three passes. Hold the pivot still for an animation forecast, include the already committed root displacement, then add a little extra room at rest. Compare at a low rate, a high rate and an uneven rate. The difference can change sign when a sample crosses the end of the move. Keep the projected destination optional near a wall. Avoid reading future player input from a recorded run.
+
+Use a few groups. The script checks pairs of group constraints. A solution covers the supplied points or spheres at one instant. It cannot guarantee visibility through a wall, avoid self-occlusion, or measure comfort.

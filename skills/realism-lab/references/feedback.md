@@ -1,0 +1,95 @@
+# The action landed. What did the player see?
+
+Pick a decision that depends on the result. A parry can create a counter, a landing can lead straight to another jump and a purchase can leave room for a second item. Make it possible to tell what happened, to whom, and whether a next action is available.
+
+## Give each cue one job
+
+| Moment | First thing to try | How to break it |
+| --- | --- | --- |
+| Before commitment | Give the first meaningful choice a characteristic pose, path or sound. Keep its direction clear when muted. | Swap the response while keeping the same windup. Can the player tell which action they need before it is too late? |
+| During commitment | Let the body transfer weight before the fast part. Mark the last possible turn or cancel. | Reverse the camera or press just past the cutoff. Check whether the body and the rules disagree. |
+| At contact | Place a brief response at the resolved contact and react on the affected actor. Match the material. | Strike the same prop from both sides, block, graze and miss. Turn particles and sound off separately. |
+| During recovery | Keep the result separate from the signal for a new opportunity. Show the end as well as the start. | Interrupt with a second actor, cancel, pause or change targets. Look for a stale prompt and a command spent twice. |
+
+If you need more weight, compare a larger anticipation, a sharper change of speed, recoil, a short pause in the actors' motion and a better matched sound **one at a time**. Then check promising pairs. Keep a no-shake, no-flash path. A screen effect that hides the opponent's next move costs the player information. Check camera comfort with players. A correct trace cannot measure comfort or satisfaction.
+
+## Hitstop and commands
+
+A contact pause is often called **hitstop**. Specify which systems wait. For two local actors on a shared clock, advance the input queue every fixed update. Hold both actors and their combat timers together. Resolve a hit once. Preserve the event ID and sample the effect on the presentation clock. If only one actor freezes, test the active third actor, projectiles, moving ground and attacks already in flight against both clocks.
+
+Test a reply on the exact contact tick, on the first tick after it and immediately after the first visible signal. Our [live rehearsal](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/trading.md) lost the first possible response by one tick. Check the resulting damage and the input log together.
+
+A command that expired during the pause can feel lost. A command kept through every pause can fire after the player changes their mind. Give the queue two independent limits when both risks matter.
+
+- **Action age** advances with playable ticks. Use this for the normal early window.
+- **Real age** includes time spent in the contact hold. Use this to bound the wait. In this sample real age is in fixed wall ticks. A menu pause clears the slot. If you drop elapsed time or offer slow motion, measure the actual interval with a monotonic clock too.
+- **Replacement** is explicit. A later accepted edge replaces the previous edge in this single slot. A game that allows a chord or a sequence needs its own rule. Decide whether movement alone cancels the command.
+
+The [small JavaScript example](../scripts/hitstop.mjs) uses 120 Hz, six extra frozen ticks, ten ticks of recovery and one early press. Bring the same sequence to your fixed-update loop. Keep your own units.
+
+```js
+import { FightClock, Reply } from './scripts/hitstop.mjs'
+const clock = new FightClock()
+const reply = new Reply(10, 'bounded', 4)
+clock.hold(6) // The pose at contact is already visible to the simulation.
+const fired = []
+for (let tick = 1; tick <= 32; tick++) {
+  const moved = clock.advance()
+  if (tick === 2) reply.put(clock, 'counter')
+  const ready = moved && clock.action >= 10 && clock.action < 22
+  const edge = reply.take(clock, ready)
+  if (edge) fired.push([tick, edge.value])
+}
+console.assert(fired.length === 1 && fired[0][0] === 16 && fired[0][1] === 'counter')
+```
+
+Move the press to tick 1. It now waits 15 ticks, one past the real ceiling. The action clock alone would accept it. At tick 2 it waits exactly 14 and survives. A wall-only limit of ten would discard both. Try a different hold and a successful move **without** a hold before tuning the window.
+
+Deliver input at the first allowed simulation boundary in timestamp order, including while catching up several ticks. If it arrives after the decision is final, log it as late. Do not silently backdate it. Clear the slot on menu entry, focus loss, remapping, disconnection and restart. Filter repeats and wait for release where a held control might leak through.
+
+## What gets presented
+
+1. Record event ID, both ticks, contact pose, affected actor, open and close ticks, first drawn reaction and first player command. Check [when the command could have arrived](playtest.md#measure-the-opportunity).
+2. For a short missed event, keep a separate marker that can survive to a presentation. Keep the current pose if the reply has already opened. Age the marker out, identify its target and stop showing it on reset. If a result arrives after the opportunity ends, describe the result in the past tense.
+3. A pose hold, camera pause and menu pause need different policies. If interpolation crosses the contact, compare the position on the displayed blade with the point that triggered the hit. Clamp the presentation to the resolved pose once if that still leaves a usable reply.
+4. Check a clean run, the same hitch at three different times and a missed hit. Count replies both gained and lost. Review inputs issued during a hold with the player. An accepted edge alone says nothing about whether it was wanted.
+
+For shared online play, preserve the project's authority and rollback rules. Record a stable effect identity across resimulation. Check for duplicate sounds, repeated camera motion and a predicted success left on screen after correction. This local clock has no networking or reconciliation logic.
+
+## One event, several clocks
+
+Issue a durable event once the game accepts the change. Include the run, sequence number, event tick, actor, cause and a **copy** of the point or local anchor. Separate the reaction from the command. Footsteps can come from the same plant as a print in mud. A purchase sound can follow the same inventory change as the updated total. Listen to the settled result even when two requests arrive together.
+
+| Consumer | When to read | What to keep |
+| --- | --- | --- |
+| Physics, displaced debris | Every fixed update, after contacts resolve | Apply the change once at its tick. If a required event is missing, flag the gap and restore from authoritative state. |
+| Audio | At the scheduling boundary | Bound how late a transient can play. Drop or combine obsolete steps after a hitch. Keep essential warnings in a second channel. |
+| HUD | When preparing the visible frame | Read the current count from game state. A brief message can name the last transaction or combine several. Give it an expiry even when the first draw is late. |
+| Recorded playback | At the recorded game tick | Use a cosmetic seed independent of opponent choices. Clear the reader, persistent marks and pending audio on seek. Rebuild from a known point. |
+
+`scripts/signals.mjs` reads a bounded list of committed events, oldest first. Keep a separate reader for each consumer. Each event has a contiguous zero-based `id` and a nondecreasing integer `wall`. Supply the next unused ID even if the oldest entry has been evicted. A new run gets a fresh identity. A consumer joining late can start at the current end.
+
+```js
+import { SignalReader, resultUntil } from './scripts/signals.mjs'
+const run = {}
+const hud = new SignalReader(run)
+const sound = new SignalReader(run)
+const log = [{ id: 0, wall: 18, kind: 'step' }, { id: 1, wall: 22, kind: 'score' }]
+const audio = sound.read(run, log, 2, 29, 8)
+console.assert(audio.expired === 1 && audio.ready[0].event.kind === 'score')
+const batch = hud.read(run, log, 2, 41)
+console.assert(batch.ready.length === 2 && batch.lost === 0)
+console.assert(hud.read(run, log, 2, 41).ready.length === 0)
+const until = resultUntil(22, 41, 24, 12, 48)
+console.assert(until === 53 && resultUntil(22, 71, 24, 12, 48) === null)
+```
+
+The result starts at tick 22. Normally it ends before tick 46. The first draw at 41 would leave just five ticks, so it stays for twelve, ending before 53. The absolute deadline is 70. Use this only for a historical result. A button hint must still close when the action expires. A scheduled draw can itself be dropped. Use an actual presentation timestamp when the engine provides one.
+
+`lost` counts evictions, `expired` counts old entries still in the log. The reader consumes a batch on return. Handle delivery failures separately. Use committed state and your engine's recovery protocol for transactions, rollback and remote work.
+
+## Check the pose that owns the effect
+
+If a body stops halfway through a tick, a foot scheduled to land at its end can still be above the floor. Sample heel and ball from the **solved skeleton**, in the support's space, at the event and through the hold. Check the next release too. If a new step starts immediately, one pose at the previous plant can keep the effect attached. Compare knee travel, joint limits and the next stride before adopting it. A moving deck needs a deck-relative anchor. A landing on deforming ground needs a surface query at release.
+
+Our [footstep study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/foot-cues.md) found a tradeoff. Snapping a foot down during a hit worked for a small set of exchanges but moved a knee by 33 mm on a new route. Finishing the step on release preserved the blade contact and passed this rig's checks.

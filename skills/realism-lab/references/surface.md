@@ -1,0 +1,86 @@
+# Material intake and relighting
+
+## glTF first pass
+
+Run `python scripts/gltf_audit.py model.glb`. A signal is a question to verify in the decoded asset and target importer. This reader never opens buffers or URI dependencies. Use a format validator separately when validity matters.
+
+| Signal | What to inspect before editing |
+| --- | --- |
+| `JPEG_ALPHA_PATH` | The core base image appears to be a JPEG, and this primitive has MASK or BLEND without an obvious alternate source. Inspect actual bytes, alternate material variants, shader overrides, vertex alpha, uniform factors and any separate opacity image. Glass transmission and leaf cutout are different tasks. |
+| `COLOR_AND_DATA` | The same image index serves both color and data. A GPU can expose different views. Verify the decoded value in each sampling path. Duplicating an image may waste memory. |
+| `MISSING_UV` | Check decoded attributes, compression and texture transforms. Inspect the actual sampled UV set. Never guess by copying UV0 over a lightmap UV. |
+| `GENERATE_TANGENTS` | Many exporters omit tangents. Verify runtime generation against the bake, UV set and mirrored handedness. Look for seams under a moving narrow light. |
+| `ANISOTROPY_FRAME`, `TANGENT_SIGN` | Confirm a defined tangent frame on the decoded primitive. Look for NORMAL and TANGENT, or a base normal texture for derivation. Verify the VEC4 tangent sign across mirrored seams. |
+| `ANISOTROPY_UV`, `ANISOTROPY_ZERO` | Direction and normal maps should agree on their UV set. The strength multiplier defaults to zero. Inspect material animation and the sampled blue channel before changing it. |
+| `NO_NORMAL`, `POSITION_UNRESOLVED` | Flat faces can be deliberate. Check required extensions and attributes before using counts. Mesh definitions omit scene instancing and visibility. |
+
+### Channel test
+
+1. Use an unlit pass for base color, apply a neutral diagnostic material, then restore each input independently. For core glTF 2.0, base color RGB and emissive RGB use sRGB textures. Base alpha is linear. Metallic-roughness G is roughness and B is metalness. R supplies occlusion **only** if that image/channel is referenced as occlusion. Use linear sampling for these data maps and normals. Check multipliers and extension semantics after import.
+2. Probe a known mid-value. A stored sRGB value of 0.5 decodes to about 0.214 in linear light. Applying that decode to a roughness channel changes its lobe drastically. Check prefiltered levels and compression too. A packed texture name is weak evidence.
+3. For a tangent-space normal, decode signed components, honor normal scale, check the tangent frame, determinant sign and UV set, normalize after transformation. glTF uses +Y tangent normals. Confirm the destination convention with a known raised ridge lit from both sides before flipping green. A mirrored seam can indicate a mismatched bake even when the channel convention is right.
+4. Use smooth, rough and metal patches under a moving area source. Test the whole reflected environment. A bare conductor needs colored specular response. Paint, oxide and dirt on metal can be dielectric. Blend coverage at boundaries. Keep albedo free of stationary highlights. Test coating and base as different lobes when supported.
+5. A normal changes shading. At the nearest grazing angle, inspect silhouette, contact and self-shadow. Use a bevel or explicit relief where those cues matter. Evaluate parallax occlusion on suitable surfaces with steps capped by screen distance and a fallback near tangent views. Check UV boundaries, depth passes and motion vectors.
+6. Check textile sheen at grazing angles, directional brushing with rotated tangents, and transparent interfaces with an object behind them. Avoid one generic gloss fix. Low-frequency material breakup should follow handling, drainage, abrasion or manufacturing direction.
+
+### Separate an incorrect fit from an insufficient model
+
+1. Choose a near view, a three-quarter view and a grazing view. Lock exposure and the patch on the object. At each view move a narrow light across the strongest reflection, then move it out of the plane containing the normal and viewer. Reserve a broad sky or second room for validation.
+2. Compare the peak position, width along two axes, color away from the highlight and loss of energy at the rim. Keep the unclipped linear response when available. Also inspect the final display image without changing exposure per material. A bright outlier and a dark diffuse region deserve separate errors.
+3. Rotate the object or the UV tangent field by 90° with the light fixed. If the measured streak rotates with brushing but the render stays round, test anisotropy and its orientation. If the streak stays aligned with the source, change light shape first. Use a second smooth surface to check whether the light itself is elongated.
+4. If a very sharp white highlight sits over a colored broad lobe, test an explicit clear layer, then inspect edge reflectance and energy. If saturated color changes with angle, check thin film or pigments before tinting the entire dielectric. For fibers, test the grazing lobe under a large soft source.
+5. Reject a more complex model if the original discrepancy survives another view, the importer drops its inputs or the extra cost compromises the shot. The [measured-light example](findings.md#test-light-directions-the-fit-has-not-seen) illustrates this distinction without requiring the study files.
+
+### When the reflection stretches along a surface
+
+1. Place a square emitter at the mirror direction. Turn the object about its normal without moving the light or camera. Check whether the stretch follows the surface. Rule out an elongated light, a bent silhouette and a stretched normal map first.
+2. Keep one isotropic material as the control. Try a wider lobe along the measured axis. Rotate only that axis by 90° as a diagnostic. Inspect shape, peak brightness, off-peak color and a mirrored UV seam separately. Hold out an oblique view and repeat with a different light. If you have only a few views, try the known axis before fitting extra angles. See [the small measured comparison](findings.md#when-direction-matters).
+3. For [KHR_materials_anisotropy](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_anisotropy/README.md), use linear data. Decode RG to a signed direction in the tangent frame, then apply the rotation in radians. Blue multiplies strength. A rotation of zero with no map broadens the lobe along the tangent. Check actual importer support, tangent sign, roughness floors and normal filtering. Preview with both direct lighting and a reflection environment.
+4. With two **perceptual roughnesses** in the convention α = r², `python scripts/gltf_audit.py --lobe 0.10 0.36 90` returns a width-only material fragment. The input angle is the first axis in degrees from +tangent. glTF points along the *larger* width. This example gives roughness 0.10, strength about 0.348 and rotation 0. Existing textures, multipliers, visibility, F0, diffuse response and energy compensation can change the result. Treat the fragment as a test value. Never replace the whole material with it. Declare the extension in `extensionsUsed` when authoring a file.
+
+### Leaves, fences, hair cards
+
+- **Wrong up close.** Inspect the opacity channel alone. Confirm UVs and whether the author intended opaque, a binary cutout, alpha blending or optical transmission. For cutout use the same threshold in depth, shadow, color, velocity and relevant prepasses. In glTF MASK the fragment survives at equality. Never apply a blanket threshold to layered glass or soft hair.
+- **Good nearby, sparse at distance.** Compare mip zero with native sampling. Test coverage-aware mips at the production threshold. Use [the mask tool](evidence.md#surface-files) to compare centered coverage with eight small translations. Check the [losing maple case](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/sprays.md). Inspect local silhouette, nearest and trilinear transitions, block compression, atlas padding, texture address mode, edge dilation and projected density. Alpha-to-coverage needs the right multisampling path. Temporal stochastic coverage can crawl or ghost.
+- **Flat backlight.** Freeze the cutout. Add a thin-sheet transmission approximation within the mask only. Match front and back colors, normal orientation, thickness variation, broad scattering and shadow tint. Energy shared between reflection and transmission is preferable to adding a second full lobe. Test a leaf against sky and against another leaf. Reject glowing shade or loss of veins.
+- **A denser tree wins the still and shakes on turns.** First project the same branch points at full depth, at one depth and at a few depth slices. Test the same yaw pairs at landmark distance and skyline distance. If layers help shape but hurt the [change between poses](temporal.md#thin-silhouettes), keep the simpler choice for that range. Repeat after atlas sampling and the actual alpha cut, including any MSAA resolve. Count distant fill, shadow and reflection draws. A tiny geometric improvement may have to pay for thousands of overlapping quads.
+- **Motion-only failure.** Freeze wind separately from the camera. Match current and previous deformations, jitter and per-instance phase in all passes. For distant silhouettes test clustered geometry or impostors through a lateral move, overlapping crowns and a light change.
+
+References include [glTF 2.0 materials](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#materials), [Khronos sample assets](https://github.com/KhronosGroup/glTF-Sample-Assets), [Castaño on alpha mipmaps](https://www.ludicon.com/castano/blog/articles/computing-alpha-mipmaps/), [Unity coverage control](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityeditor/textureimportersettings/mipmapspreservecoverage) and [Three.js color management](https://threejs.org/manual/pages/color-management.html).
+
+## When contact disappears in shade
+
+Move the object under a larger shadow, then lift it, turn it and move it away. Compare indirect light alone, direct alone and the final image. A sun shadow has little effect in an already sunless spot. A permanently painted patch can stay behind after a vehicle leaves.
+
+For rigid props moving over mostly level surfaces, try a tiny field of indirect visibility. Bake the **isolated** caster from points under it. Use the same finite falloff for reference rays through the combined scene. At runtime transform a receiver into caster space with the inverse of the current rigid transform. Map its horizontal position to texture coordinates, bilinearly sample visibility at two heights, interpolate between those heights and fade to one outside the patch. Limit the effect to valid receiver normals, layers and height. Combine with the receiver's own visibility before direct lighting and tone mapping. Apply it once.
+
+Compare the minimum and product of the two visibilities to the combined reference. One may darken overlapping blockers twice. The other can miss different blockers in separate directions. Check the wheels, nearby steps and the ground that was just vacated separately. Move the camera to see which samples are actually visible. Include a jump or bank beyond the authored range. Fade the field, change its height model or replace it where the assumption fails.
+
+In a [model railway test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/occlusion.md), a single plane reduced mean error overall but lost to a simple ellipse on visible stone below rail level. A second height helped there. When the vehicle was lifted, using the unchanged field did more harm than omitting it. Use the failure to decide which cases to test for your own scene.
+## Does the reflection belong to the room?
+
+Use a mirror sphere, a rough floor and a small brushed metal part in the same shot. Record a neutral image, move the object toward a wall, then move the camera alone. Inspect the sign of travel, shape and contrast of a window. Lock exposure. Keep a seam, a pole, a bright light and a deep recess in the test.
+
+- **Highlights face the wrong way.** Put an asymmetric marker on each axis before converting a panorama. Check image row order, orientation, handedness, normal map convention and the sign of the view vector. Compare scene-linear values before applying the display transform. A clamped eight-bit background loses much of a small bright source.
+- **All surfaces reflect the same patch.** Follow the roughness channel through import, decode and shading. Match the prefilter's roughness map. Ordinary image mips average neighbouring texels. A specular convolution has a lobe in solid angle. Use the engine's own prefilter, visibility and integrated BRDF when available. Check very bright pins for fireflies. A split approximation can miss stretched glints at grazing angles.
+- **The room follows the camera.** A distant sky is nearly translation invariant. For a rectangular room try intersecting the reflected ray from the surface with the wall proxy, then sampling toward that hit **from the probe centre**. Fade the correction near exits. Move a prop halfway across the room. A foreground object projected onto the wall can jump or stretch. Keep blend weights separate from the proxy dimensions. A [planar pass](mirror.md) can be a better fit for a moving train in a flat canal.
+- **Too expensive to refresh.** Separate the static room, moving subjects and high-frequency direct lights. Test a baked room, a limited dynamic reflection and a cheaper fallback from the actual gameplay camera. Watch memory, GPU work and CPU preparation. An emissive window in a probe and a direct light can count the same energy twice. Inspect one source at a time.
+
+### Small offline reference
+
+[radiance.mjs](../scripts/radiance.mjs) samples a complete **2:1** scene-linear RGB panorama. Consecutive triplets start at the lower left. In a right-handed Y-up frame the centre faces −Z and three quarters across faces +X. Reverse a top-first image by rows before calling it. Use positive, finite RGB and a nonzero direction. Memory scales with pixels. Start small and reuse each kernel. This is for a CPU check or asset build.
+
+```js
+import { panorama, direction, rgb9e5, linearRGB } from './scripts/radiance.mjs'
+
+const rgb = Float32Array.from({ length: 32 * 16 * 3 }, (_, i) => [1, .5, 2][i % 3])
+const env = panorama(rgb, 32, 16)
+const rough = env.kernel(.6, { samples: 128 })
+const value = rough(direction(.5, .5))
+console.assert(Math.abs(value[0] - 1) < 1e-8)
+console.assert(linearRGB(rgb9e5(value))[2] === 2)
+```
+
+The helper filters the incident radiance for an isotropic GGX distribution with `alpha = roughness²` and view aligned to normal. It weights incoming light by the cosine and normalizes by accumulated weight. Set `footprint: false` for raw bilinear samples. The default also selects source levels by sample and texel solid angle. The helper halves dimensions only while both are even. A single level can leave sparse bright sources noisy. Use a constant map as a unit test and an independent integral to check a directional input. The optional three-channel shared-exponent packing loses dim values next to a very bright channel and saturates at 65,408. No BRDF, exposure, occlusion, diffuse field or material tint is included.
+
+See [the original room and measurements](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/probe.md), [Lagarde on probe placement](https://seblagarde.wordpress.com/2012/09/29/image-based-lighting-approaches-and-parallax-corrected-cubemap/), [Filament's implementation](https://github.com/google/filament/blob/main/libs/ibl/src/CubemapIBL.cpp), [the split-sum approximation](https://bruop.github.io/ibl/) and [the Three.js prefilter](https://threejs.org/docs/pages/PMREMGenerator.html). Inspect your installed revision before matching level numbers.

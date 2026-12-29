@@ -1,0 +1,85 @@
+# Which object gets the tap?
+
+Start with a decision the player can see. Pick one map pin, equip an item or select a unit on a tilted board. Ask what should happen on the gap between two items **before** increasing the hit area. In a tactics game the gap might mean move. In a shop it might mean close. On a preview screen, it might do nothing.
+
+## Fix the layout before adding help
+
+| Watch for | Try first | Keep an eye on |
+| --- | --- | --- |
+| A thumb hides the item | Lift a preview above the contact and mark the original position. Test near the top edge. | A detached cursor can be harder to steer. Offer a direct route. |
+| A small target is hard to land on | Enlarge the visible surface. Change the spacing, tilt or zoom at the same screen size. | A row may wrap. Check navigation, duration and a second crowded scene. |
+| Two targets merge at play distance | Separate the silhouettes or open a named list of the nearby options. | Do not auto-commit to the first entry. Preserve focus when closing. |
+| A tap on the locked slot activates its neighbour | Keep the disabled face in the hit test. Give it no game command. | Drawing a lock on a click-through panel can still leak input. |
+| A selection changes after sorting | Trace item identity, container revision and viewport from press to release. | An array index can now represent a different purchase. |
+
+Try the actual grip, reach and resolution. Measure what is visible around the thumb. Record accurate hits, wrong items, blanks and recoveries separately. Try a pad or keyboard with the same actions through the [focus graph](menus.md#check-the-graph). A drag can have a “choose item, choose destination” alternative. For a costly action use a preview, explicit commitment and recovery.
+
+## Work in one coordinate system
+
+1. Log the viewport, the visible content rectangle, the input source and the displayed pose. Exclude letterbox bars. In split screen, choose the view under the pointer before converting. Invert the layout transform, scroll and scale once. A rotated or warped surface needs its inverse mapping.
+2. Project **visible parts** into that same space. Test a clipped icon, a cutout, an opening in the geometry and an item behind the HUD. A broad bounding box just finds candidates. For occlusion and moving cameras use [visible IDs](visible.md).
+3. Resolve the first direct hit in draw order. Keep blockers. Resolve separate pieces with the same stable ID as one candidate. Only look into nearby gaps when the action allows help. Require a finite reach. If the nearest boundary fails to beat a second candidate by a useful margin, leave the action undecided. Check the second even when it falls just outside reach.
+4. Never turn an ambiguous or blocked result into a move on the ground. Return the reason to the caller. An explicit “clear selection” control can make this distinction easier to learn.
+
+### Probe a gap
+
+The example uses display units and simple shapes. [selection.mjs](../scripts/selection.mjs) takes a front-to-back list. A disk uses centre and radius. A rounded box uses left, top, right, bottom and optional radius. A polygon is one simple contour with an implicit closing edge. Do not repeat the first vertex. Clip hidden regions first. Rebuild on a change of projection or layout. This is a linear scan for small lists.
+
+```js
+import { makePicker, resolvePick } from './scripts/selection.mjs'
+const at = makePicker([
+  { id: null, box: [0, 0, 8, 50, 2] },
+  { id: 0, disk: [20, 20, 8] },
+  { id: 0, disk: [21, 40, 5] },
+  { id: 'B', polygon: [[38, 12], [53, 15], [50, 35], [38, 30]] }
+])
+const sample = at(32, 20)
+console.assert(sample.distance === 4 && sample.next === 6)
+console.assert(resolvePick(sample, 5, 1) === 0)
+console.assert(resolvePick(sample, 5, 2) === null)
+console.assert(resolvePick(at(5, 20), 64) === null)
+console.assert(resolvePick(at(39, 20)) === 'B')
+```
+
+Here `0` is a valid action. A null ID with distance zero is a direct blocker. Null distance means the list was empty. A nonzero distance means the point is in a gap. If `resolvePick` returns null, look at the sample before deciding what the background may do. For example, leave a close contest uncommitted and reserve distant blank space for ground movement. This helper only resolves direct or nearest-boundary policy. It does not consume an engine event.
+
+### Own a press until it ends
+
+For taps that can safely wait, show focus on press and commit once on release. Change the revision when an item, binding, view or game state changes the proposed action. Do not advance it for every harmless animation frame. Use a distinct monotonically increasing revision if an item can disappear and return to the same slot. The release must still resolve to the same available action.
+
+```js
+import { Tap } from './scripts/selection.mjs'
+const tap = new Tap(6)
+console.assert(tap.begin(12, 'arm', 45, 80, 40))
+console.assert(!tap.begin(7, 'sell', 45, 81, 40))
+console.assert(tap.finish(12, 'arm', 46, 80, 40) === null)
+tap.begin(12, 'arm', 46, 80, 40)
+tap.move(12, 130, 40)
+console.assert(tap.finish(12, 'arm', 46, 80, 40) === null)
+tap.begin(12, 'arm', 46, 80, 40)
+console.assert(tap.finish(12, 'arm', 46, 83, 42) === 'arm')
+console.assert(tap.finish(12, 'arm', 46, 83, 42) === null)
+```
+
+This recognizer owns one pointer. Feed all delivered motion samples, including coalesced points if available. A trip beyond the travel limit disarms the press. The owner stays reserved until release or cancellation. Call `cancel(pointer)` on capture loss or cancellation and `cancel()` on blur, mode change or suspension. For a timed jump or shot use the intended [action edge](controls.md#carry-a-short-press-to-a-fixed-tick) instead. Separate simultaneous movement, camera and attack ownership on multi-touch devices.
+
+| Adapter | Probe |
+| --- | --- |
+| Web | Set [touch action](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action) on the interaction surface. Capture on the final element after reparenting. Handle [cancellation](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointercancel_event), loss of capture, and release outside. Avoid committing on both pointer release and click. Keep native activation for ordinary buttons. |
+| Godot | Inspect the [local drop coordinates](https://docs.godotengine.org/en/4.6/classes/class_control.html) after scrolling. Ask eligibility without changing the item. Check [drag success](https://docs.godotengine.org/en/stable/classes/class_viewport.html) before removing an original. |
+| Unity | Check [pointer, device and touch identity](https://docs.unity3d.com/ja/Packages/com.unity.inputsystem%401.4/api/UnityEngine.InputSystem.UI.ExtendedPointerEventData.html) on the package version in the project. Repeat with a second finger when a menu opens. |
+| Unreal | Exercise [OnDrop](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/UMG/UUserWidget/OnDrop?lang=en-US) and [cancellation](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/Widget/DragAndDrop/CancelDragDrop) on different paths. Confirm that only a validated destination changes the model. |
+
+## Choose with the cost of a mistake
+
+[Try the four rules](https://dlcksghl159.github.io/realism-lab/pick/) on one point. Then reverse the candidate order. If the answer changes when independent objects swap list positions, check direct priority and tie handling.
+
+In a [controlled comparison](https://github.com/dlcksghl159/realism-lab/tree/main/studies/choice) on nine new layouts, checking centres within reach answered 24,683 of 29,808 target requests correctly. It also took 15,809 of 16,214 deliberate blank requests. Requiring a clear lead at the boundary answered 21,971 correctly and took 9,881 blanks. On the densest map, direct only beat both assists under one of our cost assumptions. These are synthetic challenges with a fixed distribution of offsets. Do not import the numbers as target sizes or player rates.
+
+## Does the target match the decision?
+
+When a whole row performs one action, test the row first. A [train puzzle](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/controls.md) lets a player take only the first wagon or pair. In 1,150,954 synthetic requests the large track captured 1,068,907 correct actions and 15,933 different actions. A clear lead on the small proxies gave 979,025 correct and 5,577 different. If pressing on empty rail should clear an action, the row now steals the whole gap. Check the player's expectation before changing what the empty area does.
+
+Test the cost assumption on a fresh layout. In a second run on 288 other legal moves, widening the gap cut unintended actions but lost enough good presses to fail the four-miss cost rule. At sixteen misses per wrong action, the same change won. A short, reversible turn and a permanent purchase deserve different evidence. Keep a visible way to cancel and let the player check the result.
+
+For the real project, repeat the task at the actual scale with the same content, change one thing and keep examples where the candidate loses. Measure time to the intended outcome, retries, unintended actions, canceled drops and recovery time. Include a fresh scene and a new player. See [Shift](https://projects.csail.mit.edu/hci-reading/papers/chi2007-vogel.pdf#page=2), [Bubble Cursor](https://www.dgp.toronto.edu/papers/tgrossman_CHI2005.pdf#page=2), [alternatives to drag](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements) and [Xbox guidance](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/107) for distinct ways of approaching the problem.

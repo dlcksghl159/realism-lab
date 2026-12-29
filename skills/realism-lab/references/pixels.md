@@ -1,0 +1,56 @@
+# Sprites, tiles and pixel cameras
+
+Ask what should stay aligned. Is the character attached to a grid, is the camera following a runner, or is a screen-space icon floating over the runner? Check the original resolution and the actual display. A sharp still can hide a rather bumpy run.
+
+## Find the first moving pixel
+
+1. Freeze the stride. Keep a coloured point on the belt and another in the background. Move the camera at exactly the speed of the character. The belt should remain still. The other point should move. Capture the coordinates before and after each rounding operation.
+2. Try a diagonal at an awkward speed such as 23.5 units per second. Include negative positions, a direction reversal and the camera limits. Match the physics and render timestamps. If the player is interpolated and the camera follows the last physics state, rounding either one can make a cadence error more visible.
+3. Keep collision and movement continuous. Round when a sample reaches the pixel grid you chose. Run the same inputs once per treatment. Confirm the actor lands on the same tick. Trace the position at the first, last and most frequent mismatches.
+4. Turn on animation, shadows, labels and attachments one at a time. Give a rigid weapon or scarf an integer offset from one rounded parent. Preserve the same pivot for every trimmed animation frame, including a horizontal flip. If an attachment truly moves, test the relative pose independently.
+
+| Want | Start with | Watch out for |
+| --- | --- | --- |
+| A shared low-resolution grid | Project the difference `world − camera` onto the art grid, then scale. | Distant scenery hops an entire art pixel per step. |
+| An actor held steady with smoother panning | Multiply the difference by the integer zoom, then round once per group in display pixels. | Different groups can land on different sub-grids. Check feet, decals and resting contacts. |
+| A fractional viewport over one large tile image | Draw beyond both sides, place the image using the display-scale camera remainder and crop. | A moving actor snapped into that image can now wobble even more. |
+| Smooth vector UI over a pixel world | Lay out and hit-test in UI space. Project the world attachment once. | The eye may expect a marker attached to a hat to share its movement. Test both zooms. |
+
+### A small calculation
+
+Using [pixelgrid.mjs](../scripts/pixelgrid.mjs) from the installed skill folder, try four rules on one axis. The camera coordinate is the **left edge**. Y can use the same calculation with the top edge and a consistent axis direction. These calls use integer backing pixels. Convert pointer input to that space before asking which cell it covers.
+
+```js
+import { pixelFit, pixelGrid } from './scripts/pixelgrid.mjs'
+const fit = pixelFit(1281, 731, 320, 180)
+console.assert(fit?.scale === 4 && fit.left === 0 && fit.top === 5)
+if (fit) {
+  const row = pixelGrid(53.25, fit.scale, 'output')
+  const belt = fit.left + row.project(160.625)
+  const { first, end } = row.tiles(fit.width, 16)
+  for (let i = first; i < end; i++) {
+    const left = fit.left + row.project(16 * i)
+    // Draw the entire tile at left with width 16 * fit.scale, clipped to the viewport.
+  }
+  const cell = fit.cell(12, 22)
+  console.assert(belt === 430 && first === 2 && end === 25)
+  console.assert(cell[0] === 3 && cell[1] === 4)
+}
+```
+
+`pixelFit` returns `null` when the requested frame does not fit at 1×. Recompose for a smaller field, adjust the camera or choose a resampling method. Do not crop away the next platform. The returned cell is on the **fixed frame**. For a moving sprite on another grid, hit-test the actual drawn rectangle and [visible pixels](visible.md). Coordinates within one billionth of a half step are treated as ties toward the positive side. Rebase large coordinates before precision is lost.
+
+## Why do the tiles shimmer?
+
+- **Different widths.** Show a 16-column test strip and measure every output column. At 2.5× a regular nearest-neighbour resize has to distribute 40 display pixels across 16 columns. Use integer zoom with gutters, or change the visible world dimensions. Check browser scaling, display density, the final canvas location and the recorder.
+- **A strip opens between tiles.** Project their common boundary once. Adjacent rectangles share that edge and own half-open intervals. Test a slow pan through negative coordinates and all four viewport corners. A tile behind the seam can be missing in the culling list.
+- **A fringe takes the neighbour’s colour.** Put saturated opposites beside one another in the atlas. Inspect each mip by itself. Extrude edges for a clamped frame. Generate per-tile periodic mips for a repeating tile. Reserve separation at the coarsest mip you sample. Re-check the inner UV rectangle after adding padding. Blending toward transparent black can also make a dark edge. Verify the engine’s straight or premultiplied alpha convention.
+- **A thin line blurs only while moving.** Inspect derivatives before and after repeating UVs. A jump at the wrap can drive a coarse mip choice. Where the API supports explicit gradients, use derivatives from the continuous coordinate with the correct atlas scale. Compare a texture array if the platform supports it.
+- **A good tile looks wrong in the level.** Check inherited layer scroll, parallax origin, sorting pivot and collision offsets after export. Repeat with a flipped sprite and a light moving past it. Normal and specular maps have different jobs. Verify lighting on both sides.
+
+## Sources and reproduction
+
+- [Moonflower Games](https://apples.moonflowergames.com/articles/pixel-art-smooth-camera-anti-aliasing/) explores the fractional viewport. [Saint11](https://saint11.art/blog/consistency/) discusses when interface elements belong on a second grid.
+- [Tiled layers](https://docs.mapeditor.org/en/latest/manual/layers/) and [2D lighting in Godot](https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html) give engine checks. Match the installed version.
+- [0 FPS on wrapping and mipmaps](https://0fps.net/2013/07/09/texture-atlases-wrapping-and-mip-mapping/) and [Kyle Halladay on atlas padding](https://kylehalladay.com/blog/tutorial/2016/11/04/Texture-Atlassing-With-Mips.html) address two distinct failure modes.
+- [Step through Rooftop Post](https://dlcksghl159.github.io/realism-lab/pixel/#study) or [read the measurements and counterexample](https://github.com/dlcksghl159/realism-lab/tree/main/studies/pixel). Use the [controls guide](controls.md) and [level tests](levels.md) for missed jumps.
