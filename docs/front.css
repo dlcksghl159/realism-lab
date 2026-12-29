@@ -5,7 +5,7 @@
   font-display: swap;
 }
 @font-face {
-  font-family: B;
+  font-family: Fraunces;
   font-weight: 100 900;
   src: url(fonts/fraunces.woff2);
   font-display: swap;
@@ -227,10 +227,10 @@ nav {
   border-radius: 50%;
   background: var(--orange);
 }
-h1 {
+:where(.headline) h1 {
   font:
-    590 clamp(65px, 6.41vw, 131px) / 0.975 B,
-    sans-serif;
+    590 clamp(65px, 6.41vw, 131px) / 0.975 Fraunces,
+    serif;
   letter-spacing: -0.027em;
   word-spacing: 0.036em;
   font-variation-settings:

@@ -1,3 +1,8 @@
+@font-face {
+  font-family: B;
+  src: url(fonts/barlow.woff2);
+  font-display: swap;
+}
 [hidden] {
   display: none !important;
 }
@@ -76,7 +81,11 @@ caption,
   padding: clamp(29px, 3vw, 58px) 0 clamp(27px, 2.25vw, 44px);
 }
 h1 {
-  font-size: clamp(67px, 6.1vw, 124px);
+  font:
+    clamp(67px, 6.1vw, 124px) / 0.92 B,
+    sans-serif;
+  letter-spacing: -0.014em;
+  text-transform: uppercase;
   margin: 16px 0 0 -0.02em;
 }
 .lightTitle p,
