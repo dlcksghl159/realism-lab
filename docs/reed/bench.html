@@ -6,7 +6,7 @@
     <title>Reedlight · The field camera · Realism Lab</title>
     <meta
       name="description"
-      content="Move the light over a kingfisher. Compare feather color, lens blur and water reflections in a live 3D scene."
+      content="Move the light over a kingfisher. Compare feather color, lens blur, water reflections and wing geometry."
     />
     <link rel="icon" href="crest.svg" />
     <link rel="stylesheet" href="bench.css" />
@@ -24,16 +24,29 @@
     </header>
     <main>
       <nav aria-label="Choose a comparison">
-        <button data-study="plumage" aria-pressed="true"><small>01</small> Feather color</button>
-        <button data-study="shine" aria-pressed="false"><small>02</small> Highlights</button>
-        <button data-study="lens" aria-pressed="false"><small>03</small> Lens depth</button>
-        <button data-study="water" aria-pressed="false"><small>04</small> Reflection</button>
+        <button data-study="plumage" aria-pressed="true">
+          <small>01</small> <span class="wide-name">Feather color</span
+          ><span class="mini-name">Color</span>
+        </button>
+        <button data-study="shine" aria-pressed="false">
+          <small>02</small> <span class="wide-name">Highlights</span><span class="mini-name">Shine</span>
+        </button>
+        <button data-study="lens" aria-pressed="false">
+          <small>03</small> <span class="wide-name">Lens depth</span><span class="mini-name">Lens</span>
+        </button>
+        <button data-study="water" aria-pressed="false">
+          <small>04</small> <span class="wide-name">Reflection</span><span class="mini-name">Water</span>
+        </button>
+        <button data-study="wing" aria-pressed="false">
+          <small>05</small> <span class="wide-name">Wing layers</span><span class="mini-name">Wing</span>
+        </button>
       </nav>
       <div class="desk">
         <figure>
           <div class="film" id="pair">
             <canvas id="after" aria-hidden="true"></canvas>
             <canvas id="before" aria-hidden="true"></canvas>
+            <div id="prints" hidden></div>
             <div class="marks" aria-hidden="true">
               <span id="lhs">Base shading</span><span id="rhs">Feather response</span>
             </div>
@@ -50,7 +63,7 @@
               step=".5"
               value="53"
               aria-label="Reveal left image"
-              aria-describedby="compare"
+              aria-describedby="title explain compare"
             />
             <output id="loading">Preparing the kingfisher…</output>
           </div>
@@ -60,11 +73,15 @@
         </figure>
         <section class="controls" aria-labelledby="title">
           <div class="kicker"><i></i><span id="number">Alcedo atthis · 01</span></div>
-          <h1 id="title">Where blue begins</h1>
+          <h1 id="title" aria-live="polite" aria-atomic="true">Where blue begins</h1>
           <p id="explain">
             Both wings catch the light. Only the right image changes color with the angle of the feather
             barbs.
           </p>
+          <div id="offline" hidden>
+            <p id="saved"></p>
+            <p>These are recorded frames. Drag across the image to compare both sides.</p>
+          </div>
           <div class="adjust">
             <div class="read">
               <label for="amount" id="label">Light direction</label
@@ -95,13 +112,30 @@
       </div>
     </main>
     <footer>
-      <span>Made in real time with WebGL 2</span
-      ><a href="https://github.com/dlcksghl159/realism-lab">Get the skill ↗</a>
+      <span id="credit">Made in real time with WebGL 2</span
+      ><a href="https://github.com/dlcksghl159/realism-lab#install">Get the skill ↗</a>
     </footer>
-    <noscript
-      ><p>
-        This live comparison needs JavaScript. Read the linked study for the measurements.
-      </p></noscript
-    >
+    <noscript>
+      <style>
+        nav,
+        .desk {
+          display: none;
+        }
+      </style>
+      <figure class="backup">
+        <img
+          src="frames/plumage-right.webp"
+          width="1440"
+          height="900"
+          alt="A kingfisher in foliage with cyan highlights across its wing"
+        />
+        <figcaption>
+          Live controls require JavaScript.
+          <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/light.md"
+            >Read the lighting study ↗</a
+          >
+        </figcaption>
+      </figure>
+    </noscript>
   </body>
 </html>

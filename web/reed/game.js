@@ -389,7 +389,7 @@ function error(message) {
 async function start() {
   const load = film.load()
   if (!scene.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true }))
-    return error('This view needs WebGL 2. Try the film and the still comparisons.')
+    return error('This camera needs WebGL 2. Explore the recorded pairs instead.')
   const renderer = new WebGLRenderer({ canvas: scene, antialias: false, preserveDrawingBuffer: true })
   v = wetland(renderer, { detail: 1, samples: 4 })
   probe = sensor(v)

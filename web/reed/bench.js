@@ -1,10 +1,11 @@
 import { WebGLRenderer } from 'three'
 import { span } from '../../skills/realism-lab/scripts/look.mjs'
 import { wetland } from './wetland.mjs'
+import { behavior, RELEASE, TOUCH } from './track.mjs'
 import { mix, smooth, rad } from './form.mjs'
 
 const find = (id) => document.getElementById(id)
-const keys = ['plumage', 'shine', 'lens', 'water']
+const keys = ['plumage', 'shine', 'lens', 'water', 'wing']
 const tabs = [...document.querySelectorAll('nav button')]
 const studies = {
   plumage: {
@@ -55,6 +56,21 @@ const studies = {
     unit: ' ms',
     play: 'Replay dive',
     input: [-93, 360, 1, 12],
+    once: true,
+  },
+  wing: {
+    title: 'Under the wing',
+    explain:
+      'Follow the long feathers as the bird lands. An inner surface covers them on the left. On the right, the feathers form the edge.',
+    note: 'In 174 views, removing the backing exposed 9,442 pixels of air. Only 75 were inside enclosed gaps. Most of the rest sat outside the feather tips.',
+    names: ['With backing', 'Feathers only'],
+    page: 'shape',
+    label: 'From touchdown',
+    unit: ' ms',
+    play: 'Replay landing',
+    input: [-140, 159, 1, 1],
+    once: true,
+    closer: true,
   },
 }
 const pair = find('pair'),
@@ -75,7 +91,8 @@ let scene,
   value,
   playing = false,
   direction = 1,
-  cycle = 0,
+  still = false,
+  generation = 0,
   last = 0,
   pending = 0
 function compare() {
@@ -94,6 +111,7 @@ function caption() {
   zoom.querySelector('svg').innerHTML = closest ? zoomIcon.replace('M8.5 5.5v6', '') : zoomIcon
 }
 function select(key) {
+  document.body.dataset.ready = 'false'
   active = key
   playing = false
   const k = keys.indexOf(key),
@@ -110,13 +128,15 @@ function select(key) {
   amount.step = study.input[2]
   amount.value = value = study.input[3]
   closest = !!study.closer
-  line.value = key === 'water' ? 49 : 56
+  line.value = key === 'wing' ? 69 : key === 'water' ? 49 : 56
   direction = 1
   caption()
   compare()
-  request()
+  if (still) showPair()
+  else request()
 }
 function resize() {
+  if (still || !scene) return
   const w = pair.clientWidth,
     h = pair.clientHeight
   if (!w || !h) return
@@ -130,6 +150,15 @@ function resize() {
   request()
 }
 function frame(now) {
+  if (still) return
+  try {
+    render(now)
+  } catch (error) {
+    console.warn('Using recorded views', error)
+    fallback()
+  }
+}
+function render(now) {
   pending = 0
   const spec = studies[active]
   if (playing) {
@@ -137,7 +166,7 @@ function frame(now) {
     value +=
       (((direction * Math.min(110, now - last)) / 1000) * (hi - lo)) / (active === 'water' ? 6 : 5.4)
     if (value > hi || value < lo) {
-      if (active === 'water' && value > hi) {
+      if (spec.once && value > hi) {
         playing = false
         caption()
       }
@@ -154,15 +183,33 @@ function frame(now) {
   if (!scene) return
   const { camera, fields, material, common } = scene
   const water = active === 'water',
-    lens = active === 'lens'
-  const time = water ? 7.725 + number * 0.001 : 0.1
-  const sunAngle = (water || lens ? -55 : number) * rad
+    lens = active === 'lens',
+    wing = active === 'wing'
+  const time = wing ? RELEASE + TOUCH + number * 0.001 : water ? 7.725 + number * 0.001 : 0.1
+  const sunAngle = (water || lens || wing ? -55 : number) * rad
   common.sun.value.set(Math.sin(sunAngle), 0.72, Math.cos(sunAngle)).normalize()
-  camera.fov = water ? (closest ? 5.8 : 9.4) : lens ? (closest ? 4.1 : 7.56) : closest ? 2.95 : 5.84
+  camera.fov = wing
+    ? closest
+      ? 3.62
+      : 6.98
+    : water
+      ? closest
+        ? 5.8
+        : 9.4
+      : lens
+        ? closest
+          ? 4.1
+          : 7.56
+        : closest
+          ? 2.95
+          : 5.84
   camera.fov = span(camera.fov, Math.max(1, 1 / camera.aspect))
   if (water) {
     const q = smooth(42, 182, number)
     camera.lookAt(mix(-306, -557, q), -160 + 137 * smooth(168, 314, number), mix(94, -63, q))
+  } else if (wing) {
+    const state = behavior(time)
+    camera.lookAt(state.x + (closest ? 18 : 1), state.y + (closest ? 14 : 4), state.z + 36)
   } else if (closest) camera.lookAt(14, 36, 0)
   else camera.lookAt(-12, 36, 0)
   camera.updateProjectionMatrix()
@@ -170,24 +217,27 @@ function frame(now) {
   for (const side of [0, 1]) {
     material.uniforms.colorShift.value = active === 'plumage' ? side : 1
     material.uniforms.rolloff.value = active === 'shine' ? side : 1
+    for (const mesh of [scene.bird.pose.left, scene.bird.pose.right]) {
+      mesh.geometry.setDrawRange(wing && !side ? 0 : 40 * 14 * 6, Infinity)
+    }
     fields.enabled.value = lens ? side : 1
     scene.draw(time, water ? 1920 : null, { mirror: !water || !!side })
     if (!side) copy.drawImage(canvas, 0, 0)
   }
   loading.hidden = true
   document.body.dataset.ready = 'true'
+  document.body.dataset.view = active
   if (playing) request()
 }
 function request() {
-  if (!pending) pending = requestAnimationFrame(frame)
+  if (!pending && !still) pending = requestAnimationFrame(frame)
 }
-function init() {
-  select(active)
-  const renderer = new WebGLRenderer({ canvas, preserveDrawingBuffer: true, antialias: false })
-  scene = wetland(renderer)
-  resize()
-  new ResizeObserver(resize).observe(pair)
+function connect() {
   line.addEventListener('input', compare)
+  window.addEventListener('hashchange', () => {
+    const key = location.hash.slice(1)
+    if (keys.includes(key) && active !== key) select(key)
+  })
   amount.addEventListener('input', () => {
     value = Number(amount.value)
     playing = false
@@ -200,8 +250,12 @@ function init() {
     request()
   })
   run.addEventListener('click', () => {
-    if (!playing && active === 'water' && value >= studies.water.input[1]) {
-      value = studies.water.input[0]
+    if (
+      !playing &&
+      studies[active].once &&
+      (value >= studies[active].input[1] || value === studies[active].input[3])
+    ) {
+      value = studies[active].input[0]
       direction = 1
     }
     playing = !playing
@@ -224,17 +278,76 @@ function init() {
       caption()
     } else request()
   })
-  canvas.addEventListener('webglcontextlost', () => {
-    playing = false
-    loading.textContent = 'Restoring the camera…'
-    loading.hidden = false
-  })
-  canvas.addEventListener('webglcontextrestored', request)
+
+  canvas.addEventListener('webglcontextlost', fallback)
 }
-try {
-  init()
-} catch {
+async function showPair() {
+  const request = ++generation,
+    spec = studies[active]
+  find('explain').textContent = {
+    plumage:
+      'Both sides have gloss and shadows. The right side adds a color shift and a thin reflection along each barb.',
+    shine:
+      'The softer curve on the right keeps more of the bright stripes visible near the feather tips.',
+    lens: 'The sharp reeds on the left fall out of focus on the right. Look for the bright disks between the stems.',
+    water:
+      'The reflected view on the right includes the bird and the far bank. The left side reflects a sky color.',
+    wing: 'Look past the orange coverts. The brown patch on the left hides the long flight feathers visible on the right.',
+  }[active]
+  const level = spec.input[3]
+  const value = (active === 'lens' ? 'f/' + level : level) + spec.unit
+  find('saved').textContent = spec.label + ' · ' + value
   loading.hidden = false
-  loading.textContent = 'This live view needs WebGL 2. Open Methods and data for the comparison.'
-  for (const el of document.querySelectorAll('input,button')) el.disabled = true
+  loading.textContent = 'Loading the recorded pair…'
+  document.body.dataset.ready = 'false'
+  try {
+    const pictures = await Promise.all(
+      ['right', 'left'].map(async (side) => {
+        const img = new Image()
+        img.alt = ''
+        img.src = 'frames/' + active + '-' + side + '.webp'
+        await img.decode()
+        return img
+      }),
+    )
+    if (request !== generation) return
+    find('prints').replaceChildren(...pictures)
+    find('pixels').textContent = pictures[0].naturalWidth + ' × ' + pictures[0].naturalHeight
+    loading.hidden = true
+    document.body.dataset.view = active
+    document.body.dataset.ready = 'true'
+  } catch {
+    if (request === generation)
+      loading.textContent = 'These frames could not load. Try another study or open Methods and data.'
+  }
+}
+function fallback() {
+  if (still) return
+  still = true
+  playing = false
+  if (pending) cancelAnimationFrame(pending)
+  document.body.dataset.mode = 'recorded'
+  document.querySelector('.adjust').hidden = true
+  find('prints').hidden = find('offline').hidden = false
+  canvas.hidden = image.hidden = true
+  find('credit').textContent = 'Recorded in Reedlight'
+  showPair()
+}
+connect()
+select(active)
+try {
+  if (
+    new URLSearchParams(location.search).has('still') ||
+    !canvas.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false })
+  ) {
+    fallback()
+  } else {
+    const renderer = new WebGLRenderer({ canvas, preserveDrawingBuffer: true, antialias: false })
+    scene = wetland(renderer, { backing: true })
+    resize()
+    new ResizeObserver(resize).observe(pair)
+    document.body.dataset.mode = 'live'
+  }
+} catch {
+  fallback()
 }

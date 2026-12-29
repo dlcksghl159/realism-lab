@@ -525,18 +525,6 @@ h1 {
   }
 }
 @media (max-width: 390px) {
-  nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 14px;
-  }
-  nav button {
-    display: flex;
-    justify-content: flex-start;
-    min-height: 42px;
-    padding: 0.58em 0.1em;
-    font-size: 14px;
-  }
   .brand {
     font-size: 18px;
   }
@@ -561,4 +549,100 @@ h1 {
   nav button[aria-pressed='true'] {
     text-decoration: underline;
   }
+}
+#prints,
+#prints img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+#prints img:last-child {
+  clip-path: inset(0 calc(100% - var(--line)) 0 0);
+}
+#offline {
+  margin-block: 1.5em;
+  width: 100%;
+  border-inline-start: 2px solid var(--rust);
+  padding-inline-start: 1em;
+}
+#saved {
+  color: var(--rust);
+  font-weight: 650;
+  margin-bottom: 0.35em;
+}
+.backup {
+  width: var(--width);
+  margin: 20px auto;
+}
+.backup img {
+  width: 100%;
+  height: auto;
+}
+.backup a {
+  text-decoration: underline;
+}
+[hidden] {
+  display: none !important;
+}
+@media (min-width: 621px) and (max-width: 769px) {
+  #offline {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+@media (max-width: 620px) {
+  nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+  nav button {
+    align-content: start;
+    justify-content: start;
+    align-items: start;
+    gap: 6px;
+    font-size: clamp(12px, 3.21vw, 16px);
+    padding: 0.8em 0;
+  }
+  nav small {
+    font-size: 0.85em;
+  }
+  #offline {
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 390px) {
+  .marks span {
+    padding: 0.46em 0.44em;
+  }
+  .marks {
+    gap: 4px;
+  }
+}
+nav .mini-name {
+  display: none;
+}
+@media (max-width: 620px) {
+  nav button {
+    justify-content: center;
+    justify-items: center;
+    align-content: center;
+    font-size: clamp(13px, 3.4vw, 16px);
+    padding: 10px 0;
+  }
+  nav .mini-name {
+    display: inline;
+  }
+  nav .wide-name {
+    display: none;
+  }
+}
+[data-mode='recorded'] .film {
+  flex: none;
+  aspect-ratio: 1.6;
+  min-height: 0;
+  max-height: none;
 }
