@@ -2,6 +2,10 @@
 
 These are prior studies in [Realism Lab](https://github.com/dlcksghl159/realism-lab/tree/main/studies). Do not present them as measurements of the current project. Use them to choose a test or a stopping condition.
 
+## A smaller clip can keep the better motion
+
+At 60 Hz in Godot 4.8, two edits of [the same locomotive](https://dlcksghl159.github.io/realism-lab/bench/?camera=piston) retained 311 or 618 keys. One opened a 1.253 mm gap. The second kept two event times and quarter turns on constant-speed wheels. Its ten joint offsets stayed under 0.006 mm in 737 samples. The intact clip had 854 keys. A four-interval wheel in the **source file** also passed a browser trial, yet missed the rim by 0.177 mm in Blender 4.5.11 LTS. [Check imported motion](transfer.md) at an off-axis point, using [separate tests for rotation](keys.md) and [linear position](linear.md).
+
 ## A frame can be right and still be too old
 
 With a [shutter moving by four pixels](https://dlcksghl159.github.io/realism-lab/pick/#shutter), using the previous full-resolution image chose a hidden object at 15,701 of 203,094 blocked addresses. The [test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/window) uses opaque or cutout surfaces and a single sample per pixel. Verify [which image the player saw](visible.md), including the camera, before tuning [hit expansion](selection.md).

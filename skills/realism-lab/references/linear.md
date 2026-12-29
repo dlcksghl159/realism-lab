@@ -62,4 +62,6 @@ static func check_corner() -> void:
 
 Do not apply the linear result to quaternions, eased segments, blends, compressed interpolation or a moving parent. A wheel centre stays put while its crank pin moves. Put a marker on that pin and another on its mate in the rod. Compare their projected centres on the plane of motion. Measure the entire surface separately, including the remote end of the connecting rod. Test [between keys](keys.md), [event timing](markers.md), [seams](temporal.md#close-a-loop) and [the space swept during motion](clearance.md).
 
+In a test with an imported lift, two seven-key clips came from the same 61-key source. One missed the intended corner by 3.214 mm. The other kept the two turns at ticks 10 and 40 and missed by less than 0.000005 mm in our sweep. Check the time of each kept key. If a trigger needs its own key, pin that time explicitly. Use the [marker comparison](transfer.md) for the final playback.
+
 [Reproduce the miniature engine and path studies](https://github.com/dlcksghl159/realism-lab/tree/main/studies/line/transfer)

@@ -36,6 +36,7 @@ Return to the [main workflow](../SKILL.md) after choosing the most relevant test
 | Black mirror, glowing corner, flat light | Lock exposure, separate diffuse and specular, move the reflected source off camera. | [Geometry and lighting](space.md) |
 | Light changes in jumps, doubled shadows, black dial under glass | Freeze the receiver. Separate display transforms, probe placement, visibility and transmission. | [Light states and glass](space.md#reuse-lighting-without-duplicating-shadows) |
 | Swirling detail disappears, clips or rings | Return a known field to the starting pose. Check transport before adding detail. | [Transport](temporal.md#when-the-surface-pattern-moves) |
+| A part moves after import, a door no longer latches, a platform cuts a corner | Compare two named points through export and import at matching times. Include a return and a pause. | [Marker comparison](transfer.md) · [Path reduction](linear.md) |
 | Plastic metal, wrong relief, missing holes | Check channel roles and normals at mip zero. Read local glTF descriptors if present. | [Surface intake](surface.md) |
 | Wrong brushed reflection, rotating streaks | Check the tangent frame, a quarter turn and a new light before fitting another lobe. | [Directional response](surface.md#when-the-reflection-stretches-along-a-surface) |
 | Square leaves, shrinking tree line, waxy plants | Split near opacity, distance filtering, backlight and motion into separate checks. | [Surface intake](surface.md) |
