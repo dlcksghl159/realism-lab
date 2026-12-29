@@ -1,0 +1,1105 @@
+{
+  "room": 4,
+  "locations": 127140,
+  "edges": 830772,
+  "data": [
+    {
+      "id": "dawn",
+      "start": [
+        "m",
+        "a",
+        "l"
+      ],
+      "order": "am",
+      "track": 0,
+      "minimum": 1,
+      "first": [
+        6
+      ],
+      "route": [
+        6
+      ],
+      "singles": [
+        6
+      ],
+      "pair": "optional",
+      "opening": [
+        {
+          "move": 2,
+          "suffix": 0,
+          "remaining": 2
+        },
+        {
+          "move": 4,
+          "suffix": 0,
+          "remaining": 2
+        },
+        {
+          "move": 6,
+          "suffix": 2,
+          "remaining": 0
+        },
+        {
+          "move": 10,
+          "suffix": 1,
+          "remaining": 1
+        },
+        {
+          "move": 12,
+          "suffix": 1,
+          "remaining": 2
+        },
+        {
+          "move": 14,
+          "suffix": 1,
+          "remaining": 2
+        }
+      ],
+      "projected": 60,
+      "reachableBeforeFinish": 60,
+      "edges": 324,
+      "histogram": [
+        2,
+        9,
+        21,
+        26,
+        2
+      ],
+      "shortcut": 33,
+      "required": 0,
+      "traps": []
+    },
+    {
+      "id": "twin",
+      "start": [
+        "pl",
+        "a",
+        "m"
+      ],
+      "order": "plm",
+      "track": 2,
+      "minimum": 1,
+      "first": [
+        5
+      ],
+      "route": [
+        5
+      ],
+      "singles": [
+        2,
+        4,
+        10
+      ],
+      "pair": "shorter",
+      "opening": [
+        {
+          "move": 2,
+          "suffix": 1,
+          "remaining": 2
+        },
+        {
+          "move": 3,
+          "suffix": 1,
+          "remaining": 1
+        },
+        {
+          "move": 4,
+          "suffix": 1,
+          "remaining": 2
+        },
+        {
+          "move": 5,
+          "suffix": 3,
+          "remaining": 0
+        },
+        {
+          "move": 6,
+          "suffix": 1,
+          "remaining": 2
+        },
+        {
+          "move": 10,
+          "suffix": 1,
+          "remaining": 2
+        },
+        {
+          "move": 12,
+          "suffix": 0,
+          "remaining": 2
+        },
+        {
+          "move": 14,
+          "suffix": 0,
+          "remaining": 2
+        }
+      ],
+      "projected": 360,
+      "reachableBeforeFinish": 360,
+      "edges": 2304,
+      "histogram": [
+        2,
+        9,
+        37,
+        102,
+        150,
+        58,
+        2
+      ],
+      "shortcut": 289,
+      "required": 0,
+      "traps": []
+    },
+    {
+      "id": "fold",
+      "start": [
+        "m",
+        "ap",
+        "h"
+      ],
+      "order": "amp",
+      "track": 1,
+      "minimum": 2,
+      "first": [
+        6
+      ],
+      "route": [
+        6,
+        3
+      ],
+      "singles": [
+        10,
+        2,
+        14
+      ],
+      "pair": "shorter",
+      "opening": [
+        {
+          "move": 2,
+          "suffix": 1,
+          "remaining": 3
+        },
+        {
+          "move": 4,
+          "suffix": 1,
+          "remaining": 2
+        },
+        {
+          "move": 6,
+          "suffix": 1,
+          "remaining": 1
+        },
+        {
+          "move": 7,
+          "suffix": 0,
+          "remaining": 3
+        },
+        {
+          "move": 10,
+          "suffix": 1,
+          "remaining": 2
+        },
+        {
+          "move": 11,
+          "suffix": 0,
+          "remaining": 3
+        },
+        {
+          "move": 12,
+          "suffix": 1,
+          "remaining": 3
+        },
+        {
+          "move": 14,
+          "suffix": 1,
+          "remaining": 3
+        }
+      ],
+      "projected": 360,
+      "reachableBeforeFinish": 360,
+      "edges": 2304,
+      "histogram": [
+        2,
+        9,
+        37,
+        102,
+        150,
+        58,
+        2
+      ],
+      "shortcut": 289,
+      "required": 0,
+      "traps": []
+    },
+    {
+      "id": "dock",
+      "start": [
+        "l",
+        "cf",
+        "ab"
+      ],
+      "order": "abl",
+      "track": 2,
+      "minimum": 3,
+      "first": [
+        15
+      ],
+      "route": [
+        15,
+        4,
+        11
+      ],
+      "singles": [
+        14,
+        14,
+        4,
+        10,
+        10
+      ],
+      "pair": "shorter",
+      "opening": [
+        {
+          "move": 2,
+          "suffix": 0,
+          "remaining": 3
+        },
+        {
+          "move": 4,
+          "suffix": 0,
+          "remaining": 4
+        },
+        {
+          "move": 6,
+          "suffix": 0,
+          "remaining": 4
+        },
+        {
+          "move": 7,
+          "suffix": 0,
+          "remaining": 4
+        },
+        {
+          "move": 10,
+          "suffix": 0,
+          "remaining": 4
+        },
+        {
+          "move": 11,
+          "suffix": 0,
+          "remaining": 4
+        },
+        {
+          "move": 12,
+          "suffix": 0,
+          "remaining": 4
+        },
+        {
+          "move": 13,
+          "suffix": 0,
+          "remaining": 3
+        },
+        {
+          "move": 14,
+          "suffix": 0,
+          "remaining": 3
+        },
+        {
+          "move": 15,
+          "suffix": 0,
+          "remaining": 2
+        }
+      ],
+      "projected": 1080,
+      "reachableBeforeFinish": 1080,
+      "edges": 7560,
+      "histogram": [
+        3,
+        14,
+        64,
+        185,
+        378,
+        370,
+        66
+      ],
+      "shortcut": 943,
+      "required": 0,
+      "traps": []
+    },
+    {
+      "id": "mill",
+      "start": [
+        "pam",
+        "l",
+        "h"
+      ],
+      "order": "pmhl",
+      "track": 1,
+      "minimum": 4,
+      "first": [
+        14
+      ],
+      "route": [
+        14,
+        5,
+        2,
+        14
+      ],
+      "singles": [
+        14,
+        2,
+        4,
+        10,
+        2,
+        14
+      ],
+      "pair": "shorter",
+      "opening": [
+        {
+          "move": 2,
+          "suffix": 1,
+          "remaining": 5
+        },
+        {
+          "move": 3,
+          "suffix": 1,
+          "remaining": 4
+        },
+        {
+          "move": 4,
+          "suffix": 1,
+          "remaining": 4
+        },
+        {
+          "move": 5,
+          "suffix": 1,
+          "remaining": 4
+        },
+        {
+          "move": 6,
+          "suffix": 0,
+          "remaining": 5
+        },
+        {
+          "move": 10,
+          "suffix": 0,
+          "remaining": 5
+        },
+        {
+          "move": 12,
+          "suffix": 1,
+          "remaining": 4
+        },
+        {
+          "move": 14,
+          "suffix": 2,
+          "remaining": 3
+        }
+      ],
+      "projected": 2160,
+      "reachableBeforeFinish": 2160,
+      "edges": 15120,
+      "histogram": [
+        2,
+        8,
+        42,
+        166,
+        456,
+        776,
+        650,
+        60
+      ],
+      "shortcut": 1994,
+      "required": 0,
+      "traps": []
+    },
+    {
+      "id": "bloom",
+      "start": [
+        "m",
+        "a",
+        "pchf"
+      ],
+      "order": "fpma",
+      "track": 0,
+      "minimum": 5,
+      "first": [
+        2
+      ],
+      "route": [
+        2,
+        7,
+        12,
+        15,
+        12
+      ],
+      "singles": [
+        6,
+        14,
+        2,
+        4,
+        6,
+        12,
+        6,
+        14,
+        14,
+        12
+      ],
+      "pair": "shorter",
+      "opening": [
+        {
+          "move": 2,
+          "suffix": 0,
+          "remaining": 4
+        },
+        {
+          "move": 6,
+          "suffix": 0,
+          "remaining": 6
+        },
+        {
+          "move": 12,
+          "suffix": 0,
+          "remaining": 6
+        },
+        {
+          "move": 13,
+          "suffix": 0,
+          "remaining": 6
+        },
+        {
+          "move": 14,
+          "suffix": 0,
+          "remaining": 6
+        },
+        {
+          "move": 15,
+          "suffix": 0,
+          "remaining": 6
+        }
+      ],
+      "projected": 6840,
+      "reachableBeforeFinish": 6840,
+      "edges": 49680,
+      "histogram": [
+        3,
+        12,
+        68,
+        261,
+        805,
+        1755,
+        2429,
+        1413,
+        94
+      ],
+      "shortcut": 6561,
+      "required": 0,
+      "traps": []
+    },
+    {
+      "id": "lunch",
+      "start": [
+        "mf",
+        "pl",
+        "a"
+      ],
+      "order": "mf",
+      "track": 1,
+      "minimum": 2,
+      "first": [
+        11
+      ],
+      "route": [
+        11,
+        3
+      ],
+      "singles": [
+        10,
+        10,
+        4,
+        2,
+        14
+      ],
+      "pair": "shorter",
+      "opening": [
+        {
+          "move": 2,
+          "suffix": 0,
+          "remaining": 3
+        },
+        {
+          "move": 3,
+          "suffix": 0,
+          "remaining": 3
+        },
+        {
+          "move": 4,
+          "suffix": 0,
+          "remaining": 3
+        },
+        {
+          "move": 5,
+          "suffix": 0,
+          "remaining": 2
+        },
+        {
+          "move": 6,
+          "suffix": 0,
+          "remaining": 3
+        },
+        {
+          "move": 7,
+          "suffix": 0,
+          "remaining": 2
+        },
+        {
+          "move": 10,
+          "suffix": 0,
+          "remaining": 2
+        },
+        {
+          "move": 11,
+          "suffix": 0,
+          "remaining": 1
+        },
+        {
+          "move": 12,
+          "suffix": 0,
+          "remaining": 3
+        },
+        {
+          "move": 14,
+          "suffix": 0,
+          "remaining": 3
+        }
+      ],
+      "projected": 360,
+      "reachableBeforeFinish": 360,
+      "edges": 2520,
+      "histogram": [
+        4,
+        19,
+        59,
+        128,
+        122,
+        28
+      ],
+      "shortcut": 281,
+      "required": 0,
+      "traps": []
+    },
+    {
+      "id": "hill",
+      "start": [
+        "fc",
+        "m",
+        "labh"
+      ],
+      "order": "chfl",
+      "track": 2,
+      "minimum": 6,
+      "first": [
+        15
+      ],
+      "route": [
+        15,
+        13,
+        10,
+        2,
+        5,
+        4
+      ],
+      "singles": [
+        12,
+        14,
+        14,
+        14,
+        4,
+        4,
+        10,
+        4
+      ],
+      "pair": "shorter",
+      "opening": [
+        {
+          "move": 2,
+          "suffix": 0,
+          "remaining": 7
+        },
+        {
+          "move": 3,
+          "suffix": 0,
+          "remaining": 7
+        },
+        {
+          "move": 6,
+          "suffix": 0,
+          "remaining": 7
+        },
+        {
+          "move": 12,
+          "suffix": 0,
+          "remaining": 6
+        },
+        {
+          "move": 13,
+          "suffix": 0,
+          "remaining": 6
+        },
+        {
+          "move": 14,
+          "suffix": 0,
+          "remaining": 7
+        },
+        {
+          "move": 15,
+          "suffix": 0,
+          "remaining": 5
+        }
+      ],
+      "projected": 15120,
+      "reachableBeforeFinish": 15120,
+      "edges": 105840,
+      "histogram": [
+        4,
+        14,
+        78,
+        296,
+        884,
+        2054,
+        3582,
+        4098,
+        2996,
+        1046,
+        68
+      ],
+      "shortcut": 14806,
+      "required": 0,
+      "traps": []
+    },
+    {
+      "id": "market",
+      "start": [
+        "lmf",
+        "pah",
+        "cb"
+      ],
+      "order": "lmba",
+      "track": 1,
+      "minimum": 7,
+      "first": [
+        14
+      ],
+      "route": [
+        14,
+        12,
+        11,
+        11,
+        14,
+        2,
+        3
+      ],
+      "singles": [
+        14,
+        12,
+        10,
+        10,
+        4,
+        10,
+        6,
+        14,
+        14,
+        4,
+        4,
+        2,
+        14
+      ],
+      "pair": "shorter",
+      "opening": [
+        {
+          "move": 2,
+          "suffix": 0,
+          "remaining": 8
+        },
+        {
+          "move": 4,
+          "suffix": 0,
+          "remaining": 8
+        },
+        {
+          "move": 5,
+          "suffix": 0,
+          "remaining": 8
+        },
+        {
+          "move": 6,
+          "suffix": 0,
+          "remaining": 8
+        },
+        {
+          "move": 10,
+          "suffix": 0,
+          "remaining": 7
+        },
+        {
+          "move": 11,
+          "suffix": 0,
+          "remaining": 8
+        },
+        {
+          "move": 12,
+          "suffix": 0,
+          "remaining": 7
+        },
+        {
+          "move": 14,
+          "suffix": 0,
+          "remaining": 6
+        }
+      ],
+      "projected": 25200,
+      "reachableBeforeFinish": 25200,
+      "edges": 161280,
+      "histogram": [
+        5,
+        14,
+        74,
+        253,
+        679,
+        1571,
+        3113,
+        4979,
+        6370,
+        5422,
+        2266,
+        442,
+        12
+      ],
+      "shortcut": 24923,
+      "required": 0,
+      "traps": [
+        "al..//.m.b",
+        ".m.b//al..",
+        "a..l//.m.b",
+        "...m//a.lb",
+        "a..m//..lb",
+        ".m.b//a..l",
+        "a.lb//...m",
+        "..lb//a..m"
+      ]
+    },
+    {
+      "id": "spur",
+      "start": [
+        "",
+        "falh",
+        "cpbm"
+      ],
+      "order": "apmf",
+      "track": 0,
+      "minimum": 8,
+      "first": [
+        13
+      ],
+      "route": [
+        13,
+        13,
+        4,
+        5,
+        4,
+        6,
+        13,
+        6
+      ],
+      "singles": [
+        6,
+        6,
+        12,
+        14,
+        12,
+        14,
+        4,
+        4,
+        4,
+        6,
+        6,
+        12
+      ],
+      "pair": "shorter",
+      "opening": [
+        {
+          "move": 6,
+          "suffix": 1,
+          "remaining": 8
+        },
+        {
+          "move": 7,
+          "suffix": 0,
+          "remaining": 8
+        },
+        {
+          "move": 12,
+          "suffix": 0,
+          "remaining": 9
+        },
+        {
+          "move": 13,
+          "suffix": 0,
+          "remaining": 7
+        }
+      ],
+      "projected": 25200,
+      "reachableBeforeFinish": 25200,
+      "edges": 161280,
+      "histogram": [
+        5,
+        14,
+        74,
+        253,
+        679,
+        1571,
+        3113,
+        4979,
+        6370,
+        5422,
+        2266,
+        442,
+        12
+      ],
+      "shortcut": 24923,
+      "required": 0,
+      "traps": [
+        "/fa../.p.m",
+        "/.p.m/fa..",
+        "/f..a/.p.m",
+        "/...p/f.am",
+        "/f..p/..am",
+        "/.p.m/f..a",
+        "/f.am/...p",
+        "/..am/f..p"
+      ]
+    },
+    {
+      "id": "harvest",
+      "start": [
+        "mfhl",
+        "a",
+        "bpc"
+      ],
+      "order": "lpfc",
+      "track": 1,
+      "minimum": 10,
+      "first": [
+        15
+      ],
+      "route": [
+        15,
+        2,
+        4,
+        13,
+        11,
+        11,
+        3,
+        14,
+        4,
+        2
+      ],
+      "singles": [
+        2,
+        14,
+        14,
+        4,
+        4,
+        6,
+        14,
+        12,
+        12,
+        10,
+        10,
+        10,
+        10,
+        2,
+        2,
+        2,
+        2
+      ],
+      "pair": "shorter",
+      "opening": [
+        {
+          "move": 2,
+          "suffix": 0,
+          "remaining": 10
+        },
+        {
+          "move": 3,
+          "suffix": 0,
+          "remaining": 10
+        },
+        {
+          "move": 4,
+          "suffix": 0,
+          "remaining": 10
+        },
+        {
+          "move": 10,
+          "suffix": 0,
+          "remaining": 11
+        },
+        {
+          "move": 14,
+          "suffix": 0,
+          "remaining": 10
+        },
+        {
+          "move": 15,
+          "suffix": 0,
+          "remaining": 9
+        }
+      ],
+      "projected": 25200,
+      "reachableBeforeFinish": 25200,
+      "edges": 161280,
+      "histogram": [
+        5,
+        14,
+        74,
+        253,
+        679,
+        1571,
+        3113,
+        4979,
+        6370,
+        5422,
+        2266,
+        442,
+        12
+      ],
+      "shortcut": 24923,
+      "required": 0,
+      "traps": [
+        "cl..//.p.f",
+        ".p.f//cl..",
+        "c..l//.p.f",
+        "...p//c.lf",
+        "c..p//..lf",
+        ".p.f//c..l",
+        "c.lf//...p",
+        "..lf//c..p"
+      ]
+    },
+    {
+      "id": "evening",
+      "start": [
+        "b",
+        "pmal",
+        "chf"
+      ],
+      "order": "amfl",
+      "track": 0,
+      "minimum": 12,
+      "first": [
+        6,
+        7,
+        10,
+        12,
+        13
+      ],
+      "route": [
+        6,
+        6,
+        6,
+        10,
+        3,
+        14,
+        13,
+        14,
+        5,
+        5,
+        7,
+        7
+      ],
+      "singles": [
+        12,
+        12,
+        12,
+        10,
+        4,
+        10,
+        10,
+        6,
+        14,
+        14,
+        14,
+        2,
+        4,
+        4,
+        4,
+        6,
+        6,
+        6,
+        6
+      ],
+      "pair": "shorter",
+      "opening": [
+        {
+          "move": 4,
+          "suffix": 0,
+          "remaining": 12
+        },
+        {
+          "move": 6,
+          "suffix": 0,
+          "remaining": 11
+        },
+        {
+          "move": 7,
+          "suffix": 0,
+          "remaining": 11
+        },
+        {
+          "move": 10,
+          "suffix": 0,
+          "remaining": 11
+        },
+        {
+          "move": 12,
+          "suffix": 0,
+          "remaining": 11
+        },
+        {
+          "move": 13,
+          "suffix": 0,
+          "remaining": 11
+        }
+      ],
+      "projected": 25200,
+      "reachableBeforeFinish": 25200,
+      "edges": 161280,
+      "histogram": [
+        5,
+        14,
+        74,
+        253,
+        679,
+        1571,
+        3113,
+        4979,
+        6370,
+        5422,
+        2266,
+        442,
+        12
+      ],
+      "shortcut": 24923,
+      "required": 0,
+      "traps": [
+        "/la../.m.f",
+        "/.m.f/la..",
+        "/l..a/.m.f",
+        "/...m/l.af",
+        "/l..m/..af",
+        "/.m.f/l..a",
+        "/l.af/...m",
+        "/..af/l..m"
+      ]
+    }
+  ]
+}

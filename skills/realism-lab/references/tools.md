@@ -18,6 +18,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/route_queue.gd`](../scripts/route_queue.gd) | [Keep a valid route while waiting for the next](path.md#godot-queue-example) | Godot 4.8 |
 | [`scripts/frame.mjs`](../scripts/frame.mjs) | Bound a browser timestamp at entry or resume | JavaScript module |
 | [`scripts/input.mjs`](../scripts/input.mjs) | Ordered local action timestamps and pause accounting | JavaScript modules |
+| [`scripts/puzzle.mjs`](../scripts/puzzle.mjs) | [Find shortest openings, trapped paths and lessons a player can skip](levels.md#audit-a-small-decision-graph) | JavaScript module |
 | [`scripts/selection.mjs`](../scripts/selection.mjs) | [Measure visible edges and commit a tap once](selection.md) | JavaScript module |
 | [`scripts/visible.mjs`](../scripts/visible.mjs), [`visible_id.gd`](../scripts/visible_id.gd), [`VisibleId.cs`](../scripts/VisibleId.cs), [`visible_id.hpp`](../scripts/visible_id.hpp) | [Query a visible ID patch for the requested pose](visible.md) | JavaScript, Godot 4.8, C# or C++17 |
 | [`scripts/intent.mjs`](../scripts/intent.mjs) | [Keep one terminal result per interaction](controls.md#when-a-press-is-still-pending) | JavaScript modules |
