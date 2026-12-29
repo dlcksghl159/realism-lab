@@ -1,0 +1,15 @@
+# Test a different shape before adding tolerance
+
+In The Orchard Line a turn chooses two **tracks**. Only the leftmost wagon or pair can move. Can we make the decision easier to point at without pulling a tap out of a gap? A scene where every object is individually selectable would need a different test.
+
+## Declare the task
+
+Replay one deterministic shortest path on each of the twelve published jobs. Take the first legal shortest move in enumeration order. Treat source and destination separately. Give both views the same field sizes in CSS pixels, the same move, the same local aim and the same error in CSS pixels. Do not assume the real player knows an optimal move.
+
+- Use the fourteen board rectangles in [the camera test](follow.mjs). They are scene areas after removing the HUD. Run on the diagram and perspective view.
+- Represent a small source by a proxy for each wagon in the cut. In the diagram centre a 62 × 46 model-unit rectangle at its anchor. In perspective take the projected bounds of a 58 × 32 rectangle at height 14. On a destination use the same proxies on the slots about to be occupied. For every track where the action would be refused, retain an inert candidate. Use the nearest existing left wagon, or the stop when the track is empty, for that case. Cancelling by picking the chosen source again is a real, different action.
+- Against those proxies compare exact contact, first within 16 px, and the [clear lead](../choice/README.md) setting with 16 px reach and more than 8 px lead. Also try the actual three track buttons, with no expansion. Use both orders for the first-match rule. On direct hits with an inert item always refuse. The simulated proxies test a geometric alternative. They are not measured silhouettes.
+- Aim at each requested slot centre and a second anchor 80% of the way from centre to its left edge. Include a clean point and sixteen directions at radii 4, 8, 12, 16, 24, 32 and 48 px. Record each target's hits, different actions and non-actions separately. Exclude a coordinate outside **either** viewport from both views.
+- Choose deliberate gaps halfway between neighbouring track controls at all four slot columns, plus points 3 px beyond the outer horizontal edges. Neither view assigns this space to a track. Count false activations separately from the target requests. Also report what happens if empty rail **inside** the track is meant to dismiss instead. Use the centre of the longest unoccupied horizontal interval between the badge and the last slot, excluding the small proxies and their 16 px reach. Do not merge these two different interaction designs.
+
+Check the real controls against a separately written rectangle-distance calculation. Include the price of a wrong choice and publish a counterexample where a smaller candidate has an advantage. Inspect camera handoffs and rerun on browser controls. These are synthetic choices and calibration checks. Player accuracy, search effort and comfort need observations from people.
