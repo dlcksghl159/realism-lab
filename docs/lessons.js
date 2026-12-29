@@ -1,5 +1,10 @@
 const repo = 'https://github.com/dlcksghl159/realism-lab/blob/main/'
 const guides = repo + 'skills/realism-lab/references/'
+export function picture(id, group, still) {
+  const base = group === 'capture' || id === 'fold' ? 'reed/stills/' : 'media/'
+  return base + still + '.webp'
+}
+
 // Chapter, question, context, prompt, destination and action for the English guide.
 export const lessons = {
   prototype: [
@@ -647,8 +652,8 @@ export const lessons = {
     'Did the normals turn inward?',
     'At one bad frame, compare imported vertex positions and surface directions. A good fit can still leave the renderer shading from a poor base mesh.',
     'Inspect a deforming object after export. Compare positions and normals in the source and target engine at the same times. Try a different base pose if appropriate. Check the nearest view, two times between keys and the cost.',
-    'teahouse/#stream',
-    'Examine the highlight',
+    'reed/model.html#poses',
+    'Compare the wing tips',
   ],
   joints: [
     'Animation',

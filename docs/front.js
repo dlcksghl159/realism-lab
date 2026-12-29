@@ -1,4 +1,4 @@
-import { lessons } from './lessons.js'
+import { lessons, picture } from './lessons.js'
 
 const $ = (s) => document.querySelector(s)
 const $$ = (s) => [...document.querySelectorAll(s)]
@@ -19,8 +19,7 @@ function openLesson(id, link = false, scroll = true) {
     b.hidden = b.dataset.group !== page.dataset.group
     b.setAttribute('aria-pressed', String(page === b))
   }
-  $('#lesson-frame').src =
-    (page.dataset.group === 'capture' ? 'reed/stills/' : 'media/') + page.dataset.still + '.webp'
+  $('#lesson-frame').src = picture(id, page.dataset.group, page.dataset.still)
   $('#chapter').textContent = chapter
   $('#place').textContent =
     String(order.indexOf(id) + 1).padStart(2, '0') + ' / ' + String(order.length).padStart(2, '0')

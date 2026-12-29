@@ -1,4 +1,4 @@
-[English](../en/PROMPTS.md) · **한국어**
+[English](../en/PROMPTS.md) · **한국어** · [日本語](../ja/PROMPTS.md) · [简体中文](../zh-Hans/PROMPTS.md) · [繁體中文](../zh-Hant/PROMPTS.md)
 
 # 게임 개발 요청 예시
 
@@ -1141,7 +1141,7 @@ $realism-lab 변형되는 물체를 내보내 원본과
 가장 가까운 시점, 키 사이의 두 시각과 처리 비용을 확인해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/teahouse/#stream) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#fold)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/reed/model.ko.html#poses) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#fold)
 
 <a id="q-joints"></a>
 

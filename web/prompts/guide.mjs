@@ -1,7 +1,7 @@
 /** One set of stable prompt IDs and study targets, shared with the home page. */
 import assert from 'node:assert/strict'
 import { readFile, stat, readdir } from 'node:fs/promises'
-import { lessons } from '../../docs/lessons.js'
+import { lessons, picture } from '../../docs/lessons.js'
 
 export const git = 'https://github.com/dlcksghl159/realism-lab'
 export const site = 'https://dlcksghl159.github.io/realism-lab/'
@@ -45,14 +45,14 @@ const base = directory.map(([, id, group, still, label], i) => {
   assert.equal(group, slots[Math.floor(i / 6)])
   assert.match(id, /^[a-z][a-z0-9-]*$/)
   const [, , , prompt, href] = lessons[id]
-  const image = (group === 'capture' ? 'reed/stills/' : 'media/') + still + '.webp'
+  const image = picture(id, group, still)
   return { id, group, image, label: text(label).replace(/\.$/, ''), n: number(i + 1), prompt, href }
 })
 
 function target(href, tag) {
   if (href.startsWith(git + '/blob/main/')) return href
   assert(!href.startsWith('/') && !href.includes(':'), href)
-  return tag === 'en' ? href : href.replace('reed/film.html', 'reed/film.' + tag + '.html')
+  return tag === 'en' ? href : href.replace(/^reed\/(film|model)\.html/, 'reed/$1.' + tag + '.html')
 }
 
 export async function edition(tag) {

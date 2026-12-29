@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ゲーム開発の依頼例 · Realism Lab</title>
+  <meta name="description" content="Realism Labを導入したプロジェクトで使える依頼文です。場面や入力機器、目標フレームレートは自分のゲームに合わせて書き換えてください。">
+  <meta name="theme-color" content="#10110f">
+  <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/reed/stills/realism-lab.jpg">
+  <link rel="icon" href="../mark.svg">
+  <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/prompts/ja.html">
+  <link rel="alternate" hreflang="en" href="https://dlcksghl159.github.io/realism-lab/prompts/index.html">
+  <link rel="alternate" hreflang="ko" href="https://dlcksghl159.github.io/realism-lab/prompts/ko.html">
+  <link rel="alternate" hreflang="ja" href="https://dlcksghl159.github.io/realism-lab/prompts/ja.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://dlcksghl159.github.io/realism-lab/prompts/zh-Hant.html">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="g-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+  <symbol id="g-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="g-out" viewBox="0 0 24 24"><path d="m5 19 14-14M6 5h13v13"/></symbol>
+  <symbol id="g-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V5a2 2 0 0 1 2-2h10v1"/></symbol>
+  <symbol id="g-check" viewBox="0 0 24 24"><path d="m4 12 5 5L21 5"/></symbol>
+  <symbol id="g-mag" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="g-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="g-locale" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+  <symbol id="g-link" viewBox="0 0 24 24"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3M7 10l-3 3a5 5 0 0 0 7 7l3-3m-6-1 8-8"/></symbol>
+</svg>
+<a class="skip" href="#view">依頼文へ移動</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../"><img src="../mark.svg" width="31" height="31" alt="">Realism Lab</a>
+    <details id="lang">
+      <summary aria-label="言語 · 日本語"><svg aria-hidden="true" width="20" height="20"><use href="#g-locale"/></svg><span>日本語</span><b>JA</b><svg aria-hidden="true" width="20" height="20"><use href="#g-down"/></svg></summary>
+      <nav aria-label="言語"><a lang="en" hreflang="en" href="index.html">English</a>
+        <a lang="ko" hreflang="ko" href="ko.html">한국어</a>
+        <a lang="ja" hreflang="ja" href="ja.html" aria-current="page">日本語</a>
+        <a lang="zh-Hans" hreflang="zh-Hans" href="zh-Hans.html">简体中文</a>
+        <a lang="zh-Hant" hreflang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav>
+    </details>
+    <a class="install" href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/ja/README.md#install">スキルを導入 <svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+  </div>
+</header>
+<main class="wrap">
+  <div id="list">
+    <h1>ゲーム開発の依頼例</h1>
+    <div class="enhance" role="search" aria-label="検索">
+      <div class="searchbox">
+        <svg aria-hidden="true" width="20" height="20"><use href="#g-mag"/></svg><input type="search" id="q" placeholder="90件の依頼例から検索" aria-label="90件の依頼例から検索" autocomplete="off" spellcheck="false" maxlength="150">
+        <button id="clear" aria-label="検索語を消去" hidden><svg aria-hidden="true" width="20" height="20"><use href="#g-close"/></svg></button>
+      </div>
+      <div class="topics">
+        <label><select id="topic" aria-label="テーマを選択"><option value="">すべてのテーマ</option><option value="design">はじめに</option><option value="paper">2Dとスプライト</option><option value="yard">パズル</option><option value="play">操作と反応</option><option value="ui">カメラとUI</option><option value="world">3D空間</option><option value="turn">照準</option><option value="sound">サウンド</option><option value="capture">写真と映像</option><option value="graphics">レンダリング</option><option value="npc">NPC</option><option value="choices">選択と結果</option><option value="access">アクセシビリティ</option><option value="motion">3Dの動き</option><option value="combat">戦闘判定</option></select><svg aria-hidden="true" width="20" height="20"><use href="#g-down"/></svg></label>
+        <button id="jump" aria-expanded="false" aria-controls="choices"><span>一覧を見る</span><svg aria-hidden="true" width="20" height="20"><use href="#g-down"/></svg></button>
+        <span role="status" data-label="検索結果" id="count"></span>
+      </div>
+    </div>
+    <nav id="choices" aria-label="依頼例を選択">
+      <ol><li><a class="item" href="#prototype" data-group="design"><span>01</span>一瞬の動きを磨く<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#look" data-group="design"><span>02</span>絵作りの方向を決める<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#screen" data-group="design"><span>03</span>最初に操作する画面を作る<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#tutorial" data-group="design"><span>04</span>一つの動作を覚えてもらう<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#pair" data-group="design"><span>05</span>仲間の行動が分からない<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#speed" data-group="design"><span>06</span>カーブに気づくのが遅い<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#snap" data-group="paper"><span>07</span>スクロール中に絵が震える<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#edge" data-group="paper"><span>08</span>屋根の端で跳び損ねる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#stamp" data-group="paper"><span>09</span>アイテムが空に溶け込む<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#tiles" data-group="paper"><span>10</span>タイルの隙間に線が見える<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#attachment" data-group="paper"><span>11</span>小物が体からずれる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#hint" data-group="paper"><span>12</span>タッチ操作で着地点が隠れる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#first" data-group="yard"><span>13</span>ヒントで次の手が見えない<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#target" data-group="yard"><span>14</span>別の物をタップしてしまう<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#costs" data-group="yard"><span>15</span>押せる範囲が狭い<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#markers" data-group="yard"><span>16</span>速い動作で音が抜ける<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#undo" data-group="yard"><span>17</span>元に戻すと報酬が二重になる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#rails" data-group="yard"><span>18</span>曲線で車輪が滑る<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#controls" data-group="play"><span>19</span>ジャンプが出ない<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#interrupt" data-group="play"><span>20</span>二つの警告が重なる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#interaction" data-group="play"><span>21</span>失敗表示の後に操作が通る<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#bindings" data-group="play"><span>22</span>キーを変えたら操作できない<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#deck" data-group="play"><span>23</span>動く足場から滑り落ちる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#loop" data-group="play"><span>24</span>やり直すと目的を見失う<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#framing" data-group="ui"><span>25</span>小道具でキャラクターが隠れる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#camera" data-group="ui"><span>26</span>カメラが壁を突き抜ける<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#readability" data-group="ui"><span>27</span>日なたでHUDが消える<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#marker" data-group="ui"><span>28</span>目印がキャラクターを覆う<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#glyph" data-group="ui"><span>29</span>小さな文字がぼやける<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#focus" data-group="ui"><span>30</span>メニューから戻れない<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#hinge" data-group="world"><span>31</span>動作の途中で防具がめり込む<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#gait" data-group="world"><span>32</span>方向転換で足が滑る<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#contact" data-group="world"><span>33</span>物が床から浮く<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#surface" data-group="world"><span>34</span>金属がプラスチックに見える<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#budget" data-group="world"><span>35</span>離れると輪郭が急に変わる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#skyline" data-group="world"><span>36</span>遠くの稜線が崩れる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#deadzone" data-group="turn"><span>37</span>小さな斜め入力が消える<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#aimzoom" data-group="turn"><span>38</span>ズームで狙いがずれる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#delta" data-group="turn"><span>39</span>マウスの旋回量がFPSで変わる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#pinch" data-group="turn"><span>40</span>ピンチ中に目標がずれる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#catchup" data-group="turn"><span>41</span>一度の引っかかりで視点が飛ぶ<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#railaim" data-group="turn"><span>42</span>細い道でスティックが横にぶれる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#doorway" data-group="sound"><span>43</span>壁の向こうから直接音がする<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#sync" data-group="sound"><span>44</span>水しぶきの音が早い<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#cue" data-group="sound"><span>45</span>足音が抜ける<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#caption" data-group="sound"><span>46</span>音の合図を字幕で伝える<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#doorloop" data-group="sound"><span>47</span>持続音の方向が入れ替わる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#cutcue" data-group="sound"><span>48</span>カットで音が二度鳴る<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#expose" data-group="capture"><span>49</span>見た瞬間を写真に残す<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#pupil" data-group="capture"><span>50</span>被写体にピントを合わせる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#stroke" data-group="capture"><span>51</span>羽ばたきが止まって見える<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#spray" data-group="capture"><span>52</span>水滴が空中に貼り付く<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#join" data-group="capture"><span>53</span>画面の切り替わりで映像が飛ぶ<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#carriers" data-group="capture"><span>54</span>書き出したモデルが折れ曲がる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#mirror" data-group="graphics"><span>55</span>反射が描き込んだ絵に見える<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#bounce" data-group="graphics"><span>56</span>部屋に奥行きがない<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#water" data-group="graphics"><span>57</span>水面に余計な物が映る<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#trees" data-group="graphics"><span>58</span>移動すると木の葉がちらつく<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#history" data-group="graphics"><span>59</span>動く物に残像が付く<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#cost" data-group="graphics"><span>60</span>効果を軽くしても遅い<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#bell" data-group="npc"><span>61</span>見張りが誘導音に気づかない<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#eyes" data-group="npc"><span>62</span>見張りに壁越しに見つかる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#sight" data-group="npc"><span>63</span>見えている標的を見失う<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#suspicion" data-group="npc"><span>64</span>隠れたのに発見される<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#reset" data-group="npc"><span>65</span>再スタート後にNPCが勝手に動く<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#chase" data-group="npc"><span>66</span>仲間が何度も引き返す<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#wager" data-group="choices"><span>67</span>選択が当てずっぽうになる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#shortage" data-group="choices"><span>68</span>製作後に次の作業ができない<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#practice" data-group="choices"><span>69</span>二つの注文が同じに見える<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#tactic" data-group="choices"><span>70</span>無効な項目が使えそうに見える<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#promise" data-group="choices"><span>71</span>以前の選択が伝わらない<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#invite" data-group="choices"><span>72</span>リンクでセーブが上書きされる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#switch" data-group="access"><span>73</span>スイッチ一つで最後まで遊ぶ<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#large" data-group="access"><span>74</span>ラベルの一部が切れる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#paperink" data-group="access"><span>75</span>背景が動くと文字が消える<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#reader" data-group="access"><span>76</span>読む前にメニューが進む<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#quiet" data-group="access"><span>77</span>画面の動きが激しすぎる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#words" data-group="access"><span>78</span>警告が音だけで伝わる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#seating" data-group="motion"><span>79</span>小物が皿から浮く<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#jet" data-group="motion"><span>80</span>注いだ液体に重さがない<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#fold" data-group="motion"><span>81</span>変形する表面が黒くなる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#joints" data-group="motion"><span>82</span>つないだ部品が離れる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#flare" data-group="motion"><span>83</span>光沢で動作が見えない<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#warmup" data-group="motion"><span>84</span>最初の一回だけカクつく<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#swing" data-group="combat"><span>85</span>速く振ると攻撃が抜ける<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#dodge" data-group="combat"><span>86</span>避けたのにダメージを受ける<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#double" data-group="combat"><span>87</span>一撃で二度当たる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#graze" data-group="combat"><span>88</span>読み込み後にかすり判定が変わる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#many" data-group="combat"><span>89</span>大人数の戦闘で止まる<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#parry" data-group="combat"><span>90</span>遅いガードでも間に合う<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li></ol>
+    </nav>
+    <div id="empty" hidden>該当する例がありません。別の言葉で検索してみてください。 <button id="show">すべて表示</button></div>
+  </div>
+  <section id="view" tabindex="-1" aria-label="一覧を見る">
+    <div class="photo enhance">
+      <img id="still" alt="" width="1280" height="640">
+      <div class="ribbon">
+        <span id="position"></span><span id="category"></span>
+        <button id="prev" aria-label="前の例"><svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></button>
+        <button id="next" aria-label="次の例"><svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="reading">
+      <div id="pages"><article id="prototype" data-image="../media/line/crossing.webp" data-topic="はじめに">
+      <h2 tabindex="-1"><span>01 </span>一瞬の動きを磨く</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> ルールと絵柄を保ったまま、自分のゲームの動作を一つ磨いてください。通常のプレイ速度で、映像、操作、反応のどこに最初の違和感が出るか調べてください。一か所だけ変え、同じカメラで変更前後を比べ、急な切り返しも試してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/polish.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="look" data-image="../media/line/mill.webp" data-topic="はじめに">
+      <h2 tabindex="-1"><span>02 </span>絵作りの方向を決める</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 最初の出会いを二通りの画作りで見せてください。実際のプレイ距離でHUDを表示し、一案を選んで移動、失敗、やり直しまで試してください。もう一案のほうが伝わる例も一つ残してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/direction.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="screen" data-image="../media/line/inspector.webp" data-topic="はじめに">
+      <h2 tabindex="-1"><span>03 </span>最初に操作する画面を作る</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> このゲームで最初に操作できる画面を作ってください。選択肢とその代償を示し、フォーカス、長い文言、片手操作、実行できない項目からの戻り方を確認してください。対応する最小画面で撮影してください。</p>
+      <a class="related" href="../frame/">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="tutorial" data-image="../media/line/rail.webp" data-topic="はじめに">
+      <h2 tabindex="-1"><span>04 </span>一つの動作を覚えてもらう</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 地形の配置を使って動作を一つ教えてください。次は見慣れない配置でヒントを外し、その動作を使わずに通過できるか試してください。初めての人に確認してもらう手順も短くまとめてください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/teaching.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="pair" data-image="../media/line/exchange.webp" data-topic="はじめに">
+      <h2 tabindex="-1"><span>05 </span>仲間の行動が分からない</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 協力プレイでボイスチャットを切り、アイテムの受け渡しを両者の画面で再現してください。途中で中断し、その前後と最中に誰が持っているか示してください。ルールはそのままに、二人での確認が必要な点を挙げてください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/genres.md#cooperative-and-online-play">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="speed" data-image="../media/route/crossing.webp" data-topic="はじめに">
+      <h2 tabindex="-1"><span>06 </span>カーブに気づくのが遅い</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> コースと車の挙動を変えず、出口が初めて見える位置とブレーキが間に合う最後の位置を記してください。カメラを一か所変えて二つの速度で比較し、前に他の車がいるときや傾きを弱めたときも試してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/genres.md#racing-and-vehicles">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="snap" data-image="../media/line/pixel.webp" data-topic="2Dとスプライト">
+      <h2 tabindex="-1"><span>07 </span>スクロール中に絵が震える</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> スプライトの揺れを再現してください。片足が画面上で止まる場面を使い、ワールド座標を別々に丸める場合とカメラ位置を引いてから丸める場合を比べてください。負の座標、低速パン、画面サイズ変更も試してください。</p>
+      <a class="related" href="../pixel/#study">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="edge" data-image="../media/line/pixel.webp" data-topic="2Dとスプライト">
+      <h2 tabindex="-1"><span>08 </span>屋根の端で跳び損ねる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> ぎりぎり届く屋根の間で短押しと長押しを比べてください。踏み切れる時間帯を示し、その両端で静止状態と全速力から試してください。各ガイド表示が想定する入力も教えてください。</p>
+      <a class="related" href="../pixel/?auto&amp;full&amp;marks&amp;pace=.7">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="stamp" data-image="../media/line/inspector.webp" data-topic="2Dとスプライト">
+      <h2 tabindex="-1"><span>09 </span>アイテムが空に溶け込む</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 最も明るい場面を背景に、拾えるアイテムを縁なしと二種類の縁の太さで比べてください。等倍と半分の大きさで試し、コントラストの数値で判断できる点とプレイヤーに確かめる点を分けてください。</p>
+      <a class="related" href="../frame/">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="tiles" data-image="../media/line/creek.webp" data-topic="2Dとスプライト">
+      <h2 tabindex="-1"><span>10 </span>タイルの隙間に線が見える</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 一本の継ぎ目をタイル描画、アトラスの境界、最終表示倍率の順に追ってください。負の座標と最小倍率を試し、当たり判定のグリッドを保ったまま、どこで最初に隙間ができるか示してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/pixels.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="attachment" data-image="../media/line/pixel.webp" data-topic="2Dとスプライト">
+      <h2 tabindex="-1"><span>11 </span>小物が体からずれる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> スプライトの各ポーズに名前付きの基準点を設け、小物を取り付けてください。歩行、振り向き、着地、左右反転を二つの倍率で比べ、意図しないずれが最大になる場所を示してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/pixels.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="hint" data-image="../media/line/courier.webp" data-topic="2Dとスプライト">
+      <h2 tabindex="-1"><span>12 </span>タッチ操作で着地点が隠れる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 次の着地点が見えるようにタッチ操作を配置してください。二本の指を置く順序を変え、操作の取り消し、ジャンプ中のリサイズ、押したまま一時停止を解除する場合も確認してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/controls.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="first" data-image="../media/line/rail.webp" data-topic="パズル">
+      <h2 tabindex="-1"><span>13 </span>ヒントで次の手が見えない</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> パズルの解き方と難しさは保ち、最初の二手を再生してください。ヒントが変化したマスを隠す瞬間や遅れて出る箇所を探し、一か所だけ変えて比較し、ヒントなしでも確認してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/puzzles.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="target" data-image="../media/line/pick.webp" data-topic="パズル">
+      <h2 tabindex="-1"><span>14 </span>別の物をタップしてしまう</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 最も混み合う配置で、狙った位置、わずかに外れた位置、意図的な空白をタップしてください。誤選択と無反応を別々に数え、候補の順序を逆にした場合や選択ミスの重みを変えた場合も比べてください。</p>
+      <a class="related" href="../pick/">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="costs" data-image="../media/line/crossing.webp" data-topic="パズル">
+      <h2 tabindex="-1"><span>15 </span>押せる範囲が狭い</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 物体の見た目どおりの領域と、広げた領域を同じ位置ずれで比べてください。正解、誤選択、空振りを数え、誤タップの損失を大きくするとどこで優劣が変わるか示してください。</p>
+      <a class="related" href="../orchard/#study">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="markers" data-image="../media/line/gear.webp" data-topic="パズル">
+      <h2 tabindex="-1"><span>16 </span>速い動作で音が抜ける</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> フレームの遅れや速度変更があっても、動きに伴う音を一回ずつ鳴らしてください。再生位置の移動、再開、アニメーションの中断を含め、修正前後のイベント記録を比較してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/events.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="undo" data-image="../media/line/mill.webp" data-topic="パズル">
+      <h2 tabindex="-1"><span>17 </span>元に戻すと報酬が二重になる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 実際の一手に取り消しとやり直しを実装してください。演出の途中で中断し、取り消した後に別の手を選び、チェックポイントから再開してください。盤面、所持金、ターン数、一回限りの効果を確認してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/history.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="rails" data-image="../media/line/gear.webp" data-topic="パズル">
+      <h2 tabindex="-1"><span>18 </span>曲線で車輪が滑る</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 最も急なカーブで前後の車軸と連結棒を追ってください。走行中の滑りと接触を測り、継ぎ目を逆向きにも通過してください。描画用メッシュと衝突判定用の形状を分けて確認してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/miniatures.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="controls" data-image="../media/route/crossing.webp" data-topic="操作と反応">
+      <h2 tabindex="-1"><span>19 </span>ジャンプが出ない</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> ジャンプが出ない状況を再現してください。30、60、120 Hzで短押しを試し、次に入力の到着を遅らせてください。一つの修正の前後で、取りこぼし、遅れ、意図しないジャンプを分けて示してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/handling.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="interrupt" data-image="../media/moon/run.webp" data-topic="操作と反応">
+      <h2 tabindex="-1"><span>20 </span>二つの警告が重なる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 最小画面で字幕と大きな文字を有効にし、二つの警告を同時に出してください。緊急の行動が読めるようにし、長いキー名、画面に置いた親指、途中の割り込みを試し、隠れた文字と重なり、反応時間を記録してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/navigation.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="interaction" data-image="../media/harbor/transfer.webp" data-topic="操作と反応">
+      <h2 tabindex="-1"><span>21 </span>失敗表示の後に操作が通る</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 着地直前に押した「使う」を入力が有効な最後のティックまで追跡してください。表示の矛盾と一時停止後の誤作動を数え、本当に失敗したときに失う時間を示してください。</p>
+      <a class="related" href="../farwater.html?station=0&amp;press=-3#timing">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="bindings" data-image="../media/harbor/crossing.webp" data-topic="操作と反応">
+      <h2 tabindex="-1"><span>22 </span>キーを変えたら操作できない</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> キー割り当ての競合、取り消し、初期化、機器の再接続を試してください。実際の操作ガイドも更新し、メニューでの入力がゲーム内の動作を引き起こさないことを確認してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/controls.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="deck" data-image="../media/harbor/shore-b.webp" data-topic="操作と反応">
+      <h2 tabindex="-1"><span>23 </span>動く足場から滑り落ちる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 動く足場からまっすぐ歩いて降りる場合と端から跳ぶ場合を試してください。ティックレートを変えたり足場を回転させたりして、接地、相対的なずれ、離れる速さ、着地位置を比べてください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/landing/transfer.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="loop" data-image="../media/play/bar.webp" data-topic="操作と反応">
+      <h2 tabindex="-1"><span>24 </span>やり直すと目的を見失う</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 成功、失敗、結果の表示中にやり直した場合を再現してください。目的、結果、次の操作が読める時点を確かめ、チェックポイントや報酬のルールは保ったまま古い表示を一つ修正してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/feedback.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="framing" data-image="../media/moon/frame-blocked45.webp" data-topic="カメラとUI">
+      <h2 tabindex="-1"><span>25 </span>小道具でキャラクターが隠れる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 縦画面と横画面で手前の遮蔽物を横切ってください。中心へのレイと輪郭の見え方を比べ、構図を調整して、進行先を何秒前に見られるか測り、最初に隠れるフレームを調べてください。</p>
+      <a class="related" href="../moonwinder.html?pair=camera#compare">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="camera" data-image="../media/route/pairs/pan-78.webp" data-topic="カメラとUI">
+      <h2 tabindex="-1"><span>26 </span>カメラが壁を突き抜ける</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 入隅、低い出入口、壁際の旋回を記録してください。中心のレイとカメラの体積を使うスイープ判定を比べ、画面の隅が壁に入り込む回数と通常の距離に戻る時間を測ってください。</p>
+      <a class="related" href="../dispatch.html?pan=78#camera">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="readability" data-image="../media/route/backed.webp" data-topic="カメラとUI">
+      <h2 tabindex="-1"><span>27 </span>日なたでHUDが消える</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 明暗の異なる場面でHUDを確認してください。スマートフォンの画面、文字の200%拡大、無彩色の状態でも一つの操作と目的が読み取れるようにし、キーボードとタッチの両方を保ってください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/wayfinding.md#can-the-words-survive-the-light">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="marker" data-image="../media/harbor/marker-a.webp" data-topic="カメラとUI">
+      <h2 tabindex="-1"><span>28 </span>目印がキャラクターを覆う</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> ジャンプと急旋回を再生してください。目的地のマーカーがキャラクターと操作ボタンを避けるようにし、重なり、非表示のフレーム数、急な移動を数え、最も気になる切り替わりを見せてください。</p>
+      <a class="related" href="../dispatch.html?mark=130#marker">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="glyph" data-image="../media/harbor/crossing.webp" data-topic="カメラとUI">
+      <h2 tabindex="-1"><span>29 </span>小さな文字がぼやける</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 最小のキー表示を縦横の画面と二つの画素密度で撮影してください。表示サイズを固定して文字の描画方法を比べ、鮮明になった例と悪化した例を示し、キー変更後も文字が収まるか確認してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/type.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="focus" data-image="../media/moon/desk.webp" data-topic="カメラとUI">
+      <h2 tabindex="-1"><span>30 </span>メニューから戻れない</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> コントローラーだけで設定を完了してください。「戻る」でフォーカスを復元し、切断したら別の機器で続けられるようにしてください。メニューを閉じた入力でゲーム内の動作が起きないかも確認してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/menus.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="hinge" data-image="../media/moon/open.webp" data-topic="3D空間">
+      <h2 tabindex="-1"><span>31 </span>動作の途中で防具がめり込む</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 関節でつながる部品を一つ選び、読み込んだ中間ポーズと元に戻る動作を含め一周期を調べてください。隙間を単位付きで測り、輪郭を変えずに一か所を修正して最寄りの関節も再確認してください。</p>
+      <a class="related" href="../moonwinder.html?pair=hinge#compare">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="gait" data-image="../media/harbor/boots-b.webp" data-topic="3D空間">
+      <h2 tabindex="-1"><span>32 </span>方向転換で足が滑る</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 動く足場で、速度に合わせた歩幅と接地した足の固定を比較してください。直進と旋回で足場に対するずれを測り、つま先が離れる瞬間、端を踏み出すとき、膝が伸び切るときを調べてください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/gait.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="contact" data-image="../media/ground/mesh-lit.webp" data-topic="3D空間">
+      <h2 tabindex="-1"><span>33 </span>物が床から浮く</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 床から浮くか沈む小道具を一つ探し、回転させて支持面との距離を符号付きで測ってください。影を変える前に形状を合わせた当たり判定を試し、最もずれる姿勢を見せてください。</p>
+      <a class="related" href="../ground.html">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="surface" data-image="../media/desk-mapped-sm.webp" data-topic="3D空間">
+      <h2 tabindex="-1"><span>34 </span>金属がプラスチックに見える</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 主役となる小道具のマテリアルを点検してください。カメラ、露出、照明を固定し、一つのチャンネルだけを変えて差を撮影し、表面をかすめる角度からも比較してください。</p>
+      <a class="related" href="../lab.html?scene=desk#compare">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="budget" data-image="../media/play/triangles.webp" data-topic="3D空間">
+      <h2 tabindex="-1"><span>35 </span>離れると輪郭が急に変わる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 同じカメラ経路で二段階のメッシュを比べてください。最も目立つ輪郭の差と接触箇所を一つ調べ、三角形数の上限を保ったまま調整し、別の角度からも確認してください。</p>
+      <a class="related" href="../mesh.html">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="skyline" data-image="../media/harbor/basin.webp" data-topic="3D空間">
+      <h2 tabindex="-1"><span>36 </span>遠くの稜線が崩れる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 地形の三角形数を固定し、着地点と新しい二つの視点から稜線を比べてください。歩ける面の誤差は別に測り、それからメッシュを選んでください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/ridge.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="deadzone" data-image="../media/court/rigid.webp" data-topic="照準">
+      <h2 tabindex="-1"><span>37 </span>小さな斜め入力が消える</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> スティックを離したときのドリフトを測ってください。ゲーム内で同じ入力記録を使い、円形と軸別のデッドゾーンを比較してください。取りこぼした旋回を数え、狙った斜め方向が最初に変わる点を示してください。</p>
+      <a class="related" href="../look/">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="aimzoom" data-image="../media/moon/focus.webp" data-topic="照準">
+      <h2 tabindex="-1"><span>38 </span>ズームで狙いがずれる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 最大と最小の視野角で二通りの感度設定を比較してください。照準付近の微調整と、同じ空間上の目標への素早い振り向きを試し、初期値を決める前に双方の得失を示してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#choose-a-zoom-rule">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="delta" data-image="../media/court/courtyard.webp" data-topic="照準">
+      <h2 tabindex="-1"><span>39 </span>マウスの旋回量がFPSで変わる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> マウスの移動量とスティックの値を別々に記録してください。二通りの描画頻度で一フレームだけ遅らせて旋回し、合計角度、最大の一回分、一時停止中の入力、フォーカス復帰後の最初の旋回を調べてください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#name-the-unit-before-tuning-the-value">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="pinch" data-image="../media/moon/clear.webp" data-topic="照準">
+      <h2 tabindex="-1"><span>40 </span>ピンチ中に目標がずれる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 二本の指を動かしながら拡大しても指の間に同じ物が残るようにしてください。操作ボタン付近への二本目のタッチ、取り消し、リサイズ、拡大限界を試し、残った指で誤ってスワイプされないかも確認してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#keep-the-center-of-a-pinch-still">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="catchup" data-image="../media/route/relay.webp" data-topic="照準">
+      <h2 tabindex="-1"><span>41 </span>一度の引っかかりで視点が飛ぶ</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 画面を一度描く前にシミュレーションを三回進め、その間に狙いを動かしてください。入力の適用回数と動作に使われた向きを記録し、照準がその向きと一致するか確認してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/look/">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="railaim" data-image="../media/line/arrival.webp" data-topic="照準">
+      <h2 tabindex="-1"><span>42 </span>細い道でスティックが横にぶれる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 同じ生の入力を使い、細い足場の移動と微細なカメラ旋回で二つの応答曲線を比べてください。端からのずれと意図して出せる最小の旋回量を測り、結果が裏付けるなら設定を分けてください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#inspect-the-stick-at-three-places">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="doorway" data-image="../media/moon/desk.webp" data-topic="サウンド">
+      <h2 tabindex="-1"><span>43 </span>壁の向こうから直接音がする</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 音源から聞き手までの経路を二つ追ってください。扉を一つ動かし、聞こえる方向、ゲイン、字幕を比較してください。経路を図示し、どこを近似したか明らかにしてください。</p>
+      <a class="related" href="../echo.html">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="sync" data-image="../media/reed/dive.webp" data-topic="サウンド">
+      <h2 tabindex="-1"><span>44 </span>水しぶきの音が早い</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 二つの再生速度で画面上の接触と効果音の開始を測ってください。イベント時刻、再生を予約した音声サンプル、最初に接触が見えるフレームを記録し、音声機器の遅延は別に扱ってください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/sound.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="cue" data-image="../media/court/point.webp" data-topic="サウンド">
+      <h2 tabindex="-1"><span>45 </span>足音が抜ける</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 一時的な処理落ちでも必要な足音を残してください。ループ境界、一時停止、シーク、終点に正確に重なる場合、逆再生を試し、各音が一回だけ鳴る記録を示してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/markers.md#traverse-an-interval">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="caption" data-image="../media/moon/owl.webp" data-topic="サウンド">
+      <h2 tabindex="-1"><span>46 </span>音の合図を字幕で伝える</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 重要な音を一つ選び、方向と継続時間が分かる視覚的な合図にしてください。消音中、旋回中、二つのイベントが重なるときに試し、字幕が同じ情報開示のルールに従うことを確認してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/hearing.md#render-and-caption">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="doorloop" data-image="../media/moon/chain.webp" data-topic="サウンド">
+      <h2 tabindex="-1"><span>47 </span>持続音の方向が入れ替わる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> よく似た二つの開口部のそばで音源の方向を安定させてください。ゆっくり横切りながら経路の切り替わりを数え、使っている経路を閉じてから新しい経路に替わるまでの遅れを測ってください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/hearing.md#keep-a-loop-stable">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="cutcue" data-image="../media/reed/return.webp" data-topic="サウンド">
+      <h2 tabindex="-1"><span>48 </span>カットで音が二度鳴る</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 速度を変えて編集した映像に効果音を合わせてください。素材の時刻、出力フレーム、音声のサンプル位置を記し、切り替えと同時のイベントと別の角度から繰り返すイベントを試してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/markers.md#match-a-replay-to-a-new-camera-edit">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="expose" data-image="../reed/stills/shot-2.webp" data-topic="写真と映像">
+      <h2 tabindex="-1"><span>49 </span>見た瞬間を写真に残す</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> ゲームに撮影モードを作り、描画が完了した最後の画面をHUDなしで保存してください。シャッター時の旋回、まばたき、リサイズを試し、保存した画像と採点に使った正確な視野を見せてください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/shutter.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="pupil" data-image="../reed/stills/shot-1.webp" data-topic="写真と映像">
+      <h2 tabindex="-1"><span>50 </span>被写体にピントを合わせる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 暗い被写体の後ろに明るい背景を、レンズの近くに細い遮蔽物を置いてください。露出を固定して二つの絞り値でピントを比べ、縦画面でも繰り返してください。</p>
+      <a class="related" href="../reed/bench.html#lens">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="stroke" data-image="../reed/stills/shot-5.webp" data-topic="写真と映像">
+      <h2 tabindex="-1"><span>51 </span>羽ばたきが止まって見える</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 速い反復運動を三つのフレームレートと一フレームだけ遅れる条件で試してください。見える一点の位相を追い、タイミングと陰影を別々に変更して、動いている映像で比べてください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/cadence.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="spray" data-image="../reed/stills/shot-4.webp" data-topic="写真と映像">
+      <h2 tabindex="-1"><span>52 </span>水滴が空中に貼り付く</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 移動中の親オブジェクトからエフェクトが自然に離れるようにし、離れる点での回転も反映してください。物体を停止してカメラだけを動かし、接触の前後で粒子と表面の位置を調べてください。</p>
+      <a class="related" href="../reed/film.ja.html#spray">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="join" data-image="../reed/stills/shot-3.webp" data-topic="写真と映像">
+      <h2 tabindex="-1"><span>53 </span>画面の切り替わりで映像が飛ぶ</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 最も難しいカメラの切り替えを取り上げ、同じシミュレーションフレームでカットと連続移動を比べてください。目や取っ手を一つ追い、再び操作できる最初の瞬間も調べてください。</p>
+      <a class="related" href="../reed/film.ja.html#cuts">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="carriers" data-image="../reed/stills/shot-6.webp" data-topic="写真と映像">
+      <h2 tabindex="-1"><span>54 </span>書き出したモデルが折れ曲がる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 単一の変形メッシュと部位別のリグを比較してください。元のポーズと変形ターゲットの上限を揃え、別の時刻で検証してください。先端の最大誤差と反転した法線を示し、ファイルサイズを測って読み込み先でも試してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/carrier.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="mirror" data-image="../media/moon/mirror-coat.webp" data-topic="レンダリング">
+      <h2 tabindex="-1"><span>55 </span>反射が描き込んだ絵に見える</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 粗さ、照明、カメラを固定し、接触点と浮き上がった縁で遠方のプローブと局所的な反射を比較してください。悪化した角度、画面外の物体の映り込み、フレームあたりの負荷も確認してください。</p>
+      <a class="related" href="../moonwinder.html?pair=mirror#compare">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="bounce" data-image="../media/lens/table-b-full-16.webp" data-topic="レンダリング">
+      <h2 tabindex="-1"><span>56 </span>部屋に奥行きがない</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 環境マップ一枚の場合と、局所的な反射や間接光を加えた場合を比較してください。各成分を一つずつ外し、移動する輪郭と結果が最も悪いカメラ角度を示して、GPU負荷を調べてください。</p>
+      <a class="related" href="../lens.html">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="water" data-image="../media/harbor/reflection-b.webp" data-topic="レンダリング">
+      <h2 tabindex="-1"><span>57 </span>水面に余計な物が映る</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 低い位置、高い位置、斜めから平面反射を確認してください。水没した形状を分離し、クリッピングで水面より上に見える部分が欠けないことを確かめてください。通常の描画と影のパスも試してください。</p>
+      <a class="related" href="../farwater.html?view=reflection&amp;split=45#compare">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="trees" data-image="../media/harbor/trees-b.webp" data-topic="レンダリング">
+      <h2 tabindex="-1"><span>58 </span>移動すると木の葉がちらつく</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 実際の画面上のピクセル高で、平面一枚の葉と何層かに重ねた葉を比較してください。アルファのしきい値を揃え、短いパンをコマ送りして、静止時の被覆率とフレーム間の変化を分けて評価してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/canopy.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="history" data-image="../media/motion/cover.webp" data-topic="レンダリング">
+      <h2 tabindex="-1"><span>59 </span>動く物に残像が付く</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 過去フレームの履歴を使う場合と使わない場合で同じ運動を再生してください。キャラクター、その背景、停止直後の最初のフレームを比較し、残像とちらつきを別々に報告してください。</p>
+      <a class="related" href="../lab.html#motion">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="cost" data-image="../media/harbor/shore-b.webp" data-topic="レンダリング">
+      <h2 tabindex="-1"><span>60 </span>効果を軽くしても遅い</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 再現可能な経路で二案を交互に計測してください。GPU処理時間、フレーム間隔、目標時間を超えた回数を比べ、最も遅い場面、失った画質、未検証の機器も示してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/budget.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="bell" data-image="../media/moon/owl.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>61 </span>見張りが誘導音に気づかない</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 誘導に失敗する場面を再現し、音源の位置と発生ティックを独立に変えてください。経路と聞こえる限界を記録し、音の到達、振り向き、捕獲を分け、巡回の各段階で無音の場合と比べてください。</p>
+      <a class="related" href="../moonwinder.html#bell">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="eyes" data-image="../media/watch/eyes.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>62 </span>見張りに壁越しに見つかる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 同じ壁の裏から二つの出口へ移動してください。手掛かりと乱数シードを固定し、狙い、マーカー、経路要求、足取りに初めて差が出る時点を探してください。再び見えたときに反応することも確かめてください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/watch/README.md#two-hidden-turns">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="sight" data-image="../media/watch/sight.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>63 </span>見えている標的を見失う</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 同じ遮蔽物で、胸への一本のレイ、格子状の判定、表面上の可視サンプルを比較してください。輪郭が半分見えても完全に見落とした例を記録し、視点を回して警戒状態の変化も数えてください。</p>
+      <a class="related" href="../sight.html#sight">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="suspicion" data-image="../media/watch/suspicion.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>64 </span>隠れたのに発見される</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 直近の直接観測と最初の警報の時刻を記録してください。検査のタイミングをずらし、警報時の再確認と扉の動きに応じた更新を比べてください。見落としとレイ判定の最大負荷を示してください。</p>
+      <a class="related" href="../sight.html#timing">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="reset" data-image="../media/watch/reset.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>65 </span>再スタート後にNPCが勝手に動く</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 経路の計算結果がリセット後に届くようにし、要求、応答、経路の適用、リセット後の移動を記録してください。古い応答を破棄しても新しい目標には向かえることを確認してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/watch/moving.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="chase" data-image="../media/watch/chase.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>66 </span>仲間が何度も引き返す</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 移動中の目標を追う経路計算を遅らせてください。取り消し、距離のしきい値、再探索、移動区間の衝突を調べながらの合流を比べ、反転回数、追いつく時間、障害物のすり抜けを測ってください。</p>
+      <a class="related" href="../sight.html#pursuit">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="wager" data-image="../media/tea/ticket.webp" data-topic="選択と結果">
+      <h2 tabindex="-1"><span>67 </span>選択が当てずっぽうになる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 勘に頼りやすい選択を一つ見つけてください。確定時に選べる手とプレイヤーが得られる情報を比べてください。手掛かりを一つ足して試し、ヒントなしでも二つの結果を再現してください。</p>
+      <a class="related" href="../teahouse/#order">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="shortage" data-image="../media/tea/yuja.webp" data-topic="選択と結果">
+      <h2 tabindex="-1"><span>68 </span>製作後に次の作業ができない</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 製作や購入で次の作業が止まる場面を再現してください。残りの品を取り合う最小の作業の組を見つけ、支払い前に不足を表示してください。別の選択と払い戻しも試してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/inventory.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="practice" data-image="../media/tea/bloom.webp" data-topic="選択と結果">
+      <h2 tabindex="-1"><span>69 </span>二つの注文が同じに見える</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 似た注文や目標を二つ選び、重要な違いを一か所、色に頼らず一目で分かるようにしてください。長い文言、狭い画面、素早い切り替えを試してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/clarity.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="tactic" data-image="../media/tea/ticket.webp" data-topic="選択と結果">
+      <h2 tabindex="-1"><span>70 </span>無効な項目が使えそうに見える</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 有効に見える無効な操作を探してください。利用条件を変えず、タッチ、キーボード、コントローラーで使えない理由が分かるようにし、使えるようになると表示とフォーカスが更新されるか確認してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/menus.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="promise" data-image="../media/tea/stamp.webp" data-topic="選択と結果">
+      <h2 tabindex="-1"><span>71 </span>以前の選択が伝わらない</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 既存の二つの分岐を後の場面で比べてください。物語は変えず、台詞、小物、日誌のどれか一つで以前の選択を伝えてください。取り消し、再プレイ、選択記録のない古いセーブも試してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/stories.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="invite" data-image="../media/line/gear.webp" data-topic="選択と結果">
+      <h2 tabindex="-1"><span>72 </span>リンクでセーブが上書きされる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 未完了のステージで招待やリプレイのリンクを開いてください。承諾と取り消しを再読み込み、同じリンク、無効なIDで比較し、新規開始を確定するまでは古いチェックポイントを残してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/history.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="switch" data-image="../media/tea/switch.webp" data-topic="アクセシビリティ">
+      <h2 tabindex="-1"><span>73 </span>スイッチ一つで最後まで遊ぶ</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 主要な進行をボタン一つで遊べるようにしてください。失敗、取り消し、設定変更、最後の画面まで含め、長押しやフォーカスが外れる場合を試してください。模擬入力で確認済みの範囲と人による検証が必要な点を示してください。</p>
+      <a class="related" href="../tea/?scan&amp;still">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="large" data-image="../media/tea/ticket.webp" data-topic="アクセシビリティ">
+      <h2 tabindex="-1"><span>74 </span>ラベルの一部が切れる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 最小対応画面で文字を大きくし、長い翻訳を試してください。混み合った画面を一つ選び、現在値、変更の結果、戻り方がまとまって見えるように再配置し、キーボードとタッチを確認してください。</p>
+      <a class="related" href="../tea/?read&amp;still">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="paperink" data-image="../media/tea/switch.webp" data-topic="アクセシビリティ">
+      <h2 tabindex="-1"><span>75 </span>背景が動くと文字が消える</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 動く背景が指示を隠す瞬間を探し、できれば文字の線の真後ろを測ってください。同じカメラ時刻で局所的な修正を二つ比べ、未編集の場面と無効状態のボタンも再確認してください。</p>
+      <a class="related" href="../teahouse/#ink">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="reader" data-image="../media/tea/stamp.webp" data-topic="アクセシビリティ">
+      <h2 tabindex="-1"><span>76 </span>読む前にメニューが進む</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 最長のメッセージを使い、スクロール、スキップ、再開を追ってください。今の操作方法で読む速さを自分で決められるようにし、設定を開いたとき、戻ったとき、最終行を終えたときのフォーカスを調べてください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/switch.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="quiet" data-image="../media/tea/bloom.webp" data-topic="アクセシビリティ">
+      <h2 tabindex="-1"><span>77 </span>画面の動きが激しすぎる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 既存の演出を一つ選び、動きを減らす設定に対応してください。カメラを止めたり遷移を飛ばしたりしても判断と合図を残し、消音状態で動作中の切り替え、一時停止、やり直しを試してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/access.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="words" data-image="../media/line/moon.webp" data-topic="アクセシビリティ">
+      <h2 tabindex="-1"><span>78 </span>警告が音だけで伝わる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 時間制限のある警告を消音で再現してください。種類、緊急度、必要に応じて方向を伝え、行動に残された時間、字幕の重なり、遮蔽物の裏での挙動を比べてください。</p>
+      <a class="related" href="../echo.html">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="seating" data-image="../media/tea/yuja.webp" data-topic="3Dの動き">
+      <h2 tabindex="-1"><span>79 </span>小物が皿から浮く</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 曲面に小物を置き、ピボットに基づく配置と三角形との接触に合わせた配置を比べてください。低い角度から接点を見せ、書き出したメッシュ、簡略化したLOD、傾いて倒れる可能性も確認してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/placement.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="jet" data-image="../media/tea/drop.webp" data-topic="3Dの動き">
+      <h2 tabindex="-1"><span>80 </span>注いだ液体に重さがない</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 動くエフェクトを出た瞬間から衝突まで追い、見える軌跡、音、受け取る量のタイミングを一致させてください。一時停止、スロー再生、外れた場合、スキップを試し、二重に支払われないようにしてください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/pouring.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="fold" data-image="../reed/stills/wing-after.webp" data-topic="3Dの動き">
+      <h2 tabindex="-1"><span>81 </span>変形する表面が黒くなる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 変形する物体の書き出し後に、元の環境と読み込み先で同じ時刻の位置と法線を比べてください。必要なら基準ポーズを変え、最も近い視点、キーの間の二時点、処理コストを確認してください。</p>
+      <a class="related" href="../reed/model.ja.html#poses">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="joints" data-image="../media/line/gear.webp" data-topic="3Dの動き">
+      <h2 tabindex="-1"><span>82 </span>つないだ部品が離れる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 接触を保ちながら剛体アニメーションのキーを減らしてください。すべてのキー、自動削減、少数の重要なイベントを保護した場合を読み込み先で比較し、最大の隙間と該当フレームを報告してください。</p>
+      <a class="related" href="../bench/?camera=piston">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="flare" data-image="../media/tea/bloom.webp" data-topic="3Dの動き">
+      <h2 tabindex="-1"><span>83 </span>光沢で動作が見えない</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 最も目立つマテリアルについて色、粗さ、法線の細部、反射を分けて調べてください。露出を固定し、プレイ距離、動いている場面、別の照明で比較してください。</p>
+      <a class="related" href="../tea/?inspect&amp;compare">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="warmup" data-image="../media/tea/switch.webp" data-topic="3Dの動き">
+      <h2 tabindex="-1"><span>84 </span>最初の一回だけカクつく</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 引っかかる動作を初回と二回目で記録してください。最も長いフレームの前後でゲーム、UI、描画の処理を追い、原因候補を二つ切り分け、フレーム時間に加えて起動時間とメモリ負荷を示してください。</p>
+      <a class="related" href="../teahouse/#timing">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="swing" data-image="../media/impact/chord.webp" data-topic="戦闘判定">
+      <h2 tabindex="-1"><span>85 </span>速く振ると攻撃が抜ける</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 一つの攻撃を二通りの判定頻度と開始位相で再生してください。判定形状と実際の武器を重ね、見逃した接触と旋回内側の誤判定を数えてください。安全な回避を保つ最も軽い修正を提案してください。</p>
+      <a class="related" href="../arc/">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="dodge" data-image="../media/impact/above.webp" data-topic="戦闘判定">
+      <h2 tabindex="-1"><span>86 </span>避けたのにダメージを受ける</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 武器のすぐ外を通る回避を記録してください。高さの違いも含め、広域判定の候補と確定した接触を比べてください。ぎりぎりの命中と空振り、無敵終了直後のティックを試してください。</p>
+      <a class="related" href="../arc/?case=1438">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="double" data-image="../media/impact/pivot.webp" data-topic="戦闘判定">
+      <h2 tabindex="-1"><span>87 </span>一撃で二度当たる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 一回のダメージ区間で攻撃、対象、部位、時刻を記録してください。判定候補の順番を逆にし、二つ目のコライダーを追加して、キャンセル後も再生してください。意図した連続ヒットは保ってください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/strike.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="graze" data-image="../media/impact/macro.webp" data-topic="戦闘判定">
+      <h2 tabindex="-1"><span>88 </span>読み込み後にかすり判定が変わる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 読み込み先のエンジンでかする攻撃を再現してください。元のポーズと衝突判定に届く値を比較し、入力の丸めと判定そのものの差を分け、確定できない時間帯は明示してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/space.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="many" data-image="../media/impact/angle.webp" data-topic="戦闘判定">
+      <h2 tabindex="-1"><span>89 </span>大人数の戦闘で止まる</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 広い場所と狭い場所で少人数と大人数を相手に一振りずつ測ってください。直接判定と双方の動きを含む絞り込みを比べ、失った命中、残った候補、準備時間、総時間を記録してください。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/crowd.md">ガイドを読む<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article>
+    <article id="parry" data-image="../media/impact/tile.webp" data-topic="戦闘判定">
+      <h2 tabindex="-1"><span>90 </span>遅いガードでも間に合う</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 一つの攻撃に対して接触直前、接触時、直後に防御を開始し、命中、受け流し、判定保留を記録してください。遅い防御が既に受けたダメージを消せないことを確認し、境界でのキャンセルも試してください。</p>
+      <a class="related" href="../arc/#parry">デモを開く<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 一覧を見る</a>
+    </article></div>
+      <div class="enhance tools">
+        <button id="copy" data-done="コピーしました" data-manual="テキストを選択しました。端末のコピー機能を使ってください。"><svg aria-hidden="true" width="20" height="20"><use href="#g-copy"/></svg><svg aria-hidden="true" width="20" height="20"><use href="#g-check"/></svg><span>依頼文をコピー</span></button>
+        <button id="share" data-done="リンクをコピーしました" aria-label="リンクをコピー" title="リンクをコピー"><svg aria-hidden="true" width="20" height="20"><use href="#g-link"/></svg><svg aria-hidden="true" width="20" height="20"><use href="#g-check"/></svg></button>
+        <div id="action"></div>
+      </div>
+      <div role="status" class="enhance" id="note"></div>
+      <input readonly hidden id="url" aria-label="リンクをコピー">
+      <a class="browse" href="#list">一覧を見る <svg aria-hidden="true" width="20" height="20"><use href="#g-down"/></svg></a>
+    </div>
+    <p class="sr" id="announce" role="status"></p>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Realism Labを導入したプロジェクトで使える依頼文です。場面や入力機器、目標フレームレートは自分のゲームに合わせて書き換えてください。</p>
+  <a id="source" href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/ja/PROMPTS.md">GitHubで読む <svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+</footer>
+</body>
+</html>

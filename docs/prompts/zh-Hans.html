@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>游戏开发提示词 · Realism Lab</title>
+  <meta name="description" content="在已安装 Realism Lab 的游戏项目中使用以下提示词。可以根据自己的游戏修改场景、输入设备和目标帧率。">
+  <meta name="theme-color" content="#10110f">
+  <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/reed/stills/realism-lab.jpg">
+  <link rel="icon" href="../mark.svg">
+  <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html">
+  <link rel="alternate" hreflang="en" href="https://dlcksghl159.github.io/realism-lab/prompts/index.html">
+  <link rel="alternate" hreflang="ko" href="https://dlcksghl159.github.io/realism-lab/prompts/ko.html">
+  <link rel="alternate" hreflang="ja" href="https://dlcksghl159.github.io/realism-lab/prompts/ja.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://dlcksghl159.github.io/realism-lab/prompts/zh-Hant.html">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="g-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+  <symbol id="g-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="g-out" viewBox="0 0 24 24"><path d="m5 19 14-14M6 5h13v13"/></symbol>
+  <symbol id="g-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V5a2 2 0 0 1 2-2h10v1"/></symbol>
+  <symbol id="g-check" viewBox="0 0 24 24"><path d="m4 12 5 5L21 5"/></symbol>
+  <symbol id="g-mag" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="g-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="g-locale" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+  <symbol id="g-link" viewBox="0 0 24 24"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3M7 10l-3 3a5 5 0 0 0 7 7l3-3m-6-1 8-8"/></symbol>
+</svg>
+<a class="skip" href="#view">跳到提示词</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../"><img src="../mark.svg" width="31" height="31" alt="">Realism Lab</a>
+    <details id="lang">
+      <summary aria-label="语言 · 简体中文"><svg aria-hidden="true" width="20" height="20"><use href="#g-locale"/></svg><span>简体中文</span><b>简中</b><svg aria-hidden="true" width="20" height="20"><use href="#g-down"/></svg></summary>
+      <nav aria-label="语言"><a lang="en" hreflang="en" href="index.html">English</a>
+        <a lang="ko" hreflang="ko" href="ko.html">한국어</a>
+        <a lang="ja" hreflang="ja" href="ja.html">日本語</a>
+        <a lang="zh-Hans" hreflang="zh-Hans" href="zh-Hans.html" aria-current="page">简体中文</a>
+        <a lang="zh-Hant" hreflang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav>
+    </details>
+    <a class="install" href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/zh-Hans/README.md#install">安装技能 <svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+  </div>
+</header>
+<main class="wrap">
+  <div id="list">
+    <h1>游戏开发提示词</h1>
+    <div class="enhance" role="search" aria-label="搜索">
+      <div class="searchbox">
+        <svg aria-hidden="true" width="20" height="20"><use href="#g-mag"/></svg><input type="search" id="q" placeholder="搜索 90 条提示词" aria-label="搜索 90 条提示词" autocomplete="off" spellcheck="false" maxlength="150">
+        <button id="clear" aria-label="清空搜索" hidden><svg aria-hidden="true" width="20" height="20"><use href="#g-close"/></svg></button>
+      </div>
+      <div class="topics">
+        <label><select id="topic" aria-label="选择主题"><option value="">所有主题</option><option value="design">从这里开始</option><option value="paper">2D 与精灵</option><option value="yard">解谜</option><option value="play">操作与反馈</option><option value="ui">镜头与界面</option><option value="world">3D 场景</option><option value="turn">瞄准</option><option value="sound">声音</option><option value="capture">摄影与剪辑</option><option value="graphics">渲染</option><option value="npc">NPC</option><option value="choices">选择与结果</option><option value="access">无障碍</option><option value="motion">3D 动画</option><option value="combat">战斗判定</option></select><svg aria-hidden="true" width="20" height="20"><use href="#g-down"/></svg></label>
+        <button id="jump" aria-expanded="false" aria-controls="choices"><span>浏览目录</span><svg aria-hidden="true" width="20" height="20"><use href="#g-down"/></svg></button>
+        <span role="status" data-label="搜索结果" id="count"></span>
+      </div>
+    </div>
+    <nav id="choices" aria-label="选择提示词">
+      <ol><li><a class="item" href="#prototype" data-group="design"><span>01</span>打磨一个瞬间<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#look" data-group="design"><span>02</span>确定美术方向<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#screen" data-group="design"><span>03</span>设计第一个操作界面<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#tutorial" data-group="design"><span>04</span>教会一个动作<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#pair" data-group="design"><span>05</span>看不清队友在做什么<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#speed" data-group="design"><span>06</span>转弯时来不及反应<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#snap" data-group="paper"><span>07</span>镜头平移时精灵抖动<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#edge" data-group="paper"><span>08</span>在屋顶边缘起跳失败<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#stamp" data-group="paper"><span>09</span>拾取物和天空融为一体<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#tiles" data-group="paper"><span>10</span>地图瓦片之间有细缝<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#attachment" data-group="paper"><span>11</span>挂件跟不上角色<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#hint" data-group="paper"><span>12</span>触控按钮挡住落点<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#first" data-group="yard"><span>13</span>提示挡住了下一步<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#target" data-group="yard"><span>14</span>点到了旁边的物品<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#costs" data-group="yard"><span>15</span>目标太小点不中<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#markers" data-group="yard"><span>16</span>动作太快漏了音效<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#undo" data-group="yard"><span>17</span>撤销后重复发奖励<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#rails" data-group="yard"><span>18</span>车轮在弯道上打滑<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#controls" data-group="play"><span>19</span>按了跳跃却没跳<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#interrupt" data-group="play"><span>20</span>两条警告互相遮挡<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#interaction" data-group="play"><span>21</span>提示失败却执行成功<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#bindings" data-group="play"><span>22</span>改键后操作失灵<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#deck" data-group="play"><span>23</span>在移动平台上滑落<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#loop" data-group="play"><span>24</span>重试后不知道目标是什么<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#framing" data-group="ui"><span>25</span>道具挡住了角色<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#camera" data-group="ui"><span>26</span>镜头穿墙<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#readability" data-group="ui"><span>27</span>阳光下看不清 HUD<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#marker" data-group="ui"><span>28</span>标记盖住了角色<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#glyph" data-group="ui"><span>29</span>小字模糊<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#focus" data-group="ui"><span>30</span>困在菜单里<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#hinge" data-group="world"><span>31</span>护甲在动作中途穿模<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#gait" data-group="world"><span>32</span>转身时脚底打滑<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#contact" data-group="world"><span>33</span>物体悬在地面上<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#surface" data-group="world"><span>34</span>金属看起来像塑料<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#budget" data-group="world"><span>35</span>远处轮廓突然跳变<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#skyline" data-group="world"><span>36</span>远景天际线变形<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#deadzone" data-group="turn"><span>37</span>轻推摇杆时斜向输入消失<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#aimzoom" data-group="turn"><span>38</span>开镜后瞄不准<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#delta" data-group="turn"><span>39</span>鼠标转向角度受帧率影响<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#pinch" data-group="turn"><span>40</span>双指缩放时目标滑走<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#catchup" data-group="turn"><span>41</span>卡一下镜头就转过头<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#railaim" data-group="turn"><span>42</span>走窄路时摇杆容易偏<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#doorway" data-group="sound"><span>43</span>声音像是穿墙传来<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#sync" data-group="sound"><span>44</span>水花声比画面早<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#cue" data-group="sound"><span>45</span>漏了一声脚步<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#caption" data-group="sound"><span>46</span>给声音提示加字幕<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#doorloop" data-group="sound"><span>47</span>嗡嗡声忽左忽右<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#cutcue" data-group="sound"><span>48</span>切镜头时重复播放音效<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#expose" data-group="capture"><span>49</span>保存按下快门的瞬间<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#pupil" data-group="capture"><span>50</span>保持主体清晰<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#stroke" data-group="capture"><span>51</span>翅膀看起来停住了<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#spray" data-group="capture"><span>52</span>水滴悬在空中<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#join" data-group="capture"><span>53</span>镜头切换时画面跳动<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#carriers" data-group="capture"><span>54</span>模型导出后折叠变形<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#mirror" data-group="graphics"><span>55</span>反射像画在表面上<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#bounce" data-group="graphics"><span>56</span>房间缺少层次<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#water" data-group="graphics"><span>57</span>水面倒影不对<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#trees" data-group="graphics"><span>58</span>移动时树叶闪烁<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#history" data-group="graphics"><span>59</span>移动的物体留下拖影<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#cost" data-group="graphics"><span>60</span>特效简化后还是慢<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#bell" data-group="npc"><span>61</span>守卫没听见诱饵<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#eyes" data-group="npc"><span>62</span>守卫能透过墙看见我<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#sight" data-group="npc"><span>63</span>明明看得见却丢失目标<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#suspicion" data-group="npc"><span>64</span>躲进掩体后还是被发现<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#reset" data-group="npc"><span>65</span>重启后 NPC 自己动了<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#chase" data-group="npc"><span>66</span>同伴总是回头<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#wager" data-group="choices"><span>67</span>做选择时只能靠猜<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#shortage" data-group="choices"><span>68</span>制作物品后无法继续任务<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#practice" data-group="choices"><span>69</span>两份订单看起来一模一样<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#tactic" data-group="choices"><span>70</span>禁用的选项看起来能点<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#promise" data-group="choices"><span>71</span>之前的选择没有留下痕迹<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#invite" data-group="choices"><span>72</span>打开链接覆盖了存档<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#switch" data-group="access"><span>73</span>用一个开关玩到底<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#large" data-group="access"><span>74</span>文字被截断<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#paperink" data-group="access"><span>75</span>背景移动时看不清文字<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#reader" data-group="access"><span>76</span>菜单翻页太快<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#quiet" data-group="access"><span>77</span>画面晃动太多<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#words" data-group="access"><span>78</span>关掉声音就错过警告<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#seating" data-group="motion"><span>79</span>道具浮在盘子上方<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#jet" data-group="motion"><span>80</span>倒水时没有重量感<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#fold" data-group="motion"><span>81</span>模型动起来时表面发黑<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#joints" data-group="motion"><span>82</span>连接的部件逐渐分离<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#flare" data-group="motion"><span>83</span>高光盖住了动作<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#warmup" data-group="motion"><span>84</span>动画只在第一次播放时卡顿<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#swing" data-group="combat"><span>85</span>挥得太快就打不中<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#dodge" data-group="combat"><span>86</span>已经闪开却受到伤害<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#double" data-group="combat"><span>87</span>一次攻击造成两次伤害<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#graze" data-group="combat"><span>88</span>导入后擦边判定变了<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#many" data-group="combat"><span>89</span>多人战斗卡顿<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#parry" data-group="combat"><span>90</span>格挡晚了也能挡住<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li></ol>
+    </nav>
+    <div id="empty" hidden>没有匹配的提示词，请换个说法再试。 <button id="show">显示全部</button></div>
+  </div>
+  <section id="view" tabindex="-1" aria-label="浏览目录">
+    <div class="photo enhance">
+      <img id="still" alt="" width="1280" height="640">
+      <div class="ribbon">
+        <span id="position"></span><span id="category"></span>
+        <button id="prev" aria-label="上一条"><svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></button>
+        <button id="next" aria-label="下一条"><svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="reading">
+      <div id="pages"><article id="prototype" data-image="../media/line/crossing.webp" data-topic="从这里开始">
+      <h2 tabindex="-1"><span>01 </span>打磨一个瞬间</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 选一个游戏动作，保留现有规则和美术风格。按实际游玩速度检查，找出画面、操作或反馈最先出问题的地方。只改一处，用同一机位比较前后效果，再试一次突然反向。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/polish.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="look" data-image="../media/line/mill.webp" data-topic="从这里开始">
+      <h2 tabindex="-1"><span>02 </span>确定美术方向</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 为初次相遇的场景设计两种视觉方案。打开 HUD，用实际游玩距离比较。选一个方案，继续演示移动、失败和重试。再找一个另一种方案更清楚的反例。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/direction.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="screen" data-image="../media/line/inspector.webp" data-topic="从这里开始">
+      <h2 tabindex="-1"><span>03 </span>设计第一个操作界面</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 制作游戏中第一个能操作的界面，说明可以选什么、要付出什么代价。检查焦点、长文本、单手操作和遇到不可用选项时的返回路径。用支持的最小屏幕尺寸截图。</p>
+      <a class="related" href="../frame/">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="tutorial" data-image="../media/line/rail.webp" data-topic="从这里开始">
+      <h2 tabindex="-1"><span>04 </span>教会一个动作</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 通过关卡布局教会一个动作。换一个陌生的场景，去掉提示，尝试不用这个动作通关。再给出一份简短的新人试玩验证方案。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/teaching.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="pair" data-image="../media/line/exchange.webp" data-topic="从这里开始">
+      <h2 tabindex="-1"><span>05 </span>看不清队友在做什么</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在合作游戏中关闭语音，分别从双方视角回放物品交接。中途打断一次，展示打断前、打断时和打断后物品在谁手上。保留现有规则，标出哪些环节需要两人实测。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/genres.md#cooperative-and-online-play">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="speed" data-image="../media/route/crossing.webp" data-topic="从这里开始">
+      <h2 tabindex="-1"><span>06 </span>转弯时来不及反应</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 保留赛道和车辆操控，标出最早看见出口的位置和最后能刹住的点。只改一项镜头设置，用两种速度比较，再试前方有对手和减小镜头倾斜的情况。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/genres.md#racing-and-vehicles">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="snap" data-image="../media/line/pixel.webp" data-topic="2D 与精灵">
+      <h2 tabindex="-1"><span>07 </span>镜头平移时精灵抖动</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 复现精灵抖动。找一只脚在屏幕上应该静止的片段，比较分别对世界坐标取整和减去镜头位置后再取整。测试负坐标、慢速平移和窗口大小变化。</p>
+      <a class="related" href="../pixel/#study">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="edge" data-image="../media/line/pixel.webp" data-topic="2D 与精灵">
+      <h2 tabindex="-1"><span>08 </span>在屋顶边缘起跳失败</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在最难跳过的间隙比较短按和长按。标出能成功起跳的时间窗口，从静止和全速两种状态测试窗口两端。说明每条提示预设了哪些输入条件。</p>
+      <a class="related" href="../pixel/?auto&amp;full&amp;marks&amp;pace=.7">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="stamp" data-image="../media/line/inspector.webp" data-topic="2D 与精灵">
+      <h2 tabindex="-1"><span>09 </span>拾取物和天空融为一体</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 把拾取物放在最亮的一帧上，比较无描边和两种描边宽度。测试原尺寸与半尺寸，说明测得的对比度能解释什么，还有什么需要玩家确认。</p>
+      <a class="related" href="../frame/">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="tiles" data-image="../media/line/creek.webp" data-topic="2D 与精灵">
+      <h2 tabindex="-1"><span>10 </span>地图瓦片之间有细缝</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 跟踪一条接缝，依次检查瓦片绘制、图集边界和最终显示比例。测试负世界坐标和最小缩放倍率，保留碰撞网格，指出缝隙最早出现在哪一步。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/pixels.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="attachment" data-image="../media/line/pixel.webp" data-topic="2D 与精灵">
+      <h2 tabindex="-1"><span>11 </span>挂件跟不上角色</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 给每个精灵姿势设置带名称的挂点，挂上配件。用两种缩放倍率比较走路、转身、落地和镜像帧，标出偏离预期最远的时刻。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/pixels.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="hint" data-image="../media/line/courier.webp" data-topic="2D 与精灵">
+      <h2 tabindex="-1"><span>12 </span>触控按钮挡住落点</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 调整触控布局，让下一个落点清晰可见。交换两根手指的按下顺序，测试触摸取消、跳跃中调整窗口大小，以及按住按钮恢复游戏。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/controls.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="first" data-image="../media/line/rail.webp" data-topic="解谜">
+      <h2 tabindex="-1"><span>13 </span>提示挡住了下一步</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 保留谜题解法和难度，回放前两步。找出提示盖住发生变化的格子或出现太晚的时刻。只改一处进行比较，再关闭提示复测。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/puzzles.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="target" data-image="../media/line/pick.webp" data-topic="解谜">
+      <h2 tabindex="-1"><span>14 </span>点到了旁边的物品</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在最密集的布局上回放点中、稍微偏离和故意点空隙三种操作。分开统计误触和无响应，调换候选项检查顺序，再改变误选的代价进行比较。</p>
+      <a class="related" href="../pick/">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="costs" data-image="../media/line/crossing.webp" data-topic="解谜">
+      <h2 tabindex="-1"><span>15 </span>目标太小点不中</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 对同一动作，在相同偏移下测试物体本身的范围和扩大后的点击区域。分别统计正确选择、选错和落空，找出误触代价增大到什么程度时结论会反转。</p>
+      <a class="related" href="../orchard/#study">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="markers" data-image="../media/line/gear.webp" data-topic="解谜">
+      <h2 tabindex="-1"><span>16 </span>动作太快漏了音效</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 让动作音效在帧延迟和播放速度变化时仍然恰好触发一次。比较修改前后的事件记录，覆盖跳转、恢复播放和动画中断。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/events.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="undo" data-image="../media/line/mill.webp" data-topic="解谜">
+      <h2 tabindex="-1"><span>17 </span>撤销后重复发奖励</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 给一次真实操作加入撤销和重做。动画中途打断，撤销后改走另一条路径，再从检查点重启。核对棋盘、货币、回合计数和一次性效果。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/history.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="rails" data-image="../media/line/gear.webp" data-topic="解谜">
+      <h2 tabindex="-1"><span>18 </span>车轮在弯道上打滑</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在最急的弯道跟踪前后车轴和连杆。测量高速行驶时的滑移和接触，再倒车通过接缝。分别检查可见网格和碰撞代理。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/miniatures.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="controls" data-image="../media/route/crossing.webp" data-topic="操作与反馈">
+      <h2 tabindex="-1"><span>19 </span>按了跳跃却没跳</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 复现漏跳。在 30、60 和 120 Hz 下测试短按，然后延迟输入送达。只修一处，对比修复前后漏跳、晚跳和意外起跳的情况。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/handling.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="interrupt" data-image="../media/moon/run.webp" data-topic="操作与反馈">
+      <h2 tabindex="-1"><span>20 </span>两条警告互相遮挡</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在最小屏幕上开启字幕和大字号，同时触发两条警告，让紧急操作保持可读。测试较长的按键名、手指遮挡和中途打断，记录隐藏的文字、重叠和反应时间。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/navigation.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="interaction" data-image="../media/harbor/transfer.webp" data-topic="操作与反馈">
+      <h2 tabindex="-1"><span>21 </span>提示失败却执行成功</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 跟踪落地前一刻按下的使用键，直到输入有效的最后一个逻辑帧。统计互相矛盾的提示和暂停后误执行的次数。告诉我真正错过一次会损失多少时间。</p>
+      <a class="related" href="../farwater.html?station=0&amp;press=-3#timing">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="bindings" data-image="../media/harbor/crossing.webp" data-topic="操作与反馈">
+      <h2 tabindex="-1"><span>22 </span>改键后操作失灵</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 测试按键冲突、取消修改、重置和设备重连。同步更新实际的按键提示，确认菜单中的按键不会触发游戏里的动作。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/controls.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="deck" data-image="../media/harbor/shore-b.webp" data-topic="操作与反馈">
+      <h2 tabindex="-1"><span>23 </span>在移动平台上滑落</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 从移动平台直走下去，再从边缘跳出去。改变逻辑更新频率并加入转弯，比较支撑状态、相对漂移、离开速度和落地位置。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/landing/transfer.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="loop" data-image="../media/play/bar.webp" data-topic="操作与反馈">
+      <h2 tabindex="-1"><span>24 </span>重试后不知道目标是什么</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 回放成功、失败和结果提示中途重试的情况。检查目标、结果和下一步操作何时能看清。修复一处残留的旧提示，保持检查点和奖励规则不变。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/feedback.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="framing" data-image="../media/moon/frame-blocked45.webp" data-topic="镜头与界面">
+      <h2 tabindex="-1"><span>25 </span>道具挡住了角色</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在横屏和竖屏下让角色轮廓经过最近的遮挡物。比较中心射线和边缘可见性，调整构图后测量能提前多久看到前方，检查第一次出现遮挡的画面。</p>
+      <a class="related" href="../moonwinder.html?pair=camera#compare">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="camera" data-image="../media/route/pairs/pan-78.webp" data-topic="镜头与界面">
+      <h2 tabindex="-1"><span>26 </span>镜头穿墙</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 记录内墙角、低矮门洞和贴墙转身。比较中心射线和相机体积扫掠检测。统计画面角落穿墙的次数，测量镜头恢复正常距离所需的时间。</p>
+      <a class="related" href="../dispatch.html?pan=78#camera">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="readability" data-image="../media/route/backed.webp" data-topic="镜头与界面">
+      <h2 tabindex="-1"><span>27 </span>阳光下看不清 HUD</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在明暗两种场景检查 HUD。手机尺寸、文字放大到 200% 和去色显示时，都要能看清一个动作和一个目标。保留键盘和触控操作。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/wayfinding.md#can-the-words-survive-the-light">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="marker" data-image="../media/harbor/marker-a.webp" data-topic="镜头与界面">
+      <h2 tabindex="-1"><span>28 </span>标记盖住了角色</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 回放一次跳跃和急转，让路径标记避开角色和操作按钮。统计重叠、隐藏的帧数和突然移动的次数，展示最不自然的一次过渡。</p>
+      <a class="related" href="../dispatch.html?mark=130#marker">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="glyph" data-image="../media/harbor/crossing.webp" data-topic="镜头与界面">
+      <h2 tabindex="-1"><span>29 </span>小字模糊</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在两种像素密度下，分别截取横屏和竖屏中最小的按键提示。固定显示尺寸，比较字体栅格化方式。展示变清晰和变差的情况，改键后再检查文字是否放得下。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/type.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="focus" data-image="../media/moon/desk.webp" data-topic="镜头与界面">
+      <h2 tabindex="-1"><span>30 </span>困在菜单里</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 只用手柄完成设置流程。返回时恢复焦点，断连后允许另一台设备接管。确认关闭菜单的输入不会触发游戏内的动作。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/menus.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="hinge" data-image="../media/moon/open.webp" data-topic="3D 场景">
+      <h2 tabindex="-1"><span>31 </span>护甲在动作中途穿模</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 检查一件有关节的部件在完整周期中的间隙，包括导入后的中间姿势和返回过程。标明单位，保持轮廓不变，只改一处后复查最近的关节。</p>
+      <a class="related" href="../moonwinder.html?pair=hinge#compare">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="gait" data-image="../media/harbor/boots-b.webp" data-topic="3D 场景">
+      <h2 tabindex="-1"><span>32 </span>转身时脚底打滑</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在移动平台上比较按速度匹配步幅和锁定支撑脚。测量直走和转弯时相对平台的滑移，检查脚尖离地、迈出边缘和膝盖完全伸直的瞬间。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/gait.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="contact" data-image="../media/ground/mesh-lit.webp" data-topic="3D 场景">
+      <h2 tabindex="-1"><span>33 </span>物体悬在地面上</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 找一个悬空或陷地的道具，旋转一周，测量它与支撑面的有符号距离。调整阴影前先试贴合形状的支撑判定，展示误差最大的姿势。</p>
+      <a class="related" href="../ground.html">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="surface" data-image="../media/desk-mapped-sm.webp" data-topic="3D 场景">
+      <h2 tabindex="-1"><span>34 </span>金属看起来像塑料</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 检查一件主要道具的材质。固定镜头、曝光和灯光，单独改一个通道并截图对比，再从接近掠射的角度检查一次。</p>
+      <a class="related" href="../lab.html?scene=desk#compare">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="budget" data-image="../media/play/triangles.webp" data-topic="3D 场景">
+      <h2 tabindex="-1"><span>35 </span>远处轮廓突然跳变</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 沿同一条相机路线比较两级网格。检查最明显的轮廓差异和一个接触点，保持三角形数量上限不变。修改后换个角度复测。</p>
+      <a class="related" href="../mesh.html">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="skyline" data-image="../media/harbor/basin.webp" data-topic="3D 场景">
+      <h2 tabindex="-1"><span>36 </span>远景天际线变形</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 固定地形三角形数量，从落地点和两个新视点比较天际线。另行测量可行走表面的误差，再决定采用哪套网格。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/ridge.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="deadzone" data-image="../media/court/rigid.webp" data-topic="瞄准">
+      <h2 tabindex="-1"><span>37 </span>轻推摇杆时斜向输入消失</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 测量摇杆静止时的漂移。在我的游戏里用同一条输入轨迹比较圆形死区和逐轴死区。统计漏掉的转向，标出有意斜推时方向最先偏离的位置。</p>
+      <a class="related" href="../look/">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="aimzoom" data-image="../media/moon/focus.webp" data-topic="瞄准">
+      <h2 tabindex="-1"><span>38 </span>开镜后瞄不准</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在最宽和最窄的视野下比较两种灵敏度规则。测试准星附近的微调和朝同一世界目标快速转身。在修改默认值之前，展示两种方案各自的得失。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#choose-a-zoom-rule">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="delta" data-image="../media/court/courtyard.webp" data-topic="瞄准">
+      <h2 tabindex="-1"><span>39 </span>鼠标转向角度受帧率影响</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 分别记录鼠标位移和摇杆采样。在两种渲染频率下复现同一次转身，插入一个长帧。检查总角度、单步最大转角、暂停时的输入和窗口恢复焦点后的第一次转向。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#name-the-unit-before-tuning-the-value">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="pinch" data-image="../media/moon/clear.webp" data-topic="瞄准">
+      <h2 tabindex="-1"><span>40 </span>双指缩放时目标滑走</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 移动双指并缩放时，让指间始终对准同一物体。测试第二根手指落在控件附近、触摸取消、窗口大小变化和缩放上限，检查剩下一根手指会不会误触滑动。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#keep-the-center-of-a-pinch-still">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="catchup" data-image="../media/route/relay.webp" data-topic="瞄准">
+      <h2 tabindex="-1"><span>41 </span>卡一下镜头就转过头</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 让游戏在绘制一帧前先执行三次逻辑更新，在间隔中瞄准。统计输入被应用了几次，记录实际执行动作时的方向，核对准星是否一致。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/look/">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="railaim" data-image="../media/line/arrival.webp" data-topic="瞄准">
+      <h2 tabindex="-1"><span>42 </span>走窄路时摇杆容易偏</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 用相同的原始输入，在窄路行走和镜头微调时比较两条输入曲线。记录偏离边缘的距离和有意做出的最小转角。结果支持时，再把两种操作的设置分开。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#inspect-the-stick-at-three-places">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="doorway" data-image="../media/moon/desk.webp" data-topic="声音">
+      <h2 tabindex="-1"><span>43 </span>声音像是穿墙传来</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在关卡中跟踪从音源到听者的两条路径。移动一扇门，比较听到的方向、增益和字幕。画出传播路线，说明简化了哪些环节。</p>
+      <a class="related" href="../echo.html">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="sync" data-image="../media/reed/dive.webp" data-topic="声音">
+      <h2 tabindex="-1"><span>44 </span>水花声比画面早</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在两种播放速度下测量画面接触和音效开始的时刻。记录事件时间、预定播放的音频采样点和首次可见的帧。单独处理音频硬件延迟。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/sound.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="cue" data-image="../media/court/point.webp" data-topic="声音">
+      <h2 tabindex="-1"><span>45 </span>漏了一声脚步</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 保证卡顿时每个该有的脚步声都只触发一次。覆盖循环边界、暂停、跳转、恰好落在终点和反向播放，展示每个声音的触发记录。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/markers.md#traverse-an-interval">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="caption" data-image="../media/moon/owl.webp" data-topic="声音">
+      <h2 tabindex="-1"><span>46 </span>给声音提示加字幕</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 把一个关键声音转成能指导操作的视觉提示，传达方向和持续时间。在静音、转身和两个事件重叠时测试。确认字幕遵守原有的可见性规则。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/hearing.md#render-and-caption">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="doorloop" data-image="../media/moon/chain.webp" data-topic="声音">
+      <h2 tabindex="-1"><span>47 </span>嗡嗡声忽左忽右</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在两个相似的开口附近稳定听到的音源方向。缓慢经过时统计路径切换次数，再关闭当前路径，测量新路径接管前的延迟。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/hearing.md#keep-a-loop-stable">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="cutcue" data-image="../media/reed/return.webp" data-topic="声音">
+      <h2 tabindex="-1"><span>48 </span>切镜头时重复播放音效</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 把音效对齐到这段改变了播放速度的剪辑。标明源时间、输出帧和音频采样点。分别测试恰好发生在切点的事件，以及从另一个角度重复呈现的事件。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/markers.md#match-a-replay-to-a-new-camera-edit">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="expose" data-image="../reed/stills/shot-2.webp" data-topic="摄影与剪辑">
+      <h2 tabindex="-1"><span>49 </span>保存按下快门的瞬间</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 给游戏加入拍照模式，保存最后一帧已经绘制完成的画面，去掉 HUD。测试按快门时转身、眨眼和窗口缩放。对照展示保存的照片和实际用于评分的视图。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/shutter.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="pupil" data-image="../reed/stills/shot-1.webp" data-topic="摄影与剪辑">
+      <h2 tabindex="-1"><span>50 </span>保持主体清晰</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 制作对焦测试。暗色主体背后放明亮的背景，镜头前放一根细长的遮挡物。固定曝光比较两种光圈，再用竖屏重复。</p>
+      <a class="related" href="../reed/bench.html#lens">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="stroke" data-image="../reed/stills/shot-5.webp" data-topic="摄影与剪辑">
+      <h2 tabindex="-1"><span>51 </span>翅膀看起来停住了</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 用三种帧率和一次长帧测试快速重复动作。跟踪一个可见点在周期中的相位。分别改变时序和着色，在播放过程中比较结果。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/cadence.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="spray" data-image="../reed/stills/shot-4.webp" data-topic="摄影与剪辑">
+      <h2 tabindex="-1"><span>52 </span>水滴悬在空中</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 让特效自然脱离移动的父物体，计入释放点的旋转运动。冻结物体，只移动镜头，检查接触前后粒子相对表面的位置。</p>
+      <a class="related" href="../reed/film.zh-Hans.html#spray">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="join" data-image="../reed/stills/shot-3.webp" data-topic="摄影与剪辑">
+      <h2 tabindex="-1"><span>53 </span>镜头切换时画面跳动</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 选出游戏中最难处理的一次镜头转换，在完全相同的逻辑帧上比较硬切和连续移动。跟踪同一只眼睛或同一个把手，检查能重新操作的第一刻。</p>
+      <a class="related" href="../reed/film.zh-Hans.html#cuts">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="carriers" data-image="../reed/stills/shot-6.webp" data-topic="摄影与剪辑">
+      <h2 tabindex="-1"><span>54 </span>模型导出后折叠变形</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 比较单一变形网格和分组绑定。使用相同的源姿势和变形目标数量上限，在新的时间点采样。展示末端最大误差和翻转的法线，测量文件大小，在目标工具中实际导入。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/carrier.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="mirror" data-image="../media/moon/mirror-coat.webp" data-topic="渲染">
+      <h2 tabindex="-1"><span>55 </span>反射像画在表面上</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 固定粗糙度、灯光和镜头，在接触点与翘起的边缘比较远处的反射探针和局部反射。检查效果变差的角度、画面外的物体和每帧开销。</p>
+      <a class="related" href="../moonwinder.html?pair=mirror#compare">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="bounce" data-image="../media/lens/table-b-full-16.webp" data-topic="渲染">
+      <h2 tabindex="-1"><span>56 </span>房间缺少层次</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 比较单张环境贴图和加入局部反射、间接光的效果。每次单独关掉一项，展示移动的边缘和表现最差的机位，再检查 GPU 开销。</p>
+      <a class="related" href="../lens.html">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="water" data-image="../media/harbor/reflection-b.webp" data-topic="渲染">
+      <h2 tabindex="-1"><span>57 </span>水面倒影不对</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 从低处、高处和斜角检查平面反射。分离水下几何体，确认裁剪后水面以上的可见部分都保留下来。也要测试正常视图和阴影渲染。</p>
+      <a class="related" href="../farwater.html?view=reflection&amp;split=45#compare">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="trees" data-image="../media/harbor/trees-b.webp" data-topic="渲染">
+      <h2 tabindex="-1"><span>58 </span>移动时树叶闪烁</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 按树木实际显示的像素高度比较单层和多层枝叶。统一透明度裁剪阈值，逐帧查看一段短平移，分别评估静态覆盖率和帧间变化。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/canopy.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="history" data-image="../media/motion/cover.webp" data-topic="渲染">
+      <h2 tabindex="-1"><span>59 </span>移动的物体留下拖影</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 分别开启和关闭历史帧复用，回放相同运动。比较角色、背后的场景和停止后的第一帧。把拖影和闪烁分开报告。</p>
+      <a class="related" href="../lab.html#motion">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="cost" data-image="../media/harbor/shore-b.webp" data-topic="渲染">
+      <h2 tabindex="-1"><span>60 </span>特效简化后还是慢</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在可重复的游戏路线中交替采样两种方案。比较 GPU 耗时、完整帧间隔和超出帧预算的次数。列出最慢的场景、画质损失和没测过的硬件。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/budget.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="bell" data-image="../media/moon/owl.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>61 </span>守卫没听见诱饵</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 复现引开守卫失败的场景。分别改变音源位置和触发的逻辑帧，记录传播路径和听觉范围。区分声音送达、转身和抓获，在不同巡逻阶段与无声情况对比。</p>
+      <a class="related" href="../moonwinder.html#bell">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="eyes" data-image="../media/watch/eyes.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>62 </span>守卫能透过墙看见我</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 从同一堵墙后面走向两个隐蔽出口。固定线索和随机种子，找到瞄准、标记、寻路请求或脚步第一次出现差异的时刻。确认我重新出现时守卫会回应。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/watch/README.md#two-hidden-turns">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="sight" data-image="../media/watch/sight.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>63 </span>明明看得见却丢失目标</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在同一掩体旁比较胸口射线、网格检测和可见表面采样。记录轮廓露出一半却完全漏检的情况。转动视角，再统计警戒状态变化的次数。</p>
+      <a class="related" href="../sight.html#sight">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="suspicion" data-image="../media/watch/suspicion.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>64 </span>躲进掩体后还是被发现</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 记下最近一次直接观测和首次警报的时间。移动采样时点，比较警报时复核与门移动时刷新。报告漏检和射线检测的峰值开销。</p>
+      <a class="related" href="../sight.html#timing">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="reset" data-image="../media/watch/reset.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>65 </span>重启后 NPC 自己动了</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 让寻路结果在重置后才返回。记录请求、返回、启用和重置后的移动。丢弃过期结果并验证新目标仍能正常生效。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/watch/moving.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="chase" data-image="../media/watch/chase.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>66 </span>同伴总是回头</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 延迟寻路结果，回放对移动目标的追踪。比较取消、距离阈值、重新寻路和用扫掠检测接入路径。测量折返次数、追上目标的时间和穿过掩体的次数。</p>
+      <a class="related" href="../sight.html#pursuit">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="wager" data-image="../media/tea/ticket.webp" data-topic="选择与结果">
+      <h2 tabindex="-1"><span>67 </span>做选择时只能靠猜</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 找一个容易让人靠猜的选择。对比确认时允许的操作和玩家能知道的信息。试着增加一条线索，再去掉提示分别回放两种结果。</p>
+      <a class="related" href="../teahouse/#order">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="shortage" data-image="../media/tea/yuja.webp" data-topic="选择与结果">
+      <h2 tabindex="-1"><span>68 </span>制作物品后无法继续任务</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 复现一次让后续任务受阻的制作或购买。找到争用剩余物品的最小任务组。付款前提示将缺少什么，然后尝试替代方案和退款。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/inventory.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="practice" data-image="../media/tea/bloom.webp" data-topic="选择与结果">
+      <h2 tabindex="-1"><span>69 </span>两份订单看起来一模一样</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 选出游戏里相似的两份订单或目标。不依赖颜色，让关键差异一眼可见。测试长文本、窄屏幕和快速切换。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/clarity.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="tactic" data-image="../media/tea/ticket.webp" data-topic="选择与结果">
+      <h2 tabindex="-1"><span>70 </span>禁用的选项看起来能点</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 找一个看起来仍可操作的禁用选项。保持启用条件不变，让触控、键盘和手柄用户都能理解原因。确认恢复可用时提示和焦点也跟着更新。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/menus.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="promise" data-image="../media/tea/stamp.webp" data-topic="选择与结果">
+      <h2 tabindex="-1"><span>71 </span>之前的选择没有留下痕迹</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 用后续场景中现有的两个分支，不改剧情，通过一句台词、一件道具或一条日志体现先前的选择。测试撤销、重玩和没有选择记录的旧存档。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/stories.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="invite" data-image="../media/line/gear.webp" data-topic="选择与结果">
+      <h2 tabindex="-1"><span>72 </span>打开链接覆盖了存档</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在关卡未完成时打开邀请或回放链接。比较取消和接受后刷新、重复打开链接和遇到错误 ID 的情况。确认开始新内容之前，保留旧检查点。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/history.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="switch" data-image="../media/tea/switch.webp" data-topic="无障碍">
+      <h2 tabindex="-1"><span>73 </span>用一个开关玩到底</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 让主要流程只用一个按钮就能完成，覆盖失败、撤销、设置变更和最后一个界面。测试长按和焦点中断。说明模拟输入覆盖了什么，哪些地方还需要真人验证。</p>
+      <a class="related" href="../tea/?scan&amp;still">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="large" data-image="../media/tea/ticket.webp" data-topic="无障碍">
+      <h2 tabindex="-1"><span>74 </span>文字被截断</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在支持的最小屏幕上测试大字号和较长的译文。重排一个拥挤界面，让当前值、修改后果和返回方式出现在一起。确认键盘和触控都能操作。</p>
+      <a class="related" href="../tea/?read&amp;still">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="paperink" data-image="../media/tea/switch.webp" data-topic="无障碍">
+      <h2 tabindex="-1"><span>75 </span>背景移动时看不清文字</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 找出移动背景掩盖指令的时刻。尽量测量字形笔画正下方的背景。固定镜头时刻，比较两种局部修正，再复测未改动的场景和禁用状态的控件。</p>
+      <a class="related" href="../teahouse/#ink">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="reader" data-image="../media/tea/stamp.webp" data-topic="无障碍">
+      <h2 tabindex="-1"><span>76 </span>菜单翻页太快</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 跟踪游戏中最长的一条消息，检查滚动、跳过和恢复。让我用已有的输入方式控制阅读速度。检查打开设置、返回及读完最后一行时的焦点。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/switch.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="quiet" data-image="../media/tea/bloom.webp" data-topic="无障碍">
+      <h2 tabindex="-1"><span>77 </span>画面晃动太多</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 给一段已有演出加入减少动态效果的方案。镜头停止或跳过过渡时保留所有决策和线索。关闭声音，测试动作中途切换、暂停和重试。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/access.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="words" data-image="../media/line/moon.webp" data-topic="无障碍">
+      <h2 tabindex="-1"><span>78 </span>关掉声音就错过警告</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在静音状态下复现有时间限制的警告。保留警告类型、紧迫程度和必要的方向信息。比较剩余反应时间、字幕冲突和躲到掩体后面的表现。</p>
+      <a class="related" href="../echo.html">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="seating" data-image="../media/tea/yuja.webp" data-topic="3D 动画">
+      <h2 tabindex="-1"><span>79 </span>道具浮在盘子上方</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在曲面上摆放一个道具。比较按轴心定位和按三角形接触贴合的结果，从低角度展示接触。检查导出后的网格、简化的 LOD 和当前姿势是否容易倾倒。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/placement.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="jet" data-image="../media/tea/drop.webp" data-topic="3D 动画">
+      <h2 tabindex="-1"><span>80 </span>倒水时没有重量感</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 跟踪一个运动特效从释放到撞击的过程。让可见轨迹、声音和实际收到的量在时间上对齐。测试暂停、慢放、偏离目标和跳过，避免重复扣费。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/pouring.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="fold" data-image="../reed/stills/wing-after.webp" data-topic="3D 动画">
+      <h2 tabindex="-1"><span>81 </span>模型动起来时表面发黑</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 检查导出的变形物体。在相同的时间点比较源环境和目标引擎中的位置与法线。必要时换个基础姿势，检查最近视角、关键帧之间的两个时刻和运行开销。</p>
+      <a class="related" href="../reed/model.zh-Hans.html#poses">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="joints" data-image="../media/line/gear.webp" data-topic="3D 动画">
+      <h2 tabindex="-1"><span>82 </span>连接的部件逐渐分离</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在保持接触的前提下精简刚体动画。在实际导入工具中比较保留所有关键帧、自动精简、保护少数事件三种结果。报告最大间隙和对应帧。</p>
+      <a class="related" href="../bench/?camera=piston">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="flare" data-image="../media/tea/bloom.webp" data-topic="3D 动画">
+      <h2 tabindex="-1"><span>83 </span>高光盖住了动作</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 把最抢眼的材质拆成颜色、粗糙度、法线细节和反射分别检查。固定曝光，在游玩距离、动态画面和第二种灯光下展示差异。</p>
+      <a class="related" href="../tea/?inspect&amp;compare">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="warmup" data-image="../media/tea/switch.webp" data-topic="3D 动画">
+      <h2 tabindex="-1"><span>84 </span>动画只在第一次播放时卡顿</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 记录出现卡顿的动作第一次和第二次播放。沿最长的帧间隔追踪附近的游戏逻辑、界面和渲染工作。单独验证两个可能的原因，一起报告帧时间、启动时间和内存开销。</p>
+      <a class="related" href="../teahouse/#timing">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="swing" data-image="../media/impact/chord.webp" data-topic="战斗判定">
+      <h2 tabindex="-1"><span>85 </span>挥得太快就打不中</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在两种采样频率和起始相位下回放一次攻击。叠加判定形状和实际武器，统计漏判与转弯内侧的误判。提出保留安全闪避的最低开销修复方案。</p>
+      <a class="related" href="../arc/">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="dodge" data-image="../media/impact/above.webp" data-topic="战斗判定">
+      <h2 tabindex="-1"><span>86 </span>已经闪开却受到伤害</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 记录一次刚好避开武器的闪避。比较粗检测候选和确认接触的对象，包含垂直高度差。测试刚好命中、刚好打空和无敌结束后的第一个逻辑帧。</p>
+      <a class="related" href="../arc/?case=1438">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="double" data-image="../media/impact/pivot.webp" data-topic="战斗判定">
+      <h2 tabindex="-1"><span>87 </span>一次攻击造成两次伤害</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在一次伤害判定期间记录攻击、目标、部位和时间。反转候选顺序，增加第二个碰撞体，再在取消后回放。保留有意设计的多段攻击。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/strike.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="graze" data-image="../media/impact/macro.webp" data-topic="战斗判定">
+      <h2 tabindex="-1"><span>88 </span>导入后擦边判定变了</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在目标引擎复现一次擦边命中。对比原始姿势和传入碰撞检测的数值，区分输入取整和查询本身的误差，保留仍无法判定的时间区间。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/space.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="many" data-image="../media/impact/angle.webp" data-topic="战斗判定">
+      <h2 tabindex="-1"><span>89 </span>多人战斗卡顿</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在开阔和狭窄场地中分别测量对少量和大量目标的一次挥击。比较直接检测与覆盖双方运动的候选过滤。记录漏判、剩余候选数、准备时间和总耗时。</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/crowd.md">阅读指南<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article>
+    <article id="parry" data-image="../media/impact/tile.webp" data-topic="战斗判定">
+      <h2 tabindex="-1"><span>90 </span>格挡晚了也能挡住</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 在接触前一刻、接触时和接触后开始防御，回放同一攻击。记录命中、招架或判定不明。确认迟来的防御不会抹掉已生效的伤害，再测试边界时刻取消。</p>
+      <a class="related" href="../arc/#parry">打开演示<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 浏览目录</a>
+    </article></div>
+      <div class="enhance tools">
+        <button id="copy" data-done="已复制" data-manual="已选中文本，请使用设备上的复制功能。"><svg aria-hidden="true" width="20" height="20"><use href="#g-copy"/></svg><svg aria-hidden="true" width="20" height="20"><use href="#g-check"/></svg><span>复制提示词</span></button>
+        <button id="share" data-done="已复制链接" aria-label="复制链接" title="复制链接"><svg aria-hidden="true" width="20" height="20"><use href="#g-link"/></svg><svg aria-hidden="true" width="20" height="20"><use href="#g-check"/></svg></button>
+        <div id="action"></div>
+      </div>
+      <div role="status" class="enhance" id="note"></div>
+      <input readonly hidden id="url" aria-label="复制链接">
+      <a class="browse" href="#list">浏览目录 <svg aria-hidden="true" width="20" height="20"><use href="#g-down"/></svg></a>
+    </div>
+    <p class="sr" id="announce" role="status"></p>
+  </section>
+</main>
+<footer class="wrap">
+  <p>在已安装 Realism Lab 的游戏项目中使用以下提示词。可以根据自己的游戏修改场景、输入设备和目标帧率。</p>
+  <a id="source" href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/zh-Hans/PROMPTS.md">在 GitHub 上阅读 <svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+</footer>
+</body>
+</html>

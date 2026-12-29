@@ -1,4 +1,4 @@
-**English** · [한국어](../ko/PROMPTS.md)
+**English** · [한국어](../ko/PROMPTS.md) · [日本語](../ja/PROMPTS.md) · [简体中文](../zh-Hans/PROMPTS.md) · [繁體中文](../zh-Hant/PROMPTS.md)
 
 # Game prompts
 
@@ -1148,7 +1148,7 @@ Try a different base pose if appropriate.
 Check the nearest view, two times between keys and the cost.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/teahouse/#stream) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#fold)
+[Open demo](https://dlcksghl159.github.io/realism-lab/reed/model.html#poses) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#fold)
 
 <a id="q-joints"></a>
 
