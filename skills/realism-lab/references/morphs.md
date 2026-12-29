@@ -4,7 +4,7 @@ Use this for a short, repeatable action with **the same vertices in the same ord
 
 ## Start with a deformation budget
 
-1. Capture the object in one local coordinate system, including the rest frame. Remove rigid travel into the parent track. Verify vertex IDs, seams, winding, origin and units. A triangle reordering or a different seam split can look like a deformation.
+1. Capture the object in one local coordinate system, including the rest frame. Remove rigid travel into the parent track. For a turning part, [test a moving frame](carrier.md) before adding more targets. Verify vertex IDs, seams, winding, origin and units. A triangle reordering or a different seam split can look like a deformation.
 2. Mark contacts, abrupt releases and silhouette changes. Capture both sides of each event. Keep **other** sample times for verification, including times between keys. Put a physical error budget on the lip, tip, hinge or contact line and a screen-space budget on the silhouette at the nearest allowed camera.
 3. Try two reference fits. Keep regularly spaced poses, then spend the same number of poses by repeatedly adding the time with the worst visible error. Record position cost and animation cost separately. One extra weight key is usually much cheaper than one more full set of vertex deltas. Measure actual bytes and the cost of evaluating simultaneously active targets on the intended renderer.
 4. If the motion spans a few recurring forms, try additive directions. A face blend, cloth crease or stream may use several at once. Independent weights between zero and one do **not** imply that their sum stays below one. Importers that normalize the weights as a set will change the animation.

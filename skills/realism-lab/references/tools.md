@@ -8,6 +8,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/decisions.mjs`](../scripts/decisions.mjs) | [Find how many deals one policy can win from visible clues](economy.md#check-a-small-decision-tree) | JavaScript module |
 | [`scripts/pour.mjs`](../scripts/pour.mjs) | [Keep emission, flight and fill in step](pouring.md) | JavaScript module |
 | [`scripts/variety.mjs`](../scripts/variety.mjs) | [Test rules of thumb, count opening patterns and build practice cycles](variety.md) | JavaScript module |
+| [`scripts/carrier.py`](../scripts/carrier.py) | [Fit rotating parts and shared shape changes, then test fresh poses](carrier.md) | NumPy |
 | [`scripts/morphs.mjs`](../scripts/morphs.mjs) | [Fit additive position targets and change the base shape](morphs.md) | JavaScript module |
 | [`scripts/stock.mjs`](../scripts/stock.mjs) · [`stock.gd`](../scripts/stock.gd) | [Explain a shortage when players can choose substitutes](inventory.md#show-a-shortage-a-player-can-check) | JavaScript module or Godot 4 |
 | [`scripts/stick.html`](../scripts/stick.html) | [Check a controller or an exported trace](look.md#compare-a-trace-offline) | One browser file, gamepad optional |
