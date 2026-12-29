@@ -56,3 +56,24 @@ Draw a frame twice, directly and after a later pose. Repeat with the same animat
 Decide which layers should contribute. For a single shiny exterior over an opaque scene, keep the opaque color and depth, then draw only the depth of the moving surfaces and shade the nearest surviving fragments. Match skinning, displacement, per-instance transforms, alpha discard, depth conventions and sample coverage in the two passes. Keep that depth separate if later effects need to see through it. Check the mirror pass independently.
 
 For smoke, hair or several surfaces of clear glass, hiding all deeper layers can destroy the intended effect. Compare sorted components or an order-independent approximation with a small sorted or peeled reference. Check color, coverage and cost over a contrasting moving background. [Reedlight's test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/order.md) distinguishes draw history from nearest-surface visibility and keeps both separate from appearance.
+
+## Fine detail slips over the surface
+
+A tuft on a shoulder, a loose thread on a cuff or a fleck of paint on a moving panel needs a stable address. Pick a known triangle on the rest mesh and keep the same three vertex IDs and barycentric weights. Repeating a nearest-point search can switch to a different face, UV island or sleeve during a fold.
+
+With [surface_points.py](../scripts/surface_points.py) and NumPy, pass point positions, vertex normals and heights in one coordinate system. The weights correspond to the corners in order. Give each corner a distinct ID at a seam when needed. The helper checks the arrays. Verify that the triple really is a face in the target mesh, including any replacement LOD.
+
+```python
+from surface_points import Binding, lift_limit
+
+pin = Binding([[4, 11, 9]], [[0.22, 0.31, 0.47]], height=0.0003)
+base = pin.interpolate(positions)
+raised, direction = pin.sample(positions, normals)
+```
+
+- For a single point, or for a detail mesh with one row per vertex, `positions` and `normals` are shaped `(vertex, 3)` or `(pose, vertex, 3)`. Data from a rectangular patch with a fixed diagonal can use `grid(uv, columns, rows, height)` with cell counts. Check the diagonal. Never assume an arbitrary UV chart is a grid.
+- If height is zero, interpolation is linear. Apply the same weights to the base and each additive morph direction when the vertices share the same rigid frame. If they have different bone weights, interpolate **after** skinning, or verify the error of any approximation. With a raised point, first normalize the vertex directions, interpolate them and normalize the result. The simple linear identity generally stops working there. Decide how to handle a vanishing direction.
+- For a patch with triangle indices `faces`, try `limit = lift_limit(base, raised, faces, minimum=0.2)` across several poses. Each output limits one triangle's lift relative to its flat footprint. Use the smallest fraction over each connected piece to scale all its heights together. Otherwise two sides of an edge can separate. The limit checks the full linear ramp in height **at each pose supplied**. Movement between poses, changes to the base triangles and collisions with other patches need independent checks.
+- Use close-ups, a held-out camera angle and a tiny rendering. Show one comparison where the detail is hidden. Try baking the color of overlapping pieces into a texture and measure size, light, shadow, silhouette and the actual transition on screen. A visible brightness jump can survive downsampling. Record the geometry and overdraw actually removed. A texture in unused space can still add download bytes and filtering artifacts.
+
+In the [Reedlight study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/transfer/coverts.md), height changes judged on stored poses still allowed three reversals of the lifted faces between keys. An interval check and additional samples helped locate and bound the motion. The [original wing fit](carrier.md) has separate position and direction errors.

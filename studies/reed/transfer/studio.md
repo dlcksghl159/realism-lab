@@ -9,7 +9,7 @@ Look down both wings from the shoulder. Where the imported bird has a black stri
 | [![Black leading edge, banking toward the camera](plates/turn-raw.webp)](plates/turn-raw.webp) | [![The same bank with light across both wings](plates/turn-fixed.webp)](plates/turn-fixed.webp) |
 | [![A wing drops and the wrist darkens](plates/bank-raw.webp)](plates/bank-raw.webp) | [![Light reaches the wrist as the wing drops](plates/bank-fixed.webp)](plates/bank-fixed.webp) |
 
-Top at 9.031 s. Bottom at 9.265 s. These are illustrative views chosen after a 30-pose inspection. The numerical check below uses [the same observation clock](samples.py) throughout. The smooth, tube-like front strip is still visible. Returning the light to that surface also reveals its lack of detail.
+Top at 9.031 s. Bottom at 9.265 s. These are illustrative views chosen after a 30-pose inspection. The numerical check below uses [the same observation clock](samples.py) throughout. The smooth, tube-like front strip is still visible. [Compare 960 small feathers to a spare tile](coverts.md). Returning the light to that surface also reveals its lack of detail.
 
 ## Why a shape key alone wasn't enough
 

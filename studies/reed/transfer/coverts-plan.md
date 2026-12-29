@@ -1,5 +1,7 @@
 # An edge that moves with the wing
 
+[Results and images](coverts.md)
+
 The [normal repair](studio.md) made the leading edge of the wing look like a smooth rod. Try adding very short overlapping feathers to its existing curved strip. The [Hong Kong Bird Watching Society](https://avifauna.hkbws.org.hk/species/0200/028300) describes an orange patch beneath the wing. Check both a blue outside and a warmer underside as the bird banks. No animal photographs enter the asset.
 
 ## What to hold still

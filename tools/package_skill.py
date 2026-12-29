@@ -166,6 +166,7 @@ CONTENTS = (
     "scripts/strike_ledger.gd",
     "scripts/strike_ledger.hpp",
     "scripts/support.mjs",
+    "scripts/surface_points.py",
     "scripts/swing.mjs",
     "scripts/swing.gd",
     "scripts/swing_gate.gd",

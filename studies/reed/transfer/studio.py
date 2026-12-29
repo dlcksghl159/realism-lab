@@ -412,12 +412,20 @@ def main():
     p.add_argument("--optix", action="store_true")
     p.add_argument("--poses", nargs="*", default=[])
     p.add_argument("--save")
+    p.add_argument("--suffix")
+    p.add_argument("--seed", type=int, default=216)
+    p.add_argument("--coverts", action="store_true")
     p.add_argument("--scale", type=int, default=100)
     p.add_argument("--samples", type=int, default=64)
     args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     sc = load(args.model)
     fix(args.model)
     shots = stage(sc, args.branch)
+    extras = []
+    if args.coverts:
+        from fletch import build
+
+        extras = build(args.folder)
     if args.save:
         out = (args.folder / args.save).with_suffix(".blend")
         if out.exists():
@@ -428,19 +436,27 @@ def main():
     if args.optix:
         device(sc)
     sc.cycles.samples = args.samples
+    sc.cycles.seed = args.seed
     sc.render.resolution_percentage = args.scale
     for pose in args.poses:
         camera, t, kind = pose.split("/")
-        assert kind in ["raw", "fixed"]
+        assert kind in ["raw", "fixed", "down"]
+        if kind == "down":
+            assert extras
+        for obj in extras:
+            obj.hide_render = kind != "down"
+            obj.hide_viewport = obj.hide_render
         sc.camera = shots[camera]
         frame = float(t) * sc.render.fps
         sc.frame_set(int(frame), subframe=frame % 1)
         for obj in bpy.data.objects:
             for mod in obj.modifiers:
                 if mod.type == "NODES":
-                    mod.show_render = kind == "fixed"
+                    mod.show_render = kind != "raw"
                     mod.show_viewport = mod.show_render
-        sc.render.filepath = str(args.folder / (camera + "-" + t + "-" + kind + ".png"))
+        sc.render.filepath = str(
+            args.folder / (camera + "-" + t + "-" + (args.suffix or kind) + ".png")
+        )
         bpy.ops.render.render(write_still=True)
 
 
