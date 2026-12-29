@@ -113,6 +113,15 @@ def main():
     manifest = json.loads((HERE / "assets.lock.json").read_bytes())
     manifest["moon"] = workshop_sources(manifest)
     manifest["court"] = court_sources(manifest)
+    manifest["tea"] = {
+        name: manifest[group][name]
+        for group, name in [
+            ("desk", "artist_workshop"),
+            ("desk", "wood_table_worn"),
+            ("bar", "american_walnut_veneer"),
+            ("filter", "waffle_pique_cotton"),
+        ]
+    }
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("studies", nargs="+", choices=list(manifest))
     action = parser.add_mutually_exclusive_group()

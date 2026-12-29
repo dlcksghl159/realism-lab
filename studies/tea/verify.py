@@ -1,4 +1,5 @@
 """Independent counts from subset capacity and a trie of public ticket histories."""
+
 from collections import Counter
 from itertools import product
 import json
@@ -25,7 +26,9 @@ def capacity(stock):
 
 def covers(queue, limits):
     # All requests confined to a set of bins must fit those bins.
-    return all(sum(not (t & ~mask) for t in queue) <= cap for mask, cap in limits.items())
+    return all(
+        sum(not (t & ~mask) for t in queue) <= cap for mask, cap in limits.items()
+    )
 
 
 def largest(queue, initial):

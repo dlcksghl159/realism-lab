@@ -163,6 +163,7 @@ CHECKS = (
     "studies/choice/score.py",
     "studies/line/transfer/score.py",
     "studies/tea/verify.py",
+    "studies/tea/proofs.py",
 )
 
 

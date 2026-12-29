@@ -28,6 +28,17 @@ PREAMBLE = """# Attribution and licenses
 
 The render generator runs in [Blender](https://www.blender.org/), and video encoding uses [FFmpeg](https://ffmpeg.org/). Neither executable is distributed here. Python and npm development dependencies retain their own licenses.
 
+## Tea room
+
+The pottery profiles, cane handle, inlay, fruit cross-section and bubble placements for the [lighting comparison](studies/tea/optics.md) were created for Realism Lab. The comparison frames and original art are CC BY 4.0. The [tea inputs](studies/fetch.py) reuse four CC0 entries in the [lock](studies/assets.lock.json). The museum photographs linked from the study were used as visual references only.
+
+| Source | Artist | Use |
+| --- | --- | --- |
+| [Artist Workshop](https://polyhaven.com/a/artist_workshop) | Oliksiy Yakovlyev | Illumination and reflections |
+| [Wood Table Worn](https://polyhaven.com/a/wood_table_worn) | Dimitrios Savva and Rico Cilliers | Table grain, roughness and slopes |
+| [American Walnut Veneer](https://polyhaven.com/a/american_walnut_veneer) | Jenelle van Heerden | Turned wood |
+| [Waffle Pique Cotton](https://polyhaven.com/a/waffle_pique_cotton) | colormass and Rico Cilliers | Cloth surface |
+
 ## Rooftop Post
 
 The [game and camera test](web/pixel/) draw the original courier, bitmap title, skyline and roof tiles procedurally in Canvas 2D. The jump, landing and delivery effects are synthesized in the browser. The scene uses no downloaded sprite sheets, textures or audio. Instrument Sans is credited above.

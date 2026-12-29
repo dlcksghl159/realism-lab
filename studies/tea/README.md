@@ -1,6 +1,6 @@
 # Two good deals, one impossible decision
 
-[Try the exercise in your own game](../../skills/realism-lab/references/economy.md) · [Plan written before the counts](plan.md) · [Results and counterexamples](results.json)
+[See what survives a change of camera](optics.md) · [Try the exercise in your own game](../../skills/realism-lab/references/economy.md) · [Plan written before the counts](plan.md) · [Results and counterexamples](results.json)
 
 A café has **two A, one B and one C**. Each guest takes one garnish. AB means that either A or B will do.
 

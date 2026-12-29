@@ -91,6 +91,22 @@ An image sidecar might contain
 
 Provide both files or neither. All top-level fields above except `seed`, `view` and `mode` are required here. Record the seed, display transform, quality settings and other relevant controls whenever possible. All supplied fields must match exactly except top-level text labels `mode` and `label`. Declare a measured intervention with `--vary lights.0.size_m` (may repeat, zero-based). Unlisted differences abort. Resolution and scene cannot vary. Each declared variation should be present on both sides. A missing record produces an explicitly unverified review. Metadata equality only compares what was recorded. Do not discard differences to pass a check.
 
+## Two matched pairs
+
+If a reflection, shadow or particle is near the noise floor, compare two pairs. Capture A and B with the same seed, camera, simulation time, exposure and dimensions. Change the seed and repeat the pair. Keep gameplay fixed when varying the render seed. Use the original opaque RGB8 display captures with the same encoding. Inspect overlays for motion before interpreting the comparison.
+
+```sh
+python scripts/repeat_delta.py off1.png on1.png off2.png on2.png --mask region.png --threshold 8
+```
+
+Use a binary or grayscale mask in image coordinates. Omit it for the whole frame. For each pair the [script](../scripts/repeat_delta.py) computes B minus A. It has no access to the scene or camera settings.
+
+- `repeat` counts pixels where the same channel changed in the same direction by more than the threshold both times. `reversal` counts opposite directions. A pixel can qualify for both in different channels. Check absolute changes and the selected area before comparing counts.
+- `mean_product` averages the product of the two signed differences by channel. For independent samples of a stable effect, the expected product is its squared mean at that channel. One sample can be negative. Filtered pixels can share noise. Keep them together when reviewing a crop.
+- `agreement` is twice the dot product divided by the combined squared lengths. It reaches one for identical nonzero differences and minus one for exact opposites. It is null for two entirely zero differences. A high ratio can accompany a change too small to see.
+
+Run a second check with no intended effect. For example compare four separate baseline seeds in two pairs. This can expose accidental repeats. Its noise level can differ from a pair rendered with common random numbers. Do not use this as a significance test or a measure of realism. If a change follows an edge moving by a pixel, check the alignment and [animation clocks](markers.md) before blaming the material.
+
 ## Aligned sequences
 
 ```sh
