@@ -118,6 +118,14 @@ function fanTail(mesh) {
   }
 }
 
+// Use the identical trunk and skull transforms to sample an attachment
+// off the display clock. No wing or eyelid buffers change when sampling.
+export function poseCore(model, head, s) {
+  model.rotation.set(s.bank * rad, s.yaw * rad, s.tilt * rad, 'YXZ')
+  model.position.set(s.x, s.y, s.z).sub(pivot.clone().applyQuaternion(model.quaternion))
+  head.rotation.set(0, s.turn * rad, (s.pitch - s.tilt) * rad, 'ZXY')
+}
+
 export function kingfisher(material, detail = 1, backing = false, portrait = false) {
   const { model, pose, wings, fly } = bird(material, detail, backing, portrait)
   const blink = lids(pose.head, portrait),
@@ -127,9 +135,7 @@ export function kingfisher(material, detail = 1, backing = false, portrait = fal
     eyeB = eyeCenter(-1)
   const step = (seconds) => {
     const s = behavior(seconds)
-    model.rotation.set(s.bank * rad, s.yaw * rad, s.tilt * rad, 'YXZ')
-    model.position.set(s.x, s.y, s.z).sub(pivot.clone().applyQuaternion(model.quaternion))
-    pose.head.rotation.set(0, s.turn * rad, (s.pitch - s.tilt) * rad, 'ZXY')
+    poseCore(model, pose.head, s)
     blink(s.blink)
     tail(s)
     tarsus(s)

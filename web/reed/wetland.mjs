@@ -21,7 +21,7 @@ function buffer(depth, samples = 0) {
     depthTexture: depth ? new T.DepthTexture(1, 1, T.UnsignedIntType) : null,
   })
 }
-export const fieldCamera = Object.freeze({ layered: true, portrait: true, eyeGrid: 3 })
+export const fieldCamera = Object.freeze({ layered: true, portrait: true, eyeGrid: 3, splash: 'fine' })
 export function wetland(
   renderer,
   {
@@ -107,7 +107,7 @@ export function wetland(
   )
   art.add(end)
   const frame = fields.frame.value
-  const spray = wake(light.sun, background.texture, frame, fields.bankFit, splash)
+  const spray = wake(light.sun, background.texture, frame, fields.bankFit, splash, bird)
   hero.add(...spray.parts)
   camera.layers.enable(2)
   let lake

@@ -48,3 +48,11 @@ The default flood uses four neighbors. Including diagonals reveals how sensitive
 ## A result that changed the repair
 
 In [Reedlight](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/shape.md), hiding an underwing sheet lost 9,442 occupied pixels over 174 open-wing views. A depth adjustment preserved all of them. Looking at the exterior then showed that 9,367 belonged to the outline, including two conspicuous triangular protrusions. Only 75 covered enclosed air. A new strip attached to feather shafts offered almost no extra coverage. We removed the sheet and checked contact and shadows separately. Use your own views to decide how much loss matters.
+
+## When transparent layers reorder
+
+Draw a frame twice, directly and after a later pose. Repeat with the same animation, matrices, camera jitter, background and history buffers. Record actual draw order. Change the first visible pose of the effect. Even with culling off, a renderer can use a cached bound to sort a moving cloud of instances. Recompute or explicitly invalidate a stale center. Render both sides of a sheet. A repeatable center can still put half the cloud on the wrong side.
+
+Decide which layers should contribute. For a single shiny exterior over an opaque scene, keep the opaque color and depth, then draw only the depth of the moving surfaces and shade the nearest surviving fragments. Match skinning, displacement, per-instance transforms, alpha discard, depth conventions and sample coverage in the two passes. Keep that depth separate if later effects need to see through it. Check the mirror pass independently.
+
+For smoke, hair or several surfaces of clear glass, hiding all deeper layers can destroy the intended effect. Compare sorted components or an order-independent approximation with a small sorted or peeled reference. Check color, coverage and cost over a contrasting moving background. [Reedlight's test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/order.md) distinguishes draw history from nearest-surface visibility and keeps both separate from appearance.

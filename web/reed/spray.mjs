@@ -6,6 +6,7 @@ import { ENTER, EMERGE } from './waves.mjs'
 
 import { rim, mist } from './rim.mjs'
 import { droplet } from './droplet.mjs'
+import { attachments, bead } from './beads.mjs'
 import { skinDepth } from './surface.mjs'
 
 // Ballistic tracers in mm. Return the first descending crossing of the plane.
@@ -142,7 +143,7 @@ function curtain(entry, material, rand) {
   return { wall, update }
 }
 
-export function wake(sun, texture, pixels, behindFit, treatment = 'legacy') {
+export function wake(sun, texture, pixels, behindFit, treatment = 'legacy', bird) {
   const smoothWater = treatment === 'fine' || treatment === 'all'
   const exterior = treatment === 'fine' || treatment === 'single'
   const mat = new T.ShaderMaterial({
@@ -157,7 +158,12 @@ export function wake(sun, texture, pixels, behindFit, treatment = 'legacy') {
   const rows = tracers(),
     rand = rng(721364)
   if (smoothWater) rows.push(...mist(flightTime))
-  const drops = new T.InstancedMesh(new T.IcosahedronGeometry(1, smoothWater ? 1 : 0), mat, rows.length)
+  const pins = smoothWater && bird ? attachments(bird) : []
+  const drops = new T.InstancedMesh(
+    new T.IcosahedronGeometry(1, smoothWater ? 1 : 0),
+    mat,
+    rows.length + pins.length,
+  )
   drops.name = 'Spray'
   drops.layers.set(2)
   drops.frustumCulled = false
@@ -185,9 +191,19 @@ export function wake(sun, texture, pixels, behindFit, treatment = 'legacy') {
       transform.updateMatrix()
       drops.setMatrixAt(drops.count++, transform.matrix)
     }
+    if (time > 0.301 && time < 0.75)
+      for (const pin of pins) {
+        const r = bead(pin, time, transform.position, along)
+        if (r < 0.012 || transform.position.y + r < WATER) continue
+        transform.scale.set(r, r * (0.89 + 0.4 * clamp(along.length() * 0.00059)), r)
+        if (along.lengthSq() > 0.0001) transform.quaternion.setFromUnitVectors(up, along.normalize())
+        else transform.quaternion.identity()
+        transform.updateMatrix()
+        drops.setMatrixAt(drops.count++, transform.matrix)
+      }
     drops.visible = drops.count > 0
     if (drops.visible) drops.instanceMatrix.needsUpdate = true
     skin?.sync()
   }
-  return { parts: [...visible, ...(skin?.proxies || [])], visible, update, drops }
+  return { parts: [...visible, ...(skin?.proxies || [])], visible, pins, update, drops }
 }

@@ -62,6 +62,7 @@ window.orders = ({
         for (const seed of [0, 0.193, 0.239, 0.32, 0.352, 0.391, 0.434, 0.516]) {
           reset()
           if (seed) {
+            v.bird.step(RELEASE + seed)
             before(RELEASE + seed)
             for (const p of parts) if (p.visible) sphere(p).computeBoundingSphere()
           }

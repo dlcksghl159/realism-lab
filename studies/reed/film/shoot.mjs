@@ -55,6 +55,7 @@ const settings = {
   fps: fps / skip,
   gpu,
   grade: 2,
+  splash: args.includes('--legacy') ? 'legacy' : 'fine',
   connected: !args.includes('--unjoined'),
   hardCamera: args.includes('--hard-camera'),
   diameter: 0.3,
@@ -83,12 +84,12 @@ try {
   })
   await p.addScriptTag({ content: outputFiles[0].text })
   const driver = await p.evaluate(
-    ([w, h]) => {
-      const m = (window.stage = window.movie(w, h))
+    ([w, h, splash]) => {
+      const m = (window.stage = window.movie(w, h, splash))
       const ext = m.gl.getExtension('WEBGL_debug_renderer_info')
       return ext ? m.gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : 'WebGL2'
     },
-    [w, h],
+    [w, h, settings.splash],
   )
   if (gpu && /swiftshader|basic render driver/i.test(driver)) throw Error('No matching renderer')
   console.log(driver, w, h, n, ticks, start, end)

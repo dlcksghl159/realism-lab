@@ -14,10 +14,13 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/frame.html`](../scripts/frame.html) | [Inspect two screenshots, their values and contrast](direction.md#compare-screenshots-offline) | Browser, opens offline |
 | [`scripts/pixelgrid.mjs`](../scripts/pixelgrid.mjs) | [Project a moving sprite or fit an integer frame to a display](pixels.md#a-small-calculation) | JavaScript module |
 | [`scripts/layers.mjs`](../scripts/layers.mjs) | [Separate covered detail, enclosed gaps and exterior changes between part masks](layers.md) | JavaScript module |
+| [`scripts/aperture.mjs`](../scripts/aperture.mjs) | [Separate lens samples and shutter time](optics.md) | JavaScript module |
 | [`scripts/optics.mjs`](../scripts/optics.mjs) | [Match framing, blur radius and padded targets to the active sensor](optics.md) | JavaScript module |
 | [`scripts/shutter.mjs`](../scripts/shutter.mjs) | [Measure a feature through partial occlusion in a tagged RGBA8 image](shutter.md#test-the-feature-the-player-cares-about) | JavaScript module |
 | [`scripts/cadence.mjs`](../scripts/cadence.mjs) | [Check repeated motion](temporal.md#when-a-wheel-turns-backwards), exposure taps and visible mask overlap | JavaScript module |
 | [`scripts/periodic.mjs`](../scripts/periodic.mjs) | [Fit the last sampling phase of wind, water or particles to a loop](temporal.md#close-a-loop) | JavaScript module |
+| [`scripts/release.mjs`](../scripts/release.mjs) | [Inherit a moving point’s velocity and sample its flight](release.md) | JavaScript module |
+| [`scripts/conform.mjs`](../scripts/conform.mjs) | [Place event cues on a retimed edit](markers.md) | JavaScript module |
 | [`scripts/playhead.mjs`](../scripts/playhead.mjs) | [Collect points crossed in a clip, loop or reverse traversal](markers.md) | JavaScript module |
 | [`scripts/signals.mjs`](../scripts/signals.mjs) | [Pass committed events to sound, effects and UI](feedback.md#one-event-several-clocks) | JavaScript module |
 | [`scripts/hitstop.mjs`](../scripts/hitstop.mjs) | [Pause local actors and cap the age of a queued reply](feedback.md#hitstop-and-commands) | JavaScript module |
