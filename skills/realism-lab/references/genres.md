@@ -38,6 +38,8 @@ Walk the same doorway from bright to dark and back. Track the shortest useful wa
 
 ## Builders, crafting and economies
 
+Try two [different deals](economy.md) on the same screen. Preview the [complete transaction](inventory.md) and test its first rejection.
+
 **Decision.** Use a resource to expand, repair or keep a reserve. Place, rotate, cancel, pay and undo one object before adding a catalog. Keep a cost visible at the cursor and in a stable total. Distinguish what is present, reserved, in transit and free to spend.
 
 Example with reservations included in stock. A shed holds 10 logs. Two builders each request 6 on the same tick. After the first accepted reservation, free stock is 4. Reject, queue or partially fill the second request according to the game. At pickup, subtract 6 from both stock and reservations and add 6 to transit. Cancel during travel. Return the load, drop it or account for the loss. Trace the same 10 units across all locations, including the item that consumed them.

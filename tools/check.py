@@ -162,6 +162,7 @@ CHECKS = (
     "studies/court/view_score.py",
     "studies/choice/score.py",
     "studies/line/transfer/score.py",
+    "studies/tea/verify.py",
 )
 
 

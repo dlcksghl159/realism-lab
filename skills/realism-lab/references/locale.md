@@ -1,0 +1,38 @@
+# The same choice in another language
+
+Pick a decision with a consequence. Put the objective, cost, item, input hint, acceptance and receipt next to one another in each locale. Do they refer to the same item, amount and action? Test the narrowest layout and the player's chosen text size. A language switch can change font metrics, layout, navigation and voice timing during a turn.
+
+## Prepare one transaction
+
+Give the translator a stable key, full sentence, purpose, speaker, audience, screenshot and the meaning of each field. Show one real set of values. Separate a noun meaning a piece of inventory from a verb meaning to keep it. Store IDs in logic and saves. Render labels from those IDs after loading the current language.
+
+- Put the whole phrase in the message catalog. Let translators reorder named fields. Avoid assembling a sentence from nouns and a hard-coded verb. Use the engine's plural and agreement support for the required locales. Test zero, one, two, a large count and any fractional value the game accepts.
+- Include counts, prices, game time, controller tokens and names in the test set. Mark fields that must be kept, their types and whether a message permits rich text. Use the actual message parser to compare parsed fields and branches in source and translation. Keep player-supplied names as plain text.
+- Format currency, dates and numbers for the selected locale and units. Make rounding match what the rules charge. Check a narrow numeral and a wide one, a negative modifier and a value that changes the label by one digit.
+- Decide how subtitles, dubbing, in-world signs, audio descriptions and interface language can differ. Test a missing regional variant and a cold start with the network disconnected. Make sure someone who selected the wrong language can get back to the selector.
+
+## Challenge the layout
+
+| Probe | Watch for | Repair to try |
+| --- | --- | --- |
+| A longer sentence and the shortest label at double length | Two choices truncate to the same prefix | Let the consequential word wrap. Reflow controls before shortening a name. |
+| A long unbroken name, mixed scripts, accents above capitals | Missing glyph, clipped mark, growing row that covers its neighbor | Check the packaged fallback font, line box, shaping and measured row height. |
+| Pointer icon or Latin shortcut inside a right-to-left label | Arrow on the wrong edge, number or punctuation drifting into the next field | Test the platform's bidi layout and isolated fields. Mirror reading order separately from world direction. |
+| Numbers changing while a row has focus | Jumping column, selection moves when sorting | Reserve room for expected totals. Preserve selection by ID and move it into view after reflow. |
+| Text scaling during a confirmation | Action pushed out of reach | Keep the action reachable with the same input. Allow scrolling and verify the focused control is visible above sticky controls. |
+| A voiced line longer than the animation | Last word cut, subtitle overlaps the next line, early return of control | Use the localized duration or an advance action. Rehearse pause, interruption and replay. |
+
+Start with a pseudo-locale for stress, including text expansion and marked edges. Exercise actual translations in the shipped font with a fluent reader and on target devices. Expansion does not exercise word choice, natural line breaks, shaping, cultural meaning or reading speed. Avoid splitting a displayed character into code units during typewriter effects.
+
+## Run the return trip
+
+1. Open the shop, change quantity, sort it and open the confirmation. Switch language in place if supported. Otherwise save the selection and relaunch. Record the logical item and focused control before and after.
+2. Navigate to cancel and back using keyboard, controller and touch independently. Compare the visible label, accessible name, narration, input icon and the action that fired. Check the [menu](menus.md) and [inventory](inventory.md) together.
+3. Take a screenshot at each extreme. Inspect both outer overflow and inner clipping. A canvas can fit perfectly while its last line is clipped. Check world-space labels at the furthest playable camera. Include the frame while the controller hint or error banner is changing.
+4. Log the build, locale, fallback, font, display, safe area, UI scale, input and tested string keys. List actual locale reviews separately from simulated inputs.
+
+## Engine leads
+
+- In Godot inspect [translated messages and placeholders](https://docs.godotengine.org/en/stable/tutorials/i18n/internationalizing_games.html) and [pseudolocalization](https://docs.godotengine.org/en/4.8/tutorials/i18n/pseudolocalization.html).
+- In Unreal inspect [text format arguments](https://dev.epicgames.com/documentation/unreal-engine/text-localization-in-unreal-engine), [string tables](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-string-tables-for-text-in-unreal-engine) and [localized assets](https://dev.epicgames.com/documentation/en-us/unreal-engine/asset-localization-in-unreal-engine). Test the packaged culture after relaunch.
+- For game voice and timing, see [Microsoft's localization guide](https://learn.microsoft.com/en-us/globalization/localization/localize-games). Check the version in the project before changing a pipeline.

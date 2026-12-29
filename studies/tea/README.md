@@ -51,3 +51,18 @@ python -S studies/tea/verify.py
 ```
 
 The [case definitions](service.mjs) and [stored counts](results.json) are small enough to edit. Run `node studies/tea/score.mjs --json` to print a fresh report. Preserve this baseline before testing interventions.
+
+## A hint that earns its place
+
+Our [next plan](reserve-plan.md) asked whether a shortage can be explained without revealing a whole solution. After a proposed pour, count the remaining orders restricted to each set of ingredient types. If a group has more customers than portions, show which orders compete for that group. Keep this help optional. If it is possible to serve everyone, each bin gets a separate allowance. With one A, one B and an AB guest you can spend one A **or** one B. Spending both would leave the guest empty-handed.
+
+The [stock tests](../../tests/stock.mjs) compared a direct assignment search with the grouped count across 50,688 states. We used every multiset of up to five tickets from the seven nonempty subsets of three bins, with 0 through 3 units per bin. There were 19,960 feasible states. In 6,269 of those, a nonempty bin had no individually spare unit because a group of at least two bins was fully committed, even though requests for that bin alone left room. We checked all 380,160 single-bin withdrawals including zero and rejected malformed inputs.
+
+For each of Godot 4.4.1, 4.5.2, 4.6.3, 4.7.2 and 4.8 on Windows we compared [the native reader](../../tests/stock.gd) to JavaScript on every 43rd state starting at zero plus three boundary examples. All 1,182 reports per build matched, including the named groups. The engines under test are local desktop builds. We have no timings from player devices.
+
+```sh
+node tests/stock.mjs
+node tests/stock.mjs /path/to/godot
+```
+
+See the [inventory guide](../../skills/realism-lab/references/inventory.md) for the copyable helper and the limits of this model.

@@ -49,7 +49,7 @@ const stuck = auditChoices({ ...game, actions: () => [] })
 assert.equal(stuck.wins, 0)
 assert.equal(stuck.tree[0].action, null)
 
-// A voluntary loss must stay an option if every visible move fails.
+// Break ties deterministically even when every visible move fails.
 const lose = auditChoices({ ...game, outcome: (s) => (s.step === 2 ? false : null) })
 assert.equal(lose.wins, 0)
 assert.equal(lose.tree[0].next[0].action, 'red')
