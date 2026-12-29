@@ -20,3 +20,9 @@ Use [GPUOpen on depth of field](https://gpuopen.com/manuals/fidelityfx_sdk/techn
 Most of the residual in the 105 mm, f/22 picture moved when we changed the bank resolution or disabled reflection. Test a half-resolution bank, a half-resolution reflection and 40% dimensions for foreground and bright points. Also express the surface distortion relative to the short axis. Test each change separately. Check the final pair on all 16 initial settings. The control and corrected camera in each comparison share the same gate policy except for the explicit fixed-height condition.
 
 Try the previous and revised grids at 1,920 × 1,080, 1,366 × 768, 844 × 390, 926 × 428 and 1,024 × 768, each swapped to portrait, with the short-side gate. Keep 105 and 235 mm at f/6.3 and f/22. Report each size even if it gets worse. These dimensions test the portability of a sampling choice after using the 1,280 × 720 image to tune it.
+
+## A changing grid can defeat the first correction
+
+Four of the 20 additional shots regressed. A half-resolution texture can have a different pixel phase after swapping width and height. A 422 × 195 target centers one axis between texels and the other on a texel. Also, an aperture kernel can hit the edge of the shorter dimension.
+
+Test a centered padded projection with a matching texture transform. Try aligned dimensions alone and then a border for blur. Repeat the first sweep and all additional sizes. Add three more pairs at 1,534 × 864, 1,170 × 540 and 1,278 × 718. Keep the same 105 and 235 mm lenses and f/6.3 and f/22 for these pairs. Record target dimensions and separate work for the affected passes. Compare full application draw time with synchronization at two resolutions. Keep the earlier result even if a second adjustment helps.
