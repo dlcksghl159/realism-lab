@@ -119,11 +119,11 @@ class Release(unittest.TestCase):
 
     def test_notes_are_unique_and_scoped(self):
         notes = read(DOCS / "notebook.json")
-        self.assertGreaterEqual(len(notes), 700)
+        self.assertGreaterEqual(len(notes), 1000)
         readme = (ROOT / "README.md").read_text(encoding="utf8")
         homepage = (DOCS / "index.html").read_text(encoding="utf8")
-        self.assertIn(f"Search {len(notes)} notes", readme)
-        self.assertIn(f"Search {len(notes)} field notes", homepage)
+        self.assertIn(f"Search {len(notes):,} notes", readme)
+        self.assertIn(f"Search {len(notes):,} field notes", homepage)
         offline = package_skill.SOURCE / "references/field-notes.jsonl"
         lines = offline.read_text(encoding="utf8").splitlines()
         self.assertEqual([json.loads(line) for line in lines], notes)

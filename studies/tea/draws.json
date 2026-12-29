@@ -1,0 +1,432 @@
+{
+  "mix": {
+    "seed": [
+      0.369009,
+      0.262828,
+      0.368162
+    ],
+    "uniformQueue": [
+      0.428571,
+      0.306122,
+      0.265306
+    ],
+    "practice": [
+      0.375,
+      0.1875,
+      0.4375
+    ]
+  },
+  "totals": {
+    "singles": {
+      "pass": 2100,
+      "tie": 720,
+      "fail": 120
+    },
+    "mentions": {
+      "pass": 2700,
+      "tie": 180,
+      "fail": 60
+    },
+    "split": {
+      "pass": 2940,
+      "tie": 0,
+      "fail": 0
+    }
+  },
+  "outcomes": {
+    "wins": 2853,
+    "failures": 87,
+    "tied": 87,
+    "strict": 0,
+    "firstMistake": [
+      0,
+      54,
+      27,
+      6,
+      0,
+      0
+    ]
+  },
+  "solo": 6,
+  "paired": 10,
+  "examples": {
+    "tied": {
+      "seed": 145,
+      "queue": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "ways": [
+        [
+          2,
+          2,
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "mistake": {
+        "at": 2,
+        "stock": [
+          2,
+          2,
+          1
+        ],
+        "queue": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "prefix": [
+          2
+        ],
+        "chosen": 1,
+        "tie": true
+      }
+    },
+    "mentions": {
+      "seed": 54,
+      "queue": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "first": 1
+    },
+    "singles": {
+      "seed": 88,
+      "queue": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0
+        ]
+      ],
+      "first": 0
+    }
+  },
+  "evening": {
+    "stock": [
+      2,
+      2,
+      2
+    ],
+    "full": 46656,
+    "forced": 7890,
+    "answers": {
+      "pass": 7530,
+      "tie": 360,
+      "fail": 0
+    },
+    "eligible": 2940,
+    "firstLoss": null
+  },
+  "extra": {
+    "stock": [
+      3,
+      2,
+      2
+    ],
+    "full": 279936,
+    "forced": 42622,
+    "answers": {
+      "pass": 40852,
+      "tie": 1530,
+      "fail": 240
+    },
+    "eligible": 25030,
+    "firstLoss": {
+      "queue": [
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "guess": [
+        0
+      ],
+      "wins": [
+        [
+          1,
+          1,
+          2,
+          2,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "distribution": [
+    {
+      "key": "2,2,2:3|34555",
+      "example": 1,
+      "queues": 120,
+      "seeds": 70254,
+      "solutions": 3,
+      "locked": 2,
+      "singles": "tie",
+      "mentions": "pass",
+      "split": "pass"
+    },
+    {
+      "key": "2,2,2:3|13455",
+      "example": 2,
+      "queues": 360,
+      "seeds": 104939,
+      "solutions": 2,
+      "locked": 2,
+      "singles": "pass",
+      "mentions": "pass",
+      "split": "pass"
+    },
+    {
+      "key": "2,2,2:3|12555",
+      "example": 3,
+      "queues": 120,
+      "seeds": 35248,
+      "solutions": 3,
+      "locked": 2,
+      "singles": "tie",
+      "mentions": "pass",
+      "split": "pass"
+    },
+    {
+      "key": "2,2,2:3|15556",
+      "example": 4,
+      "queues": 120,
+      "seeds": 70294,
+      "solutions": 3,
+      "locked": 2,
+      "singles": "pass",
+      "mentions": "pass",
+      "split": "pass"
+    },
+    {
+      "key": "2,2,2:3|14556",
+      "example": 6,
+      "queues": 360,
+      "seeds": 105039,
+      "solutions": 2,
+      "locked": 2,
+      "singles": "pass",
+      "mentions": "pass",
+      "split": "pass"
+    },
+    {
+      "key": "2,2,2:3|11556",
+      "example": 8,
+      "queues": 180,
+      "seeds": 52456,
+      "solutions": 1,
+      "locked": 1,
+      "singles": "pass",
+      "mentions": "pass",
+      "split": "pass"
+    },
+    {
+      "key": "2,2,2:3|11366",
+      "example": 13,
+      "queues": 180,
+      "seeds": 52846,
+      "solutions": 1,
+      "locked": 1,
+      "singles": "pass",
+      "mentions": "tie",
+      "split": "pass"
+    },
+    {
+      "key": "2,2,2:3|13555",
+      "example": 15,
+      "queues": 120,
+      "seeds": 70044,
+      "solutions": 3,
+      "locked": 2,
+      "singles": "pass",
+      "mentions": "pass",
+      "split": "pass"
+    },
+    {
+      "key": "2,2,2:3|11566",
+      "example": 16,
+      "queues": 180,
+      "seeds": 52850,
+      "solutions": 2,
+      "locked": 1,
+      "singles": "pass",
+      "mentions": "pass",
+      "split": "pass"
+    },
+    {
+      "key": "2,2,2:3|11355",
+      "example": 17,
+      "queues": 180,
+      "seeds": 52715,
+      "solutions": 1,
+      "locked": 1,
+      "singles": "pass",
+      "mentions": "pass",
+      "split": "pass"
+    },
+    {
+      "key": "2,2,2:3|44556",
+      "example": 18,
+      "queues": 180,
+      "seeds": 52477,
+      "solutions": 1,
+      "locked": 2,
+      "singles": "tie",
+      "mentions": "pass",
+      "split": "pass"
+    },
+    {
+      "key": "2,2,2:3|34455",
+      "example": 25,
+      "queues": 180,
+      "seeds": 52778,
+      "solutions": 1,
+      "locked": 2,
+      "singles": "tie",
+      "mentions": "pass",
+      "split": "pass"
+    },
+    {
+      "key": "2,2,2:3|45556",
+      "example": 26,
+      "queues": 120,
+      "seeds": 69986,
+      "solutions": 3,
+      "locked": 2,
+      "singles": "tie",
+      "mentions": "pass",
+      "split": "pass"
+    },
+    {
+      "key": "2,2,2:3|11356",
+      "example": 30,
+      "queues": 360,
+      "seeds": 105737,
+      "solutions": 1,
+      "locked": 1,
+      "singles": "pass",
+      "mentions": "pass",
+      "split": "pass"
+    },
+    {
+      "key": "2,2,2:3|11666",
+      "example": 54,
+      "queues": 60,
+      "seeds": 17533,
+      "solutions": 3,
+      "locked": 1,
+      "singles": "pass",
+      "mentions": "fail",
+      "split": "pass"
+    },
+    {
+      "key": "2,2,2:3|14666",
+      "example": 88,
+      "queues": 120,
+      "seeds": 34803,
+      "solutions": 3,
+      "locked": 2,
+      "singles": "fail",
+      "mentions": "pass",
+      "split": "pass"
+    }
+  ]
+}

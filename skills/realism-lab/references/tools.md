@@ -7,6 +7,8 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/notes.py`](../scripts/notes.py) | [Search local field notes by problem, source or ID](playtest.md#find-a-relevant-test) | None |
 | [`scripts/decisions.mjs`](../scripts/decisions.mjs) | [Find how many deals one policy can win from visible clues](economy.md#check-a-small-decision-tree) | JavaScript module |
 | [`scripts/pour.mjs`](../scripts/pour.mjs) | [Keep emission, flight and fill in step](pouring.md) | JavaScript module |
+| [`scripts/variety.mjs`](../scripts/variety.mjs) | [Test rules of thumb, count opening patterns and build practice cycles](variety.md) | JavaScript module |
+| [`scripts/morphs.mjs`](../scripts/morphs.mjs) | [Fit additive position targets and change the base shape](morphs.md) | JavaScript module |
 | [`scripts/stock.mjs`](../scripts/stock.mjs) · [`stock.gd`](../scripts/stock.gd) | [Explain a shortage when players can choose substitutes](inventory.md#show-a-shortage-a-player-can-check) | JavaScript module or Godot 4 |
 | [`scripts/frame.html`](../scripts/frame.html) | [Inspect two screenshots, their values and contrast](direction.md#compare-screenshots-offline) | Browser, opens offline |
 | [`scripts/pixelgrid.mjs`](../scripts/pixelgrid.mjs) | [Project a moving sprite or fit an integer frame to a display](pixels.md#a-small-calculation) | JavaScript module |
@@ -73,6 +75,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/temporal.py`](../scripts/temporal.py) | Score aligned RGB frames and signed change against a supplied reference, optionally inside masks | NumPy, Pillow |
 | [`scripts/framing.mjs`](../scripts/framing.mjs) | [Resize a chase view](camera.md#top-down-and-touch) or [fit a group with HUD margins](camera.md#frame-two-or-more-actors) | JavaScript module |
 | [`scripts/frames.py`](../scripts/frames.py) | Check paired intervals and tails, including frame-budget misses | None |
+| [`scripts/seat.py`](../scripts/seat.py) | [Fit props along a chosen axis on a triangulated surface](clearance.md#stack-props-on-a-curved-surface) | NumPy |
 | [`scripts/contacts.py`](../scripts/contacts.py) | [Measure local slip and clearance from world markers or local coordinates](evidence.md#planted-markers) | None |
 | [`scripts/deck_motor.gd`](../scripts/deck_motor.gd) | [Sweep horizontal carry on a turning deck, with a handover test](platforms.md#godot-sample) | Godot 4.8 |
 

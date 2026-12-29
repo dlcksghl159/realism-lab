@@ -39,6 +39,15 @@ export const scopes = {
 }
 
 export const guides = {
+  access: 'Accessible play',
+  diagnosis: 'Find the cause',
+  economy: 'Resources and fair choices',
+  inventory: 'Inventory and crafting',
+  locale: 'Localization',
+  morphs: 'Blend shapes',
+  pouring: 'Liquid motion',
+  stories: 'Story state',
+  variety: 'Practice and variety',
   direction: 'Art direction',
   genres: 'Patterns by genre',
   strike: 'Combat rules',
@@ -80,7 +89,12 @@ export const guides = {
 }
 
 // The related project is a way to explore the topic. A note is a proposed test.
+export const exampleArt = (path) => (path.startsWith('tea/') ? '../' : '../media/') + path
+
 export const examples = {
+  'tea/': ['Serve a cup at Yuja House', 'tea/art/house.webp'],
+  'tea/?scan': ['Play with one switch', 'tea/art/house-bloom.webp'],
+  'tea/?inspect': ['Inspect the tea service', 'tea/art/house-mint.webp'],
   'court/': ['Parry in The Lacquer Court', 'line/court.webp'],
   'line/': ['Play The Orchard Line', 'line/rail.webp'],
   'pick/': ['Pick a moving target', 'line/pick.webp'],
@@ -297,7 +311,7 @@ function strength(word, r) {
   }
   return 0
 }
-export const featured = ['p340', 'p639', 'p364', 'p406', 'p348', 'p331', 'p632', 'n45']
+export const featured = ['p340', 'p957', 'p639', 'p998', 'p364', 'p922', 'p632', 'n45']
 
 export function index(notes) {
   return notes.map((r) => ({

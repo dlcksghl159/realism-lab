@@ -2,7 +2,16 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { openBrowser, engine } from './engines.mjs'
-import { index, find, scopes, languages, examples, guides, prompt } from '../docs/library/catalog.js'
+import {
+  index,
+  find,
+  scopes,
+  languages,
+  examples,
+  exampleArt,
+  guides,
+  prompt,
+} from '../docs/library/catalog.js'
 const root = new URL('library/', process.env.LAB_URL || 'http://127.0.0.1:4178/')
 const rows = index(JSON.parse(readFileSync(new URL('../docs/notebook.json', import.meta.url))))
 const widths = [
@@ -193,7 +202,7 @@ try {
       }
       return result
     },
-    ['field.webp', ...new Set(Object.values(examples).map(([_, image]) => '../media/' + image))],
+    ['field.webp', ...new Set(Object.values(examples).map(([_, image]) => exampleArt(image)))],
   )
   assert.ok(images.every((w) => w > 0))
   await p.route('**/notebook.json', (route) => route.abort())

@@ -1,4 +1,14 @@
-import { index, find, topics, languages, scopes, guides, examples, prompt } from './catalog.js'
+import {
+  index,
+  find,
+  topics,
+  languages,
+  scopes,
+  guides,
+  examples,
+  exampleArt,
+  prompt,
+} from './catalog.js'
 
 const $ = (id) => document.getElementById(id)
 const repo = 'https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/'
@@ -143,7 +153,7 @@ function choose(r) {
   $('example').href = '../' + r.related
   $('example').querySelector('strong').textContent = label
   $('thumb').hidden = false
-  $('thumb').src = '../media/' + image
+  $('thumb').src = exampleArt(image)
   relocate()
 }
 function draw(pick = '') {
