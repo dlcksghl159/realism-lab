@@ -215,7 +215,7 @@ export function journal(choose, onChange, pending) {
     for (const k of [...photos.keys()]) revoke(k)
     current = 'last'
     paint()
-    onChange()
+    onChange(true)
     queue = queue
       .then(async () => {
         if (database) await use(database, 'readwrite', (s) => s.clear())

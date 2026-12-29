@@ -73,7 +73,11 @@ const rerender = () => {
 }
 const score = () => assignments.filter((p) => !p.extra && film.has(p.key)).length
 
-function brief() {
+function brief(cleared = false) {
+  if (cleared) {
+    goal = result = metrics = null
+    expire()
+  }
   if (!goal || film.has(goal)) goal = assignments.find((p) => !film.has(p.key))?.key || null
   const item = entry(goal)
   put(
@@ -95,12 +99,29 @@ function brief() {
 function select(key) {
   goal = key
   brief()
-  tell('Tracking ' + entry(key).name, 'Use Freeze to choose a moment.')
+  receipt('Now tracking')
+}
+function expire() {
+  until = 0
+  const message = by('feedback')
+  message.replaceChildren()
+  delete message.dataset.type
+}
+// Keep the actual task in view through a successful capture or a goal change.
+function receipt(heading, kind = 'info') {
+  const label = by('feedback')
+  label.dataset.type = kind
+  const next = document.createElement('span')
+  next.className = 'assist'
+  next.textContent = '. ' + by('assignment').textContent + '. ' + by('brief').textContent
+  label.replaceChildren(heading, next)
+  until = clock() + 2350
 }
 function tell(heading, words) {
+  by('feedback').dataset.type = 'detail'
   const label = document.createElement('strong')
   label.textContent = heading
-  by('feedback').replaceChildren(label, words)
+  by('feedback').replaceChildren(label, ' ' + words)
   until = clock() + 2350
 }
 function iconography() {
@@ -186,20 +207,14 @@ function develop(frame, aim, bytes, m) {
   const r = evaluate(frame.state, m, aim)
   metrics = m
   result = { ...r, id: frame.id, pose: frame.pose, time: frame.time, width: m.width, height: m.height }
-  const before = score()
   const fresh = film.capture(result, bytes)
-  if (fresh && before < goalCount && score() === goalCount)
-    tell(
-      'Three photographs complete',
-      film.has('splash') ? 'Save a contact sheet in your journal.' : 'Try the bonus Waterline shot.',
-    )
-  else if (fresh && film.remember().length === assignments.length)
-    tell('Set complete', 'Open your journal for the contact sheet.')
-  else
-    tell(
-      fresh ? r.headline + ' added' : r.headline,
-      r.key && !fresh ? 'Already in the journal. Your latest photo is ready to save.' : r.hint,
-    )
+  if (fresh) {
+    receipt(r.headline + ' added', 'success')
+  } else if (r.key) {
+    receipt(r.headline + ' on file')
+  } else {
+    tell(r.headline, r.hint)
+  }
 }
 let nextFlash = 0
 function connect() {
@@ -258,7 +273,7 @@ function connect() {
   by('position').oninput = (e) => seek(e.target.valueAsNumber / 1000)
   by('jump').onclick = () => {
     seek(entry(goal)?.seek ?? 7.52)
-    tell('Near the action', 'Step forward or resume at quarter speed.')
+    receipt('Near the action')
   }
   by('prev').onclick = () => nudge(-10)
   by('next').onclick = () => nudge(10)
@@ -333,8 +348,7 @@ function update(delta) {
   io.poll(delta)
   if (modal()) return
   if (until && clock() > until) {
-    until = 0
-    by('feedback').replaceChildren()
+    expire()
   }
   if (!still && delta) seek(seconds + delta * (slow ? 0.00025 : 0.001))
   if (dirty || io.moving() || scene.clientWidth !== displayedW || scene.clientHeight !== displayedH)
