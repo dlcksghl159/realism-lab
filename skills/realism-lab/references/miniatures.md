@@ -42,4 +42,6 @@ Play straight, curved and reversed cases with an empty vehicle, the longest lega
 
 In one model test at 235 mm radius the maximum lateral tread error fell from 0.927 to 0.034 mm after fitting a chord. The fixed link reduced a different error and brought inside corners closer. These values depend on the route and vehicle geometry. [Method and raw measurements](https://github.com/dlcksghl159/realism-lab/tree/main/studies/line).
 
+Check your test with an intentional fault. In the railway study, reversing the two switch settings produced over a thousand poses with interference per mesh quality. With the right settings there were no such poses in the sampled sweep, yet a few vertical rays still missed at the seams between rails. Report contact, gap size and intersection separately. On a different prop try a wrong pivot, a swapped constraint or a stale pose. Avoid relying on a check that keeps passing with a known defect.
+
 Trigger the same action at different draw rates. Skip the presentation on one run and undo mid-motion on another. Compare the next accepted command and restored state. A skipped animation must leave no sound, stale completion or hidden tray blocking the next move. See [undo and persistence](history.md).

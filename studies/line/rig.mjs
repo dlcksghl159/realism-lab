@@ -1,6 +1,6 @@
 /** Exact rigid transforms used in play, exposed for offline geometry checks. */
 import { Matrix4, Object3D } from 'three'
-import { locomotive, wheelset, drawbar, place } from '../../web/line/pose.mjs'
+import { locomotive, wheelset, drawbar, place, lineUp } from '../../web/line/pose.mjs'
 
 export function bind(spec) {
   const obj = new Object3D()
@@ -15,6 +15,7 @@ export function matrices(obj, kind, pose) {
   if (kind === 'engine') locomotive(obj, pose)
   else if (kind === 'wagon') wheelset(obj, pose)
   else if (kind === 'coupler') drawbar(obj, ...pose)
+  else if (kind === 'points') lineUp(obj, pose)
   else place(obj, pose)
   obj.updateMatrixWorld()
   return [obj.matrixWorld.toArray(), ...obj.userData.skin.map((p) => p.toArray())]

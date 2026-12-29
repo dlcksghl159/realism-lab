@@ -13,7 +13,10 @@ export const engine = { front: 40, back: 40, span: 41, width: 34, body: 40, rim:
 export const wagon = { front: 29, back: 29, span: 38, width: 32, body: 29, rim: 32, r: 6 }
 export const firstX = (count) => last - (count - 1) * pitch
 export const laneZ = (id) => (id - 1) * spacing
-const inputs = [-245, 0, -175]
+// Leave space between the two crossing inserts. The wagon pair clears the
+// first turnout at home and the engine's front axle clears the last exit
+// when attaching a cut to a siding of four.
+const inputs = [-264, 0, -160]
 function track(lane, R = radius) {
   const sign = lane - 1
   const start = inputs[lane]

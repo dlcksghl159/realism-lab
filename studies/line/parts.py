@@ -213,6 +213,31 @@ class Shop(Loom):
         else:
             self.dome(c, axis, r, mat, 6, 0.76)
 
+    def repeat(self, master, origins, bases, tone=None):
+        """Bake many rigid copies into one stream. Positions use the parent's frame."""
+        if master.bones or self.bones:
+            raise ValueError("Static stamps only")
+        if not len(origins):
+            return
+        a, b, faces, attrs = [np.concatenate(x) for x in zip(*master.layers)]
+        m = np.asarray(bases) @ np.eye(3)
+        if not np.allclose(m @ m.swapaxes(1, 2), np.eye(3)) or np.min(np.linalg.det(m)) < 0:
+            raise ValueError("Expected rotations")
+        count = len(origins)
+        w = np.asarray(origins) @ self.m.T + self.o
+        r = (self.m @ m).swapaxes(1, 2)
+        p = (a @ r + w[:, None, :]).reshape(-1, 3)
+        n = (b @ r).reshape(-1, 3)
+        t = faces[None, :, :] + np.arange(count, dtype="i")[:, None, None] * len(a) + self.total
+        if np.linalg.det(self.m) < 0:
+            t = t[:, :, ::-1]
+        v = np.tile(attrs, (count, 1))
+        if tone is not None:
+            albedo = v["albedo"][:, :, :3]
+            albedo[:] = np.rint(albedo * np.asarray(tone).reshape(count, 1, -1)).clip(0, 255)
+        self.total += len(p)
+        self.layers.append((p, n, t.reshape(-1, 3), v.ravel()))
+
     def mark(self, key, pivot=ZERO, parent=None):
         # Use named rigid groups only where motion actually exists.
         self.bone(key, pivot, parent)
