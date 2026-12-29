@@ -196,8 +196,8 @@ for (const [index, job] of jobs.entries()) {
                   travel,
                   w,
                   h,
-                  x: a,
-                  y: b,
+                  x: Math.round(a * 1e5) / 1e5,
+                  y: Math.round(b * 1e5) / 1e5,
                   expected,
                   choices,
                 }

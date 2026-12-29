@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>The Orchard Line · Realism Lab</title>
+    <meta
+      name="description"
+      content="One small steam engine, three tracks and twelve orders to fill. Play a miniature railway puzzle in 3D or on an illustrated track map."
+    />
+    <meta name="theme-color" content="#102f29" />
+    <meta property="og:title" content="The Orchard Line" />
+    <meta
+      property="og:description"
+      content="A miniature railway puzzle. Put the wagons in order, one short trip at a time."
+    />
+    <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/line/arrival.webp" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="signal.svg" />
+    <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="line.css" />
+  </head>
+  <body data-page="home">
+    <div id="art" aria-hidden="true"></div>
+    <main id="home" class="page">
+      <picture class="hill">
+        <source media="(max-aspect-ratio:4/5)" srcset="carriage.webp" />
+        <img
+          src="arrival.webp"
+          alt="Green engine No. 27 pulls a wagon of apples past the watermill."
+          fetchpriority="high"
+        />
+      </picture>
+      <header class="home-top">
+        <a class="signature" href="../"><span data-i="back"></span>Realism Lab</a>
+        <div class="group glass">
+          <button
+            type="button"
+            data-act="sound"
+            class="round"
+            aria-label="Sound effects"
+            data-i="sound"
+          ></button>
+          <button
+            type="button"
+            data-act="settings"
+            class="round"
+            aria-label="Settings"
+            data-i="adjust"
+          ></button>
+        </div>
+      </header>
+      <section class="arrivals">
+        <h1><span class="article">The</span>Orchard<span class="bottom">Line</span></h1>
+        <p class="strap">A miniature railway puzzle</p>
+        <div class="home-actions">
+          <button data-act="play" id="play" class="punch" disabled>
+            <span>Play</span><i data-i="go"></i>
+          </button>
+          <button class="quiet" data-act="tour"><i data-i="view"></i>Take a ride</button>
+        </div>
+      </section>
+      <footer class="home-base">
+        <button class="text" data-act="help"><i data-i="info"></i>How to play</button>
+        <button class="text" data-act="jobs">
+          <i data-i="jobs"></i><span id="book-count">12 jobs</span>
+        </button>
+      </footer>
+    </main>
+    <main id="yard" class="page" hidden aria-label="Railway yard">
+      <h1 class="sr">The Orchard Line · Railway yard</h1>
+      <header class="mast">
+        <div class="group identity">
+          <button class="logo" data-act="home" title="Title screen" aria-label="Title screen">
+            <img alt="" src="signal.svg" /><strong>The Orchard Line</strong>
+          </button>
+          <button class="current" data-act="jobs" title="Choose a job">
+            <span><small id="job-num"></small><b id="job-name"></b></span><i data-i="down"></i>
+          </button>
+          <span class="tally"><b id="move-count">0</b><small id="move-text">Moves</small></span>
+          <button
+            class="round restart"
+            data-act="restart"
+            aria-label="Restart job"
+            title="Restart job (R)"
+            data-i="start"
+          ></button>
+        </div>
+        <div class="group tools">
+          <div class="switch modes" role="group" aria-label="Board view">
+            <button data-act="model" title="3D miniature"><i data-i="cube"></i>3D</button>
+            <button data-act="map" title="Illustrated map"><i data-i="map"></i>Map</button>
+          </div>
+          <button
+            class="round"
+            data-act="tour"
+            title="Take a ride"
+            aria-label="Take a ride"
+            data-i="view"
+          ></button>
+          <button
+            class="round"
+            data-act="help"
+            title="How to play (?)"
+            aria-label="How to play"
+            data-i="info"
+          ></button>
+          <button
+            class="round"
+            data-act="settings"
+            title="Settings"
+            aria-label="Settings"
+            data-i="adjust"
+          ></button>
+        </div>
+      </header>
+      <section class="ticket" aria-label="Departure order">
+        <div class="destination"><span>Track</span><b id="goal"></b></div>
+        <div class="ordered">
+          <div class="stamp"><i></i>Departure order<i data-i="go"></i></div>
+          <ol id="order"></ol>
+        </div>
+      </section>
+      <div id="field" class="field">
+        <svg xmlns="http://www.w3.org/2000/svg" id="plan" aria-hidden="true"></svg>
+        <div id="screen" aria-hidden="true"></div>
+        <div id="targets" role="group" aria-label="Tracks. Wagons are listed from left to right.">
+          <button type="button" class="lane" data-lane="0"></button>
+          <button type="button" class="lane" data-lane="1"></button>
+          <button type="button" class="lane" data-lane="2"></button>
+        </div>
+        <div id="notice" hidden></div>
+      </div>
+      <section class="desk" aria-label="Shunting controls">
+        <div class="message">
+          <h2 id="prompt"></h2>
+          <p id="detail"></p>
+        </div>
+        <div id="size" class="switch take" role="group" aria-label="Wagons to take">
+          <button data-act="one" title="Take one (1)">
+            <i class="one" aria-hidden="true"></i>1 wagon
+          </button>
+          <button data-act="two" title="Take two (2)">
+            <i class="two" aria-hidden="true"></i>2 wagons
+          </button>
+        </div>
+        <div id="busy" class="group" hidden>
+          <button data-act="pause" id="pause" class="round" aria-label="Pause" data-i="pause"></button>
+          <button data-act="skip" class="action"><span>Finish move</span><i data-i="skip"></i></button>
+        </div>
+        <button class="action solid" id="next" data-act="next" hidden>
+          <span>Next job</span><i data-i="go"></i>
+        </button>
+      </section>
+      <div class="edits" role="group" aria-label="Move history and hints">
+        <button data-act="undo" title="Undo (Z)"><i data-i="undo"></i><span>Undo</span></button>
+        <button data-act="redo" title="Redo (Y)"><i data-i="redo"></i><span>Redo</span></button>
+        <button data-act="hint" title="Hint (H)">
+          <i data-i="hint"></i><span id="hint-word">Hint</span>
+        </button>
+      </div>
+    </main>
+    <main id="tour" class="page" hidden aria-label="Take a ride">
+      <h1 class="sr">The Orchard Line · Take a ride</h1>
+      <div id="gallery" aria-hidden="true"></div>
+      <header class="ride-top">
+        <button data-act="leave" class="text"><i data-i="back"></i>Back</button>
+        <div class="group">
+          <button data-act="chapters" class="text"><i data-i="jobs"></i>Views</button>
+          <button
+            data-act="clear"
+            class="round"
+            aria-label="Hide controls"
+            title="Hide controls (V)"
+            data-i="clear"
+          ></button>
+          <button
+            data-act="full"
+            class="round"
+            title="Full screen"
+            aria-label="Full screen"
+            data-i="lens"
+          ></button>
+        </div>
+      </header>
+      <button
+        id="clean"
+        hidden
+        data-act="clear"
+        aria-label="Show controls"
+        title="Show controls (V)"
+      ></button>
+      <section class="ride-panel" aria-label="Ride controls">
+        <div class="ride-info">
+          <span id="view-no"></span>
+          <h2 id="view-title"></h2>
+          <button class="compare" id="detail-settings" data-act="settings" hidden>Settings</button>
+          <button id="comparison" class="compare" data-act="compare"></button>
+        </div>
+        <p id="view-caption"></p>
+        <div class="ride-rail">
+          <button class="round" data-act="previous" aria-label="Previous view" data-i="prev"></button>
+          <button class="round" data-act="run" aria-label="Pause" data-i="pause"></button>
+          <input
+            type="range"
+            id="clock"
+            aria-label="View time"
+            min="0"
+            max="24000"
+            step="50"
+            value="0"
+          />
+          <button class="round" data-act="forward" aria-label="Next view" data-i="next"></button>
+        </div>
+      </section>
+    </main>
+    <div id="loading" role="status" hidden></div>
+    <button id="save" class="save" data-act="save" hidden></button>
+    <div class="sr" id="status" role="status" aria-atomic="true"></div>
+    <dialog id="drawer" aria-labelledby="sheet-title">
+      <div class="sheet">
+        <header>
+          <h2 id="sheet-title"></h2>
+          <button data-act="close" class="round" aria-label="Close" data-i="close"></button>
+        </header>
+        <div id="sheet-body"></div>
+      </div>
+    </dialog>
+    <noscript>This puzzle needs JavaScript. The illustrated map works without 3D graphics.</noscript>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

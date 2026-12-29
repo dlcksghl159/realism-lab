@@ -1,10 +1,14 @@
 # The Orchard Line
 
+[Play in your browser](https://dlcksghl159.github.io/realism-lab/line/) · [Take a ride](https://dlcksghl159.github.io/realism-lab/line/?tour) · [Play without 3D](https://dlcksghl159.github.io/realism-lab/line/?map) · [Start a playtest](handoff.md)
+
 A miniature railway puzzle with one state machine and two ways to play. Pick a decision, change the presentation and check the result from a second point of view.
 
 | Question | Record | Portable guide |
 | --- | --- | --- |
+| How much of a track should I be able to tap? | [1,150,954 requests followed by 288 new moves](controls.md) | [Target selection](../../skills/realism-lab/references/selection.md) |
 | Does an opening teach the intended move? | [Level audit](puzzles.md) · [Design plan](plan.md) | [Level design](../../skills/realism-lab/references/levels.md) |
+| Why did a sound disappear at high speed? | [Skipped phases](events.md) | [Crossing markers](../../skills/realism-lab/references/markers.md) |
 | Can a transfer be undone when the coupler is already moving? | [Turn tests](../../tests/jobs.mjs) · [Storage tests](../../tests/checkpoint.mjs) | [Undo and saves](../../skills/realism-lab/references/history.md) |
 | Do both axles stay on a curve? | [Sweep and limitations](rail.md) | [Linked motion](../../skills/realism-lab/references/miniatures.md) |
 | Does a moving shadow stick to the wrong object? | [Receiver test](occlusion.md) | [Materials and visibility](../../skills/realism-lab/references/surface.md#when-contact-disappears-in-shade) |

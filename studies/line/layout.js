@@ -1,5 +1,6 @@
 /** Inspect a route with the same renderer as the puzzle. No command commits here. */
 import * as T from 'three'
+import { plume } from '../../web/line/steam.js'
 import { ride } from '../../web/line/survey.mjs'
 import { optics } from '../../web/line/optics.js'
 import { valley } from '../../web/line/valley.js'
@@ -35,6 +36,7 @@ async function main() {
     valley(lab, { small }),
     lab.studio?.load(),
   ])
+  const vapour = room || query.has('steam') ? plume(lab) : null
   const { common } = shop
   renderer.setClearColor(new T.Color(0.133, 0.102, 0.061))
 
@@ -74,6 +76,8 @@ async function main() {
     points,
     prep = false,
     clock = 0,
+    steam = 1,
+    history,
     leaf = 3,
     wind = 1,
     trim = small ? 1 : 0,
@@ -83,6 +87,7 @@ async function main() {
     if (time != null) {
       const take = moving(rows, code(...action))
       shot = take.frame(time * take.duration)
+      history ??= (age) => take.frame(time * take.duration - age)
       if (follow) at = [shot.motor.x, 20, shot.motor.z]
     } else if (station != null) {
       const cars = convoy(S(lane).point, station, [engine, ...[...load].map(() => wagon)], pinLength)
@@ -114,6 +119,7 @@ async function main() {
     lab.resize(innerWidth, innerHeight)
     lab.frame({ at, width, fov, az, el, depth })
     common.sun.value.fromArray(sun).normalize()
+    vapour?.set(clock, history ?? (() => shot), steam)
     common.jointVisibility.value = assembly
     common.occlusion.value = ao
     common.riverMode.value = reflect
@@ -223,6 +229,13 @@ async function main() {
           fov: 24,
           environment: board ? 0 : 1,
           station: s,
+          history: (age) => {
+            const h = ((t - age) * Math.PI) / 12
+            return {
+              motor: convoy(S(2).point, 69 - 35 * Math.cos(h), [engine], pinLength)[0],
+              v: ((35 * Math.PI) / 12) * Math.sin(h),
+            }
+          },
           lane: 2,
           load: 'a',
           steps: playing ? 1 : 18,
@@ -336,7 +349,21 @@ async function main() {
           wind: 0,
           steps: playing ? 1 : 9,
         })
-      else view({ ...(board ? tabletop : tracking), load: 'al', station, lane, clock: t })
+      else
+        view({
+          ...(board ? tabletop : tracking),
+          load: 'al',
+          station,
+          lane,
+          clock: t,
+          history: (age) => {
+            const h = ((t - age) * Math.PI) / 12 + 0.533
+            return {
+              motor: convoy(S(lane).point, -72 - 387 * Math.cos(h), [engine], pinLength)[0],
+              v: ((387 * Math.PI) / 12) * Math.sin(h),
+            }
+          },
+        })
       seek.value = Math.round(t * 1000)
       seek.setAttribute('aria-valuetext', t.toFixed(1) + ' seconds')
       toggle.textContent = playing ? 'Pause' : 'Play'

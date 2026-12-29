@@ -10,22 +10,27 @@ PREAMBLE = """# Attribution and licenses
 ## Realism Lab
 
 - Original software and agent instructions are under the [MIT license](LICENSE).
-- Original research writing, test prompts, annotations, comparison renders, films, original Air 04 fan, BAR 05 espresso machine and Last Dispatch geometry, original Farwater models and sound effects, the Moonwinder character, mechanical assemblies, animations and sound effects, the duellists and their clothing, court architecture, foliage designs, animations and synthesized court sounds, the rotating test instrument, warning lamp, field notes desk, interactive scene layouts and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
+- Original research writing, test prompts, annotations, comparison renders, films, original Air 04 fan, BAR 05 espresso machine and Last Dispatch geometry, original Farwater models and sound effects, the Moonwinder character, mechanical assemblies, animations and sound effects, the duellists and their clothing, court architecture, foliage designs, animations and synthesized court sounds, the Orchard Line models, illustrations, workroom, sound effects and animations, the rotating test instrument, warning lamp, field notes desk, interactive scene layouts and measurement compilations are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), to the extent the contributors hold rights in them. Individual facts, measurements and public-domain inputs remain available on their own terms.
 - Suggested credit for the original study material is “Realism Lab contributors, [Realism Lab](https://github.com/dlcksghl159/realism-lab), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).” Indicate changes when adapting.
 - Linked papers, publications, videos, tutorials, trademarks and product names remain with their respective owners. The research index contains links and original testing prompts. We do not include video, audio, transcripts, paper PDFs, full abstracts or third-party source code from those links.
 
 ## Third-party software and fonts
 
-[Three.js r180](https://github.com/mrdoob/three.js/releases/tag/r180) is included in the browser bundle under [MIT](docs/live/THREE-LICENSE.txt). Morning Shift, Last Dispatch and Moonwinder use the [meshoptimizer v0.22 decoder](https://github.com/zeux/meshoptimizer/tree/v0.22) bundled with Three.js under [MIT](docs/play/MESHOPT-LICENSE.txt). The Lacquer Court uses [meshoptimizer 1.3.0](https://github.com/zeux/meshoptimizer/tree/v1.3) under [MIT](docs/court/MESHOPT-LICENSE.md). BAR 05 uses procedurally assembled original meshes, the CC0 sources listed under [Morning counter and gauge](#morning-counter-and-gauge) and lettering from Barlow Condensed. The browser probes are renders of the same room. Typeface files in the web demo have their own licenses.
+[Three.js r180](https://github.com/mrdoob/three.js/releases/tag/r180) is included in the browser bundle under [MIT](docs/live/THREE-LICENSE.txt). Morning Shift, Last Dispatch and Moonwinder use the [meshoptimizer v0.22 decoder](https://github.com/zeux/meshoptimizer/tree/v0.22) bundled with Three.js under [MIT](docs/play/MESHOPT-LICENSE.txt). The Lacquer Court and The Orchard Line use [meshoptimizer 1.3.0](https://github.com/zeux/meshoptimizer/tree/v1.3) under [MIT](docs/court/MESHOPT-LICENSE.md). BAR 05 uses procedurally assembled original meshes, the CC0 sources listed under [Morning counter and gauge](#morning-counter-and-gauge) and lettering from Barlow Condensed. The browser probes are renders of the same room. Typeface files in the web demo have their own licenses.
 
 | Font | Source | License |
 | --- | --- | --- |
+| Fraunces | [Undercase Type](https://github.com/undercasetype/Fraunces) via Fontsource | [SIL OFL](docs/fonts/fraunces-license.txt) |
 | Cormorant Garamond | [Catharsis Fonts](https://github.com/CatharsisFonts/Cormorant) via Fontsource | [SIL OFL](docs/fonts/cormorant-license.txt) |
 | Instrument Sans | [Instrument](https://github.com/Instrument/instrument-sans) via Fontsource | [SIL OFL](docs/fonts/instrument-license.txt) |
 | Barlow Condensed | [Jeremy Tribby](https://github.com/jpt/barlow) via Fontsource | [SIL OFL](docs/fonts/barlow-license.txt) |
 | Pretendard | [Kil Hyung-jin](https://github.com/orioncactus/pretendard) | [SIL OFL](docs/fonts/pretendard-license.txt) |
 
 The render generator runs in [Blender](https://www.blender.org/), and video encoding uses [FFmpeg](https://ffmpeg.org/). Neither executable is distributed here. Python and npm development dependencies retain their own licenses.
+
+## The Orchard Line
+
+The [miniature railway](studies/line/) uses original geometry, colour finishes, vegetation, figures and running gear. A [procedurally built workroom](studies/line/workroom.py) supplies its own filtered radiance. The [game](web/line/) uses our track diagrams, cargo drawings, interface icons and synthesized sound effects. No downloaded photos, textures, models, recordings or music are needed for the railway. The browser bundles use Three.js and the meshoptimizer decoder credited above.
 
 ## Did it hit?
 

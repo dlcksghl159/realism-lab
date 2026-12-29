@@ -1,0 +1,292 @@
+#drawer {
+  color: var(--ink);
+  background: #faf0d6;
+  padding: 0;
+  margin: auto;
+  width: min(516px, calc(100% - 26px));
+  max-width: 94vw;
+  max-height: min(92vh, 92dvh);
+  border: none;
+  border-radius: 20px;
+  box-shadow:
+    0 23px 120px #0007,
+    0 0 0 1px #432a11;
+  outline-offset: 0;
+}
+#drawer::backdrop {
+  background: #031911ab;
+  backdrop-filter: blur(4px);
+}
+.sheet {
+  padding-inline: clamp(16px, 4vw, 28px);
+  padding-bottom: 22px;
+}
+.sheet > header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #faf0d6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding-block: 16px 12px;
+  margin-bottom: 13px;
+  border-bottom: 1px solid #9e7a423d;
+}
+#drawer .round {
+  background: #ede0bf;
+}
+#drawer .round:hover {
+  background: #ddcc9f;
+  color: #122723;
+}
+.sheet h2 {
+  font-size: clamp(1.5rem, 6vw, 2.1rem);
+}
+.sheet p {
+  font-size: 0.96rem;
+  line-height: 1.42;
+  color: #35483f;
+  margin: 0.5rem 0 0.7rem;
+}
+.sheet button:not(.solid):focus-visible,
+.sheet a:focus-visible {
+  outline-color: #143f34;
+  box-shadow: none;
+}
+.sheet .action {
+  background: #154639;
+  color: #fff2d1;
+  border-color: #13372e;
+}
+.sheet .action:hover {
+  background: #256151;
+}
+.sheet .action.solid {
+  box-shadow: 0 3px #09231d;
+}
+#drawer [aria-disabled='true'] {
+  color: #647467;
+  background: #f2e6c8;
+  box-shadow: none;
+  border: 1px solid #bea578;
+}
+.sheet .switch {
+  background: #e9ddb9;
+  border-color: #aa864e7d;
+  color: #214039;
+  padding: 3px;
+  max-width: 100%;
+}
+.sheet .switch button {
+  font-size: 0.88rem;
+  min-height: 38px;
+  min-width: 48px;
+  padding-inline: 11px;
+}
+.sheet .switch [aria-pressed='true'] {
+  background: #16493d;
+  color: #fff2cd;
+  box-shadow: none;
+}
+.pairing {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: #efdda9;
+  border-radius: 13px;
+  padding: 9px;
+  margin-bottom: 14px;
+}
+.pairing .cargo {
+  width: min(49px, 12vw);
+}
+.pairing .mark {
+  width: 19px;
+}
+.pairing .couple {
+  display: flex;
+  gap: 2px;
+}
+.sheet-actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin-top: 15px;
+}
+.sheet-actions > * {
+  flex: 1 0 auto;
+}
+.sheet-actions .text {
+  border: 1px solid #bd9c65;
+  color: #244139;
+}
+.sheet .text:hover {
+  color: var(--ink);
+  background: #e7d8b8;
+}
+.journey {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 16px 0;
+}
+.journey button {
+  text-align: left;
+  background: #f0e1ba80;
+  border: 1px solid #c2a774;
+  padding: 8px;
+  border-radius: 11px;
+  align-items: center;
+  justify-content: start;
+  gap: 10px;
+  line-height: 1.16;
+}
+.journey .number {
+  font: 600 1rem var(--display);
+  background: #dbca9c;
+  min-width: 33px;
+  color: #3c361f;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  border-radius: 6px;
+}
+.journey .stamp-ok {
+  background: #175142;
+  color: #ffebae;
+}
+.journey button:hover {
+  background: #ebd6a0;
+}
+.journey button[aria-current='true'] {
+  box-shadow: inset 0 0 0 2px #1f5748;
+  background: #f4e4b7;
+}
+.journey small,
+.journey strong {
+  display: block;
+}
+.journey strong {
+  font-size: 0.963rem;
+}
+.journey small {
+  font-size: 0.78rem;
+  margin-top: 4px;
+  color: #525943;
+  font-weight: 580;
+}
+.setting {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  justify-content: space-between;
+  padding-block: 0.536rem;
+}
+.setting b {
+  font-size: 0.95rem;
+}
+.sheet .small {
+  font-size: 0.846rem;
+}
+.sheet hr {
+  border: 0;
+  border-top: 1px solid #97775059;
+  margin: 15px 0;
+}
+.sheet kbd {
+  display: inline-grid;
+  min-width: 1.44rem;
+  place-items: center;
+  vertical-align: 1px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #eee0bd;
+  border: 1px solid #aa905e;
+  box-shadow: 0 1px #907242;
+  font: 700 0.83rem var(--ui);
+  color: #16362f;
+}
+.sheet dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 9px 13px;
+  align-items: center;
+}
+.sheet dd {
+  margin: 0;
+  font-size: 0.92rem;
+}
+.sheet summary {
+  font-weight: 680;
+  padding-block: 8px;
+  cursor: pointer;
+}
+.sheet details {
+  border-top: 1px solid #b79c694a;
+}
+.sheet h3 {
+  font-size: 1.16rem;
+  letter-spacing: -0.018em;
+  margin-top: 0.8rem;
+}
+.sheet h3 + p {
+  margin-top: 0.33rem;
+}
+.sheet a {
+  color: #1b584a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sheet .linklist {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+@media (max-width: 435px) {
+  .setting {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sheet .switch button {
+    font-size: 0.816rem;
+    min-width: 38px;
+    padding-inline: 9px;
+  }
+  .sheet-actions .action {
+    padding-inline: 10px;
+  }
+  .journey {
+    gap: 6px;
+  }
+  .journey button {
+    padding: 6px;
+    gap: 5px;
+  }
+  .journey .number {
+    min-width: 24px;
+    font-size: 0.875rem;
+  }
+  .journey strong {
+    font-size: 0.88rem;
+  }
+  .journey small {
+    font-size: 0.74rem;
+  }
+  .sheet > header {
+    padding-top: 10px;
+  }
+}
+@media (max-width: 356px) {
+  .journey {
+    grid-template-columns: 1fr;
+  }
+}

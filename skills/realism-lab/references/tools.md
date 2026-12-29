@@ -5,6 +5,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | Tool | Purpose | Extras |
 | --- | --- | --- |
 | [`scripts/notes.py`](../scripts/notes.py) | [Search local field notes by problem, source or ID](playtest.md#find-a-relevant-test) | None |
+| [`scripts/playhead.mjs`](../scripts/playhead.mjs) | [Collect points crossed in a clip, loop or reverse traversal](markers.md) | JavaScript module |
 | [`scripts/signals.mjs`](../scripts/signals.mjs) | [Pass committed events to sound, effects and UI](feedback.md#one-event-several-clocks) | JavaScript module |
 | [`scripts/hitstop.mjs`](../scripts/hitstop.mjs) | [Pause local actors and cap the age of a queued reply](feedback.md#hitstop-and-commands) | JavaScript module |
 | [`scripts/prompts.py`](../scripts/prompts.py) | [Test tapping a button against waiting in the same state](playtest.md#should-this-prompt-still-be-on-screen) | None |

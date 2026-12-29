@@ -48,7 +48,7 @@ export async function experiment(source, fn, viewport = { width: 960, height: 57
         contentType: 'application/octet-stream',
       })
     })
-    await page.goto('http://model.test/' + (arg('single') ? '?single' : ''))
+    await page.goto('http://model.test/' + (arg('single') ? '?single' : arg('room') ? '?room' : ''))
     await fn(page, errors)
     assert.deepEqual(errors, [])
   } finally {
