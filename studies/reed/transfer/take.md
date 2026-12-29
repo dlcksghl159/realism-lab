@@ -1,8 +1,8 @@
 # A camera for the full turn
 
-[Download the game character · 16.3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [Play Reedlight](https://dlcksghl159.github.io/realism-lab/reed/) · [Build the character](run.md) · [Restore the light](studio.md) · [Follow a moving surface](coverts.md)
+[**Watch the uncut turn · 9 s, 1080p60, 10 MB**](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Download the game character · 16.3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [Play Reedlight](https://dlcksghl159.github.io/realism-lab/reed/) · [Build the character](run.md) · [Restore the light](studio.md) · [Follow a moving surface](coverts.md)
 
-[![A blue and orange kingfisher on a willow branch against a soft green backdrop](plates/full-00.webp)](plates/full-00.webp)
+[![Watch the half-speed take. A blue and orange kingfisher sits on a willow branch against a soft green backdrop.](plates/full-00.webp)](https://dlcksghl159.github.io/realism-lab/reed/return.mp4)
 
 The eye is a good focus target on a still bird. Chasing it with the whole camera moves the ground every time the bird glances down. Here the camera follows a point in the chest, keeps its orientation and focuses on the near eye. It opens up just before the bird takes off. The branch stays put. The lights travel with the bird, like the lights on a small turntable.
 
@@ -71,7 +71,7 @@ blender -b --factory-startup --disable-autoexec "$r/Reedlight.blend" --python-ex
 python "$s/surface_read.py" "$r/skin" "$r/finish.csv"
 ```
 
-For the uncut take, render frames **804 through 1343** on the original 120 Hz timeline, then show all 540 frames at 60 fps. The result is nine seconds at half speed, with no frame interpolation. Use a separate folder for each set of render settings. The [render script](flight.py) skips completed PNGs when resuming. Pass `--step 27` for a quick 20-frame inspection before filling in the rest.
+For the uncut take, render frames **804 through 1343** on the original 120 Hz timeline, then show all 540 frames at 60 fps. The result is nine silent seconds at half speed, with no frame interpolation. The camera and lights travel with the bird. Use a separate folder for each set of render settings. The [render script](flight.py) skips completed PNGs when resuming. Pass `--step 27` for a quick 20-frame inspection before filling in the rest.
 
 ```sh
 blender -b --factory-startup --disable-autoexec "$r/Reedlight.blend" --python-exit-code 2 \

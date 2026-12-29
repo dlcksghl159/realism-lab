@@ -2,6 +2,8 @@
 
 [Play the source](https://dlcksghl159.github.io/realism-lab/reed/) · [Study plan](plan.md) · [Skill guide](../../../skills/realism-lab/references/carrier.md) · [Rebuild](run.md) · [Repair the light](studio.md) · [Geometry or texture](coverts.md) · [Frame the full turn](take.md)
 
+[**Watch the full turn in Blender**](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · 9 seconds, half speed, no cuts, silent
+
 The bird is about as long as a person's hand. In one import its left wing missed by **109 mm**. The same binary, read at its stored times, missed by **less than 0.3 mm**. Even when the wing lands in the right place, a feather can face the light the wrong way.
 
 This is an original character transfer test. Preserve the photographer's view of the eye, the beak, the wing tip and a foot releasing its grip. The clock and the material are both part of the result.
