@@ -1,6 +1,6 @@
 # A prompt in context
 
-[Browse the prompts](https://dlcksghl159.github.io/realism-lab/prompts/) · [Read on GitHub](../../i18n/en/PROMPTS.md) · [한국어](../../i18n/ko/PROMPTS.md)
+[Browse the prompts](https://dlcksghl159.github.io/realism-lab/prompts/) · [Read on GitHub](../../i18n/en/PROMPTS.md) · [한국어](../../i18n/ko/PROMPTS.md) · [All nine editions](../../i18n/README.md)
 
 Give a coding agent one scene and a visible failure. Keep the player's goal, the game's rules and its art direction intact. The examples are written to be edited. Read the linked demo or study to see why a particular check is there.
 
@@ -16,5 +16,11 @@ Give a coding agent one scene and a visible failure. Keep the player's goal, the
 2. Step quickly through the results. One early test updated browser history while filtering and for every item in a burst. Playwright WebKit 26 on Windows rejected a write after 100 calls within ten seconds. [History writes can be limited](https://developer.mozilla.org/en-US/docs/Web/API/History/pushState). The reader combines rapid changes, and computes sharing links from the currently selected command immediately. Try copying before the address bar catches up.
 3. Switch languages on number 52. Its spray example should lead to the corresponding film edition. Return and move to the next example while a clipboard write is still pending. The previous confirmation should never label the new text. If [copying fails](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText), select the command or show the plain link for manual copying.
 4. Try the smallest viewport with enlarged text. A language popover once ran past the screen at 320 CSS pixels and 150% text size. Anchor it within the header and check the edges of the choices themselves.
+
+## What we checked
+
+On Windows we ran Chromium, Firefox and WebKit under Playwright. Per engine, the test opens 90 entries in each of nine languages, compares the copy payload, illustration path, language links and study target with the source, then checks the camera example at 16 combinations of window and text size per language. That makes 810 entries and 144 layout checks per engine. Each edition also exposes all 90 entries with scripts off.
+
+The interaction checks use Korean for text composition, search by initial consonant, focus, history, delayed clipboard responses, copy failures and the touch sequence. They do not exercise every device with every language.
 
 [Automated checks](../../tests/prompts-web.mjs) use a simulated clipboard, composition events, desktop engines and emulated touch. They check consistency and common interaction failures. They cannot judge a translation's idiom, platform input methods or comfort on a real device.

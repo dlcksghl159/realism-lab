@@ -14,7 +14,7 @@ A reading note in [the notebook](docs/notebook.json) needs a unique ID and sourc
 
 ## Language editions
 
-The [English README](README.md) holds the complete index. The [localized editions](i18n/) cover installation, an example request, visual comparisons, nine playable games and the scope of the evidence. Use the usual game development terms for the region. Keep prompt examples natural in the reader's language and preserve the exact executable commands. Document which parts are still in English. Avoid flag icons.
+The [English README](README.md) holds the complete index. The [localized editions](i18n/) cover installation, 90 example prompts, visual comparisons, nine playable games and the scope of the evidence. Use the usual game development terms for the region. Keep prompt examples natural in the reader's language and preserve the exact executable commands. Document which parts are still in English. Avoid flag icons.
 
 For a new edition, choose a BCP 47 language tag, add its native name to every switcher and its three short cover lines to [editions.json](web/reed/editions.json). Rebuild the cover from the [film's numbered PNGs](studies/reed/film/README.md) on a system with the matching fonts, Chromium and FFmpeg. The third argument is a scratch directory. For example, to check Korean locally, run
 
@@ -24,6 +24,8 @@ python -m unittest discover -s tests -p "test_editions.py"
 ```
 
 Review both `realism-lab.jpg` and `cover.webp` at narrow width. Keep a static fallback. Publish the two files alongside the translation. Technical links and the installed skill stay shared across editions. For the localized film, supply the same keys as the [English catalog](web/reed/words/en.json) and ten short sound descriptions under `sounds`. The [Korean catalog](web/reed/words/ko.json) shows the structure. Run `node web/build-reed.mjs` and open the new page with scripts both enabled and disabled. Check fast switches, text zoom and the original cue timing.
+
+For the [prompt browser](web/prompts/README.md), edit the matching [source catalog](web/prompts/words/) and regenerate the HTML and GitHub documents with `npm run build:prompts`. Keep the stable ID, the failure and the conditions of each test. Try searching with the local keyboard. Check a copied command and open the same example in another language. Update the [language index](i18n/README.md) when adding an edition.
 
 ## Local checks
 

@@ -22,7 +22,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Play&nbsp;Reedlight</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.html"><b>Explore&nbsp;3D</b></a> &ensp;
   <a href="#nine-games-to-take-apart">All&nbsp;nine&nbsp;games</a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/#guide">Pick&nbsp;a&nbsp;prompt</a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/prompts/">Pick&nbsp;a&nbsp;prompt</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">Search&nbsp;1,000&nbsp;notes</a>
 </p>
 
@@ -64,7 +64,7 @@ Try one camera change. Replay the same approach with the HUD on at two frame rat
 Show me the landing before and after, then test a sudden reversal.
 ```
 
-Take over [the courier’s run](https://dlcksghl159.github.io/realism-lab/pixel/?watch), compare [four camera rules](https://dlcksghl159.github.io/realism-lab/pixel/#study) or pick one of [90 starting prompts](https://dlcksghl159.github.io/realism-lab/#guide). For an existing game, describe the failure in your own words and include the shortest way to reproduce it.
+Take over [the courier’s run](https://dlcksghl159.github.io/realism-lab/pixel/?watch), compare [four camera rules](https://dlcksghl159.github.io/realism-lab/pixel/#study) or pick one of [90 starting prompts](i18n/en/PROMPTS.md). For an existing game, describe the failure in your own words and include the shortest way to reproduce it.
 
 ## One bird, three passes
 

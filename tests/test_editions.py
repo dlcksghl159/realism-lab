@@ -127,6 +127,9 @@ class Editions(unittest.TestCase):
                     document = (ROOT / "docs" / path).read_text(encoding="utf8")
                     self.assertIn(f'<html lang="{tag}">', document)
                     body = [href.replace(url, SITE + stem + ".html") for href in body]
+                web = SITE + "prompts/" + ("" if tag == "en" else tag + ".html")
+                self.assertEqual(body.count(web), 1)
+                body = [SITE + "prompts/" if href == web else href for href in body]
                 if tag == "en":
                     continue
                 # All translations have the same scope. English also has long studies.
@@ -134,6 +137,64 @@ class Editions(unittest.TestCase):
                 if common is None:
                     common = targets
                 self.assertEqual(targets, common)
+
+    def test_prompt_docs(self):
+        index = (ROOT / "i18n/README.md").read_text(encoding="utf8")
+        for tag, page in READ.items():
+            with self.subTest(tag=tag):
+                folder = ROOT / "i18n" / tag
+                link = "i18n/en/PROMPTS.md" if tag == "en" else "PROMPTS.md"
+                self.assertEqual(links(page).count(link), 1)
+                self.assertEqual(local(tag, link), folder / "PROMPTS.md")
+                self.assertIn(f"{tag}/PROMPTS.md", links(index))
+                doc = (folder / "PROMPTS.md").read_text(encoding="utf8")
+                self.assertNotIn("\ufffd", doc)
+                for other in READ:
+                    if other != tag:
+                        self.assertIn(f"../{other}/PROMPTS.md", links(doc))
+                self.assertIn(
+                    "../../README.md#install" if tag == "en" else "README.md#install",
+                    links(doc),
+                )
+                web = SITE + "prompts/" + ("" if tag == "en" else f"{tag}.html")
+                self.assertIn(web, links(index))
+                self.assertIn(web, links(doc))
+                name = "index" if tag == "en" else tag
+                html = (ROOT / f"docs/prompts/{name}.html").read_text(encoding="utf8")
+                self.assertIn(f'<html lang="{tag}">', html)
+                ids = re.findall(r'<a id="q-([\w-]+)"></a>', doc)
+                self.assertEqual(ids, re.findall(r'<article id="([\w-]+)"', html))
+                self.assertEqual(len(set(ids)), 90)
+                self.assertEqual(ids[25], "camera")
+                self.assertEqual(ids[80], "fold")
+                self.assertEqual(
+                    [ln for ln in links(doc) if ln.startswith(web + "#")],
+                    [web + "#" + key for key in ids],
+                )
+                words = json.loads(
+                    (ROOT / f"web/prompts/words/{tag}.json").read_text(encoding="utf8")
+                )
+                topics = re.findall(r'<a id="topic-([\w-]+)"></a>', doc)
+                self.assertEqual(len(topics), 15)
+                self.assertEqual(topics, list(words["groups"]))
+                self.assertEqual(doc.count("](#contents)"), len(topics))
+                commands = re.findall(r"(?s)```text\n(\$realism-lab [^`]+)\n```", doc)
+                self.assertEqual(len(commands), 90)
+                self.assertEqual(len(set(commands)), 90)
+                if tag != "en":
+                    self.assertEqual(ids, list(words["items"]))
+                    for key, command in zip(ids, commands):
+                        label, text = words["items"][key]
+                        self.assertIn("   " + label + "\n", doc)
+                        expected = "$realism-lab " + text
+                        self.assertEqual(
+                            "".join(command.split()), "".join(expected.split()), key
+                        )
+                suffix = "" if tag == "en" else "." + tag
+                for name, fragment in [("film", "spray"), ("model", "poses")]:
+                    self.assertIn(
+                        SITE + f"reed/{name}{suffix}.html#{fragment}", links(doc)
+                    )
 
     def test_downloads(self):
         spec = spec_from_file_location("package_reed", ROOT / "tools/package_reed.py")

@@ -21,7 +21,7 @@
   <a href="#install"><b>Installation</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Reedlight&nbsp;spielen</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.de.html"><b>3D-Ansicht</b></a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/#guide">90&nbsp;Beispielaufträge</a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/prompts/de.html">90&nbsp;Prompts</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1.000&nbsp;Forschungsnotizen</a>
 </p>
 
@@ -64,7 +64,7 @@ $realism-lab Bei einer schnellen Drehung verliere ich das nächste Dach aus dem 
 Zeig mir, wann der Landeplatz vorher und nachher sichtbar ist. Prüfe auch einen abrupten Richtungswechsel.
 ```
 
-[Die Zustellung übernehmen](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [Vier Kameraregeln vergleichen](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [Weitere Aufträge](https://dlcksghl159.github.io/realism-lab/#guide) · [Eine Szene prüfen](../../skills/realism-lab/references/polish.md)
+[Die Zustellung übernehmen](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [Vier Kameraregeln vergleichen](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [Weitere Prompts](PROMPTS.md) · [Eine Szene prüfen](../../skills/realism-lab/references/polish.md)
 
 ## Ein Eisvogel in drei Schritten
 
@@ -104,7 +104,7 @@ Pose, Licht und Kamera bleiben gleich. Zuerst zeigt ein neutrales Material die F
 
 ## Quellen und lokaler Start
 
-Die [1.000 Notizen](https://dlcksghl159.github.io/realism-lab/library/) verlinken Quellen in neun Sprachen, Übungen und Leitfäden. Sie geben an, welcher Teil ausgewertet wurde, etwa ein Ausschnitt der Untertitel. Unsere [eigenen Versuche](../../studies/) sind gesondert dokumentiert. Die Anweisungen im Skill, die ausführlichen Studien und die Benutzeroberflächen der Demos sind auf Englisch. Du kannst dem Agenten Aufträge auf Deutsch geben.
+Die [1.000 Notizen](https://dlcksghl159.github.io/realism-lab/library/) verlinken Quellen in neun Sprachen, Übungen und Leitfäden. Sie geben an, welcher Teil ausgewertet wurde, etwa ein Ausschnitt der Untertitel. Unsere [eigenen Versuche](../../studies/) sind gesondert dokumentiert. Die Anweisungen im Skill, die ausführlichen Studien und die Bedienoberflächen der neun Spiele sind auf Englisch. Du kannst dem Agenten Aufträge auf Deutsch geben.
 
 Die Offline-Suche startest du im Ordner des Skills mit `python scripts/notes.py "foot sliding"`. Für alle Beispiele lädst du das vollständige Repository herunter und führst im Stammverzeichnis mit Python ab Version 3.10 folgenden Befehl aus.
 

@@ -21,7 +21,7 @@
   <a href="#install"><b>イ&#8288;ン&#8288;ス&#8288;ト&#8288;ー&#8288;ル</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Reedlight&nbsp;を&#8288;遊&#8288;ぶ</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.ja.html"><b>3&#8288;D&nbsp;で&#8288;見&#8288;る</b></a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/#guide">依&#8288;頼&#8288;文&#8288;の&#8288;例&nbsp;90&nbsp;件</a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/prompts/ja.html">依&#8288;頼&#8288;文&#8288;の&#8288;例&nbsp;90&nbsp;件</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">研&#8288;究&#8288;ノ&#8288;ー&#8288;ト&nbsp;1,000&nbsp;件</a>
 </p>
 
@@ -64,7 +64,7 @@ $realism-lab 急に方向を変えると、次の屋根が画面から消えま�
 変更前後でいつ着地点が見えるかを示し、急に引き返したときも確認してください。
 ```
 
-[配達員を操作する](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [カメラ 4 種を比較](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [ほかの依頼例](https://dlcksghl159.github.io/realism-lab/#guide) · [ひとつの場面を見直す手順](../../skills/realism-lab/references/polish.md)
+[配達員を操作する](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [カメラ 4 種を比較](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [ほかの依頼例](PROMPTS.md) · [ひとつの場面を見直す手順](../../skills/realism-lab/references/polish.md)
 
 ## 同じカワセミを 3 段階で描く
 
@@ -104,7 +104,7 @@ $realism-lab 急に方向を変えると、次の屋根が画面から消えま�
 
 ## 研究ノートとローカルでの実行
 
-[研究ノート 1,000 件](https://dlcksghl159.github.io/realism-lab/library/) には 9 言語の資料へのリンク、調査した範囲、演習とガイドがあります。字幕の一部を読んだ場合と[実際に検証した場合](../../studies/)を区別しています。スキル本体、詳細な研究資料、デモの UI は英語です。エージェントには日本語で依頼できます。
+[研究ノート 1,000 件](https://dlcksghl159.github.io/realism-lab/library/) には 9 言語の資料へのリンク、調査した範囲、演習とガイドがあります。字幕の一部を読んだ場合と[実際に検証した場合](../../studies/)を区別しています。スキル本体、詳細な研究資料、9 本のゲームの UI は英語です。エージェントには日本語で依頼できます。
 
 スキルのフォルダーで `python scripts/notes.py "foot sliding"` を実行するとオフラインで検索できます。作例をすべて試すには、リポジトリ本体のルートで Python 3.10 以降を使い、次のコマンドを実行します。
 

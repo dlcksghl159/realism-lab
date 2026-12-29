@@ -21,7 +21,7 @@
   <a href="#install"><b>安&#8288;裝</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>試&#8288;玩&nbsp;Reedlight</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.zh-Hant.html"><b>3&#8288;D&nbsp;體&#8288;驗</b></a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/#guide">90&nbsp;個&#8288;提&#8288;示&#8288;詞&#8288;範&#8288;例</a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/prompts/zh-Hant.html">90&nbsp;個&#8288;提&#8288;示&#8288;詞&#8288;範&#8288;例</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1,000&nbsp;篇&#8288;研&#8288;究&#8288;筆&#8288;記</a>
 </p>
 
@@ -64,7 +64,7 @@ $realism-lab 快速轉向時，下一個屋頂會從畫面消失。請保留跳�
 比較調整前後何時能看見落腳處，再試一次突然折返。
 ```
 
-[接手操控快遞員](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [比較四種攝影機規則](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [更多提示詞](https://dlcksghl159.github.io/realism-lab/#guide) · [仔細檢視一個場景](../../skills/realism-lab/references/polish.md)
+[接手操控快遞員](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [比較四種攝影機規則](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [更多提示詞](PROMPTS.md) · [仔細檢視一個場景](../../skills/realism-lab/references/polish.md)
 
 ## 同一隻翠鳥，三個算圖階段
 
@@ -104,7 +104,7 @@ $realism-lab 快速轉向時，下一個屋頂會從畫面消失。請保留跳�
 
 ## 研究筆記與本機執行方式
 
-[1,000 篇研究筆記](https://dlcksghl159.github.io/realism-lab/library/) 收錄九種語言的原始資料連結、查閱範圍、練習與相關指南。只看過部分字幕的內容和[實際驗證過的實驗](../../studies/)分開標示。技能本文、詳細研究和展示介面為英文。你可以用繁體中文提出需求。
+[1,000 篇研究筆記](https://dlcksghl159.github.io/realism-lab/library/) 收錄九種語言的原始資料連結、查閱範圍、練習與相關指南。只看過部分字幕的內容和[實際驗證過的實驗](../../studies/)分開標示。技能本文、詳細研究和九款遊戲的介面為英文。你可以用繁體中文提出需求。
 
 在技能資料夾執行 `python scripts/notes.py "foot sliding"` 即可離線搜尋。若要執行全部範例，請下載完整儲存庫，在根目錄使用 Python 3.10 或更新版本執行以下指令。
 

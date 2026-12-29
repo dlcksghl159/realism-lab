@@ -21,7 +21,7 @@
   <a href="#install"><b>Instalar</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Jogar&nbsp;Reedlight</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.pt-BR.html"><b>Explorar&nbsp;em&nbsp;3D</b></a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/#guide">90&nbsp;exemplos&nbsp;de&nbsp;pedidos</a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/prompts/pt-BR.html">90&nbsp;prompts</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1.000&nbsp;notas&nbsp;de&nbsp;pesquisa</a>
 </p>
 
@@ -64,7 +64,7 @@ Mude um único ajuste da câmera. Repita o percurso com o HUD visível em duas t
 Mostre quando consigo ver o ponto de aterrissagem antes e depois. Teste também uma inversão brusca de direção.
 ```
 
-[Controlar o entregador](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [Comparar quatro câmeras](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [Mais pedidos](https://dlcksghl159.github.io/realism-lab/#guide) · [Revisar uma cena](../../skills/realism-lab/references/polish.md)
+[Controlar o entregador](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [Comparar quatro câmeras](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [Mais prompts](PROMPTS.md) · [Revisar uma cena](../../skills/realism-lab/references/polish.md)
 
 ## A mesma ave em três etapas
 
@@ -104,7 +104,7 @@ Abra os arquivos HTML do [Stick Check](../../skills/realism-lab/scripts/stick.ht
 
 ## Pesquisa e execução local
 
-As [1.000 notas de pesquisa](https://dlcksghl159.github.io/realism-lab/library/) trazem links para fontes em nove idiomas, exercícios e guias. Cada nota informa o que foi consultado, como um trecho de legenda. Os [testes que realizamos](../../studies/) têm documentação própria. As instruções internas da skill, os estudos completos e as interfaces das demonstrações estão em inglês. Você pode fazer os pedidos em português.
+As [1.000 notas de pesquisa](https://dlcksghl159.github.io/realism-lab/library/) trazem links para fontes em nove idiomas, exercícios e guias. Cada nota informa o que foi consultado, como um trecho de legenda. Os [testes que realizamos](../../studies/) têm documentação própria. As instruções internas da skill, os estudos completos e as interfaces dos nove jogos estão em inglês. Você pode fazer os pedidos em português.
 
 Para pesquisar sem internet, rode `python scripts/notes.py "foot sliding"` na pasta da skill. Para testar todos os exemplos, baixe o repositório completo e execute o comando abaixo na raiz com o Python 3.10 ou posterior.
 

@@ -21,7 +21,7 @@
   <a href="#install"><b>설&#8288;치</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Reedlight&nbsp;플&#8288;레&#8288;이</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.ko.html"><b>3&#8288;D&nbsp;체&#8288;험</b></a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/#guide">요&#8288;청&nbsp;예&#8288;시&nbsp;90&#8288;개</a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/prompts/ko.html">요&#8288;청&nbsp;예&#8288;시&nbsp;90&#8288;개</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">연&#8288;구&nbsp;노&#8288;트&nbsp;1,000&#8288;개</a>
 </p>
 
@@ -64,7 +64,7 @@ $realism-lab 빠르게 방향을 틀면 다음 지붕이 안 보여. 점프 규�
 바꾸기 전후에 착지 지점이 언제 보이는지 보여주고, 급하게 돌아설 때도 확인해 줘.
 ```
 
-[직접 달려 보기](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [카메라 4종 비교](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [다른 예시 고르기](https://dlcksghl159.github.io/realism-lab/#guide) · [한 장면을 검토하는 법](../../skills/realism-lab/references/polish.md)
+[직접 달려 보기](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [카메라 4종 비교](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [다른 예시 고르기](PROMPTS.md) · [한 장면을 검토하는 법](../../skills/realism-lab/references/polish.md)
 
 ## 물총새 한 마리, 세 가지 렌더링
 
@@ -104,7 +104,7 @@ $realism-lab 빠르게 방향을 틀면 다음 지붕이 안 보여. 점프 규�
 
 ## 연구 노트와 로컬 실행
 
-[연구 노트 1,000개](https://dlcksghl159.github.io/realism-lab/library/)에는 9개 언어로 발표된 자료의 원문 링크, 확인한 범위, 실습과 관련 가이드가 있습니다. 영상의 자막 일부를 읽은 경우와 [직접 실험한 경우](../../studies/)를 구분합니다. 이 페이지는 한국어 안내서입니다. 스킬 본문과 상세 연구, 데모 화면은 영어이며 에이전트에는 한국어로 요청할 수 있습니다.
+[연구 노트 1,000개](https://dlcksghl159.github.io/realism-lab/library/)에는 9개 언어로 발표된 자료의 원문 링크, 확인한 범위, 실습과 관련 가이드가 있습니다. 영상의 자막 일부를 읽은 경우와 [직접 실험한 경우](../../studies/)를 구분합니다. 요청 예시, 영상 자막과 3D 뷰어는 한국어로 볼 수 있습니다. 스킬 본문과 상세 연구, 게임 9개의 조작 안내는 영어입니다. 에이전트에는 한국어로 요청하세요.
 
 설치한 스킬 폴더에서 `python scripts/notes.py "foot sliding"`으로 오프라인 검색이 가능합니다. 예제 전체를 실행하려면 메인 저장소를 내려받고 루트에서 Python 3.10 이상으로 아래 명령을 실행하세요.
 

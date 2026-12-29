@@ -21,7 +21,7 @@
   <a href="#install"><b>安&#8288;装</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>试&#8288;玩&nbsp;Reedlight</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.zh-Hans.html"><b>3&#8288;D&nbsp;体&#8288;验</b></a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/#guide">90&nbsp;个&#8288;提&#8288;示&#8288;词&#8288;示&#8288;例</a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html">90&nbsp;个&#8288;提&#8288;示&#8288;词&#8288;示&#8288;例</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1,000&nbsp;篇&#8288;研&#8288;究&#8288;笔&#8288;记</a>
 </p>
 
@@ -64,7 +64,7 @@ $realism-lab 快速转向时，下一处屋顶会从画面里消失。请保留�
 对比调整前后落脚点何时可见，再试一次突然折返。
 ```
 
-[接手操控快递员](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [对比四种相机规则](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [更多提示词](https://dlcksghl159.github.io/realism-lab/#guide) · [逐项检查一个场景](../../skills/realism-lab/references/polish.md)
+[接手操控快递员](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [对比四种相机规则](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [更多提示词](PROMPTS.md) · [逐项检查一个场景](../../skills/realism-lab/references/polish.md)
 
 ## 同一只翠鸟，三个渲染阶段
 
@@ -104,7 +104,7 @@ $realism-lab 快速转向时，下一处屋顶会从画面里消失。请保留�
 
 ## 研究笔记与本地运行
 
-[1,000 篇研究笔记](https://dlcksghl159.github.io/realism-lab/library/) 指向九种语言的原始资料，列出查阅范围、练习和相关指南。只看过部分字幕的内容与[亲自验证的实验](../../studies/)分开标注。技能正文、详细研究和演示界面为英文。可以用中文向智能体提出需求。
+[1,000 篇研究笔记](https://dlcksghl159.github.io/realism-lab/library/) 指向九种语言的原始资料，列出查阅范围、练习和相关指南。只看过部分字幕的内容与[亲自验证的实验](../../studies/)分开标注。技能正文、详细研究和九款游戏的界面为英文。可以用中文向智能体提出需求。
 
 在技能目录中运行 `python scripts/notes.py "foot sliding"` 可离线检索。如需运行全部示例，请下载完整仓库，在根目录下用 Python 3.10 或更高版本运行下方命令。
 
