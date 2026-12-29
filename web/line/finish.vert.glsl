@@ -5,6 +5,9 @@ attribute vec3 links;
 uniform mat4 bones[RIG];
 #endif
 uniform float units;
+#ifdef ASSEMBLY
+uniform float jointVisibility;
+#endif
 #ifdef CROWN
 varying vec3 branch;
 uniform float crown,seconds,wind,leafMode;
@@ -64,6 +67,9 @@ void main(){
       finish*=tint;
     #endif
     recipe=surface;
+    #ifdef ASSEMBLY
+      recipe.g=mix(uv.x/255.,surface.g,jointVisibility);
+    #endif
     indexOfPaint=floor(255.*paint.w+.5);
   #endif
 }

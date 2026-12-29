@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { paint } from './material.js'
+import { river } from './river.js'
 import film from './film.glsl'
 
 const fullscreen = `varying vec2 st;
@@ -142,7 +143,15 @@ export function optics(
     quad.material = print
     renderer.render(quad, flat)
   }
+  let reflection = null
+  function enableRiver() {
+    reflection ??= river(renderer, scene, camera, common, format)
+  }
+  function renderReflection() {
+    reflection?.render(view)
+  }
   function draw() {
+    renderReflection()
     renderer.setRenderTarget(view)
     renderer.render(scene, camera)
     show(view.texture)
@@ -163,6 +172,8 @@ export function optics(
     mat.elements[8] -= (dx * mat.elements[0]) / focus + (2 * (halton(i + 1, 2) - 0.5)) / display.x
     mat.elements[9] -= (dy * mat.elements[5]) / focus + (2 * (halton(i + 1, 3) - 0.5)) / display.y
     camera.projectionMatrixInverse.copy(mat).invert()
+    camera.updateMatrixWorld()
+    reflection?.render(view)
     renderer.setRenderTarget(view)
     renderer.render(scene, camera)
     mat.elements[8] = x
@@ -179,9 +190,15 @@ export function optics(
     if (last) show(average.texture)
   }
   function dispose() {
+    reflection?.dispose()
     for (const f of [shadow, view, average, quad.geometry, sum, print, shop, renderer]) f.dispose()
   }
   return {
+    enableRiver,
+    renderReflection,
+    get reflection() {
+      return reflection?.info
+    },
     resize,
     frame,
     scene,

@@ -1,0 +1,932 @@
+{
+  "width": 960,
+  "height": 576,
+  "views": {
+    "board": {
+      "at": [
+        0,
+        8,
+        0
+      ],
+      "az": -0.062,
+      "el": 1.053,
+      "width": 1241,
+      "fov": 13
+    },
+    "yard": {
+      "at": [
+        331,
+        14,
+        18
+      ],
+      "az": 0.473,
+      "el": 0.51,
+      "width": 411,
+      "fov": 18
+    },
+    "bridge": {
+      "station": -409,
+      "at": [
+        -356,
+        -6,
+        0
+      ],
+      "az": 0.08,
+      "el": 0.159,
+      "width": 196,
+      "fov": 26,
+      "load": "al"
+    },
+    "mill": {
+      "station": 246,
+      "at": [
+        -373,
+        -9,
+        -131
+      ],
+      "az": -0.46,
+      "el": 0.252,
+      "width": 117,
+      "fov": 31
+    },
+    "plank": {
+      "at": [
+        -331,
+        -4,
+        150
+      ],
+      "az": -0.18,
+      "el": 0.31,
+      "width": 133,
+      "fov": 25
+    },
+    "bank": {
+      "at": [
+        -357,
+        13,
+        23
+      ],
+      "az": -1.09,
+      "el": 0.544,
+      "width": 326,
+      "fov": 22
+    },
+    "bend": {
+      "at": [
+        -137,
+        22,
+        -23
+      ],
+      "az": -0.61,
+      "el": 0.456,
+      "width": 358,
+      "station": -127,
+      "lane": 0
+    },
+    "end": {
+      "at": [
+        -259,
+        16,
+        170
+      ],
+      "az": -0.947,
+      "el": 0.38,
+      "width": 282,
+      "fov": 18
+    }
+  },
+  "rows": [
+    {
+      "name": "board",
+      "clock": 0,
+      "full": [
+        192780,
+        1924379,
+        40
+      ],
+      "windowed": [
+        25585,
+        1303202,
+        17
+      ],
+      "crop": [
+        25585,
+        826762,
+        17
+      ],
+      "noise": 0,
+      "windowError": 12,
+      "changed": 9366,
+      "mass": 235796,
+      "error": 12,
+      "peak": 1,
+      "large": 0
+    },
+    {
+      "name": "board",
+      "clock": 1.071,
+      "full": [
+        192780,
+        1924379,
+        40
+      ],
+      "windowed": [
+        25585,
+        1303202,
+        17
+      ],
+      "crop": [
+        25585,
+        826762,
+        17
+      ],
+      "noise": 0,
+      "windowError": 14,
+      "changed": 9427,
+      "mass": 236461,
+      "error": 14,
+      "peak": 2,
+      "large": 0
+    },
+    {
+      "name": "board",
+      "clock": 4.137,
+      "full": [
+        192780,
+        1924379,
+        40
+      ],
+      "windowed": [
+        25585,
+        1303202,
+        17
+      ],
+      "crop": [
+        25585,
+        826762,
+        17
+      ],
+      "noise": 0,
+      "windowError": 11,
+      "changed": 9394,
+      "mass": 235969,
+      "error": 11,
+      "peak": 1,
+      "large": 0
+    },
+    {
+      "name": "board",
+      "clock": 7.174,
+      "full": [
+        192780,
+        1924379,
+        40
+      ],
+      "windowed": [
+        25585,
+        1303202,
+        17
+      ],
+      "crop": [
+        25585,
+        826762,
+        17
+      ],
+      "noise": 0,
+      "windowError": 12,
+      "changed": 9370,
+      "mass": 236044,
+      "error": 12,
+      "peak": 2,
+      "large": 0
+    },
+    {
+      "name": "yard",
+      "clock": 0,
+      "full": [
+        192780,
+        1405437,
+        32
+      ],
+      "windowed": [
+        0,
+        0,
+        0
+      ],
+      "crop": [
+        0,
+        0,
+        0
+      ],
+      "noise": 0,
+      "windowError": 0,
+      "changed": 0,
+      "mass": 0,
+      "error": 0,
+      "peak": 0,
+      "large": 0
+    },
+    {
+      "name": "yard",
+      "clock": 1.071,
+      "full": [
+        192780,
+        1405437,
+        32
+      ],
+      "windowed": [
+        0,
+        0,
+        0
+      ],
+      "crop": [
+        0,
+        0,
+        0
+      ],
+      "noise": 0,
+      "windowError": 0,
+      "changed": 0,
+      "mass": 0,
+      "error": 0,
+      "peak": 0,
+      "large": 0
+    },
+    {
+      "name": "yard",
+      "clock": 4.137,
+      "full": [
+        192780,
+        1405437,
+        32
+      ],
+      "windowed": [
+        0,
+        0,
+        0
+      ],
+      "crop": [
+        0,
+        0,
+        0
+      ],
+      "noise": 0,
+      "windowError": 0,
+      "changed": 0,
+      "mass": 0,
+      "error": 0,
+      "peak": 0,
+      "large": 0
+    },
+    {
+      "name": "yard",
+      "clock": 7.174,
+      "full": [
+        192780,
+        1405437,
+        32
+      ],
+      "windowed": [
+        0,
+        0,
+        0
+      ],
+      "crop": [
+        0,
+        0,
+        0
+      ],
+      "noise": 0,
+      "windowError": 0,
+      "changed": 0,
+      "mass": 0,
+      "error": 0,
+      "peak": 0,
+      "large": 0
+    },
+    {
+      "name": "bridge",
+      "clock": 0,
+      "full": [
+        192780,
+        1397378,
+        23
+      ],
+      "windowed": [
+        102520,
+        1397378,
+        23
+      ],
+      "crop": [
+        102520,
+        780192,
+        23
+      ],
+      "noise": 0,
+      "windowError": 44,
+      "changed": 45794,
+      "mass": 6289770,
+      "error": 44,
+      "peak": 2,
+      "large": 0
+    },
+    {
+      "name": "bridge",
+      "clock": 1.071,
+      "full": [
+        192780,
+        1348890,
+        20
+      ],
+      "windowed": [
+        102520,
+        1348890,
+        20
+      ],
+      "crop": [
+        102520,
+        731704,
+        20
+      ],
+      "noise": 0,
+      "windowError": 37,
+      "changed": 45906,
+      "mass": 6292371,
+      "error": 37,
+      "peak": 2,
+      "large": 0
+    },
+    {
+      "name": "bridge",
+      "clock": 4.137,
+      "full": [
+        192780,
+        1397378,
+        23
+      ],
+      "windowed": [
+        102520,
+        1397378,
+        23
+      ],
+      "crop": [
+        102520,
+        780192,
+        23
+      ],
+      "noise": 0,
+      "windowError": 48,
+      "changed": 45796,
+      "mass": 6313126,
+      "error": 48,
+      "peak": 2,
+      "large": 0
+    },
+    {
+      "name": "bridge",
+      "clock": 7.174,
+      "full": [
+        192780,
+        1397378,
+        23
+      ],
+      "windowed": [
+        102520,
+        1397378,
+        23
+      ],
+      "crop": [
+        102520,
+        780192,
+        23
+      ],
+      "noise": 0,
+      "windowError": 45,
+      "changed": 45817,
+      "mass": 6350687,
+      "error": 45,
+      "peak": 2,
+      "large": 0
+    },
+    {
+      "name": "mill",
+      "clock": 0,
+      "full": [
+        192780,
+        1118670,
+        14
+      ],
+      "windowed": [
+        129843,
+        1118670,
+        14
+      ],
+      "crop": [
+        129843,
+        328370,
+        11
+      ],
+      "noise": 0,
+      "windowError": 42,
+      "changed": 95698,
+      "mass": 7515195,
+      "error": 42,
+      "peak": 3,
+      "large": 0
+    },
+    {
+      "name": "mill",
+      "clock": 1.071,
+      "full": [
+        192780,
+        1118670,
+        14
+      ],
+      "windowed": [
+        129843,
+        1118670,
+        14
+      ],
+      "crop": [
+        129843,
+        328370,
+        11
+      ],
+      "noise": 0,
+      "windowError": 23,
+      "changed": 94699,
+      "mass": 7597468,
+      "error": 23,
+      "peak": 2,
+      "large": 0
+    },
+    {
+      "name": "mill",
+      "clock": 4.137,
+      "full": [
+        192780,
+        1118670,
+        14
+      ],
+      "windowed": [
+        129843,
+        1118670,
+        14
+      ],
+      "crop": [
+        129843,
+        328370,
+        11
+      ],
+      "noise": 0,
+      "windowError": 38,
+      "changed": 94839,
+      "mass": 7580806,
+      "error": 38,
+      "peak": 1,
+      "large": 0
+    },
+    {
+      "name": "mill",
+      "clock": 7.174,
+      "full": [
+        192780,
+        1118670,
+        14
+      ],
+      "windowed": [
+        129843,
+        1118670,
+        14
+      ],
+      "crop": [
+        129843,
+        328370,
+        11
+      ],
+      "noise": 0,
+      "windowError": 37,
+      "changed": 95845,
+      "mass": 7852187,
+      "error": 37,
+      "peak": 1,
+      "large": 0
+    },
+    {
+      "name": "plank",
+      "clock": 0,
+      "full": [
+        192780,
+        1303202,
+        17
+      ],
+      "windowed": [
+        183708,
+        1303202,
+        17
+      ],
+      "crop": [
+        183708,
+        832645,
+        17
+      ],
+      "noise": 0,
+      "windowError": 3,
+      "changed": 79345,
+      "mass": 6832961,
+      "error": 3,
+      "peak": 1,
+      "large": 0
+    },
+    {
+      "name": "plank",
+      "clock": 1.071,
+      "full": [
+        192780,
+        1303202,
+        17
+      ],
+      "windowed": [
+        183708,
+        1303202,
+        17
+      ],
+      "crop": [
+        183708,
+        832645,
+        17
+      ],
+      "noise": 0,
+      "windowError": 20,
+      "changed": 79843,
+      "mass": 6792644,
+      "error": 20,
+      "peak": 3,
+      "large": 0
+    },
+    {
+      "name": "plank",
+      "clock": 4.137,
+      "full": [
+        192780,
+        1303202,
+        17
+      ],
+      "windowed": [
+        183708,
+        1303202,
+        17
+      ],
+      "crop": [
+        183708,
+        832645,
+        17
+      ],
+      "noise": 0,
+      "windowError": 8,
+      "changed": 79637,
+      "mass": 6758908,
+      "error": 8,
+      "peak": 1,
+      "large": 0
+    },
+    {
+      "name": "plank",
+      "clock": 7.174,
+      "full": [
+        192780,
+        1303202,
+        17
+      ],
+      "windowed": [
+        183708,
+        1303202,
+        17
+      ],
+      "crop": [
+        183708,
+        832645,
+        17
+      ],
+      "noise": 0,
+      "windowError": 8,
+      "changed": 79658,
+      "mass": 6743226,
+      "error": 8,
+      "peak": 1,
+      "large": 0
+    },
+    {
+      "name": "bank",
+      "clock": 0,
+      "full": [
+        192780,
+        1486417,
+        18
+      ],
+      "windowed": [
+        111132,
+        1303202,
+        17
+      ],
+      "crop": [
+        111132,
+        797992,
+        17
+      ],
+      "noise": 0,
+      "windowError": 2267,
+      "changed": 22023,
+      "mass": 1054664,
+      "error": 2267,
+      "peak": 15,
+      "large": 33
+    },
+    {
+      "name": "bank",
+      "clock": 1.071,
+      "full": [
+        192780,
+        1486417,
+        18
+      ],
+      "windowed": [
+        149688,
+        1486417,
+        18
+      ],
+      "crop": [
+        149688,
+        1103777,
+        18
+      ],
+      "noise": 0,
+      "windowError": 12,
+      "changed": 27096,
+      "mass": 1200748,
+      "error": 12,
+      "peak": 1,
+      "large": 0
+    },
+    {
+      "name": "bank",
+      "clock": 4.137,
+      "full": [
+        192780,
+        1557266,
+        19
+      ],
+      "windowed": [
+        67473,
+        1303202,
+        17
+      ],
+      "crop": [
+        67473,
+        717285,
+        17
+      ],
+      "noise": 0,
+      "windowError": 21,
+      "changed": 22392,
+      "mass": 988083,
+      "error": 21,
+      "peak": 2,
+      "large": 0
+    },
+    {
+      "name": "bank",
+      "clock": 7.174,
+      "full": [
+        192780,
+        1486417,
+        18
+      ],
+      "windowed": [
+        147987,
+        1486417,
+        18
+      ],
+      "crop": [
+        147987,
+        1087494,
+        18
+      ],
+      "noise": 0,
+      "windowError": 18,
+      "changed": 25696,
+      "mass": 1157628,
+      "error": 18,
+      "peak": 2,
+      "large": 0
+    },
+    {
+      "name": "bend",
+      "clock": 0,
+      "full": [
+        192780,
+        1503696,
+        22
+      ],
+      "windowed": [
+        3723,
+        1084390,
+        13
+      ],
+      "crop": [
+        3723,
+        250723,
+        10
+      ],
+      "noise": 0,
+      "windowError": 0,
+      "changed": 0,
+      "mass": 0,
+      "error": 0,
+      "peak": 0,
+      "large": 0
+    },
+    {
+      "name": "bend",
+      "clock": 1.071,
+      "full": [
+        192780,
+        1503696,
+        22
+      ],
+      "windowed": [
+        5040,
+        1084390,
+        13
+      ],
+      "crop": [
+        5040,
+        220579,
+        10
+      ],
+      "noise": 0,
+      "windowError": 2,
+      "changed": 513,
+      "mass": 3924,
+      "error": 2,
+      "peak": 1,
+      "large": 0
+    },
+    {
+      "name": "bend",
+      "clock": 4.137,
+      "full": [
+        192780,
+        1503696,
+        22
+      ],
+      "windowed": [
+        1375,
+        1084390,
+        13
+      ],
+      "crop": [
+        1375,
+        217008,
+        7
+      ],
+      "noise": 0,
+      "windowError": 0,
+      "changed": 0,
+      "mass": 0,
+      "error": 0,
+      "peak": 0,
+      "large": 0
+    },
+    {
+      "name": "bend",
+      "clock": 7.174,
+      "full": [
+        192780,
+        1503696,
+        22
+      ],
+      "windowed": [
+        4940,
+        1084390,
+        13
+      ],
+      "crop": [
+        4940,
+        230771,
+        10
+      ],
+      "noise": 0,
+      "windowError": 0,
+      "changed": 515,
+      "mass": 4542,
+      "error": 0,
+      "peak": 0,
+      "large": 0
+    },
+    {
+      "name": "end",
+      "clock": 0,
+      "full": [
+        192780,
+        1621330,
+        31
+      ],
+      "windowed": [
+        70560,
+        1272497,
+        15
+      ],
+      "crop": [
+        70560,
+        670522,
+        13
+      ],
+      "noise": 0,
+      "windowError": 46,
+      "changed": 13540,
+      "mass": 672037,
+      "error": 46,
+      "peak": 3,
+      "large": 0
+    },
+    {
+      "name": "end",
+      "clock": 1.071,
+      "full": [
+        192780,
+        1621330,
+        31
+      ],
+      "windowed": [
+        70560,
+        1272497,
+        15
+      ],
+      "crop": [
+        70560,
+        670522,
+        13
+      ],
+      "noise": 0,
+      "windowError": 48,
+      "changed": 13648,
+      "mass": 674907,
+      "error": 48,
+      "peak": 3,
+      "large": 0
+    },
+    {
+      "name": "end",
+      "clock": 4.137,
+      "full": [
+        192780,
+        1621330,
+        31
+      ],
+      "windowed": [
+        70560,
+        1272497,
+        15
+      ],
+      "crop": [
+        70560,
+        670522,
+        13
+      ],
+      "noise": 0,
+      "windowError": 46,
+      "changed": 13692,
+      "mass": 666970,
+      "error": 46,
+      "peak": 2,
+      "large": 0
+    },
+    {
+      "name": "end",
+      "clock": 7.174,
+      "full": [
+        192780,
+        1621330,
+        31
+      ],
+      "windowed": [
+        70560,
+        1272497,
+        15
+      ],
+      "crop": [
+        70560,
+        670522,
+        13
+      ],
+      "noise": 0,
+      "windowError": 36,
+      "changed": 13608,
+      "mass": 657684,
+      "error": 36,
+      "peak": 3,
+      "large": 0
+    }
+  ]
+}

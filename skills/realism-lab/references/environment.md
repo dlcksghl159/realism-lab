@@ -20,6 +20,8 @@ Read [wet material heuristics](https://www.shaderic.com/projects/realistic_mater
 
 ## A lake or a planar mirror
 
+For an implementation with a cropped capture and an oblique clip plane, see [flat reflections](mirror.md).
+
 1. Put a two-color post across the waterline. Freeze the eye. Flatten the waves, set the reflection weight to one and use an unlit pass with nearest sampling. Classify hardware **in the reflection only** by the sign of its distance to the plane. Use a third value for everything else. Verify a disabled mirror gives none of the two classes.
 2. First match the mirror grid to the output. A reflected ray can hit submerged geometry before reaching the plane. Clip the wrong side in the reflected view. Count residual invalid samples **and previously valid samples lost**. Preserve shadows and primary visibility. Use a pass flag if the player can go underwater. Check one asymmetric subject for a flipped axis.
 3. Repeat at the shipping resolution. A scaling mismatch alone can sample a neighbor at an edge. Use actual render-target pixels, including device scale and split views, to size the mirror. Check portrait and landscape. Cap the longer side. Compare against an angular or probe fallback on the same path. Time the extra view including vegetation.

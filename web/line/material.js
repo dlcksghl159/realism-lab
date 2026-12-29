@@ -67,6 +67,13 @@ export function paint(fine = true, multisample = false) {
   const common = {
     fibre: { value: fibre() },
     seconds: { value: 0 },
+    mirror: { value: 0 },
+    riverMap: { value: null },
+    riverMatrix: { value: new T.Matrix4() },
+    riverRect: { value: new T.Vector4() },
+    riverWindow: { value: new T.Vector4() },
+    riverMode: { value: fine ? 1 : 0 },
+    riverScale: { value: 0.59 },
     wind: { value: 1 },
     sprig: { value: null },
     trimMask: { value: multisample ? 0 : 1 },
@@ -79,6 +86,7 @@ export function paint(fine = true, multisample = false) {
     wear: { value: 1 },
     shadow: { value: 1 },
     occlusion: { value: 1 },
+    jointVisibility: { value: 1 },
     shade: { value: null },
     inverseGain: { value: 1 },
     lightMatrix: { value: new T.Matrix4() },
@@ -126,10 +134,12 @@ export function paint(fine = true, multisample = false) {
   async function load(key, base) {
     return data.get(key) ?? receive(key, base)
   }
-  function figure(asset, instances = 0, receives = false) {
+  function figure(asset, instances = 0, receives = false, water = false) {
     const { spec, geometry, bones } = asset
     const skin = spec.rests.map(() => new T.Matrix4())
     const defs = {}
+    if (water) defs.BROOK = 1
+    if (spec.assembled) defs.ASSEMBLY = 1
     if (fine) defs.FINE = 1
     if (receives) defs.GROUND = 1
     const uniforms = {

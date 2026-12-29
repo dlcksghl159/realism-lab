@@ -228,7 +228,7 @@ def plantings(fine):
     # A high backdrop on the far bank. Leave a gap over the mill gate.
     at("ash", -487, -183, 0.829)
     at("poplar", -530, -127, 0.834)
-    at("poplar", -431, -78, 0.688)
+    at("poplar", -439, -184, 0.742)
     at("poplar", -330, -202, 0.833)
     at("poplar", -304, -228, 0.987)
     at("poplar", -264, -218, 0.898)
@@ -237,7 +237,7 @@ def plantings(fine):
     at("poplar", 489, -217, 0.841)
     at("poplar", 520, -155, 0.713)
     at("poplar", 472, -162, 0.711)
-    at("pippin", -292, -64, 0.653)
+    at("pippin", -235, -52, 0.513)
     at("apple", -206, -111, 0.611)
     at("apple", -503, 72, 0.739)
     at("pippin", -452, 112, 0.807)

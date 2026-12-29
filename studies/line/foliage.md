@@ -32,6 +32,7 @@ Slide each square past the pixel centres for eight frames, along two paths and a
 Pixel error sums absolute differences and divides by reference mass. Motion error sums the absolute change of **signed** pixel errors from each preceding frame and divides by the sum of mean reference mass across those pairs. Values can exceed one. A nearly invisible fence can score well for stability. Coverage alone can also reward the wrong shape. Review all three columns. The fractional example only represents one layer. It skips depth ordering and cannot predict what happens to stacked cards.
 
 Run `node tests/cutout.mjs` for odd image shapes, independent area integration and a search against all possible pivots on a subset. Run `node studies/line/coverage.mjs` to reproduce [the CPU rows](coverage.json).
+
 ## Put the tree back together
 
 The [WebGL probe](canopy.js) reads actual moving-tree geometry and the railway shaders. It holds the wind at zero and pans the projection through eight subpixel positions. Three trees, two full and one reduced, each appear at three widths, 112, 275 and 682 mm. The framebuffer is 192 × 160 with 4× MSAA. Each pose gets a 768 × 640 reference with the same sample count and a fixed raw alpha clip. The comparison averages each 4 × 4 block of the reference. It includes finite sampling error, mip choice changes and the clip convention. The light pass uses the same 1024² shadow map for every variant.
@@ -40,13 +41,13 @@ The mask pass substitutes white for the colour before resolve. The shaded pass s
 
 | Leaf treatment | Mask motion, GPU | Lit motion, GPU | Mask motion, software | Lit motion, software |
 | --- | ---: | ---: | ---: | ---: |
-| Raw clip | .04699 | .27594 | .04707 | .28984 |
-| Area fit + clip | .04709 | .27374 | .04687 | .28947 |
-| Opacity to sample coverage | .04827 | .22522 | .04488 | .23912 |
-| Width ramp to sample coverage | .04025 | .23882 | .03959 | .25701 |
-| Adaptive ramp, local clusters | .04498 | .21783 | .04358 | .23771 |
-| Adaptive ramp, full crown | .04498 | .19849 | .04358 | .21714 |
-| Adaptive ramp, mixed normals | .04498 | .21158 | .04358 | .23016 |
+| Raw clip | .04699 | .27594 | .04707 | .29000 |
+| Area fit + clip | .04709 | .27374 | .04687 | .28970 |
+| Opacity to sample coverage | .04827 | .22522 | .04488 | .23903 |
+| Width ramp to sample coverage | .04025 | .23882 | .03959 | .25719 |
+| Adaptive ramp, local clusters | .04498 | .21783 | .04358 | .23764 |
+| Adaptive ramp, full crown | .04498 | .19849 | .04358 | .21707 |
+| Adaptive ramp, mixed normals | .04498 | .21158 | .04358 | .23009 |
 
 Except for the last two rows, lighting uses local clusters. Changing the lighting normals leaves the white mask unchanged, so the last two mask cells repeat the same measurement. The [device run](canopy-device.json) uses Chromium with ANGLE D3D11 on an RTX 4060. The [software run](canopy-software.json) uses Chromium with SwiftShader. Use `node studies/line/canopy.mjs`, or add `--device` on Windows with hardware acceleration. Add `--local` to use a private build, `--quick` for a smoke check and `--write` to replace a complete run. Values can differ across drivers. In the raw rows, each triple is signed mass error, absolute pixel error and motion error. Suffixes 0–3 denote geometric face, full crown, local cluster and mixed normals. `both` combines adjusted mips with sample coverage.
 

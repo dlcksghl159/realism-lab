@@ -8,7 +8,9 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 WORK = HERE.parents[1] / ".local/line"
+# Reuse the mesh writer without shadowing local patterns of the same name.
 sys.path.insert(0, str(HERE.parent / "court"))
+sys.path.insert(0, str(HERE))
 from loom import (  # noqa: E402
     IDENTITY,
     ZERO,

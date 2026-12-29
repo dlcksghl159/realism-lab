@@ -45,3 +45,20 @@ In one model test at 235 mm radius the maximum lateral tread error fell from 0.9
 Check your test with an intentional fault. In the railway study, reversing the two switch settings produced over a thousand poses with interference per mesh quality. With the right settings there were no such poses in the sampled sweep, yet a few vertical rays still missed at the seams between rails. Report contact, gap size and intersection separately. On a different prop try a wrong pivot, a swapped constraint or a stale pose. Avoid relying on a check that keeps passing with a known defect.
 
 Trigger the same action at different draw rates. Skip the presentation on one run and undo mid-motion on another. Compare the next accepted command and restored state. A skipped animation must leave no sound, stale completion or hidden tray blocking the next move. See [undo and persistence](history.md).
+### Make the direction of work visible
+
+For a workshop or a vehicle service point, draw the flow of material or energy. Walk one item from the yard to the loading bay. Mark the opening size, the working area of an arm, a place for the operator and a clear path back out. Add a maintenance ladder or a stowed tool only when its destination is reachable. These constraints often supply the details the viewer looks for.
+
+A powered wheel has two separate checks. Confirm a blade at the driven part of the rim moves with the fluid. In a right-handed Y-up world with a horizontal X axle, a blade directly below the axle and flow along +Z, the angular velocity points along −X. Test the cross product of angular velocity with the radius. Then test the actual swept geometry against the channel, bearing blocks and building. Try a deliberately shifted mounting. Sample for both contact and interference. The discrete sweep cannot guarantee continuous clearance.
+
+The [mill study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/reflection.md) grew out of a [Korean distinction between drive arrangements](https://encykorea.aks.ac.kr/Article/E0019840), a [mill built into a bank in Kawasaki](https://www.city.kawasaki.jp/880/page/0000000296.html) and the [water tower in Mie](https://www.bunka.pref.mie.lg.jp/Miebunka/detail?cls=cult_col01&pkey=0000001408). They informed different decisions in an original miniature.
+## Four wheels on uneven ground
+
+For a **parked** vehicle, stool or machine, mark the true support patches. Transform the lowest vertices of each patch, including the thickness of tread blocks or rubber feet. In a height field, sample the triangle under each vertex using its real diagonal. Keep the minimum signed gap on each support. For a sharp ridge, clip the support triangles to each overlapping ground triangle in plan view and check the polygon corners too. At an overhang choose the intended surface first.
+
+1. Try the level object at the road height under its origin. Record both sinking and floating.
+2. Fit height, pitch and roll against all the signed minima. Four contact heights can disagree with a single rigid plane. A least-squares fit can hide a small penetration on every corner. Enforce a nonpenetration constraint if that matters. Inspect how the object would balance on the remaining supports.
+3. If the real mechanism can move, try a limited pivot or spring at its actual socket. Carry the beam and both wheels together. Fit again against the true geometry. Keep the rigid result for comparison.
+4. Repack and measure on the final terrain at each detail tier. Verify one deliberately wrong placement still fails. In motion use persistent contacts, force or travel limits and a separate test for release over a crest. Independently fitting every frame can produce chatter.
+
+[The parked tractor](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/earth.md) needed opposite pivot directions on two triangular grids. Changing the ground detail alone can break a correct placement.

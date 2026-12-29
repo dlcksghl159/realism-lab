@@ -133,3 +133,10 @@ For a poured stream, try `v = sqrt(v₀² + 2gh)` and `r = sqrt(Q / (πv))` for 
 - **Custom/WebGL** — inspect actual mip chains and normal precision in a capture. Separate CPU command submission from asynchronous GPU queries. Rendering to an offscreen target may change AA and precision.
 
 [Toksvig](https://developer.download.nvidia.com/whitepapers/2006/Mipmapping_Normal_Maps.pdf), [LEAN](https://userpages.cs.umbc.edu/olano/papers/lean/), [geometric specular AA](https://jcgt.org/published/0010/02/02/), [production comparison](https://blog.selfshadow.com/2011/07/22/specular-showdown/) and [a Three.js failure report](https://discourse.threejs.org/t/specular-aliasing-with-high-frequency-normal-map-details/73234) address different assumptions.
+## When a still frame changes by itself
+
+Draw the same frame twice before measuring any treatment. Freeze time, wind, exposure, jitter, dither and temporal history. Remove objects by group and check the first pass where bytes vary. If the **unchanged** frames differ more than the experiment, do not use the experiment to choose a winner.
+
+With cutouts, check [GLSL ES derivative rules](https://registry.khronos.org/OpenGL/specs/es/3.2/GLSL_ES_Specification_3.20.html). Implicit texture filtering can need neighbouring lanes. An early discard, return or per-fragment branch can make later gradients undefined. Evaluate texture gradients, normal variance and coverage width in uniform flow before dropping a fragment. Alternatively compute explicit gradients early and supply them at the lookup, with the right coordinate transform. Avoid higher derivatives such as the width of a face normal made from screen-space derivatives. A fast GPU that appears stable can conceal this error.
+
+The [two-backend river comparison](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/reflection.md#check-the-comparison-against-itself) caught an issue in the vegetation while testing water.

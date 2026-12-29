@@ -7,6 +7,10 @@ from parts import HERE
 from engine import engine
 from bench import stand
 from orchard import plantings, TREES
+from harvest import market, fence
+from depot import depot
+from tank import tower
+from millwork import afloat, mill
 from bridges import crossings
 from scatter import plant, scatter, PATTERNS
 from field import terrain, case, table, stream
@@ -31,6 +35,18 @@ def make(name):
         )
     if model in PATTERNS:
         return plant(model).write(name, 16, pitch=2100, reach=1.571, bias=0.04)
+    if model == "fence":
+        return fence(fine).write(name, 48, pitch=60, reach=6, bias=0.078)
+    if model == "market":
+        return market(fine).write(name, 64 if fine else 32, pitch=69, reach=9, bias=0.069)
+    if model == "depot":
+        return depot(fine).write(name, 64 if fine else 32, pitch=69, reach=12, bias=0.087)
+    if model == "tower":
+        return tower(fine).write(name, 64 if fine else 32, pitch=64, reach=14, bias=0.087)
+    if model == "mill":
+        return mill(fine).write(name, 64 if fine else 32, pitch=77, reach=12, bias=0.084)
+    if model == "wheel":
+        return afloat(fine).write(name, 72 if fine else 32, pitch=79, reach=8, bias=0.061)
     if model == "bridges":
         return crossings(fine).write(name, 52, pitch=70, reach=9, bias=0.093)
     if model == "earth":
@@ -74,6 +90,12 @@ if __name__ == "__main__":
         keys = [part + suffix for part in ["earth", "water", "bridges"] for suffix in ["", "-s"]] + [
             "case",
             "desk",
+        ]
+    if keys == ["village"]:
+        keys = [
+            part + suffix
+            for part in ["mill", "wheel", "tower", "depot", "market", "fence"]
+            for suffix in ["", "-s"]
         ]
     if keys == ["track"]:
         keys = [part + suffix for part in ["rail", "points", "sleepers"] for suffix in ["", "-s"]]

@@ -274,4 +274,12 @@ def scatter(fine=True):
     group("pebble", rocks, x, z, (0.39, 1.721), c, -0.46, 0.368)
     reed = (bank > -0.59) & (rail > 23.327) & (path > 8) & (d > 0.41)
     group("sedge", reed, x, z, (0.415, 1.211), c, -0.76, 0.138)
+    # Reserve the stand floor and road equipment, without moving another patch
+    # when a local clearing is added.
+    for name in ["grit", "tuft", "blooms"]:
+        for j, group_data in enumerate(layout.rows[name]):
+            dx, _, dz = group_data["p"].T * 0.02
+            shop = (np.abs(dx - 207) < 29) & (np.abs(dz - 216) < 17)
+            truck = (np.abs(dx - 323) < 49) & (np.abs(dz + 0.058 * (dx - 298.0) - 178.0) < 11.9)
+            layout.rows[name][j] = group_data[~(shop | truck)]
     layout.write("seeds" + ("" if fine else "-s"))

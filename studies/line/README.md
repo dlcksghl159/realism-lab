@@ -8,6 +8,9 @@ A miniature railway puzzle with one state machine and two ways to play. Pick a d
 | Can a transfer be undone when the coupler is already moving? | [Turn tests](../../tests/jobs.mjs) · [Storage tests](../../tests/checkpoint.mjs) | [Undo and saves](../../skills/realism-lab/references/history.md) |
 | Do both axles stay on a curve? | [Sweep and limitations](rail.md) | [Linked motion](../../skills/realism-lab/references/miniatures.md) |
 | Does a moving shadow stick to the wrong object? | [Receiver test](occlusion.md) | [Materials and visibility](../../skills/realism-lab/references/surface.md#when-contact-disappears-in-shade) |
+| Is the tractor sitting on real ground? Does the camera lose the train? | [Grounding, light and camera](earth.md) | [Miniatures](../../skills/realism-lab/references/miniatures.md#four-wheels-on-uneven-ground) |
+| Does a tree hold together in motion? | [Foliage](foliage.md) | [Temporal artifacts](../../skills/realism-lab/references/temporal.md) |
+| Can a stream cost as much as the full view? | [Mill and mirror](reflection.md) | [Reflections](../../skills/realism-lab/references/mirror.md) |
 
 ## Rebuild the locomotive
 
@@ -50,8 +53,32 @@ An early sweep caught intersections between the rear driver and sand pipe, betwe
 | Reduced | 46,703 | 0.03394 mm |
 
 The tread test uses the horizontal plane at rail height. It measures faceting and quantization separately from [lateral error](rail.md). The intersection pass checks different rigid groups at discrete angles. It can miss full containment or contact between samples. It does not check internal joins of a single cast assembly, the strength of a model, a person's ability to see a gap, or suitability for manufacturing.
+
 ## Landscape and small silhouettes
 
 After `track` and `freight`, run `python studies/line/patterns.py` once per group in this order, `field`, `scatter` and `grove`. Terrain, two bridges, grit, undergrowth and fruit trees share a coordinate system. The small scatter projects onto the actual coarser triangle grid. Views of the canopy use the same procedural mask on all branches. See [the shrinking-mask and moving-tree comparison](foliage.md).
 
 Bundle `studies/line/layout.js` like the bench entry and copy [its HTML](layout.html) into the same local site. Open `layout.html?ride` for a reversible loop or add `&near`. Open `layout.html?foliage` for a moving close-up. Pause it and use the last button to switch between normal fields. The label shows the current field. Keep `&small` for the reduced geometry and single-sample colour path.
+## Build the layout
+
+For a complete build, start from the dependencies above. Run the following in order. Keep each named pattern group in its own invocation. `market` reads the quantized terrain grid and the assembly bake reads both the raw geometry and the packed placements.
+
+```sh
+python studies/line/patterns.py engine engine-s
+python studies/line/patterns.py freight
+python studies/line/patterns.py track
+python studies/line/patterns.py field
+python studies/line/patterns.py scatter
+python studies/line/patterns.py grove
+python studies/line/patterns.py village
+python studies/line/under.py --atlas --wagon
+python studies/line/together.py
+python studies/line/together.py --small
+python studies/line/grounding.py
+node studies/line/grounding.mjs --local
+node studies/line/race.mjs --local
+npx --no-install esbuild studies/line/layout.js --bundle --target=es2022 --loader:.glsl=text --outfile=.local/line/site/layout.js
+node -e "require('node:fs').copyFileSync('studies/line/layout.html','.local/line/site/layout.html')"
+```
+
+Use the local server from the bench instructions. At `layout.html?mill` switch to the wheel or scrub through its cycle. Use `?water` and `?water&span` to compare the planar mirror at fixed times. At `?depot` and `?market` the rightmost button cycles through detail views. At rest the viewer takes several aperture samples. The viewport can look sharper while moving. These studies are separate from the playable page.

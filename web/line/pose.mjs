@@ -62,3 +62,13 @@ export function lineUp(object, points) {
     skin[bones['bar' + i]].makeTranslation(0, 0, sign * (1 - 2 * t) * 1.31)
   }
 }
+/** Undershot wheel. At the lowest point a negative X rotation carries a blade downstream (+Z). */
+export function paddle(object, seconds) {
+  const { skin, bones, rests } = object.userData
+  const i = bones.paddle,
+    [x, y, z] = rests[i]
+  skin[i]
+    .makeRotationX((-seconds * Math.PI) / 6)
+    .setPosition(x, y, z)
+    .multiply(back.makeTranslation(-x, -y, -z))
+}
