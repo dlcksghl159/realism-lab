@@ -122,6 +122,14 @@ See [the study index](studies/README.md) to remeasure the relevant path. Do not 
 
 Use `node web/build-tea.mjs` after changing the game source. The browser tests run on loopback. The guide thumbnails come from `node studies/tea/cards.mjs --save`, the cover from `node studies/tea/cover.mjs --motion --save` and the large film from [the production steps](studies/tea/kit.md). The game itself needs none of those tools to play. Keep the [source portraits](web/tea/guests.svg) and the [exhibit copy](docs/teahouse/guests.svg) in sync when editing the portraits. Each WebP montage uses the repository artwork. Test the final UI in [the game](https://dlcksghl159.github.io/realism-lab/tea/) and again in [the study](https://dlcksghl159.github.io/realism-lab/teahouse/).
 
+## Reedlight
+
+Play [the wetland](studies/reed/) with `npm run serve` running. Run `npm run test:reed` after a game or shader change. For the film and model use `npm run test:film` and `npm run test:model`. Select a Playwright browser with `LAB_ENGINE` and a server with `LAB_URL`. To rebuild and inspect the results see [the film notes](studies/reed/film/), [character transfer](studies/reed/transfer/run.md) and [model viewer](studies/reed/transfer/viewer.md).
+
+The English [README](README.md) and [translated introductions](i18n/) point to the same skill. Retain the native language names and keep the installation commands identical. Check long words and punctuation at narrow widths and with enlarged text. For localized film and viewer changes, edit [the source strings](web/reed/words/), then rebuild using `node web/build-reed.mjs`. [Caption checks and limitations](studies/reed/film/editions.md)
+
+Stage the two films, caption archive, GLB and Stick Check with `python -S tools/package_reed.py`. To include the editable studio, [build and reopen it](studies/reed/transfer/take.md) with auto-execution off, inspect its resources and file paths, then add `--studio path/to/Reedlight.blend`. Each staged file has a separate SHA-256 checksum.
+
 ## Prepare a small installation tree
 
 Make changes to the skill on `main`. The `install` branch lets clients download a small archive without fetching the games or their history. It includes the same `skills/realism-lab` folder, a short README and the repository license. It has no independent source edits.
@@ -130,7 +138,7 @@ From the root of a committed release checkout, fetch the existing `install` bran
 
 ```sh
 python tools/package_skill.py
-python tools/skill_tree.py v0.15.0 --parent origin/install
+python tools/skill_tree.py v0.16.0 --parent origin/install
 ```
 
 The tool writes a local Git commit object and prints its ID. It leaves refs, the index and the working tree alone. Review `git ls-tree -r <id>` and `git show <id>:README.md`. During a release, fast-forward `install` to the reviewed commit alongside the corresponding source. Compare the installed directory with the published archive. The first release of this branch has no parent.

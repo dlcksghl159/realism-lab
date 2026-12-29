@@ -1,10 +1,14 @@
 """Keep the entry points to one skill consistent across the README editions."""
 
 from collections import Counter
+import hashlib
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 import unittest
+from zipfile import ZipFile
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -105,19 +109,65 @@ class Editions(unittest.TestCase):
                         self.assertTrue(
                             dest.is_relative_to(ROOT) and dest.exists(), (tag, href)
                         )
+                suffix = "" if tag == "en" else f".{tag}"
+                body = links(page.split("</p>", 1)[1])
+                for name in ("film", "model"):
+                    stem = f"reed/{name}"
+                    path = f"{stem}{suffix}.html"
+                    url = SITE + path
+                    actual = [
+                        href for href in body if href.startswith(SITE + stem + ".")
+                    ]
+                    self.assertEqual(
+                        Counter(actual),
+                        Counter([url, url, url + "#cuts", url + "#spray"])
+                        if name == "film"
+                        else Counter([url, url]),
+                    )
+                    document = (ROOT / "docs" / path).read_text(encoding="utf8")
+                    self.assertIn(f'<html lang="{tag}">', document)
+                    body = [href.replace(url, SITE + stem + ".html") for href in body]
                 if tag == "en":
                     continue
-                # All translations have the same scope. The English edition also has long studies.
-                edition = f"reed/film.{tag}.html"
-                self.assertIn(SITE + edition, links(page))
-                self.assertTrue((ROOT / "docs" / edition).is_file())
-                targets = Counter(
-                    href.replace(edition, "reed/film.html")
-                    for href in links(page.split("</p>", 1)[1])
-                )
+                # All translations have the same scope. English also has long studies.
+                targets = Counter(body)
                 if common is None:
                     common = targets
                 self.assertEqual(targets, common)
+
+    def test_downloads(self):
+        spec = spec_from_file_location("package_reed", ROOT / "tools/package_reed.py")
+        module = module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with TemporaryDirectory() as folder:
+            out = Path(folder)
+            digests = module.package(out)
+            self.assertEqual(
+                set(digests),
+                {
+                    "kingfisher.glb",
+                    "reedlight.mp4",
+                    "return.mp4",
+                    "reedlight-captions.zip",
+                    "stick-check.html",
+                },
+            )
+            for name, value in digests.items():
+                digest = hashlib.sha256((out / name).read_bytes()).hexdigest()
+                self.assertEqual(digest, value)
+                self.assertEqual(
+                    (out / (name + ".sha256")).read_bytes(),
+                    f"{digest}  {name}\n".encode(),
+                )
+            file = out / "reedlight-captions.zip"
+            self.assertEqual(file.read_bytes(), module.captions())
+            with ZipFile(file) as z:
+                self.assertEqual(len(z.namelist()), len(CAPTIONS))
+                for tag in CAPTIONS:
+                    name = "reedlight" + ("" if tag == "en" else "." + tag) + ".vtt"
+                    self.assertEqual(
+                        z.read(name), (ROOT / "docs/reed" / name).read_bytes()
+                    )
 
     def test_cover(self):
         for tag, page in READ.items():

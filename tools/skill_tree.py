@@ -33,6 +33,8 @@ def leaf(mode, kind, sha, name):
 def about(release, rev, digest):
     return f"""# Realism Lab
 
+[English]({BASE}/blob/{rev}/README.md) · [한국어]({BASE}/blob/{rev}/i18n/ko/README.md) · [日本語]({BASE}/blob/{rev}/i18n/ja/README.md) · [简体中文]({BASE}/blob/{rev}/i18n/zh-Hans/README.md) · [繁體中文]({BASE}/blob/{rev}/i18n/zh-Hant/README.md) · [Español]({BASE}/blob/{rev}/i18n/es/README.md) · [Português (Brasil)]({BASE}/blob/{rev}/i18n/pt-BR/README.md) · [Deutsch]({BASE}/blob/{rev}/i18n/de/README.md) · [Français]({BASE}/blob/{rev}/i18n/fr/README.md)
+
 An agent skill for game graphics, controls and player experience in 2D and 3D. This branch contains the installable files for [{release}]({BASE}/releases/tag/{release}).
 
 [Read the skill](skills/realism-lab/SKILL.md) · [Play the examples](https://dlcksghl159.github.io/realism-lab/) · [Installation and other agents]({BASE}#install) · [Full source]({BASE}/tree/{rev})
@@ -73,7 +75,7 @@ def check_source(rev):
 
 def build(release, ref, parent):
     if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", release):
-        raise ValueError("Use a version such as v0.15.0")
+        raise ValueError("Use a version such as v0.16.0")
     rev = oid("rev-parse", "--verify", "--end-of-options", ref + "^{commit}")
     source = check_source(rev)
     archive = (ROOT / "dist/realism-lab.zip").read_bytes()
