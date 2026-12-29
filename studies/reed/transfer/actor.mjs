@@ -67,6 +67,23 @@ const fine = Number(process.argv[3] || 1920)
 const rest = 120
 const shift = Number(process.argv[4] || 0)
 assert.ok(Number.isSafeInteger(fine) && fine > 0 && fine % 5 === 0)
+// STEP keys need the actual column crossings, even at rest.
+const column = (t) => Math.round(behavior(t).blink * 29)
+meta.lid = [[0, column(0)]]
+for (let i = 1; i <= Math.round(1920 * LOOP); i++) {
+  const after = column(i / 1920),
+    before = meta.lid.at(-1)[1]
+  if (after === before) continue
+  assert.equal(Math.abs(after - before), 1)
+  let a = (i - 1) / 1920,
+    b = i / 1920
+  for (let j = 0; j < 18; j++) {
+    const mid = (a + b) / 2
+    if (column(mid) === after) b = mid
+    else a = mid
+  }
+  meta.lid.push([b, after])
+}
 meta.hz = fine
 meta.shift = shift
 const trim = (a) => (shift ? a : a.slice(0, -1))

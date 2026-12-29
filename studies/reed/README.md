@@ -27,7 +27,7 @@ For a closer look, track **Touchdown** in the journal. Press **P** to freeze, **
 | The wing looks stationary. | [Sample the same flight at different rates](cadence.md) | [Check repeated motion](../../skills/realism-lab/references/temporal.md) |
 | A drop sticks to the bird in midair. | [Inspect the release](film/release.md) · [Change the draw order](film/order.md) | [Carry velocity through a release](../../skills/realism-lab/references/release.md) |
 | The splash sounds late in slow motion. | [Move a sound cue through the edit](film/sound.md) | [Map events across clocks](../../skills/realism-lab/references/markers.md) |
-| The wing changes shape on export. | [Compare transforms and morph budgets](transfer/plan.md) | [Fit the motion and test at new times](../../skills/realism-lab/references/carrier.md) |
+| The wing changes shape on export. | [Check the import in Blender and Godot](transfer/) | [Fit the motion and test at new times](../../skills/realism-lab/references/carrier.md) |
 
 ## Three views of one frame
 
