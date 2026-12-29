@@ -61,7 +61,7 @@ class Notebook(unittest.TestCase):
         def matches(query, **kw):
             return [n["id"] for n in notes.find(self.rows, query, **kw)]
 
-        self.assertGreaterEqual(len(self.rows), 650)
+        self.assertGreaterEqual(len(self.rows), 700)
         self.assertEqual(matches("P340"), ["p340"])
         self.assertEqual(matches("도트"), matches("pixel art"))
         self.assertIn("p640", matches("camera snap"))

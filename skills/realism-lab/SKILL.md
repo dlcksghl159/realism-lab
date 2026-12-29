@@ -1,6 +1,6 @@
 ---
 name: realism-lab
-description: Build, playtest and improve 3D games and interactive scenes in the user's engine. Use for a playable prototype, replay or a specific problem with game feel, input, movement, combat and hit detection, NPCs, navigation, stealth, sound, cameras, menus, HUD, accessibility, animation, physical contact, photorealism, assets, materials, lighting, rendering or frame pacing. Includes practical guides for Godot, Unity, Unreal, Three.js, WebGL, Blender and glTF. Skip unrelated UI, image retouching and general coding.
+description: Make, design, playtest and improve 2D or 3D games in the user's engine. Use for prototypes, game feel, controls, movement, combat, AI, puzzles, levels, camera, sound, game UI and UX, HUD, menus, accessibility, pixel art, animation, physical contact, photorealism, art direction, assets, lighting, materials, rendering or performance. Includes guides and optional tests for Godot, Unity, Unreal, Three.js, WebGL, Blender and glTF. Skip unrelated UI, image retouching and general coding.
 ---
 
 # Realism Lab
@@ -11,7 +11,8 @@ Work in the user's language, existing engine and chosen art direction. Keep the 
 
 Inspect the project, version, build instructions, target devices and existing changes. Find the scene, control path or asset responsible. Preserve unrelated edits. Match the scope of the request.
 
-- **New game or mechanic.** Define one player choice, the consequence and a way to try again. Build the smallest complete [playable loop](references/play.md) first. Put the route, camera, controls and readable feedback in the same build. Then develop the [scene](references/build.md) around the player's usual view.
+- **New game or mechanic.** Define one player choice, the consequence and a way to try again. Build the smallest complete [playable loop](references/play.md) first. Use the [genre examples](references/genres.md) if the request is open. Put the route, camera, controls and readable feedback in the same build. Let the player finish, recover and try a different approach.
+- **Art and interface.** Pick the mood, the first thing to notice and a moment when attention should shift. Try two [visual directions](references/direction.md) at game size when the choice is open. Carry one through a moving view, active HUD, interruption and return. Use [scene construction](references/build.md) for scale, assets and lighting.
 - **Existing problem.** Reproduce one failure. Trace a command through simulation, animation, camera, audio, UI and display until you find the earliest disagreement. For an image defect, trace the source asset through import, material, light and output. Start from the [symptom index](references/diagnosis.md) if the cause is unclear.
 - **Design, reference or review.** Describe one usable pattern, what makes it work, its cost, where it breaks and how to test it. Use the requested engine's terms. Leave project files alone for analysis-only requests. Use [prior findings](references/findings.md) as leads. For a source or a test idea search the [offline notes](references/field-notes.jsonl) with `python scripts/notes.py "hitstop"` from the skill directory. Read only relevant matches. Label proposed tests and cite the scope reviewed.
 
@@ -21,6 +22,7 @@ Load only what the task needs. Each link opens an offline guide. Follow the proj
 
 | Player experience | First check | Guides |
 | --- | --- | --- |
+| A sprite jitters or a landing looks wrong | Follow one foot and a fixed ledge through a slow pan and resize. | [Pixel art and cameras](references/pixels.md) · [Movement](references/play.md#movement-and-collision) |
 | Undo loses an item or a saved game resumes twice | Interrupt before acceptance, during presentation and after one restore. | [Undo and saves](references/history.md) |
 | A level is confusing or a puzzle can be skipped | Test the cheapest route, the route without the intended mechanic and recovery. | [Level design](references/levels.md) |
 | The action feels late or repeats | Follow one press across a tick, pause and retry. | [Input and remapping](references/controls.md) · [Movement](references/play.md#movement-and-collision) |
@@ -43,7 +45,7 @@ Load only what the task needs. Each link opens an offline guide. Follow the proj
 2. For implementation, change the real project in a reversible way. Compare the same input, pose, camera, lighting, exposure, dimensions, quality settings and seed except for the intended change. If several changes travel together, label the bundle.
 3. Run at normal speed and size, then check a counterexample. Try an interruption, an edge case or another device layout. Keep essential information in more than one channel. Test the muted route, readable text, a way to reduce disruptive motion and a way back from failure where relevant.
 4. Check cost on the path the player uses. Distinguish a measured frame interval from an estimate or offline render. Report actual hardware, simulated input and untested devices honestly. A mechanically consistent result still needs a player to judge comfort, clarity and fun.
-5. Keep a fix that survives the comparison. Scope or revert your own experimental change if it causes a worse problem. Use original or cleared assets and retain their sources.
+5. Keep a fix that survives the comparison. Scope or revert your own experimental change if it causes a worse problem. Use original or cleared assets and retain their sources. When references are supplied, name the qualities to preserve and apply them to the requested scene.
 
 ## Use local tools when they answer the question
 
