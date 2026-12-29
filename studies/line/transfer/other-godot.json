@@ -1,0 +1,283 @@
+{
+  "build": "4.8-stable (official)",
+  "rows": {
+    "smallDefault": {
+      "asset": "small",
+      "position": {
+        "mm": 0.9703139204,
+        "part": "slidef",
+        "time": 0.78125
+      },
+      "meeting": {
+        "mm": 0.9548321581,
+        "part": "shaftEndf",
+        "time": 0.7666666667
+      },
+      "wrap": 0,
+      "seek": 0,
+      "storage": 0.00007821607293,
+      "bound": 0.9703139759,
+      "pass": false,
+      "keys": 202,
+      "trackKeys": [
+        4,
+        4,
+        7,
+        12,
+        31,
+        14,
+        30,
+        4,
+        4,
+        7,
+        12,
+        28,
+        14,
+        31
+      ],
+      "vertices": 45488,
+      "triangles": 46703,
+      "submeshes": 14,
+      "first": {
+        "ao2": false,
+        "filter": 3,
+        "metalChannel": 2,
+        "roughChannel": 1,
+        "uv2": false
+      },
+      "parts": {
+        "frame": 0,
+        "tyref0": 0.000003515657192,
+        "tyref1": 0.000003514134524,
+        "twinf": 0.5559950278,
+        "slidef": 0.9703139204,
+        "shaftf": 0.02467553377,
+        "mainf": 0.2286197058,
+        "tyren0": 0.000004038464508,
+        "tyren1": 0.000004037539081,
+        "twinn": 0.5559947743,
+        "sliden": 0.8319601267,
+        "shaftn": 0.09836451769,
+        "mainn": 0.2107334271
+      }
+    },
+    "smallChosen": {
+      "asset": "small",
+      "fps": 60,
+      "precision": 0,
+      "position": {
+        "mm": 0.006164689014,
+        "part": "shaftf",
+        "time": 0.2416666667
+      },
+      "meeting": {
+        "mm": 0.005929129633,
+        "part": "connectingRearf",
+        "time": 0.2583333333
+      },
+      "wrap": 0,
+      "seek": 0,
+      "storage": 0.00007821607293,
+      "bound": 0.006242905087,
+      "pass": true,
+      "keys": 854,
+      "trackKeys": [
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61
+      ],
+      "vertices": 45488,
+      "triangles": 46703,
+      "submeshes": 14,
+      "first": {
+        "ao2": false,
+        "filter": 3,
+        "metalChannel": 2,
+        "roughChannel": 1,
+        "uv2": false
+      },
+      "parts": {
+        "frame": 0,
+        "tyref0": 0.00000420586797,
+        "tyref1": 0.00000420480323,
+        "twinf": 0.005687816673,
+        "slidef": 0.00616407151,
+        "shaftf": 0.006164689014,
+        "mainf": 0.005963637474,
+        "tyren0": 0.000004205867945,
+        "tyren1": 0.000004204803205,
+        "twinn": 0.005687864059,
+        "sliden": 0.00616407151,
+        "shaftn": 0.006164689014,
+        "mainn": 0.005963736148
+      }
+    },
+    "cartDefault": {
+      "asset": "cart",
+      "position": {
+        "mm": 0.000003103198457,
+        "part": "axle0",
+        "time": 0.725
+      },
+      "meeting": {
+        "mm": 0,
+        "part": "",
+        "time": 0
+      },
+      "wrap": 0,
+      "seek": 0,
+      "storage": 0.000001841489359,
+      "bound": 0.000003573687082,
+      "pass": true,
+      "keys": 7,
+      "trackKeys": [
+        4,
+        3
+      ],
+      "vertices": 20926,
+      "triangles": 23452,
+      "submeshes": 3,
+      "first": {
+        "ao2": false,
+        "filter": 3,
+        "metalChannel": 2,
+        "roughChannel": 1,
+        "uv2": false
+      },
+      "parts": {
+        "chassis": 0,
+        "axle0": 0.000003103198457,
+        "axle1": 0.000002442179315
+      }
+    },
+    "cartChosen": {
+      "asset": "cart",
+      "fps": 60,
+      "precision": 0,
+      "position": {
+        "mm": 0.00000299610664,
+        "part": "axle1",
+        "time": 0.8319444444
+      },
+      "meeting": {
+        "mm": 0,
+        "part": "",
+        "time": 0
+      },
+      "wrap": 0,
+      "seek": 0,
+      "storage": 0.000001841489359,
+      "bound": 0.000003466595266,
+      "pass": true,
+      "keys": 122,
+      "trackKeys": [
+        61,
+        61
+      ],
+      "vertices": 20926,
+      "triangles": 23452,
+      "submeshes": 3,
+      "first": {
+        "ao2": false,
+        "filter": 3,
+        "metalChannel": 2,
+        "roughChannel": 1,
+        "uv2": false
+      },
+      "parts": {
+        "chassis": 0,
+        "axle0": 0.000002991054804,
+        "axle1": 0.00000299610664
+      }
+    },
+    "compactDefault": {
+      "asset": "compact",
+      "position": {
+        "mm": 0.000003103467659,
+        "part": "axle0",
+        "time": 0.725
+      },
+      "meeting": {
+        "mm": 0,
+        "part": "",
+        "time": 0
+      },
+      "wrap": 0,
+      "seek": 0,
+      "storage": 0.000001511194246,
+      "bound": 0.000003547250953,
+      "pass": true,
+      "keys": 7,
+      "trackKeys": [
+        4,
+        3
+      ],
+      "vertices": 7812,
+      "triangles": 7044,
+      "submeshes": 3,
+      "first": {
+        "ao2": false,
+        "filter": 3,
+        "metalChannel": 2,
+        "roughChannel": 1,
+        "uv2": false
+      },
+      "parts": {
+        "chassis": 0,
+        "axle0": 0.000003103467659,
+        "axle1": 0.000002441103864
+      }
+    },
+    "compactChosen": {
+      "asset": "compact",
+      "fps": 60,
+      "precision": 0,
+      "position": {
+        "mm": 0.000002995390119,
+        "part": "axle1",
+        "time": 0.8319444444
+      },
+      "meeting": {
+        "mm": 0,
+        "part": "",
+        "time": 0
+      },
+      "wrap": 0,
+      "seek": 0,
+      "storage": 0.000001511194246,
+      "bound": 0.000003439173413,
+      "pass": true,
+      "keys": 122,
+      "trackKeys": [
+        61,
+        61
+      ],
+      "vertices": 7812,
+      "triangles": 7044,
+      "submeshes": 3,
+      "first": {
+        "ao2": false,
+        "filter": 3,
+        "metalChannel": 2,
+        "roughChannel": 1,
+        "uv2": false
+      },
+      "parts": {
+        "chassis": 0,
+        "axle0": 0.000002991560689,
+        "axle1": 0.000002995390119
+      }
+    }
+  }
+}

@@ -19,6 +19,8 @@ from freight import wagon, coupling, cargo, GOODS
 
 
 def make(name):
+    if name == "plinth":
+        return stand(84).write(name, 40, pitch=59)
     if name == "stand":
         return stand().write(name, 40, pitch=59)
     fine = not name.endswith("-s")

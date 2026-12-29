@@ -1,0 +1,111 @@
+{
+  "build": "4.5.11 LTS",
+  "rows": {
+    "smallDefault": {
+      "asset": "small",
+      "fps": 24,
+      "position": {
+        "mm": 0.006164689014,
+        "part": "shaftf",
+        "time": 0.2416666667
+      },
+      "meeting": {
+        "mm": 0.005928165543,
+        "part": "connectingRearn",
+        "time": 0.5083333333
+      },
+      "wrap": 0,
+      "seek": 0,
+      "storage": 0.000002565397954,
+      "bound": 0.006165142709,
+      "pass": true,
+      "vertices": 45488,
+      "triangles": 46703,
+      "first": {
+        "faces": 34935,
+        "uv": 1,
+        "materials": 2,
+        "colors": 1
+      },
+      "parts": {
+        "frame": 0,
+        "tyref0": 0.00005473831261,
+        "tyref1": 0.00005473895916,
+        "twinf": 0.005687778156,
+        "slidef": 0.00616407151,
+        "shaftf": 0.006164689014,
+        "mainf": 0.005963296089,
+        "tyren0": 0.00005538393192,
+        "tyren1": 0.00005537738167,
+        "twinn": 0.00568777466,
+        "sliden": 0.00616407151,
+        "shaftn": 0.006164689014,
+        "mainn": 0.005963434526
+      }
+    },
+    "cartDefault": {
+      "asset": "cart",
+      "fps": 24,
+      "position": {
+        "mm": 0.00003346800817,
+        "part": "axle0",
+        "time": 0.6958333333
+      },
+      "meeting": {
+        "mm": 0,
+        "part": "",
+        "time": 0
+      },
+      "wrap": 0,
+      "seek": 0,
+      "storage": 0.000001841489359,
+      "bound": 0.00003393849697,
+      "pass": true,
+      "vertices": 20926,
+      "triangles": 23452,
+      "first": {
+        "faces": 14804,
+        "uv": 1,
+        "materials": 1,
+        "colors": 1
+      },
+      "parts": {
+        "chassis": 0,
+        "axle0": 0.00003346800817,
+        "axle1": 0.00003312060675
+      }
+    },
+    "compactDefault": {
+      "asset": "compact",
+      "fps": 24,
+      "position": {
+        "mm": 0.00003346111297,
+        "part": "axle0",
+        "time": 0.6958333333
+      },
+      "meeting": {
+        "mm": 0,
+        "part": "",
+        "time": 0
+      },
+      "wrap": 0,
+      "seek": 0,
+      "storage": 0.000001511194246,
+      "bound": 0.00003390489643,
+      "pass": true,
+      "vertices": 7812,
+      "triangles": 7044,
+      "first": {
+        "faces": 4332,
+        "uv": 1,
+        "materials": 1,
+        "colors": 1
+      },
+      "parts": {
+        "chassis": 0,
+        "axle0": 0.00003346111297,
+        "axle1": 0.00003311607579
+      }
+    }
+  }
+}
