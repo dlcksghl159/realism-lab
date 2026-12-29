@@ -76,7 +76,7 @@ async function checkFit(label) {
 }
 try {
   await open()
-  assert.equal(await count(), 400)
+  assert.equal(await count(), rows.length)
   assert.equal(await q('#list .note').count(), 8)
   assert.equal(await identity(), 'p340')
   await q('#paste').click()
@@ -144,7 +144,7 @@ try {
   await q('#q').fill('<img onerror=throw>')
   assert.equal(await count(), 0)
   await open('?topic=__proto__&note=invalid&lang=oops&page=-12')
-  assert.equal(await count(), 400)
+  assert.equal(await count(), rows.length)
   assert.ok(await q('#notice').isVisible())
   await size(1379)
   await q('#reset').click()

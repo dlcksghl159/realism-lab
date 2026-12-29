@@ -16,6 +16,15 @@ import {
 
 const rows = index(JSON.parse(readFileSync(new URL('../docs/notebook.json', import.meta.url))))
 const expected = [
+  ['pixel art', 'p639 p647 p648 p650'],
+  ['픽셀아트', 'p639 p647 p648 p650'],
+  ['camera snap', 'p640'],
+  ['Undo', 'p410 p422 p442 p483'],
+  ['저장', 'p442 p444 p485 p486'],
+  ['sprites', 'p642 p646 p648'],
+  ['picking', 'p416 p427 p429 p437'],
+  ['puzzle', 'p459 p469 p406 n168'],
+  ['leaf', 'n151 n155 p544 p548'],
   ['UI', 'p331 p332 p341 p342 p343 p385 p390'],
   ['HUD', 'p331 p332 p341 p342 p343 p375'],
   ['guard timing', 'p303 p304 p313 p364 p376 p382'],
@@ -106,6 +115,17 @@ const extra = [
   '저세상개발자',
   '상태',
   'press aiming',
+  '도트',
+  '실행취소',
+  '저장',
+  'ドット絵',
+  '像素',
+  'セーブ',
+  'selección',
+  'sauvegarde',
+  'Rätsel',
+  'gamepads',
+  'sprites',
   '메뉴',
   '植生',
 ]

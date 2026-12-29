@@ -35,7 +35,7 @@ class Notebook(unittest.TestCase):
         self.assertEqual(set(notes.SCOPES), {n["scope"] for n in self.rows})
         languages = Counter(n["lang"] for n in self.rows)
         self.assertEqual(set(languages), set("ko en fr pt es ja zh ru de".split()))
-        self.assertEqual(len({n["topic"] for n in self.rows}), 13)
+        self.assertEqual(len({n["topic"] for n in self.rows}), 14)
 
     def test_destinations(self):
         for row in self.rows:
@@ -61,7 +61,10 @@ class Notebook(unittest.TestCase):
         def matches(query, **kw):
             return [n["id"] for n in notes.find(self.rows, query, **kw)]
 
+        self.assertGreaterEqual(len(self.rows), 650)
         self.assertEqual(matches("P340"), ["p340"])
+        self.assertEqual(matches("도트"), matches("pixel art"))
+        self.assertIn("p640", matches("camera snap"))
         self.assertIn("p324", matches("hitstop", topic="feedback"))
         self.assertIn("p348", matches("thumbstick deadzone"))
         self.assertIn("p328", matches("xag 108"))
