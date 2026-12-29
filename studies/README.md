@@ -4,7 +4,8 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
-| [Did the shutter catch the right pose?](look/) | 10,812 turns, 120 zoom cases, [three implementations](../skills/realism-lab/references/look.md) and an input test in five Godot versions | Try to turn a diagonal into a straight run without changing aim. |
+| [Which frame did I photograph?](reed/) | [108 captures in each of three browsers](reed/shutter.md), a journal and [six camera moves](reed/film/) | [Catch the landing](https://dlcksghl159.github.io/realism-lab/reed/) or [step through the edits](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts). |
+| [Where did the diagonal go?](look/) | 10,812 turns, 120 zoom cases, [three implementations](../skills/realism-lab/references/look.md) and an input test in five Godot versions | Try to turn a diagonal into a straight run without changing aim. |
 | [Can you solve a puzzle from what you see?](tea/) | 24 combinations of stock and visible information, an independent count and [a rule that breaks](tea/variety.md) | [Turn over the last order](https://dlcksghl159.github.io/realism-lab/teahouse/#order) |
 | [Does the cup look right in motion?](tea/optics.md) | 60 Cycles frames, [fitted supports](tea/placement.md), [a visible landing](tea/pouring.md) and [two readers](tea/kit.md) | [Orbit and compare materials](https://dlcksghl159.github.io/realism-lab/tea/?inspect&compare) |
 | [What changes when you have one button?](tea/switch.md) | Four services with recovery, [larger text](tea/lettering.md) and [first-use timing](tea/stalls.md) | [Read and play at your own pace](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) |

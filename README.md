@@ -1,21 +1,21 @@
-<a href="https://dlcksghl159.github.io/realism-lab/teahouse/">
+<a href="https://dlcksghl159.github.io/realism-lab/reed/film.html">
   <picture>
-    <source media="(prefers-reduced-motion: no-preference)" srcset="docs/teahouse/cover.webp">
-    <img width="100%" src="docs/teahouse/realism-lab.jpg" alt="Realism Lab. An open agent skill for building and testing 2D and 3D games. Watch Yuja House and try the puzzle.">
+    <source media="(prefers-reduced-motion: no-preference)" srcset="docs/reed/stills/cover.webp">
+    <img width="100%" src="docs/reed/stills/realism-lab.jpg" alt="Realism Lab. An open agent skill for 2D and 3D games. Watch a kingfisher dive in Reedlight, a 24-second film.">
   </picture>
 </a>
 
 <p align="center">
   <a href="#install"><b>Install</b></a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/tea/"><b>Play Yuja House</b></a> &nbsp; · &nbsp;
-  <a href="https://dlcksghl159.github.io/realism-lab/#games">All eight games</a> &nbsp; · &nbsp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Play Reedlight</b></a> &nbsp; · &nbsp;
+  <a href="#nine-games-to-take-apart">All nine games</a> &nbsp; · &nbsp;
   <a href="https://dlcksghl159.github.io/realism-lab/#guide">Pick a prompt</a> &nbsp; · &nbsp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">Search 1,000 notes</a>
 </p>
 
-**Realism Lab** helps your coding agent build a playable game in your engine, find out why a moment feels wrong and replay it after a change. Give it a project, a screenshot, a tricky input or just a game idea.
+**Realism Lab** gives your coding agent a way to build and test games in your engine. Ask for a playable scene, a camera that keeps up on tight turns, or a menu you can finish with one button. The skill connects each change to a way to try it in play.
 
-**Try one decision.** [Who gets the last flower?](https://dlcksghl159.github.io/realism-lab/teahouse/#order) Serve the first guest. Change only the last ticket. A move that worked a second ago will leave a customer empty-handed. Now decide what the interface needs to show.
+**Try the shutter.** [Take a photograph](https://dlcksghl159.github.io/realism-lab/reed/) just before the bird blinks. Should the game save the frame you aimed at or the next one it draws? In [42 of 54 deliberately tricky pairs](studies/reed/shutter.md), that choice changed the verdict on the shot.
 
 ## Install
 
@@ -31,7 +31,7 @@ Or run the [Skills CLI](https://github.com/vercel-labs/skills#quick-start) in yo
 npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab --agent codex
 ```
 
-[Download the skill ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) · [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256) · [Read the instructions](skills/realism-lab/SKILL.md) · [Browse 54 guides](skills/realism-lab/references/)
+[Download the skill ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) · [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256) · [Read the instructions](skills/realism-lab/SKILL.md) · [Browse 59 guides](skills/realism-lab/references/)
 
 <details>
 <summary>Manual install, other agents and engine support</summary>
@@ -52,6 +52,16 @@ Replay a late jump at two frame rates. Show me where the press went.
 ```
 
 Take over [the courier’s run](https://dlcksghl159.github.io/realism-lab/pixel/?watch), compare [four camera rules](https://dlcksghl159.github.io/realism-lab/pixel/#study) or pick one of [72 starting prompts](https://dlcksghl159.github.io/realism-lab/#guide). For an existing game, describe the failure in your own words and include the shortest way to reproduce it.
+
+## One bird, three passes
+
+| [![Clay study of the bird and individual feather shapes](docs/media/reed/clay.webp)](docs/media/reed/clay.webp) | [![Colored feathers and sharp reeds](docs/media/reed/color.webp)](docs/media/reed/color.webp) | [![Crisp eye with a softly defocused background](docs/media/reed/lens.webp)](docs/media/reed/lens.webp) |
+| :---: | :---: | :---: |
+| **Clay** · [Silhouette](studies/reed/shape.md) | **Color** · [Moving light](studies/reed/light.md) | **Lens** · [Depth and focus](studies/reed/pupil.md) |
+
+The head, light and camera stay put across these views. First give the bird a neutral material. Restore the feather and eye shaders. Finally integrate light across the lens, focused on the nearer eye. [Rebuild the three images](web/reed/hero.mjs) or [move the light yourself](https://dlcksghl159.github.io/realism-lab/reed/bench.html#plumage).
+
+[**Watch 24 seconds**](https://dlcksghl159.github.io/realism-lab/reed/film.html) · [Compare three cuts](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts) · [Inspect the splash](https://dlcksghl159.github.io/realism-lab/reed/film.html#spray) · [Study the game](studies/reed/)
 
 ## See what changed
 
@@ -110,10 +120,11 @@ We kept the whole track for this puzzle. Undo is cheap. If one wrong move costs 
 
 </details>
 
-## Eight games to take apart
+## Nine games to take apart
 
 | Play in your browser | Pick a moment | Bring the technique into your game |
 | --- | --- | --- |
+| [Reedlight](https://dlcksghl159.github.io/realism-lab/reed/) | [Freeze a wingbeat](https://dlcksghl159.github.io/realism-lab/reed/bench.html#wing) | [What the player could see](skills/realism-lab/references/shutter.md) · [Fit a moving wing](skills/realism-lab/references/carrier.md) |
 | [Yuja House](https://dlcksghl159.github.io/realism-lab/tea/) | [Serve four days with one switch](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) | [Player access](skills/realism-lab/references/access.md) · [Puzzle variety](studies/tea/variety.md) |
 | [The Orchard Line](https://dlcksghl159.github.io/realism-lab/line/) | [Follow the train through a bend](https://dlcksghl159.github.io/realism-lab/line/?tour=bridge) | [Linked motion and rolling wheels](skills/realism-lab/references/miniatures.md) |
 | [Rooftop Post](https://dlcksghl159.github.io/realism-lab/pixel/) | [Take over the courier’s run](https://dlcksghl159.github.io/realism-lab/pixel/?watch) | [Pixel cameras and ledges](skills/realism-lab/references/pixels.md) |

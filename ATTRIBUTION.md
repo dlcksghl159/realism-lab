@@ -21,6 +21,12 @@
 
 The render generator runs in [Blender](https://www.blender.org/), and video encoding uses [FFmpeg](https://ffmpeg.org/). Neither executable is distributed here. Python and npm development dependencies retain their own licenses.
 
+## Reedlight
+
+The [kingfisher, perch, landscape and water](web/reed/) are original procedural meshes and shaders. The [film and stills](studies/reed/film/) use the same scene. Wind, calls, wingbeats, shutter and splashes use [original synthesized effects](studies/reed/film/sound.md). The three study views on the home page use a neutral bird material, the full plumage and a sampled lens. Lettering uses Fraunces and Instrument Sans. Code is MIT. The original character, imagery and effects are CC BY 4.0.
+
+The [reference log](studies/reed/plan.md) includes an observation of [Phonon.b’s high-speed video](https://commons.wikimedia.org/wiki/File:Alcedo_atthis_return_foothold.webm) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)) to estimate a wingbeat tempo. The poses and path were authored here. No photographs, video frames, tracked poses or recordings from those references are distributed.
+
 ## Yuja House
 
 The pottery profiles, cane handle, inlay, fruit cross-section and bubble placements for the [lighting comparison](studies/tea/optics.md) were created for Realism Lab. The original [animated service](studies/tea/kit.md), game layout, illustrated guests and keepsakes, lettering comparisons, comparison frames, film, motion, writing and synthesized tea room sound effects are CC BY 4.0. Credit Yuja House by Realism Lab with the link to this study. The [tea inputs](studies/fetch.py) reuse four CC0 entries in the [lock](studies/assets.lock.json). The museum photographs linked from the study were used as visual references only.
