@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Game prompts · Realism Lab</title>
+  <meta name="description" content="Use these prompts in a game project after installing Realism Lab. Edit the scene, input device or target frame rate to match your game.">
+  <meta name="theme-color" content="#10110f">
+  <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/reed/stills/realism-lab.jpg">
+  <link rel="icon" href="../mark.svg">
+  <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/prompts/index.html">
+  <link rel="alternate" hreflang="en" href="https://dlcksghl159.github.io/realism-lab/prompts/index.html">
+  <link rel="alternate" hreflang="ko" href="https://dlcksghl159.github.io/realism-lab/prompts/ko.html">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="g-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+  <symbol id="g-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="g-out" viewBox="0 0 24 24"><path d="m5 19 14-14M6 5h13v13"/></symbol>
+  <symbol id="g-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V5a2 2 0 0 1 2-2h10v1"/></symbol>
+  <symbol id="g-check" viewBox="0 0 24 24"><path d="m4 12 5 5L21 5"/></symbol>
+  <symbol id="g-mag" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="g-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="g-locale" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+  <symbol id="g-link" viewBox="0 0 24 24"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3M7 10l-3 3a5 5 0 0 0 7 7l3-3m-6-1 8-8"/></symbol>
+</svg>
+<a class="skip" href="#view">Jump to prompt</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../"><img src="../mark.svg" width="31" height="31" alt="">Realism Lab</a>
+    <details id="lang">
+      <summary aria-label="Language · English"><svg aria-hidden="true" width="20" height="20"><use href="#g-locale"/></svg><span>English</span><b>EN</b><svg aria-hidden="true" width="20" height="20"><use href="#g-down"/></svg></summary>
+      <nav aria-label="Language"><a lang="en" hreflang="en" href="index.html" aria-current="page">English</a>
+        <a lang="ko" hreflang="ko" href="ko.html">한국어</a></nav>
+    </details>
+    <a class="install" href="https://github.com/dlcksghl159/realism-lab#install">Install the skill <svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+  </div>
+</header>
+<main class="wrap">
+  <div id="list">
+    <h1>Game prompts</h1>
+    <div class="enhance" role="search" aria-label="Search">
+      <div class="searchbox">
+        <svg aria-hidden="true" width="20" height="20"><use href="#g-mag"/></svg><input type="search" id="q" placeholder="Search all 90 prompts" aria-label="Search all 90 prompts" autocomplete="off" spellcheck="false" maxlength="150">
+        <button id="clear" aria-label="Clear search" hidden><svg aria-hidden="true" width="20" height="20"><use href="#g-close"/></svg></button>
+      </div>
+      <div class="topics">
+        <label><select id="topic" aria-label="Change topic"><option value="">All topics</option><option value="design">Start here</option><option value="paper">2D &amp; sprites</option><option value="yard">Puzzles</option><option value="play">Gameplay</option><option value="ui">Camera &amp; UI</option><option value="world">3D world</option><option value="turn">Aim</option><option value="sound">Sound</option><option value="capture">Photography</option><option value="graphics">Rendering</option><option value="npc">NPCs</option><option value="choices">Choices</option><option value="access">Access</option><option value="motion">3D motion</option><option value="combat">Combat</option></select><svg aria-hidden="true" width="20" height="20"><use href="#g-down"/></svg></label>
+        <button id="jump" aria-expanded="false" aria-controls="choices"><span>Browse prompts</span><svg aria-hidden="true" width="20" height="20"><use href="#g-down"/></svg></button>
+        <span role="status" data-label="Results" id="count"></span>
+      </div>
+    </div>
+    <nav id="choices" aria-label="Choose a prompt">
+      <ol><li><a class="item" href="#prototype" data-group="design"><span>01</span>Polish one moment<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#look" data-group="design"><span>02</span>Find an art direction<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#screen" data-group="design"><span>03</span>Design the first screen<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#tutorial" data-group="design"><span>04</span>Teach one move<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#pair" data-group="design"><span>05</span>I lose track of my partner<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#speed" data-group="design"><span>06</span>The corner comes too soon<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#snap" data-group="paper"><span>07</span>A sprite jitters during a pan<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#edge" data-group="paper"><span>08</span>I miss the edge of a roof<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#stamp" data-group="paper"><span>09</span>A pickup fades into the sky<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#tiles" data-group="paper"><span>10</span>The tiles have seams<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#attachment" data-group="paper"><span>11</span>An accessory shakes loose<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#hint" data-group="paper"><span>12</span>The controls hide a landing<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#first" data-group="yard"><span>13</span>A hint hides the next move<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#target" data-group="yard"><span>14</span>A tap selects the wrong item<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#costs" data-group="yard"><span>15</span>The target is too small<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#markers" data-group="yard"><span>16</span>A fast move loses its sound<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#undo" data-group="yard"><span>17</span>Undo repeats a reward<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#rails" data-group="yard"><span>18</span>The wheels slide on a curve<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#controls" data-group="play"><span>19</span>My jump never happens<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#interrupt" data-group="play"><span>20</span>Two warnings cover each other<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#interaction" data-group="play"><span>21</span>A failed action still works<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#bindings" data-group="play"><span>22</span>Remapping breaks a control<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#deck" data-group="play"><span>23</span>I slide off a moving deck<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#loop" data-group="play"><span>24</span>I lose the goal after a retry<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#framing" data-group="ui"><span>25</span>A prop hides the player<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#camera" data-group="ui"><span>26</span>The camera clips through walls<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#readability" data-group="ui"><span>27</span>The HUD disappears in sunlight<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#marker" data-group="ui"><span>28</span>The marker covers my character<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#glyph" data-group="ui"><span>29</span>Small text looks blurry<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#focus" data-group="ui"><span>30</span>I get stuck in a menu<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#hinge" data-group="world"><span>31</span>Armor clips mid-animation<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#gait" data-group="world"><span>32</span>The feet skate in a turn<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#contact" data-group="world"><span>33</span>Objects float above the floor<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#surface" data-group="world"><span>34</span>Metal looks like plastic<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#budget" data-group="world"><span>35</span>The silhouette pops at a distance<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#skyline" data-group="world"><span>36</span>The skyline loses its shape<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#deadzone" data-group="turn"><span>37</span>Small diagonals vanish<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#aimzoom" data-group="turn"><span>38</span>Zoom breaks my aim<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#delta" data-group="turn"><span>39</span>A mouse turn depends on FPS<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#pinch" data-group="turn"><span>40</span>The pinch drifts off target<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#catchup" data-group="turn"><span>41</span>One hitch swings the camera<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#railaim" data-group="turn"><span>42</span>The stick drifts off a ledge<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#doorway" data-group="sound"><span>43</span>Sound points through a wall<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#sync" data-group="sound"><span>44</span>A splash sounds early<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#cue" data-group="sound"><span>45</span>A footstep disappears<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#caption" data-group="sound"><span>46</span>The cue needs a caption<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#doorloop" data-group="sound"><span>47</span>A hum switches sides<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#cutcue" data-group="sound"><span>48</span>A sound repeats at a cut<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#expose" data-group="capture"><span>49</span>Save the shot I saw<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#pupil" data-group="capture"><span>50</span>Keep the subject in focus<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#stroke" data-group="capture"><span>51</span>A wing seems to stop<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#spray" data-group="capture"><span>52</span>A drop sticks in midair<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#join" data-group="capture"><span>53</span>The edit jumps<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#carriers" data-group="capture"><span>54</span>The model folds on export<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#mirror" data-group="graphics"><span>55</span>Reflections look painted on<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#bounce" data-group="graphics"><span>56</span>My room looks flat<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#water" data-group="graphics"><span>57</span>The water reflects the wrong thing<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#trees" data-group="graphics"><span>58</span>Trees shimmer when I move<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#history" data-group="graphics"><span>59</span>Moving objects leave trails<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#cost" data-group="graphics"><span>60</span>A cheaper effect is still slow<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#bell" data-group="npc"><span>61</span>A guard ignores a decoy<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#eyes" data-group="npc"><span>62</span>The guard sees through walls<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#sight" data-group="npc"><span>63</span>A visible target disappears<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#suspicion" data-group="npc"><span>64</span>I get caught behind cover<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#reset" data-group="npc"><span>65</span>An NPC moves after a restart<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#chase" data-group="npc"><span>66</span>My companion keeps turning back<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#wager" data-group="choices"><span>67</span>A choice feels like a guess<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#shortage" data-group="choices"><span>68</span>A craft locks the next task<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#practice" data-group="choices"><span>69</span>Two orders look the same<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#tactic" data-group="choices"><span>70</span>A disabled option looks usable<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#promise" data-group="choices"><span>71</span>A choice leaves no trace<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#invite" data-group="choices"><span>72</span>A link replaces my save<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#switch" data-group="access"><span>73</span>Play with a single switch<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#large" data-group="access"><span>74</span>Some labels get cut off<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#paperink" data-group="access"><span>75</span>Text disappears in motion<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#reader" data-group="access"><span>76</span>Menus advance too soon<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#quiet" data-group="access"><span>77</span>The game moves too much<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#words" data-group="access"><span>78</span>An alert relies on sound<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#seating" data-group="motion"><span>79</span>A prop floats above a dish<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#jet" data-group="motion"><span>80</span>A pour feels weightless<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#fold" data-group="motion"><span>81</span>A moving surface turns black<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#joints" data-group="motion"><span>82</span>Linked parts drift apart<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#flare" data-group="motion"><span>83</span>Gloss hides the action<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#warmup" data-group="motion"><span>84</span>One animation hitches once<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#swing" data-group="combat"><span>85</span>A fast swing misses<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#dodge" data-group="combat"><span>86</span>A clean dodge takes damage<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#double" data-group="combat"><span>87</span>One blow hits me twice<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#graze" data-group="combat"><span>88</span>A graze changes after import<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#many" data-group="combat"><span>89</span>A crowded fight stalls<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#parry" data-group="combat"><span>90</span>A late guard saves me<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li></ol>
+    </nav>
+    <div id="empty" hidden>No matches. Try another search. <button id="show">Show all</button></div>
+  </div>
+  <section id="view" tabindex="-1" aria-label="Browse prompts">
+    <div class="photo enhance">
+      <img id="still" alt="" width="1280" height="640">
+      <div class="ribbon">
+        <span id="position"></span><span id="category"></span>
+        <button id="prev" aria-label="Previous prompt"><svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></button>
+        <button id="next" aria-label="Next prompt"><svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="reading">
+      <div id="pages"><article id="prototype" data-image="../media/line/crossing.webp" data-topic="Start here">
+      <h2 tabindex="-1"><span>01 </span>Polish one moment</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Polish one moment in my game. Keep its rules and visual identity. Find the first problem with the image, controls or feedback at play speed. Compare one change with the original at the same camera and test a reversal.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/polish.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="look" data-image="../media/line/mill.webp" data-topic="Start here">
+      <h2 tabindex="-1"><span>02 </span>Find an art direction</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Find two visual directions for the first encounter. Show both at play distance with the HUD on. Carry one through movement, a failure and the retry. Keep one counterexample where the other version works better.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/direction.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="screen" data-image="../media/line/inspector.webp" data-topic="Start here">
+      <h2 tabindex="-1"><span>03 </span>Design the first screen</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Build the first usable screen in my game. Show me the decision and its cost. Check focus, long text, one-handed navigation and the way back from an unavailable action. Capture the result at my smallest target size.</p>
+      <a class="related" href="../frame/">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="tutorial" data-image="../media/line/rail.webp" data-topic="Start here">
+      <h2 tabindex="-1"><span>04 </span>Teach one move</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Teach one action through the level layout. Build an unfamiliar follow-up without the hint and try to finish without using that action. Give me a short plan to test it with a new player.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/teaching.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="pair" data-image="../media/line/exchange.webp" data-topic="Start here">
+      <h2 tabindex="-1"><span>05 </span>I lose track of my partner</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Replay a handoff in my co-op game from both views with voice muted. Show who has the item before, during and after an interruption. Keep the rules fixed. Note what needs a two-person test.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/genres.md#cooperative-and-online-play">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="speed" data-image="../media/route/crossing.webp" data-topic="Start here">
+      <h2 tabindex="-1"><span>06 </span>The corner comes too soon</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Keep the track and car handling. Mark the first view of the exit and the last useful braking point. Compare one camera change at two speeds, with a rival in front and camera tilt reduced.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/genres.md#racing-and-vehicles">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="snap" data-image="../media/line/pixel.webp" data-topic="2D &amp; sprites">
+      <h2 tabindex="-1"><span>07 </span>A sprite jitters during a pan</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Reproduce the wobble in my sprite camera. Hold a foot still on the screen. Compare rounding world positions with rounding after camera subtraction. Test a negative coordinate, a slow pan and a resize.</p>
+      <a class="related" href="../pixel/#study">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="edge" data-image="../media/line/pixel.webp" data-topic="2D &amp; sprites">
+      <h2 tabindex="-1"><span>08 </span>I miss the edge of a roof</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Test a short and a held jump on the tightest gap. Mark the takeoff window and try both ends from rest and at full speed. Report the input conditions each hint assumes.</p>
+      <a class="related" href="../pixel/?auto&amp;full&amp;marks&amp;pace=.7">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="stamp" data-image="../media/line/inspector.webp" data-topic="2D &amp; sprites">
+      <h2 tabindex="-1"><span>09 </span>A pickup fades into the sky</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Compare my pickup with no border and two outline widths. Try full size and half size over the brightest frame. Explain what the measured contrast can tell us and what still needs a player.</p>
+      <a class="related" href="../frame/">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="tiles" data-image="../media/line/creek.webp" data-topic="2D &amp; sprites">
+      <h2 tabindex="-1"><span>10 </span>The tiles have seams</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Trace one seam through the tile draw, atlas border and final display scale. Check a negative world position and the smallest zoom. Preserve the collision grid and show where the gap first appears.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/pixels.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="attachment" data-image="../media/line/pixel.webp" data-topic="2D &amp; sprites">
+      <h2 tabindex="-1"><span>11 </span>An accessory shakes loose</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Attach my accessory to a named anchor in each sprite pose. Compare walking, turning, landing and a mirrored frame at two zoom levels. Mark the largest unintended separation.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/pixels.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="hint" data-image="../media/line/courier.webp" data-topic="2D &amp; sprites">
+      <h2 tabindex="-1"><span>12 </span>The controls hide a landing</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Give the touch layout a safe view of the next landing. Check two touches in both orders, a canceled gesture, a resize during a jump and a held button on resume.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/controls.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="first" data-image="../media/line/rail.webp" data-topic="Puzzles">
+      <h2 tabindex="-1"><span>13 </span>A hint hides the next move</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Replay the first two moves of my puzzle. Keep the solution and difficulty. Find where a hint obscures a changed tile or arrives too late. Compare one change and repeat with the hint off.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/puzzles.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="target" data-image="../media/line/pick.webp" data-topic="Puzzles">
+      <h2 tabindex="-1"><span>14 </span>A tap selects the wrong item</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Replay direct taps, near misses and deliberate gaps on my busiest layout. Count wrong actions separately from no action. Reverse candidate order and vary the cost of a wrong choice.</p>
+      <a class="related" href="../pick/">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="costs" data-image="../media/line/crossing.webp" data-topic="Puzzles">
+      <h2 tabindex="-1"><span>15 </span>The target is too small</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Compare the actual selectable object and a larger region for this action. Count correct, wrong and missed choices under the same offsets. Show where increasing the cost of a wrong tap reverses the decision.</p>
+      <a class="related" href="../orchard/#study">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="markers" data-image="../media/line/gear.webp" data-topic="Puzzles">
+      <h2 tabindex="-1"><span>16 </span>A fast move loses its sound</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Trigger my movement cues exactly once through slow frames and a speed change. Compare the old and new event traces, including seek, resume and an interrupted animation.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/events.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="undo" data-image="../media/line/mill.webp" data-topic="Puzzles">
+      <h2 tabindex="-1"><span>17 </span>Undo repeats a reward</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Add undo and redo for one real move. Interrupt during animation, branch after undo and restart from a checkpoint. Verify board state, currency, turn counter and one-time effects.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/history.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="rails" data-image="../media/line/gear.webp" data-topic="Puzzles">
+      <h2 tabindex="-1"><span>18 </span>The wheels slide on a curve</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Track both axles and the connecting rod on my tightest curve. Measure slip and contact at speed, then reverse across the join. Keep the real mesh and the collision proxy separate.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/miniatures.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="controls" data-image="../media/route/crossing.webp" data-topic="Gameplay">
+      <h2 tabindex="-1"><span>19 </span>My jump never happens</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Reproduce a missed jump. Test short taps at 30, 60 and 120 Hz, then delay delivery. Show lost, late and unintended jumps before and after one fix.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/handling.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="interrupt" data-image="../media/moon/run.webp" data-topic="Gameplay">
+      <h2 tabindex="-1"><span>20 </span>Two warnings cover each other</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Replay two simultaneous cues on my smallest screen with captions and large text. Keep the urgent action legible. Test a long binding, a touch thumb and an interruption. Report hidden text, overlaps and response time.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/navigation.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="interaction" data-image="../media/harbor/transfer.webp" data-topic="Gameplay">
+      <h2 tabindex="-1"><span>21 </span>A failed action still works</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Trace a Use press from just before landing to its last eligible tick. Count contradictory messages and accidental actions after pause. Report what a real miss costs in time.</p>
+      <a class="related" href="../farwater.html?station=0&amp;press=-3#timing">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="bindings" data-image="../media/harbor/crossing.webp" data-topic="Gameplay">
+      <h2 tabindex="-1"><span>22 </span>Remapping breaks a control</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Test binding conflicts, cancellation, reset and reconnect in this project. Update the actual control prompts. Make sure a menu press never triggers a gameplay action.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/controls.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="deck" data-image="../media/harbor/shore-b.webp" data-topic="Gameplay">
+      <h2 tabindex="-1"><span>23 </span>I slide off a moving deck</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Walk straight off a moving platform and jump from its edge. Compare support, relative drift, departure speed and landing position across tick rates and a turn.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/landing/transfer.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="loop" data-image="../media/play/bar.webp" data-topic="Gameplay">
+      <h2 tabindex="-1"><span>24 </span>I lose the goal after a retry</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Replay a success, a failure and a retry during feedback. Check when the goal, result and next action become readable. Fix one stale cue without changing checkpoint or reward rules.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/feedback.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="framing" data-image="../media/moon/frame-blocked45.webp" data-topic="Camera &amp; UI">
+      <h2 tabindex="-1"><span>25 </span>A prop hides the player</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Sweep the player's outline across the nearest occluder in portrait and landscape. Compare the centre ray with edge visibility. Adjust framing, then measure preview time and inspect the first obstructed frame.</p>
+      <a class="related" href="../moonwinder.html?pair=camera#compare">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="camera" data-image="../media/route/pairs/pan-78.webp" data-topic="Camera &amp; UI">
+      <h2 tabindex="-1"><span>26 </span>The camera clips through walls</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Record an inside corner, a low doorway and a turn beside a wall. Compare a center ray with a camera sweep. Count clipped corners and time the return to normal distance.</p>
+      <a class="related" href="../dispatch.html?pan=78#camera">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="readability" data-image="../media/route/backed.webp" data-topic="Camera &amp; UI">
+      <h2 tabindex="-1"><span>27 </span>The HUD disappears in sunlight</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Check the HUD over bright and dark gameplay. Keep one action and one goal readable at phone size, 200% text zoom and without color. Preserve keyboard and touch controls.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/wayfinding.md#can-the-words-survive-the-light">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="marker" data-image="../media/harbor/marker-a.webp" data-topic="Camera &amp; UI">
+      <h2 tabindex="-1"><span>28 </span>The marker covers my character</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Replay one jump and a sharp turn. Keep the waypoint off my character and the controls. Count overlaps, hidden frames and abrupt moves, then show the worst transition.</p>
+      <a class="related" href="../dispatch.html?mark=130#marker">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="glyph" data-image="../media/harbor/crossing.webp" data-topic="Camera &amp; UI">
+      <h2 tabindex="-1"><span>29 </span>Small text looks blurry</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Capture the smallest key prompt in portrait and landscape at two pixel densities. Compare font rasterization at fixed display size. Report both sharper and worse cases, and check text fit after a rebind.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/type.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="focus" data-image="../media/moon/desk.webp" data-topic="Camera &amp; UI">
+      <h2 tabindex="-1"><span>30 </span>I get stuck in a menu</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Complete the options flow using only the controller. Restore focus after Back, let a second device recover from disconnect, and check that closing the menu cannot fire a gameplay action.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/menus.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="hinge" data-image="../media/moon/open.webp" data-topic="3D world">
+      <h2 tabindex="-1"><span>31 </span>Armor clips mid-animation</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Check one articulated part through a complete cycle, including imported in-between poses and the return. Measure clearance with units. Keep the silhouette and recheck the nearest joint after one change.</p>
+      <a class="related" href="../moonwinder.html?pair=hinge#compare">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="gait" data-image="../media/harbor/boots-b.webp" data-topic="3D world">
+      <h2 tabindex="-1"><span>32 </span>The feet skate in a turn</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Compare speed-matched strides and a planted foot on a moving platform. Measure local slip through a straight walk and a turn. Check toe-off, a step off the edge and the knee at full extension.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/gait.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="contact" data-image="../media/ground/mesh-lit.webp" data-topic="3D world">
+      <h2 tabindex="-1"><span>33 </span>Objects float above the floor</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Find one prop that floats or sinks. Measure the signed support gap over a turn. Test a fitted shape before changing the shadow, and show the worst pose.</p>
+      <a class="related" href="../ground.html">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="surface" data-image="../media/desk-mapped-sm.webp" data-topic="3D world">
+      <h2 tabindex="-1"><span>34 </span>Metal looks like plastic</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Audit the material on a hero prop. Keep the camera, exposure and light fixed. Change one channel, capture the difference and recheck from a grazing angle.</p>
+      <a class="related" href="../lab.html?scene=desk#compare">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="budget" data-image="../media/play/triangles.webp" data-topic="3D world">
+      <h2 tabindex="-1"><span>35 </span>The silhouette pops at a distance</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Compare two mesh levels on a repeatable camera route. Check the most visible mismatch and one contact. Keep the triangle cap fixed and test a new angle after the change.</p>
+      <a class="related" href="../mesh.html">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="skyline" data-image="../media/harbor/basin.webp" data-topic="3D world">
+      <h2 tabindex="-1"><span>36 </span>The skyline loses its shape</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Keep the terrain triangle count fixed. Compare the skyline from the landing point and two new viewpoints. Measure walkable surface errors separately before choosing the mesh.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/ridge.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="deadzone" data-image="../media/court/rigid.webp" data-topic="Aim">
+      <h2 tabindex="-1"><span>37 </span>Small diagonals vanish</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Measure drift with the stick at rest. Compare a circular and a per-axis dead zone using the same trace in my game. Count missed turns and show where an intentional diagonal first changes.</p>
+      <a class="related" href="../look/">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="aimzoom" data-image="../media/moon/focus.webp" data-topic="Aim">
+      <h2 tabindex="-1"><span>38 </span>Zoom breaks my aim</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Compare two sensitivity rules at my widest and narrowest field of view. Test a short correction near the reticle and a fast turn to the same world target. Show the tradeoff before tuning the default.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#choose-a-zoom-rule">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="delta" data-image="../media/court/courtyard.webp" data-topic="Aim">
+      <h2 tabindex="-1"><span>39 </span>A mouse turn depends on FPS</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Log pointer deltas and stick samples separately. Reproduce a turn at two draw rates with one long frame. Check total angle, peak step, paused input and the first turn after focus returns.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#name-the-unit-before-tuning-the-value">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="pinch" data-image="../media/moon/clear.webp" data-topic="Aim">
+      <h2 tabindex="-1"><span>40 </span>The pinch drifts off target</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Keep the object under my pinch during a moving two-finger zoom. Try a second touch near a control, a canceled touch, a resize and a zoom limit. Check the remaining finger for an unintended swipe.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#keep-the-center-of-a-pinch-still">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="catchup" data-image="../media/route/relay.webp" data-topic="Aim">
+      <h2 tabindex="-1"><span>41 </span>One hitch swings the camera</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Force three simulation steps before one draw and aim during the gap. Count applications of the input, record the direction used for the action and verify that the reticle agrees with it.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/look/">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="railaim" data-image="../media/line/arrival.webp" data-topic="Aim">
+      <h2 tabindex="-1"><span>42 </span>The stick drifts off a ledge</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Compare two input curves on a narrow walkway and a fine camera turn. Keep the same raw trace. Record drift from the ledge and the smallest deliberate turn. Give the two actions separate settings if the evidence supports it.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#inspect-the-stick-at-three-places">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="doorway" data-image="../media/moon/desk.webp" data-topic="Sound">
+      <h2 tabindex="-1"><span>43 </span>Sound points through a wall</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Trace two paths from a sound to the listener in my level. Move one door and compare the apparent direction, gain and caption. Draw the route and name the approximation.</p>
+      <a class="related" href="../echo.html">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="sync" data-image="../media/reed/dive.webp" data-topic="Sound">
+      <h2 tabindex="-1"><span>44 </span>A splash sounds early</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Measure a visual contact and the onset of its effect at two playback speeds. Log the event time, scheduled sample and first visible frame. Keep audio hardware latency separate.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/sound.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="cue" data-image="../media/court/point.webp" data-topic="Sound">
+      <h2 tabindex="-1"><span>45 </span>A footstep disappears</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Preserve every intended footstep across a hitch. Cover a loop boundary, a pause, a seek, an exact endpoint and a reverse traversal. Show that each audible cue fires once.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/markers.md#traverse-an-interval">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="caption" data-image="../media/moon/owl.webp" data-topic="Sound">
+      <h2 tabindex="-1"><span>46 </span>The cue needs a caption</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Turn one essential sound into an actionable visual cue with direction and duration. Try it with the sound muted, while turning and during two overlapping events. Check that the caption obeys the same visibility rules.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/hearing.md#render-and-caption">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="doorloop" data-image="../media/moon/chain.webp" data-topic="Sound">
+      <h2 tabindex="-1"><span>47 </span>A hum switches sides</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Stabilize the apparent source direction near two similar openings. Count route changes during a slow crossing, then close the active route. Measure any delay before the new path takes over.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/hearing.md#keep-a-loop-stable">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="cutcue" data-image="../media/reed/return.webp" data-topic="Sound">
+      <h2 tabindex="-1"><span>48 </span>A sound repeats at a cut</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Match an effect to this retimed camera edit. Mark source time, output frame and audio sample. Test an event exactly at a cut and another one repeated from a different angle.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/markers.md#match-a-replay-to-a-new-camera-edit">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="expose" data-image="../reed/stills/shot-2.webp" data-topic="Photography">
+      <h2 tabindex="-1"><span>49 </span>Save the shot I saw</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Build a photo mode for my game. Save the last completed draw without the HUD. Test a turn, a blink and a resize at release. Show me the saved image and the exact view used for scoring.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/shutter.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="pupil" data-image="../reed/stills/shot-1.webp" data-topic="Photography">
+      <h2 tabindex="-1"><span>50 </span>Keep the subject in focus</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Build a focus test for my camera. Put a bright background behind a dark subject and a narrow obstacle near the lens. Compare two apertures with fixed exposure and repeat in portrait orientation.</p>
+      <a class="related" href="../reed/bench.html#lens">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="stroke" data-image="../reed/stills/shot-5.webp" data-topic="Photography">
+      <h2 tabindex="-1"><span>51 </span>A wing seems to stop</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Test a fast repeated motion at three frame rates and on a frame with a hitch. Trace the phase of one visible point. Try a timing change and a shading change separately, then compare the result in motion.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/cadence.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="spray" data-image="../reed/stills/shot-4.webp" data-topic="Photography">
+      <h2 tabindex="-1"><span>52 </span>A drop sticks in midair</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Make this effect separate cleanly from its moving parent. Include rotation at the release point. Freeze the object, move the camera alone and check the particle against the surface on both sides of contact.</p>
+      <a class="related" href="../reed/film.html#spray">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="join" data-image="../reed/stills/shot-3.webp" data-topic="Photography">
+      <h2 tabindex="-1"><span>53 </span>The edit jumps</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Take the hardest camera transition in this game. Compare a cut and a continuous move on identical simulation frames. Track an eye or a handle through both and check the first moment I can act again.</p>
+      <a class="related" href="../reed/film.html#cuts">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="carriers" data-image="../reed/stills/shot-6.webp" data-topic="Photography">
+      <h2 tabindex="-1"><span>54 </span>The model folds on export</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Compare a single moving mesh with a grouped rig. Use the same source poses, a fixed shape budget and fresh sample times. Show the worst tip error and any flipped normals. Measure the file size and try the target reader.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/carrier.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="mirror" data-image="../media/moon/mirror-coat.webp" data-topic="Rendering">
+      <h2 tabindex="-1"><span>55 </span>Reflections look painted on</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Keep roughness, light and camera fixed. Compare a distant probe with a local reflection at a contact point and a raised edge. Check which angles got worse, off-screen objects and frame cost.</p>
+      <a class="related" href="../moonwinder.html?pair=mirror#compare">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="bounce" data-image="../media/lens/table-b-full-16.webp" data-topic="Rendering">
+      <h2 tabindex="-1"><span>56 </span>My room looks flat</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Compare one environment map with a local reflection and indirect light. Remove one contribution at a time. Show a moving edge and the worst camera angle, then check the GPU cost.</p>
+      <a class="related" href="../lens.html">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="water" data-image="../media/harbor/reflection-b.webp" data-topic="Rendering">
+      <h2 tabindex="-1"><span>57 </span>The water reflects the wrong thing</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Check a planar reflection from low, high and oblique views. Isolate submerged geometry and confirm that a clip keeps every visible part above water. Test the regular view and shadow pass too.</p>
+      <a class="related" href="../farwater.html?view=reflection&amp;split=45#compare">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="trees" data-image="../media/harbor/trees-b.webp" data-topic="Rendering">
+      <h2 tabindex="-1"><span>58 </span>Trees shimmer when I move</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Compare flat and layered foliage at the actual pixel height. Match alpha cutoffs, scrub a short pan and evaluate still coverage and frame changes separately.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/canopy.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="history" data-image="../media/motion/cover.webp" data-topic="Rendering">
+      <h2 tabindex="-1"><span>59 </span>Moving objects leave trails</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Replay the same movement with history on and off. Compare the actor, its background and the first frame after it stops. Report ghosting and flicker separately.</p>
+      <a class="related" href="../lab.html#motion">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="cost" data-image="../media/harbor/shore-b.webp" data-topic="Rendering">
+      <h2 tabindex="-1"><span>60 </span>A cheaper effect is still slow</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Record alternating performance samples on a repeatable game route. Compare GPU work, full frame intervals and missed budgets. Include the worst scene, the image tradeoff and any untested hardware.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/budget.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="bell" data-image="../media/moon/owl.webp" data-topic="NPCs">
+      <h2 tabindex="-1"><span>61 </span>A guard ignores a decoy</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Reproduce a missed distraction. Vary source position and tick independently. Log the path and hearing limit, then separate delivery, turning and capture. Compare with no sound across patrol phases.</p>
+      <a class="related" href="../moonwinder.html#bell">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="eyes" data-image="../media/watch/eyes.webp" data-topic="NPCs">
+      <h2 tabindex="-1"><span>62 </span>The guard sees through walls</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Replay two hidden exits behind the same wall. Hold cues and seed fixed. Find the first differing aim, marker, path request or body step. Check that the guard reacts when it sees me again.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/watch/README.md#two-hidden-turns">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="sight" data-image="../media/watch/sight.webp" data-topic="NPCs">
+      <h2 tabindex="-1"><span>63 </span>A visible target disappears</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Compare a chest ray, a grid and visible surface samples at the same cover. Log complete misses with half the silhouette exposed. Rotate the view and count alert changes, too.</p>
+      <a class="related" href="../sight.html#sight">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="suspicion" data-image="../media/watch/suspicion.webp" data-topic="NPCs">
+      <h2 tabindex="-1"><span>64 </span>I get caught behind cover</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Record the last fresh observation and the first alert. Shift the sampling clock, then compare confirmation on alert with refreshing on door motion. Report missed detections and peak ray cost.</p>
+      <a class="related" href="../sight.html#timing">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="reset" data-image="../media/watch/reset.webp" data-topic="NPCs">
+      <h2 tabindex="-1"><span>65 </span>An NPC moves after a restart</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Delay a path reply across a reset. Record request, return, activation and motion after reset. Reject stale replies and prove a fresh goal still works.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/watch/moving.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="chase" data-image="../media/watch/chase.webp" data-topic="NPCs">
+      <h2 tabindex="-1"><span>66 </span>My companion keeps turning back</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Replay a moving target with delayed paths. Compare cancellation, a distance threshold, restarting and a swept join. Measure reversals, time to catch up and cuts through cover.</p>
+      <a class="related" href="../sight.html#pursuit">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="wager" data-image="../media/tea/ticket.webp" data-topic="Choices">
+      <h2 tabindex="-1"><span>67 </span>A choice feels like a guess</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Find one choice in this project that can feel like a guess. Compare the legal moves and the information the player has at commitment. Try one extra clue and replay both outcomes without a hint.</p>
+      <a class="related" href="../teahouse/#order">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="shortage" data-image="../media/tea/yuja.webp" data-topic="Choices">
+      <h2 tabindex="-1"><span>68 </span>A craft locks the next task</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Reproduce one crafting or shopping decision that blocks the next task. Find the smallest group competing for the remaining items. Show the shortage before payment, then try an alternative and a refund.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/inventory.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="practice" data-image="../media/tea/bloom.webp" data-topic="Choices">
+      <h2 tabindex="-1"><span>69 </span>Two orders look the same</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Take two similar orders or objectives from my game. Make their one important difference readable at a glance without relying on color. Test long text, a narrow screen and a rapid switch.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/clarity.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="tactic" data-image="../media/tea/ticket.webp" data-topic="Choices">
+      <h2 tabindex="-1"><span>70 </span>A disabled option looks usable</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Find a disabled action that looks active. Keep the eligibility rule. Make the reason clear with touch, keyboard and controller. Check that the cue and focus update as the action becomes available.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/menus.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="promise" data-image="../media/tea/stamp.webp" data-topic="Choices">
+      <h2 tabindex="-1"><span>71 </span>A choice leaves no trace</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Use two existing branches of a later scene. Make the earlier choice clear in one line, prop or journal entry. Keep the story fixed. Test undo, replay and an old save with no choice on record.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/stories.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="invite" data-image="../media/line/gear.webp" data-topic="Choices">
+      <h2 tabindex="-1"><span>72 </span>A link replaces my save</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Test entering an invitation or replay over an unfinished level. Compare cancel and accept through a reload, a repeated link and a bad ID. Keep the old checkpoint until the new start is accepted.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/history.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="switch" data-image="../media/tea/switch.webp" data-topic="Access">
+      <h2 tabindex="-1"><span>73 </span>Play with a single switch</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Make the main route playable with one button in this project. Include failure, undo, changed settings and the last screen. Test a held press and interrupted focus. Report simulated coverage and what still needs a person.</p>
+      <a class="related" href="../tea/?scan&amp;still">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="large" data-image="../media/tea/ticket.webp" data-topic="Access">
+      <h2 tabindex="-1"><span>74 </span>Some labels get cut off</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Test the smallest supported display with larger text and long translated labels. Reflow one crowded screen while keeping the active value, consequence and way back together. Check keyboard and touch.</p>
+      <a class="related" href="../tea/?read&amp;still">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="paperink" data-image="../media/tea/switch.webp" data-topic="Access">
+      <h2 tabindex="-1"><span>75 </span>Text disappears in motion</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Find a moment where moving scenery hides an instruction. Measure the background behind the glyphs if possible. Compare two local fixes at the same camera time, then retest an unedited scene and disabled controls.</p>
+      <a class="related" href="../teahouse/#ink">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="reader" data-image="../media/tea/stamp.webp" data-topic="Access">
+      <h2 tabindex="-1"><span>76 </span>Menus advance too soon</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Trace the longest message, scroll, skip and resume in this game. Let me control reading speed with my existing input. Check focus after opening settings, returning and finishing the last line.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/switch.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="quiet" data-image="../media/tea/bloom.webp" data-topic="Access">
+      <h2 tabindex="-1"><span>77 </span>The game moves too much</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Add a reduced-motion route to one existing sequence. Keep decisions and cues intact when the camera stops or a transition is skipped. Test switching mid-action, pausing and retrying with sound off.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/access.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="words" data-image="../media/line/moon.webp" data-topic="Access">
+      <h2 tabindex="-1"><span>78 </span>An alert relies on sound</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Reproduce one timed warning with sound muted. Preserve identity, urgency and direction where relevant. Compare the time left to act, caption collisions and the behavior behind cover.</p>
+      <a class="related" href="../echo.html">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="seating" data-image="../media/tea/yuja.webp" data-topic="3D motion">
+      <h2 tabindex="-1"><span>79 </span>A prop floats above a dish</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Seat a loose prop on a curved surface in this scene. Compare a pivot placement and a triangle contact fit. Show the contact from a low angle. Check the exported mesh, a simpler LOD and whether the pose could tip.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/placement.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="jet" data-image="../media/tea/drop.webp" data-topic="3D motion">
+      <h2 tabindex="-1"><span>80 </span>A pour feels weightless</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Follow one moving effect from release to impact in my game. Keep the timing of the visible path, sound and amount received consistent. Check pause, slow playback, a missed target and skipping without paying twice.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/pouring.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="fold" data-image="../media/tea/drop.webp" data-topic="3D motion">
+      <h2 tabindex="-1"><span>81 </span>A moving surface turns black</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Inspect a deforming object after export. Compare positions and normals in the source and target engine at the same times. Try a different base pose if appropriate. Check the nearest view, two times between keys and the cost.</p>
+      <a class="related" href="../teahouse/#stream">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="joints" data-image="../media/line/gear.webp" data-topic="3D motion">
+      <h2 tabindex="-1"><span>82 </span>Linked parts drift apart</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Reduce a rigid animation in this project without losing a contact. Compare all keys, automatic reduction and a few protected events in the actual destination. Report the worst gap and the frame it occurs on.</p>
+      <a class="related" href="../bench/?camera=piston">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="flare" data-image="../media/tea/bloom.webp" data-topic="3D motion">
+      <h2 tabindex="-1"><span>83 </span>Gloss hides the action</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Separate color, roughness, normal detail and reflection in the material that draws the most attention. Keep exposure fixed. Show a comparison at game distance, in motion and under a second light.</p>
+      <a class="related" href="../tea/?inspect&amp;compare">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="warmup" data-image="../media/tea/switch.webp" data-topic="3D motion">
+      <h2 tabindex="-1"><span>84 </span>One animation hitches once</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Capture the first use and the next use of one frame hitch. Follow the worst gap into the game, UI and rendering work around it. Compare two likely causes separately. Report startup and memory costs alongside frame timing.</p>
+      <a class="related" href="../teahouse/#timing">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="swing" data-image="../media/impact/chord.webp" data-topic="Combat">
+      <h2 tabindex="-1"><span>85 </span>A fast swing misses</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Replay one attack at two sample rates and start phases. Overlay the tested shape and the actual weapon. Count missed contacts and false hits on the inside of the turn. Propose the cheapest fix that preserves the safe dodge.</p>
+      <a class="related" href="../arc/">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="dodge" data-image="../media/impact/above.webp" data-topic="Combat">
+      <h2 tabindex="-1"><span>86 </span>A clean dodge takes damage</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Save a dodge just outside the weapon. Compare broad-phase candidates with confirmed contact, including vertical separation. Test a near hit, a near miss and the first tick after invulnerability ends.</p>
+      <a class="related" href="../arc/?case=1438">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="double" data-image="../media/impact/pivot.webp" data-topic="Combat">
+      <h2 tabindex="-1"><span>87 </span>One blow hits me twice</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Log attack, actor, part and time through one damaging beat. Reverse the candidate order, add a second collider and replay after a cancel. Keep intentional multi-hit attacks working.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/strike.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="graze" data-image="../media/impact/macro.webp" data-topic="Combat">
+      <h2 tabindex="-1"><span>88 </span>A graze changes after import</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Reproduce a grazing hit in the target engine. Compare the original pose with the numbers that reach collision. Separate input rounding from the query itself, and preserve any unresolved time window.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/space.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="many" data-image="../media/impact/angle.webp" data-topic="Combat">
+      <h2 tabindex="-1"><span>89 </span>A crowded fight stalls</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Measure one swing against small and large groups in open and tight spaces. Compare direct checks with a filter covering the motion of both sides. Track lost hits, survivors, setup and total time.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/crowd.md">Read the guide<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article>
+    <article id="parry" data-image="../media/impact/tile.webp" data-topic="Combat">
+      <h2 tabindex="-1"><span>90 </span>A late guard saves me</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> Replay one attack with guard opening just before, on and after contact. Log hit, parry or uncertainty. Check that a late block cannot erase earlier damage, then test cancellation at the boundary.</p>
+      <a class="related" href="../arc/#parry">Open demo<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ Browse prompts</a>
+    </article></div>
+      <div class="enhance tools">
+        <button id="copy" data-done="Copied" data-manual="Text selected. Use your device’s copy command."><svg aria-hidden="true" width="20" height="20"><use href="#g-copy"/></svg><svg aria-hidden="true" width="20" height="20"><use href="#g-check"/></svg><span>Copy prompt</span></button>
+        <button id="share" data-done="Link copied" aria-label="Copy link" title="Copy link"><svg aria-hidden="true" width="20" height="20"><use href="#g-link"/></svg><svg aria-hidden="true" width="20" height="20"><use href="#g-check"/></svg></button>
+        <div id="action"></div>
+      </div>
+      <div role="status" class="enhance" id="note"></div>
+      <input readonly hidden id="url" aria-label="Copy link">
+      <a class="browse" href="#list">Browse prompts <svg aria-hidden="true" width="20" height="20"><use href="#g-down"/></svg></a>
+    </div>
+    <p class="sr" id="announce" role="status"></p>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Use these prompts in a game project after installing Realism Lab. Edit the scene, input device or target frame rate to match your game.</p>
+  <a id="source" href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/en/PROMPTS.md">Read on GitHub <svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+</footer>
+</body>
+</html>

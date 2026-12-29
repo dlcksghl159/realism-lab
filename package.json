@@ -6,6 +6,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "build:prompts": "node web/build-prompts.mjs",
+    "test:prompts": "node web/build-prompts.mjs --check && node tests/prompts-web.mjs",
     "build:bench": "node web/build-bench.mjs",
     "test:bench": "node web/build-bench.mjs --check && node tests/bench.mjs",
     "test:tables": "node studies/tea/tables.mjs && node studies/tea/draws.mjs",

@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>게임 개발 요청 예시 · Realism Lab</title>
+  <meta name="description" content="Realism Lab을 설치한 게임 프로젝트에서 아래 요청을 사용해 보세요. 장면과 입력 장치, 목표 프레임률을 내 게임에 맞게 바꿔도 좋아요.">
+  <meta name="theme-color" content="#10110f">
+  <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/reed/stills/realism-lab.jpg">
+  <link rel="icon" href="../mark.svg">
+  <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/prompts/ko.html">
+  <link rel="alternate" hreflang="en" href="https://dlcksghl159.github.io/realism-lab/prompts/index.html">
+  <link rel="alternate" hreflang="ko" href="https://dlcksghl159.github.io/realism-lab/prompts/ko.html">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="g-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+  <symbol id="g-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="g-out" viewBox="0 0 24 24"><path d="m5 19 14-14M6 5h13v13"/></symbol>
+  <symbol id="g-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V5a2 2 0 0 1 2-2h10v1"/></symbol>
+  <symbol id="g-check" viewBox="0 0 24 24"><path d="m4 12 5 5L21 5"/></symbol>
+  <symbol id="g-mag" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="g-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="g-locale" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+  <symbol id="g-link" viewBox="0 0 24 24"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3M7 10l-3 3a5 5 0 0 0 7 7l3-3m-6-1 8-8"/></symbol>
+</svg>
+<a class="skip" href="#view">요청문으로 이동</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../"><img src="../mark.svg" width="31" height="31" alt="">Realism Lab</a>
+    <details id="lang">
+      <summary aria-label="언어 · 한국어"><svg aria-hidden="true" width="20" height="20"><use href="#g-locale"/></svg><span>한국어</span><b>KO</b><svg aria-hidden="true" width="20" height="20"><use href="#g-down"/></svg></summary>
+      <nav aria-label="언어"><a lang="en" hreflang="en" href="index.html">English</a>
+        <a lang="ko" hreflang="ko" href="ko.html" aria-current="page">한국어</a></nav>
+    </details>
+    <a class="install" href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/ko/README.md#install">스킬 설치 <svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+  </div>
+</header>
+<main class="wrap">
+  <div id="list">
+    <h1>게임 개발 요청 예시</h1>
+    <div class="enhance" role="search" aria-label="검색">
+      <div class="searchbox">
+        <svg aria-hidden="true" width="20" height="20"><use href="#g-mag"/></svg><input type="search" id="q" placeholder="예시 90개에서 검색" aria-label="예시 90개에서 검색" autocomplete="off" spellcheck="false" maxlength="150">
+        <button id="clear" aria-label="검색어 지우기" hidden><svg aria-hidden="true" width="20" height="20"><use href="#g-close"/></svg></button>
+      </div>
+      <div class="topics">
+        <label><select id="topic" aria-label="주제 선택"><option value="">모든 주제</option><option value="design">시작하기</option><option value="paper">2D와 스프라이트</option><option value="yard">퍼즐</option><option value="play">플레이와 조작</option><option value="ui">카메라와 UI</option><option value="world">3D 공간</option><option value="turn">조준</option><option value="sound">소리</option><option value="capture">사진과 영상</option><option value="graphics">렌더링</option><option value="npc">NPC</option><option value="choices">선택과 결과</option><option value="access">접근성</option><option value="motion">3D 움직임</option><option value="combat">전투 판정</option></select><svg aria-hidden="true" width="20" height="20"><use href="#g-down"/></svg></label>
+        <button id="jump" aria-expanded="false" aria-controls="choices"><span>예시 둘러보기</span><svg aria-hidden="true" width="20" height="20"><use href="#g-down"/></svg></button>
+        <span role="status" data-label="검색 결과" id="count"></span>
+      </div>
+    </div>
+    <nav id="choices" aria-label="예시 선택">
+      <ol><li><a class="item" href="#prototype" data-group="design"><span>01</span>한 장면을 끝까지 다듬기<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#look" data-group="design"><span>02</span>그림의 방향 잡기<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#screen" data-group="design"><span>03</span>첫 화면 설계하기<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#tutorial" data-group="design"><span>04</span>동작 하나를 자연스럽게 가르치기<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#pair" data-group="design"><span>05</span>동료가 뭘 하는지 안 보여요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#speed" data-group="design"><span>06</span>커브가 너무 늦게 보여요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#snap" data-group="paper"><span>07</span>화면을 옮기면 캐릭터가 떨려요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#edge" data-group="paper"><span>08</span>지붕 끝에서 점프를 놓쳐요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#stamp" data-group="paper"><span>09</span>아이템이 하늘에 묻혀요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#tiles" data-group="paper"><span>10</span>타일 사이에 실금이 생겨요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#attachment" data-group="paper"><span>11</span>소품이 캐릭터에서 떨어져 보여요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#hint" data-group="paper"><span>12</span>터치 버튼이 착지 지점을 가려요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#first" data-group="yard"><span>13</span>힌트가 다음 수를 가려요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#target" data-group="yard"><span>14</span>엉뚱한 물건이 선택돼요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#costs" data-group="yard"><span>15</span>누를 곳이 너무 작아요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#markers" data-group="yard"><span>16</span>빠른 동작에서 소리가 빠져요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#undo" data-group="yard"><span>17</span>실행 취소를 하면 보상이 또 나와요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#rails" data-group="yard"><span>18</span>곡선에서 바퀴가 미끄러져요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#controls" data-group="play"><span>19</span>눌렀는데 점프를 안 해요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#interrupt" data-group="play"><span>20</span>경고 두 개가 서로 가려요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#interaction" data-group="play"><span>21</span>실패했다고 뜨는데 동작은 돼요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#bindings" data-group="play"><span>22</span>키를 바꾸니 조작이 꼬여요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#deck" data-group="play"><span>23</span>움직이는 발판에서 밀려나요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#loop" data-group="play"><span>24</span>다시 시작하면 목표를 놓쳐요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#framing" data-group="ui"><span>25</span>소품이 캐릭터를 가려요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#camera" data-group="ui"><span>26</span>카메라가 벽을 뚫어요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#readability" data-group="ui"><span>27</span>햇빛 아래서 HUD가 사라져요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#marker" data-group="ui"><span>28</span>표식이 캐릭터를 덮어요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#glyph" data-group="ui"><span>29</span>작은 글씨가 흐려요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#focus" data-group="ui"><span>30</span>메뉴에서 빠져나오지 못해요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#hinge" data-group="world"><span>31</span>움직일 때 갑옷이 겹쳐요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#gait" data-group="world"><span>32</span>방향을 틀면 발이 미끄러져요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#contact" data-group="world"><span>33</span>물체가 바닥에서 떠 있어요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#surface" data-group="world"><span>34</span>금속이 플라스틱 같아요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#budget" data-group="world"><span>35</span>멀어지면 윤곽이 갑자기 바뀌어요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#skyline" data-group="world"><span>36</span>먼 산의 능선이 무너져요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#deadzone" data-group="turn"><span>37</span>약한 대각선 입력이 사라져요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#aimzoom" data-group="turn"><span>38</span>확대하면 조준이 어긋나요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#delta" data-group="turn"><span>39</span>프레임률에 따라 마우스 회전량이 달라져요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#pinch" data-group="turn"><span>40</span>두 손가락으로 확대하면 목표가 밀려요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#catchup" data-group="turn"><span>41</span>한 번 끊기면 카메라가 확 돌아가요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#railaim" data-group="turn"><span>42</span>스틱으로 좁은 길을 걷기 어려워요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#doorway" data-group="sound"><span>43</span>소리가 벽 너머를 가리켜요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#sync" data-group="sound"><span>44</span>물에 닿기도 전에 소리가 나요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#cue" data-group="sound"><span>45</span>발소리가 중간에 빠져요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#caption" data-group="sound"><span>46</span>소리만으로는 신호를 알기 어려워요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#doorloop" data-group="sound"><span>47</span>웅웅거리는 소리의 방향이 자꾸 바뀌어요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#cutcue" data-group="sound"><span>48</span>화면 전환에서 소리가 두 번 나요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#expose" data-group="capture"><span>49</span>본 순간 그대로 사진을 남기기<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#pupil" data-group="capture"><span>50</span>피사체에 초점 맞추기<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#stroke" data-group="capture"><span>51</span>날갯짓이 멈춰 보여요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#spray" data-group="capture"><span>52</span>물방울이 공중에 붙어 있어요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#join" data-group="capture"><span>53</span>장면이 바뀔 때 화면이 튀어요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#carriers" data-group="capture"><span>54</span>내보낸 모델이 심하게 접혀요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#mirror" data-group="graphics"><span>55</span>반사가 표면에 그려 놓은 것 같아요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#bounce" data-group="graphics"><span>56</span>방이 평면처럼 보여요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#water" data-group="graphics"><span>57</span>수면에 엉뚱한 물체가 비쳐요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#trees" data-group="graphics"><span>58</span>움직이면 나뭇잎이 반짝거려요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#history" data-group="graphics"><span>59</span>움직이는 물체에 잔상이 남아요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#cost" data-group="graphics"><span>60</span>효과를 가볍게 해도 여전히 느려요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#bell" data-group="npc"><span>61</span>경비병이 유인 소리를 무시해요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#eyes" data-group="npc"><span>62</span>경비병이 벽 너머를 봐요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#sight" data-group="npc"><span>63</span>보이는 표적을 놓쳐요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#suspicion" data-group="npc"><span>64</span>숨었는데도 발각돼요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#reset" data-group="npc"><span>65</span>재시작한 뒤 NPC가 저절로 움직여요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#chase" data-group="npc"><span>66</span>동료가 자꾸 돌아서요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#wager" data-group="choices"><span>67</span>감으로 찍어야 하는 선택이 있어요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#shortage" data-group="choices"><span>68</span>제작하고 나니 다음 작업이 막혀요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#practice" data-group="choices"><span>69</span>두 주문이 똑같아 보여요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#tactic" data-group="choices"><span>70</span>비활성 버튼이 눌릴 것 같아요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#promise" data-group="choices"><span>71</span>지난 선택의 흔적이 없어요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#invite" data-group="choices"><span>72</span>링크를 열면 하던 게임이 덮여요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#switch" data-group="access"><span>73</span>버튼 하나로 끝까지 플레이하기<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#large" data-group="access"><span>74</span>버튼 글자가 잘려요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#paperink" data-group="access"><span>75</span>움직이는 배경에 안내가 묻혀요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#reader" data-group="access"><span>76</span>다 읽기 전에 메뉴가 넘어가요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#quiet" data-group="access"><span>77</span>화면 움직임이 부담스러워요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#words" data-group="access"><span>78</span>소리를 꺼 두면 경고를 놓쳐요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#seating" data-group="motion"><span>79</span>접시 위에 소품이 떠 있어요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#jet" data-group="motion"><span>80</span>따르는 물에 무게감이 없어요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#fold" data-group="motion"><span>81</span>움직이는 표면이 검게 변해요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#joints" data-group="motion"><span>82</span>연결된 부품이 따로 놀아요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#flare" data-group="motion"><span>83</span>번쩍이는 재질에 동작이 가려요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#warmup" data-group="motion"><span>84</span>애니메이션이 처음 한 번만 끊겨요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#swing" data-group="combat"><span>85</span>빠르게 휘두르면 맞지 않아요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#dodge" data-group="combat"><span>86</span>분명히 피했는데 피해를 받아요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#double" data-group="combat"><span>87</span>한 번 맞았는데 피해가 두 번 들어와요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#graze" data-group="combat"><span>88</span>가져온 뒤 스친 공격의 판정이 바뀌어요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#many" data-group="combat"><span>89</span>여럿이 싸우면 화면이 멎어요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li>
+        <li><a class="item" href="#parry" data-group="combat"><span>90</span>늦게 막아도 공격을 튕겨 내요<svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></a></li></ol>
+    </nav>
+    <div id="empty" hidden>일치하는 예시가 없어요. 다른 말로 검색해 보세요. <button id="show">모두 보기</button></div>
+  </div>
+  <section id="view" tabindex="-1" aria-label="예시 둘러보기">
+    <div class="photo enhance">
+      <img id="still" alt="" width="1280" height="640">
+      <div class="ribbon">
+        <span id="position"></span><span id="category"></span>
+        <button id="prev" aria-label="이전 예시"><svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></button>
+        <button id="next" aria-label="다음 예시"><svg aria-hidden="true" width="20" height="20"><use href="#g-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="reading">
+      <div id="pages"><article id="prototype" data-image="../media/line/crossing.webp" data-topic="시작하기">
+      <h2 tabindex="-1"><span>01 </span>한 장면을 끝까지 다듬기</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 내 게임에서 한 동작을 골라 규칙과 그림체를 유지한 채 다듬어 줘. 실제 플레이 속도에서 화면, 조작, 피드백 중 어디서 처음 어긋나는지 찾아 줘. 한 가지만 바꿔 같은 카메라로 전후를 비교하고 갑자기 방향을 바꿔도 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/polish.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="look" data-image="../media/line/mill.webp" data-topic="시작하기">
+      <h2 tabindex="-1"><span>02 </span>그림의 방향 잡기</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 첫 만남을 두 가지 시각 스타일로 보여 줘. 실제 플레이 거리에서 HUD를 켜고 비교해 줘. 한쪽을 골라 이동, 실패, 재시도까지 이어 보고 다른 쪽이 더 잘 보이는 경우도 하나 남겨 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/direction.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="screen" data-image="../media/line/inspector.webp" data-topic="시작하기">
+      <h2 tabindex="-1"><span>03 </span>첫 화면 설계하기</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 게임에서 처음 조작할 수 있는 화면을 만들어 줘. 무엇을 선택하고 어떤 비용을 치르는지 보여 줘. 포커스, 긴 문구, 한 손 조작, 사용할 수 없는 동작에서 돌아오는 경로를 확인하고 지원하는 가장 작은 화면으로 캡처해 줘.</p>
+      <a class="related" href="../frame/">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="tutorial" data-image="../media/line/rail.webp" data-topic="시작하기">
+      <h2 tabindex="-1"><span>04 </span>동작 하나를 자연스럽게 가르치기</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 지형 배치로 동작 하나를 익힐 수 있게 해 줘. 다음 구간은 낯선 형태로 만들고 힌트를 빼 봐. 그 동작을 쓰지 않고도 통과되는지 확인하고 처음 하는 사람에게 어떻게 검증할지 짧게 정리해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/teaching.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="pair" data-image="../media/line/exchange.webp" data-topic="시작하기">
+      <h2 tabindex="-1"><span>05 </span>동료가 뭘 하는지 안 보여요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 협동 게임에서 음성 채팅을 끄고 물건을 건네는 장면을 양쪽 화면으로 재현해 줘. 도중에 끊겼을 때 전후로 누가 물건을 가졌는지 보여 줘. 규칙은 유지하고 두 사람이 직접 확인해야 하는 부분을 짚어 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/genres.md#cooperative-and-online-play">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="speed" data-image="../media/route/crossing.webp" data-topic="시작하기">
+      <h2 tabindex="-1"><span>06 </span>커브가 너무 늦게 보여요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 트랙과 차량 조작감은 유지해 줘. 출구가 처음 보이는 지점과 제동할 수 있는 마지막 지점을 표시해 줘. 카메라 설정 하나를 바꿔 두 속도에서 비교하고, 앞차가 있을 때와 카메라 기울임을 줄였을 때도 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/genres.md#racing-and-vehicles">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="snap" data-image="../media/line/pixel.webp" data-topic="2D와 스프라이트">
+      <h2 tabindex="-1"><span>07 </span>화면을 옮기면 캐릭터가 떨려요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 스프라이트 카메라의 떨림을 재현해 줘. 화면에서 한쪽 발이 멈춰 있어야 하는 구간을 골라 월드 좌표를 따로 반올림할 때와 카메라 위치를 뺀 뒤 반올림할 때를 비교해 줘. 음수 좌표, 느린 이동, 화면 크기 변경도 시험해 줘.</p>
+      <a class="related" href="../pixel/#study">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="edge" data-image="../media/line/pixel.webp" data-topic="2D와 스프라이트">
+      <h2 tabindex="-1"><span>08 </span>지붕 끝에서 점프를 놓쳐요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 가장 아슬아슬한 틈에서 버튼을 짧게 눌렀을 때와 길게 눌렀을 때를 비교해 줘. 도약 가능한 시간대의 처음과 끝을 정지 상태와 전력 질주로 각각 시험해 줘. 안내 표시가 어떤 입력을 가정하는지도 알려 줘.</p>
+      <a class="related" href="../pixel/?auto&amp;full&amp;marks&amp;pace=.7">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="stamp" data-image="../media/line/inspector.webp" data-topic="2D와 스프라이트">
+      <h2 tabindex="-1"><span>09 </span>아이템이 하늘에 묻혀요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 가장 밝은 화면을 배경으로 수집 아이템의 테두리를 없앤 버전과 두 가지 굵기로 그린 버전을 비교해 줘. 원래 크기와 절반 크기로 보고, 대비 수치로 알 수 있는 것과 플레이어에게 직접 물어볼 것을 나눠 줘.</p>
+      <a class="related" href="../frame/">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="tiles" data-image="../media/line/creek.webp" data-topic="2D와 스프라이트">
+      <h2 tabindex="-1"><span>10 </span>타일 사이에 실금이 생겨요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 타일을 그리는 단계, 아틀라스 가장자리, 최종 화면 확대율을 따라 틈이 처음 생기는 곳을 찾아 줘. 충돌 격자는 그대로 두고 음수 월드 좌표와 가장 멀리 축소한 화면에서도 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/pixels.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="attachment" data-image="../media/line/pixel.webp" data-topic="2D와 스프라이트">
+      <h2 tabindex="-1"><span>11 </span>소품이 캐릭터에서 떨어져 보여요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 스프라이트 자세마다 이름이 있는 기준점에 소품을 붙여 줘. 걷기, 방향 전환, 착지, 좌우 반전 프레임을 두 배율에서 비교해 줘. 의도치 않게 가장 멀리 벌어지는 순간을 표시해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/pixels.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="hint" data-image="../media/line/courier.webp" data-topic="2D와 스프라이트">
+      <h2 tabindex="-1"><span>12 </span>터치 버튼이 착지 지점을 가려요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 다음 착지 지점이 보이도록 터치 버튼을 배치해 줘. 두 손가락을 누르는 순서를 바꾸고, 제스처 취소, 점프 중 화면 크기 변경, 버튼을 누른 채 일시 정지를 푸는 상황도 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/controls.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="first" data-image="../media/line/rail.webp" data-topic="퍼즐">
+      <h2 tabindex="-1"><span>13 </span>힌트가 다음 수를 가려요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 퍼즐의 정답과 난도는 유지한 채 첫 두 수를 다시 보여 줘. 힌트가 바뀐 타일을 가리거나 너무 늦게 뜨는 순간을 찾아 줘. 한 가지만 바꿔 비교한 뒤 힌트를 꺼도 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/puzzles.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="target" data-image="../media/line/pick.webp" data-topic="퍼즐">
+      <h2 tabindex="-1"><span>14 </span>엉뚱한 물건이 선택돼요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 가장 복잡한 화면에서 물건의 중앙, 가장자리 바로 옆, 일부러 비워 둔 틈을 눌러 봐. 오선택과 무반응 횟수를 나눠 세고, 후보 검사 순서를 뒤집거나 잘못 고른 대가를 바꿔서도 비교해 줘.</p>
+      <a class="related" href="../pick/">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="costs" data-image="../media/line/crossing.webp" data-topic="퍼즐">
+      <h2 tabindex="-1"><span>15 </span>누를 곳이 너무 작아요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 실제 물체 크기와 더 넓은 터치 영역을 같은 오차로 눌러 봐. 정확한 선택, 오선택, 놓친 횟수를 나눠 세어 줘. 잘못 누른 대가가 커지면 어느 지점에서 더 나은 방식이 바뀌는지 보여 줘.</p>
+      <a class="related" href="../orchard/#study">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="markers" data-image="../media/line/gear.webp" data-topic="퍼즐">
+      <h2 tabindex="-1"><span>16 </span>빠른 동작에서 소리가 빠져요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 프레임이 늦거나 재생 속도가 바뀌어도 동작에 맞춘 소리가 한 번씩만 나게 해 줘. 탐색, 일시 정지 후 재개, 애니메이션 중단을 포함해 수정 전후의 이벤트 기록을 비교해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/events.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="undo" data-image="../media/line/mill.webp" data-topic="퍼즐">
+      <h2 tabindex="-1"><span>17 </span>실행 취소를 하면 보상이 또 나와요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 실제 한 수에 실행 취소와 다시 실행을 연결해 줘. 애니메이션 도중 중단하고, 취소 뒤 다른 수를 두고, 체크포인트에서 다시 시작해 봐. 판 상태, 재화, 턴 수와 한 번만 나와야 할 효과를 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/history.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="rails" data-image="../media/line/gear.webp" data-topic="퍼즐">
+      <h2 tabindex="-1"><span>18 </span>곡선에서 바퀴가 미끄러져요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 가장 급한 곡선에서 앞뒤 차축과 연결봉을 추적해 줘. 속도를 올렸을 때 접촉과 미끄러짐을 재고 연결 구간을 후진으로 다시 지나가 봐. 화면에 그리는 메시와 충돌 판정용 형상은 따로 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/miniatures.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="controls" data-image="../media/route/crossing.webp" data-topic="플레이와 조작">
+      <h2 tabindex="-1"><span>19 </span>눌렀는데 점프를 안 해요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 점프 입력이 빠지는 상황을 재현해 줘. 30·60·120Hz에서 짧게 누른 다음, 입력 전달을 늦춰 봐. 한 가지를 고치기 전후로 놓친 점프, 늦은 점프, 의도치 않은 점프를 구분해 보여 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/handling.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="interrupt" data-image="../media/moon/run.webp" data-topic="플레이와 조작">
+      <h2 tabindex="-1"><span>20 </span>경고 두 개가 서로 가려요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 지원하는 가장 작은 화면에서 자막과 큰 글씨를 켜고 경고 두 개를 동시에 띄워 줘. 급한 행동이 먼저 읽혀야 해. 긴 키 이름, 화면을 누르는 엄지, 도중에 끊기는 상황을 시험하고 잘린 글자, 겹침과 반응 시간을 기록해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/navigation.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="interaction" data-image="../media/harbor/transfer.webp" data-topic="플레이와 조작">
+      <h2 tabindex="-1"><span>21 </span>실패했다고 뜨는데 동작은 돼요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 착지 직전에 누른 사용 버튼을 입력이 유효한 마지막 틱까지 추적해 줘. 서로 모순되는 문구와 일시 정지 후에 잘못 실행된 횟수를 세어 줘. 실제로 놓치면 몇 초를 잃는지도 알려 줘.</p>
+      <a class="related" href="../farwater.html?station=0&amp;press=-3#timing">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="bindings" data-image="../media/harbor/crossing.webp" data-topic="플레이와 조작">
+      <h2 tabindex="-1"><span>22 </span>키를 바꾸니 조작이 꼬여요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 키 중복, 변경 취소, 초기화, 기기 재연결을 시험해 줘. 화면의 조작 안내에도 실제 설정을 반영하고 메뉴에서 누른 버튼이 게임 속 동작으로 이어지지 않는지 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/controls.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="deck" data-image="../media/harbor/shore-b.webp" data-topic="플레이와 조작">
+      <h2 tabindex="-1"><span>23 </span>움직이는 발판에서 밀려나요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 움직이는 발판 끝까지 걸어서 나가 보고, 끝에서 점프도 해 봐. 틱 빈도를 바꾸고 발판을 회전시켜서 지지 상태, 발판 기준으로 밀린 거리, 이탈 속도와 착지 위치를 비교해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/landing/transfer.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="loop" data-image="../media/play/bar.webp" data-topic="플레이와 조작">
+      <h2 tabindex="-1"><span>24 </span>다시 시작하면 목표를 놓쳐요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 성공, 실패, 결과 표시 중 재시도를 재현해 줘. 목표와 결과, 다음 행동이 언제부터 읽히는지 확인해 줘. 체크포인트와 보상 규칙은 두고 지난 상태가 남은 안내 하나만 고쳐 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/feedback.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="framing" data-image="../media/moon/frame-blocked45.webp" data-topic="카메라와 UI">
+      <h2 tabindex="-1"><span>25 </span>소품이 캐릭터를 가려요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 세로와 가로 화면에서 가장 가까운 장애물 뒤로 캐릭터를 이동시켜 줘. 중심 광선 판정과 윤곽에서 보이는 부분을 비교해 줘. 구도를 바꾼 뒤 앞이 얼마나 일찍 보이는지 재고 처음 가려지는 프레임을 보여 줘.</p>
+      <a class="related" href="../moonwinder.html?pair=camera#compare">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="camera" data-image="../media/route/pairs/pan-78.webp" data-topic="카메라와 UI">
+      <h2 tabindex="-1"><span>26 </span>카메라가 벽을 뚫어요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 안쪽 모서리, 낮은 출입구, 벽 옆에서 도는 장면을 기록해 줘. 카메라 중심에서 광선 하나를 쏠 때와 카메라의 부피를 따라 충돌을 검사할 때를 비교해 줘. 화면 모서리가 잘리는 횟수와 원래 거리로 복귀하는 시간을 재 줘.</p>
+      <a class="related" href="../dispatch.html?pan=78#camera">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="readability" data-image="../media/route/backed.webp" data-topic="카메라와 UI">
+      <h2 tabindex="-1"><span>27 </span>햇빛 아래서 HUD가 사라져요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 밝은 장면과 어두운 장면에서 HUD를 봐 줘. 휴대폰 크기, 글자 200% 확대, 색을 뺀 화면에서도 행동 하나와 목표 하나가 읽히게 해 줘. 키보드와 터치 조작을 모두 유지해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/wayfinding.md#can-the-words-survive-the-light">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="marker" data-image="../media/harbor/marker-a.webp" data-topic="카메라와 UI">
+      <h2 tabindex="-1"><span>28 </span>표식이 캐릭터를 덮어요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 점프 한 번과 급회전을 다시 보여 줘. 경유지 표식이 캐릭터와 조작 버튼을 피하게 해 줘. 겹침 횟수, 숨은 프레임 수, 갑자기 튄 횟수를 세고 가장 거슬리는 전환 구간을 보여 줘.</p>
+      <a class="related" href="../dispatch.html?mark=130#marker">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="glyph" data-image="../media/harbor/crossing.webp" data-topic="카메라와 UI">
+      <h2 tabindex="-1"><span>29 </span>작은 글씨가 흐려요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 가장 작은 키 안내를 두 가지 픽셀 밀도에서 가로와 세로로 캡처해 줘. 화면에 보이는 크기를 고정하고 글자를 그리는 방식을 바꿔 봐. 선명해진 경우와 나빠진 경우를 보여 주고 키를 바꿔도 문구가 들어가는지 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/type.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="focus" data-image="../media/moon/desk.webp" data-topic="카메라와 UI">
+      <h2 tabindex="-1"><span>30 </span>메뉴에서 빠져나오지 못해요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 컨트롤러만으로 설정을 바꾸고 돌아와 봐. 뒤로 갔을 때 포커스를 돌려주고 연결이 끊기면 다른 기기로 이어갈 수 있게 해 줘. 메뉴를 닫는 버튼이 게임 속 동작까지 실행하지 않는지 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/menus.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="hinge" data-image="../media/moon/open.webp" data-topic="3D 공간">
+      <h2 tabindex="-1"><span>31 </span>움직일 때 갑옷이 겹쳐요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 관절로 이어진 부품 하나를 골라 가져온 애니메이션의 중간 자세와 복귀까지 한 주기를 살펴 줘. 틈을 단위와 함께 재고, 윤곽을 유지하며 한 군데만 바꾼 뒤 가장 가까운 관절도 다시 확인해 줘.</p>
+      <a class="related" href="../moonwinder.html?pair=hinge#compare">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="gait" data-image="../media/harbor/boots-b.webp" data-topic="3D 공간">
+      <h2 tabindex="-1"><span>32 </span>방향을 틀면 발이 미끄러져요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 움직이는 발판에서 보폭을 속도에 맞추는 방식과 디딘 발을 고정하는 방식을 비교해 줘. 직진과 회전 중 발판 기준으로 발이 밀린 거리를 재고, 발끝이 떨어질 때와 가장자리를 벗어날 때, 무릎이 끝까지 펴질 때를 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/gait.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="contact" data-image="../media/ground/mesh-lit.webp" data-topic="3D 공간">
+      <h2 tabindex="-1"><span>33 </span>물체가 바닥에서 떠 있어요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 떠 있거나 파묻힌 소품을 하나 찾아 회전시키면서 받침면과의 거리를 재 줘. 뜨면 양수, 파묻히면 음수로 표시해 줘. 그림자를 바꾸기 전에 소품에 맞춘 지지 형상을 시험하고 가장 어긋난 자세를 보여 줘.</p>
+      <a class="related" href="../ground.html">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="surface" data-image="../media/desk-mapped-sm.webp" data-topic="3D 공간">
+      <h2 tabindex="-1"><span>34 </span>금속이 플라스틱 같아요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 주요 소품 하나의 재질을 확인해 줘. 카메라, 노출, 조명을 고정하고 재질 채널 하나만 바꿔 차이를 캡처해 줘. 표면을 비스듬히 스쳐 보는 각도에서도 다시 비교해 줘.</p>
+      <a class="related" href="../lab.html?scene=desk#compare">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="budget" data-image="../media/play/triangles.webp" data-topic="3D 공간">
+      <h2 tabindex="-1"><span>35 </span>멀어지면 윤곽이 갑자기 바뀌어요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 같은 카메라 경로에서 두 단계의 메시를 비교해 줘. 윤곽 차이가 가장 큰 부분과 물체가 맞닿는 곳 하나를 살펴 줘. 삼각형 수 상한을 유지하고 수정한 뒤 다른 각도에서도 확인해 줘.</p>
+      <a class="related" href="../mesh.html">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="skyline" data-image="../media/harbor/basin.webp" data-topic="3D 공간">
+      <h2 tabindex="-1"><span>36 </span>먼 산의 능선이 무너져요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 지형의 삼각형 수를 고정하고 착지 지점과 새로운 두 시점에서 능선을 비교해 줘. 걸어 다닐 수 있는 표면의 오차도 따로 잰 다음 어느 메시를 쓸지 판단해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/ridge.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="deadzone" data-image="../media/court/rigid.webp" data-topic="조준">
+      <h2 tabindex="-1"><span>37 </span>약한 대각선 입력이 사라져요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 스틱을 놓았을 때 얼마나 쏠리는지 재 줘. 내 게임에서 같은 입력 기록으로 원형 데드존과 축별 데드존을 비교해 줘. 놓친 방향 전환 횟수와 의도한 대각선이 처음 틀어지는 지점을 보여 줘.</p>
+      <a class="related" href="../look/">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="aimzoom" data-image="../media/moon/focus.webp" data-topic="조준">
+      <h2 tabindex="-1"><span>38 </span>확대하면 조준이 어긋나요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 가장 넓은 시야각과 가장 좁은 시야각에서 감도 규칙 두 가지를 비교해 줘. 조준선 근처에서 조금 고칠 때와 같은 월드 목표를 향해 급히 돌 때를 시험해 줘. 기본값을 바꾸기 전에 각각 무엇이 나아지고 어려워지는지 보여 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#choose-a-zoom-rule">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="delta" data-image="../media/court/courtyard.webp" data-topic="조준">
+      <h2 tabindex="-1"><span>39 </span>프레임률에 따라 마우스 회전량이 달라져요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 마우스 이동량과 스틱 입력을 따로 기록해 줘. 두 렌더링 속도에서 프레임 하나를 길게 지연시키며 같은 회전을 재현해 줘. 총각도, 한 번에 가장 크게 돈 각도, 일시 정지 중 입력, 포커스 복귀 후 첫 회전을 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#name-the-unit-before-tuning-the-value">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="pinch" data-image="../media/moon/clear.webp" data-topic="조준">
+      <h2 tabindex="-1"><span>40 </span>두 손가락으로 확대하면 목표가 밀려요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 두 손가락을 옮기며 확대해도 그 사이에 같은 물체가 남도록 해 줘. 버튼 근처에 두 번째 손가락을 대고, 터치 취소, 화면 크기 변경, 확대 한계를 시험해 줘. 남은 손가락이 뜻하지 않은 쓸기 동작으로 이어지는지도 봐 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#keep-the-center-of-a-pinch-still">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="catchup" data-image="../media/route/relay.webp" data-topic="조준">
+      <h2 tabindex="-1"><span>41 </span>한 번 끊기면 카메라가 확 돌아가요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 화면을 한 번 그리기 전에 시뮬레이션이 세 번 진행되게 하고 그사이에 조준해 봐. 입력이 몇 번 적용됐는지 세고, 실제 행동에 쓰인 방향을 기록해서 조준선과 일치하는지 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/look/">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="railaim" data-image="../media/line/arrival.webp" data-topic="조준">
+      <h2 tabindex="-1"><span>42 </span>스틱으로 좁은 길을 걷기 어려워요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 같은 원본 입력을 두 가지 반응 곡선에 넣어 좁은 길 걷기와 카메라 미세 회전을 비교해 줘. 길 가장자리에서 벗어난 거리와 의도적으로 가능한 최소 회전량을 기록해 줘. 결과가 뒷받침하면 두 동작의 설정을 나눠 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#inspect-the-stick-at-three-places">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="doorway" data-image="../media/moon/desk.webp" data-topic="소리">
+      <h2 tabindex="-1"><span>43 </span>소리가 벽 너머를 가리켜요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 내 레벨에서 음원부터 듣는 사람까지 두 경로를 따라가 줘. 문 하나를 움직여 들리는 방향, 음량 이득과 자막을 비교해 줘. 경로를 그려 주고 어디를 단순화했는지 밝혀 줘.</p>
+      <a class="related" href="../echo.html">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="sync" data-image="../media/reed/dive.webp" data-topic="소리">
+      <h2 tabindex="-1"><span>44 </span>물에 닿기도 전에 소리가 나요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 두 재생 속도에서 화면에 물체가 닿은 때와 효과음이 시작된 때를 재 줘. 이벤트 시각, 예약된 오디오 샘플, 처음 닿아 보인 프레임을 기록해 줘. 오디오 장치 자체의 지연은 따로 다뤄 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/sound.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="cue" data-image="../media/court/point.webp" data-topic="소리">
+      <h2 tabindex="-1"><span>45 </span>발소리가 중간에 빠져요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 화면이 잠깐 멈춰도 들려야 할 발소리가 모두 한 번씩만 나게 해 줘. 반복 구간의 경계, 일시 정지, 재생 위치 변경, 끝점과 정확히 겹칠 때, 역재생을 확인하고 발생 기록을 보여 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/markers.md#traverse-an-interval">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="caption" data-image="../media/moon/owl.webp" data-topic="소리">
+      <h2 tabindex="-1"><span>46 </span>소리만으로는 신호를 알기 어려워요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 중요한 소리 하나를 방향과 지속 시간이 보이는 행동 안내로 바꿔 줘. 음소거, 회전 중, 두 이벤트가 겹칠 때를 시험해 줘. 자막에도 원래 적용되던 정보 공개 범위가 지켜지는지 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/hearing.md#render-and-caption">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="doorloop" data-image="../media/moon/chain.webp" data-topic="소리">
+      <h2 tabindex="-1"><span>47 </span>웅웅거리는 소리의 방향이 자꾸 바뀌어요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 비슷한 두 통로 근처에서 소리가 나는 방향을 안정시켜 줘. 천천히 가로지르며 경로가 바뀐 횟수를 세고, 사용 중인 통로를 닫아 봐. 대신 쓸 경로로 바뀔 때까지 얼마나 걸리는지 재 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/hearing.md#keep-a-loop-stable">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="cutcue" data-image="../media/reed/return.webp" data-topic="소리">
+      <h2 tabindex="-1"><span>48 </span>화면 전환에서 소리가 두 번 나요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 재생 속도를 바꿔 편집한 카메라 영상에 효과음을 맞춰 줘. 원본 시각, 출력 프레임과 오디오 샘플 위치를 표시해 줘. 장면이 바뀌는 순간에 걸친 이벤트와 다른 각도에서 다시 보여 주는 이벤트를 각각 시험해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/markers.md#match-a-replay-to-a-new-camera-edit">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="expose" data-image="../reed/stills/shot-2.webp" data-topic="사진과 영상">
+      <h2 tabindex="-1"><span>49 </span>본 순간 그대로 사진을 남기기</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 내 게임에 사진 모드를 만들어 줘. 마지막으로 그리기를 마친 장면에서 HUD를 빼고 저장해 줘. 셔터를 누를 때 회전, 눈 깜박임, 화면 크기 변경이 겹치는 상황을 시험하고 저장된 사진과 판정에 쓰인 정확한 시점을 보여 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/shutter.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="pupil" data-image="../reed/stills/shot-1.webp" data-topic="사진과 영상">
+      <h2 tabindex="-1"><span>50 </span>피사체에 초점 맞추기</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 내 카메라로 초점을 시험할 장면을 만들어 줘. 어두운 피사체 뒤에는 밝은 배경을, 렌즈 앞에는 가느다란 장애물을 둬. 노출을 고정한 채 두 조리개 값을 비교하고 세로 화면에서도 반복해 줘.</p>
+      <a class="related" href="../reed/bench.html#lens">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="stroke" data-image="../reed/stills/shot-5.webp" data-topic="사진과 영상">
+      <h2 tabindex="-1"><span>51 </span>날갯짓이 멈춰 보여요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 빠른 반복 동작을 세 프레임률에서 재생하고 한 프레임이 늦어진 상황도 시험해 줘. 잘 보이는 점 하나가 동작 주기에서 어디에 있는지 추적해 줘. 타이밍과 셰이딩을 따로 바꿔 보고 움직이는 화면으로 비교해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/cadence.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="spray" data-image="../reed/stills/shot-4.webp" data-topic="사진과 영상">
+      <h2 tabindex="-1"><span>52 </span>물방울이 공중에 붙어 있어요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 움직이는 물체에서 효과가 자연스럽게 떨어져 나오게 해 줘. 떨어지는 지점의 회전 운동도 반영해 줘. 물체를 멈추고 카메라만 움직여, 접촉 직전과 직후에 입자가 표면과 어떤 위치 관계에 있는지 확인해 줘.</p>
+      <a class="related" href="../reed/film.ko.html#spray">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="join" data-image="../reed/stills/shot-3.webp" data-topic="사진과 영상">
+      <h2 tabindex="-1"><span>53 </span>장면이 바뀔 때 화면이 튀어요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 가장 어려운 카메라 전환을 골라 같은 시뮬레이션 프레임에서 즉시 전환과 연속 이동을 비교해 줘. 둘 다 눈이나 손잡이 한 곳을 따라가고, 다시 조작할 수 있는 첫 순간까지 확인해 줘.</p>
+      <a class="related" href="../reed/film.ko.html#cuts">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="carriers" data-image="../reed/stills/shot-6.webp" data-topic="사진과 영상">
+      <h2 tabindex="-1"><span>54 </span>내보낸 모델이 심하게 접혀요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 움직이는 단일 메시와 부위별로 묶은 리그를 비교해 줘. 같은 원본 자세와 같은 수의 변형 타깃을 쓰고 새 시각에 표본을 뽑아 줘. 끝부분의 최대 위치 오차와 뒤집힌 법선을 보여 주고 파일 크기를 잰 뒤 실제 가져올 도구에서 열어 봐.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/carrier.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="mirror" data-image="../media/moon/mirror-coat.webp" data-topic="렌더링">
+      <h2 tabindex="-1"><span>55 </span>반사가 표면에 그려 놓은 것 같아요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 거칠기, 조명, 카메라를 고정해 줘. 물체가 닿는 곳과 솟아 있는 모서리에서 멀리 둔 반사 프로브와 주변을 반영한 국소 반사를 비교해 줘. 더 나빠진 각도, 화면 밖 물체의 반사와 프레임 비용도 확인해 줘.</p>
+      <a class="related" href="../moonwinder.html?pair=mirror#compare">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="bounce" data-image="../media/lens/table-b-full-16.webp" data-topic="렌더링">
+      <h2 tabindex="-1"><span>56 </span>방이 평면처럼 보여요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 환경 맵 하나만 쓴 방에 주변 물체의 반사와 간접광을 더해 전후를 비교해 줘. 각 효과를 하나씩 꺼 봐. 움직이는 모서리와 결과가 가장 나쁜 카메라 각도를 보여 주고 GPU 비용을 확인해 줘.</p>
+      <a class="related" href="../lens.html">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="water" data-image="../media/harbor/reflection-b.webp" data-topic="렌더링">
+      <h2 tabindex="-1"><span>57 </span>수면에 엉뚱한 물체가 비쳐요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 낮은 곳, 높은 곳, 비스듬한 각도에서 수면의 평면 반사를 살펴 줘. 물에 잠긴 형상을 따로 표시하고 클리핑으로 물 위에 보이는 부분까지 잘리지 않는지 확인해 줘. 일반 카메라와 그림자 패스도 시험해 줘.</p>
+      <a class="related" href="../farwater.html?view=reflection&amp;split=45#compare">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="trees" data-image="../media/harbor/trees-b.webp" data-topic="렌더링">
+      <h2 tabindex="-1"><span>58 </span>움직이면 나뭇잎이 반짝거려요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 실제 화면에서 나무가 차지하는 픽셀 높이에 맞춰 한 장으로 만든 잎과 여러 겹으로 만든 잎을 비교해 줘. 알파 임곗값을 맞추고 짧은 카메라 이동을 한 프레임씩 넘겨 봐. 정지 화면에서 차지하는 면적과 프레임 간 변화를 따로 재 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/canopy.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="history" data-image="../media/motion/cover.webp" data-topic="렌더링">
+      <h2 tabindex="-1"><span>59 </span>움직이는 물체에 잔상이 남아요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 이전 프레임 정보를 사용할 때와 끌 때 같은 움직임을 재생해 줘. 캐릭터와 뒤쪽 배경, 멈춘 직후 첫 프레임을 비교하고 잔상과 깜박임을 구분해 기록해 줘.</p>
+      <a class="related" href="../lab.html#motion">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="cost" data-image="../media/harbor/shore-b.webp" data-topic="렌더링">
+      <h2 tabindex="-1"><span>60 </span>효과를 가볍게 해도 여전히 느려요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 같은 게임 경로를 반복하며 두 버전을 번갈아 측정해 줘. GPU 작업 시간, 실제 프레임 간격, 목표 시간을 넘긴 횟수를 비교해 줘. 가장 느린 장면과 포기한 화질, 아직 시험하지 않은 기기도 밝혀 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/budget.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="bell" data-image="../media/moon/owl.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>61 </span>경비병이 유인 소리를 무시해요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 유인에 실패한 장면을 재현해 줘. 음원 위치와 소리가 난 틱을 따로 바꿔 가며 전달 경로와 청취 한계를 기록해 줘. 소리 전달, 몸을 돌린 때, 붙잡은 때를 구분하고 순찰 단계별로 소리를 내지 않았을 때와 비교해 줘.</p>
+      <a class="related" href="../moonwinder.html#bell">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="eyes" data-image="../media/watch/eyes.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>62 </span>경비병이 벽 너머를 봐요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 같은 벽 뒤에 숨은 다음 서로 다른 두 출구로 나가 봐. 단서와 난수 시드를 고정하고 경비병의 조준, 표식, 경로 요청, 첫걸음이 언제부터 달라지는지 찾아 줘. 내가 다시 보이면 반응하는지도 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/watch/README.md#two-hidden-turns">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="sight" data-image="../media/watch/sight.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>63 </span>보이는 표적을 놓쳐요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 같은 엄폐물에서 가슴으로 향하는 광선 하나, 격자 검사, 표면에서 뽑은 가시성 표본을 비교해 줘. 윤곽이 절반이나 드러났는데도 전혀 감지하지 못한 경우를 기록해 줘. 시야를 돌리며 경계 상태가 바뀐 횟수도 세어 줘.</p>
+      <a class="related" href="../sight.html#sight">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="suspicion" data-image="../media/watch/suspicion.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>64 </span>숨었는데도 발각돼요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 가장 최근에 직접 관측한 시각과 처음 경보가 뜬 시각을 기록해 줘. 검사 시점을 옮겨 보고 경보 직전에 재확인하는 방식과 문이 움직일 때 갱신하는 방식을 비교해 줘. 감지를 놓친 횟수와 광선 검사의 최대 비용을 알려 줘.</p>
+      <a class="related" href="../sight.html#timing">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="reset" data-image="../media/watch/reset.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>65 </span>재시작한 뒤 NPC가 저절로 움직여요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 경로 계산 응답이 초기화 뒤에 도착하게 해 줘. 요청, 응답, 경로 적용과 초기화 후 움직임을 기록해 줘. 오래된 응답을 버린 다음 새 목표로는 정상적으로 움직이는지 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/watch/moving.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="chase" data-image="../media/watch/chase.webp" data-topic="NPC">
+      <h2 tabindex="-1"><span>66 </span>동료가 자꾸 돌아서요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 움직이는 목표를 두고 경로 계산이 늦어지게 해 줘. 요청 취소, 거리 임곗값, 시작점에서 재탐색, 이동 구간의 충돌을 확인하며 경로에 합류하는 방식을 비교해 줘. 역주행 횟수, 따라잡는 시간, 엄폐물을 뚫은 횟수를 재 줘.</p>
+      <a class="related" href="../sight.html#pursuit">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="wager" data-image="../media/tea/ticket.webp" data-topic="선택과 결과">
+      <h2 tabindex="-1"><span>67 </span>감으로 찍어야 하는 선택이 있어요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 찍는 느낌이 드는 선택 하나를 찾아 줘. 확정하는 순간 가능한 행동과 그때 플레이어가 알고 있는 정보를 대조해 줘. 단서를 하나 더한 뒤, 힌트를 뺀 상태에서도 두 결과를 모두 다시 확인해 줘.</p>
+      <a class="related" href="../teahouse/#order">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="shortage" data-image="../media/tea/yuja.webp" data-topic="선택과 결과">
+      <h2 tabindex="-1"><span>68 </span>제작하고 나니 다음 작업이 막혀요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 제작이나 구매 뒤에 다음 작업이 막히는 상황을 재현해 줘. 남은 아이템을 두고 경쟁하는 가장 작은 작업 묶음을 찾아 줘. 결제하기 전에 무엇이 부족해질지 보여 주고 대체 선택과 환불도 시험해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/inventory.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="practice" data-image="../media/tea/bloom.webp" data-topic="선택과 결과">
+      <h2 tabindex="-1"><span>69 </span>두 주문이 똑같아 보여요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 내 게임에서 비슷한 주문이나 목표 두 개를 골라 줘. 색에만 기대지 않고 중요한 차이 한 가지가 바로 읽히게 해 줘. 문구가 길 때, 좁은 화면에서 볼 때, 둘 사이를 빨리 바꿀 때도 시험해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/clarity.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="tactic" data-image="../media/tea/ticket.webp" data-topic="선택과 결과">
+      <h2 tabindex="-1"><span>70 </span>비활성 버튼이 눌릴 것 같아요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 비활성인데도 쓸 수 있어 보이는 동작을 찾아 줘. 사용 조건은 그대로 두고 터치, 키보드, 컨트롤러 모두에서 안 되는 이유를 알 수 있게 해 줘. 사용 가능해지는 순간 안내와 포커스가 함께 갱신되는지 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/menus.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="promise" data-image="../media/tea/stamp.webp" data-topic="선택과 결과">
+      <h2 tabindex="-1"><span>71 </span>지난 선택의 흔적이 없어요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 이야기는 유지하고 이미 있는 두 갈래의 후속 장면을 비교해 줘. 대사 한 줄, 소품 하나, 일지 한 항목 중 하나로 앞선 선택이 드러나게 해 줘. 실행 취소, 재플레이와 선택 기록이 없는 옛 저장 파일도 시험해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/stories.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="invite" data-image="../media/line/gear.webp" data-topic="선택과 결과">
+      <h2 tabindex="-1"><span>72 </span>링크를 열면 하던 게임이 덮여요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 진행 중인 레벨에서 초대나 리플레이 링크를 열어 봐. 취소와 수락을 각각 새로고침, 같은 링크 재실행, 잘못된 ID로 비교해 줘. 새로 시작하겠다고 확정하기 전까지 이전 체크포인트를 보존해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/history.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="switch" data-image="../media/tea/switch.webp" data-topic="접근성">
+      <h2 tabindex="-1"><span>73 </span>버튼 하나로 끝까지 플레이하기</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 버튼 하나로 주요 경로를 끝까지 진행할 수 있게 해 줘. 실패, 실행 취소, 설정 변경과 마지막 화면까지 포함해 줘. 길게 누르기와 포커스가 끊기는 상황을 시험하고 모의 입력으로 확인한 범위와 직접 해 봐야 할 부분을 알려 줘.</p>
+      <a class="related" href="../tea/?scan&amp;still">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="large" data-image="../media/tea/ticket.webp" data-topic="접근성">
+      <h2 tabindex="-1"><span>74 </span>버튼 글자가 잘려요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 가장 작은 지원 화면에서 글자를 키우고 긴 번역 문구를 넣어 봐. 복잡한 화면 하나를 다시 배치하되 현재 값, 바꿀 때의 결과, 돌아가는 방법이 함께 보이게 해 줘. 키보드와 터치를 모두 확인해 줘.</p>
+      <a class="related" href="../tea/?read&amp;still">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="paperink" data-image="../media/tea/switch.webp" data-topic="접근성">
+      <h2 tabindex="-1"><span>75 </span>움직이는 배경에 안내가 묻혀요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 배경이 움직여 안내를 읽기 어려운 순간을 찾아 줘. 가능하면 글자 획 바로 뒤의 배경을 측정해 줘. 카메라를 같은 시각에 맞춰 두 가지 국소 수정을 비교하고 손대지 않은 장면과 비활성 버튼도 다시 확인해 줘.</p>
+      <a class="related" href="../teahouse/#ink">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="reader" data-image="../media/tea/stamp.webp" data-topic="접근성">
+      <h2 tabindex="-1"><span>76 </span>다 읽기 전에 메뉴가 넘어가요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 가장 긴 문구를 따라 스크롤, 건너뛰기, 재개 과정을 추적해 줘. 기존 입력으로 읽는 속도를 내가 조절할 수 있게 해 줘. 설정을 열 때, 돌아올 때, 마지막 줄을 마칠 때 포커스가 어디에 있는지 확인해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/switch.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="quiet" data-image="../media/tea/bloom.webp" data-topic="접근성">
+      <h2 tabindex="-1"><span>77 </span>화면 움직임이 부담스러워요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 기존 연출 하나에 움직임 줄이기 옵션을 적용해 줘. 카메라를 멈추거나 전환을 건너뛰어도 선택지와 단서가 그대로 남게 해 줘. 음소거 상태에서 동작 도중 옵션 바꾸기, 일시 정지, 재시도를 시험해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/access.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="words" data-image="../media/line/moon.webp" data-topic="접근성">
+      <h2 tabindex="-1"><span>78 </span>소리를 꺼 두면 경고를 놓쳐요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 대응 시간이 정해진 경고를 음소거로 재현해 줘. 어떤 경고인지, 얼마나 급한지, 필요하면 방향까지 전해 줘. 행동할 수 있는 남은 시간, 자막끼리의 겹침과 엄폐물 뒤에서의 표시를 비교해 줘.</p>
+      <a class="related" href="../echo.html">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="seating" data-image="../media/tea/yuja.webp" data-topic="3D 움직임">
+      <h2 tabindex="-1"><span>79 </span>접시 위에 소품이 떠 있어요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 곡면 위에 소품을 올려 줘. 피벗만 기준으로 놓았을 때와 메시의 삼각형에 맞닿게 놓았을 때를 비교해 줘. 낮은 각도에서 접촉면을 보여 주고, 내보낸 메시와 단순화한 LOD에서도 확인해 줘. 기울어 넘어질 자세인지도 봐 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/placement.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="jet" data-image="../media/tea/drop.webp" data-topic="3D 움직임">
+      <h2 tabindex="-1"><span>80 </span>따르는 물에 무게감이 없어요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 움직이는 효과 하나가 떨어져 나오는 순간부터 부딪힐 때까지 따라가 줘. 눈에 보이는 경로, 소리, 실제로 받은 양의 시점을 맞춰 줘. 일시 정지, 느린 재생, 빗나감, 건너뛰기를 시험하고 비용이 중복 차감되지 않게 해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/pouring.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="fold" data-image="../media/tea/drop.webp" data-topic="3D 움직임">
+      <h2 tabindex="-1"><span>81 </span>움직이는 표면이 검게 변해요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 변형되는 물체를 내보내 원본과 대상 엔진에서 같은 시각의 위치와 법선을 비교해 줘. 필요하면 기준 자세도 바꿔 봐. 가장 가까운 시점, 키 사이의 두 시각과 처리 비용을 확인해 줘.</p>
+      <a class="related" href="../teahouse/#stream">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="joints" data-image="../media/line/gear.webp" data-topic="3D 움직임">
+      <h2 tabindex="-1"><span>82 </span>연결된 부품이 따로 놀아요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 맞닿은 부품이 떨어지지 않게 강체 애니메이션의 키를 줄여 줘. 원래 키를 모두 둘 때, 자동으로 줄일 때, 중요 이벤트 몇 개를 보호하며 줄일 때를 대상 도구에서 비교해 줘. 가장 크게 벌어진 틈과 해당 프레임을 알려 줘.</p>
+      <a class="related" href="../bench/?camera=piston">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="flare" data-image="../media/tea/bloom.webp" data-topic="3D 움직임">
+      <h2 tabindex="-1"><span>83 </span>번쩍이는 재질에 동작이 가려요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 시선을 가장 끄는 재질의 색, 거칠기, 미세한 법선 변화, 반사를 따로 살펴 줘. 노출은 고정해 줘. 실제 플레이 거리, 움직이는 장면과 다른 조명에서도 차이를 보여 줘.</p>
+      <a class="related" href="../tea/?inspect&amp;compare">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="warmup" data-image="../media/tea/switch.webp" data-topic="3D 움직임">
+      <h2 tabindex="-1"><span>84 </span>애니메이션이 처음 한 번만 끊겨요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 끊기는 애니메이션을 처음 실행할 때와 바로 다시 실행할 때를 기록해 줘. 가장 긴 프레임 전후의 게임 로직, UI, 렌더링 작업을 추적해 줘. 원인 후보 두 가지를 따로 비교하고 프레임 시간과 함께 시작 시간, 메모리 비용도 알려 줘.</p>
+      <a class="related" href="../teahouse/#timing">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="swing" data-image="../media/impact/chord.webp" data-topic="전투 판정">
+      <h2 tabindex="-1"><span>85 </span>빠르게 휘두르면 맞지 않아요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 공격 하나를 두 가지 검사 빈도와 시작 시점에서 재생해 줘. 판정 형상과 실제 무기를 겹쳐 그리고, 놓친 접촉과 회전 안쪽에서 잘못 맞은 횟수를 세어 줘. 안전하게 피할 수 있던 경우를 유지하는 가장 가벼운 수정을 제안해 줘.</p>
+      <a class="related" href="../arc/">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="dodge" data-image="../media/impact/above.webp" data-topic="전투 판정">
+      <h2 tabindex="-1"><span>86 </span>분명히 피했는데 피해를 받아요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 무기 바로 바깥으로 피하는 순간을 저장해 줘. 1차 충돌 후보와 실제 접촉을 높이 차이까지 고려해 비교해 줘. 아슬아슬하게 맞은 경우, 간신히 빗나간 경우, 무적이 끝난 첫 틱을 시험해 줘.</p>
+      <a class="related" href="../arc/?case=1438">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="double" data-image="../media/impact/pivot.webp" data-topic="전투 판정">
+      <h2 tabindex="-1"><span>87 </span>한 번 맞았는데 피해가 두 번 들어와요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 피해가 들어오는 한 구간에서 공격, 대상, 부위, 시각을 기록해 줘. 후보 순서를 거꾸로 하고 두 번째 충돌체를 더한 다음 취소 후에도 재생해 줘. 원래 여러 번 맞는 공격은 그대로 작동해야 해.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/strike.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="graze" data-image="../media/impact/macro.webp" data-topic="전투 판정">
+      <h2 tabindex="-1"><span>88 </span>가져온 뒤 스친 공격의 판정이 바뀌어요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 대상 엔진에서 살짝 스치는 공격을 재현해 줘. 원래 자세와 충돌 검사에 실제로 들어간 수치를 비교해 줘. 입력값 반올림과 충돌 검사 자체에서 생긴 차이를 구분하고, 판정을 확정하기 어려운 시간 구간은 그대로 남겨 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/space.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="many" data-image="../media/impact/angle.webp" data-topic="전투 판정">
+      <h2 tabindex="-1"><span>89 </span>여럿이 싸우면 화면이 멎어요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 넓은 곳과 좁은 곳에서 소수와 다수를 상대로 한 번씩 휘두르고 측정해 줘. 직접 검사와 양쪽의 이동 범위를 반영한 후보 필터를 비교해 줘. 놓친 타격, 남은 후보 수, 준비 시간과 총시간을 기록해 줘.</p>
+      <a class="related" href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/crowd.md">가이드 읽기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article>
+    <article id="parry" data-image="../media/impact/tile.webp" data-topic="전투 판정">
+      <h2 tabindex="-1"><span>90 </span>늦게 막아도 공격을 튕겨 내요</h2>
+      <p class="body" dir="auto"><code>$realism-lab</code> 한 공격을 접촉 직전, 정확히 닿은 순간, 직후에 방어하며 다시 재생해 줘. 피격, 쳐내기, 판정 불확실을 구분해 기록해 줘. 뒤늦은 방어가 이미 입은 피해를 지우지 않는지 확인하고 경계 시점에서 방어 취소도 시험해 줘.</p>
+      <a class="related" href="../arc/#parry">데모 열기<svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+      <a class="up" href="#list">↑ 예시 둘러보기</a>
+    </article></div>
+      <div class="enhance tools">
+        <button id="copy" data-done="복사했어요" data-manual="문구를 선택했어요. 기기의 복사 기능을 이용하세요."><svg aria-hidden="true" width="20" height="20"><use href="#g-copy"/></svg><svg aria-hidden="true" width="20" height="20"><use href="#g-check"/></svg><span>요청문 복사</span></button>
+        <button id="share" data-done="링크를 복사했어요" aria-label="링크 복사" title="링크 복사"><svg aria-hidden="true" width="20" height="20"><use href="#g-link"/></svg><svg aria-hidden="true" width="20" height="20"><use href="#g-check"/></svg></button>
+        <div id="action"></div>
+      </div>
+      <div role="status" class="enhance" id="note"></div>
+      <input readonly hidden id="url" aria-label="링크 복사">
+      <a class="browse" href="#list">예시 둘러보기 <svg aria-hidden="true" width="20" height="20"><use href="#g-down"/></svg></a>
+    </div>
+    <p class="sr" id="announce" role="status"></p>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Realism Lab을 설치한 게임 프로젝트에서 아래 요청을 사용해 보세요. 장면과 입력 장치, 목표 프레임률을 내 게임에 맞게 바꿔도 좋아요.</p>
+  <a id="source" href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/ko/PROMPTS.md">GitHub에서 읽기 <svg aria-hidden="true" width="20" height="20"><use href="#g-out"/></svg></a>
+</footer>
+</body>
+</html>

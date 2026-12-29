@@ -1423,3 +1423,13 @@ dialog span {
  .bench-callout p{max-width:62ch}
  .bench-callout>div>div{margin-top:14px}
 }
+#prompt-index {
+  color: var(--orange);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.36em;
+  line-height: 1.8;
+}
+#prompt-index:hover {
+  color: var(--paper);
+}

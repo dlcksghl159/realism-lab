@@ -39,6 +39,7 @@
     <link rel="preload" href="fonts/lab-display.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="front.css" />
+    <link rel="modulepreload" href="lessons.js" />
     <script type="module" src="front.js"></script>
   </head>
   <body id="top">
@@ -277,7 +278,7 @@
         <div class="label"><b>01</b> Field guide</div>
         <div class="section-title">
           <h2>What are you making?</h2>
-          <p>Pick a task and copy a prompt for your project.</p>
+          <p><a id="prompt-index" href="prompts/#controls">Search all 90 prompts by topic or language ↗</a></p>
         </div>
         <div class="guide-body">
           <div class="lesson-choices">
@@ -359,7 +360,7 @@
                 aria-controls="recipe"
                 hidden
               >
-                Design a co-op task.<svg><use href="#next" /></svg>
+                I lose track of my partner.<svg><use href="#next" /></svg>
               </button>
               <button
                 data-page="speed"
@@ -369,7 +370,7 @@
                 aria-controls="recipe"
                 hidden
               >
-                Build a fast corner.<svg><use href="#next" /></svg>
+                The corner comes too soon.<svg><use href="#next" /></svg>
               </button>
               <button
                 data-page="snap"
@@ -439,7 +440,7 @@
                 aria-controls="recipe"
                 hidden
               >
-                Players skip the lesson.<svg><use href="#next" /></svg>
+                A hint hides the next move.<svg><use href="#next" /></svg>
               </button>
               <button
                 data-page="target"
@@ -543,7 +544,7 @@
                 aria-pressed="false"
                 aria-controls="recipe"
               >
-                Players miss the goal.<svg><use href="#next" /></svg>
+                I lose the goal after a retry.<svg><use href="#next" /></svg>
               </button>
               <button
                 data-page="framing"
@@ -993,7 +994,7 @@
                 aria-controls="recipe"
                 hidden
               >
-                Every level feels familiar.<svg><use href="#next" /></svg>
+                Two orders look the same.<svg><use href="#next" /></svg>
               </button>
               <button
                 data-page="tactic"
@@ -1003,7 +1004,7 @@
                 aria-controls="recipe"
                 hidden
               >
-                One strategy wins too often.<svg><use href="#next" /></svg>
+                A disabled option looks usable.<svg><use href="#next" /></svg>
               </button>
               <button
                 data-page="promise"
@@ -1013,7 +1014,7 @@
                 aria-controls="recipe"
                 hidden
               >
-                A character forgets a choice.<svg><use href="#next" /></svg>
+                A choice leaves no trace.<svg><use href="#next" /></svg>
               </button>
               <button
                 data-page="invite"
