@@ -43,9 +43,13 @@ let s = bookmark.s,
   albumPages = letters(bookmark.pages)
 const day = days[Number(params.get('day')) - 1],
   seed = Number(params.get('table'))
-if (day) s = begin(day)
-if (Number.isInteger(seed) && seed > 0 && seed < 1e6) s = begin(shuffle(seed))
-if (s !== bookmark.s) albumPages = file(bookmark.s, albumPages)
+const linked = Number.isInteger(seed) && seed > 0 && seed < 1e6 ? shuffle(seed) : day
+// A link must go through the same replacement choice as an in-game deal.
+const protect = linked && s.log.length > 0 && s.phase !== 'won'
+if (linked && !protect) {
+  albumPages = file(s, albumPages)
+  s = begin(linked)
+}
 if (params.has('read')) opts.read = true
 if (params.has('covered')) opts.clues = 'covered'
 if (params.has('still')) opts.still = true
@@ -74,7 +78,15 @@ const invalidate = () => {
 const book = folio({
   pause,
   resume,
-  context: () => ({ s, opts, stamps, status, recent, pages: file(s, albumPages) }),
+  context: () => ({
+    s,
+    opts,
+    stamps,
+    status,
+    recent,
+    upcoming: waiting?.name,
+    pages: file(s, albumPages),
+  }),
   selectTable: (n) => ask(shuffle(n), 'tableNo'),
 })
 const album = studio({
@@ -114,7 +126,7 @@ function store() {
     localStorage.setItem(key, save(s, opts, stamps, recent, albumPages))
   } catch {}
 }
-function remember() {
+function clearLaunch() {
   // A shared link starts that deal exactly once. A refresh resumes play.
   if (['day', 'table', 'covered', 'inspect', 'watch', 'still', 'read'].some((k) => params.has(k))) {
     for (const k of ['day', 'table', 'covered', 'inspect', 'watch', 'still', 'read']) params.delete(k)
@@ -126,6 +138,9 @@ function remember() {
       )
     } catch {}
   }
+}
+function remember() {
+  clearLaunch()
   store()
 }
 function water() {
@@ -634,5 +649,9 @@ window.advanceTime = (ms) => {
 }
 refresh()
 notify(summary(s, albumPages))
+if (protect) {
+  clearLaunch()
+  ask(linked)
+}
 animate(0)
 launch()

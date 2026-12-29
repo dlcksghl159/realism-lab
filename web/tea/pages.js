@@ -164,7 +164,7 @@ function guide() {
     <p class="footnote">Use Tab to focus a control and Enter to activate it. In a menu use the D-pad and A, with B to return. Your gamepad needs a standard browser mapping.</p>${close('Got it')}`
 }
 
-export function pageBody(panel, { s, opts, stamps, status, recent, pages }) {
+export function pageBody(panel, { s, opts, stamps, status, recent, pages, upcoming }) {
   switch (panel) {
     case 'post':
       return letters(pages)
@@ -183,7 +183,7 @@ export function pageBody(panel, { s, opts, stamps, status, recent, pages }) {
     case 'stop':
       return `<p>To play again with one button, turn Single switch on in Table settings or open the switch edition.</p>${link('back-scan', 'Keep scanning')}<button class="action" data-action="stop-scan">Turn off</button>`
     case 'replace':
-      return `<p>This will replace the cups on your current table. Finished days stay in your collection.</p><button class="action" data-action="confirm">Start the round</button>${link('close', 'Keep this table')}`
+      return `<p>Start <b>${upcoming}</b> and replace your progress on ${s.deal.name}? Finished days stay in your collection.</p><button class="action" data-action="confirm">Start the round</button>${link('close', 'Keep this table')}`
     case 'resume':
       return `<p>The pour is paused. Continue from this moment or serve the cup right away.</p>${close('Resume pour')}${link('finish', 'Finish pouring')}`
     default:

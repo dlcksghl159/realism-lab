@@ -51,6 +51,17 @@ On load, check the **whole** packet before installing anything. The helper valid
 
 If validation cost grows too large, separate the most recent working history from a periodic checkpoint. Measure encode time and memory using large real saves. Change the UI promise if you trim history.
 
+## Enter from a link without losing a save
+
+An invitation to a challenge, a daily puzzle or a replay is another way to start a level. Check it against the same replacement rule as the stage selector. Test it with an unfinished level, a completed one and an invalid link.
+
+1. Load and validate the last save first. Resolve the destination to a known local ID and a supported set of rules. Treat names and parameters as data. Avoid allowing an arbitrary file, command or rich text in a link.
+2. When accepting would discard progress, show the old and new destination, what stays, and a way to keep playing. Do this before persisting even a hint, option, or automatically selected move under the new ID. A preview can live in its own slot.
+3. Dismiss with Back or the same control used to enter. Check the old progress, rewards, input device, focus and any generator history. Reload or reconnect. Consume one-shot instructions on a handled link so a reload cannot silently restart the challenge.
+4. Repeat after accepting. Undo, pause and reload. If two instances can save to one slot, check the version before writing or give each a separate slot. A confirmation inside one instance cannot protect against stale writes from another.
+
+The [tea service check](https://github.com/dlcksghl159/realism-lab/blob/main/tests/house.mjs) opens a numbered table over a half-played one, declines and checks the original serialized save byte for byte. Then it accepts a new one and reloads. The browser demo assumes a single active writer.
+
 ## Keep a known good checkpoint
 
 [checkpoint.mjs](../scripts/checkpoint.mjs) expects a cell with `read()` returning an exact string or null and `swap(expected, next)` atomically replacing that string only if the old one still matches. Use a dedicated database with `indexedCell('your-game', 'profile-id')` in a browser. The example below runs locally with one in-memory test cell.
