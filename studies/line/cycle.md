@@ -18,6 +18,8 @@ The test evaluates the same moment in two laps without wrapping the clock. Each 
 
 The uncorrected apple trees were the worst in the first row, with 838,005 marked samples across six pairs. A single image reached 140,668. The additive correction reduced the latter to 18. Final phases brought the mean absolute peak channel difference across all samples to zero on this run. At 60 Hz, the last frame then differed from the first by **886,528 pixels across eight views**, exactly as many as an ordinary step at the same time. A moving subject should still move. With the camera and train fixed and steam removed, two seconds of material animation changed 58,027 pixels at the bridge and 107,963 at the apple trees.
 
+Repeating the six-offset study with SwiftShader gave 2,253,579, 189 and 0 for each of the first two rows. With the smaller models it gave 1,664,808, 96 and 0. The last step on the full scene changed 923,711 pixels for both the wrap and the ordinary step. These totals count repeat observations at the same screen coordinates.
+
 The first build counted 2,249,386 and 179 in the first two columns. A new shader, sample order, GPU or driver can move a few values around a threshold. Use the acceptance criteria in the two plans to check a new run. Exact equality on one machine is not a guarantee for another.
 
 ## Fix the final coordinate
