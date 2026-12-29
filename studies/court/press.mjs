@@ -2,10 +2,13 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { MeshoptEncoder as encoder, MeshoptDecoder as decoder } from 'meshoptimizer'
-const dir = new URL('../../.local/court/', import.meta.url)
+const keys = process.argv.slice(2)
+const project = keys[0] === '--line' ? 'line' : 'court'
+if (project === 'line') keys.shift()
+const dir = new URL(`../../.local/${project}/`, import.meta.url)
 await Promise.all([encoder.ready, decoder.ready, mkdir(new URL('site/gear/', dir), { recursive: true })])
 
-for (const key of process.argv.slice(2)) {
+for (const key of keys) {
   assert.ok(/^[a-z0-9_-]+$/.test(key))
   const input = await readFile(new URL(key + '.raw', dir))
   const dataAt = input.readUInt32LE() + 4

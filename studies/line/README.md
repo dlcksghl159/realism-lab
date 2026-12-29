@@ -1,0 +1,48 @@
+# The Orchard Line
+
+A miniature railway puzzle with one state machine and two ways to play. Pick a decision, change the presentation and check the result from a second point of view.
+
+| Question | Record | Portable guide |
+| --- | --- | --- |
+| Does an opening teach the intended move? | [Level audit](puzzles.md) · [Design plan](plan.md) | [Level design](../../skills/realism-lab/references/levels.md) |
+| Can a transfer be undone when the coupler is already moving? | [Turn tests](../../tests/jobs.mjs) · [Storage tests](../../tests/checkpoint.mjs) | [Undo and saves](../../skills/realism-lab/references/history.md) |
+| Do both axles stay on a curve? | [Sweep and limitations](rail.md) | [Linked motion](../../skills/realism-lab/references/miniatures.md) |
+| Does a moving shadow stick to the wrong object? | [Receiver test](occlusion.md) | [Materials and visibility](../../skills/realism-lab/references/surface.md#when-contact-disappears-in-shade) |
+
+## Rebuild the locomotive
+
+The skill and the browser game do not need the model toolchain. To change the geometry, use an isolated Python environment and run the following from the repository root. The reference machine used Python 3.10 and Node.js 22. The [shop](parts.py) extends the [court generator](../court/loom.py) and uses its 24-byte vertex record, explicit colour and surface channels, and meshoptimizer packing. The shapes, dimensions, markings and running gear are original.
+
+```sh
+npm ci
+python -m pip install -r studies/line/requirements.txt
+python studies/line/patterns.py engine engine-s stand
+python studies/line/under.py --atlas
+node studies/line/mechanism.mjs --local
+node studies/line/mechanism.mjs --local --small
+```
+
+The build writes raw meshes under `.local/line` and packed meshes under `.local/line/site/gear`. The isolated stand needs only the engine half of the visibility atlas. Keep the full game atlas for the game. The application loads the packed streams. Both the source quantization and the packing check preserve triangle winding, although the codec can rotate a triangle's starting index.
+
+To inspect a single engine with the game shader, bundle the bench and serve the local directory. Open `/bench.html` on the loopback address printed by the server. Drag to orbit, scroll to zoom, press Home to reset and Space to toggle the moving contact layer. Use `?small` for the simpler model.
+
+```sh
+npx --no-install esbuild studies/line/bench.js --bundle --target=es2022 --loader:.glsl=text --outfile=.local/line/site/bench.js
+node -e "require('node:fs').copyFileSync('studies/line/bench.html','.local/line/site/bench.html')"
+python -m http.server 4193 --bind 127.0.0.1 --directory .local/line/site
+```
+
+## Check what actually turns
+
+[No. 27](engine.py) has two drivers per side, counterweights, a quarter turn between sides, a side rod, crosshead, moving piston shaft and a connecting rod to the rear driving pin. The wheels are circular in the kinematic model. Their visible tyres are polygons. Evaluate [the browser transforms](../../web/line/pose.mjs) on [decoded triangles](solids.mjs).
+
+An early sweep caught intersections between the rear driver and sand pipe, between rods and steps, and near the end of the piston stroke. The centre trajectories were valid. The surfaces around them had insufficient clearance. Adjust the pipe, set the steps farther back and give the guide, joint and connecting rod distinct depths. Carry only the extending part of the shaft through the cylinder mouth.
+
+[The check](mechanism.mjs) samples 720 angles per model. It tests triangle intersections across the 13 rigid parts. Constrain intentional intersections to a list of 16 attachment pairs and their actual socket locations at each pose. Also verify the overhang of **transformed vertices** against the vehicle envelope. Rotating a loose bounding box around a wheel exaggerates its size. The lowest flange extends about 0.55 mm below the tread, inside the track.
+
+| Model | Packed triangles | Largest sampled gap under outer tread |
+| --- | ---: | ---: |
+| Close view | 140,883 | 0.01034 mm |
+| Reduced | 46,703 | 0.03394 mm |
+
+The tread test uses the horizontal plane at rail height. It measures faceting and quantization separately from [lateral error](rail.md). The intersection pass checks different rigid groups at discrete angles. It can miss full containment or contact between samples. It does not check internal joins of a single cast assembly, the strength of a model, a person's ability to see a gap, or suitability for manufacturing.

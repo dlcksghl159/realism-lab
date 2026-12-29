@@ -47,3 +47,13 @@ Run `python scripts/gltf_audit.py model.glb`. A signal is a question to verify i
 - **Motion-only failure.** Freeze wind separately from the camera. Match current and previous deformations, jitter and per-instance phase in all passes. For distant silhouettes test clustered geometry or impostors through a lateral move, overlapping crowns and a light change.
 
 References include [glTF 2.0 materials](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#materials), [Khronos sample assets](https://github.com/KhronosGroup/glTF-Sample-Assets), [Castaño on alpha mipmaps](https://www.ludicon.com/castano/blog/articles/computing-alpha-mipmaps/), [Unity coverage control](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityeditor/textureimportersettings/mipmapspreservecoverage) and [Three.js color management](https://threejs.org/manual/pages/color-management.html).
+
+## When contact disappears in shade
+
+Move the object under a larger shadow, then lift it, turn it and move it away. Compare indirect light alone, direct alone and the final image. A sun shadow has little effect in an already sunless spot. A permanently painted patch can stay behind after a vehicle leaves.
+
+For rigid props moving over mostly level surfaces, try a tiny field of indirect visibility. Bake the **isolated** caster from points under it. Use the same finite falloff for reference rays through the combined scene. At runtime transform a receiver into caster space with the inverse of the current rigid transform. Map its horizontal position to texture coordinates, bilinearly sample visibility at two heights, interpolate between those heights and fade to one outside the patch. Limit the effect to valid receiver normals, layers and height. Combine with the receiver's own visibility before direct lighting and tone mapping. Apply it once.
+
+Compare the minimum and product of the two visibilities to the combined reference. One may darken overlapping blockers twice. The other can miss different blockers in separate directions. Check the wheels, nearby steps and the ground that was just vacated separately. Move the camera to see which samples are actually visible. Include a jump or bank beyond the authored range. Fade the field, change its height model or replace it where the assumption fails.
+
+In a [model railway test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/occlusion.md), a single plane reduced mean error overall but lost to a simple ellipse on visible stone below rail level. A second height helped there. When the vehicle was lifted, using the unchanged field did more harm than omitting it. Use the failure to decide which cases to test for your own scene.

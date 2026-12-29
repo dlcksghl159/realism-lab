@@ -267,7 +267,7 @@ class Loom:
                 **params,
             )
 
-    def save(self, key, *, ao=0, reach=0.086, bias=0.00038, pitch=PITCH, meta=None):
+    def save(self, key, *, ao=0, reach=0.086, bias=0.00038, pitch=PITCH, meta=None, folder=WORK):
         p, n, f, v = [np.concatenate(x) for x in zip(*self.layers)]
         assert np.isfinite(p).all() and np.isfinite(n).all()
         assert np.max(abs(p)) * pitch < 32767, np.max(abs(p), axis=0)
@@ -291,8 +291,8 @@ class Loom:
             **(meta or {}),
         )
         data = json.dumps(spec, separators=(",", ":")).encode()
-        WORK.mkdir(exist_ok=True, parents=True)
-        path = WORK / (key + ".raw")
+        folder.mkdir(exist_ok=True, parents=True)
+        path = folder / (key + ".raw")
         with path.open("wb") as fp:
             fp.write(struct.pack("<I", len(data)))
             fp.write(data)
