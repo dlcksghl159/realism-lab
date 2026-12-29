@@ -18,7 +18,7 @@ export function sensor(view) {
    float id=part;
    if(part==9.) {
      if(k>7.5)id=rnd>.3?1.:2.;
-     else if(k>5.5&&k<6.5)id=3.;
+     else if(k>5.5&&k<6.5 && (rnd<.001||abs(rnd-.2)<.001||abs(rnd-.77)<.001))id=3.;
    }
    vec2 coord=gl_FragCoord.xy/frame;
    #ifdef LAYERED

@@ -1,4 +1,5 @@
 import { actuate, spreadPlan } from './wing.mjs'
+import { groom, gape, orbital } from './portrait.mjs'
 import { grip } from './perch.mjs'
 import { Float32BufferAttribute, Group, Mesh } from 'three'
 import { Fabric, V, rng, clamp, sample, loft, TAU, mix, blend, tone, smooth } from './form.mjs'
@@ -169,7 +170,7 @@ function coverage(f, shape, head, random, detail) {
     f.idx.push(first, first + 1, first + 2)
   }
 }
-export function eyeSurface(side) {
+export function eyeSurface(side, portrait = false) {
   const x = -15.25,
     y = 77.27
   const center = V(x, y, side * 16.55)
@@ -180,8 +181,12 @@ export function eyeSurface(side) {
     const j = Math.cos(a)
     const p = center
       .clone()
-      .addScaledVector(along, j * r * 3.44)
-      .addScaledVector(vertical, r * (Math.sin(a) * 2.63 * (1 - 0.27 * j * j) - 0.11 * j))
+      .addScaledVector(along, j * r * (portrait ? 3.29 : 3.44))
+      .addScaledVector(
+        vertical,
+        r *
+          (Math.sin(a) * (portrait ? 2.84 : 2.63) * (1 - (portrait ? 0.134 : 0.27) * j * j) - 0.11 * j),
+      )
       .addScaledVector(outward, depth)
     const n = outward
       .clone()
@@ -192,7 +197,7 @@ export function eyeSurface(side) {
   }
   return spot
 }
-function face(f) {
+function face(f, portrait) {
   const base = -26.8
   const line = (t) => 74.55 - 1.0 * t + 0.26 * Math.sin(t * 3.7)
   for (const lower of [false, true]) {
@@ -247,8 +252,8 @@ function face(f) {
     6,
   )
   for (const side of [-1, 1]) {
-    f.sphere(V(-30.42, 76.49, side * 3.45), V(1.67, 0.56, 0.45), 0x100c0e, 6)
-    const spot = eyeSurface(side)
+    if (!portrait) f.sphere(V(-30.42, 76.49, side * 3.45), V(1.67, 0.56, 0.45), 0x100c0e, 6)
+    const spot = eyeSurface(side, portrait)
     f.grid(
       64,
       14,
@@ -266,14 +271,19 @@ function face(f) {
       (u, v) => {
         const a = u * TAU
         const lid = 0.14 * Math.sin(a * 2) + 0.034 * Math.sin(a * 29)
-        const d = 0.8 + lid + 0.28 * Math.sin(v * 8) - 2.2 * v * v
-        const { p, n } = spot(a, 0.963 + v * 0.67, d + 0.11)
+        const d = 0.8 + lid + 0.28 * Math.sin(v * 8) - (portrait ? 2.63 : 2.2) * v * v
+        const { p, n } = spot(a, 0.963 + v * (portrait ? 0.476 : 0.67), d + 0.11)
         const ring = Math.sin(a) > 0 ? 0x503c33 : 0x654c30
         const c = v < 0.25 ? blend(0x241a18, ring, Math.sin(v * 9)) : 0x152229
         f.put(p, n, c, u, v, 6, 0.64, 0, 1)
       },
       side > 0,
     )
+    if (portrait) {
+      gape(f, skull, side)
+      orbital(f, spot, side)
+      continue
+    }
     // Narrow warm margin between the gape and the feathered cheek.
     f.tube(
       [
@@ -479,7 +489,7 @@ function part(name, g, material, offset = V()) {
   return mesh
 }
 
-export function bird(mat, detail = 1, backing = false) {
+export function bird(mat, detail = 1, backing = false, portrait = false) {
   const model = new Group()
   model.name = 'Alcedo'
   const body = new Fabric(),
@@ -490,7 +500,8 @@ export function bird(mat, detail = 1, backing = false) {
     legs = new Fabric()
   coverage(body, torso, false, rng(721866), detail)
   coverage(head, skull, true, rng(179096), detail)
-  face(head)
+  if (portrait) groom(head)
+  face(head, portrait)
   grip(legs)
   tail(rectrices, rng(385006))
   const planA = wing(left, 1, rng(411302), backing)

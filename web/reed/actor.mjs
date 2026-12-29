@@ -9,10 +9,10 @@ const skull = V(-3, 63, 0)
 const eyeCenter = (side) => eyeSurface(side)(0, 0, 2.12).p.sub(skull)
 
 // A light membrane crosses the cornea from the bill side.
-function lids(head) {
+function lids(head, portrait) {
   const f = new Fabric()
   for (const side of [1, -1]) {
-    const spot = eyeSurface(side)
+    const spot = eyeSurface(side, portrait)
     f.grid(
       29,
       19,
@@ -118,9 +118,9 @@ function fanTail(mesh) {
   }
 }
 
-export function kingfisher(material, detail = 1, backing = false) {
-  const { model, pose, wings, fly } = bird(material, detail, backing)
-  const blink = lids(pose.head),
+export function kingfisher(material, detail = 1, backing = false, portrait = false) {
+  const { model, pose, wings, fly } = bird(material, detail, backing, portrait)
+  const blink = lids(pose.head, portrait),
     tail = fanTail(pose.tail),
     tarsus = legs(pose.legs, model)
   const eyeA = eyeCenter(1),

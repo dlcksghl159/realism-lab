@@ -16,6 +16,7 @@ float smoothNoise(float x){
   float d=fract(x);
   return mix(hash(floor(x)),hash(floor(x)+1.),d*d*(3.-2.*d));
 }
+/* cornea */
 void main(){
   vec3 n=normalize(normalWS);
   vec3 v=normalize(cameraPosition-place),h=normalize(v+sun);
@@ -57,9 +58,16 @@ void main(){
     float root=smoothstep(.0,.82,b);
     c*=mix(.60,1.0,root*.35+.65);
     if(k>4.5){
+      #ifdef PORTRAIT
+      float mask=sat(coat.z-1.);
+      float tips=1.-smoothstep(.36,1.08,length(vec2(a*.92,(b-.74)*4.8))+.4*(tooth-.5));
+      c*=.51+.47*stem;
+      c=mix(c,mix(vec3(.012,.51,.66),vec3(.29,.768,.918),rnd),tips*(.14+.86*mask));
+      #else
       float spots=1.-smoothstep(.52,.95,length(vec2(a*1.35,(b-.78)*7.1))+.21*(tooth-.5));
       c*=.59+.43*stem;
       c=mix(c,mix(vec3(.11,.60,.67),vec3(.62,.90,.96),rnd),spots*mix(.65,.97,rnd));
+      #endif
     }
     else if(k>3.5&&!underside){
       float dotty=1.-smoothstep(.18,.45,length(vec2(a*1.38,(b-.75)*3.4))+.23*(tooth-.5));
@@ -79,6 +87,39 @@ void main(){
   } else if(k>5.5&&k<6.5){
     c*=.885+.21*smoothNoise(95.*a+sin(b*5.));
     spec=.19;gloss=48.;
+    #ifdef PORTRAIT
+    if(abs(rnd-.77)<.001||abs(rnd-.2)<.001){
+       float ridge=sin(local.x*6.2831853);
+       float line=smoothNoise(ridge*32.+1.31*sin(8.*b)+.42*sin(30.*b));
+       float fine=smoothNoise(159.*ridge+2.35*sin(22.*b+ridge*.41)+.21*sin(128.*b));
+       c*=.62+.65*line+.25*(fine-.5);
+       c*=mix(vec3(.79,.77,.9),vec3(.74,.87,1.),ridge);
+       c+=vec3(.02,.032,.055)*smoothstep(.32,.44,ridge);
+       float edge=1.-smoothstep(.022,.084,abs(ridge-.048));
+       c+=vec3(.172,.099,.064)*edge*(1.-b);
+       spec=.058+.192*pow(line,3.);
+       gloss=63.;
+       if(rnd>.5){
+         float axis=ridge-.484-.59*(b-.214);
+         float slit=length(vec2((b-.214)*15.5,axis*13.));
+         c*=1.-.943*(1.-smoothstep(.66,1.19,slit));
+         spec*=smoothstep(.18,.96,slit);
+         c+=vec3(.122,.106,.086)*(1.-smoothstep(.02,.32,abs(slit-1.08)))*(1.-.6*smoothstep(-.04,.04,axis));
+       }
+    }else if(abs(rnd-.34)<.002||abs(rnd-.47)<.002){
+       float rough=smoothNoise(64.*b+sin(local.x*11.));
+       float lateral=smoothNoise(31.*b+sin(local.x*27.));
+       c*=.7+.36*rough+.4*(lateral-.5);
+       c+=vec3(.091,.084,.081)*rough*(1.-smoothstep(.29,.55,local.x));
+       spec=.008+.038*rough*lateral;
+       gloss=33.;
+    }else if(abs(rnd-.64)<.002){
+       float scale=smoothNoise(132.*local.x+3.*sin(11.*b));
+       c*=.37+.47*scale;
+       spec=.02+.097*pow(scale,3.);
+       gloss=35.;
+    }
+    #endif
   } else if(k>6.5&&k<7.5){
     c*=1.-.18*smoothstep(.74,1.,cos(122.*b));
     spec=.08;gloss=45.;
@@ -93,6 +134,10 @@ void main(){
   vec3 reflected=reflect(-v,n);
   float env=smoothstep(.2,.76,reflected.y);
   if(k>7.5){
+    #ifdef PORTRAIT
+    gl_FragColor=vec4(cornea(reflected,nv,local.x,b,lit,direct),1.);
+    return;
+    #else
     // Dark cornea. A bright patch of sky and the sun sit on the wet surface.
     float iris = smoothstep(.54,.81,b);
     float ring = (1.-smoothstep(.83,1.,b))*iris;
@@ -103,8 +148,9 @@ void main(){
     c+=.11*vec3(1.,.98,.89)*reflectance;
     gl_FragColor=vec4(c,1.);
     return;
+    #endif
   }
-  float blue=underside?0.:coat.z;
+  float blue=underside?0.:min(1.,coat.z);
   float sep=sat((1.-dot(v,sun))*.5);
   float tilting=dot(axis,h);
   float off=tilting*tilting;

@@ -21,7 +21,10 @@ function buffer(depth, samples = 0) {
     depthTexture: depth ? new T.DepthTexture(1, 1, T.UnsignedIntType) : null,
   })
 }
-export function wetland(renderer, { detail = 1, samples = 4, backing = false, layered = false } = {}) {
+export function wetland(
+  renderer,
+  { detail = 1, samples = 4, backing = false, layered = false, portrait = false } = {},
+) {
   const bank = new T.Scene(),
     hero = new T.Scene(),
     foreground = new T.Scene(),
@@ -31,9 +34,9 @@ export function wetland(renderer, { detail = 1, samples = 4, backing = false, la
   camera.lookAt(-11, 36, 0)
   const light = daylight(V(-0.68, 0.76, 0.48).normalize())
   const common = { ...light, wind: { value: 0 }, air: { value: 0.63 }, dew: { value: 1 } }
-  const material = feathers(light),
+  const material = feathers(light, portrait),
     shadow = sunlight(light, detail < 0.8 ? 880 : 1536)
-  const bird = kingfisher(material, detail, backing),
+  const bird = kingfisher(material, detail, backing, portrait),
     tree = perch(light, detail)
   const land = reeds(common, detail),
     pool = pond(common)

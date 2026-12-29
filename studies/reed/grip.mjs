@@ -10,7 +10,7 @@ const interval = Number(process.argv[2] ?? 1)
 const detail = Number(process.argv[3] ?? 1)
 if (!(interval > 0 && Number.isInteger(interval) && detail > 0 && detail <= 1))
   throw Error('Expected integer milliseconds and detail up to one')
-const { step, pose } = kingfisher(undefined, detail)
+const { step, pose } = kingfisher(undefined, detail, false, process.argv.includes('--portrait'))
 const branch = new MeshBVH(willow(detail), { indirect: true })
 const fields = Object.keys(pose)
 const version = {},

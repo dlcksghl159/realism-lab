@@ -10,6 +10,8 @@ import {
   WebGLRenderTarget,
 } from 'three'
 import vertexShader from './bird.vert.glsl'
+import noise from './noise.glsl'
+import cornea from './cornea.glsl'
 import plumage from './bird.frag.glsl'
 import occlusion from './shadow.glsl'
 
@@ -23,10 +25,12 @@ export function daylight(direction = new Vector3(-0.65, 0.78, 0.54).normalize())
     pixelMM: { value: 0 },
   }
 }
-export function feathers(light) {
+export function feathers(light, portrait = false) {
   const m = new ShaderMaterial({
     vertexShader,
-    fragmentShader: shaded(plumage),
+    fragmentShader: portrait
+      ? '#define PORTRAIT\n' + shaded(plumage).replace('/* cornea */', noise + cornea)
+      : shaded(plumage),
     vertexColors: true,
     side: DoubleSide,
     uniforms: {
