@@ -1,4 +1,4 @@
-import { disk } from '../../../skills/realism-lab/scripts/optics.mjs'
+import { disk } from './optics.mjs'
 
 function ranks(n, step, offset) {
   const keys = Array.from({ length: n }, (_, i) => (i * step + offset) % 1)
@@ -7,10 +7,25 @@ function ranks(n, step, offset) {
   for (let i = 0; i < n; i++) ranks[order[i]] = i
   return ranks
 }
+// n disk and subpixel samples in total. Each shutter time gets n/ticks draws.
+// x,y are in unit pupil coordinates. jx,jy are in pixel units, +Y down.
+// fraction is in (-1/2,1/2) relative to the center of the shutter interval.
 // Radii are increasing in disk order. Assign the shutter strata separately.
 // Keep sample locations fixed between frames to avoid pattern flicker.
 export function schedule(n, ticks, { order = 'separate', turn = 0, jitter = 1 } = {}) {
-  if (!(Number.isSafeInteger(n) && Number.isSafeInteger(ticks) && ticks > 0 && n > 0 && n % ticks === 0))
+  if (!Number.isFinite(turn) || !Number.isFinite(jitter) || jitter < 0)
+    throw RangeError('Check rotation and pixel spacing')
+  turn = turn - Math.floor(turn)
+  if (
+    !(
+      Number.isSafeInteger(n) &&
+      Number.isSafeInteger(ticks) &&
+      ticks > 0 &&
+      n > 0 &&
+      n < 2 ** 31 &&
+      n % ticks === 0
+    )
+  )
     throw Error('Divide the lens points evenly between times')
   if (!['separate', 'ordered'].includes(order)) throw Error('Unknown time order')
   const times = Array.from({ length: ticks }, (_, j) => ({

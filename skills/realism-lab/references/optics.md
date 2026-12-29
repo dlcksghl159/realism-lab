@@ -93,3 +93,26 @@ console.assert(Math.abs(clippedX - 17 * a) < 1e-8)
 - **The photograph and score disagree.** Share the same pixel center, frame, sample coordinates and coverage function. Render the decision term to one channel in each pass and count disagreements at the same pixels. Then compare the final decision, including blocked targets, both sides of the threshold and points near the frame. See [visible targets](visible.md).
 
 The [Reedlight comparison](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/layers.md) includes an unsuccessful edge treatment, a wide view that got locally worse, and timings at two resolutions. Test the movement in your game before carrying over any of the distances.
+
+## A flying edge looks sharp inside a soft background
+
+Use a high-contrast moving subject, a blurred foreground and a camera move. Save the center pose. Then gather the same disk throughout the shutter interval. Check whether radius grows with time. If the lens points form an outward spiral, assigning the times in that order can put the early wing near the center of the lens and the late wing at the edge. The resulting trail can look like a camera or skinning bug.
+
+For an offline check, [aperture.mjs](../scripts/aperture.mjs) assigns lens, time and subpixel positions. Save the schedule between frames. The helper sorts several length-`n` arrays. Start small. This example uses 24 poses and 192 total camera views. A game camera may have room for only one.
+
+```js
+import { schedule } from './scripts/aperture.mjs'
+const groups = schedule(192, 24)
+const shutter = 135 / 360
+const fps = 60, frame = 81
+const source = t => 3 + t / 4
+const time = group => source((frame + 0.5 + group.fraction * shutter) / fps)
+console.assert(groups.every(g => g.points.length === 8))
+console.assert(time(groups[0]) < time(groups.at(-1)))
+console.assert(time(groups.at(-1)) - time(groups[0]) < 0.001563)
+```
+
+1. Interpret time in the clip's own clock. At each pose update the camera, the rig, the world, focus, reflections and particles. A speed ramp changes the exposure in source seconds even when the shutter angle stays fixed. Cache or checkpoint stateful simulation. Sample pre-roll before the opening pose. Keep trigger delivery out of this loop.
+2. For each point multiply `x,y` by the pupil's sample radius. For `offAxis` use `2*jx/width` and `-2*jy/height` as the last two arguments for a top-down image. Start from the unchanged center transform for each point. Keep alpha, occlusion tests and motion in the same time sample. Resolve and apply tone mapping once. Clear the accumulator on every output frame.
+3. Try `{ order: 'ordered' }` as a failure case. Hold the total count fixed while varying poses per frame. Compare the fastest patch and the full view against a denser schedule. Change `turn` in revolutions to check dependence on the pattern. A small radius-time correlation alone cannot demonstrate convergence.
+4. Compare at the actual output cadence, both sides of cuts, the loop and the in-game view. Check a moving silhouette at a short and a longer exposure. Use the [retiming guide](markers.md#match-a-replay-to-a-new-camera-edit) to schedule one sound per admitted occurrence. See [the flight study](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/film) for a case where 96 poses bought little over six at the same total count.

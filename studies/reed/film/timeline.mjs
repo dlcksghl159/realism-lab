@@ -193,5 +193,12 @@ export function point(shot, frame, phase = 0, connected = true) {
   const u = (t - shot.start) / shot.count
   if (!Number.isFinite(u) || u < 0 || u > 1) throw Error('Exposure crosses a cut')
   const link = connected && joins.find((j) => t >= j.start && t < j.end)
-  return link ? link.at(t) : { ...shot.fn(clamp(u)), degrees: shot.degrees }
+  if (link) return link.at(t)
+  const settle = joins.at(-1).end
+  // Let the shutter reach the opening value as the view settles on the perch.
+  const degrees =
+    connected && t > settle
+      ? mix(shot.degrees, cuts[0].degrees, smooth(settle, frames, t))
+      : shot.degrees
+  return { ...shot.fn(clamp(u)), degrees }
 }

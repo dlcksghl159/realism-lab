@@ -28,6 +28,11 @@ if (
   start % skip
 )
   throw Error('Check the frame range')
+const list = flag('only')
+const chosen =
+  list === undefined ? null : new Set(list.split(',').map((s) => (s.trim() ? Number(s) : NaN)))
+if (chosen && Array.from(chosen).some((i) => !Number.isInteger(i) || i % skip || i < start || i >= end))
+  throw Error('Check the list of output frames')
 const { outputFiles } = await build({
   bundle: true,
   stdin: {
@@ -87,6 +92,7 @@ try {
   let written = 0
   const wanted = []
   for (let i = start; i < end; i += skip) {
+    if (chosen && !chosen.has(i)) continue
     const name = join(folder, String(i / skip).padStart(4, '0') + '.png')
     if (!existsSync(name)) wanted.push([i, name])
     else validate(readFileSync(name))

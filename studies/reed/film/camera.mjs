@@ -3,7 +3,7 @@ import { wetland } from '../../../web/reed/wetland.mjs'
 import { mix } from '../../../web/reed/form.mjs'
 import print from './print.glsl'
 import { exposure } from '../exposure.mjs'
-import { schedule } from './sequence.mjs'
+import { schedule } from '../../../skills/realism-lab/scripts/aperture.mjs'
 import { take, point } from './timeline.mjs'
 
 export function movie(w, h) {
