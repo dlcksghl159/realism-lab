@@ -17,7 +17,7 @@ async function emit(name,data){
 const read=k=>readFile(new URL(k,source),'utf8')
 await emit('index.html',(await read('index.html')).replace('<!-- artwork -->',(await read('icons.svg'))+(await read('guests.svg'))+(await read('keepsakes.svg'))))
 for(const key of ['seal.svg','paper.svg'])await emit(key,await read(key))
-await emit('house.css',(await read('house.css'))+'\n'+await read('extras.css'))
+await emit('house.css',(await read('house.css'))+'\n'+await read('extras.css')+'\n'+await read('reading.css'))
 for(const name of ['house','porcelain']){
   const bundle=await build({entryPoints:[fileURLToPath(new URL(name+'.js',source))],
    format:'esm',target:'es2022',bundle:true,write:false,loader:{'.glsl':'text'},

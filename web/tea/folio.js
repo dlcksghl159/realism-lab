@@ -11,13 +11,40 @@ export function folio({pause,resume,context,selectTable}){
     el.focus({preventScroll:true})
     if(target)el.scrollIntoView({block:'nearest'})
   }
+  function pageStep(){
+    const paging=sheet.hasAttribute('data-reading')
+    const again=sheet.scrollHeight>sheet.clientHeight+sheet.scrollTop+2
+    if(!paging){
+      sheet.setAttribute('data-reading','')
+      sheet.scrollTop=0
+    }else if(again){
+      const available=sheet.clientHeight-sheet.querySelector('.dialogHead').offsetHeight
+      sheet.scrollBy(0,Math.max(26,Math.floor(available*.75)))
+    }else{
+      sheet.removeAttribute('data-reading')
+      sheet.scrollTop=0
+    }
+    labelStep()
+  }
+  function labelStep(){
+    const step=$('stepPage')
+    if(!step)return
+    step.textContent=!sheet.hasAttribute('data-reading')?'Read at my pace':
+      sheet.scrollHeight>sheet.clientHeight+sheet.scrollTop+2?'More ↓':'Resume scan'
+  }
+  sheet.addEventListener('scroll',labelStep)
   function paint(which,action='',offset=0){
+    sheet.removeAttribute('data-reading')
     panel=which
     sheet.dataset.panel=which
     sheet.innerHTML=`<div class="dialogHead"><h2 id="title">${titles[which]}</h2>
       <button class="close" aria-label="${history.length?'Previous page':'Close'}" data-action="back">${icon(history.length?'undo':'close')}</button>
+      ${context().opts.scan?'<button id="stepPage" class="quiet" data-action="read-page">Read at my pace</button>':''}
       </div><div class="inside">${pageBody(which,context())}</div>`
     if(!sheet.open)sheet.showModal()
+    if($('stepPage')){
+      $('stepPage').hidden=sheet.scrollHeight<=sheet.clientHeight+1
+    }
     sheet.scrollTop=offset
     focus(action)
   }
@@ -41,6 +68,13 @@ export function folio({pause,resume,context,selectTable}){
     resume()
   }
   function back(){
+    if(sheet.hasAttribute('data-reading')){
+      sheet.removeAttribute('data-reading')
+      labelStep()
+      sheet.scrollTop=0
+      focus('read-page')
+      return
+    }
     if(history.length)paint(...history.pop())
     else close()
   }
@@ -72,5 +106,5 @@ export function folio({pause,resume,context,selectTable}){
     const r=sheet.getBoundingClientRect()
     if(e.clientX<r.left||e.clientX>=r.right||e.clientY<r.top||e.clientY>=r.bottom)back()
   })
-  return {open,close,back,refresh,navigate,get panel(){return panel}}
+  return {open,close,back,refresh,navigate,pageStep,get panel(){return panel}}
 }

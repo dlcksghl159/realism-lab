@@ -159,6 +159,71 @@ async function story(){
   console.log('Four days, book, hints, clue modes, day replacement, practice and reload OK')
 }
 
+async function reading(){
+  const {go,p,step,read,hit,act}=await tab(null,{viewport:{width:320,height:568}})
+  await go('?still&day=4&scan=1')
+  eq((await read()).reading,false)
+  const style=await p.addStyleTag({content:'body *{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important} p{margin-bottom:2em!important}'})
+  await p.waitForFunction(()=>document.body.classList.contains('reading'))
+  const note=async()=>p.evaluate(()=>{
+    const page=document.querySelector('#page')
+    const panel=page.hasAttribute('data-reading')
+    const rect=document.activeElement.getBoundingClientRect()
+    return {panel,selection:document.activeElement.dataset.action,top:page.scrollTop,remaining:page.scrollHeight-page.clientHeight-page.scrollTop,
+      visible:rect.top>=-1&&rect.bottom<=innerHeight+1&&document.activeElement.contains(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2))}
+  })
+  async function select(key){
+    for(let i=0;i<18;i++){
+      const s=await read()
+      if(s.scan.target===key){
+        const place=await note()
+        ok(place.visible,engine+' '+key+' '+JSON.stringify(place))
+        await hit('Space')
+        await step(0)
+        await step(440)
+        return
+      }
+      await step(s.scan.target?1020:450)
+    }
+    throw Error('Not reachable '+key)
+  }
+  await select('book')
+  await select('read-page')
+  let x=await note()
+  eq(x.panel,true)
+  eq(x.top,0)
+  await step(15000)
+  eq((await note()).top,0)
+  let steps=0
+  while(x.remaining>2){
+    const was=x.top
+    await select('read-page')
+    x=await note()
+    eq(x.panel,true)
+    ok(x.top>was)
+    ok(++steps<20)
+  }
+  ok(steps>=2)
+  await select('read-page')
+  eq((await note()).panel,false)
+  await select('close')
+  await select('pick-0')
+  await select('primary')
+  eq((await read()).history,[0])
+  await style.evaluate(s=>s.remove())
+  await p.waitForFunction(()=>!document.body.classList.contains('reading'))
+  await act('menu')
+  await act('controls')
+  await act('read')
+  await act('close')
+  eq((await read()).reading,true)
+  await go('')
+  eq((await read()).reading,true)
+  eq((await read()).history,[0])
+  await p.close()
+  console.log(engine,'expanded receipt, user-paced reading and recovery OK')
+}
+
 // Only Space to commit. Waiting for targets advances a test clock, never focus.
 async function oneKey(){
   const {go,p,read,hit,step,act,panel}=await tab(null,{viewport:{width:320,height:568},reducedMotion:'reduce'})
@@ -549,6 +614,7 @@ async function camera(){
 }
 try{
   if(!process.argv.includes('--only-gl')){
+    await reading()
     await oneKey()
     await story()
     await portable()

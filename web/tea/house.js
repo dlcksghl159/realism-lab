@@ -24,6 +24,7 @@ const day=days[Number(params.get('day'))-1],seed=Number(params.get('table'))
 if(day)s=begin(day)
 if(Number.isInteger(seed)&&seed>0&&seed<1e6)s=begin(shuffle(seed))
 if(s!==bookmark.s)albumPages=file(bookmark.s,albumPages)
+if(params.has('read'))opts.read=true
 if(params.has('covered'))opts.clues='covered'
 if(params.has('still'))opts.still=true
 if(reduced.matches)opts.fast=true
@@ -54,8 +55,8 @@ function store(){
 }
 function remember(){
   // A shared link starts that deal exactly once. A refresh resumes play.
-  if(['day','table','covered','inspect','watch','still'].some(k=>params.has(k))){
-    for(const k of ['day','table','covered','inspect','watch','still'])params.delete(k)
+  if(['day','table','covered','inspect','watch','still','read'].some(k=>params.has(k))){
+    for(const k of ['day','table','covered','inspect','watch','still','read'])params.delete(k)
     try{history.replaceState(null,'',location.pathname+(params.size?'?'+params:'')+location.hash)}catch{}
   }
   store()
@@ -87,6 +88,7 @@ function refresh(){
   document.body.classList.toggle('shortcuts-off',!opts.shortcuts)
   document.body.classList.toggle('switches',opts.scan)
   paint(s,opts,albumPages)
+  reading()
   if(status!=='live'){
     const poster=['house','house-bloom','house-mint'][s.pick]
     $('still').src='art/'+poster+'.webp'
@@ -103,6 +105,26 @@ function update(value){
   notify(summary(s,albumPages))
   remember()
 }
+// A font or spacing preference can change while the window stays the same size.
+const ruler=document.createElement('span')
+ruler.id='measure'
+ruler.textContent='The last cup'
+ruler.setAttribute('aria-hidden','true')
+document.body.append(ruler)
+const shortWindow=matchMedia('(max-height:340px), (max-width:600px) and (max-height:553px)')
+function reading(){
+  const st=getComputedStyle(ruler)
+  const large=parseFloat(st.fontSize)>18 || parseFloat(st.lineHeight)>parseFloat(st.fontSize)*1.24 ||
+    parseFloat(st.letterSpacing)>.45 || parseFloat(st.wordSpacing)>1
+  const auto=large||shortWindow.matches
+  const on=opts.read||auto
+  if(on!==document.body.classList.contains('reading')){
+    document.body.classList.toggle('reading',on)
+    pending=true
+  }
+}
+new ResizeObserver(reading).observe(ruler)
+shortWindow.addEventListener('change',reading)
 function size(){
   const w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight)
   const dpr=Math.min(devicePixelRatio,2,Math.sqrt((innerWidth<=820?1270000:2420000)/(w*h)))
@@ -112,7 +134,8 @@ function size(){
 function context(){
   const width=view.clientWidth,height=view.clientHeight
   const rect=center.getBoundingClientRect()
-  return {width,height,area:Math.max(240,2*rect.left+rect.width),portable:narrow.matches,fixed:opts.fixed,flow:s.flow}
+  const read=document.body.classList.contains('reading')
+  return {width,height,area:read?width:Math.max(240,2*rect.left+rect.width),portable:read||narrow.matches,fixed:opts.fixed,flow:s.flow}
 }
 function draw(){
   if(!room)return
@@ -218,7 +241,9 @@ function setting(k){
     else launch()
   }else opts[k]=!opts[k]
   if(k==='fast'&&opts.fast&&s.phase==='pour')update(next(s))
-  refresh();store()
+  refresh()
+  if(k==='read')remember()
+  else store()
   book.refresh(k)
 }
 function intent(k){
@@ -243,9 +268,9 @@ function intent(k){
   if(k==='rate')return configureScan(true,rates[(rates.indexOf(opts.rate)+1)%rates.length])
   if(k==='stop-scan'){book.back();return configureScan(false,opts.rate)}
   if(k==='back-scan')return book.back()
-  if(['fast','fixed','contrast','still','shortcuts'].includes(k))return setting(k)
+  if(['fast','fixed','contrast','still','shortcuts','read'].includes(k))return setting(k)
   const actions={
-    primary,close:book.close,back:book.back,undo:takeBack,
+    primary,close:book.close,back:book.back,'read-page':book.pageStep,undo:takeBack,
     sound:toggleSound,camera:()=>enter(),random:()=>ask(random(),k),practice:()=>ask(practice(recent),k),
     reset:()=>ask(s.deal,k),confirm:()=>{if(waiting)start(waiting)},
     finish:()=>{update(next(s));book.close()}
@@ -394,7 +419,7 @@ reduced.addEventListener('change',()=>{
   if(book.panel==='controls')book.refresh()
   invalidate()
 })
-window.render_game_to_text=()=>JSON.stringify({mode,status,phase:s.phase,guest:current(s)+1,
+window.render_game_to_text=()=>JSON.stringify({mode,status,reading:document.body.classList.contains('reading'),phase:s.phase,guest:current(s)+1,
   title:s.deal.name,queue:s.deal.queue,stock:remaining(s),history:s.log,choice:garnishes[s.pick],scan:switches.snapshot(),
   caller:ticket(s).name,flow:s.flow,options:opts,panel:book.panel,summary:summary(s,albumPages),
   stamps:[...stamps],letters:file(s,albumPages).map(Boolean),practice:recent.length,seenHint:s.seenHint,table:s.deal.seed,photo:mode==='photo'?album.state:null})

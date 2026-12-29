@@ -6,7 +6,7 @@ import {gamepad} from '../web/tea/pad.mjs'
 import {length} from '../web/tea/ritual.mjs'
 
 const {deepEqual:eq,equal:is}=assert
-const display={fixed:true,fast:true,shortcuts:false,clues:'next',sound:true,pad:true,contrast:true,still:false}
+const display={read:true,fixed:true,fast:true,shortcuts:false,clues:'next',sound:true,pad:true,contrast:true,still:false}
 const visits=new Set([2,4])
 let checked=0,wins=0,shorts=0,invalid=0,bookmarks=0
 function roundTrip(s,want=s){

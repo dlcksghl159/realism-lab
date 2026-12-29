@@ -28,7 +28,8 @@ export function switchDesk(options, surface, reveal){
     if(panel){
       // One back control at the top. A second explicit close may skip several
       // levels. Replacing a round always starts on the way out.
-      const buttons=[...$('page').querySelectorAll('button[data-action]:enabled')]
+      if($('page').hasAttribute('data-reading'))return ['reading/'+panel,[$('stepPage')]]
+      const buttons=[...$('page').querySelectorAll('button[data-action]:enabled:not([hidden])')]
       return ['page/'+panel,buttons]
     }
     if(photo){
@@ -36,7 +37,9 @@ export function switchDesk(options, surface, reveal){
       return ['studio/'+movie,[...$('tour').querySelectorAll('button[data-action]:enabled')]]
     }
     const dishes=[...$('row').querySelectorAll('button:enabled:not(.used)')]
-    const candidates=[...dishes,$('primary'),$('hint'),$('book'),$('back'),$('menu'),$('sound'),$('camera')]
+    const lead=document.body.classList.contains('reading')&&phase!=='pour'
+    const core=[...dishes,$('primary'),$('hint')]
+    const candidates=[...(lead?[$('book'),...core]:[...core,$('book')]),$('back'),$('menu'),$('sound'),$('camera')]
     return [title+'/'+phase+'/'+index,candidates.filter(b=>!b.hidden&&!b.disabled&&b.getAttribute('aria-disabled')!=='true')]
   }
   const key=b=>b.dataset.action||'pick-'+b.dataset.pick
@@ -53,7 +56,7 @@ export function switchDesk(options, surface, reveal){
         ring=active
         active.classList.add('scanned')
         active.focus({preventScroll:true})
-        if(active.closest('#page'))active.scrollIntoView({block:'nearest'})
+        if(!active.closest('[data-reading]')&&(active.closest('#page')||document.body.classList.contains('reading')))active.scrollIntoView({block:'nearest'})
       }
     }
     return {active,scope}

@@ -51,6 +51,12 @@ Call `frame` before a press and verify that the previously drawn command still e
 
 For an action game, let an entire lap elapse while the player needs a guard or a dodge. If the deadline expires, test a different control model. A command wheel can stop the simulation, an automatic guard can be paired with manual positioning, or one context action can expose a predictable next move. Record which decisions survive. In shared real time, pausing one client's UI cannot pause the match. Consider a separate ruleset, a supported role or a training space. Share exactly which modes each feature covers. [Medeiros and Coutinho's one-switch game study](https://www.sbgames.org/sbgames2015/anaispdf/computacao-short/147604.pdf)
 
+## Keep reading under the player's control
+
+Hold the viewport constant and change one of font scale, line height, letter spacing, word spacing or paragraph spacing. Then combine them. A card can keep the same bounding box while its middle row has zero height. For each visible line check that the text itself fits, the next sibling begins below it and every action remains reachable. Reflow to a scrolling layout before reducing text size. Allow a manual choice when automatic checks miss a local style or custom font.
+
+After reflow, directional or switch navigation can jump over the information between two buttons. Stop in the middle of the longest paragraph. Check whether a reader can remain there, advance by an amount smaller than the unobscured viewport and return to the controls without committing a choice. Subtract sticky headers and footers from the amount available to read. In [the expanded tea receipt](https://dlcksghl159.github.io/realism-lab/tea/?day=4&read&scan&still) open the book and try Read at my pace in a short window.
+
 ## Preserve meaning across inputs
 
 Check that the visible words are present in the accessible name. Keep a speech command stable when a stock count changes. Offer a switch to disable single-character shortcuts. Never consume letters while typing. Announce the outcome once without stealing focus. Avoid reading a changing progress number every frame. Restore focus to the live invoker or the next logical control. Include a way out of full-screen tools. [Label in name](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html) · [Character shortcuts](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html) · [Game UI navigation](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/112)

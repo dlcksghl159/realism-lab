@@ -1,5 +1,5 @@
 import {days,ticket,leaves,remaining,advice,forecast,choose,serve,shortage,current} from './orders.mjs'
-import {icon,art,options} from './receipt.js'
+import {icon,art,options,summary} from './receipt.js'
 
 export const titles={
   menu:'Yuja House', post:'Keepsakes', book:'Order book', hint:'A little help',
@@ -12,7 +12,7 @@ const toggle=(a,text,on)=>`<button class="link setting" aria-pressed="${on}" dat
 const close=(text='Back to the table')=>`<button class="action" data-action="close">${text}</button>`
 const cost=(stock)=>`<ul class="stores">${leaves.map((name,i)=>`<li class="${name}">${name} <b>${stock[i]}</b></li>`).join('')}</ul>`
 
-function book(s){
+function book(s,opts,pages){
   const rows=s.deal.queue.map((_,i)=>{
     const q=ticket(s,i),served=i<s.log.length
     const label=served?'Served':current(s)===i?'Now':'Guest '+(i+1)
@@ -20,7 +20,7 @@ function book(s){
       <span><small>${label}</small><b>${q.name}</b></span><span class="leader"></span>
       ${options(served?[s.log[i]]:q.wants)}${served?icon('tick'):''}</li>`
   }).join('')
-  return `<p>One garnish per cup. If a guest asks for two options, either one works.</p>
+  return `${opts.scan?'<p>'+summary(s,pages)+'</p>':''}<p>One garnish per cup. If a guest asks for two options, either one works.</p>
     ${cost(remaining(s))}<ol class="entries">${rows}</ol>
     ${s.phase==='order'?link('hint','Check my options'):''}${close()}`
 }
@@ -78,11 +78,13 @@ function settings(opts,status){
     ${toggle('fixed','Still camera',opts.fixed)}
     ${toggle('fast','Skip pouring motion',opts.fast)}
     ${toggle('contrast','High contrast',!!opts.contrast)}
+    ${toggle('read','Large print',opts.read)}
     ${toggle('shortcuts','Letter and number keys',opts.shortcuts)}
     ${toggle('scan','Single switch',opts.scan)}
     ${opts.scan?'<button class="link setting" data-action="rate">Time per item<span>'+opts.rate+' s</span></button>':''}
     ${toggle('still','Use still pictures',status==='still')}</div>
-    <p class="footnote">With Single switch on, wait for the double outline. Press Space, Enter or gamepad A once to choose. Release before choosing again. The scan loops and waits while you hold. Tab pauses it for manual navigation. Click, tap or use Escape to resume.</p>
+    <p class="footnote">Large print expands the receipt into a scrolling page. Short windows and enlarged text spacing can also open this layout automatically.</p>
+    <p class="footnote">With Single switch on, wait for the double outline. Press Space, Enter or gamepad A once to choose. Release before choosing again. The scan loops and waits while you hold. In a long menu, choose Read at my pace to scroll one section per press. Tab pauses it for manual navigation. Click, tap or use Escape to resume.</p>
     <p class="footnote">This page’s link keeps switch play and its speed. You can also open <a href="?scan">the switch edition</a> directly.</p>
     <p class="footnote">The still view uses less graphics power. The same orders and stock rules apply. Changing the view keeps your place.</p>
     <p class="footnote">This browser remembers your day and display choices when local storage is available. Sound starts off each visit.</p>
@@ -106,7 +108,7 @@ function guide(){
 export function pageBody(panel,{s,opts,stamps,status,recent,pages}){
   switch(panel){
     case 'post':return letters(pages)
-    case 'book':return book(s)
+    case 'book':return book(s,opts,pages)
     case 'hint':return hint(s)
     case 'help':return guide()
     case 'test':return experiment(s,opts)

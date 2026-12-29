@@ -20,11 +20,32 @@ async function sweep(daysToTest){
   const issues=[]
   let measurements=0
   const check=(note)=>{
-    const {phase,queue,guest}=read()
+    const {phase,queue,guest,reading}=read()
     const tag=[innerWidth,innerHeight,note,phase,guest]
     const issue=condition=>issues.push([...tag,condition])
     const order=box('#order'),call=box('#caller'),button=box('#primary')
     const plan=box('#queue'),head=box('#book'),foot=box('#instruction')
+    if(reading){
+      if(document.documentElement.scrollWidth>innerWidth+1)issue('wide')
+      if(head.top+1<call.bottom||plan.top<head.bottom-1||button.top+1<plan.bottom)issue('section overlap')
+      if(button.bottom>order.bottom+1||button.height<42||button.left<0||button.right>innerWidth+1)issue('action')
+      const rows=[...document.querySelectorAll('#queue li')]
+      if(phase==='order'&&queue.length>guest&&rows.length!==queue.length-guest)issue('missing order')
+      let end=plan.top
+      for(const item of rows){
+        const r=item.getBoundingClientRect()
+        if(r.top<end-1||r.bottom>plan.bottom+1||r.height<22||r.right>order.right)issue('row')
+        const words=item.querySelector('.orderText')
+        if(words){
+          const name=item.querySelector('b').getBoundingClientRect()
+          const text=words.getBoundingClientRect()
+          if(name.width<1||text.top<name.bottom-.5||text.bottom>r.bottom+1||text.right>r.right+1||words.scrollWidth>words.clientWidth+2)issue('readability')
+        }
+        end=r.bottom
+      }
+      measurements++
+      return
+    }
     if(document.documentElement.scrollWidth>innerWidth||document.documentElement.scrollHeight>innerHeight)issue('overflow')
     if(order.bottom>innerHeight||order.right>innerWidth+1||order.left<0)issue('order out of frame')
     if(button.width<90||button.height<42||button.bottom>order.bottom-3)issue('action')
@@ -85,12 +106,30 @@ try{
   const deals=days.map((d,i)=>[i+1,paths(d)[0]])
   for(const [width,height] of sizes){
     await page.setViewportSize({width,height})
+    assert.equal(await page.evaluate(()=>JSON.parse(render_game_to_text()).reading),false)
     const r=await page.evaluate(sweep,deals)
     count+=r.measurements
     failures.push(...r.issues)
   }
+  const extended=[[320,255],[320,568],[390,844],[667,375],[820,1180],[1024,768],[1366,768]]
+  for(const content of [
+    'body *{letter-spacing:.12em!important;word-spacing:.16em!important;line-height:1.5!important} p{margin-bottom:2em!important}',
+    ':root{font-size:200%!important}'
+  ]){
+    await page.setViewportSize({width:1366,height:768})
+    const css=await page.addStyleTag({content})
+    await page.waitForFunction(()=>JSON.parse(render_game_to_text()).reading)
+    for(const [width,height] of extended){
+      await page.setViewportSize({width,height})
+      const r=await page.evaluate(sweep,deals)
+      count+=r.measurements
+      failures.push(...r.issues)
+    }
+    await css.evaluate(s=>s.remove())
+    await page.waitForFunction(()=>!JSON.parse(render_game_to_text()).reading)
+  }
 }finally{await browser.close()}
 const sampled=[...new Set(failures.map(([w,h,d,p,i,e])=>[w,h,p,e].join(' ')))]
-console.log(engine,count,'layout states on',sizes.length,'viewports,',failures.length,'issues')
+console.log(engine,count,'layout states on',sizes.length,'standard viewports plus seven at two enlarged settings,',failures.length,'issues')
 if(failures.length)console.log(sampled.slice(0,50))
 assert.equal(failures.length,0)
