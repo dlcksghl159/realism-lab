@@ -42,6 +42,7 @@ A flat color swatch says little about the effect at play size. Hold the original
 1. Freeze at 0.1 seconds. Use the full model, a 1,200 × 750 buffer and vertical fields of view of 5.84° and 2.95°. Center the closer view on the folded wing. Move a source at fixed elevation across 15 azimuths from −80° through 130° in 15° steps. Alternate draw order. Render again at the same angle as a repeatability check.
 2. Isolate the visible +Z wing using the same cutout rules and the full scene's branch as an occluder. Exclude a two-pixel border. Measure mean absolute channel difference, mean blue minus green, the fraction with a channel at or above 254, and the centroid of the brightest tenth of visible pixels by weighted display code. Include ordinary shading in the control. Record the positions and use displacement from the first angle as a summary. A moving bright area can come from shadow or diffuse shading alone.
 3. Use the measurements to check whether the change survives at play size and to look for clipping or instability. Inspect the pairs in motion too. We cannot infer preference or physical color accuracy from any of these metrics.
+
 ## Which image did I take?
 
 The camera promises the **last completed application draw** on a shutter command. The promise covers its scene crop, dimensions, clock, pose and score. Commands waiting for a draw belong to another photograph. The browser compositor, display and human reaction are outside this test.
@@ -52,6 +53,7 @@ Use the playable game in manual-clock mode. Turn on the composition grid. Test a
 2. Independently reconstruct the two eyes and primary tips with a CPU pose and pinhole projection using the recorded transform. Compare with the sampling locations from the ID render. An in-bounds location with no visible target pixels must be possible. Inspect the water and the blink independently. Verify the expected shot type at each chosen state and show retained coverage when it changes with resolution.
 3. Check rapid releases and a reload separately from the single-release cases. The latest photograph should advance in release order and the first matching photograph for each assignment should remain. Exercise the case with local persistence unavailable.
 4. Record shutter cost separately on a moving camera. Warm up the first exposure. Timings for a synchronous color copy, ID pass and readback do not include PNG completion or writing local storage. Report how the cost varies with resolution. Use a single GPU and avoid extrapolating the timings to phones.
+
 ## Can a cheaper capture keep that promise?
 
 A first pass at 1,920 × 1,080 spent much of its synchronous time copying the color image and asking for a PNG. An isolated run without the intermediate canvas looked faster there and slightly slower at 1,440 × 900. Compare the alternatives within the same page and repeat each state in balanced orders.
@@ -59,3 +61,7 @@ A first pass at 1,920 × 1,080 spent much of its synchronous time copying the co
 - Keep synchronous ID scoring in all cases. Try an intermediate 2D canvas, a direct PNG request, a bitmap handed to a worker, and a WebGL 2 pixel pack buffer with a fence and a worker. Test the same three resolutions as the first timing check. Prepare the worker, then retain cold samples separately. Keep PNG encoding, the journal and local storage enabled in each arm.
 - Run identical moving samples with shuffled order via a repeating balanced design. Each method should have the same number of turns in each position. Measure submission, readback, end of synchronous work, PNG completion and the first animation frame observing the write. Check each decoded file against a captured control. Inspect total work left for the main thread after submission.
 - A new path must preserve the crop and score. Check the static shutter pairs in multiple browser engines with the method we ship. Consider complexity, output delay, repeated shots, loading, private contexts and a browser without the fast path. Compare cold execution separately.
+
+## Recheck both waits in one experiment
+
+Separate runs showed that a worker can shift the wait from a color copy into a following ID read. A second run deferred the ID read and shortened the synchronous path substantially. To avoid treating machine load between runs as evidence, repeat all eight combinations in one page per resolution. Use a balanced order of length eight followed by its seven cyclic shifts, assigning one shift to each of 40 moving samples. First run eight practice blocks. Keep both the first value and the following practice values separate. Record later ID buffer transfer time and direct callback work in addition to the original measures. Use the same scoring and journal path for both variants. Archive every row.
