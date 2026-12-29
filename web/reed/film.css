@@ -5,9 +5,9 @@
   font-display: swap;
 }
 @font-face {
-  font-family: Fraunces;
-  src: url(../fonts/fraunces.woff2) format('woff2');
-  font-weight: 100 900;
+  font-family: LabBook;
+  src: url(../fonts/lab-book.woff2) format('woff2');
+  font-weight: 450;
   font-display: swap;
 }
 :root {
@@ -276,7 +276,7 @@ header .pill {
 }
 h1,
 h2 {
-  font-family: Fraunces, Georgia, serif;
+  font-family: LabBook, Georgia, serif;
   font-weight: 400;
   letter-spacing: -0.028em;
   line-height: 1.03;

@@ -5,9 +5,9 @@
   font-display: swap;
 }
 @font-face {
-  font-family: Fraunces;
-  font-weight: 100 900;
-  src: url(fonts/fraunces.woff2);
+  font-family: LabDisplay;
+  font-weight: 590;
+  src: url(fonts/lab-display.woff2);
   font-display: swap;
 }
 :root {
@@ -191,9 +191,11 @@ nav {
     linear-gradient(90deg, #061813fa, #061914e6 21%, #061913b3 34%, #06191461 44%, transparent 56%),
     linear-gradient(0deg, #0b0d0bf3 0, transparent 26%);
 }
+#paint,
 #basic {
   opacity: 0;
 }
+[data-mode='paint'] #paint,
 [data-mode='basic'] #basic {
   opacity: 1;
 }
@@ -229,13 +231,10 @@ nav {
 }
 :where(.headline) h1 {
   font:
-    590 clamp(65px, 6.41vw, 131px) / 0.975 Fraunces,
+    590 clamp(65px, 6.41vw, 131px) / 0.975 LabDisplay,
     serif;
   letter-spacing: -0.027em;
   word-spacing: 0.036em;
-  font-variation-settings:
-    'opsz' 92,
-    'SOFT' 25;
   margin: 24px 0 25px -0.03em;
   text-shadow: 0 3px 14px #05181282;
 }
@@ -864,7 +863,7 @@ dialog span {
     padding: 3px;
   }
   .switch button {
-    padding: 0 17px;
+    padding: 0 12px;
     height: 37px;
   }
   .headline {
@@ -1043,8 +1042,9 @@ dialog span {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  #paint,
   #basic {
-    transition: opacity 0.25s;
+    transition: opacity 0.18s;
   }
   .primary,
   .install {

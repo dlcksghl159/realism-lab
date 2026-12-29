@@ -13,7 +13,7 @@
 
 | Font | Source | License |
 | --- | --- | --- |
-| Fraunces | [Undercase Type](https://github.com/undercasetype/Fraunces) via Fontsource | [SIL OFL](docs/fonts/fraunces-license.txt) |
+| Fraunces and [Lab Display and Lab Book](tools/display_type.py), static instances with new family names | [Undercase Type](https://github.com/undercasetype/Fraunces) via Fontsource | [SIL OFL](docs/fonts/fraunces-license.txt) |
 | Cormorant Garamond | [Catharsis Fonts](https://github.com/CatharsisFonts/Cormorant) via Fontsource | [SIL OFL](docs/fonts/cormorant-license.txt) |
 | Instrument Sans | [Instrument](https://github.com/Instrument/instrument-sans) via Fontsource | [SIL OFL](docs/fonts/instrument-license.txt) |
 | Barlow Condensed | [Jeremy Tribby](https://github.com/jpt/barlow) via Fontsource | [SIL OFL](docs/fonts/barlow-license.txt) |

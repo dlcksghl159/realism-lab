@@ -309,6 +309,150 @@ const lessons = {
     'mesh.html',
     'Inspect the meshes',
   ],
+  deadzone: [
+    'Fine aim',
+    'Does a full circle survive?',
+    'Move the right stick just outside its idle range. Compare the direction at the device, the binding and the camera. A dead zone applied twice can silence a whole circle.',
+    'Measure drift with the stick at rest. Compare a circular and a per-axis dead zone using the same trace in my game. Count missed turns and show where an intentional diagonal first changes.',
+    'look/',
+    'Open Stick Check',
+  ],
+  aimzoom: [
+    'Aim sensitivity',
+    'What should stay the same?',
+    'A constant turn angle feels different through a long lens. Compare a fixed turn distance and a fixed near-center pixel shift. Repeat away from the center.',
+    'Compare two sensitivity rules at my widest and narrowest field of view. Test a short correction near the reticle and a fast turn to the same world target. Show the tradeoff before tuning the default.',
+    guides + 'look.md#choose-a-zoom-rule',
+    'Choose a zoom rule',
+  ],
+  delta: [
+    'Pointer motion',
+    'Did we integrate the same input twice?',
+    'A pointer reports travel. A held stick usually asks for a rate. Replay one physical gesture and one steady hold with a different number of draws.',
+    'Log pointer deltas and stick samples separately. Reproduce a turn at two draw rates with one long frame. Check total angle, peak step, paused input and the first turn after focus returns.',
+    guides + 'look.md#name-the-unit-before-tuning-the-value',
+    'Trace the units',
+  ],
+  pinch: [
+    'Touch aim',
+    'Which ray goes under the fingers?',
+    'Track the point under the pinch center as the fingers separate and move. A changed lens and an unchanged camera direction can move the point away from the fingers.',
+    'Keep the object under my pinch during a moving two-finger zoom. Try a second touch near a control, a canceled touch, a resize and a zoom limit. Check the remaining finger for an unintended swipe.',
+    guides + 'look.md#keep-the-center-of-a-pinch-still',
+    'Check the pinch center',
+  ],
+  catchup: [
+    'Tick order',
+    'How many times did the turn apply?',
+    'Tag one event just before several physics steps share a draw. Follow the turn through simulation, camera and picking. Check the direction of a command issued on the same tick.',
+    'Force three simulation steps before one draw and aim during the gap. Count applications of the input, record the direction used for the action and verify that the reticle agrees with it.',
+    repo + 'studies/look/',
+    'Compare turn traces',
+  ],
+  railaim: [
+    'Movement precision',
+    'When should a diagonal straighten?',
+    'Try walking along a narrow ledge with a slight sideways input. The mapping that best preserves fine aim may also turn a harmless wobble into a fall.',
+    'Compare two input curves on a narrow walkway and a fine camera turn. Keep the same raw trace. Record drift from the ledge and the smallest deliberate turn. Give the two actions separate settings if the evidence supports it.',
+    guides + 'look.md#inspect-the-stick-at-three-places',
+    'Compare the two tasks',
+  ],
+  doorway: [
+    'Spatial audio',
+    'Where can the listener go?',
+    'Place an opaque wall between player and source. Rotate in place and open a second door. Compare the direct bearing with the route through the first useful opening.',
+    'Trace two paths from a sound to the listener in my level. Move one door and compare the apparent direction, gain and caption. Draw the route and name the approximation.',
+    'echo.html',
+    'Listen at both doors',
+  ],
+  sync: [
+    'Sound timing',
+    'When did contact happen?',
+    'A splash can be drawn and heard at different phases of the same animation. Locate first contact between updates. Slow the replay and listen for the change in delay.',
+    'Measure a visual contact and the onset of its effect at two playback speeds. Log the event time, scheduled sample and first visible frame. Keep audio hardware latency separate.',
+    repo + 'studies/reed/film/sound.md',
+    'Follow the splash',
+  ],
+  cue: [
+    'Sound events',
+    'Did the playhead cross it?',
+    'Test one interval that crosses two footsteps, then land on a cue and wrap the animation. Decide whether a reverse seek should emit either sound.',
+    'Preserve every intended footstep across a hitch. Cover a loop boundary, a pause, a seek, an exact endpoint and a reverse traversal. Show that each audible cue fires once.',
+    guides + 'markers.md#traverse-an-interval',
+    'Walk the interval',
+  ],
+  caption: [
+    'Access',
+    'What is the player meant to learn?',
+    'Mute the game and try to find the source. Give the caption enough information to act. Check that it cannot reveal an enemy the audio system kept hidden.',
+    'Turn one essential sound into an actionable visual cue with direction and duration. Try it with the sound muted, while turning and during two overlapping events. Check that the caption obeys the same visibility rules.',
+    guides + 'hearing.md#render-and-caption',
+    'Design the cue',
+  ],
+  doorloop: [
+    'Routing',
+    'Is the best route stable?',
+    'Walk a listener across two almost equal paths. Track how often the chosen route changes and how fast the image moves across headphones. Repeat after closing a door.',
+    'Stabilize the apparent source direction near two similar openings. Count route changes during a slow crossing, then close the active route. Measure any delay before the new path takes over.',
+    guides + 'hearing.md#keep-a-loop-stable',
+    'Compare two routes',
+  ],
+  cutcue: [
+    'Replays',
+    'Did we replay the event or just the view?',
+    'Track a contact through two camera cuts and a slow replay. Write down which crossings deserve sound and what happens to audio already playing when the replay starts.',
+    'Match an effect to this retimed camera edit. Mark source time, output frame and audio sample. Test an event exactly at a cut and another one repeated from a different angle.',
+    guides + 'markers.md#match-a-replay-to-a-new-camera-edit',
+    'Map event times',
+  ],
+  expose: [
+    'Photo modes',
+    'Which image owns the press?',
+    'Track one shutter command through aiming, animation and the next draw. Change the zoom in the same tick. Compare the clean file, the last completed view and the reason the shot counted.',
+    'Build a photo mode for my game. Save the last completed draw without the HUD. Test a turn, a blink and a resize at release. Show me the saved image and the exact view used for scoring.',
+    repo + 'studies/reed/shutter.md',
+    'Compare 54 pairs',
+  ],
+  pupil: [
+    'Optics',
+    'What is hiding the subject?',
+    'Place a thin foreground object near the subject. Change focus, then the aperture. Check narrow gaps at the edge of the frame and compare the result at the same field of view.',
+    'Build a focus test for my camera. Put a bright background behind a dark subject and a narrow obstacle near the lens. Compare two apertures with fixed exposure and repeat in portrait orientation.',
+    'reed/bench.html#lens',
+    'Vary the aperture',
+  ],
+  stroke: [
+    'Animation',
+    'Is the motion running backwards?',
+    'Compare the motion cycle with the display interval. Record the sampled phase and the visibility of a landmark. A longer shutter can soften edges while the motion still appears reversed.',
+    'Test a fast repeated motion at three frame rates and on a frame with a hitch. Trace the phase of one visible point. Try a timing change and a shading change separately, then compare the result in motion.',
+    repo + 'studies/reed/cadence.md',
+    'Sample a wingbeat',
+  ],
+  spray: [
+    'Particle motion',
+    'What did the drop inherit?',
+    'Follow one point through contact, release and a sudden camera change. Include the motion of the surface at the attachment. Check depth and drag before increasing the particle count.',
+    'Make this effect separate cleanly from its moving parent. Include rotation at the release point. Freeze the object, move the camera alone and check the particle against the surface on both sides of contact.',
+    'reed/film.html#spray',
+    'Inspect the water',
+  ],
+  join: [
+    'Camera cuts',
+    'Did the camera jump, or did time skip?',
+    'Freeze the subject clock and change only the view. Then replay the edit with the old camera on a shared clock. Inspect motion on either side as well as the cut itself.',
+    'Take the hardest camera transition in this game. Compare a cut and a continuous move on identical simulation frames. Track an eye or a handle through both and check the first moment I can act again.',
+    'reed/film.html#cuts',
+    'Step through three cuts',
+  ],
+  carriers: [
+    'Asset transfer',
+    'Can the shape follow the turn?',
+    'Follow a rigid part with a separate transform. Fit the remaining deformation and compare at times between keys. Check each side and its highlights after importing the file.',
+    'Compare a single moving mesh with a grouped rig. Use the same source poses, a fixed shape budget and fresh sample times. Show the worst tip error and any flipped normals. Measure the file size and try the target reader.',
+    guides + 'carrier.md',
+    'Fit a moving part',
+  ],
   mirror: [
     'Reflection',
     'Does the reflection meet the foot?',
@@ -594,7 +738,8 @@ function openLesson(id, link = false, scroll = true) {
     b.hidden = b.dataset.group !== page.dataset.group
     b.setAttribute('aria-pressed', String(page === b))
   }
-  $('#lesson-frame').src = 'media/' + page.dataset.still + '.webp'
+  $('#lesson-frame').src =
+    (page.dataset.group === 'capture' ? 'reed/stills/' : 'media/') + page.dataset.still + '.webp'
   $('#chapter').textContent = chapter
   $('#place').textContent =
     String(order.indexOf(id) + 1).padStart(2, '0') + ' / ' + String(order.length).padStart(2, '0')
@@ -629,10 +774,11 @@ for (const button of $$('[data-look]'))
       await $('#' + name).decode()
       if (button.getAttribute('aria-pressed') !== 'true') return
       $('#showcase').dataset.mode = name
-      $('#description').textContent =
-        name === 'basic'
-          ? 'Off. Eight rendering effects are disabled. Notice the even light under the train.'
-          : 'On. Look below the wheels, at the finish on the tank and in the water.'
+      $('#description').textContent = {
+        basic: 'Clay. The pale bird still has separate feather edges and shadows. Reeds are in focus.',
+        paint: 'Color. Look for the bright crown and the reflection in the eye. Reeds are still crisp.',
+        studio: 'Lens. Focus stays on the near eye. The reeds soften to green.',
+      }[name]
     } catch {
       if (button.getAttribute('aria-pressed') !== 'true') return
       const shown = $('#showcase').dataset.mode || 'studio'
@@ -723,7 +869,7 @@ modal.onclose = () => {
   video.removeAttribute('src')
   video.load()
 }
-// A scrollable shelf keeps all eight links reachable with touch, keyboard or a pointer.
+// A scrollable shelf keeps the game links reachable with touch, keyboard or a pointer.
 const rail = $('#rail')
 const ends = () => {
   $('#back').setAttribute('aria-disabled', String(rail.scrollLeft < 2))

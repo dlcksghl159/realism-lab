@@ -5,9 +5,9 @@
   font-display: swap;
 }
 @font-face {
-  font-family: Fraunces;
-  src: url(../fonts/fraunces.woff2) format('woff2');
-  font-weight: 100 900;
+  font-family: LabBook;
+  src: url(../fonts/lab-book.woff2) format('woff2');
+  font-weight: 450;
   font-display: swap;
 }
 :root {
@@ -95,7 +95,7 @@ header {
 }
 .brand {
   font:
-    530 clamp(23px, 1.93vw, 32px) Fraunces,
+    530 clamp(23px, 1.93vw, 32px) LabBook,
     Georgia,
     serif;
   letter-spacing: -0.055em;
@@ -306,7 +306,7 @@ footer {
 }
 h1 {
   font:
-    450 clamp(42px, 3.75vw, 72px) / 1.025 Fraunces,
+    450 clamp(42px, 3.75vw, 72px) / 1.025 LabBook,
     Georgia,
     serif;
   letter-spacing: -0.05em;

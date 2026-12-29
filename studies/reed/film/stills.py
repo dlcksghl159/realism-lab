@@ -40,5 +40,13 @@ if __name__ == "__main__":
     parser.add_argument("master", type=Path)
     parser.add_argument("original", type=Path)
     parser.add_argument("dest", type=Path)
+    parser.add_argument("--media", type=Path)
     opt = parser.parse_args()
     write(opt.master, opt.original, opt.dest)
+    if opt.media:
+        opt.media.mkdir(parents=True, exist_ok=True)
+        for name, i, size in [("dive", 2, (960, 540)), ("return", 5, (768, 432))]:
+            picture = frame(opt.master, chapters[i]).resize(
+                size, Image.Resampling.LANCZOS
+            )
+            picture.save(opt.media / (name + ".webp"), quality=93, method=6)

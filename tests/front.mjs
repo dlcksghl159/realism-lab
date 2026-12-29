@@ -42,7 +42,7 @@ try {
   assert.equal(await q('html').getAttribute('lang'), 'en')
   assert.equal(
     new URL(await q('.primary').getAttribute('href'), base).pathname,
-    new URL('line/', base).pathname,
+    new URL('reed/', base).pathname,
   )
   const shot = async (name, fullPage = false) =>
     p.screenshot({
@@ -102,13 +102,21 @@ try {
   await q('[data-look=basic]').click()
   await p.waitForFunction(() => document.getElementById('showcase').dataset.mode === 'basic')
   assert.notDeepEqual(await q('.room').screenshot(), a)
+  const clay = await q('.room').screenshot()
+  await q('[data-look=paint]').click()
+  await p.waitForFunction(() => document.getElementById('showcase').dataset.mode === 'paint')
+  const paint = await q('.room').screenshot()
+  assert.notDeepEqual(paint, clay)
+  assert.notDeepEqual(paint, a)
   await q('[data-look=studio]').click()
+  await p.waitForFunction(() => document.getElementById('showcase').dataset.mode === 'studio')
+  assert.deepEqual(await q('.room').screenshot(), a)
   await q('.watch').click()
   await p.waitForFunction(() => document.querySelector('video').currentTime > 0)
-  assert.ok(Math.abs((await q('video').evaluate((e) => e.duration)) - 1580 / 30) < 0.12)
+  assert.ok(Math.abs((await q('video').evaluate((e) => e.duration)) - 24) < 0.12)
   assert.equal(await q('video track[kind=captions]').count(), 1)
   if ((await q('#cc').getAttribute('aria-pressed')) !== 'true') await q('#cc').click()
-  await p.waitForFunction(() => document.querySelector('video').textTracks[0]?.cues?.length === 16)
+  await p.waitForFunction(() => document.querySelector('video').textTracks[0]?.cues?.length === 10)
   assert(
     await q('video').evaluate((v) =>
       Array.from(v.textTracks[0].cues).every(
@@ -124,11 +132,12 @@ try {
   assert.equal(await q('video').evaluate((e) => e.textTracks[0].mode), 'disabled')
   await q('#cc').click()
   assert.equal(await q('video').evaluate((e) => e.textTracks[0].mode), 'showing')
-  assert.equal(await q('dialog a[href="line/"]').count(), 1)
-  assert.equal(await q('dialog a[href="orchard/"]').count(), 1)
+  assert.equal(await q('dialog a[href="reed/"]').count(), 1)
+  assert.equal(await q('dialog a[href="reed/film.html#cuts"]').count(), 1)
   await p.keyboard.press('Escape')
   await q('dialog').waitFor({ state: 'hidden' })
   assert.deepEqual(await q('.game').evaluateAll((a) => a.map((e) => e.getAttribute('href'))), [
+    'reed/',
     'tea/',
     'line/',
     'pixel/',
@@ -165,7 +174,7 @@ try {
   }
   await p.setViewportSize({ width: 1280, height: 800 })
   const prompts = new Set()
-  assert.equal(await q('[data-topic]').count(), 12)
+  assert.equal(await q('[data-topic]').count(), 15)
   for (const button of await q('[data-page]').all()) {
     const group = await button.getAttribute('data-group')
     if (await button.isHidden()) await q('[data-topic=' + group + ']').click()
@@ -186,12 +195,14 @@ try {
     )
     assert.equal(await p.evaluate(() => navigator.clipboard.readText()), prompt)
   }
-  assert.equal(prompts.size, 72)
+  assert.equal(prompts.size, 90)
   await p.reload()
   await p.waitForFunction(
     () => document.querySelector('[data-page=parry]').getAttribute('aria-pressed') === 'true',
   )
-  assert.equal(await q('#place').innerText(), '72 / 72')
+  assert.equal(await q('#place').innerText(), '90 / 90')
+  for (const url of ['reed/film.html', 'reed/film.html#cuts', 'reed/bench.html#water'])
+    assert.equal(await q('.reed-callout a[href="' + url + '"]').count(), 1)
   for (const url of ['teahouse/', 'teahouse/#order', 'tea/?inspect&compare'])
     assert.equal(await q('.tea-callout a[href=\"' + url + '\"]').count(), 1)
   for (const n of ['frame/', 'look/']) assert.equal(await q('#install a[href="' + n + '"]').count(), 1)
@@ -247,7 +258,7 @@ try {
   assert.deepEqual(errors, [])
   console.log(
     engine +
-      ' 14 widths, 8 games, render switch, 72 prompts, film and captions, both installs and library search',
+      ' 14 widths, 9 games, three rendering passes, 90 prompts, film and captions, both installs and library search',
   )
 } finally {
   await b.close()

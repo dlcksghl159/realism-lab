@@ -6,7 +6,7 @@
     <title>Realism Lab · An open skill for game development</title>
     <meta
       name="description"
-      content="Build and test 2D and 3D games with one open agent skill. Play eight games, compare frames and explore 1,000 research notes."
+      content="Build and test 2D and 3D games with one open agent skill. Play nine games, compare frames and explore 1,000 research notes."
     />
     <meta name="theme-color" content="#10110f" />
     <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/" />
@@ -15,14 +15,14 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:description"
-      content="Play a miniature railway puzzle or run across the rooftops. Bring the controls, camera, UI and lighting tests into your own game."
+      content="Photograph a diving kingfisher, compare three passes on a single shot and use the same camera, controls and UI checks in your own game."
     />
     <meta
       property="og:image"
-      content="https://dlcksghl159.github.io/realism-lab/media/line/realism-lab.jpg"
+      content="https://dlcksghl159.github.io/realism-lab/reed/stills/realism-lab.jpg"
     />
-    <meta property="og:image:width" content="1600" />
-    <meta property="og:image:height" content="800" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="mark.svg" type="image/svg+xml" />
     <script>
@@ -36,7 +36,7 @@
         location.replace('lab.html' + location.search + location.hash)
       }
     </script>
-    <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/lab-display.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="front.css" />
     <script type="module" src="front.js"></script>
@@ -78,21 +78,30 @@
       </div>
     </header>
     <main>
-      <section id="showcase" aria-label="The Orchard Line rendering comparison">
-        <div class="room">
+      <section id="showcase" aria-label="Reedlight material and focus comparison">
+        <div class="room" id="passes">
           <img
             id="studio"
-            src="media/line/cover.webp"
-            width="1600"
-            height="900"
+            src="media/reed/lens.webp"
+            width="1920"
+            height="1080"
             fetchpriority="high"
-            alt="A green steam train crosses a bridge beside an apple orchard."
+            alt="A blue and orange kingfisher with the nearer eye in focus against soft green reeds."
+          />
+          <img
+            id="paint"
+            src="media/reed/color.webp"
+            width="1920"
+            height="1080"
+            fetchpriority="low"
+            alt=""
+            aria-hidden="true"
           />
           <img
             id="basic"
-            src="media/line/base.webp"
-            width="1600"
-            height="900"
+            src="media/reed/clay.webp"
+            width="1920"
+            height="1080"
             fetchpriority="low"
             alt=""
             aria-hidden="true"
@@ -107,29 +116,40 @@
               the controls, camera, UI and lighting.
             </p>
             <div class="row">
-              <a class="primary btn" href="line/"
-                ><svg><use href="#triangle" /></svg>Play The Orchard Line</a
+              <a class="primary btn" href="reed/"
+                ><svg><use href="#triangle" /></svg>Play Reedlight</a
               >
-              <a class="watch" href="orchard/film.mp4"><span>Watch film</span><small>0:53</small></a>
+              <a class="watch" href="reed/reedlight.mp4"><span>Watch film</span><small>0:24</small></a>
             </div>
           </div>
-          <div class="switch" role="group" aria-label="Switch eight rendering effects together">
-            <a class="inspect" href="orchard/"
-              >Eight effects <svg aria-hidden="true"><use href="#out" /></svg
+          <div class="switch" role="group" aria-label="Compare three views of the same shot">
+            <a class="inspect" href="reed/bench.html" aria-label="Compare five changes in the 3D viewer"
+              >Explore <svg aria-hidden="true"><use href="#out" /></svg
             ></a>
             <div>
               <button
                 data-look="basic"
+                aria-controls="passes"
                 aria-pressed="false"
-                aria-label="Show the base render without the eight effects"
+                aria-label="Clay material and a sharp background"
               >
-                Off</button
-              ><button
+                Clay
+              </button>
+              <button
+                data-look="paint"
+                aria-controls="passes"
+                aria-pressed="false"
+                aria-label="Color and feather shading with a sharp background"
+              >
+                Color
+              </button>
+              <button
                 data-look="studio"
+                aria-controls="passes"
                 aria-pressed="true"
-                aria-label="Show the final render with all eight effects"
+                aria-label="Lens focused on the eye with a soft background"
               >
-                On
+                Lens
               </button>
             </div>
           </div>
@@ -139,7 +159,7 @@
       <section id="games" class="frame" aria-labelledby="arcade">
         <div class="section-title">
           <div>
-            <h2 id="arcade">Eight games to play</h2>
+            <h2 id="arcade">Nine games to play</h2>
             <p>Try them in your browser. No install needed.</p>
           </div>
           <div role="group" class="browse" aria-label="Browse games">
@@ -158,6 +178,14 @@
           </div>
         </div>
         <div class="rail" id="rail">
+          <a class="game" href="reed/">
+            <div class="still">
+              <img src="media/reed/return.webp" alt="" width="768" height="432" loading="lazy" />
+              <svg aria-hidden="true"><use href="#triangle" /></svg>
+            </div>
+            <h3>Reedlight</h3>
+            <p>Wildlife photography<i aria-hidden="true"></i>Catch the landing</p>
+          </a>
           <a class="game" href="tea/">
             <div class="still">
               <img src="media/tea/counter.webp" alt="" width="768" height="432" loading="lazy" />
@@ -266,6 +294,11 @@
                 Camera &amp; UI
               </button>
               <button data-topic="world" aria-pressed="false" aria-controls="symptoms">3D world</button>
+              <button data-topic="turn" aria-pressed="false" aria-controls="symptoms">Aim</button>
+              <button data-topic="sound" aria-pressed="false" aria-controls="symptoms">Sound</button>
+              <button data-topic="capture" aria-pressed="false" aria-controls="symptoms">
+                Photography
+              </button>
               <button data-topic="graphics" aria-pressed="false" aria-controls="symptoms">
                 Rendering
               </button>
@@ -631,6 +664,186 @@
                 hidden
               >
                 The skyline loses its shape.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="deadzone"
+                data-group="turn"
+                data-still="court/rigid"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Small diagonals vanish.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="aimzoom"
+                data-group="turn"
+                data-still="moon/focus"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Zoom breaks my aim.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="delta"
+                data-group="turn"
+                data-still="court/courtyard"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A mouse turn depends on FPS.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="pinch"
+                data-group="turn"
+                data-still="moon/clear"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                The pinch drifts off target.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="catchup"
+                data-group="turn"
+                data-still="route/relay"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                One hitch swings the camera.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="railaim"
+                data-group="turn"
+                data-still="line/arrival"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                The stick drifts off a ledge.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="doorway"
+                data-group="sound"
+                data-still="moon/desk"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Sound points through a wall.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="sync"
+                data-group="sound"
+                data-still="reed/dive"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A splash sounds early.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="cue"
+                data-group="sound"
+                data-still="court/point"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A footstep disappears.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="caption"
+                data-group="sound"
+                data-still="moon/owl"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                The cue needs a caption.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="doorloop"
+                data-group="sound"
+                data-still="moon/chain"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A hum switches sides.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="cutcue"
+                data-group="sound"
+                data-still="reed/return"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A sound repeats at a cut.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="expose"
+                data-group="capture"
+                data-still="shot-2"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Save the shot I saw.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="pupil"
+                data-group="capture"
+                data-still="shot-1"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                Keep the subject in focus.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="stroke"
+                data-group="capture"
+                data-still="shot-5"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A wing seems to stop.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="spray"
+                data-group="capture"
+                data-still="shot-4"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                A drop sticks in midair.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="join"
+                data-group="capture"
+                data-still="shot-3"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                The edit jumps.<svg><use href="#next" /></svg>
+              </button>
+              <button
+                data-page="carriers"
+                data-group="capture"
+                data-still="shot-6"
+                aria-pressed="false"
+                aria-controls="recipe"
+                hidden
+              >
+                The model folds on export.<svg><use href="#next" /></svg>
               </button>
               <button
                 data-page="mirror"
@@ -1009,7 +1222,7 @@
           </div>
           <article aria-live="polite" id="recipe">
             <div class="recipe-title">
-              <span id="chapter">Controls</span><span id="place">19 / 72</span>
+              <span id="chapter">Controls</span><span id="place">19 / 90</span>
             </div>
             <h3 id="question">Where did the press go?</h3>
             <p id="answer">
@@ -1053,6 +1266,32 @@
             >Graphics lab <svg><use href="#next" /></svg
           ></a>
         </div>
+        <article class="bench-callout reed-callout">
+          <a href="reed/film.html" class="thumbnail">
+            <img
+              src="media/reed/dive.webp"
+              width="960"
+              height="540"
+              loading="lazy"
+              alt="A kingfisher dives toward the pond with its wings swept back."
+            />
+            <svg aria-hidden="true"><use href="#triangle" /></svg>
+          </a>
+          <div>
+            <span>Reedlight &nbsp; / &nbsp; Film and camera study</span>
+            <h3>Follow the dive</h3>
+            <p>
+              Stop the flight just above the water. Step through the same cut with two cameras. Then
+              follow one drop from the pond into the air.
+            </p>
+            <div>
+              <a class="text-link" href="reed/film.html#cuts"
+                >Step through the edit <svg aria-hidden="true"><use href="#next" /></svg
+              ></a>
+              <a class="text-link" href="reed/bench.html#water">Move the reflection</a>
+            </div>
+          </div>
+        </article>
         <article class="bench-callout tea-callout">
           <a href="teahouse/" class="thumbnail">
             <img
@@ -1500,7 +1739,7 @@
           <p>
             One small folder includes the field notes and local tests. The games stay here. Explore all
             <a href="https://github.com/dlcksghl159/realism-lab/tree/main/skills/realism-lab/references"
-              >54 guides online</a
+              >59 guides online</a
             >. The two offline tools open in your browser. Try <a href="look/">Stick Check</a> for
             controls or <a href="frame/">Frame Check</a>
             for screenshots.
@@ -1545,9 +1784,9 @@
         >GitHub <svg><use href="#out" /></svg
       ></a>
     </footer>
-    <dialog aria-label="The Orchard Line film">
+    <dialog aria-label="Reedlight film">
       <div>
-        <strong>The Orchard Line</strong
+        <strong>Reedlight</strong
         ><button id="cc" aria-label="English captions" aria-pressed="false" hidden>CC</button
         ><button id="dismiss" aria-label="Close film">×</button>
       </div>
@@ -1555,18 +1794,18 @@
         controls
         playsinline
         preload="none"
-        aria-label="Follow a tiny train through the orchard, play a move and compare four lighting changes."
-        poster="orchard/crossing.webp"
+        aria-label="A kingfisher leaves its perch, dives into the pond and returns in six shots."
+        poster="reed/stills/shot-1.webp"
       >
-        <track kind="captions" srclang="en" default src="orchard/film.vtt" label="English" />
+        <track kind="captions" srclang="en" default src="reed/reedlight.vtt" label="English" />
       </video>
       <p id="problem" role="status" hidden>
-        <a class="text-link" href="orchard/#film">Open the film and transcript ↗</a>
+        <a class="text-link" href="reed/film.html#description">Open the film and transcript ↗</a>
       </p>
       <div>
-        <a class="text-link" href="orchard/">Compare the frames</a
-        ><a class="text-link" href="line/"
-          >Play it <svg><use href="#next" /></svg
+        <a class="text-link" href="reed/film.html#cuts">Compare the frames</a
+        ><a class="text-link" href="reed/"
+          >Play Reedlight <svg><use href="#next" /></svg
         ></a>
       </div>
     </dialog>

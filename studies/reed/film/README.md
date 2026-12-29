@@ -92,7 +92,7 @@ For the film and the matched water crops, use the default full resolution. `--le
 ```sh
 node studies/reed/film/shoot.mjs --d3d11 --out=print
 node studies/reed/film/shoot.mjs --d3d11 --legacy --start=600 --end=822 --out=original
-python studies/reed/film/stills.py print original stills
+python studies/reed/film/stills.py print original stills --media thumbnails
 node studies/reed/film/mix.mjs reedlight.wav
 python studies/reed/film/delivery.py print reedlight.wav reedlight.mp4 --crf 16 --tables edition
 ```

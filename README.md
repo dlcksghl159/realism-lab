@@ -51,7 +51,7 @@ Let me see the landing before I jump and retry from the last mailbox.
 Replay a late jump at two frame rates. Show me where the press went.
 ```
 
-Take over [the courier’s run](https://dlcksghl159.github.io/realism-lab/pixel/?watch), compare [four camera rules](https://dlcksghl159.github.io/realism-lab/pixel/#study) or pick one of [72 starting prompts](https://dlcksghl159.github.io/realism-lab/#guide). For an existing game, describe the failure in your own words and include the shortest way to reproduce it.
+Take over [the courier’s run](https://dlcksghl159.github.io/realism-lab/pixel/?watch), compare [four camera rules](https://dlcksghl159.github.io/realism-lab/pixel/#study) or pick one of [90 starting prompts](https://dlcksghl159.github.io/realism-lab/#guide). For an existing game, describe the failure in your own words and include the shortest way to reproduce it.
 
 ## One bird, three passes
 

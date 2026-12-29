@@ -5,17 +5,17 @@
   font-weight: 400 700;
 }
 @font-face {
-  font-family: Fraunces;
-  src: url(../fonts/fraunces.woff2) format('woff2');
+  font-family: LabBook;
+  src: url(../fonts/lab-book.woff2) format('woff2');
   font-display: swap;
-  font-weight: 100 900;
+  font-weight: 450;
 }
 :root {
   --paper: #fbf7e9;
   --ink: #163834;
   --honey: #ffd382;
   --mist: #f5ffe6b5;
-  --serif: Fraunces, Georgia, serif;
+  --serif: LabBook, Georgia, serif;
   --sans: Instrument, Arial, sans-serif;
   --mono: ui-monospace, 'Courier New', monospace;
   --x: clamp(20px, 3.35vw, 77px);
