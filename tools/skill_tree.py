@@ -33,7 +33,7 @@ def leaf(mode, kind, sha, name):
 def about(release, rev, digest):
     return f"""# Realism Lab
 
-One skill for building and testing 2D and 3D games. This branch contains the installable files for [{release}]({BASE}/releases/tag/{release}).
+An agent skill for game graphics, controls and player experience in 2D and 3D. This branch contains the installable files for [{release}]({BASE}/releases/tag/{release}).
 
 [Read the skill](skills/realism-lab/SKILL.md) · [Play the examples](https://dlcksghl159.github.io/realism-lab/) · [Installation and other agents]({BASE}#install) · [Full source]({BASE}/tree/{rev})
 

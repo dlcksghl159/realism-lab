@@ -54,6 +54,7 @@ CONTENTS = (
     "references/platforms.md",
     "references/play.md",
     "references/playtest.md",
+    "references/polish.md",
     "references/pouring.md",
     "references/release.md",
     "references/replay.md",
