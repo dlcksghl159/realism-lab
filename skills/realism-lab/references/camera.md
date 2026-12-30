@@ -189,3 +189,13 @@ For one continuous picture, freeze both uncropped projections, the split and the
 - **Check sampling independently.** Move a thin stripe a fraction of a pixel. Compare coverage at several phases and extend the scan beyond both sides of the join. A missing center and a missed sample need different remedies.
 
 In our [matched 2D and 3D example](https://github.com/dlcksghl159/realism-lab/tree/main/studies/shared-view/), a hard cut lost 48 of 161 near centers and repeated 48 far centers. A wider continuous camera avoided the gaps and still missed some thin stripes. See [a fixed-width solution and its limit](https://github.com/dlcksghl159/realism-lab/tree/main/studies/shared-view/edges.md) before increasing the blend width.
+
+## One camera, two commands
+
+A player holds right as the shared view turns. Their partner presses right after the turn. Draw both expected paths before changing the controls. A trail may ask the first player to keep the old direction. A cursor may need to keep crossing the screen to the right. These give different targets.
+
+1. Record the input owner, command start, current stick, camera basis and resolved direction for each person. On a rotating map use the map axes. On a floor project the chosen basis onto the surface. Handle a nearly vertical view explicitly.
+2. With both starts marked, try each player alone. Then replay both, swap who starts and repeat without a camera turn. Measure arrivals per player and per pair. Project the actual steps through the final lens too. Perspective can reverse a small horizontal motion near an edge.
+3. For a held trail command, try keeping a basis per player until release. Define what counts as a new command after stick drift, a cut or a large deliberate turn. For screen-relative motion, test live updates instead. Offer a controllable alternative when automatic turns interfere.
+
+In a [two-courier model](https://github.com/dlcksghl159/realism-lab/tree/main/studies/player-questions/), averaging two directions improved joint arrivals from 8 to 24 of 112 while losing 72 individual arrivals. Retaining each starting direction worked for both trail gates every time and only eight times for the new screen directions. Verify the intended reading with both players.

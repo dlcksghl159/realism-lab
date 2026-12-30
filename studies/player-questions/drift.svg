@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1112 404" width="1112" height="404" role="img" aria-labelledby="title desc">
+  <title id="title">A held right input can drift left in perspective</title>
+  <desc id="desc">After an 87.2 degree turn, both chart traces advance 4.88 pixels horizontally. On the 3D floor the first moves 16.44 pixels right and the second moves 6.15 pixels left.</desc>
+  <rect width="1112" height="404" fill="#f0f5f2"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="28" y="44" font-size="31" font-weight="bold" fill="#142e47" text-anchor="start">A held right input can drift left in perspective</text>
+    <text x="28" y="78" font-size="20" font-weight="normal" fill="#395166" text-anchor="start">The same five-unit step after an 87.2° turn. Starts aligned, both axes at the same scale.</text>
+    <rect x="24" y="103" width="524" height="280" rx="12" fill="#ffffff" stroke="#cedbdc"/>
+    <text x="44" y="138" font-size="23" font-weight="bold" fill="#142e47" text-anchor="start">2D chart</text>
+    <line x1="44" y1="157" x2="528" y2="157" stroke="#cedbdc" stroke-width="2" stroke-linecap="round"/>
+    <line x1="93" y1="174" x2="93" y2="363" stroke="#738594" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+    <line x1="93" y1="192" x2="100.07" y2="336.83" stroke="#006858" stroke-width="5" stroke-linecap="round"/>
+    <line x1="91.49" y1="325.23" x2="100.07" y2="336.83" stroke="#006858" stroke-width="5" stroke-linecap="round"/>
+    <line x1="107.47" y1="324.45" x2="100.07" y2="336.83" stroke="#006858" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="93" cy="192" r="6" fill="#ffffff" stroke="#142e47" stroke-width="4"/>
+    <text x="149" y="228" font-size="19" font-weight="normal" fill="#395166" text-anchor="start">z = +7</text>
+    <text x="149" y="265" font-size="25" font-weight="bold" fill="#006858" text-anchor="start">+4.88 px</text>
+    <text x="149" y="292" font-size="18" font-weight="normal" fill="#395166" text-anchor="start">horizontal</text>
+    <line x1="340" y1="174" x2="340" y2="363" stroke="#738594" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+    <line x1="340" y1="192" x2="347.07" y2="336.83" stroke="#006858" stroke-width="5" stroke-linecap="round"/>
+    <line x1="338.49" y1="325.23" x2="347.07" y2="336.83" stroke="#006858" stroke-width="5" stroke-linecap="round"/>
+    <line x1="354.47" y1="324.45" x2="347.07" y2="336.83" stroke="#006858" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="340" cy="192" r="6" fill="#ffffff" stroke="#142e47" stroke-width="4"/>
+    <text x="396" y="228" font-size="19" font-weight="normal" fill="#395166" text-anchor="start">z = −7</text>
+    <text x="396" y="265" font-size="25" font-weight="bold" fill="#006858" text-anchor="start">+4.88 px</text>
+    <text x="396" y="292" font-size="18" font-weight="normal" fill="#395166" text-anchor="start">horizontal</text>
+    <rect x="564" y="103" width="524" height="280" rx="12" fill="#ffffff" stroke="#cedbdc"/>
+    <text x="584" y="138" font-size="23" font-weight="bold" fill="#142e47" text-anchor="start">3D floor</text>
+    <line x1="584" y1="157" x2="1068" y2="157" stroke="#cedbdc" stroke-width="2" stroke-linecap="round"/>
+    <line x1="633" y1="174" x2="633" y2="363" stroke="#738594" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+    <line x1="633" y1="192" x2="656.84" y2="315.92" stroke="#006858" stroke-width="5" stroke-linecap="round"/>
+    <line x1="646.72" y1="305.65" x2="656.84" y2="315.92" stroke="#006858" stroke-width="5" stroke-linecap="round"/>
+    <line x1="662.43" y1="302.63" x2="656.84" y2="315.92" stroke="#006858" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="633" cy="192" r="6" fill="#ffffff" stroke="#142e47" stroke-width="4"/>
+    <text x="689" y="228" font-size="19" font-weight="normal" fill="#395166" text-anchor="start">z = +7</text>
+    <text x="689" y="265" font-size="25" font-weight="bold" fill="#006858" text-anchor="start">+16.44 px</text>
+    <text x="689" y="292" font-size="18" font-weight="normal" fill="#395166" text-anchor="start">horizontal</text>
+    <line x1="880" y1="174" x2="880" y2="363" stroke="#738594" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+    <line x1="880" y1="192" x2="871.09" y2="318.59" stroke="#ac351e" stroke-width="5" stroke-linecap="round"/>
+    <line x1="863.95" y1="306.06" x2="871.09" y2="318.59" stroke="#ac351e" stroke-width="5" stroke-linecap="round"/>
+    <line x1="879.91" y1="307.18" x2="871.09" y2="318.59" stroke="#ac351e" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="880" cy="192" r="6" fill="#ffffff" stroke="#142e47" stroke-width="4"/>
+    <text x="936" y="228" font-size="19" font-weight="normal" fill="#395166" text-anchor="start">z = −7</text>
+    <text x="936" y="265" font-size="25" font-weight="bold" fill="#ac351e" text-anchor="start">−6.15 px</text>
+    <text x="936" y="292" font-size="18" font-weight="normal" fill="#395166" text-anchor="start">horizontal</text>
+  </g>
+</svg>

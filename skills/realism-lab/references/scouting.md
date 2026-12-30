@@ -41,13 +41,16 @@ For a substantial survey, [Wohlin’s search procedure](https://www.wohlin.eu/ea
 
 The editorial rubric above is a starting point. Compare its choices with what a small review of the actual build would have suggested. If a distant source has no bearing on a design or diagnostic choice, set it aside.
 
-## Three ways a search changed the test
+## How the search changed the test
 
 | Search failure | New experiment | What could still go wrong |
 | --- | --- | --- |
 | Adding a term in a translated edition often [changed the reading list](https://github.com/dlcksghl159/realism-lab/tree/main/studies/parallax-search/), rarely the leading topic. | One disagreement led to a [truncated list of hits](selection.md#when-a-hit-list-fills-up). | Translators may make implicit information explicit. Try an independent description before crediting the language. |
 | A topic label found little about two people sharing the screen. Searching [how two views join](https://github.com/dlcksghl159/realism-lab/tree/main/studies/shared-view/selection.md) found a camera technique. | [Check three depths across the seam](camera.md#when-two-views-meet). | One source supplied the method. A different game can want two copies of the same marker. |
 | A game tag assigned every usable item in a [signal table](https://github.com/dlcksghl159/realism-lab/tree/main/studies/dissent/) to lighting. The table placed alternatives side by side. | [Find the frame that distinguishes two loops](clarity.md#when-the-second-glimpse-repeats-the-first). | Alphabetical order may have no such meaning. One differing frame is weak evidence about a player. |
+| A [release note](https://github.com/dlcksghl159/realism-lab/tree/main/studies/patch-notes/) matched “reflection”. Two bullets later a fix about targeting escaped every topic rule. | [Trace the next two presses](selection.md#cycle-through-every-choice), including tied positions. | One discussion can cover five controls. Count distinct tests as well as reports. |
+| [A player group](https://github.com/dlcksghl159/realism-lab/tree/main/studies/player-questions/) valued a feature for one role and described confusion about it elsewhere. | [Replay a held direction with a new partner command](camera.md#one-camera-two-commands). | Summaries sometimes keep both clues. Check across sections before collecting a longer review. |
+| [Printing research](https://github.com/dlcksghl159/realism-lab/tree/main/studies/print-screen/route.md) shifted the question from a single mask to where several masks overlap. | [Check the third layer](layers.md#when-the-third-layer-disappears) at the next viewing distance. | Ink and depth rejection combine differently. Predict the expected contribution of each surface in the game first. |
 
 ## Leave a decision another person can challenge
 

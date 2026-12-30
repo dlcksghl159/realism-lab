@@ -5,6 +5,9 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
 | [How do we choose the next study?](../skills/realism-lab/references/scouting.md) | A decision, an alternative and a control to keep | Use a different search route. Check which decision changed and why. |
+| [Who gets to keep going right?](player-questions/) | Two German group reports, seven questions and [112 paired replays](player-questions/results.md) | Let a new partner move after the view turns. Judge the same stick against two promises. |
+| [How can three screens erase a moth?](print-screen/) | A print problem, [eight joint states](print-screen/method.md) and a projected cutout | Keep every pair correct. Change the distance to the third layer. |
+| [What does the second press give away?](patch-notes/) | [267 change items](patch-notes/counts.md) in eight releases and a scanner with four posts | Keep the defaults and the destination counts. Compare each route in order. |
 | [Would a translated word change the next test?](parallax-search/) | 500 held-out exercises in nine editions, paired orders and a [locked cabinet](parallax-search/cabinet.md) | Change one word. Then check which taps escaped through a lock. |
 | [Does a landmark survive two cameras?](shared-view/) | Matched 2D and 3D maps, [camera width](shared-view/edges.md) and [thin stripes](shared-view/sampling.md) | Cross the join on three layers. Count copies before checking pixel coverage. |
 | [What did the second window show?](dissent/) | A signal table, 78 pairs, a game cart and 121 window spacings | Move closer. Check which single frame distinguishes the loops. |

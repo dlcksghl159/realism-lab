@@ -94,3 +94,13 @@ A button behind glass is visible. Decoration lets a tap continue. A metal band m
 4. Count intended actions, blank presses and actions through the band separately. Repeat the same address in a flat view and from an oblique camera. Compare [visible IDs](visible.md) with physics candidates at the same time.
 
 In a [synthetic cabinet](https://github.com/dlcksghl159/realism-lab/tree/main/studies/parallax-search/cabinet.md), saving two records raised correct results from 55.79% to 69.52% and raised activations through a blocker from 17.39% to 27.39% of blocked taps. The calculation gives every delivery order the same weight. Check the actual engine, version and overflow contract before using this diagnosis.
+
+## Cycle through every choice
+
+Try this for a targeting reticle, stacked map pins or overlapping text labels. Write down what the player may learn before an inspection. Hold the public scene still and vary one hidden trait. Keep default selection, order of traversal and details after inspection as separate decisions.
+
+- Start with every visible ID in turn. Compare the ordered IDs reached with Next and Previous until the loop closes. Include the **second press**. Totals pooled over all starts can hide swaps.
+- Force a tie in the actual ranking key. Project two objects into the same column, or round two distances to the same displayed value. A stable sort can preserve a previous priority that the UI was meant to conceal. Break the tie with an intentional public order. Review labels, focus speech and animation at the same time.
+- Pan between presses. If the player needs to visit every option once, try preserving the list during one cycle and handling new or missing targets explicitly. If they expect the current spatial neighbour, test a new order on each move. Check for skips and repeated visits in both cases.
+
+In our [original scanner](https://github.com/dlcksghl159/realism-lab/tree/main/studies/patch-notes/drill.md), the same four choices and default gave different routes in 432 of 1,539 paired views. Try both [a frozen and a moving camera](https://github.com/dlcksghl159/realism-lab/tree/main/studies/patch-notes/drill.md#when-the-camera-moves) before choosing the rule.

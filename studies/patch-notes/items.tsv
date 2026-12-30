@@ -1,0 +1,268 @@
+release	line	end	refs	tags	test	alternative	repair	reading
+B14	12	12	-	-	A	-	-	Try to attack a confused ally and then decline
+B14	13	13	-	field	X	-	Y	Ability inheritance depends on where a creature dies
+B14	14	14	-	-	X	-	-	Reach of an ally’s attack
+B14	15	15	-	-	X	-	-	Weapon reach around a corner
+B14	16	16	-	-	X	-	-	Enemy splitting rule
+B14	17	17	-	-	X	-	-	Which form returns after revival
+B14	18	18	-	-	A	X	-	Try aiming as a submerged captor surfaces
+B14	19	24	-	reach	A	R	-	Open the achievement list and compare both outcome flags
+B14	25	25	-	-	X	-	-	Order of same-turn stat changes
+B14	26	26	-	field	X	-	Y	Terrain classification in movement
+B14	27	27	-	-	X	-	-	Eligibility of summoned creatures
+B14	28	28	-	-	X	-	-	AI decision to negate an effect
+B14	29	29	-	-	X	-	-	Progress rule for identifying a weapon
+B14	30	30	-	-	R	-	-	Check the arrival message against the object underfoot
+B14	31	31	-	field	X	-	Y	Item drift through barriers
+B14	32	32	-	-	X	-	Y	Effect at world boundary
+B14	36	36	-	-	A	R	-	Reach the statistics screen and inspect the first recorded game
+B14	37	37	-	lighting	A	-	-	Cycle past a target known to be unaffected
+B14	38	38	-	-	A	-	-	Aim a known tool at a fixed obstacle
+B14	39	39	-	-	A	R	Y	Compare target choices before identifying a tool
+B14	40	40	-	-	R	-	-	Read the enemy panel before and after learning an ability
+B14	41	41	-	-	R	-	-	Change the carried tools and recheck the enemy panel
+B14	42	42	-	-	R	-	-	Compare a combat notice with the side panel
+B14	43	43	-	-	R	S	Y	Compare the blocking door with the cell on screen
+B14	44	44	-	-	R	-	Y	Inspect the item list for a tool usable on allies
+B14	45	45	-	-	R	-	-	Compare the side panel and cell details under the avatar
+B14	46	46	-	-	R	-	-	Restrict available space and reread a cell
+B14	47	47	-	-	R	-	-	Verify the stated wear exception for the matching weapon
+B14	48	48	-	-	R	-	-	Look for a distinction between possible and certain reflection
+B14	49	49	-	timing	S	-	-	Time the action animation in two contexts
+B14	50	50	-	-	R	-	-	Compare the full inventory notice with surrounding text
+B14p	1	1	-	-	X	-	Y	Omitted entry in a generated catalog
+B14p	2	2	-	-	X	-	Y	Terminal build repair
+P24f	47	47	5625	-	X	-	-	System authoring tool
+P24f	48	48	5613	-	X	-	-	Model inspection tool
+P24f	49	49	5561	-	A	-	-	Alter the start conditions in the new game menu
+P24f	50	50	5706	-	X	A	-	Save recovery specified without a menu action
+P24f	51	51	5634	sequence	A	-	Y	Filter existing saves and try a failing entry
+P24f	52	52	5632	-	R	-	-	Check the color used for a ship comparison
+P24f	53	53	5592	-	X	-	-	Generation of heavy worlds
+P24f	54	54	5537	-	S	-	-	Compare generated faces for stray elements
+P24f	55	55	5619	-	A	X	-	Try a manual approach to a station
+P24f	56	56	5704	-	S	-	-	Inspect the same station facade under two angles
+P24f	57	57	5617	-	S	-	-	Compare the lit and dark edges of an atmosphere
+P24f	58	58	5708	-	S	-	-	Follow the ring surface through planetary shadow
+P24f	59	59	5666	-	X	R	-	Journal change unspecified in this item
+P24f	60	60	5727	-	S	-	-	Listen for a change in the soundtrack
+P24f	63	63	5652	sequence	A	-	-	Double-click one saved game
+P24f	64	64	5600	camera	R	-	-	Match the view icon to the active camera
+P24f	65	65	5593	hands	X	A	-	Unclear who can refuse the sale
+P24f	66	66	5589	-	A	-	-	Search by a word that appears only in the title
+P24f	67	67	5588	-	R	-	-	Compare equipment requirements with the mission copy
+P24f	68	68	5635	soft	X	-	Y	Component and property repair with no stated display test
+P24f	69	69	5707	-	X	-	-	Mission timing model
+P24f	70	70	5647	-	X	-	Y	Rule on AI travel
+P24f	71	71	5622	-	X	-	-	System generation
+P24f	72	72	5674	sequence	A	-	-	Try removing a save from the list
+P24f	73	73	5540	filter	R	S	-	Compare the icon at two overview scales
+P24f	74	74	5715	contrast	R	-	-	Compare market differences under alternate color perception
+P24f	75	75	5721	sequence	X	A	-	Saved route persistence without an explicit recovery action
+P24f	80	80	5686	-	X	-	Y	Installer layout
+P24f	81	81	5658	-	X	-	Y	Physical quantity in an editor
+P24f	82	82	5668	-	X	-	Y	Internal assertion
+P24f	83	83	5665	-	X	-	Y	Missing body during a query
+P24f	84	84	5657	-	X	-	Y	Serialized component state
+P24f	85	85	5642	-	A	-	-	Send a scroll while inspecting a character
+P24f	86	86	5649	-	X	-	Y	Distribution build
+P24f	87	87	5631	-	S	X	Y	Check cockpit attachment as the view moves
+P24f	88	88	5633	-	X	-	Y	Market state reset
+P24f	89	89	5609	-	X	-	-	Fuel gathering change unspecified
+P24f	90	90	5577	-	X	-	Y	Scan state lost on resume
+P24f	91	91	5534	sequence	X	-	Y	Resource persistence
+P24f	92	92	5557	-	R	-	Y	Load cargo and compare both displayed quantities
+P24f	93	93	5640	-	X	-	Y	Repair window assertion without an input test
+P24f	94	94	5641	-	R	-	-	Compare the crew command captions
+P24f	95	95	5592	-	X	-	Y	Planet parameter relationship
+P24f	96	96	5645	-	S	-	Y	Listen after leaving play and returning to the menu
+P24f	97	97	5646	motion	A	X	Y	Compare simulation speed before pause and after resume
+P24f	98	98	5625	-	X	-	Y	Population-dependent facility generation
+P24f	99	99	5625	-	X	-	Y	Distribution of generated facilities
+P24f	100	100	5627	-	A	-	-	Send only horizontal wheel movement
+P24f	101	101	5628,5630	-	A	-	Y	Alternate two opposite adjustment buttons near a rounding boundary
+P24f	102	102	5612	-	X	-	Y	No specific outcome named after refactoring
+P24f	103	103	5597	-	X	-	Y	Developer console exit
+P24f	104	104	5590	-	R	-	-	Hover two related systems and compare help text
+P24f	105	105	5569	-	X	-	Y	Numeric fault after extended flight
+P24f	106	106	5580	-	X	-	Y	Ship mass
+P24f	107	107	5558	-	X	-	Y	Appearance distribution rather than a specified rendering problem
+P24f	108	108	5551	-	X	-	Y	Missing reference body
+P24f	109	109	5564	motion	X	-	Y	Simulation crash on arrival
+P24f	110	110	5531	-	A	R	Y	Try setting a destination from the rescue task
+P24f	111	111	5481	timing	X	-	Y	Route planner collision risk
+P24f	112	112	5692	sequence	X	-	-	File reader alignment
+P24f	113	113	5660	depth	S	-	-	Compare exported screen backgrounds
+P24f	114	114	5717	-	X	-	Y	Startup assertion
+P24f	115	115	5724	-	X	-	Y	Mission completion rule
+P24f	116	116	5720	contact	X	-	Y	Station collision condition
+P24f	117	117	5725	-	X	-	Y	Planner fault without a stated interaction
+P24f	118	118	5728	-	S	X	Y	Compare the planet limb in two systems
+P24f	119	119	5694	-	X	-	Y	Rendering implementation with no visible symptom given
+P24f	120	120	5730	timing	X	-	Y	Mission state survived a new game
+P24f	121	121	5729	-	X	-	Y	Viewer utility
+P24f	122	122	5729	-	R	-	Y	Compare displayed position just before and after orbit entry
+P24f	123	123	5729	-	X	-	Y	Build configuration
+P24m	17	17	5772	-	X	-	-	Editor startup
+P24m	18	18	5779	-	X	-	-	Editor resizing
+P24m	21	21	5767	-	X	A	Y	Timing of weapon contact with a moving body
+P24m	22	22	5783	-	X	-	Y	Accumulation of simulated traders
+P24m	23	23	5756	-	R	-	-	Check units for a short mission and a long one
+P24m	24	24	5787	-	X	-	Y	Editor changes
+P24m	25	25	5766	-	X	S	-	Inclusion of atmospheres in authored systems
+P24m	26	26	5782	-	S	-	Y	Rotate the two repaired craft
+P24m	27	27	5785	contact	X	-	-	Collision geometry
+P24m	28	28	5758	-	S	-	Y	Inspect the generated star field
+P24m	29	29	5743	-	X	-	Y	Executable location
+P24m	30	30	5754	-	X	R	Y	Missing value in an advert without a stated display symptom
+P24m	31	31	5769	-	X	-	Y	Script argument in an authored system
+P24m	32	32	5768	-	X	A	Y	Crash while deleting an entry
+P24m	33	33	5778	-	X	-	Y	Crash with a sparse field
+P24m	34	34	5780	-	R	-	Y	Proofread English interface strings
+P24m	35	35	5127	-	X	A	Y	Stalled docking sequence
+P24m	36	36	5795	-	A	-	-	Compare an axis at zero with a nonzero value
+P24m	37	37	5793	-	X	-	Y	Generated port location
+P24m	38	38	5792	sequence	X	-	Y	Imported editor parameters
+P24m	39	39	5744	-	X	-	Y	Generated city location
+P24m	40	40	5770,5794	-	S	-	Y	Check the direction of trails while jumping
+P24m	41	41	5764,5794	-	X	-	Y	Orbital model
+P24m	42	42	5784,5794	-	X	-	Y	Market rule
+P24m	43	43	5796	contact	X	-	-	Collision mesh
+P24m	46	46	5749	-	X	-	-	Packaging documentation
+P24m	47	47	5737	-	X	-	-	Authoring documentation
+P24m	48	48	5733	-	X	-	Y	Build automation
+P24m	49	49	5759	-	X	-	Y	Dependency and data format
+P24m	50	50	5761	-	X	-	Y	Link repair outside play
+P24m	51	51	5773	-	X	-	Y	Script library
+P24m	52	52	5781	-	X	-	-	Build pipeline
+P24m	53	53	5763	-	X	-	-	Recovery reader
+P24m	54	54	5774	-	X	-	-	Object serialization
+P24j	10	10	5798	-	X	A	Y	Save format compatibility
+P24j	11	11	5812	motion	S	-	Y	Listen immediately after mouse steering
+P24j	12	12	5852	locale	R	-	Y	Substitute a value into a translated message
+P24j	13	13	5841	-	X	-	-	Mission conditions
+P24j	14	14	5843	-	X	R	Y	Menu error in transit without a stated output
+P24j	15	15	5801	-	X	-	Y	Saved position
+P24j	16	16	5818	-	R	-	-	Compare a rescue advert with the specified distance
+P24j	17	17	5802	-	A	R	Y	Try each speed control where the faces meet
+P24j	18	18	5859	-	X	-	Y	Market dynamics
+P24j	19	19	5846	locale	R	-	-	Check the order of goods after changing language
+P24j	20	20	5858	-	X	-	Y	Authored systems without stars
+P24j	21	21	5856	-	X	-	Y	Item availability
+P24j	22	22	5842	-	R	-	Y	Compare visible ship identities against the label set
+P24j	23	23	5834	-	S	-	Y	Trace the cockpit joints at two angles
+P24j	24	24	5835	-	S	-	Y	Find extra geometry along the hull
+P24j	25	25	5814	timing	S	-	Y	Advance the landing animation frame by frame
+P24j	26	26	5816	-	S	-	Y	Inspect the patrol ship surface
+P24j	27	27	5855	-	X	R	Y	Could be an internal name or a displayed identifier
+P24j	28	28	5847	-	X	-	Y	Launch shortcut
+P24j	29	29	5850	-	X	-	Y	Windows packaging
+P24j	32	32	5833	-	X	-	Y	Missing include
+P24j	33	33	5810	-	X	-	-	Toolchain documentation
+P24j	34	34	5827	-	X	-	-	Platform headers
+P24j	35	35	5828	-	X	-	-	Standard library headers
+P24j	36	36	5808	-	X	-	-	Dependency installation
+P24j	37	37	5817	-	X	-	-	Window system support without a specific display test
+B12	8	9	-	-	A	X	-	Open the creation command in the optional mode
+B12	10	11	-	-	R	-	Y	Compare message order with the order of events
+B12	12	13	-	-	A	X	Y	Aim past an obstacle and inspect the path
+B12	14	15	-	-	A	X	-	Run automatic exploration beside a reserved object
+B12	16	17	-	-	R	-	-	Compare two visually similar statues and their descriptions
+B12	18	19	-	-	R	-	-	Distinguish the two exit labels without using them
+B12	20	21	-	sprites	A	R	-	Approach a covered drop and check for a decision
+B12	22	23	-	-	A	-	-	Try opening a recording in play and from the title menu
+B12	24	25	-	-	X	-	-	Command-line file generation
+B13	10	11	-	-	X	-	-	New variant without a specific action in this item
+B13	12	13	-	-	X	A	-	Menu redesign unspecified
+B13	14	15	-	-	X	-	-	Scoring rule
+B13	16	17	-	-	X	A	-	Attack eligibility in a special perception mode
+B13	18	19	-	-	X	-	-	Interaction between vault access and terrain damage
+B13	20	21	-	-	A	X	-	Run automatic exploration with protective gear still unknown
+B13	22	23	-	-	X	-	-	Trap activation
+B13	24	25	-	-	X	-	-	Valid landing cells
+B13	26	27	-	-	X	-	Y	Bonus computation
+B13	28	29	-	-	X	-	Y	Enchantment arithmetic
+B13	30	31	-	-	R	-	-	Read the weapon multiplier
+B13	32	33	-	-	X	-	-	Command-line playback
+B13	34	35	-	-	A	X	Y	Accept the default value in an optional mode
+B13	36	37	-	-	X	-	Y	Version number in an exported catalog
+P23	31	31	5462	-	S	X	-	Inspect a new hull in profile
+P23	32	32	5373	-	S	-	-	Check both seats in the cockpit view
+P23	33	33	5368	-	S	-	-	Compare the default cockpit at near and far zoom
+P23	34	34	5370	-	S	-	-	Inspect the bespoke pilot view
+P23	35	35	5474	timing	X	-	-	Trade rule
+P23	36	36	5433	-	X	-	-	Mission content
+P23	37	37	5474	-	X	-	-	Price model
+P23	38	38	5431	-	R	-	-	Match the flight panel to the hold
+P23	39	39	5430	-	X	S	-	City generation
+P23	40	40	5417	-	A	X	-	Try the lead solution on a crossing target
+P23	41	41	5371	-	A	-	-	Alternate the two tracking modes
+P23	42	42	5371	-	A	-	-	Change the speed ceiling in flight
+P23	43	43	5371	-	A	-	-	Select an orientation from the wheel
+P23	44	44	5342	-	A	-	-	Customize a ship at the station
+P23	45	45	5347	-	S	-	Y	Compare patterns across hull seams
+P23	46	46	5370	-	S	R	-	Look back from the pilot seat during thrust
+P23	47	47	5335	audio,motion	R	S	-	Compare hull noise at two accelerations
+P23	48	48	5460	immersion,motion	A	-	-	Cross a zoom change with tracked head movement
+P23	49	49	5472	-	X	A	-	Missile guidance without an explicit player command
+P23	53	53	5429	contact	A	-	-	Select once then cycle through contacts
+P23	54	54	5438	-	R	-	-	Compare a station marker on the near and far sides
+P23	55	55	5439	-	R	-	-	Compare the station level with its map readout
+P23	56	56	5445	-	R	X	-	Compare mission titles for distinguishable wording
+P23	57	57	5459	filter	R	S	-	Check the edge of a moving identifier
+P23	58	58	5462	-	X	-	-	Starting configuration
+P23	59	59	5477	ownership	A	-	-	Change a joystick threshold
+P23	60	60	5477	ownership	A	-	-	Try a trigger that rests at one end
+P23	61	61	5475	-	X	-	-	Valuation rule
+P23	62	62	5474	-	X	-	-	Starting funds
+P23	63	63	5432	sequence	X	-	-	Mod installation
+P23	64	64	5453	budget	X	-	-	Script performance
+P23	65	65	5459	-	X	-	-	Asset paths
+P23	66	66	5459	-	X	-	-	Model inspection tool
+P23	67	67	5389	-	X	-	-	Scripting API
+P23	68	68	5389	-	X	-	-	Simulation implementation
+P23	69	69	5371	-	A	-	-	Rebind a command to a chord
+P23	70	70	5371	ownership	A	-	-	Move through the radial menu with one axis
+P23	76	76	5472	-	X	-	-	Vehicle capacity
+P23	77	77	5436	-	X	-	Y	AI engagement
+P23	78	78	5480	-	X	-	Y	Save validity without a stated visible symptom
+P23	79	79	5456	-	X	-	Y	AI stall
+P23	80	80	5483	lighting	S	-	Y	Rotate past the building under changing light
+P23	81	81	5486	-	X	-	Y	Missing model attachment data
+P23	82	82	5488	-	X	-	Y	Allocation of landing pads
+P23	83	83	5415	ownership	A	X	Y	Clear a joystick assignment and exercise it again
+P23	84	84	5415	ownership	A	X	Y	Inspect the axis value sent after removing a binding
+P23	85	85	5383	-	X	-	Y	Mission logic
+P23	86	86	5413	-	X	-	Y	Vehicle eligibility
+P23	87	87	5446	-	X	-	Y	Mission parameters
+P23	88	88	5446	-	X	-	Y	Travel budget
+P23	89	89	5413	-	X	A	Y	Transaction quantity limit
+P23	90	90	5428	-	X	A	Y	Crash when opening a map in transit
+P23	91	91	5425	-	X	-	Y	Playback crash
+P23	92	92	5419	-	X	-	Y	Life support logic
+P23	93	93	5422	-	X	A	Y	Ship motion on departure
+P23	94	94	5426	-	X	-	Y	Cooling state after sale
+P23	95	95	5434	-	X	-	Y	Shield state after sale
+P23	96	96	5407	-	X	-	Y	Absent script event
+P23	97	97	5446	-	X	-	Y	Mission spawning
+P23	98	98	5390	-	S	-	Y	Inspect the generated background for missing stars
+P23	99	99	5378	-	S	-	Y	Listen after arrival
+P23	100	100	5263	-	R	-	Y	Match journal times against elapsed play
+P23	101	101	5498	-	X	R	Y	Persistence of the flight journal
+P23	102	102	5439	-	R	-	Y	Compare cabin capacity with the sale panel
+P23	103	103	5439	-	X	-	Y	Homeworld data
+P23	104	104	5435	-	A	-	Y	Compare the automatic destination with the chosen body
+P23	105	105	5446	timing	R	A	Y	Check message priority during accelerated time
+P23	106	106	5450	-	R	-	Y	Compare the arrival notice with the landing site
+P23	107	107	5456	-	R	X	Y	Check advert counts around an automatic save
+P23	108	108	5459	-	X	-	Y	Debug mode crashes
+P23	109	109	5455	-	X	R	Y	Interface error while transferring fuel
+P23	110	110	5454,5475	text	R	-	Y	Compare help text sizes
+P23	111	111	5498	-	S	-	Y	Inspect high terrain detail
+P23	112	112	5495	-	X	-	Y	Internal resource management
+P23	113	113	5496	-	S	-	Y	Inspect a repaired hull surface
+P23	114	114	5515	-	X	-	Y	Starting crew
+P23	115	115	5515	-	R	X	Y	Check a posted duration at the lower bound
+P23	116	116	5515	-	X	R	Y	Reference radius in distance calculation
+P23	117	117	5515	-	A	-	-	Try the default roll controls
+P23	118	118	5522	-	R	-	-	Cross the mission boundary and check the notice
