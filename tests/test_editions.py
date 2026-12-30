@@ -181,6 +181,13 @@ class Editions(unittest.TestCase):
                 )
                 self.assertIn("`scripts/guide.html`", page)
                 body = [SITE + "guide/" if href == guide else href for href in body]
+                for page_path, fragment in (
+                    ("pen/", "/60/250/1/1/0/1/0"),
+                    ("quay/compare.html", "/24"),
+                ):
+                    local_url = SITE + page_path + "#" + tag + fragment
+                    self.assertEqual(body.count(local_url), 1)
+                    body = [SITE + page_path if href == local_url else href for href in body]
                 wake = SITE + "wake/"
                 trial = wake + f"#{tag}&take=a&s=90&cross=60&t=3.335125&ink=1"
                 film = wake + "watch.html#" + tag

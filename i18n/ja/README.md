@@ -106,6 +106,8 @@ $realism-lab 急に方向を変えると、次の屋根が画面から消えま�
 
 [文字を200%に拡大してみましょう。](https://dlcksghl159.github.io/realism-lab/cover/#ja/200/eye)3つのボタンをどこに置けば、鳥の目が見えますか？
 
+金色の印に先に届くのはどちらのペン？ [傾きを反転する](https://dlcksghl159.github.io/realism-lab/pen/#ja/60/250/1/1/0/1/0) · 別の桟橋を指す二つの案内を見分けられますか？ [発信者を変える](https://dlcksghl159.github.io/realism-lab/quay/compare.html#ja/24)
+
 同梱の [Stick Check](../../skills/realism-lab/scripts/stick.html)、[HUD Check](../../skills/realism-lab/scripts/hud.html) と [Frame Check](../../skills/realism-lab/scripts/frame.html) は HTML ファイルを開くだけでオフラインで使えます。入力記録やスクリーンショットはタブ内で処理します。ゲーム、映像、モデルは別途公開しています。
 
 ## ブラウザーで遊べる 9 本のゲーム
@@ -125,6 +127,8 @@ $realism-lab 急に方向を変えると、次の屋根が画面から消えま�
 ## 研究ノートとローカルでの実行
 
 [研究ノート 1,000 件](https://dlcksghl159.github.io/realism-lab/library/ja.html) には 9 言語の資料へのリンク、調査した範囲、演習とガイドがあります。日本語で検索し、英語の原文を確認して、検証の依頼文をコピーできます。字幕の一部を読んだ場合と[実際に検証した場合](../../studies/)を区別しています。スキル本体、詳細な研究資料、ほかの 8 本のゲームの UI は英語です。エージェントには日本語で依頼できます。
+
+**次は何を試す？** ゲーム2本を調べると、選ぶテストの数によって有利な選び方が変わりました。 [件数ごとの結果を見る](../../studies/forecast/budget.md) · [自分の候補を比べる](../../skills/realism-lab/references/scouting.md#when-the-last-slot-is-tied)
 
 スキルのフォルダーで `python scripts/notes.py "foot sliding"` を実行するとオフラインで検索できます。作例をすべて試すには、リポジトリ本体のルートで Python 3.10 以降を使い、次のコマンドを実行します。
 

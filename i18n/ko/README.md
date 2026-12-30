@@ -106,6 +106,8 @@ $realism-lab 빠르게 방향을 틀면 다음 지붕이 안 보여. 점프 규�
 
 [글자를 200%로 키워 보세요.](https://dlcksghl159.github.io/realism-lab/cover/#ko/200/eye) 버튼 세 개를 어디에 두어야 새의 눈이 보일까요?
 
+어느 펜이 금색 표시에 먼저 닿을까요? [기울기 뒤집기](https://dlcksghl159.github.io/realism-lab/pen/#ko/60/250/1/1/0/1/0) · 다른 선착장을 지목한 두 무전이 똑같아 보이나요? [발신자 바꿔 보기](https://dlcksghl159.github.io/realism-lab/quay/compare.html#ko/24)
+
 스킬에 들어 있는 [Stick Check](../../skills/realism-lab/scripts/stick.html), [HUD Check](../../skills/realism-lab/scripts/hud.html)와 [Frame Check](../../skills/realism-lab/scripts/frame.html)는 HTML 파일을 직접 열어 오프라인으로 쓸 수 있습니다. 입력 기록과 화면 캡처는 브라우저 탭 안에서만 처리합니다. 게임·영상·모델은 별도로 제공합니다.
 
 ## 브라우저에서 해보는 게임 아홉 편
@@ -125,6 +127,8 @@ $realism-lab 빠르게 방향을 틀면 다음 지붕이 안 보여. 점프 규�
 ## 연구 노트와 로컬 실행
 
 [연구 노트 1,000개](https://dlcksghl159.github.io/realism-lab/library/ko.html)에는 9개 언어로 발표된 자료의 원문 링크, 확인한 범위, 실습과 관련 가이드가 있습니다. 한국어로 검색해 실험 절차와 영어 원문을 함께 확인하고 한국어 요청문을 복사할 수 있어요. 영상의 자막 일부를 읽은 경우와 [직접 실험한 경우](../../studies/)를 구분합니다. 요청 예시, 영상 자막과 3D 뷰어는 한국어로 볼 수 있습니다. 스킬 본문과 상세 연구, 나머지 게임 8개의 조작 안내는 영어입니다. 에이전트에는 한국어로 요청하세요.
+
+**다음엔 무엇을 실험할까요?** 게임 두 편을 조사했더니 실험을 몇 개 고르느냐에 따라 유리한 선정 기준이 달라졌어요. [실험 개수별 결과 보기](../../studies/forecast/budget.md) · [직접 후보 비교하기](../../skills/realism-lab/references/scouting.md#when-the-last-slot-is-tied)
 
 설치한 스킬 폴더에서 `python scripts/notes.py "foot sliding"`으로 오프라인 검색이 가능합니다. 예제 전체를 실행하려면 메인 저장소를 내려받고 루트에서 Python 3.10 이상으로 아래 명령을 실행하세요.
 

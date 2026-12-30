@@ -106,6 +106,8 @@ $realism-lab 快速转向时，下一处屋顶会从画面里消失。请保留�
 
 [把字号调到 200%。](https://dlcksghl159.github.io/realism-lab/cover/#zh-Hans/200/eye)三个按钮放在哪里才不会挡住鸟的眼睛？
 
+哪支笔先碰到金色标记？ [反转倾角](https://dlcksghl159.github.io/realism-lab/pen/#zh-Hans/60/250/1/1/0/1/0) · 能分辨出指向不同码头的两条指令吗？ [切换发信人](https://dlcksghl159.github.io/realism-lab/quay/compare.html#zh-Hans/24)
+
 直接打开技能自带的 [Stick Check](../../skills/realism-lab/scripts/stick.html)、[HUD Check](../../skills/realism-lab/scripts/hud.html) 和 [Frame Check](../../skills/realism-lab/scripts/frame.html) 的 HTML 文件即可离线使用。输入记录和截图只在当前标签页内处理。游戏、影片和模型单独提供。
 
 ## 九款可直接试玩的网页游戏
@@ -125,6 +127,8 @@ $realism-lab 快速转向时，下一处屋顶会从画面里消失。请保留�
 ## 研究笔记与本地运行
 
 [1,000 篇研究笔记](https://dlcksghl159.github.io/realism-lab/library/zh-Hans.html) 指向九种语言的原始资料，列出查阅范围、练习和相关指南。可以用简体中文搜索、对照英文原文，再复制提示词，让智能体在游戏中测试。只看过部分字幕的内容与[亲自验证的实验](../../studies/)分开标注。技能正文、详细研究和其余八款游戏的界面为英文。可以用中文向智能体提出需求。
+
+**接下来测什么？** 我们研究了两款游戏。选取的测试数量变了，表现较好的筛选方法也随之改变。 [按测试数量查看结果](../../studies/forecast/budget.md) · [比较自己的候选项](../../skills/realism-lab/references/scouting.md#when-the-last-slot-is-tied)
 
 在技能目录中运行 `python scripts/notes.py "foot sliding"` 可离线检索。如需运行全部示例，请下载完整仓库，在根目录下用 Python 3.10 或更高版本运行下方命令。
 

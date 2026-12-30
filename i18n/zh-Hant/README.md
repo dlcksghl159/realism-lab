@@ -106,6 +106,8 @@ $realism-lab 快速轉向時，下一個屋頂會從畫面消失。請保留跳�
 
 [把字體放大到 200%。](https://dlcksghl159.github.io/realism-lab/cover/#zh-Hant/200/eye)三個按鈕放在哪裡才不會遮住鳥的眼睛？
 
+哪支筆先碰到金色標記？ [反轉傾角](https://dlcksghl159.github.io/realism-lab/pen/#zh-Hant/60/250/1/1/0/1/0) · 能分辨出指向不同碼頭的兩則指令嗎？ [切換發訊者](https://dlcksghl159.github.io/realism-lab/quay/compare.html#zh-Hant/24)
+
 直接開啟技能內附的 [Stick Check](../../skills/realism-lab/scripts/stick.html)、[HUD Check](../../skills/realism-lab/scripts/hud.html) 和 [Frame Check](../../skills/realism-lab/scripts/frame.html) 的 HTML 檔案即可離線使用。輸入紀錄和螢幕截圖只在目前的分頁中處理。遊戲、影片與模型另外提供。
 
 ## 九款能直接試玩的網頁遊戲
@@ -125,6 +127,8 @@ $realism-lab 快速轉向時，下一個屋頂會從畫面消失。請保留跳�
 ## 研究筆記與本機執行方式
 
 [1,000 篇研究筆記](https://dlcksghl159.github.io/realism-lab/library/zh-Hant.html) 收錄九種語言的原始資料連結、查閱範圍、練習與相關指南。你可以用繁體中文搜尋、對照英文原文，再複製提示詞，請 AI 在遊戲裡測試。只看過部分字幕的內容和[實際驗證過的實驗](../../studies/)分開標示。技能本文、詳細研究和其餘八款遊戲的介面為英文。你可以用繁體中文提出需求。
+
+**接下來測什麼？** 我們研究了兩款遊戲。選取的測試數量變了，表現較好的篩選方法也跟著變。 [依測試數量查看結果](../../studies/forecast/budget.md) · [比較自己的候選項目](../../skills/realism-lab/references/scouting.md#when-the-last-slot-is-tied)
 
 在技能資料夾執行 `python scripts/notes.py "foot sliding"` 即可離線搜尋。若要執行全部範例，請下載完整儲存庫，在根目錄使用 Python 3.10 或更新版本執行以下指令。
 

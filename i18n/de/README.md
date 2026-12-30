@@ -106,6 +106,8 @@ Pose, Licht und Kamera bleiben gleich. Zuerst zeigt ein neutrales Material die F
 
 [Vergrößere den Text auf 200 %](https://dlcksghl159.github.io/realism-lab/cover/#de/200/eye). Wo würdest du die drei Tasten platzieren, damit das Auge des Vogels sichtbar bleibt?
 
+Welcher Stift berührt zuerst die goldene Marke? [Neigung umkehren](https://dlcksghl159.github.io/realism-lab/pen/#de/60/250/1/1/0/1/0) · Erkennst du, welcher von zwei Anlegern gemeint ist? [Absender wechseln](https://dlcksghl159.github.io/realism-lab/quay/compare.html#de/24)
+
 Öffne die mitgelieferten HTML-Dateien [Stick Check](../../skills/realism-lab/scripts/stick.html), [HUD Check](../../skills/realism-lab/scripts/hud.html) und [Frame Check](../../skills/realism-lab/scripts/frame.html) direkt im Browser. Alle drei funktionieren offline. Eingabedaten und Screenshots bleiben im Tab. Die Spiele, Filme und Modelle sind separat erhältlich.
 
 ## Neun Spiele für den Browser
@@ -125,6 +127,8 @@ Pose, Licht und Kamera bleiben gleich. Zuerst zeigt ein neutrales Material die F
 ## Quellen und lokaler Start
 
 Die [1.000 Notizen](https://dlcksghl159.github.io/realism-lab/library/de.html) verlinken Quellen in neun Sprachen, Übungen und Leitfäden. Sie geben an, welcher Teil ausgewertet wurde, etwa ein Ausschnitt der Untertitel. Du kannst auf Deutsch suchen, den englischen Text nachlesen und einen Prompt für einen Test in deinem Spiel kopieren. Unsere [eigenen Versuche](../../studies/) sind gesondert dokumentiert. Die Anweisungen im Skill, die ausführlichen Studien und die Bedienoberflächen der anderen acht Spiele sind auf Englisch. Du kannst dem Agenten Aufträge auf Deutsch geben.
+
+**Was testen wir als Nächstes?** In zwei Spielen hing es von der Anzahl der Tests ab, welches Auswahlverfahren vorn lag. [Ergebnisse nach Anzahl ansehen](../../studies/forecast/budget.md) · [Eigene Vorschläge vergleichen](../../skills/realism-lab/references/scouting.md#when-the-last-slot-is-tied)
 
 Die Offline-Suche startest du im Ordner des Skills mit `python scripts/notes.py "foot sliding"`. Für alle Beispiele lädst du das vollständige Repository herunter und führst im Stammverzeichnis mit Python ab Version 3.10 folgenden Befehl aus.
 

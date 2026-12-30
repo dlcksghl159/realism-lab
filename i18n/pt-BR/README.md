@@ -106,6 +106,8 @@ Mantivemos a pose, a luz e a câmera fixas. Primeiro, usamos um material neutro 
 
 [Aumente o texto para 200%](https://dlcksghl159.github.io/realism-lab/cover/#pt-BR/200/eye). Onde você colocaria os três botões para deixar o olho da ave à vista?
 
+Qual caneta toca primeiro a marca dourada? [Inverta a inclinação](https://dlcksghl159.github.io/realism-lab/pen/#pt-BR/60/250/1/1/0/1/0) · Dá para distinguir os avisos de dois cais diferentes? [Troque o remetente](https://dlcksghl159.github.io/realism-lab/quay/compare.html#pt-BR/24)
+
 Abra os arquivos HTML do [Stick Check](../../skills/realism-lab/scripts/stick.html), do [HUD Check](../../skills/realism-lab/scripts/hud.html) e do [Frame Check](../../skills/realism-lab/scripts/frame.html) incluídos na skill. Eles funcionam sem internet e processam os registros dos controles e as capturas de tela na própria aba. Os jogos, vídeos e modelos são distribuídos separadamente.
 
 ## Nove jogos para abrir no navegador
@@ -125,6 +127,8 @@ Abra os arquivos HTML do [Stick Check](../../skills/realism-lab/scripts/stick.ht
 ## Pesquisa e execução local
 
 As [1.000 notas de pesquisa](https://dlcksghl159.github.io/realism-lab/library/pt-BR.html) trazem links para fontes em nove idiomas, exercícios e guias. Pesquise em português, confira o texto em inglês e copie um pedido para testar a mudança no seu jogo. Cada nota informa o que foi consultado, como um trecho de legenda. Os [testes que realizamos](../../studies/) têm documentação própria. As instruções internas da skill, os estudos completos e as interfaces dos outros oito jogos estão em inglês. Você pode fazer os pedidos em português.
+
+**Qual deve ser o próximo teste?** Nos dois jogos analisados, o critério que saiu na frente mudou conforme o número de testes. [Veja os resultados por quantidade](../../studies/forecast/budget.md) · [Compare suas opções](../../skills/realism-lab/references/scouting.md#when-the-last-slot-is-tied)
 
 Para pesquisar sem internet, rode `python scripts/notes.py "foot sliding"` na pasta da skill. Para testar todos os exemplos, baixe o repositório completo e execute o comando abaixo na raiz com o Python 3.10 ou posterior.
 

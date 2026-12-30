@@ -106,6 +106,8 @@ La pose, la lumière et la caméra restent fixes. Un matériau neutre permet d�
 
 [Agrandissez le texte à 200 %](https://dlcksghl159.github.io/realism-lab/cover/#fr/200/eye). Où placer les trois boutons pour garder l’œil de l’oiseau bien visible ?
 
+Quel stylet touche la marque dorée en premier ? [Inverser l’inclinaison](https://dlcksghl159.github.io/realism-lab/pen/#fr/60/250/1/1/0/1/0) · Pouvez-vous distinguer les appels destinés à deux quais différents ? [Changer d’expéditeur](https://dlcksghl159.github.io/realism-lab/quay/compare.html#fr/24)
+
 Ouvrez les fichiers HTML [Stick Check](../../skills/realism-lab/scripts/stick.html), [HUD Check](../../skills/realism-lab/scripts/hud.html) et [Frame Check](../../skills/realism-lab/scripts/frame.html) fournis avec le skill. Ils fonctionnent hors ligne. Les relevés de commandes et les captures d’écran restent dans l’onglet. Les jeux, les films et les modèles sont distribués séparément.
 
 ## Neuf jeux dans votre navigateur
@@ -125,6 +127,8 @@ Ouvrez les fichiers HTML [Stick Check](../../skills/realism-lab/scripts/stick.ht
 ## Recherche et exécution en local
 
 Les [1 000 notes de recherche](https://dlcksghl159.github.io/realism-lab/library/fr.html) renvoient à des sources en neuf langues, à des exercices et à des guides. Elles précisent ce qui a été consulté, par exemple un extrait de sous-titres. Vous pouvez chercher en français, consulter la version anglaise et copier une consigne pour faire le test dans votre jeu. Les [essais menés ici](../../studies/) sont documentés à part. Les instructions internes, les études détaillées et les interfaces des huit autres jeux sont en anglais. Vous pouvez vous adresser à l’agent en français.
+
+**Que tester ensuite ?** Dans deux jeux, la méthode de sélection en tête a changé selon le nombre de tests retenus. [Voir les résultats par nombre de tests](../../studies/forecast/budget.md) · [Comparer ses propres pistes](../../skills/realism-lab/references/scouting.md#when-the-last-slot-is-tied)
 
 Pour chercher hors ligne, lancez `python scripts/notes.py "foot sliding"` dans le dossier du skill. Pour essayer tous les exemples, téléchargez le dépôt complet et exécutez cette commande à la racine avec Python 3.10 ou une version ultérieure.
 

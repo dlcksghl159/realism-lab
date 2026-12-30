@@ -112,6 +112,8 @@ The head, light and camera stay put across these views. First give the bird a ne
 
 [Double the text size](https://dlcksghl159.github.io/realism-lab/cover/#en/200/eye). Can you still see the bird’s eye when the three buttons move?
 
+Which pen reaches the gold mark first? [Reverse the angle](https://dlcksghl159.github.io/realism-lab/pen/#en/60/250/1/1/0/1/0) · Can you tell two dock calls apart? [Change the caller](https://dlcksghl159.github.io/realism-lab/quay/compare.html#en/24)
+
 [Stick Check](skills/realism-lab/scripts/stick.html), [HUD Check](skills/realism-lab/scripts/hud.html) and [Frame Check](skills/realism-lab/scripts/frame.html) come with the skill. Open any of the three HTML files locally. Your input traces and screenshots stay in the tab.
 
 ### The pour that turned inside out
@@ -182,6 +184,8 @@ Each note links a source to an exercise, a guide and an example. The review labe
 We sorted [3,142 headings from six sources](studies/horizon/) and read a sample on **both sides** of the filter. One of the misses sent us into five Godot versions and [1,080 WebGL views of a single icon](studies/horizon/icons/). The larger texture looked better on a flat HUD. Tilt the sign and the result can reverse.
 
 A separate search through [Korean production notes](studies/horizon/studios/) led to a shader that matched over 98% of a drawing and lost 78.57% of a moving shadow. [See the four angles](studies/horizon/studios/sweep.svg) or [try the research method](skills/realism-lab/references/findings.md#choose-what-to-test).
+
+**How should we choose the next test?** In a replay of two games, the choice that came out ahead depended on how many tests we could add. [Compare test budgets](studies/forecast/budget.md) · [Try your own shortlist](skills/realism-lab/references/scouting.md#when-the-last-slot-is-tied)
 
 <details>
 <summary>Find an experiment by symptom</summary>

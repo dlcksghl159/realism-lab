@@ -106,6 +106,8 @@ La pose, la iluminación y la cámara permanecen fijas. Primero se aprecia la fo
 
 [Amplía el texto al 200 %](https://dlcksghl159.github.io/realism-lab/cover/#es/200/eye). ¿Dónde pondrías los tres botones para que se siga viendo el ojo del ave?
 
+¿Qué pluma toca primero la marca dorada? [Invierte la inclinación](https://dlcksghl159.github.io/realism-lab/pen/#es/60/250/1/1/0/1/0) · ¿Distingues los avisos para dos muelles distintos? [Cambia de remitente](https://dlcksghl159.github.io/realism-lab/quay/compare.html#es/24)
+
 Abre los archivos HTML de [Stick Check](../../skills/realism-lab/scripts/stick.html), [HUD Check](../../skills/realism-lab/scripts/hud.html) y [Frame Check](../../skills/realism-lab/scripts/frame.html) incluidos en la skill. Funcionan sin conexión y procesan los registros de entrada y las capturas en la pestaña. Los juegos, los vídeos y los modelos se ofrecen por separado.
 
 ## Nueve juegos en el navegador
@@ -125,6 +127,8 @@ Abre los archivos HTML de [Stick Check](../../skills/realism-lab/scripts/stick.h
 ## Investigación y ejecución local
 
 Las [1.000 notas](https://dlcksghl159.github.io/realism-lab/library/es.html) enlazan a fuentes en nueve idiomas, ejercicios y guías. Indican qué parte se consultó, por ejemplo un fragmento de subtítulos. Puedes buscar en español, consultar el texto en inglés y copiar una petición para probar el cambio en tu juego. Las [pruebas que realizamos](../../studies/) se documentan por separado. Las instrucciones internas, los estudios completos y las interfaces de los otros ocho juegos están en inglés. Puedes pedirle al agente que trabaje en español.
+
+**¿Qué conviene probar ahora?** En dos juegos, el mejor criterio de selección cambió según el número de pruebas. [Varía la cantidad](../../studies/forecast/budget.md) · [Compara tus propias opciones](../../skills/realism-lab/references/scouting.md#when-the-last-slot-is-tied)
 
 Para buscar sin conexión, ejecuta `python scripts/notes.py "foot sliding"` desde la carpeta de la skill. Para probar todos los ejemplos, descarga el repositorio completo y ejecuta este comando desde la raíz con Python 3.10 o posterior.
 
