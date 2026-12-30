@@ -52,6 +52,12 @@ Try a belt that stays 107.375 art pixels from the left of the camera. Move the c
 
 A second test catches a broken contact. Put a foot and a ledge at the same world x of 160. At camera 53.375, `output` gives 427 and `remainder` gives 426. At 53.5 both give 426. Check the frame between two matching poses. Use the same projection, origin and tie rule for parts that must touch.
 
+## On an isometric stair
+
+Separate entry from drawing. Inset the gap between the solid posts by half the foot's width on each side. On the right floor, test whether the foot's movement crosses that opening in the intended direction. Brush the side, reverse partway and try a step wider than one tile. A route through the lower opening still needs a clear exit.
+
+Freeze at the top. Pick a boot pixel that should cover the landing and a coat pixel the rail should hide. Swap the whole layer. If one order loses the boot and the other exposes the coat, separate or mask the near rail. Check the rear curb on the return. The [courier](https://github.com/dlcksghl159/realism-lab/tree/main/studies/landing-order/) needed both orders at 41 of 51 poses in one crossing.
+
 ## Why do the tiles shimmer?
 
 - **Different widths.** Show a 16-column test strip and measure every output column. At 2.5× a regular nearest-neighbour resize has to distribute 40 display pixels across 16 columns. Use integer zoom with gutters, or change the visible world dimensions. Check browser scaling, display density, the final canvas location and the recorder.
@@ -59,6 +65,12 @@ A second test catches a broken contact. Put a foot and a ledge at the same world
 - **A fringe takes the neighbour’s colour.** Put saturated opposites beside one another in the atlas. Inspect each mip by itself. Extrude edges for a clamped frame. Generate per-tile periodic mips for a repeating tile. Reserve separation at the coarsest mip you sample. Re-check the inner UV rectangle after adding padding. Blending toward transparent black can also make a dark edge. Verify the engine’s straight or premultiplied alpha convention.
 - **A thin line blurs only while moving.** Inspect derivatives before and after repeating UVs. A jump at the wrap can drive a coarse mip choice. Where the API supports explicit gradients, use derivatives from the continuous coordinate with the correct atlas scale. Compare a texture array if the platform supports it.
 - **A good tile looks wrong in the level.** Check inherited layer scroll, parallax origin, sorting pivot and collision offsets after export. Repeat with a flipped sprite and a light moving past it. Normal and specular maps have different jobs. Verify lighting on both sides.
+
+## A palette that moves
+
+When a checker crawls past a crisp HUD, watch a painted point through the turn and a fixed screen pixel. Measure **which palette entry switched**, the color jump and the average shade on a small patch. Try closer inks first. Then compare a fixed screen pattern, a surface pattern and one shifted by each frame's rounded projected displacement. Repeat farther away. Inspect the worst transition and the return after a seek. Give the HUD its own origin.
+
+On the [32-color bend](https://github.com/dlcksghl159/realism-lab/tree/main/studies/palette-motion/) two ink choices switched equally often but the second cut the RMS code change from 30.24 to 10.95. For an authored half-tone checker one phase bit per frame can restore the pattern after a skip. For low-poly paint, check [texel shape](surface.md#when-only-one-wing-looks-blocky) before changing the sampler.
 
 ## Sources and reproduction
 

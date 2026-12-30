@@ -15,6 +15,12 @@ Take an actual task, including how to find the game, change options, start, make
 
 Start with the player's own device, posture and sustained reach. Ask before moving equipment. Invite disabled players early, compensate their time and allow breaks. [A Korean rehabilitation team's account of adapting controls](https://www.gamegeneration.or.kr/article/d3b918b8-30ee-4ffb-8e43-dc15391b82e5) and [a player's account of switch placement in Japan](https://www.4gamer.net/games/999/G999905/20241209037/) offer different starting points. A developer holding a controller in one hand can find a broken path. That exercise cannot describe another person's fatigue, preferences or ability.
 
+## When one stick does two jobs
+
+Try a tap to toggle between walking and aiming. While walking forward, tap Aim, sweep through diagonals without centering and tap back. Record the first accepted movement, peak camera excursion and whether a marker ever leaves the frame. A final angle of zero can hide a large detour.
+
+Compare immediate reuse of the held direction with waiting for the **whole stick** to center. Show the waiting state. If centering is difficult, offer a way to resume deliberately. Allowing each axis back independently can distort a circular sweep. [Trace the first command](https://github.com/dlcksghl159/realism-lab/blob/main/studies/owners/field.md) and check the assignment again after a reconnect.
+
 ## When a single button is available
 
 Automatic scanning moves a highlight through available commands. The player activates the highlighted command. Keep native semantic buttons, manual navigation and a choice of pace. Some people already use a system scanner. Start the in-game scanner only on request and test that the two systems do not both select. [Android Switch Access settings](https://support.google.com/accessibility/android/answer/6301497?hl=en) give examples of separate controls for first-item time, scan speed and repeated presses.

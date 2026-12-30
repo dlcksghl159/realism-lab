@@ -14,6 +14,12 @@ Name a moment, a player, a constraint and a choice. Finish both sentences before
 
 For open exploration, pick a short sequence with a transition. Record the first frame before the action, the action itself and what persists afterward. Try a different arrival history. A menu reached by Back and one opened from the title can look identical and respond to different devices.
 
+### Check whether the gap is in the search
+
+Write down the creator's own words. Try them in both a prompt and an exercise. Follow the action in the guide and look for an example the creator can actually run. Translate the mechanism once, then change only one constraint. If a direct test already exists, improve the route to it. If it fails the changed case, name the unresolved decision before searching further.
+
+In [twelve requests](https://github.com/dlcksghl159/realism-lab/tree/main/studies/doors/) a Japanese query about photo scoring missed the notebook. The photo prompt already offered a test. A Korean query about using one stick reached a plastic material because the same characters occur inside another word. Check the result itself.
+
 ## Get outside the first search
 
 Use a route that can reveal something your first route could not. Record which source can support which claim. A link is a lead until you inspect it.

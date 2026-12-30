@@ -24,6 +24,12 @@ In a disposable profile, hold forward, open the menu and release outside the win
 
 Check [window blur](https://developer.mozilla.org/en-US/docs/Web/API/Window/blur_event), [page visibility](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event), canvas focus and the engine separately. In Godot inspect both [window and application notifications](https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-constant-notification-wm-window-focus-out). Make repeated notifications safe. A browser test dispatching an event checks the handler. Also physically switch tabs or applications and unplug a real controller on target hardware.
 
+### Two controllers, two seats
+
+Give each player a different door. Reconnect two similar pads in reverse order. Then exchange them and press one at a time. Log the seat that received each press. Both doors can finish open even after a complete swap. A device can persist while its user changes. Respect intentional shared or paired controls. Give an uncertain assignment a visible way to reclaim it.
+
+Clear stale state on transfer. Distinguish missing samples from a reported center or release and recheck assignment when the command actually runs. [Replay the handoffs](https://github.com/dlcksghl159/realism-lab/tree/main/studies/owners/).
+
 ## Change bindings safely
 
 Separate players, contexts and devices. Keep a reliable cancel path and a reset control. Show the conflicting action before changing either binding. Refresh the tutorial, HUD, control list and tooltips from the same mapping. A keyboard binding can follow position or typed symbol. On the web [code](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code) tracks physical position. A displayed letter can be wrong on another layout. Check the [gamepad mapping](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad/mapping) before using standard labels.

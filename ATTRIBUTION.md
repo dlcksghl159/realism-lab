@@ -27,6 +27,10 @@ The render generator runs in [Blender](https://www.blender.org/), and video enco
 
 The [weather](studies/weather/), [cloth](studies/drape/), [camera](studies/retreat/), [input method](studies/route-test/) and [crane](studies/price/) diagrams, art, prose, compiled observations and synthetic measurements are original to Realism Lab under CC BY 4.0. Code is MIT licensed. The [search requests](studies/doors/) are original adaptations. The input study links to public reports. Their authors retain their rights.
 
+## A landing, a bird and a bend
+
+The [isometric courier](studies/landing-order/), [bird mesh, UVs and paint](studies/paint-scale/), [palette and road scene](studies/palette-motion/) and [control diagrams](studies/owners/) are original to Realism Lab. Code is MIT licensed. Art, mesh, prose and measurements are CC BY 4.0. The authors of the linked development accounts and references retain their own rights.
+
 ## Glasshouse
 
 The [trolley, citrus trees, conservatory, signs and overhead drawing](web/glass/), [captures and masks](studies/threshold/), [wheel profile](studies/rolling/) and [plant sections](studies/citrus/) are original. The code is MIT licensed. The original art, descriptions and compiled readings are CC BY 4.0. The two browser builds include Three.js and its MIT notice. The hosted edition uses project fonts credited above. The Godot checks use original test geometry. The linked references retain their own terms.

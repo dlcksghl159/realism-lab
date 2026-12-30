@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="heading description">
+  <title id="heading">One sweep around the rim</title>
+  <desc id="description">From forward, move around the rim clockwise. The view moves eleven degrees right and returns if the held direction carries. Requiring the whole stick to center leaves the view stationary. Waiting per axis ends nine degrees down.</desc>
+  <defs>
+    <g id="arrow" stroke="#15465d" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 11V-11m-6 6 6-6 6 6"/>
+    </g>
+    <g id="plot">
+      <rect width="292" height="332" rx="13" fill="#ffffff" stroke="#d0dedf"/>
+      <path d="M53 70H233 M53 115H233 M53 205H233 M53 250H233 M53 70V283 M143 70V283 M188 70V283 M233 70V283" fill="none" stroke="#dbe4e4" stroke-width="1.4"/>
+      <path d="M53 160H243m-5-5 5 5-5 5 M98 283V59m-5 5 5-5 5 5" fill="none" stroke="#6c8792" stroke-linejoin="round" stroke-width="1.8"/>
+      <g font-family="Segoe UI, Arial, sans-serif" fill="#3a5362" text-anchor="end" font-size="14">
+        <text x="46" y="75">+10°</text>
+        <text x="46" y="120">+5°</text>
+        <text x="46" y="165">0°</text>
+        <text x="46" y="210">−5°</text>
+        <text x="46" y="255">−10°</text>
+      </g>
+    </g>
+    <circle id="origin" r="8.5" cx="98" cy="160" fill="white" stroke="#183346" stroke-width="2.5"/>
+  </defs>
+  <rect width="960" height="500" rx="17" fill="#eff4f3"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#17394b">
+    <text x="25" y="42" font-size="28" font-weight="700">One sweep around the rim</text>
+    <text x="26" y="77" font-size="18">Tap Aim on the first tick. Stay at the rim for five ticks in each direction.</text>
+    <g transform="translate(657 50)">
+      <use xlink:href="#arrow"/>
+      <use xlink:href="#arrow" transform="translate(36 0) rotate(36.869898)"/>
+      <use xlink:href="#arrow" transform="translate(72 0) rotate(90)"/>
+      <use xlink:href="#arrow" transform="translate(108 0) rotate(143.130102)"/>
+      <use xlink:href="#arrow" transform="translate(144 0) rotate(180)"/>
+      <use xlink:href="#arrow" transform="translate(180 0) rotate(216.869898)"/>
+      <use xlink:href="#arrow" transform="translate(216 0) rotate(270)"/>
+      <use xlink:href="#arrow" transform="translate(252 0) rotate(323.130102)"/>
+    </g>
+    <g text-anchor="middle" font-weight="600" font-size="20">
+      <g transform="translate(24 103)">
+        <use xlink:href="#plot"/>
+        <text x="146" y="34">Use held direction</text>
+        <polyline id="carry" points="98,160 98,115 125,79 170,79 197,115 197,160 170,196 125,196 98,160" fill="#c2ebe2" fill-opacity="0.5" stroke="#007568" stroke-linejoin="round" stroke-width="4.5"/>
+        <path d="M145 71l13 8-13 8z" fill="#007568"/>
+        <use xlink:href="#origin"/>
+        <circle cx="98" cy="160" r="4.5" fill="#007568"/>
+        <text x="146" y="311" fill="#006658" font-size="18">11° right and back</text>
+      </g>
+      <g transform="translate(334 103)">
+        <use xlink:href="#plot"/>
+        <text x="146" y="34">Wait for center</text>
+        <polyline id="center" points="98,160 98,160 98,160 98,160 98,160 98,160 98,160 98,160 98,160" fill="none" stroke="#3559a3" stroke-width="4.5"/>
+        <use xlink:href="#origin"/>
+        <circle cx="98" cy="160" r="4.5" fill="#3559a3"/>
+        <text x="146" y="311" fill="#294e92" font-size="18">No turn</text>
+      </g>
+      <g transform="translate(644 103)">
+        <use xlink:href="#plot"/>
+        <text x="146" y="34">Wait per axis</text>
+        <polyline id="split" points="98,160 98,160 125,160 170,160 197,196 197,241 170,277 125,277 98,241" fill="none" stroke="#b74c20" stroke-linejoin="round" stroke-width="4.5"/>
+        <path d="M145 152l13 8-13 8z" fill="#b74c20"/>
+        <use xlink:href="#origin"/>
+        <circle cx="98" cy="241" r="6" fill="#b74c20"/>
+        <text x="146" y="311" fill="#9f3f18" font-size="18">Ends 9° low</text>
+      </g>
+    </g>
+    <g font-size="17">
+      <circle cx="35" cy="467" r="8" fill="white" stroke="#183346" stroke-width="2.5"/>
+      <text x="54" y="473">Start</text>
+      <circle cx="141" cy="467" r="5.5" fill="#183346"/>
+      <text x="159" y="473">Finish</text>
+      <text x="934" y="473" text-anchor="end">Yaw across, pitch up. Each square spans 5°.</text>
+    </g>
+  </g>
+</svg>

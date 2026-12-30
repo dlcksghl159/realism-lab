@@ -1,0 +1,10 @@
+task	policy	yaw_deg	pitch_deg	peak_deg	goal_errors_deg
+forward	carry	0.0	5.0	5.0	5.0,0.0
+forward	center	0.0	0.0	0.0	0.0,5.0
+forward	split	0.0	0.0	0.0	0.0,5.0
+turn	carry	3.0	5.0	5.0	5.0,5.0,0.0
+turn	center	0.0	0.0	0.0	0.0,3.0,5.0
+turn	split	3.0	0.0	3.0	3.0,0.0,5.0
+fresh	carry	3.0	4.0	4.0	0.0
+fresh	center	3.0	4.0	4.0	0.0
+fresh	split	3.0	4.0	4.0	0.0

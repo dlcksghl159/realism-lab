@@ -11,6 +11,10 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 | [Why does the camera jump on the way out?](retreat/) | Switch near planes under a roof | Reverse twice. Measure arm length at the same mark on both visits. |
 | [Can Enter finish a word without sending it?](route-test/) | Compare engine reports with text input guides | Repeat with an explicit Send control and count extra activations. |
 | [Which measurement should you buy?](price/) | Price direct and indirect answers on a crane mask | Allow a fixed plan to stop early. Widen the cable. |
+| [The boots should cover the stone](landing-order/) | Trace a 2D courier from the lower opening to an upper rail | Freeze a shoe and the coat. Try both whole-layer orders. |
+| [Why the wing passes the density check](paint-scale/) | Open a [painted bird](paint-scale/saffron.obj) and measure a texel in the two extreme directions | Share the wings’ UVs. Change just the camera. |
+| [Which dots should move with the sign?](palette-motion/) | Follow 32-color paint around a bend beside a fixed HUD | Keep the checker pattern and change just the two inks. |
+| [When a stick changes jobs or hands](owners/) | Check the first aim movement and the first press after reassignment | Inspect the middle of a sweep. Hand the controller to someone else. |
 | [Glasshouse](threshold/) | [Carry a crate through a gate](https://dlcksghl159.github.io/realism-lab/glass/), check a real [physics cast](threshold/engine/) and inspect [the arrowhead](threshold/ink/) | Move the turn one tick. Mirror the shoulder and leave the arrow pointing right. |
 | [Which turn did you pause on?](threshold/film/) | [Pause inside a 3D shot or a 2D diagram](https://dlcksghl159.github.io/realism-lab/glass/film.html#en/452) and follow its clock into the game | Compare the image and the time separately at both sides of a cut. |
 | [Where is the gap in the brass?](threshold/metal/) | Slice the actual load at the front, middle and back of the opening | Move the start half a millisecond earlier. Compare the score with the solid strip. |

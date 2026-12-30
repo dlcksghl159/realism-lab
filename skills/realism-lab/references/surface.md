@@ -53,6 +53,12 @@ If the metal looks right up close but sparkles as the camera pulls back, freeze 
 
 References include [glTF 2.0 materials](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#materials), [Khronos sample assets](https://github.com/KhronosGroup/glTF-Sample-Assets), [Castaño on alpha mipmaps](https://www.ludicon.com/castano/blog/articles/computing-alpha-mipmaps/), [Unity coverage control](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityeditor/textureimportersettings/mipmapspreservecoverage) and [Three.js color management](https://threejs.org/manual/pages/color-management.html).
 
+## When only one wing looks blocky
+
+Mark the islands meant to share paint. On a body face and a wing face compare the shortest and longest surface step of a texel using the **imported** width and height. On a flat triangle solve the two edge equations for the map from texel offsets to surface offsets. Take its singular values. Two raw axis lengths can agree even when a diagonal stretches. Reject collapsed UVs. Record mirroring separately.
+
+Count each stacked face with its own area. Review the camera projection at two angles. The [painted bird and OBJ probe](https://github.com/dlcksghl159/realism-lab/tree/main/studies/paint-scale/) put 5 × 20 mm on the wing and 10 × 10 mm on the back. Both report 100 texels per metre by area. Foreshortening can make the wing look square in one view. Preserve deliberate stacking and adjust shared bounds together if the style calls for it.
+
 ## A thread and a rib on moving cloth
 
 Draw two marks on one thread and pull the top of a patch sideways. A separate embroidered line should follow those moving marks. Leave a line already painted into the warped image alone. In 3D, add raised ribs across the patch and shine a low light along a crest. Then turn both light and ribs by a quarter turn. Track a slope in material coordinates.
