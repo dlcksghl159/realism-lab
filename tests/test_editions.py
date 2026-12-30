@@ -205,6 +205,72 @@ class Editions(unittest.TestCase):
                         SITE + f"reed/{name}{suffix}.html#{fragment}", links(doc)
                     )
 
+    def test_field_guides(self):
+        index = (ROOT / "i18n/README.md").read_text(encoding="utf8")
+        library = ROOT / "skills/realism-lab/references"
+        refs = {path.stem for path in library.glob("*.md")}
+        self.assertEqual(len(refs), 60)
+        destinations = None
+        for tag, page in READ.items():
+            with self.subTest(tag=tag):
+                folder = ROOT / "i18n" / tag
+                filename = "i18n/en/GUIDE.md" if tag == "en" else "GUIDE.md"
+                self.assertEqual(links(page).count(filename), 1)
+                self.assertEqual(local(tag, filename), folder / "GUIDE.md")
+                self.assertEqual(links(index).count(f"{tag}/GUIDE.md"), 1)
+                doc = (folder / "GUIDE.md").read_text(encoding="utf8")
+                prompts = (folder / "PROMPTS.md").read_text(encoding="utf8")
+                self.assertIn("GUIDE.md", links(prompts))
+                self.assertIn("PROMPTS.md", links(doc))
+                self.assertIn(
+                    "../../README.md#install" if tag == "en" else "README.md#install",
+                    links(doc),
+                )
+                for other in READ:
+                    if other != tag:
+                        self.assertIn(f"../{other}/GUIDE.md", links(doc))
+                ui = json.loads(
+                    (ROOT / f"web/prompts/field/{tag}.json").read_text(encoding="utf8")
+                )
+                chunks = re.findall(
+                    r'<a id="check-([\w-]+)"></a>\*\*\[([^]]+)]'
+                    r'\(\.\./\.\./skills/realism-lab/references/([\w-]+)\.md\)'
+                    r'\*\*<br>\n  ([^\n]+)',
+                    doc,
+                )
+                self.assertEqual(len(chunks), len(refs))
+                self.assertEqual({key for key, *_ in chunks}, refs)
+                for key, title, ref, step in chunks:
+                    self.assertEqual(key, ref)
+                    self.assertEqual([title, step], ui["checks"][key])
+                sections = re.findall(r'<a id="guide-([\w-]+)"></a>', doc)
+                self.assertEqual(sections, list(ui["sections"]))
+                self.assertEqual(len(sections), 9)
+                self.assertEqual(links(doc).count("#contents"), len(sections))
+                demo = SITE + "reed/transfer" + ("" if tag == "en" else "." + tag)
+                self.assertEqual(links(doc).count(demo + ".html#clock/81"), 2)
+                commands = re.findall(r"PROMPTS\.md#q-([\w-]+)", doc)
+                self.assertEqual(len(set(commands)), 18)
+                for key in commands:
+                    self.assertIn(f'<a id="q-{key}"></a>', prompts)
+                targets = re.findall(r"GUIDE\.md#([\w-]+)", prompts)
+                self.assertEqual(len(targets), 90)
+                for idx, key in [(26, "camera"), (74, "locale"), (81, "morphs")]:
+                    self.assertEqual(targets[idx - 1], "check-" + key)
+                for target in targets:
+                    self.assertIn(f'<a id="{target}"></a>', doc)
+                if destinations is None:
+                    destinations = targets
+                self.assertEqual(destinations, targets)
+                for href in links(doc):
+                    path = urlsplit(href)
+                    if path.scheme or path.netloc:
+                        continue
+                    if path.path:
+                        self.assertTrue((folder / path.path).resolve().is_file(), href)
+                    else:
+                        self.assertIn(f'<a id="{path.fragment}"></a>', doc)
+
     def test_downloads(self):
         spec = spec_from_file_location("package_reed", ROOT / "tools/package_reed.py")
         module = module_from_spec(spec)

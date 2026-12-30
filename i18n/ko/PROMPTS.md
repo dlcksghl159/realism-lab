@@ -2,7 +2,7 @@
 
 # 게임 개발 요청 예시
 
-[**웹에서 찾아보기**](https://dlcksghl159.github.io/realism-lab/prompts/ko.html) · [스킬 설치](README.md#install) · [Realism Lab](README.md)
+[**웹에서 찾아보기**](https://dlcksghl159.github.io/realism-lab/prompts/ko.html) · [스킬 설치](README.md#install) · [증상별 점검 안내서](GUIDE.md) · [Realism Lab](README.md)
 
 Realism Lab을 설치한 게임 프로젝트에서 아래 요청을 사용해 보세요. 장면과 입력 장치, 목표 프레임률을 내 게임에 맞게 바꿔도 좋아요.
 
@@ -34,7 +34,7 @@ $realism-lab 내 게임에서 한 동작을
 비교하고 갑자기 방향을 바꿔도 확인해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/polish.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#prototype)
+[가이드 읽기](../../skills/realism-lab/references/polish.md) · [증상별 점검 안내서](GUIDE.md#check-polish) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#prototype)
 
 <a id="q-look"></a>
 
@@ -47,7 +47,7 @@ $realism-lab 첫 만남을 두 가지 시각 스타일로 보여 줘.
 다른 쪽이 더 잘 보이는 경우도 하나 남겨 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/direction.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#look)
+[가이드 읽기](../../skills/realism-lab/references/direction.md) · [증상별 점검 안내서](GUIDE.md#check-direction) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#look)
 
 <a id="q-screen"></a>
 
@@ -60,7 +60,7 @@ $realism-lab 게임에서 처음 조작할 수 있는 화면을 만들어 줘.
 돌아오는 경로를 확인하고 지원하는 가장 작은 화면으로 캡처해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/frame/) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#screen)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/frame/) · [증상별 점검 안내서](GUIDE.md#check-menus) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#screen)
 
 <a id="q-tutorial"></a>
 
@@ -73,7 +73,7 @@ $realism-lab 지형 배치로 동작 하나를 익힐 수 있게 해 줘.
 하는 사람에게 어떻게 검증할지 짧게 정리해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/teaching.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#tutorial)
+[가이드 읽기](../../skills/realism-lab/references/teaching.md) · [증상별 점검 안내서](GUIDE.md#check-teaching) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#tutorial)
 
 <a id="q-pair"></a>
 
@@ -86,7 +86,7 @@ $realism-lab 협동 게임에서 음성 채팅을 끄고
 규칙은 유지하고 두 사람이 직접 확인해야 하는 부분을 짚어 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/genres.md#cooperative-and-online-play) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#pair)
+[가이드 읽기](../../skills/realism-lab/references/genres.md#cooperative-and-online-play) · [증상별 점검 안내서](GUIDE.md#check-clarity) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#pair)
 
 <a id="q-speed"></a>
 
@@ -99,7 +99,7 @@ $realism-lab 트랙과 차량 조작감은 유지해 줘.
 앞차가 있을 때와 카메라 기울임을 줄였을 때도 확인해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/genres.md#racing-and-vehicles) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#speed)
+[가이드 읽기](../../skills/realism-lab/references/genres.md#racing-and-vehicles) · [증상별 점검 안내서](GUIDE.md#check-levels) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#speed)
 
 ↑ [목차](#contents)
 
@@ -118,7 +118,7 @@ $realism-lab 스프라이트 카메라의 떨림을 재현해 줘.
 음수 좌표, 느린 이동, 화면 크기 변경도 시험해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#snap)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [증상별 점검 안내서](GUIDE.md#check-pixels) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#snap)
 
 <a id="q-edge"></a>
 
@@ -131,7 +131,7 @@ $realism-lab 가장 아슬아슬한 틈에서 버튼을
 안내 표시가 어떤 입력을 가정하는지도 알려 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/pixel/?auto&full&marks&pace=.7) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#edge)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/pixel/?auto&full&marks&pace=.7) · [증상별 점검 안내서](GUIDE.md#guide-interface) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#edge)
 
 <a id="q-stamp"></a>
 
@@ -144,7 +144,7 @@ $realism-lab 가장 밝은 화면을 배경으로 수집 아이템의
 있는 것과 플레이어에게 직접 물어볼 것을 나눠 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/frame/) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#stamp)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/frame/) · [증상별 점검 안내서](GUIDE.md#check-clarity) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#stamp)
 
 <a id="q-tiles"></a>
 
@@ -157,7 +157,7 @@ $realism-lab 타일을 그리는 단계, 아틀라스 가장자리,
 좌표와 가장 멀리 축소한 화면에서도 확인해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/pixels.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#tiles)
+[가이드 읽기](../../skills/realism-lab/references/pixels.md) · [증상별 점검 안내서](GUIDE.md#check-pixels) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#tiles)
 
 <a id="q-attachment"></a>
 
@@ -169,7 +169,7 @@ $realism-lab 스프라이트 자세마다 이름이 있는 기준점에 소품�
 의도치 않게 가장 멀리 벌어지는 순간을 표시해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/pixels.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#attachment)
+[가이드 읽기](../../skills/realism-lab/references/pixels.md) · [증상별 점검 안내서](GUIDE.md#check-animation) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#attachment)
 
 <a id="q-hint"></a>
 
@@ -181,7 +181,7 @@ $realism-lab 다음 착지 지점이 보이도록 터치 버튼을 배치해 줘
 크기 변경, 버튼을 누른 채 일시 정지를 푸는 상황도 확인해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/controls.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#hint)
+[가이드 읽기](../../skills/realism-lab/references/controls.md) · [증상별 점검 안내서](GUIDE.md#check-clarity) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#hint)
 
 ↑ [목차](#contents)
 
@@ -199,7 +199,7 @@ $realism-lab 퍼즐의 정답과 난도는 유지한 채 첫 두 수를 다시 �
 한 가지만 바꿔 비교한 뒤 힌트를 꺼도 확인해 줘.
 ```
 
-[가이드 읽기](../../studies/line/puzzles.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#first)
+[가이드 읽기](../../studies/line/puzzles.md) · [증상별 점검 안내서](GUIDE.md#check-teaching) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#first)
 
 <a id="q-target"></a>
 
@@ -212,7 +212,7 @@ $realism-lab 가장 복잡한 화면에서 물건의 중앙,
 순서를 뒤집거나 잘못 고른 대가를 바꿔서도 비교해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/pick/) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#target)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/pick/) · [증상별 점검 안내서](GUIDE.md#check-selection) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#target)
 
 <a id="q-costs"></a>
 
@@ -224,7 +224,7 @@ $realism-lab 실제 물체 크기와 더 넓은 터치 영역을 같은 오차�
 잘못 누른 대가가 커지면 어느 지점에서 더 나은 방식이 바뀌는지 보여 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/orchard/#study) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#costs)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/orchard/#study) · [증상별 점검 안내서](GUIDE.md#check-selection) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#costs)
 
 <a id="q-markers"></a>
 
@@ -237,7 +237,7 @@ $realism-lab 프레임이 늦거나 재생 속도가
 포함해 수정 전후의 이벤트 기록을 비교해 줘.
 ```
 
-[가이드 읽기](../../studies/line/events.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#markers)
+[가이드 읽기](../../studies/line/events.md) · [증상별 점검 안내서](GUIDE.md#check-markers) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#markers)
 
 <a id="q-undo"></a>
 
@@ -250,7 +250,7 @@ $realism-lab 실제 한 수에 실행 취소와 다시 실행을 연결해 줘.
 판 상태, 재화, 턴 수와 한 번만 나와야 할 효과를 확인해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/history.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#undo)
+[가이드 읽기](../../skills/realism-lab/references/history.md) · [증상별 점검 안내서](GUIDE.md#check-history) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#undo)
 
 <a id="q-rails"></a>
 
@@ -263,7 +263,7 @@ $realism-lab 가장 급한 곡선에서 앞뒤 차축과 연결봉을 추적해 
 화면에 그리는 메시와 충돌 판정용 형상은 따로 확인해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/miniatures.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#rails)
+[가이드 읽기](../../skills/realism-lab/references/miniatures.md) · [증상별 점검 안내서](GUIDE.md#check-miniatures) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#rails)
 
 ↑ [목차](#contents)
 
@@ -282,7 +282,7 @@ $realism-lab 점프 입력이 빠지는 상황을 재현해 줘.
 점프, 의도치 않은 점프를 구분해 보여 줘.
 ```
 
-[가이드 읽기](../../studies/route/handling.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#controls)
+[가이드 읽기](../../studies/route/handling.md) · [증상별 점검 안내서](GUIDE.md#guide-interface) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#controls)
 
 <a id="q-interrupt"></a>
 
@@ -296,7 +296,7 @@ $realism-lab 지원하는 가장 작은 화면에서
 상황을 시험하고 잘린 글자, 겹침과 반응 시간을 기록해 줘.
 ```
 
-[가이드 읽기](../../studies/moon/navigation.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#interrupt)
+[가이드 읽기](../../studies/moon/navigation.md) · [증상별 점검 안내서](GUIDE.md#guide-feedback) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#interrupt)
 
 <a id="q-interaction"></a>
 
@@ -309,7 +309,7 @@ $realism-lab 착지 직전에 누른 사용
 실제로 놓치면 몇 초를 잃는지도 알려 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/farwater.html?station=0&press=-3#timing) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#interaction)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/farwater.html?station=0&press=-3#timing) · [증상별 점검 안내서](GUIDE.md#check-feedback) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#interaction)
 
 <a id="q-bindings"></a>
 
@@ -321,7 +321,7 @@ $realism-lab 키 중복, 변경 취소, 초기화, 기기 재연결을 시험해
 누른 버튼이 게임 속 동작으로 이어지지 않는지 확인해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/controls.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#bindings)
+[가이드 읽기](../../skills/realism-lab/references/controls.md) · [증상별 점검 안내서](GUIDE.md#check-controls) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#bindings)
 
 <a id="q-deck"></a>
 
@@ -333,7 +333,7 @@ $realism-lab 움직이는 발판 끝까지 걸어서 나가 보고, 끝에서 �
 기준으로 밀린 거리, 이탈 속도와 착지 위치를 비교해 줘.
 ```
 
-[가이드 읽기](../../studies/landing/transfer.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#deck)
+[가이드 읽기](../../studies/landing/transfer.md) · [증상별 점검 안내서](GUIDE.md#check-platforms) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#deck)
 
 <a id="q-loop"></a>
 
@@ -345,7 +345,7 @@ $realism-lab 성공, 실패, 결과 표시 중 재시도를 재현해 줘.
 체크포인트와 보상 규칙은 두고 지난 상태가 남은 안내 하나만 고쳐 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/feedback.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#loop)
+[가이드 읽기](../../skills/realism-lab/references/feedback.md) · [증상별 점검 안내서](GUIDE.md#check-play) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#loop)
 
 ↑ [목차](#contents)
 
@@ -365,7 +365,7 @@ $realism-lab 세로와 가로 화면에서 가장
 보이는지 재고 처음 가려지는 프레임을 보여 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=camera#compare) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#framing)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=camera#compare) · [증상별 점검 안내서](GUIDE.md#check-clarity) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#framing)
 
 <a id="q-camera"></a>
 
@@ -378,7 +378,7 @@ $realism-lab 안쪽 모서리, 낮은 출입구, 벽 옆에서 도는 장면을 
 화면 모서리가 잘리는 횟수와 원래 거리로 복귀하는 시간을 재 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/dispatch.html?pan=78#camera) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#camera)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/dispatch.html?pan=78#camera) · [증상별 점검 안내서](GUIDE.md#check-camera) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#camera)
 
 <a id="q-readability"></a>
 
@@ -391,7 +391,7 @@ $realism-lab 밝은 장면과 어두운 장면에서 HUD를 봐 줘.
 키보드와 터치 조작을 모두 유지해 줘.
 ```
 
-[가이드 읽기](../../studies/route/wayfinding.md#can-the-words-survive-the-light) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#readability)
+[가이드 읽기](../../studies/route/wayfinding.md#can-the-words-survive-the-light) · [증상별 점검 안내서](GUIDE.md#check-hud) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#readability)
 
 <a id="q-marker"></a>
 
@@ -404,7 +404,7 @@ $realism-lab 점프 한 번과 급회전을 다시 보여 줘.
 횟수를 세고 가장 거슬리는 전환 구간을 보여 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#marker) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#marker)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#marker) · [증상별 점검 안내서](GUIDE.md#check-clarity) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#marker)
 
 <a id="q-glyph"></a>
 
@@ -418,7 +418,7 @@ $realism-lab 가장 작은 키 안내를 두
 키를 바꿔도 문구가 들어가는지 확인해 줘.
 ```
 
-[가이드 읽기](../../studies/docks/type.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#glyph)
+[가이드 읽기](../../studies/docks/type.md) · [증상별 점검 안내서](GUIDE.md#check-hud) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#glyph)
 
 <a id="q-focus"></a>
 
@@ -431,7 +431,7 @@ $realism-lab 컨트롤러만으로 설정을 바꾸고 돌아와 봐.
 메뉴를 닫는 버튼이 게임 속 동작까지 실행하지 않는지 확인해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/menus.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#focus)
+[가이드 읽기](../../skills/realism-lab/references/menus.md) · [증상별 점검 안내서](GUIDE.md#check-menus) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#focus)
 
 ↑ [목차](#contents)
 
@@ -450,7 +450,7 @@ $realism-lab 관절로 이어진 부품 하나를 골라 가져온
 군데만 바꾼 뒤 가장 가까운 관절도 다시 확인해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=hinge#compare) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#hinge)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=hinge#compare) · [증상별 점검 안내서](GUIDE.md#check-clearance) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#hinge)
 
 <a id="q-gait"></a>
 
@@ -463,7 +463,7 @@ $realism-lab 움직이는 발판에서 보폭을 속도에
 떨어질 때와 가장자리를 벗어날 때, 무릎이 끝까지 펴질 때를 확인해 줘.
 ```
 
-[가이드 읽기](../../studies/docks/gait.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#gait)
+[가이드 읽기](../../studies/docks/gait.md) · [증상별 점검 안내서](GUIDE.md#check-stride) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#gait)
 
 <a id="q-contact"></a>
 
@@ -477,7 +477,7 @@ $realism-lab 떠 있거나 파묻힌 소품을 하나
 형상을 시험하고 가장 어긋난 자세를 보여 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/ground.html) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#contact)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/ground.html) · [증상별 점검 안내서](GUIDE.md#check-space) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#contact)
 
 <a id="q-surface"></a>
 
@@ -489,7 +489,7 @@ $realism-lab 주요 소품 하나의 재질을 확인해 줘.
 표면을 비스듬히 스쳐 보는 각도에서도 다시 비교해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/lab.html?scene=desk#compare) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#surface)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/lab.html?scene=desk#compare) · [증상별 점검 안내서](GUIDE.md#check-surface) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#surface)
 
 <a id="q-budget"></a>
 
@@ -501,7 +501,7 @@ $realism-lab 같은 카메라 경로에서 두 단계의 메시를 비교해 줘
 삼각형 수 상한을 유지하고 수정한 뒤 다른 각도에서도 확인해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/mesh.html) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#budget)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/mesh.html) · [증상별 점검 안내서](GUIDE.md#check-geometry) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#budget)
 
 <a id="q-skyline"></a>
 
@@ -513,7 +513,7 @@ $realism-lab 지형의 삼각형 수를 고정하고
 걸어 다닐 수 있는 표면의 오차도 따로 잰 다음 어느 메시를 쓸지 판단해 줘.
 ```
 
-[가이드 읽기](../../studies/docks/ridge.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#skyline)
+[가이드 읽기](../../studies/docks/ridge.md) · [증상별 점검 안내서](GUIDE.md#check-geometry) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#skyline)
 
 ↑ [목차](#contents)
 
@@ -531,7 +531,7 @@ $realism-lab 스틱을 놓았을 때 얼마나 쏠리는지 재 줘.
 놓친 방향 전환 횟수와 의도한 대각선이 처음 틀어지는 지점을 보여 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/look/) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#deadzone)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/look/) · [증상별 점검 안내서](GUIDE.md#guide-interface) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#deadzone)
 
 <a id="q-aimzoom"></a>
 
@@ -545,7 +545,7 @@ $realism-lab 가장 넓은 시야각과 가장 좁은
 기본값을 바꾸기 전에 각각 무엇이 나아지고 어려워지는지 보여 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/look.md#choose-a-zoom-rule) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#aimzoom)
+[가이드 읽기](../../skills/realism-lab/references/look.md#choose-a-zoom-rule) · [증상별 점검 안내서](GUIDE.md#check-look) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#aimzoom)
 
 <a id="q-delta"></a>
 
@@ -558,7 +558,7 @@ $realism-lab 마우스 이동량과 스틱 입력을 따로 기록해 줘.
 중 입력, 포커스 복귀 후 첫 회전을 확인해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/look.md#name-the-unit-before-tuning-the-value) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#delta)
+[가이드 읽기](../../skills/realism-lab/references/look.md#name-the-unit-before-tuning-the-value) · [증상별 점검 안내서](GUIDE.md#guide-camera) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#delta)
 
 <a id="q-pinch"></a>
 
@@ -572,7 +572,7 @@ $realism-lab 두 손가락을 옮기며
 남은 손가락이 뜻하지 않은 쓸기 동작으로 이어지는지도 봐 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/look.md#keep-the-center-of-a-pinch-still) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#pinch)
+[가이드 읽기](../../skills/realism-lab/references/look.md#keep-the-center-of-a-pinch-still) · [증상별 점검 안내서](GUIDE.md#guide-camera) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#pinch)
 
 <a id="q-catchup"></a>
 
@@ -585,7 +585,7 @@ $realism-lab 화면을 한 번 그리기 전에
 방향을 기록해서 조준선과 일치하는지 확인해 줘.
 ```
 
-[가이드 읽기](../../studies/look/) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#catchup)
+[가이드 읽기](../../studies/look/) · [증상별 점검 안내서](GUIDE.md#guide-camera) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#catchup)
 
 <a id="q-railaim"></a>
 
@@ -598,7 +598,7 @@ $realism-lab 같은 원본 입력을 두 가지 반응 곡선에
 결과가 뒷받침하면 두 동작의 설정을 나눠 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/look.md#inspect-the-stick-at-three-places) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#railaim)
+[가이드 읽기](../../skills/realism-lab/references/look.md#inspect-the-stick-at-three-places) · [증상별 점검 안내서](GUIDE.md#guide-interface) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#railaim)
 
 ↑ [목차](#contents)
 
@@ -616,7 +616,7 @@ $realism-lab 내 레벨에서 음원부터 듣는 사람까지 두 경로를 따
 경로를 그려 주고 어디를 단순화했는지 밝혀 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/echo.html) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#doorway)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/echo.html) · [증상별 점검 안내서](GUIDE.md#check-hearing) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#doorway)
 
 <a id="q-sync"></a>
 
@@ -629,7 +629,7 @@ $realism-lab 두 재생 속도에서 화면에
 오디오 장치 자체의 지연은 따로 다뤄 줘.
 ```
 
-[가이드 읽기](../../studies/reed/film/sound.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#sync)
+[가이드 읽기](../../studies/reed/film/sound.md) · [증상별 점검 안내서](GUIDE.md#check-contact) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#sync)
 
 <a id="q-cue"></a>
 
@@ -642,7 +642,7 @@ $realism-lab 화면이 잠깐 멈춰도 들려야
 정확히 겹칠 때, 역재생을 확인하고 발생 기록을 보여 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/markers.md#traverse-an-interval) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#cue)
+[가이드 읽기](../../skills/realism-lab/references/markers.md#traverse-an-interval) · [증상별 점검 안내서](GUIDE.md#check-markers) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#cue)
 
 <a id="q-caption"></a>
 
@@ -655,7 +655,7 @@ $realism-lab 중요한 소리 하나를 방향과
 자막에도 원래 적용되던 정보 공개 범위가 지켜지는지 확인해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/hearing.md#render-and-caption) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#caption)
+[가이드 읽기](../../skills/realism-lab/references/hearing.md#render-and-caption) · [증상별 점검 안내서](GUIDE.md#check-access) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#caption)
 
 <a id="q-doorloop"></a>
 
@@ -667,7 +667,7 @@ $realism-lab 비슷한 두 통로 근처에서 소리가 나는 방향을 안정
 대신 쓸 경로로 바뀔 때까지 얼마나 걸리는지 재 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/hearing.md#keep-a-loop-stable) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#doorloop)
+[가이드 읽기](../../skills/realism-lab/references/hearing.md#keep-a-loop-stable) · [증상별 점검 안내서](GUIDE.md#check-hearing) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#doorloop)
 
 <a id="q-cutcue"></a>
 
@@ -680,7 +680,7 @@ $realism-lab 재생 속도를 바꿔 편집한 카메라 영상에 효과음을 
 각도에서 다시 보여 주는 이벤트를 각각 시험해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/markers.md#match-a-replay-to-a-new-camera-edit) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#cutcue)
+[가이드 읽기](../../skills/realism-lab/references/markers.md#match-a-replay-to-a-new-camera-edit) · [증상별 점검 안내서](GUIDE.md#check-markers) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#cutcue)
 
 ↑ [목차](#contents)
 
@@ -699,7 +699,7 @@ $realism-lab 내 게임에 사진 모드를 만들어 줘.
 상황을 시험하고 저장된 사진과 판정에 쓰인 정확한 시점을 보여 줘.
 ```
 
-[가이드 읽기](../../studies/reed/shutter.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#expose)
+[가이드 읽기](../../studies/reed/shutter.md) · [증상별 점검 안내서](GUIDE.md#check-shutter) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#expose)
 
 <a id="q-pupil"></a>
 
@@ -711,7 +711,7 @@ $realism-lab 내 카메라로 초점을 시험할 장면을 만들어 줘.
 노출을 고정한 채 두 조리개 값을 비교하고 세로 화면에서도 반복해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/reed/bench.html#lens) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#pupil)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/reed/bench.html#lens) · [증상별 점검 안내서](GUIDE.md#check-optics) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#pupil)
 
 <a id="q-stroke"></a>
 
@@ -724,7 +724,7 @@ $realism-lab 빠른 반복 동작을 세 프레임률에서
 타이밍과 셰이딩을 따로 바꿔 보고 움직이는 화면으로 비교해 줘.
 ```
 
-[가이드 읽기](../../studies/reed/cadence.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#stroke)
+[가이드 읽기](../../studies/reed/cadence.md) · [증상별 점검 안내서](GUIDE.md#guide-transfer) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#stroke)
 
 <a id="q-spray"></a>
 
@@ -737,7 +737,7 @@ $realism-lab 움직이는 물체에서 효과가 자연스럽게 떨어져 나�
 입자가 표면과 어떤 위치 관계에 있는지 확인해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/reed/film.ko.html#spray) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#spray)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/reed/film.ko.html#spray) · [증상별 점검 안내서](GUIDE.md#check-release) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#spray)
 
 <a id="q-join"></a>
 
@@ -750,7 +750,7 @@ $realism-lab 가장 어려운 카메라 전환을 골라 같은
 다시 조작할 수 있는 첫 순간까지 확인해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/reed/film.ko.html#cuts) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#join)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/reed/film.ko.html#cuts) · [증상별 점검 안내서](GUIDE.md#guide-camera) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#join)
 
 <a id="q-carriers"></a>
 
@@ -763,7 +763,7 @@ $realism-lab 움직이는 단일 메시와 부위별로 묶은 리그를 비교�
 주고 파일 크기를 잰 뒤 실제 가져올 도구에서 열어 봐.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/carrier.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#carriers)
+[가이드 읽기](../../skills/realism-lab/references/carrier.md) · [증상별 점검 안내서](GUIDE.md#check-carrier) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#carriers)
 
 ↑ [목차](#contents)
 
@@ -782,7 +782,7 @@ $realism-lab 거칠기, 조명, 카메라를 고정해 줘.
 더 나빠진 각도, 화면 밖 물체의 반사와 프레임 비용도 확인해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=mirror#compare) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#mirror)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=mirror#compare) · [증상별 점검 안내서](GUIDE.md#check-mirror) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#mirror)
 
 <a id="q-bounce"></a>
 
@@ -796,7 +796,7 @@ $realism-lab 환경 맵 하나만 쓴 방에 주변
 카메라 각도를 보여 주고 GPU 비용을 확인해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/lens.html) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#bounce)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/lens.html) · [증상별 점검 안내서](GUIDE.md#guide-space) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#bounce)
 
 <a id="q-water"></a>
 
@@ -810,7 +810,7 @@ $realism-lab 낮은 곳, 높은 곳,
 일반 카메라와 그림자 패스도 시험해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/farwater.html?view=reflection&split=45#compare) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#water)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/farwater.html?view=reflection&split=45#compare) · [증상별 점검 안내서](GUIDE.md#check-environment) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#water)
 
 <a id="q-trees"></a>
 
@@ -823,7 +823,7 @@ $realism-lab 실제 화면에서 나무가 차지하는 픽셀 높이에
 정지 화면에서 차지하는 면적과 프레임 간 변화를 따로 재 줘.
 ```
 
-[가이드 읽기](../../studies/docks/canopy.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#trees)
+[가이드 읽기](../../studies/docks/canopy.md) · [증상별 점검 안내서](GUIDE.md#check-temporal) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#trees)
 
 <a id="q-history"></a>
 
@@ -835,7 +835,7 @@ $realism-lab 이전 프레임 정보를 사용할 때와 끌 때 같은 움직�
 비교하고 잔상과 깜박임을 구분해 기록해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/lab.html#motion) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#history)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/lab.html#motion) · [증상별 점검 안내서](GUIDE.md#check-temporal) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#history)
 
 <a id="q-cost"></a>
 
@@ -847,7 +847,7 @@ GPU 작업 시간, 실제 프레임 간격, 목표 시간을 넘긴 횟수를 �
 가장 느린 장면과 포기한 화질, 아직 시험하지 않은 기기도 밝혀 줘.
 ```
 
-[가이드 읽기](../../studies/docks/budget.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#cost)
+[가이드 읽기](../../studies/docks/budget.md) · [증상별 점검 안내서](GUIDE.md#check-evidence) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#cost)
 
 ↑ [목차](#contents)
 
@@ -867,7 +867,7 @@ $realism-lab 유인에 실패한 장면을 재현해 줘.
 순찰 단계별로 소리를 내지 않았을 때와 비교해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/moonwinder.html#bell) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#bell)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/moonwinder.html#bell) · [증상별 점검 안내서](GUIDE.md#check-hearing) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#bell)
 
 <a id="q-eyes"></a>
 
@@ -880,7 +880,7 @@ $realism-lab 같은 벽 뒤에 숨은 다음 서로 다른 두 출구로 나가 
 내가 다시 보이면 반응하는지도 확인해 줘.
 ```
 
-[가이드 읽기](../../studies/watch/README.md#two-hidden-turns) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#eyes)
+[가이드 읽기](../../studies/watch/README.md#two-hidden-turns) · [증상별 점검 안내서](GUIDE.md#check-detection) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#eyes)
 
 <a id="q-sight"></a>
 
@@ -893,7 +893,7 @@ $realism-lab 같은 엄폐물에서 가슴으로 향하는 광선
 시야를 돌리며 경계 상태가 바뀐 횟수도 세어 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/sight.html#sight) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#sight)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/sight.html#sight) · [증상별 점검 안내서](GUIDE.md#check-detection) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#sight)
 
 <a id="q-suspicion"></a>
 
@@ -907,7 +907,7 @@ $realism-lab 가장 최근에 직접 관측한
 감지를 놓친 횟수와 광선 검사의 최대 비용을 알려 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/sight.html#timing) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#suspicion)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/sight.html#timing) · [증상별 점검 안내서](GUIDE.md#check-actors) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#suspicion)
 
 <a id="q-reset"></a>
 
@@ -919,7 +919,7 @@ $realism-lab 경로 계산 응답이 초기화 뒤에 도착하게 해 줘.
 오래된 응답을 버린 다음 새 목표로는 정상적으로 움직이는지 확인해 줘.
 ```
 
-[가이드 읽기](../../studies/watch/moving.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#reset)
+[가이드 읽기](../../studies/watch/moving.md) · [증상별 점검 안내서](GUIDE.md#check-replay) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#reset)
 
 <a id="q-chase"></a>
 
@@ -932,7 +932,7 @@ $realism-lab 움직이는 목표를 두고 경로 계산이 늦어지게 해 줘
 역주행 횟수, 따라잡는 시간, 엄폐물을 뚫은 횟수를 재 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/sight.html#pursuit) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#chase)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/sight.html#pursuit) · [증상별 점검 안내서](GUIDE.md#check-path) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#chase)
 
 ↑ [목차](#contents)
 
@@ -950,7 +950,7 @@ $realism-lab 찍는 느낌이 드는 선택 하나를 찾아 줘.
 단서를 하나 더한 뒤, 힌트를 뺀 상태에서도 두 결과를 모두 다시 확인해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/teahouse/#order) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#wager)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/teahouse/#order) · [증상별 점검 안내서](GUIDE.md#check-economy) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#wager)
 
 <a id="q-shortage"></a>
 
@@ -962,7 +962,7 @@ $realism-lab 제작이나 구매 뒤에 다음 작업이 막히는 상황을 재
 결제하기 전에 무엇이 부족해질지 보여 주고 대체 선택과 환불도 시험해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/inventory.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#shortage)
+[가이드 읽기](../../skills/realism-lab/references/inventory.md) · [증상별 점검 안내서](GUIDE.md#check-inventory) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#shortage)
 
 <a id="q-practice"></a>
 
@@ -974,7 +974,7 @@ $realism-lab 내 게임에서 비슷한 주문이나 목표 두 개를 골라 �
 문구가 길 때, 좁은 화면에서 볼 때, 둘 사이를 빨리 바꿀 때도 시험해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/clarity.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#practice)
+[가이드 읽기](../../skills/realism-lab/references/clarity.md) · [증상별 점검 안내서](GUIDE.md#check-genres) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#practice)
 
 <a id="q-tactic"></a>
 
@@ -987,7 +987,7 @@ $realism-lab 비활성인데도 쓸 수 있어 보이는 동작을 찾아 줘.
 사용 가능해지는 순간 안내와 포커스가 함께 갱신되는지 확인해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/menus.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#tactic)
+[가이드 읽기](../../skills/realism-lab/references/menus.md) · [증상별 점검 안내서](GUIDE.md#check-menus) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#tactic)
 
 <a id="q-promise"></a>
 
@@ -999,7 +999,7 @@ $realism-lab 이야기는 유지하고 이미 있는 두 갈래의 후속 장면
 실행 취소, 재플레이와 선택 기록이 없는 옛 저장 파일도 시험해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/stories.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#promise)
+[가이드 읽기](../../skills/realism-lab/references/stories.md) · [증상별 점검 안내서](GUIDE.md#check-stories) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#promise)
 
 <a id="q-invite"></a>
 
@@ -1011,7 +1011,7 @@ $realism-lab 진행 중인 레벨에서 초대나 리플레이 링크를 열어 
 새로 시작하겠다고 확정하기 전까지 이전 체크포인트를 보존해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/history.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#invite)
+[가이드 읽기](../../skills/realism-lab/references/history.md) · [증상별 점검 안내서](GUIDE.md#check-history) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#invite)
 
 ↑ [목차](#contents)
 
@@ -1030,7 +1030,7 @@ $realism-lab 버튼 하나로 주요 경로를 끝까지 진행할 수 있게 �
 입력으로 확인한 범위와 직접 해 봐야 할 부분을 알려 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#switch)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) · [증상별 점검 안내서](GUIDE.md#check-access) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#switch)
 
 <a id="q-large"></a>
 
@@ -1043,7 +1043,7 @@ $realism-lab 가장 작은 지원 화면에서 글자를 키우고 긴 번역 �
 키보드와 터치를 모두 확인해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/tea/?read&still) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#large)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/tea/?read&still) · [증상별 점검 안내서](GUIDE.md#check-locale) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#large)
 
 <a id="q-paperink"></a>
 
@@ -1056,7 +1056,7 @@ $realism-lab 배경이 움직여 안내를 읽기 어려운 순간을 찾아 줘
 비교하고 손대지 않은 장면과 비활성 버튼도 다시 확인해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/teahouse/#ink) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#paperink)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/teahouse/#ink) · [증상별 점검 안내서](GUIDE.md#check-hud) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#paperink)
 
 <a id="q-reader"></a>
 
@@ -1069,7 +1069,7 @@ $realism-lab 가장 긴 문구를 따라 스크롤, 건너뛰기, 재개 과정�
 마칠 때 포커스가 어디에 있는지 확인해 줘.
 ```
 
-[가이드 읽기](../../studies/tea/switch.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#reader)
+[가이드 읽기](../../studies/tea/switch.md) · [증상별 점검 안내서](GUIDE.md#check-access) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#reader)
 
 <a id="q-quiet"></a>
 
@@ -1081,7 +1081,7 @@ $realism-lab 기존 연출 하나에 움직임 줄이기 옵션을 적용해 줘
 음소거 상태에서 동작 도중 옵션 바꾸기, 일시 정지, 재시도를 시험해 줘.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/access.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#quiet)
+[가이드 읽기](../../skills/realism-lab/references/access.md) · [증상별 점검 안내서](GUIDE.md#guide-interface) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#quiet)
 
 <a id="q-words"></a>
 
@@ -1094,7 +1094,7 @@ $realism-lab 대응 시간이 정해진 경고를 음소거로 재현해 줘.
 겹침과 엄폐물 뒤에서의 표시를 비교해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/echo.html) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#words)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/echo.html) · [증상별 점검 안내서](GUIDE.md#check-feedback) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#words)
 
 ↑ [목차](#contents)
 
@@ -1114,7 +1114,7 @@ $realism-lab 곡면 위에 소품을 올려 줘.
 기울어 넘어질 자세인지도 봐 줘.
 ```
 
-[가이드 읽기](../../studies/tea/placement.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#seating)
+[가이드 읽기](../../studies/tea/placement.md) · [증상별 점검 안내서](GUIDE.md#check-space) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#seating)
 
 <a id="q-jet"></a>
 
@@ -1128,7 +1128,7 @@ $realism-lab 움직이는 효과 하나가 떨어져
 시험하고 비용이 중복 차감되지 않게 해 줘.
 ```
 
-[가이드 읽기](../../studies/tea/pouring.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#jet)
+[가이드 읽기](../../studies/tea/pouring.md) · [증상별 점검 안내서](GUIDE.md#check-pouring) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#jet)
 
 <a id="q-fold"></a>
 
@@ -1141,7 +1141,7 @@ $realism-lab 변형되는 물체를 내보내 원본과
 가장 가까운 시점, 키 사이의 두 시각과 처리 비용을 확인해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/reed/model.ko.html#poses) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#fold)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/reed/model.ko.html#poses) · [증상별 점검 안내서](GUIDE.md#check-morphs) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#fold)
 
 <a id="q-joints"></a>
 
@@ -1154,7 +1154,7 @@ $realism-lab 맞닿은 부품이 떨어지지 않게 강체 애니메이션의 �
 가장 크게 벌어진 틈과 해당 프레임을 알려 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/bench/?camera=piston) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#joints)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/bench/?camera=piston) · [증상별 점검 안내서](GUIDE.md#check-keys) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#joints)
 
 <a id="q-flare"></a>
 
@@ -1167,7 +1167,7 @@ $realism-lab 시선을 가장 끄는 재질의 색,
 실제 플레이 거리, 움직이는 장면과 다른 조명에서도 차이를 보여 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/tea/?inspect&compare) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#flare)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/tea/?inspect&compare) · [증상별 점검 안내서](GUIDE.md#guide-space) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#flare)
 
 <a id="q-warmup"></a>
 
@@ -1181,7 +1181,7 @@ $realism-lab 끊기는 애니메이션을 처음
 시간과 함께 시작 시간, 메모리 비용도 알려 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/teahouse/#timing) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#warmup)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/teahouse/#timing) · [증상별 점검 안내서](GUIDE.md#check-evidence) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#warmup)
 
 ↑ [목차](#contents)
 
@@ -1200,7 +1200,7 @@ $realism-lab 공격 하나를 두 가지 검사 빈도와 시작 시점에서 �
 안전하게 피할 수 있던 경우를 유지하는 가장 가벼운 수정을 제안해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/arc/) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#swing)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/arc/) · [증상별 점검 안내서](GUIDE.md#check-impact) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#swing)
 
 <a id="q-dodge"></a>
 
@@ -1212,7 +1212,7 @@ $realism-lab 무기 바로 바깥으로 피하는 순간을 저장해 줘.
 아슬아슬하게 맞은 경우, 간신히 빗나간 경우, 무적이 끝난 첫 틱을 시험해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/arc/?case=1438) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#dodge)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/arc/?case=1438) · [증상별 점검 안내서](GUIDE.md#check-impact) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#dodge)
 
 <a id="q-double"></a>
 
@@ -1225,7 +1225,7 @@ $realism-lab 피해가 들어오는 한
 원래 여러 번 맞는 공격은 그대로 작동해야 해.
 ```
 
-[가이드 읽기](../../skills/realism-lab/references/strike.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#double)
+[가이드 읽기](../../skills/realism-lab/references/strike.md) · [증상별 점검 안내서](GUIDE.md#check-strike) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#double)
 
 <a id="q-graze"></a>
 
@@ -1238,7 +1238,7 @@ $realism-lab 대상 엔진에서 살짝 스치는 공격을 재현해 줘.
 구분하고, 판정을 확정하기 어려운 시간 구간은 그대로 남겨 줘.
 ```
 
-[가이드 읽기](../../studies/impact/space.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#graze)
+[가이드 읽기](../../studies/impact/space.md) · [증상별 점검 안내서](GUIDE.md#check-transfer) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#graze)
 
 <a id="q-many"></a>
 
@@ -1251,7 +1251,7 @@ $realism-lab 넓은 곳과 좁은 곳에서 소수와
 놓친 타격, 남은 후보 수, 준비 시간과 총시간을 기록해 줘.
 ```
 
-[가이드 읽기](../../studies/impact/crowd.md) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#many)
+[가이드 읽기](../../studies/impact/crowd.md) · [증상별 점검 안내서](GUIDE.md#check-evidence) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#many)
 
 <a id="q-parry"></a>
 
@@ -1265,6 +1265,6 @@ $realism-lab 한 공격을 접촉 직전, 정확히
 확인하고 경계 시점에서 방어 취소도 시험해 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/arc/#parry) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#parry)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/arc/#parry) · [증상별 점검 안내서](GUIDE.md#check-strike) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#parry)
 
 ↑ [목차](#contents)

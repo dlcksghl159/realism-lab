@@ -2,7 +2,7 @@
 
 # ゲーム開発の依頼例
 
-[**ウェブで探す**](https://dlcksghl159.github.io/realism-lab/prompts/ja.html) · [スキルを導入](README.md#install) · [Realism Lab](README.md)
+[**ウェブで探す**](https://dlcksghl159.github.io/realism-lab/prompts/ja.html) · [スキルを導入](README.md#install) · [症状別チェックガイド](GUIDE.md) · [Realism Lab](README.md)
 
 Realism Labを導入したプロジェクトで使える依頼文です。場面や入力機器、目標フレームレートは自分のゲームに合わせて書き換えてください。
 
@@ -34,7 +34,7 @@ $realism-lab ルールと絵柄を保ったまま、
 一か所だけ変え、同じカメラで変更前後を比べ、急な切り返しも試してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/polish.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#prototype)
+[ガイドを読む](../../skills/realism-lab/references/polish.md) · [症状別チェックガイド](GUIDE.md#check-polish) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#prototype)
 
 <a id="q-look"></a>
 
@@ -47,7 +47,7 @@ $realism-lab 最初の出会いを二通りの画作りで見せてください�
 もう一案のほうが伝わる例も一つ残してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/direction.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#look)
+[ガイドを読む](../../skills/realism-lab/references/direction.md) · [症状別チェックガイド](GUIDE.md#check-direction) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#look)
 
 <a id="q-screen"></a>
 
@@ -60,7 +60,7 @@ $realism-lab このゲームで最初に操作できる画面を作ってくだ�
 対応する最小画面で撮影してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/frame/) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#screen)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/frame/) · [症状別チェックガイド](GUIDE.md#check-menus) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#screen)
 
 <a id="q-tutorial"></a>
 
@@ -73,7 +73,7 @@ $realism-lab 地形の配置を使って動作を一つ教えてください。
 初めての人に確認してもらう手順も短くまとめてください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/teaching.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#tutorial)
+[ガイドを読む](../../skills/realism-lab/references/teaching.md) · [症状別チェックガイド](GUIDE.md#check-teaching) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#tutorial)
 
 <a id="q-pair"></a>
 
@@ -86,7 +86,7 @@ $realism-lab 協力プレイでボイスチャットを切り、
 ルールはそのままに、二人での確認が必要な点を挙げてください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/genres.md#cooperative-and-online-play) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#pair)
+[ガイドを読む](../../skills/realism-lab/references/genres.md#cooperative-and-online-play) · [症状別チェックガイド](GUIDE.md#check-clarity) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#pair)
 
 <a id="q-speed"></a>
 
@@ -99,7 +99,7 @@ $realism-lab コースと車の挙動を変えず、出口が初めて
 車がいるときや傾きを弱めたときも試してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/genres.md#racing-and-vehicles) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#speed)
+[ガイドを読む](../../skills/realism-lab/references/genres.md#racing-and-vehicles) · [症状別チェックガイド](GUIDE.md#check-levels) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#speed)
 
 ↑ [目次](#contents)
 
@@ -118,7 +118,7 @@ $realism-lab スプライトの揺れを再現してください。
 負の座標、低速パン、画面サイズ変更も試してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#snap)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [症状別チェックガイド](GUIDE.md#check-pixels) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#snap)
 
 <a id="q-edge"></a>
 
@@ -130,7 +130,7 @@ $realism-lab ぎりぎり届く屋根の間で短押しと長押しを比べて�
 各ガイド表示が想定する入力も教えてください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/pixel/?auto&full&marks&pace=.7) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#edge)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/pixel/?auto&full&marks&pace=.7) · [症状別チェックガイド](GUIDE.md#guide-interface) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#edge)
 
 <a id="q-stamp"></a>
 
@@ -143,7 +143,7 @@ $realism-lab 最も明るい場面を背景に、拾える
 できる点とプレイヤーに確かめる点を分けてください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/frame/) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#stamp)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/frame/) · [症状別チェックガイド](GUIDE.md#check-clarity) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#stamp)
 
 <a id="q-tiles"></a>
 
@@ -156,7 +156,7 @@ $realism-lab 一本の継ぎ目をタイル描画、
 ったまま、どこで最初に隙間ができるか示してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/pixels.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#tiles)
+[ガイドを読む](../../skills/realism-lab/references/pixels.md) · [症状別チェックガイド](GUIDE.md#check-pixels) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#tiles)
 
 <a id="q-attachment"></a>
 
@@ -169,7 +169,7 @@ $realism-lab スプライトの各ポーズに名前
 意図しないずれが最大になる場所を示してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/pixels.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#attachment)
+[ガイドを読む](../../skills/realism-lab/references/pixels.md) · [症状別チェックガイド](GUIDE.md#check-animation) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#attachment)
 
 <a id="q-hint"></a>
 
@@ -181,7 +181,7 @@ $realism-lab 次の着地点が見えるようにタッチ操作を配置して�
 サイズ、押したまま一時停止を解除する場合も確認してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/controls.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#hint)
+[ガイドを読む](../../skills/realism-lab/references/controls.md) · [症状別チェックガイド](GUIDE.md#check-clarity) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#hint)
 
 ↑ [目次](#contents)
 
@@ -199,7 +199,7 @@ $realism-lab パズルの解き方と難しさは保ち、最初の二手を再�
 一か所だけ変えて比較し、ヒントなしでも確認してください。
 ```
 
-[ガイドを読む](../../studies/line/puzzles.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#first)
+[ガイドを読む](../../studies/line/puzzles.md) · [症状別チェックガイド](GUIDE.md#check-teaching) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#first)
 
 <a id="q-target"></a>
 
@@ -212,7 +212,7 @@ $realism-lab 最も混み合う配置で、狙った位置、
 場合や選択ミスの重みを変えた場合も比べてください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/pick/) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#target)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/pick/) · [症状別チェックガイド](GUIDE.md#check-selection) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#target)
 
 <a id="q-costs"></a>
 
@@ -225,7 +225,7 @@ $realism-lab 物体の見た目どおりの領域と、
 大きくするとどこで優劣が変わるか示してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/orchard/#study) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#costs)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/orchard/#study) · [症状別チェックガイド](GUIDE.md#check-selection) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#costs)
 
 <a id="q-markers"></a>
 
@@ -238,7 +238,7 @@ $realism-lab フレームの遅れや速度変更があっ
 め、修正前後のイベント記録を比較してください。
 ```
 
-[ガイドを読む](../../studies/line/events.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#markers)
+[ガイドを読む](../../studies/line/events.md) · [症状別チェックガイド](GUIDE.md#check-markers) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#markers)
 
 <a id="q-undo"></a>
 
@@ -251,7 +251,7 @@ $realism-lab 実際の一手に取り消しとやり直しを実装してくだ�
 盤面、所持金、ターン数、一回限りの効果を確認してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/history.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#undo)
+[ガイドを読む](../../skills/realism-lab/references/history.md) · [症状別チェックガイド](GUIDE.md#check-history) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#undo)
 
 <a id="q-rails"></a>
 
@@ -263,7 +263,7 @@ $realism-lab 最も急なカーブで前後の車軸と連結棒を追ってく�
 描画用メッシュと衝突判定用の形状を分けて確認してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/miniatures.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#rails)
+[ガイドを読む](../../skills/realism-lab/references/miniatures.md) · [症状別チェックガイド](GUIDE.md#check-miniatures) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#rails)
 
 ↑ [目次](#contents)
 
@@ -282,7 +282,7 @@ $realism-lab ジャンプが出ない状況を再現してください。
 意図しないジャンプを分けて示してください。
 ```
 
-[ガイドを読む](../../studies/route/handling.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#controls)
+[ガイドを読む](../../studies/route/handling.md) · [症状別チェックガイド](GUIDE.md#guide-interface) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#controls)
 
 <a id="q-interrupt"></a>
 
@@ -295,7 +295,7 @@ $realism-lab 最小画面で字幕と大きな文字を
 割り込みを試し、隠れた文字と重なり、反応時間を記録してください。
 ```
 
-[ガイドを読む](../../studies/moon/navigation.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#interrupt)
+[ガイドを読む](../../studies/moon/navigation.md) · [症状別チェックガイド](GUIDE.md#guide-feedback) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#interrupt)
 
 <a id="q-interaction"></a>
 
@@ -308,7 +308,7 @@ $realism-lab 着地直前に押した「使う」を入力
 本当に失敗したときに失う時間を示してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/farwater.html?station=0&press=-3#timing) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#interaction)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/farwater.html?station=0&press=-3#timing) · [症状別チェックガイド](GUIDE.md#check-feedback) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#interaction)
 
 <a id="q-bindings"></a>
 
@@ -321,7 +321,7 @@ $realism-lab キー割り当ての競合、
 ゲーム内の動作を引き起こさないことを確認してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/controls.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#bindings)
+[ガイドを読む](../../skills/realism-lab/references/controls.md) · [症状別チェックガイド](GUIDE.md#check-controls) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#bindings)
 
 <a id="q-deck"></a>
 
@@ -334,7 +334,7 @@ $realism-lab 動く足場からまっすぐ歩いて
 相対的なずれ、離れる速さ、着地位置を比べてください。
 ```
 
-[ガイドを読む](../../studies/landing/transfer.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#deck)
+[ガイドを読む](../../studies/landing/transfer.md) · [症状別チェックガイド](GUIDE.md#check-platforms) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#deck)
 
 <a id="q-loop"></a>
 
@@ -346,7 +346,7 @@ $realism-lab 成功、失敗、結果の表示中にやり直した場合を再�
 や報酬のルールは保ったまま古い表示を一つ修正してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/feedback.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#loop)
+[ガイドを読む](../../skills/realism-lab/references/feedback.md) · [症状別チェックガイド](GUIDE.md#check-play) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#loop)
 
 ↑ [目次](#contents)
 
@@ -364,7 +364,7 @@ $realism-lab 縦画面と横画面で手前の遮蔽物を横切ってくださ�
 秒前に見られるか測り、最初に隠れるフレームを調べてください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=camera#compare) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#framing)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=camera#compare) · [症状別チェックガイド](GUIDE.md#check-clarity) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#framing)
 
 <a id="q-camera"></a>
 
@@ -376,7 +376,7 @@ $realism-lab 入隅、低い出入口、壁際の旋回を記録してくださ�
 が壁に入り込む回数と通常の距離に戻る時間を測ってください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/dispatch.html?pan=78#camera) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#camera)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/dispatch.html?pan=78#camera) · [症状別チェックガイド](GUIDE.md#check-camera) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#camera)
 
 <a id="q-readability"></a>
 
@@ -388,7 +388,7 @@ $realism-lab 明暗の異なる場面でHUDを確認してください。
 目的が読み取れるようにし、キーボードとタッチの両方を保ってください。
 ```
 
-[ガイドを読む](../../studies/route/wayfinding.md#can-the-words-survive-the-light) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#readability)
+[ガイドを読む](../../studies/route/wayfinding.md#can-the-words-survive-the-light) · [症状別チェックガイド](GUIDE.md#check-hud) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#readability)
 
 <a id="q-marker"></a>
 
@@ -400,7 +400,7 @@ $realism-lab ジャンプと急旋回を再生してください。
 表示のフレーム数、急な移動を数え、最も気になる切り替わりを見せてください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#marker) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#marker)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#marker) · [症状別チェックガイド](GUIDE.md#check-clarity) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#marker)
 
 <a id="q-glyph"></a>
 
@@ -413,7 +413,7 @@ $realism-lab 最小のキー表示を縦横の
 悪化した例を示し、キー変更後も文字が収まるか確認してください。
 ```
 
-[ガイドを読む](../../studies/docks/type.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#glyph)
+[ガイドを読む](../../studies/docks/type.md) · [症状別チェックガイド](GUIDE.md#check-hud) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#glyph)
 
 <a id="q-focus"></a>
 
@@ -426,7 +426,7 @@ $realism-lab コントローラーだけで設定を完了してください。
 メニューを閉じた入力でゲーム内の動作が起きないかも確認してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/menus.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#focus)
+[ガイドを読む](../../skills/realism-lab/references/menus.md) · [症状別チェックガイド](GUIDE.md#check-menus) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#focus)
 
 ↑ [目次](#contents)
 
@@ -445,7 +445,7 @@ $realism-lab 関節でつながる部品を一つ選び、読み込んだ
 を修正して最寄りの関節も再確認してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=hinge#compare) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#hinge)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=hinge#compare) · [症状別チェックガイド](GUIDE.md#check-clearance) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#hinge)
 
 <a id="q-gait"></a>
 
@@ -458,7 +458,7 @@ $realism-lab 動く足場で、速度に合わせた
 端を踏み出すとき、膝が伸び切るときを調べてください。
 ```
 
-[ガイドを読む](../../studies/docks/gait.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#gait)
+[ガイドを読む](../../studies/docks/gait.md) · [症状別チェックガイド](GUIDE.md#check-stride) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#gait)
 
 <a id="q-contact"></a>
 
@@ -471,7 +471,7 @@ $realism-lab 床から浮くか沈む小道具を一つ探し、
 を試し、最もずれる姿勢を見せてください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/ground.html) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#contact)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/ground.html) · [症状別チェックガイド](GUIDE.md#check-space) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#contact)
 
 <a id="q-surface"></a>
 
@@ -483,7 +483,7 @@ $realism-lab 主役となる小道具のマテリアルを点検してくださ�
 えて差を撮影し、表面をかすめる角度からも比較してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/lab.html?scene=desk#compare) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#surface)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/lab.html?scene=desk#compare) · [症状別チェックガイド](GUIDE.md#check-surface) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#surface)
 
 <a id="q-budget"></a>
 
@@ -495,7 +495,7 @@ $realism-lab 同じカメラ経路で二段階のメッシュを比べてくだ�
 上限を保ったまま調整し、別の角度からも確認してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/mesh.html) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#budget)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/mesh.html) · [症状別チェックガイド](GUIDE.md#check-geometry) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#budget)
 
 <a id="q-skyline"></a>
 
@@ -507,7 +507,7 @@ $realism-lab 地形の三角形数を固定し、着地点
 歩ける面の誤差は別に測り、それからメッシュを選んでください。
 ```
 
-[ガイドを読む](../../studies/docks/ridge.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#skyline)
+[ガイドを読む](../../studies/docks/ridge.md) · [症状別チェックガイド](GUIDE.md#check-geometry) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#skyline)
 
 ↑ [目次](#contents)
 
@@ -525,7 +525,7 @@ $realism-lab スティックを離したときのドリフトを測ってくだ�
 取りこぼした旋回を数え、狙った斜め方向が最初に変わる点を示してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/look/) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#deadzone)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/look/) · [症状別チェックガイド](GUIDE.md#guide-interface) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#deadzone)
 
 <a id="q-aimzoom"></a>
 
@@ -537,7 +537,7 @@ $realism-lab 最大と最小の視野角で二通りの感度設定を比較し�
 を試し、初期値を決める前に双方の得失を示してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/look.md#choose-a-zoom-rule) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#aimzoom)
+[ガイドを読む](../../skills/realism-lab/references/look.md#choose-a-zoom-rule) · [症状別チェックガイド](GUIDE.md#check-look) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#aimzoom)
 
 <a id="q-delta"></a>
 
@@ -549,7 +549,7 @@ $realism-lab マウスの移動量とスティックの値を別々に記録し�
 分、一時停止中の入力、フォーカス復帰後の最初の旋回を調べてください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/look.md#name-the-unit-before-tuning-the-value) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#delta)
+[ガイドを読む](../../skills/realism-lab/references/look.md#name-the-unit-before-tuning-the-value) · [症状別チェックガイド](GUIDE.md#guide-camera) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#delta)
 
 <a id="q-pinch"></a>
 
@@ -562,7 +562,7 @@ $realism-lab 二本の指を動かしながら拡大し
 を試し、残った指で誤ってスワイプされないかも確認してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/look.md#keep-the-center-of-a-pinch-still) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#pinch)
+[ガイドを読む](../../skills/realism-lab/references/look.md#keep-the-center-of-a-pinch-still) · [症状別チェックガイド](GUIDE.md#guide-camera) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#pinch)
 
 <a id="q-catchup"></a>
 
@@ -575,7 +575,7 @@ $realism-lab 画面を一度描く前に
 照準がその向きと一致するか確認してください。
 ```
 
-[ガイドを読む](../../studies/look/) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#catchup)
+[ガイドを読む](../../studies/look/) · [症状別チェックガイド](GUIDE.md#guide-camera) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#catchup)
 
 <a id="q-railaim"></a>
 
@@ -588,7 +588,7 @@ $realism-lab 同じ生の入力を使い、細い足場の移動と
 り、結果が裏付けるなら設定を分けてください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/look.md#inspect-the-stick-at-three-places) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#railaim)
+[ガイドを読む](../../skills/realism-lab/references/look.md#inspect-the-stick-at-three-places) · [症状別チェックガイド](GUIDE.md#guide-interface) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#railaim)
 
 ↑ [目次](#contents)
 
@@ -606,7 +606,7 @@ $realism-lab 音源から聞き手までの経路を二つ追ってください�
 経路を図示し、どこを近似したか明らかにしてください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/echo.html) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#doorway)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/echo.html) · [症状別チェックガイド](GUIDE.md#check-hearing) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#doorway)
 
 <a id="q-sync"></a>
 
@@ -618,7 +618,7 @@ $realism-lab 二つの再生速度で画面上の接触と効果音の開始を�
 見えるフレームを記録し、音声機器の遅延は別に扱ってください。
 ```
 
-[ガイドを読む](../../studies/reed/film/sound.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#sync)
+[ガイドを読む](../../studies/reed/film/sound.md) · [症状別チェックガイド](GUIDE.md#check-contact) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#sync)
 
 <a id="q-cue"></a>
 
@@ -630,7 +630,7 @@ $realism-lab 一時的な処理落ちでも必要な足音を残してくださ�
 逆再生を試し、各音が一回だけ鳴る記録を示してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/markers.md#traverse-an-interval) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#cue)
+[ガイドを読む](../../skills/realism-lab/references/markers.md#traverse-an-interval) · [症状別チェックガイド](GUIDE.md#check-markers) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#cue)
 
 <a id="q-caption"></a>
 
@@ -643,7 +643,7 @@ $realism-lab 重要な音を一つ選び、方向と
 字幕が同じ情報開示のルールに従うことを確認してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/hearing.md#render-and-caption) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#caption)
+[ガイドを読む](../../skills/realism-lab/references/hearing.md#render-and-caption) · [症状別チェックガイド](GUIDE.md#check-access) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#caption)
 
 <a id="q-doorloop"></a>
 
@@ -655,7 +655,7 @@ $realism-lab よく似た二つの開口部のそばで音源の方向を安定�
 を閉じてから新しい経路に替わるまでの遅れを測ってください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/hearing.md#keep-a-loop-stable) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#doorloop)
+[ガイドを読む](../../skills/realism-lab/references/hearing.md#keep-a-loop-stable) · [症状別チェックガイド](GUIDE.md#check-hearing) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#doorloop)
 
 <a id="q-cutcue"></a>
 
@@ -667,7 +667,7 @@ $realism-lab 速度を変えて編集した映像に効果音を合わせてく�
 同時のイベントと別の角度から繰り返すイベントを試してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/markers.md#match-a-replay-to-a-new-camera-edit) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#cutcue)
+[ガイドを読む](../../skills/realism-lab/references/markers.md#match-a-replay-to-a-new-camera-edit) · [症状別チェックガイド](GUIDE.md#check-markers) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#cutcue)
 
 ↑ [目次](#contents)
 
@@ -686,7 +686,7 @@ $realism-lab ゲームに撮影モードを作り、描画が
 した画像と採点に使った正確な視野を見せてください。
 ```
 
-[ガイドを読む](../../studies/reed/shutter.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#expose)
+[ガイドを読む](../../studies/reed/shutter.md) · [症状別チェックガイド](GUIDE.md#check-shutter) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#expose)
 
 <a id="q-pupil"></a>
 
@@ -698,7 +698,7 @@ $realism-lab 暗い被写体の後ろに明るい背景を、
 露出を固定して二つの絞り値でピントを比べ、縦画面でも繰り返してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/reed/bench.html#lens) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#pupil)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/reed/bench.html#lens) · [症状別チェックガイド](GUIDE.md#check-optics) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#pupil)
 
 <a id="q-stroke"></a>
 
@@ -711,7 +711,7 @@ $realism-lab 速い反復運動を三つのフレーム
 別々に変更して、動いている映像で比べてください。
 ```
 
-[ガイドを読む](../../studies/reed/cadence.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#stroke)
+[ガイドを読む](../../studies/reed/cadence.md) · [症状別チェックガイド](GUIDE.md#guide-transfer) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#stroke)
 
 <a id="q-spray"></a>
 
@@ -724,7 +724,7 @@ $realism-lab 移動中の親オブジェクトからエフェクトが
 前後で粒子と表面の位置を調べてください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/reed/film.ja.html#spray) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#spray)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/reed/film.ja.html#spray) · [症状別チェックガイド](GUIDE.md#check-release) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#spray)
 
 <a id="q-join"></a>
 
@@ -736,7 +736,7 @@ $realism-lab 最も難しいカメラの切り替えを取り上げ、同じ
 目や取っ手を一つ追い、再び操作できる最初の瞬間も調べてください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/reed/film.ja.html#cuts) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#join)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/reed/film.ja.html#cuts) · [症状別チェックガイド](GUIDE.md#guide-camera) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#join)
 
 <a id="q-carriers"></a>
 
@@ -749,7 +749,7 @@ $realism-lab 単一の変形メッシュと部位別のリグを比較してく�
 ファイルサイズを測って読み込み先でも試してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/carrier.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#carriers)
+[ガイドを読む](../../skills/realism-lab/references/carrier.md) · [症状別チェックガイド](GUIDE.md#check-carrier) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#carriers)
 
 ↑ [目次](#contents)
 
@@ -768,7 +768,7 @@ $realism-lab 粗さ、照明、カメラを固定し、接触点と浮き上
 フレームあたりの負荷も確認してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=mirror#compare) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#mirror)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=mirror#compare) · [症状別チェックガイド](GUIDE.md#check-mirror) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#mirror)
 
 <a id="q-bounce"></a>
 
@@ -781,7 +781,7 @@ $realism-lab 環境マップ一枚の場合と、局所的
 悪いカメラ角度を示して、GPU負荷を調べてください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/lens.html) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#bounce)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/lens.html) · [症状別チェックガイド](GUIDE.md#guide-space) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#bounce)
 
 <a id="q-water"></a>
 
@@ -794,7 +794,7 @@ $realism-lab 低い位置、高い位置、斜めから平面反射を確認し�
 通常の描画と影のパスも試してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/farwater.html?view=reflection&split=45#compare) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#water)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/farwater.html?view=reflection&split=45#compare) · [症状別チェックガイド](GUIDE.md#check-environment) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#water)
 
 <a id="q-trees"></a>
 
@@ -807,7 +807,7 @@ $realism-lab 実際の画面上のピクセル高で、平面
 時の被覆率とフレーム間の変化を分けて評価してください。
 ```
 
-[ガイドを読む](../../studies/docks/canopy.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#trees)
+[ガイドを読む](../../studies/docks/canopy.md) · [症状別チェックガイド](GUIDE.md#check-temporal) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#trees)
 
 <a id="q-history"></a>
 
@@ -820,7 +820,7 @@ $realism-lab 過去フレームの履歴を使う場合
 を比較し、残像とちらつきを別々に報告してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/lab.html#motion) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#history)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/lab.html#motion) · [症状別チェックガイド](GUIDE.md#check-temporal) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#history)
 
 <a id="q-cost"></a>
 
@@ -832,7 +832,7 @@ GPU処理時間、フレーム間隔、目標時間を超えた回数を比べ�
 最も遅い場面、失った画質、未検証の機器も示してください。
 ```
 
-[ガイドを読む](../../studies/docks/budget.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#cost)
+[ガイドを読む](../../studies/docks/budget.md) · [症状別チェックガイド](GUIDE.md#check-evidence) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#cost)
 
 ↑ [目次](#contents)
 
@@ -851,7 +851,7 @@ $realism-lab 誘導に失敗する場面を再現し、
 捕獲を分け、巡回の各段階で無音の場合と比べてください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/moonwinder.html#bell) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#bell)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/moonwinder.html#bell) · [症状別チェックガイド](GUIDE.md#check-hearing) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#bell)
 
 <a id="q-eyes"></a>
 
@@ -864,7 +864,7 @@ $realism-lab 同じ壁の裏から二つの出口へ移動してください。
 再び見えたときに反応することも確かめてください。
 ```
 
-[ガイドを読む](../../studies/watch/README.md#two-hidden-turns) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#eyes)
+[ガイドを読む](../../studies/watch/README.md#two-hidden-turns) · [症状別チェックガイド](GUIDE.md#check-detection) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#eyes)
 
 <a id="q-sight"></a>
 
@@ -877,7 +877,7 @@ $realism-lab 同じ遮蔽物で、胸への一本のレイ、
 視点を回して警戒状態の変化も数えてください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/sight.html#sight) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#sight)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/sight.html#sight) · [症状別チェックガイド](GUIDE.md#check-detection) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#sight)
 
 <a id="q-suspicion"></a>
 
@@ -890,7 +890,7 @@ $realism-lab 直近の直接観測と最初の警報の時刻を記録してく�
 見落としとレイ判定の最大負荷を示してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/sight.html#timing) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#suspicion)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/sight.html#timing) · [症状別チェックガイド](GUIDE.md#check-actors) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#suspicion)
 
 <a id="q-reset"></a>
 
@@ -902,7 +902,7 @@ $realism-lab 経路の計算結果がリセット後に届くようにし、
 古い応答を破棄しても新しい目標には向かえることを確認してください。
 ```
 
-[ガイドを読む](../../studies/watch/moving.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#reset)
+[ガイドを読む](../../studies/watch/moving.md) · [症状別チェックガイド](GUIDE.md#check-replay) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#reset)
 
 <a id="q-chase"></a>
 
@@ -914,7 +914,7 @@ $realism-lab 移動中の目標を追う経路計算を遅らせてください�
 を比べ、反転回数、追いつく時間、障害物のすり抜けを測ってください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/sight.html#pursuit) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#chase)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/sight.html#pursuit) · [症状別チェックガイド](GUIDE.md#check-path) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#chase)
 
 ↑ [目次](#contents)
 
@@ -932,7 +932,7 @@ $realism-lab 勘に頼りやすい選択を一つ見つけてください。
 手掛かりを一つ足して試し、ヒントなしでも二つの結果を再現してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/teahouse/#order) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#wager)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/teahouse/#order) · [症状別チェックガイド](GUIDE.md#check-economy) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#wager)
 
 <a id="q-shortage"></a>
 
@@ -945,7 +945,7 @@ $realism-lab 製作や購入で次の作業が止まる場面を再現してく�
 別の選択と払い戻しも試してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/inventory.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#shortage)
+[ガイドを読む](../../skills/realism-lab/references/inventory.md) · [症状別チェックガイド](GUIDE.md#check-inventory) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#shortage)
 
 <a id="q-practice"></a>
 
@@ -957,7 +957,7 @@ $realism-lab 似た注文や目標を二つ選び、重要な違い
 長い文言、狭い画面、素早い切り替えを試してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/clarity.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#practice)
+[ガイドを読む](../../skills/realism-lab/references/clarity.md) · [症状別チェックガイド](GUIDE.md#check-genres) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#practice)
 
 <a id="q-tactic"></a>
 
@@ -970,7 +970,7 @@ $realism-lab 有効に見える無効な操作を探してください。
 になると表示とフォーカスが更新されるか確認してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/menus.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#tactic)
+[ガイドを読む](../../skills/realism-lab/references/menus.md) · [症状別チェックガイド](GUIDE.md#check-menus) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#tactic)
 
 <a id="q-promise"></a>
 
@@ -982,7 +982,7 @@ $realism-lab 既存の二つの分岐を後の場面で比べてください。
 取り消し、再プレイ、選択記録のない古いセーブも試してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/stories.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#promise)
+[ガイドを読む](../../skills/realism-lab/references/stories.md) · [症状別チェックガイド](GUIDE.md#check-stories) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#promise)
 
 <a id="q-invite"></a>
 
@@ -994,7 +994,7 @@ $realism-lab 未完了のステージで招待やリプレイのリンクを開�
 新規開始を確定するまでは古いチェックポイントを残してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/history.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#invite)
+[ガイドを読む](../../skills/realism-lab/references/history.md) · [症状別チェックガイド](GUIDE.md#check-history) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#invite)
 
 ↑ [目次](#contents)
 
@@ -1013,7 +1013,7 @@ $realism-lab 主要な進行をボタン一つで遊べるようにしてくだ�
 模擬入力で確認済みの範囲と人による検証が必要な点を示してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#switch)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) · [症状別チェックガイド](GUIDE.md#check-access) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#switch)
 
 <a id="q-large"></a>
 
@@ -1025,7 +1025,7 @@ $realism-lab 最小対応画面で文字を大きくし、長い翻訳を試し�
 って見えるように再配置し、キーボードとタッチを確認してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/tea/?read&still) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#large)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/tea/?read&still) · [症状別チェックガイド](GUIDE.md#check-locale) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#large)
 
 <a id="q-paperink"></a>
 
@@ -1038,7 +1038,7 @@ $realism-lab 動く背景が指示を隠す瞬間を探し、
 の場面と無効状態のボタンも再確認してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/teahouse/#ink) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#paperink)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/teahouse/#ink) · [症状別チェックガイド](GUIDE.md#check-hud) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#paperink)
 
 <a id="q-reader"></a>
 
@@ -1051,7 +1051,7 @@ $realism-lab 最長のメッセージを使い、
 とき、戻ったとき、最終行を終えたときのフォーカスを調べてください。
 ```
 
-[ガイドを読む](../../studies/tea/switch.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#reader)
+[ガイドを読む](../../studies/tea/switch.md) · [症状別チェックガイド](GUIDE.md#check-access) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#reader)
 
 <a id="q-quiet"></a>
 
@@ -1063,7 +1063,7 @@ $realism-lab 既存の演出を一つ選び、動きを減らす設定に対応�
 状態で動作中の切り替え、一時停止、やり直しを試してください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/access.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#quiet)
+[ガイドを読む](../../skills/realism-lab/references/access.md) · [症状別チェックガイド](GUIDE.md#guide-interface) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#quiet)
 
 <a id="q-words"></a>
 
@@ -1075,7 +1075,7 @@ $realism-lab 時間制限のある警告を消音で再現してください。
 時間、字幕の重なり、遮蔽物の裏での挙動を比べてください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/echo.html) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#words)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/echo.html) · [症状別チェックガイド](GUIDE.md#check-feedback) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#words)
 
 ↑ [目次](#contents)
 
@@ -1094,7 +1094,7 @@ $realism-lab 曲面に小物を置き、ピボットに基づく
 化したLOD、傾いて倒れる可能性も確認してください。
 ```
 
-[ガイドを読む](../../studies/tea/placement.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#seating)
+[ガイドを読む](../../studies/tea/placement.md) · [症状別チェックガイド](GUIDE.md#check-space) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#seating)
 
 <a id="q-jet"></a>
 
@@ -1107,7 +1107,7 @@ $realism-lab 動くエフェクトを出た瞬間から衝突まで追い、
 試し、二重に支払われないようにしてください。
 ```
 
-[ガイドを読む](../../studies/tea/pouring.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#jet)
+[ガイドを読む](../../studies/tea/pouring.md) · [症状別チェックガイド](GUIDE.md#check-pouring) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#jet)
 
 <a id="q-fold"></a>
 
@@ -1120,7 +1120,7 @@ $realism-lab 変形する物体の書き出し後に、元の環境
 の間の二時点、処理コストを確認してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/reed/model.ja.html#poses) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#fold)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/reed/model.ja.html#poses) · [症状別チェックガイド](GUIDE.md#check-morphs) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#fold)
 
 <a id="q-joints"></a>
 
@@ -1132,7 +1132,7 @@ $realism-lab 接触を保ちながら剛体アニメーションのキーを減�
 読み込み先で比較し、最大の隙間と該当フレームを報告してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/bench/?camera=piston) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#joints)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/bench/?camera=piston) · [症状別チェックガイド](GUIDE.md#check-keys) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#joints)
 
 <a id="q-flare"></a>
 
@@ -1144,7 +1144,7 @@ $realism-lab 最も目立つマテリアルについて色、
 露出を固定し、プレイ距離、動いている場面、別の照明で比較してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/tea/?inspect&compare) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#flare)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/tea/?inspect&compare) · [症状別チェックガイド](GUIDE.md#guide-space) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#flare)
 
 <a id="q-warmup"></a>
 
@@ -1156,7 +1156,7 @@ $realism-lab 引っかかる動作を初回と二回目で記録してくださ�
 切り分け、フレーム時間に加えて起動時間とメモリ負荷を示してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/teahouse/#timing) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#warmup)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/teahouse/#timing) · [症状別チェックガイド](GUIDE.md#check-evidence) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#warmup)
 
 ↑ [目次](#contents)
 
@@ -1175,7 +1175,7 @@ $realism-lab 一つの攻撃を二通りの判定頻度と開始位相で再生�
 安全な回避を保つ最も軽い修正を提案してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/arc/) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#swing)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/arc/) · [症状別チェックガイド](GUIDE.md#check-impact) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#swing)
 
 <a id="q-dodge"></a>
 
@@ -1187,7 +1187,7 @@ $realism-lab 武器のすぐ外を通る回避を記録してください。
 ぎりぎりの命中と空振り、無敵終了直後のティックを試してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/arc/?case=1438) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#dodge)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/arc/?case=1438) · [症状別チェックガイド](GUIDE.md#check-impact) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#dodge)
 
 <a id="q-double"></a>
 
@@ -1201,7 +1201,7 @@ $realism-lab 一回のダメージ区間で攻撃、
 意図した連続ヒットは保ってください。
 ```
 
-[ガイドを読む](../../skills/realism-lab/references/strike.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#double)
+[ガイドを読む](../../skills/realism-lab/references/strike.md) · [症状別チェックガイド](GUIDE.md#check-strike) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#double)
 
 <a id="q-graze"></a>
 
@@ -1213,7 +1213,7 @@ $realism-lab 読み込み先のエンジンでかする攻撃を再現してく�
 そのものの差を分け、確定できない時間帯は明示してください。
 ```
 
-[ガイドを読む](../../studies/impact/space.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#graze)
+[ガイドを読む](../../studies/impact/space.md) · [症状別チェックガイド](GUIDE.md#check-transfer) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#graze)
 
 <a id="q-many"></a>
 
@@ -1226,7 +1226,7 @@ $realism-lab 広い場所と狭い場所で少人数
 命中、残った候補、準備時間、総時間を記録してください。
 ```
 
-[ガイドを読む](../../studies/impact/crowd.md) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#many)
+[ガイドを読む](../../studies/impact/crowd.md) · [症状別チェックガイド](GUIDE.md#check-evidence) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#many)
 
 <a id="q-parry"></a>
 
@@ -1239,6 +1239,6 @@ $realism-lab 一つの攻撃に対して接触直前、接触時、直後に
 確認し、境界でのキャンセルも試してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/arc/#parry) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#parry)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/arc/#parry) · [症状別チェックガイド](GUIDE.md#check-strike) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#parry)
 
 ↑ [目次](#contents)

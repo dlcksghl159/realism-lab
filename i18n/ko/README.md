@@ -45,7 +45,7 @@ $skill-installer install https://github.com/dlcksghl159/realism-lab/tree/install
 npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab --agent codex
 ```
 
-[스킬 ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) · [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256) · [스킬 지침](../../skills/realism-lab/SKILL.md) · [가이드 60개](../../skills/realism-lab/references/)
+[스킬 ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) · [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256) · [스킬 지침](../../skills/realism-lab/SKILL.md) · [증상별 점검 안내서](GUIDE.md) · [가이드 60개](../../skills/realism-lab/references/)
 
 <details>
 <summary>직접 설치하기 · 다른 에이전트와 게임 엔진에서 쓰기</summary>

@@ -7,7 +7,8 @@ const query = one('#q'),
   view = one('#view')
 const lang = one('#lang'),
   note = one('#note'),
-  source = one('#source')
+  source = one('#source'),
+  field = one('#field')
 const urlField = one('#url'),
   copy = one('#copy'),
   link = one('#share')
@@ -46,6 +47,7 @@ const items = all('.item').map((a, i) => {
     catalog,
     initials,
     ref: article.querySelector('.related'),
+    guide: article.querySelector('.field'),
   }
 })
 let visible = items,
@@ -161,6 +163,7 @@ function select(item, mode = 'replace', announce = true) {
   }
   for (const a of all('#lang nav a')) a.hash = item.id
   source.hash = 'q-' + item.id
+  field.href = item.guide.href
   if (announce) one('#announce').textContent = item.title
   address(item, mode)
   const at = visible.indexOf(item)
@@ -187,6 +190,8 @@ function filter(preferred = active, mode = 'replace', announce = true) {
   directory(opened)
   if (empty) {
     clearTimeout(pending)
+    source.hash = ''
+    field.hash = ''
     clear()
     one('#announce').textContent = ''
     return

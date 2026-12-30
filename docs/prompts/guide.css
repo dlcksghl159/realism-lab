@@ -127,7 +127,8 @@ header {
 .install,
 summary,
 .related,
-#source,
+.field,
+.books a,
 .browse,
 .tools,
 .tools button,
@@ -163,7 +164,7 @@ summary,
   border-radius: 9px;
 }
 .install svg,
-#source svg,
+:is(.books a, .field) svg,
 .related svg {
   width: 1em;
   height: 1em;
@@ -490,7 +491,7 @@ article h2 span {
   font-variant-numeric: tabular-nums;
   color: var(--gold);
 }
-.ready article :is(h2 span, .related, .up) {
+.ready article :is(h2 span, .related, .field, .up) {
   display: none;
 }
 .body {
@@ -516,7 +517,8 @@ article h2 span {
   margin-right: 0.12em;
 }
 .related,
-#source {
+.field,
+.books a {
   display: inline-flex;
   gap: 0.4rem;
   min-height: 2.75rem;
@@ -588,9 +590,24 @@ footer {
 footer p {
   max-width: 82ch;
 }
-#source {
+.field {
+  margin-inline-start: 1rem;
+}
+.books {
+  display: flex;
+  flex-flow: column nowrap;
+  flex: 0 1 auto;
+  align-items: flex-end;
   color: var(--ink);
-  flex: none;
+  min-width: 0;
+  max-width: 100%;
+}
+.books a {
+  max-width: 100%;
+  text-align: end;
+}
+footer p {
+  flex: 1 1 0;
 }
 @media (hover: hover) {
   #lang a:hover,
@@ -601,7 +618,8 @@ footer p {
     opacity: 1;
   }
   .related:hover,
-  #source:hover,
+  .books a:hover,
+  .field:hover,
   summary:hover,
   #share:hover {
     color: var(--gold);
@@ -704,6 +722,28 @@ footer p {
   }
   .tools {
     margin-top: 1.4rem;
+  }
+  .books {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    align-items: center;
+  }
+  footer p {
+    flex: auto;
+  }
+  .books a {
+    text-align: start;
+  }
+  .field {
+    margin-inline-start: 0;
+    margin-inline-end: 1rem;
+  }
+  body:not(.ready) .related {
+    margin-inline-end: 1rem;
+  }
+  .up {
+    margin-left: 0;
   }
   footer {
     align-items: flex-start;

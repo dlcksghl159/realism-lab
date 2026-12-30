@@ -1,6 +1,6 @@
 # A prompt in context
 
-[Browse the prompts](https://dlcksghl159.github.io/realism-lab/prompts/) · [Read on GitHub](../../i18n/en/PROMPTS.md) · [한국어](../../i18n/ko/PROMPTS.md) · [All nine editions](../../i18n/README.md)
+[Field guide](../../i18n/en/GUIDE.md) · [증상별 점검 안내서](../../i18n/ko/GUIDE.md) · [Browse the prompts](https://dlcksghl159.github.io/realism-lab/prompts/) · [Read on GitHub](../../i18n/en/PROMPTS.md) · [한국어](../../i18n/ko/PROMPTS.md) · [All nine editions](../../i18n/README.md)
 
 Give a coding agent one scene and a visible failure. Keep the player's goal, the game's rules and its art direction intact. The examples are written to be edited. Read the linked demo or study to see why a particular check is there.
 
@@ -8,6 +8,7 @@ Give a coding agent one scene and a visible failure. Keep the player's goal, the
 
 - The [home page](../../docs/index.html) sets the order, English titles and illustrations. The [English lessons](../../docs/lessons.js) supply the longer commands and source links. Keep an existing ID even when a better title comes along. The same ID works on the front page, in every edition, in the GitHub document and on a shared link.
 - [Translation files](words/) have interface text, 15 topic names and, outside English, one title and one command per ID. Leave out the `$realism-lab` prefix. Preserve the action, constraints, comparison and difficult cases. Use the device and engine terms a developer in that language would use. Keep feedback about a translation with the language tag and entry number.
+- The [field guide sources](field/) pair one local symptom and one reproducible check with each technical reference in the installed skill. Keep the keys in the [reading order](field.mjs). The nine groups each point to two examples in this language. A prompt links back to one check or, if several causes fit, to the relevant group. Keep the `check-` and `guide-` anchors stable across editions.
 - Run `npm run build:prompts` to print the Markdown and HTML. Review both. The [reader](../../docs/prompts/guide.js) and [styles](../../docs/prompts/guide.css) are plain source files. Run `npm run serve`, then `npm run test:prompt-library` in a second terminal with Playwright installed. Use `LAB_ENGINE=firefox` and `LAB_ENGINE=webkit` to check the other desktop engines.
 
 ## A menu can change before the command does
@@ -19,7 +20,7 @@ Give a coding agent one scene and a visible failure. Keep the player's goal, the
 
 ## What we checked
 
-On Windows we ran Chromium, Firefox and WebKit under Playwright. Per engine, the test opens 90 entries in each of nine languages, compares the copy payload, illustration path, language links and study target with the source, then checks the camera example at 16 combinations of window and text size per language. That makes 810 entries and 144 layout checks per engine. Each edition also exposes all 90 entries with scripts off.
+On Windows we ran Chromium, Firefox and WebKit under Playwright. Per engine, the test opens 90 entries in each of nine languages, compares the copy payload, illustration path, language links and study target and field guide link with the source, then checks the camera example at 16 combinations of window and text size per language. That makes 810 entries and 144 layout checks per engine. Each edition also exposes all 90 entries with scripts off.
 
 The interaction checks use Korean for text composition, search by initial consonant, focus, history, delayed clipboard responses, copy failures and the touch sequence. They do not exercise every device with every language.
 

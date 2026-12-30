@@ -37,7 +37,7 @@ function wrap(language, command) {
   return out.join('\n')
 }
 
-export function markdown({ tag, ui, languages, groups, issues }) {
+export function markdown({ tag, ui, languages, groups, issues, field }) {
   const url = site + 'prompts/' + (tag === 'en' ? '' : htmlName(tag))
   const other = Object.entries(languages).map(([code, item]) =>
     code === tag ? '**' + item.name + '**' : '[' + item.name + '](../' + code + '/PROMPTS.md)',
@@ -54,7 +54,9 @@ export function markdown({ tag, ui, languages, groups, issues }) {
       ui.install +
       '](' +
       main +
-      '#install) · [Realism Lab](' +
+      '#install) · [' +
+      field.name +
+      '](GUIDE.md) · [Realism Lab](' +
       main +
       ')',
     ui.intro,
@@ -82,7 +84,21 @@ export function markdown({ tag, ui, languages, groups, issues }) {
         '<a id="q-' + id + '"></a>',
         '### ' + n + '   ' + label,
         '```text\n' + wrap(tag, command) + '\n```',
-        '[' + action + '](' + markdown + ') · [' + ui.web + '](' + url + '#' + id + ')',
+        '[' +
+          action +
+          '](' +
+          markdown +
+          ') · [' +
+          field.name +
+          '](GUIDE.md#' +
+          field.routes[id] +
+          ') · [' +
+          ui.web +
+          '](' +
+          url +
+          '#' +
+          id +
+          ')',
       )
     }
     doc.push('↑ [' + ui.index + '](#contents)')

@@ -3,12 +3,15 @@ import assert from 'node:assert/strict'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { edition, file, htmlName, languages } from './prompts/guide.mjs'
 import { html } from './prompts/print.mjs'
+import { fieldGuide } from './prompts/field.mjs'
 import { markdown } from './prompts/markdown.mjs'
 
 const check = process.argv.includes('--check')
 const products = new Map()
 for (const tag of Object.keys(languages)) {
   const book = await edition(tag)
+  book.field = await fieldGuide(book)
+  products.set('i18n/' + tag + '/GUIDE.md', book.field.content)
   const page = html(book)
   const doc = markdown(book)
   const commands = [...doc.matchAll(/```text\n([^`]+)\n```/g)]
@@ -32,7 +35,7 @@ for (const [path, content] of products) {
 }
 console.log(
   (check ? 'Verified' : 'Printed') +
-    ' 90 prompts in ' +
+    ' 60 field checks and 90 prompts in ' +
     Object.keys(languages).length +
     ' languages, GitHub and web.',
 )

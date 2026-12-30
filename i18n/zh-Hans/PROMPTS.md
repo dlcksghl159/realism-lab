@@ -2,7 +2,7 @@
 
 # 游戏开发提示词
 
-[**在网页中浏览**](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html) · [安装技能](README.md#install) · [Realism Lab](README.md)
+[**在网页中浏览**](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html) · [安装技能](README.md#install) · [按现象排查](GUIDE.md) · [Realism Lab](README.md)
 
 在已安装 Realism Lab 的游戏项目中使用以下提示词。可以根据自己的游戏修改场景、输入设备和目标帧率。
 
@@ -32,7 +32,7 @@ $realism-lab 选一个游戏动作，保留现有规则和美术风格。
 只改一处，用同一机位比较前后效果，再试一次突然反向。
 ```
 
-[阅读指南](../../skills/realism-lab/references/polish.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#prototype)
+[阅读指南](../../skills/realism-lab/references/polish.md) · [按现象排查](GUIDE.md#check-polish) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#prototype)
 
 <a id="q-look"></a>
 
@@ -45,7 +45,7 @@ $realism-lab 为初次相遇的场景设计两种视觉方案。
 再找一个另一种方案更清楚的反例。
 ```
 
-[阅读指南](../../skills/realism-lab/references/direction.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#look)
+[阅读指南](../../skills/realism-lab/references/direction.md) · [按现象排查](GUIDE.md#check-direction) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#look)
 
 <a id="q-screen"></a>
 
@@ -58,7 +58,7 @@ $realism-lab 制作游戏中第一个能操作的
 用支持的最小屏幕尺寸截图。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/frame/) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#screen)
+[打开演示](https://dlcksghl159.github.io/realism-lab/frame/) · [按现象排查](GUIDE.md#check-menus) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#screen)
 
 <a id="q-tutorial"></a>
 
@@ -70,7 +70,7 @@ $realism-lab 通过关卡布局教会一个动作。
 再给出一份简短的新人试玩验证方案。
 ```
 
-[阅读指南](../../skills/realism-lab/references/teaching.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#tutorial)
+[阅读指南](../../skills/realism-lab/references/teaching.md) · [按现象排查](GUIDE.md#check-teaching) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#tutorial)
 
 <a id="q-pair"></a>
 
@@ -82,7 +82,7 @@ $realism-lab 在合作游戏中关闭语音，分别从双方视角回放物品�
 保留现有规则，标出哪些环节需要两人实测。
 ```
 
-[阅读指南](../../skills/realism-lab/references/genres.md#cooperative-and-online-play) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#pair)
+[阅读指南](../../skills/realism-lab/references/genres.md#cooperative-and-online-play) · [按现象排查](GUIDE.md#check-clarity) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#pair)
 
 <a id="q-speed"></a>
 
@@ -93,7 +93,7 @@ $realism-lab 保留赛道和车辆操控，标出最早看见出口的位置和�
 只改一项镜头设置，用两种速度比较，再试前方有对手和减小镜头倾斜的情况。
 ```
 
-[阅读指南](../../skills/realism-lab/references/genres.md#racing-and-vehicles) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#speed)
+[阅读指南](../../skills/realism-lab/references/genres.md#racing-and-vehicles) · [按现象排查](GUIDE.md#check-levels) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#speed)
 
 ↑ [目录](#contents)
 
@@ -112,7 +112,7 @@ $realism-lab 复现精灵抖动。
 测试负坐标、慢速平移和窗口大小变化。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#snap)
+[打开演示](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [按现象排查](GUIDE.md#check-pixels) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#snap)
 
 <a id="q-edge"></a>
 
@@ -124,7 +124,7 @@ $realism-lab 在最难跳过的间隙比较短按和长按。
 说明每条提示预设了哪些输入条件。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/pixel/?auto&full&marks&pace=.7) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#edge)
+[打开演示](https://dlcksghl159.github.io/realism-lab/pixel/?auto&full&marks&pace=.7) · [按现象排查](GUIDE.md#guide-interface) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#edge)
 
 <a id="q-stamp"></a>
 
@@ -135,7 +135,7 @@ $realism-lab 把拾取物放在最亮的一帧上，比较无描边和两种描�
 测试原尺寸与半尺寸，说明测得的对比度能解释什么，还有什么需要玩家确认。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/frame/) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#stamp)
+[打开演示](https://dlcksghl159.github.io/realism-lab/frame/) · [按现象排查](GUIDE.md#check-clarity) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#stamp)
 
 <a id="q-tiles"></a>
 
@@ -146,7 +146,7 @@ $realism-lab 跟踪一条接缝，依次检查瓦片绘制、图集边界和最�
 测试负世界坐标和最小缩放倍率，保留碰撞网格，指出缝隙最早出现在哪一步。
 ```
 
-[阅读指南](../../skills/realism-lab/references/pixels.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#tiles)
+[阅读指南](../../skills/realism-lab/references/pixels.md) · [按现象排查](GUIDE.md#check-pixels) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#tiles)
 
 <a id="q-attachment"></a>
 
@@ -157,7 +157,7 @@ $realism-lab 给每个精灵姿势设置带名称的挂点，挂上配件。
 用两种缩放倍率比较走路、转身、落地和镜像帧，标出偏离预期最远的时刻。
 ```
 
-[阅读指南](../../skills/realism-lab/references/pixels.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#attachment)
+[阅读指南](../../skills/realism-lab/references/pixels.md) · [按现象排查](GUIDE.md#check-animation) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#attachment)
 
 <a id="q-hint"></a>
 
@@ -169,7 +169,7 @@ $realism-lab 调整触控布局，让下一个落点清晰可见。
 跳跃中调整窗口大小，以及按住按钮恢复游戏。
 ```
 
-[阅读指南](../../skills/realism-lab/references/controls.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#hint)
+[阅读指南](../../skills/realism-lab/references/controls.md) · [按现象排查](GUIDE.md#check-clarity) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#hint)
 
 ↑ [目录](#contents)
 
@@ -187,7 +187,7 @@ $realism-lab 保留谜题解法和难度，回放前两步。
 只改一处进行比较，再关闭提示复测。
 ```
 
-[阅读指南](../../studies/line/puzzles.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#first)
+[阅读指南](../../studies/line/puzzles.md) · [按现象排查](GUIDE.md#check-teaching) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#first)
 
 <a id="q-target"></a>
 
@@ -198,7 +198,7 @@ $realism-lab 在最密集的布局上回放点中、稍微偏离和故意点空�
 分开统计误触和无响应，调换候选项检查顺序，再改变误选的代价进行比较。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/pick/) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#target)
+[打开演示](https://dlcksghl159.github.io/realism-lab/pick/) · [按现象排查](GUIDE.md#check-selection) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#target)
 
 <a id="q-costs"></a>
 
@@ -210,7 +210,7 @@ $realism-lab 对同一动作，在相同偏移下
 分别统计正确选择、选错和落空，找出误触代价增大到什么程度时结论会反转。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/orchard/#study) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#costs)
+[打开演示](https://dlcksghl159.github.io/realism-lab/orchard/#study) · [按现象排查](GUIDE.md#check-selection) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#costs)
 
 <a id="q-markers"></a>
 
@@ -221,7 +221,7 @@ $realism-lab 让动作音效在帧延迟和播放速度变化时仍然恰好触�
 比较修改前后的事件记录，覆盖跳转、恢复播放和动画中断。
 ```
 
-[阅读指南](../../studies/line/events.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#markers)
+[阅读指南](../../studies/line/events.md) · [按现象排查](GUIDE.md#check-markers) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#markers)
 
 <a id="q-undo"></a>
 
@@ -233,7 +233,7 @@ $realism-lab 给一次真实操作加入撤销和重做。
 核对棋盘、货币、回合计数和一次性效果。
 ```
 
-[阅读指南](../../skills/realism-lab/references/history.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#undo)
+[阅读指南](../../skills/realism-lab/references/history.md) · [按现象排查](GUIDE.md#check-history) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#undo)
 
 <a id="q-rails"></a>
 
@@ -245,7 +245,7 @@ $realism-lab 在最急的弯道跟踪前后车轴和连杆。
 分别检查可见网格和碰撞代理。
 ```
 
-[阅读指南](../../skills/realism-lab/references/miniatures.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#rails)
+[阅读指南](../../skills/realism-lab/references/miniatures.md) · [按现象排查](GUIDE.md#check-miniatures) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#rails)
 
 ↑ [目录](#contents)
 
@@ -263,7 +263,7 @@ $realism-lab 复现漏跳。
 只修一处，对比修复前后漏跳、晚跳和意外起跳的情况。
 ```
 
-[阅读指南](../../studies/route/handling.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#controls)
+[阅读指南](../../studies/route/handling.md) · [按现象排查](GUIDE.md#guide-interface) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#controls)
 
 <a id="q-interrupt"></a>
 
@@ -275,7 +275,7 @@ $realism-lab 在最小屏幕上开启字幕和大
 测试较长的按键名、手指遮挡和中途打断，记录隐藏的文字、重叠和反应时间。
 ```
 
-[阅读指南](../../studies/moon/navigation.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#interrupt)
+[阅读指南](../../studies/moon/navigation.md) · [按现象排查](GUIDE.md#guide-feedback) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#interrupt)
 
 <a id="q-interaction"></a>
 
@@ -287,7 +287,7 @@ $realism-lab 跟踪落地前一刻按下的使用键，直到输入有效的最�
 告诉我真正错过一次会损失多少时间。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/farwater.html?station=0&press=-3#timing) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#interaction)
+[打开演示](https://dlcksghl159.github.io/realism-lab/farwater.html?station=0&press=-3#timing) · [按现象排查](GUIDE.md#check-feedback) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#interaction)
 
 <a id="q-bindings"></a>
 
@@ -298,7 +298,7 @@ $realism-lab 测试按键冲突、取消修改、重置和设备重连。
 同步更新实际的按键提示，确认菜单中的按键不会触发游戏里的动作。
 ```
 
-[阅读指南](../../skills/realism-lab/references/controls.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#bindings)
+[阅读指南](../../skills/realism-lab/references/controls.md) · [按现象排查](GUIDE.md#check-controls) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#bindings)
 
 <a id="q-deck"></a>
 
@@ -309,7 +309,7 @@ $realism-lab 从移动平台直走下去，再从边缘跳出去。
 改变逻辑更新频率并加入转弯，比较支撑状态、相对漂移、离开速度和落地位置。
 ```
 
-[阅读指南](../../studies/landing/transfer.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#deck)
+[阅读指南](../../studies/landing/transfer.md) · [按现象排查](GUIDE.md#check-platforms) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#deck)
 
 <a id="q-loop"></a>
 
@@ -321,7 +321,7 @@ $realism-lab 回放成功、失败和结果提示中途重试的情况。
 修复一处残留的旧提示，保持检查点和奖励规则不变。
 ```
 
-[阅读指南](../../skills/realism-lab/references/feedback.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#loop)
+[阅读指南](../../skills/realism-lab/references/feedback.md) · [按现象排查](GUIDE.md#check-play) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#loop)
 
 ↑ [目录](#contents)
 
@@ -339,7 +339,7 @@ $realism-lab 在横屏和竖屏下让角色轮廓经过最近的遮挡物。
 提前多久看到前方，检查第一次出现遮挡的画面。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=camera#compare) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#framing)
+[打开演示](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=camera#compare) · [按现象排查](GUIDE.md#check-clarity) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#framing)
 
 <a id="q-camera"></a>
 
@@ -351,7 +351,7 @@ $realism-lab 记录内墙角、低矮门洞和贴墙转身。
 统计画面角落穿墙的次数，测量镜头恢复正常距离所需的时间。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/dispatch.html?pan=78#camera) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#camera)
+[打开演示](https://dlcksghl159.github.io/realism-lab/dispatch.html?pan=78#camera) · [按现象排查](GUIDE.md#check-camera) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#camera)
 
 <a id="q-readability"></a>
 
@@ -363,7 +363,7 @@ $realism-lab 在明暗两种场景检查 HUD。
 保留键盘和触控操作。
 ```
 
-[阅读指南](../../studies/route/wayfinding.md#can-the-words-survive-the-light) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#readability)
+[阅读指南](../../studies/route/wayfinding.md#can-the-words-survive-the-light) · [按现象排查](GUIDE.md#check-hud) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#readability)
 
 <a id="q-marker"></a>
 
@@ -374,7 +374,7 @@ $realism-lab 回放一次跳跃和急转，让路径标记避开角色和操作�
 统计重叠、隐藏的帧数和突然移动的次数，展示最不自然的一次过渡。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#marker) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#marker)
+[打开演示](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#marker) · [按现象排查](GUIDE.md#check-clarity) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#marker)
 
 <a id="q-glyph"></a>
 
@@ -386,7 +386,7 @@ $realism-lab 在两种像素密度下，分别截取横屏和竖屏中最小的�
 展示变清晰和变差的情况，改键后再检查文字是否放得下。
 ```
 
-[阅读指南](../../studies/docks/type.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#glyph)
+[阅读指南](../../studies/docks/type.md) · [按现象排查](GUIDE.md#check-hud) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#glyph)
 
 <a id="q-focus"></a>
 
@@ -398,7 +398,7 @@ $realism-lab 只用手柄完成设置流程。
 确认关闭菜单的输入不会触发游戏内的动作。
 ```
 
-[阅读指南](../../skills/realism-lab/references/menus.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#focus)
+[阅读指南](../../skills/realism-lab/references/menus.md) · [按现象排查](GUIDE.md#check-menus) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#focus)
 
 ↑ [目录](#contents)
 
@@ -416,7 +416,7 @@ $realism-lab 检查一件有关节的部件在完整
 标明单位，保持轮廓不变，只改一处后复查最近的关节。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=hinge#compare) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#hinge)
+[打开演示](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=hinge#compare) · [按现象排查](GUIDE.md#check-clearance) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#hinge)
 
 <a id="q-gait"></a>
 
@@ -428,7 +428,7 @@ $realism-lab 在移动平台上比较按速度匹配步幅和锁定支撑脚。
 尖离地、迈出边缘和膝盖完全伸直的瞬间。
 ```
 
-[阅读指南](../../studies/docks/gait.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#gait)
+[阅读指南](../../studies/docks/gait.md) · [按现象排查](GUIDE.md#check-stride) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#gait)
 
 <a id="q-contact"></a>
 
@@ -440,7 +440,7 @@ $realism-lab 找一个悬空或陷地的道具，
 调整阴影前先试贴合形状的支撑判定，展示误差最大的姿势。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/ground.html) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#contact)
+[打开演示](https://dlcksghl159.github.io/realism-lab/ground.html) · [按现象排查](GUIDE.md#check-space) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#contact)
 
 <a id="q-surface"></a>
 
@@ -452,7 +452,7 @@ $realism-lab 检查一件主要道具的材质。
 截图对比，再从接近掠射的角度检查一次。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/lab.html?scene=desk#compare) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#surface)
+[打开演示](https://dlcksghl159.github.io/realism-lab/lab.html?scene=desk#compare) · [按现象排查](GUIDE.md#check-surface) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#surface)
 
 <a id="q-budget"></a>
 
@@ -464,7 +464,7 @@ $realism-lab 沿同一条相机路线比较两级网格。
 修改后换个角度复测。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/mesh.html) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#budget)
+[打开演示](https://dlcksghl159.github.io/realism-lab/mesh.html) · [按现象排查](GUIDE.md#check-geometry) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#budget)
 
 <a id="q-skyline"></a>
 
@@ -475,7 +475,7 @@ $realism-lab 固定地形三角形数量，从落地点和两个新视点比较�
 另行测量可行走表面的误差，再决定采用哪套网格。
 ```
 
-[阅读指南](../../studies/docks/ridge.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#skyline)
+[阅读指南](../../studies/docks/ridge.md) · [按现象排查](GUIDE.md#check-geometry) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#skyline)
 
 ↑ [目录](#contents)
 
@@ -493,7 +493,7 @@ $realism-lab 测量摇杆静止时的漂移。
 统计漏掉的转向，标出有意斜推时方向最先偏离的位置。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/look/) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#deadzone)
+[打开演示](https://dlcksghl159.github.io/realism-lab/look/) · [按现象排查](GUIDE.md#guide-interface) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#deadzone)
 
 <a id="q-aimzoom"></a>
 
@@ -505,7 +505,7 @@ $realism-lab 在最宽和最窄的视野下比较两种灵敏度规则。
 在修改默认值之前，展示两种方案各自的得失。
 ```
 
-[阅读指南](../../skills/realism-lab/references/look.md#choose-a-zoom-rule) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#aimzoom)
+[阅读指南](../../skills/realism-lab/references/look.md#choose-a-zoom-rule) · [按现象排查](GUIDE.md#check-look) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#aimzoom)
 
 <a id="q-delta"></a>
 
@@ -517,7 +517,7 @@ $realism-lab 分别记录鼠标位移和摇杆采样。
 检查总角度、单步最大转角、暂停时的输入和窗口恢复焦点后的第一次转向。
 ```
 
-[阅读指南](../../skills/realism-lab/references/look.md#name-the-unit-before-tuning-the-value) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#delta)
+[阅读指南](../../skills/realism-lab/references/look.md#name-the-unit-before-tuning-the-value) · [按现象排查](GUIDE.md#guide-camera) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#delta)
 
 <a id="q-pinch"></a>
 
@@ -529,7 +529,7 @@ $realism-lab 移动双指并缩放时，让指间始终对准同一物体。
 变化和缩放上限，检查剩下一根手指会不会误触滑动。
 ```
 
-[阅读指南](../../skills/realism-lab/references/look.md#keep-the-center-of-a-pinch-still) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#pinch)
+[阅读指南](../../skills/realism-lab/references/look.md#keep-the-center-of-a-pinch-still) · [按现象排查](GUIDE.md#guide-camera) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#pinch)
 
 <a id="q-catchup"></a>
 
@@ -540,7 +540,7 @@ $realism-lab 让游戏在绘制一帧前先执行三次逻辑更新，在间隔�
 统计输入被应用了几次，记录实际执行动作时的方向，核对准星是否一致。
 ```
 
-[阅读指南](../../studies/look/) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#catchup)
+[阅读指南](../../studies/look/) · [按现象排查](GUIDE.md#guide-camera) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#catchup)
 
 <a id="q-railaim"></a>
 
@@ -552,7 +552,7 @@ $realism-lab 用相同的原始输入，在窄路行走和镜头微调时比较�
 结果支持时，再把两种操作的设置分开。
 ```
 
-[阅读指南](../../skills/realism-lab/references/look.md#inspect-the-stick-at-three-places) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#railaim)
+[阅读指南](../../skills/realism-lab/references/look.md#inspect-the-stick-at-three-places) · [按现象排查](GUIDE.md#guide-interface) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#railaim)
 
 ↑ [目录](#contents)
 
@@ -570,7 +570,7 @@ $realism-lab 在关卡中跟踪从音源到听者的两条路径。
 画出传播路线，说明简化了哪些环节。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/echo.html) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#doorway)
+[打开演示](https://dlcksghl159.github.io/realism-lab/echo.html) · [按现象排查](GUIDE.md#check-hearing) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#doorway)
 
 <a id="q-sync"></a>
 
@@ -582,7 +582,7 @@ $realism-lab 在两种播放速度下测量画面接触和音效开始的时刻�
 单独处理音频硬件延迟。
 ```
 
-[阅读指南](../../studies/reed/film/sound.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#sync)
+[阅读指南](../../studies/reed/film/sound.md) · [按现象排查](GUIDE.md#check-contact) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#sync)
 
 <a id="q-cue"></a>
 
@@ -593,7 +593,7 @@ $realism-lab 保证卡顿时每个该有的脚步声都只触发一次。
 覆盖循环边界、暂停、跳转、恰好落在终点和反向播放，展示每个声音的触发记录。
 ```
 
-[阅读指南](../../skills/realism-lab/references/markers.md#traverse-an-interval) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#cue)
+[阅读指南](../../skills/realism-lab/references/markers.md#traverse-an-interval) · [按现象排查](GUIDE.md#check-markers) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#cue)
 
 <a id="q-caption"></a>
 
@@ -605,7 +605,7 @@ $realism-lab 把一个关键声音转成能指导操作的视觉提示，传达�
 确认字幕遵守原有的可见性规则。
 ```
 
-[阅读指南](../../skills/realism-lab/references/hearing.md#render-and-caption) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#caption)
+[阅读指南](../../skills/realism-lab/references/hearing.md#render-and-caption) · [按现象排查](GUIDE.md#check-access) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#caption)
 
 <a id="q-doorloop"></a>
 
@@ -616,7 +616,7 @@ $realism-lab 在两个相似的开口附近稳定听到的音源方向。
 缓慢经过时统计路径切换次数，再关闭当前路径，测量新路径接管前的延迟。
 ```
 
-[阅读指南](../../skills/realism-lab/references/hearing.md#keep-a-loop-stable) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#doorloop)
+[阅读指南](../../skills/realism-lab/references/hearing.md#keep-a-loop-stable) · [按现象排查](GUIDE.md#check-hearing) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#doorloop)
 
 <a id="q-cutcue"></a>
 
@@ -628,7 +628,7 @@ $realism-lab 把音效对齐到这段改变了播放速度的剪辑。
 分别测试恰好发生在切点的事件，以及从另一个角度重复呈现的事件。
 ```
 
-[阅读指南](../../skills/realism-lab/references/markers.md#match-a-replay-to-a-new-camera-edit) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#cutcue)
+[阅读指南](../../skills/realism-lab/references/markers.md#match-a-replay-to-a-new-camera-edit) · [按现象排查](GUIDE.md#check-markers) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#cutcue)
 
 ↑ [目录](#contents)
 
@@ -647,7 +647,7 @@ $realism-lab 给游戏加入拍照模式，保存
 对照展示保存的照片和实际用于评分的视图。
 ```
 
-[阅读指南](../../studies/reed/shutter.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#expose)
+[阅读指南](../../studies/reed/shutter.md) · [按现象排查](GUIDE.md#check-shutter) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#expose)
 
 <a id="q-pupil"></a>
 
@@ -659,7 +659,7 @@ $realism-lab 制作对焦测试。
 固定曝光比较两种光圈，再用竖屏重复。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/reed/bench.html#lens) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#pupil)
+[打开演示](https://dlcksghl159.github.io/realism-lab/reed/bench.html#lens) · [按现象排查](GUIDE.md#check-optics) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#pupil)
 
 <a id="q-stroke"></a>
 
@@ -671,7 +671,7 @@ $realism-lab 用三种帧率和一次长帧测试快速重复动作。
 分别改变时序和着色，在播放过程中比较结果。
 ```
 
-[阅读指南](../../studies/reed/cadence.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#stroke)
+[阅读指南](../../studies/reed/cadence.md) · [按现象排查](GUIDE.md#guide-transfer) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#stroke)
 
 <a id="q-spray"></a>
 
@@ -682,7 +682,7 @@ $realism-lab 让特效自然脱离移动的父物体，计入释放点的旋转�
 冻结物体，只移动镜头，检查接触前后粒子相对表面的位置。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hans.html#spray) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#spray)
+[打开演示](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hans.html#spray) · [按现象排查](GUIDE.md#check-release) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#spray)
 
 <a id="q-join"></a>
 
@@ -694,7 +694,7 @@ $realism-lab 选出游戏中最难处理的一次镜头
 跟踪同一只眼睛或同一个把手，检查能重新操作的第一刻。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hans.html#cuts) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#join)
+[打开演示](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hans.html#cuts) · [按现象排查](GUIDE.md#guide-camera) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#join)
 
 <a id="q-carriers"></a>
 
@@ -706,7 +706,7 @@ $realism-lab 比较单一变形网格和分组绑定。
 展示末端最大误差和翻转的法线，测量文件大小，在目标工具中实际导入。
 ```
 
-[阅读指南](../../skills/realism-lab/references/carrier.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#carriers)
+[阅读指南](../../skills/realism-lab/references/carrier.md) · [按现象排查](GUIDE.md#check-carrier) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#carriers)
 
 ↑ [目录](#contents)
 
@@ -724,7 +724,7 @@ $realism-lab 固定粗糙度、灯光和镜头，在接触
 检查效果变差的角度、画面外的物体和每帧开销。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=mirror#compare) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#mirror)
+[打开演示](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=mirror#compare) · [按现象排查](GUIDE.md#check-mirror) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#mirror)
 
 <a id="q-bounce"></a>
 
@@ -735,7 +735,7 @@ $realism-lab 比较单张环境贴图和加入局部反射、间接光的效果�
 每次单独关掉一项，展示移动的边缘和表现最差的机位，再检查 GPU 开销。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/lens.html) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#bounce)
+[打开演示](https://dlcksghl159.github.io/realism-lab/lens.html) · [按现象排查](GUIDE.md#guide-space) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#bounce)
 
 <a id="q-water"></a>
 
@@ -747,7 +747,7 @@ $realism-lab 从低处、高处和斜角检查平面反射。
 也要测试正常视图和阴影渲染。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/farwater.html?view=reflection&split=45#compare) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#water)
+[打开演示](https://dlcksghl159.github.io/realism-lab/farwater.html?view=reflection&split=45#compare) · [按现象排查](GUIDE.md#check-environment) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#water)
 
 <a id="q-trees"></a>
 
@@ -758,7 +758,7 @@ $realism-lab 按树木实际显示的像素高度比较单层和多层枝叶。
 统一透明度裁剪阈值，逐帧查看一段短平移，分别评估静态覆盖率和帧间变化。
 ```
 
-[阅读指南](../../studies/docks/canopy.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#trees)
+[阅读指南](../../studies/docks/canopy.md) · [按现象排查](GUIDE.md#check-temporal) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#trees)
 
 <a id="q-history"></a>
 
@@ -770,7 +770,7 @@ $realism-lab 分别开启和关闭历史帧复用，回放相同运动。
 把拖影和闪烁分开报告。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/lab.html#motion) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#history)
+[打开演示](https://dlcksghl159.github.io/realism-lab/lab.html#motion) · [按现象排查](GUIDE.md#check-temporal) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#history)
 
 <a id="q-cost"></a>
 
@@ -782,7 +782,7 @@ $realism-lab 在可重复的游戏路线中交替采样两种方案。
 列出最慢的场景、画质损失和没测过的硬件。
 ```
 
-[阅读指南](../../studies/docks/budget.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#cost)
+[阅读指南](../../studies/docks/budget.md) · [按现象排查](GUIDE.md#check-evidence) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#cost)
 
 ↑ [目录](#contents)
 
@@ -800,7 +800,7 @@ $realism-lab 复现引开守卫失败的场景。
 区分声音送达、转身和抓获，在不同巡逻阶段与无声情况对比。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/moonwinder.html#bell) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#bell)
+[打开演示](https://dlcksghl159.github.io/realism-lab/moonwinder.html#bell) · [按现象排查](GUIDE.md#check-hearing) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#bell)
 
 <a id="q-eyes"></a>
 
@@ -812,7 +812,7 @@ $realism-lab 从同一堵墙后面走向两个隐蔽出口。
 确认我重新出现时守卫会回应。
 ```
 
-[阅读指南](../../studies/watch/README.md#two-hidden-turns) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#eyes)
+[阅读指南](../../studies/watch/README.md#two-hidden-turns) · [按现象排查](GUIDE.md#check-detection) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#eyes)
 
 <a id="q-sight"></a>
 
@@ -824,7 +824,7 @@ $realism-lab 在同一掩体旁比较胸口射线、网格检测和可见表面�
 转动视角，再统计警戒状态变化的次数。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/sight.html#sight) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#sight)
+[打开演示](https://dlcksghl159.github.io/realism-lab/sight.html#sight) · [按现象排查](GUIDE.md#check-detection) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#sight)
 
 <a id="q-suspicion"></a>
 
@@ -836,7 +836,7 @@ $realism-lab 记下最近一次直接观测和首次警报的时间。
 报告漏检和射线检测的峰值开销。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/sight.html#timing) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#suspicion)
+[打开演示](https://dlcksghl159.github.io/realism-lab/sight.html#timing) · [按现象排查](GUIDE.md#check-actors) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#suspicion)
 
 <a id="q-reset"></a>
 
@@ -848,7 +848,7 @@ $realism-lab 让寻路结果在重置后才返回。
 丢弃过期结果并验证新目标仍能正常生效。
 ```
 
-[阅读指南](../../studies/watch/moving.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#reset)
+[阅读指南](../../studies/watch/moving.md) · [按现象排查](GUIDE.md#check-replay) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#reset)
 
 <a id="q-chase"></a>
 
@@ -860,7 +860,7 @@ $realism-lab 延迟寻路结果，回放对移动目标的追踪。
 测量折返次数、追上目标的时间和穿过掩体的次数。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/sight.html#pursuit) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#chase)
+[打开演示](https://dlcksghl159.github.io/realism-lab/sight.html#pursuit) · [按现象排查](GUIDE.md#check-path) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#chase)
 
 ↑ [目录](#contents)
 
@@ -878,7 +878,7 @@ $realism-lab 找一个容易让人靠猜的选择。
 试着增加一条线索，再去掉提示分别回放两种结果。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/teahouse/#order) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#wager)
+[打开演示](https://dlcksghl159.github.io/realism-lab/teahouse/#order) · [按现象排查](GUIDE.md#check-economy) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#wager)
 
 <a id="q-shortage"></a>
 
@@ -890,7 +890,7 @@ $realism-lab 复现一次让后续任务受阻的制作或购买。
 付款前提示将缺少什么，然后尝试替代方案和退款。
 ```
 
-[阅读指南](../../skills/realism-lab/references/inventory.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#shortage)
+[阅读指南](../../skills/realism-lab/references/inventory.md) · [按现象排查](GUIDE.md#check-inventory) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#shortage)
 
 <a id="q-practice"></a>
 
@@ -902,7 +902,7 @@ $realism-lab 选出游戏里相似的两份订单或目标。
 测试长文本、窄屏幕和快速切换。
 ```
 
-[阅读指南](../../skills/realism-lab/references/clarity.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#practice)
+[阅读指南](../../skills/realism-lab/references/clarity.md) · [按现象排查](GUIDE.md#check-genres) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#practice)
 
 <a id="q-tactic"></a>
 
@@ -914,7 +914,7 @@ $realism-lab 找一个看起来仍可操作的禁用选项。
 确认恢复可用时提示和焦点也跟着更新。
 ```
 
-[阅读指南](../../skills/realism-lab/references/menus.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#tactic)
+[阅读指南](../../skills/realism-lab/references/menus.md) · [按现象排查](GUIDE.md#check-menus) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#tactic)
 
 <a id="q-promise"></a>
 
@@ -926,7 +926,7 @@ $realism-lab 用后续场景中现有的两个分支，不改剧情，
 测试撤销、重玩和没有选择记录的旧存档。
 ```
 
-[阅读指南](../../skills/realism-lab/references/stories.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#promise)
+[阅读指南](../../skills/realism-lab/references/stories.md) · [按现象排查](GUIDE.md#check-stories) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#promise)
 
 <a id="q-invite"></a>
 
@@ -938,7 +938,7 @@ $realism-lab 在关卡未完成时打开邀请或回放链接。
 确认开始新内容之前，保留旧检查点。
 ```
 
-[阅读指南](../../skills/realism-lab/references/history.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#invite)
+[阅读指南](../../skills/realism-lab/references/history.md) · [按现象排查](GUIDE.md#check-history) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#invite)
 
 ↑ [目录](#contents)
 
@@ -957,7 +957,7 @@ $realism-lab 让主要流程只用一个按钮就能
 说明模拟输入覆盖了什么，哪些地方还需要真人验证。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#switch)
+[打开演示](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) · [按现象排查](GUIDE.md#check-access) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#switch)
 
 <a id="q-large"></a>
 
@@ -969,7 +969,7 @@ $realism-lab 在支持的最小屏幕上测试大字号和较长的译文。
 确认键盘和触控都能操作。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/tea/?read&still) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#large)
+[打开演示](https://dlcksghl159.github.io/realism-lab/tea/?read&still) · [按现象排查](GUIDE.md#check-locale) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#large)
 
 <a id="q-paperink"></a>
 
@@ -981,7 +981,7 @@ $realism-lab 找出移动背景掩盖指令的时刻。
 固定镜头时刻，比较两种局部修正，再复测未改动的场景和禁用状态的控件。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/teahouse/#ink) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#paperink)
+[打开演示](https://dlcksghl159.github.io/realism-lab/teahouse/#ink) · [按现象排查](GUIDE.md#check-hud) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#paperink)
 
 <a id="q-reader"></a>
 
@@ -993,7 +993,7 @@ $realism-lab 跟踪游戏中最长的一条消息，检查滚动、跳过和恢�
 检查打开设置、返回及读完最后一行时的焦点。
 ```
 
-[阅读指南](../../studies/tea/switch.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#reader)
+[阅读指南](../../studies/tea/switch.md) · [按现象排查](GUIDE.md#check-access) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#reader)
 
 <a id="q-quiet"></a>
 
@@ -1005,7 +1005,7 @@ $realism-lab 给一段已有演出加入减少动态效果的方案。
 关闭声音，测试动作中途切换、暂停和重试。
 ```
 
-[阅读指南](../../skills/realism-lab/references/access.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#quiet)
+[阅读指南](../../skills/realism-lab/references/access.md) · [按现象排查](GUIDE.md#guide-interface) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#quiet)
 
 <a id="q-words"></a>
 
@@ -1017,7 +1017,7 @@ $realism-lab 在静音状态下复现有时间限制的警告。
 比较剩余反应时间、字幕冲突和躲到掩体后面的表现。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/echo.html) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#words)
+[打开演示](https://dlcksghl159.github.io/realism-lab/echo.html) · [按现象排查](GUIDE.md#check-feedback) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#words)
 
 ↑ [目录](#contents)
 
@@ -1035,7 +1035,7 @@ $realism-lab 在曲面上摆放一个道具。
 检查导出后的网格、简化的 LOD 和当前姿势是否容易倾倒。
 ```
 
-[阅读指南](../../studies/tea/placement.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#seating)
+[阅读指南](../../studies/tea/placement.md) · [按现象排查](GUIDE.md#check-space) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#seating)
 
 <a id="q-jet"></a>
 
@@ -1047,7 +1047,7 @@ $realism-lab 跟踪一个运动特效从释放到撞击的过程。
 测试暂停、慢放、偏离目标和跳过，避免重复扣费。
 ```
 
-[阅读指南](../../studies/tea/pouring.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#jet)
+[阅读指南](../../studies/tea/pouring.md) · [按现象排查](GUIDE.md#check-pouring) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#jet)
 
 <a id="q-fold"></a>
 
@@ -1059,7 +1059,7 @@ $realism-lab 检查导出的变形物体。
 必要时换个基础姿势，检查最近视角、关键帧之间的两个时刻和运行开销。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/reed/model.zh-Hans.html#poses) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#fold)
+[打开演示](https://dlcksghl159.github.io/realism-lab/reed/model.zh-Hans.html#poses) · [按现象排查](GUIDE.md#check-morphs) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#fold)
 
 <a id="q-joints"></a>
 
@@ -1071,7 +1071,7 @@ $realism-lab 在保持接触的前提下精简刚体动画。
 报告最大间隙和对应帧。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/bench/?camera=piston) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#joints)
+[打开演示](https://dlcksghl159.github.io/realism-lab/bench/?camera=piston) · [按现象排查](GUIDE.md#check-keys) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#joints)
 
 <a id="q-flare"></a>
 
@@ -1082,7 +1082,7 @@ $realism-lab 把最抢眼的材质拆成颜色、粗糙度、法线细节和反�
 固定曝光，在游玩距离、动态画面和第二种灯光下展示差异。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/tea/?inspect&compare) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#flare)
+[打开演示](https://dlcksghl159.github.io/realism-lab/tea/?inspect&compare) · [按现象排查](GUIDE.md#guide-space) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#flare)
 
 <a id="q-warmup"></a>
 
@@ -1094,7 +1094,7 @@ $realism-lab 记录出现卡顿的动作第一次和第二次播放。
 单独验证两个可能的原因，一起报告帧时间、启动时间和内存开销。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/teahouse/#timing) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#warmup)
+[打开演示](https://dlcksghl159.github.io/realism-lab/teahouse/#timing) · [按现象排查](GUIDE.md#check-evidence) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#warmup)
 
 ↑ [目录](#contents)
 
@@ -1112,7 +1112,7 @@ $realism-lab 在两种采样频率和起始相位下回放一次攻击。
 提出保留安全闪避的最低开销修复方案。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/arc/) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#swing)
+[打开演示](https://dlcksghl159.github.io/realism-lab/arc/) · [按现象排查](GUIDE.md#check-impact) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#swing)
 
 <a id="q-dodge"></a>
 
@@ -1124,7 +1124,7 @@ $realism-lab 记录一次刚好避开武器的闪避。
 测试刚好命中、刚好打空和无敌结束后的第一个逻辑帧。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/arc/?case=1438) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#dodge)
+[打开演示](https://dlcksghl159.github.io/realism-lab/arc/?case=1438) · [按现象排查](GUIDE.md#check-impact) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#dodge)
 
 <a id="q-double"></a>
 
@@ -1136,7 +1136,7 @@ $realism-lab 在一次伤害判定期间记录攻击、目标、部位和时间�
 保留有意设计的多段攻击。
 ```
 
-[阅读指南](../../skills/realism-lab/references/strike.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#double)
+[阅读指南](../../skills/realism-lab/references/strike.md) · [按现象排查](GUIDE.md#check-strike) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#double)
 
 <a id="q-graze"></a>
 
@@ -1148,7 +1148,7 @@ $realism-lab 在目标引擎复现一次擦边命中。
 整和查询本身的误差，保留仍无法判定的时间区间。
 ```
 
-[阅读指南](../../studies/impact/space.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#graze)
+[阅读指南](../../studies/impact/space.md) · [按现象排查](GUIDE.md#check-transfer) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#graze)
 
 <a id="q-many"></a>
 
@@ -1160,7 +1160,7 @@ $realism-lab 在开阔和狭窄场地中分别测量对少量和大量目标的�
 记录漏判、剩余候选数、准备时间和总耗时。
 ```
 
-[阅读指南](../../studies/impact/crowd.md) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#many)
+[阅读指南](../../studies/impact/crowd.md) · [按现象排查](GUIDE.md#check-evidence) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#many)
 
 <a id="q-parry"></a>
 
@@ -1172,6 +1172,6 @@ $realism-lab 在接触前一刻、接触时和接触后开始防御，回放同�
 确认迟来的防御不会抹掉已生效的伤害，再测试边界时刻取消。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/arc/#parry) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#parry)
+[打开演示](https://dlcksghl159.github.io/realism-lab/arc/#parry) · [按现象排查](GUIDE.md#check-strike) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#parry)
 
 ↑ [目录](#contents)

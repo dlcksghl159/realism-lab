@@ -1,11 +1,16 @@
 import { git, htmlName, site } from './guide.mjs'
 
-export function html({ tag, ui, issues, groups, languages, install }) {
+export function html({ tag, ui, issues, groups, languages, install, field }) {
   const esc = (s) =>
-    s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-  const icon = (key) => `<svg aria-hidden="true" width="20" height="20"><use href="#g-${key}"/></svg>`
+    s
+      .replaceAll('&', '&amp;')
+      .replaceAll('"', '&quot;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+  const icon = (key) =>
+    `<svg aria-hidden="true" width="20" height="20"><use href="#g-${key}"/></svg>`
   const langs = Object.entries(languages)
-  const github = git + '/blob/main/i18n/' + tag + '/PROMPTS.md'
+  const folder = git + '/blob/main/i18n/' + tag + '/'
   const url = site + 'prompts/'
   const alternatives = langs.map(
     ([lang]) => `<link rel="alternate" hreflang="${lang}" href="${url + htmlName(lang)}">`,
@@ -26,6 +31,7 @@ export function html({ tag, ui, issues, groups, languages, install }) {
       <h2 tabindex="-1"><span>${x.n} </span>${esc(x.label)}</h2>
       <p class="body" dir="auto"><code>$realism-lab</code> ${esc(x.command.slice('$realism-lab '.length))}</p>
       <a class="related" href="${esc(x.destination)}">${esc(x.action)}${icon('out')}</a>
+      <a class="field" href="${folder}GUIDE.md#${field.routes[x.id]}">${esc(field.name)} ${icon('out')}</a>
       <a class="up" href="#list">↑ ${esc(ui.browse)}</a>
     </article>`,
   )
@@ -111,7 +117,10 @@ export function html({ tag, ui, issues, groups, languages, install }) {
 </main>
 <footer class="wrap">
   <p>${esc(ui.intro)}</p>
-  <a id="source" href="${github}">${esc(ui.github)} ${icon('out')}</a>
+  <div class="books">
+    <a id="field" href="${folder}GUIDE.md">${esc(field.name)} ${icon('out')}</a>
+    <a id="source" href="${folder}PROMPTS.md">${esc(ui.github)} ${icon('out')}</a>
+  </div>
 </footer>
 </body>
 </html>

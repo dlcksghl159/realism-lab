@@ -2,7 +2,7 @@
 
 # Game prompts
 
-[**Browse on the web**](https://dlcksghl159.github.io/realism-lab/prompts/) · [Install the skill](../../README.md#install) · [Realism Lab](../../README.md)
+[**Browse on the web**](https://dlcksghl159.github.io/realism-lab/prompts/) · [Install the skill](../../README.md#install) · [Field guide](GUIDE.md) · [Realism Lab](../../README.md)
 
 Use these prompts in a game project after installing Realism Lab. Edit the scene, input device or target frame rate to match your game.
 
@@ -34,7 +34,7 @@ Compare one change with the original
 at the same camera and test a reversal.
 ```
 
-[Read the guide](../../skills/realism-lab/references/polish.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#prototype)
+[Read the guide](../../skills/realism-lab/references/polish.md) · [Field guide](GUIDE.md#check-polish) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#prototype)
 
 <a id="q-look"></a>
 
@@ -47,7 +47,7 @@ Carry one through movement, a failure and the retry.
 Keep one counterexample where the other version works better.
 ```
 
-[Read the guide](../../skills/realism-lab/references/direction.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#look)
+[Read the guide](../../skills/realism-lab/references/direction.md) · [Field guide](GUIDE.md#check-direction) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#look)
 
 <a id="q-screen"></a>
 
@@ -61,7 +61,7 @@ and the way back from an unavailable action.
 Capture the result at my smallest target size.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/frame/) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#screen)
+[Open demo](https://dlcksghl159.github.io/realism-lab/frame/) · [Field guide](GUIDE.md#check-menus) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#screen)
 
 <a id="q-tutorial"></a>
 
@@ -74,7 +74,7 @@ hint and try to finish without using that action.
 Give me a short plan to test it with a new player.
 ```
 
-[Read the guide](../../skills/realism-lab/references/teaching.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#tutorial)
+[Read the guide](../../skills/realism-lab/references/teaching.md) · [Field guide](GUIDE.md#check-teaching) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#tutorial)
 
 <a id="q-pair"></a>
 
@@ -88,7 +88,7 @@ Keep the rules fixed.
 Note what needs a two-person test.
 ```
 
-[Read the guide](../../skills/realism-lab/references/genres.md#cooperative-and-online-play) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#pair)
+[Read the guide](../../skills/realism-lab/references/genres.md#cooperative-and-online-play) · [Field guide](GUIDE.md#check-clarity) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#pair)
 
 <a id="q-speed"></a>
 
@@ -101,7 +101,7 @@ Compare one camera change at two speeds,
 with a rival in front and camera tilt reduced.
 ```
 
-[Read the guide](../../skills/realism-lab/references/genres.md#racing-and-vehicles) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#speed)
+[Read the guide](../../skills/realism-lab/references/genres.md#racing-and-vehicles) · [Field guide](GUIDE.md#check-levels) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#speed)
 
 ↑ [Contents](#contents)
 
@@ -120,7 +120,7 @@ Compare rounding world positions with rounding after camera subtraction.
 Test a negative coordinate, a slow pan and a resize.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#snap)
+[Open demo](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [Field guide](GUIDE.md#check-pixels) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#snap)
 
 <a id="q-edge"></a>
 
@@ -132,7 +132,7 @@ Mark the takeoff window and try both ends from rest and at full speed.
 Report the input conditions each hint assumes.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/pixel/?auto&full&marks&pace=.7) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#edge)
+[Open demo](https://dlcksghl159.github.io/realism-lab/pixel/?auto&full&marks&pace=.7) · [Field guide](GUIDE.md#guide-interface) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#edge)
 
 <a id="q-stamp"></a>
 
@@ -145,7 +145,7 @@ Explain what the measured contrast can
 tell us and what still needs a player.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/frame/) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#stamp)
+[Open demo](https://dlcksghl159.github.io/realism-lab/frame/) · [Field guide](GUIDE.md#check-clarity) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#stamp)
 
 <a id="q-tiles"></a>
 
@@ -158,7 +158,7 @@ Check a negative world position and the smallest zoom.
 Preserve the collision grid and show where the gap first appears.
 ```
 
-[Read the guide](../../skills/realism-lab/references/pixels.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#tiles)
+[Read the guide](../../skills/realism-lab/references/pixels.md) · [Field guide](GUIDE.md#check-pixels) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#tiles)
 
 <a id="q-attachment"></a>
 
@@ -170,7 +170,7 @@ Compare walking, turning, landing and a mirrored frame at two zoom levels.
 Mark the largest unintended separation.
 ```
 
-[Read the guide](../../skills/realism-lab/references/pixels.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#attachment)
+[Read the guide](../../skills/realism-lab/references/pixels.md) · [Field guide](GUIDE.md#check-animation) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#attachment)
 
 <a id="q-hint"></a>
 
@@ -182,7 +182,7 @@ Check two touches in both orders, a canceled gesture,
 a resize during a jump and a held button on resume.
 ```
 
-[Read the guide](../../skills/realism-lab/references/controls.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#hint)
+[Read the guide](../../skills/realism-lab/references/controls.md) · [Field guide](GUIDE.md#check-clarity) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#hint)
 
 ↑ [Contents](#contents)
 
@@ -201,7 +201,7 @@ Find where a hint obscures a changed tile or arrives too late.
 Compare one change and repeat with the hint off.
 ```
 
-[Read the guide](../../studies/line/puzzles.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#first)
+[Read the guide](../../studies/line/puzzles.md) · [Field guide](GUIDE.md#check-teaching) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#first)
 
 <a id="q-target"></a>
 
@@ -214,7 +214,7 @@ Count wrong actions separately from no action.
 Reverse candidate order and vary the cost of a wrong choice.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/pick/) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#target)
+[Open demo](https://dlcksghl159.github.io/realism-lab/pick/) · [Field guide](GUIDE.md#check-selection) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#target)
 
 <a id="q-costs"></a>
 
@@ -227,7 +227,7 @@ Count correct, wrong and missed choices under the same offsets.
 Show where increasing the cost of a wrong tap reverses the decision.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/orchard/#study) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#costs)
+[Open demo](https://dlcksghl159.github.io/realism-lab/orchard/#study) · [Field guide](GUIDE.md#check-selection) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#costs)
 
 <a id="q-markers"></a>
 
@@ -240,7 +240,7 @@ Compare the old and new event traces,
 including seek, resume and an interrupted animation.
 ```
 
-[Read the guide](../../studies/line/events.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#markers)
+[Read the guide](../../studies/line/events.md) · [Field guide](GUIDE.md#check-markers) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#markers)
 
 <a id="q-undo"></a>
 
@@ -253,7 +253,7 @@ after undo and restart from a checkpoint.
 Verify board state, currency, turn counter and one-time effects.
 ```
 
-[Read the guide](../../skills/realism-lab/references/history.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#undo)
+[Read the guide](../../skills/realism-lab/references/history.md) · [Field guide](GUIDE.md#check-history) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#undo)
 
 <a id="q-rails"></a>
 
@@ -265,7 +265,7 @@ Measure slip and contact at speed, then reverse across the join.
 Keep the real mesh and the collision proxy separate.
 ```
 
-[Read the guide](../../skills/realism-lab/references/miniatures.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#rails)
+[Read the guide](../../skills/realism-lab/references/miniatures.md) · [Field guide](GUIDE.md#check-miniatures) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#rails)
 
 ↑ [Contents](#contents)
 
@@ -283,7 +283,7 @@ Test short taps at 30, 60 and 120 Hz, then delay delivery.
 Show lost, late and unintended jumps before and after one fix.
 ```
 
-[Read the guide](../../studies/route/handling.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#controls)
+[Read the guide](../../studies/route/handling.md) · [Field guide](GUIDE.md#guide-interface) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#controls)
 
 <a id="q-interrupt"></a>
 
@@ -297,7 +297,7 @@ Test a long binding, a touch thumb and an interruption.
 Report hidden text, overlaps and response time.
 ```
 
-[Read the guide](../../studies/moon/navigation.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#interrupt)
+[Read the guide](../../studies/moon/navigation.md) · [Field guide](GUIDE.md#guide-feedback) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#interrupt)
 
 <a id="q-interaction"></a>
 
@@ -310,7 +310,7 @@ Count contradictory messages and accidental actions after pause.
 Report what a real miss costs in time.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/farwater.html?station=0&press=-3#timing) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#interaction)
+[Open demo](https://dlcksghl159.github.io/realism-lab/farwater.html?station=0&press=-3#timing) · [Field guide](GUIDE.md#check-feedback) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#interaction)
 
 <a id="q-bindings"></a>
 
@@ -323,7 +323,7 @@ Update the actual control prompts.
 Make sure a menu press never triggers a gameplay action.
 ```
 
-[Read the guide](../../skills/realism-lab/references/controls.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#bindings)
+[Read the guide](../../skills/realism-lab/references/controls.md) · [Field guide](GUIDE.md#check-controls) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#bindings)
 
 <a id="q-deck"></a>
 
@@ -335,7 +335,7 @@ Compare support, relative drift, departure speed
 and landing position across tick rates and a turn.
 ```
 
-[Read the guide](../../studies/landing/transfer.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#deck)
+[Read the guide](../../studies/landing/transfer.md) · [Field guide](GUIDE.md#check-platforms) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#deck)
 
 <a id="q-loop"></a>
 
@@ -347,7 +347,7 @@ Check when the goal, result and next action become readable.
 Fix one stale cue without changing checkpoint or reward rules.
 ```
 
-[Read the guide](../../skills/realism-lab/references/feedback.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#loop)
+[Read the guide](../../skills/realism-lab/references/feedback.md) · [Field guide](GUIDE.md#check-play) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#loop)
 
 ↑ [Contents](#contents)
 
@@ -367,7 +367,7 @@ Adjust framing, then measure preview
 time and inspect the first obstructed frame.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=camera#compare) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#framing)
+[Open demo](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=camera#compare) · [Field guide](GUIDE.md#check-clarity) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#framing)
 
 <a id="q-camera"></a>
 
@@ -380,7 +380,7 @@ Compare a center ray with a camera sweep.
 Count clipped corners and time the return to normal distance.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/dispatch.html?pan=78#camera) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#camera)
+[Open demo](https://dlcksghl159.github.io/realism-lab/dispatch.html?pan=78#camera) · [Field guide](GUIDE.md#check-camera) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#camera)
 
 <a id="q-readability"></a>
 
@@ -393,7 +393,7 @@ phone size, 200% text zoom and without color.
 Preserve keyboard and touch controls.
 ```
 
-[Read the guide](../../studies/route/wayfinding.md#can-the-words-survive-the-light) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#readability)
+[Read the guide](../../studies/route/wayfinding.md#can-the-words-survive-the-light) · [Field guide](GUIDE.md#check-hud) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#readability)
 
 <a id="q-marker"></a>
 
@@ -406,7 +406,7 @@ Count overlaps, hidden frames and
 abrupt moves, then show the worst transition.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#marker) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#marker)
+[Open demo](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#marker) · [Field guide](GUIDE.md#check-clarity) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#marker)
 
 <a id="q-glyph"></a>
 
@@ -419,7 +419,7 @@ Compare font rasterization at fixed display size.
 Report both sharper and worse cases, and check text fit after a rebind.
 ```
 
-[Read the guide](../../studies/docks/type.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#glyph)
+[Read the guide](../../studies/docks/type.md) · [Field guide](GUIDE.md#check-hud) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#glyph)
 
 <a id="q-focus"></a>
 
@@ -431,7 +431,7 @@ Restore focus after Back, let a second device recover from
 disconnect, and check that closing the menu cannot fire a gameplay action.
 ```
 
-[Read the guide](../../skills/realism-lab/references/menus.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#focus)
+[Read the guide](../../skills/realism-lab/references/menus.md) · [Field guide](GUIDE.md#check-menus) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#focus)
 
 ↑ [Contents](#contents)
 
@@ -450,7 +450,7 @@ Measure clearance with units.
 Keep the silhouette and recheck the nearest joint after one change.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=hinge#compare) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#hinge)
+[Open demo](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=hinge#compare) · [Field guide](GUIDE.md#check-clearance) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#hinge)
 
 <a id="q-gait"></a>
 
@@ -463,7 +463,7 @@ Measure local slip through a straight walk and a turn.
 Check toe-off, a step off the edge and the knee at full extension.
 ```
 
-[Read the guide](../../studies/docks/gait.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#gait)
+[Read the guide](../../studies/docks/gait.md) · [Field guide](GUIDE.md#check-stride) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#gait)
 
 <a id="q-contact"></a>
 
@@ -475,7 +475,7 @@ Measure the signed support gap over a turn.
 Test a fitted shape before changing the shadow, and show the worst pose.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/ground.html) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#contact)
+[Open demo](https://dlcksghl159.github.io/realism-lab/ground.html) · [Field guide](GUIDE.md#check-space) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#contact)
 
 <a id="q-surface"></a>
 
@@ -488,7 +488,7 @@ Change one channel, capture the
 difference and recheck from a grazing angle.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/lab.html?scene=desk#compare) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#surface)
+[Open demo](https://dlcksghl159.github.io/realism-lab/lab.html?scene=desk#compare) · [Field guide](GUIDE.md#check-surface) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#surface)
 
 <a id="q-budget"></a>
 
@@ -500,7 +500,7 @@ Check the most visible mismatch and one contact.
 Keep the triangle cap fixed and test a new angle after the change.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/mesh.html) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#budget)
+[Open demo](https://dlcksghl159.github.io/realism-lab/mesh.html) · [Field guide](GUIDE.md#check-geometry) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#budget)
 
 <a id="q-skyline"></a>
 
@@ -512,7 +512,7 @@ Compare the skyline from the landing point and two new viewpoints.
 Measure walkable surface errors separately before choosing the mesh.
 ```
 
-[Read the guide](../../studies/docks/ridge.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#skyline)
+[Read the guide](../../studies/docks/ridge.md) · [Field guide](GUIDE.md#check-geometry) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#skyline)
 
 ↑ [Contents](#contents)
 
@@ -531,7 +531,7 @@ zone using the same trace in my game.
 Count missed turns and show where an intentional diagonal first changes.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/look/) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#deadzone)
+[Open demo](https://dlcksghl159.github.io/realism-lab/look/) · [Field guide](GUIDE.md#guide-interface) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#deadzone)
 
 <a id="q-aimzoom"></a>
 
@@ -545,7 +545,7 @@ and a fast turn to the same world target.
 Show the tradeoff before tuning the default.
 ```
 
-[Read the guide](../../skills/realism-lab/references/look.md#choose-a-zoom-rule) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#aimzoom)
+[Read the guide](../../skills/realism-lab/references/look.md#choose-a-zoom-rule) · [Field guide](GUIDE.md#check-look) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#aimzoom)
 
 <a id="q-delta"></a>
 
@@ -558,7 +558,7 @@ Check total angle, peak step, paused
 input and the first turn after focus returns.
 ```
 
-[Read the guide](../../skills/realism-lab/references/look.md#name-the-unit-before-tuning-the-value) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#delta)
+[Read the guide](../../skills/realism-lab/references/look.md#name-the-unit-before-tuning-the-value) · [Field guide](GUIDE.md#guide-camera) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#delta)
 
 <a id="q-pinch"></a>
 
@@ -572,7 +572,7 @@ canceled touch, a resize and a zoom limit.
 Check the remaining finger for an unintended swipe.
 ```
 
-[Read the guide](../../skills/realism-lab/references/look.md#keep-the-center-of-a-pinch-still) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#pinch)
+[Read the guide](../../skills/realism-lab/references/look.md#keep-the-center-of-a-pinch-still) · [Field guide](GUIDE.md#guide-camera) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#pinch)
 
 <a id="q-catchup"></a>
 
@@ -585,7 +585,7 @@ Count applications of the input, record the direction used
 for the action and verify that the reticle agrees with it.
 ```
 
-[Read the guide](../../studies/look/) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#catchup)
+[Read the guide](../../studies/look/) · [Field guide](GUIDE.md#guide-camera) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#catchup)
 
 <a id="q-railaim"></a>
 
@@ -599,7 +599,7 @@ Record drift from the ledge and the smallest deliberate turn.
 Give the two actions separate settings if the evidence supports it.
 ```
 
-[Read the guide](../../skills/realism-lab/references/look.md#inspect-the-stick-at-three-places) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#railaim)
+[Read the guide](../../skills/realism-lab/references/look.md#inspect-the-stick-at-three-places) · [Field guide](GUIDE.md#guide-interface) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#railaim)
 
 ↑ [Contents](#contents)
 
@@ -617,7 +617,7 @@ Move one door and compare the apparent direction, gain and caption.
 Draw the route and name the approximation.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/echo.html) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#doorway)
+[Open demo](https://dlcksghl159.github.io/realism-lab/echo.html) · [Field guide](GUIDE.md#check-hearing) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#doorway)
 
 <a id="q-sync"></a>
 
@@ -630,7 +630,7 @@ Log the event time, scheduled sample and first visible frame.
 Keep audio hardware latency separate.
 ```
 
-[Read the guide](../../studies/reed/film/sound.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#sync)
+[Read the guide](../../studies/reed/film/sound.md) · [Field guide](GUIDE.md#check-contact) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#sync)
 
 <a id="q-cue"></a>
 
@@ -643,7 +643,7 @@ an exact endpoint and a reverse traversal.
 Show that each audible cue fires once.
 ```
 
-[Read the guide](../../skills/realism-lab/references/markers.md#traverse-an-interval) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#cue)
+[Read the guide](../../skills/realism-lab/references/markers.md#traverse-an-interval) · [Field guide](GUIDE.md#check-markers) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#cue)
 
 <a id="q-caption"></a>
 
@@ -657,7 +657,7 @@ turning and during two overlapping events.
 Check that the caption obeys the same visibility rules.
 ```
 
-[Read the guide](../../skills/realism-lab/references/hearing.md#render-and-caption) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#caption)
+[Read the guide](../../skills/realism-lab/references/hearing.md#render-and-caption) · [Field guide](GUIDE.md#check-access) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#caption)
 
 <a id="q-doorloop"></a>
 
@@ -670,7 +670,7 @@ Count route changes during a slow crossing, then close the active route.
 Measure any delay before the new path takes over.
 ```
 
-[Read the guide](../../skills/realism-lab/references/hearing.md#keep-a-loop-stable) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#doorloop)
+[Read the guide](../../skills/realism-lab/references/hearing.md#keep-a-loop-stable) · [Field guide](GUIDE.md#check-hearing) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#doorloop)
 
 <a id="q-cutcue"></a>
 
@@ -683,7 +683,7 @@ Test an event exactly at a cut and
 another one repeated from a different angle.
 ```
 
-[Read the guide](../../skills/realism-lab/references/markers.md#match-a-replay-to-a-new-camera-edit) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#cutcue)
+[Read the guide](../../skills/realism-lab/references/markers.md#match-a-replay-to-a-new-camera-edit) · [Field guide](GUIDE.md#check-markers) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#cutcue)
 
 ↑ [Contents](#contents)
 
@@ -702,7 +702,7 @@ Test a turn, a blink and a resize at release.
 Show me the saved image and the exact view used for scoring.
 ```
 
-[Read the guide](../../studies/reed/shutter.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#expose)
+[Read the guide](../../studies/reed/shutter.md) · [Field guide](GUIDE.md#check-shutter) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#expose)
 
 <a id="q-pupil"></a>
 
@@ -716,7 +716,7 @@ Compare two apertures with fixed
 exposure and repeat in portrait orientation.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/reed/bench.html#lens) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#pupil)
+[Open demo](https://dlcksghl159.github.io/realism-lab/reed/bench.html#lens) · [Field guide](GUIDE.md#check-optics) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#pupil)
 
 <a id="q-stroke"></a>
 
@@ -730,7 +730,7 @@ Try a timing change and a shading change
 separately, then compare the result in motion.
 ```
 
-[Read the guide](../../studies/reed/cadence.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#stroke)
+[Read the guide](../../studies/reed/cadence.md) · [Field guide](GUIDE.md#guide-transfer) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#stroke)
 
 <a id="q-spray"></a>
 
@@ -743,7 +743,7 @@ Freeze the object, move the camera alone and check the
 particle against the surface on both sides of contact.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/reed/film.html#spray) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#spray)
+[Open demo](https://dlcksghl159.github.io/realism-lab/reed/film.html#spray) · [Field guide](GUIDE.md#check-release) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#spray)
 
 <a id="q-join"></a>
 
@@ -756,7 +756,7 @@ Track an eye or a handle through both
 and check the first moment I can act again.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#join)
+[Open demo](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts) · [Field guide](GUIDE.md#guide-camera) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#join)
 
 <a id="q-carriers"></a>
 
@@ -769,7 +769,7 @@ Show the worst tip error and any flipped normals.
 Measure the file size and try the target reader.
 ```
 
-[Read the guide](../../skills/realism-lab/references/carrier.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#carriers)
+[Read the guide](../../skills/realism-lab/references/carrier.md) · [Field guide](GUIDE.md#check-carrier) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#carriers)
 
 ↑ [Contents](#contents)
 
@@ -788,7 +788,7 @@ reflection at a contact point and a raised edge.
 Check which angles got worse, off-screen objects and frame cost.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=mirror#compare) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#mirror)
+[Open demo](https://dlcksghl159.github.io/realism-lab/moonwinder.html?pair=mirror#compare) · [Field guide](GUIDE.md#check-mirror) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#mirror)
 
 <a id="q-bounce"></a>
 
@@ -801,7 +801,7 @@ Remove one contribution at a time.
 Show a moving edge and the worst camera angle, then check the GPU cost.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/lens.html) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#bounce)
+[Open demo](https://dlcksghl159.github.io/realism-lab/lens.html) · [Field guide](GUIDE.md#guide-space) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#bounce)
 
 <a id="q-water"></a>
 
@@ -814,7 +814,7 @@ a clip keeps every visible part above water.
 Test the regular view and shadow pass too.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/farwater.html?view=reflection&split=45#compare) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#water)
+[Open demo](https://dlcksghl159.github.io/realism-lab/farwater.html?view=reflection&split=45#compare) · [Field guide](GUIDE.md#check-environment) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#water)
 
 <a id="q-trees"></a>
 
@@ -826,7 +826,7 @@ Match alpha cutoffs, scrub a short pan and
 evaluate still coverage and frame changes separately.
 ```
 
-[Read the guide](../../studies/docks/canopy.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#trees)
+[Read the guide](../../studies/docks/canopy.md) · [Field guide](GUIDE.md#check-temporal) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#trees)
 
 <a id="q-history"></a>
 
@@ -838,7 +838,7 @@ Compare the actor, its background and the first frame after it stops.
 Report ghosting and flicker separately.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/lab.html#motion) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#history)
+[Open demo](https://dlcksghl159.github.io/realism-lab/lab.html#motion) · [Field guide](GUIDE.md#check-temporal) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#history)
 
 <a id="q-cost"></a>
 
@@ -851,7 +851,7 @@ Compare GPU work, full frame intervals and missed budgets.
 Include the worst scene, the image tradeoff and any untested hardware.
 ```
 
-[Read the guide](../../studies/docks/budget.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#cost)
+[Read the guide](../../studies/docks/budget.md) · [Field guide](GUIDE.md#check-evidence) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#cost)
 
 ↑ [Contents](#contents)
 
@@ -871,7 +871,7 @@ separate delivery, turning and capture.
 Compare with no sound across patrol phases.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/moonwinder.html#bell) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#bell)
+[Open demo](https://dlcksghl159.github.io/realism-lab/moonwinder.html#bell) · [Field guide](GUIDE.md#check-hearing) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#bell)
 
 <a id="q-eyes"></a>
 
@@ -884,7 +884,7 @@ Find the first differing aim, marker, path request or body step.
 Check that the guard reacts when it sees me again.
 ```
 
-[Read the guide](../../studies/watch/README.md#two-hidden-turns) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#eyes)
+[Read the guide](../../studies/watch/README.md#two-hidden-turns) · [Field guide](GUIDE.md#check-detection) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#eyes)
 
 <a id="q-sight"></a>
 
@@ -897,7 +897,7 @@ Log complete misses with half the silhouette exposed.
 Rotate the view and count alert changes, too.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/sight.html#sight) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#sight)
+[Open demo](https://dlcksghl159.github.io/realism-lab/sight.html#sight) · [Field guide](GUIDE.md#check-detection) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#sight)
 
 <a id="q-suspicion"></a>
 
@@ -910,7 +910,7 @@ confirmation on alert with refreshing on door motion.
 Report missed detections and peak ray cost.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/sight.html#timing) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#suspicion)
+[Open demo](https://dlcksghl159.github.io/realism-lab/sight.html#timing) · [Field guide](GUIDE.md#check-actors) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#suspicion)
 
 <a id="q-reset"></a>
 
@@ -922,7 +922,7 @@ Record request, return, activation and motion after reset.
 Reject stale replies and prove a fresh goal still works.
 ```
 
-[Read the guide](../../studies/watch/moving.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#reset)
+[Read the guide](../../studies/watch/moving.md) · [Field guide](GUIDE.md#check-replay) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#reset)
 
 <a id="q-chase"></a>
 
@@ -934,7 +934,7 @@ Compare cancellation, a distance threshold, restarting and a swept join.
 Measure reversals, time to catch up and cuts through cover.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/sight.html#pursuit) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#chase)
+[Open demo](https://dlcksghl159.github.io/realism-lab/sight.html#pursuit) · [Field guide](GUIDE.md#check-path) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#chase)
 
 ↑ [Contents](#contents)
 
@@ -952,7 +952,7 @@ Compare the legal moves and the information the player has at commitment.
 Try one extra clue and replay both outcomes without a hint.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/teahouse/#order) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#wager)
+[Open demo](https://dlcksghl159.github.io/realism-lab/teahouse/#order) · [Field guide](GUIDE.md#check-economy) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#wager)
 
 <a id="q-shortage"></a>
 
@@ -965,7 +965,7 @@ Find the smallest group competing for the remaining items.
 Show the shortage before payment, then try an alternative and a refund.
 ```
 
-[Read the guide](../../skills/realism-lab/references/inventory.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#shortage)
+[Read the guide](../../skills/realism-lab/references/inventory.md) · [Field guide](GUIDE.md#check-inventory) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#shortage)
 
 <a id="q-practice"></a>
 
@@ -978,7 +978,7 @@ readable at a glance without relying on color.
 Test long text, a narrow screen and a rapid switch.
 ```
 
-[Read the guide](../../skills/realism-lab/references/clarity.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#practice)
+[Read the guide](../../skills/realism-lab/references/clarity.md) · [Field guide](GUIDE.md#check-genres) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#practice)
 
 <a id="q-tactic"></a>
 
@@ -991,7 +991,7 @@ Make the reason clear with touch, keyboard and controller.
 Check that the cue and focus update as the action becomes available.
 ```
 
-[Read the guide](../../skills/realism-lab/references/menus.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#tactic)
+[Read the guide](../../skills/realism-lab/references/menus.md) · [Field guide](GUIDE.md#check-menus) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#tactic)
 
 <a id="q-promise"></a>
 
@@ -1004,7 +1004,7 @@ Keep the story fixed.
 Test undo, replay and an old save with no choice on record.
 ```
 
-[Read the guide](../../skills/realism-lab/references/stories.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#promise)
+[Read the guide](../../skills/realism-lab/references/stories.md) · [Field guide](GUIDE.md#check-stories) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#promise)
 
 <a id="q-invite"></a>
 
@@ -1017,7 +1017,7 @@ Compare cancel and accept through a reload, a repeated link and a bad ID.
 Keep the old checkpoint until the new start is accepted.
 ```
 
-[Read the guide](../../skills/realism-lab/references/history.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#invite)
+[Read the guide](../../skills/realism-lab/references/history.md) · [Field guide](GUIDE.md#check-history) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#invite)
 
 ↑ [Contents](#contents)
 
@@ -1036,7 +1036,7 @@ Test a held press and interrupted focus.
 Report simulated coverage and what still needs a person.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#switch)
+[Open demo](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) · [Field guide](GUIDE.md#check-access) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#switch)
 
 <a id="q-large"></a>
 
@@ -1050,7 +1050,7 @@ active value, consequence and way back together.
 Check keyboard and touch.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/tea/?read&still) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#large)
+[Open demo](https://dlcksghl159.github.io/realism-lab/tea/?read&still) · [Field guide](GUIDE.md#check-locale) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#large)
 
 <a id="q-paperink"></a>
 
@@ -1063,7 +1063,7 @@ Compare two local fixes at the same camera time,
 then retest an unedited scene and disabled controls.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/teahouse/#ink) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#paperink)
+[Open demo](https://dlcksghl159.github.io/realism-lab/teahouse/#ink) · [Field guide](GUIDE.md#check-hud) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#paperink)
 
 <a id="q-reader"></a>
 
@@ -1076,7 +1076,7 @@ Let me control reading speed with my existing input.
 Check focus after opening settings, returning and finishing the last line.
 ```
 
-[Read the guide](../../studies/tea/switch.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#reader)
+[Read the guide](../../studies/tea/switch.md) · [Field guide](GUIDE.md#check-access) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#reader)
 
 <a id="q-quiet"></a>
 
@@ -1089,7 +1089,7 @@ camera stops or a transition is skipped.
 Test switching mid-action, pausing and retrying with sound off.
 ```
 
-[Read the guide](../../skills/realism-lab/references/access.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#quiet)
+[Read the guide](../../skills/realism-lab/references/access.md) · [Field guide](GUIDE.md#guide-interface) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#quiet)
 
 <a id="q-words"></a>
 
@@ -1102,7 +1102,7 @@ Compare the time left to act, caption
 collisions and the behavior behind cover.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/echo.html) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#words)
+[Open demo](https://dlcksghl159.github.io/realism-lab/echo.html) · [Field guide](GUIDE.md#check-feedback) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#words)
 
 ↑ [Contents](#contents)
 
@@ -1121,7 +1121,7 @@ Show the contact from a low angle.
 Check the exported mesh, a simpler LOD and whether the pose could tip.
 ```
 
-[Read the guide](../../studies/tea/placement.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#seating)
+[Read the guide](../../studies/tea/placement.md) · [Field guide](GUIDE.md#check-space) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#seating)
 
 <a id="q-jet"></a>
 
@@ -1134,7 +1134,7 @@ Check pause, slow playback, a missed
 target and skipping without paying twice.
 ```
 
-[Read the guide](../../studies/tea/pouring.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#jet)
+[Read the guide](../../studies/tea/pouring.md) · [Field guide](GUIDE.md#check-pouring) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#jet)
 
 <a id="q-fold"></a>
 
@@ -1148,7 +1148,7 @@ Try a different base pose if appropriate.
 Check the nearest view, two times between keys and the cost.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/reed/model.html#poses) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#fold)
+[Open demo](https://dlcksghl159.github.io/realism-lab/reed/model.html#poses) · [Field guide](GUIDE.md#check-morphs) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#fold)
 
 <a id="q-joints"></a>
 
@@ -1162,7 +1162,7 @@ few protected events in the actual destination.
 Report the worst gap and the frame it occurs on.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/bench/?camera=piston) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#joints)
+[Open demo](https://dlcksghl159.github.io/realism-lab/bench/?camera=piston) · [Field guide](GUIDE.md#check-keys) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#joints)
 
 <a id="q-flare"></a>
 
@@ -1175,7 +1175,7 @@ Keep exposure fixed.
 Show a comparison at game distance, in motion and under a second light.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/tea/?inspect&compare) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#flare)
+[Open demo](https://dlcksghl159.github.io/realism-lab/tea/?inspect&compare) · [Field guide](GUIDE.md#guide-space) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#flare)
 
 <a id="q-warmup"></a>
 
@@ -1188,7 +1188,7 @@ Compare two likely causes separately.
 Report startup and memory costs alongside frame timing.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/teahouse/#timing) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#warmup)
+[Open demo](https://dlcksghl159.github.io/realism-lab/teahouse/#timing) · [Field guide](GUIDE.md#check-evidence) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#warmup)
 
 ↑ [Contents](#contents)
 
@@ -1207,7 +1207,7 @@ Count missed contacts and false hits on the inside of the turn.
 Propose the cheapest fix that preserves the safe dodge.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/arc/) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#swing)
+[Open demo](https://dlcksghl159.github.io/realism-lab/arc/) · [Field guide](GUIDE.md#check-impact) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#swing)
 
 <a id="q-dodge"></a>
 
@@ -1221,7 +1221,7 @@ Test a near hit, a near miss and the
 first tick after invulnerability ends.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/arc/?case=1438) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#dodge)
+[Open demo](https://dlcksghl159.github.io/realism-lab/arc/?case=1438) · [Field guide](GUIDE.md#check-impact) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#dodge)
 
 <a id="q-double"></a>
 
@@ -1234,7 +1234,7 @@ second collider and replay after a cancel.
 Keep intentional multi-hit attacks working.
 ```
 
-[Read the guide](../../skills/realism-lab/references/strike.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#double)
+[Read the guide](../../skills/realism-lab/references/strike.md) · [Field guide](GUIDE.md#check-strike) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#double)
 
 <a id="q-graze"></a>
 
@@ -1247,7 +1247,7 @@ Separate input rounding from the query
 itself, and preserve any unresolved time window.
 ```
 
-[Read the guide](../../studies/impact/space.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#graze)
+[Read the guide](../../studies/impact/space.md) · [Field guide](GUIDE.md#check-transfer) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#graze)
 
 <a id="q-many"></a>
 
@@ -1260,7 +1260,7 @@ Compare direct checks with a filter covering the motion of both sides.
 Track lost hits, survivors, setup and total time.
 ```
 
-[Read the guide](../../studies/impact/crowd.md) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#many)
+[Read the guide](../../studies/impact/crowd.md) · [Field guide](GUIDE.md#check-evidence) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#many)
 
 <a id="q-parry"></a>
 
@@ -1274,6 +1274,6 @@ Check that a late block cannot erase earlier
 damage, then test cancellation at the boundary.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/arc/#parry) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#parry)
+[Open demo](https://dlcksghl159.github.io/realism-lab/arc/#parry) · [Field guide](GUIDE.md#check-strike) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#parry)
 
 ↑ [Contents](#contents)

@@ -1,12 +1,17 @@
 /** Static and enhanced editions. Use the clipboard double only inside Playwright. */
 import assert from 'node:assert/strict'
 import { engine, openBrowser } from './engines.mjs'
+import { fieldGuide } from '../web/prompts/field.mjs'
 import { edition, htmlName, languages } from '../web/prompts/guide.mjs'
 
 const base = new URL('prompts/', process.env.LAB_URL || 'http://127.0.0.1:4178/')
 const tags = Object.keys(languages)
 const entries = new Map()
-for (const t of tags) entries.set(t, await edition(t))
+for (const tag of tags) {
+  const data = await edition(tag)
+  const { routes, name } = await fieldGuide(data)
+  entries.set(tag, { ...data, routes, name })
+}
 const browser = await openBrowser()
 const errors = []
 async function open(options = {}) {
@@ -44,11 +49,16 @@ async function go(p, tag, id = '') {
 async function bare() {
   const p = await open({ javaScriptEnabled: false })
   for (const t of tags) {
-    const { issues } = entries.get(t)
+    const { issues, routes } = entries.get(t)
     await p.goto(target(t, 'controls'))
     assert.equal(await p.locator('article:visible').count(), 90)
     assert.equal(await p.locator('.item:visible').count(), 90)
     assert.equal(await p.locator('button:visible').count(), 0)
+    assert.equal(await p.locator('article .field:visible').count(), 90)
+    assert.deepEqual(
+      await p.locator('article .field').evaluateAll((as) => as.map((a) => a.hash)),
+      Object.values(routes).map((v) => '#' + v),
+    )
     assert.equal(await p.locator('#controls .body').textContent(), issues[18].command)
     assert.equal(await p.locator('#lang nav a').count(), tags.length)
     assert.equal(await p.locator('html').getAttribute('lang'), t)
@@ -61,7 +71,7 @@ async function use() {
     click = (s) => p.locator(s).click()
   await go(p, 'en', 'carriers')
   for (const tag of tags) {
-    const { ui, issues, groups } = entries.get(tag)
+    const { ui, issues, groups, routes, name } = entries.get(tag)
     if (tag !== 'en') {
       await click('#lang summary')
       await click('#lang nav [lang="' + tag + '"]')
@@ -74,7 +84,7 @@ async function use() {
     )
     await p.locator('#still').evaluate((el) => el.decode())
     const checked = await p.evaluate(
-      async ({ issues, groups, tag }) => {
+      async ({ issues, groups, tag, routes, name }) => {
         const get = (q) => document.querySelector(q)
         const active = () => get('article:not([hidden])')
         const must = (expr, where) => {
@@ -97,6 +107,17 @@ async function use() {
           must(active().querySelector('h2').textContent === n + ' ' + label, id + ' heading')
           must(el.hasAttribute('aria-current') && el.hash === '#' + id, id + ' link')
           must(get('#action a').getAttribute('href') === destination, id + ' reference')
+          const guide = get('#field')
+          must(guide.textContent.trim() === name, id + ' field guide name')
+          must(
+            guide.href ===
+              'https://github.com/dlcksghl159/realism-lab/blob/main/i18n/' +
+                tag +
+                '/GUIDE.md#' +
+                routes[id],
+            id + ' field guide',
+          )
+          must(get('#source').hash === '#q-' + id, id + ' prompt')
           must(get('#still').getAttribute('src') === '../' + image, id + ' image')
           must(
             [...document.querySelectorAll('#lang nav a')].every((a) => a.hash === '#' + id),
@@ -112,7 +133,7 @@ async function use() {
         }
         return commands.size
       },
-      { issues, groups, tag },
+      { issues, groups, tag, routes, name },
     )
     assert.equal(checked, 90)
     await p.waitForURL(target(tag, 'parry'))
@@ -124,7 +145,7 @@ async function use() {
   console.log(
     engine,
     90 * tags.length,
-    'commands, images, study targets, clipboard payloads, shared links and language changes',
+    'commands, images, field checks, study targets, clipboard payloads, shared links and language changes',
   )
 }
 async function search() {
@@ -146,6 +167,8 @@ async function search() {
   await q.fill('용용용없는검색어')
   assert(await p.locator('#empty').isVisible())
   assert(await p.locator('#view').isHidden())
+  for (const ref of ['#field', '#source'])
+    assert.equal(await p.locator(ref).evaluate((a) => a.hash), '')
   await p.locator('#show').click()
   assert.equal(await p.locator('.item:visible').count(), 90)
   await q.press('ArrowDown')
@@ -221,7 +244,7 @@ async function layouts() {
         const inspect = (id) => {
           if (document.documentElement.scrollWidth > innerWidth + 1) notes.push('page ' + id)
           for (const el of document.querySelectorAll(
-            'h1,h2,.body,.ribbon,.tools,.mast,.topics,.item,#lang nav,#lang a,#position,#category,.reading,#source',
+            'h1,h2,.body,.ribbon,.tools,.mast,.topics,.item,#lang nav,#lang a,#position,#category,.reading,#source,#field,.books',
           )) {
             if (!el.offsetWidth) continue
             const b = el.getBoundingClientRect()
@@ -254,7 +277,11 @@ async function layouts() {
   console.log(engine, sizes.length * tags.length, 'responsive checks including text zoom')
 }
 async function touch() {
-  const p = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, deviceScaleFactor: 2 })
+  const p = await open({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    deviceScaleFactor: 2,
+  })
   await go(p, 'ko', 'camera')
   const tap = (s) => p.locator(s).tap()
   await tap('#jump')
