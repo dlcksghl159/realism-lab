@@ -48,6 +48,16 @@ A diagnostic that says two answers are possible should supply two positions that
 
 The new version classifies the actual world point and prefers the middle of a wider interval. Keep singleton boundaries too. The same [Node replay](replay.mjs) found zero disagreements through both reconstruction paths and by rereading the supplied targets. Counts near a boundary may vary with the math library. This test cannot certify all continuous intervals. Check large world coordinates and narrow alignment tolerances at the precision your game uses.
 
+## Try the pair
+
+[Play Twin Lights](https://dlcksghl159.github.io/realism-lab/bearings/) · [Source](../../web/twins/) · [Portable HTML](../../skills/realism-lab/scripts/twins.html)
+
+Start with the boat. At 2 m choose right. Change the range to 8 m. The same sky, water and edge arrow now call for a left turn. Try 5 m without turning. Ask the camera instead. **Show buoy** points the camera at the light while the boat continues to face forward. The gold dashed line marks the boat's centerline. The pale wedge covers the camera's field of view.
+
+In **Change the setup**, move the camera to the mast, pan past the buoy or predict a quarter second ahead. The gold ring marks the future position when the buoy moves. Only one buoy exists in each scene. Three small circles show possible ranges. Its horizontal position in the camera uses a 60° perspective. The painted background scrolls in proportion to yaw and the height of the buoy is illustrative. Neither the waves nor the chart model the response of a real boat.
+
+For the 61 slider settings, three camera headings, two mounts, two controls and three velocities, [a second lateral test](bridge.mjs) agrees on all **2,196** commands. It uses a scaled integer basis for two of the three headings. The animation between settings has no scored commands of its own. [Browser checks](../../tests/twins.mjs) compare the camera canvas, pointer angle and new heading separately. In particular at 2 and 8 m the off-screen views should be identical, even though the chart is deliberately giving you extra information.
+
 ## Reproduce
 
 Run Python 3.10+ and Node 22 from the project root. No packages are needed.
@@ -56,6 +66,9 @@ Run Python 3.10+ and Node 22 from the project root. No packages are needed.
 python -B -S studies/bearings/check.py
 node studies/bearings/test.mjs
 node studies/bearings/replay.mjs
+node studies/bearings/bridge.mjs
 ```
+
+For the browser checks, install the repository dev dependencies and serve `docs` on port 4178 or set `LAB_URL` to the site root with a trailing slash. Run `npm run test:twins`. The [type audit](../../tools/twin_type.py) uses the same font inputs as Reedlight.
 
 The helper handles a horizontal plane and optional constant target velocity for a stationary observer. A yaw button, a screen-space drag and a free spherical turn have different costs and axes. A map may need to communicate location, ordering or distance. Count the final task as well as the first action. Our measurements describe constructed steering inputs and numerical checks. No people played these trials.

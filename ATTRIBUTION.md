@@ -71,7 +71,7 @@ The nine [hosted studies](tools/trials.py) add four [Reed Study](tools/trial_typ
 
 ## Twin lights
 
-[Twin lights](studies/bearings/) uses original diagrams, measurements and explanations by Realism Lab contributors under CC BY 4.0. The calculator and experiments are MIT licensed. [Reading record](studies/bearings/reading.md).
+[Twin Lights](studies/bearings/) uses an original [painted harbor, plan view, diagrams, measurements and explanations](web/twins/) by Realism Lab contributors under CC BY 4.0. The calculator and [interactive experiment](docs/bearings/) are MIT licensed. [Reading record](studies/bearings/reading.md). [Coast and Beacon](tools/twin_type.py) are local OFL subsets from the same pinned Noto CJK sources as Reedlight. The [offline copy](skills/realism-lab/scripts/twins.html) embeds those subsets and their license. The hosted edition also uses Instrument Sans and Fraunces.
 
 ## Can you read both stitches?
 

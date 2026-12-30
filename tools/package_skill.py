@@ -147,6 +147,7 @@ CONTENTS = (
     "scripts/hud.html",
     "scripts/glass.html",
     "scripts/rowan.html",
+    "scripts/twins.html",
     "scripts/rolling.mjs",
     "scripts/bearing.mjs",
     "scripts/pleat.mjs",

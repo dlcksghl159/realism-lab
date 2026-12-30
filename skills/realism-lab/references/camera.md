@@ -237,6 +237,8 @@ const span = turnRange({ eye, pivot: mast, ray: [-3, 4], distances: [2, 8] })
 
 Use consistent units and headings in radians, positive toward the right. Set `radius` for the distance considered coincident and `align` for angular alignment. Directly aft gives `either`. At the pivot look for `here`. For a stationary observer with a target moving at constant velocity, pass `velocity` and a delay `after` in matching units to `firstTurn`. Free spherical turns, obstructions, acceleration and a moving vehicle need their own control model.
 
+**Try it in [Twin Lights](../scripts/twins.html).** Leave the boat selected. Try a right turn at 2 m, no turn at 5 m and a left turn at 8 m. The water, horizon and off-screen arrow stay the same. At 5 m let the buoy move sideways. Change just the direction of travel. Move the camera to the mast and repeat. Check the same frame in the game before treating a marker as a steering instruction.
+
 [Copy the helper](../scripts/bearing.mjs) · [See the pairs and a tolerance failure](https://github.com/dlcksghl159/realism-lab/tree/main/studies/bearings/). The range probe checks boundaries and interior samples in floating point. Test the supplied targets in the engine. If the estimated outcomes disagree, request better evidence or keep the marker explicit about its frame of reference.
 
 ## One camera, two commands
