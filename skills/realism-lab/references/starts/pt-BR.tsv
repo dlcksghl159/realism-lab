@@ -1,0 +1,34 @@
+id	title	test
+landing	O personagem atravessa o corrimão	Passe de raspão pela lateral da entrada da escada. No topo, troque a ordem das camadas. Confira se a bota aparece e se o corrimão esconde a manga.
+paint	Pintura em blocos numa das asas	Meça a maior e a menor distância por texel no corpo e na asa. Mude o ângulo da câmera antes de dividir a ilha UV compartilhada.
+stick	Um analógico para andar e mirar	Mantenha o analógico para a frente e ative a mira. Faça um movimento na diagonal sem passar pelo centro. Registre o maior giro da câmera e o primeiro movimento ao sair da mira.
+pads	Os controles trocam de jogador ao reconectar	Desconecte os dois controles. Reconecte na ordem inversa e troque os controles de mão. Aperte um botão em um controle por vez e confira qual jogador recebeu cada comando.
+scan	Um acionador para o turno inteiro	Deixe o foco avançar sozinho. Mantenha o acionador pressionado até depois da confirmação e volte. Confira se houve uma segunda seleção e se dá para chegar à opção de cancelar.
+swap	Manter um objeto à vista	Marque um detalhe sob o cursor. Mude para a câmera sobre o ombro. A cada etapa, veja qual objeto encobre a marca e onde o cursor fica.
+inks	O xadrez se mexe na curva	Acompanhe um ponto pintado e um pixel fixo da tela durante a curva. Teste duas cores mais parecidas. Compare o maior salto mantendo o HUD parado.
+throw	Pegar, mirar e lançar com toques	Dê um toque por ação. Pause enquanto mira e solte o controle durante a pausa. Ao voltar, conte os lançamentos antes e depois de apertar de novo.
+atlas	A cor de um sprite vaza para o outro	Marque os quatro cantos e pinte o bloco vizinho. Afaste a câmera com e sem rotação no empacotamento do atlas. Ache o primeiro nível de mipmap em que o vizinho aparece.
+photo	A foto perde um pássaro na borda	Congele o quadro da foto. Altere a velocidade de rolagem do fundo e o zoom. Compare a parte visível da asa com os pixels usados na pontuação.
+roof	A câmera dá um salto ao sair do túnel	Inverta o movimento sob um teto baixo. Na mesma pose, faça uma varredura de colisão para cada distância do plano de corte próximo. Registre a maior aproximação quando a lente normal voltar.
+lag	O som atrasa no Bluetooth	Grave juntos o toque físico, o clarão e o clique. Repita com cabo. Compare os três intervalos e use um relógio independente antes de atribuir o atraso a um canal.
+drops	Chove sob a cobertura depois da freada	Compare uma balsa que acabou de parar com outra já parada ali. Teste duas velocidades de queda e veja onde estava a cobertura quando cada gota passou pela altura do teto.
+thread	O bordado desliza na manga	Puxe para o lado um trecho marcado do tecido. Acompanhe os pontos do bordado entre as marcas. Gire as nervuras e a luz rasante juntas e observe o brilho em movimento.
+enter	Enter envia uma palavra pela metade	Use um rascunho local. Escolha uma sugestão com Enter e digite uma letra. Confira separadamente a palavra exibida e o número de tentativas de envio.
+cost	A indicação de botão cobre um cabo	Liste as posições disponíveis em cada replay. Examine só o trecho de cabo necessário para escolher uma delas. Engrosse o cabo e confira se o lugar escolhido continua livre.
+gate	A caixa atravessa o batente ao girar	Mantenha a trajetória e antecipe o giro em um passo da simulação. Examine cortes da carga na entrada, no meio e na saída do vão. Acompanhe o canto mais próximo entre os passos.
+film	O replay pausado abre na pose errada	Aproxime-se de um corte pelos dois lados. Compare a imagem, os comandos e o tempo de jogo separadamente. Abra cada lado da comparação no instante do respectivo evento.
+read	A cena parece inacabada	Veja uma ação na velocidade de jogo com o HUD. Marque o primeiro sinal que passou despercebido. Altere só esse sinal e veja o que ele encobre no instante seguinte.
+focus	Um halo na borda em foco	Enquadre um galho escuro na frente de um ponto luminoso. Feche o diafragma e depois mude só a distância de foco. Confira a silhueta e veja se alguma cor vazou.
+look	A mira da luneta parece rápida demais	Repita o mesmo movimento do mouse antes e depois do zoom. Compare o ângulo de giro e a distância percorrida na tela perto do retículo. Decida qual medida o jogador precisa manter.
+grip	A mão escorrega da alça em movimento	Marque um ponto no dedo e outro na alça. Gire o pulso e inverta o sentido. Confira a distância entre os pontos nos intervalos entre quadros-chave e na troca de pegada.
+spray	As gotas acompanham a roda por tempo demais	Marque um ponto no aro. Quando a gota se soltar, compare o primeiro movimento livre com a velocidade do ponto. Pare a roda e siga as gotas que já saíram.
+import	O modelo muda depois da importação	Iguale a câmera e a iluminação. Compare a silhueta e mova um brilho sobre uma costura. Repita com um mapa de normais plano antes de editar a malha.
+spin	A hélice perde uma volta	Marque uma pá. A um quarto de volta entre quadros-chave, compare o ângulo original e o importado. Insira um quadro-chave intermediário e confira de novo o sentido do giro.
+elbow	O cotovelo afunda quando dobra	Siga um ponto da superfície entre quadros-chave. Compare a pose comprimida com uma referência de alta amostragem. Leve o ponto de amostragem para o lado de fora da articulação.
+shine	O brilho desliza quando a asa dobra	Congele a dobra e reproduza só a rotação rígida. Acompanhe o contorno e o brilho separadamente. Reative a dobra e localize a primeira diferença.
+question	A busca leva a outro problema	Descreva o que o jogador vê. Pesquise o mecanismo em outro idioma e teste um contraexemplo. Anote qual decisão o guia atual ainda deixa em aberto.
+measure	Medir um rótulo no tamanho de jogo	Capture a menor área de exibição compatível. Meça uma linha de texto em pixels de saída. Aumente o texto e veja se algum traço ultrapassa o limite de recorte.
+plant	A bota desliza na plataforma	Marque um ponto na sola e o apoio logo abaixo. Inverta o movimento da plataforma durante o contato. Meça a distância entre as marcas nas coordenadas locais da plataforma.
+wake	A espuma se afasta da crista	Siga a crista de uma onda e um marcador flutuante por um ciclo. Mantenha a câmera parada e compare o formato da onda com a trajetória do marcador.
+touch	Levantar um dedo cancela o outro comando	Mantenha dois controles pressionados. Deslize um dedo para fora da área e levante os dedos na ordem inversa. Associe o início e o fim de cada comando ao toque que o originou.
+lining	Uma falha entre as penas	Pinte o corpo escondido e oculte-o em uma passada de renderização. Gire a asa. Veja onde a cor aparece por entre as penas e onde a falta de uma pena revela um buraco.

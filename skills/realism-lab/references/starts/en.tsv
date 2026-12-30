@@ -1,0 +1,34 @@
+id	title	test
+landing	Clipping through a stair rail	Brush the stair entrance from the side. At the top, switch layer order and check a boot that should show and a sleeve the rail should hide.
+paint	Chunky paint on one wing	Measure the longest and shortest step of a texel on both body and wing. Change the camera angle before splitting a shared UV island.
+stick	One stick for walking and aiming	Hold forward and toggle aim. Sweep a diagonal without centering. Track the largest camera turn and the first movement after switching back.
+pads	Two pads reconnect in the wrong seats	Unplug both controllers. Reconnect in reverse order, then swap hands. Press one at a time and check which player received each command.
+scan	One switch for a whole turn	Let focus advance automatically. Hold the switch through confirmation, then back out. Check for a second selection and a reachable way to cancel.
+swap	Keeping an object in view	Mark a detail under the cursor. Switch to the shoulder camera. At every step check which object blocks the mark and where the cursor lands.
+inks	Crawling checker on a bend	Track a painted dot and a fixed screen pixel through a turn. Try two closer colors. Compare the largest jump while keeping the HUD still.
+throw	Tap to grab, aim and throw	Use a separate tap for each step. Pause while aiming and release during the pause. On return, count throws before and after a fresh press.
+atlas	Color leaks between sprites	Mark all four corners and tint the neighboring tile. Zoom out with and without packing rotation. Find the first mip level showing the neighbor.
+photo	A photo misses a bird at the edge	Freeze the photographed frame. Change the background scroll speed and zoom. Compare the visible wing with the pixels used for scoring.
+roof	The camera jumps on leaving a tunnel	Reverse beneath a low roof. Cast with each near distance at the same pose. Record the largest inward move when the normal lens returns.
+lag	Sound lags on Bluetooth	Record a physical tap, flash and click together. Repeat with a cable. Compare all three gaps and keep an independent clock before assigning the delay to one channel.
+drops	Rain under a roof after braking	Compare a ferry that just stopped with one parked there. At two fall speeds check where the canopy was when each drop crossed roof height.
+thread	Embroidery slips across a sleeve	Pull a marked cloth patch sideways. Follow the stitches between the marks. Rotate the ribs and a low light together and check the moving highlight.
+enter	Enter sends an unfinished word	Use a local draft. Choose a candidate with Enter, then type a letter. Check the displayed word and the number of attempted sends separately.
+cost	A button prompt covers a cable	List all usable positions in each replay. Inspect just enough of the cable to choose one. Widen the cable and check that the chosen spot is still free.
+gate	A turning crate clips the gate	Keep the path and move the turn one tick earlier. Slice the load at both rims and in the middle. Track the closest corner between ticks.
+film	A paused replay opens the wrong pose	Approach a cut from both directions. Compare the picture, input and game time separately. Open both sides of a comparison at their own event times.
+read	The scene feels unfinished	Watch one action at play speed with the HUD. Mark the first missed cue. Change just that cue and check what it now hides on the next beat.
+focus	A halo on the focused edge	Frame a dark branch in front of a bright point. Close the aperture, then change only focus distance. Check the silhouette and any leaked color.
+look	Aiming feels fast through the scope	Repeat one mouse sweep before and after zoom. Compare the angle turned and the screen distance near the crosshair. Decide which the player needs to keep.
+grip	A hand slides off a moving grip	Mark a point on a finger and on the handle. Rotate the wrist and reverse. Check the gap between keys and during the handoff.
+spray	Spray follows the wheel too long	Mark a point on the rim. At release compare the first free motion with the point's velocity. Stop the wheel and follow the old drops.
+import	The model looks different after import	Match camera and light. Compare the silhouette, then move a highlight across a seam. Repeat with a flat normal map before editing the mesh.
+spin	A propeller loses a turn	Mark one blade. Compare the source and imported angle between keys at a quarter turn. Insert an intermediate key and check the direction again.
+elbow	A bent elbow caves in	Track a surface point between animation keys. Compare a dense reference with the compressed pose. Move the sample to the outside of the joint.
+shine	A highlight slides on a folding wing	Freeze the fold and replay only the rigid turn. Track the outline and highlight separately. Restore the fold and inspect the first divergence.
+question	The search finds the wrong problem	Describe what the player sees. Search the mechanism in a second language and try one contrary case. Write down the decision the existing guide still leaves open.
+measure	Measuring a label at play size	Capture the smallest supported viewport. Measure a line of text in output pixels. Increase text size and check whether any ink crosses its clip edge.
+plant	A boot drifts on a platform	Mark a point on the sole and the support below it. Reverse the platform during contact. Measure the gap in the platform’s own frame.
+wake	Foam drifts away from a crest	Track a crest and a floating marker through one cycle. Hold the camera still and compare the wave shape with the marker’s path.
+touch	Lifting one finger cancels the other	Hold two controls. Slide one finger outside, then release in reverse order. Match the start and end of each command to its own touch.
+lining	A blank patch in the feathers	Tint the hidden body and hide it for one pass. Rotate the wing. Check where the tint leaks through and where a missing feather now exposes a hole.

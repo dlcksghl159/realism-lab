@@ -60,7 +60,9 @@ The [tool catalog](references/tools.md) lists optional scripts, dependencies and
 
 For manual lookup, join the [English notes and sources](references/field-notes.jsonl) to a reading table by ID. The [glossary](references/phrases.tsv) and [search shortcuts](references/editions/shortcuts.tsv) give alternative words.
 
-[한국어](references/editions/ko.tsv) · [日本語](references/editions/ja.tsv) · [简中](references/editions/zh-Hans.tsv) · [繁中](references/editions/zh-Hant.tsv) · [Español](references/editions/es.tsv) · [Português](references/editions/pt-BR.tsv) · [Deutsch](references/editions/de.tsv) · [Français](references/editions/fr.tsv)
+**Exercise translations** · [한국어](references/editions/ko.tsv) · [日本語](references/editions/ja.tsv) · [简中](references/editions/zh-Hans.tsv) · [繁中](references/editions/zh-Hant.tsv) · [Español](references/editions/es.tsv) · [Português](references/editions/pt-BR.tsv) · [Deutsch](references/editions/de.tsv) · [Français](references/editions/fr.tsv)
+
+**33 short checks** · [Topics](references/starts/index.tsv) · [English](references/starts/en.tsv) · [한국어](references/starts/ko.tsv) · [日本語](references/starts/ja.tsv) · [简中](references/starts/zh-Hans.tsv) · [繁中](references/starts/zh-Hant.tsv) · [Español](references/starts/es.tsv) · [Português](references/starts/pt-BR.tsv) · [Deutsch](references/starts/de.tsv) · [Français](references/starts/fr.tsv)
 
 ## Return a decision
 

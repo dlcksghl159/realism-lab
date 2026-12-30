@@ -5,6 +5,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | Tool | Purpose | Extras |
 | --- | --- | --- |
 | [`scripts/guide.html`](../scripts/guide.html) | Browse 61 checks, compare nine image pairs and tailor a request from 90 examples | Browser, opens offline in nine languages |
+| [`scripts/start.mjs`](../scripts/start.mjs) · [ranking](../scripts/find.mjs) | Try `node scripts/start.mjs "camera jumps in tunnel"` for three possible first checks. Add `--edition fr` or `--json`. Search words can match an unrelated problem. [Comparison plan](https://github.com/dlcksghl159/realism-lab/tree/main/studies/first-route/) | Node 22 |
 | [`scripts/notes.py`](../scripts/notes.py) | [Search local field notes in nine editions by problem, source or ID](playtest.md#find-a-relevant-test) | None |
 | [`scripts/decisions.mjs`](../scripts/decisions.mjs) | [Find how many deals one policy can win from visible clues](economy.md#check-a-small-decision-tree) | JavaScript module |
 | [`scripts/glass.html`](../scripts/glass.html) | [Turn a load through a door](clearance.md#turn-through-an-opening) and [inspect the order](camera.md#read-the-sign-before-the-turn) across 2D and 3D views | Browser, offline in nine languages |

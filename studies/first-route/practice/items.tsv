@@ -1,0 +1,87 @@
+case	item	title	test
+D01	D01-01	아이소메트릭 계단에서 난간을 뚫는 옷	계단 입구 옆을 스쳐 지나가 보세요. 층계참에서 레이어 순서를 바꿔 가며 보여야 할 신발과 난간 뒤에 가려져야 할 소매를 확인하세요.
+D01	D01-02	신발 밑창 높이	밑창 두께를 바꾼 뒤 선 자세와 앉은 높이, 계단을 오르는 발, 고정된 손잡이를 향해 뻗는 손을 확인하세요.
+D01	D01-03	다른 마을로 운행 일정 복사하기	역 하나와 그곳을 지나는 차량을 복제한 뒤 복제한 정류장 이름을 바꾸세요. 복사본을 따라 바뀌어야 할 목적지 전부와 기존 노선을 유지해야 할 목적지 하나를 확인하세요.
+D01	D01-04	계단에서 발 고정하기	계단에서 뒤꿈치 목표점과 무릎 방향을 잡는 폴 벡터를 지정하세요. 돌아설 때 발이 풀리는 순간과 내리막 쪽 무릎을 살펴보세요.
+D01	D01-05	표식이 캐릭터를 덮어요	점프 한 번과 급회전을 다시 보여 줘. 경유지 표식이 캐릭터와 조작 버튼을 피하게 해 줘. 겹침 횟수, 숨은 프레임 수, 갑자기 튄 횟수를 세고 가장 거슬리는 전환 구간을 보여 줘.
+D01	D01-06	크기와 배치	문, 계단 한 칸, 캐릭터를 게임에서 쓸 크기로 대략 만드세요. 재질을 다듬기 전에 직접 그 길을 걸어 봅니다.
+D02	D02-01	로우폴리 새의 날개만 픽셀이 클 때	몸통과 날개에서 텍스처 한 칸의 가장 긴 방향과 짧은 방향의 길이를 재세요. 겹쳐 쓰는 UV를 나누기 전에 카메라 각도부터 바꿔 보세요.
+D02	D02-02	주변 픽셀의 색 범위	현재 주변 색 범위를 벗어난 이전 프레임의 색을 그래프로 표시하세요. 천천히 시점을 돌릴 때 색상 제한 때문에 가느다란 하이라이트까지 지워지는지 확인하세요.
+D02	D02-03	얇은 글자 획의 픽셀 점유율	표지판을 기울여 얇은 획이 한 픽셀보다 좁아지는 과정을 따라가세요. 텍스처 필터링 결과와 글자 모양으로 픽셀 점유율을 직접 계산한 결과를 비교하세요.
+D02	D02-04	깃털이나 머리카락이 사라질 때	안쪽을 받치는 면을 잠깐 숨겨 보세요. 끝부분을 가리던 면인지, 실제로 뚫린 곳을 메우던 면인지 확인합니다.
+D02	D02-05	눌렀는데 점프를 안 해요	점프 입력이 빠지는 상황을 재현해 줘. 30·60·120Hz에서 짧게 누른 다음, 입력 전달을 늦춰 봐. 한 가지를 고치기 전후로 놓친 점프, 늦은 점프, 의도치 않은 점프를 구분해 보여 줘.
+D02	D02-06	화면 구석의 한 픽셀	모서리 픽셀에 맞춰 선택용 절두체를 줄이세요. 해당 위치의 ID를 화면 전체를 그린 결과와 비교한 뒤 뷰포트 위치와 근거리 평면을 바꿔 반복하세요.
+D02	D02-07	깃털 사이가 휑하게 보일 때	가려진 몸통에 색을 입힌 뒤 한 번은 몸통을 숨겨 보세요. 날개를 돌려 몸통 색이 새는 곳과 깃털이 없어 구멍이 드러나는 곳을 확인하세요.
+D02	D02-08	방향과 강도	좌우가 뒤집힌 UV 조각에 저장된 방향을 확인하세요. 파란 채널을 고정하고 확장 속성의 각도를 돌린 뒤, 이번엔 각도를 고정하고 강도를 절반으로 줄이세요.
+D03	D03-01	스틱으로 좁은 길을 걷기 어려워요	같은 원본 입력을 두 가지 반응 곡선에 넣어 좁은 길 걷기와 카메라 미세 회전을 비교해 줘. 길 가장자리에서 벗어난 거리와 의도적으로 가능한 최소 회전량을 기록해 줘. 결과가 뒷받침하면 두 동작의 설정을 나눠 줘.
+D03	D03-02	확대하면 조준이 달라질 때	시야각 두 가지에서 같은 스틱 입력을 재생하세요. 카메라가 돈 각도와 표적이 화면에서 이동한 거리를 함께 잽니다.
+D03	D03-03	카메라 모드별로 축 반전하기	조준의 위아래만 반전하고 스틱을 맞바꾼 뒤 움직이는 대상에 고정하세요. 자유 시점으로 돌아와 물건을 살펴보세요. 전환마다 입력의 부호와 이동을 어느 조작부가 담당하는지 설정 이름과 대조하세요.
+D03	D03-04	스틱 하나로 이동과 조준 전환	앞으로 밀면서 조준을 켜세요. 스틱을 중앙에 놓지 않고 대각선으로 움직이며 카메라가 가장 많이 돌아간 각도와 이동 모드로 돌아온 직후의 첫 움직임을 확인하세요.
+D03	D03-05	금속이 플라스틱 같아요	주요 소품 하나의 재질을 확인해 줘. 카메라, 노출, 조명을 고정하고 재질 채널 하나만 바꿔 차이를 캡처해 줘. 표면을 비스듬히 스쳐 보는 각도에서도 다시 비교해 줘.
+D03	D03-06	닳은 스틱의 바깥쪽	스틱을 곧장 왼쪽으로 밀 때와 한 바퀴 돌려 왼쪽에서 끝낼 때를 비교하세요. 바깥쪽 임계값을 정하기 전에 테두리를 따라 입력 반경의 원시값과 캐릭터 속도를 그리세요.
+D03	D03-07	프레임률에 따라 마우스 회전량이 달라져요	마우스 이동량과 스틱 입력을 따로 기록해 줘. 두 렌더링 속도에서 프레임 하나를 길게 지연시키며 같은 회전을 재현해 줘. 총각도, 한 번에 가장 크게 돈 각도, 일시 정지 중 입력, 포커스 복귀 후 첫 회전을 확인해 줘.
+D03	D03-08	미세 조준과 빠른 회전	안쪽 데드존과 최고 속도를 고정하세요. 1도만 고칠 때와 한 바퀴 돌 때의 반응 곡선을 비교하고 유용한 구간을 설정에서 조절할 수 있게 하세요.
+D04	D04-01	마지막 카드를 뽑는 비용	손패가 나쁠 때 남은 덱에서 다시 뽑을 수 있게 하세요. 새로 찾은 해법 수와 카드가 일찍 떨어져 잃은 턴 수를 세세요.
+D04	D04-02	프리셋에 필요한 기기 수	한 손 키보드, 스위치, 별도 명령 패드에 한 턴 전체의 조작을 배정하세요. 하나씩 제거하고 어떤 동작이 사라지는지 적으세요. 이해하기 쉬운 이름으로 조합을 저장하세요.
+D04	D04-03	재시작한 뒤 NPC가 저절로 움직여요	경로 계산 응답이 초기화 뒤에 도착하게 해 줘. 요청, 응답, 경로 적용과 초기화 후 움직임을 기록해 줘. 오래된 응답을 버린 다음 새 목표로는 정상적으로 움직이는지 확인해 줘.
+D04	D04-04	내보낸 모델이 심하게 접혀요	움직이는 단일 메시와 부위별로 묶은 리그를 비교해 줘. 같은 원본 자세와 같은 수의 변형 타깃을 쓰고 새 시각에 표본을 뽑아 줘. 끝부분의 최대 위치 오차와 뒤집힌 법선을 보여 주고 파일 크기를 잰 뒤 실제 가져올 도구에서 열어 봐.
+D04	D04-05	메뉴를 열 때 가상 스틱 놓기	가상 스틱을 누른 채 메뉴를 여세요. 이동 조작부 대신 항목을 직접 누르게 한 뒤 플레이로 돌아오세요. 이전 터치 때문에 캐릭터가 움직이지 않는지 확인하세요.
+D04	D04-06	패드를 다시 꽂으면 플레이어가 바뀔 때	패드 두 개를 뽑고 역순으로 연결한 다음 서로 바꿔 들어 보세요. 한 번에 한쪽만 눌러 어느 플레이어가 명령을 받는지 확인하세요.
+D05	D05-01	Trace a physical switch into the game	Follow one assigned switch from its wired or wireless connection through the system command and into the game. Repeat after reconnection. Check for a missing release and for a second listener that also spends the item.
+D05	D05-02	Find the task that expires during a scan	Map every action to one button. Delay selection by a full focus cycle at the most demanding moment. If the outcome is already decided, compare a context action or a pause that preserves the original problem.
+D05	D05-03	Build the path from a real physical input	Map one switch to a real key. Start with a closed menu, spend the wrong resource and recover. Note every point where a pointer, a second simultaneous control or a separate pause button is assumed.
+D05	D05-04	Two orders look the same	Take two similar orders or objectives from my game. Make their one important difference readable at a glance without relying on color. Test long text, a narrow screen and a rapid switch.
+D05	D05-05	Count the cost of missing by one item	Let a switch highlight move one item too far. Count remaining steps before the same action is available again. Compare a flat loop with grouped commands and include the cost of backing out of the wrong group.
+D05	D05-06	Look for a focusable item before aiming	Try a recipe with system item scanning, then the same recipe by pointing at coordinates. If a moving target needs precision, expose a stable named action beside the picture. Check the system action menu can get back out.
+D05	D05-07	The game moves too much	Add a reduced-motion route to one existing sequence. Keep decisions and cues intact when the camera stops or a transition is skipped. Test switching mid-action, pausing and retrying with sound off.
+D05	D05-08	Play with a single switch	Make the main route playable with one button in this project. Include failure, undo, changed settings and the last screen. Test a held press and interrupted focus. Report simulated coverage and what still needs a person.
+D05	D05-09	Make the next direction legible	Try alternating two game actions on one control. Teleport, pause, undo or hit a wall between presses. Show which direction comes next and specify whether rejection advances the alternation.
+D05	D05-10	One switch for a whole turn	Let focus advance automatically. Hold the switch through confirmation, then back out. Check for a second selection and a reachable way to cancel.
+D06	D06-01	Large view sets	Track peak memory, streaming time and visible hierarchy changes during a fast camera move.
+D06	D06-02	Swap modules without losing a profile	Label a saved profile by game actions. Reposition or replace one physical switch, reconnect and replay its prompts. Check that the logical mapping still matches the label the player chose.
+D06	D06-03	Separate view and display	Save one scene-linear gray ramp. Pass it through the editor and capture path and check each display transform is applied exactly once.
+D06	D06-04	Keeping an object in view	Mark a detail under the cursor. Switch to the shoulder camera. At every step check which object blocks the mark and where the cursor lands.
+D06	D06-05	Field of view	Cross an observer's sight cone with a wall in between. Test visibility separately from orientation.
+D06	D06-06	I slide off a moving deck	Walk straight off a moving platform and jump from its edge. Compare support, relative drift, departure speed and landing position across tick rates and a turn.
+D06	D06-07	What makes the liquid cloudy?	Hold the container and lighting still. Change absorption and scattering separately, then inspect the bright rim and a line visible through the drink. Save the path length with each image.
+D07	D07-01	Crawling checker on a bend	Track a painted dot and a fixed screen pixel through a turn. Try two closer colors. Compare the largest jump while keeping the HUD still.
+D07	D07-02	Metal looks like plastic	Lock exposure and sweep a narrow light across the object. Check color, roughness and normals separately.
+D07	D07-03	When a near miss looks like a hit	Collect the apparent overlap and the world-space distance from three views. Try one forgiving aim rule and count the attacks it gives to a neighbouring target. Repeat beside cover.
+D07	D07-04	Metal looks like plastic	Audit the material on a hero prop. Keep the camera, exposure and light fixed. Change one channel, capture the difference and recheck from a grazing angle.
+D07	D07-05	Place bold color on a turning form	Put a sharp accent across a curved shape. Turn it through light and shadow. Check where the hue flattens the form and where the accent survives a small portrait crop.
+D07	D07-06	What else gets the accent?	Count how often the delivery color appears on harmless scenery. Limit its use there, then add a non-color sign to real destinations and test the next station.
+D07	D07-07	Timing before intensity	Build one hit effect. Vary its onset while holding the palette fixed, then vary saturation with timing fixed. Ask for impact and target clarity separately.
+D08	D08-01	Physical input demands	Complete a route with a hold replaced by a toggle and repeated presses replaced by one action. Check interruption, restart and every prompt that explains the binding.
+D08	D08-02	Test the gesture behind the binding	Give two actions the same convenient button in separate contexts. List the required rhythm, movement and release for each. Remap one action without changing its gesture and see which barrier remains.
+D08	D08-03	One stick for walking and aiming	Hold forward and toggle aim. Sweep a diagonal without centering. Track the largest camera turn and the first movement after switching back.
+D08	D08-04	The game moves too much	Add a reduced-motion route to one existing sequence. Keep decisions and cues intact when the camera stops or a transition is skipped. Test switching mid-action, pausing and retrying with sound off.
+D08	D08-05	Change possession during a hold	Use a control that means different things on offense and defense. Start holding before possession changes and release after it. Show which action owns that release and test the same edge on a rebound.
+D08	D08-06	Combine toggles with automatic pickup	Enable a sustained action toggle and automatic pickup together. Walk past optional objects during a hold, cancel and remap the action. Check that assistance respects item capacity and the new binding.
+D08	D08-07	Tap to grab, aim and throw	Use a separate tap for each step. Pause while aiming and release during the pause. On return, count throws before and after a fresh press.
+D08	D08-08	Sprint with a single press	Offer a toggle for a sustained action and a single press for a double tap. Test start, cancel, loss of focus and recovery without requiring a held modifier.
+D09	D09-01	タイルの境目がちらつく二つの理由	タイルごとに縮小レベルを作り、隣の色が混じらないか調べる。次にUVが折り返す所の微分値を見る。アトラスがきれいでも継ぎ目で誤ったミップを選ぶことがある。
+D09	D09-02	スプライトが震える	ゆっくり画面を動かしながら足と足場の端を追います。最終的な拡大縮小の後で相対位置を確かめます。
+D09	D09-03	平面スプライトの前を通る光	描いたスプライトの左から右へ点光源を動かす。法線マップと鏡面反射マップを別々に比べ、同じ光源で左右反転したポーズも見る。
+D09	D09-04	隣のスプライトの色がにじむ	四隅に印を付け、隣のタイルに色を付ける。アトラスに詰める際の回転をオンとオフで試す。それぞれズームアウトし、隣の色が初めて混ざるミップレベルを探す。
+D09	D09-05	余白によって変わる参照矩形	アトラスの隣り合う項目に補色を置く。内側に縁を設け、読み取る矩形を調整して、隣の色が出るまで1段階ずつ縮小する。
+D09	D09-06	タイルの隙間に線が見える	一本の継ぎ目をタイル描画、アトラスの境界、最終表示倍率の順に追ってください。負の座標と最小倍率を試し、当たり判定のグリッドを保ったまま、どこで最初に隙間ができるか示してください。
+D10	D10-01	狙っている最中の引っ掛かり	リロード、標的を捉える瞬間、素早いカメラ旋回に同じ長さの遅延フレームを入れる。全体のグラフが一致しても、命中率とプレイヤーの感想を場面別に比べる。
+D10	D10-02	撮れた写真が見た瞬間と違う	保存画像と直前に描画が完了したフレームを対応づけます。次の描画を遅らせ、どの姿勢が判定に使われるか確認します。
+D10	D10-03	スクロールに取られる操作	スクロール可能なメニュー内に横へドラッグできる帯を置く。親要素をたどってタッチの扱いをすべて確認する。縦の操作で駒を動かさずにメニューを送れるか試す。
+D10	D10-04	写真から得た法線	方向を変えて撮った写真から復元した葉の法線に別の光を当てる。撮影時の影が固定されたまま残っていないか見る。
+D10	D10-05	見た瞬間を写真に残す	ゲームに撮影モードを作り、描画が完了した最後の画面をHUDなしで保存してください。シャッター時の旋回、まばたき、リサイズを試し、保存した画像と採点に使った正確な視野を見せてください。
+D10	D10-06	写真の端の鳥が判定から漏れる	撮影したフレームを止める。背景のスクロール速度とズーム倍率を変え、画面に見える翼と採点に使われた画素を照らし合わせる。
+D10	D10-07	スクロール中に絵が震える	スプライトの揺れを再現してください。片足が画面上で止まる場面を使い、ワールド座標を別々に丸める場合とカメラ位置を引いてから丸める場合を比べてください。負の座標、低速パン、画面サイズ変更も試してください。
+D11	D11-01	Las ruedas patinan en una curva	Observa ambos ejes en la curva más cerrada. Vuelve a pasar por la junta en marcha atrás y compara el giro de las ruedas con la distancia sobre la vía.
+D11	D11-02	La cámara atraviesa las paredes	Graba una esquina interior, una puerta baja y un giro junto a una pared. Compara un rayo central con un barrido del volumen de la cámara. Cuenta los recortes en las esquinas de la imagen y mide el tiempo de vuelta a la distancia normal.
+D11	D11-03	Un tirón hace girar la cámara	Fuerza tres pasos de simulación antes de dibujar un fotograma y apunta durante ese intervalo. Cuenta cuántas veces se aplica la entrada, registra la dirección usada para la acción y compárala con la mira.
+D11	D11-04	La cámara salta al salir del túnel	Invierte la marcha bajo un techo bajo. Desde la misma pose, haz un barrido de colisión con cada distancia del plano cercano. Anota el mayor acercamiento al volver a la óptica habitual.
+D11	D11-05	La cámara atraviesa una pared	Gira en una esquina estrecha en ambos sentidos. Examina el plano de recorte cercano y el regreso de la cámara al desaparecer el obstáculo.
+D11	D11-06	El sprite tiembla al mover la cámara	Reproduce el temblor con un pie que debería quedarse quieto en pantalla. Compara redondear las posiciones por separado con redondear tras restar la cámara. Prueba una coordenada negativa, un desplazamiento lento y un cambio de tamaño.
+D12	D12-01	Refine um momento do jogo	Escolha uma ação no meu jogo e preserve as regras e o estilo visual. Na velocidade normal, encontre a primeira falha de imagem, controle ou resposta. Mude uma coisa, compare com o original na mesma câmera e teste uma inversão brusca de direção.
+D12	D12-02	Som agendado para depois de um quadro travado	Programe no sistema de áudio um evento mecânico futuro de instante conhecido. Trave a thread do jogo e compare o início renderizado com a chegada da mensagem de conclusão à thread principal.
+D12	D12-03	Um atraso útil?	Retire um obstáculo deliberado. Antes de considerá-lo útil, meça a conclusão imediata e o sucesso posterior sem ajuda em uma tarefa relacionada.
+D12	D12-04	Atraso na fratura	Refine apenas a área em volta de uma rachadura que se propaga. Registre as descontinuidades e o pior quadro no momento da quebra.
+D12	D12-05	Separar a vista da exibição	Salve uma rampa de cinzas no espaço linear da cena. Passe a imagem pelo editor e pelo processo de captura. Confira se cada transformação de exibição é aplicada exatamente uma vez.
+D12	D12-06	O som atrasa no Bluetooth	Grave juntos o toque físico, o clarão e o clique. Repita com cabo. Compare os três intervalos e use um relógio independente antes de atribuir o atraso a um canal.
+D12	D12-07	Caminho de um acionador físico até o jogo	Siga um acionador configurado desde a conexão com ou sem fio, pelo comando do sistema, até o jogo. Repita após reconectar. Procure um evento de soltar ausente e um segundo receptor que também gaste o item.
