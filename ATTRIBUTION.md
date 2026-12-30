@@ -117,6 +117,10 @@ The [kingfisher](studies/landfall/), [boats](studies/rowing/) and [portraits](st
 
 [The coupler](studies/distant/) is an original Godot study by Realism Lab contributors with AI assistance. Code is MIT. The report, diagram and data are CC BY 4.0. Godot is a separately installed engine. The study includes no engine binaries or external artwork.
 
+## A roof over the kites
+
+The tram, coastal town, WebGL renderer, procedural skyline, original paper designs and kite motion in `web/sky/` were created for this project. The original photographs, masks, data and writing in [the station study](studies/awning/) are CC BY 4.0. Source code is MIT. The study links to Virtual KITTI and BOP as measurement references. No example data or source assets from those projects are distributed.
+
 ## Glasshouse
 
 The [trolley, citrus trees, conservatory, signs and overhead drawing](web/glass/), [captures and masks](studies/threshold/), [wheel profile](studies/rolling/) and [plant sections](studies/citrus/) are original. The code is MIT licensed. The original art, descriptions and compiled readings are CC BY 4.0. The two browser builds include Three.js and its MIT notice. The hosted edition uses project fonts credited above. The Godot checks use original test geometry. The linked references retain their own terms.

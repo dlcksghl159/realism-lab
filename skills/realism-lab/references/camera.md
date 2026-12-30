@@ -39,6 +39,17 @@ Hold the cursor off center on the head of a screw. Move to the other shoulder, c
 
 Record the miss in pixels, which surface won each hit and the duration of any blocked interval. In [the dial test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/view-swap/) a perfect projection still lost sight of the stud for 228 ms. Using hover for the next aim left the cursor on the bar, 47 px off. Narrow the cover and shift the sample phase. Just five of twelve schedules saw a 7 ms crossing. Remove the cover and offset the query by half a pixel to catch feedback drift.
 
+## When a centered subject is hidden
+
+A mark can pass the crop rule behind a canopy. Replay the same pose, lens and exposure with and without the obstruction. Keep the mark fixed, even if the game would choose a different subject on a second attempt.
+
+1. Test the projected anchor. Cast from the actual eye to the anchor against the intended layers. Record the first surface. Check the rendered mesh too when collisions omit cloth, leaves, grates or thin rails.
+2. Render the subject alone in the current frame. Draw the other actors, then add the scenery. Compare the sample counts owned by the subject after each step. Match skinning, cutouts, depth rules and the displayed frame. State how you treat partial transparency. An opaque mask can misrepresent a veil.
+3. If a wing or hand was already cut off, extend the frame at the same pixel pitch. Keep the original rectangle marked. Report coverage of the **in-frame part** and of the **whole silhouette**. An empty crop has no in-frame fraction. Check a critical feature such as a face separately.
+4. Compare the chosen subject with each companion, then with the group as a whole. Keep a nearby shot that already works. If moving one post fixes both camera edits, check that option with the level designer before retuning assistance.
+
+In the [tram example](https://github.com/dlcksghl159/realism-lab/tree/main/studies/awning/), the group loss measure barely helps. It stayed fixed while the station hid eight centered marks. [Check a sign through layers](layers.md) or [record the target surface](markers.md).
+
 ## Read the sign before the turn
 
 Set the last useful **start** of an action, then change the rule to require its **finish**. Mark the interval when a cue fits, clears blockers and still conveys its meaning. An earlier view can buy useful time even if the camera loses the sign by the deadline. Test someone arriving mid-sequence.

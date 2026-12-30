@@ -186,6 +186,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     inventory()
     audit()
+    import borders
+
+    borders.verify(records, sample)
     if args.full:
         subprocess.run(["node", "studies/awning/lines.mjs"], cwd=ROOT, check=True)
         intersections()
