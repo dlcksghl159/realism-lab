@@ -98,6 +98,7 @@ CONTENTS = (
     "scripts/advect.mjs",
     "scripts/allocate.py",
     "scripts/alpha_mips.py",
+    "scripts/ball-contact.mjs",
     "scripts/bearing.gd",
     "scripts/bindings.mjs",
     "scripts/boom.mjs",

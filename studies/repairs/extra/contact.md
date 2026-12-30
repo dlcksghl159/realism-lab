@@ -52,3 +52,13 @@ python -B -S studies/repairs/extra/verify.py
 ```
 
 The [Node probe](contact.mjs) repeats all 1,305 single traces and ten three-flower strokes. The [independent check](verify.py) reads the displayed decimals back to binary64, uses rational arithmetic for the sign and 90-digit decimal arithmetic for the reference x and time. The JavaScript also checks the returned height. A dash in the position or time columns denotes no spark. An exponent of zero denotes exact tangency. No output is written in either command.
+
+## A repeatable check for new traces
+
+The [ball diagnostic](../../../skills/realism-lab/scripts/ball-contact.mjs) in the skill was written after identifying this problem. [Repeat the sweep](balls.mjs) with `node studies/repairs/extra/balls.mjs`. It classifies all 261 paths as expected in 2D and in a reflected 3D plane. For 132 entries it brackets the first phase. We checked both ends against integer distances on a separate local grid. This is a check of the new tool, outside the original trials.
+
+Each finite binary64 value is an integer multiple of 2⁻¹⁰⁷⁴. Put the recorded coordinates and radii on that grid **before** forming differences. Relative position and total radius are then linear functions of phase. The squared distance minus squared radius has the form f(t) = At² + 2Bt + C. An initial f(0) ≤ 0 is immediate contact. For a clear start and a minimum strictly inside (0, 1), compare AC with B² to include tangencies. Otherwise check the end. When a contact exists, locate its first phase among the nonnegative binary64 values up to 1. After passing an interior minimum, a positive value can mean the shapes have separated again. Keep the first entry on the earlier side of that minimum. The [tests](../../../tests/ball-contact.mjs) include changes of radius and a contact too brief to have a representable interior sample.
+
+**Make the recording coarser first.** Convert y to binary32, then repeat the same calculation. Exactly 87 of the 129 original misses become contacts. At this scale k = 22 through 50 round to 5. That fraction comes from deliberately dense sampling around a boundary. It says nothing about the frequency of changes during play. The three-flower stroke also switches back to 1 and 2 because the recorded path now genuinely touches the first flower. Even an exact predicate answers a question about the data it receives.
+
+Use the diagnostic on a disputed interval, with both original and recorded poses if available. It uses large integers and assumes linear interpolation, so we make no claim about its suitability for a real-time collision loop.

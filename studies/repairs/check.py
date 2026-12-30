@@ -136,6 +136,8 @@ def main():
         subprocess.run(['node', 'evaluate.mjs', '--solutions'], cwd=DIR, check=True)
         subprocess.run(['node', 'extra/replay.mjs'], cwd=DIR, check=True)
         subprocess.run(['node', 'extra/contact.mjs'], cwd=DIR, check=True)
+        subprocess.run(['node', 'extra/balls.mjs'], cwd=DIR, check=True)
+        subprocess.run(['node', '../../tests/ball-contact.mjs'], cwd=DIR, check=True)
     rows = summarize(grade(tasks))
     path = DIR / 'pairs.tsv'
     if args.write:

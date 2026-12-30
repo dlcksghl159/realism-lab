@@ -12,6 +12,26 @@ Keep a replay of the earliest disagreement. On one time axis, mark the command, 
 
 See [resolve one attack](strike.md) for clipped queries, repeat suppression and a defence boundary. It includes JavaScript, Godot, C# and C++ examples.
 
+## Did a tiny gap spend the hit?
+
+Separate three decisions. **Did the shapes touch?** Where and when should the effect appear? Does a tie consume a charge? A tolerance for reporting the spark position does not authorize closing a gap. If the design wants extra reach, give it a distance in world units. Test a miss just outside that distance and follow the next target too.
+
+For two discs or spheres, try [ball-contact.mjs](../scripts/ball-contact.mjs) on recorded endpoints. Both centers and both radii may change linearly over the interval. Use the same length unit throughout. Touching counts at either end. This is an offline diagnostic. It has no dependencies beyond JavaScript with BigInt and DataView.
+
+```js
+import { ballContact } from './scripts/ball-contact.mjs'
+const flower = { start: [0, 0], radius: 3 }
+const pass = (y) => ({ start: [-8, y], end: [8, y], radius: 2 })
+ballContact(pass(5), flower)
+// { hit: true, start: 'apart', bracket: [0.5, 0.5] }
+ballContact(pass(5 + 2 ** -50), flower)
+// { hit: false, start: 'apart', bracket: null }
+```
+
+A 3D shape has three coordinates. An omitted `end` or `endRadius` keeps that property fixed. `start` in the result is `apart`, `touching` or `overlap`. A hit returns equal or adjacent binary64 bounds on the **first** phase in [0, 1]. Keep the bracket until after clipping or comparing events. A graze can lie strictly between both samples. Neither bound has to be an overlapping pose. Do not use the upper bound as a confirmed sample for [a strike query](strike.md).
+
+The sign is exact for the recorded numbers. It cannot restore precision lost when saving a position. At the height in the second example, `Math.fround` stores exactly 5. A curved swipe needs more than two poses. Split at discontinuities before testing. See [one charge that changed hands](https://github.com/dlcksghl159/realism-lab/blob/main/studies/repairs/extra/contact.md) and [the controlled tests](https://github.com/dlcksghl159/realism-lab/blob/main/tests/ball-contact.mjs).
+
 ## When the hit lands in empty space
 
 Draw the contact pose from two angles with the hit shape hidden. Then display the shapes. If the sweep is already accurate, changing physics frequency may only reproduce the same wrong location more precisely.

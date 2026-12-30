@@ -60,7 +60,7 @@
     "test:gallery": "node tests/duel.mjs",
     "test:duel": "node studies/court/reach.mjs && node studies/court/crossing.mjs && node studies/court/trading.mjs",
     "test:tempo": "node tests/hitstop.mjs && node studies/court/tempo.mjs && python -S studies/court/tempo_score.py",
-    "test:impact": "node studies/impact/cues.mjs && node tests/strike.mjs && node studies/impact/windows.mjs && node studies/impact/ties.mjs && node tests/arc-replay.mjs && node tests/swing.mjs && node studies/impact/arc.mjs && node studies/impact/arc.mjs --follow && node studies/impact/moving.mjs && node studies/impact/moving.mjs --follow && node studies/impact/moving.mjs --fresh && node studies/impact/moving.mjs --fresh --follow",
+    "test:impact": "node tests/ball-contact.mjs && node studies/impact/cues.mjs && node tests/strike.mjs && node studies/impact/windows.mjs && node studies/impact/ties.mjs && node tests/arc-replay.mjs && node tests/swing.mjs && node studies/impact/arc.mjs && node studies/impact/arc.mjs --follow && node studies/impact/moving.mjs && node studies/impact/moving.mjs --follow && node studies/impact/moving.mjs --fresh && node studies/impact/moving.mjs --fresh --follow",
     "test:stride": "node tests/stride.mjs && node tests/keys.mjs && node tests/shells.mjs && node tests/framing.mjs",
     "test:harbor": "node web/build-harbor.mjs --check && node tests/harbor_load.mjs --course && node tests/harbor.mjs && node tests/farwater.mjs",
     "test:sight": "node tests/sight.mjs",
