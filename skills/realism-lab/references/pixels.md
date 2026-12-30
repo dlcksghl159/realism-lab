@@ -66,6 +66,12 @@ Freeze at the top. Pick a boot pixel that should cover the landing and a coat pi
 - **A thin line blurs only while moving.** Inspect derivatives before and after repeating UVs. A jump at the wrap can drive a coarse mip choice. Where the API supports explicit gradients, use derivatives from the continuous coordinate with the correct atlas scale. Compare a texture array if the platform supports it.
 - **A good tile looks wrong in the level.** Check inherited layer scroll, parallax origin, sorting pivot and collision offsets after export. Repeat with a flipped sprite and a light moving past it. Normal and specular maps have different jobs. Verify lighting on both sides.
 
+## Keep two messages on one object
+
+[Reduce this row to a quarter](../scripts/rowan.html#en/small). The fruit tells the player what is ready. The striped tag says which bush they chose. Toggle Keep both signs. The art has fewer pixels but every bush keeps its original hit target.
+
+Compare otherwise identical frames with one state flipped. Move a foreground leaf, test every camera alignment through a pixel stride and repeat after outlines, lighting and scaling. Check the smallest surviving connected mark. Independently hide the state cue and measure which selection pixels it covered. If both compete, use separate space on the last grid or offer a larger view. In [this drawing](https://github.com/dlcksghl159/realism-lab/blob/main/studies/rowan/smaller.md) two small signs require twelve rows and the smallest view only has eight. Test ownership and meaning with a reader at play size.
+
 ## A palette that moves
 
 When a checker crawls past a crisp HUD, watch a painted point through the turn and a fixed screen pixel. Measure **which palette entry switched**, the color jump and the average shade on a small patch. Try closer inks first. Then compare a fixed screen pattern, a surface pattern and one shifted by each frame's rounded projected displacement. Repeat farther away. Inspect the worst transition and the return after a seek. Give the HUD its own origin.

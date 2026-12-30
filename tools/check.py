@@ -28,6 +28,7 @@ CHECKS = (
     "studies/postman/check.py",
     "studies/crowns/check.py",
     "studies/fireflies/check.py",
+    "studies/rowan/check.py",
     "studies/threshold/sources/check.py",
     "studies/threshold/verify_camera.py",
     "studies/threshold/engine/check.py",

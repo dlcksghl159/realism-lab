@@ -35,6 +35,12 @@ Find two actions a player must tell apart. In [Signal Quay](https://dlcksghl159.
 - [Move the camera](https://dlcksghl159.github.io/realism-lab/quay/#en/2/map/sign). Recheck the requested ID against both controls when their projected order reverses. Test focus order and the spoken prompt with a fluent reviewer.
 - [Cross a minute](https://dlcksghl159.github.io/realism-lab/quay/clock.html#en/61/1/ar). With Arabic-Indic digits, spaces around a separator can move minutes into the seconds slot. Exercise 61, 60, 59 and 58 with asymmetric values. Try padding for visual space.
 
+### A readable menu opens a box with two unreadable choices
+
+Capture the exact strings in each newly visible state, including Cancel, Replace and the return after an error. Follow the route with the release fonts on a clean device. Inspect actual glyph runs, placement and the backing file for each script. Include both strings in any font subset. Keep a copy with known omissions as a control. A load check can succeed and a fallback can make two captures pixel-identical.
+
+In [Berry Hill](../scripts/rowan.html#zh-Hant/fixed) select 換一排. Keep the row with 保留這排, then open the dialog again and reset with 重新開始. Verify both outcomes and focus. A [deliberately incomplete file](https://github.com/dlcksghl159/realism-lab/blob/main/studies/rowan/labels.md) hid four omissions behind a fallback in three browsers. Change the fallback design and compare each word before attributing the failure to a font.
+
 ## Run the return trip
 
 1. Open the shop, change quantity, sort it and open the confirmation. Switch language in place if supported. Otherwise save the selection and relaunch. Record the logical item and focused control before and after.

@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+<!-- Berry Hill by Realism Lab contributors. Code is MIT. Art and writing CC BY 4.0.
+https://github.com/dlcksghl159/realism-lab
+https://creativecommons.org/licenses/by/4.0/
+MIT License
+
+Copyright (c) 2026 dlcksghl159 and Realism Lab contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Noto Sans CJK © 2014-2021 Adobe (http://www.adobe.com/).
+Noto Serif CJK © 2017-2024 Adobe (http://www.adobe.com/).
+Regional subsets for Realism Lab under the same license.
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#faf5df">
+ <title>Berry Hill · Realism Lab</title>
+ <meta name="description" content="Can you tell which bushes are ripe without their colors? Try four cues in a pixel orchard, then let a leaf cross your view.">
+ <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 26 26' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%2329523d' d='M0 0h10l3 4 4-4h9l-4 6H5Z'/%3E%3Cpath fill='%23c44221' d='M2 7h10v9H2zm12 0h10v9H14zM8 17h10v9H8Z'/%3E%3C/svg%3E">
+ <style>@font-face{font-family:HillText;src:url("../fonts/instrument.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:HillTitle;src:url("../fonts/fraunces.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Berrykr;src:url("../fonts/reed-kr-berry.woff2") format("woff2");font-weight:400 750;font-display:swap;unicode-range:U+2E80-FFFF}
+@font-face{font-family:Hillkr;src:url("../fonts/reed-kr-hill.woff2") format("woff2");font-weight:400 750;font-display:swap;unicode-range:U+2E80-FFFF}
+html[lang="ko"]{--letters:Berrykr;--headline:Hillkr} option[lang="ko"]{font-family:HillText,Berrykr,system-ui,sans-serif}
+@font-face{font-family:Berryjp;src:url("../fonts/reed-jp-berry.woff2") format("woff2");font-weight:400 750;font-display:swap;unicode-range:U+2E80-FFFF}
+@font-face{font-family:Hilljp;src:url("../fonts/reed-jp-hill.woff2") format("woff2");font-weight:400 750;font-display:swap;unicode-range:U+2E80-FFFF}
+html[lang="ja"]{--letters:Berryjp;--headline:Hilljp} option[lang="ja"]{font-family:HillText,Berryjp,system-ui,sans-serif}
+@font-face{font-family:Berrysc;src:url("../fonts/reed-sc-berry.woff2") format("woff2");font-weight:400 750;font-display:swap;unicode-range:U+2E80-FFFF}
+@font-face{font-family:Hillsc;src:url("../fonts/reed-sc-hill.woff2") format("woff2");font-weight:400 750;font-display:swap;unicode-range:U+2E80-FFFF}
+html[lang="zh-Hans"]{--letters:Berrysc;--headline:Hillsc} option[lang="zh-Hans"]{font-family:HillText,Berrysc,system-ui,sans-serif}
+@font-face{font-family:Berrytc;src:url("../fonts/reed-tc-berry.woff2") format("woff2");font-weight:400 750;font-display:swap;unicode-range:U+2E80-FFFF}
+@font-face{font-family:Hilltc;src:url("../fonts/reed-tc-hill.woff2") format("woff2");font-weight:400 750;font-display:swap;unicode-range:U+2E80-FFFF}
+html[lang="zh-Hant"]{--letters:Berrytc;--headline:Hilltc} option[lang="zh-Hant"]{font-family:HillText,Berrytc,system-ui,sans-serif}
+:root {
+  color-scheme: light;
+  --ink: #162f30;
+  --green: #15463e;
+  --moss: #456145;
+  --tomato: #ab3522;
+  --paper: #fcf7e7;
+  --faint: #efeacf;
+  --edge: #bab995;
+  --text: #485946;
+  --sun: #ffcf57;
+  --focus: #2261a5;
+  --measure: 1180px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  font:
+    500 1rem/1.45 HillText,
+    var(--letters, system-ui),
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  container-type: inline-size;
+}
+html[lang='ko'] {
+  word-break: keep-all;
+}
+body,
+button,
+select {
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+p,
+figure {
+  margin: 0;
+}
+button,
+a,
+label,
+select,
+input {
+  touch-action: manipulation;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  margin: 0;
+}
+button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+}
+a {
+  color: var(--green);
+  text-underline-offset: 4px;
+}
+button,
+input,
+select {
+  accent-color: var(--green);
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+  z-index: 4;
+}
+.skip {
+  position: fixed;
+  left: 10px;
+  top: 6px;
+  background: white;
+  z-index: 100;
+  padding: 0.5em;
+  translate: 0 -170%;
+}
+.skip:focus {
+  translate: 0 0;
+}
+.defs {
+  position: absolute;
+}
+.ic {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+}
+header,
+main,
+footer {
+  width: min(94%, var(--measure));
+  margin-inline: auto;
+}
+header,
+.brand,
+.links,
+.notes,
+footer,
+.run,
+.tally,
+.help,
+.control,
+.action,
+.again,
+.intro,
+#gray,
+#low label {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  justify-content: space-between;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--edge);
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.brand,
+.notes {
+  font-weight: 720;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+.brand {
+  letter-spacing: -0.02em;
+  font-size: 1.14rem;
+}
+.brand svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.links {
+  gap: clamp(1rem, 2.2vw, 2.25rem);
+  font-size: 0.94rem;
+}
+.notes:hover {
+  text-decoration: underline;
+}
+.locale {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.locale .ic {
+  position: absolute;
+  right: 0.55em;
+  width: 0.86em;
+  pointer-events: none;
+}
+select {
+  font-size: 0.96rem;
+  max-width: 100%;
+  appearance: none;
+  padding: 0.45rem 2.1rem 0.45rem 0.7rem;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  min-height: 40px;
+}
+.intro {
+  gap: 1.65rem;
+  align-items: baseline;
+  margin: clamp(22px, 3.3vh, 44px) 0 1.25rem;
+  flex-wrap: wrap;
+}
+h1 {
+  font:
+    650 clamp(3rem, 5vw, 4.4rem)/1 HillTitle,
+    var(--headline, Georgia),
+    Georgia,
+    serif;
+  letter-spacing: -0.055em;
+  color: var(--green);
+}
+.intro p {
+  font-size: 1.1rem;
+  color: var(--text);
+  line-height: 1.4;
+}
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 2.34fr) minmax(18.6rem, 1fr);
+  gap: min(3.3%, 2.65rem);
+}
+.left {
+  min-width: 0;
+}
+#playfield {
+  position: relative;
+  border-radius: 6px;
+  outline: 1px solid var(--ink);
+  isolation: isolate;
+  box-shadow: 0 4px var(--ink);
+  background: #15463e;
+}
+canvas {
+  image-rendering: pixelated;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#valley {
+  border-radius: inherit;
+  aspect-ratio: 16/9;
+}
+.targets {
+  position: absolute;
+  inset: 44% 3.125% 4%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.targets button {
+  position: relative;
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  line-height: 1;
+}
+.targets button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -4px;
+  box-shadow:
+    inset 0 0 0 2px black,
+    inset 0 0 0 6px #172e31;
+}
+@media (hover: hover) {
+  .targets button:hover {
+    box-shadow: inset 0 0 0 2px #fff7cb;
+    cursor: pointer;
+  }
+}
+.run {
+  gap: 0.7em;
+  flex-wrap: wrap;
+  padding-top: 1.2rem;
+}
+.tally {
+  margin-right: auto;
+  gap: 0.7rem;
+  line-height: 1.15;
+  color: var(--text);
+}
+#count {
+  font:
+    bold 1.42rem/1.15 HillText,
+    var(--letters, system-ui),
+    system-ui,
+    sans-serif;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.run button {
+  gap: 0.48em;
+  justify-content: center;
+  min-height: 47px;
+  border: 1px solid var(--green);
+  font-weight: 680;
+  border-radius: 7px;
+  padding-inline: 1.1em;
+}
+.action {
+  background: var(--green);
+  color: white;
+}
+.action .ic {
+  color: var(--sun);
+}
+.action:hover {
+  background: #1b6257;
+}
+.again {
+  color: var(--green);
+}
+.again:hover,
+select:hover,
+#grids button:hover,
+.choice:hover {
+  background-color: #f2e8c6;
+}
+.report p:not(:empty) {
+  margin: 0.92rem 0 0;
+}
+#status {
+  font-size: 1.1rem;
+  font-weight: 730;
+}
+#details {
+  color: #733e2c;
+}
+#choice:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 5px;
+}
+#choice {
+  scroll-margin-top: 10px;
+}
+h2 {
+  font:
+    640 1.54rem/1.2 HillTitle,
+    var(--headline, Georgia),
+    Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+#cues {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.54rem;
+  margin-top: 1rem;
+}
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  min-height: 64px;
+  padding: 0.47rem;
+  font-weight: 640;
+  text-align: start;
+}
+.choice canvas {
+  flex: none;
+  width: min(43%, 3.56rem);
+  border-radius: 4px;
+}
+.choice[aria-pressed='true'] {
+  background: #e3ebcc;
+  box-shadow: inset 0 0 0 1.5px var(--green);
+  border-color: var(--green);
+}
+#tip {
+  font-size: 0.95rem;
+  margin: 0.65rem 0 1.08rem;
+  color: var(--text);
+  min-height: 1.45em;
+}
+.settings {
+  border-top: 1px solid var(--edge);
+}
+.control,
+#gray {
+  min-height: 56px;
+  gap: 0.61em;
+  font-weight: 630;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid var(--edge);
+  width: 100%;
+}
+#gray i {
+  display: flex;
+  border: 1px solid var(--moss);
+  margin-left: auto;
+  width: 2.9rem;
+  background: #eee9d7;
+  padding: 3px;
+  border-radius: 1.2rem;
+}
+#gray i::after {
+  content: '';
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
+  background: var(--moss);
+  border-radius: 100%;
+}
+#gray[aria-pressed='true'] i {
+  background: var(--green);
+  justify-content: flex-end;
+}
+#gray[aria-pressed='true'] i::after {
+  background: white;
+}
+#leaf {
+  flex: 1;
+  margin: 0 0 0 auto;
+  min-width: 3rem;
+  max-width: 48%;
+  height: 36px;
+  cursor: pointer;
+}
+.size {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+#grids {
+  display: flex;
+  gap: 0.2rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#grids button {
+  border-radius: 4px;
+  padding: 0.28em 0.46em;
+  font-size: 0.91em;
+  min-height: 38px;
+  min-width: 36px;
+}
+#grids button[aria-pressed='true'] {
+  background: var(--green);
+  color: white;
+}
+#low {
+  padding-top: 0.72rem;
+}
+.keys,
+#low label {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  font-weight: 700;
+  gap: 0.38rem;
+  cursor: pointer;
+}
+#numbers,
+#reserve {
+  width: 1.12rem;
+  height: 1.12rem;
+  margin: 0;
+}
+#low p {
+  font-size: 0.91rem;
+  color: var(--text);
+  margin-top: 0.24rem;
+}
+.help {
+  gap: 0.6rem 1.2rem;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--edge);
+  margin-top: 1.45rem;
+  padding: 0.88rem 0;
+  color: var(--text);
+  font-size: 0.94rem;
+}
+#read {
+  padding: 0;
+  min-height: 36px;
+  font-weight: 700;
+  color: var(--green);
+  margin-left: auto;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#answer:not(:empty) {
+  width: 100%;
+  padding-block: 0.35rem;
+  font-weight: bold;
+  color: var(--ink);
+}
+#answer:empty,
+#low[hidden] {
+  display: none;
+}
+details {
+  border-top: 1px solid var(--edge);
+}
+summary {
+  cursor: pointer;
+  font-weight: 680;
+  min-height: 46px;
+  padding-block: 0.8rem;
+}
+.deeper {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 0 1.1rem;
+  max-width: 61rem;
+}
+.deeper p + p {
+  margin-top: 0.6rem;
+}
+figure {
+  display: flex;
+  gap: 0.8rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.example {
+  width: clamp(64px, 18cqw, 108px);
+}
+.example canvas {
+  margin-bottom: 4px;
+  border-radius: 5px;
+}
+footer {
+  border-top: 1px solid var(--edge);
+  border-bottom: 0;
+  padding: 1.16rem 0 2.8rem;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+@container (width<71rem) {
+  .spread {
+    gap: 1.25rem;
+    grid-template-columns: minmax(0, 2.25fr) minmax(17rem, 1fr);
+  }
+  .choice {
+    font-size: 0.96rem;
+    gap: 6px;
+    padding: 0.42rem;
+    min-height: 58px;
+  }
+  .run button {
+    padding-inline: 0.82rem;
+  }
+  #count {
+    font-size: 1.15rem;
+  }
+  .intro {
+    gap: 0.75rem;
+  }
+  h2 {
+    font-size: 1.36rem;
+  }
+}
+@container (width<56rem) {
+  header,
+  footer,
+  main {
+    width: min(93%, 760px);
+  }
+  .spread {
+    grid-template-columns: 1fr;
+    gap: 1.42rem;
+  }
+  .intro {
+    margin-top: 1.1rem;
+    gap: 0.45rem;
+    justify-content: space-between;
+  }
+  .intro p {
+    font-size: 1rem;
+  }
+  h1 {
+    font-size: 2.64rem;
+  }
+  .choice {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 0.5rem 0.32rem 0.4rem;
+    text-align: center;
+  }
+  .choice canvas {
+    width: min(95%, 4.2rem);
+  }
+  #cues {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.36rem;
+    margin-top: 0.62rem;
+  }
+  .settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 1.25rem;
+  }
+  .size,
+  #low {
+    grid-column: 1/-1;
+  }
+  .help {
+    margin-top: 0.85rem;
+  }
+  #tip {
+    margin: 0.35rem 0 0.8rem;
+  }
+}
+@container (width<35rem) {
+  .links .notes {
+    display: none;
+  }
+  .run {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 0.6rem;
+    row-gap: 0.45rem;
+    padding-top: 0.95rem;
+  }
+  .tally {
+    grid-column: 1/-1;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+  }
+  #count {
+    font-size: 1.13rem;
+  }
+  .run button {
+    padding-inline: 0.45rem;
+    height: 100%;
+    line-height: 1.2;
+    gap: 0.34rem;
+  }
+  .run button .ic {
+    width: 1.04em;
+  }
+  .brand {
+    font-size: 1rem;
+  }
+  header {
+    padding-block: 0.5rem;
+  }
+  h1 {
+    font-size: 2.15rem;
+  }
+  .intro {
+    margin: 0.83rem 0;
+  }
+  .intro p {
+    font-size: 0.97rem;
+  }
+  .settings {
+    display: block;
+  }
+  .help,
+  .deeper {
+    align-items: start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  #read {
+    margin: 0;
+    text-align: start;
+  }
+  .deeper {
+    gap: 1.3rem;
+  }
+  .example {
+    width: min(34cqw, 108px);
+  }
+}
+@container (width<24rem) {
+  #cues {
+    grid-template-columns: 1fr 1fr;
+  }
+  .choice {
+    flex-direction: row;
+    text-align: left;
+  }
+  .choice canvas {
+    width: min(45%, 3.3rem);
+  }
+  #check .ic,
+  #again .ic {
+    display: none;
+  }
+  .control {
+    flex-wrap: wrap;
+  }
+  #grids {
+    gap: 0;
+  }
+}
+@container (width<19rem) {
+  .run,
+  #cues {
+    grid-template-columns: 1fr;
+  }
+  .run button {
+    height: auto;
+  }
+  .targets button {
+    min-height: 24px;
+  }
+  .locale,
+  .links {
+    max-width: 100%;
+  }
+  .choice {
+    gap: 0.4rem;
+  }
+  #gray {
+    flex-wrap: wrap;
+  }
+  .links .locale {
+    max-width: 89vw;
+  }
+  .control {
+    align-items: start;
+  }
+  #leaf {
+    min-width: 100%;
+    max-width: 100%;
+  }
+}
+@media (forced-colors: active) {
+  #gray i,
+  .choice[aria-pressed='true'],
+  #grids button[aria-pressed='true'] {
+    outline: 3px solid Highlight;
+    outline-offset: -5px;
+  }
+  #gray[aria-pressed='true'] i::after {
+    background: Highlight;
+  }
+  .choice canvas,
+  .targets button {
+    forced-color-adjust: none;
+  }
+}
+/* The slot number belongs to the control. Preserve its size at reduced scene resolutions. */
+#playfield {
+  container-type: inline-size;
+}
+.plant span {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 82%;
+  transform: translate(-50%, -50%);
+  color: #fff1bc;
+  background: #69382f;
+  outline: 2px solid #4c2e38;
+  box-shadow: inset 0 0 0 1px #e79852;
+  width: clamp(24px, 6.4cqw, 3.1rem);
+  font:
+    bold clamp(14px, min(1.125rem, 4.6cqw), 24px)/1.38 HillText,
+    var(--letters, system-ui),
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.mono .plant span {
+  filter: grayscale(1);
+}
+.lower .plant span {
+  display: block;
+}
+@container (width<650px) {
+  .plant span {
+    display: block;
+  }
+}
+dialog {
+  margin: auto;
+  padding: clamp(15px, 4vw, 30px);
+  color: var(--ink);
+  background: var(--paper);
+  width: min(28rem, 92vw);
+  max-width: 96vw;
+  max-height: 90vh;
+  border-radius: 12px;
+  border: 2px solid var(--green);
+  box-shadow: 0 5px #163631;
+}
+dialog::backdrop {
+  background-color: #132225aa;
+}
+dialog p {
+  margin-top: 0.8rem;
+  color: var(--text);
+}
+dialog button {
+  flex: 1 1 auto;
+}
+dialog #replace:hover {
+  background-color: #f0e6cc;
+}
+</style>
+</head>
+<body>
+<noscript>This orchard needs JavaScript. <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/rowan/">View the comparison images</a>.</noscript>
+<a class="skip" data-t="skip" href="#choice"></a>
+<svg width="0" height="0" aria-hidden="true" class="defs"><defs>
+<path id="book" d="M4 3h6c2 0 2 2 2 2s1-2 3-2h5v16h-5c-2 0-3 2-3 2s-1-2-3-2H4zM12 5v16"/>
+<path id="down" d="M4 8l8 8 8-8"/>
+<path id="repeat" d="M3 12a9 9 0 1 1 2.7 6.4M3 4v8h7"/>
+<path id="basket" d="M2 10h20l-3 10H5L2 10ZM5 10l5-7m9 7l-5-7m-6 11 1 3m3-3v3m4-3-1 3"/>
+<path id="half" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 2v20m-3-19v18M6 5v14M3.5 8v8"/>
+<path id="arrow" d="m6 18 12-12M6 6h12v12"/>
+<path id="wind" d="M2 9h9a3 3 0 1 0-3-3M2 13h17a3 3 0 1 0-3-3M5 17h7a2.5 2.5 0 1 1-2.5 2.5"/>
+</defs></svg>
+<header>
+ <a id="brand" class="brand" href="https://dlcksghl159.github.io/realism-lab/">
+ <svg width="32" height="32" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 1h7v2h3v3h3V3h3V1h8v4h-3v2H5V5H2Z" fill="#296547"/><g fill="#bb3e25"><path id="berry" d="M3 9h8v2h2v5h-2v2H3v-2H1v-5h2z"/><use href="#berry" x="14"/><use href="#berry" x="7" y="9"/></g><path d="M4 11h3v2H4zm14 0h3v2h-3zm-7 9h3v2h-3z" fill="#ffcf71"/></svg>Realism Lab</a>
+ <div class="links"><a class="notes" data-paper href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/rowan/"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#book"/></svg><span data-t="research"></span></a>
+ <label class="locale"><select id="language"></select><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></label></div>
+</header>
+<main>
+ <div class="intro"><h1 data-t="title"></h1><p data-t="intro"></p></div>
+ <div class="spread">
+   <section class="left" data-a="board">
+     <div id="playfield">
+       <canvas aria-hidden="true" width="384" height="216" id="valley"></canvas>
+       <div class="targets" role="group" id="plants" data-a="board"></div>
+     </div>
+     <div class="run">
+       <div class="tally" aria-live="polite" aria-atomic="true"><span id="count"></span><span data-t="tags"></span></div>
+       <button id="again" class="again"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#repeat"/></svg><span data-t="another"></span></button>
+       <button id="check" class="action"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#basket"/></svg><span data-t="check"></span></button>
+     </div>
+     <div class="report" role="status" aria-atomic="true"><p id="status"></p><p id="details"></p></div>
+   </section>
+   <section class="right" id="choice" tabindex="-1" data-a="display">
+     <h2 data-t="legend"></h2>
+     <div id="cues" role="group" data-a="legend"></div>
+     <p id="tip"></p>
+     <div class="settings">
+       <button id="gray" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#half"/></svg><span data-t="grey"></span><i></i></button>
+       <label class="control wind"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#wind"/></svg><span data-t="wind"></span><input id="leaf" type="range" min="0" max="3" value="0" step="1"></label>
+       <div class="control size"><span data-t="scale"></span><div id="grids" role="group" data-a="scale">
+          <button data-step="1" data-t="full"></button><button data-step="2">1/2</button><button data-step="3">1/3</button><button data-step="4">1/4</button>
+       </div></div>
+       <div id="low">
+        <label><input type="checkbox" checked id="reserve"><span data-t="small"></span></label>
+        <p data-t="smallTip"></p>
+       </div>
+     </div>
+   </section>
+ </div>
+ <div class="help">
+  <p data-t="how"></p><label class="keys"><input type="checkbox" checked id="numbers"><span data-t="keys"></span></label><button id="read" data-t="show" aria-controls="answer" aria-expanded="false"></button>
+  <p id="answer" aria-live="polite"></p>
+ </div>
+ <details id="more">
+ <summary data-t="learn"></summary>
+ <div class="deeper"><figure data-a="row">
+   <div class="example"><canvas width="48" height="48"></canvas><span data-t="raw"></span></div>
+   <div class="example"><canvas width="48" height="48"></canvas><span data-t="sharp"></span></div>
+ </figure>
+ <div><p data-t="what"></p><p data-t="why"></p><p data-t="note"></p></div></div>
+ </details>
+</main>
+<footer><p data-t="privacy"></p><a class="notes" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/rowan/"><span data-t="paper"></span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a></footer>
+<dialog aria-labelledby="question" aria-describedby="why" id="decision">
+ <h2 id="question" data-t="prompt"></h2><p id="why" data-t="explain"></p>
+ <div class="run">
+   <button type="button" autofocus class="action" id="keep" data-t="keep"></button>
+   <button type="button" id="replace" data-t="replace"></button>
+ </div>
+</dialog>
+<script>(()=>{var O={en:{title:"Berry Hill",research:"Study",intro:"Pick every bush with ripe berries, then check your basket.",board:"A row of six numbered bushes at sunrise",bush:"Bush {n}",tags:"picked",check:"Check basket",another:"New row",show:"Read the row",hide:"Hide answer",result:"{n} of {total} ripe bushes found",miss:"Missed · {list}",extra:"Unripe · {list}",ready:"Ripe bushes · {list}",all:"You found every ripe bush.",legend:"How to spot ripe fruit",hue:"Color",shape:"Cluster",edge:"Rim",star:"Star",hueTip:"The berries turn red.",shapeTip:"Look for five berries instead of three.",edgeTip:"Look for a pale rim around the berries.",starTip:"Look for the gold star by the berries.",grey:"Grayscale",wind:"Leaf cover",scale:"Image size",full:"Full",small:"Keep both signs",smallTip:"On the small grid, draw the star above the fruit and the tag below it.",learn:"Try a harder view",how:"Tap a bush or use keys 1–6. A striped tag marks your choice. Repeat to undo.",what:"Use the same row to compare cues. Hide the colors, raise the leaves and shrink the image. The buttons stay the same size.",why:"Try the star at one quarter, with and without space for the striped tag. Can you tell which bushes you picked?",note:"Grayscale tests one property of the image. Color vision varies from person to person.",paper:"Read the measurements",privacy:"Your picks stay on this page.",display:"Change the view",retake:"Try again",sharp:"Ripe",raw:"Unripe",row:"Compare the two states",skip:"Skip to the controls",prompt:"Replace this row?",explain:"You still have picks in the basket. Starting a new row clears them.",keep:"Keep this row",replace:"Start fresh",keys:"Number keys 1–6",name:"English",language:"Change language"},ko:{title:"산딸기 언덕",research:"실험 노트",intro:"열매가 익은 나무를 모두 고른 뒤 바구니를 확인해 봐.",board:"해 뜰 무렵 언덕에 번호가 붙은 나무 여섯 그루가 나란히 서 있다",bush:"{n}번 나무",tags:"그루 선택",check:"바구니 확인",another:"새로 섞기",show:"익은 나무 읽기",hide:"정답 숨기기",result:"익은 나무 {total}그루 중 {n}그루를 찾았어",miss:"놓친 나무 · {list}",extra:"덜 익은 나무 · {list}",ready:"익은 나무 번호 · {list}",all:"익은 나무를 빠짐없이 골랐어.",legend:"익은 열매 표시",hue:"색깔",shape:"송이 모양",edge:"테두리",star:"별",hueTip:"익은 열매는 빨간색이야.",shapeTip:"열매가 세 알에서 다섯 알로 늘어나.",edgeTip:"열매 둘레에 밝은 선이 생겨.",starTip:"열매 옆에 노란 별이 떠.",grey:"흑백",wind:"잎에 가린 정도",scale:"그림 크기",full:"원본",small:"표시 공간 나누기",smallTip:"줄어든 화면에서 별은 위에, 선택 표시는 아래에 다시 그려.",learn:"작은 화면에서 시험하기",how:"나무를 누르거나 숫자 키 1~6을 눌러 봐. 고른 나무에 줄무늬 표가 붙고 한 번 더 누르면 취소돼.",what:"같은 나무를 두고 표시만 바꿔 봐. 흑백으로 바꾸고 잎을 올린 뒤 그림을 줄여도 나무를 누를 수 있는 범위는 그대로야.",why:"그림을 4분의 1로 줄이고 별을 골라 봐. 표시 공간을 나눴을 때와 합쳤을 때 모두 내가 고른 나무가 구별돼?",note:"흑백 화면으로는 색이 없어도 단서가 남는지 확인할 수 있어. 사람마다 색을 보는 방식은 달라.",paper:"측정 결과 보기",privacy:"고른 나무 정보는 이 화면에서만 사용해.",display:"보기 설정",retake:"다시 고르기",sharp:"익음",raw:"덜 익음",row:"열매 상태 비교",skip:"조작 항목으로 건너뛰기",prompt:"새로 섞을까?",explain:"바구니에 담은 열매가 있어. 새로 섞으면 지금까지 고른 나무가 초기화돼.",keep:"그대로 둘래",replace:"새로 시작",keys:"숫자 키 1–6",name:"한국어",language:"언어 변경"},ja:{title:"木いちごの丘",research:"実験ノート",intro:"実が熟した木をすべて選んで、かごの中を確かめよう。",board:"朝日の中に番号札をつけた6本の木が並んでいる",bush:"{n}番の木",tags:"本を選択",check:"かごを確認",another:"並べ直す",show:"熟した木の番号を表示",hide:"答えを隠す",result:"熟した木{total}本のうち{n}本を見つけた",miss:"見落とした木　{list}",extra:"まだ青い木　{list}",ready:"熟した木の番号　{list}",all:"熟した木をすべて正しく選べたよ。",legend:"熟した実の目印",hue:"色",shape:"房の形",edge:"ふち",star:"星",hueTip:"実が赤くなる。",shapeTip:"実が3粒から5粒に増える。",edgeTip:"実に明るいふちがつく。",starTip:"実のそばに金色の星が出る。",grey:"白黒",wind:"葉の重なり",scale:"画像サイズ",full:"等倍",small:"目印を分ける",smallTip:"小さな画面で星を実の上に、選択の札を下に描き直す。",learn:"見分けにくい条件で試す",how:"木をタップするか数字キーの1〜6を押そう。選んだ木には縞の札がつく。もう一度押すと取り消せる。",what:"同じ並びで目印を比べよう。白黒にして葉を動かし、絵を縮小してもタップできる範囲は変わらない。",why:"画像を4分の1にして星を選ぼう。星と札の場所を分けた場合と重ねた場合、どちらでも自分が選んだ木がわかるかな。",note:"白黒表示では色をなくしても手がかりが残るかを調べられる。色の見え方は人によって違う。",paper:"測定結果を読む",privacy:"選択はこのページ内だけで使われます。",display:"表示設定",retake:"選び直す",sharp:"完熟",raw:"未熟",row:"実の状態を比較",skip:"操作パネルへ",prompt:"並べ直す？",explain:"かごに実が入っているよ。並べ直すと今の選択は消えるよ。",keep:"このまま続ける",replace:"新しく始める",keys:"数字キー 1～6",name:"日本語",language:"言語を切り替える"},"zh-Hans":{title:"莓果山丘",research:"实验笔记",intro:"选出所有果实成熟的树，再检查篮子。",board:"朝阳下，一排六棵树各有一个号码牌",bush:"{n} 号树",tags:"棵已选",check:"检查篮子",another:"换一排",show:"显示成熟的树号",hide:"隐藏答案",result:"果实成熟的树有 {total} 棵，你找到了 {n} 棵",miss:"漏选的树　{list}",extra:"果实还没熟的树　{list}",ready:"果实成熟的树号　{list}",all:"全选对了！",legend:"成熟的标志",hue:"颜色",shape:"果串",edge:"描边",star:"星星",hueTip:"果实会变红。",shapeTip:"每串果实从三颗变成五颗。",edgeTip:"果实周围出现亮边。",starTip:"果实旁边出现一颗金色的星星。",grey:"灰度显示",wind:"叶片遮挡",scale:"画面尺寸",full:"原图",small:"分开显示标记",smallTip:"画面缩小后，把星星画在果实上方，选择标记画在下方。",learn:"试试更难分辨的画面",how:"点选树木或按数字键 1–6。选中的树会挂上条纹牌，再按一次即可取消。",what:"在同一排树上比较各种标志。切换到灰度，调高叶片，再缩小画面。点击区域的大小保持不变。",why:"将画面缩至四分之一并选择星星。试试把星星和条纹牌分开再重叠。你还能认出自己选的树吗？",note:"灰度显示能检查去掉颜色后还剩哪些线索。每个人对颜色的感知都有差异。",paper:"查看测量结果",privacy:"你的选择仅在本页面使用。",display:"显示设置",retake:"重新选择",sharp:"已成熟",raw:"未成熟",row:"比较两种状态",skip:"跳到操作区",prompt:"要换一排吗？",explain:"篮子里还有你选的果实。换一排会清空篮子。",keep:"保留这排",replace:"重新开始",keys:"数字键 1–6",name:"简体中文",language:"切换语言"},"zh-Hant":{title:"莓果山丘",research:"實驗筆記",intro:"選出所有果實成熟的樹，再檢查籃子。",board:"晨光下有一排六棵樹，每棵樹都有號碼牌",bush:"{n} 號樹",tags:"棵已選",check:"檢查籃子",another:"換一排",show:"顯示果實成熟的樹號",hide:"隱藏答案",result:"果實成熟的樹有 {total} 棵，你找到了 {n} 棵",miss:"漏選的樹　{list}",extra:"果實還沒熟的樹　{list}",ready:"果實成熟的樹號　{list}",all:"全部選對了！",legend:"果實成熟的標記",hue:"顏色",shape:"果串",edge:"外框",star:"星星",hueTip:"果實會變紅。",shapeTip:"每串果實從三顆變成五顆。",edgeTip:"果實周圍出現明亮的外框。",starTip:"果實旁會出現一顆金色的星星。",grey:"灰階顯示",wind:"葉片遮蔽",scale:"畫面大小",full:"原圖",small:"分開顯示標記",smallTip:"縮小畫面後，將星星畫在果實上方，選取標記畫在下方。",learn:"試試更難分辨的畫面",how:"點選樹木或按數字鍵 1–6。選取的樹會掛上條紋牌，再按一次即可取消。",what:"用同一排樹比較各種標記。切換成灰階，調高葉片，再縮小畫面。點選範圍的大小會維持不變。",why:"將畫面縮成四分之一，選擇星星。試著把星星和條紋牌分開再重疊。你還認得出自己選了哪些樹嗎？",note:"灰階顯示可以檢查去掉顏色後還剩哪些線索。每個人對顏色的感受都不同。",paper:"查看測量結果",privacy:"你的選擇只會用在本頁。",display:"顯示設定",retake:"重新選擇",sharp:"已成熟",raw:"未成熟",row:"比較兩種狀態",skip:"跳至操作區",prompt:"要換一排嗎？",explain:"籃子裡還有你挑的果實。換一排會清空籃子。",keep:"保留這排",replace:"重新開始",keys:"數字鍵 1–6",name:"繁體中文",language:"切換語言"},es:{title:"Colina de bayas",research:"Estudio",intro:"Elige todos los arbustos con frutos maduros y revisa la cesta.",board:"Seis arbustos numerados en una fila al amanecer",bush:"Arbusto {n}",tags:"en la cesta",check:"Revisar cesta",another:"Otra fila",show:"Ver números con fruta madura",hide:"Ocultar respuesta",result:"Encontraste {n} de {total} arbustos con fruta madura",miss:"Faltan los números {list}",extra:"Fruta aún verde en {list}",ready:"Fruta madura en {list}",all:"¡Acertaste todos!",legend:"Señal de madurez",hue:"Color",shape:"Racimo",edge:"Borde",star:"Estrella",hueTip:"Las bayas se vuelven rojas.",shapeTip:"El racimo pasa de tres a cinco bayas.",edgeTip:"Aparece un borde claro alrededor de las bayas.",starTip:"Una estrella dorada aparece junto a las bayas.",grey:"Escala de grises",wind:"Hojas delante",scale:"Tamaño de imagen",full:"Original",small:"Separar las señales",smallTip:"Al reducir la imagen, dibuja la estrella arriba y la etiqueta debajo de la fruta.",learn:"Prueba con menos pistas",how:"Toca un arbusto o pulsa una tecla del 1 al 6. Una etiqueta de rayas marca tu elección. Repite para deshacerla.",what:"Compara las señales en la misma fila. Quita el color, sube las hojas y reduce la imagen. Las zonas táctiles conservan su tamaño.",why:"Elige la estrella a un cuarto del tamaño y prueba a separar las señales. ¿Sigues viendo qué arbustos elegiste en ambos casos?",note:"La escala de grises permite ver qué pistas quedan sin el color. Cada persona percibe los colores de forma distinta.",paper:"Consultar las mediciones",privacy:"Tus elecciones se quedan en esta página.",display:"Ajustes de vista",retake:"Reintentar",sharp:"Maduras",raw:"Verdes",row:"Comparar los dos estados",skip:"Ir a los controles",prompt:"¿Cambiar de fila?",explain:"Todavía hay fruta en la cesta. Si eliges otra fila, se vaciará.",keep:"Seguir aquí",replace:"Empezar de cero",keys:"Teclas del 1 al 6",name:"Español",language:"Cambiar idioma"},"pt-BR":{title:"Colina das amoras",research:"Estudo",intro:"Escolha todos os arbustos com frutas maduras e confira a cesta.",board:"Seis arbustos numerados em fila ao amanhecer",bush:"Arbusto {n}",tags:"na cesta",check:"Conferir cesta",another:"Nova fileira",show:"Ler os números com frutas maduras",hide:"Ocultar resposta",result:"Você encontrou {n} de {total} arbustos com frutas maduras",miss:"Faltou marcar {list}",extra:"Frutas ainda verdes em {list}",ready:"Frutas maduras em {list}",all:"Você acertou todos!",legend:"Sinal de fruta madura",hue:"Cor",shape:"Cacho",edge:"Contorno",star:"Estrela",hueTip:"As frutas ficam vermelhas.",shapeTip:"O cacho passa de três para cinco frutas.",edgeTip:"As frutas ganham um contorno claro.",starTip:"Surge uma estrela dourada perto das frutas.",grey:"Tons de cinza",wind:"Folhas na frente",scale:"Tamanho da imagem",full:"Original",small:"Separar as marcas",smallTip:"Na imagem menor, desenhe a estrela acima das frutas e a etiqueta abaixo delas.",learn:"Tente com menos pistas",how:"Toque num arbusto ou pressione uma tecla de 1 a 6. Uma etiqueta listrada marca a escolha. Repita para desfazer.",what:"Compare os sinais na mesma fileira. Tire a cor, levante as folhas e reduza a imagem. As áreas de toque mantêm o tamanho.",why:"Com a imagem a um quarto do tamanho, escolha a estrela e alterne a separação das marcas. Dá para saber quais arbustos você escolheu das duas formas?",note:"Os tons de cinza mostram as pistas que restam sem a cor. Cada pessoa percebe as cores de um jeito.",paper:"Ver as medições",privacy:"Suas escolhas ficam nesta página.",display:"Ajustar a vista",retake:"Tentar de novo",sharp:"Maduras",raw:"Verdes",row:"Comparar os dois estados",skip:"Ir aos controles",prompt:"Mudar de fileira?",explain:"Ainda há frutas na cesta. Trocar de fileira esvazia a cesta.",keep:"Ficar aqui",replace:"Começar do zero",keys:"Teclas de 1 a 6",name:"Português (Brasil)",language:"Mudar idioma"},de:{title:"Beerenhügel",research:"Studie",intro:"Wähle alle Sträucher mit reifen Beeren aus und prüfe dann den Korb.",board:"Sechs nummerierte Beerensträucher im Morgenlicht",bush:"Strauch {n}",tags:"im Korb",check:"Korb prüfen",another:"Neue Reihe",show:"Nummern mit reifen Beeren zeigen",hide:"Lösung ausblenden",result:"Du hast {n} von {total} Sträuchern mit reifen Beeren gefunden",miss:"Übersehen hast du {list}",extra:"Noch unreif bei {list}",ready:"Reife Beeren an Strauch {list}",all:"Alles richtig!",legend:"Zeichen für reife Beeren",hue:"Farbe",shape:"Traube",edge:"Rand",star:"Stern",hueTip:"Die Beeren werden rot.",shapeTip:"Aus drei Beeren werden fünf.",edgeTip:"Die Beeren bekommen einen hellen Rand.",starTip:"Ein goldener Stern erscheint neben den Beeren.",grey:"Graustufen",wind:"Blätter davor",scale:"Bildgröße",full:"Original",small:"Zeichen trennen",smallTip:"Im kleinen Bild steht der Stern über den Beeren und deine Markierung darunter.",learn:"Mit weniger Hinweisen spielen",how:"Tippe auf einen Strauch oder drücke eine Taste von 1 bis 6. Die Auswahl erhält ein gestreiftes Schild. Erneutes Tippen hebt sie auf.",what:"Vergleiche die Zeichen in derselben Reihe. Blende die Farben aus, schiebe die Blätter hoch und verkleinere das Bild. Die Trefferflächen bleiben gleich groß.",why:"Wähle den Stern bei einem Viertel der Bildgröße. Trenne die Zeichen und lege sie wieder übereinander. Erkennst du in beiden Fällen deine Auswahl?",note:"Graustufen zeigen, welche Hinweise ohne Farbe bleiben. Wie wir Farben sehen, ist individuell.",paper:"Messwerte ansehen",privacy:"Deine Auswahl bleibt auf dieser Seite.",display:"Ansicht ändern",retake:"Noch einmal",sharp:"Reif",raw:"Unreif",row:"Beide Zustände vergleichen",skip:"Zur Steuerung",prompt:"Neue Reihe?",explain:"Du hast noch Beeren im Korb. Bei einer neuen Reihe wird der Korb geleert.",keep:"Hier bleiben",replace:"Neu anfangen",keys:"Zahlentasten 1–6",name:"Deutsch",language:"Sprache wechseln"},fr:{title:"La colline aux baies",research:"Étude",intro:"Choisis tous les buissons aux fruits mûrs, puis vérifie ton panier.",board:"Six buissons numérotés sur une rangée au lever du soleil",bush:"Buisson {n}",tags:"dans le panier",check:"Vérifier le panier",another:"Autre rangée",show:"Lire les numéros des fruits mûrs",hide:"Masquer la réponse",result:"Buissons mûrs trouvés · {n} sur {total}",miss:"Oubliés · {list}",extra:"Encore verts · {list}",ready:"Fruits mûrs · {list}",all:"Tout juste !",legend:"Signe de maturité",hue:"Couleur",shape:"Grappe",edge:"Contour",star:"Étoile",hueTip:"Les baies deviennent rouges.",shapeTip:"La grappe passe de trois à cinq baies.",edgeTip:"Un contour clair entoure les baies.",starTip:"Une étoile dorée apparaît près des baies.",grey:"Niveaux de gris",wind:"Feuillage",scale:"Taille de l’image",full:"Entière",small:"Séparer les signes",smallTip:"Dans la petite image, place l’étoile au-dessus des fruits et l’étiquette en dessous.",learn:"Essayer avec moins d’indices",how:"Touche un buisson ou appuie sur une touche de 1 à 6. Une étiquette rayée signale ton choix. Répète pour l’annuler.",what:"Compare les signes sur la même rangée. Retire les couleurs, remonte les feuilles et réduis l’image. Les zones tactiles gardent leur taille.",why:"Choisis l’étoile au quart de la taille. Essaie avec et sans espace entre les signes. Distingues-tu encore tes choix dans les deux cas ?",note:"Les niveaux de gris montrent quels indices subsistent sans couleur. Chacun perçoit les couleurs à sa façon.",paper:"Voir les mesures",privacy:"Tes choix restent sur cette page.",display:"Régler la vue",retake:"Réessayer",sharp:"Mûres",raw:"Vertes",row:"Comparer les deux états",skip:"Aller aux commandes",prompt:"Changer de rangée ?",explain:"Ton panier contient encore des baies. Si tu changes de rangée, il se videra.",keep:"Rester ici",replace:"Recommencer",keys:"Touches de 1 à 6",name:"Français",language:"Changer de langue"}};var R=(a,e,t)=>{let o=1-t;return Math.round((a>>16)*o+(e>>16)*t)<<16|Math.round((a>>8&255)*o+(e>>8&255)*t)<<8|Math.round((a&255)*o+(e&255)*t)};function B(a){let e=a>>>0;return(t,o)=>(e=Math.imul(e,1664525)+1013904223>>>0,t+Math.floor(e/4294967296*(o-t+1)))}function z(a=new Uint32Array(384*216)){let e=(i,s,r)=>{i>=0&&s>=0&&i<384&&s<216&&(a[s*384+i]=r)},t=(i,s,r,l,n)=>{let u=Math.max(0,i),p=Math.min(384,i+r);if(!(u>=p))for(let m=Math.max(s,0);m<Math.min(216,s+l);m++)a.fill(n,m*384+u,m*384+p)},o=(i,s,r,l)=>t(i,s,r,1,l);function d(i,s,r,l,n,u=1){let p=Math.max(Math.abs(r-i),Math.abs(l-s));if(!p){t(i,s,u,u,n);return}for(let m=0;m<=p;m++)t(i+Math.round((r-i)*m/p),s+Math.round((l-s)*m/p),u,u,n)}function x(i,s,r,l,n){for(let u=-l;u<=l;u++){let p=Math.floor((r+.45)*Math.sqrt(1-u*u/(l+.38)**2));o(i-p,s+u,2*p+1,n)}}function f(i,...s){for(let r=2;r<s.length;r+=2)d(s[r-2],s[r-1],s[r],s[r+1],i)}function h(i,...s){let r=[];for(let n=0;n<s.length;n+=2){let u=(n+2)%s.length;s[n+1]<s[u+1]&&r.push([s[n],s[n+1],s[u],s[u+1]]),s[n+1]>s[u+1]&&r.push([s[u],s[u+1],s[n],s[n+1]])}let l=s.filter((n,u)=>u%2===1);for(let n=Math.max(Math.min(...l),0);n<Math.min(216,Math.max(...l));n++){let u=[];for(let[p,m,k,w]of r)n>=m&&n<w&&u.push(Math.round(p+(k-p)*(n-m)/(w-m)));u.sort((p,m)=>p-m);for(let p=0;p<u.length;p+=2)o(u[p],n,u[p+1]-u[p],i)}}function c(i,s,r,l,n=!1){let u=r.trim().split(/\s+/);for(let p=0;p<u.length;p++){let m=u[p];for(let k=0;k<m.length;k++){let w=m[k];if(w!=="."){if(l[w]===void 0)throw Error("Missing ink "+w);e(i+(n?m.length-1-k:k),s+p,l[w])}}}}return{pixels:a,box:t,dot:e,line:d,oval:x,rule:o,shape:h,inkPath:f,stamp:c}}function X(a,e=new Uint8ClampedArray(a.length*4)){for(let t=0;t<a.length;t++){let o=a[t],d=t*4;e[d]=o>>16,e[d+1]=o>>8&255,e[d+2]=o&255,e[d+3]=255}return e}function we(a){return(a>>16)*54+(a>>8&255)*183+(a&255)*19+128>>8}function V(a){return a.map(e=>we(e)*65793)}var T=Math.round;function D(a,e,t,o,d,x,f){let{rule:h,oval:c}=a;for(let[i,s]of[[-34,2],[-23,3],[-11,7],[7,13],[20,6],[30,5],[36,3]]){let r=t+T(i*d/10),l=T(s*d/10);c(r,o-l+1,T((s+6)*d/10),l,x),c(r-3,o-l+3,T((s+6)*d/10),l,f)}for(let i=0;i<15;i++){let s=t+e(-55,28)*d/10;h(T(s),o+e(-2,4),e(6,32),i%4===0?x:f)}}function ye(a){let{rule:e,oval:t,box:o,dot:d,inkPath:x}=a,f=B(499),h=5545130;for(let c=0;c<98;c++){let i=Math.min(1,c/79),s=i<.36?R(h,10143932,i/.36):i<.72?R(10143932,16763537,(i-.36)/.36):R(16763537,16755582,(i-.72)/.28);e(0,c,384,s)}for(let c=0;c<144;c++){let i=f(0,381),s=f(0,71),r=a.pixels[s*384+i],l=f(1,4);e(i,s,f(1,21),R(r,16773299,l/55))}for(let c=0;c<90;c++)for(let i=174;i<339;i++){let s=((i-256)/79)**2+((c-48)/52)**2;s<1&&d(i,c,R(a.pixels[c*384+i],16768925,(1-s)**3*.8))}D(a,f,63,31,11,16768953,16039601),D(a,f,147,41,6,16770235,15451308),D(a,f,348,35,10,16769200,15380900);for(let c=0;c<26;c++){let i=f(33,74);e(f(30,334),i,f(2,34),i<50?16770487:16768670)}t(256,46,25,25,16767638),t(256,46,23,23,16772519),t(256,46,22,22,16774857);for(let[c,i,s]of[[209,51,35],[221,49,17],[228,53,43],[255,59,56],[254,60,35],[199,62,56],[222,64,74],[282,44,18]])e(c,i,s,16765324);D(a,f,182,55,6,16772278,16430740),D(a,f,333,60,8,16768409,15836289);for(let[c,i,s]of[[182,23,4],[194,18,3],[208,20,2],[217,26,2],[196,28,2]])x(4089457,c-s,i-2,c-1,i-1,c,i,c+1,i-1,c+s,i-2),s===4&&o(c-1,i-1,3,1,4089457)}function ke(a){let e=B(1003);function t(o,d,x,f,h){for(let c=2;c<o.length;c+=2){let[i,s,r,l]=o.slice(c-2,c+2),n=r<=256?s<l:s>l,u=0;for(let p=i;p<r;p++){e(0,4)===0&&(u=e(-1,1));let m=T(s+(l-s)*(p-i)/(r-i))+u,k=n?T((.5+.25*Math.sin(p/4))*(f+5))+e(-1,2):e(0,f>>2);if(a.box(p,m,1,125-m,d),a.box(p,m,1,k,x),h&&e(0,2)===1){let w=e(1,h);a.box(p,m-w,1,w,n?x:d),w>3&&a.box(p-1,m-w+3,3,w-2,d)}n&&e(0,8)===0&&a.line(p,m+1,p+(r>256?4:-4),m+k+4,x,2)}}}t([0,48,48,55,89,34,136,64,171,43,197,49,215,65,247,72,267,68,281,60,301,51,339,65,371,48,384,50],13275796,16759693,9,0),a.shape(16766380,127,51,170,42,181,46,158,47,152,53,160,49,172,47,141,48),t([0,65,44,37,73,57,103,61,140,42,162,55,190,71,220,78,242,83,288,73,302,66,322,45,337,49,373,34,384,45],11371923,16099208,13,2),t([0,63,78,68,130,56,172,76,222,87,238,85,264,89,299,78,325,71,339,59,351,56,365,53,384,40],8484755,13142407,7,2),t([0,81,64,71,91,48,105,54,133,74,159,80,196,88,235,91,280,91,309,84,339,74,384,54],6843268,10516866,5,4);for(let o=0;o<36;o++)a.rule(0,91+o,384,R(15903619,5609111,Math.min(1,o/21)));for(let o=0;o<320;o++){let d=e(28,371),x=e(91,119),f=Math.abs(d-254)<e(9,44)?[16768928,16760201,16773040]:[12360855,8566445,16762520];a.rule(d,x,e(1,15),f[e(0,2)])}for(let o=0;o<13;o++)a.rule(250+e(-1-o,2+o),91+o,e(4,12),16772521);a.shape(4744313,302,94,354,78,384,64,384,104,284,100,267,96),a.rule(265,96,60,6843268),a.shape(4483966,0,54,70,64,160,81,214,93,136,99,0,104);for(let o=0;o<98;o++){let d=e(89,196),x=T(76+(d-111)*.16);a.oval(d,x,e(1,6),e(1,4),e(0,2)?4941949:6715009)}for(let[o,d,x]of[[185,95,8],[213,93,6],[277,91,5],[286,90,5],[306,90,9],[321,89,14],[331,87,6]])a.box(o,d-2,x,3,16763013),a.box(o,d-2,x>>1,3,11105913),a.shape(7360098,o-1,d-2,o+2,d-4,o+x-2,d-4,o+x+1,d-2),a.box(o+1,d-1,1,1,5520982)}function G(a,e,t,o,d,x,f){a.box(e,t-o,2,o,d);for(let h=1;h<o-2;h+=2){let c=Math.max(1,Math.floor(h*.25)+f(-3,3));a.line(e,t-o+h-1,e+c,t-o+h+2,e>250?d:x,2),a.line(e,t-o+h-1,e-c,t-o+h+2,e>250?x:d,2),a.line(e,t-o+h,e+1,t-o+h+3,d),c>2&&f(0,2)&&a.rule(e-c,t-o+h+3,c*2,d),c>3&&f(0,2)===1&&a.box(e+(e>250?-1:1)*c,t-o+h+1,2,3,x)}}function ee(){let a=z();return ye(a),ke(a),Te(a,B(218)),Me(a,B(576)),a}function ve(a,e){let{box:t,rule:o,dot:d,line:x,oval:f,shape:h,inkPath:c}=a,i=3028557,s=7358032,r=16691042,l=2438215;for(let[n,u,p,m]of[[53,50,5,3],[48,44,7,4],[53,39,9,5],[66,36,11,4],[78,33,8,3],[93,31,12,1]])f(n,u,p,m,16242612),o(n-2,u+m,p+5,16172970);t(49,49,10,32,7556180),t(55,49,4,28,13597281),t(47,48,14,3,i),o(48,47,12,16034412);for(let n of[53,57,62])o(50,n,6,5259088);t(47,80,82,34,i),t(50,88,79,19,13992276),t(62,87,36,20,7948108);for(let n=50;n<127;n+=3)t(n,85,1,24,10245456);for(let n of[52,69,87,101,123])t(n-2,85,5,23,i),t(n+2,85,1,21,15964757);t(50,83,81,9,6437705),t(54,106,75,3,5848136);for(let[n,u]of[[55,11],[72,12],[90,8],[105,15]]){t(n-1,90,u+2,14,s),t(n,91,u,11,i),t(n+1,92,u-2,9,16622672),t(n+1,94,u-2,6,16767606);for(let p=3;p<u-1;p+=3)t(n+p,92,1,9,s);o(n,97,u,s),o(n-1,102,u+2,14844238),o(n-1,103,u+2,i)}h(s,42,84,67,59,113,61,137,85),h(14320216,98,84,115,63,132,84);for(let[n,u]of[[113,71],[117,74],[121,78],[108,78]])t(n,u,2,84-u,8143170);t(109,75,9,8,i),t(111,76,5,6,16758355),t(113,75,1,7,6570314),h(l,29,78,46,75,63,59,115,59,106,79,102,87,46,86,36,83);for(let n=0;n<22;n++){let u=63-T(n*1.19),p=115-T(n*.75),m=n<8?6443114:n<13?5063774:3948633;o(u,60+n,p-u,m)}for(let n=0;n<13;n++){let u=T(63+4*n),p=T(40+4.55*n);x(u,61,p,81,3553874,2),x(u+1,61,p+1,80,n%3?7953257:9529193),d(p,83,13139030)}c(13140834,31,78,50,82,96,82,110,78),c(l,33,80,47,84,92,84,105,82),x(59,57,115,57,i,3),o(60,56,57,16756324),t(58,54,4,5,i),t(112,54,5,5,i),t(114,54,3,2,16760173),h(i,112,58,118,58,134,76,145,80,141,85,133,82,116,63,102,83,93,84),c(16759913,116,57,124,66,136,76,145,79),c(9986148,115,59,132,79,143,82),c(r,115,65,110,74,102,82,96,83),h(i,98,83,109,84,134,82,142,79,139,86,100,88),o(103,84,29,12023893);for(let n=70;n<133;n+=6)t(n,86,3,3,i);t(135,84,1,10,i),t(133,89,5,10,i),f(135,94,4,4,10500917),f(136,94,3,4,15884339),t(135,92,2,5,16760922),o(133,90,5,i),o(133,98,5,i),t(135,99,1,3,16025148);for(let n=0;n<26;n++){let u=e(27,144);f(u,e(109,113),e(2,7),e(1,3),n%2?7166306:i)}}function Te(a,e){let{box:t,rule:o,line:d,dot:x,oval:f,shape:h}=a,c=2177351,i=2646102;h(3362136,0,89,78,89,185,105,236,113,297,104,384,98,384,165,0,165);for(let s=0;s<91;s++){let r=e(-8,202),l=104+Math.abs(r-80)*.07,n=Math.max(5,e(9,27)+T((177-r)/13));G(a,r,T(l),n,3559771,6652007,e)}for(let s=0;s<41;s++){let r=e(297,395),l=e(7,19)+T((r-297)*.24);G(a,r,105,l,3166552,7109988,e)}ve(a,e);for(let[s,r,l]of[[173,113,43],[157,109,60],[145,115,41],[39,110,52],[21,111,77],[346,105,57],[321,114,47],[358,115,55]])G(a,s,r,l,2111818,4617572,e);for(let s=0;s<85;s++){let r=e(0,384),l=110+T(4*Math.sin(r*.019-2.9))+(r>167&&r<303?8:0),n=r>38&&r<142?e(2,6):e(5,11);f(r,l,n,n,c),f(r+2,l-2,n-1,Math.max(n-2,1),s%2?i:4092248);for(let u=0;u<11;u++)o(r+e(-n,n),l-e(2,n+2),e(1,3),u%4?i:8296268);o(r,l-n,4,8623697)}for(let s=0;s<2;s++){t(0,108+8*s,384,4,5454149),o(0,108+8*s,384,14586704);for(let r=1;r<384;r+=e(12,43))o(r,109+8*s,e(3,16),9916490)}for(let s=12;s<384;s+=60)t(s,102,6,25,4271935),t(s+3,103,3,22,9855307),t(s-1,102,8,3,9130305),o(s-1,102,8,16097615)}function Me(a,e){let{rule:t,dot:o,box:d,line:x,shape:f,oval:h}=a;for(let r=122;r<216;r++){let l=r<136?13219153:r<150?9016129:r<163?5272386:r<174?7637314:r<182?12300363:r<210?14193485:10185036;t(0,r,384,l)}let c=[2773062,3698770,7050309,10329923,14796635];for(let r=0;r<1780;r++){let l=e(-3,383),n=e(122,185),u=n<136?3:e(0,3),p=c[u];r%3!==0?(x(l,n+1,l+e(-4,3),n-e(1,8),p,1),r%11===0&&d(l,n-4,2,3,c[4])):t(l,n,e(1,8),p)}for(let r=-3;r<384;){let l=e(5,16),n=177+e(-2,2);h(r,n,l,4,7358283),h(r,n-1,l-1,3,11236188),t(r-l+1,n-2,l,14983776),r+=l+5}for(let r=0;r<260;r++){let l=e(-5,383),n=e(180,215);t(l,n,e(2,17),[15972190,14916429,13006407,16698489,12415558][r%5])}for(let r=0;r<35;r++){let l=e(0,383),n=e(183,211);t(l-3,n,6,12019009),t(l-2,n-1,4,15642473),t(l,n-2,2,16767872)}let i=3484995;for(let[r,l,n]of[[7,14,7],[34,5,7],[362,17,7],[373,47,15]])x(r,l,r-7,l-12,i,n);f(i,0,0,38,0,24,10,11,30,7,46,13,81,7,146,0,150),f(i,384,0,343,0,363,23,378,42,369,68,364,116,378,150,384,160),f(7161412,373,121,366,105,373,61,378,50,372,94),f(7161412,0,48,9,30,5,48,10,80,6,102);for(let[r,l,n,u]of[[2,74,24,55],[371,68,344,36],[374,50,378,32],[367,27,300,1],[7,43,43,6],[25,24,87,9]]){let p=T((r+n)/2),m=T((l+u)/2);x(r,l,p,m+3,i,4),x(p,m+4,n,u,i,2),x(p+5,m+4,n-6,u-7,i,2)}let s=[1913661,2443327,3564092,7573053,12299854,16303185];for(let[r,l,n,u]of[[9,5,48,32],[63,1,30,15],[99,-4,49,8],[5,42,13,15],[379,8,32,35],[339,5,29,12],[310,-4,27,7],[360,39,14,13]]){h(r,l,n,u,s[0]);for(let p=0;p<n*3;p++){let m=e(-n,n),k=r+m,w=l+e(-3,4)+T((u+1)*Math.sqrt(1-(m/(n+1))**2)),S=p>2*n?0:e(0,1);h(k,w,e(3,9),e(2,7),s[S]);for(let M=0;M<5;M++){let A=k+e(-7,7),U=w+e(2,11),$=e(0,M===0?4:2);t(A,U,e(1,4),s[$]),t(A+1,U-1,e(2,3),s[$+1])}}}for(let r=0;r<52;r++){let l=e(0,383),n=e(192,216);if(!(l>33&&l<353&&n<209)){h(l,n+3,e(9,20),e(3,6),6834503);for(let u=0;u<15;u++){let p=l+e(-8,8);x(p,n+2,p+e(-6,6),n-e(1,10),s[e(1,4)],2)}}}}var E=[3,-2,2,-3,1,-1].map((a,e)=>({x:42+60*e,y:145+a})),Ee=[2310188,4420929,7382590,12310867],Ce=[8070453,14764082,16743486,16761458],Se=[10040119,16472120,16750689,16766871],se=["hue","shape","edge","star"],re=1453624,_=16773817,v=[1455681,2051140,3040068,5538364,9349698,13026886,16503394],ae=[[-15,-1,10,9],[15,4,11,10],[-6,-7,13,13],[6,-11,12,11],[-1,-1,16,14],[-13,7,10,9],[4,10,12,9],[14,9,7,7],[-1,6,11,10]];function je(a,e){let{line:t,oval:o,rule:d,dot:x}=a,{x:f,y:h}=E[e],c=B(50+e*104);o(f-3,172,27,5,3689529),o(f,171,23,4,2569785),t(f-1,172,f+3,151,4533819,4),t(f,171,f+4,154,9592908,2);for(let[i,s]of[[-10,13],[9,10]])t(f,169,f+i,h+s,4993346,3),t(f+3,169,f+i+1,h+s,8345154);for(let[i,s,r,l]of ae)o(f+i,h+s,r+1,l+1,v[0]);for(let[i,s,r,l]of ae){let n=f+i,u=h+s+c(-1,2);o(n,u,r,l,v[1]),o(n+1,u-2,r-1,l-1,v[2]),o(n+2,u-4,r-3,l-4,v[3]);for(let p=0;p<32;p++){let m=c(-l,l-1),k=c(-r,r);if(m*m/(l*l)+k*k/(r*r)>1.22)continue;let w=m<-(l>>1)?4:m<0?3:m<3?2:1;s>5&&w--,w=Math.min(5,Math.max(1,w+c(-1,1)));let S=n+k,M=u+m,A=c(2,4),U=p%2?1:-1;d(S,M+1,A,v[w-1]),d(S,M,A,v[w]),d(S+U,M-1,A-1,v[w]),c(0,2)===0&&d(S+U,M-2,A-1,v[w+1])}}for(let i=0;i<20;i++){let s=c(-14,13),r=h-18+c(-2,2)+Math.floor(.033*s*s),l=s>0?1:-1;d(f+s,r,3,v[4]),d(f+s+l,r-1,3,v[5]),d(f+s+2*l,r-2,2,v[6])}for(let i=0;i<6;i++){let s=f+c(16,24)*(i%2?1:-1),r=h+c(-5,6);d(s,r,2,v[4]),x(s+1,r-1,v[5])}for(let i=0;i<35;i++){let s=f+c(-26,26),r=174+c(-2,3);t(s,r,s+c(-3,3),r-c(1,7),v[c(1,4)]),i%9===0&&d(s,r-6,2,16758357),i%11===0&&d(s,r-7,3,_)}}var Be=`
+..000..
+.02220.
+0223220
+0122110
+0111110
+.01110.
+..000..`,Le=[[-4,-4],[4,-4],[0,2]],Ae=[[-5,-6],[4,-6],[-4,1],[4,1],[0,7]],Re=`
+......##......
+.....#ss#.....
+.....#ss#.....
+....#ssss#....
+...#ssggss#...
+.##ssggggss##.
+#sssggggggsss#
+#sssggggggsss#
+.##ssggggss##.
+...#ssggss#...
+....#ssss#....
+.....#ss#.....
+.....#ss#.....
+......##......`;function qe(a,e,t,o,d=!1){let{x,y:f}=E[e],h=t?d?Se:Ce:Ee,c=t?o:"hue",i=c==="shape"?Ae:Le;if(a.line(x-5,f-9,x,f-6,2310188,2),a.line(x,f-6,x+3,f-11,2310188,2),c==="edge")for(let[s,r]of i)a.oval(x+s,f+r,4,4,_);for(let[s,r]of i)a.stamp(x+s-3,f+r-3,Be,h);c==="star"&&a.stamp(x+3,f-21,Re,{"#":re,s:_,g:16763206})}function te(a,e){let{x:t,y:o}=E[e];a.stamp(t-5,o-22,`
+.###########.
+#wwwwwwwwwww#
+#wwwwwwwwwww#
+#wwbbbbbbbww#
+#wwbbbbbbbww#
+#wwwwwwwwwww#
+.##wwwwwww##.
+...#wwwww#...
+....#www#....
+.....#w#.....
+......#......`,{"#":re,w:16772817,b:2194328})}function Oe(a,e,t=0,o=!1){let{x:d,y:x}=E[e],{line:f,rule:h}=a,c=(e%2?1:-1)*(o?-1:1),i=B(37+13*e),s=d+c*(14-t*5),r=x+16-t*6+i(-1,2);f(d+20*c,170,s,r,v[0],2),f(d+20*c,170,s,r,v[4]);for(let l=0;l<4;l++){let n=s+Math.round((d+20*c-s)*l/5),u=r+Math.round((170-r)*l/5),p=c*(l%2?-1:1);for(let[m,k,w]of[[-1,3,8],[1,2,7]]){let S=(l%2?k:k+1)+i(0,2),M=n+p*m*(w-i(0,2));f(n,u,M,u-S,v[0],2),f(n,u-1,M,u-S-1,v[2],2),f(n,u-2,M,u-S-2,v[4],2),h(M,u-S-2,3,v[5])}}}var Fe=["010 110 010 010 111","110 001 010 100 111","110 001 010 001 110","101 101 111 001 001","111 100 110 001 110","011 100 111 101 111"];function He(a,e){let{x:t}=E[e],{dot:o,box:d,rule:x,oval:f}=a,h=187;f(t-3,h+12,13,2,11492416),d(t-2,h-6,5,18,6043200),d(t+1,h-6,1,18,11557686),d(t-10,h-7,21,15,4730175),d(t-9,h-8,19,17,4730175),d(t-9,h-7,19,13,10178610),d(t-8,h-6,17,12,6961715),x(t-9,h-7,19,16762728),x(t-9,h+5,19,11758400);for(let c of[-7,7])o(t+c,h-1,16760425);Fe[e].split(" ").forEach((c,i)=>{for(let s=0;s<3;s++)c[s]==="1"&&d(t-3+s*2,h-5+i*2,2,2,_)})}var P;function Ue(){if(!P){let a=ee();for(let e=0;e<6;e++)je(a,e);for(let e=0;e<6;e++)He(a,e);P=a.pixels}return new Uint32Array(P)}function I({ripe:a=42,policy:e="star",normal:t=!1,marks:o=0,wind:d=0,reverse:x=!1,late:f=!0,bw:h=!1}={}){let c=z(Ue());return E.forEach((i,s)=>{let r=o&1<<s;r&&!f&&te(c,s),qe(c,s,!!(a&1<<s),e,t),Oe(c,s,d,x),r&&f&&te(c,s)}),h?V(c.pixels):c.pixels}var ne=["...#...","..#a#..",".#asa#.","#asssa#",".#asa#.","..#a#..","...#..."],De=["#######","#sssss#","#bbbbb#",".#sss#.","..#s#..","...#..."],Z=["#######","#sssss#","#bbbbb#",".#sss#.","..###.."],Ne={"#":1058609,s:16775118,a:16768105,b:2389666};function We(a,e,t=0,o=0){if(e===1)return new Uint32Array(a);let d=384/e,x=216/e,f=new Uint32Array(d*x),h=0;for(let c=o;c<216;c+=e)for(let i=t;i<384;i+=e)f[h++]=a[c*384+i];return f}function oe(a,e,t,o,d,x){let{x:f,y:h}=E[a],c=e==="ripe"?ne:x==="reserve"?Z:De,i=Math.floor((f+(e==="ripe"?10:0)-o)/t),s=Math.floor((h+(e==="ripe"?-14:9)-d)/t),r=i-3,l=s-3;if(x!=="stamp"&&(r=Math.max(Math.ceil((f-25-o)/t),Math.min(r,Math.floor((f+25-o)/t)-7)),l=Math.max(Math.ceil((h-30-d)/t),Math.min(l,Math.floor((h+22-d)/t)-c.length))),x==="reserve"){let u=Math.ceil((h-30-d)/t),p=Math.floor((h+22-d)/t);if(p-u<ne.length+Z.length)throw Error("Choose a larger view");l=e==="ripe"?u:p-Z.length}let n=[];return c.forEach((u,p)=>{for(let m=0;m<u.length;m++)u[m]!=="."&&n.push([(l+p)*(384/t)+r+m,Ne[u[m]]])}),n}function ze(a,{ripe:e,marks:t},o,d,x,f){for(let h=0;h<6;h++)if(e>>h&1)for(let[c,i]of oe(h,"ripe",d,x,f,o))a[c]=i;if(o!=="stamp"){for(let h=0;h<6;h++)if(t>>h&1)for(let[c,i]of oe(h,"selected",d,x,f,o))a[c]=i}return a}function ie(a){let{step:e=1,policy:t="star",layout:o="original",u:d=0,v:x=0,bw:f=!1}=a,h=o!=="original"&&e>=3&&t==="star",c=h&&o!=="stamp"?0:a.marks,i=I({...a,policy:h?"hue":t,marks:c,bw:!1}),s=We(i,e,d,x);return h&&ze(s,a,o,e,d,x),f?V(s):s}var Q=O,b=a=>document.getElementById(a),N=a=>[...document.querySelectorAll(a)],q="en",C=(a,e={})=>Q[q][a].replace(/\{(\w+)\}/g,(t,o)=>e[o]),H=(a,e)=>{let t=b(a);t.textContent!==e&&(t.textContent=e)},L=(a,e,t)=>a.setAttribute("aria-"+e,String(t)),de={ripe:37,marks:0,policy:"star",step:1,wind:0,layout:"reserve",bw:!1,tested:!1,read:!1},le={gray:{bw:!0,policy:"hue"},edge:{bw:!0,policy:"edge",wind:3},small:{ripe:27,marks:19,wind:3,step:4,layout:"original"},fixed:{ripe:27,marks:19,wind:3,step:4}},g={...de},K=a=>E.flatMap((e,t)=>a&1<<t?[t+1]:[]),Y=a=>K(a).join(" · "),J=a=>K(a).length;function ue(a,e,t){a.width=t,a.height=e.length/t;let o=a.getContext("2d",{alpha:!1}),d=o.createImageData(t,a.height);X(e,d.data),o.putImageData(d,0,0)}function ce(a,e,t){let o=I({ripe:+t,bw:g.bw,policy:e,wind:0}),d=48,x=new Uint32Array(d*d),{x:f,y:h}=E[0];for(let c=0;c<d;c++){let i=384*(h-25+c)+f-d/2;x.set(o.subarray(i,i+d),c*d)}ue(a,x,d)}var fe=(a,e,t)=>{let o=document.createElement("button");return o.type="button",o.className=e,o.addEventListener("click",t),b(a).appendChild(o),o},he=E.map((a,e)=>{let t=fe("plants","plant",()=>xe(e)),o=document.createElement("span");return o.textContent=String(e+1),o.setAttribute("aria-hidden","true"),t.appendChild(o),t}),Ve=se.map(a=>{let e=fe("cues","choice",()=>{g.policy=a,j()});e.dataset.policy=a;let t=document.createElement("canvas");t.width=48,t.height=48,t.setAttribute("aria-hidden","true"),e.appendChild(t);let o=document.createElement("span");return o.dataset.t=a,e.appendChild(o),e});for(let[a,e]of Object.entries(Q)){let t=document.createElement("option");t.lang=a,t.value=a,t.textContent=e.name,b("language").appendChild(t)}function pe(a){q=Object.hasOwn(Q,a)?a:"en",b("language").value=q,document.documentElement.lang=q,document.title=C("title")+" · Realism Lab",b("brand").href="https://dlcksghl159.github.io/realism-lab/"+(q==="en"?"":"index."+q+".html"),L(b("language"),"label",C("language")),N("[data-t]").forEach(e=>e.textContent=C(e.dataset.t)),N("[data-a]").forEach(e=>L(e,"label",C(e.dataset.a))),he.forEach((e,t)=>L(e,"label",C("bush",{n:t+1}))),j()}function j(){let{read:a,tested:e,policy:t,ripe:o,marks:d,bw:x,wind:f,step:h,layout:c}=g;b("plants").classList.toggle("lower",h>1),b("plants").classList.toggle("mono",x),ue(b("valley"),ie(g),384/h),he.forEach((l,n)=>L(l,"pressed",!!(d&1<<n))),Ve.forEach(l=>{L(l,"pressed",t===l.dataset.policy),ce(l.firstElementChild,l.dataset.policy,!0)}),N("figure canvas").forEach((l,n)=>ce(l,t,n===1)),H("tip",C(t+"Tip")),L(b("gray"),"pressed",x),b("leaf").value=f,N("[data-step]").forEach(l=>L(l,"pressed",h===Number(l.dataset.step))),b("low").hidden=h<3||t!=="star",b("reserve").checked=c==="reserve",H("count",String(J(d))),H("read",C(a?"hide":"show")),L(b("read"),"expanded",a),H("answer",a?C("ready",{list:Y(o)}):""),b("check").querySelector("span").textContent=C(e?"retake":"check");let i=o&~d,s=d&~o,r=[i?C("miss",{list:Y(i)}):"",s?C("extra",{list:Y(s)}):""].filter(Boolean);H("status",e?d===o?C("all"):C("result",{n:J(o&d),total:J(o)}):""),H("details",e?r.join("   /   "):"")}function xe(a){g.marks^=1<<a,g.tested=!1,j()}function me(){let[a,e]=location.hash.slice(1).split("/");b("decision").open&&b("decision").close(),Object.hasOwn(le,e)&&Object.assign(g,de,le[e]),pe(a)}b("language").addEventListener("change",a=>{let e=a.currentTarget.value;try{history.replaceState(null,"","#"+e)}catch{location.hash=e}pe(e)});window.addEventListener("hashchange",me);document.querySelector(".skip").addEventListener("click",a=>{a.preventDefault(),b("choice").focus({preventScroll:!0}),b("choice").scrollIntoView({block:"start"})});var W=b("decision");b("again").addEventListener("click",()=>{g.marks&&!g.tested?(b("again").focus({preventScroll:!0}),W.showModal()):be()});b("keep").addEventListener("click",()=>W.close());b("replace").addEventListener("click",()=>{W.close(),be()});function be(){let a=g.ripe,e=1+Math.floor(Math.random()*61);g.ripe=e+(e>=a?1:0),g.marks=0,g.read=!1,g.tested=!1,j()}b("check").addEventListener("click",()=>{g.tested&&(g.marks=0,g.read=!1),g.tested=!g.tested,j()});b("read").addEventListener("click",()=>{g.read=!g.read,j()});b("gray").addEventListener("click",()=>{g.bw=!g.bw,j()});b("leaf").addEventListener("input",a=>{g.wind=+a.target.value,j()});b("reserve").addEventListener("change",a=>{g.layout=a.target.checked?"reserve":"original",j()});for(let a of N("[data-step]"))a.addEventListener("click",()=>{g.step=+a.dataset.step,j()});document.addEventListener("keydown",a=>{W.open||!b("numbers").checked||a.repeat||a.altKey||a.shiftKey||a.ctrlKey||a.metaKey||a.isComposing||a.defaultPrevented||a.target.closest("select,input,textarea,[contenteditable]")||/^[1-6]$/.test(a.key)&&xe(+a.key-1)});window.render_game_to_text=()=>JSON.stringify({language:q,...g,confirming:W.open,numbers:b("numbers").checked,ready:K(g.ripe),chosen:K(g.marks),grid:[384/g.step,216/g.step],origin:"upper left, x right and y down. Plant positions in the original 384 by 216 illustration.",plants:E,report:b("status").textContent});window.advanceTime=()=>j();me();})();
+</script>
+</body></html>

@@ -50,6 +50,10 @@ Realism Lab contributors created the [adapted requests, criteria, inventory and 
 
 [Thimble Post](studies/postman/), [Copper Pass](studies/crowns/) and [Firefly crossing](studies/fireflies/) use original pixel drawings, geometry, shaders, tables and diagrams by Realism Lab contributors. Code is MIT licensed. Art, prose and study data are CC BY 4.0. The authors of the linked game reports, references and guides retain their rights.
 
+## Berry Hill
+
+The [sunrise, orchard, sprites](web/rowan/), [comparison plates and measurements](studies/rowan/) are original. Art, text and observations by Realism Lab contributors are CC BY 4.0. Code is MIT licensed. The [regional letter subsets](studies/rowan/labels.md), including the deliberate omission, use the [Noto CJK sources and OFL terms](docs/fonts/reed-license.txt) credited above. The local copy embeds the eight game subsets with their notice.
+
 ## Glasshouse
 
 The [trolley, citrus trees, conservatory, signs and overhead drawing](web/glass/), [captures and masks](studies/threshold/), [wheel profile](studies/rolling/) and [plant sections](studies/citrus/) are original. The code is MIT licensed. The original art, descriptions and compiled readings are CC BY 4.0. The two browser builds include Three.js and its MIT notice. The hosted edition uses project fonts credited above. The Godot checks use original test geometry. The linked references retain their own terms.

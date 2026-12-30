@@ -47,7 +47,10 @@ class Guide(unittest.TestCase):
                 file = normpath(join(dirname(filename), target)) if target else filename
                 with self.subTest(filename=filename, path=path):
                     self.assertIn(file, self.files.keys())
-                    if anchor:
+                    if anchor and file == "scripts/rowan.html":
+                        # URL states exercised in both built copies by tests/rowan.mjs.
+                        self.assertIn(anchor, {"en/small", "en/gray", "zh-Hant/fixed"})
+                    elif anchor:
                         headings = re.findall(r"^#+ (.+)$", prose(self.files[file]), re.M)
                         anchors = {re.sub("[^0-9a-z -]", "", h.lower()).replace(" ", "-") for h in headings}
                         self.assertIn(anchor, anchors)

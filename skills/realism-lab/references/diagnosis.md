@@ -4,6 +4,8 @@ Return to the [main workflow](../SKILL.md) after choosing the most relevant test
 
 | Observation | First test | Next |
 | --- | --- | --- |
+| State is clear up close but becomes hard to read | Shrink the view while keeping one chosen object behind a branch. Check state and selection separately. | [Berry Hill](../scripts/rowan.html#en/small) · [Pixels](pixels.md#keep-two-messages-on-one-object) |
+| Settings read fine but a dialog shows squares | Capture the two action labels, check shipped glyphs and swap the fallback. | [Translated choices](locale.md#a-readable-menu-opens-a-box-with-two-unreadable-choices) |
 | Rewatching or restarting changes a result | Check a snapshot, the first applied tick, random streams and side effects. | [Replay and takeover](replay.md) |
 | Goal, retry or tutorial is unclear | Give a fresh player the goal. Observe the first action and first recovery without explaining the controls. | [Game loop](play.md) · [Teaching](teaching.md) |
 | Following the prompt still fails | Probe a fresh tap and a no-press branch at the same boundary. | [Prompt coverage](playtest.md#should-this-prompt-still-be-on-screen) |

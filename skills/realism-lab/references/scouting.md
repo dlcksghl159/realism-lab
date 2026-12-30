@@ -41,6 +41,12 @@ Record the query, source date or version, what was accessible, and the reason fo
 
 For a substantial survey, [Wohlin’s search procedure](https://www.wohlin.eu/ease14.pdf) gives a way to follow references. [Garousi, Felderer and Mäntylä](https://arxiv.org/abs/1707.02553) discuss combining published research with practitioner material and judging source quality. Borrow the query review questions about concepts, syntax and limits from [PRESS](https://kib.ki.se/en/search-evaluate/systematic-reviews/press-2015-checklist-search-strategies). A second reader should try to find a relevant example your query excludes. If the same person made both passes, say so.
 
+### Which question changed the choice?
+
+Try the [berry row](../scripts/rowan.html). Start with the least paint that distinguishes ripe and unripe. Ask what can block the view, then which other message that new paint might cover. In the [recorded sequence](https://github.com/dlcksghl159/realism-lab/tree/main/studies/rowan/) a rim won on a clear still. A star survived leaf cover and a reduction to half size. Drawing it over the player's own tag cost six pixels. Moving the tag to the front preserved both signals. [A smaller view](../scripts/rowan.html#en/small) broke that answer again.
+
+Keep the old choice and check it at each step. Record the first condition under which it loses and the cost of the replacement. Borrow a constraint from another field, test it in the game's own task and state which decision it changed. This does not establish that reading a particular source was necessary.
+
 ## Decide whether a lead earns a test
 
 - **Find an existing exercise.** Search by the symptom and mechanism independently. Would it change the same decision for the same player, device and moment? If so, reuse it. A new language, title, engine or citation alone need not mean a new experiment.

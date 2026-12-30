@@ -15,6 +15,12 @@ Take an actual task, including how to find the game, change options, start, make
 
 Start with the player's own device, posture and sustained reach. Ask before moving equipment. Invite disabled players early, compensate their time and allow breaks. [A Korean rehabilitation team's account of adapting controls](https://www.gamegeneration.or.kr/article/d3b918b8-30ee-4ffb-8e43-dc15391b82e5) and [a player's account of switch placement in Japan](https://www.4gamer.net/games/999/G999905/20241209037/) offer different starting points. A developer holding a controller in one hand can find a broken path. That exercise cannot describe another person's fatigue, preferences or ability.
 
+## See the whole row
+
+If the player must compare several objects at a glance, try the task before pointing at any of them. Use an independent shape, count or text cue for the local state. Preserve the rest of the art. Offer the same information without a precise hover. Include the selected, unavailable and partly covered cases.
+
+Open [Berry Hill](../scripts/rowan.html#en/gray). Find all the ripe bushes in one pass. Change Color to Star. Select one, raise Leaf cover and reduce Image size. Can the player tell which one they chose **and** which are ripe? Try Read the row and the numbered buttons. If the positions become ambiguous, [give both marks space at the delivery size](pixels.md#keep-two-messages-on-one-object). Ask players to show what they understood. A gray copy only tests the information left after one conversion.
+
 ## When one stick does two jobs
 
 Try a tap to toggle between walking and aiming. While walking forward, tap Aim, sweep through diagonals without centering and tap back. Record the first accepted movement, peak camera excursion and whether a marker ever leaves the frame. A final angle of zero can hide a large detour.
