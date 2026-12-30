@@ -95,6 +95,25 @@ async function measure([w, zoom]) {
   const W = document.documentElement.clientWidth
   const errs = []
   if (document.body.scrollWidth > W + 1) errs.push('body')
+  // A word or period can wrap alone while every box still fits. Check the
+  // final two characters with the full stop in these short localized titles.
+  const title = document.querySelector('#title')
+  const glyph = document.createTreeWalker(title, NodeFilter.SHOW_TEXT)
+  const range = document.createRange()
+  const centers = []
+  while (glyph.nextNode()) {
+    const text = glyph.currentNode
+    for (let i = 0; i < text.length; i++) {
+      if (/[\s\u00ad]/u.test(text.data[i])) continue
+      range.setStart(text, i)
+      range.setEnd(text, i + 1)
+      const rect = [...range.getClientRects()].filter((r) => r.width).at(-1)
+      if (rect) centers.push(rect.y + rect.height / 2)
+    }
+  }
+  const tail = centers.slice(-3)
+  if (tail.length < 3 || Math.max(...tail) - Math.min(...tail) > parseFloat(getComputedStyle(title).lineHeight) * 0.5)
+    errs.push('orphan in the heading')
   const groups = [
     'header a,header label,.logo',
     '.eyebrow,#title,.intro p,.search,.suggestions',

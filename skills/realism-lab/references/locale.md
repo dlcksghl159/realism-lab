@@ -72,6 +72,12 @@ The tool subtracts an assumed reading time from the available interval. Negative
 
 When switching languages in place, preserve focus, the current object, media time, caption visibility and the chosen example. Test rapid consecutive requests and a switch while paused. Check the **active cue and its language** after the last request completes. A visible checkmark and a successful file fetch do not tell you what the player can read.
 
+## A title fits but the end breaks off
+
+Put the longest compound in a real control with its icon. Look for a lone letter, an isolated unit, an unexpected word break or punctuation on the next line. Count visible characters on the last line and inspect the actual breaks. Use shaped clusters and layout fragments. A rectangle enclosing all fragments can span two lines. Compare the shipped font and its fallback. Verify the image at play size.
+
+Try a shorter phrase and a discretionary break approved for that language. Test the two changes separately, including speech, copy and search. In [our German example](https://github.com/dlcksghl159/realism-lab/tree/main/studies/hud/headings/) the shorter title and the same title with a soft hyphen both wrapped in 39 of 156 layouts. Only the second kept the compound together at its intended boundary in every wrapped case. These counts apply to one fixture.
+
 ## Engine leads
 
 - In Godot inspect [translated messages and placeholders](https://docs.godotengine.org/en/stable/tutorials/i18n/internationalizing_games.html) and [pseudolocalization](https://docs.godotengine.org/en/4.8/tutorials/i18n/pseudolocalization.html).

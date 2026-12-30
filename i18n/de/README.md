@@ -22,7 +22,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/reed/index.de.html"><b>Reedlight&nbsp;spielen</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.de.html"><b>3D-Ansicht</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/prompts/de.html">90&nbsp;Prompts</a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/library/">1.000&nbsp;Forschungsnotizen</a>
+  <a href="https://dlcksghl159.github.io/realism-lab/library/de.html">1.000&nbsp;Forschungsnotizen</a>
 </p>
 
 [**Realism Lab**](https://dlcksghl159.github.io/realism-lab/index.de.html) ist ein freier Skill, mit dem dein Programmieragent **Grafik, Steuerung und Bedienung** deines 2D- oder 3D-Spiels verbessern kann. Regeln und Bildsprache bestimmst du. Verschwindet bei einer schnellen Drehung der Landeplatz aus dem Blick? Reagiert eine Taste zu spät? Spiele den Moment erneut durch und ändere jeweils nur ein Detail.
@@ -116,7 +116,7 @@ Pose, Licht und Kamera bleiben gleich. Zuerst zeigt ein neutrales Material die F
 
 ## Quellen und lokaler Start
 
-Die [1.000 Notizen](https://dlcksghl159.github.io/realism-lab/library/) verlinken Quellen in neun Sprachen, Übungen und Leitfäden. Sie geben an, welcher Teil ausgewertet wurde, etwa ein Ausschnitt der Untertitel. Unsere [eigenen Versuche](../../studies/) sind gesondert dokumentiert. Die Anweisungen im Skill, die ausführlichen Studien und die Bedienoberflächen der anderen acht Spiele sind auf Englisch. Du kannst dem Agenten Aufträge auf Deutsch geben.
+Die [1.000 Notizen](https://dlcksghl159.github.io/realism-lab/library/de.html) verlinken Quellen in neun Sprachen, Übungen und Leitfäden. Sie geben an, welcher Teil ausgewertet wurde, etwa ein Ausschnitt der Untertitel. Du kannst auf Deutsch suchen, den englischen Text nachlesen und einen Prompt für einen Test in deinem Spiel kopieren. Unsere [eigenen Versuche](../../studies/) sind gesondert dokumentiert. Die Anweisungen im Skill, die ausführlichen Studien und die Bedienoberflächen der anderen acht Spiele sind auf Englisch. Du kannst dem Agenten Aufträge auf Deutsch geben.
 
 Die Offline-Suche startest du im Ordner des Skills mit `python scripts/notes.py "foot sliding"`. Für alle Beispiele lädst du das vollständige Repository herunter und führst im Stammverzeichnis mit Python ab Version 3.10 folgenden Befehl aus.
 

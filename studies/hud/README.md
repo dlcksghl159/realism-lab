@@ -1,5 +1,7 @@
 # HUD Check
 
+[How a title can fit yet leave one letter alone](headings/) · [See the line breaks in three browsers](headings/#count-what-actually-broke)
+
 [Open the tool](https://dlcksghl159.github.io/realism-lab/hud/) · [한국어](https://dlcksghl159.github.io/realism-lab/hud/#ko) · [All nine languages](../../i18n/) · [Read the game study](../reed/field/) · [Measure in code](../../skills/realism-lab/references/hud.md#run-a-check-in-code)
 
 Drag a control away from a detail the player needs to see. Change frames. Did you just cover something else?

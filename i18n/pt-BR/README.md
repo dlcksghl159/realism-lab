@@ -22,7 +22,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/reed/index.pt-BR.html"><b>Jogar&nbsp;Reedlight</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.pt-BR.html"><b>Explorar&nbsp;em&nbsp;3D</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/prompts/pt-BR.html">90&nbsp;prompts</a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/library/">1.000&nbsp;notas&nbsp;de&nbsp;pesquisa</a>
+  <a href="https://dlcksghl159.github.io/realism-lab/library/pt-BR.html">1.000&nbsp;notas&nbsp;de&nbsp;pesquisa</a>
 </p>
 
 [**Realism Lab**](https://dlcksghl159.github.io/realism-lab/index.pt-BR.html) é uma skill de código aberto que ajuda seu agente de programação a aprimorar **os gráficos, os controles e a experiência de quem joga** em projetos 2D e 3D. Você define as regras e o estilo visual. Se o ponto de aterrissagem some numa curva ou um botão demora a responder, reproduza esse momento e teste uma mudança por vez.
@@ -116,7 +116,7 @@ Abra os arquivos HTML do [Stick Check](../../skills/realism-lab/scripts/stick.ht
 
 ## Pesquisa e execução local
 
-As [1.000 notas de pesquisa](https://dlcksghl159.github.io/realism-lab/library/) trazem links para fontes em nove idiomas, exercícios e guias. Cada nota informa o que foi consultado, como um trecho de legenda. Os [testes que realizamos](../../studies/) têm documentação própria. As instruções internas da skill, os estudos completos e as interfaces dos outros oito jogos estão em inglês. Você pode fazer os pedidos em português.
+As [1.000 notas de pesquisa](https://dlcksghl159.github.io/realism-lab/library/pt-BR.html) trazem links para fontes em nove idiomas, exercícios e guias. Pesquise em português, confira o texto em inglês e copie um pedido para testar a mudança no seu jogo. Cada nota informa o que foi consultado, como um trecho de legenda. Os [testes que realizamos](../../studies/) têm documentação própria. As instruções internas da skill, os estudos completos e as interfaces dos outros oito jogos estão em inglês. Você pode fazer os pedidos em português.
 
 Para pesquisar sem internet, rode `python scripts/notes.py "foot sliding"` na pasta da skill. Para testar todos os exemplos, baixe o repositório completo e execute o comando abaixo na raiz com o Python 3.10 ou posterior.
 

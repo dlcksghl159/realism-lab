@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CHECKS = (
     "tools/credits.py",
     "studies/discovery/analyze.py",
+    "studies/hud/headings/check.py",
     "studies/horizon/check.py",
     "studies/horizon/studios/check.py",
     "studies/horizon/access/check.py",
