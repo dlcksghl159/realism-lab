@@ -33,6 +33,14 @@ If two views move from side by side to stacked on a phone, refer to stable label
 3. Take a screenshot at each extreme. Inspect both outer overflow and inner clipping. A canvas can fit perfectly while its last line is clipped. Check world-space labels at the furthest playable camera. Include the frame while the controller hint or error banner is changing.
 4. Log the build, locale, fallback, font, display, safe area, UI scale, input and tested string keys. List actual locale reviews separately from simulated inputs.
 
+### Change the language while waiting for a result
+
+Try a photo or another action that finishes in the background. Hold its completion, open the language menu over the guide, complete the action, wait longer than the message lifetime and return. The result should appear once, in the active language, for its full visible duration. If the player already read part of it, preserve the remaining time. Check a second result replacing the first while the menu is open.
+
+Keep the decision under a stable ID. Resolve it for the current language on display. For a document or image the user is already exporting, freeze the language and data together when export starts. Reopen an old record and confirm that switching languages leaves its original data intact. Test a pointer selection followed by the next keyboard shortcut as well as an all-keyboard return to the opener.
+
+[Compare a moving target against the final labels](hud.md#check-the-shot-under-the-controls). The [Reedlight journal experiment](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/field#keep-the-photo-when-the-words-change) includes a delayed photo, switched export and older records.
+
 ## Check space and time separately
 
 A control can fit its box while its last letter drops onto another line. A caption can fit one line and still leave too little time to read. A third failure appears when two individually reasonable messages compete for the same second.

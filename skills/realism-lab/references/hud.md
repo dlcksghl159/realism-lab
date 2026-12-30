@@ -6,6 +6,41 @@ For action prompts, [tap once and compare with waiting](playtest.md#should-this-
 
 If labels must stay still during an action, try [separate camera margins for the actor and the moving part](camera.md#leave-different-space-for-different-parts). Check the screen again after the controls change size.
 
+## Check the shot under the controls
+
+Ask what the player needs to see to act. A clear menu can still cover a landing, a hand releasing an object or the last frame of an attack. Freeze the actual presented frame. Project a few landmarks through that camera. Include their visible radius. In top-left screen coordinates, use the same units for the view, disks and control rectangles.
+
+### Compare two layouts with local screenshots
+
+Open [HUD Check](../scripts/hud.html) in a browser, including offline. The language selector keeps the current measurements. Compare A and B on the landing and then on the wing. The same bar occupies both frames in each layout. The example uses the game's CSS measurements, with a diagram of the control on a clean capture.
+
+1. Load up to eight equal-size PNG, JPEG or WebP frames. Prefer screenshots taken with the UI layer off. A control already painted into an image will stay there. For your own captures the unit is one source pixel.
+2. Put a circle over the necessary detail on each frame. Enter the actual bounds for the control. X and Y are the left and top of the rectangle or the center of the circle. Optional artwork fills that rectangle, including transparent padding. Include a safety margin and try a corner, an extended pose and a repeated approach.
+3. Compare two positions. The suggestion tries to keep the current size clear of every circle and its margin by reserving squares around the circles. It writes the proposed position to B. Check diagonal alternatives by hand when the squares leave too little space. Review other controls and the new reach distance in play.
+4. Use PNG for the current view or the A/B sheet for every loaded frame. JSON stores the geometry and results without the images or filenames. To resume, choose the JSON in the image picker with the same frames in the same order. The tool checks dimensions, units and count. It cannot detect reordered images.
+
+[See a worked example and the report format](https://github.com/dlcksghl159/realism-lab/tree/main/studies/hud).
+
+### Run a check in code
+
+```js
+import { measureHud } from './scripts/landmarks.mjs'
+const view = [0, 0, 400, 300]
+const foot = [{ id: 'heel', x: 220, y: 206, radius: 9 }]
+const bar = [{ id: 'time', rect: [90, 210, 310, 248] }]
+const check = measureHud(view, foot, bar, 2)
+console.log(check.closest) // { target: 'heel', overlay: 'time', gap: -5 }
+console.log(check.clipped) // []
+```
+
+Move the left edge of the bar to 240. The nearest point is now a corner. Rerun the check and inspect the shortest gap in the actual frame. Keep a way to reach the time control with the same input. A positive gap leaves space, zero touches and a negative gap gives the shortest translation out of the individual rectangle. The optional last argument sets a warning distance including tangency. `blocked` includes every landmark and control pair at or inside that distance. `closest` is null if no pair exists. `clipped` lists disks extending beyond the viewport, independently of the warning distance.
+
+- Use a unique ID per landmark and a rectangle per control or visible line of text. Reuse the same overlay ID for multiple lines. The function retains the nearest line per landmark. A wide paragraph rectangle can flag empty space between lines. The visible part of each box is clipped to the viewport. Zero-area boxes are ignored.
+- Repeat at the most difficult poses with and without the temporary controls, after a language switch, with fallback fonts and at larger text sizes. A text box can touch a disk while all glyphs miss. Inspect the pixels and the motion around the flagged frame before moving anything.
+- Count each affected frame once. Record the pose, margins, display size, active font and whether controls were visible. Keep occlusion inside the scene, off-screen targets and coverage by the interface separate. A clear center does not ensure a readable silhouette.
+
+[See four matched frames and the measured gaps in Reedlight](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/field). For animated edges or exact strokes, inspect [a pair of masks](clarity.md#measure-a-gap-on-screen).
+
 ## Place one world marker
 
 Reserve the whole moving marker, including its arrow. For a disputed frame, compare [the actual shapes](clarity.md#measure-a-gap-on-screen) against the parcel, the face or the interaction target. Keep a separate count of frames with no guide.

@@ -25,7 +25,7 @@ Follow only the links needed. Match the project's units, handedness, update orde
 | A scene feels weightless or too clean | Establish scale and grounding. Move a light across one surface. | [Space and light](references/space.md) · [PBR and glTF](references/surface.md) · [Pouring liquids](references/pouring.md) · [Water and weather](references/environment.md) · [Reflections](references/mirror.md) |
 | The still looks good but motion breaks | Check a reversal, a change in distance and a newly revealed edge. | [Overlapping surfaces](references/layers.md) · [Geometry and LOD](references/geometry.md) · [Temporal artifacts](references/temporal.md) · [Measurement](references/evidence.md) |
 | A sprite jitters or a landing looks wrong | Follow one foot and a fixed ledge through a slow pan and resize. | [Pixel art and cameras](references/pixels.md) · [Movement](references/play.md#movement-and-collision) |
-| The view hides the goal or the menu traps focus | Repeat the return trip with the narrowest display and one input device at a time. | [Camera](references/camera.md) · [Lens and blur](references/optics.md) · [Scene readability](references/clarity.md) · [HUD](references/hud.md) · [Menus](references/menus.md) · [Localization](references/locale.md) |
+| The view hides the goal or the menu traps focus | Repeat the return trip with the narrowest display and one input device at a time. | [Camera](references/camera.md) · [Lens and blur](references/optics.md) · [Scene readability](references/clarity.md) · [HUD](references/hud.md) · [HUD Check](scripts/hud.html) · [Menus](references/menus.md) · [Localization](references/locale.md) |
 | A tap opens the wrong item | Check the visible region, candidate order, intended action on a gap and the pose at input. | [Picking and drag](references/selection.md) · [Visible IDs](references/visible.md) |
 | A player cannot reach an action or loses context | Trace the whole trip with their input, including failure, recovery and changing settings. | [Accessible play and switch input](references/access.md) |
 | Aiming drifts or zoom changes the turn | Trace a diagonal through each input layer and take a snapshot between two turns. | [First-person controls and zoom](references/look.md) · [Stick Check](scripts/stick.html) |
@@ -52,6 +52,8 @@ Follow only the links needed. Match the project's units, handedness, update orde
 5. Keep a fix that survives the comparison. Scope or revert your own experimental change if it causes a worse problem. Use original or cleared assets and retain their sources. When references are supplied, name the qualities to preserve and apply them to the requested scene.
 
 ## Use local tools when they answer the question
+
+When someone wants to browse examples or draft a request, [open the field guide](scripts/guide.html) in a browser. It works offline in nine languages. Its images illustrate a chapter. Use captures from the project for a decision.
 
 The [tool catalog](references/tools.md) lists optional scripts, dependencies and examples. Resolve paths from this skill directory, even when the game lives elsewhere. Use the project's environment and available captures. There is no setup, repository checkout or network requirement for the guides. Do not install globally, fetch assets or upload a project just to use this skill. If a tool is unavailable, use an engine view or a manual check and state its limits.
 
