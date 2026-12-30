@@ -143,9 +143,9 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P studies/
 python studies/ground/wheel_data.py --renders .local/ground/wheel
 python studies/ground/media.py
 python studies/ground/cut.py
-python studies/ground/verify_media.py --sources
+python studies/ground/verify_media.py --sources --master .local/ground/first-contact.mp4
 ```
 
-The final check decodes all four videos. Each half of the two player clips is compared with its intended source and immediate temporal neighbors at reduced resolution. Checksums identify the exact published binaries. To record your own [media inventory](snapshot/media.json) after rendering on another setup, use `--record` in a separate checkout.
+The editor saves the 1600 × 900 cut under `.local/ground/`. It leaves the [published 720p copy](../web-film/) in place. The final check decodes the full-size cut, the published film and both player clips. Each half of the two player clips is compared with its intended source and immediate temporal neighbors at reduced resolution. Checksums identify the exact published binaries. To record your own [media inventory](snapshot/media.json) after rendering on another setup, use `--record` in a separate checkout.
 
 Keep scene material, layout and render changes separate from the signed distance measurement. For a moving character use [planted markers relative to the support](../../skills/realism-lab/references/contact.md). For an animated or deforming prop, re-evaluate the relevant geometry each time its internal pose changes.

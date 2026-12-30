@@ -70,7 +70,7 @@ def encode():
     )
 
 
-def verify():
+def verify(size=(1280, 720)):
     b = OUTPUT.read_bytes()
     assert b[4:8] == b"ftyp" and 0 < b.index(b"moov") < b.index(b"mdat")
     assert len(b) < 23_000_000
@@ -90,7 +90,7 @@ def verify():
     )
     (stream,) = info["streams"]
     assert stream["codec_name"] == "h264" and stream["pix_fmt"] == "yuv420p"
-    assert (stream["width"], stream["height"]) == (1920, 1080)
+    assert (stream["width"], stream["height"]) == size
     assert stream["color_space"] == "bt709" and stream["avg_frame_rate"] == "30/1"
     assert int(stream["nb_read_frames"]) == 420 and float(stream["duration"]) == 14
     frames = sp.check_output(
@@ -120,6 +120,7 @@ def verify():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--encode", action="store_true")
-    if parser.parse_args().encode:
+    rebuild = parser.parse_args().encode
+    if rebuild:
         encode()
-    verify()
+    verify((1920, 1080) if rebuild else (1280, 720))

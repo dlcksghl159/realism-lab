@@ -3,8 +3,8 @@ const all = (s) => Array.from(document.querySelectorAll(s))
 const media = 'media/moon/'
 const repo = 'https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/'
 const clips = {
-  film: { src: 'moonwinder', offset: 3.2, end: 36.8, mb: 25 },
-  run: { src: 'run', offset: 0, end: 29, mb: 17.1 },
+  film: { src: 'moonwinder', offset: 3.2, end: 36.8, mb: 18.8 },
+  run: { src: 'run', offset: 0, end: 29, mb: 12.5 },
 }
 function pressed(selector, key, value) {
   for (const b of all(selector)) b.setAttribute('aria-pressed', String(b.dataset[key] === value))
@@ -16,12 +16,14 @@ function cutPlayer() {
   let current = 'film',
     serial = 0,
     seek = null
-  let started = false
+  let started = false,
+    resume = false,
+    cancelPlacement = () => {}
   function start() {
     const id = serial
     status.textContent = ''
     v.play().catch((e) => {
-      if (id === serial && e.name !== 'AbortError') {
+      if (id === serial && !v.error && e.name !== 'AbortError') {
         v.controls = true
         trigger.hidden = true
         status.textContent = 'Press Play in the video controls or open the MP4.'
@@ -33,7 +35,9 @@ function cutPlayer() {
     const from = clips[current],
       next = clips[to]
     const time = seek ?? v.currentTime
-    const playing = !v.paused && !v.ended
+    const playing = resume || (!v.paused && !v.ended)
+    cancelPlacement()
+    resume = playing
     const id = ++serial
     const captions = entering ? null : v.textTracks[0]?.mode
     current = to
@@ -50,23 +54,59 @@ function cutPlayer() {
     if (captions) track.track.mode = captions
     seek = started ? Math.min(next.end - 1 / 30, Math.max(0, time - from.offset + next.offset)) : null
     v.preload = started ? 'auto' : 'none'
-    const here = () => {
-      if (id !== serial) return
-      if (captions) track.track.mode = captions
-      if (seek !== null) {
-        v.currentTime = seek
-        seek = null
-      }
+    const ticket = new AbortController()
+    const once = { signal: ticket.signal, once: true }
+    let callback, timer
+    cancelPlacement = () => {
+      if (ticket.signal.aborted) return
+      ticket.abort()
+      clearTimeout(timer)
+      if (callback !== undefined) v.cancelVideoFrameCallback?.(callback)
+      seek = null
+      resume = false
     }
-    v.addEventListener('loadedmetadata', here, { once: true })
+    const place = () => {
+      if (id !== serial || ticket.signal.aborted) return
+      if (v.seeking) return cancelPlacement()
+      const target = seek
+      const restart = resume
+      cancelPlacement()
+      if (target > 0) v.currentTime = target
+      if (restart) start()
+    }
+    v.addEventListener(
+      'loadedmetadata',
+      () => {
+        if (captions) track.track.mode = captions
+        if (seek === null || seek === 0) return place()
+        // Some players report the requested time before presenting frame zero,
+        // then complete the first seek there. Wait for that initial frame.
+        if (v.requestVideoFrameCallback) callback = v.requestVideoFrameCallback(place)
+        const fallback = () => {
+          timer ??= setTimeout(place, 220)
+        }
+        if (v.readyState >= 2) fallback()
+        else {
+          v.addEventListener('loadeddata', fallback, once)
+          v.addEventListener('canplay', fallback, once)
+        }
+        // A manual scrub takes priority over an automatic cut.
+        v.addEventListener('seeking', cancelPlacement, once)
+      },
+      once,
+    )
     if (started) v.load()
-    if (playing) start()
     $('#downloadFilm').href = url + '.mp4'
-    $('#duration').textContent = 'In-engine capture · 1080p · ' + next.mb + ' MB'
+    $('#originalFilm').href =
+      'https://raw.githubusercontent.com/dlcksghl159/realism-lab/75e90c373e60fe988780a0ccdd86c3f990fe6fc5/docs/' +
+      url +
+      '.mp4'
+    $('#duration').textContent = 'In-engine capture · 720p · ' + next.mb + ' MB'
     trigger.setAttribute('aria-label', to === 'run' ? 'Start gameplay' : 'Start the short film')
     status.textContent = ''
   }
   v.addEventListener('error', () => {
+    cancelPlacement()
     trigger.hidden = true
     status.textContent = 'Video unavailable here. Use Save MP4 or watch the 3D replay.'
   })

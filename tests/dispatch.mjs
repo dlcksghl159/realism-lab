@@ -190,10 +190,10 @@ try {
   })
   // WebKit on Windows reports the dimensions at first presentation.
   // The coded dimensions are checked independently in studies/route/video.py.
-  if (engine === 'webkit' && process.platform === 'win32' && track[0] !== 1920) {
+  if (engine === 'webkit' && process.platform === 'win32' && track[0] !== 1280) {
     assert.deepEqual(track.slice(0, 2), track.slice(4))
     assert(Math.abs(track[0] / track[1] - 16 / 9) < 0.01)
-  } else assert.deepEqual(track.slice(0, 2), [1920, 1080])
+  } else assert.deepEqual(track.slice(0, 2), [1280, 720])
   assert(Math.abs(track[2] - 23) < 0.05)
   assert.equal(track[3], 9)
   const sizes = [

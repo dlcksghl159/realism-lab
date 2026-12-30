@@ -108,12 +108,18 @@ async function movies() {
       name = run ? 'run' : 'moonwinder'
     assert.equal(await q('[data-cut][aria-pressed=true]').getAttribute('data-cut'), cut)
     assert.equal(await q('#downloadFilm').getAttribute('href'), 'media/moon/' + name + '.mp4')
+    assert.equal(
+      await q('#originalFilm').getAttribute('href'),
+      'https://raw.githubusercontent.com/dlcksghl159/realism-lab/75e90c373e60fe988780a0ccdd86c3f990fe6fc5/docs/media/moon/' +
+        name +
+        '.mp4',
+    )
     assert.equal(await v.getAttribute('src'), 'media/moon/' + name + '.mp4')
     assert.equal(await q('track').getAttribute('src'), 'media/moon/' + name + '.vtt')
     const [, , cc, w, h, duration] = await snap()
     assert.equal(cc, mode)
     if (engine === 'webkit') assert(w >= 320 && Math.abs(w / h - 16 / 9) < 0.01, [w, h])
-    else assert.deepEqual([w, h], [1920, 1080])
+    else assert.deepEqual([w, h], [1280, 720])
     assert(Math.abs(duration - (run ? 29 : 36.8)) < 0.05, duration)
     if (mode === 'showing')
       await p.waitForFunction(
@@ -156,6 +162,49 @@ async function movies() {
   await settled(0)
   await cut('film')
   await settled(3.2)
+  // Two quick changes retain the pending input time. An old callback must
+  // never move the most recent source after either a cut or a manual seek.
+  await jump(14.2)
+  await p.evaluate(() => {
+    document.querySelector('[data-cut=run]').click()
+    document.querySelector('[data-cut=film]').click()
+  })
+  await settled(14.2)
+  await check('film')
+  // Simulate a suspended presentation callback, with the real video still
+  // decoding. Allow the first frame to settle before seeking manually.
+  await v.evaluate((el) => {
+    el.requestVideoFrameCallback = () => 0
+    el.cancelVideoFrameCallback = () => {}
+  })
+  await cut('run')
+  await settled(11)
+  await check('run')
+  await cut('film')
+  await settled(14.2)
+  // A scrub made during the fallback window should still be there after
+  // the placement timer would have fired. Retain real media events.
+  await v.evaluate((el) => {
+    el.addEventListener(
+      'canplay',
+      () => {
+        setTimeout(() => {
+          el.currentTime = 8.5
+        }, 105)
+      },
+      { once: true },
+    )
+  })
+  await cut('run')
+  await settled(8.5)
+  await p.waitForTimeout(350)
+  assert(Math.abs((await snap())[0] - 8.5) < 0.1)
+  await cut('film')
+  await settled(11.7)
+  await v.evaluate((el) => {
+    delete el.requestVideoFrameCallback
+    delete el.cancelVideoFrameCallback
+  })
   await jump(35.7)
   await cut('run')
   await settled(29 - 1 / 30)
@@ -337,7 +386,6 @@ async function fallback() {
   p = await tab({}, true)
   await p.route('**/drops.json', (r) => r.abort())
   await p.route('**/mirror-coat.webp', (r) => r.abort())
-  await p.route('**/moonwinder.mp4', (r) => r.abort())
   await p.goto(base.href + '#keys', { waitUntil: 'domcontentloaded' })
   await p.waitForSelector('#keys[open]')
   await p.locator('[data-pair=mirror]').click()
@@ -345,8 +393,18 @@ async function fallback() {
   assert(await p.locator('[data-pair=focus][aria-pressed=true]').isVisible())
   assert(await p.locator('#dataNote a').first().isVisible())
   assert(await p.locator('#try').isHidden())
-  await p.locator('#watch').click()
-  await p.waitForFunction(() => document.querySelector('#videoNote').textContent.includes('MP4'))
+  // Some native media backends bypass Playwright request interception.
+  // Supply actual undecodable bytes and keep the recovery links intact.
+  await p.locator('#player').evaluate((el) => {
+    el.src = URL.createObjectURL(new Blob(['broken'], { type: 'video/mp4' }))
+    document.querySelector('#watch').click()
+  })
+  await p.waitForFunction(
+    () =>
+      !!document.querySelector('#player').error &&
+      document.querySelector('#videoNote').textContent.includes('Save MP4'),
+  )
+  assert(await p.locator('#originalFilm').isVisible())
   assert(await p.locator('#downloadFilm').isVisible())
   await p.close()
 }

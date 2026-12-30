@@ -1,4 +1,4 @@
-"""Build two 18-second silent explainers from the original matched 30 Hz Cycles images."""
+"""Build the 18-second silent master from the original matched 30 Hz Cycles images."""
 
 import argparse
 import json
@@ -6,7 +6,7 @@ import math
 import sys
 from PIL import Image, ImageDraw
 from grid import ROOT, SNAPSHOT, CACHE
-from media import MEDIA, RESAMPLE, encode, shot
+from media import RESAMPLE, encode, shot
 
 sys.path.insert(0, str(ROOT / "studies" / "motion"))
 from titles import SIZE, type_at
@@ -188,5 +188,6 @@ if __name__ == "__main__":
             out.paste(frame.resize((640, 360), RESAMPLE), (step % 2 * 640, step // 2 * 360))
         out.save(CACHE / "cut.jpg", quality=94)
     else:
-        dest = MEDIA / "first-contact.mp4"
+        dest = CACHE / "first-contact.mp4"
         encode(dest, SIZE, 540, stream(), 30, 16)
+        print("Saved full-size cut to", dest)

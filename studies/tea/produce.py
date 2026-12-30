@@ -135,10 +135,11 @@ def expected(build, movie):
                 files[SITE / path] = row["sha256"]
         files[GLB] = json.loads((HERE / "service.json").read_bytes())["sha256"]
     if movie:
-        reference = ROOT / "docs/teahouse/yuja.mp4"
-        files[LAB / "movie/yuja.mp4"] = hashlib.sha256(
-            reference.read_bytes()
-        ).hexdigest()
+        # This driver rebuilds the 1080p60 edition. The site now streams 720p60.
+        # See studies/web-film/editions.tsv and the v0.19.0 Yuja download.
+        files[LAB / "movie/yuja.mp4"] = (
+            "4ed8bdd924b53e337d4570e2ab8f2fc3d3e6f776e377e8562a2f701990434df0"
+        )
     return files
 
 

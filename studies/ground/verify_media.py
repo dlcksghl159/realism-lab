@@ -12,7 +12,7 @@ SITE = ROOT / "docs" / "media" / "ground"
 MOVIES = {
     "track.mp4": (1920, 540, 91),
     "contact.mp4": (1920, 540, 91),
-    "first-contact.mp4": (1600, 900, 540),
+    "first-contact.mp4": (1280, 720, 540),
 }
 FILES = set(MOVIES) | {
     "shapes.bin",
@@ -148,7 +148,15 @@ def main():
         action="store_true",
         help="Write the public checksums after decoding and verification",
     )
+    p.add_argument(
+        "--master", type=Path, help="Also check the full-size cut using FFmpeg and ffprobe"
+    )
     a = p.parse_args()
+    if a.master:
+        verify_file(a.master)
+        for _ in frames(a.master, 1600, 900, 540):
+            pass
+        print("Decoded 540 frames from the full-size cut.")
     actual = {f.name: verify_file(f) for f in sorted(SITE.iterdir()) if f.is_file()}
     assert set(actual) == FILES
     path = SNAPSHOT / "media.json"

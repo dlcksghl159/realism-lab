@@ -122,7 +122,7 @@ def encode():
     sp.run(src + audio + opts + ["-pass", "2"] + tail, check=True)
 
 
-def verify(path):
+def verify(path, size=(1920, 1080)):
     data = path.read_bytes()
     assert data[4:8] == b"ftyp" and 0 < data.index(b"moov") < data.index(b"mdat")
     assert len(data) < 23_000_000
@@ -142,7 +142,7 @@ def verify(path):
     )
     video, audio = info["streams"]
     assert video["codec_name"] == "h264" and video["pix_fmt"] == "yuv420p"
-    assert (video["width"], video["height"]) == (1920, 1080)
+    assert (video["width"], video["height"]) == size
     assert video["color_space"] == "bt709" and video["avg_frame_rate"] == "30/1"
     assert int(video["nb_read_frames"]) == 690 and float(video["duration"]) == 23
     assert (audio["codec_name"], audio["channels"], audio["sample_rate"]) == (
@@ -191,4 +191,4 @@ if __name__ == "__main__":
     if opts.encode:
         assert opts.file == OUTPUT
         encode()
-    verify(opts.file)
+    verify(opts.file, (1280, 720) if opts.file == OUTPUT and not opts.encode else (1920, 1080))
