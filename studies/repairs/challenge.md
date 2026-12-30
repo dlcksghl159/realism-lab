@@ -1,0 +1,9 @@
+# Can a pass hide a wrong picture?
+
+All 36 solutions passed the published checks after submission. Before writing a harder project, look for counterexamples to the claim that **every submitted program solves its request**. This is an additional test of coverage. It will never replace the primary scores or decide an effect.
+
+Three more independent readers receive the same public request, example and starter as solvers for one group of three cases each. No solutions, reference, judges, treatment, scores, research archive or other readers. Each can run offline code. They can create up to two new named checks per case. Keep empty slots. No repeats if the check does not apply. They supply their own expected results and explain the link to the brief. Any ambiguity stays visible. Keep language and mechanics intact. Small concrete boundary cases, changes of configuration and properties derived from independent geometry are preferred over huge random runs. Do not select checks by trying them against any solution. This is a purposive stress test.
+
+Before scoring, review the proposed inputs, expectations and independence. Reject rules that do not follow from the request. Preserve rejected ideas with reasons. Freeze accepted checks on GitHub. Then run the unchanged programs including the original references. Report success or failure by check and program and include any failure of the original references. Audit any disagreement against an independent calculation or competing interpretation. Show both regular and extra scores. A mistake in the extra validator never changes the original record.
+
+For the next full experiment, design a new problem that requires locating an observable effect in a working game. Decide what evidence will guide a change and who will validate the trials before evaluating another treatment.
