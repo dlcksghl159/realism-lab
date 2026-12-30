@@ -1,6 +1,7 @@
 /** Compare a constrained HUD placement with enumeration of every possible center. */
 import assert from 'node:assert/strict'
-import { slot, measureHud } from '../skills/realism-lab/scripts/marker.mjs'
+import { slot } from '../skills/realism-lab/scripts/marker.mjs'
+import { measureHud } from '../skills/realism-lab/scripts/landmarks.mjs'
 
 const s = [0, 0, 8, 8]
 assert.deepEqual(slot(s, [7, 0], [4, 4]), [4, 4])

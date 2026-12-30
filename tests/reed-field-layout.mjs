@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
 import { engine, openBrowser } from './engines.mjs'
-import { measureHud } from '../skills/realism-lab/scripts/marker.mjs'
+import { measureHud } from '../skills/realism-lab/scripts/landmarks.mjs'
 import { sizes } from './reed-viewports.mjs'
 import { assignments, outcomes } from '../web/reed/requests.mjs'
 

@@ -1,7 +1,7 @@
 /** Test the actual camera, authored translations and migrated journal in a
  * disposable browser context. The controller, old records and delays are fixtures. */
 import assert from 'node:assert/strict'
-import { measureHud } from '../skills/realism-lab/scripts/marker.mjs'
+import { measureHud } from '../skills/realism-lab/scripts/landmarks.mjs'
 import { mkdir, readFile } from 'node:fs/promises'
 import { engine, openBrowser } from './engines.mjs'
 import { assignments, outcomes, verdict } from '../web/reed/requests.mjs'

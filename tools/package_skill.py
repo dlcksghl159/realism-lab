@@ -131,6 +131,7 @@ CONTENTS = (
     "scripts/lead.mjs",
     "scripts/light_match.py",
     "scripts/marker.mjs",
+    "scripts/landmarks.mjs",
     "scripts/periodic.mjs",
     "scripts/pixelgrid.mjs",
     "scripts/conform.mjs",

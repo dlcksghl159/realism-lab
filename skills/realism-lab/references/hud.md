@@ -11,7 +11,7 @@ If labels must stay still during an action, try [separate camera margins for the
 Ask what the player needs to see to act. A clear menu can still cover a landing, a hand releasing an object or the last frame of an attack. Freeze the actual presented frame. Project a few landmarks through that camera. Include their visible radius. In top-left screen coordinates, use the same units for the view, disks and control rectangles.
 
 ```js
-import { measureHud } from './scripts/marker.mjs'
+import { measureHud } from './scripts/landmarks.mjs'
 const view = [0, 0, 400, 300]
 const foot = [{ id: 'heel', x: 220, y: 206, radius: 9 }]
 const bar = [{ id: 'time', rect: [90, 210, 310, 248] }]
