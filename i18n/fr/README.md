@@ -90,7 +90,7 @@ La pose, la lumière et la caméra restent fixes. Un matériau neutre permet d�
 
 **Où sont passées les diagonales ?** Dans [Stick Check](https://dlcksghl159.github.io/realism-lab/look/), choisissez **Compare fine aim**. Pour un petit cercle décrit au stick, une zone morte par axe a neutralisé 12 directions sur 360. Une zone circulaire a préservé les 360 directions. Appliquée deux fois, elle les a toutes neutralisées. [Refaire le test](../../studies/look/).
 
-[**Déplacez la barre de temps**](https://dlcksghl159.github.io/realism-lab/hud/#fr) pour voir où les pattes touchent la branche. Passez à l’autre image. Le bout de l’aile reste-t-il visible ? Vous pouvez [comparer deux dispositions sur vos propres captures](../../studies/hud/) et enregistrer le résultat.
+[**Déplacez la barre de temps**](https://dlcksghl159.github.io/realism-lab/hud/#fr) pour voir où les pattes touchent la branche. Passez à l’autre image. Le bout de l’aile reste-t-il visible ? Vous pouvez [comparer deux dispositions sur vos propres captures](../../studies/hud/) et enregistrer le résultat. [Voir la comparaison · 20 s](https://dlcksghl159.github.io/realism-lab/hud/hud.fr.mp4)
 
 Ouvrez les fichiers HTML [Stick Check](../../skills/realism-lab/scripts/stick.html), [HUD Check](../../skills/realism-lab/scripts/hud.html) et [Frame Check](../../skills/realism-lab/scripts/frame.html) fournis avec le skill. Ils fonctionnent hors ligne. Les relevés de commandes et les captures d’écran restent dans l’onglet. Les jeux, les films et les modèles sont distribués séparément.
 

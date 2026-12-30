@@ -153,6 +153,9 @@ class Editions(unittest.TestCase):
                 self.assertEqual(body.count(hud), 1)
                 self.assertEqual(links((ROOT / "i18n/README.md").read_text(encoding="utf8")).count(hud), 1)
                 body = [SITE + "hud/" if href == hud else href for href in body]
+                clip = SITE + f"hud/hud{suffix}.mp4"
+                self.assertEqual(body.count(clip), 1)
+                body = [SITE + "hud/hud.mp4" if href == clip else href for href in body]
                 web = SITE + "prompts/" + ("" if tag == "en" else tag + ".html")
                 self.assertEqual(body.count(web), 1)
                 body = [SITE + "prompts/" if href == web else href for href in body]
@@ -292,6 +295,31 @@ class Editions(unittest.TestCase):
                     else:
                         self.assertIn(f'<a id="{path.fragment}"></a>', doc)
 
+    def test_hud_tours(self):
+        index = links((ROOT / "i18n/README.md").read_text(encoding="utf8"))
+        study = ROOT / "studies/hud"
+        details = links((study / "README.md").read_text(encoding="utf8"))
+        titles = json.loads((study / "titles.json").read_text(encoding="utf8"))
+        self.assertEqual(set(titles), set(CAPTIONS))
+        distinct = set()
+        files = set()
+        for tag in CAPTIONS:
+            with self.subTest(tag=tag):
+                self.assertEqual(len(titles[tag]), 2)
+                self.assertTrue(all(text.strip() for text in titles[tag]))
+                suffix = "" if tag == "en" else "." + tag
+                name = f"hud{suffix}.mp4"
+                files.add(name)
+                for source in [index, details]:
+                    self.assertEqual(source.count(SITE + "hud/" + name), 1)
+                data = (ROOT / "docs/hud" / name).read_bytes()
+                self.assertEqual(data[4:8], b"ftyp")
+                self.assertLess(data.index(b"moov"), data.index(b"mdat"))
+                self.assertIn(b"avc1", data[:data.index(b"mdat")])
+                distinct.add(hashlib.sha256(data).digest())
+        self.assertEqual(len(distinct), len(titles))
+        self.assertEqual(files, {p.name for p in (ROOT / "docs/hud").glob("*.mp4")})
+
     def test_downloads(self):
         spec = spec_from_file_location("package_reed", ROOT / "tools/package_reed.py")
         module = module_from_spec(spec)
@@ -312,6 +340,8 @@ class Editions(unittest.TestCase):
                     "reedlight-captions.zip",
                     "stick-check.html",
                     "hud-check.html",
+                    "hud.mp4",
+                    *(f"hud.{tag}.mp4" for tag in CAPTIONS if tag != "en"),
                 },
             )
             for name, value in digests.items():

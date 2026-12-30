@@ -90,7 +90,7 @@ $realism-lab 빠르게 방향을 틀면 다음 지붕이 안 보여. 점프 규�
 
 **대각선 입력이 왜 사라질까요?** [Stick Check](https://dlcksghl159.github.io/realism-lab/look/)에서 **Compare fine aim**을 누르세요. 스틱을 작은 원으로 돌리는 테스트에서 축마다 데드존을 따로 적용하면 360방향 중 12방향이 사라졌습니다. 원형 데드존을 한 번 적용하면 모두 남았지만, 두 번 적용하면 전부 사라졌습니다. [같은 입력으로 재현하기](../../studies/look/)
 
-[**시간 막대를 직접 옮겨 보세요.**](https://dlcksghl159.github.io/realism-lab/hud/#ko) 물총새 발이 가지에 닿는 순간이 잘 보이나요? 이번에는 날개 끝도 보이는지 확인하세요. [내 게임 화면으로 두 배치를 비교](../../studies/hud/)하고 결과를 이미지로 저장할 수도 있습니다.
+[**시간 막대를 직접 옮겨 보세요.**](https://dlcksghl159.github.io/realism-lab/hud/#ko) 물총새 발이 가지에 닿는 순간이 잘 보이나요? 이번에는 날개 끝도 보이는지 확인하세요. [내 게임 화면으로 두 배치를 비교](../../studies/hud/)하고 결과를 이미지로 저장할 수도 있습니다. [20초 비교 영상 보기](https://dlcksghl159.github.io/realism-lab/hud/hud.ko.mp4)
 
 스킬에 들어 있는 [Stick Check](../../skills/realism-lab/scripts/stick.html), [HUD Check](../../skills/realism-lab/scripts/hud.html)와 [Frame Check](../../skills/realism-lab/scripts/frame.html)는 HTML 파일을 직접 열어 오프라인으로 쓸 수 있습니다. 입력 기록과 화면 캡처는 브라우저 탭 안에서만 처리합니다. 게임·영상·모델은 별도로 제공합니다.
 

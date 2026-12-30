@@ -37,7 +37,7 @@ def about(release, rev, digest):
 
 An agent skill for game graphics, controls and player experience in 2D and 3D. This branch contains the installable files for [{release}]({BASE}/releases/tag/{release}).
 
-[Read the skill](skills/realism-lab/SKILL.md) · [Play the examples](https://dlcksghl159.github.io/realism-lab/) · [Installation and other agents]({BASE}#install) · [Full source]({BASE}/tree/{rev})
+[Read the skill](skills/realism-lab/SKILL.md) · [Compare two layouts](https://dlcksghl159.github.io/realism-lab/hud/) · [Play the examples](https://dlcksghl159.github.io/realism-lab/) · [Installation and other agents]({BASE}#install) · [Full source]({BASE}/tree/{rev})
 
 In Codex, paste the following request.
 

@@ -94,7 +94,9 @@ The head, light and camera stay put across these views. First give the bird a ne
 
 [Open Stick Check](https://dlcksghl159.github.io/realism-lab/look/) and choose **Compare fine aim**. One short circle lost 12 of 360 directions under a separate dead zone on each axis. A single circular mapping kept all 360. Running it twice silenced the entire circle. [Repeat the test in your engine](studies/look/) with the [JavaScript, GDScript and C# examples](skills/realism-lab/references/look.md).
 
-[**Move the time bar**](https://dlcksghl159.github.io/realism-lab/hud/) until you can see where the feet meet the branch. Switch to the wingtip. Does the same position work? [Try two placements on your own screenshots](studies/hud/) and export a comparison.
+### Can you see the landing?
+
+[**Move the time bar**](https://dlcksghl159.github.io/realism-lab/hud/) until you can see where the feet meet the branch. Switch to the wingtip. Does the same position work? [Try two placements on your own screenshots](studies/hud/) and export the result. [Watch the comparison · 20 s](https://dlcksghl159.github.io/realism-lab/hud/hud.mp4)
 
 [Stick Check](skills/realism-lab/scripts/stick.html), [HUD Check](skills/realism-lab/scripts/hud.html) and [Frame Check](skills/realism-lab/scripts/frame.html) come with the skill. Open any of the three HTML files locally. Your input traces and screenshots stay in the tab.
 

@@ -58,7 +58,7 @@ const bundle = await build({
 const js = bundle.outputFiles[0].text
 const css = await read('hud/hud.css')
 const license =
-  'Built by web/build-hud.mjs. Reedlight examples CC BY 4.0 by Realism Lab contributors.\nhttps://github.com/dlcksghl159/realism-lab\n' +
+  'Built by web/build-hud.mjs. Reedlight examples CC BY 4.0 by Realism Lab contributors.\nhttps://creativecommons.org/licenses/by/4.0/\nhttps://github.com/dlcksghl159/realism-lab\n' +
   (await read('../LICENSE')).trim()
 const html = source
   .replace('<html lang="en">', (s) => s + '\n<!-- ' + license + '\n-->')

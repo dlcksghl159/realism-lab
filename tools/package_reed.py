@@ -52,6 +52,14 @@ def package(dest, scene=None):
     }
     sources["stick-check.html"] = ROOT / "docs/look/index.html"
     sources["hud-check.html"] = ROOT / "docs/hud/index.html"
+    titles = json.loads((ROOT / "studies/hud/titles.json").read_text(encoding="utf8"))
+    editions = json.loads((ROOT / "web/reed/editions.json").read_text(encoding="utf8"))
+    if set(titles) != set(editions):
+        raise ValueError("HUD Check movies and Reedlight languages differ")
+    for tag in editions:
+        suffix = "" if tag == "en" else "." + tag
+        name = f"hud{suffix}.mp4"
+        sources[name] = ROOT / "docs/hud" / name
     if scene is not None:
         if scene.name != "Reedlight.blend" or not scene.is_file():
             raise ValueError(

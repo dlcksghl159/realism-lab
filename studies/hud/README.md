@@ -6,7 +6,7 @@ Drag a control away from a detail the player needs to see. Change frames. Did yo
 
 [![Two placements of the time bar on the same landing and wingbeat. Both details are obscured in A and visible in B.](compare.en.webp)](https://dlcksghl159.github.io/realism-lab/hud/)
 
-[View the same sheet in Korean](compare.ko.webp)
+[View the same sheet in Korean](compare.ko.webp) · [Watch the 20-second comparison](#watch-the-20-second-comparison)
 
 ## Start with the feet
 
@@ -73,3 +73,24 @@ From a checkout with the locked Node dependencies and Playwright browsers instal
 - [Placement tests](../../tests/hud-suggest.mjs) exercise exact contact, clipped disks, a full-screen panel and 5,000 generated problems. The conservative solver returned 2,906 checked placements and 2,094 cases to inspect manually.
 - [Browser tests](../../tests/hud.mjs) run against both the hosted and local files. They cover nine languages, text at 133% and 200%, keyboard edits, touch, canceled drags, failed imports, local artwork, PNGs and replay with altered verdicts. Repeat with `LAB_ENGINE=firefox` and `LAB_ENGINE=webkit`.
 - The scripts and original controls use the [MIT license](../../LICENSE). The two original Reedlight frames and comparison sheets are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by Realism Lab contributors.
+
+## Watch the 20-second comparison
+
+[English](https://dlcksghl159.github.io/realism-lab/hud/hud.mp4) · [한국어](https://dlcksghl159.github.io/realism-lab/hud/hud.ko.mp4) · [日本語](https://dlcksghl159.github.io/realism-lab/hud/hud.ja.mp4) · [简体中文](https://dlcksghl159.github.io/realism-lab/hud/hud.zh-Hans.mp4) · [繁體中文](https://dlcksghl159.github.io/realism-lab/hud/hud.zh-Hant.mp4) · [Español](https://dlcksghl159.github.io/realism-lab/hud/hud.es.mp4) · [Português (Brasil)](https://dlcksghl159.github.io/realism-lab/hud/hud.pt-BR.mp4) · [Deutsch](https://dlcksghl159.github.io/realism-lab/hud/hud.de.mp4) · [Français](https://dlcksghl159.github.io/realism-lab/hud/hud.fr.mp4)
+
+- **0–5.2 s** · The bird slows down as it reaches for the branch. In the paused game, the bar in A crosses the circle around its toes by 11.41 CSS px.
+- **5.2–15 s** · The same pose opens in HUD Check. Select B to leave 10.65 px. Change frames. At the wingtip, A overlaps by 4.88 px and B clears by 51.21 px. Switch back to the feet.
+- **15–20 s** · The game shows B at the same instant, 9.741 s. The feet stay visible as the wing folds.
+
+The [recorder](tour.mjs) visits the game and the tool in each language. It checks the bar bounds and the displayed gaps before recording. The moving shots come from the 3D scene at 1920 × 1080. The paused views use the actual interface in a 667 × 375 viewport, recorded at 3× and scaled to the movie. The tool uses 1280 × 720 at 1.5×. It shows a diagram of the control. The [edit](edit.mjs) adds titles, rings, readings and a pointer at the click coordinates. The slow motion illustrates contact. It cannot establish the game's frame rate or input latency.
+
+With the local server still running, use Chromium and FFmpeg with libx264 to reproduce a cut. The default uses software WebGL. Set `LAB_GPU=1` for the Windows D3D11 run. Choose a machine with the fonts for the requested scripts. These silent films use original game footage and are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by Realism Lab contributors.
+
+```sh
+node studies/hud/tour.mjs ko
+python -S studies/hud/check_tour.py ko
+```
+
+Omit `ko` for all nine editions. Add `--preview` to the recorder for 18 stills per edition. A complete run also writes the stills to `.local/hud-tour/`. Use `--reuse` to share the same locally rendered 180 motion frames between cuts while the scene and shot times stay unchanged. The [checker](check_tour.py) decodes all 600 frames and compares the 18 selected frames to the stills. Its `--published` flag also checks the copy in `docs/hud/`. GPU output and font rasterization can differ across systems.
+
+The nine published 1080p files total 47,459,714 bytes. At 30 frames per second, each has 600 decoded frames. Across 18 samples in each edition, mean SSIM ranged from 0.99450 to 0.99461 against the corresponding 4:2:0 reference frames. The lowest sample was 0.98292 on frame 60 in Simplified Chinese. This checks encoding fidelity on a sample. It does not assess readability or translation quality.
