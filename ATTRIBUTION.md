@@ -85,6 +85,10 @@ The [lotus tea caddy and relighting experiment](studies/glaze/) use original pro
 
 The [ferry depot](studies/sound-path/) uses original geometry, command traces, diagrams and writing by Realism Lab contributors under CC BY 4.0. Code is MIT. [Developer guidance, player accounts and selection limits](studies/sound-path/evidence.md) inform the questions. The experiment contains no third-party assets, audio recordings or participant data.
 
+## A second way in
+
+The [study of lookup and direct reading](studies/second-route/) uses original requests, procedures, evaluations, tables and artwork by Realism Lab contributors under CC BY 4.0. Code is MIT. The [accounts that motivated the requests](studies/second-route/sealed/reading.md) belong to their authors. AI readers graded excerpts. No participant responses are included.
+
 ## Glasshouse
 
 The [trolley, citrus trees, conservatory, signs and overhead drawing](web/glass/), [captures and masks](studies/threshold/), [wheel profile](studies/rolling/) and [plant sections](studies/citrus/) are original. The code is MIT licensed. The original art, descriptions and compiled readings are CC BY 4.0. The two browser builds include Three.js and its MIT notice. The hosted edition uses project fonts credited above. The Godot checks use original test geometry. The linked references retain their own terms.

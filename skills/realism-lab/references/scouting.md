@@ -24,6 +24,10 @@ Write down a change, the evidence it should produce and what else must stay true
 
 When judging the collection itself, hide which method suggested an exercise and let a second reader trace the same problem through full guides. Keep the readings separate. In [18 cases](https://github.com/dlcksghl159/realism-lab/tree/main/studies/first-route/), two AI readers found a direct test in the first three suggestions for four searches. A longer reading found leads for eight more. Six still needed a new experiment. Try one of each. More entries can make an existing test harder to find.
 
+**Could both readers accept a test that misses the failure?** Finish “Even if this passes, the player could still …” using the original symptom. If typing Enter finishes a word correctly, the list of character choices could still open in the corner. Move the caret and observe the panel itself. Ask a fresh reader for the one observation that would change the decision *before* showing any matches.
+
+In [27 further requests](https://github.com/dlcksghl159/realism-lab/tree/main/studies/second-route/), changing the query language won four matches and lost four others. Keep the original description and a working comparison alongside the translation. The AI reader that followed several paths through the guides found tests for 23 requests by the first measure and 20 when a third reader had to agree about the main failure. We did not compare effort or measure a player's outcome.
+
 ## Get outside the first search
 
 Use a route that can reveal something your first route could not. Record which source can support which claim. A link is a lead until you inspect it.

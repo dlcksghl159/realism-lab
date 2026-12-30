@@ -41,6 +41,8 @@ CHECKS = (
     "studies/eyes/check.py",
     "studies/glaze/check.py",
     "studies/sound-path/check.py",
+    "studies/second-route/sealed/check.py",
+    "studies/second-route/check.py",
     "studies/threshold/sources/check.py",
     "studies/threshold/verify_camera.py",
     "studies/threshold/engine/check.py",

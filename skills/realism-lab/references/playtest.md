@@ -20,6 +20,8 @@ When the list is empty, try a shorter verb or an English term. `--partial` can a
 
 An optional [Node 22 search](../scripts/start.mjs) also looks in guide summaries, prompts and short tests. Try `node scripts/start.mjs --edition ko "스틱 하나"`. Compare each suggested change and observation with the intended action. In [an independent set of paired phrases](https://github.com/dlcksghl159/realism-lab/tree/main/studies/first-route/), both readers rejected 13 of the 18 first positions as off target. If you cannot defend the match, follow the [symptom](diagnosis.md) into the guide and state the [missing check](scouting.md#check-whether-the-gap-is-in-the-search).
 
+Carry the working case into the search. For a tire that stops printing after leaving a field, look under both contact and persistent marks. A longer visible trail could mean that old marks last longer. Record the distance to the last **new** print, then time that print until it disappears. [Compare the plausible matches](https://github.com/dlcksghl159/realism-lab/tree/main/studies/second-route/outside.md) against what each observation could rule out.
+
 A note is our test proposal. Cite the linked source and the scope actually reviewed if you use its ideas. An abstract supplies a lead. A selected caption segment can be mistranscribed. Treat a studio report as a description of that production. Read the relevant material before extending a claim. Keep notes, published observations and measurements in this project separate.
 
 ## Locate the first disagreement
