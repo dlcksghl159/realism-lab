@@ -81,15 +81,21 @@ function cutPlayer() {
         if (seek === null || seek === 0) return place()
         // Some players report the requested time before presenting frame zero,
         // then complete the first seek there. Wait for that initial frame.
-        if (v.requestVideoFrameCallback) callback = v.requestVideoFrameCallback(place)
-        const fallback = () => {
-          timer ??= setTimeout(place, 220)
+        let presented = false
+        if (v.requestVideoFrameCallback) {
+          callback = v.requestVideoFrameCallback(() => {
+            presented = true
+            if (v.readyState >= v.HAVE_FUTURE_DATA) place()
+          })
         }
-        if (v.readyState >= 2) fallback()
-        else {
-          v.addEventListener('loadeddata', fallback, once)
-          v.addEventListener('canplay', fallback, once)
+        // One decoded frame can precede canplay by a whole network request.
+        // Start the paused-player fallback only when playback can advance.
+        const ready = () => {
+          if (presented) place()
+          else timer = setTimeout(place, 220)
         }
+        if (v.readyState >= v.HAVE_FUTURE_DATA) ready()
+        else v.addEventListener('canplay', ready, once)
         // A manual scrub takes priority over an automatic cut.
         v.addEventListener('seeking', cancelPlacement, once)
       },
