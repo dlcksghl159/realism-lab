@@ -1115,6 +1115,11 @@ html:is(:lang(ko), :lang(ja), :lang(zh)) h1 {
     sans-serif;
   letter-spacing: -0.039em;
   word-spacing: 0.08em;
+  text-wrap: balance;
+}
+html:lang(ja) h1 {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 html:is(:lang(ko), :lang(zh), :lang(ja)) :is(#name, #count) {
   line-height: 1.32;

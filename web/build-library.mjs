@@ -99,6 +99,7 @@ for (const tag of tags) {
     ...Object.fromEntries(Object.entries(ui).map(([k, v]) => [k, safe(v)])),
     home: english ? '../' : '../index.' + tag + '.html',
     self: path(tag),
+    heading: safe(ui.title).replace('研究ノート', '研究<wbr>ノート'),
     lang: tag,
     alternate,
     canonical: absolute(tag),
