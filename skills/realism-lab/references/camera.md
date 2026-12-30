@@ -163,4 +163,6 @@ function follow(c, a, b, dt, H) {
 }
 ```
 
+Use `followLine` in [follow.mjs](../scripts/follow.mjs) for the update above. With known constant acceleration use `followArc({x, v, c}, acceleration, dt, H)`. Here `x` is the actor position, `v` its velocity and `c` the camera position. `steer(states, goalSpeeds, limit, dt, H)` accepts an array of those axis states and spends a shared acceleration budget before coasting.
+
 Feed each segment in order. A straight connection across a wall slide or turnaround cuts the corner. Reseed both samples on a cut. For a long constant run at speed `v`, expect a steady gap `v H / ln(2)` before limits. Log the actor and camera at the **same display time**. Disable lead and pixel rounding first. [Compare two rates, a hill and a reversal](https://github.com/dlcksghl159/realism-lab/tree/main/studies/tracking/).

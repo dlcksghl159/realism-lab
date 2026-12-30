@@ -25,6 +25,10 @@ These are [two separate tests](crest.md). The left uses one wave a sixth of a pe
 
 Production systems often separate these jobs. In [Ang and colleagues’ SIGGRAPH 2018 talk summary, §1](https://history.siggraph.org/wp-content/uploads/2022/09/2018-Talks-Ang_The-Technical-Art-of-Sea-of-Thieves.pdf), an FFT ocean, foam around intersections and a local water simulation on deck serve different needs. Our experiments use much smaller models. For adjacent failures see [mirror clipping](../docks/water.md), [focus through a rippled reflection](../reed/layers.md), [stream arrival](../tea/pouring.md) and [dye transport](../light/dye.md).
 
+## Put the marker in a game
+
+Use the [small JavaScript module](../../skills/realism-lab/scripts/swell.mjs) from the [water guide](../../skills/realism-lab/references/environment.md#put-a-marker-on-a-moving-crest). [Compare two ways to handle steep crests](inverse.md) on a new set of crossing waves, including a case where a unique solution still exhausted the step budget.
+
 ## Reproduce
 
 Run from the repository root with Python 3.10 or newer.

@@ -63,4 +63,17 @@ The [calibration and game captures](https://github.com/dlcksghl159/realism-lab/b
 
 For one wave along X, let `k = 2π / wavelength`, `θ = k p − ω t + phase` and use `x = p − (s/k) sin θ`, `y = A cos θ`. A vertex tagged `p` moves sideways. A fixed post at `x` needs the inverse. Start at `p = x` and repeat `p = x + (s/k) sin θ(p)` with `|s| < 1`. For residual `r = p − (s/k) sin θ(p) − x`, a height error bound is `|A k r| / (1 − |s|)`. Stop against the required precision with an iteration cap and a bracketed fallback. Match phase time, displacement and the mesh diagonal. On a coarse mesh query the drawn triangle for visual contact. Keep the simulation’s support model explicit. [Test a post and crossing waves](https://github.com/dlcksghl159/realism-lab/tree/main/studies/ripples/).
 
+Use [swell.mjs](../scripts/swell.mjs) with an array of waves. Set `direction` to an XZ vector for crossing waves. Use `sea.label(u, v, t)` for an attached point. At a fixed world coordinate, `rise` is the vertical rate of the surface passing the post. `velocity` follows the moving vertex. These can differ.
+
+```js
+const sea = swell([{ length: 4, amplitude: 0.2, steepness: 0.65 }])
+const water = sea.at(0, 0, 0.25)
+if (water.ok) {
+  const { y, normal, rise } = water
+  // Place the contact mark at y. Use normal to orient its tangent plane.
+}
+```
+
+Reject a failed inverse or keep a verified fallback. Use local coordinates, one shared time and a sum of absolute steepnesses below one. Validate against the rendered triangles too. If the solver slows down far from the origin, translate the same test into a local frame and preserve the wave phase. [Compare four runtimes](https://github.com/dlcksghl159/realism-lab/blob/main/studies/ripples/inverse.md#translate-the-same-test).
+
 For small grid ripples, a centered wave step with two neighbors in each axis needs margin below `Σ (c dt / dxᵢ)² = 1`, with speed `c` and spacings `dxᵢ`. Hold the step fixed and alternate complete buffers. A stable ratio on a side-view line can explode on a sheet. Check a checkerboard, the speed of a short crest and the mean level after a splash beside a wall. [Recurrence and boundaries](https://github.com/dlcksghl159/realism-lab/blob/main/studies/ripples/tank.md).

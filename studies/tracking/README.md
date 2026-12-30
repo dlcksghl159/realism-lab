@@ -84,6 +84,10 @@ With continuous velocity and acceleration bounded by `A`, the chord's position e
 
 The camera inherits a bound. Start with zero error and carry `B1 = E*B0 + (1-E)*A*h²/8` in metres. The filter gives its old state weight `E` and the intervening path positive weights totalling `1-E`. Even the longest-step bound at 60 Hz is only **0.139 px** here. A 100 ms gap raises it to **5 px**. An instantaneous velocity change breaks the continuous-velocity premise. Split there or measure against another reference.
 
+## Try the same path in JavaScript
+
+[follow.mjs](../../skills/realism-lab/scripts/follow.mjs) supplies a straight segment, a constant acceleration segment and a vector speed ramp. Pass a half-life in seconds and zero lead. The [camera guide](../../skills/realism-lab/references/camera.md#follow-a-target-between-samples) covers the call signatures. Run `node tests/swell.mjs` from the root to check steady motion at nine rates, exact stops, diagonal changes and reversals. It also checks [points on a moving wave](../ripples/inverse.md).
+
 ## Reproduce the comparison
 
 From the repository root with Python 3.10 or newer, the first command recomputes all tables offline and fails on a mismatch. The others print the 224 paired runs or one frame-by-frame trace as CSV.

@@ -92,6 +92,8 @@ CONTENTS = (
     "scripts/pour.mjs",
     "scripts/pose_budget.py",
     "scripts/response.mjs",
+    "scripts/follow.mjs",
+    "scripts/swell.mjs",
     "scripts/strand.mjs",
     "scripts/variety.mjs",
     "scripts/morphs.mjs",
