@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#12201a" />
+    <meta name="description" content="Verfolge den Sturzflug eines Eisvogels, wähle den Bildausschnitt und nimm eine Fotoserie mit nach Hause. Ein 3D-Spiel für Naturfotografie." />
+    <title>Reedlight · Mit der Kamera am Wasser</title>
+    <link rel="alternate" hreflang="en" href="./" />
+    <link rel="alternate" hreflang="ko" href="index.ko.html" />
+    <link rel="alternate" hreflang="ja" href="index.ja.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="index.zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="index.zh-Hant.html" />
+    <link rel="alternate" hreflang="es" href="index.es.html" />
+    <link rel="alternate" hreflang="pt-BR" href="index.pt-BR.html" />
+    <link rel="alternate" hreflang="de" href="index.de.html" />
+    <link rel="alternate" hreflang="fr" href="index.fr.html" />
+    <link rel="icon" href="crest.svg" />
+    <link rel="stylesheet" href="camera.css" />
+    <noscript
+      ><style>
+        #wait-note,
+        #app {
+          display: none;
+        }
+      </style></noscript
+    >
+    <script type="module" src="game.js"></script>
+  </head>
+  <body data-page="loading">
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.9"/><ellipse cx="12" cy="12" rx="4.6" ry="9.9"/><path d="M2 12h20"/></symbol>
+<symbol id="i-focus" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="i-add" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.4"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3m0 1q4-2 7 0t8 0v10q-4 2-8 0t-7 0"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z" fill="currentColor"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m4 5 11 7-11 7zM19 5v14"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m20 5-11 7 11 7zM5 5v14"/></symbol>
+<symbol id="i-photos" viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="15" height="14" rx="1.5"/><path d="M2.5 7.5v12a1.5 1.5 0 0 0 1.5 1.5h13M7 15l5-5 3 3 2-2 4 4"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18M12 4v16"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M8 2v20m8-20v20M2 8h20M2 16h20"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9 9a3.03 3.03 0 0 1 6 .5c0 2.55-3 2.35-3 4.4M12 17v.1"/></symbol>
+<symbol id="i-on" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13-1q3 4 0 8m3-11q5.5 7 0 14"/></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 .5 5 5m-5 0 5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4m5 4v5H3v-5"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+<symbol id="i-mark" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6" stroke-width="2.5"/></symbol>
+<symbol id="i-snap" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 1-2z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-seal" viewBox="0 0 72 60">
+<path stroke-width="2" d="m2 17 18-3q17-18 33 2l-14 3 12 7 14 25-19-9-17-20-8-3z"/>
+<path d="m25 21 5 13 21 16-8-12m5 4 8 13-4-11M36 18l16 20M24 14l16 5m4 3 10 11"/>
+<circle cx="32" cy="12" r="2.4" stroke="none" fill="currentColor"/>
+</symbol>
+</svg>
+
+    <main id="app" aria-label="Reedlight">
+      <canvas id="scene" tabindex="0" data-label="finder" aria-label="Sucher. Ziehe das Bild oder nutze die Pfeiltasten für den Ausschnitt. Mit Plus und Minus zoomst du. Die Leertaste löst aus."></canvas>
+      <div class="shade"></div>
+      <div class="grid" id="thirds" hidden><i></i><i></i><i></i><i></i></div>
+      <div class="brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <header class="bar">
+        <div class="name">
+          <svg><use href="#i-seal" /></svg>Reedlight
+        </div>
+        <div class="tools">
+          <button
+            class="icon"
+            id="language"
+            data-language
+            aria-haspopup="dialog"
+            aria-controls="languages"
+            data-label="language"
+            aria-label="Sprache wechseln"
+            data-shortcut="L"
+            title="Sprache wechseln (L)"
+          >
+            <svg><use href="#i-globe" /></svg><span data-word="short">DE</span>
+          </button>
+          <button
+            class="icon toggle"
+            id="audio"
+            data-label="audio"
+            aria-label="Ton"
+            aria-pressed="false"
+            data-shortcut="M"
+            title="Ton (M)"
+          >
+            <svg><use href="#i-off" /></svg>
+          </button>
+          <button
+            class="icon toggle"
+            id="guides"
+            data-label="grid"
+            aria-label="Bildraster"
+            aria-pressed="false"
+            data-shortcut="G"
+            title="Bildraster (G)"
+          >
+            <svg><use href="#i-grid" /></svg>
+          </button>
+          <button
+            class="icon"
+            id="help"
+            data-label="controls"
+            aria-label="Steuerung und Einstellungen"
+            data-shortcut="?"
+            title="Steuerung und Einstellungen (?)"
+          >
+            <svg><use href="#i-info" /></svg>
+          </button>
+          <button class="album" id="album" data-label="album" aria-label="Feldbuch">
+            <svg><use href="#i-photos" /></svg><span data-word="albumShort">Feldbuch</span
+            ><b id="tally">0 / 3</b>
+          </button>
+        </div>
+      </header>
+      <div class="request">
+        <div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div class="kicker"><i></i><span id="index">Aufgabe 01</span></div>
+        <h1 id="assignment">Porträt</h1>
+        <p id="brief">Zeige auf dem Ast ein offenes Auge und den ganzen Schnabel.</p>
+      </div>
+      <button id="last" hidden data-label="latest" aria-label="Letztes Foto öffnen">
+        <img alt="" /><svg><use href="#i-photos" /></svg>
+      </button>
+      <div class="lower">
+        <div class="message">
+          <span id="pending" role="status" hidden data-word="saving">Speichert…</span
+          ><span id="now"></span><span id="hint"></span>
+        </div>
+        <div id="timeline" hidden>
+          <button
+            id="jump"
+            data-label="jump"
+            aria-label="Zum passenden Moment springen"
+            data-shortcut="T"
+            title="Zum passenden Moment springen (T)"
+          >
+            <svg><use href="#i-flag" /></svg><span data-word="approach">Zum Motiv</span>
+          </button>
+          <button id="prev" data-label="prev" aria-label="10 Millisekunden zurück">
+            <svg><use href="#i-prev" /></svg>
+          </button>
+          <input
+            id="position"
+            type="range"
+            min="0"
+            max="11199"
+            value="100"
+            step="1"
+            data-label="position"
+            aria-label="Zeit im Flug des Eisvogels"
+          />
+          <output for="position" id="moment">0,100 s</output>
+          <button id="next" data-label="next" aria-label="10 Millisekunden vor">
+            <svg><use href="#i-next" /></svg>
+          </button>
+        </div>
+        <div class="rack">
+          <div class="zoom">
+            <button
+              id="out"
+              data-label="out"
+              aria-label="Herauszoomen"
+              data-shortcut="−"
+              title="Herauszoomen (−)"
+            >
+              <svg><use href="#i-minus" /></svg>
+            </button>
+            <div>
+              <output for="lens" id="focal">235 mm</output
+              ><input
+                id="lens"
+                type="range"
+                min="53"
+                max="399"
+                step="1"
+                value="235"
+                data-label="lens"
+                aria-label="Brennweite in Millimetern"
+              />
+            </div>
+            <button
+              id="in"
+              data-label="in"
+              aria-label="Heranzoomen"
+              data-shortcut="+"
+              title="Heranzoomen (+)"
+            >
+              <svg><use href="#i-add" /></svg>
+            </button>
+          </div>
+          <div class="shutter">
+            <button
+              id="snap"
+              data-label="snap"
+              aria-label="Foto aufnehmen"
+              data-shortcut="Space"
+              title="Foto aufnehmen (Leertaste)"
+            >
+              <i
+                ><svg><use href="#i-snap" /></svg
+              ></i>
+            </button>
+          </div>
+          <div class="field">
+            <button
+              id="find"
+              data-shortcut="F"
+              title="Eisvogel finden (F)"
+              data-label="find"
+              aria-label="Eisvogel finden"
+            >
+              <svg><use href="#i-focus" /></svg><span data-word="findShort">Finden</span>
+            </button>
+            <button
+              id="slow"
+              data-label="slow"
+              aria-label="Mit einem Viertel der Geschwindigkeit abspielen"
+              data-shortcut="S"
+              title="Mit einem Viertel der Geschwindigkeit abspielen (S)"
+              aria-pressed="false"
+            >
+              <b>¼×</b><span data-word="slowShort">Zeitlupe</span>
+            </button>
+            <button
+              id="pause"
+              data-shortcut="P"
+              title="Zeit anhalten (P)"
+              data-label="freeze"
+              aria-label="Zeit anhalten"
+              aria-pressed="false"
+            >
+              <svg><use href="#i-pause" /></svg><span>Pause</span>
+            </button>
+          </div>
+        </div>
+        <small id="how">Ziehen zum Schwenken · Mausrad zum Zoomen · Leertaste zum Auslösen</small>
+      </div>
+      <div class="flash" id="flash" hidden></div>
+    </main>
+
+    <dialog id="manual" aria-labelledby="help-title">
+      <div class="paper">
+        <div class="top">
+          <span class="stamp" data-word="guide">Aufnahmehilfe</span
+          ><button class="icon close" data-label="closeGuide" aria-label="Steuerung schließen">
+            <svg><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <h2 id="help-title" data-word="helpTitle">Fotografiere den Eisvogel</h2>
+        <p data-word="intro">Nimm drei Fotos in beliebiger Reihenfolge auf. Der Vogel wiederholt seinen Flug. Du kannst ihn jederzeit verlangsamen oder anhalten. Verschiebe während der Pause den Zeitregler, um den genauen Moment zu finden.</p>
+        <button class="switch-lang" data-language aria-haspopup="dialog" aria-controls="languages">
+          <svg><use href="#i-globe" /></svg><span data-word="language">Sprache wechseln</span> · <span data-word="name">Deutsch</span>
+        </button>
+        <dl>
+          <dt data-word="aim">Ausschnitt</dt>
+          <dd data-keys="aimHelp">Ziehe das Bild, nutze die Pfeiltasten oder bewege den rechten Stick. <kbd>F</kbd> findet den Vogel, <kbd>R</kbd> bringt dich zum Ast zurück.</dd>
+          <dt data-word="zoom">Zoom</dt>
+          <dd data-keys="zoomHelp">Ziehe zwei Finger zusammen oder auseinander. Auch Mausrad, <kbd>−</kbd> und <kbd>+</kbd> oder die Trigger ändern den Zoom.</dd>
+          <dt data-word="shoot">Auslösen</dt>
+          <dd data-keys="shootHelp">Tippe auf den Auslöser, drücke die <kbd>Leertaste</kbd> oder nutze die untere der vier rechten Tasten am Gamepad.</dd>
+          <dt data-word="timing">Zeit</dt>
+          <dd data-keys="timeHelp"><kbd>P</kbd> hält an und setzt fort. <kbd>S</kbd> schaltet die Zeitlupe um. In der Pause springt <kbd>T</kbd> in die Nähe des gesuchten Moments. Mit <kbd>,</kbd> und <kbd>.</kbd> gehst du jeweils 10 ms zurück oder vor.</dd>
+          <dt data-word="camera">Kamera</dt>
+          <dd data-keys="cameraHelp">Halte <kbd>Shift</kbd> für feinere Bewegungen mit den Pfeiltasten. <kbd>G</kbd> schaltet das Raster um, <kbd>M</kbd> den Ton. <kbd>J</kbd> öffnet das Feldbuch und <kbd>L</kbd> die Sprachauswahl.</dd>
+          <dt data-word="gamepad">Gamepad</dt>
+          <dd data-keys="padHelp">Von den vier rechten Tasten findet die linke den Vogel, die obere hält an und die rechte verlangsamt den Flug. Drücke in der Pause den rechten Stick für den Sprung zum Motiv und die Schultertasten für kleine Schritte. Menü öffnet das Feldbuch, Ansicht diese Hilfe. In Menüs wählst du mit dem Steuerkreuz und bestätigst mit der unteren Taste.</dd>
+        </dl>
+        <label class="check"><input type="checkbox" id="grid-pref" /> <span data-word="gridPref">Bildraster anzeigen</span></label>
+        <label class="check"><input type="checkbox" id="steady" /> <span data-word="steady">Bewegung reduzieren und pausiert starten</span></label>
+        <label class="check"><input type="checkbox" id="lite" /> <span data-word="lite">Grafiklast verringern</span></label>
+        <button class="outline" id="home"><span data-word="home">Zurück zum Ast</span></button>
+        <div class="foot">
+          <a id="watch" href="film.de.html" hreflang="de"
+            ><span data-word="watch">Kurzfilm ansehen</span> <svg><use href="#i-exit" /></svg
+          ></a>
+          <a href="bench.html" hreflang="en"
+            ><span data-word="compare">Darstellung vergleichen</span> <svg><use href="#i-exit" /></svg></a
+          ><button class="primary close" data-word="back">Zurück zur Kamera</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="book" aria-labelledby="album-title">
+      <div class="paper">
+        <div class="top">
+          <span class="stamp">Reedlight</span
+          ><button class="icon close" data-label="closeBook" aria-label="Feldbuch schließen">
+            <svg><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <h2 id="album-title" data-word="album">Feldbuch</h2>
+        <p id="summary" role="status">Wähle ein leeres Feld als Ziel. Das erste passende Foto bleibt im Feldbuch. „Am Wasser“ ist ein Bonus.</p>
+        <div id="collection"></div>
+        <div class="recent" id="recent" hidden>
+          <img id="preview" alt="Dein Foto" />
+          <div>
+            <span class="stamp" id="label">Letztes Foto</span><strong id="shot-name"></strong>
+            <p id="details"></p>
+            <a class="download" id="save" download
+              ><svg><use href="#i-save" /></svg><span data-word="save">PNG speichern</span></a
+            >
+          </div>
+        </div>
+        <div class="privacy">
+          <button
+            class="switch-lang"
+            data-language
+            aria-haspopup="dialog"
+            aria-controls="languages"
+          >
+            <svg><use href="#i-globe" /></svg><span data-word="language">Sprache wechseln</span> · <span data-word="name">Deutsch</span>
+          </button>
+          <p id="privacy" role="status">In diesem Browser bleiben nur das letzte Foto und die erste passende Aufnahme für jedes Motiv.</p>
+          <button id="forget" hidden>Feldbuch leeren</button>
+        </div>
+        <div class="foot">
+          <button class="outline" id="sheet" disabled>
+            <svg><use href="#i-sheet" /></svg><span data-word="sheet">Kontaktbogen speichern</span></button
+          ><button class="primary close" data-word="back">Zurück zur Kamera</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="languages" aria-labelledby="lang-title">
+      <div class="paper">
+        <div class="top">
+          <span class="stamp">Reedlight</span>
+          <button class="icon close" data-label="closeLanguages" aria-label="Sprachauswahl schließen">
+            <svg><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <h2 id="lang-title" data-word="language">Sprache wechseln</h2>
+        <nav><a lang="en" hreflang="en" href="./">English</a>
+          <a lang="ko" hreflang="ko" href="index.ko.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="index.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="index.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="index.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="index.es.html">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="index.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="index.de.html" aria-current="page">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="index.fr.html">Français</a></nav>
+        <button id="cancel" class="outline close" data-word="cancel">Abbrechen</button>
+      </div>
+    </dialog>
+    <div id="wait" role="status">
+      <svg><use href="#i-seal" /></svg><strong>Reedlight</strong>
+      <span id="wait-note">Kamera wird vorbereitet…</span>
+      <a hidden href="film.de.html" hreflang="de" id="watch-later" data-word="watch"
+        >Kurzfilm ansehen</a
+      >
+      <a hidden href="bench.html?still#wing" hreflang="en" id="fallback" data-word="fallback"
+        >Aufzeichnungen vergleichen</a
+      >
+      <button
+        class="switch-lang"
+        data-language
+        hidden
+        aria-haspopup="dialog"
+        aria-controls="languages"
+      >
+        <svg><use href="#i-globe" /></svg><span data-word="language">Sprache wechseln</span> · <span data-word="name">Deutsch</span>
+      </button>
+      <noscript
+        >Aktiviere JavaScript, um die Kamera zu benutzen.
+        <div>
+          <a href="film.de.html" hreflang="de">Kurzfilm ansehen</a>
+          <a href="bench.html" hreflang="en" data-word="stillImage">Standbild ansehen</a>
+        </div>
+        <nav><a lang="en" hreflang="en" href="./">English</a>
+          <a lang="ko" hreflang="ko" href="index.ko.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="index.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="index.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="index.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="index.es.html">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="index.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="index.de.html" aria-current="page">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="index.fr.html">Français</a></nav></noscript
+      >
+    </div>
+  </body>
+</html>

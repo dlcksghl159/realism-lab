@@ -1,0 +1,179 @@
+/* Preserve the upper bill, lower wing and landing contact when the time
+   controls are open. The view and the camera's projection stay fixed. */
+@media (max-width: 925px) {
+  .album span {
+    display: none;
+  }
+  .album b {
+    padding: 0;
+    border: 0;
+  }
+  .album {
+    gap: 7px;
+    padding-inline: 10px;
+    margin-left: 3px;
+  }
+}
+@media (min-width: 361px) and (max-width: 510px) {
+  .zoom > div {
+    width: clamp(50px, calc(36vw - 67px), 111px);
+  }
+  .lower .field {
+    flex: 1.23;
+    gap: 1px;
+  }
+}
+@media (max-width: 379px) {
+  .album {
+    padding-inline: 7px;
+  }
+}
+/* A short phone leaves room for a heading and two lines before the dive. */
+@media (max-aspect-ratio: 7/10) and (max-height: 850px) {
+  .request {
+    top: calc(var(--t) + 48px);
+    width: 68vw;
+  }
+  .request .kicker {
+    display: none;
+  }
+  .request h1 {
+    font-size: 24px;
+    margin: 0 0 0.09em;
+  }
+  .request p,
+  .request p:is(:lang(ko), :lang(ja), :lang(zh)) {
+    font-size: 14px;
+    line-height: 1.28;
+  }
+}
+/* A square crop places the bird to the left of the free space. */
+@media (min-aspect-ratio: 7/10) and (max-aspect-ratio: 13/10) {
+  .request {
+    top: calc(var(--t) + 62px);
+    left: auto;
+    right: var(--r);
+    width: 36vw;
+    max-width: 360px;
+  }
+  .request p {
+    max-width: 100%;
+  }
+  .request h1 {
+    font-size: clamp(24px, 4.95vw, 46px);
+    margin: 0.12em 0 0.18em;
+  }
+  #last {
+    top: 47%;
+    width: 14vw;
+    max-height: 14svh;
+    max-width: 119px;
+  }
+  #last img {
+    max-height: 14svh;
+  }
+}
+@media (min-aspect-ratio: 7/10) and (max-aspect-ratio: 13/10) and (max-height: 605px) {
+  .request {
+    top: calc(var(--t) + 51px);
+    max-width: none;
+    width: 37vw;
+  }
+  .request h1 {
+    font-size: 23px;
+  }
+  .request p,
+  .request p:is(:lang(ko), :lang(ja), :lang(zh)) {
+    font-size: 13px;
+    line-height: 1.24;
+  }
+  #feedback strong {
+    font-size: 22px;
+  }
+}
+@media (min-aspect-ratio: 4/5) and (max-height: 830px) {
+  #app[data-still] #how {
+    display: none;
+  }
+  #app[data-still] .message {
+    margin-bottom: 5px;
+  }
+}
+@media (min-aspect-ratio: 4/5) and (max-height: 668px) {
+  :root {
+    --control: 64px;
+    --b: max(7px, env(safe-area-inset-bottom));
+  }
+  #app[data-still] #timeline {
+    margin-bottom: 4px;
+  }
+  #app[data-still] .message {
+    font-size: 13px;
+    padding-block: 3px;
+    min-height: 22px;
+  }
+}
+/* Keep the center clear in a very short viewfinder. */
+@media (max-height: 605px) and (min-aspect-ratio: 9/10) {
+  #how,
+  #app[data-still] .message {
+    display: none;
+  }
+  :root {
+    --control: 56px;
+  }
+}
+@media (max-height: 439px) and (min-width: 540px) {
+  #app[data-still] #timeline {
+    left: auto;
+    right: 0;
+    transform: none;
+    width: min(450px, 50% - 11svh);
+    gap: 2px;
+    padding-inline: 2px;
+  }
+  #timeline button {
+    min-width: clamp(31px, 6.2vw, 44px);
+  }
+  #moment {
+    font-size: 12px;
+  }
+  .message,
+  #app[data-still] .message {
+    display: flex;
+    left: 0;
+    right: auto;
+    bottom: calc(100% + 5px);
+    max-width: calc(50% - 11svh);
+    font-size: 12px;
+    padding: 4px 7px;
+    min-height: 32px;
+    margin: 0;
+    gap: 7px;
+  }
+}
+/* Above a wide viewfinder a bird can extend its bill almost 0.3 times the
+   short dimension to the left of center. Keep room for the tip and its edge. */
+@media (min-aspect-ratio: 13/10) {
+  .request {
+    max-width: calc(50vw - 30svh - var(--l) - 4px);
+  }
+}
+@media (max-aspect-ratio: 7/10) and (max-height: 625px) {
+  .request {
+    top: calc(var(--t) + 48px);
+    line-height: 1.19;
+  }
+  .request h1 {
+    display: inline;
+    font-size: 21px;
+    line-height: 1.17;
+    margin-inline-end: 0.44em;
+  }
+  .request p,
+  .request p:is(:lang(ko), :lang(ja), :lang(zh)) {
+    display: inline;
+    font-size: 13.5px;
+    line-height: 1.2;
+  }
+}

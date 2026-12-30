@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { engine, openBrowser } from './engines.mjs'
+import { sizes } from './reed-viewports.mjs'
 
 const base = new URL('reed/', process.env.LAB_URL || 'http://127.0.0.1:4178/')
 const b = await openBrowser(
@@ -7,62 +8,6 @@ const b = await openBrowser(
     ? { channel: 'chromium', args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu'] }
     : { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
 )
-const sizes = [
-  [320, 568],
-  [360, 640],
-  [375, 667],
-  [390, 844],
-  [412, 915],
-  [480, 720],
-  [540, 820],
-  [640, 800],
-  [768, 1024],
-  [810, 1080],
-  [1024, 1366],
-  [640, 640],
-  [740, 740],
-  [768, 768],
-  [800, 720],
-  [800, 640],
-  [900, 601],
-  [1024, 768],
-  [1280, 720],
-  [1366, 768],
-  [1680, 1050],
-  [1920, 1080],
-  [2340, 1080],
-  [2560, 1440],
-  [3440, 1440],
-  [568, 320],
-  [640, 360],
-  [667, 375],
-  [740, 360],
-  [844, 390],
-  [915, 412],
-  [932, 430],
-  [1024, 530],
-  [1280, 560],
-  [381, 615],
-  [380, 665],
-  [600, 330],
-  [741, 606],
-  [740, 606],
-  [780, 605],
-  [781, 606],
-  [770, 780],
-  [620, 640],
-  [621, 530],
-  [930, 612],
-  [1140, 638],
-  [448, 448],
-  [518, 442],
-  [664, 604],
-  [601, 600],
-  [603, 605],
-  [799, 605],
-  [801, 606],
-  [900, 606],
-]
 const errors = []
 const make = async (path, fonts) => {
   const p = await b.newPage({ viewport: { width: 852, height: 506 } })

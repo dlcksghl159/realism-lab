@@ -30,6 +30,8 @@
 
 **Try the shutter.** [Take a photograph](https://dlcksghl159.github.io/realism-lab/reed/) just before the bird blinks. Should the game save the frame you aimed at or the next one it draws? In [42 of 54 deliberately tricky pairs](studies/reed/shutter.md), that choice changed the verdict on the shot.
 
+Press `P` to freeze the bird and `L` to change languages without losing the shot. [See how a line of text covered its eye](studies/reed/field/).
+
 ## Install
 
 Paste this into Codex. The `install` branch contains just the skill and its documentation.

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#12201a" />
+    <meta name="description" content="Sigue la zambullida de un martín pescador, elige el encuadre y vuelve con una serie de fotos en este juego de fotografía de fauna en 3D." />
+    <title>Reedlight · Un juego de fotografía de naturaleza</title>
+    <link rel="alternate" hreflang="en" href="./" />
+    <link rel="alternate" hreflang="ko" href="index.ko.html" />
+    <link rel="alternate" hreflang="ja" href="index.ja.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="index.zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="index.zh-Hant.html" />
+    <link rel="alternate" hreflang="es" href="index.es.html" />
+    <link rel="alternate" hreflang="pt-BR" href="index.pt-BR.html" />
+    <link rel="alternate" hreflang="de" href="index.de.html" />
+    <link rel="alternate" hreflang="fr" href="index.fr.html" />
+    <link rel="icon" href="crest.svg" />
+    <link rel="stylesheet" href="camera.css" />
+    <noscript
+      ><style>
+        #wait-note,
+        #app {
+          display: none;
+        }
+      </style></noscript
+    >
+    <script type="module" src="game.js"></script>
+  </head>
+  <body data-page="loading">
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.9"/><ellipse cx="12" cy="12" rx="4.6" ry="9.9"/><path d="M2 12h20"/></symbol>
+<symbol id="i-focus" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="i-add" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.4"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3m0 1q4-2 7 0t8 0v10q-4 2-8 0t-7 0"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z" fill="currentColor"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m4 5 11 7-11 7zM19 5v14"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m20 5-11 7 11 7zM5 5v14"/></symbol>
+<symbol id="i-photos" viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="15" height="14" rx="1.5"/><path d="M2.5 7.5v12a1.5 1.5 0 0 0 1.5 1.5h13M7 15l5-5 3 3 2-2 4 4"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18M12 4v16"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M8 2v20m8-20v20M2 8h20M2 16h20"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9 9a3.03 3.03 0 0 1 6 .5c0 2.55-3 2.35-3 4.4M12 17v.1"/></symbol>
+<symbol id="i-on" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13-1q3 4 0 8m3-11q5.5 7 0 14"/></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 .5 5 5m-5 0 5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4m5 4v5H3v-5"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+<symbol id="i-mark" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6" stroke-width="2.5"/></symbol>
+<symbol id="i-snap" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 1-2z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-seal" viewBox="0 0 72 60">
+<path stroke-width="2" d="m2 17 18-3q17-18 33 2l-14 3 12 7 14 25-19-9-17-20-8-3z"/>
+<path d="m25 21 5 13 21 16-8-12m5 4 8 13-4-11M36 18l16 20M24 14l16 5m4 3 10 11"/>
+<circle cx="32" cy="12" r="2.4" stroke="none" fill="currentColor"/>
+</symbol>
+</svg>
+
+    <main id="app" aria-label="Reedlight">
+      <canvas id="scene" tabindex="0" data-label="finder" aria-label="Visor. Arrastra o usa las flechas para encuadrar. Acerca o aleja con más y menos. Pulsa la barra espaciadora para disparar."></canvas>
+      <div class="shade"></div>
+      <div class="grid" id="thirds" hidden><i></i><i></i><i></i><i></i></div>
+      <div class="brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <header class="bar">
+        <div class="name">
+          <svg><use href="#i-seal" /></svg>Reedlight
+        </div>
+        <div class="tools">
+          <button
+            class="icon"
+            id="language"
+            data-language
+            aria-haspopup="dialog"
+            aria-controls="languages"
+            data-label="language"
+            aria-label="Cambiar idioma"
+            data-shortcut="L"
+            title="Cambiar idioma (L)"
+          >
+            <svg><use href="#i-globe" /></svg><span data-word="short">ES</span>
+          </button>
+          <button
+            class="icon toggle"
+            id="audio"
+            data-label="audio"
+            aria-label="Sonido"
+            aria-pressed="false"
+            data-shortcut="M"
+            title="Sonido (M)"
+          >
+            <svg><use href="#i-off" /></svg>
+          </button>
+          <button
+            class="icon toggle"
+            id="guides"
+            data-label="grid"
+            aria-label="Cuadrícula de composición"
+            aria-pressed="false"
+            data-shortcut="G"
+            title="Cuadrícula de composición (G)"
+          >
+            <svg><use href="#i-grid" /></svg>
+          </button>
+          <button
+            class="icon"
+            id="help"
+            data-label="controls"
+            aria-label="Controles y ajustes"
+            data-shortcut="?"
+            title="Controles y ajustes (?)"
+          >
+            <svg><use href="#i-info" /></svg>
+          </button>
+          <button class="album" id="album" data-label="album" aria-label="Diario de campo">
+            <svg><use href="#i-photos" /></svg><span data-word="albumShort">Diario</span
+            ><b id="tally">0 / 3</b>
+          </button>
+        </div>
+      </header>
+      <div class="request">
+        <div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div class="kicker"><i></i><span id="index">Objetivo 01</span></div>
+        <h1 id="assignment">Retrato</h1>
+        <p id="brief">En la rama, encuadra el ojo abierto y el pico entero.</p>
+      </div>
+      <button id="last" hidden data-label="latest" aria-label="Abrir la última foto">
+        <img alt="" /><svg><use href="#i-photos" /></svg>
+      </button>
+      <div class="lower">
+        <div class="message">
+          <span id="pending" role="status" hidden data-word="saving">Guardando…</span
+          ><span id="now"></span><span id="hint"></span>
+        </div>
+        <div id="timeline" hidden>
+          <button
+            id="jump"
+            data-label="jump"
+            aria-label="Ir a un instante cercano al objetivo"
+            data-shortcut="T"
+            title="Ir a un instante cercano al objetivo (T)"
+          >
+            <svg><use href="#i-flag" /></svg><span data-word="approach">Ir al momento</span>
+          </button>
+          <button id="prev" data-label="prev" aria-label="Retroceder 10 milisegundos">
+            <svg><use href="#i-prev" /></svg>
+          </button>
+          <input
+            id="position"
+            type="range"
+            min="0"
+            max="11199"
+            value="100"
+            step="1"
+            data-label="position"
+            aria-label="Tiempo en el ciclo de vuelo del ave"
+          />
+          <output for="position" id="moment">0,100 s</output>
+          <button id="next" data-label="next" aria-label="Avanzar 10 milisegundos">
+            <svg><use href="#i-next" /></svg>
+          </button>
+        </div>
+        <div class="rack">
+          <div class="zoom">
+            <button
+              id="out"
+              data-label="out"
+              aria-label="Alejar"
+              data-shortcut="−"
+              title="Alejar (−)"
+            >
+              <svg><use href="#i-minus" /></svg>
+            </button>
+            <div>
+              <output for="lens" id="focal">235 mm</output
+              ><input
+                id="lens"
+                type="range"
+                min="53"
+                max="399"
+                step="1"
+                value="235"
+                data-label="lens"
+                aria-label="Distancia focal en milímetros"
+              />
+            </div>
+            <button
+              id="in"
+              data-label="in"
+              aria-label="Acercar"
+              data-shortcut="+"
+              title="Acercar (+)"
+            >
+              <svg><use href="#i-add" /></svg>
+            </button>
+          </div>
+          <div class="shutter">
+            <button
+              id="snap"
+              data-label="snap"
+              aria-label="Hacer una foto"
+              data-shortcut="Space"
+              title="Hacer una foto (Espacio)"
+            >
+              <i
+                ><svg><use href="#i-snap" /></svg
+              ></i>
+            </button>
+          </div>
+          <div class="field">
+            <button
+              id="find"
+              data-shortcut="F"
+              title="Buscar el ave (F)"
+              data-label="find"
+              aria-label="Buscar el ave"
+            >
+              <svg><use href="#i-focus" /></svg><span data-word="findShort">Buscar</span>
+            </button>
+            <button
+              id="slow"
+              data-label="slow"
+              aria-label="Reproducir a un cuarto de velocidad"
+              data-shortcut="S"
+              title="Reproducir a un cuarto de velocidad (S)"
+              aria-pressed="false"
+            >
+              <b>¼×</b><span data-word="slowShort">Lento</span>
+            </button>
+            <button
+              id="pause"
+              data-shortcut="P"
+              title="Detener el tiempo (P)"
+              data-label="freeze"
+              aria-label="Detener el tiempo"
+              aria-pressed="false"
+            >
+              <svg><use href="#i-pause" /></svg><span>Pausa</span>
+            </button>
+          </div>
+        </div>
+        <small id="how">Arrastra para encuadrar · Rueda para el zoom · Espacio para disparar</small>
+      </div>
+      <div class="flash" id="flash" hidden></div>
+    </main>
+
+    <dialog id="manual" aria-labelledby="help-title">
+      <div class="paper">
+        <div class="top">
+          <span class="stamp" data-word="guide">Guía de campo</span
+          ><button class="icon close" data-label="closeGuide" aria-label="Cerrar los controles">
+            <svg><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <h2 id="help-title" data-word="helpTitle">Fotografía al martín pescador</h2>
+        <p data-word="intro">Consigue tres fotos en el orden que prefieras. El ave repite su vuelo. Puedes ralentizarlo o detenerlo en cualquier momento. Con el tiempo en pausa, mueve el control de tiempo para afinar la toma.</p>
+        <button class="switch-lang" data-language aria-haspopup="dialog" aria-controls="languages">
+          <svg><use href="#i-globe" /></svg><span data-word="language">Cambiar idioma</span> · <span data-word="name">Español</span>
+        </button>
+        <dl>
+          <dt data-word="aim">Encuadre</dt>
+          <dd data-keys="aimHelp">Arrastra, usa las flechas o mueve el stick derecho. <kbd>F</kbd> localiza el ave y <kbd>R</kbd> vuelve a la rama.</dd>
+          <dt data-word="zoom">Zoom</dt>
+          <dd data-keys="zoomHelp">Usa dos dedos, la rueda del ratón, las teclas <kbd>−</kbd> y <kbd>+</kbd> o los gatillos.</dd>
+          <dt data-word="shoot">Disparo</dt>
+          <dd data-keys="shootHelp">Toca el disparador, pulsa <kbd>Espacio</kbd> o usa el botón inferior del grupo derecho del mando.</dd>
+          <dt data-word="timing">Tiempo</dt>
+          <dd data-keys="timeHelp"><kbd>P</kbd> pausa o reanuda y <kbd>S</kbd> cambia la velocidad. En pausa, <kbd>T</kbd> te acerca a la toma que buscas. Con <kbd>,</kbd> y <kbd>.</kbd> retrocedes y avanzas 10 ms.</dd>
+          <dt data-word="camera">Cámara</dt>
+          <dd data-keys="cameraHelp">Mantén <kbd>Shift</kbd> para afinar los giros con el teclado. <kbd>G</kbd> alterna la cuadrícula y <kbd>M</kbd> el sonido. <kbd>J</kbd> abre el diario y <kbd>L</kbd> los idiomas.</dd>
+          <dt data-word="gamepad">Mando</dt>
+          <dd data-keys="padHelp">En el grupo de la derecha, el botón izquierdo busca el ave, el superior pausa y el derecho ralentiza. En pausa, pulsa el stick derecho para acercarte al momento y los botones superiores para avanzar por pasos. Menú abre el diario y Vista abre esta guía. En los menús usa la cruceta y el botón inferior.</dd>
+        </dl>
+        <label class="check"><input type="checkbox" id="grid-pref" /> <span data-word="gridPref">Mostrar la cuadrícula de composición</span></label>
+        <label class="check"><input type="checkbox" id="steady" /> <span data-word="steady">Reducir el movimiento y empezar en pausa</span></label>
+        <label class="check"><input type="checkbox" id="lite" /> <span data-word="lite">Reducir la carga gráfica</span></label>
+        <button class="outline" id="home"><span data-word="home">Volver a la rama</span></button>
+        <div class="foot">
+          <a id="watch" href="film.es.html" hreflang="es"
+            ><span data-word="watch">Ver el corto</span> <svg><use href="#i-exit" /></svg
+          ></a>
+          <a href="bench.html" hreflang="en"
+            ><span data-word="compare">Comparar el renderizado</span> <svg><use href="#i-exit" /></svg></a
+          ><button class="primary close" data-word="back">Volver a la cámara</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="book" aria-labelledby="album-title">
+      <div class="paper">
+        <div class="top">
+          <span class="stamp">Reedlight</span
+          ><button class="icon close" data-label="closeBook" aria-label="Cerrar el diario de campo">
+            <svg><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <h2 id="album-title" data-word="album">Diario de campo</h2>
+        <p id="summary" role="status">Elige un hueco para seguir un objetivo. Se conserva la primera foto que lo cumple. «A ras de agua» es un extra.</p>
+        <div id="collection"></div>
+        <div class="recent" id="recent" hidden>
+          <img id="preview" alt="Tu fotografía" />
+          <div>
+            <span class="stamp" id="label">Última foto</span><strong id="shot-name"></strong>
+            <p id="details"></p>
+            <a class="download" id="save" download
+              ><svg><use href="#i-save" /></svg><span data-word="save">Guardar PNG</span></a
+            >
+          </div>
+        </div>
+        <div class="privacy">
+          <button
+            class="switch-lang"
+            data-language
+            aria-haspopup="dialog"
+            aria-controls="languages"
+          >
+            <svg><use href="#i-globe" /></svg><span data-word="language">Cambiar idioma</span> · <span data-word="name">Español</span>
+          </button>
+          <p id="privacy" role="status">En este navegador solo se guardan la última foto y la primera que cumple cada objetivo.</p>
+          <button id="forget" hidden>Vaciar el diario</button>
+        </div>
+        <div class="foot">
+          <button class="outline" id="sheet" disabled>
+            <svg><use href="#i-sheet" /></svg><span data-word="sheet">Guardar hoja de contactos</span></button
+          ><button class="primary close" data-word="back">Volver a la cámara</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="languages" aria-labelledby="lang-title">
+      <div class="paper">
+        <div class="top">
+          <span class="stamp">Reedlight</span>
+          <button class="icon close" data-label="closeLanguages" aria-label="Cerrar los idiomas">
+            <svg><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <h2 id="lang-title" data-word="language">Cambiar idioma</h2>
+        <nav><a lang="en" hreflang="en" href="./">English</a>
+          <a lang="ko" hreflang="ko" href="index.ko.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="index.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="index.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="index.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="index.es.html" aria-current="page">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="index.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="index.de.html">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="index.fr.html">Français</a></nav>
+        <button id="cancel" class="outline close" data-word="cancel">Cancelar</button>
+      </div>
+    </dialog>
+    <div id="wait" role="status">
+      <svg><use href="#i-seal" /></svg><strong>Reedlight</strong>
+      <span id="wait-note">Preparando la cámara…</span>
+      <a hidden href="film.es.html" hreflang="es" id="watch-later" data-word="watch"
+        >Ver el corto</a
+      >
+      <a hidden href="bench.html?still#wing" hreflang="en" id="fallback" data-word="fallback"
+        >Comparar las tomas grabadas</a
+      >
+      <button
+        class="switch-lang"
+        data-language
+        hidden
+        aria-haspopup="dialog"
+        aria-controls="languages"
+      >
+        <svg><use href="#i-globe" /></svg><span data-word="language">Cambiar idioma</span> · <span data-word="name">Español</span>
+      </button>
+      <noscript
+        >Activa JavaScript para usar esta cámara.
+        <div>
+          <a href="film.es.html" hreflang="es">Ver el corto</a>
+          <a href="bench.html" hreflang="en" data-word="stillImage">Ver la imagen fija</a>
+        </div>
+        <nav><a lang="en" hreflang="en" href="./">English</a>
+          <a lang="ko" hreflang="ko" href="index.ko.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="index.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="index.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="index.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="index.es.html" aria-current="page">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="index.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="index.de.html">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="index.fr.html">Français</a></nav></noscript
+      >
+    </div>
+  </body>
+</html>

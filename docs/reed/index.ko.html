@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#12201a" />
+    <meta name="description" content="물총새가 물속으로 뛰어드는 순간을 포착해 보세요. 직접 구도를 잡고 날갯짓을 따라가며 사진첩을 채우는 3D 야생 동물 촬영 게임입니다." />
+    <title>Reedlight · 물총새를 사진에 담는 게임</title>
+    <link rel="alternate" hreflang="en" href="./" />
+    <link rel="alternate" hreflang="ko" href="index.ko.html" />
+    <link rel="alternate" hreflang="ja" href="index.ja.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="index.zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="index.zh-Hant.html" />
+    <link rel="alternate" hreflang="es" href="index.es.html" />
+    <link rel="alternate" hreflang="pt-BR" href="index.pt-BR.html" />
+    <link rel="alternate" hreflang="de" href="index.de.html" />
+    <link rel="alternate" hreflang="fr" href="index.fr.html" />
+    <link rel="icon" href="crest.svg" />
+    <link rel="stylesheet" href="camera.css" />
+    <noscript
+      ><style>
+        #wait-note,
+        #app {
+          display: none;
+        }
+      </style></noscript
+    >
+    <script type="module" src="game.js"></script>
+  </head>
+  <body data-page="loading">
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.9"/><ellipse cx="12" cy="12" rx="4.6" ry="9.9"/><path d="M2 12h20"/></symbol>
+<symbol id="i-focus" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="i-add" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.4"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3m0 1q4-2 7 0t8 0v10q-4 2-8 0t-7 0"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z" fill="currentColor"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m4 5 11 7-11 7zM19 5v14"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m20 5-11 7 11 7zM5 5v14"/></symbol>
+<symbol id="i-photos" viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="15" height="14" rx="1.5"/><path d="M2.5 7.5v12a1.5 1.5 0 0 0 1.5 1.5h13M7 15l5-5 3 3 2-2 4 4"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18M12 4v16"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M8 2v20m8-20v20M2 8h20M2 16h20"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9 9a3.03 3.03 0 0 1 6 .5c0 2.55-3 2.35-3 4.4M12 17v.1"/></symbol>
+<symbol id="i-on" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13-1q3 4 0 8m3-11q5.5 7 0 14"/></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 .5 5 5m-5 0 5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4m5 4v5H3v-5"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+<symbol id="i-mark" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6" stroke-width="2.5"/></symbol>
+<symbol id="i-snap" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 1-2z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-seal" viewBox="0 0 72 60">
+<path stroke-width="2" d="m2 17 18-3q17-18 33 2l-14 3 12 7 14 25-19-9-17-20-8-3z"/>
+<path d="m25 21 5 13 21 16-8-12m5 4 8 13-4-11M36 18l16 20M24 14l16 5m4 3 10 11"/>
+<circle cx="32" cy="12" r="2.4" stroke="none" fill="currentColor"/>
+</symbol>
+</svg>
+
+    <main id="app" aria-label="Reedlight">
+      <canvas id="scene" tabindex="0" data-label="finder" aria-label="뷰파인더입니다. 드래그하거나 방향키로 구도를 잡고, 더하기와 빼기 키로 확대하거나 축소하세요. 스페이스바를 누르면 사진을 찍습니다."></canvas>
+      <div class="shade"></div>
+      <div class="grid" id="thirds" hidden><i></i><i></i><i></i><i></i></div>
+      <div class="brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <header class="bar">
+        <div class="name">
+          <svg><use href="#i-seal" /></svg>Reedlight
+        </div>
+        <div class="tools">
+          <button
+            class="icon"
+            id="language"
+            data-language
+            aria-haspopup="dialog"
+            aria-controls="languages"
+            data-label="language"
+            aria-label="언어 변경"
+            data-shortcut="L"
+            title="언어 변경 (L)"
+          >
+            <svg><use href="#i-globe" /></svg><span data-word="short">KO</span>
+          </button>
+          <button
+            class="icon toggle"
+            id="audio"
+            data-label="audio"
+            aria-label="소리"
+            aria-pressed="false"
+            data-shortcut="M"
+            title="소리 (M)"
+          >
+            <svg><use href="#i-off" /></svg>
+          </button>
+          <button
+            class="icon toggle"
+            id="guides"
+            data-label="grid"
+            aria-label="구도 격자"
+            aria-pressed="false"
+            data-shortcut="G"
+            title="구도 격자 (G)"
+          >
+            <svg><use href="#i-grid" /></svg>
+          </button>
+          <button
+            class="icon"
+            id="help"
+            data-label="controls"
+            aria-label="조작법과 설정"
+            data-shortcut="?"
+            title="조작법과 설정 (?)"
+          >
+            <svg><use href="#i-info" /></svg>
+          </button>
+          <button class="album" id="album" data-label="album" aria-label="관찰 일지">
+            <svg><use href="#i-photos" /></svg><span data-word="albumShort">일지</span
+            ><b id="tally">0 / 3</b>
+          </button>
+        </div>
+      </header>
+      <div class="request">
+        <div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div class="kicker"><i></i><span id="index">촬영 목표 01</span></div>
+        <h1 id="assignment">옆모습</h1>
+        <p id="brief">가지에 앉은 물총새의 뜬 눈과 부리 끝까지 담으세요.</p>
+      </div>
+      <button id="last" hidden data-label="latest" aria-label="최근 사진 열기">
+        <img alt="" /><svg><use href="#i-photos" /></svg>
+      </button>
+      <div class="lower">
+        <div class="message">
+          <span id="pending" role="status" hidden data-word="saving">저장 중…</span
+          ><span id="now"></span><span id="hint"></span>
+        </div>
+        <div id="timeline" hidden>
+          <button
+            id="jump"
+            data-label="jump"
+            aria-label="촬영 목표에 가까운 순간으로 이동"
+            data-shortcut="T"
+            title="촬영 목표에 가까운 순간으로 이동 (T)"
+          >
+            <svg><use href="#i-flag" /></svg><span data-word="approach">순간 찾기</span>
+          </button>
+          <button id="prev" data-label="prev" aria-label="10밀리초 뒤로">
+            <svg><use href="#i-prev" /></svg>
+          </button>
+          <input
+            id="position"
+            type="range"
+            min="0"
+            max="11199"
+            value="100"
+            step="1"
+            data-label="position"
+            aria-label="물총새의 비행 구간에서 현재 시각"
+          />
+          <output for="position" id="moment">0.100초</output>
+          <button id="next" data-label="next" aria-label="10밀리초 앞으로">
+            <svg><use href="#i-next" /></svg>
+          </button>
+        </div>
+        <div class="rack">
+          <div class="zoom">
+            <button
+              id="out"
+              data-label="out"
+              aria-label="축소"
+              data-shortcut="−"
+              title="축소 (−)"
+            >
+              <svg><use href="#i-minus" /></svg>
+            </button>
+            <div>
+              <output for="lens" id="focal">235 mm</output
+              ><input
+                id="lens"
+                type="range"
+                min="53"
+                max="399"
+                step="1"
+                value="235"
+                data-label="lens"
+                aria-label="렌즈 초점 거리, 밀리미터"
+              />
+            </div>
+            <button
+              id="in"
+              data-label="in"
+              aria-label="확대"
+              data-shortcut="+"
+              title="확대 (+)"
+            >
+              <svg><use href="#i-add" /></svg>
+            </button>
+          </div>
+          <div class="shutter">
+            <button
+              id="snap"
+              data-label="snap"
+              aria-label="사진 찍기"
+              data-shortcut="Space"
+              title="사진 찍기 (스페이스바)"
+            >
+              <i
+                ><svg><use href="#i-snap" /></svg
+              ></i>
+            </button>
+          </div>
+          <div class="field">
+            <button
+              id="find"
+              data-shortcut="F"
+              title="물총새 찾기 (F)"
+              data-label="find"
+              aria-label="물총새 찾기"
+            >
+              <svg><use href="#i-focus" /></svg><span data-word="findShort">찾기</span>
+            </button>
+            <button
+              id="slow"
+              data-label="slow"
+              aria-label="4분의 1 속도로 재생"
+              data-shortcut="S"
+              title="4분의 1 속도로 재생 (S)"
+              aria-pressed="false"
+            >
+              <b>¼×</b><span data-word="slowShort">느리게</span>
+            </button>
+            <button
+              id="pause"
+              data-shortcut="P"
+              title="시간 멈추기 (P)"
+              data-label="freeze"
+              aria-label="시간 멈추기"
+              aria-pressed="false"
+            >
+              <svg><use href="#i-pause" /></svg><span>정지</span>
+            </button>
+          </div>
+        </div>
+        <small id="how">드래그로 구도 조절 · 휠로 줌 · 스페이스바로 촬영</small>
+      </div>
+      <div class="flash" id="flash" hidden></div>
+    </main>
+
+    <dialog id="manual" aria-labelledby="help-title">
+      <div class="paper">
+        <div class="top">
+          <span class="stamp" data-word="guide">촬영 안내</span
+          ><button class="icon close" data-label="closeGuide" aria-label="조작법 닫기">
+            <svg><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <h2 id="help-title" data-word="helpTitle">물총새를 찍어 보세요</h2>
+        <p data-word="intro">원하는 순서로 사진 세 장을 찍으세요. 물총새는 같은 길을 반복해서 날아요. 언제든 속도를 늦추거나 시간을 멈출 수 있어요. 멈춘 상태에서 시간 막대를 움직여 원하는 순간을 고르세요.</p>
+        <button class="switch-lang" data-language aria-haspopup="dialog" aria-controls="languages">
+          <svg><use href="#i-globe" /></svg><span data-word="language">언어 변경</span> · <span data-word="name">한국어</span>
+        </button>
+        <dl>
+          <dt data-word="aim">구도</dt>
+          <dd data-keys="aimHelp">드래그하거나 방향키 또는 오른쪽 스틱으로 시점을 옮기세요. <kbd>F</kbd>로 새를 찾고 <kbd>R</kbd>로 처음 나뭇가지로 돌아갑니다.</dd>
+          <dt data-word="zoom">줌</dt>
+          <dd data-keys="zoomHelp">두 손가락을 벌리거나 오므리세요. 마우스 휠, <kbd>−</kbd>와 <kbd>+</kbd> 키, 트리거로도 조절할 수 있어요.</dd>
+          <dt data-word="shoot">촬영</dt>
+          <dd data-keys="shootHelp">셔터를 탭하거나 <kbd>스페이스바</kbd> 또는 게임패드의 오른쪽 버튼 중 아래쪽 버튼을 누르세요.</dd>
+          <dt data-word="timing">시간</dt>
+          <dd data-keys="timeHelp"><kbd>P</kbd>로 정지하거나 재생하고 <kbd>S</kbd>로 속도를 바꿉니다. 멈춘 상태에서 <kbd>T</kbd>를 누르면 목표에 가까운 순간으로 이동해요. <kbd>,</kbd>와 <kbd>.</kbd>으로 10밀리초씩 앞뒤로 이동합니다.</dd>
+          <dt data-word="camera">카메라</dt>
+          <dd data-keys="cameraHelp"><kbd>Shift</kbd>를 누른 채 방향키를 쓰면 더 세밀하게 움직여요. <kbd>G</kbd>로 격자를, <kbd>M</kbd>으로 소리를 켜고 끕니다. <kbd>J</kbd>는 일지, <kbd>L</kbd>은 언어 선택을 엽니다.</dd>
+          <dt data-word="gamepad">게임패드</dt>
+          <dd data-keys="padHelp">오른쪽의 버튼 네 개 중 왼쪽은 새 찾기, 위는 정지, 오른쪽은 느리게 재생입니다. 멈춘 상태에서 오른쪽 스틱을 누르면 촬영할 순간으로 이동해요. 어깨 버튼으로 시간을 미세 조정하세요. 메뉴 버튼으로 일지를, 보기 버튼으로 이 안내를 엽니다. 메뉴에서는 방향 패드로 이동하고 아래쪽 버튼으로 선택하세요.</dd>
+        </dl>
+        <label class="check"><input type="checkbox" id="grid-pref" /> <span data-word="gridPref">구도 격자 표시</span></label>
+        <label class="check"><input type="checkbox" id="steady" /> <span data-word="steady">움직임 줄이기 및 정지 상태로 시작</span></label>
+        <label class="check"><input type="checkbox" id="lite" /> <span data-word="lite">렌더링 부하 줄이기</span></label>
+        <button class="outline" id="home"><span data-word="home">처음 나뭇가지로 돌아가기</span></button>
+        <div class="foot">
+          <a id="watch" href="film.ko.html" hreflang="ko"
+            ><span data-word="watch">단편 영상 보기</span> <svg><use href="#i-exit" /></svg
+          ></a>
+          <a href="bench.html" hreflang="en"
+            ><span data-word="compare">렌더링 비교하기</span> <svg><use href="#i-exit" /></svg></a
+          ><button class="primary close" data-word="back">카메라로 돌아가기</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="book" aria-labelledby="album-title">
+      <div class="paper">
+        <div class="top">
+          <span class="stamp">Reedlight</span
+          ><button class="icon close" data-label="closeBook" aria-label="관찰 일지 닫기">
+            <svg><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <h2 id="album-title" data-word="album">관찰 일지</h2>
+        <p id="summary" role="status">빈칸을 선택하면 촬영 목표가 바뀌어요. 조건을 처음 충족한 사진이 일지에 남습니다. ‘물가에서’는 보너스예요.</p>
+        <div id="collection"></div>
+        <div class="recent" id="recent" hidden>
+          <img id="preview" alt="내가 찍은 사진" />
+          <div>
+            <span class="stamp" id="label">최근 사진</span><strong id="shot-name"></strong>
+            <p id="details"></p>
+            <a class="download" id="save" download
+              ><svg><use href="#i-save" /></svg><span data-word="save">PNG 저장</span></a
+            >
+          </div>
+        </div>
+        <div class="privacy">
+          <button
+            class="switch-lang"
+            data-language
+            aria-haspopup="dialog"
+            aria-controls="languages"
+          >
+            <svg><use href="#i-globe" /></svg><span data-word="language">언어 변경</span> · <span data-word="name">한국어</span>
+          </button>
+          <p id="privacy" role="status">이 브라우저에는 최근 사진 한 장과 각 목표를 처음 달성한 사진만 남아요.</p>
+          <button id="forget" hidden>일지 비우기</button>
+        </div>
+        <div class="foot">
+          <button class="outline" id="sheet" disabled>
+            <svg><use href="#i-sheet" /></svg><span data-word="sheet">사진 모음 저장</span></button
+          ><button class="primary close" data-word="back">카메라로 돌아가기</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="languages" aria-labelledby="lang-title">
+      <div class="paper">
+        <div class="top">
+          <span class="stamp">Reedlight</span>
+          <button class="icon close" data-label="closeLanguages" aria-label="언어 선택 닫기">
+            <svg><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <h2 id="lang-title" data-word="language">언어 변경</h2>
+        <nav><a lang="en" hreflang="en" href="./">English</a>
+          <a lang="ko" hreflang="ko" href="index.ko.html" aria-current="page">한국어</a>
+          <a lang="ja" hreflang="ja" href="index.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="index.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="index.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="index.es.html">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="index.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="index.de.html">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="index.fr.html">Français</a></nav>
+        <button id="cancel" class="outline close" data-word="cancel">취소</button>
+      </div>
+    </dialog>
+    <div id="wait" role="status">
+      <svg><use href="#i-seal" /></svg><strong>Reedlight</strong>
+      <span id="wait-note">카메라를 준비하고 있어요…</span>
+      <a hidden href="film.ko.html" hreflang="ko" id="watch-later" data-word="watch"
+        >단편 영상 보기</a
+      >
+      <a hidden href="bench.html?still#wing" hreflang="en" id="fallback" data-word="fallback"
+        >녹화한 장면 비교하기</a
+      >
+      <button
+        class="switch-lang"
+        data-language
+        hidden
+        aria-haspopup="dialog"
+        aria-controls="languages"
+      >
+        <svg><use href="#i-globe" /></svg><span data-word="language">언어 변경</span> · <span data-word="name">한국어</span>
+      </button>
+      <noscript
+        >이 카메라를 사용하려면 자바스크립트를 켜세요.
+        <div>
+          <a href="film.ko.html" hreflang="ko">단편 영상 보기</a>
+          <a href="bench.html" hreflang="en" data-word="stillImage">정지 화면 보기</a>
+        </div>
+        <nav><a lang="en" hreflang="en" href="./">English</a>
+          <a lang="ko" hreflang="ko" href="index.ko.html" aria-current="page">한국어</a>
+          <a lang="ja" hreflang="ja" href="index.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="index.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="index.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="index.es.html">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="index.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="index.de.html">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="index.fr.html">Français</a></nav></noscript
+      >
+    </div>
+  </body>
+</html>

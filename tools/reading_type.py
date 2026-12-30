@@ -1,4 +1,4 @@
-"""Build the small regional typefaces for the film, 3D viewer and Godot comparisons.
+"""Build the small regional typefaces for the game, film, 3D viewer and Godot comparisons.
 
 Install fonttools[woff] 4.63 and Brotli. Run with --fetch once for upstream OTFs.
 Local inputs live under .local/reed/type. Output faces stay under the SIL OFL.
@@ -65,6 +65,27 @@ def read(locale):
     return body, title
 
 
+def camera(locale):
+    """Separate game cuts keep the Godot comparison's fonts reproducible."""
+    words = json.loads(
+        (SOURCE / "field" / (locale + ".json")).read_text(encoding="utf-8")
+    )
+    common = json.loads(
+        (SOURCE / "words" / (locale + ".json")).read_text(encoding="utf-8")
+    )
+    words.update({k: common[k] for k in ("language", "name", "short")})
+    headings = {
+        "album", "helpTitle", "study", "language", "photo",
+        "busy", "lost", "soundOn", "silent",
+        *(key[:-4] for key in words if key.endswith("Hint")),
+    }
+
+    def codes(keys):
+        return {ord(c) for k in keys for c in words[k] if ord(c) >= 0x2E80}
+
+    return codes(words), codes(headings)
+
+
 def cut(source_path, points, style, region):
     font = TTFont(source_path, recalcTimestamp=False)
     assert not points - set(font.getBestCmap()), (
@@ -128,6 +149,9 @@ def main():
         body, title = read(locale)
         cut(source("Sans", region, args.fetch), body, "Text", region)
         cut(source("Serif", region, args.fetch), title, "Book", region)
+        copy, plate = camera(locale)
+        cut(source("Sans", region, args.fetch), copy, "Camera", region)
+        cut(source("Serif", region, args.fetch), plate, "Plate", region)
 
 
 if __name__ == "__main__":

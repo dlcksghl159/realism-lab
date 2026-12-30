@@ -46,12 +46,15 @@ async function markup(p, lang, dynamic = false) {
       visible: all('#description li p').map((n) => n.textContent.trim()),
       track: all('video track').map((t) => [t.srclang, t.label, t.src]),
       install: one('#install').href,
+      camera: all('[data-camera]').map((a) => a.href),
       body: d.body.textContent,
       mode: one('#watch').hidden,
     }
   })
   assert.equal(snapshot.locale, lang)
   assert.equal(snapshot.active, lang)
+  const camera = new URL(lang === 'en' ? './' : 'index.' + lang + '.html', base).href
+  assert.deepEqual(snapshot.camera, [camera, camera])
   assert.equal(snapshot.title, 'Reedlight · ' + data.title + ' · Realism Lab')
   assert.deepEqual(
     snapshot.nav,

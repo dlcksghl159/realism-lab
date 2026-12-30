@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#12201a" />
+    <meta name="description" content="在這款 3D 野生動物攝影遊戲中，試著調整構圖，跟著翠鳥俯衝的軌跡，將精采瞬間收進觀察手記。" />
+    <title>Reedlight · 翠鳥攝影遊戲</title>
+    <link rel="alternate" hreflang="en" href="./" />
+    <link rel="alternate" hreflang="ko" href="index.ko.html" />
+    <link rel="alternate" hreflang="ja" href="index.ja.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="index.zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="index.zh-Hant.html" />
+    <link rel="alternate" hreflang="es" href="index.es.html" />
+    <link rel="alternate" hreflang="pt-BR" href="index.pt-BR.html" />
+    <link rel="alternate" hreflang="de" href="index.de.html" />
+    <link rel="alternate" hreflang="fr" href="index.fr.html" />
+    <link rel="icon" href="crest.svg" />
+    <link rel="stylesheet" href="camera.css" />
+    <noscript
+      ><style>
+        #wait-note,
+        #app {
+          display: none;
+        }
+      </style></noscript
+    >
+    <script type="module" src="game.js"></script>
+  </head>
+  <body data-page="loading">
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.9"/><ellipse cx="12" cy="12" rx="4.6" ry="9.9"/><path d="M2 12h20"/></symbol>
+<symbol id="i-focus" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="i-add" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.4"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3m0 1q4-2 7 0t8 0v10q-4 2-8 0t-7 0"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z" fill="currentColor"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m4 5 11 7-11 7zM19 5v14"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m20 5-11 7 11 7zM5 5v14"/></symbol>
+<symbol id="i-photos" viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="15" height="14" rx="1.5"/><path d="M2.5 7.5v12a1.5 1.5 0 0 0 1.5 1.5h13M7 15l5-5 3 3 2-2 4 4"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18M12 4v16"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M8 2v20m8-20v20M2 8h20M2 16h20"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9 9a3.03 3.03 0 0 1 6 .5c0 2.55-3 2.35-3 4.4M12 17v.1"/></symbol>
+<symbol id="i-on" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13-1q3 4 0 8m3-11q5.5 7 0 14"/></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 .5 5 5m-5 0 5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4m5 4v5H3v-5"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+<symbol id="i-mark" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6" stroke-width="2.5"/></symbol>
+<symbol id="i-snap" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 1-2z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-seal" viewBox="0 0 72 60">
+<path stroke-width="2" d="m2 17 18-3q17-18 33 2l-14 3 12 7 14 25-19-9-17-20-8-3z"/>
+<path d="m25 21 5 13 21 16-8-12m5 4 8 13-4-11M36 18l16 20M24 14l16 5m4 3 10 11"/>
+<circle cx="32" cy="12" r="2.4" stroke="none" fill="currentColor"/>
+</symbol>
+</svg>
+
+    <main id="app" aria-label="Reedlight">
+      <canvas id="scene" tabindex="0" data-label="finder" aria-label="觀景窗。拖曳或使用方向鍵取景，用加號和減號變焦，按空白鍵拍照。"></canvas>
+      <div class="shade"></div>
+      <div class="grid" id="thirds" hidden><i></i><i></i><i></i><i></i></div>
+      <div class="brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <header class="bar">
+        <div class="name">
+          <svg><use href="#i-seal" /></svg>Reedlight
+        </div>
+        <div class="tools">
+          <button
+            class="icon"
+            id="language"
+            data-language
+            aria-haspopup="dialog"
+            aria-controls="languages"
+            data-label="language"
+            aria-label="切換語言"
+            data-shortcut="L"
+            title="切換語言 (L)"
+          >
+            <svg><use href="#i-globe" /></svg><span data-word="short">繁中</span>
+          </button>
+          <button
+            class="icon toggle"
+            id="audio"
+            data-label="audio"
+            aria-label="音效"
+            aria-pressed="false"
+            data-shortcut="M"
+            title="音效 (M)"
+          >
+            <svg><use href="#i-off" /></svg>
+          </button>
+          <button
+            class="icon toggle"
+            id="guides"
+            data-label="grid"
+            aria-label="構圖格線"
+            aria-pressed="false"
+            data-shortcut="G"
+            title="構圖格線 (G)"
+          >
+            <svg><use href="#i-grid" /></svg>
+          </button>
+          <button
+            class="icon"
+            id="help"
+            data-label="controls"
+            aria-label="操作與設定"
+            data-shortcut="?"
+            title="操作與設定 (?)"
+          >
+            <svg><use href="#i-info" /></svg>
+          </button>
+          <button class="album" id="album" data-label="album" aria-label="觀察手記">
+            <svg><use href="#i-photos" /></svg><span data-word="albumShort">手記</span
+            ><b id="tally">0 / 3</b>
+          </button>
+        </div>
+      </header>
+      <div class="request">
+        <div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div class="kicker"><i></i><span id="index">拍攝目標 01</span></div>
+        <h1 id="assignment">側影</h1>
+        <p id="brief">等翠鳥停在枝頭，拍下睜開的眼睛和完整的鳥喙。</p>
+      </div>
+      <button id="last" hidden data-label="latest" aria-label="查看最新照片">
+        <img alt="" /><svg><use href="#i-photos" /></svg>
+      </button>
+      <div class="lower">
+        <div class="message">
+          <span id="pending" role="status" hidden data-word="saving">儲存中…</span
+          ><span id="now"></span><span id="hint"></span>
+        </div>
+        <div id="timeline" hidden>
+          <button
+            id="jump"
+            data-label="jump"
+            aria-label="跳到接近拍攝目標的時刻"
+            data-shortcut="T"
+            title="跳到接近拍攝目標的時刻 (T)"
+          >
+            <svg><use href="#i-flag" /></svg><span data-word="approach">定位</span>
+          </button>
+          <button id="prev" data-label="prev" aria-label="往回 10 毫秒">
+            <svg><use href="#i-prev" /></svg>
+          </button>
+          <input
+            id="position"
+            type="range"
+            min="0"
+            max="11199"
+            value="100"
+            step="1"
+            data-label="position"
+            aria-label="翠鳥飛行循環中的目前時間"
+          />
+          <output for="position" id="moment">0.100 秒</output>
+          <button id="next" data-label="next" aria-label="往前 10 毫秒">
+            <svg><use href="#i-next" /></svg>
+          </button>
+        </div>
+        <div class="rack">
+          <div class="zoom">
+            <button
+              id="out"
+              data-label="out"
+              aria-label="縮小"
+              data-shortcut="−"
+              title="縮小 (−)"
+            >
+              <svg><use href="#i-minus" /></svg>
+            </button>
+            <div>
+              <output for="lens" id="focal">235 mm</output
+              ><input
+                id="lens"
+                type="range"
+                min="53"
+                max="399"
+                step="1"
+                value="235"
+                data-label="lens"
+                aria-label="鏡頭焦距，單位為公釐"
+              />
+            </div>
+            <button
+              id="in"
+              data-label="in"
+              aria-label="放大"
+              data-shortcut="+"
+              title="放大 (+)"
+            >
+              <svg><use href="#i-add" /></svg>
+            </button>
+          </div>
+          <div class="shutter">
+            <button
+              id="snap"
+              data-label="snap"
+              aria-label="拍照"
+              data-shortcut="Space"
+              title="拍照 (空白)"
+            >
+              <i
+                ><svg><use href="#i-snap" /></svg
+              ></i>
+            </button>
+          </div>
+          <div class="field">
+            <button
+              id="find"
+              data-shortcut="F"
+              title="尋找翠鳥 (F)"
+              data-label="find"
+              aria-label="尋找翠鳥"
+            >
+              <svg><use href="#i-focus" /></svg><span data-word="findShort">找鳥</span>
+            </button>
+            <button
+              id="slow"
+              data-label="slow"
+              aria-label="以四分之一速度播放"
+              data-shortcut="S"
+              title="以四分之一速度播放 (S)"
+              aria-pressed="false"
+            >
+              <b>¼×</b><span data-word="slowShort">慢放</span>
+            </button>
+            <button
+              id="pause"
+              data-shortcut="P"
+              title="暫停時間 (P)"
+              data-label="freeze"
+              aria-label="暫停時間"
+              aria-pressed="false"
+            >
+              <svg><use href="#i-pause" /></svg><span>暫停</span>
+            </button>
+          </div>
+        </div>
+        <small id="how">拖曳取景 · 滾輪變焦 · 空白鍵拍照</small>
+      </div>
+      <div class="flash" id="flash" hidden></div>
+    </main>
+
+    <dialog id="manual" aria-labelledby="help-title">
+      <div class="paper">
+        <div class="top">
+          <span class="stamp" data-word="guide">拍攝指南</span
+          ><button class="icon close" data-label="closeGuide" aria-label="關閉操作說明">
+            <svg><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <h2 id="help-title" data-word="helpTitle">捕捉翠鳥的身影</h2>
+        <p data-word="intro">按自己喜歡的順序拍三張照片。翠鳥會沿著同一路線反覆飛行。隨時都能放慢速度或暫停，暫停後可拖曳時間滑桿，挑選想拍的瞬間。</p>
+        <button class="switch-lang" data-language aria-haspopup="dialog" aria-controls="languages">
+          <svg><use href="#i-globe" /></svg><span data-word="language">切換語言</span> · <span data-word="name">繁體中文</span>
+        </button>
+        <dl>
+          <dt data-word="aim">取景</dt>
+          <dd data-keys="aimHelp">拖曳或使用方向鍵、右搖桿移動視角。按 <kbd>F</kbd> 尋找翠鳥，按 <kbd>R</kbd> 回到最初的樹枝。</dd>
+          <dt data-word="zoom">變焦</dt>
+          <dd data-keys="zoomHelp">雙指捏合或張開、捲動滑鼠滾輪、按 <kbd>−</kbd> 和 <kbd>+</kbd>，或使用扳機鍵。</dd>
+          <dt data-word="shoot">拍照</dt>
+          <dd data-keys="shootHelp">輕觸快門、按 <kbd>空白</kbd> 鍵，或按控制器右側四個按鈕中最下方的一個。</dd>
+          <dt data-word="timing">時間</dt>
+          <dd data-keys="timeHelp">按 <kbd>P</kbd> 暫停或繼續，按 <kbd>S</kbd> 切換播放速度。暫停時按 <kbd>T</kbd> 跳到接近目標的時刻，再用 <kbd>,</kbd> 和 <kbd>.</kbd> 前後微調，每次 10 毫秒。</dd>
+          <dt data-word="camera">相機</dt>
+          <dd data-keys="cameraHelp">按住 <kbd>Shift</kbd> 可用方向鍵微調。<kbd>G</kbd> 切換格線，<kbd>M</kbd> 切換音效，<kbd>J</kbd> 開啟手記，<kbd>L</kbd> 選擇語言。</dd>
+          <dt data-word="gamepad">控制器</dt>
+          <dd data-keys="padHelp">右側四個按鈕中，左鍵找鳥、上鍵暫停、右鍵慢放。暫停時按下右搖桿跳到目標附近，按肩鍵微調。按選單鍵開啟手記，按檢視鍵開啟本指南。選單中用方向鍵移動，按右側四鍵中的下鍵確認。</dd>
+        </dl>
+        <label class="check"><input type="checkbox" id="grid-pref" /> <span data-word="gridPref">顯示構圖格線</span></label>
+        <label class="check"><input type="checkbox" id="steady" /> <span data-word="steady">減少動態效果，開始時暫停</span></label>
+        <label class="check"><input type="checkbox" id="lite" /> <span data-word="lite">降低算繪負擔</span></label>
+        <button class="outline" id="home"><span data-word="home">回到最初的樹枝</span></button>
+        <div class="foot">
+          <a id="watch" href="film.zh-Hant.html" hreflang="zh-Hant"
+            ><span data-word="watch">觀看短片</span> <svg><use href="#i-exit" /></svg
+          ></a>
+          <a href="bench.html" hreflang="en"
+            ><span data-word="compare">比較算繪效果</span> <svg><use href="#i-exit" /></svg></a
+          ><button class="primary close" data-word="back">回到相機</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="book" aria-labelledby="album-title">
+      <div class="paper">
+        <div class="top">
+          <span class="stamp">Reedlight</span
+          ><button class="icon close" data-label="closeBook" aria-label="關閉觀察手記">
+            <svg><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <h2 id="album-title" data-word="album">觀察手記</h2>
+        <p id="summary" role="status">選擇空位就能設定拍攝目標。手記會保留第一次達成各項目標的照片。「水面」是額外目標。</p>
+        <div id="collection"></div>
+        <div class="recent" id="recent" hidden>
+          <img id="preview" alt="你拍的照片" />
+          <div>
+            <span class="stamp" id="label">最新照片</span><strong id="shot-name"></strong>
+            <p id="details"></p>
+            <a class="download" id="save" download
+              ><svg><use href="#i-save" /></svg><span data-word="save">儲存 PNG</span></a
+            >
+          </div>
+        </div>
+        <div class="privacy">
+          <button
+            class="switch-lang"
+            data-language
+            aria-haspopup="dialog"
+            aria-controls="languages"
+          >
+            <svg><use href="#i-globe" /></svg><span data-word="language">切換語言</span> · <span data-word="name">繁體中文</span>
+          </button>
+          <p id="privacy" role="status">此瀏覽器只保留最新照片和第一次達成各項目標的照片。</p>
+          <button id="forget" hidden>清空手記</button>
+        </div>
+        <div class="foot">
+          <button class="outline" id="sheet" disabled>
+            <svg><use href="#i-sheet" /></svg><span data-word="sheet">儲存照片集錦</span></button
+          ><button class="primary close" data-word="back">回到相機</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="languages" aria-labelledby="lang-title">
+      <div class="paper">
+        <div class="top">
+          <span class="stamp">Reedlight</span>
+          <button class="icon close" data-label="closeLanguages" aria-label="關閉語言選單">
+            <svg><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <h2 id="lang-title" data-word="language">切換語言</h2>
+        <nav><a lang="en" hreflang="en" href="./">English</a>
+          <a lang="ko" hreflang="ko" href="index.ko.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="index.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="index.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="index.zh-Hant.html" aria-current="page">繁體中文</a>
+          <a lang="es" hreflang="es" href="index.es.html">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="index.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="index.de.html">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="index.fr.html">Français</a></nav>
+        <button id="cancel" class="outline close" data-word="cancel">取消</button>
+      </div>
+    </dialog>
+    <div id="wait" role="status">
+      <svg><use href="#i-seal" /></svg><strong>Reedlight</strong>
+      <span id="wait-note">正在準備相機…</span>
+      <a hidden href="film.zh-Hant.html" hreflang="zh-Hant" id="watch-later" data-word="watch"
+        >觀看短片</a
+      >
+      <a hidden href="bench.html?still#wing" hreflang="en" id="fallback" data-word="fallback"
+        >比較預錄畫面</a
+      >
+      <button
+        class="switch-lang"
+        data-language
+        hidden
+        aria-haspopup="dialog"
+        aria-controls="languages"
+      >
+        <svg><use href="#i-globe" /></svg><span data-word="language">切換語言</span> · <span data-word="name">繁體中文</span>
+      </button>
+      <noscript
+        >請啟用 JavaScript 以使用相機。
+        <div>
+          <a href="film.zh-Hant.html" hreflang="zh-Hant">觀看短片</a>
+          <a href="bench.html" hreflang="en" data-word="stillImage">查看靜態影像</a>
+        </div>
+        <nav><a lang="en" hreflang="en" href="./">English</a>
+          <a lang="ko" hreflang="ko" href="index.ko.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="index.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="index.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="index.zh-Hant.html" aria-current="page">繁體中文</a>
+          <a lang="es" hreflang="es" href="index.es.html">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="index.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="index.de.html">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="index.fr.html">Français</a></nav></noscript
+      >
+    </div>
+  </body>
+</html>

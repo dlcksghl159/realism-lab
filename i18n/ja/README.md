@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="#install"><b>イ&#8288;ン&#8288;ス&#8288;ト&#8288;ー&#8288;ル</b></a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Reedlight&nbsp;を&#8288;遊&#8288;ぶ</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/index.ja.html"><b>Reedlight&nbsp;を&#8288;遊&#8288;ぶ</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.ja.html"><b>3&#8288;D&nbsp;で&#8288;見&#8288;る</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/prompts/ja.html">依&#8288;頼&#8288;文&#8288;の&#8288;例&nbsp;90&nbsp;件</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">研&#8288;究&#8288;ノ&#8288;ー&#8288;ト&nbsp;1,000&nbsp;件</a>
@@ -27,7 +27,9 @@
 
 **Realism Lab** は、コーディングエージェントと一緒に、2D・3D ゲームの**画づくり、操作感、UI と UX**を磨くためのスキルです。ルールや作風はそのままに、着地点が見えなくなる瞬間や、ボタンを押しても反応が遅れる場面を再現し、ひとつずつ変更を試します。
 
-**シャッターを切ると、どの瞬間が写るでしょうか。** [カワセミがまばたきする直前を狙ってみてください](https://dlcksghl159.github.io/realism-lab/reed/)。最後に描画を終えた画面を保存する場合と、次の描画を待つ場合を比べました。差が出やすい場面を選んだところ、[54 組のうち 42 組で写真の判定が変わりました](../../studies/reed/shutter.md)。通常のプレイでこの頻度で起きるという意味ではありません。
+**シャッターを切ると、どの瞬間が写るでしょうか。** [カワセミがまばたきする直前を狙ってみてください](https://dlcksghl159.github.io/realism-lab/reed/index.ja.html)。最後に描画を終えた画面を保存する場合と、次の描画を待つ場合を比べました。差が出やすい場面を選んだところ、[54 組のうち 42 組で写真の判定が変わりました](../../studies/reed/shutter.md)。通常のプレイでこの頻度で起きるという意味ではありません。
+
+`P` で時間を止め、`L` で言語を切り替えても構図と写真はそのままです。[案内文で鳥の目が隠れた場面を修正前後で比較できます。](../../studies/reed/field/)
 
 <a id="install"></a>
 
@@ -94,7 +96,7 @@ $realism-lab 急に方向を変えると、次の屋根が画面から消えま�
 
 | ゲーム | 試せること | 開発ガイド |
 | --- | --- | --- |
-| [Reedlight](https://dlcksghl159.github.io/realism-lab/reed/) | [羽ばたきを止める](https://dlcksghl159.github.io/realism-lab/reed/bench.html#wing) | [撮影と描画のタイミング](../../skills/realism-lab/references/shutter.md) |
+| [Reedlight](https://dlcksghl159.github.io/realism-lab/reed/index.ja.html) | [羽ばたきを止める](https://dlcksghl159.github.io/realism-lab/reed/bench.html#wing) | [撮影と描画のタイミング](../../skills/realism-lab/references/shutter.md) |
 | [Yuja House](https://dlcksghl159.github.io/realism-lab/tea/) | [スイッチひとつでお茶を出す](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) | [操作のアクセシビリティ](../../skills/realism-lab/references/access.md) |
 | [The Orchard Line](https://dlcksghl159.github.io/realism-lab/line/) | [カーブを曲がる列車を追う](https://dlcksghl159.github.io/realism-lab/line/?tour=bridge) | [連結部と車輪](../../skills/realism-lab/references/miniatures.md) |
 | [Rooftop Post](https://dlcksghl159.github.io/realism-lab/pixel/) | [配達員の操作を引き継ぐ](https://dlcksghl159.github.io/realism-lab/pixel/?watch) | [ドット絵とカメラ](../../skills/realism-lab/references/pixels.md) |
@@ -106,7 +108,7 @@ $realism-lab 急に方向を変えると、次の屋根が画面から消えま�
 
 ## 研究ノートとローカルでの実行
 
-[研究ノート 1,000 件](https://dlcksghl159.github.io/realism-lab/library/) には 9 言語の資料へのリンク、調査した範囲、演習とガイドがあります。字幕の一部を読んだ場合と[実際に検証した場合](../../studies/)を区別しています。スキル本体、詳細な研究資料、9 本のゲームの UI は英語です。エージェントには日本語で依頼できます。
+[研究ノート 1,000 件](https://dlcksghl159.github.io/realism-lab/library/) には 9 言語の資料へのリンク、調査した範囲、演習とガイドがあります。字幕の一部を読んだ場合と[実際に検証した場合](../../studies/)を区別しています。スキル本体、詳細な研究資料、ほかの 8 本のゲームの UI は英語です。エージェントには日本語で依頼できます。
 
 スキルのフォルダーで `python scripts/notes.py "foot sliding"` を実行するとオフラインで検索できます。作例をすべて試すには、リポジトリ本体のルートで Python 3.10 以降を使い、次のコマンドを実行します。
 

@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="#install"><b>Installation</b></a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Jouer&nbsp;à&nbsp;Reedlight</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/index.fr.html"><b>Jouer&nbsp;à&nbsp;Reedlight</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.fr.html"><b>Vue&nbsp;3D</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/prompts/fr.html">90&nbsp;requêtes</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1 000&nbsp;notes&nbsp;de&nbsp;recherche</a>
@@ -27,7 +27,9 @@
 
 **Realism Lab** est un skill open source qui aide votre agent de programmation à affiner **les graphismes, les commandes et l’expérience de jeu** de vos projets 2D et 3D. Vous gardez la main sur les règles et la direction artistique. Si la zone d’atterrissage disparaît dans un virage ou si un bouton tarde à réagir, rejouez cet instant et modifiez un seul détail à la fois.
 
-**Quelle image enregistrer au déclenchement ?** [Prenez une photo juste avant que le martin-pêcheur ne cligne des yeux](https://dlcksghl159.github.io/realism-lab/reed/). Nous avons comparé la dernière image que le jeu avait fini de dessiner et la suivante. Le verdict sur la photo a changé dans [42 des 54 paires choisies pour leur difficulté](../../studies/reed/shutter.md). Cette proportion ne donne pas la fréquence du problème en partie normale.
+**Quelle image enregistrer au déclenchement ?** [Prenez une photo juste avant que le martin-pêcheur ne cligne des yeux](https://dlcksghl159.github.io/realism-lab/reed/index.fr.html). Nous avons comparé la dernière image que le jeu avait fini de dessiner et la suivante. Le verdict sur la photo a changé dans [42 des 54 paires choisies pour leur difficulté](../../studies/reed/shutter.md). Cette proportion ne donne pas la fréquence du problème en partie normale.
+
+Appuyez sur `P` pour suspendre le vol et sur `L` pour changer de langue. Le cadrage et les photos sont conservés. [Découvrez comment nous avons déplacé une consigne qui masquait l’œil de l’oiseau.](../../studies/reed/field/)
 
 <a id="install"></a>
 
@@ -94,7 +96,7 @@ Ouvrez les fichiers HTML [Stick Check](../../skills/realism-lab/scripts/stick.ht
 
 | Jeu | À essayer | Guide pratique |
 | --- | --- | --- |
-| [Reedlight](https://dlcksghl159.github.io/realism-lab/reed/) | [Figer un battement d’ailes](https://dlcksghl159.github.io/realism-lab/reed/bench.html#wing) | [Déclenchement et image](../../skills/realism-lab/references/shutter.md) |
+| [Reedlight](https://dlcksghl159.github.io/realism-lab/reed/index.fr.html) | [Figer un battement d’ailes](https://dlcksghl159.github.io/realism-lab/reed/bench.html#wing) | [Déclenchement et image](../../skills/realism-lab/references/shutter.md) |
 | [Yuja House](https://dlcksghl159.github.io/realism-lab/tea/) | [Servir le thé avec un contacteur](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) | [Commandes accessibles](../../skills/realism-lab/references/access.md) |
 | [The Orchard Line](https://dlcksghl159.github.io/realism-lab/line/) | [Suivre le train dans un virage](https://dlcksghl159.github.io/realism-lab/line/?tour=bridge) | [Bielles et roues](../../skills/realism-lab/references/miniatures.md) |
 | [Rooftop Post](https://dlcksghl159.github.io/realism-lab/pixel/) | [Prendre le contrôle du coursier](https://dlcksghl159.github.io/realism-lab/pixel/?watch) | [Caméra et pixel art](../../skills/realism-lab/references/pixels.md) |
@@ -106,7 +108,7 @@ Ouvrez les fichiers HTML [Stick Check](../../skills/realism-lab/scripts/stick.ht
 
 ## Recherche et exécution en local
 
-Les [1 000 notes de recherche](https://dlcksghl159.github.io/realism-lab/library/) renvoient à des sources en neuf langues, à des exercices et à des guides. Elles précisent ce qui a été consulté, par exemple un extrait de sous-titres. Les [essais menés ici](../../studies/) sont documentés à part. Les instructions internes, les études détaillées et les interfaces des neuf jeux sont en anglais. Vous pouvez vous adresser à l’agent en français.
+Les [1 000 notes de recherche](https://dlcksghl159.github.io/realism-lab/library/) renvoient à des sources en neuf langues, à des exercices et à des guides. Elles précisent ce qui a été consulté, par exemple un extrait de sous-titres. Les [essais menés ici](../../studies/) sont documentés à part. Les instructions internes, les études détaillées et les interfaces des huit autres jeux sont en anglais. Vous pouvez vous adresser à l’agent en français.
 
 Pour chercher hors ligne, lancez `python scripts/notes.py "foot sliding"` dans le dossier du skill. Pour essayer tous les exemples, téléchargez le dépôt complet et exécutez cette commande à la racine avec Python 3.10 ou une version ultérieure.
 

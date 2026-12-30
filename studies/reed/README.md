@@ -8,7 +8,7 @@ Bring home a portrait, an open wing in flight and a landing. Take them in any or
 
 ## Start at the branch
 
-Drag to aim, pinch or scroll to zoom and tap the shutter. With a keyboard use the arrows, **+** and **−**, then **Space**. Press **F** to find the bird again. On a controller use the right stick, triggers and bottom face button. **J** opens the journal.
+Drag to aim, pinch or scroll to zoom and tap the shutter. With a keyboard use the arrows, **+** and **−**, then **Space**. Press **F** to find the bird again. On a controller use the right stick, triggers and bottom face button. **J** opens the journal. Use **L** or the globe to [change language](../../i18n/) without moving the camera.
 
 For a closer look, track **Touchdown** in the journal. Press **P** to freeze, **T** to find the approach and **.** to step forward 10 ms. Step back with **,**. **S** switches to quarter speed. Sound is optional with **M**. Use the on-screen controls for touch. You can download a clean PNG of a shot and a sheet from the journal. Local saves depend on browser storage.
 
@@ -17,6 +17,7 @@ For a closer look, track **Touchdown** in the journal. Press **P** to freeze, **
 | What goes wrong | Replay | Take into your game |
 | --- | --- | --- |
 | The bird blinked after I pressed the shutter. | [Compare the two draws](shutter.md) | [Identify the image an action belongs to](../../skills/realism-lab/references/shutter.md) |
+| The time bar covers the bird's feet. | [Keep the shot and move the controls](field/) | [Test the HUD against projected landmarks](../../skills/realism-lab/references/hud.md#check-the-shot-under-the-controls) |
 | A successful photo tells me to try again. | [Look at the next objective](goal.md) | [Separate confirmation and advice](../../skills/realism-lab/references/feedback.md#a-result-and-the-next-objective) |
 | I cleared the journal and a photo came back. | [Finish four encodes out of order](clear.md) | [Check the save boundary](../../skills/realism-lab/references/history.md) |
 | A tiny turn disappears when I zoom in. | [Move the stick](https://dlcksghl159.github.io/realism-lab/look/) | [Map input exactly once](../../skills/realism-lab/references/look.md) |

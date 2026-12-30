@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="#install"><b>Instalar</b></a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Jogar&nbsp;Reedlight</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/index.pt-BR.html"><b>Jogar&nbsp;Reedlight</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.pt-BR.html"><b>Explorar&nbsp;em&nbsp;3D</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/prompts/pt-BR.html">90&nbsp;prompts</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1.000&nbsp;notas&nbsp;de&nbsp;pesquisa</a>
@@ -27,7 +27,9 @@
 
 **Realism Lab** é uma skill de código aberto que ajuda seu agente de programação a aprimorar **os gráficos, os controles e a experiência de quem joga** em projetos 2D e 3D. Você define as regras e o estilo visual. Se o ponto de aterrissagem some numa curva ou um botão demora a responder, reproduza esse momento e teste uma mudança por vez.
 
-**Que imagem a câmera deve salvar?** [Tire uma foto pouco antes de o martim-pescador piscar](https://dlcksghl159.github.io/realism-lab/reed/). Comparamos o último quadro que o jogo terminou de desenhar com o quadro seguinte. A avaliação da foto mudou em [42 dos 54 pares escolhidos pela dificuldade](../../studies/reed/shutter.md). Essa proporção não indica com que frequência o problema acontece numa partida comum.
+**Que imagem a câmera deve salvar?** [Tire uma foto pouco antes de o martim-pescador piscar](https://dlcksghl159.github.io/realism-lab/reed/index.pt-BR.html). Comparamos o último quadro que o jogo terminou de desenhar com o quadro seguinte. A avaliação da foto mudou em [42 dos 54 pares escolhidos pela dificuldade](../../studies/reed/shutter.md). Essa proporção não indica com que frequência o problema acontece numa partida comum.
+
+Pressione `P` para pausar o voo e `L` para trocar de idioma sem perder o enquadramento nem as fotos. [Veja como reposicionamos uma instrução que cobria o olho da ave.](../../studies/reed/field/)
 
 <a id="install"></a>
 
@@ -94,7 +96,7 @@ Abra os arquivos HTML do [Stick Check](../../skills/realism-lab/scripts/stick.ht
 
 | Jogo | O que experimentar | Guia para seu jogo |
 | --- | --- | --- |
-| [Reedlight](https://dlcksghl159.github.io/realism-lab/reed/) | [Congelar uma batida de asas](https://dlcksghl159.github.io/realism-lab/reed/bench.html#wing) | [Captura e quadro exibido](../../skills/realism-lab/references/shutter.md) |
+| [Reedlight](https://dlcksghl159.github.io/realism-lab/reed/index.pt-BR.html) | [Congelar uma batida de asas](https://dlcksghl159.github.io/realism-lab/reed/bench.html#wing) | [Captura e quadro exibido](../../skills/realism-lab/references/shutter.md) |
 | [Yuja House](https://dlcksghl159.github.io/realism-lab/tea/) | [Servir chá com um único acionador](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) | [Controles acessíveis](../../skills/realism-lab/references/access.md) |
 | [The Orchard Line](https://dlcksghl159.github.io/realism-lab/line/) | [Acompanhar o trem na curva](https://dlcksghl159.github.io/realism-lab/line/?tour=bridge) | [Bielas e rodas](../../skills/realism-lab/references/miniatures.md) |
 | [Rooftop Post](https://dlcksghl159.github.io/realism-lab/pixel/) | [Assumir o controle do entregador](https://dlcksghl159.github.io/realism-lab/pixel/?watch) | [Câmera e pixel art](../../skills/realism-lab/references/pixels.md) |
@@ -106,7 +108,7 @@ Abra os arquivos HTML do [Stick Check](../../skills/realism-lab/scripts/stick.ht
 
 ## Pesquisa e execução local
 
-As [1.000 notas de pesquisa](https://dlcksghl159.github.io/realism-lab/library/) trazem links para fontes em nove idiomas, exercícios e guias. Cada nota informa o que foi consultado, como um trecho de legenda. Os [testes que realizamos](../../studies/) têm documentação própria. As instruções internas da skill, os estudos completos e as interfaces dos nove jogos estão em inglês. Você pode fazer os pedidos em português.
+As [1.000 notas de pesquisa](https://dlcksghl159.github.io/realism-lab/library/) trazem links para fontes em nove idiomas, exercícios e guias. Cada nota informa o que foi consultado, como um trecho de legenda. Os [testes que realizamos](../../studies/) têm documentação própria. As instruções internas da skill, os estudos completos e as interfaces dos outros oito jogos estão em inglês. Você pode fazer os pedidos em português.
 
 Para pesquisar sem internet, rode `python scripts/notes.py "foot sliding"` na pasta da skill. Para testar todos os exemplos, baixe o repositório completo e execute o comando abaixo na raiz com o Python 3.10 ou posterior.
 

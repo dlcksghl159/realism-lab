@@ -1,6 +1,9 @@
+import { explain, columns } from './language.mjs'
 const by = (id) => document.getElementById(id)
-const dialog = () => document.querySelector('dialog[open]')
+const dialog = () =>
+  by('languages').open ? by('languages') : document.querySelector('dialog[open]')
 const hotkeys = {
+  l: 'language',
   f: 'find',
   p: 'pause',
   t: 'jump',
@@ -38,10 +41,19 @@ function dialogCommand(modal, index) {
     return
   }
   if ([1, 8, 9].includes(index)) {
-    modal.close()
+    if (modal.id === 'languages') by('cancel').click()
+    else modal.close()
     return
   }
   if (index < 12 || index > 15) return
+  if (modal.id === 'languages') {
+    const links = [...modal.querySelectorAll('a')]
+    const i = links.indexOf(document.activeElement)
+    const n = columns(modal)
+    const delta = [-n, n, -1, 1][index - 12]
+    links[(i + links.length + delta) % links.length]?.focus()
+    return
+  }
   const buttons = [...modal.querySelectorAll('button:enabled,input,a[href]')].filter(
     (el) => el.getClientRects().length,
   )
@@ -72,13 +84,7 @@ export function input({ controls, clock, zoom, blocked, dirty, frozen }) {
   const use = (family) => {
     if (mode === family) return
     mode = family
-    const copy = {
-      mouse: 'Drag to aim · Scroll to zoom · Space to shoot',
-      touch: 'Drag to aim · Pinch to zoom · Tap the shutter',
-      keyboard: 'Arrows to aim · − / + to zoom · Space to shoot',
-      pad: 'Right stick to aim · Triggers to zoom · Bottom button to shoot',
-    }
-    by('how').textContent = copy[mode]
+    explain(mode)
   }
   const rate = () => {
     const x = Number(pressed.has('arrowright')) - Number(pressed.has('arrowleft'))
@@ -117,6 +123,18 @@ export function input({ controls, clock, zoom, blocked, dirty, frozen }) {
     const key = e.key.toLowerCase(),
       modal = dialog()
     if (modal) {
+      if (modal.id === 'languages') {
+        if (key === 'escape' || key === 'l') {
+          e.preventDefault()
+          if (!e.repeat) by('cancel').click()
+        }
+        return
+      }
+      if (key === 'l') {
+        e.preventDefault()
+        if (!e.repeat) modal.querySelector('[data-language]').click()
+        return
+      }
       if (
         !e.repeat &&
         (key === 'escape' ||

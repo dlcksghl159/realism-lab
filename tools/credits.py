@@ -24,7 +24,7 @@ PREAMBLE = """# Attribution and licenses
 | Cormorant Garamond | [Catharsis Fonts](https://github.com/CatharsisFonts/Cormorant) via Fontsource | [SIL OFL](docs/fonts/cormorant-license.txt) |
 | Instrument Sans | [Instrument](https://github.com/Instrument/instrument-sans) via Fontsource | [SIL OFL](docs/fonts/instrument-license.txt) |
 | Barlow Condensed | [Jeremy Tribby](https://github.com/jpt/barlow) via Fontsource | [SIL OFL](docs/fonts/barlow-license.txt) |
-| Reed Book and Reed Text regional subsets for Japanese, Korean and simplified and traditional Chinese | [Noto Sans and Serif CJK](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c), © Adobe, [subset and renamed](tools/reading_type.py) | [SIL OFL](docs/fonts/reed-license.txt) |
+| Reed Book, Text, Camera and Plate regional subsets for Japanese, Korean and simplified and traditional Chinese | [Noto Sans and Serif CJK](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c), © Adobe, [subset and renamed](tools/reading_type.py) | [SIL OFL](docs/fonts/reed-license.txt) |
 | Pretendard | [Kil Hyung-jin](https://github.com/orioncactus/pretendard) | [SIL OFL](docs/fonts/pretendard-license.txt) |
 
 The render generator runs in [Blender](https://www.blender.org/), and video encoding uses [FFmpeg](https://ffmpeg.org/). Neither executable is distributed here. Python and npm development dependencies retain their own licenses.

@@ -50,6 +50,7 @@ async function markup(p, lang) {
     active: document.querySelector('#languages a[aria-current]').lang,
     links: [...document.querySelectorAll('link[rel=alternate]')].map((t) => t.href),
     model: document.getElementById('bird').textContent,
+    camera: [...document.querySelectorAll('[data-camera]')].map((a) => a.href),
     film: document.getElementById('watch').href,
     transfer: document.getElementById('engine').href,
     video: document.querySelector('video').src,
@@ -64,6 +65,8 @@ async function markup(p, lang) {
   }))
   assert.equal(info.lang, lang)
   assert.equal(info.active, lang)
+  const camera = new URL(lang === 'en' ? './' : 'index.' + lang + '.html', prefix).href
+  assert.deepEqual(info.camera, [camera, camera])
   assert.equal(info.model, d.subject)
   assert.equal(info.files, 2)
   assert.equal(info.poses, 5)

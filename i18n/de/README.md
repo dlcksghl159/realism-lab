@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="#install"><b>Installation</b></a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>Reedlight&nbsp;spielen</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/index.de.html"><b>Reedlight&nbsp;spielen</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.de.html"><b>3D-Ansicht</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/prompts/de.html">90&nbsp;Prompts</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1.000&nbsp;Forschungsnotizen</a>
@@ -27,7 +27,9 @@
 
 **Realism Lab** ist ein freier Skill, mit dem dein Programmieragent **Grafik, Steuerung und Bedienung** deines 2D- oder 3D-Spiels verbessern kann. Regeln und Bildsprache bestimmst du. Verschwindet bei einer schnellen Drehung der Landeplatz aus dem Blick? Reagiert eine Taste zu spät? Spiele den Moment erneut durch und ändere jeweils nur ein Detail.
 
-**Welches Bild gehört in die Kamera?** [Drück kurz vor dem Blinzeln des Eisvogels ab](https://dlcksghl159.github.io/realism-lab/reed/). Wir haben das zuletzt fertig gerenderte Bild mit dem nächsten verglichen. Bei [42 von 54 bewusst schwierigen Bildpaaren](../../studies/reed/shutter.md) fiel die Bewertung des Fotos unterschiedlich aus. Daraus lässt sich keine Fehlerquote für eine normale Partie ableiten.
+**Welches Bild gehört in die Kamera?** [Drück kurz vor dem Blinzeln des Eisvogels ab](https://dlcksghl159.github.io/realism-lab/reed/index.de.html). Wir haben das zuletzt fertig gerenderte Bild mit dem nächsten verglichen. Bei [42 von 54 bewusst schwierigen Bildpaaren](../../studies/reed/shutter.md) fiel die Bewertung des Fotos unterschiedlich aus. Daraus lässt sich keine Fehlerquote für eine normale Partie ableiten.
+
+Mit `P` hältst du den Flug an, mit `L` wechselst du die Sprache. Bildausschnitt und Fotos bleiben erhalten. [Sieh dir an, wie ein Hinweis das Auge des Vogels verdeckte und wohin wir ihn verschoben haben.](../../studies/reed/field/)
 
 <a id="install"></a>
 
@@ -94,7 +96,7 @@ Pose, Licht und Kamera bleiben gleich. Zuerst zeigt ein neutrales Material die F
 
 | Spiel | Zum Ausprobieren | Leitfaden |
 | --- | --- | --- |
-| [Reedlight](https://dlcksghl159.github.io/realism-lab/reed/) | [Einen Flügelschlag anhalten](https://dlcksghl159.github.io/realism-lab/reed/bench.html#wing) | [Auslöser und Bild](../../skills/realism-lab/references/shutter.md) |
+| [Reedlight](https://dlcksghl159.github.io/realism-lab/reed/index.de.html) | [Einen Flügelschlag anhalten](https://dlcksghl159.github.io/realism-lab/reed/bench.html#wing) | [Auslöser und Bild](../../skills/realism-lab/references/shutter.md) |
 | [Yuja House](https://dlcksghl159.github.io/realism-lab/tea/) | [Tee mit nur einem Taster servieren](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) | [Barrierefreie Steuerung](../../skills/realism-lab/references/access.md) |
 | [The Orchard Line](https://dlcksghl159.github.io/realism-lab/line/) | [Dem Zug durch die Kurve folgen](https://dlcksghl159.github.io/realism-lab/line/?tour=bridge) | [Gestänge und Räder](../../skills/realism-lab/references/miniatures.md) |
 | [Rooftop Post](https://dlcksghl159.github.io/realism-lab/pixel/) | [Den Kurier steuern](https://dlcksghl159.github.io/realism-lab/pixel/?watch) | [Kamera und Pixelgrafik](../../skills/realism-lab/references/pixels.md) |
@@ -106,7 +108,7 @@ Pose, Licht und Kamera bleiben gleich. Zuerst zeigt ein neutrales Material die F
 
 ## Quellen und lokaler Start
 
-Die [1.000 Notizen](https://dlcksghl159.github.io/realism-lab/library/) verlinken Quellen in neun Sprachen, Übungen und Leitfäden. Sie geben an, welcher Teil ausgewertet wurde, etwa ein Ausschnitt der Untertitel. Unsere [eigenen Versuche](../../studies/) sind gesondert dokumentiert. Die Anweisungen im Skill, die ausführlichen Studien und die Bedienoberflächen der neun Spiele sind auf Englisch. Du kannst dem Agenten Aufträge auf Deutsch geben.
+Die [1.000 Notizen](https://dlcksghl159.github.io/realism-lab/library/) verlinken Quellen in neun Sprachen, Übungen und Leitfäden. Sie geben an, welcher Teil ausgewertet wurde, etwa ein Ausschnitt der Untertitel. Unsere [eigenen Versuche](../../studies/) sind gesondert dokumentiert. Die Anweisungen im Skill, die ausführlichen Studien und die Bedienoberflächen der anderen acht Spiele sind auf Englisch. Du kannst dem Agenten Aufträge auf Deutsch geben.
 
 Die Offline-Suche startest du im Ordner des Skills mit `python scripts/notes.py "foot sliding"`. Für alle Beispiele lädst du das vollständige Repository herunter und führst im Stammverzeichnis mit Python ab Version 3.10 folgenden Befehl aus.
 

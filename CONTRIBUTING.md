@@ -25,6 +25,8 @@ python -m unittest discover -s tests -p "test_editions.py"
 
 Review both `realism-lab.jpg` and `cover.webp` at narrow width. Keep a static fallback. Publish the two files alongside the translation. Technical links and the installed skill stay shared across editions. For the localized film, supply the same keys as the [English catalog](web/reed/words/en.json) and ten short sound descriptions under `sounds`. The [Korean catalog](web/reed/words/ko.json) shows the structure. Run `node web/build-reed.mjs` and open the new page with scripts both enabled and disabled. Check fast switches, text zoom and the original cue timing.
 
+For the [playable camera](studies/reed/field/), edit the [field catalog](web/reed/field/) in that language. Keep action keys, slot names like `{title}` and bracketed button tokens intact. Keep the [old English text](web/reed/legacy.json) intact as lookup keys for older journals. Rebuild the [type subsets](tools/reading_type.py) when adding characters. Run `npm run build:reed` and `npm run test:camera` with the local server running. Try a shot, change languages with `L`, open the journal and export a sheet. Check the eye and feet with the time controls open. Please note which screens you read and whether you tested on a device.
+
 For the [prompt browser](web/prompts/README.md), edit the matching [prompt catalog](web/prompts/words/) and [field guide](web/prompts/field/) and regenerate the HTML and GitHub documents with `npm run build:prompts`. Keep the stable ID, the failure and the conditions of each test. For each field check, describe one observable symptom and something the reader can try on a repeatable scene. Preserve the link to its technical reference. Try searching with the local keyboard. Check a copied command and open the same example in another language. Update the [language index](i18n/README.md) when adding an edition.
 
 ## Local checks
@@ -49,6 +51,7 @@ npm run serve
 npm run test:front
 npm run test:look
 npm run test:reed
+npm run test:camera
 npm run test:film
 npm run test:model
 npm run test:flight

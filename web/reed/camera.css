@@ -525,7 +525,7 @@ h1 {
   text-align: center;
   z-index: 2;
 }
-#wait svg {
+#wait svg:not(.switch-lang svg) {
   width: 82px;
   height: 64px;
   color: var(--honey);
@@ -748,7 +748,13 @@ kbd {
     height: min(52svh, 70vw);
   }
   .shade {
-    background: linear-gradient(#041510cf, #0415115c 19%, transparent 35%, transparent 65%, #021412f0);
+    background: linear-gradient(
+      #041510cf,
+      #0415115c 19%,
+      transparent 35%,
+      transparent 65%,
+      #021412f0
+    );
   }
   .zoom > div {
     width: 14vw;
@@ -1058,7 +1064,13 @@ kbd {
     margin-bottom: 6px;
   }
   .shade {
-    background: linear-gradient(#021311d9, #0415114d 22%, transparent 38%, transparent 60%, #001112eb);
+    background: linear-gradient(
+      #021311d9,
+      #0415114d 22%,
+      transparent 38%,
+      transparent 60%,
+      #001112eb
+    );
   }
   #feedback strong {
     font-size: 25px;
@@ -1211,5 +1223,423 @@ kbd {
   }
   #position {
     margin-inline: 4px;
+  }
+}
+/* The camera uses its own text and display cuts. See ../fonts/reed-license.txt. */
+@font-face {
+  font-family: ReedCameraKR;
+  src: url(../fonts/reed-kr-camera.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2E80-FFFF;
+}
+@font-face {
+  font-family: ReedPlateKR;
+  src: url(../fonts/reed-kr-plate.woff2) format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+2E80-FFFF;
+}
+:root:lang(ko) {
+  --serif: LabBook, ReedPlateKR, ReedCameraKR, Georgia, serif;
+  --sans: Instrument, ReedCameraKR, Arial, sans-serif;
+  --mono: ui-monospace, 'Courier New', ReedCameraKR, monospace;
+}
+nav a[lang='ko'] {
+  font-family: Instrument, ReedCameraKR, sans-serif;
+}
+
+@font-face {
+  font-family: ReedCameraJP;
+  src: url(../fonts/reed-jp-camera.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2E80-FFFF;
+}
+@font-face {
+  font-family: ReedPlateJP;
+  src: url(../fonts/reed-jp-plate.woff2) format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+2E80-FFFF;
+}
+:root:lang(ja) {
+  --serif: LabBook, ReedPlateJP, ReedCameraJP, Georgia, serif;
+  --sans: Instrument, ReedCameraJP, Arial, sans-serif;
+  --mono: ui-monospace, 'Courier New', ReedCameraJP, monospace;
+}
+nav a[lang='ja'] {
+  font-family: Instrument, ReedCameraJP, sans-serif;
+}
+
+@font-face {
+  font-family: ReedCameraSC;
+  src: url(../fonts/reed-sc-camera.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2E80-FFFF;
+}
+@font-face {
+  font-family: ReedPlateSC;
+  src: url(../fonts/reed-sc-plate.woff2) format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+2E80-FFFF;
+}
+:root:lang(zh-Hans) {
+  --serif: LabBook, ReedPlateSC, ReedCameraSC, Georgia, serif;
+  --sans: Instrument, ReedCameraSC, Arial, sans-serif;
+  --mono: ui-monospace, 'Courier New', ReedCameraSC, monospace;
+}
+nav a[lang='zh-Hans'] {
+  font-family: Instrument, ReedCameraSC, sans-serif;
+}
+
+@font-face {
+  font-family: ReedCameraTC;
+  src: url(../fonts/reed-tc-camera.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2E80-FFFF;
+}
+@font-face {
+  font-family: ReedPlateTC;
+  src: url(../fonts/reed-tc-plate.woff2) format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+2E80-FFFF;
+}
+:root:lang(zh-Hant) {
+  --serif: LabBook, ReedPlateTC, ReedCameraTC, Georgia, serif;
+  --sans: Instrument, ReedCameraTC, Arial, sans-serif;
+  --mono: ui-monospace, 'Courier New', ReedCameraTC, monospace;
+}
+nav a[lang='zh-Hant'] {
+  font-family: Instrument, ReedCameraTC, sans-serif;
+}
+
+html:lang(ko) body {
+  word-break: keep-all;
+}
+body {
+  overflow-wrap: anywhere;
+}
+:is(:lang(ko), :lang(ja), :lang(zh)) :is(.request h1, #feedback strong, h2, #shot-name) {
+  line-height: 1.22;
+  font-weight: 500;
+  letter-spacing: -0.042em;
+}
+:is(:lang(ko), :lang(ja), :lang(zh)) .request p {
+  line-height: 1.5;
+}
+:is(:lang(ko), :lang(ja), :lang(zh))
+  :is(.kicker, .stamp, #now, #feedback[data-type='success'], #feedback[data-type='info']) {
+  letter-spacing: 0.065em;
+}
+#language {
+  font-size: 0.85rem;
+  font-weight: 650;
+  gap: 6px;
+  padding: 0 5px;
+}
+#language span {
+  min-width: 2ch;
+}
+#language svg {
+  width: 21px;
+  height: 21px;
+}
+.name {
+  flex: none;
+}
+.switch-lang {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  font-size: 0.95rem;
+  font-weight: 625;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+  margin-top: 6px;
+}
+.switch-lang svg {
+  height: 1.21em;
+  width: 1.21em;
+}
+#languages {
+  width: min(93%, 724px);
+}
+#languages .paper {
+  padding-bottom: clamp(20px, 3vw, 32px);
+}
+#languages h2 {
+  font-size: clamp(1.72rem, 4vw, 2.65rem);
+  text-wrap: balance;
+  margin-block: 0.16em 0.66em;
+}
+#languages nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+#languages a {
+  justify-content: space-between;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid #adb7a3;
+  border-radius: 5px;
+  min-height: 3.65rem;
+  font-weight: 620;
+  line-height: 1.25;
+}
+#languages a[aria-current] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+#languages a[aria-current]:after {
+  content: '';
+  display: block;
+  width: 0.36em;
+  height: 0.65em;
+  margin-bottom: 0.25em;
+  margin-right: 0.25em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  flex: none;
+}
+#languages a:not([aria-current]):hover {
+  background: #e9ecdc;
+  border-color: var(--ink);
+}
+#languages #cancel {
+  margin-top: 22px;
+}
+#wait {
+  overflow: auto;
+  align-content: safe center;
+}
+#wait noscript > div {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.85rem auto 1.35rem;
+}
+#wait noscript nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+#wait noscript nav a {
+  padding: 0.25rem 0.6rem;
+}
+#wait noscript nav a[aria-current] {
+  color: var(--honey);
+}
+#book .privacy {
+  align-items: center;
+}
+#privacy {
+  order: -1;
+  flex-basis: 100%;
+  margin-bottom: 0;
+}
+#book .switch-lang {
+  margin: 0;
+}
+#book:has(#recent:not([hidden])) .foot {
+  margin-top: 0.7rem;
+}
+.entry .subject {
+  gap: 5px;
+}
+.entry .subject .title {
+  text-wrap: balance;
+}
+dl {
+  grid-template-columns: minmax(min-content, 18%) minmax(0, 1fr);
+}
+#manual .switch-lang + dl {
+  margin-top: 8px;
+}
+#manual .check input {
+  flex: none;
+}
+#manual kbd {
+  white-space: nowrap;
+}
+#how {
+  text-wrap: balance;
+}
+#hint {
+  text-wrap: balance;
+}
+#now {
+  flex: none;
+}
+.message {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  border-radius: 4px;
+  padding: 5px 11px;
+  text-align: center;
+  background: #061913bb;
+  line-height: 1.32;
+}
+#app[data-still] #timeline {
+  background: #0a221ee8;
+}
+@media (max-width: 800px) {
+  #language span {
+    display: none;
+  }
+  #language {
+    padding: 0;
+  }
+  #languages a {
+    padding-inline: 0.73rem;
+  }
+}
+@media (max-width: 615px) and (min-height: 441px), (max-width: 491px) {
+  #languages nav {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-top: 1px solid #b9c4b2;
+  }
+  #languages a {
+    border: none;
+    border-bottom: 1px solid #c8cbbd;
+    border-radius: 0;
+    min-height: 3rem;
+    padding: 0.6rem 0.8rem;
+  }
+}
+@media (max-height: 440px) {
+  #languages .paper {
+    padding: 8px 17px 16px;
+  }
+  #languages h2 {
+    font-size: 1.42rem;
+    margin: 0 0 0.55em;
+  }
+  #languages nav {
+    gap: 5px;
+  }
+  #languages a {
+    min-height: 2.65rem;
+    font-size: 0.9rem;
+    padding: 0.36rem 0.44rem;
+  }
+  #languages #cancel {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 510px) {
+  #guides {
+    display: none;
+  }
+  #language {
+    min-width: 40px;
+  }
+  .lower .field {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    flex: 1.125;
+    gap: 2px;
+  }
+  .lower .field button {
+    min-width: 0;
+    white-space: nowrap;
+    line-height: 1.2;
+    padding-block: 3px;
+    gap: 4px;
+  }
+  .field button span {
+    text-align: center;
+  }
+  .lower .rack .shutter {
+    flex: 0 0 auto;
+  }
+  .rack {
+    gap: 5px;
+  }
+  #manual dl {
+    grid-template-columns: 1fr;
+    row-gap: 2px;
+  }
+  #manual dd + dt {
+    margin-top: 9px;
+  }
+  #how {
+    max-width: 100%;
+  }
+  .message {
+    font-size: 13px;
+    gap: 8px;
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 379px) {
+  .bar {
+    left: max(10px, env(safe-area-inset-left));
+    right: max(10px, env(safe-area-inset-right));
+  }
+  .bar .name {
+    font-size: 18px;
+    gap: 5px;
+  }
+  .bar .name svg {
+    width: 1.53em;
+  }
+  .bar .tools .icon {
+    min-width: 35px;
+  }
+  .album {
+    margin-left: 3px;
+    padding: 0 7px;
+  }
+  .rack {
+    gap: 3px;
+  }
+  .lower .field {
+    gap: 0;
+  }
+  .message {
+    gap: 5px;
+    padding: 4px 7px;
+  }
+}
+@media (max-width: 740px) and (orientation: portrait) {
+  #how {
+    margin-inline: auto;
+  }
+  html:lang(ko) #feedback {
+    word-break: keep-all;
+  }
+}
+@media (max-height: 605px) and (orientation: landscape) {
+  .message {
+    max-width: 58%;
+    margin-inline: auto;
+  }
+  #how {
+    display: none;
+  }
+  .request p:is(:lang(ko), :lang(ja), :lang(zh)) {
+    line-height: 1.32;
+  }
+}
+@media (forced-colors: active) {
+  #languages a[aria-current] {
+    outline: 3px solid Highlight;
+    outline-offset: -4px;
+  }
+  #languages a:focus-visible {
+    outline-color: CanvasText;
+  }
+  .field button[aria-pressed='true'] {
+    outline-offset: -2px;
   }
 }

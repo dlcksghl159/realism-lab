@@ -114,6 +114,7 @@ function translate(link) {
       else a.removeAttribute('aria-current')
     }
     $('watch').href = words.watch
+    for (const a of all('[data-camera]')) a.href = words.gamePath
     $('viewFilm').href = words.watch
     $('engine').href = words.importTest
     $('install').href = words.github

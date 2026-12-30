@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="#install"><b>安&#8288;裝</b></a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/reed/"><b>試&#8288;玩&nbsp;Reedlight</b></a> &ensp;
+  <a href="https://dlcksghl159.github.io/realism-lab/reed/index.zh-Hant.html"><b>試&#8288;玩&nbsp;Reedlight</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.zh-Hant.html"><b>3&#8288;D&nbsp;體&#8288;驗</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/prompts/zh-Hant.html">90&nbsp;個&#8288;提&#8288;示&#8288;詞&#8288;範&#8288;例</a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1,000&nbsp;篇&#8288;研&#8288;究&#8288;筆&#8288;記</a>
@@ -27,7 +27,9 @@
 
 **Realism Lab** 是一套開源技能，讓程式開發用的 AI 代理在你的 2D 或 3D 遊戲中細修**畫面、操作手感與介面體驗**。玩法與美術風格由你決定。快速轉身時看不到落腳處，或按下按鈕後遲遲沒有回饋？先重現那一刻，每次只改一個細節，邊玩邊比較。
 
-**按下快門時，該存下哪個畫面？** [試著在翠鳥眨眼前拍下牠](https://dlcksghl159.github.io/realism-lab/reed/)。我們比較了兩種做法，一種儲存剛繪製完成的畫面，另一種等到下一個畫面。在刻意挑選、容易看出差異的場景中，[54 組有 42 組的照片判定跟著改變](../../studies/reed/shutter.md)。這個比例無法用來推算實際遊玩時的出錯率。
+**按下快門時，該存下哪個畫面？** [試著在翠鳥眨眼前拍下牠](https://dlcksghl159.github.io/realism-lab/reed/index.zh-Hant.html)。我們比較了兩種做法，一種儲存剛繪製完成的畫面，另一種等到下一個畫面。在刻意挑選、容易看出差異的場景中，[54 組有 42 組的照片判定跟著改變](../../studies/reed/shutter.md)。這個比例無法用來推算實際遊玩時的出錯率。
+
+按 `P` 暫停，再按 `L` 切換語言，構圖和照片都會保留。[看看提示文字擋住鳥眼時，我們如何調整介面。](../../studies/reed/field/)
 
 <a id="install"></a>
 
@@ -94,7 +96,7 @@ $realism-lab 快速轉向時，下一個屋頂會從畫面消失。請保留跳�
 
 | 遊戲 | 動手試試 | 用在自己的遊戲 |
 | --- | --- | --- |
-| [Reedlight](https://dlcksghl159.github.io/realism-lab/reed/) | [暫停拍翅的瞬間](https://dlcksghl159.github.io/realism-lab/reed/bench.html#wing) | [快門與畫面同步](../../skills/realism-lab/references/shutter.md) |
+| [Reedlight](https://dlcksghl159.github.io/realism-lab/reed/index.zh-Hant.html) | [暫停拍翅的瞬間](https://dlcksghl159.github.io/realism-lab/reed/bench.html#wing) | [快門與畫面同步](../../skills/realism-lab/references/shutter.md) |
 | [Yuja House](https://dlcksghl159.github.io/realism-lab/tea/) | [用單一開關上茶](https://dlcksghl159.github.io/realism-lab/tea/?scan&still) | [無障礙操作](../../skills/realism-lab/references/access.md) |
 | [The Orchard Line](https://dlcksghl159.github.io/realism-lab/line/) | [跟著火車轉彎](https://dlcksghl159.github.io/realism-lab/line/?tour=bridge) | [連桿與車輪](../../skills/realism-lab/references/miniatures.md) |
 | [Rooftop Post](https://dlcksghl159.github.io/realism-lab/pixel/) | [接手操控快遞員](https://dlcksghl159.github.io/realism-lab/pixel/?watch) | [像素畫與攝影機](../../skills/realism-lab/references/pixels.md) |
@@ -106,7 +108,7 @@ $realism-lab 快速轉向時，下一個屋頂會從畫面消失。請保留跳�
 
 ## 研究筆記與本機執行方式
 
-[1,000 篇研究筆記](https://dlcksghl159.github.io/realism-lab/library/) 收錄九種語言的原始資料連結、查閱範圍、練習與相關指南。只看過部分字幕的內容和[實際驗證過的實驗](../../studies/)分開標示。技能本文、詳細研究和九款遊戲的介面為英文。你可以用繁體中文提出需求。
+[1,000 篇研究筆記](https://dlcksghl159.github.io/realism-lab/library/) 收錄九種語言的原始資料連結、查閱範圍、練習與相關指南。只看過部分字幕的內容和[實際驗證過的實驗](../../studies/)分開標示。技能本文、詳細研究和其餘八款遊戲的介面為英文。你可以用繁體中文提出需求。
 
 在技能資料夾執行 `python scripts/notes.py "foot sliding"` 即可離線搜尋。若要執行全部範例，請下載完整儲存庫，在根目錄使用 Python 3.10 或更新版本執行以下指令。
 

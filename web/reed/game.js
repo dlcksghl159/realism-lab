@@ -1,3 +1,12 @@
+import {
+  languages,
+  words,
+  phrase,
+  lens,
+  seconds as secondsText,
+  explain,
+  setButton,
+} from './language.mjs'
 import { WebGLRenderer } from 'three'
 import { wetland, fieldCamera } from './wetland.mjs'
 import { sensor, inspect } from './sensor.mjs'
@@ -64,9 +73,11 @@ let displayedW = 0,
   displayedH = 0,
   manualClock = 0,
   previous = null,
-  until = 0
+  until = 0,
+  notice = null,
+  failure = null
 const clock = () => (test ? manualClock : performance.now())
-const modal = () => manual.open || book.open
+const modal = () => manual.open || book.open || by('languages').open
 const blocked = () => !ready || away || document.hidden
 const rerender = () => {
   dirty = true
@@ -84,54 +95,79 @@ function brief(cleared = false) {
     'index',
     item
       ? item.extra
-        ? 'Bonus shot'
-        : 'Field note 0' + (assignments.indexOf(item) + 1)
-      : 'Complete set',
+        ? words.bonus
+        : phrase(words.note, { n: String(assignments.indexOf(item) + 1).padStart(2, '0') })
+      : words.complete,
   )
-  put('assignment', item?.name || 'Free study')
-  put('brief', item?.brief || 'Try a new angle or save your contact sheet in the journal.')
+  put('assignment', item ? words[item.key] : words.study)
+  put('brief', item ? words[item.key + 'Brief'] : words.explore)
   const count = score() + ' / ' + goalCount
   put('tally', count)
-  by('album').setAttribute('aria-label', 'Field journal, ' + count + ' complete')
+  by('album').setAttribute('aria-label', phrase(words.albumCount, { count }))
   by('app').dataset.goal = goal || 'free'
   rerender()
 }
 function select(key) {
   goal = key
   brief()
-  receipt('Now tracking')
+  receipt('tracking')
+}
+// Time belongs to a visible receipt. A photo can finish while another
+// dialog covers the camera. Stop this clock once, including nested dialogs.
+let coveredAt = null
+function cover() {
+  coveredAt ??= clock()
+}
+function uncover() {
+  if (coveredAt === null || modal() || away || document.hidden) return
+  if (notice) until += clock() - coveredAt
+  coveredAt = null
 }
 function expire() {
+  notice = null
   until = 0
   const message = by('feedback')
   message.replaceChildren()
   delete message.dataset.type
 }
 // Keep the actual task in view through a successful capture or a goal change.
-function receipt(heading, kind = 'info') {
+function receipt(heading, kind = 'info', photo = null) {
+  notice = { heading, kind, photo }
+  until = (coveredAt ?? clock()) + 2350
+  showNotice()
+}
+function tell(heading, tip) {
+  notice = { heading, kind: 'detail', tip }
+  until = (coveredAt ?? clock()) + 2350
+  showNotice()
+}
+function showNotice() {
+  if (!notice) return
+  const { heading, kind, tip, photo } = notice
   const label = by('feedback')
   label.dataset.type = kind
+  if (tip) {
+    const title = document.createElement('strong')
+    title.textContent = words[heading]
+    label.replaceChildren(title, ' ' + words[tip])
+    return
+  }
   const next = document.createElement('span')
   next.className = 'assist'
-  next.textContent = '. ' + by('assignment').textContent + '. ' + by('brief').textContent
-  label.replaceChildren(heading, next)
-  until = clock() + 2350
-}
-function tell(heading, words) {
-  by('feedback').dataset.type = 'detail'
-  const label = document.createElement('strong')
-  label.textContent = heading
-  by('feedback').replaceChildren(label, ' ' + words)
-  until = clock() + 2350
+  next.textContent = ' · ' + by('assignment').textContent + ' · ' + by('brief').textContent
+  label.replaceChildren(
+    photo ? phrase(words[heading], { title: words[photo] }) : words[heading],
+    next,
+  )
 }
 function iconography() {
   on('pause', still)
   on('slow', slow)
   on('guides', grid)
   on('audio', sound.enabled)
-  const tag = still ? 'Resume' : 'Freeze'
-  by('pause').setAttribute('aria-label', tag + ' time')
-  by('pause').querySelector('span').textContent = tag
+  const tag = still ? 'resume' : 'freeze'
+  setButton(by('pause'), tag)
+  by('pause').querySelector('span').textContent = words[tag + 'Short']
   use('pause', still ? 'play' : 'pause')
   use('audio', sound.enabled ? 'on' : 'off')
   by('timeline').hidden = !still
@@ -161,22 +197,24 @@ function neutral() {
   previous = null
 }
 function openHelp() {
+  cover()
   neutral()
   manual.showModal()
   manual.scrollTop = 0
 }
 function openBook() {
+  cover()
   neutral()
   film.show()
 }
 function take() {
   if (!last || blocked() || modal()) return
   if (film.stats().clearing) {
-    receipt('Clearing journal')
+    receipt('working')
     return
   }
   if (pending + film.stats().active >= 4) {
-    tell('Saving photos', 'Wait for the current burst to finish.')
+    tell('busy', 'busyTip')
     return
   }
   // Reserve color, marks and pose in the same task. The next draw need not
@@ -185,7 +223,9 @@ function take() {
     aim = goal
   const bytes = cameraWriter.copy(scene)
   const synchronous = sync || (test && scene.dataset.immediate === 'true')
-  const visible = synchronous ? inspect(v, probe.read(frame.id), frame.id) : probe.read(frame.id, true)
+  const visible = synchronous
+    ? inspect(v, probe.read(frame.id), frame.id)
+    : probe.read(frame.id, true)
   const pair = Promise.all([bytes, visible]).catch(() => null)
   pending++
   by('pending').hidden = false
@@ -200,7 +240,7 @@ function take() {
       if (!output?.[0]) throw Error('Photo unavailable')
       develop(frame, aim, output[0], output[1])
     })
-    .catch(() => tell('Photo unavailable', 'Try another frame or use lighter rendering.'))
+    .catch(() => tell('lost', 'lostTip'))
     .finally(() => {
       pending--
       by('pending').hidden = pending === 0
@@ -210,14 +250,21 @@ function take() {
 function develop(frame, aim, bytes, m) {
   const r = evaluate(frame.state, m, aim)
   metrics = m
-  result = { ...r, id: frame.id, pose: frame.pose, time: frame.time, width: m.width, height: m.height }
+  result = {
+    ...r,
+    id: frame.id,
+    pose: frame.pose,
+    time: frame.time,
+    width: m.width,
+    height: m.height,
+  }
   const fresh = film.capture(result, bytes)
   if (fresh) {
-    receipt(r.headline + ' added', 'success')
+    receipt('added', 'success', r.key)
   } else if (r.key) {
-    receipt(r.headline + ' on file')
+    receipt('onFile', 'info', r.key)
   } else {
-    tell(r.headline, r.hint)
+    tell(r.code, r.code + 'Hint')
   }
 }
 let nextFlash = 0
@@ -225,7 +272,10 @@ function connect() {
   io = input({ controls: c, clock, zoom, blocked, dirty: rerender, frozen: () => still })
   for (const d of [book, manual]) {
     new MutationObserver(() => {
-      if (!d.open) neutral()
+      if (!d.open) {
+        neutral()
+        uncover()
+      }
     }).observe(d, { attributes: true, attributeFilter: ['open'] })
     for (const b of d.querySelectorAll('.close')) b.onclick = () => d.close()
   }
@@ -281,7 +331,7 @@ function connect() {
   by('position').oninput = (e) => seek(e.target.valueAsNumber / 1000)
   by('jump').onclick = () => {
     seek(entry(goal)?.seek ?? 7.52)
-    receipt('Near the action')
+    receipt('near')
   }
   by('prev').onclick = () => nudge(-10)
   by('next').onclick = () => nudge(10)
@@ -289,27 +339,31 @@ function connect() {
     try {
       await sound.toggle(!sound.enabled)
       iconography()
-      if (sound.enabled) tell('Sound on', 'Shutter, wings and water.')
+      if (sound.enabled) tell('soundOn', 'soundTip')
     } catch {
-      tell('Sound unavailable', 'You can play without audio.')
+      tell('silent', 'silentTip')
     }
   }
   window.addEventListener('blur', () => {
     away = true
+    cover()
     neutral()
   })
   window.addEventListener('focus', () => {
     away = false
+    uncover()
     neutral()
   })
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) away = false
+    if (document.hidden) cover()
+    else uncover()
     neutral()
   })
   window.addEventListener('resize', rerender)
   scene.addEventListener('webglcontextlost', (e) => {
     e.preventDefault()
-    error('The graphics context was lost. Reload to reopen the camera.')
+    error('contextLost')
   })
   scene.addEventListener('webglcontextrestored', () => location.reload())
 }
@@ -339,16 +393,28 @@ function draw() {
   const { mark, state } = v.draw(seconds)
   last = { time: state.clock, pose, state, mark, id: ++serial }
   dirty = false
+  instruments(last)
+}
+function instruments({ pose, state }) {
   const mm = Math.round(pose.lens)
   const time = millis()
   if (by('position').valueAsNumber !== time) by('position').value = time
   if (by('lens').valueAsNumber !== mm) by('lens').value = mm
-  put('focal', mm + ' mm')
-  put('moment', (time / 1000).toFixed(3) + ' s')
-  by('lens').setAttribute('aria-valuetext', mm + ' millimeters')
-  by('position').setAttribute('aria-valuetext', (time / 1000).toFixed(3) + ' seconds')
-  put('now', still ? 'Frozen' : slow ? '¼ speed' : state.action === 'watch' ? '' : state.action)
-  put('hint', prompt(state, goal))
+  put('focal', lens(mm))
+  put('moment', secondsText(time / 1000))
+  by('lens').setAttribute('aria-valuetext', lens(mm, true))
+  by('position').setAttribute('aria-valuetext', secondsText(time / 1000, true))
+  put(
+    'now',
+    still
+      ? words.paused
+      : slow
+        ? words.quarter
+        : state.action === 'watch'
+          ? ''
+          : words[state.action + 'Phase'],
+  )
+  put('hint', prompt(state, goal, words))
 }
 function update(delta) {
   if (blocked()) return
@@ -377,7 +443,14 @@ function report() {
   const latest = film.last()
   return JSON.stringify({
     page: document.body.dataset.page,
-    dialog: book.open ? 'journal' : manual.open ? 'controls' : null,
+    language: words.lang,
+    dialog: by('languages').open
+      ? 'languages'
+      : book.open
+        ? 'journal'
+        : manual.open
+          ? 'controls'
+          : null,
     frame: last?.id,
     time: last?.time,
     action: last?.state.action,
@@ -409,13 +482,21 @@ function error(message) {
   ready = false
   document.body.dataset.page = 'unavailable'
   by('wait').hidden = by('fallback').hidden = false
-  put('wait-note', message)
+  failure = message
+  put('wait-note', words[message])
+  by('wait').querySelector('[data-language]').hidden = false
+  by('watch-later').hidden = false
+  by('app').inert = true
 }
 async function start() {
   const load = film.load()
   if (!scene.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true }))
-    return error('This camera needs WebGL 2. Explore the recorded pairs instead.')
-  const renderer = new WebGLRenderer({ canvas: scene, antialias: false, preserveDrawingBuffer: true })
+    return error('webgl')
+  const renderer = new WebGLRenderer({
+    canvas: scene,
+    antialias: false,
+    preserveDrawingBuffer: true,
+  })
   v = wetland(renderer, fieldCamera)
   probe = sensor(v)
   await load
@@ -435,7 +516,30 @@ async function start() {
   }
   if (!test) requestAnimationFrame(loop)
 }
+languages(
+  () => {
+    cover()
+    neutral()
+    film.cancelClear()
+  },
+  () => {
+    neutral()
+    uncover()
+  },
+  () => {
+    if (failure) {
+      put('wait-note', words[failure])
+      return
+    }
+    brief()
+    iconography()
+    explain(io?.mode)
+    if (last) instruments(last)
+    film.paint()
+    showNotice()
+  },
+)
 start().catch((e) => {
   console.error(e)
-  error('The camera could not start. Try reloading or using a browser with WebGL 2.')
+  error('unavailable')
 })

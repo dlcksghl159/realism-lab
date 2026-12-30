@@ -1,6 +1,6 @@
 /** Compare a constrained HUD placement with enumeration of every possible center. */
 import assert from 'node:assert/strict'
-import { slot } from '../skills/realism-lab/scripts/marker.mjs'
+import { slot, measureHud } from '../skills/realism-lab/scripts/marker.mjs'
 
 const s = [0, 0, 8, 8]
 assert.deepEqual(slot(s, [7, 0], [4, 4]), [4, 4])
@@ -86,4 +86,78 @@ console.log(
   'blocked,',
   constrained,
   'forced moves',
+)
+const pane = [20, 5, 100, 90]
+const eye = { id: 'eye', x: 40, y: 50, radius: 5 }
+const line = (rect, id = 'title') => ({ id, rect })
+const test = (boxes, margin = 0, points = [eye]) => measureHud(pane, points, boxes, margin)
+assert.deepEqual(test([]), { blocked: [], clipped: [], closest: null })
+const grazing = line([43, 54, 53, 59])
+assert.deepEqual(test([grazing]).blocked, [{ target: 'eye', overlay: 'title', gap: 0 }])
+assert.equal(test([line([44, 54, 53, 59])]).blocked.length, 0)
+assert.equal(test([line([44, 54, 53, 59])], 1).blocked.length, 1)
+const lines = [line([21, 38, 63, 43]), line([21, 57, 63, 70])]
+assert.deepEqual(test(lines, 1), {
+  blocked: [],
+  clipped: [],
+  closest: { target: 'eye', overlay: 'title', gap: 2 },
+})
+assert.equal(test(lines, 2).blocked.length, 1)
+assert.deepEqual(test([grazing, ...lines, line([32, 43, 47, 52])]).blocked, [
+  { target: 'eye', overlay: 'title', gap: -7 },
+])
+assert.equal(test([line([40, 32, 70, 52])]).closest.gap, -5)
+assert.equal(test([line([10, 10, 20, 55]), line([35, 43, 35, 59])]).closest, null)
+const partial = { id: 'bill', x: 18, y: 50, radius: 3 }
+assert.deepEqual(test([line([0, 5, 21, 60])], 0, [partial]).closest, {
+  target: 'bill',
+  overlay: 'title',
+  gap: -1,
+})
+assert.deepEqual(test([], 0, [partial, { ...eye, x: 25 }]).clipped, ['bill'])
+assert.equal(
+  test([line([30, 42, 60, 70], '__proto__')], 0, [{ ...eye, radius: 0 }]).closest.gap,
+  -8,
+)
+for (const invalid of [
+  () => test(Array(2)),
+  () => test([], 0, Array(1)),
+  () => test([], 0, [eye, eye]),
+  () => test([], 0, [{ ...eye, id: ' ' }]),
+  () => test([], 0, [{ ...eye, radius: -1 }]),
+  () => test([], 0, [{ ...eye, x: NaN }]),
+  () => test([], Infinity),
+  () => test([], -1),
+  () => test([line([1, 1, 0, 0])]),
+  () => test([line([1, 1, Infinity, 9])]),
+  () => test([line(Array(4))]),
+  () => measureHud([0, 2, 7, 2], [], []),
+  () => test([line(pane)], 0, [{ ...eye, x: Number.MAX_VALUE, y: Number.MAX_VALUE }]),
+])
+  assert.throws(invalid, RangeError)
+
+// Independent oracle projects the center onto each closed, visible box.
+// With integral coordinates the squared distance gives an exact predicate.
+for (let i = 0; i < 20000; i++) {
+  const x = sample(120),
+    y = sample(105),
+    radius = sample(11),
+    gap = sample(8)
+  const a = sample(118),
+    b = sample(102),
+    c = a + sample(50),
+    d = b + sample(50)
+  const l = Math.max(20, a),
+    t = Math.max(5, b),
+    r = Math.min(100, c),
+    f = Math.min(90, d)
+  const u = Math.min(Math.max(x, l), r),
+    v = Math.min(Math.max(y, t), f)
+  const hit = l < r && t < f && (x - u) ** 2 + (y - v) ** 2 <= (gap + radius) ** 2
+  const outcome = test([line([a, b, c, d])], gap, [{ id: 'eye', x, y, radius }])
+  assert.equal(outcome.blocked.length, Number(hit))
+  assert.equal(outcome.clipped.length, Number(Math.min(x - 20, y - 5, 100 - x, 90 - y) < radius))
+}
+console.log(
+  '20,000 projected landmark checks, plus tangencies, repeated lines, cropped boxes and invalid inputs',
 )

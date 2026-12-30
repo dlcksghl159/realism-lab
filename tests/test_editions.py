@@ -93,7 +93,10 @@ class Editions(unittest.TestCase):
                     "route",
                     "play",
                 ):
-                    self.assertIn(SITE + path + "/", links(page))
+                    url = SITE + path + "/"
+                    if path == "reed" and tag != "en":
+                        url += f"index.{tag}.html"
+                    self.assertIn(url, links(page))
         self.assertEqual(len(prompts), len(READ))
 
     def test_destinations(self):
@@ -111,6 +114,18 @@ class Editions(unittest.TestCase):
                         )
                 suffix = "" if tag == "en" else f".{tag}"
                 body = links(page.split("</p>", 1)[1])
+                folder = SITE + "reed/"
+                filename = f"index{suffix}.html"
+                game = folder + (filename if suffix else "")
+                self.assertEqual(body.count(game), 3)
+                self.assertEqual(
+                    [href for href in body if href == folder or href.startswith(folder + "index.")],
+                    [game] * 3,
+                )
+                camera = (ROOT / "docs/reed" / filename).read_text(encoding="utf8")
+                self.assertIn(f'<html lang="{tag}">', camera)
+                self.assertIn(f'href="film{suffix}.html"', camera)
+                body = [folder if href == game else href for href in body]
                 for name in ("film", "model", "transfer"):
                     stem = f"reed/{name}"
                     path = f"{stem}{suffix}.html"
@@ -168,6 +183,8 @@ class Editions(unittest.TestCase):
                 self.assertIn(web, links(doc))
                 ext = "" if tag == "en" else "." + tag
                 self.assertIn(SITE + f"reed/transfer{ext}.html", links(index))
+                camera = SITE + "reed/" + (f"index{ext}.html" if ext else "")
+                self.assertEqual(links(index).count(camera), 1)
                 name = "index" if tag == "en" else tag
                 html = (ROOT / f"docs/prompts/{name}.html").read_text(encoding="utf8")
                 self.assertIn(f'<html lang="{tag}">', html)

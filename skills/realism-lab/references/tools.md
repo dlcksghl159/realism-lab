@@ -57,7 +57,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/bearing.gd`](../scripts/bearing.gd), [`scripts/waypoint.gd`](../scripts/waypoint.gd) | [Project and place a direction cue](hud.md#stop-a-waypoint-flipping-near-the-camera) | Godot 4.8, perspective |
 | [`scripts/scan.mjs`](../scripts/scan.mjs) | [Select commands with one switch](access.md#try-the-clock) | JavaScript module |
 | [`scripts/focus.mjs`](../scripts/focus.mjs) | [Directional focus, return paths and stick repeats](menus.md#check-the-graph) | JavaScript module |
-| [`scripts/marker.mjs`](../scripts/marker.mjs) | [Fit a label around other controls](hud.md#place-one-world-marker) | JavaScript module |
+| [`scripts/marker.mjs`](../scripts/marker.mjs) | [Fit a label](hud.md#place-one-world-marker) or [check a projected landmark under the controls](hud.md#check-the-shot-under-the-controls) | JavaScript module |
 | [`scripts/mattes.mjs`](../scripts/mattes.mjs) | [Prepare frozen DOM text for a contrast check](hud.md#check-the-background-under-the-letters) | Node with a Playwright page |
 | [`scripts/hud.py`](../scripts/hud.py) | [Check contrast under glyphs in captured frames](hud.md#check-the-background-under-the-letters) | NumPy, Pillow |
 | [`scripts/ink.py`](../scripts/ink.py) | [Compare scaled type or icon masks to an area-reduced reference](hud.md#check-the-glyphs-at-display-size) | Pillow |

@@ -4,17 +4,32 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#12201a" />
-    <meta
-      name="description"
-      content="A small 3D wildlife photography game. Frame a kingfisher, follow its dive and bring home a set of photographs."
-    />
+    <meta name="description" content="A small 3D wildlife photography game. Frame a kingfisher, follow its dive and bring home a set of photographs." />
     <title>Reedlight · A field camera game</title>
+    <link rel="alternate" hreflang="en" href="./" />
+    <link rel="alternate" hreflang="ko" href="index.ko.html" />
+    <link rel="alternate" hreflang="ja" href="index.ja.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="index.zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="index.zh-Hant.html" />
+    <link rel="alternate" hreflang="es" href="index.es.html" />
+    <link rel="alternate" hreflang="pt-BR" href="index.pt-BR.html" />
+    <link rel="alternate" hreflang="de" href="index.de.html" />
+    <link rel="alternate" hreflang="fr" href="index.fr.html" />
     <link rel="icon" href="crest.svg" />
     <link rel="stylesheet" href="camera.css" />
+    <noscript
+      ><style>
+        #wait-note,
+        #app {
+          display: none;
+        }
+      </style></noscript
+    >
     <script type="module" src="game.js"></script>
   </head>
   <body data-page="loading">
     <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.9"/><ellipse cx="12" cy="12" rx="4.6" ry="9.9"/><path d="M2 12h20"/></symbol>
 <symbol id="i-focus" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/><circle cx="12" cy="12" r="4"/></symbol>
 <symbol id="i-add" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
 <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
@@ -43,11 +58,7 @@
 </svg>
 
     <main id="app" aria-label="Reedlight">
-      <canvas
-        id="scene"
-        tabindex="0"
-        aria-label="Viewfinder. Drag to aim or use arrow keys. Zoom with plus and minus. Space takes a photo."
-      ></canvas>
+      <canvas id="scene" tabindex="0" data-label="finder" aria-label="Viewfinder. Drag to aim or use arrow keys. Zoom with plus and minus. Space takes a photo."></canvas>
       <div class="shade"></div>
       <div class="grid" id="thirds" hidden><i></i><i></i><i></i><i></i></div>
       <div class="brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -57,10 +68,25 @@
         </div>
         <div class="tools">
           <button
+            class="icon"
+            id="language"
+            data-language
+            aria-haspopup="dialog"
+            aria-controls="languages"
+            data-label="language"
+            aria-label="Change language"
+            data-shortcut="L"
+            title="Change language (L)"
+          >
+            <svg><use href="#i-globe" /></svg><span data-word="short">EN</span>
+          </button>
+          <button
             class="icon toggle"
             id="audio"
+            data-label="audio"
             aria-label="Sound"
             aria-pressed="false"
+            data-shortcut="M"
             title="Sound (M)"
           >
             <svg><use href="#i-off" /></svg>
@@ -68,8 +94,10 @@
           <button
             class="icon toggle"
             id="guides"
+            data-label="grid"
             aria-label="Composition grid"
             aria-pressed="false"
+            data-shortcut="G"
             title="Composition grid (G)"
           >
             <svg><use href="#i-grid" /></svg>
@@ -77,13 +105,16 @@
           <button
             class="icon"
             id="help"
+            data-label="controls"
             aria-label="Controls and settings"
+            data-shortcut="?"
             title="Controls and settings (?)"
           >
             <svg><use href="#i-info" /></svg>
           </button>
-          <button class="album" id="album" aria-label="Field journal">
-            <svg><use href="#i-photos" /></svg><span>Journal</span><b id="tally">0 / 3</b>
+          <button class="album" id="album" data-label="album" aria-label="Field journal">
+            <svg><use href="#i-photos" /></svg><span data-word="albumShort">Journal</span
+            ><b id="tally">0 / 3</b>
           </button>
         </div>
       </header>
@@ -93,19 +124,25 @@
         <h1 id="assignment">Portrait</h1>
         <p id="brief">Frame an open eye and the whole bill on the perch.</p>
       </div>
-      <button id="last" hidden aria-label="Open latest photograph">
+      <button id="last" hidden data-label="latest" aria-label="Open latest photograph">
         <img alt="" /><svg><use href="#i-photos" /></svg>
       </button>
       <div class="lower">
         <div class="message">
-          <span id="pending" role="status" hidden>Saving…</span><span id="now"></span
-          ><span id="hint"></span>
+          <span id="pending" role="status" hidden data-word="saving">Saving…</span
+          ><span id="now"></span><span id="hint"></span>
         </div>
         <div id="timeline" hidden>
-          <button id="jump" aria-label="Jump near the assignment" title="Jump near the assignment (T)">
-            <svg><use href="#i-flag" /></svg><span>Approach</span>
+          <button
+            id="jump"
+            data-label="jump"
+            aria-label="Jump near the assignment"
+            data-shortcut="T"
+            title="Jump near the assignment (T)"
+          >
+            <svg><use href="#i-flag" /></svg><span data-word="approach">Approach</span>
           </button>
-          <button id="prev" aria-label="Step back 10 milliseconds">
+          <button id="prev" data-label="prev" aria-label="Step back 10 milliseconds">
             <svg><use href="#i-prev" /></svg>
           </button>
           <input
@@ -115,16 +152,23 @@
             max="11199"
             value="100"
             step="1"
-            aria-label="Time in the bird's flight cycle"
+            data-label="position"
+            aria-label="Time in the bird’s flight cycle"
           />
           <output for="position" id="moment">0.100 s</output>
-          <button id="next" aria-label="Step forward 10 milliseconds">
+          <button id="next" data-label="next" aria-label="Step forward 10 milliseconds">
             <svg><use href="#i-next" /></svg>
           </button>
         </div>
         <div class="rack">
           <div class="zoom">
-            <button id="out" aria-label="Zoom out" title="Zoom out (−)">
+            <button
+              id="out"
+              data-label="out"
+              aria-label="Zoom out"
+              data-shortcut="−"
+              title="Zoom out (−)"
+            >
               <svg><use href="#i-minus" /></svg>
             </button>
             <div>
@@ -136,28 +180,61 @@
                 max="399"
                 step="1"
                 value="235"
+                data-label="lens"
                 aria-label="Lens in millimeters"
               />
             </div>
-            <button id="in" aria-label="Zoom in" title="Zoom in (+)">
+            <button
+              id="in"
+              data-label="in"
+              aria-label="Zoom in"
+              data-shortcut="+"
+              title="Zoom in (+)"
+            >
               <svg><use href="#i-add" /></svg>
             </button>
           </div>
           <div class="shutter">
-            <button id="snap" aria-label="Take a photo" title="Take a photo (Space)">
+            <button
+              id="snap"
+              data-label="snap"
+              aria-label="Take a photo"
+              data-shortcut="Space"
+              title="Take a photo (Space)"
+            >
               <i
                 ><svg><use href="#i-snap" /></svg
               ></i>
             </button>
           </div>
           <div class="field">
-            <button id="find" title="Find the bird (F)" aria-label="Find the bird">
-              <svg><use href="#i-focus" /></svg><span>Find</span>
+            <button
+              id="find"
+              data-shortcut="F"
+              title="Find the bird (F)"
+              data-label="find"
+              aria-label="Find the bird"
+            >
+              <svg><use href="#i-focus" /></svg><span data-word="findShort">Find</span>
             </button>
-            <button id="slow" aria-label="Quarter speed" title="Quarter speed (S)" aria-pressed="false">
-              <b>¼×</b><span>Slow</span>
+            <button
+              id="slow"
+              data-label="slow"
+              aria-label="Quarter speed"
+              data-shortcut="S"
+              title="Quarter speed (S)"
+              aria-pressed="false"
+            >
+              <b>¼×</b><span data-word="slowShort">Slow</span>
             </button>
-            <button id="pause" title="Freeze time (P)" aria-label="Freeze time" aria-pressed="false">
+            <button
+              id="pause"
+              data-shortcut="P"
+              title="Freeze time (P)"
+              data-label="freeze"
+              aria-label="Freeze time"
+              aria-pressed="false"
+            >
               <svg><use href="#i-pause" /></svg><span>Freeze</span>
             </button>
           </div>
@@ -170,54 +247,41 @@
     <dialog id="manual" aria-labelledby="help-title">
       <div class="paper">
         <div class="top">
-          <span class="stamp">Field guide</span
-          ><button class="icon close" aria-label="Close controls">
+          <span class="stamp" data-word="guide">Field guide</span
+          ><button class="icon close" data-label="closeGuide" aria-label="Close controls">
             <svg><use href="#i-x" /></svg>
           </button>
         </div>
-        <h2 id="help-title">Photograph the kingfisher</h2>
-        <p>
-          Take three photographs in any order. The bird repeats its flight. Slow down or freeze the scene
-          at any time, then move the time slider for a precise shot.
-        </p>
+        <h2 id="help-title" data-word="helpTitle">Photograph the kingfisher</h2>
+        <p data-word="intro">Take three photographs in any order. The bird repeats its flight. Slow down or freeze the scene at any time, then move the time slider for a precise shot.</p>
+        <button class="switch-lang" data-language aria-haspopup="dialog" aria-controls="languages">
+          <svg><use href="#i-globe" /></svg><span data-word="language">Change language</span> · <span data-word="name">English</span>
+        </button>
         <dl>
-          <dt>Aim</dt>
-          <dd>
-            Drag, use arrow keys or move the right stick. <kbd>F</kbd> finds the bird.
-            <kbd>R</kbd> returns to the branch.
-          </dd>
-          <dt>Zoom</dt>
-          <dd>Pinch, scroll, press <kbd>−</kbd> or <kbd>+</kbd>, or use the triggers.</dd>
-          <dt>Shoot</dt>
-          <dd>Tap the shutter, press <kbd>Space</kbd> or use the bottom face button.</dd>
-          <dt>Time</dt>
-          <dd>
-            <kbd>P</kbd> freezes or resumes. <kbd>S</kbd> toggles quarter speed. While frozen,
-            <kbd>T</kbd> jumps near the shot you are tracking. <kbd>,</kbd> and <kbd>.</kbd> step 10 ms.
-          </dd>
-          <dt>Camera</dt>
-          <dd>
-            Hold <kbd>Shift</kbd> for finer keyboard turns. <kbd>G</kbd> toggles the grid.
-            <kbd>M</kbd> toggles sound. <kbd>J</kbd> opens the journal.
-          </dd>
-          <dt>Gamepad</dt>
-          <dd>
-            Left face button to find, top to freeze, right to slow. While frozen, press the right stick
-            to jump near the action and a shoulder button to step. Menu opens the journal. View opens
-            this guide. Use the D-pad and bottom button in menus.
-          </dd>
+          <dt data-word="aim">Aim</dt>
+          <dd data-keys="aimHelp">Drag, use arrow keys or move the right stick. <kbd>F</kbd> finds the bird. <kbd>R</kbd> returns to the branch.</dd>
+          <dt data-word="zoom">Zoom</dt>
+          <dd data-keys="zoomHelp">Pinch, scroll, press <kbd>−</kbd> or <kbd>+</kbd>, or use the triggers.</dd>
+          <dt data-word="shoot">Shoot</dt>
+          <dd data-keys="shootHelp">Tap the shutter, press <kbd>Space</kbd> or use the bottom face button.</dd>
+          <dt data-word="timing">Time</dt>
+          <dd data-keys="timeHelp"><kbd>P</kbd> freezes or resumes. <kbd>S</kbd> toggles quarter speed. While frozen, <kbd>T</kbd> jumps near the shot you are tracking. <kbd>,</kbd> and <kbd>.</kbd> step 10 ms.</dd>
+          <dt data-word="camera">Camera</dt>
+          <dd data-keys="cameraHelp">Hold <kbd>Shift</kbd> for finer keyboard turns. <kbd>G</kbd> toggles the grid. <kbd>M</kbd> toggles sound. <kbd>J</kbd> opens the journal. <kbd>L</kbd> opens languages.</dd>
+          <dt data-word="gamepad">Gamepad</dt>
+          <dd data-keys="padHelp">Left face button to find, top to freeze, right to slow. While frozen, press the right stick to jump near the action and a shoulder button to step. Menu opens the journal. View opens this guide. Use the D-pad and bottom button in menus.</dd>
         </dl>
-        <label class="check"><input type="checkbox" id="grid-pref" /> Show composition grid</label>
-        <label class="check"><input type="checkbox" id="steady" /> Reduce motion and start frozen</label>
-        <label class="check"><input type="checkbox" id="lite" /> Lighter rendering</label>
-        <button class="outline" id="home">Return to the branch</button>
+        <label class="check"><input type="checkbox" id="grid-pref" /> <span data-word="gridPref">Show composition grid</span></label>
+        <label class="check"><input type="checkbox" id="steady" /> <span data-word="steady">Reduce motion and start frozen</span></label>
+        <label class="check"><input type="checkbox" id="lite" /> <span data-word="lite">Lighter rendering</span></label>
+        <button class="outline" id="home"><span data-word="home">Return to the branch</span></button>
         <div class="foot">
-          <a href="film.html"
-            >Watch the film <svg><use href="#i-exit" /></svg
+          <a id="watch" href="film.html" hreflang="en"
+            ><span data-word="watch">Watch the film</span> <svg><use href="#i-exit" /></svg
           ></a>
-          <a href="bench.html"
-            >Compare the rendering <svg><use href="#i-exit" /></svg></a
-          ><button class="primary close">Back to camera</button>
+          <a href="bench.html" hreflang="en"
+            ><span data-word="compare">Compare the rendering</span> <svg><use href="#i-exit" /></svg></a
+          ><button class="primary close" data-word="back">Back to camera</button>
         </div>
       </div>
     </dialog>
@@ -226,14 +290,12 @@
       <div class="paper">
         <div class="top">
           <span class="stamp">Reedlight</span
-          ><button class="icon close" aria-label="Close field journal">
+          ><button class="icon close" data-label="closeBook" aria-label="Close field journal">
             <svg><use href="#i-x" /></svg>
           </button>
         </div>
-        <h2 id="album-title">Field journal</h2>
-        <p id="summary" role="status">
-          Take the first three photographs in any order. Waterline is a bonus.
-        </p>
+        <h2 id="album-title" data-word="album">Field journal</h2>
+        <p id="summary" role="status">Select a blank entry to track it. First matches stay in the journal. Waterline is a bonus.</p>
         <div id="collection"></div>
         <div class="recent" id="recent" hidden>
           <img id="preview" alt="Your photograph" />
@@ -241,30 +303,84 @@
             <span class="stamp" id="label">Last photograph</span><strong id="shot-name"></strong>
             <p id="details"></p>
             <a class="download" id="save" download
-              ><svg><use href="#i-save" /></svg>Save PNG</a
+              ><svg><use href="#i-save" /></svg><span data-word="save">Save PNG</span></a
             >
           </div>
         </div>
         <div class="privacy">
-          <p id="privacy" role="status">
-            Only your latest photo and first match for each entry stay in this browser.
-          </p>
+          <button
+            class="switch-lang"
+            data-language
+            aria-haspopup="dialog"
+            aria-controls="languages"
+          >
+            <svg><use href="#i-globe" /></svg><span data-word="language">Change language</span> · <span data-word="name">English</span>
+          </button>
+          <p id="privacy" role="status">Only your latest photo and first match for each entry stay in this browser.</p>
           <button id="forget" hidden>Clear journal</button>
         </div>
         <div class="foot">
           <button class="outline" id="sheet" disabled>
-            <svg><use href="#i-sheet" /></svg>Save contact sheet</button
-          ><button class="primary close">Back to camera</button>
+            <svg><use href="#i-sheet" /></svg><span data-word="sheet">Save contact sheet</span></button
+          ><button class="primary close" data-word="back">Back to camera</button>
         </div>
       </div>
     </dialog>
 
+    <dialog id="languages" aria-labelledby="lang-title">
+      <div class="paper">
+        <div class="top">
+          <span class="stamp">Reedlight</span>
+          <button class="icon close" data-label="closeLanguages" aria-label="Close languages">
+            <svg><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <h2 id="lang-title" data-word="language">Change language</h2>
+        <nav><a lang="en" hreflang="en" href="./" aria-current="page">English</a>
+          <a lang="ko" hreflang="ko" href="index.ko.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="index.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="index.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="index.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="index.es.html">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="index.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="index.de.html">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="index.fr.html">Français</a></nav>
+        <button id="cancel" class="outline close" data-word="cancel">Cancel</button>
+      </div>
+    </dialog>
     <div id="wait" role="status">
       <svg><use href="#i-seal" /></svg><strong>Reedlight</strong>
       <span id="wait-note">Preparing the field camera…</span>
-      <a hidden href="bench.html?still#wing" id="fallback">Compare the recorded views</a>
+      <a hidden href="film.html" hreflang="en" id="watch-later" data-word="watch"
+        >Watch the film</a
+      >
+      <a hidden href="bench.html?still#wing" hreflang="en" id="fallback" data-word="fallback"
+        >Compare the recorded views</a
+      >
+      <button
+        class="switch-lang"
+        data-language
+        hidden
+        aria-haspopup="dialog"
+        aria-controls="languages"
+      >
+        <svg><use href="#i-globe" /></svg><span data-word="language">Change language</span> · <span data-word="name">English</span>
+      </button>
       <noscript
-        >Enable JavaScript to use this camera. <a href="bench.html">See the still image</a></noscript
+        >Enable JavaScript to use this camera.
+        <div>
+          <a href="film.html" hreflang="en">Watch the film</a>
+          <a href="bench.html" hreflang="en" data-word="stillImage">See the still image</a>
+        </div>
+        <nav><a lang="en" hreflang="en" href="./" aria-current="page">English</a>
+          <a lang="ko" hreflang="ko" href="index.ko.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="index.ja.html">日本語</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="index.zh-Hans.html">简体中文</a>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="index.zh-Hant.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="index.es.html">Español</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="index.pt-BR.html">Português (Brasil)</a>
+          <a lang="de" hreflang="de" href="index.de.html">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="index.fr.html">Français</a></nav></noscript
       >
     </div>
   </body>

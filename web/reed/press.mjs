@@ -1,10 +1,11 @@
 // Publish a complete, navigable page and one timed track per language.
 // The script adds live switching. The HTML works independently of it.
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 const read = (file) => readFile(new URL(file, import.meta.url), 'utf8')
 const git = 'https://github.com/dlcksghl159/realism-lab'
 const page = (lang) => (lang === 'en' ? 'film.html' : 'film.' + lang + '.html')
+const camera = (lang) => (lang === 'en' ? './' : 'index.' + lang + '.html')
 const subtitles = (lang) => (lang === 'en' ? 'reedlight.vtt' : 'reedlight.' + lang + '.vtt')
 const install = (lang) =>
   git + (lang === 'en' ? '' : '/blob/main/i18n/' + lang + '/README.md') + '#install'
@@ -91,7 +92,13 @@ export async function printFilm(output) {
       })
     }
     await output(subtitles(lang), text)
-    words[lang] = { ...entries, vtt: subtitles(lang), github: install(lang), studio: studio(lang) }
+    words[lang] = {
+      ...entries,
+      gamePath: camera(lang),
+      vtt: subtitles(lang),
+      github: install(lang),
+      studio: studio(lang),
+    }
   }
   for (const lang of languages) await output(page(lang), render(source, words, lang))
   return words
@@ -135,6 +142,7 @@ export async function printModel(output, words) {
       install,
       github,
       bytes,
+      gamePath: camera(lang),
       watch: page(lang),
       numbered: words[lang].frame,
       importTest: transfer(lang),
@@ -197,4 +205,89 @@ export async function printTransfer(output, words, view) {
   }
   for (const lang of Object.keys(words))
     await output(transfer(lang), render(source, choices, lang, transfer))
+}
+// Both the direct link and the live menu use the same entry. Keep key tokens
+// separate from sentence order. A translation can move a key next to its verb.
+const tokens = (s) => s.match(/\{[a-z]+\}|\[[^\]]+\]/gi)?.sort() ?? []
+export async function printCamera(output, words, icons) {
+  const tags = Object.keys(words)
+  const files = (await readdir(new URL('field/', import.meta.url))).filter((f) =>
+    f.endsWith('.json'),
+  )
+  assert.deepEqual(new Set(files), new Set(tags.map((tag) => tag + '.json')))
+  const choices = {}
+  const source = (await read('index.html')).replace('<!-- icons -->', () => icons)
+  const english = JSON.parse(await read('field/en.json'))
+  for (const lang of tags) {
+    const data = JSON.parse(await read('field/' + lang + '.json'))
+    assert.deepEqual(Object.keys(data), Object.keys(english), lang)
+    for (const [key, value] of Object.entries(data)) {
+      const id = lang + '/' + key
+      assert(
+        typeof value === 'string' &&
+          value &&
+          value.trim() === value &&
+          value.normalize('NFC') === value,
+        id,
+      )
+      assert(!/[\u0000-\u001F<>\uFFFD]/u.test(value), id)
+      assert.deepEqual(tokens(value), tokens(english[key]), id)
+      assert.doesNotMatch(value.replace(/\{[a-z]+\}|\[[^\]]+\]/gi, ''), /[{}\[\]]/, id)
+    }
+    const { language, name, short } = words[lang]
+    const seconds = Intl.NumberFormat(lang, {
+      minimumFractionDigits: 3,
+      maximumFractionDigits: 3,
+    }).format(0.1)
+    choices[lang] = {
+      ...data,
+      language,
+      name,
+      short,
+      lang,
+      filmPath: page(lang),
+      first: data.note.replace('{n}', '01'),
+      startTime: data.unitTime.replace('{n}', seconds),
+      startLens: data.unitLens.replace('{n}', '235'),
+    }
+  }
+  for (const lang of tags) {
+    const menu = tags
+      .map((tag) => {
+        const selected = tag === lang ? ' aria-current="page"' : ''
+        return (
+          '<a lang="' +
+          tag +
+          '" hreflang="' +
+          tag +
+          '" href="' +
+          camera(tag) +
+          '"' +
+          selected +
+          '>' +
+          escape(choices[tag].name) +
+          '</a>'
+        )
+      })
+      .join('\n          ')
+    const html = render(
+      source.replaceAll('<!-- locales -->', () => menu),
+      choices,
+      lang,
+      camera,
+    ).replace(
+      /(<dd data-keys="\w+">)([^<]+)(<\/dd>)/g,
+      (_, a, body, b) =>
+        a +
+        body.replace(
+          /\[([^\]]+)\]/g,
+          (_hit, token) =>
+            '<kbd>' + (token === 'Space' ? escape(choices[lang].space) : token) + '</kbd>',
+        ) +
+        b,
+    )
+    assert.doesNotMatch(html, /\{(?:count|title|settings)\}|<!-- locales -->|undefined/)
+    await output(lang === 'en' ? 'index.html' : camera(lang), html)
+  }
+  return choices
 }

@@ -1,5 +1,5 @@
 import { build } from 'esbuild'
-import { printFilm, printModel, printTransfer } from './reed/press.mjs'
+import { printFilm, printModel, printTransfer, printCamera } from './reed/press.mjs'
 import { fileURLToPath } from 'node:url'
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -13,25 +13,15 @@ async function output(name, data) {
   if (check) assert.ok((await readFile(to)).equals(Buffer.from(data)), name)
   else await writeFile(to, data)
 }
-for (const key of [
-  'bench.html',
-  'bench.css',
-  'camera.css',
-  'crest.svg',
-  'film.css',
-  'region.css',
-  'transfer.js',
-])
+for (const key of ['bench.html', 'bench.css', 'crest.svg', 'film.css', 'region.css', 'transfer.js'])
   await output(key, await readFile(new URL(key, source)))
 const load = (key) => readFile(new URL(key, source), 'utf8')
+await output('camera.css', (await load('camera.css')) + '\n' + (await load('framing.css')))
 const rail = await load('rail.css')
 for (const key of ['model.css', 'transfer.css']) await output(key, rail + (await load(key)))
 const icons = await load('icons.svg')
-await output(
-  'index.html',
-  (await load('index.html')).replace('<!-- icons -->', () => icons),
-)
 const words = await printFilm(output)
+const cameraWords = await printCamera(output, words, icons)
 const viewWords = await printModel(output, words)
 await printTransfer(output, words, viewWords)
 const cuts = {}
@@ -63,7 +53,9 @@ for (const key of ['bench.js', 'game.js', 'encode.js', 'film.js', 'model.js']) {
         ? { __CURVES__: JSON.stringify(cuts), __WORDS__: JSON.stringify(words) }
         : key === 'model.js'
           ? { __VIEW_WORDS__: JSON.stringify(viewWords) }
-          : undefined,
+          : key === 'game.js'
+            ? { __CAMERA_WORDS__: JSON.stringify(cameraWords) }
+            : undefined,
     banner: {
       js:
         key === 'film.js'
