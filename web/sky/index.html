@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#131d30">
+<meta name="description" content="Photograph paper kites from a hillside tram. Compare the same flight with two ways to aim the camera. A free, playable game camera study.">
+<title>Kites at Dusk · Realism Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle fill='%23131d30' cx='20' cy='20' r='20'/%3E%3Cpath d='M5 14 18 3 34 13 22 32z' fill='%23ffbd6b'/%3E%3Cpath d='M18 3 22 32 5 14 34 13' fill='%23f16d52'/%3E%3C/svg%3E">
+<style>/* styles */</style>
+</head>
+<body>
+<svg class="icons" width="0" height="0" aria-hidden="true"><defs>
+<symbol id="aperture" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.4"/><path d="m12 1.6 5.7 10M21 6.8H9.6M21 17.2l-5.7-10M12 22.4l-5.7-10M3 17.2h11.4M3 6.8l5.7 10" /></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5.4 1.8c-1.2 1.6-2.4 1.2-2.4 3M12 17h.01"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="m9 15 6-6m-4.5-2.5 1.8-1.8a5 5 0 0 1 7 7l-1.8 1.8m-4 4-1.8 1.8a5 5 0 0 1-7-7l1.8-1.8"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="guide" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M3 6v5h5m-5 0a9 9 0 1 1 1 6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 4.5 19 12 6.5 19.5z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 5h3v14h-3zM14.5 5h3v14h-3z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="compare" viewBox="0 0 24 24"><path d="M6 5h14l-4-3m4 3-4 3m2 11H4l4-3m-4 3 4 3M3 12h18" /></symbol>
+<symbol id="launch" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M1.6 12Q12-4 22.4 12 12 28 1.6 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+<symbol id="frame" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="move" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M5 9l-3 3 3 3m14-6 3 3-3 3M9 5l3-3 3 3M9 19l3 3 3-3"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+</defs></svg>
+
+<div class="shell">
+<header>
+  <a class="lab" id="home" href="https://dlcksghl159.github.io/realism-lab/"><svg aria-hidden="true"><use href="#aperture"/></svg>Realism Lab</a>
+  <div class="links">
+    <button type="button" id="how"><svg aria-hidden="true"><use href="#help"/></svg><span data-t="how"></span></button>
+    <select id="lang" aria-label="Language"></select>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <div><h1 data-t="title">Kites at Dusk</h1><p data-t="brief"></p></div>
+    <div class="tray">
+      <button id="copy" type="button"><svg aria-hidden="true"><use href="#share"/></svg><span data-t="share"></span></button>
+      <button id="save" type="button"><svg aria-hidden="true"><use href="#file"/></svg><span data-t="save"></span></button>
+    </div>
+  </div>
+  <section class="deck" data-a="stage">
+   <div class="mount"><div class="dock"><div class="camera">
+    <div class="sticky">
+    <div class="finder" id="finder" tabindex="0" role="group" data-a="aim" aria-describedby="aimTip">
+     <canvas id="bay" width="960" height="540" aria-hidden="true"></canvas>
+     <canvas id="overlay" width="960" height="540" aria-hidden="true"></canvas>
+     <div id="guideBox" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+     <div id="pointer" aria-hidden="true"></div>
+     <div class="hud" id="position" aria-hidden="true"></div>
+     <div id="wait" data-t="loading">Loading the flight…</div>
+    </div>
+    <div class="briefResult" id="smallResult" aria-hidden="true"></div>
+    </div>
+    <div class="transport">
+     <button class="icon" id="ride" type="button" data-a="play"><svg aria-hidden="true"><use href="#play"/></svg></button>
+     <div class="timeline">
+       <div class="track"><input type="range" id="time" min="-30" max="126" value="21" step="1" data-a="timeline"></div>
+       <div class="ticks"><button type="button" id="atMark"><svg aria-hidden="true"><use href="#guide"/></svg><span data-t="mark"></span></button><button type="button" id="atPhoto"><svg aria-hidden="true"><use href="#frame"/></svg><span data-t="photo"></span></button></div>
+     </div>
+     <button class="icon" id="guides" type="button" aria-pressed="true" data-a="guides"><svg aria-hidden="true"><use href="#guide"/></svg></button>
+     <button id="shoot" type="button"><svg aria-hidden="true"><use href="#aperture"/></svg><span data-t="shoot"></span></button>
+    </div>
+   </div></div>
+   <p class="hint" id="aimTip"><svg aria-hidden="true"><use href="#move"/></svg><span data-t="aimTip"></span></p>
+   <p id="fallback" hidden data-t="fallback"></p>
+   <div class="flights" role="group" data-a="flights">
+    <button data-f="0" aria-pressed="true" type="button"><canvas width="156" height="156" aria-hidden="true"></canvas><span data-t="cranes"></span></button>
+    <button data-f="1" aria-pressed="false" type="button"><canvas width="156" height="156" aria-hidden="true"></canvas><span data-t="flowers"></span></button>
+    <button data-f="2" aria-pressed="false" type="button"><canvas width="156" height="156" aria-hidden="true"></canvas><span data-t="carp"></span></button>
+   </div></div>
+  </section>
+  <aside data-a="options">
+   <div class="panel">
+    <div class="line"><h2 data-t="focus"></h2><button type="button" id="reset"><svg aria-hidden="true"><use href="#restart"/></svg><span data-t="reset"></span></button></div>
+    <div class="edits" role="group" data-a="focus">
+     <button type="button" data-edit="blend" data-t="blend" aria-pressed="true"></button>
+     <button type="button" data-edit="reserve" data-t="reserve" aria-pressed="false"></button>
+     <button type="button" data-edit="manual" data-t="manual" aria-pressed="false"></button>
+    </div>
+    <p id="effect"></p>
+    <div class="reading" id="reading" role="status" aria-atomic="true">
+     <div class="badge"><canvas id="stamp" width="160" height="160" aria-hidden="true"></canvas>
+      <div><span class="eyebrow" data-t="result"></span><strong id="result"></strong><span id="coords"></span></div>
+     </div>
+     <div class="absence"><span data-t="missing"></span><strong id="lost"></strong></div>
+     <div id="strip" aria-hidden="true"></div>
+    </div>
+    <div class="switches">
+     <button type="button" role="switch" data-bit="0" aria-checked="true"><span data-t="group"></span><i></i></button>
+     <button type="button" role="switch" data-bit="1" aria-checked="true"><span data-t="any"></span><i></i></button>
+     <button type="button" role="switch" data-bit="2" aria-checked="false"><span data-t="high"></span><i></i></button>
+     <button type="button" role="switch" data-bit="3" aria-checked="false"><span data-t="late"></span><i></i></button>
+     <button type="button" role="switch" id="roof" aria-checked="false"><span data-t="roof"></span><i></i></button>
+     <label for="delay"><span data-t="delay"></span><select id="delay"><option value="12">200 ms</option><option value="21" selected>350 ms</option><option value="30">500 ms</option></select></label>
+    </div>
+   </div>
+  </aside>
+  <section class="visits">
+   <h2 data-t="cases"></h2>
+   <button type="button" id="presetA"><svg aria-hidden="true"><use href="#compare"/></svg><span data-t="two"></span></button>
+   <button type="button" id="presetB"><svg aria-hidden="true"><use href="#compare"/></svg><span data-t="hidden"></span></button>
+   <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/awning/"><span data-t="study"></span><svg aria-hidden="true"><use href="#launch"/></svg></a>
+  </section>
+</main>
+<footer><span>Realism Lab · MIT / CC BY 4.0</span><a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/presets/" data-t="numbers"></a></footer>
+</div>
+<dialog id="manual" aria-labelledby="howTitle">
+  <div class="inside">
+    <div class="line"><h2 id="howTitle" data-t="how"></h2><button type="button" class="icon" data-a="close" id="dismiss" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <h3 data-t="shoot"></h3><p data-t="rule"></p>
+    <h3 data-t="focus"></h3><p data-t="tracking"></p>
+    <h3 data-t="missing"></h3><p data-t="loss"></p>
+    <h3 data-t="cases"></h3><p data-t="compare"></p>
+    <h3 data-t="keys"></h3><p data-t="controls"></p>
+  </div>
+</dialog>
+<div role="status" class="toast" id="notice" hidden></div>
+<noscript>This camera needs JavaScript. <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/awning/">Read the illustrated comparison</a>.</noscript>
+<script>/* app */</script>
+</body></html>

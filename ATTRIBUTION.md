@@ -123,7 +123,7 @@ The [kingfisher](studies/landfall/), [boats](studies/rowing/) and [portraits](st
 
 ## A roof over the kites
 
-The tram, coastal town, WebGL renderer, procedural skyline, original paper designs and kite motion in `web/sky/` were created for this project. The original photographs, masks, data and writing in [the station study](studies/awning/) are CC BY 4.0. Source code is MIT. The study links to Virtual KITTI and BOP as measurement references. No example data or source assets from those projects are distributed.
+The tram, coastal town, WebGL renderer, procedural skyline, original paper designs and kite motion in `web/sky/` were created for this project. The original photographs, masks, data and writing in [the station study](studies/awning/) are CC BY 4.0. The [camera](docs/sky/) and its [offline build](skills/realism-lab/scripts/sky.html) use that same original material. The web page uses the project fonts credited above. The standalone file uses system fonts. Source code is MIT. The study links to Virtual KITTI and BOP as measurement references. No example data or source assets from those projects are distributed.
 
 ## Glasshouse
 

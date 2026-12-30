@@ -48,6 +48,8 @@ A mark can pass the crop rule behind a canopy. Replay the same pose, lens and ex
 3. If a wing or hand was already cut off, extend the frame at the same pixel pitch. Keep the original rectangle marked. Report coverage of the **in-frame part** and of the **whole silhouette**. An empty crop has no in-frame fraction. Check a critical feature such as a face separately.
 4. Compare the chosen subject with each companion, then with the group as a whole. Keep a nearby shot that already works. If moving one post fixes both camera edits, check that option with the level designer before retuning assistance.
 
+Try [Kites at Dusk](../scripts/sky.html) offline. In the first flight switch from **Share focus** to **Lock on**. The marked center enters the box, but all three companions leave the frame on 10 of 22 steps. Then choose **What does the roof hide?** Shorten the roof without changing focus. The flower reappears at the same coordinates. Try manual aim by dragging or tapping the arrow keys while the picture has focus. Save photo exports the exposure without guides. The simplified view reports cover without drawing the town.
+
 In the [tram example](https://github.com/dlcksghl159/realism-lab/tree/main/studies/awning/), the group loss measure barely helps. It stayed fixed while the station hid eight centered marks. [Check a sign through layers](layers.md) or [record the target surface](markers.md).
 
 ## Read the sign before the turn

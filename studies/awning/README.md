@@ -6,7 +6,7 @@ We took these pictures from the same point on a moving tram. Both use the same l
 
 In the left photo, only **696 of 4,634** in-frame paper pixels survive the long canopy. In the right photo all 4,634 do. Shortening the canopy by two bays keeps the camera behavior. This comparison uses the bodies of the kites. It excludes lines, ribbons and interface ink.
 
-[What prompted the test](plan.md) · [Original point study](../presets/) · [Every camera run](shots.tsv) · [Body counts](masks.tsv) · [Additional test](after.md)
+[Take this shot](https://dlcksghl159.github.io/realism-lab/sky/#en/1/1001/blend/1/21/0/0/21/1) · [Controls and code](../../web/sky/) · [What prompted the test](plan.md) · [Original point study](../presets/) · [Every camera run](shots.tsv) · [Body counts](masks.tsv) · [Additional test](after.md)
 
 ## The same error survived both camera edits
 
