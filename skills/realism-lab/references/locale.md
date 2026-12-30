@@ -56,6 +56,8 @@ Use a local receiver, no real posts. Choose a candidate with Enter. Release, rea
 
 Keep draft changes separate from commands. Log the field session, order within the tick and which press the input method consumed. Preserve that decision through repeats and release. Some hosts lose the ownership signal. When accidental sends matter, try a distinct, keyboard-reachable Send control and check for an implicit submission path. The [keyboard study](https://github.com/dlcksghl159/realism-lab/tree/main/studies/route-test/) includes conflicting histories with identical visible events. A timer alone cannot distinguish them.
 
+Try [Mountain post](https://dlcksghl159.github.io/realism-lab/ime/) with a sample word. Count requests at the game command, including any default button click or form submit before key release. Check focus and the draft after every step. In [a scripted form](https://github.com/dlcksghl159/realism-lab/tree/main/studies/ime-field/) the final word was correct even when the browser had attempted to submit a preview. Supplying a carriage return in the input driver changed three counts from zero to one. Retest on the intended keyboard.
+
 ## Check space and time separately
 
 A control can fit its box while its last letter drops onto another line. A caption can fit one line and still leave too little time to read. A third failure appears when two individually reasonable messages compete for the same second.

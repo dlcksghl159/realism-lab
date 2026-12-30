@@ -33,6 +33,12 @@ The module holds orientation fixed. It translates the pyramid between the eye an
 
 When `blocked` is true, even the shortest pose failed. Choose another anchor and recast. If the depth budget permits, `resolveBoom(spec, boxes, minimumNear, options)` can try a shorter near plane. Use its returned near value in the renderer that same frame. Set a precision floor, check for depth fighting and handle another failure. A previously valid pose can be inside a moving obstacle now. Supply an explicit close or alternate view when no candidate works.
 
+## Change the view while inspecting a detail
+
+Hold the cursor off center on the head of a screw. Move to the other shoulder, change the lens and turn the part. Keep the part's identity, the point in its local coordinates and the desired viewport position. Read the nearest hit separately. Require fresh visibility and reach for actions through the cursor. Release the selection if the feature disappears.
+
+Record the miss in pixels, which surface won each hit and the duration of any blocked interval. In [the dial test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/view-swap/) a perfect projection still lost sight of the stud for 228 ms. Using hover for the next aim left the cursor on the bar, 47 px off. Narrow the cover and shift the sample phase. Just five of twelve schedules saw a 7 ms crossing. Remove the cover and offset the query by half a pixel to catch feedback drift.
+
 ## Read the sign before the turn
 
 Set the last useful **start** of an action, then change the rule to require its **finish**. Mark the interval when a cue fits, clears blockers and still conveys its meaning. An earlier view can buy useful time even if the camera loses the sign by the deadline. Test someone arriving mid-sequence.

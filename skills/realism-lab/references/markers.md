@@ -58,6 +58,12 @@ Compare a timestamp on the simulation clock to a timestamp on the output clock o
 
 Use the [hearing guide](hearing.md) for direction, occlusion and a second way of conveying a critical cue. Let players reduce vibration, disable loud repetitions and keep an alternative for important information.
 
+## Separate a late effect from a late input
+
+Play one scheduled sound at a visible mark. Trigger the same effect with a tap. Keep contact, light and sound on a common recording. Log receipt and the shared cue in game time. A lead that fixes playback can leave the tap late. In [these constructed timelines](https://github.com/dlcksghl159/realism-lab/tree/main/studies/clock-routes/), adding 8 ms to sound looks identical on the recording to adding 8 ms before receipt while advancing the picture by 8 ms.
+
+Switch routes, then return to the reference. Interpolate between reference events using actual timestamps. Check clock alignment with an independent signal near each event. Keep uncertainty bounds. A brief clock change can imitate several late stages. Repeat without switching and reverse the order before attributing a difference to the route.
+
 ## Bind to the engine
 
 - **Unreal.** Verify the [notify](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine) type, weight, follower settings, active slot and sync leader at the transition. Confirm a queued effect and a gameplay branch separately. [Quartz](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-quartz-in-unreal-engine) can schedule future sound events. Observe the sound and the callback independently.

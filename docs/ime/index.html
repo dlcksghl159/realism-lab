@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 27 13 5l6 11 4-6 8 17' fill='%2319504a'/%3E%3C/svg%3E">
+<title>Mountain post · Local Enter test</title>
+<style>
+:root { color-scheme: light; --ink:#143c38; --muted:#46615d; --paper:#fffdf5; --line:#ced2c2; --leaf:#24584e; --rust:#98351f }
+* { box-sizing:border-box }
+body { margin:0; background:#e5ece3; color:var(--ink); container-type:inline-size; font:1rem/1.5 "Segoe UI",system-ui,sans-serif }
+main { overflow-wrap:anywhere; width:min(990px,94%); margin:clamp(12px,4vh,52px) auto }
+header, .controls, .cover, .rows, .method, .steps, .bottom { display:flex; align-items:center; justify-content:space-between; gap:16px }
+header { padding:0 0 12px }
+.cap, dt, .num { font:700 .76rem/1.4 Consolas,"Courier New",monospace; letter-spacing:.09em; text-transform:uppercase }
+.brand { display:flex; align-items:center; gap:9px }
+.brand::before { content:""; width:25px; height:16px; background:var(--leaf); clip-path:polygon(0 100%,44% 0,65% 54%,79% 25%,100% 100%) }
+.sheet { border:1px solid #b0beaf; background:var(--paper); box-shadow:0 5px 0 #d1dbd0 }
+.cover { background:#faeac9; overflow:hidden; position:relative; min-height:170px; padding:24px 4% }
+.cover svg { position:absolute; bottom:0; right:0; height:100%; width:auto; max-width:62% }
+.intro { position:relative; z-index:1; width:46% }
+h1,h2,p,dl,dd { margin:0 }
+h1,h2 { font-family:Georgia,"Times New Roman",serif; font-weight:normal; line-height:1.08; letter-spacing:-.038em }
+h1 { font-size:min(19vw,clamp(2.4rem,5.6vw,3.75rem)) }
+h2 { font-size:1.6rem }
+.intro p { max-width:31ch; margin-top:10px }
+.work { display:grid; grid-template-columns:minmax(0,1fr) 185px; gap:4%; margin:26px 4% 18px }
+.controls { gap:10px; margin-top:9px }
+label { font-weight:700 }
+input, button { font:inherit; color:inherit; border-radius:4px; border:1.5px solid var(--leaf); min-height:48px }
+input { flex:1; min-width:0; width:100%; background:white; padding:8px 13px; font-size:1.25rem }
+button { padding:9px 16px; font-weight:650; background:transparent; cursor:pointer }
+#send { color:#fffdf5; background:var(--leaf); border:0; padding-inline:23px }
+button:hover { background:#e1e9d9 }
+#send:hover { background:#133f38 }
+:focus-visible { outline:3px solid #a13e1d; outline-offset:3px }
+#hint { font-size:.925rem; margin-top:10px; color:var(--muted) }
+#hint[data-review] { color:var(--rust); font-weight:600 }
+.tally { border:1px dashed #bf6b49; outline:1px solid #bf6b49; outline-offset:4px; margin:5px; background:#fff2e4; text-align:center; color:var(--rust); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6px 0 }
+#attempts { font:normal 3.5rem/1 Georgia,serif; font-variant-numeric:lining-nums tabular-nums; margin:2px 0 5px }
+#last { font-size:.8rem; line-height:1.3 }
+.rows { margin:0 4%; padding:13px 0; border-top:1px solid var(--line); align-items:stretch; gap:0 }
+.rows>div { flex:1; border-left:1px solid var(--line); padding-left:3% }
+.rows>div:first-child { border:0; padding:0 }
+dt { color:var(--muted); font-size:.72rem }
+dd { font-size:1rem; font-weight:600; font-variant-numeric:tabular-nums; margin-top:2px }
+details { border-top:1px solid var(--line); margin:0 4%; padding:11px 0 15px }
+summary { padding:7px 0; min-height:44px; cursor:pointer; font-weight:600; width:max-content; max-width:100% }
+details p, .privacy { color:var(--muted); font-size:.875rem }
+details p { margin-top:10px }
+#events { display:flex; align-items:center; gap:6px; padding:0; flex-wrap:wrap; list-style:none; margin-bottom:0; counter-reset:step }
+li { font:normal .8rem/1.6 Consolas,monospace; padding:2px 7px; background:#e6ebe1; border-radius:2px; counter-increment:step }
+li::before { content:counter(step) ". "; color:var(--muted) }
+li[data-event^=down], li[data-event="up+"], li[data-event="up-"], li[data-event^=again], li[data-event=button] { background:#ffe3c7; color:#79341c }
+.manual { background:#edf1e7; padding:20px 4% 22px; border-top:1px solid var(--line) }
+.method { align-items:center; flex-wrap:wrap }
+.choices { display:flex; gap:5px }
+.choices button { min-height:40px; font-size:.9rem; padding:7px 12px; border:1px solid transparent }
+.choices button[aria-pressed=true] { border-color:var(--leaf); background:#fffdf5 }
+.steps { align-items:flex-start; justify-content:flex-start; margin-top:14px }
+.steps p { flex:1; display:flex; gap:10px; font-size:.95rem }
+.steps b { white-space:nowrap }
+.num { color:var(--rust); margin-top:3px; white-space:nowrap; flex-shrink:0 }
+.bottom { margin-top:14px; padding:0 1%; align-items:flex-start }
+[hidden] { display:none !important }
+@container (width <= 49.375rem) {
+  .cover { min-height:155px }
+  .cover svg { width:58%; height:auto }
+  .intro { width:48% }
+  .work { grid-template-columns:minmax(0,1fr) 140px }
+  .controls { flex-wrap:wrap }
+  input { flex-basis:100% }
+  #send { flex:1 }
+  .steps { flex-direction:column; gap:6px }
+}
+@container (width <= 35.625rem) {
+  main { font-size:.95rem }
+  .cap { font-size:.69rem }
+  header { gap:5px }
+  .brand::before { display:none }
+  .cover { padding:16px 5% 14px; display:block }
+  .cover svg { position:static; width:112%; max-width:none; display:block; margin:0 -6% -15px }
+  .intro { width:100% }
+  .intro p { margin:6px 0 0; max-width:none }
+  .work { display:flex; flex-direction:column; margin:17px 5% 14px; gap:13px }
+  .tally { flex-direction:row; gap:10px; justify-content:space-around; padding:4px 8px }
+  #attempts { font-size:2rem; order:-1; margin:0 }
+  #last { max-width:10ch }
+  .rows { display:grid; grid-template-columns:1fr 1fr; padding:10px 0; gap:10px }
+  .rows>div { padding:0; border:0 }
+  .method { gap:9px }
+  .choices { width:100%; flex-wrap:wrap }
+  .choices button { flex:1; padding:7px 5px }
+}
+@container (width < 18rem) {
+  header,.tally { flex-wrap:wrap }
+  .cap,dt { letter-spacing:0 }
+  .rows { grid-template-columns:1fr }
+  .choices button { flex-basis:100% }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .car { animation:arrive .75s cubic-bezier(.2,.8,.25,1) both }
+  @keyframes arrive { from { transform:translate(68px,-14px) } to { transform:translate(0,0) } }
+}
+</style>
+</head>
+<body>
+<main>
+<header class="cap"><span class="brand">Realism Lab</span><span>Local test &nbsp; / &nbsp; Enter key</span></header>
+<div class="sheet">
+<section class="cover">
+<div class="intro"><h1>Mountain post</h1><p>Can you choose a word with Enter and keep it in the draft?</p></div>
+<svg aria-hidden="true" viewBox="0 0 570 175" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <path id="fir" d="M0-45L-8-24L-4-26L-12-11L-6-13L-15 0H15L6-13L12-11L4-26L8-24Z"/>
+  <g id="grove"><use href="#fir"/><use href="#fir" transform="translate(17 0) scale(.7)"/><use href="#fir" transform="translate(32 0) scale(.87)"/></g>
+ </defs>
+ <circle cx="315" cy="65" r="45" fill="#e87746"/>
+ <path fill="#fff8df" d="M92 60q6-7 22-6q8-20 27-6q16-5 22 7l13 5ZM306 45l25-6q15-17 28-2q11-2 18 8ZM463 21q9-11 25-9q9-17 26-3q15-2 19 12Z"/>
+ <path fill="#88ada0" d="M68 164L188 60L219 85L244 68L328 145L416 65L452 92L538 22L570 54V175H60Z"/>
+ <path fill="#527e74" d="M188 60l-14 55l58 56l78-18l-67-84l10 37ZM534 26l-28 92l64-51v-8Z"/>
+ <path fill="#34736a" d="M202 175l94-91l28 28l80-86l55 55l23-11l88 83v22Z"/>
+ <path fill="#275951" d="M291 175L404 26l-11 46l12 7l-16 18l17 14l61 47l17-83l86 78v22Z"/>
+ <path fill="#fff8df" d="M137 104l51-44l31 25l25-17l31 29l-31-14l5 12l-27 4l-28-22l-9 16l-11-5ZM364 69l40-43l49 49l-37-21l1 12l-16-16l-13 20l-2-10ZM497 56l41-34l32 32l-27-14l-11 13l-2-12Z"/>
+ <path fill="#19504a" d="M0 175Q121 139 155 141T311 175Q386 136 442 148T570 98V175Z"/>
+ <g fill="#19504a"><use href="#grove" transform="translate(96 159) scale(.63)"/><use href="#grove" transform="translate(130 152) scale(.85)"/><use href="#grove" transform="translate(445 157) scale(.7)"/><use href="#grove" transform="translate(536 128) scale(1.22)"/></g>
+ <path d="M32 109L570 0" stroke="#153d38" stroke-width="2.4"/>
+ <path d="M54 120l28-6M54 105l28-6M66 102v59m-14 0l14-41l15 41" fill="none" stroke="#153d38" stroke-width="4"/>
+ <g class="car" stroke="#153d38" stroke-width="3">
+  <path d="M226 70l23-5m-12 3l6 21" fill="none" stroke-width="5"/>
+  <path d="M209 100l7-11h54l7 11v32l-8 10h-52l-8-10Z" fill="#d85b34"/>
+  <path d="M211 100h64v18h-64Z" fill="#fff8df"/><path d="M231 100v18m24-18v18"/>
+  <path fill="#fff8df" stroke="none" d="M233 124h20v12h-20Z"/><path stroke="#d85b34" stroke-width="1.75" fill="none" d="M232 124l11 8l11-8"/>
+ </g>
+ <path fill="#123a35" d="M366 175Q468 136 570 141v34ZM30 175q88-45 170 0Z"/>
+ <g fill="#123a35"><use href="#grove" transform="translate(493 163) scale(1.4)"/><use href="#grove" transform="translate(151 171) scale(.8)"/></g>
+</svg>
+</section>
+<div class="work">
+ <div>
+  <label for="draft">Draft</label>
+  <div class="controls">
+    <input id="draft" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Use a sample word below" aria-describedby="hint privacy">
+    <button type="button" id="send">Try Send</button>
+    <button type="button" id="reset">Reset</button>
+  </div>
+  <p id="hint" role="status"></p>
+ </div>
+ <div class="tally" role="status" aria-atomic="true">
+  <span class="cap">Local attempts</span>
+  <span id="attempts">0</span>
+  <span id="last">None yet</span>
+ </div>
+</div>
+<dl class="rows">
+ <div><dt>Focus</dt><dd id="focus"></dd></div>
+ <div><dt>Composition</dt><dd id="mode"></dd></div>
+ <div><dt>Enter down / up</dt><dd><span id="down"></span> / <span id="up"></span></dd></div>
+ <div><dt>Repeated down</dt><dd id="repeat"></dd></div>
+</dl>
+<details id="trace">
+ <summary>Event order and other send rules</summary>
+ <p>Compare cumulative Enter attempts on this same draft. The local counter uses the third rule and also counts Try Send. All three retain the draft.</p>
+ <dl class="rows">
+  <div><dt>Release only</dt><dd id="release"></dd></div>
+  <div><dt>Remember down</dt><dd id="latched"></dd></div>
+  <div><dt>Ask for review</dt><dd id="review"></dd></div>
+  <div><dt>Try Send button</dt><dd id="buttons"></dd></div>
+ </dl>
+ <p>Release checks for an idle edit at keyup. Remember down also excludes a key used while editing. Review waits for Try Send if the edit ended without a matching held Enter.</p>
+ <p>Latest 40 field events, oldest first. The + and − signs show whether the browser marked an event as composing. Other keys are omitted.</p>
+ <ol id="events" aria-label="Draft events"></ol>
+</details>
+<section class="manual">
+ <div class="method">
+  <h2>Try a word</h2>
+  <div class="choices" role="group" aria-label="Choose instructions only">
+   <button type="button" data-lang="ja" aria-pressed="true">Japanese</button>
+   <button type="button" data-lang="ko" aria-pressed="false">Korean</button>
+   <button type="button" data-lang="zh" aria-pressed="false">Chinese</button>
+  </div>
+ </div>
+ <div class="steps">
+  <p><span class="num">01</span><span>Choose your system keyboard. Press Reset, then type in Draft. These buttons only change the instructions.</span></p>
+  <p><span class="num">02</span>
+   <span id="ja">With Microsoft Japanese IME, type <b lang="ja">やま</b>. Use Space to convert and find <b lang="ja">山</b>. Confirm with Enter, then release.</span>
+   <span id="ko" hidden>Type <b lang="ko">산</b>. Try right Ctrl with Microsoft Korean IME or Option + Return on a Mac. Choose <b lang="ko">山</b> if offered. Note which key picked it.</span>
+   <span id="zh" hidden>With Mac Pinyin, type <b>shan</b>. Choose <b lang="zh">山</b> by its number. Use a new Enter only when you intend to send.</span>
+  </p>
+  <p><span class="num">03</span><span>Stop after selection. Is the word right and the count zero? Now try a fresh Enter. If held for review, use Tab to reach Try Send.</span></p>
+ </div>
+</section>
+</div>
+<div class="bottom"><p id="privacy" class="privacy">Practice only. This page never posts or saves your draft. Use sample text only. Your keyboard may have its own history or cloud settings. Reset clears the field and counters.</p></div>
+</main>
+<script>
+"use strict"
+const byId = id => document.getElementById(id)
+const field = byId("draft")
+const list = byId("events")
+const names = { start:"edit start", update:"edit update", end:"edit end", down:"Enter down", up:"Enter up",
+  again:"repeat", before:"beforeinput", input:"input", button:"Try Send", modified:"modified Enter",
+  focus:"field focus", blur:"field blur", away:"window blur", back:"window focus" }
+let state
+function reset() {
+  state = { editing:false, held:null, unresolved:false, last:"None yet",
+    down:0, up:0, repeat:0, release:0, latched:0, review:0, buttons:0 }
+  field.value = ""
+  list.replaceChildren()
+  render()
+}
+function show(id, value) {
+  const el = byId(id)
+  if (el.textContent !== String(value)) el.textContent = value
+}
+function updateFocus() {
+  const node = document.activeElement
+  const controls = { draft:"Draft", send:"Try Send", reset:"Reset" }
+  const where = controls[node?.id] || (node?.dataset.lang ? "Guide" : node?.tagName === "SUMMARY" ? "Events" : "Page")
+  show("focus", document.hasFocus() ? where : "Outside")
+}
+function render() {
+  for (const key of ["down","up","repeat","release","latched","review","buttons","last"]) show(key, state[key])
+  show("attempts", state.review + state.buttons)
+  show("mode", state.editing ? "Active" : "Idle")
+  const review = !state.editing && state.unresolved
+  byId("hint").toggleAttribute("data-review", review)
+  show("hint", state.editing ? "Finish the word in your keyboard first." :
+    review ? "Enter is on hold. Check the draft and use Try Send." :
+    "Enter or Try Send counts one local attempt on a nonempty draft.")
+  updateFocus()
+}
+function note(kind, composing) {
+  const row = document.createElement("li")
+  const sign = composing == null ? "" : composing ? "+" : "-"
+  row.dataset.event = kind + sign
+  row.textContent = names[kind] + (sign === "-" ? " −" : sign ? " +" : "")
+  list.append(row)
+  if (list.childElementCount > 40) list.firstElementChild.remove()
+}
+function loseKey(kind) {
+  state.held = null
+  note(kind)
+  render()
+}
+field.addEventListener("focus", () => note("focus"))
+field.addEventListener("blur", () => loseKey("blur"))
+window.addEventListener("blur", () => loseKey("away"))
+window.addEventListener("focus", () => { note("back"); updateFocus() })
+document.addEventListener("focusin", updateFocus)
+document.addEventListener("focusout", () => queueMicrotask(updateFocus))
+field.addEventListener("compositionstart", () => {
+  note("start")
+  state.editing = true
+  if (state.held === "send") state.held = "invalid"
+  render()
+})
+field.addEventListener("compositionupdate", () => note("update"))
+field.addEventListener("compositionend", () => {
+  note("end")
+  state.editing = false
+  state.unresolved = state.held !== "edit"
+  if (state.held === "send") state.held = "invalid"
+  render()
+})
+field.addEventListener("beforeinput", e => note("before", e.isComposing))
+field.addEventListener("input", e => note("input", e.isComposing))
+const enter = e => e.key === "Enter" || e.code === "Enter" || e.code === "NumpadEnter"
+const modified = e => e.altKey || e.ctrlKey || e.metaKey || e.shiftKey
+field.addEventListener("keydown", e => {
+  if (!enter(e)) return
+  if (e.repeat || state.held) {
+    state.repeat++
+    note("again", e.isComposing)
+  } else {
+    state.down++
+    note(modified(e) ? "modified" : "down", e.isComposing)
+    state.held = modified(e) ? "skip" : state.editing || e.isComposing ? "edit" :
+      state.unresolved ? "review" : "send"
+  }
+  render()
+})
+field.addEventListener("keyup", e => {
+  if (!enter(e)) return
+  state.up++
+  note("up", e.isComposing)
+  const owner = state.held
+  state.held = null
+  if (owner && owner !== "skip" && !e.isComposing && !state.editing && field.value) {
+    state.release++
+    if (owner === "send" || owner === "review") state.latched++
+    if (owner === "send") { state.review++; state.last = "Last via Enter" }
+  }
+  render()
+})
+byId("send").addEventListener("click", () => {
+  note("button")
+  if (!state.editing && field.value) {
+    state.buttons++
+    state.last = "Last via button"
+    state.unresolved = false
+    state.held = null
+  }
+  render()
+})
+byId("reset").addEventListener("click", () => { reset(); field.focus() })
+const choices = document.querySelectorAll("[data-lang]")
+for (const choice of choices) choice.addEventListener("click", () => {
+  for (const item of choices) {
+    item.setAttribute("aria-pressed", String(item === choice))
+    byId(item.dataset.lang).hidden = item !== choice
+  }
+})
+function selectExample() {
+  const chosen = Array.from(choices).find(item => "#" + item.dataset.lang === location.hash)
+  if (chosen) chosen.click()
+}
+window.addEventListener("hashchange", selectExample)
+selectExample()
+reset()
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="988" height="452" viewBox="0 0 988 452" role="img" aria-labelledby="title detail">
+  <title id="title">A late sound and a slower input can end at the same time</title>
+  <desc id="detail">All rows begin at contact. The reference receives input at 16 milliseconds, issues a cue at 22, lights at 46 and sounds at 54. Moving only the sound to 62 gives exactly the same end times as a receipt at 24, a cue at 30 and faster light output.</desc>
+  <rect width="988" height="452" fill="#f7f6f1"/>
+  <g font-family="system-ui, sans-serif" font-size="18" fill="#152e3c">
+    <text x="26" y="38" font-size="26" font-weight="700">Same light. Same sound. Which path changed?</text>
+    <text x="26" y="66" fill="#415362">Synthetic events with equal clock rates. Times in milliseconds from contact.</text>
+    <g fill="#ffffff" stroke="#d4dbdb">
+      <rect x="16" y="85" width="956" height="102" rx="9"/>
+      <rect x="16" y="199" width="956" height="102" rx="9"/>
+      <rect x="16" y="313" width="956" height="102" rx="9"/>
+    </g>
+    <path d="M670 97V403 M830 214V403" stroke="#949fa5" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <g font-weight="700">
+      <text x="31" y="142">Reference</text>
+      <text x="31" y="245">Later sound</text>
+      <text x="31" y="269" font-weight="400">Audio +8</text>
+      <text x="31" y="359">Slower input</text>
+      <text x="31" y="383" font-weight="400">Tap +8, light −8</text>
+    </g>
+    <g stroke-width="10">
+      <g id="steady">
+        <line x1="210" y1="136" x2="370" y2="136" stroke="#2c6893"/>
+        <line x1="370" y1="136" x2="430" y2="136" stroke="#c68218"/>
+        <line x1="430" y1="117" x2="670" y2="117" stroke="#127669"/>
+        <line x1="430" y1="155" x2="750" y2="155" stroke="#77569b"/>
+      </g>
+      <g id="sound">
+        <line x1="210" y1="250" x2="370" y2="250" stroke="#2c6893"/>
+        <line x1="370" y1="250" x2="430" y2="250" stroke="#c68218"/>
+        <line x1="430" y1="231" x2="670" y2="231" stroke="#127669"/>
+        <line x1="430" y1="269" x2="830" y2="269" stroke="#77569b"/>
+      </g>
+      <g id="pair">
+        <line x1="210" y1="364" x2="450" y2="364" stroke="#2c6893"/>
+        <line x1="450" y1="364" x2="510" y2="364" stroke="#c68218"/>
+        <line x1="510" y1="345" x2="670" y2="345" stroke="#127669"/>
+        <line x1="510" y1="383" x2="830" y2="383" stroke="#77569b"/>
+      </g>
+    </g>
+    <g stroke="#152e3c" fill="#ffffff" stroke-width="3">
+      <path d="M210 122v28 M210 236v28 M210 350v28 M430 112v48 M430 226v48 M510 340v48"/>
+      <circle cx="370" cy="136" r="6"/>
+      <circle cx="370" cy="250" r="6"/>
+      <circle cx="450" cy="364" r="6"/>
+    </g>
+    <g text-anchor="end">
+      <text x="376" y="118">Receipt 16</text>
+      <text x="376" y="232">Receipt 16</text>
+      <text x="456" y="346" font-weight="700">Receipt 24</text>
+      <text x="420" y="170">Cue 22</text>
+      <text x="420" y="284">Cue 22</text>
+      <text x="500" y="398" font-weight="700">Cue 30</text>
+    </g>
+    <g fill="#0e6055">
+      <text x="683" y="123">Light 46</text>
+      <text x="683" y="237">Light 46</text>
+      <text x="683" y="351">Light 46</text>
+    </g>
+    <g fill="#624187">
+      <text x="763" y="161">Sound 54</text>
+      <text x="843" y="275" font-weight="700">Sound 62</text>
+      <text x="843" y="389" font-weight="700">Sound 62</text>
+    </g>
+    <text x="210" y="440" text-anchor="middle" font-size="16">Contact 0</text>
+  </g>
+</svg>
