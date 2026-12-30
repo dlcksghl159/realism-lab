@@ -2,6 +2,7 @@
 
 from pathlib import Path
 from posixpath import dirname, join, normpath
+import json
 import re
 import sys
 import unittest
@@ -50,6 +51,21 @@ class Guide(unittest.TestCase):
                     if anchor and file == "scripts/rowan.html":
                         # URL states exercised in both built copies by tests/rowan.mjs.
                         self.assertIn(anchor, {"en/small", "en/gray", "zh-Hant/fixed"})
+                    elif anchor and file == "scripts/guide.html":
+                        # Reader routes use translated keys in the offline data, exercised by guide-search.mjs.
+                        data = self.files[file].split('<script id="data" type="application/json">')[1]
+                        book = json.loads(data.split("</script>")[0])
+                        tag, slash, key = anchor.partition("/")
+                        self.assertEqual(slash, "/")
+                        self.assertIn(tag, book["editions"])
+                        language = book["editions"][tag]
+                        if key.startswith("q-"):
+                            self.assertIn(key[2:], book["routes"])
+                            self.assertIn(key[2:], language["items"])
+                        else:
+                            table = "exercises" if key in book["exercises"] else "checks"
+                            self.assertIn(key, language[table])
+                            self.assertIn(key, book["exercises"] if table == "exercises" else book["map"])
                     elif anchor:
                         headings = re.findall(r"^#+ (.+)$", prose(self.files[file]), re.M)
                         anchors = {re.sub("[^0-9a-z -]", "", h.lower()).replace(" ", "-") for h in headings}

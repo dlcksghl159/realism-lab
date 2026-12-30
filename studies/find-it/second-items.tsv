@@ -1,0 +1,72 @@
+candidate	question	title	text
+M001	Q01	Weight before takeoff	Animate a preparatory bend three ways. Log the first upward movement and compare the perceived weight of the jump with missed ledges at the same input time.
+M002	Q01	The camera jumps on leaving a tunnel	Reverse beneath a low roof. Cast with each near distance at the same pose. Record the largest inward move when the normal lens returns.
+M003	Q01	My jump never happens	Reproduce a missed jump. Test short taps at 30, 60 and 120 Hz, then delay delivery. Show lost, late and unintended jumps before and after one fix.
+M004	Q02	Keeping an object in view	Mark a detail under the cursor. Switch to the shoulder camera. At every step check which object blocks the mark and where the cursor lands.
+M005	Q02	The camera clips through walls	Record an inside corner, a low doorway and a turn beside a wall. Compare a center ray with a camera sweep. Count clipped corners and time the return to normal distance.
+M006	Q02	Traversal clearance	Push the avatar, collision capsule and shoulder camera through the same tight corner.
+M007	Q05	메뉴를 열 때 가상 스틱 놓기	가상 스틱을 누른 채 메뉴를 여세요. 이동 조작부 대신 항목을 직접 누르게 한 뒤 플레이로 돌아오세요. 이전 터치 때문에 캐릭터가 움직이지 않는지 확인하세요.
+M008	Q05	손이 실제로 닿는 범위에서 버튼 간격 확인하기	가장 작은 이웃 버튼 두 개를 엄지를 편히 둔 상태와 뻗은 상태로 눌러 보세요. 빗나간 입력과 옆 버튼을 누른 실수를 따로 표시하세요. 두 터치 영역을 키우기 전에 간격을 벌리세요.
+M009	Q05	실제 작동 영역 그리기	모바일 캡처에 작고 이웃한 조작부의 터치 사각형을 겹쳐 그리세요. 포인터 하나로 그 사이와 모서리를 시험하세요. 측정한 간격을 화면에 보이는 아이콘 사이 간격과 비교하세요.
+M010	Q05	입력 방식마다 카메라 회전 보정하기	두 지형지물 사이에서 반복할 수 있는 회전을 정하세요. 스틱, 터치 드래그, 모션 입력을 개별 조정하세요. 게임을 다시 열어 한 감도를 바꿔도 나머지가 유지되는지 검증하세요.
+M011	Q06	공격 중 상태 전환	공격 도중 표적을 사라지게 해 동작을 끊어 보세요. 자세가 굳거나 같은 상태 전환이 반복되는지 확인하세요.
+M012	Q06	화면을 옮기면 캐릭터가 떨려요	스프라이트 카메라의 떨림을 재현해 줘. 화면에서 한쪽 발이 멈춰 있어야 하는 구간을 골라 월드 좌표를 따로 반올림할 때와 카메라 위치를 뺀 뒤 반올림할 때를 비교해 줘. 음수 좌표, 느린 이동, 화면 크기 변경도 시험해 줘.
+M013	Q06	주기적 떨림과 한 번의 끊김 구별하기	격자를 배경으로 일정한 속도의 같은 움직임을 촬영하세요. 반복되는 불균일한 움직임, 한 번의 긴 멈춤, 늦은 입력 반응을 비교하세요. 시뮬레이션 갱신과 렌더링을 따로 추적하세요.
+M014	Q09	换一种手势完成同一操作	列出检查器里的每种捏合、滑动路径和双指操作。为同样的结果提供独立的单指针操作。确认失误后无需重做原来的手势就能撤销。
+M015	Q09	抬起一指，另一指的输入也中断	按住两个控件，把一根手指滑出控件范围，再按与按下时相反的顺序松开两指。核对每条指令的开始和结束是否对应同一次触摸。
+M016	Q09	双指缩放时目标滑走	移动双指并缩放时，让指间始终对准同一物体。测试第二根手指落在控件附近、触摸取消、窗口大小变化和缩放上限，检查剩下一根手指会不会误触滑动。
+M017	Q09	设计第一个操作界面	制作游戏中第一个能操作的界面，说明可以选什么、要付出什么代价。检查焦点、长文本、单手操作和遇到不可用选项时的返回路径。用支持的最小屏幕尺寸截图。
+M018	Q10	精灵抖动	缓慢平移镜头，跟踪脚和平台边缘。完成最后一次画面缩放后，检查两者的相对位置。
+M019	Q10	去掉动态效果，保留决策信息	关闭镜头移动和装饰动画，重放一次交互。检查选中的对象、资源消耗的时刻和最终结果。中途切换偏好设置，统计结果生效次数，查找重复触发。
+M020	Q10	移动时树叶闪烁	按树木实际显示的像素高度比较单层和多层枝叶。统一透明度裁剪阈值，逐帧查看一段短平移，分别评估静态覆盖率和帧间变化。
+M021	Q10	更新归属哪一帧	给输入、物理、动画求值和后期镜头移动打上标记，对比普通帧与包含两次固定步长更新的帧各自的执行顺序。
+M022	Q13	早すぎるボタンの確定	削除などのボタン内で押し始め、外へ滑らせて離す。最初に元に戻せない変化が起きた時点を記録する。押した瞬間に始動する必要がある操作は別に検討する。
+M023	Q13	購入ボタンの外で指を離す	購入を押し始めて領域を外れ、指を離す。ポインターの喪失、モーダルの表示、2本目の指でも試す。確定する瞬間を決め、キャンセルや取り消しを実際に使えるか確かめる。
+M024	Q13	プレイ外で必要な追加ボタンを数える	ゲーム本編を遊べる最小限の入力を記録する。起動、アカウント選択、一時停止、再試行、終了も含める。追加入力が必要な場合はその手順を特定する。
+M025	Q13	別の物をタップしてしまう	最も混み合う配置で、狙った位置、わずかに外れた位置、意図的な空白をタップしてください。誤選択と無反応を別々に数え、候補の順序を逆にした場合や選択ミスの重みを変えた場合も比べてください。
+M026	Q14	三つの質問で画面を見直す	今何が起きたか、今重要なものは何か、次に押すとどうなるかを聞く。遷移の節目で画面を止め、動きがないと分からなくなる答えを探す。
+M027	Q14	水面が壁を上るとき	浅い液体を横から照らす。接触角を直角の前後で変え、壁際で反射した線がどちらに曲がるか見る。離れた所の水位は固定する。
+M028	Q14	カメラのばね応答	同じ停止と切り返しを二つの更新頻度で再生する。行き過ぎた距離とカメラが落ち着くまでの時間を比べる。
+M029	Q14	細い道でスティックが横にぶれる	同じ生の入力を使い、細い足場の移動と微細なカメラ旋回で二つの応答曲線を比べてください。端からのずれと意図して出せる最小の旋回量を測り、結果が裏付けるなら設定を分けてください。
+M030	Q17	La plateforme se dérobe	Comparez la dernière image en appui à la première en l’air. Vérifiez quelle part de la vitesse de la plateforme le personnage conserve.
+M031	Q17	Une goutte reste en l’air	Détache proprement cet effet de son objet parent en mouvement. Prends en compte la rotation au point de séparation. Fige l’objet, déplace seulement la caméra et vérifie la particule par rapport à la surface avant et après le contact.
+M032	Q17	Quelle poche d’air a formé une bulle ?	Faites tomber un objet à travers la surface. Relevez l’instant où l’air reste piégé et celui où les premières bulles se voient. Désactivez l’émetteur lors d’une entrée douce qui n’emprisonne pas d’air.
+M033	Q17	Marge de saut au bord d’une plateforme	Décalez l’appui de saut de part et d’autre de l’atterrissage et du décollage. Testez séparément l’appui anticipé mémorisé et l’appui tardif. Relevez les sauts involontaires et ceux rattrapés de justesse.
+M034	Q18	Arbres en arrière-plan	Remplacez un arbre lointain par une silhouette simplifiée. En marchant, examinez la parallaxe, les trouées et les ombres.
+M035	Q18	Les objets laissent des traînées	Rejoue le même mouvement avec et sans historique. Compare le personnage, son arrière-plan et la première image après l’arrêt. Distingue les images fantômes du scintillement.
+M036	Q18	Transition selon la taille à l’écran	Relevez la hauteur projetée d’un arbre pendant un zoom puis en marchant. Vérifiez si la transition commence lorsque l’arbre occupe la même part de l’écran dans les deux cas.
+M037	Q18	Zones de frappe superposées	Faites toucher le même adversaire par la pointe et la hampe en même temps. Déterminez quelle partie prime avant de déclencher les effets. Inversez l’ordre des volumes de collision et comparez l’effet choisi.
+M038	Q21	Soltar fora de um botão de compra	Comece a pressionar sobre uma compra, saia da área e solte. Repita com perda do ponteiro, abertura de uma janela modal e um segundo toque. Decida em que instante a ação se confirma e verifique se há como cancelar ou desfazer.
+M039	Q21	Custo do segundo envio da cena	Mantendo a mesma cobertura de água, compare reduzir a textura de reflexão e restringir a região de visibilidade. Registre também as chamadas de desenho visíveis e a geometria enviada, além dos pixels.
+M040	Q21	Levantar um dedo cancela o outro comando	Mantenha dois controles pressionados. Deslize um dedo para fora da área e levante os dedos na ordem inversa. Associe o início e o fim de cada comando ao toque que o originou.
+M041	Q21	O zoom com dois dedos perde o alvo	Mantenha o objeto sob os dedos enquanto faço um gesto de pinça em movimento. Teste o segundo toque perto de um controle, um toque cancelado, uma mudança de tamanho e o limite do zoom. Veja se o dedo que fica na tela causa um arrasto involuntário.
+M042	Q22	Troca de biblioteca de poses	Repita as mesmas paradas bruscas antes e depois de mudar a seleção de poses. Meça o deslocamento dos pontos de contato e o tempo de resposta.
+M043	Q22	Recuperação após o impacto	Compare a reação ao mesmo golpe com o personagem parado em pé, em movimento e de costas contra a parede. Veja se ele desliza ao se recuperar.
+M044	Q22	O bordado desliza na manga	Puxe para o lado um trecho marcado do tecido. Acompanhe os pontos do bordado entre as marcas. Gire as nervuras e a luz rasante juntas e observe o brilho em movimento.
+M045	Q22	Alvo imóvel durante a escolha	Abra o inventário enquanto o personagem anda. Acompanhe o alvo de confirmação sob um ponteiro parado durante a oscilação da câmera, a entrada do menu e as mudanças nos totais. Mantenha a área de acionamento no lugar.
+M046	Q25	對調左右搖桿的用途	對調移動和控制鏡頭的搖桿。單手走完一段流程，包含選單、第一次需要同時操作的動作和摔落後的補救。檢查教學是否還指向原本那一側。
+M047	Q25	手從移動中的握把滑開	在手指和握把上各標一點。轉動手腕，再往反方向轉。檢查關鍵影格之間和交接過程中兩點的距離。
+M048	Q25	一次只反轉一種鏡頭模式	只反轉垂直瞄準，對調搖桿並鎖定移動中的目標。回到自由視角，再查看一件物品。每次切換都核對輸入方向和由誰控制移動，看看是否符合設定名稱。
+M049	Q25	用同一支搖桿走路和瞄準	搖桿往前推住，切到瞄準，再往斜角撥，途中不回正。記錄鏡頭單次轉動的最大角度，以及切回走路後的第一個動作。
+M050	Q26	轉向反應與滑步	沿同一條軌跡移動，將轉向的反應時間與支撐腳在地面上滑動的距離分開量測。
+M051	Q26	改變方向時的步幅	一腳踩穩時改變前進方向，確認調整跨步朝向後，支撐腳和膝蓋的位置是否還合理。
+M052	Q26	配件跟不上角色	替精靈圖的每個姿勢設定有名稱的錨點並裝上配件。以兩種倍率比較走路、轉身、落地和水平翻轉的影格，標出意外偏移最大的時刻。
+M053	Q26	標記蓋住角色	重播一次跳躍與急轉，讓路徑標記避開角色和操作按鈕。統計重疊、隱藏的影格數和突然移動的次數，呈現最突兀的一次轉換。
+M054	Q26	道具遮住角色	分別用直向和橫向畫面讓角色輪廓通過最近的遮蔽物。比較中心射線與輪廓邊緣的可見度。調整構圖，測量能提早多久看見前方，檢查首次受遮擋的影格。
+M055	Q29	Der Text springt zu früh weiter	Verfolge die längste Nachricht, das Scrollen, Überspringen und Fortsetzen im Spiel. Lass mich das Lesetempo mit den vorhandenen Eingaben steuern. Prüfe den Fokus nach dem Öffnen der Einstellungen, bei der Rückkehr und nach der letzten Zeile.
+M056	Q29	Einen echten Taster bis ins Spiel verfolgen	Verfolge einen zugewiesenen Taster von der Kabel- oder Funkverbindung über den Systembefehl bis ins Spiel. Teste nach erneuter Verbindung nochmals. Suche nach fehlenden Loslassereignissen und einem zweiten Empfänger, der den Gegenstand ebenfalls verbraucht.
+M057	Q29	Ein Tastendruck wirkt doppelt	Halte die Taste über eine Pause oder Neubelegung hinweg gedrückt und lasse sie los. Zähle angenommene Befehle und sichtbare Reaktionen getrennt.
+M058	Q29	Ein Treffer zählt doppelt	Verfolge einen Angriff am selben Ziel vom ersten Kontakt bis zur Trennung. Notiere, welches Ereignis den Treffer verbucht.
+M059	Q30	Aufhellung am Fenster	Vergleiche eine zusätzliche Lichtquelle mit einer Belichtungskorrektur. Achte auf doppelte Schatten und auf ausgebrannte Bereiche im Freien.
+M060	Q30	Auflösung der Schatten	Überquere im Schritttempo eine Grenze zwischen Schattenkaskaden. Prüfe den nächsten Kontaktschatten und das Flimmern in der Ferne getrennt.
+M061	Q30	Licht am Gewässergrund isolieren	Schalte die Wasserspiegelungen aus. Prüfe, wie ein wanderndes Kaustikmuster auf Grund und Felsen fällt und wo es an Schatten oder Wasserkante enden sollte. Stelle die Oberfläche zuletzt wieder her.
+M062	Q30	Bewegte Figur vor vorberechnetem Licht	Führe eine von Lichtsonden beleuchtete Figur an einer Wand mit Lightmap vorbei. Prüfe die Lichtübergänge am Boden und im Türrahmen.
+M063	Q33	Un único sistema al mando de la reproducción	Sigue las llamadas al reproductor y al árbol de animación durante una transición. Deja que el grafo activo decida la reproducción y repite una inversión rápida para detectar solicitudes pendientes.
+M064	Q33	No consigo salir de un menú	Completa los ajustes solo con mando. Recupera el foco al volver, permite usar otro dispositivo tras una desconexión y confirma que cerrar el menú no active una acción de juego.
+M065	Q33	Una opción inactiva parece disponible	Busca una acción inactiva que parezca utilizable. Conserva la regla y muestra por qué no está disponible con pantalla táctil, teclado y mando. Comprueba que la señal y el foco se actualicen al habilitarse.
+M066	Q33	Qué entradas sobreviven a la conversión	Conecta un mando compatible mediante un adaptador. Registra el dispositivo lógico, los ejes, los botones y las señales de respuesta que reconoce el juego. Revisa de nuevo los rótulos y la entrada en reposo tras cambiar de perfil o reconectar.
+M067	Q34	Retomar el juego con sentido tras saltar una escena	Omite la introducción y vuelve directamente al primer objetivo. Comprueba si el jugador identifica quién necesita ayuda y por qué. Conserva una versión que se pueda reproducir para quien quiera ver la escena entera.
+M068	Q34	Saltar en el tiempo sobre un sonido	Coloca una campanada y una llamada a un método entre dos posturas. Compara avanzar por ese tramo, saltar al final y actualizar solo las pistas de postura. Define por separado qué debe ocurrir al recorrer manualmente una repetición.
+M069	Q34	Mostrar la ilustración correcta al saltar texto	Vincula cada cambio de imagen o retrato a una línea estable de la historia. Avanza dos líneas a la vez, vuelve a la escena y restaura desde una elección. Verifica qué imagen y descripción accesible se conservan.
+M070	Q34	Instante del impacto	Superpón los volúmenes de impacto a la postura final a cámara lenta y a velocidad normal. Verifica el primer fotograma de contacto.
+M071	Q34	Recibo daño pese a esquivar	Guarda una esquiva justo por fuera del arma. Compara candidatos de la fase amplia y contactos confirmados teniendo en cuenta la separación vertical. Prueba un acierto por poco, un fallo por poco y el primer paso tras perder la invulnerabilidad.

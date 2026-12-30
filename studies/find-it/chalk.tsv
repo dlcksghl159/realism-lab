@@ -1,0 +1,19 @@
+id	key	reason
+Q01	prompt/controls	Varying the update rate and delivery delay reveals which short presses produce a late, missing or extra jump.
+Q02	prompt/camera	Comparing a center ray with a sweep during a wall turn exposes clipping at the edges of the view.
+Q05	note/p983	Testing the actual touch regions at corners and gaps checks where movement can start, but leaves stick placement untested.
+Q06	note/p892	Filming constant motion against a grid reveals recurring backward steps and lets you compare simulation and rendering times.
+Q09	test/touch	Tracing both touches during a drag shows whether lifting the second finger also ends the steering command.
+Q10	guide/pixels	Tracking two landmarks through a pan exposes relative displacement after scaling, but does not isolate swapped tile identities.
+Q13	prompt/target	Counting misses on direct taps and activations in deliberate gaps exposes both sides of an offset hit area.
+Q14	note/q278	Measuring overshoot and settling after a stop and reversal tests camera shake, but leaves repeated wall contacts unexplained.
+Q17	note/p355	Shifting a press across landing exposes premature jumps, but the test does not distinguish steep contact from valid ground.
+Q18	prompt/history	Replaying the walk with frame history disabled shows whether old poses persist over the newly exposed background.
+Q21	test/touch	Tracing both commands through overlapping holds and separate releases reveals any interruption of the first button.
+Q22	note/n162	Measuring contact drift after identical stops tests pose selection, but misses gradual separation from the collider over idle loops.
+Q25	note/p976	Checking input signs and camera ownership after a stick swap can expose reversed motion, but leaves the single mapping untested.
+Q26	note/n229	Timing the turn on an unchanged path separates a late facing change from a sliding foot.
+Q29	note/p903	Tracing one physical press through the system and checking for a second listener exposes duplicate commands from one pad.
+Q30	note/n11	Watching a nearby shadow while walking across a cascade boundary tests one source of flicker, but assumes cascaded shadows.
+Q33	note/p965	Logging buttons and feedback separately distinguishes light control from usable input, though the test assumes an adapter.
+Q34	note/n50	Overlaying the hit volumes on the rendered pose at two speeds shows whether the outline stays low as the feet rise.

@@ -1,0 +1,72 @@
+candidate	grade	reason
+M024	O	Counting extra inputs for pause and retry gives no evidence about where a tap registers.
+M015	D	Matching each command to its originating finger exposes a release that cuts off the other hold.
+M053	O	Counting frames obscured by path markers leaves the runner's facing direction unchecked.
+M070	D	Overlaying hit volumes on the pose at first contact reveals a hitbox extending below the visible body.
+M036	O	Tree size during a detail transition says nothing about old walking poses left on the scenery.
+M019	O	Disabling camera motion removes the trigger and the replay checks only interaction outcomes.
+M006	P	The tight corner exercises shoulder camera clearance but gives no way to judge clipping or framing.
+M014	O	An alternative single-pointer gesture bypasses the simultaneous hold and release that needs testing.
+M052	P	Comparing turn and flip frames exposes accessory drift but leaves the sprite's heading unverified.
+M043	P	Watching for sliding during hit recovery checks unwanted displacement without isolating drift at rest.
+M065	O	Explaining why an action is disabled presumes the device can already navigate the interface.
+M055	O	Dialogue pacing and focus restoration give no count of menu steps from a single stick flick.
+M016	P	The remaining finger is checked for accidental dragging after a pinch, leaving continued steering untested.
+M028	P	Measuring camera settling after a stop covers visible overshoot but omits sustained pressure against a wall.
+M056	D	Tracing one physical button through the system to a second consumer can reveal duplicate input delivery.
+M060	D	Walking across a cascade boundary while checking the nearby contact shadow can expose a view-dependent dropout.
+M029	O	Stick response curves on a narrow path measure steering precision without any wall contact.
+M031	O	Tracking a detached droplet against a surface cannot establish when the player regains a jump.
+M018	D	Tracking a foot against a platform edge through a pan and final scaling exposes relative image shifts.
+M039	O	Reflection draw costs provide no information about concurrent button presses.
+M044	O	Embroidery movement on stretched fabric is unrelated to character alignment with a collider.
+M032	O	Air entrapment during water entry tests a bubble emitter with no jump input.
+M027	O	A reflected line at a liquid boundary measures surface curvature without a moving character.
+M041	P	A second touch near a control probes interference during a pinch but never verifies two live button commands.
+M003	D	Varying update rates and delivery delay separates dropped short taps from late or extra jumps.
+M025	D	Tapping intended targets, near misses and empty space separates dead spots from false activations.
+M068	O	Seeking across a sound cue tests animation events without checking any collision geometry.
+M001	P	Logging the first upward movement measures takeoff delay but leaves short tap loss untested.
+M069	O	Restoring a portrait after skipping dialogue gives no evidence about airborne collision bounds.
+M011	O	Interrupting an attack tests state transitions after losing a target and never reproduces a fast chase.
+M063	O	Tracing animation playback requests cannot reveal whether the game receives controller input.
+M048	P	Checking stick direction across camera modes covers mapping errors but omits opposite horizontal pushes on one binding.
+M064	P	Navigating settings by pad tests in-game responsiveness once the menu is open, leaving startup detection unresolved.
+M066	D	Logging recognized buttons, axes and feedback separately can distinguish output support from usable game input.
+M013	D	Recording steady motion against a grid and tracing render and simulation timing distinguishes recurring jitter from a stall.
+M020	O	Comparing foliage layers and alpha coverage investigates leaf shimmer without tracking tile placement.
+M045	O	Keeping a menu target under a stationary pointer addresses interface movement during inventory changes.
+M062	P	Checking lighting transitions at a doorway can reveal a discontinuity but never isolates a vanishing shadow as the view changes.
+M009	P	Overlaying touch rectangles and probing gaps tests reach beyond the icon but leaves joystick placement unchecked.
+M046	O	The stick swap checks one-handed play and tutorial labels without measuring horizontal camera response.
+M061	O	Underwater caustic boundaries give no test of a doorway shadow disappearing with viewpoint.
+M038	P	Adding a second touch to a held purchase probes cancellation but never checks whether both controls respond.
+M042	P	Measuring contact slip at sudden stops checks animation alignment without testing accumulated movement across idle loops.
+M010	O	Independent camera sensitivity settings have no bearing on where a movement stick first appears.
+M021	P	Comparing camera update order across frame types probes timing without tracing a misplaced tile through those frames.
+M002	O	Measuring the camera's inward motion under a roof gives no information about jump button delivery.
+M007	O	Clearing a held stick across a menu transition tests release handling after the stick is already active.
+M054	O	Visibility around an obstruction cannot show whether a running pose faces the new direction.
+M037	O	Resolving simultaneous weapon hits selects a combat effect without testing how walking frames are cleared.
+M034	O	Examining parallax around a simplified distant tree leaves the scenery behind the walking sprite unexamined.
+M067	O	Skipping an introduction tests comprehension of the first objective without any physical jump.
+M012	D	Comparing two rounding orders on a planted foot can isolate screen jitter introduced by camera motion.
+M022	P	Sliding outside a button tests its release boundary but misses taps that start in the wrong active region.
+M051	P	Changing stride direction tests the planted leg during a turn without verifying which way the runner faces.
+M004	P	Tracking cursor occlusion in shoulder view checks framing but omits the wall sweep that can reveal hidden geometry.
+M026	O	Pausing interface transitions for comprehension questions gives no measure of impact or camera oscillation.
+M040	D	Tracing both commands through reversed finger releases reveals whether one touch wrongly ends the other.
+M050	P	Timing turns separately from foot slip helps assess responsiveness but leaves the final facing direction unspecified.
+M005	D	Counting clipped corners during a wall turn directly compares the protection offered by a ray and a sweep.
+M047	O	Measuring finger contact with an animated grip cannot reveal missing stick input in either direction.
+M017	O	Reviewing the first interface for one-handed use never exercises independent touch lifetimes.
+M033	D	Moving jump presses across takeoff and landing exposes unintended airborne jumps and separates them from buffered presses.
+M030	O	Comparing inherited platform velocity examines momentum after support ends without a second jump command.
+M058	O	Tracing damage from overlapping attack contacts investigates duplicate hits downstream of controller handling.
+M049	P	A diagonal deflection during a mode switch measures camera response in one direction without testing the opposite side.
+M071	D	Comparing candidate and confirmed contacts across vertical near misses reveals false hits despite visible clearance.
+M057	D	Counting accepted commands and visible responses for one press separates duplicate input from repeated menu reactions.
+M035	D	Replaying movement with history toggled and examining the exposed background distinguishes lingering poses from flicker.
+M008	O	Adjusting nearby button spacing addresses thumb accuracy without testing where a floating stick can start.
+M059	O	Comparing fill light and exposure checks double shadows and blown highlights without changing the viewing angle.
+M023	P	Moving off a pressed purchase button tests cancellation at the boundary but never samples fresh taps outside it.

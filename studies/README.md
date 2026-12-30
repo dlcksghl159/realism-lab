@@ -4,6 +4,7 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [Where did the useful test go?](find-it/) | [First three suggestions](find-it/suggestions.svg) for 18 first-hand reports in nine languages | Give a second searcher the working case. Which tests would still miss the reported failure? |
 | [Which turn would you study first?](forks/) | [1,998 navigation observations](forks/choices.svg) · [Try your logs](../skills/realism-lab/references/visits.md) | Give a landmark two approaches. Count affected IDs. Check which rankings can change in the gaps. |
 | [Would you watch the right moment?](next-report/) | [39 play sessions](next-report/picks.svg), nine proposals and three simple baselines | Keep the score fixed. Take the last tied interval instead of the first. Separate reported confusion from frustration. |
 | [When the timer stops](linger/) | [Keep the record, finish the light](linger/after.webp) | Swap views twice. The same number of points can hide a shot four ticks away. |

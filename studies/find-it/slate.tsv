@@ -1,0 +1,19 @@
+id	key	reason
+Q01	prompt/controls	Changing tap timing and update rate reveals lost, delayed or extra jumps.
+Q02	prompt/camera	Counting clipped corners during the same wall turn shows where a center ray misses an obstruction caught by a camera sweep.
+Q05	note/p983	Probing the outlined hit regions checks which control owns a blank corner but leaves stick placement untested.
+Q06	note/p892	Filming constant motion against a grid and tracing updates separately from draws distinguishes repeated jitter from a single stall.
+Q09	test/touch	Matching each release to its own command exposes a right finger lift that cancels the left drag.
+Q10	guide/pixels	Tracking two landmarks through a pan reveals relative slips after scaling but does not test for swapped tile identities.
+Q13	prompt/target	Counting misses and wrong actions separately exposes both ignored direct taps and activations in empty gaps.
+Q14	note/q278	Comparing camera overshoot and settling after a stop tests the visible shake but leaves repeated wall contacts unexplained.
+Q17	note/p355	Shifting the press around landing exposes unintended jumps from timing allowances but leaves steep slope eligibility untested.
+Q18	prompt/history	Replaying with frame history disabled shows whether old poses linger on the exposed background.
+Q21	test/touch	Tracing both touches from press to release reveals whether tapping one button breaks a hold on the other.
+Q22	note/n162	Measuring contact drift after identical stops tests pose selection but misses cumulative displacement from the collider across idle loops.
+Q25	note/p976	Checking input signs after stick swaps tests reversed camera controls but does not compare one mapping with two.
+Q26	note/q279	Turning midstep tests stride orientation and foot support but leaves the first frame of sprite facing unchecked.
+Q29	note/p903	Tracing one physical input through the system and game can reveal a second listener acting on the same flick.
+Q30	note/n11	Walking across a shadow cascade boundary tests whether a change of view disrupts contact shadows or causes distant shimmer.
+Q33	note/p965	Recording the logical device, buttons and feedback separately reveals whether the game receives pad input even when output works.
+Q34	prompt/dodge	Comparing candidate hits with confirmed contact at different heights exposes false damage when a projectile passes below the character.

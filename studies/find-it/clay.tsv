@@ -1,0 +1,107 @@
+candidate	grade	reason
+P031	O	Counting aim updates during a frame hitch cannot show how slowly the hook moves at low stick deflection.
+P084	O	The focus checks follow dialogue screens and never count menu moves from one controller gesture.
+P064	O	Sliding after a blow tests impact recovery while the reported drift builds up during uninterrupted idle.
+P087	O	Comparing fill light with exposure reveals duplicate shadows and clipping, leaving the disappearing shadow untested.
+P065	O	Tracing a buffered Use command after a pause says nothing about the reload bar's elapsed time.
+P068	O	Rounding sprite coordinates addresses screen jitter and leaves camera distance between beams unmeasured.
+P103	D	Choosing a suggestion with Enter and counting send attempts separately reveals whether selection also submits the draft.
+P043	O	A precision check on individual distances can pass even when a crossing falls entirely between samples.
+P012	O	Cell ownership after a push is independent of which overlapping sprite draws in front.
+P056	P	Moving the light and camera separately isolates their effects on film colors without checking diffuse brightness.
+P005	P	Tracking obstructions and cursor placement checks shoulder framing without testing whether the camera sees through a wall.
+P038	O	Stick response curves on a narrow path give no evidence about repeated rebounds at wall contact.
+P097	O	The test assumes working inputs and examines how a disabled option explains its state.
+P025	O	Tracing update order never checks which tile appears at a given position during the pan.
+P105	O	A moving reflection tests temporal image breakup, leaving foam occlusion by solid boards unexamined.
+P053	O	Changing a sightline to reveal a destination gives no evidence of rotation through intermediate poses.
+P046	O	Trapped air and bubble emission have no bearing on whether slope contact enables another jump.
+P006	P	The tight corner exercises camera clearance alongside the avatar, but gives no check for leaks or lost framing.
+P083	O	Repeated damage during sustained contact concerns combat events, with no test of controller registration or menu steps.
+P045	P	Checking the score after two crossings probes registration, but the replay never isolates a crossing between updates.
+P050	O	Choosing which simultaneous hit takes priority cannot reveal old poses left in the rendered scene.
+P061	O	Measuring reflection rendering costs never exercises two contacts on the screen.
+P016	D	Comparing rounding before and after camera subtraction against a planted foot can isolate a source of visible chase jitter.
+P026	O	Foliage coverage under alpha clipping measures leaf shimmer and gives no check for misplaced map tiles.
+P044	O	Comparing visible wings with scored pixels in a frozen frame misses crossings between consecutive positions.
+P033	D	Replaying identical stick input through two curves and measuring the smallest deliberate turn tests fine control.
+P088	O	Checking where underwater light patterns end at shadows never tests shadow loss as the viewpoint changes.
+P099	O	Skipping an introduction tests story comprehension without exercising a jumping character's collision bounds.
+P085	P	Counting accepted commands separately from reactions helps locate duplicates, but the hold spans a binding change or pause.
+P051	O	A tree's projected size at a detail transition gives no evidence of stale walking frames.
+P058	O	Billboard orientation changes which way a panel faces and leaves illumination on a fixed surface untested.
+P101	O	Freezing background motion measures reading interference without exercising Enter during text composition.
+P054	O	Showing a trap's cause and effect cannot reveal whether a spin visits each facing in sequence.
+P010	O	Normal and specular maps affect sprite shading and leave the stall's draw order unchecked.
+P093	O	Sweeping the camera volume detects wall penetration and never checks which enemy pixels receive an outline.
+P040	O	Measuring braking distance after a camera change gives no timing for a tap or its chime.
+P096	P	Navigating settings with a pad checks in-game input, but skips detection at launch while the pad is already connected.
+P067	O	The pause is a moment to recall landmarks at a junction, with no suspended reload to inspect.
+P059	P	The pinch test exercises a second touch near a control but never counts taps while another button stays held.
+P081	O	Identifying offscreen speakers with sound muted gives no information about controller ownership or rumble.
+P041	P	Comparing touch and sound times across audio devices measures lag without isolating release as the trigger.
+P074	O	The sharp turn is used to measure marker overlap, leaving the runner's facing direction unchecked.
+P098	O	Restoring portraits after skipped lines checks story state without testing airborne collision bounds.
+P021	P	The scale shows sharpness at different depths, but changing aperture around fixed focus skips the near-target handoff.
+P020	D	Comparing the nearer eye with the background on a stationary subject reveals whether focus still falls behind the target.
+P102	O	Recalling a recipe after an interruption never tests the distinction between text selection and submission.
+P035	P	Sliding from inside to outside tests the activation boundary, but a single drag cannot locate a displaced tap region.
+P049	O	Inspecting parallax and shadows on a simplified tree does not test how old character poses are erased.
+P075	O	Measuring silhouette visibility behind scenery cannot establish whether the runner faces the direction of travel.
+P047	O	Measuring speed inherited from a platform never tests whether brushing a slope restores jump permission.
+P094	P	Checking a visible boot and hidden sleeve tests partial railing occlusion, but the highlight itself is never drawn.
+P001	D	Short taps across frame rates with delayed delivery distinguish dropped jumps from late or extra takeoffs.
+P052	O	Inferring wind direction from posture provides no test of a complete clockwise turn.
+P091	O	Tuning sensitivity for corrections and fast turns never compares reticle spacing with the weapon's spread.
+P090	P	Comparing angular and screen displacement across zoom levels probes projection scale without checking spread marks during the transition.
+P095	O	Resolving competing animation playback requests never exercises gamepad discovery.
+P003	P	Logging the first upward movement checks takeoff timing, but changing the bend leaves short tap detection unresolved.
+P023	P	Watching the surviving finger after a pinch probes touch ownership without checking continuous steering during a second tap.
+P057	O	Comparing room reflections and indirect light costs never checks whether a lamp-facing surface stays brighter.
+P063	O	Holding an inventory target steady under a pointer leaves the idle character's alignment with its collider unchecked.
+P017	D	Constant motion against a grid with separate simulation and rendering traces distinguishes repeated jitter from a single stall.
+P089	O	The pinch test tracks a touch anchor and accidental swipes, leaving the projected spread angle unmeasured.
+P080	P	Reconnecting in reverse order and checking player commands verifies input ownership, but vibration routing remains untested.
+P009	O	Tuning a stick's response curve gives no rule or test for switching modes after a sustained attack press.
+P037	O	The liquid's contact angle determines a reflection's curvature and gives no evidence about character rebounds.
+P022	O	Checking a menu for one-handed use never tests an ongoing drag alongside a separate tap.
+P042	P	The shared timeline measures sound against accepted input, but omits the physical press and release needed to identify the trigger.
+P018	O	Interrupting an attack by removing its target tests animation transitions outside the steady chase.
+P055	O	Tracking two reflections as a varnished board turns never isolates a camera change on fixed diffuse material.
+P104	O	Choosing a gesture trail from body poses leaves the wake's visibility behind the dock untested.
+P028	D	Isolating rain rings from wind ripples makes any drift of a ring away from its impact point visible.
+P066	O	Restoring a saved game after a mistaken deduction has no bearing on weapon readiness.
+P032	D	Comparing one-degree adjustments and full turns with fixed dead zone and top speed tests fine control across response curves.
+P004	D	Counting clipped corners during a wall turn with a ray and a volume sweep directly tests leakage.
+P069	P	Timing the return to normal distance after a low passage misses premature extension between beams.
+P002	O	Measuring a lens change under a roof gives no information about missed jump presses.
+P048	O	Detaching a particle from a rotating parent never tests a second jump input during descent.
+P008	P	Combining movement and aiming exercises both actions, but counting neighboring presses misses the hold threshold.
+P030	O	Locating a canopy when drops reach it concerns interception before impact, leaving subsequent ring motion untested.
+P060	P	Adding another touch during a button press exercises interruption, but only purchase confirmation and cancellation are checked.
+P013	O	Calibrating camera rotation across devices never tests which starting touches can place the stick.
+P007	P	Switching a deflected stick between walking and aiming tests the handoff, but bypasses the attack duration decision.
+P086	P	Inspecting floor and doorway lighting checks the affected area, but moving a lit character leaves viewpoint-dependent shadow loss unresolved.
+P079	O	Screen-space rounding can affect sprite jitter without changing the direction of an airborne character's movement.
+P019	P	Moving the focus plane across a near silhouette exercises depth selection, but the test looks for color bleed.
+P106	O	Shifting the timing of a trail and impact tests perceived contact without checking overlap with solid geometry.
+P071	O	Tracking an animated hand against a grip never exercises signed camera input from a stick.
+P024	O	Offering a single-pointer alternative bypasses the two simultaneous contacts whose independence needs testing.
+P082	O	Resuming interrupted dialogue never tests which controller receives a hit effect after reassignment.
+P076	P	Reviewing turn and flip frames covers sprite reversal, but accessory offset alone cannot establish facing relative to movement.
+P014	O	Spacing adjacent fixed buttons does not test whether a touch in empty space creates a movable stick.
+P027	O	Disabling camera motion to count interaction outcomes removes the pan needed to expose tile errors.
+P029	O	Rotating a tiled water pattern and its lighting slopes tests orientation without tracking any drop's impact point.
+P077	O	Camera clearance and return distance give no measure of how a camera turn affects held movement.
+P070	P	The low-roof reversal measures a jump in camera distance during lens recovery, leaving gaps between beams untested.
+P039	O	Freezing interface transitions to test comprehension cannot show repeated motion at a wall.
+P072	P	A diagonal stick sweep checks camera response in aim mode, but never compares opposite directions under one mapping.
+P034	O	Counting extra controls needed outside gameplay gives no measure of tap accuracy on a button.
+P062	O	Following stitches on stretched fabric gives no evidence of idle animation moving relative to a collider.
+P073	O	Swapping stick roles checks one-handed play and tutorial prompts without exercising both signs of a single camera binding.
+P036	P	An inside press followed by outside release probes boundary handling, but purchase cancellation cannot locate a shifted tap target.
+P078	O	Near-plane sweeps under a roof measure camera displacement without checking the player's landing direction.
+P100	O	Seeking past animation events tests sound and method playback without showing where a collision volume travels.
+P092	O	Comparing image history on a railing and a revealed wall tests temporal artifacts without drawing an enemy outline.
+P015	O	Releasing an existing stick through a menu transition tests stale input and skips where a fresh drag can start.
+P011	O	Screen rounding can explain a wobbling foot but gives no check for the stall changing draw order.

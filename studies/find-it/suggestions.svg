@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1180" viewBox="0 0 1080 1180" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">Which suggestions offered a direct test?</title>
+  <desc id="desc">Both AI readers considered the first suggestion direct in three of eighteen external cases, partial in four, and off target in eight. They disagreed on the other three. Looking at the next two suggestions added no new cases with a jointly direct result.</desc>
+  <defs>
+    <style>
+      text { font-family:Arial, Helvetica, 'Liberation Sans', sans-serif; fill:#1a3c38; font-variant-numeric:tabular-nums }
+      .title {font: bold 53px Georgia, 'Times New Roman', 'Liberation Serif', serif;letter-spacing:-1px}
+      .head {font-size:20px;letter-spacing:2px;font-weight:bold}
+      .sub {font-size:24px}
+      .key {font-size:21px;font-weight:bold}
+      .id {font-size:20px;fill:#46675f}
+      .item {font-size:23px}
+      .lang {font-size:18px;letter-spacing:.8px;font-weight:bold}
+      .caption {font-size:20px}
+      .bottom {font-size:22px;font-weight:bold}
+    </style>
+    <g id="direct"><circle r="15" fill="#176953"/><path d="M-8 0l5 5 11-11" fill="none" stroke="#ffffee" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="partial"><circle r="13" fill="#fff9e9" stroke="#85551f" stroke-width="2.5"/><path d="M0 -13a13 13 0 1 0 0 26Z" fill="#cf851d"/></g>
+    <g id="wrong"><path d="M-9 -9L9 9M9 -9L-9 9" fill="none" stroke="#b3442d" stroke-width="5" stroke-linecap="round"/></g>
+    <g id="split"><path d="M0 -15L15 0 0 15 -15 0Z" fill="#fff9e9" stroke="#505b7a" stroke-width="2.5"/><path d="M-7 -7L7 7" stroke="#505b7a" stroke-width="3"/></g>
+  </defs>
+  <rect width="1080" height="1180" fill="#fcf8ed"/>
+  <text x="43" y="54" class="head">FROM A SYMPTOM TO A TEST</text>
+  <path stroke="#658d82" stroke-width="1.5" d="M414 47H799"/>
+  <text x="1037" y="54" text-anchor="end" class="head">WIDER SEARCH</text>
+  <text x="41" y="124" class="title">Would a second suggestion help?</text>
+  <text x="43" y="167" class="sub">Two readers rated each test without seeing its rank. Each row starts with a</text>
+  <text x="43" y="200" class="sub">short search based on a game creator’s or player’s report.</text>
+  <g class="key">
+    <use href="#direct" x="58" y="252"/><text x="86" y="260">Direct</text>
+    <use href="#partial" x="238" y="252"/><text x="266" y="260">Partial</text>
+    <use href="#wrong" x="433" y="252"/><text x="461" y="260">Off target</text>
+    <use href="#split" x="672" y="252"/><text x="700" y="260">Readers disagree</text>
+  </g>
+  <path d="M42 290H1038M42 347H1038" stroke="#22483e" stroke-width="2"/>
+  <text x="43" y="326" class="key">Edition</text>
+  <text x="172" y="326" class="key">Case</text>
+  <text x="270" y="326" class="key">Reported symptom</text>
+  <g class="key" text-anchor="middle">
+    <text x="763" y="326">First</text><text x="877" y="326">Second</text><text x="990" y="326">Third</text>
+  </g>
+  <rect x="42" y="348" width="996" height="80" fill="#ecefe2"/>
+  <text x="44" y="394" class="lang">EN</text>
+  <text x="172" y="376" class="id">Q01</text>
+  <text x="270" y="376" class="item">A tap fails to start a jump</text>
+  <use href="#direct" x="763" y="368"/>
+  <use href="#partial" x="877" y="368"/>
+  <use href="#wrong" x="990" y="368"/>
+  <text x="172" y="415" class="id">Q02</text>
+  <text x="270" y="415" class="item">A camera sees through a wall</text>
+  <use href="#direct" x="763" y="407"/>
+  <use href="#partial" x="877" y="407"/>
+  <use href="#partial" x="990" y="407"/>
+  <text x="44" y="474" class="lang">KO</text>
+  <text x="172" y="456" class="id">Q05</text>
+  <text x="270" y="456" class="item">The stick misses a blank area</text>
+  <use href="#wrong" x="763" y="448"/>
+  <use href="#wrong" x="877" y="448"/>
+  <use href="#wrong" x="990" y="448"/>
+  <text x="172" y="495" class="id">Q06</text>
+  <text x="270" y="495" class="item">A faster enemy starts to shake</text>
+  <use href="#direct" x="763" y="487"/>
+  <use href="#direct" x="877" y="487"/>
+  <use href="#wrong" x="990" y="487"/>
+  <rect x="42" y="508" width="996" height="80" fill="#ecefe2"/>
+  <text x="44" y="554" class="lang">ZH-HANS</text>
+  <text x="172" y="536" class="id">Q09</text>
+  <text x="270" y="536" class="item">One finger cancels the other</text>
+  <use href="#wrong" x="763" y="528"/>
+  <use href="#partial" x="877" y="528"/>
+  <use href="#wrong" x="990" y="528"/>
+  <text x="172" y="575" class="id">Q10</text>
+  <text x="270" y="575" class="item">Tiles flicker as the camera moves</text>
+  <use href="#split" x="763" y="567"/>
+  <use href="#wrong" x="877" y="567"/>
+  <use href="#split" x="990" y="567"/>
+  <text x="44" y="634" class="lang">JA</text>
+  <text x="172" y="616" class="id">Q13</text>
+  <text x="270" y="616" class="item">A tap fires outside the button</text>
+  <use href="#partial" x="763" y="608"/>
+  <use href="#wrong" x="877" y="608"/>
+  <use href="#partial" x="990" y="608"/>
+  <text x="172" y="655" class="id">Q14</text>
+  <text x="270" y="655" class="item">A wall makes the screen shake</text>
+  <use href="#wrong" x="763" y="647"/>
+  <use href="#wrong" x="877" y="647"/>
+  <use href="#wrong" x="990" y="647"/>
+  <rect x="42" y="668" width="996" height="80" fill="#ecefe2"/>
+  <text x="44" y="714" class="lang">FR</text>
+  <text x="172" y="696" class="id">Q17</text>
+  <text x="270" y="696" class="item">Repeated jumps in midair</text>
+  <use href="#wrong" x="763" y="688"/>
+  <use href="#wrong" x="877" y="688"/>
+  <use href="#wrong" x="990" y="688"/>
+  <text x="172" y="735" class="id">Q18</text>
+  <text x="270" y="735" class="item">Old poses pile up over the map</text>
+  <use href="#wrong" x="763" y="727"/>
+  <use href="#wrong" x="877" y="727"/>
+  <use href="#wrong" x="990" y="727"/>
+  <text x="44" y="794" class="lang">PT-BR</text>
+  <text x="172" y="776" class="id">Q21</text>
+  <text x="270" y="776" class="item">Two buttons, one response</text>
+  <use href="#partial" x="763" y="768"/>
+  <use href="#partial" x="877" y="768"/>
+  <use href="#wrong" x="990" y="768"/>
+  <text x="172" y="815" class="id">Q22</text>
+  <text x="270" y="815" class="item">An idle pose drifts out of place</text>
+  <use href="#split" x="763" y="807"/>
+  <use href="#wrong" x="877" y="807"/>
+  <use href="#wrong" x="990" y="807"/>
+  <rect x="42" y="828" width="996" height="80" fill="#ecefe2"/>
+  <text x="44" y="874" class="lang">ZH-HANT</text>
+  <text x="172" y="856" class="id">Q25</text>
+  <text x="270" y="856" class="item">The camera turns one way</text>
+  <use href="#wrong" x="763" y="848"/>
+  <use href="#partial" x="877" y="848"/>
+  <use href="#wrong" x="990" y="848"/>
+  <text x="172" y="895" class="id">Q26</text>
+  <text x="270" y="895" class="item">The sprite runs backward</text>
+  <use href="#split" x="763" y="887"/>
+  <use href="#wrong" x="877" y="887"/>
+  <use href="#wrong" x="990" y="887"/>
+  <text x="44" y="954" class="lang">DE</text>
+  <text x="172" y="936" class="id">Q29</text>
+  <text x="270" y="936" class="item">One flick skips a menu item</text>
+  <use href="#wrong" x="763" y="928"/>
+  <use href="#partial" x="877" y="928"/>
+  <use href="#wrong" x="990" y="928"/>
+  <text x="172" y="975" class="id">Q30</text>
+  <text x="270" y="975" class="item">A shadow vanishes indoors</text>
+  <use href="#partial" x="763" y="967"/>
+  <use href="#wrong" x="877" y="967"/>
+  <use href="#wrong" x="990" y="967"/>
+  <rect x="42" y="988" width="996" height="80" fill="#ecefe2"/>
+  <text x="44" y="1034" class="lang">ES</text>
+  <text x="172" y="1016" class="id">Q33</text>
+  <text x="270" y="1016" class="item">The game cannot find the pad</text>
+  <use href="#partial" x="763" y="1008"/>
+  <use href="#wrong" x="877" y="1008"/>
+  <use href="#wrong" x="990" y="1008"/>
+  <text x="172" y="1055" class="id">Q34</text>
+  <text x="270" y="1055" class="item">The jump leaves its collider behind</text>
+  <use href="#wrong" x="763" y="1047"/>
+  <use href="#wrong" x="877" y="1047"/>
+  <use href="#wrong" x="990" y="1047"/>
+  <path d="M42 1069H1038" stroke="#22483e" stroke-width="2"/>
+  <text x="43" y="1114" class="bottom">A direct test appeared first for 3 of 18 requests. Two more slots added no new cases.</text>
+  <text x="43" y="1153" class="caption">AI review of one collection. The study did not measure whether a player’s problem was fixed.</text>
+</svg>

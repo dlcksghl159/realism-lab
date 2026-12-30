@@ -1,0 +1,107 @@
+candidate	question	title	text
+P001	Q01	My jump never happens	Reproduce a missed jump. Test short taps at 30, 60 and 120 Hz, then delay delivery. Show lost, late and unintended jumps before and after one fix.
+P002	Q01	The camera jumps on leaving a tunnel	Reverse beneath a low roof. Cast with each near distance at the same pose. Record the largest inward move when the normal lens returns.
+P003	Q01	Weight before takeoff	Animate a preparatory bend three ways. Log the first upward movement and compare the perceived weight of the jump with missed ledges at the same input time.
+P004	Q02	The camera clips through walls	Record an inside corner, a low doorway and a turn beside a wall. Compare a center ray with a camera sweep. Count clipped corners and time the return to normal distance.
+P005	Q02	Keeping an object in view	Mark a detail under the cursor. Switch to the shoulder camera. At every step check which object blocks the mark and where the cursor lands.
+P006	Q02	Traversal clearance	Push the avatar, collision capsule and shoulder camera through the same tight corner.
+P007	Q03	One stick for walking and aiming	Hold forward and toggle aim. Sweep a diagonal without centering. Track the largest camera turn and the first movement after switching back.
+P008	Q03	Move and aim at once	Observe moving and aiming separately before combining them. Try an assisted option for one action and record accidental presses of the neighboring button.
+P009	Q03	Fine aim and fast turns	Keep the inner dead zone and maximum speed fixed. Compare response curves on a one-degree correction and a complete turn, then expose the useful range.
+P010	Q04	A light passes a flat sprite	Move a point light from left to right past a painted sprite. Compare its normal and specular maps separately, then check a mirrored pose under the same light.
+P011	Q04	A sprite jitters during a pan	Reproduce the wobble in my sprite camera. Hold a foot still on the screen. Compare rounding world positions with rounding after camera subtraction. Test a negative coordinate, a slow pan and a resize.
+P012	Q04	Define the turn before moving the sprite	Write down the outcome of a push into an occupied space. Check that changing the animation speed cannot leave two objects owning one cell.
+P013	Q05	입력 방식마다 카메라 회전 보정하기	두 지형지물 사이에서 반복할 수 있는 회전을 정하세요. 스틱, 터치 드래그, 모션 입력을 개별 조정하세요. 게임을 다시 열어 한 감도를 바꿔도 나머지가 유지되는지 검증하세요.
+P014	Q05	손이 실제로 닿는 범위에서 버튼 간격 확인하기	가장 작은 이웃 버튼 두 개를 엄지를 편히 둔 상태와 뻗은 상태로 눌러 보세요. 빗나간 입력과 옆 버튼을 누른 실수를 따로 표시하세요. 두 터치 영역을 키우기 전에 간격을 벌리세요.
+P015	Q05	메뉴를 열 때 가상 스틱 놓기	가상 스틱을 누른 채 메뉴를 여세요. 이동 조작부 대신 항목을 직접 누르게 한 뒤 플레이로 돌아오세요. 이전 터치 때문에 캐릭터가 움직이지 않는지 확인하세요.
+P016	Q06	화면을 옮기면 캐릭터가 떨려요	스프라이트 카메라의 떨림을 재현해 줘. 화면에서 한쪽 발이 멈춰 있어야 하는 구간을 골라 월드 좌표를 따로 반올림할 때와 카메라 위치를 뺀 뒤 반올림할 때를 비교해 줘. 음수 좌표, 느린 이동, 화면 크기 변경도 시험해 줘.
+P017	Q06	주기적 떨림과 한 번의 끊김 구별하기	격자를 배경으로 일정한 속도의 같은 움직임을 촬영하세요. 반복되는 불균일한 움직임, 한 번의 긴 멈춤, 늦은 입력 반응을 비교하세요. 시뮬레이션 갱신과 렌더링을 따로 추적하세요.
+P018	Q06	공격 중 상태 전환	공격 도중 표적을 사라지게 해 동작을 끊어 보세요. 자세가 굳거나 같은 상태 전환이 반복되는지 확인하세요.
+P019	Q08	초점이 맞은 윤곽에 빛이 번질 때	밝은 점 앞에 어두운 가지를 두세요. 조리개를 조인 다음 초점이 맞는 위치만 앞뒤로 옮겨 윤곽과 색 번짐을 확인하세요.
+P020	Q08	피사체 뒤에 초점이 맞을 때	피사체를 멈추세요. 흐림 강도를 바꾸기 전에 카메라에 더 가까운 눈과 배경의 선명도를 비교합니다.
+P021	Q08	얇은 렌즈 근사	눈금 표식에 초점을 맞추세요. 그 초점면은 선명하게 유지하고 노출이 일정한 상태에서 조리개를 바꿔 앞뒤의 흐림을 비교하세요.
+P022	Q09	设计第一个操作界面	制作游戏中第一个能操作的界面，说明可以选什么、要付出什么代价。检查焦点、长文本、单手操作和遇到不可用选项时的返回路径。用支持的最小屏幕尺寸截图。
+P023	Q09	双指缩放时目标滑走	移动双指并缩放时，让指间始终对准同一物体。测试第二根手指落在控件附近、触摸取消、窗口大小变化和缩放上限，检查剩下一根手指会不会误触滑动。
+P024	Q09	换一种手势完成同一操作	列出检查器里的每种捏合、滑动路径和双指操作。为同样的结果提供独立的单指针操作。确认失误后无需重做原来的手势就能撤销。
+P025	Q10	更新归属哪一帧	给输入、物理、动画求值和后期镜头移动打上标记，对比普通帧与包含两次固定步长更新的帧各自的执行顺序。
+P026	Q10	移动时树叶闪烁	按树木实际显示的像素高度比较单层和多层枝叶。统一透明度裁剪阈值，逐帧查看一段短平移，分别评估静态覆盖率和帧间变化。
+P027	Q10	去掉动态效果，保留决策信息	关闭镜头移动和装饰动画，重放一次交互。检查选中的对象、资源消耗的时刻和最终结果。中途切换偏好设置，统计结果生效次数，查找重复触发。
+P028	Q11	雨滴落在水面上	把风吹出的波纹与雨滴溅起的圆环分开查看，确认每道圆环的中心始终留在雨滴落点。
+P029	Q11	让波纹垂直于水流	在表面画出局部流向，用该向量旋转重复平铺的细节，检查用于光照计算的坡度方向是否也跟着图案旋转。
+P030	Q11	渡轮停下后雨滴落到篷下	比较刚停下的渡轮和一直停在同一位置的渡轮。试两种下落速度，检查每滴雨降到顶篷高度时顶篷所在的位置。
+P031	Q12	卡一下镜头就转过头	让游戏在绘制一帧前先执行三次逻辑更新，在间隔中瞄准。统计输入被应用了几次，记录实际执行动作时的方向，核对准星是否一致。
+P032	Q12	微调瞄准与快速转身	固定内死区和最大速度。分别做一次一度的瞄准微调和一次完整转身，比较不同响应曲线，再把有效的调节范围开放给玩家。
+P033	Q12	走窄路时摇杆容易偏	用相同的原始输入，在窄路行走和镜头微调时比较两条输入曲线。记录偏离边缘的距离和有意做出的最小转角。结果支持时，再把两种操作的设置分开。
+P034	Q13	プレイ外で必要な追加ボタンを数える	ゲーム本編を遊べる最小限の入力を記録する。起動、アカウント選択、一時停止、再試行、終了も含める。追加入力が必要な場合はその手順を特定する。
+P035	Q13	早すぎるボタンの確定	削除などのボタン内で押し始め、外へ滑らせて離す。最初に元に戻せない変化が起きた時点を記録する。押した瞬間に始動する必要がある操作は別に検討する。
+P036	Q13	購入ボタンの外で指を離す	購入を押し始めて領域を外れ、指を離す。ポインターの喪失、モーダルの表示、2本目の指でも試す。確定する瞬間を決め、キャンセルや取り消しを実際に使えるか確かめる。
+P037	Q14	水面が壁を上るとき	浅い液体を横から照らす。接触角を直角の前後で変え、壁際で反射した線がどちらに曲がるか見る。離れた所の水位は固定する。
+P038	Q14	細い道でスティックが横にぶれる	同じ生の入力を使い、細い足場の移動と微細なカメラ旋回で二つの応答曲線を比べてください。端からのずれと意図して出せる最小の旋回量を測り、結果が裏付けるなら設定を分けてください。
+P039	Q14	三つの質問で画面を見直す	今何が起きたか、今重要なものは何か、次に押すとどうなるかを聞く。遷移の節目で画面を止め、動きがないと分からなくなる答えを探す。
+P040	Q15	カーブに気づくのが遅い	コースと車の挙動を変えず、出口が初めて見える位置とブレーキが間に合う最後の位置を記してください。カメラを一か所変えて二つの速度で比較し、前に他の車がいるときや傾きを弱めたときも試してください。
+P041	Q15	Bluetoothで音が遅れる	指が触れる瞬間、画面の発光、クリック音を一緒に記録し、有線でも繰り返す。独立した時計で時刻も記録し、3通りの時間差を比べてから遅延の原因を切り分ける。
+P042	Q15	反応が遅い	入力の受理、画面の最初の変化、音、振動を同じ時間軸に並べます。消音でも試します。
+P043	Q16	接触判定の前に起きる丸め	元のスカラー値とVector3から読み戻した成分を比べる。衝突コードを変える前に両方で同じ距離計算を行う。
+P044	Q16	写真の端の鳥が判定から漏れる	撮影したフレームを止める。背景のスクロール速度とズーム倍率を変え、画面に見える翼と採点に使われた画素を照らし合わせる。
+P045	Q16	曲がり角への進入をやり直す	失敗したコーナーの手前まで運転を巻き戻せるようにする。再走ライン、操舵補助、やり直しを促す合図を確認する。チェックポイントを2度通って得点を調べる。
+P046	Q17	Quelle poche d’air a formé une bulle ?	Faites tomber un objet à travers la surface. Relevez l’instant où l’air reste piégé et celui où les premières bulles se voient. Désactivez l’émetteur lors d’une entrée douce qui n’emprisonne pas d’air.
+P047	Q17	La plateforme se dérobe	Comparez la dernière image en appui à la première en l’air. Vérifiez quelle part de la vitesse de la plateforme le personnage conserve.
+P048	Q17	Une goutte reste en l’air	Détache proprement cet effet de son objet parent en mouvement. Prends en compte la rotation au point de séparation. Fige l’objet, déplace seulement la caméra et vérifie la particule par rapport à la surface avant et après le contact.
+P049	Q18	Arbres en arrière-plan	Remplacez un arbre lointain par une silhouette simplifiée. En marchant, examinez la parallaxe, les trouées et les ombres.
+P050	Q18	Zones de frappe superposées	Faites toucher le même adversaire par la pointe et la hampe en même temps. Déterminez quelle partie prime avant de déclencher les effets. Inversez l’ordre des volumes de collision et comparez l’effet choisi.
+P051	Q18	Transition selon la taille à l’écran	Relevez la hauteur projetée d’un arbre pendant un zoom puis en marchant. Vérifiez si la transition commence lorsque l’arbre occupe la même part de l’écran dans les deux cas.
+P052	Q19	Force invisible d’une rafale	Retirez les particules de vent. La posture permet-elle encore de deviner d’où vient la rafale et quand elle commence ?
+P053	Q19	Échelle apparente d’une place	À l’approche d’une place, ne modifiez qu’une ligne de vue. Notez à quel endroit la destination devient visible.
+P054	Q19	Montrer le danger à l’écran	Faites déclencher un piège par un objet sans risque pour le joueur. Vérifiez sur l’enregistrement que la caméra montre à la fois la cause et le résultat avant de tester ce que le joueur a appris.
+P055	Q20	Reflet qui suit les fibres du bois	Déplacez une lumière étroite sur une planche vernie, puis faites pivoter la planche. Suivez séparément le reflet large des fibres et le reflet net de la couche supérieure. Essayez un fil du bois qui change de direction.
+P056	Q20	Pellicules minces	Autour d’une pellicule d’huile, faites tourner la lumière et la caméra indépendamment. Vérifiez que les couleurs réfléchies suivent les deux mouvements.
+P057	Q20	Ma pièce manque de relief	Compare une carte d’environnement seule à un reflet local associé à un éclairage indirect. Retire une contribution à la fois. Montre une arête en mouvement et le pire angle de caméra. Mesure ensuite le coût sur le GPU.
+P058	Q20	Orientation d’un panneau face caméra	Longez un panneau qui suit la caméra, puis regardez-le en plongée. Comparez l’alignement sur le plan de l’image et l’orientation vers la position de la caméra.
+P059	Q21	O zoom com dois dedos perde o alvo	Mantenha o objeto sob os dedos enquanto faço um gesto de pinça em movimento. Teste o segundo toque perto de um controle, um toque cancelado, uma mudança de tamanho e o limite do zoom. Veja se o dedo que fica na tela causa um arrasto involuntário.
+P060	Q21	Soltar fora de um botão de compra	Comece a pressionar sobre uma compra, saia da área e solte. Repita com perda do ponteiro, abertura de uma janela modal e um segundo toque. Decida em que instante a ação se confirma e verifique se há como cancelar ou desfazer.
+P061	Q21	Custo do segundo envio da cena	Mantendo a mesma cobertura de água, compare reduzir a textura de reflexão e restringir a região de visibilidade. Registre também as chamadas de desenho visíveis e a geometria enviada, além dos pixels.
+P062	Q22	O bordado desliza na manga	Puxe para o lado um trecho marcado do tecido. Acompanhe os pontos do bordado entre as marcas. Gire as nervuras e a luz rasante juntas e observe o brilho em movimento.
+P063	Q22	Alvo imóvel durante a escolha	Abra o inventário enquanto o personagem anda. Acompanhe o alvo de confirmação sob um ponteiro parado durante a oscilação da câmera, a entrada do menu e as mudanças nos totais. Mantenha a área de acionamento no lugar.
+P064	Q22	Recuperação após o impacto	Compare a reação ao mesmo golpe com o personagem parado em pé, em movimento e de costas contra a parede. Veja se ele desliza ao se recuperar.
+P065	Q23	A ação funciona mesmo com aviso de falha	Siga o comando Usar de pouco antes do pouso até o último passo em que ainda é válido. Conte mensagens contraditórias e ações acidentais após a pausa. Meça quanto tempo se perde quando o comando de fato falha.
+P066	Q23	O jogo continua após uma dedução errada	Ofereça uma interpretação plausível de uma pista que leve pelo caminho mais longo. Coloque ali uma contradição que permita rever a hipótese. Confira se ainda há algo que exija recarregar o jogo.
+P067	Q23	Uma pausa antes da decisão	Planeje a vista e a aproximação de uma encruzilhada importante. Compare chegar em velocidade e após uma breve pausa natural. Pergunte de qual caminho ou referência o jogador se lembra.
+P068	Q24	O sprite treme quando a câmera se move	Reproduza a tremedeira com um pé que deveria ficar parado na tela. Compare arredondar as posições no mundo com arredondar só depois de subtrair a posição da câmera. Teste coordenadas negativas, movimento lento e mudança de tamanho da janela.
+P069	Q24	A câmera atravessa paredes	Grave um canto interno, uma passagem baixa e uma curva ao lado da parede. Compare um raio central com uma varredura do volume da câmera. Conte os cantos da imagem que atravessam a parede e cronometre a volta à distância normal.
+P070	Q24	A câmera dá um salto ao sair do túnel	Inverta o movimento sob um teto baixo. Na mesma pose, faça uma varredura de colisão para cada distância do plano de corte próximo. Registre a maior aproximação quando a lente normal voltar.
+P071	Q25	手從移動中的握把滑開	在手指和握把上各標一點。轉動手腕，再往反方向轉。檢查關鍵影格之間和交接過程中兩點的距離。
+P072	Q25	用同一支搖桿走路和瞄準	搖桿往前推住，切到瞄準，再往斜角撥，途中不回正。記錄鏡頭單次轉動的最大角度，以及切回走路後的第一個動作。
+P073	Q25	對調左右搖桿的用途	對調移動和控制鏡頭的搖桿。單手走完一段流程，包含選單、第一次需要同時操作的動作和摔落後的補救。檢查教學是否還指向原本那一側。
+P074	Q26	標記蓋住角色	重播一次跳躍與急轉，讓路徑標記避開角色和操作按鈕。統計重疊、隱藏的影格數和突然移動的次數，呈現最突兀的一次轉換。
+P075	Q26	道具遮住角色	分別用直向和橫向畫面讓角色輪廓通過最近的遮蔽物。比較中心射線與輪廓邊緣的可見度。調整構圖，測量能提早多久看見前方，檢查首次受遮擋的影格。
+P076	Q26	配件跟不上角色	替精靈圖的每個姿勢設定有名稱的錨點並裝上配件。以兩種倍率比較走路、轉身、落地和水平翻轉的影格，標出意外偏移最大的時刻。
+P077	Q27	鏡頭穿牆	記錄牆內角、低矮門洞與貼牆轉身的情況。比較中心射線與攝影機體積的掃掠測試。統計畫面角落穿牆的次數，測量鏡頭回到正常距離所需的時間。
+P078	Q27	一出隧道鏡頭就跳動	在低矮的頂棚下反向移動。固定攝影機的位置與朝向，依各個近裁切面距離分別做掃掠測試。記錄恢復一般鏡頭設定時，攝影機一次往內縮的最大距離。
+P079	Q27	鏡頭平移時精靈圖抖動	重現精靈圖抖動。挑一段腳掌在螢幕上應該靜止的畫面，比較世界座標各自取整和扣掉攝影機位置後再取整。測試負座標、慢速平移與視窗縮放。
+P080	Q28	手把重新連線後玩家對調	拔掉兩支手把，照相反順序插回去，再左右換手。一次只按一支手把上的按鍵，核對每道指令送到了哪位玩家。
+P081	Q28	鏡頭不動，換人說話	替兩位畫面外的角色各寫一句簡短的回話。保持鏡頭不動並關掉聲音，請玩家每次都指出誰在說話、何時看出換了人。中間插入一次會干擾辨認的特效。
+P082	Q28	被操作打斷的一句話	用一件足以改變前件事情意義的新事件打斷說話的角色。回來後決定要接著說、簡述還是捨棄原句。每個換人說話的空檔都試一次。
+P083	Q29	Ein Treffer zählt doppelt	Verfolge einen Angriff am selben Ziel vom ersten Kontakt bis zur Trennung. Notiere, welches Ereignis den Treffer verbucht.
+P084	Q29	Der Text springt zu früh weiter	Verfolge die längste Nachricht, das Scrollen, Überspringen und Fortsetzen im Spiel. Lass mich das Lesetempo mit den vorhandenen Eingaben steuern. Prüfe den Fokus nach dem Öffnen der Einstellungen, bei der Rückkehr und nach der letzten Zeile.
+P085	Q29	Ein Tastendruck wirkt doppelt	Halte die Taste über eine Pause oder Neubelegung hinweg gedrückt und lasse sie los. Zähle angenommene Befehle und sichtbare Reaktionen getrennt.
+P086	Q30	Bewegte Figur vor vorberechnetem Licht	Führe eine von Lichtsonden beleuchtete Figur an einer Wand mit Lightmap vorbei. Prüfe die Lichtübergänge am Boden und im Türrahmen.
+P087	Q30	Aufhellung am Fenster	Vergleiche eine zusätzliche Lichtquelle mit einer Belichtungskorrektur. Achte auf doppelte Schatten und auf ausgebrannte Bereiche im Freien.
+P088	Q30	Licht am Gewässergrund isolieren	Schalte die Wasserspiegelungen aus. Prüfe, wie ein wanderndes Kaustikmuster auf Grund und Felsen fällt und wo es an Schatten oder Wasserkante enden sollte. Stelle die Oberfläche zuletzt wieder her.
+P089	Q31	Beim Zoomen mit zwei Fingern verrutscht das Ziel	Halte das Objekt beim Zoomen unter den wandernden Fingern. Teste einen zweiten Kontakt nahe einer Taste, eine abgebrochene Berührung, eine Größenänderung und die Zoomgrenze. Prüfe, ob der verbleibende Finger unbeabsichtigt eine Wischgeste auslöst.
+P090	Q31	Zielen durchs Zielfernrohr wirkt zu schnell	Wiederhole dieselbe Mausbewegung vor und nach dem Zoomen. Vergleiche den Drehwinkel und den Bildschirmweg nahe dem Fadenkreuz. Entscheide, welche Größe für den Spieler gleich bleiben soll.
+P091	Q31	Beim Zoomen verziehe ich die Sicht	Vergleiche zwei Regeln für die Empfindlichkeit beim weitesten und engsten Sichtfeld. Teste eine kleine Korrektur am Fadenkreuz und eine schnelle Drehung zum selben Ziel in der Welt. Zeige Vor- und Nachteile, bevor du den Standardwert anpasst.
+P092	Q32	Prüfung früherer Bilddaten	Kombiniere zwei Verfahren zur Akkumulation von Samples mit zwei Regeln zum Verwerfen früherer Bilddaten. Vergleiche ein ruhendes Geländer und eine gerade freigelegte Wand getrennt.
+P093	Q32	Die Kamera dringt durch Wände	Zeichne eine Innenecke, einen niedrigen Türrahmen und eine Drehung an einer Wand auf. Vergleiche einen zentralen Teststrahl mit einer Volumenprüfung entlang der Kamerabewegung. Zähle durchstoßene Ecken und miss die Rückkehr zum normalen Abstand.
+P094	Q32	Die Figur ragt durchs Treppengeländer	Streife den Treppenanfang von der Seite. Wechsle oben die Reihenfolge der Ebenen. Prüfe, ob der Stiefel sichtbar bleibt und das Geländer den Ärmel verdeckt.
+P095	Q33	Un único sistema al mando de la reproducción	Sigue las llamadas al reproductor y al árbol de animación durante una transición. Deja que el grafo activo decida la reproducción y repite una inversión rápida para detectar solicitudes pendientes.
+P096	Q33	No consigo salir de un menú	Completa los ajustes solo con mando. Recupera el foco al volver, permite usar otro dispositivo tras una desconexión y confirma que cerrar el menú no active una acción de juego.
+P097	Q33	Una opción inactiva parece disponible	Busca una acción inactiva que parezca utilizable. Conserva la regla y muestra por qué no está disponible con pantalla táctil, teclado y mando. Comprueba que la señal y el foco se actualicen al habilitarse.
+P098	Q34	Mostrar la ilustración correcta al saltar texto	Vincula cada cambio de imagen o retrato a una línea estable de la historia. Avanza dos líneas a la vez, vuelve a la escena y restaura desde una elección. Verifica qué imagen y descripción accesible se conservan.
+P099	Q34	Retomar el juego con sentido tras saltar una escena	Omite la introducción y vuelve directamente al primer objetivo. Comprueba si el jugador identifica quién necesita ayuda y por qué. Conserva una versión que se pueda reproducir para quien quiera ver la escena entera.
+P100	Q34	Saltar en el tiempo sobre un sonido	Coloca una campanada y una llamada a un método entre dos posturas. Compara avanzar por ese tramo, saltar al final y actualizar solo las pistas de postura. Define por separado qué debe ocurrir al recorrer manualmente una repetición.
+P101	Q35	Detener el fondo sin quitar el mensaje	Lee la misma instrucción con una multitud, vapor o partículas en movimiento detrás. Congela solo esa capa. Anota la primera palabra que se pierde y el tiempo hasta retomar la tarea. Permite suprimir el movimiento que distrae.
+P102	Q35	Recuperar la intención interrumpida	Detén a mitad una receta de varios pasos para atender un mensaje. Al volver, pregunta al jugador qué está seleccionado, qué se confirmó y qué viene después. Añade las pistas que falten al objeto al que regresa.
+P103	Q35	Intro envía una palabra a medio escribir	Usa un borrador local. Elige una sugerencia con Intro y escribe una letra. Comprueba por separado la palabra en pantalla y el número de intentos de envío.
+P104	Q36	Representar el gesto antes de dibujar la estela	Imita el inicio, el giro y el final de un gesto breve. Dibuja las tres posturas y elige qué parte debe describir el efecto. Repite sin el efecto para comprobar qué dirección transmite ya el cuerpo.
+P105	Q36	Movimiento de la superficie y del sombreado	Mueve un reflejo sobre un panel inmóvil. Varía por separado la máscara reactiva y la de transparencia. Busca tanto estelas como fragmentación de la imagen.
+P106	Q36	Picos de la estela y del impacto	Desfasa la subida, el máximo y la caída de una estela y del estallido de impacto. Avanza fotograma a fotograma y comprueba en cuál parece producirse el contacto.
