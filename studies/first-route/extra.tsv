@@ -1,0 +1,334 @@
+case	query	method	rank	source	title	test
+F01	left	notes	1	note/p385	When a target is invalid	Keep aim on a subject that changes from valid to protected. Switch reticle shape with state and test recognition with all colors removed.
+F01	left	prompts	0	-	-	-
+F01	left	candidate	1	note/p385	When a target is invalid	Keep aim on a subject that changes from valid to protected. Switch reticle shape with state and test recognition with all colors removed.
+F01	left	candidate	2	note/n138	Occlusion vs bounce	Test an occlusion pass beside a colored wall. Check where irradiance should arrive from the wall itself.
+F01	left	without	1	note/p385	When a target is invalid	Keep aim on a subject that changes from valid to protected. Switch reticle shape with state and test recognition with all colors removed.
+F01	left	without	2	note/n138	Occlusion vs bounce	Test an occlusion pass beside a colored wall. Check where irradiance should arrive from the wall itself.
+F01	right	notes	0	-	-	-
+F01	right	prompts	0	-	-	-
+F01	right	candidate	1	test/atlas	Color leaks between sprites	Mark all four corners and tint the neighboring tile. Zoom out with and without packing rotation. Find the first mip level showing the neighbor.
+F01	right	candidate	2	guide/pixels	Sprites jitter	Follow a foot and a ledge through a slow pan. Check their relative position after final scaling.
+F01	right	candidate	3	prompt/snap	A sprite jitters during a pan	Reproduce the wobble in my sprite camera. Hold a foot still on the screen. Compare rounding world positions with rounding after camera subtraction. Test a negative coordinate, a slow pan and a resize.
+F01	right	without	1	guide/pixels	Sprites jitter	Follow a foot and a ledge through a slow pan. Check their relative position after final scaling.
+F01	right	without	2	prompt/snap	A sprite jitters during a pan	Reproduce the wobble in my sprite camera. Hold a foot still on the screen. Compare rounding world positions with rounding after camera subtraction. Test a negative coordinate, a slow pan and a resize.
+F01	right	without	3	note/p482	Define the turn before moving the sprite	Write down the outcome of a push into an occupied space. Check that changing the animation speed cannot leave two objects owning one cell.
+F02	left	notes	1	note/p430	One-thumb reach	Mark the two controls used most often. Try each from both one-handed grips on two physical screens. Record every time the player has to shift their grip.
+F02	left	notes	2	note/p964	Trade the roles of both sticks	Swap the movement stick with the camera stick. Finish a route one-handed, including menus, the first simultaneous action and a recovery after falling. Check for a tutorial still pointing at the original side.
+F02	left	notes	3	note/p937	Count how many devices a preset assumes	Map a full turn with a one-handed keyboard, a switch and a separate command pad. Remove one at a time and note which actions vanish. Save the combination under an understandable preset name.
+F02	left	prompts	1	prompt/screen	Design the first screen	Build the first usable screen in my game. Show me the decision and its cost. Check focus, long text, one-handed navigation and the way back from an unavailable action. Capture the result at my smallest target size.
+F02	left	candidate	1	note/p430	One-thumb reach	Mark the two controls used most often. Try each from both one-handed grips on two physical screens. Record every time the player has to shift their grip.
+F02	left	candidate	2	note/p964	Trade the roles of both sticks	Swap the movement stick with the camera stick. Finish a route one-handed, including menus, the first simultaneous action and a recovery after falling. Check for a tutorial still pointing at the original side.
+F02	left	candidate	3	prompt/screen	Design the first screen	Build the first usable screen in my game. Show me the decision and its cost. Check focus, long text, one-handed navigation and the way back from an unavailable action. Capture the result at my smallest target size.
+F02	left	without	1	note/p430	One-thumb reach	Mark the two controls used most often. Try each from both one-handed grips on two physical screens. Record every time the player has to shift their grip.
+F02	left	without	2	note/p964	Trade the roles of both sticks	Swap the movement stick with the camera stick. Finish a route one-handed, including menus, the first simultaneous action and a recovery after falling. Check for a tutorial still pointing at the original side.
+F02	left	without	3	prompt/screen	Design the first screen	Build the first usable screen in my game. Show me the decision and its cost. Check focus, long text, one-handed navigation and the way back from an unavailable action. Capture the result at my smallest target size.
+F02	right	notes	0	-	-	-
+F02	right	prompts	0	-	-	-
+F02	right	candidate	1	note/p931	Rebind both sides of a chord	Try changing only the second half of a simultaneous command. Offer a single-input version, update its icon and test every context in which one half also has its own action.
+F02	right	candidate	2	note/p881	Spend a fixed number of keys	Build a graph with one vertex per sampled time. Price each span by reconstruction error and choose a path through a fixed number of intervals. Check the transitions at new sample times.
+F02	right	candidate	3	note/p915	Show how to leave binding capture	Start rebinding an action using a pointer. Move the pointer, try cancel, then try a gamepad. Make it clear which event records a binding and which restores navigation without a change.
+F02	right	without	1	note/p931	Rebind both sides of a chord	Try changing only the second half of a simultaneous command. Offer a single-input version, update its icon and test every context in which one half also has its own action.
+F02	right	without	2	note/p881	Spend a fixed number of keys	Build a graph with one vertex per sampled time. Price each span by reconstruction error and choose a path through a fixed number of intervals. Check the transitions at new sample times.
+F02	right	without	3	note/p915	Show how to leave binding capture	Start rebinding an action using a pointer. Move the pointer, try cancel, then try a gamepad. Make it clear which event records a binding and which restores navigation without a change.
+F03	left	notes	0	-	-	-
+F03	left	prompts	0	-	-	-
+F03	left	candidate	1	note/p343	터치 조작과 HUD의 조합	원형 터치 조작과 일반 배치에 숫자, 막대, 아이콘을 각각 조합하세요. 길 찾기와 조준 시간을 따로 재서 한쪽 선택이 다른 쪽에 영향을 주는 곳을 찾으세요.
+F03	left	candidate	2	note/p663	간판 글자와 본문 글자의 역할	개성 있는 목적지 표지와 긴 경로 설명을 함께 두세요. 본문 글꼴에서 줄 시작과 반복된 숫자, 빠진 글자를 확인하세요. 읽는 방향을 바꾸고 다시 살펴보세요.
+F03	left	candidate	3	note/p908	받아쓰기로 재고가 소모되지 않게 하기	글자 하나로 발동하는 단축키가 켜진 상태에서 이름을 말하세요. 문자 단축키를 끄고 게임을 다시 열어 포커스 조작으로 같은 경로를 끝내세요. UI를 숨긴 카메라 화면과 숫자 입력란도 포함하세요.
+F03	left	without	1	note/p343	터치 조작과 HUD의 조합	원형 터치 조작과 일반 배치에 숫자, 막대, 아이콘을 각각 조합하세요. 길 찾기와 조준 시간을 따로 재서 한쪽 선택이 다른 쪽에 영향을 주는 곳을 찾으세요.
+F03	left	without	2	note/p663	간판 글자와 본문 글자의 역할	개성 있는 목적지 표지와 긴 경로 설명을 함께 두세요. 본문 글꼴에서 줄 시작과 반복된 숫자, 빠진 글자를 확인하세요. 읽는 방향을 바꾸고 다시 살펴보세요.
+F03	left	without	3	note/p908	받아쓰기로 재고가 소모되지 않게 하기	글자 하나로 발동하는 단축키가 켜진 상태에서 이름을 말하세요. 문자 단축키를 끄고 게임을 다시 열어 포커스 조작으로 같은 경로를 끝내세요. UI를 숨긴 카메라 화면과 숫자 입력란도 포함하세요.
+F03	right	notes	1	note/n114	물웅덩이가 생기는 위치	젖은 재질을 고정하고 물이 고일 수 있는 구역만 바꾸세요. 높이 솟은 바위와 비스듬한 표면을 살펴보세요.
+F03	right	notes	2	note/p316	위치 이동 없는 회전	노의 뿌리를 고정하고 공을 가로질러 돌리세요. 스윕 모드와 회전 운동까지 고려한 검사를 비교한 뒤 뿌리도 이동시키며 반복하세요.
+F03	right	notes	3	note/p907	스위치 입력과 탐색 시간 함께 측정하기	고정 격자에서 예측 가능한 순환과 사용 빈도에 따른 묶음 순서를 비교하세요. 작동 횟수, 소요 시간, 실수 후 복구를 측정하세요. 문자 입력 모델에서 얻은 개선은 게임 메뉴에서 검증할 가설로 두세요.
+F03	right	prompts	0	-	-	-
+F03	right	candidate	1	note/p342	HUD 재배치의 비용	같은 HUD 요소의 위치만 서로 바꾸세요. 다음에는 위치를 고정하고 요소를 바꾸세요. 장르와 플레이 경험에 따라 어디서 혼란이 생기는지 비교하세요.
+F03	right	candidate	2	note/n114	물웅덩이가 생기는 위치	젖은 재질을 고정하고 물이 고일 수 있는 구역만 바꾸세요. 높이 솟은 바위와 비스듬한 표면을 살펴보세요.
+F03	right	candidate	3	note/p316	위치 이동 없는 회전	노의 뿌리를 고정하고 공을 가로질러 돌리세요. 스윕 모드와 회전 운동까지 고려한 검사를 비교한 뒤 뿌리도 이동시키며 반복하세요.
+F03	right	without	1	note/p342	HUD 재배치의 비용	같은 HUD 요소의 위치만 서로 바꾸세요. 다음에는 위치를 고정하고 요소를 바꾸세요. 장르와 플레이 경험에 따라 어디서 혼란이 생기는지 비교하세요.
+F03	right	without	2	note/n114	물웅덩이가 생기는 위치	젖은 재질을 고정하고 물이 고일 수 있는 구역만 바꾸세요. 높이 솟은 바위와 비스듬한 표면을 살펴보세요.
+F03	right	without	3	note/p316	위치 이동 없는 회전	노의 뿌리를 고정하고 공을 가로질러 돌리세요. 스윕 모드와 회전 운동까지 고려한 검사를 비교한 뒤 뿌리도 이동시키며 반복하세요.
+F04	left	notes	1	note/p560	변하는 알파 임계값 안정화	고정 임계값과 샘플마다 독립적인 노이즈, 물체 위치에 연동한 임계값을 비교하세요. 시점 회전과 가지 움직임을 따로 적용하고 같은 구역의 점유율과 깜빡임을 평가하세요.
+F04	left	prompts	1	prompt/expose	본 순간 그대로 사진을 남기기	내 게임에 사진 모드를 만들어 줘. 마지막으로 그리기를 마친 장면에서 HUD를 빼고 저장해 줘. 셔터를 누를 때 회전, 눈 깜박임, 화면 크기 변경이 겹치는 상황을 시험하고 저장된 사진과 판정에 쓰인 정확한 시점을 보여 줘.
+F04	left	prompts	2	prompt/swing	빠르게 휘두르면 맞지 않아요	공격 하나를 두 가지 검사 빈도와 시작 시점에서 재생해 줘. 판정 형상과 실제 무기를 겹쳐 그리고, 놓친 접촉과 회전 안쪽에서 잘못 맞은 횟수를 세어 줘. 안전하게 피할 수 있던 경우를 유지하는 가장 가벼운 수정을 제안해 줘.
+F04	left	candidate	1	note/p560	변하는 알파 임계값 안정화	고정 임계값과 샘플마다 독립적인 노이즈, 물체 위치에 연동한 임계값을 비교하세요. 시점 회전과 가지 움직임을 따로 적용하고 같은 구역의 점유율과 깜빡임을 평가하세요.
+F04	left	candidate	2	test/spin	프로펠러가 한 바퀴 덜 돌 때	날개 하나에 표시하세요. 4분의 1바퀴가 되는 키프레임 사이 시점에서 원본과 불러온 모델의 각도를 비교하세요. 중간 키를 추가하고 회전 방향도 다시 확인하세요.
+F04	left	candidate	3	prompt/expose	본 순간 그대로 사진을 남기기	내 게임에 사진 모드를 만들어 줘. 마지막으로 그리기를 마친 장면에서 HUD를 빼고 저장해 줘. 셔터를 누를 때 회전, 눈 깜박임, 화면 크기 변경이 겹치는 상황을 시험하고 저장된 사진과 판정에 쓰인 정확한 시점을 보여 줘.
+F04	left	without	1	note/p560	변하는 알파 임계값 안정화	고정 임계값과 샘플마다 독립적인 노이즈, 물체 위치에 연동한 임계값을 비교하세요. 시점 회전과 가지 움직임을 따로 적용하고 같은 구역의 점유율과 깜빡임을 평가하세요.
+F04	left	without	2	prompt/expose	본 순간 그대로 사진을 남기기	내 게임에 사진 모드를 만들어 줘. 마지막으로 그리기를 마친 장면에서 HUD를 빼고 저장해 줘. 셔터를 누를 때 회전, 눈 깜박임, 화면 크기 변경이 겹치는 상황을 시험하고 저장된 사진과 판정에 쓰인 정확한 시점을 보여 줘.
+F04	left	without	3	prompt/swing	빠르게 휘두르면 맞지 않아요	공격 하나를 두 가지 검사 빈도와 시작 시점에서 재생해 줘. 판정 형상과 실제 무기를 겹쳐 그리고, 놓친 접촉과 회전 안쪽에서 잘못 맞은 횟수를 세어 줘. 안전하게 피할 수 있던 경우를 유지하는 가장 가벼운 수정을 제안해 줘.
+F04	right	notes	0	-	-	-
+F04	right	prompts	0	-	-	-
+F04	right	candidate	0	-	-	-
+F04	right	without	0	-	-	-
+F05	left	notes	0	-	-	-
+F05	left	prompts	0	-	-	-
+F05	left	candidate	1	note/p371	状態の変化に応じた台詞	筋書きがなくても試合で起こり得る出来事を並べる。それぞれに短い反応を用意し、失敗の繰り返しも含めて逆順に試す。
+F05	left	candidate	2	note/p767	短い動きに長い台詞が重なるとき	録音された中で最長の台詞を使う。最後の口の動き、字幕が消える時点、操作が戻る瞬間を見る。タイミングを決める前にスキップと再生を試す。
+F05	left	candidate	3	note/p832	選択したとおりに聞こえる台詞	選択文、実際の発話、返事を声に出して読む。短い表示と長い発話が同じ約束をするか確かめる。表示以上のことを約束する選択肢を書き直す。
+F05	left	without	1	note/p371	状態の変化に応じた台詞	筋書きがなくても試合で起こり得る出来事を並べる。それぞれに短い反応を用意し、失敗の繰り返しも含めて逆順に試す。
+F05	left	without	2	note/p767	短い動きに長い台詞が重なるとき	録音された中で最長の台詞を使う。最後の口の動き、字幕が消える時点、操作が戻る瞬間を見る。タイミングを決める前にスキップと再生を試す。
+F05	left	without	3	note/p832	選択したとおりに聞こえる台詞	選択文、実際の発話、返事を声に出して読む。短い表示と長い発話が同じ約束をするか確かめる。表示以上のことを約束する選択肢を書き直す。
+F05	right	notes	0	-	-	-
+F05	right	prompts	0	-	-	-
+F05	right	candidate	1	note/n39	ロールバックの記録	通信遅延を再現し、突然の切り返しを繰り返す。再実行時に衝撃の演出が重複しないか確認する。
+F05	right	candidate	2	note/p338	動きが画面に届く時点	動く標的にシミュレーション時刻、描画完了、実際の表示時刻を対応付ける。固定と可変のリフレッシュを比べる前に重複と欠落フレームを調べる。
+F05	right	candidate	3	note/p353	心地よさと正確さ	規則をすべて同じに保ち、重複するフィードバックだけを変える。不慣れな人も含めて、好きな版とミスの数を別々に記録する。
+F05	right	without	1	note/n39	ロールバックの記録	通信遅延を再現し、突然の切り返しを繰り返す。再実行時に衝撃の演出が重複しないか確認する。
+F05	right	without	2	note/p338	動きが画面に届く時点	動く標的にシミュレーション時刻、描画完了、実際の表示時刻を対応付ける。固定と可変のリフレッシュを比べる前に重複と欠落フレームを調べる。
+F05	right	without	3	note/p353	心地よさと正確さ	規則をすべて同じに保ち、重複するフィードバックだけを変える。不慣れな人も含めて、好きな版とミスの数を別々に記録する。
+F06	left	notes	0	-	-	-
+F06	left	prompts	0	-	-	-
+F06	left	candidate	1	note/p306	アニメーションのコールバック	クリップの切り替え時に即時呼び出しと遅延呼び出しを試す。武器を無効にするコールバックが参照したポーズと所有者を記録する。
+F06	left	candidate	2	note/p582	カメラのクリップ面を置き換える	手前のクリップ面を視線に対して斜めに置く。中心と隅でカメラ空間の距離を調べ、視点が逆側にある場合は除外する。
+F06	left	candidate	3	note/p629	混合中の打撃はどのクリップのものか	共通マーカーの前で別の動作へのフェードを始める。消えていく側のイベントしきい値を変え、通知の重複と欠落を分けて数える。
+F06	left	without	1	note/p306	アニメーションのコールバック	クリップの切り替え時に即時呼び出しと遅延呼び出しを試す。武器を無効にするコールバックが参照したポーズと所有者を記録する。
+F06	left	without	2	note/p582	カメラのクリップ面を置き換える	手前のクリップ面を視線に対して斜めに置く。中心と隅でカメラ空間の距離を調べ、視点が逆側にある場合は除外する。
+F06	left	without	3	note/p629	混合中の打撃はどのクリップのものか	共通マーカーの前で別の動作へのフェードを始める。消えていく側のイベントしきい値を変え、通知の重複と欠落を分けて数える。
+F06	right	notes	0	-	-	-
+F06	right	prompts	0	-	-	-
+F06	right	candidate	1	prompt/contact	物が床から浮く	床から浮くか沈む小道具を一つ探し、回転させて支持面との距離を符号付きで測ってください。影を変える前に形状を合わせた当たり判定を試し、最もずれる姿勢を見せてください。
+F06	right	candidate	2	test/thread	袖の上で刺繍がずれる	印を付けた布を横に引き、印の間の縫い目を追う。布の畝と低い角度からの光を一緒に回し、ハイライトの動きを見る。
+F06	right	candidate	3	test/grip	動く取っ手から手がずれる	指と取っ手に1点ずつ印を付ける。手首を回してから逆に回す。キーフレームの間と受け渡しの最中に2点の間隔を調べる。
+F06	right	without	1	prompt/contact	物が床から浮く	床から浮くか沈む小道具を一つ探し、回転させて支持面との距離を符号付きで測ってください。影を変える前に形状を合わせた当たり判定を試し、最もずれる姿勢を見せてください。
+F06	right	without	2	prompt/attachment	小物が体からずれる	スプライトの各ポーズに名前付きの基準点を設け、小物を取り付けてください。歩行、振り向き、着地、左右反転を二つの倍率で比べ、意図しないずれが最大になる場所を示してください。
+F06	right	without	3	prompt/aimzoom	ズームで狙いがずれる	最大と最小の視野角で二通りの感度設定を比較してください。照準付近の微調整と、同じ空間上の目標への素早い振り向きを試し、初期値を決める前に双方の得失を示してください。
+F07	left	notes	0	-	-	-
+F07	left	prompts	0	-	-	-
+F07	left	candidate	1	prompt/cue	Falta el sonido de una pisada	Conserva cada pisada prevista durante un tirón. Cubre el paso por el límite de un bucle, la pausa, el cambio de posición, el punto final exacto y el recorrido inverso. Muestra que cada señal audible se reproduce una vez.
+F07	left	candidate	2	note/p825	Dónde falla la clasificación automática de rompecabezas	Ordena los rompecabezas generados según el coste de resolverlos automáticamente. Presenta a los jugadores pares contiguos en ambos órdenes. Identifica la primera deducción humana que la clasificación pasó por alto.
+F07	left	candidate	3	note/n20	Espacio de paso	Haz pasar al personaje, la cápsula de colisión y la cámara al hombro por la misma esquina estrecha.
+F07	left	without	1	prompt/cue	Falta el sonido de una pisada	Conserva cada pisada prevista durante un tirón. Cubre el paso por el límite de un bucle, la pausa, el cambio de posición, el punto final exacto y el recorrido inverso. Muestra que cada señal audible se reproduce una vez.
+F07	left	without	2	note/p825	Dónde falla la clasificación automática de rompecabezas	Ordena los rompecabezas generados según el coste de resolverlos automáticamente. Presenta a los jugadores pares contiguos en ambos órdenes. Identifica la primera deducción humana que la clasificación pasó por alto.
+F07	left	without	3	note/n20	Espacio de paso	Haz pasar al personaje, la cápsula de colisión y la cámara al hombro por la misma esquina estrecha.
+F07	right	notes	1	note/q252	Fotogramas presentados y generados	Registra por separado los identificadores de los fotogramas reales e interpolados. Revisa el movimiento del HUD a la frecuencia de pantalla y la respuesta a los controles a la frecuencia de simulación.
+F07	right	notes	2	note/p372	El dibujo y los fotogramas intermedios	Crea unas cuantas posturas clave con el estilo buscado. Pásalas a quien se encargue de la animación y revisa qué detalles dibujados a mano sobreviven a la transición más rápida al tamaño de juego.
+F07	right	notes	3	note/n108	Claridad de la postura	Prueba la misma acción desde tres ángulos de la cámara de juego. Cuenta los fotogramas en que queda oculta la mano que hace contacto.
+F07	right	prompts	1	prompt/marker	El marcador cubre a mi personaje	Repite un salto y un giro brusco. Evita que el marcador de destino tape al personaje y los controles. Cuenta solapes, fotogramas ocultos y desplazamientos bruscos. Muéstrame la peor transición.
+F07	right	prompts	2	prompt/cost	El efecto simplificado sigue siendo lento	Alterna dos versiones en una ruta repetible. Compara tiempo de GPU, intervalos completos entre fotogramas y veces que se excede el presupuesto. Incluye la escena más lenta, la pérdida de calidad y el equipo que queda por probar.
+F07	right	prompts	3	prompt/warmup	Una animación se atasca solo la primera vez	Captura el primer uso y el siguiente. Sigue el intervalo más largo entre fotogramas hasta las tareas de juego, interfaz y renderizado que lo rodean. Aísla dos causas posibles. Incluye tiempo de inicio y memoria además de la duración de los fotogramas.
+F07	right	candidate	1	guide/evidence	Baja la tasa de fotogramas	Registra los intervalos entre fotogramas durante la acción en el dispositivo de destino. Separa la primera ejecución de la repetición inmediata.
+F07	right	candidate	2	note/q252	Fotogramas presentados y generados	Registra por separado los identificadores de los fotogramas reales e interpolados. Revisa el movimiento del HUD a la frecuencia de pantalla y la respuesta a los controles a la frecuencia de simulación.
+F07	right	candidate	3	note/p372	El dibujo y los fotogramas intermedios	Crea unas cuantas posturas clave con el estilo buscado. Pásalas a quien se encargue de la animación y revisa qué detalles dibujados a mano sobreviven a la transición más rápida al tamaño de juego.
+F07	right	without	1	guide/evidence	Baja la tasa de fotogramas	Registra los intervalos entre fotogramas durante la acción en el dispositivo de destino. Separa la primera ejecución de la repetición inmediata.
+F07	right	without	2	note/q252	Fotogramas presentados y generados	Registra por separado los identificadores de los fotogramas reales e interpolados. Revisa el movimiento del HUD a la frecuencia de pantalla y la respuesta a los controles a la frecuencia de simulación.
+F07	right	without	3	note/p372	El dibujo y los fotogramas intermedios	Crea unas cuantas posturas clave con el estilo buscado. Pásalas a quien se encargue de la animación y revisa qué detalles dibujados a mano sobreviven a la transición más rápida al tamaño de juego.
+F08	left	notes	0	-	-	-
+F08	left	prompts	0	-	-	-
+F08	left	candidate	1	test/elbow	El codo se hunde al doblarse	Sigue un punto de la superficie entre fotogramas clave. Compara la pose comprimida con una referencia de muestreo denso. Mueve el punto al exterior de la articulación.
+F08	left	without	0	-	-	-
+F08	right	notes	0	-	-	-
+F08	right	prompts	0	-	-	-
+F08	right	candidate	1	test/plant	La bota patina sobre la plataforma	Marca un punto de la suela y el apoyo justo debajo. Invierte el movimiento de la plataforma durante el contacto. Mide la separación en coordenadas locales de la plataforma.
+F08	right	candidate	2	prompt/deck	Me resbalo en una plataforma móvil	Sal caminando en línea recta de una plataforma móvil y salta desde el borde. Compara apoyo, deriva relativa, velocidad de salida y aterrizaje con distintas frecuencias de simulación y al girar.
+F08	right	candidate	3	guide/platforms	La plataforma se escapa	Compara el último fotograma con apoyo y el primero en el aire. Comprueba cuánta velocidad de la plataforma conserva el personaje.
+F08	right	without	1	prompt/deck	Me resbalo en una plataforma móvil	Sal caminando en línea recta de una plataforma móvil y salta desde el borde. Compara apoyo, deriva relativa, velocidad de salida y aterrizaje con distintas frecuencias de simulación y al girar.
+F08	right	without	2	guide/platforms	La plataforma se escapa	Compara el último fotograma con apoyo y el primero en el aire. Comprueba cuánta velocidad de la plataforma conserva el personaje.
+F08	right	without	3	note/n38	Inercia de la plataforma	Salta desde el borde de una plataforma en movimiento. Compara la velocidad que conservas con la postura de despegue.
+F09	left	notes	0	-	-	-
+F09	left	prompts	0	-	-	-
+F09	left	candidate	1	prompt/large	Alguns rótulos ficam cortados	Teste a menor tela compatível com fonte ampliada e traduções longas. Reorganize uma tela cheia mantendo juntos o valor atual, sua consequência e a opção de voltar. Confira teclado e toque.
+F09	left	candidate	2	test/cost	A indicação de botão cobre um cabo	Liste as posições disponíveis em cada replay. Examine só o trecho de cabo necessário para escolher uma delas. Engrosse o cabo e confira se o lugar escolhido continua livre.
+F09	left	candidate	3	prompt/controls	Aperto o botão e não pulo	Reproduza um salto perdido. Teste toques curtos a 30, 60 e 120 Hz e depois atrase a entrega do comando. Mostre saltos perdidos, atrasados e involuntários antes e depois de uma correção.
+F09	left	without	1	prompt/large	Alguns rótulos ficam cortados	Teste a menor tela compatível com fonte ampliada e traduções longas. Reorganize uma tela cheia mantendo juntos o valor atual, sua consequência e a opção de voltar. Confira teclado e toque.
+F09	left	without	2	prompt/controls	Aperto o botão e não pulo	Reproduza um salto perdido. Teste toques curtos a 30, 60 e 120 Hz e depois atrase a entrega do comando. Mostre saltos perdidos, atrasados e involuntários antes e depois de uma correção.
+F09	left	without	3	prompt/switch	Jogar com um único botão	Torne o caminho principal jogável com um botão. Inclua falha, desfazer, mudanças de configuração e a tela final. Teste manter o botão pressionado e perder o foco. Diga o que foi simulado e o que ainda exige uma pessoa.
+F09	right	notes	1	note/n94	Resolução do reflexo	Reduza à metade a resolução da textura que recebe o reflexo. Compare as bordas finas e o custo de GPU durante o movimento.
+F09	right	notes	2	note/n203	Aumento da resolução de fluidos	Depois de aumentar a resolução, examine os detalhes finos quadro a quadro. Conte os que surgem sem que haja um movimento contínuo que os explique.
+F09	right	notes	3	note/v40	Super-resolução temporal	Com resolução interna fixa, examine os vetores de velocidade, as áreas recém-reveladas e o descarte do histórico de um personagem em movimento.
+F09	right	prompts	0	-	-	-
+F09	right	candidate	1	note/n94	Resolução do reflexo	Reduza à metade a resolução da textura que recebe o reflexo. Compare as bordas finas e o custo de GPU durante o movimento.
+F09	right	candidate	2	note/n203	Aumento da resolução de fluidos	Depois de aumentar a resolução, examine os detalhes finos quadro a quadro. Conte os que surgem sem que haja um movimento contínuo que os explique.
+F09	right	candidate	3	note/v40	Super-resolução temporal	Com resolução interna fixa, examine os vetores de velocidade, as áreas recém-reveladas e o descarte do histórico de um personagem em movimento.
+F09	right	without	1	note/n94	Resolução do reflexo	Reduza à metade a resolução da textura que recebe o reflexo. Compare as bordas finas e o custo de GPU durante o movimento.
+F09	right	without	2	note/n203	Aumento da resolução de fluidos	Depois de aumentar a resolução, examine os detalhes finos quadro a quadro. Conte os que surgem sem que haja um movimento contínuo que os explique.
+F09	right	without	3	note/v40	Super-resolução temporal	Com resolução interna fixa, examine os vetores de velocidade, as áreas recém-reveladas e o descarte do histórico de um personagem em movimento.
+F10	left	notes	0	-	-	-
+F10	left	prompts	0	-	-	-
+F10	left	candidate	1	test/stick	Um analógico para andar e mirar	Mantenha o analógico para a frente e ative a mira. Faça um movimento na diagonal sem passar pelo centro. Registre o maior giro da câmera e o primeiro movimento ao sair da mira.
+F10	left	candidate	2	note/p432	Andar e mirar ao mesmo tempo	Observe o deslocamento e a mira separadamente antes de combiná-los. Teste uma opção de assistência em uma das ações e registre toques acidentais no botão vizinho.
+F10	left	candidate	3	prompt/doorloop	O zumbido troca de lado	Estabilize a direção aparente do som perto de duas aberturas parecidas. Conte as trocas de caminho numa travessia lenta e depois feche o caminho ativo. Meça o tempo até o novo percurso assumir.
+F10	left	without	1	note/p432	Andar e mirar ao mesmo tempo	Observe o deslocamento e a mira separadamente antes de combiná-los. Teste uma opção de assistência em uma das ações e registre toques acidentais no botão vizinho.
+F10	left	without	2	prompt/skyline	O horizonte perde o contorno	Fixe a quantidade de triângulos do terreno. Compare o horizonte do ponto de pouso e de duas novas posições. Meça separadamente os erros da superfície por onde se pode andar antes de escolher a malha.
+F10	left	without	3	note/p946	O pulo que o jogador queria evitar	Ative a transposição automática de obstáculos. Aproxime-se da mesma beirada para subir, parar na borda e andar ao longo dela. Varie o ângulo de aproximação antes de ajustar o acionamento e preserve uma forma de recusar a ação.
+F10	right	notes	0	-	-	-
+F10	right	prompts	0	-	-	-
+F10	right	candidate	1	guide/scouting	O que pesquisar a seguir	Anote uma decisão que o resultado poderia mudar. Procure a mesma ação com outras palavras e leia um caso que ficou de fora da primeira busca. Você faria outro teste?
+F10	right	candidate	2	prompt/delta	O giro do mouse depende dos FPS	Registre separadamente os deslocamentos do mouse e as amostras do analógico. Repita um giro em duas taxas de renderização, com um quadro demorado. Confira o ângulo total, o maior salto, os comandos durante a pausa e o primeiro giro quando o jogo recupera o foco.
+F10	right	candidate	3	note/p425	Dois dedos e um mouse	Registre o dispositivo e o identificador de toque de cada pressão. Levante os dedos na ordem inversa e mova um mouse. Confirme que cada evento de soltar corresponde a uma única ação do usuário.
+F10	right	without	1	guide/scouting	O que pesquisar a seguir	Anote uma decisão que o resultado poderia mudar. Procure a mesma ação com outras palavras e leia um caso que ficou de fora da primeira busca. Você faria outro teste?
+F10	right	without	2	prompt/delta	O giro do mouse depende dos FPS	Registre separadamente os deslocamentos do mouse e as amostras do analógico. Repita um giro em duas taxas de renderização, com um quadro demorado. Confira o ângulo total, o maior salto, os comandos durante a pausa e o primeiro giro quando o jogo recupera o foco.
+F10	right	without	3	note/p425	Dois dedos e um mouse	Registre o dispositivo e o identificador de toque de cada pressão. Levante os dedos na ordem inversa e mova um mouse. Confirme que cada evento de soltar corresponde a uma única ação do usuário.
+F11	left	notes	0	-	-	-
+F11	left	prompts	0	-	-	-
+F11	left	candidate	1	prompt/trees	Beim Gehen flimmern die Bäume	Vergleiche flaches und geschichtetes Laub bei tatsächlicher Pixelhöhe. Gleiche die Alpha-Schwellwerte an, gehe einen kurzen Schwenk Bild für Bild durch und bewerte Flächendeckung im Stand und Änderungen zwischen Bildern getrennt.
+F11	left	candidate	2	note/n137	Bäume im Hintergrund	Ersetze einen fernen Baum durch eine vereinfachte Silhouette. Prüfe beim Gehen Parallaxe, Lücken und Schatten.
+F11	left	candidate	3	note/p538	Ein Modell von der Grundform bis zur Ausstattung	Beginne mit einer gut erkennbaren Strecke, einem Bahnsteig und einem Gebäude. Ergänze einige Masten oder Bäume und prüfe erneut die Spielansicht. Behalte Ergänzungen, die Orientierung geben und keine Wahl verdecken.
+F11	left	without	1	prompt/trees	Beim Gehen flimmern die Bäume	Vergleiche flaches und geschichtetes Laub bei tatsächlicher Pixelhöhe. Gleiche die Alpha-Schwellwerte an, gehe einen kurzen Schwenk Bild für Bild durch und bewerte Flächendeckung im Stand und Änderungen zwischen Bildern getrennt.
+F11	left	without	2	note/n137	Bäume im Hintergrund	Ersetze einen fernen Baum durch eine vereinfachte Silhouette. Prüfe beim Gehen Parallaxe, Lücken und Schatten.
+F11	left	without	3	note/p538	Ein Modell von der Grundform bis zur Ausstattung	Beginne mit einer gut erkennbaren Strecke, einem Bahnsteig und einem Gebäude. Ergänze einige Masten oder Bäume und prüfe erneut die Spielansicht. Behalte Ergänzungen, die Orientierung geben und keine Wahl verdecken.
+F11	right	notes	0	-	-	-
+F11	right	prompts	0	-	-	-
+F11	right	candidate	1	prompt/sight	Ein sichtbares Ziel verschwindet	Vergleiche einen Strahl zur Brust, ein Raster und Stichproben der sichtbaren Oberfläche an derselben Deckung. Erfasse vollständige Ausfälle bei halb sichtbarer Silhouette. Drehe die Ansicht und zähle die Alarmwechsel.
+F11	right	candidate	2	note/n26	Sichtkegel hinter einer Wand	Durchquere den Sichtkegel eines Beobachters mit einer Wand dazwischen. Prüfe die Sichtbarkeit unabhängig von der Blickrichtung.
+F11	right	candidate	3	note/n77	Wiederverwendung sichtbarer Objekte	Verwende eine sichtbare Figur erneut. Suche nach verbliebenen Partikelspuren, alten Transformationen und zeitlichen Versätzen.
+F11	right	without	1	prompt/sight	Ein sichtbares Ziel verschwindet	Vergleiche einen Strahl zur Brust, ein Raster und Stichproben der sichtbaren Oberfläche an derselben Deckung. Erfasse vollständige Ausfälle bei halb sichtbarer Silhouette. Drehe die Ansicht und zähle die Alarmwechsel.
+F11	right	without	2	note/n26	Sichtkegel hinter einer Wand	Durchquere den Sichtkegel eines Beobachters mit einer Wand dazwischen. Prüfe die Sichtbarkeit unabhängig von der Blickrichtung.
+F11	right	without	3	note/n77	Wiederverwendung sichtbarer Objekte	Verwende eine sichtbare Figur erneut. Suche nach verbliebenen Partikelspuren, alten Transformationen und zeitlichen Versätzen.
+F12	left	notes	0	-	-	-
+F12	left	prompts	0	-	-	-
+F12	left	candidate	0	-	-	-
+F12	left	without	0	-	-	-
+F12	right	notes	0	-	-	-
+F12	right	prompts	0	-	-	-
+F12	right	candidate	0	-	-	-
+F12	right	without	0	-	-	-
+F13	left	notes	0	-	-	-
+F13	left	prompts	0	-	-	-
+F13	left	candidate	1	note/p981	Police décorative et mots qui se ressemblent	Composez les noms des deux objets les plus faciles à confondre dans la police décorative et dans une police sobre à hauteur apparente égale. Lisez-les près d’un nombre et d’une indication de touche. Ajustez l’espacement des lettres et examinez à taille réelle.
+F13	left	candidate	2	note/q300	Éclats lumineux plus petits qu’un pixel	Longez un objet poli au relief géométrique fin. Comparez le filtrage spéculaire fondé sur la géométrie à deux distances de caméra et cherchez une perte de netteté.
+F13	left	candidate	3	note/p446	Un pixel dans le coin	Resserrez le volume de sélection autour d’un pixel d’angle. Comparez son identifiant à celui obtenu au même endroit par une passe complète. Recommencez avec une vue décalée et un autre plan de coupe proche.
+F13	left	without	1	note/p981	Police décorative et mots qui se ressemblent	Composez les noms des deux objets les plus faciles à confondre dans la police décorative et dans une police sobre à hauteur apparente égale. Lisez-les près d’un nombre et d’une indication de touche. Ajustez l’espacement des lettres et examinez à taille réelle.
+F13	left	without	2	note/q300	Éclats lumineux plus petits qu’un pixel	Longez un objet poli au relief géométrique fin. Comparez le filtrage spéculaire fondé sur la géométrie à deux distances de caméra et cherchez une perte de netteté.
+F13	left	without	3	note/p446	Un pixel dans le coin	Resserrez le volume de sélection autour d’un pixel d’angle. Comparez son identifiant à celui obtenu au même endroit par une passe complète. Recommencez avec une vue décalée et un autre plan de coupe proche.
+F13	right	notes	0	-	-	-
+F13	right	prompts	1	prompt/glyph	Les petits caractères sont flous	Capture la plus petite indication de touche en portrait et paysage à deux densités de pixels. Compare la rastérisation à taille d’affichage fixe. Montre les gains et les pertes de netteté. Vérifie que le texte tient après réaffectation.
+F13	right	candidate	1	prompt/glyph	Les petits caractères sont flous	Capture la plus petite indication de touche en portrait et paysage à deux densités de pixels. Compare la rastérisation à taille d’affichage fixe. Montre les gains et les pertes de netteté. Vérifie que le texte tient après réaffectation.
+F13	right	candidate	2	note/n230	Direction du flou de mouvement	Déplacez séparément la caméra et l’objet. Examinez l’orientation du flou et les débordements du premier plan.
+F13	right	candidate	3	note/p665	Menu flou et menu net	Prévoyez où un débutant regardera et ce qu’il devrait faire. Comparez une capture floutée à une autre en niveaux de gris. Sur l’écran normal, demandez quelle action effectuer avant de tirer une conclusion de ces aperçus.
+F13	right	without	1	prompt/glyph	Les petits caractères sont flous	Capture la plus petite indication de touche en portrait et paysage à deux densités de pixels. Compare la rastérisation à taille d’affichage fixe. Montre les gains et les pertes de netteté. Vérifie que le texte tient après réaffectation.
+F13	right	without	2	note/n230	Direction du flou de mouvement	Déplacez séparément la caméra et l’objet. Examinez l’orientation du flou et les débordements du premier plan.
+F13	right	without	3	note/p665	Menu flou et menu net	Prévoyez où un débutant regardera et ce qu’il devrait faire. Comparez une capture floutée à une autre en niveaux de gris. Sur l’écran normal, demandez quelle action effectuer avant de tirer une conclusion de ces aperçus.
+F14	left	notes	1	note/p347	Sprint en un seul appui	Proposez une bascule pour une action maintenue et un appui simple pour un double appui. Testez le début, l’annulation, la perte de focus et la reprise sans imposer le maintien d’une touche modificatrice.
+F14	left	prompts	1	prompt/switch	Jouer avec un seul contacteur	Rends le parcours principal jouable avec un bouton. Inclus l’échec, l’annulation, les réglages modifiés et le dernier écran. Teste un appui maintenu et une perte de focus. Précise les vérifications simulées et celles qui exigent encore une personne.
+F14	left	candidate	1	prompt/switch	Jouer avec un seul contacteur	Rends le parcours principal jouable avec un bouton. Inclus l’échec, l’annulation, les réglages modifiés et le dernier écran. Teste un appui maintenu et une perte de focus. Précise les vérifications simulées et celles qui exigent encore une personne.
+F14	left	candidate	2	note/p347	Sprint en un seul appui	Proposez une bascule pour une action maintenue et un appui simple pour un double appui. Testez le début, l’annulation, la perte de focus et la reprise sans imposer le maintien d’une touche modificatrice.
+F14	left	candidate	3	note/q250	Perte de correspondance entre images	Faites passer une barre fine devant des lettres lumineuses. Marquez la première image où les lettres reprojetées devraient cesser de contribuer au premier plan.
+F14	left	without	1	prompt/switch	Jouer avec un seul contacteur	Rends le parcours principal jouable avec un bouton. Inclus l’échec, l’annulation, les réglages modifiés et le dernier écran. Teste un appui maintenu et une perte de focus. Précise les vérifications simulées et celles qui exigent encore une personne.
+F14	left	without	2	note/p347	Sprint en un seul appui	Proposez une bascule pour une action maintenue et un appui simple pour un double appui. Testez le début, l’annulation, la perte de focus et la reprise sans imposer le maintien d’une touche modificatrice.
+F14	left	without	3	note/q250	Perte de correspondance entre images	Faites passer une barre fine devant des lettres lumineuses. Marquez la première image où les lettres reprojetées devraient cesser de contribuer au premier plan.
+F14	right	notes	0	-	-	-
+F14	right	prompts	0	-	-	-
+F14	right	candidate	1	note/p415	Cible qui s’étend dans l’espace vide	Comparez un rayon de clic fixe à une sélection par le bord le plus proche. Ajoutez une petite cible voisine et répétez de part et d’autre de la limite. Comptez les activations involontaires dans le vide.
+F14	right	candidate	2	prompt/delta	La rotation à la souris dépend de la fréquence d’images	Enregistre séparément les déplacements de la souris et les valeurs du stick. Reproduis une rotation à deux fréquences de rendu avec une image en retard. Vérifie l’angle total, le plus grand saut, les entrées pendant la pause et la première rotation au retour du focus.
+F14	right	candidate	3	note/p425	Deux doigts et une souris	Pour chaque appui, relevez le périphérique et l’identifiant du contact tactile. Levez les doigts dans l’ordre inverse et bougez une souris. Vérifiez que chaque relâchement correspond à une seule action de l’utilisateur.
+F14	right	without	1	note/p415	Cible qui s’étend dans l’espace vide	Comparez un rayon de clic fixe à une sélection par le bord le plus proche. Ajoutez une petite cible voisine et répétez de part et d’autre de la limite. Comptez les activations involontaires dans le vide.
+F14	right	without	2	prompt/delta	La rotation à la souris dépend de la fréquence d’images	Enregistre séparément les déplacements de la souris et les valeurs du stick. Reproduis une rotation à deux fréquences de rendu avec une image en retard. Vérifie l’angle total, le plus grand saut, les entrées pendant la pause et la première rotation au retour du focus.
+F14	right	without	3	note/p425	Deux doigts et une souris	Pour chaque appui, relevez le périphérique et l’identifiant du contact tactile. Levez les doigts dans l’ordre inverse et bougez une souris. Vérifiez que chaque relâchement correspond à une seule action de l’utilisateur.
+F15	left	notes	0	-	-	-
+F15	left	prompts	0	-	-	-
+F15	left	candidate	1	note/p825	求解器的难度排序在哪里失灵	按求解器的计算代价给生成的谜题排序。把相邻的谜题配成对，按两种先后顺序交给玩家，再查看排序忽略了玩家做出的哪一个初步推断。
+F15	left	candidate	2	note/n147	水体不透明度	调整水深映射到颜色时的限幅值，找出水下任务目标何时会消失。
+F15	left	candidate	3	note/v22	透明度裁剪后的覆盖率	让每个 mip 层级通过裁剪的面积比例相同。即使叶片总面积一致，也要检查细叶柄是否消失。
+F15	left	without	1	note/p825	求解器的难度排序在哪里失灵	按求解器的计算代价给生成的谜题排序。把相邻的谜题配成对，按两种先后顺序交给玩家，再查看排序忽略了玩家做出的哪一个初步推断。
+F15	left	without	2	note/n147	水体不透明度	调整水深映射到颜色时的限幅值，找出水下任务目标何时会消失。
+F15	left	without	3	note/v22	透明度裁剪后的覆盖率	让每个 mip 层级通过裁剪的面积比例相同。即使叶片总面积一致，也要检查细叶柄是否消失。
+F15	right	notes	0	-	-	-
+F15	right	prompts	0	-	-	-
+F15	right	candidate	1	note/p400	可重复的粒子爆发	改变网格形变前先固定粒子的随机种子。把各版本的相同帧对齐比较，再换几个种子检查是否出现难看的轮廓。
+F15	right	candidate	2	note/p637	谁来重启粒子发射器	标记粒子特效第二个循环的起点。先由系统管理生命周期，再改为由发射器自己管理，两次都调整发射延迟，检查哪一次改动真正反映在画面上。
+F15	right	candidate	3	prompt/interrupt	两条警告互相遮挡	在最小屏幕上开启字幕和大字号，同时触发两条警告，让紧急操作保持可读。测试较长的按键名、手指遮挡和中途打断，记录隐藏的文字、重叠和反应时间。
+F15	right	without	1	note/p400	可重复的粒子爆发	改变网格形变前先固定粒子的随机种子。把各版本的相同帧对齐比较，再换几个种子检查是否出现难看的轮廓。
+F15	right	without	2	note/p637	谁来重启粒子发射器	标记粒子特效第二个循环的起点。先由系统管理生命周期，再改为由发射器自己管理，两次都调整发射延迟，检查哪一次改动真正反映在画面上。
+F15	right	without	3	prompt/interrupt	两条警告互相遮挡	在最小屏幕上开启字幕和大字号，同时触发两条警告，让紧急操作保持可读。测试较长的按键名、手指遮挡和中途打断，记录隐藏的文字、重叠和反应时间。
+F16	left	notes	0	-	-	-
+F16	left	prompts	0	-	-	-
+F16	left	candidate	1	prompt/hint	触控按钮挡住落点	调整触控布局，让下一个落点清晰可见。交换两根手指的按下顺序，测试触摸取消、跳跃中调整窗口大小，以及按住按钮恢复游戏。
+F16	left	candidate	2	note/p343	触控布局与 HUD 的配合	把圆形和常规触控布局分别与数字、条形和图标三种显示方式搭配。对导航和瞄准单独计时，找出两项选择在哪里互相影响。
+F16	left	candidate	3	prompt/readability	阳光下看不清 HUD	在明暗两种场景检查 HUD。手机尺寸、文字放大到 200% 和去色显示时，都要能看清一个动作和一个目标。保留键盘和触控操作。
+F16	left	without	1	prompt/hint	触控按钮挡住落点	调整触控布局，让下一个落点清晰可见。交换两根手指的按下顺序，测试触摸取消、跳跃中调整窗口大小，以及按住按钮恢复游戏。
+F16	left	without	2	note/p343	触控布局与 HUD 的配合	把圆形和常规触控布局分别与数字、条形和图标三种显示方式搭配。对导航和瞄准单独计时，找出两项选择在哪里互相影响。
+F16	left	without	3	prompt/readability	阳光下看不清 HUD	在明暗两种场景检查 HUD。手机尺寸、文字放大到 200% 和去色显示时，都要能看清一个动作和一个目标。保留键盘和触控操作。
+F16	right	notes	0	-	-	-
+F16	right	prompts	0	-	-	-
+F16	right	candidate	1	prompt/bindings	改键后操作失灵	测试按键冲突、取消修改、重置和设备重连。同步更新实际的按键提示，确认菜单中的按键不会触发游戏里的动作。
+F16	right	candidate	2	note/p825	求解器的难度排序在哪里失灵	按求解器的计算代价给生成的谜题排序。把相邻的谜题配成对，按两种先后顺序交给玩家，再查看排序忽略了玩家做出的哪一个初步推断。
+F16	right	candidate	3	test/throw	分次点按抓取、瞄准和投掷	每一步各点按一次。瞄准时暂停，在暂停期间松手。恢复后，以再次按下为界，分别统计前后各投掷了几次。
+F16	right	without	1	prompt/bindings	改键后操作失灵	测试按键冲突、取消修改、重置和设备重连。同步更新实际的按键提示，确认菜单中的按键不会触发游戏里的动作。
+F16	right	without	2	note/p825	求解器的难度排序在哪里失灵	按求解器的计算代价给生成的谜题排序。把相邻的谜题配成对，按两种先后顺序交给玩家，再查看排序忽略了玩家做出的哪一个初步推断。
+F16	right	without	3	note/n120	提包动作	改变手要握住的位置，观察手腕朝向、躯干如何配合调整，以及松手的时机。
+F17	left	notes	0	-	-	-
+F17	left	prompts	0	-	-	-
+F17	left	candidate	1	note/p919	補上操作中缺少的環節	針對一次購買失敗，分開追查輸入、遊戲狀態變化和回饋。先多提供一種下指令的方式，再多提供一種接收結果的管道。找出哪項改動讓玩家能再度獨立操作。
+F17	left	candidate	2	note/p663	標示字和內文字型各有任務	將有特色的目的地招牌配上一段較長的路線說明。檢查內文字型的行首、重複數字和缺字，換成另一個閱讀方向再看一次。
+F17	left	without	1	note/p919	補上操作中缺少的環節	針對一次購買失敗，分開追查輸入、遊戲狀態變化和回饋。先多提供一種下指令的方式，再多提供一種接收結果的管道。找出哪項改動讓玩家能再度獨立操作。
+F17	left	without	2	note/p663	標示字和內文字型各有任務	將有特色的目的地招牌配上一段較長的路線說明。檢查內文字型的行首、重複數字和缺字，換成另一個閱讀方向再看一次。
+F17	right	notes	0	-	-	-
+F17	right	prompts	0	-	-	-
+F17	right	candidate	1	prompt/hint	觸控按鈕擋住落點	調整觸控配置，讓下一個落點清楚可見。交換兩根手指按下的先後順序，測試觸控取消、跳躍中調整視窗，以及按住按鈕解除暫停。
+F17	right	candidate	2	note/p409	按鈕太早執行指令	在有破壞性的操作按鈕上按下，滑到外面才放開。記錄第一次無法復原的狀態變化。確實需要按下就生效的動作另外檢視。
+F17	right	candidate	3	note/p609	凸顯按鈕後再看一次整個畫面	擷取同一版面下的多個任務。依需求把次要操作做得更醒目，再到其他任務看看哪個動作最搶眼，並檢查相鄰控制項周圍的間距。
+F17	right	without	1	prompt/hint	觸控按鈕擋住落點	調整觸控配置，讓下一個落點清楚可見。交換兩根手指按下的先後順序，測試觸控取消、跳躍中調整視窗，以及按住按鈕解除暫停。
+F17	right	without	2	note/p409	按鈕太早執行指令	在有破壞性的操作按鈕上按下，滑到外面才放開。記錄第一次無法復原的狀態變化。確實需要按下就生效的動作另外檢視。
+F17	right	without	3	note/p609	凸顯按鈕後再看一次整個畫面	擷取同一版面下的多個任務。依需求把次要操作做得更醒目，再到其他任務看看哪個動作最搶眼，並檢查相鄰控制項周圍的間距。
+F18	left	notes	0	-	-	-
+F18	left	prompts	0	-	-	-
+F18	left	candidate	1	prompt/snap	鏡頭平移時精靈圖抖動	重現精靈圖抖動。挑一段腳掌在螢幕上應該靜止的畫面，比較世界座標各自取整和扣掉攝影機位置後再取整。測試負座標、慢速平移與視窗縮放。
+F18	left	candidate	2	guide/pixels	精靈圖抖動	慢慢平移鏡頭，追蹤腳和平台邊緣。完成最後一次畫面縮放之後，檢查兩者的相對位置。
+F18	left	candidate	3	note/p892	分辨週期性抖動和單次卡頓	用格線當背景，錄下同一段等速移動。比較反覆出現的步距不均、一次明顯停頓，以及操作後延遲才有反應的情形。分開追蹤模擬更新和畫面繪製。
+F18	left	without	1	prompt/snap	鏡頭平移時精靈圖抖動	重現精靈圖抖動。挑一段腳掌在螢幕上應該靜止的畫面，比較世界座標各自取整和扣掉攝影機位置後再取整。測試負座標、慢速平移與視窗縮放。
+F18	left	without	2	guide/pixels	精靈圖抖動	慢慢平移鏡頭，追蹤腳和平台邊緣。完成最後一次畫面縮放之後，檢查兩者的相對位置。
+F18	left	without	3	note/p892	分辨週期性抖動和單次卡頓	用格線當背景，錄下同一段等速移動。比較反覆出現的步距不均、一次明顯停頓，以及操作後延遲才有反應的情形。分開追蹤模擬更新和畫面繪製。
+F18	right	notes	0	-	-	-
+F18	right	prompts	0	-	-	-
+F18	right	candidate	1	prompt/camera	鏡頭穿牆	記錄牆內角、低矮門洞與貼牆轉身的情況。比較中心射線與攝影機體積的掃掠測試。統計畫面角落穿牆的次數，測量鏡頭回到正常距離所需的時間。
+F18	right	candidate	2	test/grip	手從移動中的握把滑開	在手指和握把上各標一點。轉動手腕，再往反方向轉。檢查關鍵影格之間和交接過程中兩點的距離。
+F18	right	candidate	3	prompt/deck	站在移動平台上會滑落	從移動平台直走下去，再從邊緣跳出去。改變邏輯更新頻率並加入轉彎，對照支撐狀態、相對漂移、離開平台的速度與落地位置。
+F18	right	without	1	prompt/camera	鏡頭穿牆	記錄牆內角、低矮門洞與貼牆轉身的情況。比較中心射線與攝影機體積的掃掠測試。統計畫面角落穿牆的次數，測量鏡頭回到正常距離所需的時間。
+F18	right	without	2	prompt/deck	站在移動平台上會滑落	從移動平台直走下去，再從邊緣跳出去。改變邏輯更新頻率並加入轉彎，對照支撐狀態、相對漂移、離開平台的速度與落地位置。
+F18	right	without	3	prompt/trees	移動時樹葉閃爍	按照樹木在螢幕上實際佔用的像素高度，比較單層與多層枝葉。統一透明度裁切門檻，逐格查看一小段鏡頭平移，分開評估靜態覆蓋率和影格間的變化。
+F01	terms	partial	1	note/p482	Define the turn before moving the sprite	Write down the outcome of a push into an occupied space. Check that changing the animation speed cannot leave two objects owning one cell.
+F01	terms	partial	2	note/p642	A light passes a flat sprite	Move a point light from left to right past a painted sprite. Compare its normal and specular maps separately, then check a mirrored pose under the same light.
+F01	terms	partial	3	note/p559	Check what happens to the last texel	Reduce a mask with odd dimensions. Place a one-pixel stripe on the outer edge and compare integrated opacity with a version that blindly drops the last column. Look for a phase change.
+F02	terms	partial	1	note/p931	Rebind both sides of a chord	Try changing only the second half of a simultaneous command. Offer a single-input version, update its icon and test every context in which one half also has its own action.
+F02	terms	partial	2	note/p915	Show how to leave binding capture	Start rebinding an action using a pointer. Move the pointer, try cancel, then try a gamepad. Make it clear which event records a binding and which restores navigation without a change.
+F02	terms	partial	3	note/p881	Spend a fixed number of keys	Build a graph with one vertex per sampled time. Price each span by reconstruction error and choose a path through a fixed number of intervals. Check the transitions at new sample times.
+F03	terms	partial	1	note/p577	반사 이미지를 만드는 카메라	어느 카메라가 타깃에 쓰고 어느 재질이 읽는지 그리세요. 반사면을 자기 카메라에서 숨긴 채 플레이어 카메라만 옮겨 갱신이 빠진 연결을 찾으세요.
+F03	terms	partial	2	note/p343	터치 조작과 HUD의 조합	원형 터치 조작과 일반 배치에 숫자, 막대, 아이콘을 각각 조합하세요. 길 찾기와 조준 시간을 따로 재서 한쪽 선택이 다른 쪽에 영향을 주는 곳을 찾으세요.
+F03	terms	partial	3	note/p663	간판 글자와 본문 글자의 역할	개성 있는 목적지 표지와 긴 경로 설명을 함께 두세요. 본문 글꼴에서 줄 시작과 반복된 숫자, 빠진 글자를 확인하세요. 읽는 방향을 바꾸고 다시 살펴보세요.
+F04	terms	partial	1	note/q279	회전 중의 보폭	한 발을 디딘 상태에서 진행 방향을 트세요. 보폭의 방향을 바꾸면서 몸을 지탱하는 발이나 무릎까지 어긋나지 않는지 살펴보세요.
+F04	terms	partial	2	note/p312	회전하며 스치는 충돌	회전하며 스치는 2D 물체 두 개를 만드세요. 엔진이 보고한 충돌을 각도를 잘게 나눠 검사한 결과와 비교하세요. 이 평면 실험과 3D 충돌에 대한 결론은 구분하세요.
+F04	terms	partial	3	note/p316	위치 이동 없는 회전	노의 뿌리를 고정하고 공을 가로질러 돌리세요. 스윕 모드와 회전 운동까지 고려한 검사를 비교한 뒤 뿌리도 이동시키며 반복하세요.
+F05	terms	partial	1	note/p371	状態の変化に応じた台詞	筋書きがなくても試合で起こり得る出来事を並べる。それぞれに短い反応を用意し、失敗の繰り返しも含めて逆順に試す。
+F05	terms	partial	2	note/p767	短い動きに長い台詞が重なるとき	録音された中で最長の台詞を使う。最後の口の動き、字幕が消える時点、操作が戻る瞬間を見る。タイミングを決める前にスキップと再生を試す。
+F05	terms	partial	3	note/p832	選択したとおりに聞こえる台詞	選択文、実際の発話、返事を声に出して読む。短い表示と長い発話が同じ約束をするか確かめる。表示以上のことを約束する選択肢を書き直す。
+F06	terms	partial	1	note/p582	カメラのクリップ面を置き換える	手前のクリップ面を視線に対して斜めに置く。中心と隅でカメラ空間の距離を調べ、視点が逆側にある場合は除外する。
+F06	terms	partial	2	note/p629	混合中の打撃はどのクリップのものか	共通マーカーの前で別の動作へのフェードを始める。消えていく側のイベントしきい値を変え、通知の重複と欠落を分けて数える。
+F06	terms	partial	3	note/p447	斜めにずれるID列	行ごとに異なるIDを割り当てて狭い範囲を読み戻す。返された画素単位のピッチで各行を参照する。ロックを解く前に最初と最後の列を確かめる。
+F07	terms	partial	1	note/p412	Una casilla inicial distinta	Desplaza una pieza en un nivel ya resuelto y repite los movimientos originales. Cuenta las rutas perdidas, los nuevos atajos y los retrocesos necesarios antes de juzgar el cambio a simple vista.
+F07	terms	partial	2	note/q252	Fotogramas presentados y generados	Registra por separado los identificadores de los fotogramas reales e interpolados. Revisa el movimiento del HUD a la frecuencia de pantalla y la respuesta a los controles a la frecuencia de simulación.
+F07	terms	partial	3	note/p372	El dibujo y los fotogramas intermedios	Crea unas cuantas posturas clave con el estilo buscado. Pásalas a quien se encargue de la animación y revisa qué detalles dibujados a mano sobreviven a la transición más rápida al tamaño de juego.
+F08	terms	partial	1	note/n38	Inercia de la plataforma	Salta desde el borde de una plataforma en movimiento. Compara la velocidad que conservas con la postura de despegue.
+F08	terms	partial	2	note/p434	El prototipo cambia de plataforma	Pasa una acción de rompecabezas de la pantalla táctil al teclado. Observa si se descubren el primer movimiento y la forma de volver a intentarlo sin instrucciones táctiles. Prueba el juego en el nuevo dispositivo antes de cambiar el resto.
+F08	terms	partial	3	note/n169	Iluminación de varios rostros	Vuelve a iluminar varios rostros en la misma plataforma giratoria. Comprueba el equilibrio de la luz desde ángulos ausentes en la captura.
+F09	terms	partial	1	note/n94	Resolução do reflexo	Reduza à metade a resolução da textura que recebe o reflexo. Compare as bordas finas e o custo de GPU durante o movimento.
+F09	terms	partial	2	note/n203	Aumento da resolução de fluidos	Depois de aumentar a resolução, examine os detalhes finos quadro a quadro. Conte os que surgem sem que haja um movimento contínuo que os explique.
+F09	terms	partial	3	note/v40	Super-resolução temporal	Com resolução interna fixa, examine os vetores de velocidade, as áreas recém-reveladas e o descarte do histórico de um personagem em movimento.
+F10	terms	partial	1	note/p425	Dois dedos e um mouse	Registre o dispositivo e o identificador de toque de cada pressão. Levante os dedos na ordem inversa e mova um mouse. Confirme que cada evento de soltar corresponde a uma única ação do usuário.
+F10	terms	partial	2	note/p432	Andar e mirar ao mesmo tempo	Observe o deslocamento e a mira separadamente antes de combiná-los. Teste uma opção de assistência em uma das ações e registre toques acidentais no botão vizinho.
+F10	terms	partial	3	note/p442	Salvar um raciocínio em andamento	Desfaça dois turnos, salve e recarregue. Tente refazer e depois seguir outro caminho. Confira que versão do quebra-cabeça, quais anotações e quais turnos anteriores o jogo promete conservar.
+F11	terms	partial	1	note/v12	Arbeiten mit szenenlinearen Lichtwerten	Erstelle zwei Farbkorrekturen derselben linearen Aufnahme. Vergleiche den Verlauf der Spitzlichter mit dem Ergebnis einer echten Lichtänderung.
+F11	terms	partial	2	note/n135	Schrittweite beim Rendern von Wolken	Vergleiche an derselben Wolkengrenze einen gleichmäßigen Strahldurchlauf mit dem Überspringen leerer Bereiche. Prüfe das Ergebnis bei schneller Kamerafahrt.
+F11	terms	partial	3	note/p310	Konservative Schrittweiten	Drehe ein langes, gelenkig befestigtes Teil an einem dünnen Hindernis vorbei. Miss, wie viele Posen eine konservative Schranke ausschließt. Wiederhole den Test bei beinahe streifendem Kontakt.
+F12	terms	partial	1	note/n220	Referenzbilder der Mimik	Wechsle die Referenzbilder für das Gesicht. Achte beim Lächeln, Blinzeln und Schließen der Lippen auf Aussetzer im Tracking.
+F12	terms	partial	2	note/q278	Federung der Kamera	Spiele denselben Stopp mit Richtungsumkehr bei zwei Aktualisierungsraten ab. Vergleiche die Strecke des Überschwingens und die Zeit, bis die Kamera zur Ruhe kommt.
+F12	terms	partial	3	note/n140	Raummodule im Headset	Vergleiche ein Raummodul auf der vorgesehenen Strecke im Headset mit der inszenierten Präsentationsansicht. Prüfe die Nähte für beide Augen.
+F13	terms	partial	1	note/p981	Police décorative et mots qui se ressemblent	Composez les noms des deux objets les plus faciles à confondre dans la police décorative et dans une police sobre à hauteur apparente égale. Lisez-les près d’un nombre et d’une indication de touche. Ajustez l’espacement des lettres et examinez à taille réelle.
+F13	terms	partial	2	note/v8	Couverture des pixels par le texte	Inclinez un panneau et suivez un trait fin quand sa largeur passe sous le pixel. Comparez le filtrage de texture au calcul analytique de la couverture des glyphes.
+F13	terms	partial	3	note/q300	Éclats lumineux plus petits qu’un pixel	Longez un objet poli au relief géométrique fin. Comparez le filtrage spéculaire fondé sur la géométrie à deux distances de caméra et cherchez une perte de netteté.
+F14	terms	partial	1	note/p425	Deux doigts et une souris	Pour chaque appui, relevez le périphérique et l’identifiant du contact tactile. Levez les doigts dans l’ordre inverse et bougez une souris. Vérifiez que chaque relâchement correspond à une seule action de l’utilisateur.
+F14	terms	partial	2	note/p620	Déclic puis vibration continue	Esquissez séparément l’impact bref et la vibration entretenue d’un dispositif mobile. Testez l’interruption au raccord et transmettez la même information d’état quand le retour haptique est désactivé.
+F14	terms	partial	3	note/p359	Focus au-dessus d’une scène animée	Ouvrez une boîte de confirmation sur une scène en mouvement. Vérifiez le focus sur des images claires et sombres, annulez à la manette et repérez de nouveau le focus.
+F15	terms	partial	1	note/p825	求解器的难度排序在哪里失灵	按求解器的计算代价给生成的谜题排序。把相邻的谜题配成对，按两种先后顺序交给玩家，再查看排序忽略了玩家做出的哪一个初步推断。
+F15	terms	partial	2	note/p400	可重复的粒子爆发	改变网格形变前先固定粒子的随机种子。把各版本的相同帧对齐比较，再换几个种子检查是否出现难看的轮廓。
+F15	terms	partial	3	note/p637	谁来重启粒子发射器	标记粒子特效第二个循环的起点。先由系统管理生命周期，再改为由发射器自己管理，两次都调整发射延迟，检查哪一次改动真正反映在画面上。
+F16	terms	partial	1	note/p825	求解器的难度排序在哪里失灵	按求解器的计算代价给生成的谜题排序。把相邻的谜题配成对，按两种先后顺序交给玩家，再查看排序忽略了玩家做出的哪一个初步推断。
+F16	terms	partial	2	note/p343	触控布局与 HUD 的配合	把圆形和常规触控布局分别与数字、条形和图标三种显示方式搭配。对导航和瞄准单独计时，找出两项选择在哪里互相影响。
+F16	terms	partial	3	note/n120	提包动作	改变手要握住的位置，观察手腕朝向、躯干如何配合调整，以及松手的时机。
+F17	terms	partial	1	note/p919	補上操作中缺少的環節	針對一次購買失敗，分開追查輸入、遊戲狀態變化和回饋。先多提供一種下指令的方式，再多提供一種接收結果的管道。找出哪項改動讓玩家能再度獨立操作。
+F17	terms	partial	2	note/p663	標示字和內文字型各有任務	將有特色的目的地招牌配上一段較長的路線說明。檢查內文字型的行首、重複數字和缺字，換成另一個閱讀方向再看一次。
+F17	terms	partial	3	note/p409	按鈕太早執行指令	在有破壞性的操作按鈕上按下，滑到外面才放開。記錄第一次無法復原的狀態變化。確實需要按下就生效的動作另外檢視。
+F18	terms	partial	1	note/p892	分辨週期性抖動和單次卡頓	用格線當背景，錄下同一段等速移動。比較反覆出現的步距不均、一次明顯停頓，以及操作後延遲才有反應的情形。分開追蹤模擬更新和畫面繪製。
+F18	terms	partial	2	note/p905	讓玩家看得出下一次的方向	試著用一個按鈕交替執行兩個動作。在兩次按壓之間傳送、暫停、復原或撞牆。顯示下一次動作的方向，並訂明動作遭拒時是否也要輪替。
+F18	terms	partial	3	note/n194	衣物的接觸點	在袖子交疊處、手肘和衣襬追蹤布料穿透、抖動的情形和處理時間。

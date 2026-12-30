@@ -42,6 +42,10 @@ The [isometric courier](studies/landing-order/), [bird mesh, UVs and paint](stud
 
 The [dial and camera paths](studies/view-swap/), [clock traces](studies/clock-routes/) and [Mountain post illustration and browser observations](studies/ime-field/) are original to Realism Lab. Code is MIT licensed. Art, prose and tables are CC BY 4.0. The authors of the linked accounts and input guides retain their rights.
 
+## Finding a first test
+
+Realism Lab contributors created the [adapted requests, criteria, inventory and reading records](studies/first-route/) with AI assistance. The code is MIT licensed. The original texts and tables are CC BY 4.0. The [linked reports](studies/first-route/sources.tsv) remain with their authors. The collection includes no forum transcripts.
+
 ## Glasshouse
 
 The [trolley, citrus trees, conservatory, signs and overhead drawing](web/glass/), [captures and masks](studies/threshold/), [wheel profile](studies/rolling/) and [plant sections](studies/citrus/) are original. The code is MIT licensed. The original art, descriptions and compiled readings are CC BY 4.0. The two browser builds include Three.js and its MIT notice. The hosted edition uses project fonts credited above. The Godot checks use original test geometry. The linked references retain their own terms.

@@ -20,6 +20,10 @@ Write down the creator's own words. Try them in both a prompt and an exercise. F
 
 In [twelve requests](https://github.com/dlcksghl159/realism-lab/tree/main/studies/doors/) a Japanese query about photo scoring missed the notebook. The photo prompt already offered a test. A Korean query about using one stick reached a plastic material because the same characters occur inside another word. Check the result itself.
 
+Write down a change, the evidence it should produce and what else must stay true. For two fingers on a phone, lift the horn finger and immediately reverse the other one. Count one horn, then look for **new** steering values from the same surviving touch. A car holding its previous turn can look as if it still responds.
+
+When judging the collection itself, hide which method suggested an exercise and let a second reader trace the same problem through full guides. Keep the readings separate. In [18 cases](https://github.com/dlcksghl159/realism-lab/tree/main/studies/first-route/), two AI readers found a direct test in the first three suggestions for four searches. A longer reading found leads for eight more. Six still needed a new experiment. Try one of each. More entries can make an existing test harder to find.
+
 ## Get outside the first search
 
 Use a route that can reveal something your first route could not. Record which source can support which claim. A link is a lead until you inspect it.

@@ -1,0 +1,112 @@
+case	item	title	test
+F01	F01-01	A sprite jitters during a pan	Reproduce the wobble in my sprite camera. Hold a foot still on the screen. Compare rounding world positions with rounding after camera subtraction. Test a negative coordinate, a slow pan and a resize.
+F01	F01-02	The search finds the wrong problem	Describe what the player sees. Search the mechanism in a second language and try one contrary case. Write down the decision the existing guide still leaves open.
+F01	F01-03	Metal looks like plastic	Lock exposure and sweep a narrow light across the object. Check color, roughness and normals separately.
+F01	F01-04	Color leaks between sprites	Mark all four corners and tint the neighboring tile. Zoom out with and without packing rotation. Find the first mip level showing the neighbor.
+F01	F01-05	Measure the scaffold of the orchard	List tree height, trunk width, fork count and branch angles separately. Match their broad relationships to a reference before adding leaves. Do not infer accuracy of the game asset from the paper’s measurements.
+F01	F01-06	Judge the mass of the leaves after scattering	Vary leaf size, hold those placements fixed and compare light before and after normal transfer. Check the chosen export path preserves the transferred directions.
+F01	F01-07	Sprites jitter	Follow a foot and a ledge through a slow pan. Check their relative position after final scaling.
+F01	F01-08	When a target is invalid	Keep aim on a subject that changes from valid to protected. Switch reticle shape with state and test recognition with all colors removed.
+F02	F02-01	Rebind both sides of a chord	Try changing only the second half of a simultaneous command. Offer a single-input version, update its icon and test every context in which one half also has its own action.
+F02	F02-02	One-thumb reach	Mark the two controls used most often. Try each from both one-handed grips on two physical screens. Record every time the player has to shift their grip.
+F02	F02-03	Count the extra button outside play	Document the smallest input set for the game itself. Then include launch, account choice, pause, retry and quitting. If another input is necessary, name the exact step where a player will need it.
+F02	F02-04	Count how many devices a preset assumes	Map a full turn with a one-handed keyboard, a switch and a separate command pad. Remove one at a time and note which actions vanish. Save the combination under an understandable preset name.
+F02	F02-05	Trade the roles of both sticks	Swap the movement stick with the camera stick. Finish a route one-handed, including menus, the first simultaneous action and a recovery after falling. Check for a tutorial still pointing at the original side.
+F03	F03-01	고정 머리글 뒤의 버튼 찾기	긴 설정 화면을 아래로 스크롤하세요. 키보드만으로 거꾸로 이동하세요. 스크롤이 끝나면 포커스된 버튼의 실제 화면 위치를 보고 각각의 중앙을 눌러 확인하세요. 포커스 테두리 자리도 남기세요.
+F03	F03-02	위치 이동 없는 회전	노의 뿌리를 고정하고 공을 가로질러 돌리세요. 스윕 모드와 회전 운동까지 고려한 검사를 비교한 뒤 뿌리도 이동시키며 반복하세요.
+F03	F03-03	HUD 재배치의 비용	같은 HUD 요소의 위치만 서로 바꾸세요. 다음에는 위치를 고정하고 요소를 바꾸세요. 장르와 플레이 경험에 따라 어디서 혼란이 생기는지 비교하세요.
+F03	F03-04	동작이 잘 보여도 늦게 느껴질 때	공격 전 준비 동작만 짧게 하세요. 플레이어가 반응을 알아챈 순간과 어떤 동작인지 구별한 순간을 물어보고 두 답을 비교하세요.
+F03	F03-05	물웅덩이가 생기는 위치	젖은 재질을 고정하고 물이 고일 수 있는 구역만 바꾸세요. 높이 솟은 바위와 비스듬한 표면을 살펴보세요.
+F03	F03-06	상태 아이콘의 해상도	같은 움직이는 캐릭터 위에 아이콘을 게임 세계 해상도와 UI 해상도로 각각 그리세요. 확대 단계마다 스프라이트 및 나머지 HUD와 얼마나 잘 정렬되는지 비교하세요.
+F04	F04-01	빠르게 휘두르면 맞지 않아요	공격 하나를 두 가지 검사 빈도와 시작 시점에서 재생해 줘. 판정 형상과 실제 무기를 겹쳐 그리고, 놓친 접촉과 회전 안쪽에서 잘못 맞은 횟수를 세어 줘. 안전하게 피할 수 있던 경우를 유지하는 가장 가벼운 수정을 제안해 줘.
+F04	F04-02	프로펠러가 한 바퀴 덜 돌 때	날개 하나에 표시하세요. 4분의 1바퀴가 되는 키프레임 사이 시점에서 원본과 불러온 모델의 각도를 비교하세요. 중간 키를 추가하고 회전 방향도 다시 확인하세요.
+F04	F04-03	필요한 곳에 놓인 도움말	시작할 때 반드시 보는 안내와 해당 동작 옆에 놓인 도움말을 비교하세요. 처음 안내를 건너뛴 사람이 나중에 마우스 없이 답을 찾을 수 있는지 확인하세요.
+F04	F04-04	본 순간 그대로 사진을 남기기	내 게임에 사진 모드를 만들어 줘. 마지막으로 그리기를 마친 장면에서 HUD를 빼고 저장해 줘. 셔터를 누를 때 회전, 눈 깜박임, 화면 크기 변경이 겹치는 상황을 시험하고 저장된 사진과 판정에 쓰인 정확한 시점을 보여 줘.
+F04	F04-05	카메라 모드별로 축 반전하기	조준의 위아래만 반전하고 스틱을 맞바꾼 뒤 움직이는 대상에 고정하세요. 자유 시점으로 돌아와 물건을 살펴보세요. 전환마다 입력의 부호와 이동을 어느 조작부가 담당하는지 설정 이름과 대조하세요.
+F04	F04-06	소품이 캐릭터에서 떨어져 보여요	스프라이트 자세마다 이름이 있는 기준점에 소품을 붙여 줘. 걷기, 방향 전환, 착지, 좌우 반전 프레임을 두 배율에서 비교해 줘. 의도치 않게 가장 멀리 벌어지는 순간을 표시해 줘.
+F04	F04-07	변하는 알파 임계값 안정화	고정 임계값과 샘플마다 독립적인 노이즈, 물체 위치에 연동한 임계값을 비교하세요. 시점 회전과 가지 움직임을 따로 적용하고 같은 구역의 점유율과 깜빡임을 평가하세요.
+F04	F04-08	카메라를 바꿔도 보던 물건 놓치지 않기	커서 아래 물체에 작은 표시를 하세요. 어깨 너머 시점으로 바꾸는 동안 무엇이 표시를 가리는지, 커서는 어디를 가리키는지 단계마다 보세요.
+F05	F05-01	警告が音だけで伝わる	時間制限のある警告を消音で再現してください。種類、緊急度、必要に応じて方向を伝え、行動に残された時間、字幕の重なり、遮蔽物の裏での挙動を比べてください。
+F05	F05-02	短い動きに長い台詞が重なるとき	録音された中で最長の台詞を使う。最後の口の動き、字幕が消える時点、操作が戻る瞬間を見る。タイミングを決める前にスキップと再生を試す。
+F05	F05-03	離れると輪郭が急に変わる	同じカメラ経路で二段階のメッシュを比べてください。最も目立つ輪郭の差と接触箇所を一つ調べ、三角形数の上限を保ったまま調整し、別の角度からも確認してください。
+F05	F05-04	状態の変化に応じた台詞	筋書きがなくても試合で起こり得る出来事を並べる。それぞれに短い反応を用意し、失敗の繰り返しも含めて逆順に試す。
+F05	F05-05	選択したとおりに聞こえる台詞	選択文、実際の発話、返事を声に出して読む。短い表示と長い発話が同じ約束をするか確かめる。表示以上のことを約束する選択肢を書き直す。
+F06	F06-01	読む前にメニューが進む	最長のメッセージを使い、スクロール、スキップ、再開を追ってください。今の操作方法で読む速さを自分で決められるようにし、設定を開いたとき、戻ったとき、最終行を終えたときのフォーカスを調べてください。
+F06	F06-02	樹冠が一枚板のように揺れない工夫	葉ごとに保存した属性で局所的な風にずれを付ける。幹の根元を固定して影のパスでも同じクリップを再生し、隣り合う葉が同時に動き続ける所を探す。
+F06	F06-03	カメラのクリップ面を置き換える	手前のクリップ面を視線に対して斜めに置く。中心と隅でカメラ空間の距離を調べ、視点が逆側にある場合は除外する。
+F06	F06-04	実際の物理入力から経路を組む	スイッチ一つを実際のキーに割り当てる。メニューが閉じた状態から始め、誤った資源を使って立て直す。ポインター、同時に使う別の操作、一時停止専用ボタンを前提とする箇所をすべて記す。
+F06	F06-05	メニューを開くときにドラッグを取り消す	ドラッグ中に一時停止画面を開く。操作を取り消してからプレイ用のボタンの上で離す。どちらも確定せず、フォーカスが移動元に戻ることを確かめる。
+F06	F06-06	アニメーションのコールバック	クリップの切り替え時に即時呼び出しと遅延呼び出しを試す。武器を無効にするコールバックが参照したポーズと所有者を記録する。
+F07	F07-01	El giro del ratón depende de los FPS	Registra por separado los desplazamientos del ratón y las muestras del stick. Repite un giro a dos ritmos de dibujo con un fotograma largo. Comprueba ángulo total, paso máximo, entrada en pausa y primer giro al recuperar el foco.
+F07	F07-02	El toque selecciona el objeto de al lado	Toca una zona superpuesta, un hueco y un borde en movimiento. Anota el orden de los candidatos y la acción que se ejecuta.
+F07	F07-03	Fotogramas presentados y generados	Registra por separado los identificadores de los fotogramas reales e interpolados. Revisa el movimiento del HUD a la frecuencia de pantalla y la respuesta a los controles a la frecuencia de simulación.
+F07	F07-04	Duración del paso de simulación	Repite un salto con pasos de distinta duración. Compara la altura máxima, el desplazamiento y el fotograma de contacto.
+F07	F07-05	Un paso cada vez	Desbloquea la segunda lección al usar el primer movimiento. Omite el aviso si el jugador ya ha hecho ese movimiento y permite consultarlo más tarde.
+F07	F07-06	Primer toque exploratorio	Presenta un personaje antes de explicar el gesto. Compara un toque y una pulsación mantenida. Pregunta qué le hizo esperar cada animación al jugador para el siguiente toque.
+F08	F08-01	¿Qué queda oculto al girar el mundo?	Sigue una ruta mientras gira la superficie. Marca la primera baldosa que desaparece y prueba si un punto de referencia estable permite al jugador prever dónde reaparecerá.
+F08	F08-02	La plataforma se escapa	Compara el último fotograma con apoyo y el primero en el aire. Comprueba cuánta velocidad de la plataforma conserva el personaje.
+F08	F08-03	Inercia de la plataforma	Salta desde el borde de una plataforma en movimiento. Compara la velocidad que conservas con la postura de despegue.
+F08	F08-04	El foco queda atrapado	Abre un submenú, cancela y reanuda con un solo dispositivo. Comprueba adónde vuelve el foco si la opción anterior está desactivada.
+F08	F08-05	El codo se hunde al doblarse	Sigue un punto de la superficie entre fotogramas clave. Compara la pose comprimida con una referencia de muestreo denso. Mueve el punto al exterior de la articulación.
+F08	F08-06	Me resbalo en una plataforma móvil	Sal caminando en línea recta de una plataforma móvil y salta desde el borde. Compara apoyo, deriva relativa, velocidad de salida y aterrizaje con distintas frecuencias de simulación y al girar.
+F08	F08-07	La bota patina sobre la plataforma	Marca un punto de la suela y el apoyo justo debajo. Invierte el movimiento de la plataforma durante el contacto. Mide la separación en coordenadas locales de la plataforma.
+F08	F08-08	El aterrizaje parece ligero	Alinea el primer contacto visible, la detección de la colisión y el inicio de la reacción. Comprueba qué se adelanta o se retrasa.
+F09	F09-01	Super-resolução temporal	Com resolução interna fixa, examine os vetores de velocidade, as áreas recém-reveladas e o descarte do histórico de um personagem em movimento.
+F09	F09-02	O valor por trás de um controle deslizante personalizado	Examine sem olhar um controle deslizante personalizado da câmera. Confira se ele informa o que muda e o valor atual. Teste ajustes nos dois sentidos sem arrastar. Verifique os limites na mesma tela.
+F09	F09-03	Resolução do reflexo	Reduza à metade a resolução da textura que recebe o reflexo. Compare as bordas finas e o custo de GPU durante o movimento.
+F09	F09-04	Aumento da resolução de fluidos	Depois de aumentar a resolução, examine os detalhes finos quadro a quadro. Conte os que surgem sem que haja um movimento contínuo que os explique.
+F09	F09-05	Regiões reais de acionamento	Sobreponha os retângulos de toque de controles compactos vizinhos a uma captura de celular. Teste entre eles e nos cantos com um único ponteiro. Compare a distância medida com o vão entre os ícones visíveis.
+F09	F09-06	Um segundo olhar no mapa de calor	Entregue a dois designers um par de gráficos de geração com os mesmos eixos. Peça a cada um que indique a maior região ausente. Salve as contagens brutas por faixa para distinguir divergências nos dados de divergências na apresentação.
+F10	F10-01	Um alvo que cresce no espaço vazio	Compare um raio de clique fixo com a seleção pela borda mais próxima. Insira um vizinho pequeno e repita dos dois lados da divisa. Conte as ativações acidentais ao clicar no espaço vazio.
+F10	F10-02	Distância e lado independentes	Coloque um oponente perto à esquerda e depois longe à esquerda. Troque de lado sem alterar a distância. Pergunte qual diferença o ouvinte identifica. Se o panorama estéreo só indicar o lado, ofereça uma pista de distância ajustável à parte.
+F10	F10-03	Andar e mirar ao mesmo tempo	Observe o deslocamento e a mira separadamente antes de combiná-los. Teste uma opção de assistência em uma das ações e registre toques acidentais no botão vizinho.
+F10	F10-04	Um analógico para andar e mirar	Mantenha o analógico para a frente e ative a mira. Faça um movimento na diagonal sem passar pelo centro. Registre o maior giro da câmera e o primeiro movimento ao sair da mira.
+F10	F10-05	Encurtar o quebra-cabeça sem perder a descoberta	Elimine uma transferência repetida e preserve a mesma descoberta. Compare o tamanho da solução, o tempo de busca e se quem joga pela primeira vez ainda se depara com a ideia.
+F10	F10-06	Ajuda na hora de agir	Compare uma apresentação inicial obrigatória com a ajuda ao lado da ação relevante. Veja se quem pulou a apresentação consegue achar a resposta depois sem mouse.
+F10	F10-07	O instante em que uma roda sai do chão	Teste um esquema de direção que use os dois eixos do analógico. Saia de uma rampa sem parar de virar e confira se fica claro qual comando controla a inclinação longitudinal no ar.
+F11	F11-01	Zwei Behälter sind schon verplant	Liste Anforderungen auf, die nur Gegenstände einer bestimmten Gruppe zulassen. Vergleiche ihre Zahl mit allen Exemplaren in diesen Behältern. Entferne ein Stück und finde die kleinste überlastete Gruppe.
+F11	F11-02	Bäume im Hintergrund	Ersetze einen fernen Baum durch eine vereinfachte Silhouette. Prüfe beim Gehen Parallaxe, Lücken und Schatten.
+F11	F11-03	Ein Modell von der Grundform bis zur Ausstattung	Beginne mit einer gut erkennbaren Strecke, einem Bahnsteig und einem Gebäude. Ergänze einige Masten oder Bäume und prüfe erneut die Spielansicht. Behalte Ergänzungen, die Orientierung geben und keine Wahl verdecken.
+F11	F11-04	Ein Schlag trifft mich zweimal	Erfasse Angriff, Figur, Körperteil und Zeitpunkt während eines Schadensimpulses. Kehre die Kandidatenreihenfolge um, ergänze einen zweiten Kollisionskörper und wiederhole nach einem Abbruch. Erhalte beabsichtigte Mehrfachtreffer.
+F11	F11-05	Beim Gehen flimmern die Bäume	Vergleiche flaches und geschichtetes Laub bei tatsächlicher Pixelhöhe. Gleiche die Alpha-Schwellwerte an, gehe einen kurzen Schwenk Bild für Bild durch und bewerte Flächendeckung im Stand und Änderungen zwischen Bildern getrennt.
+F11	F11-06	In einen anderen Schatten fahren	Beobachte die Räder bei der Fahrt aus der Sonne in den Schatten. Bleibt der Bodenkontakt erkennbar, wenn das Fahrzeug keinen deutlichen eigenen Sonnenschatten mehr wirft?
+F11	F11-07	Der Text springt zu früh weiter	Verfolge die längste Nachricht, das Scrollen, Überspringen und Fortsetzen im Spiel. Lass mich das Lesetempo mit den vorhandenen Eingaben steuern. Prüfe den Fokus nach dem Öffnen der Einstellungen, bei der Rückkehr und nach der letzten Zeile.
+F12	F12-01	Sobald ein Rad abhebt	Teste eine Lenkung, die beide Stickachsen nutzt. Lenke beim Sprung über eine Rampe weiter und prüfe, ob die Eingabe für die Längsneigung in der Luft eindeutig zugeordnet ist.
+F12	F12-02	Die Kamera fährt durch die Wand	Gehe in beide Richtungen um eine enge Ecke. Prüfe die vordere Schnittebene und den Rückweg der Kamera, sobald die Sicht frei ist.
+F12	F12-03	Jeden Einzelklang nur einmal starten	Plane einen kurzen Aufprall auf der Audiouhr und versuche, dieselbe Quelle erneut auszulösen. Verwende pro Ereignis eine neue Quelle und nutze die dekodierten Daten weiter. Teste verspätete Anfragen ausdrücklich.
+F13	F13-01	Couverture des pixels par le texte	Inclinez un panneau et suivez un trait fin quand sa largeur passe sous le pixel. Comparez le filtrage de texture au calcul analytique de la couverture des glyphes.
+F13	F13-02	Agrandir le texte dans l’espace disponible	Agrandissez un petit menu centré jusqu’à ce que l’option la plus longue passe sur deux lignes. Essayez une graisse plus forte et une autre police. Préservez la position de Retour, le choix courant et la description du réglage.
+F13	F13-03	Où dessiner une icône d’état ?	Dessinez une icône au-dessus du même personnage en mouvement à la résolution du monde puis à celle de l’interface. À chaque niveau de zoom, comparez son alignement avec le sprite et le reste du HUD.
+F13	F13-04	Les petits caractères sont flous	Capture la plus petite indication de touche en portrait et paysage à deux densités de pixels. Compare la rastérisation à taille d’affichage fixe. Montre les gains et les pertes de netteté. Vérifie que le texte tient après réaffectation.
+F13	F13-05	Pixel art, un pixel pour deux formes	À la taille de jeu, déplacez un seul pixel clair entre le contour et le remplissage. Comparez la forme des deux groupes de pixels avant de décider s’il faut garder cet éclat.
+F14	F14-01	Du pointage à la validation	Visez avec un dispositif de suivi du regard ou un pointeur de substitution. Confirmez avec une autre commande. Changez le focus entre les deux étapes et vérifiez que la même cible visible reçoit l’action une seule fois.
+F14	F14-02	Cible qui s’étend dans l’espace vide	Comparez un rayon de clic fixe à une sélection par le bord le plus proche. Ajoutez une petite cible voisine et répétez de part et d’autre de la limite. Comptez les activations involontaires dans le vide.
+F14	F14-03	Je reste bloqué dans le menu	Parcours les options uniquement à la manette. Rétablis le focus au retour, permets de reprendre avec un autre périphérique après une déconnexion et vérifie que fermer le menu ne déclenche aucune action en jeu.
+F14	F14-04	Menus intégrés au monde du jeu	Depuis l’écran titre, déplacez le focus avec les touches de direction jusqu’au sous-menu d’un terminal dans le décor. Fermez-le et revenez au jeu sans toucher au curseur ni déplacer le personnage.
+F14	F14-05	Focus au-dessus d’une scène animée	Ouvrez une boîte de confirmation sur une scène en mouvement. Vérifiez le focus sur des images claires et sombres, annulez à la manette et repérez de nouveau le focus.
+F14	F14-06	La rotation à la souris dépend de la fréquence d’images	Enregistre séparément les déplacements de la souris et les valeurs du stick. Reproduis une rotation à deux fréquences de rendu avec une image en retard. Vérifie l’angle total, le plus grand saut, les entrées pendant la pause et la première rotation au retour du focus.
+F14	F14-07	Garder un objet en vue	Marquez un détail sous le curseur. Passez à la caméra par-dessus l’épaule. À chaque étape, vérifiez quel objet masque le repère et où se retrouve le curseur.
+F15	F15-01	烟雾的体积感	让镜头环绕并穿过一缕从侧面照亮的烟雾。在相同不透明度下，对比平面贴片与能表现自遮挡的体积烟雾。
+F15	F15-02	高光盖住了动作	把最抢眼的材质拆成颜色、粗糙度、法线细节和反射分别检查。固定曝光，在游玩距离、动态画面和第二种灯光下展示差异。
+F15	F15-03	求解器的难度排序在哪里失灵	按求解器的计算代价给生成的谜题排序。把相邻的谜题配成对，按两种先后顺序交给玩家，再查看排序忽略了玩家做出的哪一个初步推断。
+F15	F15-04	标记盖住了角色	回放一次跳跃和急转，让路径标记避开角色和操作按钮。统计重叠、隐藏的帧数和突然移动的次数，展示最不自然的一次过渡。
+F15	F15-05	可重复的粒子爆发	改变网格形变前先固定粒子的随机种子。把各版本的相同帧对齐比较，再换几个种子检查是否出现难看的轮廓。
+F15	F15-06	物体悬在地面上	找一个悬空或陷地的道具，旋转一周，测量它与支撑面的有符号距离。调整阴影前先试贴合形状的支撑判定，展示误差最大的姿势。
+F16	F16-01	在高代价按钮外松开	在购买按钮上按下，移出区域再松开。分别遇到指针丢失、模态框打开和第二个触点时重试。确定操作在哪一步生效，验证取消或撤销路径确实可用。
+F16	F16-02	触控按钮挡住落点	调整触控布局，让下一个落点清晰可见。交换两根手指的按下顺序，测试触摸取消、跳跃中调整窗口大小，以及按住按钮恢复游戏。
+F16	F16-03	求解器的难度排序在哪里失灵	按求解器的计算代价给生成的谜题排序。把相邻的谜题配成对，按两种先后顺序交给玩家，再查看排序忽略了玩家做出的哪一个初步推断。
+F16	F16-04	按一次执行两次	按住按键，暂停或改键后再松开。分别统计游戏接受了几条指令、界面给了几次反馈。
+F16	F16-05	卡一下镜头就转过头	让游戏在绘制一帧前先执行三次逻辑更新，在间隔中瞄准。统计输入被应用了几次，记录实际执行动作时的方向，核对准星是否一致。
+F16	F16-06	改键后操作失灵	测试按键冲突、取消修改、重置和设备重连。同步更新实际的按键提示，确认菜单中的按键不会触发游戏里的动作。
+F17	F17-01	按鈕太早執行指令	在有破壞性的操作按鈕上按下，滑到外面才放開。記錄第一次無法復原的狀態變化。確實需要按下就生效的動作另外檢視。
+F17	F17-02	只用一個開關玩到底	讓主要流程只用一個按鈕就能完成，包含失敗、復原、更改設定和最後的畫面。測試長按與焦點中斷。說明模擬輸入測到了什麼，還有哪些地方需要真人驗證。
+F17	F17-03	補上操作中缺少的環節	針對一次購買失敗，分開追查輸入、遊戲狀態變化和回饋。先多提供一種下指令的方式，再多提供一種接收結果的管道。找出哪項改動讓玩家能再度獨立操作。
+F17	F17-04	碰到對手那一格的剪影	用相同速度回看兩個版本中揮出的肢體和受擊者的姿勢。各自標出剪影第一次看得出重心轉移的影格。
+F17	F17-05	觸控按鈕擋住落點	調整觸控配置，讓下一個落點清楚可見。交換兩根手指按下的先後順序，測試觸控取消、跳躍中調整視窗，以及按住按鈕解除暫停。
+F17	F17-06	讓玩家看得出下一次的方向	試著用一個按鈕交替執行兩個動作。在兩次按壓之間傳送、暫停、復原或撞牆。顯示下一次動作的方向，並訂明動作遭拒時是否也要輪替。
+F18	F18-01	方向與音量分開調	讓聽者留在原地，機械沿著軌道移動。先把聽起來的遠近調對，不再動音源，再評估警示聲和整片環境音合起來的音量比例。
+F18	F18-02	分辨週期性抖動和單次卡頓	用格線當背景，錄下同一段等速移動。比較反覆出現的步距不均、一次明顯停頓，以及操作後延遲才有反應的情形。分開追蹤模擬更新和畫面繪製。
+F18	F18-03	轉向時的鏡頭規則	靠近關卡邊界時突然折返，比較把角色放在畫面中央與沿行進方向預留視野兩種構圖。
+F18	F18-04	玩家沒要求的鏡頭移動	分別關閉鏡頭震動、傾斜和上下起伏，與固定視角比較瞄準和畫面辨識的情形。別漏掉強力攻擊結束後的過渡。
+F18	F18-05	鏡頭平移時精靈圖抖動	重現精靈圖抖動。挑一段腳掌在螢幕上應該靜止的畫面，比較世界座標各自取整和扣掉攝影機位置後再取整。測試負座標、慢速平移與視窗縮放。
+F18	F18-06	試探性的第一下點按	先把角色交給玩家，再解釋怎麼操作。比較點一下與按住兩種動畫，問玩家看完以後預期下一次觸碰會發生什麼。

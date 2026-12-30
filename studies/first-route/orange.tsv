@@ -1,0 +1,196 @@
+item	grade	reason
+R006	X	The camera test isolates sprite wobble during motion.
+R013	X	The light sweep diagnoses material response on metal.
+R016	X	Tree dimensions describe orchard structure and give no cue for berry maturity.
+R026	X	The wall test separates occlusion from reflected light.
+R068	D	Recognizing two state-specific shapes in grayscale tests whether a local cue distinguishes the states.
+R102	X	The moving light reveals errors in sprite shading.
+R109	X	The search exercise supplies no visual change or recognition check.
+R127	X	Cell ownership during a push concerns turn resolution.
+R134	X	Tracking a foot against a ledge checks alignment during a pan.
+R168	X	The leaf comparison checks shading and exported normals without distinguishing ripeness.
+R189	X	The tinted tile exposes texture bleeding between neighboring sprites.
+R191	X	The stripe reveals opacity loss during mask reduction.
+R011	X	The key budget controls how densely a motion is sampled.
+R034	D	Rebinding part of a simultaneous command and trying every context can expose a mode that ignores the new key.
+R044	P	The menu test stops at capturing or canceling a binding, before its use in the cabinet.
+R058	P	Removing devices reveals gaps in a one-handed setup without testing the cabinet binding.
+R069	X	The first-screen review covers navigation and layout without examining action bindings.
+R090	P	The one-handed route checks simultaneous input only after a stick swap.
+R094	P	Grip shifts measure reach on touchscreens and leave keyboard rebinding untested.
+R192	P	The input inventory can flag an extra launch control before any new key is assigned.
+R029	X	HUD and touch layouts are judged by navigation and aiming time.
+R036	X	Attack anticipation affects perceived responsiveness.
+R040	P	The overhead alignment test covers one character at different resolutions, leaving separate hit origins untested.
+R051	X	The dictation test addresses unintended shortcuts during text entry.
+R073	X	Swapping HUD elements measures confusion about screen layout.
+R081	X	Switch timing measures menu traversal and error recovery.
+R084	X	The rotating paddle tests collision detection around a pivot.
+R098	X	The scrolling test checks whether focused buttons remain clickable.
+R133	X	The type comparison addresses legibility and missing glyphs.
+R165	X	The camera diagram traces updates to a reflection texture.
+R173	X	Changing where water collects tests wet surface placement.
+R028	P	Tracking a marked object reveals occlusion during a camera switch, leaving the orbit near a wall untested.
+R075	X	The rotation test measures flicker in alpha coverage.
+R077	X	Weapon hit sampling addresses missed attacks and false hits.
+R087	X	Inverting aim tests input direction and assignment across modes without examining the camera path.
+R095	X	The planar contact comparison evaluates grazing collisions between rotating bodies.
+R113	X	The shutter test checks which frame a photo captures.
+R120	X	The propeller test diagnoses rotation lost between imported keyframes.
+R131	X	Pose anchors address gaps between a sprite and its prop.
+R144	P	The pivoted paddle models contact along an arc without testing how a camera retracts.
+R164	X	Redirecting a stride checks foot and knee stability.
+R194	X	Help placement concerns finding instructions without a mouse.
+R003	X	The muted warning test evaluates how players receive urgent information visually.
+R024	X	Comparing mesh silhouettes addresses transitions between detail levels.
+R037	X	Reordering match events tests the content of scripted reactions.
+R053	P	Skipping a long recording checks control timing without tracking which sounds stop.
+R059	X	Replaying network events tests duplicate impact effects during rollback.
+R070	X	The feedback comparison measures preferences and mistakes.
+R157	X	Frame timestamps reveal display latency and dropped frames.
+R178	X	Reading choices aloud checks whether dialogue honors the selected promise.
+R001	X	Releasing a canceled drag tests input ownership when a pause screen opens.
+R014	X	The message test concerns reading pace and focus restoration.
+R017	X	Per-leaf wind offsets address synchronized foliage movement.
+R085	X	The callback log identifies the pose and owner used to disable a weapon.
+R088	X	The marked points measure drift between a hand and a moving handle.
+R106	X	The cloth test tracks embroidery and highlights under deformation.
+R107	X	The switch route identifies dependencies on other inputs without checking pointer coordinates.
+R140	X	The oblique plane test addresses camera clipping and depth.
+R142	X	Event thresholds isolate duplicate or missing hits during animation blending.
+R147	X	Pixel pitch governs row addressing during texture readback, a separate issue from button hit testing.
+R154	X	The prop test measures collider separation from the floor.
+R159	X	Sprite anchors measure accessory drift across poses and scales.
+R170	X	Comparing aiming sensitivity at different fields of view concerns relative camera motion.
+R010	X	Human puzzle deductions are the subject of the ranking test.
+R022	X	The repeated route benchmarks the cost of a visual effect.
+R025	X	The jump and turn expose marker overlap with the character and controls.
+R030	X	Counting audio cues across playback boundaries tests footstep sound delivery.
+R049	X	The corner test concerns clearance for the character and camera.
+R056	X	Comparing frame intervals measures rendering performance.
+R062	X	The tap test resolves which overlapping object receives input.
+R083	X	The camera comparison measures how often a contacting hand is hidden.
+R115	X	The frame identifiers distinguish real frames from interpolated ones.
+R122	X	The first-use comparison investigates startup stalls.
+R148	X	The turning test measures mouse and stick response across frame rates.
+R156	X	Changing a starting square tests the puzzle routes available.
+R167	X	The transition review checks which hand-drawn details survive the animation process.
+R176	X	The first move controls when a tutorial lesson appears.
+R181	X	Changing simulation intervals tests jump integration without testing action completion after a tap.
+R195	P	Comparing taps and holds addresses the gesture only through player expectations.
+R012	P	Comparing landing and support can reveal drift without measuring the visible foot line.
+R027	X	The test examines momentum inherited at takeoff.
+R039	D	Measuring the gap between sole and support in platform coordinates exposes penetration at contact.
+R063	X	The adjacent frames identify velocity inherited when leaving a platform.
+R080	X	The rotating surface test concerns predicting when a tile returns to view.
+R119	D	Comparing visible contact with collision timing reveals whether the drawing reaches the board too early.
+R132	X	The submenu test checks focus restoration.
+R136	X	The turntable provides viewing angles for facial lighting.
+R146	X	The elbow comparison diagnoses animation compression near a joint.
+R183	X	Porting puzzle input tests discoverability on another device.
+R048	X	The one-button route checks whether a single input can complete the game.
+R052	X	The motion vectors diagnose temporal reconstruction artifacts.
+R061	X	Comparing heat maps distinguishes data gaps from presentation differences.
+R065	X	The frame review tests continuity of fine fluid detail.
+R076	X	The slider review covers nonvisual feedback and adjustment.
+R124	X	The cable test chooses a clear spot for a contextual prompt.
+R135	X	Varying delivery delays tests whether the game misses brief jump commands.
+R150	D	Overlaying touch rectangles and probing their corners exposes gaps between visible controls and active areas.
+R174	X	The resolution change measures reflection quality and rendering cost.
+R187	P	The small-screen test covers clipping and touch without checking corner placement across aspect ratios.
+R005	X	The crossing measures changes in the perceived direction of sound.
+R032	X	The mouse test examines turning consistency across frame rates.
+R035	X	Shortening a solution tests whether a puzzle discovery survives.
+R045	X	The reload test concerns puzzle history and undo.
+R047	X	The terrain comparison measures silhouette and walkable surface errors.
+R054	P	The diagonal input test covers aim transitions without measuring a side step against the current heading.
+R055	X	Device identifiers trace which press corresponds to each release.
+R078	X	The search exercise supplies no movement or heading check.
+R103	X	The click radius comparison measures accidental target selection.
+R105	X	Varying the approach to a ledge tests when automatic traversal triggers.
+R114	X	The help comparison checks whether players can find instructions later.
+R126	X	The ramp test checks which axis controls airborne vehicle pitch.
+R155	P	Observing movement and aim separately helps isolate their interaction without checking the angle between them.
+R160	X	The listening test separates perceived distance from stereo direction.
+R004	X	The container count detects an inventory allocation conflict.
+R009	X	Skipping empty regions tests ray marching at a cloud boundary.
+R015	X	Reusing a character exposes stale state left on a pooled object.
+R018	X	The ray comparison measures target detection behind cover.
+R057	P	Frame-by-frame foliage coverage measures flicker during a pan, leaving distance transitions untested.
+R079	X	The damage log identifies duplicate hits on one character.
+R096	X	The wheel test judges ground contact as a vehicle enters shade.
+R099	P	The simplified tree trial checks gaps and parallax at a distance without following a crown through the switch.
+R139	X	The message test concerns reading pace and focus after navigation.
+R143	X	Adding trees to a scene tests their value as landmarks.
+R162	X	The wall test concerns line of sight for an observer.
+R166	X	The grading comparison isolates changes in highlights.
+R172	X	The rotating part tests how efficiently collision checks can exclude poses.
+R050	X	Facial expression tracking addresses feature loss during gestures.
+R064	X	Reusing decoded audio tests the lifetime of a sound source.
+R082	X	Measuring camera overshoot after a reversal addresses damping and supplies no test of seat motion under head tracking.
+R093	X	The headset comparison checks room seams in each eye.
+R118	X	The corner test diagnoses wall clipping and camera recovery.
+R161	X	The ramp test concerns control assignment for vehicle pitch.
+R007	X	The filtering comparison targets specular highlights on polished geometry.
+R023	D	Comparing rasterization across pixel densities reveals blur while rebinding exercises a changing label.
+R041	P	The actual-size type comparison addresses small-letter legibility through spacing and word recognition.
+R067	D	Tracking a narrow glyph stroke under two rendering methods reveals where filtering softens letter edges.
+R074	X	Enlarging a menu tests wrapping and retention of navigation elements.
+R089	X	Moving the camera and object separately isolates motion blur.
+R117	X	The blurred screenshot tests visual hierarchy and expected actions.
+R125	X	Moving a highlight pixel by hand tests the shape of a drawn sprite.
+R153	X	The corner pixel identifies errors in object picking.
+R186	P	The resolution comparison suggests a rendering choice whose only stated measure is icon alignment.
+R002	X	Following the cursor during a camera switch checks object visibility.
+R019	X	The focus interruption tests whether a sprint toggle resumes correctly.
+R066	X	Expanding pointer targets tests accidental activation in space where pointer input should be ignored.
+R071	X	The moving bar exposes stale samples during image reprojection.
+R097	P	The menu route tests gamepad focus recovery only on return or reconnection.
+R100	X	The focus check measures the first camera rotation after a pause.
+R116	P	Finding the highlight after cancellation checks visibility without testing the next navigation input.
+R123	X	The one-switch playthrough examines completion with a restricted input set.
+R138	P	The keyboard route exercises focus in nested menus with no pointer interruption.
+R145	X	Matching touch releases to presses tests device event ownership.
+R163	P	Changing focus tests whether confirmation reaches one target once, leaving the next directional input untested.
+R193	X	The interruption test concerns the transition between two haptic effects.
+R020	X	Preserving alpha coverage across mip levels concerns the survival of fine foliage.
+R021	X	Material isolation diagnoses highlights competing with visible action.
+R038	X	Changing water depth coloration tests visibility of a submerged target and leaves surface draw order untouched.
+R091	X	Moving a route marker avoids overlaps with characters and buttons.
+R128	X	Comparing puzzle rankings with human deductions addresses difficulty.
+R130	X	Fixing the random seed isolates particle shape changes under mesh deformation.
+R137	X	The warning test resolves competing text and controls on small screens.
+R149	X	Changing the owner of a particle loop tests emission timing.
+R158	X	The smoke comparison evaluates self-occlusion inside a volume.
+R169	X	The signed distance measurement diagnoses physical gaps between a prop and its support.
+R031	X	The lighting and text checks address HUD readability.
+R033	X	The binding test concerns conflicts, resets and device reconnection.
+R046	X	The update comparison detects repeated aim input during a rendering stall.
+R108	X	Timing touch layouts and HUD variants measures navigation and aiming performance.
+R112	P	Adding a second touch tests interference through purchase cancellation, leaving the held drag untested.
+R121	X	The release is part of an animated hand grip.
+R152	X	The command count tests duplicate keyboard actions after a pause or rebind.
+R177	X	The solver comparison concerns human puzzle difficulty.
+R182	P	Reversing touch order probes input ownership without checking movement after the second finger lifts.
+R188	X	Counting throws after a pause tests a sequential tap gesture.
+R060	X	The touch layout test concerns landing visibility and simultaneous input.
+R072	X	The one-button route tests access to game actions with a single switch.
+R110	X	The purchase exercise traces command entry and feedback after a failed transaction.
+R141	P	The missing-glyph check covers only the body font, leaving the dialog labels unexamined.
+R151	X	Releasing outside a destructive button tests when the action takes effect.
+R171	X	Changing button prominence tests visual hierarchy and spacing without examining the missing characters.
+R175	X	The silhouette comparison identifies when an attack visibly transfers weight.
+R180	X	The alternating button test communicates the direction of the next action.
+R008	X	The reversal compares camera framing near a level boundary.
+R042	X	Camera volume sweeps address view clipping and recovery distance.
+R043	P	Measuring drift at different update rates tests contact stability only on a moving support.
+R086	X	The panning test isolates sprite alignment after display scaling.
+R092	X	The listener test separates perceived sound distance from the overall mix.
+R101	P	Separating simulation and drawing can locate periodic jitter during travel without testing wall pressure.
+R104	X	The rounding comparison targets pixel wobble caused by camera movement.
+R111	X	The marked points measure alignment between an animated hand and a handle.
+R129	X	The frame comparison measures foliage flicker during a camera pan.
+R179	P	Tracking cloth penetration and jitter offers contact measures without testing movement along a wall.
+R184	X	The wall encounter tests whether a rejected command advances a one-button action cycle.
+R185	X	Disabling camera effects tests unwanted view motion and aiming clarity.
+R190	X	The tap comparison asks what players expect from a gesture.

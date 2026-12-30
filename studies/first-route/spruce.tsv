@@ -1,0 +1,196 @@
+item	grade	reason
+R008	X	Comparing camera framing during a turn reveals how much of the level is visible ahead.
+R042	X	The sweep measures camera clipping and recovery distance while leaving character movement untested.
+R043	P	Relative drift at different update rates can reveal unstable support, leaving sliding under sustained wall pressure to test separately.
+R086	X	Tracking sprite alignment after a camera pan tests display scaling and leaves wall collisions unexamined.
+R092	X	The sound balance of a moving machine gives no evidence about character contact.
+R101	P	Separating simulation from rendering can locate the source of jitter, though the trial omits sustained pressure against a wall.
+R104	X	Comparing rounding methods during a camera pan targets pixel placement and never exercises the collision response.
+R111	X	Treating any separation between fixed contact points as a grip error would flag legitimate sliding along a wall.
+R129	X	Frame-to-frame changes in foliage coverage diagnose visual flicker in the leaves.
+R179	P	Cloth contacts offer useful measures of jitter and penetration without establishing whether movement along a wall stays free.
+R184	X	The wall hit interrupts a button sequence to reveal which command comes next.
+R185	X	Disabling camera effects tests aiming and visibility without exercising wall contact.
+R190	X	Asking players to predict a tap or hold reveals their expectations about the controls.
+R060	X	Touch layout and input cancellation give no evidence about the text on either dialog button.
+R072	X	Completing a flow with one switch tests input access even when the labels remain unreadable.
+R110	X	Alternative feedback for a failed purchase leaves the missing characters on the confirmation buttons unresolved.
+R141	P	Checking body text for missing glyphs could reveal incomplete character coverage while missing a separate font used by the dialog buttons.
+R151	X	A drag outside a button can cancel the action correctly even if its label remains unreadable.
+R171	X	Changing visual emphasis and spacing can draw attention to a button whose label still consists of boxes.
+R175	X	Combat silhouettes reveal the timing of a weight shift and give no evidence about dialog text.
+R180	X	Showing the next direction of an alternating action leaves the two confirmation labels unexamined.
+R031	X	HUD legibility in sunlight gives no evidence about the lifetime of a held touch.
+R033	X	Rebinding conflicts and device reconnection do not exercise two fingers sharing a touchscreen.
+R046	P	Recording the direction at execution could reveal stale steering, though the timing trial omits the second finger’s release.
+R108	X	Timed layout comparisons measure ease of navigation and aiming without isolating a dropped touch.
+R112	P	Adding a second touch exercises overlapping input without checking whether the first drag remains live after the second finger lifts.
+R121	X	Hand placement and release in a carrying animation have no bearing on touch handling.
+R152	P	Counting accepted commands separately from feedback helps detect a duplicate horn signal while leaving steering continuity untested.
+R177	X	Puzzle rankings give no information about concurrent touch input.
+R182	P	Changing touch order and testing cancellation can expose input conflicts, though steering could still freeze after one finger lifts.
+R188	X	Counting throws across a pause tests a sequence of separate taps with no concurrent drag.
+R020	X	Preserving leaf coverage across mip levels addresses disappearing texture details and leaves draw order untouched.
+R021	X	Isolating material highlights tests visual distraction without checking which surface hides the particles.
+R038	X	Varying the visibility of submerged objects leaves the rendering of particles above a translucent surface unexamined.
+R091	X	Moving a route marker away from the character tests screen placement and supplies no depth check.
+R128	X	Comparing puzzle difficulty estimates does not address particle visibility.
+R130	X	Matching particle silhouettes across random seeds leaves the bridge and pillar out of the visibility test.
+R137	X	Keeping overlapping warnings readable tests text layout on small screens.
+R149	X	Emitter timing can change the start of a particle loop without exposing any error in occlusion.
+R158	X	Smoke obscuring itself gives no evidence about how other translucent and solid objects affect particle visibility.
+R169	X	Measuring whether a prop rests on the ground would treat the fireflies’ intended height as a placement error.
+R002	X	Following a cursor through a camera transition checks world visibility and gives no evidence about menu selection.
+R019	X	Resuming a sprint after focus loss tests held gameplay actions without involving a selected menu entry.
+R066	X	Extending pointer targets into empty space could cause accidental selection in a menu intended for keyboard and gamepad use.
+R071	X	Reprojected letters behind a moving bar test image reconstruction and have no bearing on navigation.
+R097	P	Restoring focus and resuming gamepad navigation exercise selection recovery without reproducing the stray click that breaks it.
+R100	X	Mouse and stick rotation angles measure camera control after focus returns.
+R116	P	Locating focus after dialog cancellation checks visible recovery while leaving responsiveness after an empty click untested.
+R123	P	Interrupting focus in a single-switch flow tests recovery without checking which option the next directional input selects.
+R138	P	Arrow-key navigation establishes that focus can move, though leaving the pointer untouched skips the failure trigger.
+R145	X	Matching touch releases to actions tests pointer identity without tracking keyboard or gamepad selection.
+R163	P	Confirming a target once after a focus change tests action routing without checking navigation after an empty click.
+R193	X	Vibration patterns provide no test of selection persistence.
+R007	X	Filtering highlights on a polished surface addresses a material artifact and leaves text rendering untouched.
+R023	D	Comparing small text rasterization across pixel densities at a fixed display size reveals sharpness changes in a label that can be updated.
+R041	P	Comparing letterforms at actual size helps isolate font design issues while leaving rasterization and scaling untested.
+R067	P	Tracking a fine glyph stroke under two filtering methods tests edge softness on a tilted surface, leaving dialogue scaling unexamined.
+R074	X	Reflowing a larger menu checks space and navigation without evaluating the edges of small glyphs.
+R089	X	Moving the camera and an object separately isolates motion blur in a scene.
+R117	X	Deliberately blurring a screenshot tests visual hierarchy and supplies no evidence about glyph rendering.
+R125	X	Moving a highlight by hand changes a piece of pixel artwork and offers no way to test editable lettering.
+R153	X	Comparing selection IDs at a corner pixel tests picking accuracy.
+R186	P	Comparing world and interface resolutions across zoom levels can reveal a scaling mismatch without testing glyph sharpness.
+R050	X	Detecting facial tracking dropouts during expressions gives no evidence about head motion relative to a moving seat.
+R064	X	Audio source reuse tests sound scheduling and cannot establish how seat motion reaches the camera.
+R082	X	Overshoot and settling time measure camera damping without ever combining seat motion with a tracked head pose.
+R093	X	Stereo seam checks evaluate how room geometry appears to each eye.
+R118	X	Checking the near plane around a corner addresses wall clipping and camera clearance.
+R161	X	Assigning airborne pitch to a stick axis concerns vehicle handling during a jump.
+R004	X	Counting compatible items in containers addresses allocation constraints and leaves tree rendering untouched.
+R009	X	Changing how a ray traverses clouds tests volume sampling during camera motion.
+R015	X	Checking for stale effects on a reused character does not exercise distance-dependent changes in tree shape.
+R018	X	An observer’s detection alerts can change under partial cover even when the visible tree keeps the same shape.
+R057	P	Frame-by-frame foliage coverage can reveal density changes during a pan that never crosses the distance where a crown changes width.
+R079	X	Recording damage events across collision bodies tests duplicate hits.
+R096	X	Wheel contact in changing shade gives no information about the shape of a tree crown.
+R099	P	Checking a simplified distant tree for gaps and parallax leaves the change in crown width between representations unmeasured.
+R139	X	Dialogue pacing and focus recovery do not involve any change in scene geometry.
+R143	X	Adding trees to aid orientation tests the usefulness of scenery and leaves abrupt changes in existing trees unexamined.
+R162	X	An observer’s ability to see through a wall tests blocked sight lines.
+R166	X	Highlight changes under color grading reveal tonal differences without testing tree outlines.
+R172	X	Counting excluded poses near an obstacle measures collision detection efficiency.
+R005	X	Counting changes in sound paths at two openings addresses acoustic direction.
+R032	X	Measuring mouse rotation at different frame rates leaves the relationship between facing and sideways displacement untested.
+R035	X	Shortening a puzzle solution tests whether players still discover a strategy.
+R045	X	Preserving puzzle history across a reload gives no evidence about movement direction.
+R047	X	Comparing terrain meshes measures surface and horizon errors.
+R054	X	The first movement after leaving aim mode gives no evidence about a side step taken while the robot keeps aiming.
+R055	X	Matching device releases to user actions checks input identity without measuring a movement vector.
+R078	X	Refining a search query gives the reader no test of the robot’s direction.
+R103	X	Expanding click targets measures accidental activation near empty space.
+R105	X	Approaching a ledge at different angles tests automatic traversal and leaves the aim direction out of the decision.
+R114	X	Comparing help formats tests whether players can find an explanation of a control.
+R126	X	Assigning a stick axis to airborne pitch addresses vehicle steering during a jump.
+R155	P	Observing movement and aim together can expose interference without establishing whether the displacement is perpendicular to aim.
+R160	X	Changing an opponent’s position tests how a listener perceives stereo direction and distance.
+R048	X	Completing the game with one button can bypass both misplaced controls.
+R052	X	Inspecting motion vectors and image history tests reconstruction artifacts on a moving character.
+R061	X	Comparing heatmaps tests whether designers interpret the same data consistently.
+R065	X	Tracking fine fluid details across frames tests simulation continuity.
+R076	X	Checking a slider’s announced value and adjustment limits leaves the location of the touch areas untested.
+R124	X	Keeping a prompt clear of a cable tests placement against scenery and leaves control anchoring and touch response unexamined.
+R135	X	Varying the timing of jump inputs could miss a touch zone left at its old coordinates.
+R150	D	Overlaying touch rectangles on a phone screenshot and probing their corners directly exposes a mismatch between visible controls and active areas.
+R174	X	Changing reflection resolution tests GPU cost and image quality.
+R187	P	Testing touch after a constrained layout change checks usability without exercising both lower corners on an extra-wide screen.
+R012	P	Support and drift checks can reveal contact errors while leaving the gap between the visible paws and board edge unmeasured.
+R027	X	Launch speed and takeoff posture concern momentum when leaving a moving platform.
+R039	D	Marking the sole and the support point and measuring their separation in platform coordinates directly reveals a foot below the surface.
+R063	X	Comparing inherited velocity across takeoff leaves the resting foot position unexamined.
+R080	X	Tracking tiles hidden by rotation tests the player’s ability to predict where scenery will reappear.
+R119	D	Comparing first visible contact with collision detection reveals whether the paws reach the board before the game registers the landing.
+R132	X	Restoring submenu focus after cancellation gives no evidence about landing geometry.
+R136	X	Relighting faces on a turntable evaluates lighting from different viewpoints.
+R146	X	Examining elbow deformation between keyframes addresses joint shape without comparing the character to a support surface.
+R183	X	Porting puzzle controls to a keyboard tests how players discover actions on a new device.
+R010	X	Ranking puzzles by solver cost gives no evidence about how a walking animation progresses.
+R022	X	Comparing GPU costs can identify a slow effect while leaving the walk stalled on every key release.
+R025	X	Counting frames hidden by a destination marker tests visual obstruction during movement.
+R030	X	Counting audible footfalls during a hitch can succeed even when releasing a key stops the walk halfway.
+R049	X	Clearance around a narrow corner tests collision geometry and camera placement.
+R056	X	Measuring frame intervals on successive runs tests performance without checking progress after key release.
+R062	X	Recording which object a tap selects tests target selection.
+R083	X	Counting frames with an obscured hand measures how a camera angle affects pose visibility.
+R115	X	Separating rendered and interpolated frames measures display cadence without identifying the four walking poses.
+R122	X	Tracing a first-use stall tests startup work and misses a stop triggered by every release.
+R148	X	Checking rotation angles across frame rates addresses continuous aiming input.
+R156	X	Moving a puzzle piece and replaying a solution tests route availability.
+R167	X	Inspecting artwork during fast transitions tests which details survive animation and leaves step completion unexamined.
+R176	X	Unlocking lessons in sequence changes tutorial progression.
+R181	X	Varying the simulation interval during a jump tests physics accuracy and never exercises an early release during a walk.
+R195	P	Comparing tap and hold animations can expose a difference on release, though player expectations alone leave pose count and landing position unchecked.
+R001	X	Cancelling a drag when a menu opens tests input ownership and leaves the pointer coordinates unchecked.
+R014	X	Following reading speed and focus through a dialogue sequence never compares a button’s location with the pointer.
+R017	X	Offsetting wind motion across leaves addresses synchronized foliage animation.
+R085	X	Recording the owner and pose used by an animation callback tests event timing.
+R088	X	Tracking a hand on a rotating grip measures separation during animation without exercising screen input.
+R106	X	Following seams and highlights on stretched cloth tests material appearance.
+R107	X	A single-switch route can identify where a pointer is required while bypassing the faulty hover mapping entirely.
+R140	X	Measuring distance to an oblique clipping plane tests camera geometry.
+R142	X	Counting strike notifications during a crossfade identifies lost or duplicate animation events.
+R147	X	Inspecting row pitch and endpoint columns diagnoses texture readback errors without mapping a screen position to a button.
+R154	X	Measuring prop height above a floor tests physical support.
+R159	X	Both sprites could align at each scale while a pointer still activates the wrong button.
+R170	X	Tuning sensitivity at different fields of view changes aiming speed and leaves menu hit testing untouched.
+R003	X	A muted warning tests visual communication and gives no evidence that rain survives a line change.
+R024	X	Comparing mesh outlines along a camera path concerns geometry at different distances.
+R037	X	Reordering events tests whether written reactions suit the game state and leaves playing sounds unexamined.
+R053	P	Skipping a long recording can reveal a delay in regaining control while leaving the outgoing cue and background rain unexamined.
+R059	X	Checking for repeated impacts during network replay addresses duplicate triggers and leaves active dialogue cues untouched.
+R070	X	Comparing preferences and mistakes under different feedback conditions does not track which sound ends on advance.
+R157	X	Timing displayed frames measures visual latency and dropped frames.
+R178	X	Reading a choice and its spoken response aloud checks whether their meanings agree.
+R028	P	Identifying what hides a marked object during a camera change helps diagnose head occlusion without testing a downward orbit near a wall.
+R075	X	Comparing alpha thresholds during rotation tests coverage and flicker in foliage.
+R077	X	Counting missed and false weapon hits evaluates combat contact during a swing.
+R087	X	Vertical input can have the correct sign in every mode while the camera still rotates about the wrong point.
+R095	X	Comparing contact reports for two rotating planar shapes leaves the camera path and its distance from the wall unspecified.
+R113	X	Checking which frame a shutter saves tests capture timing.
+R120	X	Comparing propeller angles after import tests animation interpolation.
+R131	X	Tracking a prop attached to sprite poses tests visual attachment without moving a viewpoint around the character.
+R144	P	Sweeping about a fixed pivot offers an analogy for clearance along an arc, leaving visibility and camera recovery untested.
+R164	X	Checking knee and foot alignment while turning assesses a character’s gait.
+R194	X	Finding help without a mouse tests access to instructions.
+R029	X	Timing navigation and aiming under different HUD layouts leaves the origin of each damage number unexamined.
+R036	X	Changing attack anticipation tests how quickly players recognize an action.
+R040	P	An overhead icon provides a reference for alignment, though one icon at several zoom levels cannot reveal labels sharing a single origin.
+R051	X	Disabling character shortcuts during dictation tests accidental commands from text input.
+R073	X	Swapping HUD positions tests player confusion about layout.
+R081	X	Measuring switch activations and search time tests menu navigation efficiency.
+R084	X	Comparing collision sweeps for a rotating paddle never checks whether a position track overwrites an instance’s starting point.
+R098	X	Clicking focused buttons after scrolling tests whether a header obstructs interaction.
+R133	X	Checking typefaces for repeated digits and missing glyphs addresses legibility without testing where labels appear.
+R165	X	Tracing which camera supplies a reflection texture tests render updates.
+R173	X	Changing where water can collect examines surface placement on terrain.
+R011	X	The key budget concerns animation samples and reconstruction error.
+R034	D	Rebinding one part of a simultaneous command and testing its independent use across contexts can expose stale mappings or movement conflicts.
+R044	P	Identifying which event saves a binding helps test menu capture without checking the cabinet’s response to the new key.
+R058	P	Removing extra devices can reveal commands missing from a one-handed setup without testing whether the cabinet honors a saved binding.
+R069	X	Testing one-handed navigation on the first screen can miss a command available only inside the cabinet.
+R090	P	Using simultaneous controls one-handed after a stick swap checks reach in play while leaving the launch key unexamined.
+R094	P	Grip changes provide a measure of reach, though the screen trial leaves keyboard rebinding and cabinet input handling untested.
+R192	P	An input inventory can pinpoint where an extra key becomes necessary without testing whether the cabinet accepts a replacement.
+R006	X	Comparing pixel rounding during a pan tests sprite stability and leaves the two ripeness states visually unchanged.
+R013	X	Sweeping a light over metal tests material appearance without distinguishing fruit states.
+R016	X	Measuring tree structure gives no indication of which bushes a player can identify as ripe.
+R026	X	Checking bounced light near a wall tests indirect illumination.
+R068	D	Changing a local shape with state and testing recognition without color directly checks whether a player can distinguish two states independently of hue.
+R102	X	Comparing lighting maps on a sprite addresses shading as a light moves.
+R109	X	Searching for a mechanism in another language supplies no observable test of berry recognition.
+R127	X	Checking ownership of a grid cell tests movement rules.
+R134	X	Comparing foot and ledge positions after scaling tests sprite alignment.
+R168	X	Changing leaf size and normals tests canopy lighting without checking ripeness recognition.
+R189	X	Tinting a neighboring tile diagnoses texture bleed without comparing the two intended fruit states.
+R191	X	Measuring edge opacity after mask reduction tests sampling accuracy without asking whether players can tell bushes apart.

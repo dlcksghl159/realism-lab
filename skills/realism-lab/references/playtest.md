@@ -18,6 +18,8 @@ Choose the reading edition with `--edition`. Use `en`, `ko`, `ja`, `zh-Hans`, `z
 
 When the list is empty, try a shorter verb or an English term. `--partial` can additionally return up to four notes with overlapping characters, labeled with the shared fragments. Read the action in the note. A sliding foot can bring up waves. Never use these matches as evidence of relevance. With no Python, search the [translated tables](editions/ko.tsv) in `references/editions` and look up the ID in the original file. The local guide is `references/<guide>.md`. Each `related` example explores a nearby technique. It may use a different engine or omit the problem entirely.
 
+An optional [Node 22 search](../scripts/start.mjs) also looks in guide summaries, prompts and short tests. Try `node scripts/start.mjs --edition ko "스틱 하나"`. Compare each suggested change and observation with the intended action. In [an independent set of paired phrases](https://github.com/dlcksghl159/realism-lab/tree/main/studies/first-route/), both readers rejected 13 of the 18 first positions as off target. If you cannot defend the match, follow the [symptom](diagnosis.md) into the guide and state the [missing check](scouting.md#check-whether-the-gap-is-in-the-search).
+
 A note is our test proposal. Cite the linked source and the scope actually reviewed if you use its ideas. An abstract supplies a lead. A selected caption segment can be mistranscribed. Treat a studio report as a description of that production. Read the relevant material before extending a claim. Keep notes, published observations and measurements in this project separate.
 
 ## Locate the first disagreement

@@ -23,6 +23,7 @@ CHECKS = (
     "studies/view-swap/check.py",
     "studies/clock-routes/check.py",
     "studies/ime-field/check.py",
+    "studies/first-route/check.py",
     "studies/threshold/sources/check.py",
     "studies/threshold/verify_camera.py",
     "studies/threshold/engine/check.py",

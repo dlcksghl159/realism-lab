@@ -1,0 +1,307 @@
+query	method	case	rank1	rank2	rank3	grades
+terms	notes	F01	-	-	-	-
+terms	notes	F02	-	-	-	-
+terms	notes	F03	-	-	-	-
+terms	notes	F04	-	-	-	-
+terms	notes	F05	-	-	-	-
+terms	notes	F06	-	-	-	-
+terms	notes	F07	-	-	-	-
+terms	notes	F08	-	-	-	-
+terms	notes	F09	-	-	-	-
+terms	notes	F10	-	-	-	-
+terms	notes	F11	-	-	-	-
+terms	notes	F12	-	-	-	-
+terms	notes	F13	-	-	-	-
+terms	notes	F14	-	-	-	-
+terms	notes	F15	-	-	-	-
+terms	notes	F16	-	-	-	-
+terms	notes	F17	-	-	-	-
+terms	notes	F18	-	-	-	-
+terms	prompts	F01	-	-	-	-
+terms	prompts	F02	-	-	-	-
+terms	prompts	F03	-	-	-	-
+terms	prompts	F04	-	-	-	-
+terms	prompts	F05	-	-	-	-
+terms	prompts	F06	-	-	-	-
+terms	prompts	F07	-	-	-	-
+terms	prompts	F08	-	-	-	-
+terms	prompts	F09	-	-	-	-
+terms	prompts	F10	-	-	-	-
+terms	prompts	F11	-	-	-	-
+terms	prompts	F12	-	-	-	-
+terms	prompts	F13	-	-	-	-
+terms	prompts	F14	-	-	-	-
+terms	prompts	F15	-	-	-	-
+terms	prompts	F16	-	-	-	-
+terms	prompts	F17	-	-	-	-
+terms	prompts	F18	-	-	-	-
+terms	candidate	F01	R189	R134	R068	XX XX DD
+terms	candidate	F02	R094	R034	R090	PP DD PP
+terms	candidate	F03	R073	R173	R084	XX XX XX
+terms	candidate	F04	R075	R120	R113	XX XX XX
+terms	candidate	F05	R037	R053	R178	XX PP XX
+terms	candidate	F06	R085	R017	R140	XX XX XX
+terms	candidate	F07	R148	R181	R115	XX XX XX
+terms	candidate	F08	R146	R039	R012	XX DD PP
+terms	candidate	F09	R174	R065	R052	XX XX XX
+terms	candidate	F10	R114	R103	R054	XX XX PX
+terms	candidate	F11	R057	R099	R143	PP PP XX
+terms	candidate	F12	-	-	-	-
+terms	candidate	F13	R023	R067	R074	DD DP XX
+terms	candidate	F14	R100	R066	R163	XX XX PP
+terms	candidate	F15	R158	R128	R130	XX XX XX
+terms	candidate	F16	R033	R177	R182	XX XX PP
+terms	candidate	F17	R110	R060	R151	XX XX XX
+terms	candidate	F18	R101	R185	R104	PP XX XX
+terms	without	F01	R134	R068	R006	XX DD XX
+terms	without	F02	R094	R034	R090	PP DD PP
+terms	without	F03	R073	R173	R084	XX XX XX
+terms	without	F04	R075	R113	R077	XX XX XX
+terms	without	F05	R037	R053	R178	XX PP XX
+terms	without	F06	R085	R017	R140	XX XX XX
+terms	without	F07	R148	R181	R115	XX XX XX
+terms	without	F08	R012	R063	R027	PP XX XX
+terms	without	F09	R174	R065	R052	XX XX XX
+terms	without	F10	R114	R103	R155	XX XX PP
+terms	without	F11	R057	R099	R143	PP PP XX
+terms	without	F12	-	-	-	-
+terms	without	F13	R023	R067	R074	DD DP XX
+terms	without	F14	R100	R066	R163	XX XX PP
+terms	without	F15	R158	R128	R130	XX XX XX
+terms	without	F16	R033	R177	R182	XX XX PP
+terms	without	F17	R110	R060	R151	XX XX XX
+terms	without	F18	R101	R185	R104	PP XX XX
+question	notes	F01	-	-	-	-
+question	notes	F02	-	-	-	-
+question	notes	F03	-	-	-	-
+question	notes	F04	-	-	-	-
+question	notes	F05	-	-	-	-
+question	notes	F06	-	-	-	-
+question	notes	F07	-	-	-	-
+question	notes	F08	-	-	-	-
+question	notes	F09	-	-	-	-
+question	notes	F10	-	-	-	-
+question	notes	F11	-	-	-	-
+question	notes	F12	-	-	-	-
+question	notes	F13	-	-	-	-
+question	notes	F14	-	-	-	-
+question	notes	F15	-	-	-	-
+question	notes	F16	-	-	-	-
+question	notes	F17	-	-	-	-
+question	notes	F18	-	-	-	-
+question	prompts	F01	-	-	-	-
+question	prompts	F02	-	-	-	-
+question	prompts	F03	-	-	-	-
+question	prompts	F04	-	-	-	-
+question	prompts	F05	-	-	-	-
+question	prompts	F06	-	-	-	-
+question	prompts	F07	-	-	-	-
+question	prompts	F08	-	-	-	-
+question	prompts	F09	-	-	-	-
+question	prompts	F10	-	-	-	-
+question	prompts	F11	-	-	-	-
+question	prompts	F12	-	-	-	-
+question	prompts	F13	-	-	-	-
+question	prompts	F14	-	-	-	-
+question	prompts	F15	-	-	-	-
+question	prompts	F16	-	-	-	-
+question	prompts	F17	-	-	-	-
+question	prompts	F18	-	-	-	-
+question	candidate	F01	R109	R016	R013	XX XX XX
+question	candidate	F02	R090	R058	R192	PP PP PP
+question	candidate	F03	R036	R040	R098	XX PP XX
+question	candidate	F04	R028	R087	R194	PP XX XX
+question	candidate	F05	R003	R053	R024	XX PP XX
+question	candidate	F06	R107	R014	R001	XX XX XX
+question	candidate	F07	R176	R062	R195	XX XX PP
+question	candidate	F08	R132	R080	R119	XX XX DD
+question	candidate	F09	R150	R076	R061	DD XX XX
+question	candidate	F10	R160	R126	R035	XX XX XX
+question	candidate	F11	R079	R004	R096	XX XX XX
+question	candidate	F12	R161	R064	R118	XX XX XX
+question	candidate	F13	R023	R125	R186	DD XX PP
+question	candidate	F14	R002	R138	R097	XX PP PP
+question	candidate	F15	R091	R169	R021	XX XX XX
+question	candidate	F16	R046	R152	R112	XP XP PP
+question	candidate	F17	R180	R175	R072	XX XX XX
+question	candidate	F18	R008	R092	R190	XX XX XX
+question	without	F01	R016	R013	R168	XX XX XX
+question	without	F02	R090	R058	R192	PP PP PP
+question	without	F03	R036	R040	R098	XX PP XX
+question	without	F04	R087	R194	R131	XX XX XX
+question	without	F05	R003	R053	R024	XX PP XX
+question	without	F06	R107	R014	R001	XX XX XX
+question	without	F07	R176	R062	R195	XX XX PP
+question	without	F08	R132	R080	R119	XX XX DD
+question	without	F09	R150	R076	R061	DD XX XX
+question	without	F10	R160	R126	R035	XX XX XX
+question	without	F11	R079	R004	R139	XX XX XX
+question	without	F12	R161	R064	R118	XX XX XX
+question	without	F13	R023	R125	R186	DD XX PP
+question	without	F14	R138	R097	R116	PP PP PP
+question	without	F15	R091	R021	R169	XX XX XX
+question	without	F16	R046	R152	R112	XP XP PP
+question	without	F17	R180	R175	R072	XX XX XX
+question	without	F18	R008	R092	R190	XX XX XX
+left	notes	F01	R068	-	-	DD
+left	notes	F02	R094	R090	R058	PP PP PP
+left	notes	F03	-	-	-	-
+left	notes	F04	R075	-	-	XX
+left	notes	F05	-	-	-	-
+left	notes	F06	-	-	-	-
+left	notes	F07	-	-	-	-
+left	notes	F08	-	-	-	-
+left	notes	F09	-	-	-	-
+left	notes	F10	-	-	-	-
+left	notes	F11	-	-	-	-
+left	notes	F12	-	-	-	-
+left	notes	F13	-	-	-	-
+left	notes	F14	R019	-	-	XX
+left	notes	F15	-	-	-	-
+left	notes	F16	-	-	-	-
+left	notes	F17	-	-	-	-
+left	notes	F18	-	-	-	-
+left	prompts	F01	-	-	-	-
+left	prompts	F02	R069	-	-	XX
+left	prompts	F03	-	-	-	-
+left	prompts	F04	R113	R077	-	XX XX
+left	prompts	F05	-	-	-	-
+left	prompts	F06	-	-	-	-
+left	prompts	F07	-	-	-	-
+left	prompts	F08	-	-	-	-
+left	prompts	F09	-	-	-	-
+left	prompts	F10	-	-	-	-
+left	prompts	F11	-	-	-	-
+left	prompts	F12	-	-	-	-
+left	prompts	F13	-	-	-	-
+left	prompts	F14	R123	-	-	XP
+left	prompts	F15	-	-	-	-
+left	prompts	F16	-	-	-	-
+left	prompts	F17	-	-	-	-
+left	prompts	F18	-	-	-	-
+left	candidate	F01	R068	R026	-	DD XX
+left	candidate	F02	R094	R090	R069	PP PP XX
+left	candidate	F03	R029	R133	R051	XX XX XX
+left	candidate	F04	R075	R120	R113	XX XX XX
+left	candidate	F05	R037	R053	R178	XX PP XX
+left	candidate	F06	R085	R140	R142	XX XX XX
+left	candidate	F07	R030	R010	R049	XX XX XX
+left	candidate	F08	R146	-	-	XX
+left	candidate	F09	R187	R124	R135	PP XX XX
+left	candidate	F10	R054	R155	R005	PX PP XX
+left	candidate	F11	R057	R099	R143	PP PP XX
+left	candidate	F12	-	-	-	-
+left	candidate	F13	R041	R007	R153	PP XX XX
+left	candidate	F14	R123	R019	R071	XP XX XX
+left	candidate	F15	R128	R038	R020	XX XX XX
+left	candidate	F16	R182	R108	R031	PP XX XX
+left	candidate	F17	R110	R141	-	XX PP
+left	candidate	F18	R104	R086	R101	XX XX PP
+left	without	F01	R068	R026	-	DD XX
+left	without	F02	R094	R090	R069	PP PP XX
+left	without	F03	R029	R133	R051	XX XX XX
+left	without	F04	R075	R113	R077	XX XX XX
+left	without	F05	R037	R053	R178	XX PP XX
+left	without	F06	R085	R140	R142	XX XX XX
+left	without	F07	R030	R010	R049	XX XX XX
+left	without	F08	-	-	-	-
+left	without	F09	R187	R135	R048	PP XX XX
+left	without	F10	R155	R047	R105	PP XX XX
+left	without	F11	R057	R099	R143	PP PP XX
+left	without	F12	-	-	-	-
+left	without	F13	R041	R007	R153	PP XX XX
+left	without	F14	R123	R019	R071	XP XX XX
+left	without	F15	R128	R038	R020	XX XX XX
+left	without	F16	R182	R108	R031	PP XX XX
+left	without	F17	R110	R141	-	XX PP
+left	without	F18	R104	R086	R101	XX XX PP
+right	notes	F01	-	-	-	-
+right	notes	F02	-	-	-	-
+right	notes	F03	R173	R084	R081	XX XX XX
+right	notes	F04	-	-	-	-
+right	notes	F05	-	-	-	-
+right	notes	F06	-	-	-	-
+right	notes	F07	R115	R167	R083	XX XX XX
+right	notes	F08	-	-	-	-
+right	notes	F09	R174	R065	R052	XX XX XX
+right	notes	F10	-	-	-	-
+right	notes	F11	-	-	-	-
+right	notes	F12	-	-	-	-
+right	notes	F13	-	-	-	-
+right	notes	F14	-	-	-	-
+right	notes	F15	-	-	-	-
+right	notes	F16	-	-	-	-
+right	notes	F17	-	-	-	-
+right	notes	F18	-	-	-	-
+right	prompts	F01	-	-	-	-
+right	prompts	F02	-	-	-	-
+right	prompts	F03	-	-	-	-
+right	prompts	F04	-	-	-	-
+right	prompts	F05	-	-	-	-
+right	prompts	F06	-	-	-	-
+right	prompts	F07	R025	R022	R122	XX XX XX
+right	prompts	F08	-	-	-	-
+right	prompts	F09	-	-	-	-
+right	prompts	F10	-	-	-	-
+right	prompts	F11	-	-	-	-
+right	prompts	F12	-	-	-	-
+right	prompts	F13	R023	-	-	DD
+right	prompts	F14	-	-	-	-
+right	prompts	F15	-	-	-	-
+right	prompts	F16	-	-	-	-
+right	prompts	F17	-	-	-	-
+right	prompts	F18	-	-	-	-
+right	candidate	F01	R189	R134	R006	XX XX XX
+right	candidate	F02	R034	R011	R044	DD XX PP
+right	candidate	F03	R073	R173	R084	XX XX XX
+right	candidate	F04	-	-	-	-
+right	candidate	F05	R059	R157	R070	XX XX XX
+right	candidate	F06	R154	R106	R088	XX XX XX
+right	candidate	F07	R056	R115	R167	XX XX XX
+right	candidate	F08	R039	R012	R063	DD PP XX
+right	candidate	F09	R174	R065	R052	XX XX XX
+right	candidate	F10	R078	R032	R055	XX XX XX
+right	candidate	F11	R018	R162	R015	XX XX XX
+right	candidate	F12	-	-	-	-
+right	candidate	F13	R023	R089	R117	DD XX XX
+right	candidate	F14	R066	R100	R145	XX XX XX
+right	candidate	F15	R130	R149	R137	XX XX XX
+right	candidate	F16	R033	R177	R188	XX XX XX
+right	candidate	F17	R060	R151	R171	XX XX XX
+right	candidate	F18	R042	R111	R043	XX XX PP
+right	without	F01	R134	R006	R127	XX XX XX
+right	without	F02	R034	R011	R044	DD XX PP
+right	without	F03	R073	R173	R084	XX XX XX
+right	without	F04	-	-	-	-
+right	without	F05	R059	R157	R070	XX XX XX
+right	without	F06	R154	R159	R170	XX XX XX
+right	without	F07	R056	R115	R167	XX XX XX
+right	without	F08	R012	R063	R027	PP XX XX
+right	without	F09	R174	R065	R052	XX XX XX
+right	without	F10	R078	R032	R055	XX XX XX
+right	without	F11	R018	R162	R015	XX XX XX
+right	without	F12	-	-	-	-
+right	without	F13	R023	R089	R117	DD XX XX
+right	without	F14	R066	R100	R145	XX XX XX
+right	without	F15	R130	R149	R137	XX XX XX
+right	without	F16	R033	R177	R121	XX XX XX
+right	without	F17	R060	R151	R171	XX XX XX
+right	without	F18	R042	R043	R129	XX PP XX
+terms	partial	F01	R127	R102	R191	XX XX XX
+terms	partial	F02	R034	R044	R011	DD PP XX
+terms	partial	F03	R165	R029	R133	XX XX XX
+terms	partial	F04	R164	R095	R144	XX XX PP
+terms	partial	F05	R037	R053	R178	XX PP XX
+terms	partial	F06	R140	R142	R147	XX XX XX
+terms	partial	F07	R156	R115	R167	XX XX XX
+terms	partial	F08	R027	R183	R136	XX XX XX
+terms	partial	F09	R174	R065	R052	XX XX XX
+terms	partial	F10	R055	R155	R045	XX PP XX
+terms	partial	F11	R166	R009	R172	XX XX XX
+terms	partial	F12	R050	R082	R093	XX XX XX
+terms	partial	F13	R041	R067	R007	PP DP XX
+terms	partial	F14	R145	R193	R116	XX XX PP
+terms	partial	F15	R128	R130	R149	XX XX XX
+terms	partial	F16	R177	R108	R121	XX XX XX
+terms	partial	F17	R110	R141	R151	XX PP XX
+terms	partial	F18	R101	R184	R179	PP XX PP
