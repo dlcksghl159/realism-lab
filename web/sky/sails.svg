@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024"
+     stroke-linejoin="round" stroke-linecap="round">
+  <!-- Original paper kites, CC BY 4.0. Local tail joins in each 512 px tile
+       are (256,460) for cranes, (256,468) for flowers and (287,478) for carp. -->
+  <defs>
+    <linearGradient id="ivory" x2=".25" y2="1">
+      <stop stop-color="#fffbe0"/><stop offset=".48" stop-color="#fffdf1"/><stop offset="1" stop-color="#a8c4da"/>
+    </linearGradient>
+    <linearGradient id="vermilion" x2=".16" y2="1">
+      <stop stop-color="#ff9454"/><stop offset=".36" stop-color="#ff4e2f"/><stop offset="1" stop-color="#bc1742"/>
+    </linearGradient>
+    <linearGradient id="indigo" x2=".36" y2="1">
+      <stop stop-color="#112344"/><stop offset=".56" stop-color="#273669"/><stop offset="1" stop-color="#141c3d"/>
+    </linearGradient>
+    <linearGradient id="brass" x2=".4" y2="1">
+      <stop stop-color="#fff6bc"/><stop offset=".48" stop-color="#ffc24a"/><stop offset="1" stop-color="#c66931"/>
+    </linearGradient>
+    <linearGradient id="fold">
+      <stop stop-color="#fffde0" stop-opacity=".34"/><stop offset=".49" stop-color="#fffde0" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#151c44" stop-opacity=".25"/><stop offset="1" stop-color="#151c44" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="paper" width="91" height="79" patternUnits="userSpaceOnUse" patternTransform="rotate(-19) scale(.63)">
+      <path d="M7 8l9 1M36 22l5 2M18 43l3 -4M76 3l5 2M61 69h12M40 59l-2 5M74 44l9 -2M45 35l4 5M15 67l7 -1M58 20h3" stroke="#fff9d0" stroke-width="2" opacity=".14"/>
+      <path d="M3 21l4 -3M32 46l12 2M9 56l7 2M65 31l8 -4M26 5l4 2M73 59h4M48 73l8 -3M56 8l6 2M83 27l3 3" stroke="#16234b" stroke-width="1.5" opacity=".09"/>
+    </pattern>
+    <g id="pin">
+      <circle r="12" fill="url(#brass)" stroke="#19233e" stroke-width="4"/>
+      <circle r="4.5" fill="#19233e"/><circle cx="-4" cy="-5" r="2.5" fill="#fff"/>
+    </g>
+
+    <!-- Crane. The shoulder folds radiate from the intersection of the two spars. -->
+    <path id="quills" d="M259 223Q184 86 18 40Q22 108 70 168L20 130Q34 203 104 250L45 223Q71 292 147 317L92 306Q149 371 235 348L260 315Z"/>
+    <g id="wing">
+      <use href="#quills" fill-opacity=".95"/>
+      <path d="M18 40Q22 108 70 168L20 130Q34 203 104 250L45 223Q71 292 147 317L92 306Q149 371 210 353Q89 225 69 59Z" fill="url(#indigo)"/>
+      <path d="M26 50Q98 135 244 261L70 168ZM28 142L240 277 104 250ZM55 232L235 293 147 317ZM105 313L235 318 211 348Z" fill="#fff8d5" opacity=".14"/>
+      <path d="M83 65Q107 218 225 346M59 57Q77 224 196 350" stroke="#ffcb65" stroke-width="4" fill="none"/>
+      <path d="M18 40L253 253 70 168ZM20 130L255 277 104 250ZM45 223L252 298 147 317ZM92 306L248 319 235 348Z" fill="#18204a" opacity=".15"/>
+      <path d="M33 48Q178 100 245 221ZM33 52L229 241 132 127ZM80 168L217 246 128 202Z" fill="#fffbe2" opacity=".55"/>
+      <path d="M70 168L241 264M104 250L232 286M147 317L231 312" stroke="#101d39" stroke-width="4" opacity=".42"/>
+      <circle cx="172" cy="203" r="56" fill="none" stroke="#efad4a" stroke-width="3"/>
+      <circle cx="172" cy="203" r="48" fill="currentColor"/>
+      <path d="M132 175H175L166 182H128ZM126 188H190L180 195H124Z" opacity=".9"/>
+      <path d="M38 69Q111 192 248 275M39 159Q94 238 252 282M67 246Q134 299 248 299M126 322Q173 343 229 333" fill="none" stroke="#fff7d2" stroke-width="3.5" opacity=".62"/>
+      <path d="M40 52Q168 100 254 232" fill="none" stroke="#a05a36" stroke-width="8" opacity=".6"/>
+      <path d="M39 50Q167 98 254 230" fill="none" stroke="#ffda82" stroke-width="4"/>
+      <path d="M102 80l-6 13m13-9-6 13m93 49-10 11m16-5-10 11" stroke="#283151" stroke-width="4"/>
+      <use href="#quills" fill="url(#paper)" stroke="#131e3d" stroke-width="7"/>
+    </g>
+    <path id="tailFan" d="M229 302L167 424 213 411 256 467 299 411 345 424 283 302Z"/>
+    <g id="crane">
+      <use href="#tailFan" stroke="#172142" stroke-width="8"/>
+      <use href="#tailFan" fill="url(#paper)"/>
+      <path d="M170 422L250 314 213 410ZM342 422L262 314 299 410ZM256 350L256 464 299 411Z" fill="#111a42" opacity=".26"/>
+      <path d="M194 404L242 325M318 404L270 325M256 344V458" fill="none" stroke="#8d4e27" stroke-width="5"/>
+      <path d="M193 403L241 324M317 403L269 324M255 343V457" fill="none" stroke="#ffda8e" stroke-width="3"/>
+      <path d="M229 432L256 451 283 432 256 467Z" fill="#152244"/>
+      <use href="#wing"/>
+      <use href="#wing" transform="translate(512) scale(-1 1)"/>
+      <use href="#quills" transform="translate(512) scale(-1 1)" fill="#161742" opacity=".09"/>
+      <path d="M223 254Q252 204 260 171Q263 137 218 125L210 104Q238 63 273 87Q328 122 291 210L308 246 315 297 275 373Z" fill="#132045" opacity=".22"/>
+      <path d="M219 268C218 221 268 186 245 148Q237 132 210 127L206 103C228 61 279 70 294 118C309 163 273 190 289 238L302 268 256 359Z" stroke="#142041" stroke-width="7"/>
+      <path d="M260 95Q299 138 259 205Q238 243 259 292L296 262Q272 227 288 183Q312 116 260 95Z" fill="#472344" opacity=".2"/>
+      <path d="M204 119L232 115Q277 107 268 164Q271 135 210 128Z" fill="#172347"/>
+      <path d="M206 101Q227 58 267 83L257 100Q229 92 206 114Z" fill="currentColor" stroke="#152344" stroke-width="6"/>
+      <path d="M212 102L122 117 211 127 225 113Z" fill="url(#brass)" stroke="#142041" stroke-width="6"/>
+      <path d="M127 117L221 114 210 126Z" fill="#813e31" opacity=".55"/>
+      <circle cx="239" cy="111" r="11" fill="#ffcf5b" stroke="#15203f" stroke-width="5"/>
+      <circle cx="237" cy="110" r="6.3" fill="#131835"/><circle cx="234" cy="107" r="2.7" fill="white"/>
+      <path d="M221 234L205 293 256 379 307 293 289 229 256 276Z" stroke="#182044" stroke-width="7"/>
+      <path d="M221 234L256 276 288 232 279 289 256 318 233 289Z" fill="currentColor"/>
+      <path d="M256 276L289 229 307 293 256 379Z" fill="#13224b" opacity=".25"/>
+      <path d="M217 272L256 318 295 272M256 272V368" stroke="#ffdf8b" stroke-width="4" fill="none"/>
+      <use href="#pin" x="256" y="282"/>
+    </g>
+    <!-- The fan's painted racemes hang across the pleats. -->
+    <linearGradient id="lilac" x2=".1" y2="1">
+      <stop stop-color="#f7d6ff"/><stop offset=".25" stop-color="#d192f9"/>
+      <stop offset=".66" stop-color="#9058d3"/><stop offset="1" stop-color="#3a267b"/>
+    </linearGradient>
+    <linearGradient id="jade" x2=".3" y2="1">
+      <stop stop-color="#a0de60"/><stop offset=".4" stop-color="#298e67"/><stop offset="1" stop-color="#095060"/>
+    </linearGradient>
+    <linearGradient id="floret" x2=".15" y2="1">
+      <stop stop-color="#ffebaa"/><stop offset=".3" stop-color="#fffbf3"/><stop offset="1" stop-color="#e7bdff"/>
+    </linearGradient>
+    <path id="leaf" d="M0 0Q19 -32 63 -15Q47 17 0 0Z" fill="url(#jade)" stroke="#173353" stroke-width="4"/>
+    <g id="sprig">
+      <use href="#leaf"/><path d="M2 0Q27 -3 57 -13" stroke="#c6e58a" stroke-width="3" fill="none"/>
+    </g>
+    <g id="bloom">
+      <path d="M0 0Q-41 4 -39 30Q-35 43 -12 29Q4 17 0 0Z" fill="url(#floret)" stroke="#583381" stroke-width="4"/>
+      <path d="M-31 31Q-10 15 -3 3Q-7 28 -31 31" fill="#bc84e5"/>
+    </g>
+    <g id="raceme">
+      <path d="M0 -20Q-8 36 4 69L0 144" fill="none" stroke="#33265b" stroke-width="8"/>
+      <path d="M0 -20Q-8 36 4 69L0 144" fill="none" stroke="#ffd578" stroke-width="3"/>
+      <use href="#bloom" transform="translate(-2) scale(1.14)"/>
+      <use href="#bloom" transform="translate(-2 8) scale(-1.12 1.12)"/>
+      <use href="#bloom" transform="translate(0 38) scale(.92)"/>
+      <use href="#bloom" transform="translate(2 48) scale(-.96 .96)"/>
+      <use href="#bloom" transform="translate(3 70) scale(.77)"/>
+      <use href="#bloom" transform="translate(4 81) scale(-.72 .72)"/>
+      <use href="#bloom" transform="translate(2 98) scale(.57)"/>
+      <path d="M1 116Q-25 139 1 155Q25 136 1 116Z" fill="url(#floret)" stroke="#543276" stroke-width="4"/>
+    </g>
+    <path id="fan" d="M256 472L18 218Q22 124 96 136Q102 57 178 77C208 9 304 9 334 77Q410 57 416 136Q490 124 494 218Z"/>
+    <g id="pleats">
+      <path d="M256 416L18 218Q22 124 96 136ZM256 416L119 82Q143 62 178 77Z" fill="#452378" opacity=".29"/>
+      <path d="M256 416L45 149Q64 130 96 136ZM256 416L178 77Q202 35 226 34Z" fill="#fff0d7" opacity=".32"/>
+      <path d="M256 416L18 218M256 416L96 136M256 416L178 77" stroke="#57237c" stroke-width="10" opacity=".64"/>
+      <path d="M256 416L18 218M256 416L96 136M256 416L178 77" stroke="#ffe9a4" stroke-width="4"/>
+      <path d="M256 416L43 156M256 416L120 85" stroke="#522983" stroke-width="4" opacity=".55"/>
+      <path d="M71 183L80 199 98 205 86 215 85 234 72 216 56 212 67 201Z" fill="#fff4b1"/>
+      <use href="#raceme" transform="translate(143 136) rotate(-17) scale(.84)"/>
+      <use href="#sprig" transform="translate(143 128) rotate(-9) scale(.66)"/>
+    </g>
+    <g id="calyx">
+      <path d="M256 475Q171 434 152 347Q224 351 256 405Q288 351 360 347Q341 434 256 475Z" fill="url(#jade)" stroke="#14293f" stroke-width="8"/>
+      <path d="M256 469Q238 388 163 356L256 425 349 356Q279 389 256 469Z" fill="#aae379" opacity=".68"/>
+      <path d="M162 356Q213 393 256 450Q299 393 350 356" fill="none" stroke="#ffe68b" stroke-width="4"/>
+      <path d="M256 452L227 412 256 361 285 412Z" fill="url(#brass)" stroke="#172748" stroke-width="6"/>
+      <use href="#pin" x="256" y="411"/>
+    </g>
+    <g id="wisteria">
+      <use href="#fan" fill="url(#lilac)" fill-opacity=".95"/>
+      <use href="#pleats"/><use href="#pleats" transform="translate(512) scale(-1 1)"/>
+      <path d="M256 410L256 27Q301 22 334 77Z" fill="#412479" opacity=".23"/>
+      <path d="M258 410V26" stroke="#fff1bb" stroke-width="4"/>
+      <path d="M18 218Q22 124 96 136Q102 57 178 77C208 9 304 9 334 77Q410 57 416 136Q490 124 494 218L469 227Q465 157 399 167Q384 87 319 110C297 49 215 49 193 110Q128 87 113 167Q47 157 43 227Z" fill="#563083"/>
+      <path d="M29 215Q39 144 105 151Q112 77 187 94C210 26 302 26 325 94Q400 77 407 151Q473 144 483 215" stroke="#ffdb7c" stroke-width="5" fill="none"/>
+      <path d="M18 218Q256 401 494 218L256 472Z" fill="#402776"/>
+      <path d="M48 247Q256 397 464 247M82 281Q256 403 430 281" stroke="#ffc25e" stroke-width="4" fill="none"/>
+      <use href="#raceme" transform="translate(256 109) scale(1.26)"/>
+      <use href="#sprig" transform="translate(256 103) rotate(-6)"/>
+      <use href="#sprig" transform="translate(256 103) scale(-1 1) rotate(-6)"/>
+      <use href="#pin" x="256" y="105"/>
+      <use href="#fan" fill="url(#fold)" opacity=".38"/>
+      <use href="#fan" fill="url(#paper)" stroke="#251d47" stroke-width="8"/>
+      <use href="#calyx"/>
+    </g>
+
+    <!-- The second floral sail is cut as five lobes around a brass boss. -->
+    <linearGradient id="petal" x2=".25" y2="1">
+      <stop stop-color="#ffeecb"/><stop offset=".41" stop-color="#fffef8"/>
+      <stop offset=".66" stop-color="#eee2ff"/><stop offset="1" stop-color="#955ac9"/>
+    </linearGradient>
+    <path id="silk" d="M256 251L176 141C126 93 164 31 225 23L256 44L287 23C348 31 386 93 336 141Z"/>
+    <g id="lobe">
+      <use href="#silk" fill="url(#petal)" fill-opacity=".96" stroke="#30244c" stroke-width="8"/>
+      <path d="M256 245V46L287 26Q329 33 343 67Z" fill="#a38cce" opacity=".3"/>
+      <path d="M256 236L176 141Q145 103 172 64Z" fill="#fffef1" opacity=".7"/>
+      <path d="M176 141Q142 70 223 42L256 64L289 42Q370 70 336 141" stroke="#dfa252" stroke-width="4" fill="none"/>
+      <path d="M256 240L255 47" stroke="#9d658b" stroke-width="6"/>
+      <path d="M254 239V47" stroke="#ffde95" stroke-width="3"/>
+      <path d="M256 250L212 128 242 151 256 95 270 151 300 128Z" fill="#964abe"/>
+      <path d="M256 248L227 128 245 165 256 113 268 165 285 128Z" fill="#572a92"/>
+      <path d="M247 78H265M247 86H265" stroke="#3b3060" stroke-width="4"/>
+      <path d="M245 209L226 164M267 209L286 164" stroke="#ffe483" stroke-width="5"/>
+      <circle cx="226" cy="164" r="6" fill="#ffd662"/><circle cx="286" cy="164" r="6" fill="#ffd662"/>
+      <use href="#silk" fill="url(#fold)" opacity=".54"/>
+      <use href="#silk" fill="url(#paper)"/>
+    </g>
+    <g id="blossom">
+      <path d="M256 470L158 320 256 240 354 320Z" fill="url(#jade)" stroke="#152545" stroke-width="7"/>
+      <use href="#lobe"/>
+      <use href="#lobe" transform="rotate(72 256 251)"/>
+      <use href="#lobe" transform="rotate(144 256 251)"/>
+      <use href="#lobe" transform="rotate(216 256 251)"/>
+      <use href="#lobe" transform="rotate(288 256 251)"/>
+      <circle cx="256" cy="251" r="69" fill="url(#brass)" stroke="#31204d" stroke-width="8"/>
+      <circle cx="256" cy="251" r="53" fill="none" stroke="#8b472d" stroke-width="8" stroke-dasharray="1 12.32"/>
+      <path d="M256 206L273 228 302 237 283 260 284 288 256 279 228 288 229 260 210 237 239 228Z" fill="#824099" stroke="#482952" stroke-width="4"/>
+      <use href="#pin" transform="translate(256 251) scale(1.48)"/>
+      <use href="#calyx"/>
+    </g>
+    <!-- The carp are cut on the bias, with a separate panel for each fin. -->
+    <linearGradient id="lagoon" x2=".28" y2="1">
+      <stop stop-color="#64f5ce"/><stop offset=".35" stop-color="#14c6b2"/>
+      <stop offset=".73" stop-color="#008599"/><stop offset="1" stop-color="#194772"/>
+    </linearGradient>
+    <linearGradient id="coral" x2=".28" y2="1">
+      <stop stop-color="#ffba58"/><stop offset=".35" stop-color="#ff7546"/>
+      <stop offset=".73" stop-color="#ee364e"/><stop offset="1" stop-color="#972450"/>
+    </linearGradient>
+    <path id="dorsal" d="M96 149Q141 62 235 16L224 55 294 24 280 67 345 42 317 95 376 78Q334 166 270 191Z"/>
+    <path id="fluke" d="M341 221Q422 163 488 156L467 198 496 193Q486 245 435 264Q454 316 438 398L405 362 398 393Q351 348 338 281Z"/>
+    <path id="pectoral" d="M99 273Q62 347 97 428L116 394Q129 443 152 473L173 439 206 484Q263 399 235 332Q206 281 99 273Z"/>
+    <path id="carpBody" d="M-8 201Q42 111 173 131C266 144 294 213 372 202L372 300C300 304 281 350 192 365Q52 384 -9 281Z"/>
+    <clipPath id="scales"><use href="#carpBody"/></clipPath>
+    <g id="scale">
+      <path d="M0 -33C44 -32 44 32 0 33Q35 0 0 -33Z" fill="#14305e" opacity=".38"/>
+      <path d="M0 -33C44 -32 44 32 0 33" fill="none" stroke="#fff5c8" stroke-width="5"/>
+      <path d="M-2 -19Q34 0 -2 19Q16 -1 -2 -19Z" fill="#fffee7" opacity=".65"/>
+    </g>
+    <g id="row">
+      <use href="#scale" y="-66"/><use href="#scale"/><use href="#scale" y="66"/>
+    </g>
+    <g id="fish" transform="rotate(45 256 256)">
+      <use href="#dorsal" fill-opacity=".9"/>
+      <path d="M104 136Q141 62 235 16L224 55 294 24 280 67 345 42 317 95 376 78L352 116Q271 145 133 119Z" fill="url(#ivory)"/>
+      <path d="M144 85L235 16 154 152ZM217 123L294 24 186 158ZM260 142L345 42 218 167ZM270 170L376 78 254 176Z" fill="currentColor" opacity=".46"/>
+      <path d="M225 53L162 145M280 67L209 156M317 95L258 170" stroke="#153054" stroke-width="6"/>
+      <path d="M130 112Q228 82 346 116M165 149L217 43M197 152L270 47M235 166L322 65M269 176L348 102" fill="none" stroke="#ffc565" stroke-width="4"/>
+      <use href="#dorsal" fill="url(#paper)" stroke="#132445" stroke-width="8"/>
+      <path d="M265 302Q336 298 386 370L331 359 343 391Q263 377 236 332Z" fill="currentColor" stroke="#162544" stroke-width="8"/>
+      <path d="M269 334L334 352 361 356 315 325ZM262 342L321 373 310 353Z" fill="#ffefba"/>
+      <use href="#fluke" fill-opacity=".92"/>
+      <path d="M404 182Q454 156 488 156L467 198 496 193Q486 245 435 264Q454 316 438 398L405 362 398 393Q371 371 360 334Q454 259 404 182Z" fill="url(#ivory)"/>
+      <path d="M355 246L488 156 467 198ZM355 252L496 193 435 264ZM355 257L438 398 405 362ZM355 263L398 393 367 350Z" fill="currentColor" opacity=".6"/>
+      <path d="M355 250L467 198M355 255L435 264M355 259L405 362" stroke="#131f41" stroke-width="6"/>
+      <path d="M355 240L467 169M355 252L474 214M355 258L424 372M355 259L387 367" stroke="#ffc960" stroke-width="5"/>
+      <path d="M394 190Q441 268 356 322" fill="none" stroke="#fff2c6" stroke-width="5"/>
+      <use href="#fluke" fill="url(#paper)" stroke="#14213f" stroke-width="8"/>
+      <use href="#carpBody"/>
+      <g clip-path="url(#scales)">
+        <path d="M-8 212L376 252 367 357 53 409Z" fill="currentColor" opacity=".43"/>
+        <path d="M32 145Q197 139 328 216Q229 150 172 108L101 87Z" fill="#fffade" opacity=".55"/>
+        <use href="#row" x="141" y="209"/><use href="#row" x="185" y="242"/>
+        <use href="#row" x="229" y="209"/><use href="#row" x="273" y="242"/>
+        <use href="#row" x="317" y="209"/>
+        <path d="M-8 251Q109 374 241 300Q316 264 378 269L378 389H-8Z" fill="url(#ivory)"/>
+        <path d="M-8 275Q115 377 243 312Q323 274 379 281" fill="none" stroke="#ee9e46" stroke-width="6"/>
+        <path d="M22 224Q208 230 376 253" fill="none" stroke="#543959" stroke-width="8"/>
+        <path d="M22 222Q208 228 376 251" fill="none" stroke="#ffde85" stroke-width="4"/>
+        <path d="M249 146Q270 232 219 337M341 166Q367 251 323 306" stroke="#243557" stroke-width="6" fill="none" opacity=".46"/>
+        <path d="M249 146Q264 232 216 337M341 166Q362 251 320 306" stroke="#ffeea4" stroke-width="3.5" fill="none"/>
+        <path d="M-22 128L92 115Q206 170 116 312Q47 317 -25 256Z" stroke="#15234b" stroke-width="7"/>
+        <path d="M116 135Q195 203 118 303" fill="none" stroke="#ffe58c" stroke-width="6"/>
+        <path d="M4 190Q104 82 144 207Q90 120 4 190Z" fill="#f8ffeb" opacity=".58"/>
+      </g>
+      <use href="#carpBody" stroke="#102246" stroke-width="8" fill="url(#paper)"/>
+      <path d="M-7 201Q-32 235 -8 281Q13 289 19 274Q4 244 21 208Q17 191 -7 201Z" fill="url(#brass)" stroke="#122344" stroke-width="7"/>
+      <path d="M-3 210Q-14 239 -4 270" fill="none" stroke="#fffde8" stroke-width="6"/>
+      <circle cx="74" cy="218" r="53" fill="url(#brass)" stroke="#112144" stroke-width="8"/>
+      <circle cx="74" cy="218" r="39" fill="#fffce5" stroke="#192443" stroke-width="5"/>
+      <circle cx="67" cy="219" r="30" fill="#111933"/>
+      <circle cx="54" cy="217" r="10" fill="white"/><circle cx="78" cy="207" r="4.5" fill="#fadd98"/>
+      <path d="M37 277Q63 296 93 284" stroke="#192441" fill="none" stroke-width="5"/>
+      <use href="#pectoral" fill-opacity=".95"/>
+      <path d="M85 342Q81 385 97 428L116 394Q129 443 152 473L173 439 206 484Q232 450 242 396Q164 416 85 342Z" fill="url(#ivory)"/>
+      <path d="M105 285L97 428 116 394ZM112 289L152 473 173 439ZM116 290L206 484 233 425ZM125 289L235 387 235 336Z" fill="currentColor" opacity=".6"/>
+      <path d="M108 290L116 394M113 289L173 439M118 289L230 427" stroke="#183153" stroke-width="6"/>
+      <path d="M84 333Q152 402 241 389M105 293L97 400M110 293L149 445M115 293L203 461M132 294L229 375" stroke="#ffcd65" stroke-width="4" fill="none"/>
+      <use href="#pectoral" stroke="#122142" stroke-width="8" fill="url(#paper)"/>
+      <use href="#pin" x="110" y="287"/>
+      <use href="#pin" x="254" y="238"/>
+    </g>
+  </defs>
+  <use href="#crane" fill="url(#ivory)" color="#ed3e34"/>
+  <use href="#wisteria" x="512"/>
+  <use href="#fish" x="1024" fill="url(#lagoon)" color="#004e6f"/>
+  <use href="#crane" y="512" fill="url(#vermilion)" color="#fff3c9"/>
+  <use href="#blossom" x="512" y="512"/>
+  <use href="#fish" x="1024" y="512" fill="url(#coral)" color="#9c1f4e"/>
+</svg>
