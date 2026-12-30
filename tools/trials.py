@@ -10,6 +10,7 @@ PAGES = {
     "postman": "index.html",
     "fireflies": "index.html style.css scene.js pond.js ui.js meter.js poster.webp",
     "tray": "index.html",
+    "glaze": "index.html",
     "shuttle": "index.html loom.css print.js loom.js meter.js words.js view.js",
     "portraits": "index.html studio.css poses.js construction.js portrait.js viewer.js pilot.webp",
     "line-audio": "index.html",

@@ -1,0 +1,2076 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The quiet pearl</title>
+<!-- Original code MIT. Writing, data and artwork CC BY 4.0. Realism Lab. -->
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light;--bg:#f6f3e9;--line:#c5c8b7;--muted:#486157;--ink:#183d34;--copper:#8c4626;--green:#15594e;--book:Georgia,"Times New Roman",serif}
+body{margin:0 auto;max-width:1220px;padding:0 clamp(12px,4vw,42px);color:var(--ink);background:var(--bg);font:1rem/1.48 system-ui,sans-serif;overflow-wrap:anywhere}
+:lang(ko){word-break:keep-all}
+[hidden]{display:none!important}
+svg,canvas{width:100%;height:auto;display:block}
+header,footer,.utility,.language,button,.lamp,.track,.on,.compare figcaption,.chart figcaption,.ends,.legend{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+header{padding-block:clamp(16px,3vw,38px) clamp(18px,2.6vw,30px);column-gap:1rem}
+header p{flex-basis:100%;margin:0;font-size:1.04rem;color:var(--muted)}
+h1,h2,h3,figure,ul,dl,dd{margin:0}
+h1,h2{font:normal clamp(2rem,4.6vw,3.7rem)/1.09 var(--book);letter-spacing:-.037em;text-wrap:balance}
+h1{flex:1 1 auto}
+.seal{width:clamp(42px,5vw,62px);fill:none;stroke:var(--copper);stroke-width:1.35}
+.utility{flex:0 1 auto;gap:.5rem .9rem;justify-content:flex-start}
+button,select,input,summary{font:inherit;color:inherit;cursor:pointer;max-width:100%;accent-color:var(--green)}
+button,select,.on,summary{font-size:.93rem;min-height:44px;line-height:1.35;font-weight:550}
+button,select{background:#fffef879;border:1px solid #909d8c;border-radius:5px;padding:.5rem .72rem}
+select{padding-right:.24rem}
+button{justify-content:center;flex-wrap:nowrap}
+button:disabled,input:disabled{cursor:default;opacity:.55}
+button:not(:disabled):hover,select:hover{background:#e5ecd9;border-color:var(--green)}
+button svg,.language svg{flex:none;width:1.17rem;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.utility button,.language select{font-size:.9rem;background-color:transparent;border:0;padding:.23rem .32rem}
+.language{gap:.1rem}
+:focus-visible{outline:3px solid #a34016;outline-offset:3px}
+.studio,.chapter{display:grid;grid-template-columns:1.54fr 1fr;gap:clamp(24px,3vw,42px);align-items:center}
+.studio{padding-bottom:clamp(26px,4vw,48px)}
+.plinth{position:relative}
+.plinth canvas,.compare canvas{background:#28564e;border-radius:4px}
+.plinth canvas{box-shadow:0 3px 6px #09251e20}
+h2{display:flex;gap:.74rem;align-items:baseline;font-size:clamp(1.7rem,2.8vw,2.28rem);letter-spacing:-.022em}
+.number{flex:none;color:var(--copper);font:italic .72em/1 var(--book);letter-spacing:0}
+.console h2,.chapter h2{margin:0 0 1rem}
+.compare,.selectors,.swatches,dl{display:grid;gap:.65rem}
+.compare{grid-template-columns:1fr 1fr}
+.compare figcaption,.chart figcaption,.ends{justify-content:space-between;gap:.1rem .42rem}
+.compare figcaption{padding-top:.4rem;font-size:.85rem}
+.compare figcaption span:last-child,#angleValue,.ends,b,dd{font-variant-numeric:tabular-nums}
+.compare figcaption span:last-child{font-weight:650}
+.lamp{margin-top:.8rem;gap:.28rem .74rem;justify-content:space-between}
+.lamp select{flex:none;max-width:100%;padding-block:.32rem}
+.on{flex-wrap:nowrap}
+.on input{margin:0;width:1.15rem;height:1.15rem;flex:none}
+#angleValue{color:var(--copper);font-size:1.2rem;font-weight:600}
+.track{flex-wrap:nowrap;margin:.42rem 0 .75rem}
+.track button{width:44px;flex:none;padding:0;font-size:1.3rem}
+.track input{width:100%;height:44px;min-width:50px;margin:0}
+.selectors{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.4rem),1fr))}
+.selectors label{display:flex;flex-direction:column;justify-content:end;gap:.27rem}
+.selectors label>span,h3,dt,.ends{font-size:.85rem;color:var(--muted);font-weight:550}
+.selectors select{width:100%}
+.notice{margin:1.05rem 0 .85rem;padding-left:.81rem;border-left:2px solid #b86b41;line-height:1.4}
+.console .notice{font-size:.96rem;min-height:2.76em}
+.tour{background:var(--green);border-color:transparent;color:white;width:100%;justify-content:space-between;gap:1rem;text-align:left;padding:.7rem 1rem}
+.tour:not(:disabled):hover{background:#103a31}
+.chapter{border-top:1px solid var(--line);grid-template-columns:1fr 1.16fr;align-items:start;gap:clamp(24px,5vw,72px);padding-block:clamp(28px,4vw,54px)}
+.chapter p{max-width:61ch;margin-block:.82rem}
+.slice{margin:1.15rem 0 0}
+.slice svg{background:#e5e9db;border-radius:4px}
+.legend{padding:0;list-style:none;justify-content:center;gap:.4rem 1.1rem;margin:.7rem auto .35rem;font-size:.88rem}
+.legend li{display:flex;align-items:center;gap:.45em}
+.legend li:before{content:"";display:block;width:1.25em;height:.65em;flex:none;background:#dcb594}
+.slice .legend li:nth-child(2):before{background:#6eae96}
+.slice .legend li:nth-child(3):before{background:#bb9559}
+.slice .legend li:last-child:before,.chart li:last-child:before{background:none;border-top:3px dashed #a44625;height:auto}
+.slice figcaption{font-size:.89rem;color:var(--muted);text-align:center}
+.swatches{background:#153d35;color:#fffef5;padding:1rem;border-radius:4px;margin-block:1.25rem}
+.swatches figcaption{font-size:.86rem;margin-bottom:.42rem}
+.swatches #result{margin:.26rem 0 0;font-size:.95rem}
+.cells{display:flex;gap:2px}
+.cells span{flex:1 1 0;height:2.32rem;position:relative}
+.cells span.hit:after{content:"";position:absolute;inset:auto 16% -5px;height:3px;background:#f3c78d}
+dl{margin:.9rem 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.4rem),1fr));gap:.9rem}
+dd{font:normal 1.45rem/1.32 var(--book);letter-spacing:-.02em}
+summary{color:var(--green);padding:.6rem 0;text-decoration:underline;text-underline-offset:.23rem}
+details p,.fit{font-size:.95rem;color:var(--muted)}
+.chart figcaption{margin-bottom:.75rem;font-size:.9rem}
+.chart figcaption b{color:var(--copper);font-size:1.18rem}
+.chart li:first-child:before{background:var(--green);height:4px}
+.signed{font-size:.93rem;text-align:center}
+.signed b{font-variant-numeric:tabular-nums;color:var(--copper)}
+.ends{padding-top:.28rem}
+footer{border-top:1px solid var(--line);padding-block:1.14rem 2.14rem;justify-content:space-between;color:var(--muted);font-size:.9rem}
+a{color:var(--green);text-underline-offset:.25rem}
+@media(max-width:1010px){.studio{grid-template-columns:1.26fr 1fr}}
+@media(max-width:830px){
+ .studio,.chapter{grid-template-columns:1fr}
+ .plinth,.console{margin:0 auto;width:100%;max-width:610px}
+ .chapter{gap:1rem}
+ .chapter>div,.chart{max-width:610px;width:100%;margin:auto}
+ .studio{align-items:start}
+ .compare{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .console .notice{min-height:0}
+}
+@media(max-width:520px){
+ header{column-gap:.65rem;row-gap:.48rem}
+ .utility{flex-basis:100%;justify-content:space-between;gap:.2rem .4rem}
+ header p{font-size:.98rem}
+ .seal{width:34px}
+ .studio{gap:1.15rem}
+ .compare{gap:.48rem}
+ .compare figcaption{font-size:.88rem}
+ .swatches{padding:.75rem}
+}
+@media(forced-colors:active){
+ svg path{stroke:CanvasText}
+ .cells,.legend li:before{forced-color-adjust:none}
+ .number,.legend li,.tour,#angleValue{color:CanvasText}
+}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23153239'/%3E%3Cpath d='M16 3L20 12L29 16L20 20L16 29L12 20L3 16L12 12Z' fill='%23ffc569'/%3E%3C/svg%3E">
+<style data-study>
+@font-face { font-family: "Reed Study KR"; src: url(../fonts/reed-kr-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(ko) { font-family: "Reed Study KR", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(ko) { font-family: "Reed Study KR", Georgia, serif !important }
+@font-face { font-family: "Reed Study JP"; src: url(../fonts/reed-jp-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(ja) { font-family: "Reed Study JP", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(ja) { font-family: "Reed Study JP", Georgia, serif !important }
+@font-face { font-family: "Reed Study SC"; src: url(../fonts/reed-sc-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(zh-Hans) { font-family: "Reed Study SC", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(zh-Hans) { font-family: "Reed Study SC", Georgia, serif !important }
+@font-face { font-family: "Reed Study TC"; src: url(../fonts/reed-tc-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(zh-Hant) { font-family: "Reed Study TC", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(zh-Hant) { font-family: "Reed Study TC", Georgia, serif !important }
+</style>
+</head>
+<body>
+<header>
+ <svg class="seal" viewBox="0 0 58 58" aria-hidden="true">
+   <circle cx="29" cy="29" r="27.5"/><circle cx="29" cy="29" r="24" stroke-dasharray="1 2"/>
+   <path d="M29 40Q12 39 11 25Q22 25 29 40Q16 31 20 18Q29 22 29 40Q21 29 29 13Q37 29 29 40Q29 22 38 18Q42 31 29 40Q36 25 47 25Q46 39 29 40ZM21 43H37"/>
+ </svg>
+ <h1 data-t="title"></h1>
+ <div class="utility">
+   <label class="language">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22M4 6H20M4 18H20"/></svg>
+     <select id="language" data-label="language">
+       <option value="en" lang="en">English</option>
+       <option value="ko" lang="ko">한국어</option>
+       <option value="ja" lang="ja">日本語</option>
+       <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+       <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+       <option value="fr" lang="fr">Français</option>
+       <option value="de" lang="de">Deutsch</option>
+       <option value="pt-BR" lang="pt-BR">Português (BR)</option>
+       <option value="es" lang="es">Español</option>
+     </select>
+   </label>
+   <button id="reset" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg><span data-t="reset"></span></button>
+ </div>
+ <p data-t="intro"></p>
+</header>
+<main>
+<section class="studio">
+ <div class="plinth">
+   <canvas id="art" width="1248" height="936" role="img" data-label="scene"></canvas>
+   <p id="fallback" data-t="fallback" hidden></p>
+ </div>
+ <div class="console">
+   <h2><span class="number">01</span><span data-t="glint"></span></h2>
+   <div class="compare">
+     <figure>
+       <canvas id="choice" width="432" height="324" role="img"></canvas>
+       <figcaption><span data-t="drawn"></span><span id="chosenDepth"></span></figcaption>
+     </figure>
+     <figure>
+       <canvas id="truth" width="432" height="324" role="img"></canvas>
+       <figcaption><span data-t="goal"></span><span id="realDepth"></span></figcaption>
+     </figure>
+   </div>
+   <div class="lamp">
+     <label class="on"><input id="on" type="checkbox" checked><span data-t="light"></span></label>
+     <output id="angleValue" for="angle"></output>
+     <select id="beam" data-label="type" data-list="slit broad"></select>
+   </div>
+   <div class="track">
+    <button id="minus" data-label="previous" type="button">−</button>
+    <input id="angle" type="range" data-label="angle" min="-31.5" max="31.5" value="-3.5" step="1">
+    <button id="plus" data-label="next" type="button">+</button>
+   </div>
+   <div class="selectors">
+      <label><span data-t="section"></span><select id="section" data-list="pool lean deep inlay satin"></select></label>
+      <label><span data-t="method"></span><select id="method" data-list="clay smooth borrowed measured known variable"></select></label>
+   </div>
+   <p class="notice" id="story" aria-live="polite"></p>
+   <button id="tour" class="tour" type="button"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+ </div>
+</section>
+<section class="chapter" aria-labelledby="rowTitle">
+ <div>
+  <h2 id="rowTitle"><span class="number">02</span><span data-t="rowTitle"></span></h2>
+  <p data-t="rowIntro"></p>
+  <figure class="slice">
+    <svg role="img" id="slice" viewBox="0 0 540 276">
+      <defs>
+       <linearGradient id="jade" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="#97cbb8"/><stop stop-color="#4d9b82" offset="100%"/></linearGradient>
+       <pattern id="clayGrain" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#e0c1a0"/><path d="M0 11L11 0" stroke="#b18e69"/></pattern>
+      </defs>
+      <path id="coat" fill="url(#jade)" stroke="#236454" stroke-width="3"/>
+      <path id="fill" fill="#bb9559"/>
+      <path id="clayLine" fill="url(#clayGrain)" stroke="#845e43" stroke-width="3"/>
+      <path id="drawLine" stroke="#872d16" stroke-width="4" stroke-dasharray="9 6" fill="none"/>
+      <path d="M150 12v246M390 12v246" stroke="#0f382e" stroke-dasharray="3 7"/>
+    </svg>
+    <ul class="legend">
+     <li data-t="body"></li><li data-t="layer"></li><li id="fillKey" data-t="fill" hidden></li><li data-t="drawn"></li>
+    </ul>
+    <figcaption id="sliceCaption"></figcaption>
+  </figure>
+  <p class="fit" id="fit"></p>
+ </div>
+ <div class="test">
+   <div class="selectors">
+    <label><span data-t="size"></span><select id="size"><option value="1"></option><option value="3" selected></option><option value="9"></option></select></label>
+    <label><span data-t="phase"></span><select id="phase"><option value="0">0</option><option value="1">¼</option><option value="2">½</option><option value="3">¾</option></select></label>
+    <label><span data-t="taps"></span><select id="taps"><option>1</option><option selected>8</option></select></label>
+   </div>
+   <div class="swatches">
+     <figure><figcaption data-t="drawn"></figcaption><div class="cells" id="prediction" aria-hidden="true"></div></figure>
+     <figure><figcaption data-t="goal"></figcaption><div class="cells" id="target" aria-hidden="true"></div></figure>
+     <p id="result" aria-live="polite"></p>
+   </div>
+   <h3 data-t="metrics"></h3>
+   <dl>
+     <div><dt data-t="mean"></dt><dd id="mean"></dd></div>
+     <div><dt data-t="step"></dt><dd id="step"></dd></div>
+     <div><dt data-t="reversals"></dt><dd id="flips"></dd></div>
+     <div><dt data-t="lost"></dt><dd id="misses"></dd></div>
+   </dl>
+   <details>
+    <summary data-t="how"></summary>
+    <p data-t="detail"></p>
+   </details>
+ </div>
+</section>
+<section class="chapter" aria-labelledby="signTitle">
+ <div>
+   <h2 id="signTitle"><span class="number">03</span><span data-t="signTitle"></span></h2>
+   <p><span data-t="signIntro"></span> <span data-t="relief"></span></p>
+   <div class="selectors">
+    <label><span data-t="patch"></span><select id="patch" data-list="flat sphere"></select></label>
+    <label><span data-t="aperture"></span><select id="aperture" data-list="center offset flankL flankR"></select></label>
+    <label><span data-t="lamps"></span><select id="lamps" data-list="single double"></select></label>
+   </div>
+   <p id="finding" class="notice" aria-live="polite"></p>
+ </div>
+ <figure class="chart">
+   <figcaption><span data-t="unit"></span><span><span data-t="peak"></span> <b id="difference"></b></span></figcaption>
+   <svg id="traces" viewBox="0 0 640 208" role="img" data-label="graphic">
+    <path d="M5 4H635M5 54H635M5 104H635M5 154H635M5 204H635M5 4V204M320 4V204M635 4V204" stroke="#b4b9a8" stroke-width="1.3"/>
+    <path id="dip" fill="none" stroke="#15594e" stroke-width="5"/>
+    <path id="bead" fill="none" stroke="#a44625" stroke-width="4.5" stroke-dasharray="9 7"/>
+    <path id="current" stroke="#2f3829" stroke-width="2"/>
+   </svg>
+   <div class="ends"><span id="min"></span><span>0°</span><span id="max"></span></div>
+   <ul class="legend"><li data-t="hollow"></li><li data-t="bead"></li></ul>
+ </figure>
+</section>
+<section class="chapter" aria-labelledby="nearTitle">
+ <div>
+   <h2 id="nearTitle"><span class="number">04</span><span data-t="nearTitle"></span></h2>
+   <p data-t="nearIntro"></p>
+   <div class="selectors">
+    <label><span data-t="radius"></span><select id="radius" data-list="r20 r56 r500 far"></select></label>
+    <label><span data-t="changes"></span><select id="changes" data-list="both direction distance"></select></label>
+   </div>
+   <p id="nearFinding" class="notice" aria-live="polite"></p>
+ </div>
+ <figure class="chart">
+   <figcaption><span id="nearUnit"></span><span><span data-t="peak"></span> <b id="nearGap"></b></span></figcaption>
+   <svg id="nearTraces" viewBox="0 0 640 208" role="img" data-label="graphic">
+    <path d="M5 4H635M5 54H635M5 104H635M5 154H635M5 204H635M5 4V204M320 4V204M635 4V204" stroke="#b4b9a8" stroke-width="1.3"/>
+    <path id="nearDip" fill="none" stroke="#15594e" stroke-width="5"/>
+    <path id="nearBead" fill="none" stroke="#a44625" stroke-width="4.5" stroke-dasharray="9 7"/>
+   </svg>
+   <div class="ends"><span id="nearMin"></span><span>0°</span><span id="nearMax"></span></div>
+   <ul class="legend"><li data-t="hollow"></li><li data-t="bead"></li></ul>
+   <p class="signed"><span id="signLabel"></span> <b id="half"></b></p>
+ </figure>
+</section>
+</main>
+<footer>
+ <span data-t="foot"></span>
+ <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/glaze" data-t="study"></a>
+</footer>
+<script id="words" type="application/json">
+{
+ "en": {
+  "title": "The quiet pearl",
+  "intro": "Move the light along the row of dots on a tea caddy. Watch the middle one.",
+  "language": "Language",
+  "reset": "Reset",
+  "scene": "Celadon tea caddy with a carved lotus spray and a row of dots.",
+  "fallback": "The studio image is unavailable. You can still test the section and the light curves.",
+  "glint": "Follow the glint",
+  "drawn": "Your map",
+  "goal": "Outer glaze",
+  "close": "Central dot at {angle}. {profile}.",
+  "light": "Light",
+  "type": "Beam width",
+  "slit": "Narrow",
+  "broad": "Broad",
+  "off": "Light off",
+  "previous": "Move the light left by one degree",
+  "next": "Move the light right by one degree",
+  "angle": "Light angle",
+  "section": "Finish",
+  "pool": "Pooled",
+  "lean": "Light fill",
+  "deep": "Deep cut",
+  "inlay": "Inlay",
+  "satin": "Satin",
+  "method": "Relief map",
+  "clay": "Clay depth",
+  "smooth": "Smooth",
+  "borrowed": "Reused",
+  "measured": "Fitted",
+  "known": "Exact depth",
+  "variable": "Depth + gloss",
+  "p0": "The glaze fills most of the cut. Copying the clay puts a sharp loop of light on the dot.",
+  "a0": "Fit the outer surface",
+  "p1": "Two highlights give a shallower profile. Now try it on a deeper cut with the same color.",
+  "a1": "Reuse on a deep cut",
+  "p2": "The dot has the same tint. This time the reflection turns much farther.",
+  "a2": "Measure this cut",
+  "p3": "The flanks now peak near ±18°. A flush inlay could carry the same paint.",
+  "a3": "Use the first fit on an inlay",
+  "p4": "The inlay is level. Reusing the first fit bends a reflection that should glide straight across.",
+  "a4": "Flatten the map",
+  "p5": "A smooth map works here. What happens when the gloss varies across a dot?",
+  "a5": "Try a satin glaze",
+  "p6": "Even the exact depth misses the soft reflection around the glossy center.",
+  "a6": "Vary the gloss",
+  "p7": "Now the shoulder spreads the light. The dark center keeps a sharper glint.",
+  "a7": "Replay the first cut",
+  "custom": "Compare the two views. Change the finish and keep the same relief map.",
+  "offHint": "The strip light is off. The studio window stays in place. The tests below still use the full sweep.",
+  "rowTitle": "Read one row of pixels",
+  "rowIntro": "Take a slice across the middle dot. The test isolates the strip light and leaves out the rest of the room.",
+  "slice": "Section through a {width} mm dot. Heights enlarged three times.",
+  "body": "Clay",
+  "layer": "Glaze",
+  "fill": "Inlay",
+  "fit": "The two flanks peak at {left} and {right}. The fitted depth is {fit} mm.",
+  "size": "Dot width",
+  "px": "{n} px",
+  "phase": "Grid shift",
+  "taps": "Samples per pixel",
+  "missed": "The map loses the contrast.",
+  "flipped": "The brighter side switches.",
+  "aligned": "Both put the brighter side on the {side}.",
+  "left": "left",
+  "right": "right",
+  "tied": "The reference has little contrast here.",
+  "same": "Both flanks fall in one pixel.",
+  "metrics": "Across 64 light angles",
+  "mean": "Mean error",
+  "step": "Step error",
+  "reversals": "Side flips",
+  "lost": "Misses",
+  "how": "How to read this",
+  "detail": "Each row adds one neighbor at each end. The marks below it locate the pixels nearest the two flanks. A white strip passes over fixed paint. We compare linear reflections to a 96-sample reference. Step error tracks the change from one angle to the next. Side counts exclude differences of 1/255 or less in the reference.",
+  "signTitle": "A hollow or a bead?",
+  "signIntro": "Follow a single pixel as the light moves. A cut and a raised bead have opposite slopes. Can you tell them apart?",
+  "patch": "Base",
+  "flat": "Flat",
+  "sphere": "Curved",
+  "aperture": "Pixel",
+  "center": "Centered",
+  "offset": "Shifted ¼",
+  "flankL": "Left flank",
+  "flankR": "Right flank",
+  "lamps": "Lights",
+  "single": "One",
+  "double": "One + half",
+  "hollow": "Hollow",
+  "bead": "Bead",
+  "graphic": "Reflection by light angle. Both traces use the same pixel and lighting.",
+  "peak": "Largest gap",
+  "equal": "Identical traces. A centered pixel keeps the slopes and loses their order. Shift it a quarter pixel.",
+  "split": "The curves separate here. Try the centered pixel on a flat patch.",
+  "unit": "Linear reflection",
+  "foot": "A synthetic material test. The dimensions and ornament are original.",
+  "study": "Study and source code",
+  "dual": "A second light follows the opposite angle at half power.",
+  "relief": "This test uses a separate mark with 0.135 mm of relief in either direction.",
+  "nearTitle": "Bring the light closer",
+  "nearIntro": "A square pixel covers the whole dot. Move a point light around a glossy coat. Its power is adjusted to keep the unmarked center equally lit at each distance.",
+  "radius": "Lamp radius",
+  "far": "Parallel",
+  "changes": "What varies",
+  "direction": "Direction",
+  "distance": "Falloff",
+  "both": "Both",
+  "parallelHint": "With parallel rays the curves match. Try the closest light.",
+  "bothHint": "The light reaches each point at a different angle. Compare direction alone with distance falloff alone.",
+  "directionHint": "Light strength is fixed. Changing direction across the dot is enough to separate the curves.",
+  "distanceHint": "Direction is fixed. The small gap comes from distance falloff alone.",
+  "signed": "Hollow minus bead at {angle}",
+  "normalized": "Normalized reflection",
+  "r500": "500 mm",
+  "r56": "56 mm",
+  "r20": "20 mm"
+ },
+ "ko": {
+  "title": "고요한 진주",
+  "intro": "차를 담는 청자 항아리의 점무늬를 따라 조명을 옮겨 보세요. 한가운데 점에 주목하세요.",
+  "language": "언어",
+  "reset": "처음으로",
+  "scene": "연꽃과 줄기를 새기고 점무늬를 두른 청자 차호.",
+  "fallback": "작업실 그림을 표시할 수 없습니다. 단면과 반사광 곡선은 계속 살펴볼 수 있습니다.",
+  "glint": "빛을 따라서",
+  "drawn": "선택한 맵",
+  "goal": "유약 표면",
+  "close": "가운데 점. {angle}. {profile}.",
+  "light": "조명",
+  "type": "조명 폭",
+  "slit": "좁게",
+  "broad": "넓게",
+  "off": "조명 꺼짐",
+  "previous": "조명을 왼쪽으로 1도 이동",
+  "next": "조명을 오른쪽으로 1도 이동",
+  "angle": "조명 각도",
+  "section": "마감",
+  "pool": "유약 고임",
+  "lean": "얕게 채움",
+  "deep": "깊은 음각",
+  "inlay": "상감",
+  "satin": "반광",
+  "method": "요철 맵",
+  "clay": "태토 깊이",
+  "smooth": "매끈하게",
+  "borrowed": "값 재사용",
+  "measured": "추정 깊이",
+  "known": "실제 깊이",
+  "variable": "깊이와 광택",
+  "p0": "유약이 음각을 거의 채웠습니다. 태토의 깊이를 그대로 쓰면 점 위에 빛이 가느다란 고리로 맺힙니다.",
+  "a0": "유약 표면의 깊이 추정하기",
+  "p1": "두 곳의 반사광을 보면 표면이 더 얕게 파였음을 알 수 있습니다. 같은 색의 깊은 음각에도 이 값을 써 보세요.",
+  "a1": "깊은 음각에 값 재사용하기",
+  "p2": "점의 색은 같습니다. 이번에는 반사 방향이 훨씬 크게 바뀝니다.",
+  "a2": "이 음각의 깊이 측정하기",
+  "p3": "이제 양쪽이 ±18° 부근에서 가장 밝습니다. 표면이 평평한 상감 무늬도 같은 색을 낼 수 있습니다.",
+  "a3": "상감에 첫 추정값 사용하기",
+  "p4": "상감 표면은 평평합니다. 처음에 추정한 깊이를 쓰면 곧게 지나갈 반사광이 휩니다.",
+  "a4": "맵을 매끈하게 바꾸기",
+  "p5": "여기서는 매끈한 맵이 잘 맞습니다. 점 안에서 광택이 달라지면 어떻게 될까요?",
+  "a5": "반광 유약 시험하기",
+  "p6": "깊이가 정확해도 윤기 나는 중심부를 감싸는 부드러운 반사광은 표현되지 않습니다.",
+  "a6": "부위별로 광택 바꾸기",
+  "p7": "이제 가장자리에서 빛이 퍼집니다. 어두운 중심부에는 빛이 더 또렷하게 맺힙니다.",
+  "a7": "첫 음각 다시 보기",
+  "custom": "두 그림을 비교해 보세요. 요철 맵은 그대로 두고 마감만 바꿔 보세요.",
+  "offHint": "띠 조명을 껐습니다. 창문의 위치는 그대로입니다. 아래 실험에는 여전히 모든 조명 각도를 사용합니다.",
+  "rowTitle": "한 줄의 픽셀 읽기",
+  "rowIntro": "한가운데 점을 가로로 자른 단면입니다. 실험에서는 방 안의 다른 빛을 빼고 띠 조명의 반사광만 비교합니다.",
+  "slice": "지름 {width} mm인 점의 단면. 높이는 3배로 확대했습니다.",
+  "body": "태토",
+  "layer": "유약",
+  "fill": "상감",
+  "fit": "양쪽이 각각 {left}와 {right}에서 가장 밝습니다. 추정 깊이는 {fit} mm입니다.",
+  "size": "점의 너비",
+  "px": "{n}픽셀",
+  "phase": "격자 이동",
+  "taps": "픽셀당 표본 수",
+  "missed": "맵에서 명암 차가 사라집니다.",
+  "flipped": "더 밝은 쪽이 뒤바뀝니다.",
+  "aligned": "둘 다 {side}이 더 밝습니다.",
+  "left": "왼쪽",
+  "right": "오른쪽",
+  "tied": "여기서는 기준 영상의 명암 차가 작습니다.",
+  "same": "양쪽이 한 픽셀에 들어갑니다.",
+  "metrics": "조명 각도 64개 비교",
+  "mean": "평균 오차",
+  "step": "변화량 오차",
+  "reversals": "좌우 반전",
+  "lost": "대비 누락",
+  "how": "결과 읽는 법",
+  "detail": "각 줄의 양 끝에 이웃 픽셀을 하나씩 더했습니다. 줄 아래 표시는 점의 두 비탈에 가장 가까운 픽셀입니다. 고정된 색 위로 흰 띠 조명이 지나갑니다. 반사광을 선형 값으로 비교하며 기준은 픽셀당 96개 표본입니다. 변화량 오차는 조명을 다음 각도로 옮겼을 때의 밝기 변화가 얼마나 다른지 나타냅니다. 좌우 비교에서는 기준의 밝기 차가 1/255 이하인 경우를 뺐습니다.",
+  "signTitle": "오목할까요, 볼록할까요?",
+  "signIntro": "조명이 움직일 때 한 픽셀만 지켜보세요. 새긴 점과 솟은 점의 경사는 반대입니다. 서로 구별할 수 있을까요?",
+  "patch": "바탕면",
+  "flat": "평면",
+  "sphere": "곡면",
+  "aperture": "픽셀",
+  "center": "정중앙",
+  "offset": "¼칸 이동",
+  "flankL": "왼쪽 비탈",
+  "flankR": "오른쪽 비탈",
+  "lamps": "조명",
+  "single": "한 개",
+  "double": "한 개와 반",
+  "hollow": "오목한 점",
+  "bead": "볼록한 점",
+  "graphic": "조명 각도에 따른 반사광. 두 곡선 모두 같은 픽셀과 조명을 사용합니다.",
+  "peak": "최대 차이",
+  "equal": "두 곡선이 겹칩니다. 가운데 픽셀은 경사들의 순서를 구별하지 못합니다. 픽셀을 ¼칸 옮겨 보세요.",
+  "split": "여기서는 두 곡선이 갈라집니다. 평면의 정중앙 픽셀과 비교해 보세요.",
+  "unit": "선형 반사광",
+  "foot": "직접 정한 치수와 무늬로 만든 가상 재질 실험입니다.",
+  "study": "연구와 소스 코드",
+  "dual": "두 번째 조명은 반대 각도에서 절반의 밝기로 움직입니다.",
+  "relief": "이 실험에서는 별도의 점을 0.135 mm 파거나 솟게 했습니다.",
+  "nearTitle": "조명을 가까이 두기",
+  "nearIntro": "정사각형 픽셀 하나가 점 전체를 덮습니다. 광택이 나는 표면 주위로 점광원을 움직입니다. 거리가 달라져도 무늬 없는 중심이 같은 밝기가 되도록 광량을 조절했습니다.",
+  "radius": "광원 궤도 반경",
+  "far": "평행광",
+  "changes": "변화 요소",
+  "direction": "방향",
+  "distance": "거리 감쇠",
+  "both": "둘 다",
+  "parallelHint": "평행광에서는 곡선이 겹칩니다. 가장 가까운 조명을 시험해 보세요.",
+  "bothHint": "위치마다 빛이 닿는 각도가 다릅니다. 방향만 바꿀 때와 거리 감쇠만 적용할 때를 비교해 보세요.",
+  "directionHint": "빛의 세기는 고정했습니다. 점 안에서 빛의 방향만 달라져도 곡선이 갈라집니다.",
+  "distanceHint": "빛의 방향은 고정했습니다. 작은 차이는 거리 감쇠만으로 생깁니다.",
+  "signed": "{angle}에서 오목한 점과 볼록한 점의 차이",
+  "normalized": "정규화한 반사광",
+  "r500": "500 mm",
+  "r56": "56 mm",
+  "r20": "20 mm"
+ },
+ "ja": {
+  "title": "静かな真珠",
+  "intro": "茶入れを一周する水玉模様に沿って光を動かし、正面中央の一粒に注目してください。",
+  "language": "言語",
+  "reset": "リセット",
+  "scene": "蓮の花と茎を彫り、水玉模様を一列に巡らせた青磁の茶入れ。",
+  "fallback": "工房の画像を表示できません。断面や反射光の曲線は引き続き調べられます。",
+  "glint": "きらめきを追う",
+  "drawn": "選んだマップ",
+  "goal": "釉薬の表面",
+  "close": "中央の粒。{angle}。{profile}。",
+  "light": "照明",
+  "type": "光の幅",
+  "slit": "狭い",
+  "broad": "広い",
+  "off": "消灯中",
+  "previous": "光を左に1度移動",
+  "next": "光を右に1度移動",
+  "angle": "照明の角度",
+  "section": "仕上げ",
+  "pool": "釉だまり",
+  "lean": "薄く充填",
+  "deep": "深い彫り",
+  "inlay": "象嵌",
+  "satin": "半つや",
+  "method": "凹凸マップ",
+  "clay": "素地の深さ",
+  "smooth": "滑らか",
+  "borrowed": "値を流用",
+  "measured": "推定値",
+  "known": "実際の深さ",
+  "variable": "深さと光沢",
+  "p0": "釉薬が彫り込みの大半を埋めています。素地の深さをそのまま使うと、粒の上に細い光の輪が現れます。",
+  "a0": "表面の深さを推定する",
+  "p1": "2か所の反射光から、表面のくぼみが浅いとわかります。色が同じでも彫りが深い場合に、この値を試しましょう。",
+  "a1": "深い彫りに流用する",
+  "p2": "粒の色は同じです。今度は反射方向が大きく変わります。",
+  "a2": "この彫りを測る",
+  "p3": "両側はそれぞれ±18°付近で最も明るくなります。表面が平らな象嵌でも同じ色が出せます。",
+  "a3": "最初の推定値を象嵌に使う",
+  "p4": "象嵌の表面は平らです。最初の推定値を流用すると、まっすぐ通るはずの反射光が曲がります。",
+  "a4": "マップを平らにする",
+  "p5": "ここでは滑らかなマップが合います。粒の中で光沢が変わるとどうなるでしょう。",
+  "a5": "半つやの釉薬を試す",
+  "p6": "深さが正確でも、つやのある中心を囲む柔らかな反射光が出ません。",
+  "a6": "光沢を場所ごとに変える",
+  "p7": "縁では光が広がります。色の濃い中心にはくっきりと光が残ります。",
+  "a7": "最初の彫りに戻る",
+  "custom": "2つの画像を比べてみましょう。凹凸マップはそのままで、仕上げを変えてください。",
+  "offHint": "帯状の照明を消しました。工房の窓はそのままです。下の実験では引き続きすべての角度を使います。",
+  "rowTitle": "一列の画素を読む",
+  "rowIntro": "中央の粒を横切る断面です。実験では工房のほかの光を除き、帯状の照明の反射だけを比べます。",
+  "slice": "直径{width} mmの粒の断面。高さは3倍に拡大しています。",
+  "body": "素地",
+  "layer": "釉薬",
+  "fill": "象嵌",
+  "fit": "両側が最も明るくなる角度は{left}と{right}です。推定深さは{fit} mmです。",
+  "size": "粒の幅",
+  "px": "{n}画素",
+  "phase": "格子のずれ",
+  "taps": "画素ごとの標本数",
+  "missed": "マップでは明暗の差が消えます。",
+  "flipped": "明るい側が逆になります。",
+  "aligned": "どちらも{side}が明るくなります。",
+  "left": "左側",
+  "right": "右側",
+  "tied": "ここでは基準の明暗差がわずかです。",
+  "same": "両側が1画素に入ります。",
+  "metrics": "照明の角度64通りで比較",
+  "mean": "平均誤差",
+  "step": "変化量の誤差",
+  "reversals": "左右の逆転",
+  "lost": "差の消失",
+  "how": "結果の読み方",
+  "detail": "各列の両端に隣の画素を1つずつ加えました。列の下の印は、左右の斜面に最も近い画素を示します。固定した彩色の上を白い帯状の光が通ります。反射光を線形値で比較し、基準には1画素あたり96点を使います。変化量の誤差は、光を次の角度へ動かしたときの明るさの変化を比べた値です。左右の集計では基準の明暗差が1/255以下の角度を除きます。",
+  "signTitle": "くぼみか、突起か",
+  "signIntro": "照明を動かしながら1画素だけを追います。彫った粒と盛り上がった粒は傾斜が逆です。見分けられるでしょうか。",
+  "patch": "下地",
+  "flat": "平面",
+  "sphere": "曲面",
+  "aperture": "画素",
+  "center": "中央",
+  "offset": "¼ずらす",
+  "flankL": "左斜面",
+  "flankR": "右斜面",
+  "lamps": "照明",
+  "single": "1灯",
+  "double": "1灯＋半分",
+  "hollow": "くぼみ",
+  "bead": "突起",
+  "graphic": "照明の角度と反射光の関係。両方の曲線で画素の位置と照明は同じです。",
+  "peak": "最大差",
+  "equal": "曲線が一致します。中央の画素には傾斜の並び順が残りません。¼画素ずらしてみましょう。",
+  "split": "ここでは曲線が離れます。平面で中央の画素を試してください。",
+  "unit": "反射光の線形値",
+  "foot": "独自の寸法と模様で作った仮想の素材実験です。",
+  "study": "研究とソースコード",
+  "dual": "2灯目は反対側の角度を半分の強さで照らします。",
+  "relief": "この実験では別の粒を0.135 mm彫るか、同じだけ盛り上げます。",
+  "nearTitle": "光源を近づける",
+  "nearIntro": "正方形の1画素に粒全体が入ります。光沢のある表面の周りで点光源を動かします。距離が変わっても無地の中心が同じ明るさになるよう光量を調整しています。",
+  "radius": "光源の軌道半径",
+  "far": "平行光",
+  "changes": "変える要素",
+  "direction": "方向",
+  "distance": "距離減衰",
+  "both": "両方",
+  "parallelHint": "平行光では曲線が重なります。最も近い光源を試しましょう。",
+  "bothHint": "場所によって光が当たる角度が変わります。方向だけ変えた場合と距離減衰だけを使った場合を比べてください。",
+  "directionHint": "光の強さを固定しました。粒の中で光の方向が変わるだけで曲線が離れます。",
+  "distanceHint": "光の方向を固定しました。わずかな差は距離減衰だけで生まれます。",
+  "signed": "{angle}でのくぼみと突起の差",
+  "normalized": "正規化した反射光",
+  "r500": "500 mm",
+  "r56": "56 mm",
+  "r20": "20 mm"
+ },
+ "zh-Hans": {
+  "title": "静默的珍珠",
+  "intro": "沿着茶罐上的一圈圆点移动灯光，留意正中间的那一点。",
+  "language": "语言",
+  "reset": "重置",
+  "scene": "青瓷茶罐，罐身刻有莲花和枝蔓，饰有一圈圆点。",
+  "fallback": "无法显示工作室画面。仍可查看剖面和反射光曲线。",
+  "glint": "追踪高光",
+  "drawn": "所选贴图",
+  "goal": "釉面",
+  "close": "中央圆点。{angle}。{profile}。",
+  "light": "灯光",
+  "type": "光束宽度",
+  "slit": "窄",
+  "broad": "宽",
+  "off": "已关灯",
+  "previous": "灯光向左移动一度",
+  "next": "灯光向右移动一度",
+  "angle": "灯光角度",
+  "section": "表面处理",
+  "pool": "积釉",
+  "lean": "少量填釉",
+  "deep": "深刻",
+  "inlay": "镶嵌",
+  "satin": "半哑光",
+  "method": "凹凸贴图",
+  "clay": "胎体深度",
+  "smooth": "光滑",
+  "borrowed": "沿用旧值",
+  "measured": "拟合深度",
+  "known": "实际深度",
+  "variable": "深度和光泽",
+  "p0": "釉料填满了刻痕的大部分。直接套用胎体的刻痕深度，圆点上会出现一道锐利的光环。",
+  "a0": "拟合釉面深度",
+  "p1": "从两处高光可以推算出釉面的凹陷较浅。试着把这个深度用在颜色相同、刻得更深的圆点上。",
+  "a1": "沿用到深刻圆点",
+  "p2": "圆点的颜色相同。这次反射方向的变化大得多。",
+  "a2": "测量这处刻痕",
+  "p3": "两侧分别在 ±18° 附近最亮。表面平整的镶嵌纹也能呈现相同的颜色。",
+  "a3": "把第一次拟合的深度用在镶嵌纹上",
+  "p4": "镶嵌纹表面平整。如果沿用最初的拟合深度，本该直直扫过的反光就会弯曲。",
+  "a4": "抹平贴图",
+  "p5": "光滑的贴图在这里很合适。如果一个圆点内的光泽有变化，会怎样？",
+  "a5": "试用半哑光釉",
+  "p6": "即使深度准确，也没能表现出亮泽中心周围的柔和反光。",
+  "a6": "让光泽随位置变化",
+  "p7": "现在光线在边缘散开，颜色较深的中心保留了更清晰的高光。",
+  "a7": "重看第一处刻痕",
+  "custom": "比较两幅图。保留同一张凹凸贴图，改变表面处理方式。",
+  "offHint": "已关闭条形灯。工作室的窗户位置不变。下方的测试仍使用全部角度。",
+  "rowTitle": "读懂一行像素",
+  "rowIntro": "横切中央的圆点。测试只保留条形灯的反射，排除室内其他光线的影响。",
+  "slice": "直径 {width} 毫米的圆点剖面。高度放大三倍。",
+  "body": "胎体",
+  "layer": "釉层",
+  "fill": "镶嵌",
+  "fit": "两侧分别在 {left} 和 {right} 最亮。拟合深度为 {fit} 毫米。",
+  "size": "圆点宽度",
+  "px": "{n} 像素",
+  "phase": "网格偏移",
+  "taps": "每像素采样数",
+  "missed": "贴图丢失了明暗对比。",
+  "flipped": "较亮的一侧反了。",
+  "aligned": "两者都是{side}较亮。",
+  "left": "左侧",
+  "right": "右侧",
+  "tied": "基准图在这里的明暗差很小。",
+  "same": "两侧落在同一个像素内。",
+  "metrics": "比较 64 个灯光角度",
+  "mean": "平均误差",
+  "step": "变化量误差",
+  "reversals": "左右反转",
+  "lost": "对比丢失",
+  "how": "如何解读",
+  "detail": "每行两端各加一个相邻像素。行下的标记指向最靠近两侧斜面的像素。白色条形灯扫过固定的底色。我们用线性值比较反射光，基准图每像素采样 96 次。变化量误差衡量两个相邻角度之间亮度变化的偏差。统计左右差异时，忽略基准图中亮度差不超过 1/255 的角度。",
+  "signTitle": "凹点还是凸珠？",
+  "signIntro": "灯光移动时只观察一个像素。凹刻和凸起的斜面朝向相反。你能区分它们吗？",
+  "patch": "基面",
+  "flat": "平面",
+  "sphere": "曲面",
+  "aperture": "像素",
+  "center": "居中",
+  "offset": "偏移 ¼",
+  "flankL": "左斜面",
+  "flankR": "右斜面",
+  "lamps": "灯光",
+  "single": "一盏",
+  "double": "一盏半",
+  "hollow": "凹点",
+  "bead": "凸珠",
+  "graphic": "反射光随灯光角度的变化。两条曲线使用相同的像素和照明。",
+  "peak": "最大差值",
+  "equal": "两条曲线完全重合。居中的像素保留了斜率，却无法保留它们的排列顺序。试着偏移四分之一个像素。",
+  "split": "这时两条曲线分开了。试试看平面上的居中像素。",
+  "unit": "线性反射光",
+  "foot": "模拟材质实验。尺寸与纹饰均为原创设计。",
+  "study": "研究与源代码",
+  "dual": "第二盏灯以一半的强度在相反的角度移动。",
+  "relief": "此项测试另用一个圆点，凹下或凸起的高度均为 0.135 毫米。",
+  "nearTitle": "把灯移近",
+  "nearIntro": "一个方形像素覆盖整个圆点。让点光源绕着光亮的釉面移动。调节光源功率，让没有纹饰的中心在不同距离下保持相同照度。",
+  "radius": "光源轨道半径",
+  "far": "平行光",
+  "changes": "变化因素",
+  "direction": "方向",
+  "distance": "距离衰减",
+  "both": "两者",
+  "parallelHint": "平行光下两条曲线重合。试试最近的光源。",
+  "bothHint": "光线到达各点的角度不同。比较只改变方向和只改变距离衰减的结果。",
+  "directionHint": "光强固定。仅仅改变圆点各处的光线方向，就能让曲线分开。",
+  "distanceHint": "光线方向固定。微小的差异完全来自距离衰减。",
+  "signed": "{angle} 时凹点减去凸珠的差值",
+  "normalized": "归一化反射光",
+  "r500": "500 mm",
+  "r56": "56 mm",
+  "r20": "20 mm"
+ },
+ "zh-Hant": {
+  "title": "靜默的珍珠",
+  "intro": "沿著茶罐上的一圈圓點移動燈光，留意正中央的那一點。",
+  "language": "語言",
+  "reset": "重設",
+  "scene": "青瓷茶罐，罐身刻有蓮花和枝蔓，飾有一圈圓點。",
+  "fallback": "無法顯示工作室畫面。仍可查看剖面與反射光曲線。",
+  "glint": "追蹤亮斑",
+  "drawn": "所選貼圖",
+  "goal": "釉面",
+  "close": "中央圓點。{angle}。{profile}。",
+  "light": "燈光",
+  "type": "光束寬度",
+  "slit": "窄",
+  "broad": "寬",
+  "off": "已關燈",
+  "previous": "燈光向左移動一度",
+  "next": "燈光向右移動一度",
+  "angle": "燈光角度",
+  "section": "表面處理",
+  "pool": "積釉",
+  "lean": "少量填釉",
+  "deep": "深刻",
+  "inlay": "鑲嵌",
+  "satin": "半霧面",
+  "method": "凹凸貼圖",
+  "clay": "胎體深度",
+  "smooth": "平滑",
+  "borrowed": "沿用舊值",
+  "measured": "估算深度",
+  "known": "實際深度",
+  "variable": "深度與光澤",
+  "p0": "釉料填滿了刻痕的大部分。直接套用胎體的刻痕深度，圓點上會出現一道銳利的光環。",
+  "a0": "估算釉面深度",
+  "p1": "從兩處亮斑可推算出釉面的凹陷較淺。試著把這個深度用在顏色相同、刻得更深的圓點上。",
+  "a1": "沿用到深刻圓點",
+  "p2": "圓點的顏色相同。這次反射方向的變化大得多。",
+  "a2": "測量這道刻痕",
+  "p3": "兩側分別在 ±18° 附近最亮。表面平整的鑲嵌紋也能呈現相同的顏色。",
+  "a3": "將第一次估算的深度用在鑲嵌紋上",
+  "p4": "鑲嵌紋表面平整。如果沿用第一次估算的深度，原本該筆直掃過的反光就會彎曲。",
+  "a4": "抹平貼圖",
+  "p5": "平滑的貼圖在這裡很合適。如果一個圓點內的光澤有變化，會怎麼樣？",
+  "a5": "試用半霧面釉",
+  "p6": "即使深度準確，也沒能呈現光亮中心周圍的柔和反光。",
+  "a6": "讓光澤隨位置變化",
+  "p7": "現在光線在邊緣散開，顏色較深的中央保留了更清晰的亮斑。",
+  "a7": "重看第一道刻痕",
+  "custom": "比較兩幅圖。保留同一張凹凸貼圖，改變表面處理方式。",
+  "offHint": "已關閉條形燈。工作室的窗戶位置不變。下方的測試仍使用全部角度。",
+  "rowTitle": "讀懂一列像素",
+  "rowIntro": "橫切中央圓點。測試只保留條形燈的反射，排除室內其他光線的影響。",
+  "slice": "直徑 {width} 毫米的圓點剖面。高度放大三倍。",
+  "body": "胎體",
+  "layer": "釉層",
+  "fill": "鑲嵌",
+  "fit": "兩側分別在 {left} 和 {right} 最亮。估算深度為 {fit} 毫米。",
+  "size": "圓點寬度",
+  "px": "{n} 像素",
+  "phase": "網格位移",
+  "taps": "每像素取樣數",
+  "missed": "貼圖失去了明暗對比。",
+  "flipped": "較亮的一側反了。",
+  "aligned": "兩者都是{side}較亮。",
+  "left": "左側",
+  "right": "右側",
+  "tied": "基準圖在這裡的明暗差很小。",
+  "same": "兩側落在同一個像素內。",
+  "metrics": "比較 64 個燈光角度",
+  "mean": "平均誤差",
+  "step": "變化量誤差",
+  "reversals": "左右反轉",
+  "lost": "對比消失",
+  "how": "如何解讀",
+  "detail": "每列兩端各加一個相鄰像素。下方的標記指向最靠近兩側斜面的像素。白色條形燈掃過固定的底色。我們用線性值比較反射光，基準圖每像素取樣 96 次。變化量誤差衡量兩個相鄰角度之間亮度變化的偏差。統計左右差異時，忽略基準圖中亮度差不超過 1/255 的角度。",
+  "signTitle": "凹點還是凸珠？",
+  "signIntro": "燈光移動時只觀察一個像素。凹刻與凸起的斜面朝向相反。你能分辨它們嗎？",
+  "patch": "基面",
+  "flat": "平面",
+  "sphere": "曲面",
+  "aperture": "像素",
+  "center": "置中",
+  "offset": "偏移 ¼",
+  "flankL": "左斜面",
+  "flankR": "右斜面",
+  "lamps": "燈光",
+  "single": "一盞",
+  "double": "一盞半",
+  "hollow": "凹點",
+  "bead": "凸珠",
+  "graphic": "反射光隨燈光角度的變化。兩條曲線使用相同的像素與照明。",
+  "peak": "最大差值",
+  "equal": "兩條曲線完全重疊。置中的像素保留了斜率，卻無法保留它們的排列順序。試著移動四分之一個像素。",
+  "split": "此時兩條曲線分開了。試試平面上置中的像素。",
+  "unit": "線性反射光",
+  "foot": "模擬材質實驗。尺寸與紋飾均為原創設計。",
+  "study": "研究與原始碼",
+  "dual": "第二盞燈以一半的強度在相反的角度移動。",
+  "relief": "這項測試另用一個圓點，凹下或凸起的高度均為 0.135 毫米。",
+  "nearTitle": "把燈移近",
+  "nearIntro": "一個方形像素涵蓋整個圓點。讓點光源繞著光亮的釉面移動。調節光源功率，讓沒有紋飾的中心在不同距離下維持相同照度。",
+  "radius": "光源軌道半徑",
+  "far": "平行光",
+  "changes": "變化因素",
+  "direction": "方向",
+  "distance": "距離衰減",
+  "both": "兩者",
+  "parallelHint": "平行光下兩條曲線重疊。試試最近的光源。",
+  "bothHint": "光線到達各點的角度不同。比較只改變方向和只改變距離衰減的結果。",
+  "directionHint": "光強固定。只改變圓點各處的光線方向，就能讓曲線分開。",
+  "distanceHint": "光線方向固定。微小的差異完全來自距離衰減。",
+  "signed": "{angle} 時凹點減去凸珠的差值",
+  "normalized": "正規化反射光",
+  "r500": "500 mm",
+  "r56": "56 mm",
+  "r20": "20 mm"
+ },
+ "fr": {
+  "title": "La perle silencieuse",
+  "intro": "Déplacez la lumière le long des points du pot à thé. Observez celui du milieu.",
+  "language": "Langue",
+  "reset": "Réinitialiser",
+  "scene": "Pot à thé en céladon orné de lotus gravés et d’une rangée de points.",
+  "fallback": "La vue de l’atelier est indisponible. La coupe et les courbes de réflexion restent utilisables.",
+  "glint": "Suivre le reflet",
+  "drawn": "Votre carte",
+  "goal": "Émail réel",
+  "close": "Point central. {angle}. {profile}.",
+  "light": "Lumière",
+  "type": "Largeur du faisceau",
+  "slit": "Étroit",
+  "broad": "Large",
+  "off": "Lampe éteinte",
+  "previous": "Déplacer la lumière d’un degré à gauche",
+  "next": "Déplacer la lumière d’un degré à droite",
+  "angle": "Angle de la lumière",
+  "section": "Finition",
+  "pool": "Émail épais",
+  "lean": "Émail fin",
+  "deep": "Taille forte",
+  "inlay": "Incrustation",
+  "satin": "Satinée",
+  "method": "Carte du relief",
+  "clay": "Creux brut",
+  "smooth": "Lisse",
+  "borrowed": "Réemploi",
+  "measured": "Estimation",
+  "known": "Profondeur",
+  "variable": "Relief + éclat",
+  "p0": "L’émail remplit presque toute la gravure. Copier le creux de la terre dessine un fin anneau de lumière sur le point.",
+  "a0": "Estimer le profil extérieur",
+  "p1": "Deux reflets indiquent un creux moins profond. Essayez ce profil sur une gravure plus profonde de même couleur.",
+  "a1": "Réutiliser sur la gravure profonde",
+  "p2": "La teinte du point reste identique. Cette fois, le reflet dévie beaucoup plus.",
+  "a2": "Mesurer cette gravure",
+  "p3": "Les deux flancs brillent le plus vers ±18°. Une incrustation à fleur de surface peut avoir la même teinte.",
+  "a3": "Appliquer la première estimation à l’incrustation",
+  "p4": "L’incrustation est de niveau. La première estimation courbe le reflet qui devrait passer tout droit.",
+  "a4": "Lisser la carte",
+  "p5": "Une carte lisse convient ici. Que se passe-t-il si le brillant varie dans un même point ?",
+  "a5": "Essayer un émail satiné",
+  "p6": "Même à la bonne profondeur, le doux reflet qui entoure le centre brillant manque.",
+  "a6": "Faire varier le brillant",
+  "p7": "Les bords diffusent désormais la lumière. Le centre sombre garde un reflet plus net.",
+  "a7": "Revoir la première gravure",
+  "custom": "Comparez les deux vues. Changez de finition en gardant la même carte du relief.",
+  "offHint": "La lampe est éteinte. La fenêtre de l’atelier reste en place. Les tests ci-dessous utilisent toujours tous les angles.",
+  "rowTitle": "Lire une ligne de pixels",
+  "rowIntro": "Coupez le point central en travers. Le test isole la lumière de la bande blanche et écarte le reste de l’atelier.",
+  "slice": "Coupe d’un point de {width} mm. Hauteurs multipliées par trois.",
+  "body": "Terre",
+  "layer": "Émail",
+  "fill": "Incrustation",
+  "fit": "Les flancs brillent le plus à {left} et {right}. La profondeur estimée est de {fit} mm.",
+  "size": "Largeur du point",
+  "px": "{n} px",
+  "phase": "Décalage",
+  "taps": "Échantillons par pixel",
+  "missed": "La carte efface le contraste.",
+  "flipped": "Le côté le plus clair s’inverse.",
+  "aligned": "Sur les deux vues, le flanc le plus clair est à {side}.",
+  "left": "gauche",
+  "right": "droite",
+  "tied": "La référence montre peu de contraste ici.",
+  "same": "Les deux flancs tombent dans le même pixel.",
+  "metrics": "Pour 64 angles d’éclairage",
+  "mean": "Erreur moyenne",
+  "step": "Erreur de variation",
+  "reversals": "Inversions",
+  "lost": "Pertes",
+  "how": "Lire ces résultats",
+  "detail": "Chaque ligne comporte un pixel voisin à chaque extrémité. Les repères sous la ligne indiquent les pixels les plus proches des deux flancs. Une bande blanche passe sur une couleur fixe. Les reflets en intensité linéaire sont comparés à une référence de 96 échantillons par pixel. L’erreur de variation porte sur la différence entre deux angles successifs. Le décompte des côtés exclut les écarts de la référence inférieurs ou égaux à 1/255.",
+  "signTitle": "Creux ou perle ?",
+  "signIntro": "Suivez un seul pixel pendant que la lumière se déplace. Le creux et la perle ont des pentes opposées. Les distinguez-vous ?",
+  "patch": "Support",
+  "flat": "Plat",
+  "sphere": "Courbe",
+  "aperture": "Pixel",
+  "center": "Centré",
+  "offset": "Décalé de ¼",
+  "flankL": "Flanc gauche",
+  "flankR": "Flanc droit",
+  "lamps": "Lampes",
+  "single": "Une",
+  "double": "Une et demie",
+  "hollow": "Creux",
+  "bead": "Perle",
+  "graphic": "Reflet selon l’angle de la lumière. Les deux courbes utilisent le même pixel et le même éclairage.",
+  "peak": "Écart maximal",
+  "equal": "Les courbes se confondent. Le pixel centré conserve les pentes et perd leur ordre. Décalez-le d’un quart de pixel.",
+  "split": "Les courbes se séparent ici. Essayez un pixel centré sur un support plat.",
+  "unit": "Intensité linéaire",
+  "foot": "Essai sur un matériau simulé. Dimensions et décor originaux.",
+  "study": "Étude et code source",
+  "dual": "Une deuxième lampe suit l’angle opposé à mi-puissance.",
+  "relief": "Ce test utilise un autre point, en creux ou en saillie de 0,135 mm.",
+  "nearTitle": "Rapprocher la lumière",
+  "nearIntro": "Un pixel carré couvre tout le point. Une source ponctuelle tourne autour de l’émail brillant. Sa puissance est réglée pour éclairer autant le centre sans motif à chaque distance.",
+  "radius": "Rayon du trajet",
+  "far": "Parallèles",
+  "changes": "Variation",
+  "direction": "Direction",
+  "distance": "Atténuation",
+  "both": "Les deux",
+  "parallelHint": "Les courbes coïncident sous des rayons parallèles. Essayez la lampe la plus proche.",
+  "bothHint": "Chaque endroit reçoit la lumière sous un angle différent. Isolez la direction puis l’atténuation avec la distance.",
+  "directionHint": "L’intensité reste fixe. La variation de direction sur le point suffit à séparer les courbes.",
+  "distanceHint": "La direction reste fixe. Le petit écart vient uniquement de l’atténuation avec la distance.",
+  "signed": "Creux moins perle à {angle}",
+  "normalized": "Reflet normalisé",
+  "r500": "500 mm",
+  "r56": "56 mm",
+  "r20": "20 mm"
+ },
+ "de": {
+  "title": "Die stille Perle",
+  "intro": "Bewegen Sie das Licht entlang der Punktreihe auf der Teedose. Achten Sie auf den mittleren Punkt.",
+  "language": "Sprache",
+  "reset": "Zurücksetzen",
+  "scene": "Seladon-Teedose mit einer eingeritzten Lotusranke und einer Reihe von Punkten.",
+  "fallback": "Das Atelierbild ist nicht verfügbar. Der Querschnitt und die Lichtkurven bleiben nutzbar.",
+  "glint": "Dem Glanz folgen",
+  "drawn": "Ihre Karte",
+  "goal": "Glasur",
+  "close": "Mittlerer Punkt. {angle}. {profile}.",
+  "light": "Licht",
+  "type": "Lichtbreite",
+  "slit": "Schmal",
+  "broad": "Breit",
+  "off": "Licht aus",
+  "previous": "Licht um ein Grad nach links bewegen",
+  "next": "Licht um ein Grad nach rechts bewegen",
+  "angle": "Lichtwinkel",
+  "section": "Ausführung",
+  "pool": "Viel Glasur",
+  "lean": "Wenig Glasur",
+  "deep": "Tiefer Schnitt",
+  "inlay": "Einlage",
+  "satin": "Seidenmatt",
+  "method": "Höhenkarte",
+  "clay": "Rohe Rille",
+  "smooth": "Glatt",
+  "borrowed": "Übernommen",
+  "measured": "Geschätzt",
+  "known": "Exakte Tiefe",
+  "variable": "Tiefe + Glanz",
+  "p0": "Die Glasur füllt den Schnitt fast aus. Wer die Tiefe im Ton übernimmt, erhält einen scharfen Lichtring auf dem Punkt.",
+  "a0": "Oberfläche abschätzen",
+  "p1": "Zwei Glanzlichter ergeben eine flachere Mulde. Probieren Sie das Profil an einem tieferen Schnitt derselben Farbe aus.",
+  "a1": "Auf tiefen Schnitt übertragen",
+  "p2": "Die Farbe ist gleich. Diesmal wird das Licht viel stärker abgelenkt.",
+  "a2": "Diesen Schnitt messen",
+  "p3": "Die Flanken leuchten nun bei etwa ±18° am hellsten. Eine bündige Einlage kann dieselbe Farbe haben.",
+  "a3": "Erste Schätzung auf die Einlage übertragen",
+  "p4": "Die Einlage ist bündig. Mit der ersten Schätzung biegt sich ein Reflex, der gerade darübergleiten sollte.",
+  "a4": "Karte glätten",
+  "p5": "Hier passt eine glatte Karte. Was passiert, wenn der Glanz innerhalb eines Punktes variiert?",
+  "a5": "Seidenmatte Glasur testen",
+  "p6": "Selbst bei exakter Tiefe fehlt der weiche Reflex um die glänzende Mitte.",
+  "a6": "Glanz variieren",
+  "p7": "Am Rand streut das Licht jetzt stärker. In der dunklen Mitte bleibt ein schärferer Reflex.",
+  "a7": "Ersten Schnitt erneut ansehen",
+  "custom": "Vergleichen Sie beide Ansichten. Ändern Sie die Ausführung und behalten Sie die Höhenkarte bei.",
+  "offHint": "Das Streifenlicht ist aus. Das Atelierfenster bleibt an seinem Platz. Die folgenden Tests nutzen weiterhin alle Winkel.",
+  "rowTitle": "Eine Pixelzeile lesen",
+  "rowIntro": "Ein Querschnitt durch den mittleren Punkt. Der Test erfasst nur das Streifenlicht und blendet das übrige Atelier aus.",
+  "slice": "Querschnitt eines {width} mm breiten Punkts. Höhen dreifach vergrößert.",
+  "body": "Ton",
+  "layer": "Glasur",
+  "fill": "Einlage",
+  "fit": "Die beiden Flanken leuchten bei {left} und {right} am hellsten. Die geschätzte Tiefe beträgt {fit} mm.",
+  "size": "Punktbreite",
+  "px": "{n} px",
+  "phase": "Rasterversatz",
+  "taps": "Proben je Pixel",
+  "missed": "Die Karte verliert den Kontrast.",
+  "flipped": "Die hellere Seite wechselt.",
+  "aligned": "In beiden Fällen ist es {side} heller.",
+  "left": "links",
+  "right": "rechts",
+  "tied": "Die Referenz zeigt hier wenig Kontrast.",
+  "same": "Beide Flanken liegen im selben Pixel.",
+  "metrics": "Über 64 Lichtwinkel",
+  "mean": "Mittlerer Fehler",
+  "step": "Änderungsfehler",
+  "reversals": "Vertauscht",
+  "lost": "Verloren",
+  "how": "Ergebnisse lesen",
+  "detail": "An beiden Enden der Zeile kommt je ein Nachbarpixel hinzu. Die Markierungen zeigen die Pixel, die den beiden Flanken am nächsten sind. Ein weißer Lichtstreifen zieht über die feste Farbe. Wir vergleichen lineare Reflexionen mit einer Referenz aus 96 Proben je Pixel. Der Änderungsfehler misst die Abweichung beim Wechsel zum nächsten Winkel. Beim Seitenvergleich entfallen Helligkeitsunterschiede der Referenz bis einschließlich 1/255.",
+  "signTitle": "Mulde oder Perle?",
+  "signIntro": "Verfolgen Sie nur ein Pixel, während sich das Licht bewegt. Die Flanken einer Mulde und einer erhabenen Perle neigen sich in entgegengesetzte Richtungen. Erkennen Sie den Unterschied?",
+  "patch": "Grundfläche",
+  "flat": "Eben",
+  "sphere": "Gewölbt",
+  "aperture": "Pixel",
+  "center": "Mittig",
+  "offset": "Um ¼ versetzt",
+  "flankL": "Linke Flanke",
+  "flankR": "Rechte Flanke",
+  "lamps": "Lichter",
+  "single": "Eins",
+  "double": "Eineinhalb",
+  "hollow": "Mulde",
+  "bead": "Perle",
+  "graphic": "Reflexion je Lichtwinkel. Beide Kurven verwenden dasselbe Pixel und dieselbe Beleuchtung.",
+  "peak": "Größter Abstand",
+  "equal": "Beide Kurven liegen aufeinander. Das mittige Pixel erfasst die Neigungen, verliert aber ihre Reihenfolge. Verschieben Sie es um ein Viertelpixel.",
+  "split": "Hier trennen sich die Kurven. Probieren Sie ein mittiges Pixel auf ebener Fläche.",
+  "unit": "Lineare Reflexion",
+  "foot": "Materialversuch mit einem eigenen virtuellen Entwurf. Maße und Dekor sind frei gestaltet.",
+  "study": "Studie und Quellcode",
+  "dual": "Das zweite Licht folgt dem entgegengesetzten Winkel mit halber Stärke.",
+  "relief": "Dieser Test nutzt einen eigenen Punkt mit 0,135 mm Tiefe oder Höhe.",
+  "nearTitle": "Das Licht näher holen",
+  "nearIntro": "Ein quadratisches Pixel umfasst den ganzen Punkt. Eine Punktlichtquelle bewegt sich um die glänzende Glasur. Ihre Leistung hält die Beleuchtung der ungemusterten Mitte bei jedem Abstand gleich.",
+  "radius": "Bahnradius",
+  "far": "Parallel",
+  "changes": "Was variiert",
+  "direction": "Richtung",
+  "distance": "Abschwächung",
+  "both": "Beides",
+  "parallelHint": "Bei parallelen Strahlen stimmen die Kurven überein. Probieren Sie das nächste Licht.",
+  "bothHint": "Das Licht trifft jede Stelle unter einem anderen Winkel. Vergleichen Sie die Richtung allein mit der Abschwächung durch den Abstand.",
+  "directionHint": "Die Lichtstärke ist fest. Schon die wechselnde Richtung innerhalb des Punktes trennt die Kurven.",
+  "distanceHint": "Die Richtung ist fest. Der kleine Abstand der Kurven entsteht allein durch die Lichtabnahme mit der Entfernung.",
+  "signed": "Mulde minus Perle bei {angle}",
+  "normalized": "Normierte Reflexion",
+  "r500": "500 mm",
+  "r56": "56 mm",
+  "r20": "20 mm"
+ },
+ "pt-BR": {
+  "title": "A pérola silenciosa",
+  "intro": "Desloque a luz ao longo da fileira de pontos no pote de chá. Observe o ponto do meio.",
+  "language": "Idioma",
+  "reset": "Reiniciar",
+  "scene": "Pote de chá em celadon com um ramo de lótus gravado e uma fileira de pontos.",
+  "fallback": "A imagem do ateliê está indisponível. Ainda é possível testar o corte e as curvas de reflexão.",
+  "glint": "Siga o reflexo",
+  "drawn": "Seu mapa",
+  "goal": "Esmalte",
+  "close": "Ponto central. {angle}. {profile}.",
+  "light": "Luz",
+  "type": "Largura do feixe",
+  "slit": "Estreito",
+  "broad": "Largo",
+  "off": "Luz apagada",
+  "previous": "Mover a luz um grau para a esquerda",
+  "next": "Mover a luz um grau para a direita",
+  "angle": "Ângulo da luz",
+  "section": "Acabamento",
+  "pool": "Acúmulo",
+  "lean": "Camada fina",
+  "deep": "Corte fundo",
+  "inlay": "Incrustação",
+  "satin": "Acetinado",
+  "method": "Mapa de relevo",
+  "clay": "Argila",
+  "smooth": "Liso",
+  "borrowed": "Reutilizado",
+  "measured": "Estimado",
+  "known": "Exato",
+  "variable": "Relevo + brilho",
+  "p0": "O esmalte preenche quase todo o corte. Copiar a profundidade da argila cria um anel de luz bem definido no ponto.",
+  "a0": "Estimar a superfície",
+  "p1": "Dois reflexos indicam uma cavidade mais rasa. Teste o mesmo perfil em um corte mais fundo da mesma cor.",
+  "a1": "Reutilizar em um corte fundo",
+  "p2": "O ponto tem a mesma cor. Desta vez, o reflexo muda muito mais de direção.",
+  "a2": "Medir este corte",
+  "p3": "O brilho nas laterais atinge o máximo perto de ±18°. Uma incrustação nivelada pode ter a mesma cor.",
+  "a3": "Usar a primeira estimativa na incrustação",
+  "p4": "A incrustação está nivelada. A primeira estimativa desvia o reflexo que deveria passar em linha reta.",
+  "a4": "Alisar o mapa",
+  "p5": "Aqui o mapa liso funciona. O que acontece se o brilho variar dentro do ponto?",
+  "a5": "Testar o esmalte acetinado",
+  "p6": "Mesmo com a profundidade exata, falta o reflexo suave ao redor do centro brilhante.",
+  "a6": "Variar o brilho",
+  "p7": "Agora a borda espalha a luz. O centro escuro mantém um reflexo mais nítido.",
+  "a7": "Rever o primeiro corte",
+  "custom": "Compare as duas vistas. Mude o acabamento e mantenha o mesmo mapa de relevo.",
+  "offHint": "A luz em faixa está apagada. A janela do ateliê permanece no lugar. Os testes abaixo ainda usam todos os ângulos.",
+  "rowTitle": "Leia uma linha de pixels",
+  "rowIntro": "Faça um corte transversal no ponto central. O teste isola a faixa de luz e exclui o restante do ateliê.",
+  "slice": "Corte de um ponto de {width} mm. Alturas ampliadas três vezes.",
+  "body": "Argila",
+  "layer": "Esmalte",
+  "fill": "Incrustação",
+  "fit": "As laterais brilham mais em {left} e {right}. A profundidade estimada é de {fit} mm.",
+  "size": "Largura do ponto",
+  "px": "{n} px",
+  "phase": "Deslocamento",
+  "taps": "Amostras por pixel",
+  "missed": "O mapa perde o contraste.",
+  "flipped": "O lado mais claro se inverte.",
+  "aligned": "Nas duas imagens, o lado mais claro está à {side}.",
+  "left": "esquerda",
+  "right": "direita",
+  "tied": "A referência tem pouco contraste aqui.",
+  "same": "As duas laterais caem no mesmo pixel.",
+  "metrics": "Nos 64 ângulos de luz",
+  "mean": "Erro médio",
+  "step": "Erro na variação",
+  "reversals": "Inversões",
+  "lost": "Perdas",
+  "how": "Como ler os dados",
+  "detail": "A linha inclui um pixel vizinho em cada ponta. As marcas abaixo dela indicam os pixels mais próximos das duas laterais. Uma faixa branca passa sobre a cor fixa. Comparamos a reflexão em valores lineares com uma referência de 96 amostras por pixel. O erro na variação mede o desvio na mudança de um ângulo para o seguinte. A contagem por lado exclui diferenças de até 1/255 na referência.",
+  "signTitle": "Cavidade ou pérola?",
+  "signIntro": "Acompanhe um só pixel enquanto a luz se move. A cavidade e a pérola em relevo têm inclinações opostas. Você consegue distingui-las?",
+  "patch": "Base",
+  "flat": "Plana",
+  "sphere": "Curva",
+  "aperture": "Pixel",
+  "center": "Centralizado",
+  "offset": "Deslocado ¼",
+  "flankL": "Esquerda",
+  "flankR": "Direita",
+  "lamps": "Luzes",
+  "single": "Uma",
+  "double": "Uma e meia",
+  "hollow": "Cavidade",
+  "bead": "Pérola",
+  "graphic": "Reflexo em função do ângulo da luz. As duas curvas usam o mesmo pixel e a mesma iluminação.",
+  "peak": "Maior diferença",
+  "equal": "As curvas coincidem. O pixel central preserva as inclinações e perde a ordem delas. Desloque-o um quarto de pixel.",
+  "split": "Aqui as curvas se separam. Teste o pixel central em uma base plana.",
+  "unit": "Reflexão linear",
+  "foot": "Teste com material simulado. As dimensões e o ornamento são originais.",
+  "study": "Estudo e código-fonte",
+  "dual": "Uma segunda luz acompanha o ângulo oposto com metade da potência.",
+  "relief": "Este teste usa outro ponto com 0,135 mm de profundidade ou de altura.",
+  "nearTitle": "Aproxime a luz",
+  "nearIntro": "Um pixel quadrado cobre todo o ponto. Uma luz pontual percorre um arco sobre o esmalte brilhante. A potência é ajustada para manter a mesma iluminação no centro sem relevo a cada distância.",
+  "radius": "Raio do arco",
+  "far": "Paralela",
+  "changes": "O que varia",
+  "direction": "Direção",
+  "distance": "Atenuação",
+  "both": "Ambas",
+  "parallelHint": "Com raios paralelos, as curvas coincidem. Teste a luz mais próxima.",
+  "bothHint": "A luz atinge cada local em um ângulo diferente. Compare a direção sozinha com a atenuação pela distância.",
+  "directionHint": "A intensidade é fixa. A variação da direção dentro do ponto já separa as curvas.",
+  "distanceHint": "A direção é fixa. A pequena diferença vem apenas da atenuação pela distância.",
+  "signed": "Cavidade menos pérola a {angle}",
+  "normalized": "Reflexão normalizada",
+  "r500": "500 mm",
+  "r56": "56 mm",
+  "r20": "20 mm"
+ },
+ "es": {
+  "title": "La perla silenciosa",
+  "intro": "Desplaza la luz por la hilera de puntos del tarro de té. Fíjate en el punto central.",
+  "language": "Idioma",
+  "reset": "Reiniciar",
+  "scene": "Tarro de té de celadón con un ramo de loto grabado y una hilera de puntos.",
+  "fallback": "La imagen del taller no está disponible. Puedes seguir probando la sección y las curvas de reflexión.",
+  "glint": "Sigue el reflejo",
+  "drawn": "Tu mapa",
+  "goal": "Esmalte",
+  "close": "Punto central. {angle}. {profile}.",
+  "light": "Luz",
+  "type": "Anchura del haz",
+  "slit": "Estrecho",
+  "broad": "Ancho",
+  "off": "Luz apagada",
+  "previous": "Mover la luz un grado a la izquierda",
+  "next": "Mover la luz un grado a la derecha",
+  "angle": "Ángulo de la luz",
+  "section": "Acabado",
+  "pool": "Acumulación",
+  "lean": "Capa fina",
+  "deep": "Corte hondo",
+  "inlay": "Incrustación",
+  "satin": "Satinado",
+  "method": "Mapa de relieve",
+  "clay": "Arcilla",
+  "smooth": "Liso",
+  "borrowed": "Reutilizado",
+  "measured": "Estimado",
+  "known": "Exacto",
+  "variable": "Relieve + brillo",
+  "p0": "El esmalte rellena casi todo el corte. Copiar la profundidad de la arcilla dibuja un anillo de luz muy marcado en el punto.",
+  "a0": "Estimar la superficie",
+  "p1": "Dos reflejos indican una hendidura menos profunda. Prueba ese perfil en un corte más hondo del mismo color.",
+  "a1": "Reutilizar en un corte hondo",
+  "p2": "El punto tiene el mismo tono. Esta vez el reflejo se desvía mucho más.",
+  "a2": "Medir este corte",
+  "p3": "Los flancos alcanzan su brillo máximo cerca de ±18°. Una incrustación a ras puede tener el mismo color.",
+  "a3": "Usar la primera estimación en la incrustación",
+  "p4": "La incrustación está a ras. La primera estimación desvía un reflejo que debería pasar en línea recta.",
+  "a4": "Alisar el mapa",
+  "p5": "Aquí funciona un mapa liso. ¿Qué ocurre si el brillo varía dentro del punto?",
+  "a5": "Probar el esmalte satinado",
+  "p6": "Incluso con la profundidad exacta falta el reflejo suave alrededor del centro brillante.",
+  "a6": "Variar el brillo",
+  "p7": "Ahora el borde dispersa la luz. El centro oscuro conserva un reflejo más nítido.",
+  "a7": "Repetir el primer corte",
+  "custom": "Compara las dos vistas. Cambia el acabado y conserva el mismo mapa de relieve.",
+  "offHint": "La franja de luz está apagada. La ventana del taller sigue en su sitio. Las pruebas siguientes aún usan todos los ángulos.",
+  "rowTitle": "Lee una fila de píxeles",
+  "rowIntro": "Corta el punto central de lado a lado. La prueba aísla la franja de luz y excluye el resto del taller.",
+  "slice": "Sección de un punto de {width} mm. Las alturas se amplían al triple.",
+  "body": "Arcilla",
+  "layer": "Esmalte",
+  "fill": "Incrustación",
+  "fit": "Los flancos brillan más a {left} y {right}. La profundidad estimada es de {fit} mm.",
+  "size": "Anchura del punto",
+  "px": "{n} px",
+  "phase": "Desplazamiento",
+  "taps": "Muestras por píxel",
+  "missed": "El mapa pierde el contraste.",
+  "flipped": "Se invierte el lado más claro.",
+  "aligned": "En ambas vistas el lado más claro está a la {side}.",
+  "left": "izquierda",
+  "right": "derecha",
+  "tied": "La referencia tiene poco contraste aquí.",
+  "same": "Los dos flancos caen en el mismo píxel.",
+  "metrics": "En los 64 ángulos de luz",
+  "mean": "Error medio",
+  "step": "Error de variación",
+  "reversals": "Inversiones",
+  "lost": "Pérdidas",
+  "how": "Cómo leer los datos",
+  "detail": "La fila incluye un píxel vecino en cada extremo. Las marcas inferiores señalan los píxeles más cercanos a los dos flancos. Una franja blanca pasa sobre un color fijo. Comparamos el reflejo en valores lineales con una referencia de 96 muestras por píxel. El error de variación mide la desviación en el cambio de un ángulo al siguiente. El recuento de lados excluye diferencias de hasta 1/255 en la referencia.",
+  "signTitle": "¿Hueco o perla?",
+  "signIntro": "Sigue un solo píxel mientras se mueve la luz. Un hueco y una perla en relieve tienen pendientes opuestas. ¿Puedes distinguirlos?",
+  "patch": "Base",
+  "flat": "Plana",
+  "sphere": "Curva",
+  "aperture": "Píxel",
+  "center": "Centrado",
+  "offset": "Desplazado ¼",
+  "flankL": "Flanco izq.",
+  "flankR": "Flanco der.",
+  "lamps": "Luces",
+  "single": "Una",
+  "double": "Una y media",
+  "hollow": "Hueco",
+  "bead": "Perla",
+  "graphic": "Reflejo según el ángulo de la luz. Las dos curvas usan el mismo píxel y la misma iluminación.",
+  "peak": "Mayor diferencia",
+  "equal": "Las curvas coinciden. El píxel centrado conserva las pendientes y pierde su orden. Desplázalo un cuarto de píxel.",
+  "split": "Aquí se separan las curvas. Prueba con el píxel centrado sobre una base plana.",
+  "unit": "Reflexión lineal",
+  "foot": "Prueba de material simulado. Las dimensiones y el ornamento son originales.",
+  "study": "Estudio y código fuente",
+  "dual": "Una segunda luz sigue el ángulo opuesto a media potencia.",
+  "relief": "Esta prueba usa otro punto con 0,135 mm de profundidad o de altura.",
+  "nearTitle": "Acerca la luz",
+  "nearIntro": "Un píxel cuadrado cubre todo el punto. Una luz puntual recorre un arco sobre el esmalte brillante. Su potencia se ajusta para mantener la misma iluminación en el centro sin relieve a cada distancia.",
+  "radius": "Radio del arco",
+  "far": "Paralela",
+  "changes": "Qué varía",
+  "direction": "Dirección",
+  "distance": "Atenuación",
+  "both": "Ambas",
+  "parallelHint": "Con rayos paralelos las curvas coinciden. Prueba la luz más cercana.",
+  "bothHint": "La luz llega a cada lugar con un ángulo diferente. Compara la dirección por sí sola con la atenuación por distancia.",
+  "directionHint": "La intensidad es fija. El cambio de dirección dentro del punto basta para separar las curvas.",
+  "distanceHint": "La dirección es fija. La pequeña diferencia se debe solo a la atenuación por distancia.",
+  "signed": "Hueco menos perla a {angle}",
+  "normalized": "Reflexión normalizada",
+  "r500": "500 mm",
+  "r56": "56 mm",
+  "r20": "20 mm"
+ }
+}
+</script>
+<script>
+"use strict";
+// Original winding lotus spray, repeated around the clay. Red holds a cut,
+// green holds an ivory inlay, blue dark earth. All coordinates are in mm.
+function makeSpray(){
+ const sheet=document.createElement('canvas'), W=3072, H=1024;
+ sheet.width=W; sheet.height=H;
+ const c=sheet.getContext('2d',{willReadFrequently:true});
+ const scale=W/(112*Math.PI), period=28*Math.PI;
+ c.fillStyle='black';c.fillRect(0,0,W,H);
+ c.translate(W/2,H*.36);c.scale(scale,scale);
+ c.lineCap=c.lineJoin='round';
+ const slip='#15dc03', shadow='#ce0040', iron='#a400b8', mist='#294504', plain='#360008', pale='#09b509';
+ let seed=863;
+ const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+ function trace(d,col=iron,w=.31,fill=''){
+   const a=new Path2D('M'+d);
+   if(fill){c.fillStyle=fill;c.fill(a)}
+   if(w){c.strokeStyle=col;c.lineWidth=w;c.stroke(a)}
+ }
+ function point(x,y,r,col){
+   c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()
+ }
+ function at(x,y,a,s,t,draw){
+   c.save();c.translate(x,y);c.rotate(a);c.scale(s,t);draw();c.restore()
+ }
+ function petal(col,veins){
+   trace('0 0C-3 -1 -5 -7 -1.2 -11Q-.3 -12 .25 -13.5C1.4 -10.2 8 -5 0 0Z',shadow,.28,col);
+   trace('-.16 -.3Q-2 -6 .2 -12.8',plain,.16);
+   if(veins){
+     trace('-.4 -1Q-4.4 -6 -.6 -11',shadow,.13);
+     trace('.1 -.8Q3.3 -5 .5 -10.5',plain,.15);
+     trace('.3 -1.6Q4.8 -5.7 .9 -10.5',plain,.13);
+   }
+ }
+ function flower(){
+   for(const side of [-1,1]) for(let k=0;k<3;k++)
+      at(0,.35,side*(1.73-.32*k),.88,1.21-.07*k,()=>petal(k==1?slip:pale,k!=1));
+   at(.6,-1,-.14,1.32,1.09,()=>petal(slip,true));
+   for(const side of [-1,1])for(let k=0;k<2;k++)
+      at(.2,0,side*(.77-.45*k),.89,1.03-.10*k,()=>petal(slip,k==0));
+   for(let i=-6;i<=6;i++){
+     const x=i*.75,y=-4.75+Math.abs(i)*.25+rand()*.5;
+     trace('0 1 Q'+x+' 0 '+x+' '+y,iron,.19);
+     point(x,y,.45,iron);point(x,y,.19,slip);
+   }
+   for(const side of [-1,1]) for(let k=0;k<2;k++)
+      at(.1,.5,side*(1.21+.85*k),.74,.85-k*.18,()=>petal(k?mist:slip,true));
+   at(0,1,.1,1.02,.38,()=>petal(pale,false));
+   trace('-4 2 Q-1 5.1 4 2Q.8 2.7 -4 2Z',shadow,.19,iron);
+ }
+ function fan(){
+   trace('-.1 0C-5 -1 -16 -2 -16 -11Q-15 -10 -13.8 -12C-12 -15 -11 -12 -10 -14Q-8 -16 -7 -14.8Q-5 -14 -4 -15.5Q-3 -17 -1.2 -16Q-.4 -13 -.6 -10.8Q.85 -13.4 2 -17Q4 -17.7 5 -15C6 -13 7 -16 9 -13S11 -14 13 -11Q14 -9 15 -9.8C16 -5 9 -.5 .1 0Z',iron,.38,mist);
+   for(let i=-10;i<=10;i++){
+     if(!i)continue;
+     const a=i*.118, nx=Math.sin(a),ny=Math.cos(a),x=nx*(14+rand()),y=-4.6-ny*(10+rand());
+     trace('0 0Q'+(x*.3)+' '+(y*.77)+' '+x+' '+y,i%2?pale:shadow,i%2?.28:.18);
+   }
+   trace('-15.4 -10Q-13 -2.6 -1 -.25Q-12 -1 -15.4 -10Z',shadow,.16,shadow);
+   trace('1 -.25Q12 -2 14.8 -8',iron,.45);
+ }
+ function bud(){
+   at(-.1,.2,.05,1.15,1.2,()=>petal(slip,true));
+   for(const d of [-1,1]){
+     at(0,0,.33*d,.8,.96,()=>petal(pale,true));
+     at(.1,.1,.67*d,.44,.64,()=>petal(mist,false));
+   }
+ }
+ for(let j=-2;j<=2;j++)at(j*period,0,0,1,1,()=>{
+   trace('-46 37Q-25 33 -15 28Q5 13 10 28Q23 45 45 36',iron,.82);
+   trace('-46 37.2Q-25 33.6 -15 28.4Q4 13.3 10 28.5Q23 45.6 45 36.4',pale,.4);
+   trace('-26 41C-8 37 -6 38 -12 27M-7 35Q5 30 18 39M-1 32C10 25 15 28 24 16M24 38C20 34 19 32 22 24M4 27C13 20 8 11 15 11C20 11 19 18 16 17Q14 16 16 15',iron,.73);
+   trace('-7 34.7C10 24.6 14.2 28.3 23.7 15.7M4 26.4Q10 20 10 15',slip,.33);
+   trace('-30 33Q-35 28 -34 23M-28 33C-24 31 -20 38 -26 37Q-29 36.5 -27 35',shadow,.58);
+   at(-32,26,-.53,.79,1.07,fan);
+   at(28,27,.64,.79,.94,fan);
+   at(-14,27,-.23,1.04,1.14,flower);
+   at(23,17,.47,.65,.68,bud);
+   at(-34,30,-1.92,.56,.55,()=>petal(slip,true));
+   at(-2,34,1.68,.87,.93,()=>petal(mist,true));
+   at(-5,34,-1.91,.58,.56,()=>petal(slip,false));
+   for(let i=0;i<24;i++){
+     const angle=i*2.4,x=5+Math.cos(angle)*rand()*3,y=12+Math.sin(angle)*rand()*4;
+     point(x,y,.11+rand()*.28,i%2?shadow:pale)
+   }
+ });
+ return {ink:c.getImageData(0,0,W,H).data,W,H,scale}
+}
+
+// Orthographic camera. Positive Y is up. At the selected elevation
+// the middle pearl faces the lens. A sphere and a series of explicitly
+// intersected turned profiles give a visible rim, undercuts and contact.
+const TAU=2*Math.PI, el=11.5*Math.PI/180, C=Math.cos(el), S=Math.sin(el);
+const clip=x=>Math.min(1,Math.max(0,x));
+const sq=x=>x*x;
+const ease=x=>{x=clip(x);return x*x*(3-2*x)};
+const bell=x=>Math.exp(-x*x);
+const tile=new Float32Array(65536);
+for(let i=0,n=998751;i<tile.length;i++){n=n*16807%2147483647;tile[i]=n/2147483647}
+const hash=(a,b)=>tile[(a&255)+((b&255)<<8)];
+function noise(x,y){
+ const i=Math.floor(x),j=Math.floor(y);
+ x-=i;y-=j;x*=x*(3-2*x);y*=y*(3-2*y);
+ return (hash(i,j)*(1-x)+hash(i+1,j)*x)*(1-y)+(hash(i,j+1)*(1-x)+hash(i+1,j+1)*x)*y
+}
+function crack(a,b,thickness){
+ let f=9,g=9;
+ const i=Math.floor(a),j=Math.floor(b);
+ for(let u=i-1;u<=i+1;u++)for(let v=j-1;v<=j+1;v++){
+   const r=sq(u+hash(u,v)-a)+sq(v+hash(u+37,v-38)-b);
+   if(r<f){g=f;f=r}else if(r<g)g=r
+ }
+ return 1-ease((Math.sqrt(g)-Math.sqrt(f))/thickness)
+}
+function spot(a,b){
+ const x=Math.floor(a),y=Math.floor(b),k=hash(x,y);
+ if(k<.88)return 0;
+ const u=(a-x-.27-.46*hash(x-21,y+17))*(.94+.36*hash(x,y-39));
+ const v=b-y-.23-.54*hash(x+81,y-73);
+ const r=.047+.154*hash(x+34,y);
+ return ease((1-(u*u+v*v)/(r*r))*.96)*(k*.68+.14)
+}
+const profiles=[];
+function turn(role,points){
+ const ns=points.map(([y,r],i)=>{
+   const a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)];
+   const dy=b[0]-a[0],dr=b[1]-a[1],mag=Math.hypot(dy,dr);
+   return [dy/mag,-dr/mag]
+ });
+ for(let i=1;i<points.length;i++){
+   const [y,r]=points[i-1],[Y,R]=points[i],dy=Y-y,dr=R-r,dz=C/S*dy;
+   const [nx,ny]=ns[i-1],[tx,ty]=ns[i];
+   profiles.push({role,y,r,dy,dr,dz,nx,ny,dx:tx-nx,dh:ty-ny,
+       lo:Math.min(C*y-S*r,C*Y-S*R),hi:Math.max(C*y+S*r,C*Y+S*R),radius:Math.max(r,R)})
+ }
+}
+turn(2,[[-52.0,28.8],[-51.9,29.6],[-51.5,30],[-50.6,30.1],[-50.3,30.0]]);
+turn(3,[[-50.3,30],[-50.2,30.3],[-49.95,30.44],[-49.6,30.5],[-49,30.4],[-48.7,30.13],[-48.65,29.8],[-48.3,29.55],[-47.85,29.67],[-47.4,30.1],[-46,31.94]]);
+turn(3,[[43,35.88],[43.6,35.1],[44,34],[44.05,32.75],[44.3,32.2],[44.56,32.1],[44.82,32.45],[45,33.48],[45.25,33.93],[45.7,34.14],[46.4,34.13],[46.75,34],[47.1,33.63],[47.22,33.1],[47.27,31.62]]);
+turn(4,[[47.24,31.64],[48.12,31.6]]);
+turn(5,[[47.86,31.3],[47.86,32.3],[48.12,33.32],[48.45,33.78],[48.91,34.06],[49.54,34.05],[50.04,33.95],[50.45,33.57],[50.74,32.9],[50.8,31.2],[50.92,30.6],[51.3,30.14],[51.56,30.1],[51.81,29.99],[52.27,29.44],[52.63,28.4],[53.07,27.7],[53.66,25.8],[54.75,22],[55.7,17.8],[56.57,13],[57.16,8.3],[57.24,7.3],[57.47,6.94],[57.57,5.8],[57.58,4]]);
+turn(6,[[57.42,4],[57.7,4.86],[58.23,5.5],[58.78,5.55],[59.24,5.12],[59.64,4.2],[60.18,3.76],[60.7,3.83],[61.2,4.37],[61.63,5.43],[62.27,6.5],[63.14,7.23],[64.23,7.52],[65.45,7.45],[66.29,7.17],[66.96,6.55],[67.57,5.3],[68.1,3.2],[68.54,1.65],[68.56,0]]);
+function scan(Y,px,width){
+ const y=new Float64Array(width),ny=new Float64Array(width);
+ const role=new Uint8Array(width);y.fill(-1e6);
+ for(let j=0;j<width;j++){
+   const x=(j+.5-width*.5)*px;
+   const d=3136-x*x-Y*Y;
+   if(d>=0){
+     const h=C*Y+S*Math.sqrt(d);
+     if(h>=-46 && h<=43){y[j]=h;ny[j]=h/56;role[j]=1}
+   }
+ }
+ for(const p of profiles){
+   if(Y<p.lo||Y>p.hi)continue;
+   const z=(C*p.y-Y)/S,A=p.dz*p.dz-p.dr*p.dr,B=p.dz*z-p.dr*p.r,Q=z*z-p.r*p.r;
+   const lo=Math.max(0,Math.floor(width*.5-p.radius/px));
+   for(let j=lo;j<width-lo;j++){
+     const x=(j+.5-width*.5)*px;
+     const D=B*B-A*(Q+x*x);
+     if(D<0)continue;
+     const root=Math.sqrt(D);
+     for(let sign=-1;sign<=1;sign+=2){
+       const t=(-B+sign*root)/A;
+       const h=p.y+p.dy*t;
+       if(t<0||t>1||h<=y[j])continue;
+       y[j]=h;
+       const u=p.nx+p.dx*t,v=p.ny+p.dh*t;
+       ny[j]=v/Math.sqrt(u*u+v*v);role[j]=p.role
+     }
+   }
+ }
+ return {y,ny,role}
+}
+
+// Precompute the turned vessel, static window, pigment and room once for
+// each magnification. Recompute only the tiny marks when a profile changes.
+// The moving strip light is evaluated on the cached reflection directions.
+const codes=new Uint8ClampedArray(32769);
+for(let i=0;i<codes.length;i++){
+ const x=i/8192,k=x<.54?x:.54+.46*(1-Math.exp(-((x-.54)/.46)));
+ codes[i]=255*(k<.0031308?12.92*k:1.055*k**(1/2.4)-.055)
+}
+const code=x=>codes[Math.min(32768,Math.max(0,Math.round(x*8192)))];
+let petals;
+function photograph(width,height,detail){
+ const px=(detail?6.35:194)/width;
+ const count=width*height, photo=new ImageData(width,height), rgb=photo.data;
+ const ground=new Float32Array(3*count);
+ const direction=new Float32Array(count);
+ const power=new Float32Array(count);
+ const pField=new Float32Array(count);
+ const marks=[], changing=[];
+ const scratch=new ImageData(width,height);
+ function studio(i,x,Y){
+   const d=noise(x*.017+11,Y*.013+.3),v=noise(x*.064,Y*.019),g=hash(i,i>>>8)-.5;
+   const across=x-Y*.53;
+   const warm=.6*bell((across+48)/27)+.22*bell((across+27)/12)+.38*bell((across+80)/7);
+   const leaf=(a,b,t,u,w)=>bell((x-a+(Y-b)*t)/u)*bell((Y-b)/w);
+   const twigs=.68*leaf(59,53,-.97,3.2,30)+.55*leaf(62,42,.32,4.3,17)+.54*leaf(76,51,-1.8,8,9)
+     +.72*leaf(50,59,.48,4,14)+.75*leaf(69,69,-2.36,13,7);
+   const partition=(.63+.37*ease((Y-11)/34))*(1-clip(twigs)*.8);
+   const wall=partition*(.56+.66*d+.09*v+.015*g);
+   const amber=(warm+.24*bell((across-37)/17))*(.95+.18*d+.22*v+.08*noise(Y*.33,x*.26));
+   const grid=ease(Math.sin((across+d)*.093)*4+3)*ease(5*Math.sin(Y*.079+.8)*Math.cos(across*.068)+4);
+   const bg=(.42+.58*grid)*wall*(.021+.138*amber);
+   const floor=ease((19-Y)/10);
+   let r=bg*(.81+.43*amber)+.002,gc=bg*.90+.005,b=bg*(.83-.18*amber)+.007;
+   if(floor>0){
+     const z=-(Y+52*C)/S,a=x+.12*z,f=Y-.028*x;
+     const u=f+noise(.033*x,.11*f)*.63+.83*Math.sin(.014*x+.27*f);
+     const grain=(noise(a*.07,u*3.55)-.5)*.32+(noise(a*.013,u*1.39)-.5)*.28+(noise(a*.28,u*6.9)-.5)*.36;
+     const sheen=.52+noise(x*.037,u*.5)*.50+grain*ease((13-Y)/48);
+     const sun=(.027+.14*bell((x+.11*z+69)/23)+.031*bell((x+.11*z+86)/5)+.029*bell((x+.11*z-73)/18))*(.65+.48*v);
+     const shadow=1-.9*bell((x-32)/67)*bell((z+11)/92);
+     const contact=.025+.975*ease((Math.sqrt(x*x+z*z)-29)/42);
+     const wood=sun*sheen*shadow*contact*(1+.19*noise(.04*x,3.9*u)*floor);
+     const varnish=.085*bell((x+.1*z+75)/5)*ease((Y+100)/105)+.025*bell((x-.09*z-64)/8);
+     const bounce=.043*bell(x/35)*bell((z-67)/42)*(.65+.52*sheen)*contact;
+     r+=(wood+varnish*sheen+bounce*.34+.004-r)*floor;
+     gc+=(wood*.65+varnish*.74*sheen+bounce*.97+.004-gc)*floor;
+     b+=(wood*.46+varnish*.52*sheen+bounce*.79+.004-b)*floor
+   }
+   const fade=(1-.36*sq(x/100))*(1-.27*sq(Y/80))*(1+.06*g);
+   rgb[4*i]=code(r*fade);rgb[4*i+1]=code(gc*fade);rgb[4*i+2]=code(b*fade);rgb[4*i+3]=255
+ }
+ function coat(i,nx,ny,nz,R,G,B,ao,wet,dx=0,dy=0,dz=0,p=0,A=0,P=0){
+   if(p){
+     nx-=A*dx;ny-=A*dy;nz-=A*dz;
+     R*=Math.exp(-3.7*P*p);G*=Math.exp(-1.15*P*p);B*=Math.exp(-1.55*P*p)
+   }
+   const m=1/Math.sqrt(nx*nx+ny*ny+nz*nz);
+   nx*=m;ny*=m;nz*=m;
+   const ay=Math.max(0,.42*ny+.89*nz-.41*nx);
+   const key=Math.max(0,-.785*nx+.52*ny+.336*nz);
+   const cool=Math.max(0,.82*nx+.47*ny-.34*nz);
+   const bounce=Math.max(0,-.92*ny-.23*nz);
+   const edge=clip(1-nz),fr=.043+.83*edge**5;
+   const shine=wet*fr;
+   const zc=clip(nz);
+   const d=(.029+.09*clip(ny+.38)+.10*ay+.874*key)*ao*(1-.46*fr);
+   const fill=(.53*cool*cool+.066*bounce)*ao;
+   const rim=ao*wet*(.035+.11*edge)*sq(clip(ny+.4));
+   R=R*(d*1.04+fill*(.58+.96*bounce))+.74*rim;
+   G=G*(d+fill*.95)+.93*rim;
+   B=B*(d*.95+fill*1.12)+rim;
+   const rx=2*zc*nx, ry=2*zc*ny, rz=2*zc*zc-1;
+   let direct=0,side=0,cream=0;
+   const c=-.873*rx+.394*ry+.287*rz;
+   if(c>.47){
+     const u=(.312*rx+.95*rz)/c;
+     const v=(.375*rx+.918*ry-.123*rz)/c;
+     const soft=.078+edge*.11;
+     const panes=ease((.39-Math.abs(u))/soft)*ease((.72-Math.abs(v))/soft);
+     const frame=(1-.86*bell((u+.127)/.036))*(1-.78*bell((u-.114)/.037))*
+       (1-.83*bell((v-.027)/.039))*(1-.77*bell((v+.389)/.032));
+     const shutter=.55*bell((u+.44)/.025)*ease((.78-Math.abs(v))/.12);
+     direct=(panes*(.65+frame*(7.1+3.6*v))+shutter+.74*bell(u/.62)*bell(v/1.2))*shine*ao
+   }
+   const rc=.952*rx+.174*ry-.253*rz;
+   if(rc>.4){
+     const u=.257*rx+.966*rz;
+     const v=-.167*rx+.985*ry+.044*rz;
+     side=(4.6*bell((u-.12)/.036)+.54*bell((u-.14)/.18)+.9*bell((u+.25)/.084))*
+       ease((.63-Math.abs(v))/.27)*shine*ao
+   }
+   cream=ao*shine*(1.6*bell((ry-.83)/.075)*ease((-.36-rz)/.21)
+       +.30*bell((ry-.31)/.26)*ease((.17-rz)/.44)
+       +.72*bell((ry+.38)/.061)*ease((-.14-rz)/.5));
+   R+=direct*.98+side*.89+cream;G+=direct+side+cream*.82;B+=direct*.94+side*1.09+cream*.62;
+   ground[3*i]=R;ground[3*i+1]=G;ground[3*i+2]=B;
+   rgb[4*i]=code(R);rgb[4*i+1]=code(G);rgb[4*i+2]=code(B);rgb[4*i+3]=255;
+   const theta=Math.atan2(rx,rz)*(180/Math.PI);
+   direction[i]=theta;power[i]=Math.abs(theta)<80?ao*wet*ease((.65-Math.abs(ry-.03))/.16):0;
+   pField[i]=p
+ }
+
+ const {ink,W,H,scale}=petals;
+ function engraving(j){return -ink[j]/2800+ink[j+1]/8200-ink[j+2]/4400}
+ function wheel(i,x,Y,y,ny,role){
+   const z=(C*y-Y)/S,r=Math.sqrt(x*x+z*z),sina=x/r,cosa=z/r;
+   const a=Math.atan2(x,z),nr=Math.sqrt(Math.max(0,1-ny*ny));
+   const sphere=role===1;
+   const u=a*56, v=sphere?56*(el-Math.asin(y/56)):y-r*.31;
+   const U=u+58,V=v+121;
+   const cloudy=noise(U*.132,V*.154),bloom=noise(.73*U,.66*V);
+   const fleck=noise(7.7*U,8.8*V),grain=noise(16*U,13*V);
+   const jitter=(hash(i,i>>>8)-.5)*.018;
+   let wet=1,ao=1,P=0,ivory=0,ash=0;
+   let du=0,dv=0,p=0;
+   let hx=0,hy=0;
+   if(sphere){
+     const h=Math.abs(v);
+     const mask=ease((h-1.24)/1.4);
+     const spun=v+.05*Math.sin(u*.6+1.1*v)+.03*cloudy;
+     const lines=(Math.sin(spun*2.03)+.32*Math.sin(spun*5.6)+.12*Math.sin(spun*11.24));
+     hx=mask*(.012*(bloom-.5)+.003*(fleck-.5)+.004*Math.sin(u*1.14+.22*v));
+     hy=mask*(.009*(grain-.5)+.007*lines);
+     P+=mask*(.009+.006*lines);
+     const zone=(center,width,strength,dark=1)=>{
+       const k=(v-center)/width,b=bell(k);
+       hy+=strength*2*k*b/width;
+       P+=b*strength*dark
+     };
+     if(h<5){
+       const side=v>0?1:-1;
+       zone(side*2.12,.21,.042,4.7);
+       zone(side*2.52,.28,-.043,.32);
+       zone(side*3.26,.135,.019,7.1);
+       const offset=TAU/48;
+       du=(a-offset*Math.round(a/offset))*r;dv=v;
+       p=sq(Math.max(0,1-(du*du+dv*dv)/1.44))
+     }
+     if(v>3.5&&v<45){
+       const j=(Math.floor(H*.36+v*scale)*W+Math.floor(W*.5+u*scale))*4;
+       const per=56/r;
+       hx+=.5*per*scale*(engraving(j+4)-engraving(j-4));
+       hy+=.5*scale*(engraving(j+4*W)-engraving(j-4*W));
+       P+=ink[j]*.00074;ivory=ink[j+1]/255;ash=ink[j+2]/255
+     }
+     if(v<-4||v>44){
+       const top=v<0,period=top?30:32;
+       const t=(a*period)/TAU+.5, q=(t-Math.floor(t))-.5;
+       const s=top?1:-1,h=top?-v:v-40;
+       const edge=5.3+(top?5.9:4.4)*(1-Math.cos(q*Math.PI))+.18*bloom;
+       const groove=h-edge,k=bell(groove/.42);
+       const vein=(1+Math.cos(q*TAU))*.5;
+       const petal=ease((h-edge+.6)/3)*ease((19-h)/2.3);
+       const line=(h-(top?19.5:18.4))/.32;
+       const fl=(Math.abs(q)-.486)*30;
+       P+=k*.125+petal*(.07*bell(fl)+.038*(1-vein))+.132*bell(line);
+       hx+=.049*petal*Math.sin(q*TAU)+.15*petal*fl*bell(fl)*(q<0?-1:1);
+       hy+=s*(.26*k*groove-.23*line*bell(line));
+       if(top){zone(-20.3,.28,.057,.8);zone(-22.1,.42,.053,1.2)}
+       else{zone(59,.38,-.04);zone(62,.3,.06)}
+       ivory=.65*bell((groove-1.18)/.39)*vein
+     }
+     ao*=1-.32*ease((y-36)/7)
+   }else{
+     hx=.007*(bloom-.5);hy=.013*(fleck-.5);
+     P=.045*cloudy+.023*grain+.058;
+     if(role===3){
+       ao*=y>0?.68-.18*ease(y-43)+.50*ease((y-44.8)/.9):.43+.57*ease((y+50.7)/4.5);
+       if(y>0)P*=.26+.74*ease((y-43)/.59)
+     }
+     if(role===5&&y>52.5){
+       const f=24*a;
+       const lines=ease((r-7)/2)*ease((28-r)/1.5);
+       hx+=.056*Math.sin(f)*lines;
+       P+=.12*bell((Math.cos(f)+1)*4)*lines;
+       ao*=1-.5*bell((r-5.75)/3.2)
+     }
+     if(role===6){
+       const l=ease((y-60)/2);
+       hx+=l*.088*Math.sin(10*a);
+       P+=l*.18*bell((Math.cos(10*a)+1)*4)+.088*bell((y-61)/.5);
+       ao*=1-.75*bell((y-60)/2)
+     }
+     if(role===5||role===3){
+       ao*=.31+.69*ease(Math.abs(y-47.47)/1.85);
+       ash+=.54*bell((y-45.93)/.43)+.45*bell((y-51.58)/.33);
+       ivory=.46*bell((y-50)/.68)
+     }
+     if(role===2){wet=.085;ao=.21}
+     if(role===4){wet=.006;ao=.045}
+   }
+   const warp=noise(U*.8,V*.8);
+   const cell=crack(.266*u+.27*cloudy+.054*warp+.038*fleck+.018*grain,.235*v+.18*bloom+.22*cloudy+.026*noise(U*5,V*5),
+     detail?.021:.075);
+   const veil=(detail?.52:.17)*cell*(.59+.41*cloudy);
+   const grit=spot(U*7.2+V*3.77,V*7.2-U*3.77)*(.38+.62*bloom);
+   const stain=spot(U*2.32-V*1.16+.19*fleck,V*2.32+U*1.16+.13*grain)*(.14+.86*cloudy);
+   const white=spot(V*7.71-U*15.34,U*7.71+V*15.34);
+   const glaze=.89+.12*cloudy+.072*bloom+.048*fleck+.023*grain+jitter;
+   const A=glaze*(1-.51*veil)*(1-.76*stain-.56*grit)*(1-.66*ash);
+   let R=(.223+.164*cloudy+.042*bloom)*Math.exp(-3.7*P);
+   let G=(.571+.105*cloudy+.076*bloom)*Math.exp(-1.15*P);
+   let B=(.487+.076*cloudy+.066*bloom)*Math.exp(-1.55*P);
+   R=A*(R+(.973-R)*ivory)+.066*white+.039*stain;G=A*(G+(.914-G)*ivory)+.055*white;B=A*(B+(.707-B)*ivory)+.044*white;
+   if(role===2){R=.62*A;G=.35*A;B=.22*A}
+   const nx=nr*sina-hx*cosa-hy*ny*sina;
+   const yy=ny+hy*nr,nz=nr*cosa+hx*sina-hy*ny*cosa;
+   if(p>0){
+     const factor=4*Math.sqrt(p)/1.44;
+     const ex=(du*cosa+dv*ny*sina)*factor;
+     const ey=-dv*nr*factor,ez=(-du*sina+dv*ny*cosa)*factor;
+     marks.push([i,nx,yy*C-nz*S,yy*S+nz*C,R,G,B,ao,wet,ex,ey*C-ez*S,ey*S+ez*C,p]);
+     changing.push(i)
+   }else{
+     coat(i,nx,yy*C-nz*S,yy*S+nz*C,R,G,B,ao,wet);
+     if(power[i]>0)changing.push(i)
+   }
+ }
+ for(let row=0;row<height;row++){
+   const Y=(height*.5-row-.5)*px+(detail?0:5);
+   const ray=scan(Y,px,width);
+   for(let j=0;j<width;j++){
+     const x=(j+.5-width*.5)*px,i=row*width+j;
+     if(!ray.role[j])studio(i,x,Y);
+     else wheel(i,x,Y,ray.y[j],ray.ny[j],ray.role[j])
+   }
+ }
+ let previous='';
+ function expose(A,P,satin,angle,source,on){
+   const key=A+'|'+P;
+   if(previous!==key){
+     for(const m of marks)coat(...m,A,P);
+     previous=key
+   }
+   const q2=source*source+1.44;
+   const pow=on?.77*source/Math.sqrt(q2):0;
+   const pixels=scratch.data;pixels.set(rgb);
+   if(on)for(const i of changing){
+     const delta=angle-direction[i];
+     const q=satin?source*source+sq(4.2-3*pField[i]):q2;
+     if(delta*delta>q*22)continue;
+     const f=power[i]*(satin?.77*source/Math.sqrt(q):pow)*Math.exp(-.5*delta*delta/q);
+     pixels[4*i]=code(ground[3*i]+f);pixels[4*i+1]=code(ground[3*i+1]+f);pixels[4*i+2]=code(ground[3*i+2]+f)
+   }
+   return scratch
+ }
+ return expose
+}
+
+// The section is independent of the studio render. For each point, reflect
+// a camera ray about the local normal, then integrate the blurred light.
+const finishes={
+ pool:[.18,.03,.15], lean:[.18,.135,.045], deep:[.285,.135,.15],
+ inlay:[.18,0,.15], satin:[.18,.03,.15]
+};
+const angles=Array.from({length:64},(_,i)=>i-31.5);
+const shape=x=>sq(Math.max(0,1-x*x/1.44));
+function spotLight(x,depth,beam,satin,curve){
+ const slope=(curve?-x/Math.sqrt(56*56-x*x):0)+4*depth*x/1.44*Math.max(0,1-x*x/1.44);
+ const theta=Math.atan2(-2*slope,1-slope*slope)*180/Math.PI;
+ const q=Math.hypot(beam,satin?4.2-3*shape(x):1.2);
+ return [theta,.77*beam/q,-.5/(q*q)]
+}
+function fit(name){
+ const [clay,real]=finishes[name];
+ const peaks=[-.6,.6].map(x=>{
+   const [theta,gain,k]=spotLight(x,real,1.4,name==='satin',true);
+   let best=-1,index=0;
+   for(let a=-54;a<=54;a+=2){
+     const f=gain*Math.exp(k*sq(a-theta));
+     if(f>best){best=f;index=a}
+   }
+   return index
+ });
+ const slopes=peaks.map(a=>-Math.tan(a*Math.PI/360));
+ const estimate=.8*((slopes[1]-slopes[0])/2+.6/Math.sqrt(3136-.36));
+ return {peaks,depth:Math.min(clay,Math.max(0,estimate))}
+}
+function depthFor(finish,method){
+ return {smooth:0,clay:finishes[finish][0],borrowed:fit('pool').depth,
+    measured:fit(finish).depth,known:finishes[finish][1],variable:finishes[finish][1]}[method]
+}
+function pixel(center,width,depth,beam,taps,satin=false,curve=true){
+ const values=new Float64Array(64);
+ for(let k=0;k<taps;k++){
+   const x=center+width*((k+.5)/taps-.5);
+   const [theta,gain,factor]=spotLight(x,depth,beam,satin,curve);
+   for(let i=0;i<64;i++)values[i]+=gain*Math.exp(factor*sq(angles[i]-theta))/taps
+ }
+ return values
+}
+function paint(center,width,tint){
+ const rgb=[0,0,0];
+ for(let k=0;k<96;k++){
+   const x=center+width*((k+.5)/96-.5),v=shape(x)*tint;
+   rgb[0]+=.43*Math.exp(-3.7*v)/96;
+   rgb[1]+=.665*Math.exp(-1.15*v)/96;
+   rgb[2]+=.548*Math.exp(-1.55*v)/96
+ }
+ return rgb
+}
+function trial(finish,method,N,phase,taps,beam){
+ const [,outer,tint]=finishes[finish],depth=depthFor(finish,method),width=2.4/N;
+ const coords=Array.from({length:N+2},(_,j)=>4*(j-(N+1)/2)+phase);
+ const near=point=>coords.reduce((best,x,i)=>Math.abs(x-point)<Math.abs(coords[best]-point)?i:best,0);
+ const l=near(-N),r=near(N);
+ let ea=0,es=0,worst=0,active=0,reversed=0,lost=0;
+ const cells=coords.map(q=>{
+   const x=q*width/4;
+   const a=pixel(x,width,depth,beam,taps,method==='variable'&&finish==='satin');
+   const b=pixel(x,width,outer,beam,96,finish==='satin');
+   let previous=0;
+   for(let j=0;j<64;j++){
+     const error=a[j]-b[j];
+     ea+=Math.abs(error);
+     if(j){
+       const d=Math.abs(previous-error);
+       es+=d;worst=Math.max(d,worst)
+     }
+     previous=error
+   }
+   return {a,b,color:paint(x,width,tint)}
+ });
+ const signs=angles.map((_,j)=>{
+   const target=cells[r].b[j]-cells[l].b[j],prediction=cells[r].a[j]-cells[l].a[j];
+   if(l===r)return 'same';
+   if(Math.abs(target)<=1/255)return 'tied';
+   active++;
+   if(Math.abs(prediction)<=1/255){lost++;return 'missed'}
+   if(prediction*target<0){reversed++;return 'flipped'}
+   return target>0?'right':'left'
+ });
+ return {cells,l,r,signs,mean:ea/64/cells.length,step:es/63/cells.length,worst,active,reversed,lost}
+}
+function opposite(patch,aperture,lamps,beam){
+ const [x,w]={center:[0,2.4],offset:[.6,2.4],flankL:[-.6,.3],flankR:[.6,.3]}[aperture];
+ const [cut,stud]=[.135,-.135].map(d=>{
+   const v=pixel(x,w,d,beam,192,false,patch==='sphere');
+   return v.map((p,i)=>p+(lamps==='double'?.5*v[63-i]:0))
+ });
+ const diff=cut.map((a,i)=>Math.abs(a-stud[i]));
+ return {cut,stud,peak:Math.max(...diff),mean:diff.reduce((x,y)=>x+y)/64}
+}
+
+const $=id=>document.getElementById(id);
+const messages=JSON.parse($('words').textContent);
+const url=new URL(location.href),requested=(url.searchParams.get('lang')||'en').toLowerCase();
+let lang=Object.keys(messages).find(k=>k.toLowerCase()===requested)||'en';
+const tr=(key,args={})=>messages[lang][key].replace(/\{(\w+)\}/g,(_,k)=>args[k]);
+const fmt=(x,n)=>x.toLocaleString(lang,{minimumFractionDigits:n,maximumFractionDigits:n,useGrouping:false});
+const deg=x=>fmt(x,Math.abs(x%1)===.5?1:0).replace('-','−')+'°';
+const write=(id,value)=>{const e=$(id);if(e.textContent!==value)e.textContent=value};
+const attr=(id,name,value)=>$(id).setAttribute(name,value);
+const path=(id,d)=>attr(id,'d',d);
+const label=(id,v)=>attr(id,'aria-label',v);
+const defaults={radius:'r20',changes:'both',beam:'slit',size:3,phase:0,taps:8,patch:'flat',aperture:'center',lamps:'single'};
+const itinerary=[
+ ['pool','clay',-3.5],['pool','measured',-3.5],['deep','borrowed',-18.5],
+ ['deep','measured',-18.5],['inlay','borrowed',-3.5],['inlay','smooth',-3.5],
+ ['satin','known',-3.5],['satin','variable',-3.5]
+];
+function localize(){
+ document.documentElement.lang=lang;document.title=tr('title');$('language').value=lang;
+ for(const e of document.querySelectorAll('[data-t]'))e.textContent=tr(e.dataset.t);
+ for(const e of document.querySelectorAll('[data-label]'))e.setAttribute('aria-label',tr(e.dataset.label));
+ for(const e of document.querySelectorAll('[data-list]')){
+   const current=e.value;
+   e.replaceChildren(...e.dataset.list.split(' ').map(k=>new Option(tr(k),k)));
+   if(current)e.value=current
+ }
+ for(const e of $('size').options)e.textContent=tr('px',{n:e.value});
+ write('min',deg(-31.5));write('max',deg(31.5));
+ write('sliceCaption',tr('slice',{width:fmt(2.4,1)}));label('slice',$('sliceCaption').textContent)
+}
+function sectionDrawing(finish,A){
+ const [D,outer]=finishes[finish],inlay=finish==='inlay';
+ const curve=(depth,base=0)=>Array.from({length:271},(_,i)=>{
+   const x=(2*i-270)/100,y=26+300*(56-Math.sqrt(3136-x*x)+base+depth*shape(x));
+   return (i?'L':'M')+2*i+' '+y.toFixed(3)
+ }).join('');
+ const mass='V282H0Z';
+ path('coat',curve(outer)+mass);path('clayLine',curve(D,.46)+mass);
+ path('fill',inlay?curve(0,.46)+mass:'');$('fillKey').hidden=!inlay;
+ path('drawLine',curve(A));
+ const {peaks,depth}=fit(finish);
+ write('fit',tr('fit',{left:deg(peaks[0]),right:deg(peaks[1]),fit:fmt(depth,3)}))
+}
+let rowKey='',row,chartKey='',graph,tourIndex=0;
+function samples(finish,method,N,phase,taps,beam,i,on){
+ const key=[lang,finish,method,N,phase,taps,beam].join('|');
+ if(key!==rowKey){
+   row=trial(finish,method,N,phase,taps,beam);
+   rowKey=key;
+   sectionDrawing(finish,depthFor(finish,method));
+   write('mean',fmt(row.mean,5));write('step',fmt(row.step,5));
+   write('flips',row.reversed+' / '+row.active);write('misses',row.lost+' / '+row.active);
+   for(const id of ['prediction','target']){
+     const boxes=row.cells.map((_,k)=>{
+       const item=document.createElement('span');
+       if(k===row.l||k===row.r)item.className='hit';
+       return item
+     });
+     $(id).replaceChildren(...boxes)
+   }
+ }
+ for(const [name,id] of [['a','prediction'],['b','target']]){
+   const boxes=$(id).children;
+   row.cells.forEach((cell,k)=>{
+     const f=on?cell[name][i]:0;
+     boxes[k].style.backgroundColor='rgb('+cell.color.map(x=>code(x+f)).join(',')+')'
+   })
+ }
+ const s=row.signs[i];
+ write('result',!on?tr('off'):s==='left'||s==='right'?tr('aligned',{side:tr(s)}):tr(s))
+}
+const graphLine=(vs,extent)=>Array.from(vs,(v,j)=>(j?'L':'M')+(5+10*j)+' '+(204-198*v/extent).toFixed(3)).join('');
+// Follow-up. A full square pixel and a different reflection model.
+// The power of the point source scales with squared orbital radius.
+// Integrate each sign over the same 96 x 96 footprint.
+function pointSweep(radius,change){
+ const far=radius==='far',inv=far?0:1/Number(radius.slice(1));
+ const direction=!far&&change!=='distance';
+ const falloff=!far&&change!=='direction';
+ const fields=[];
+ for(let i=0;i<96;i++)for(let j=0;j<48;j++){
+   const x=(i+.5-48)*.025,y=(j+.5)*.025;
+   const t=Math.max(0,1-(x*x+y*y)/1.44),s=.54*t/1.44,nz=1/Math.sqrt(1+s*s*(x*x+y*y));
+   fields.push([x*inv,y*inv,.135*t*t*inv,-s*x*nz,-s*y*nz,nz])
+ }
+ const cut=new Float64Array(64),stud=new Float64Array(64);
+ for(let j=32;j<64;j++){
+   const a=angles[j]*Math.PI/180,s=Math.sin(a),c=Math.cos(a);
+   let pit=0,bead=0;
+   for(const f of fields){
+     for(let k=-1;k<=1;k+=2){
+       const x=s-f[0],y=-f[1],z=c+k*f[2],dd=x*x+y*y+z*z;
+       const h=direction?1/Math.sqrt(dd):1;
+       const lx=direction?x*h:s,ly=direction?y*h:0,lz=direction?z*h:c;
+       const nl=k*(lx*f[3]+ly*f[4])+lz*f[5];
+       const vh=Math.sqrt((1+lz)*.5),nh=(nl+f[5])/(2*vh);
+       const d=sq(.0025/(1-.9975*nh*nh));
+       const v=1/(vh*vh),fr=1+24*(1-vh)**5;
+       const total=nl*d*v*fr*(falloff?1/dd:1);
+       if(k>0)pit+=total;else bead+=total
+     }
+   }
+   cut[j]=cut[63-j]=pit/4608;stud[j]=stud[63-j]=bead/4608
+ }
+ return {cut,stud,peak:Math.max(...cut.map((a,i)=>Math.abs(a-stud[i]))),half:cut[32]-stud[32]}
+}
+let nearKey='',nearCurve;
+function nearPanel(){
+ const radius=$('radius').value,change=$('changes').value;
+ const key=radius+'|'+change+'|'+lang;
+ if(nearKey===key)return;
+ if(nearKey!==key){nearKey=key;nearCurve=pointSweep(radius,change)}
+ const {cut,stud,peak,half}=nearCurve;
+ const far=radius==='far';
+ $('changes').disabled=far;
+ const extent=Math.ceil(Math.max(...cut,...stud)*10)/10;
+ path('nearDip',graphLine(cut,extent));path('nearBead',graphLine(stud,extent));
+ write('nearUnit',tr('normalized')+' · 0–'+fmt(extent,1));
+ write('nearGap',fmt(peak,6));
+ write('signLabel',tr('signed',{angle:'+'+deg(.5)}));
+ write('half',fmt(far?0:half,6).replace('-','−'));
+ write('nearMin',deg(-31.5));write('nearMax',deg(31.5));
+ write('nearFinding',tr((far?'parallel':change)+'Hint'));
+ label('nearTraces',tr('graphic')+' '+tr(radius)+' · '+$('nearFinding').textContent)
+}
+
+function relief(beam,i){
+ const args=[$('patch').value,$('aperture').value,$('lamps').value,beam],key=[lang,...args].join('|');
+ if(key!==chartKey){
+   chartKey=key;graph=opposite(...args);
+   const {cut,stud,peak}=graph,extent=Math.ceil(Math.max(...cut,...stud)*10)/10;
+   path('dip',graphLine(cut,extent));path('bead',graphLine(stud,extent));
+   write('difference',fmt(peak,5));write('finding',tr(peak<1e-10?'equal':'split')+($('lamps').value==='double'?' '+tr('dual'):''));
+   $('traces').previousElementSibling.firstElementChild.textContent=tr('unit')+' · 0–'+fmt(extent,1);
+   label('traces',tr('graphic')+' '+tr($('beam').value)+' · '+$('finding').textContent)
+ }
+ path('current','M'+(5+10*i)+' 2V206')
+}
+let expose=null,magnify=null;
+function studioStart(){
+ try{
+   petals=makeSpray();
+   const width=innerWidth<670?824:1248;
+   $('art').width=width;$('art').height=width*.75;
+   expose=photograph(width,width*.75,false);
+   magnify=photograph($('choice').width,$('choice').height,true)
+ }catch{
+   expose=magnify=null;$('fallback').hidden=false;
+   for(const id of ['art','choice','truth'])$(id).hidden=true
+ }
+}
+function render(){
+ const finish=$('section').value;
+ const satin=finish==='satin';
+ $('method').querySelector('[value=variable]').disabled=!satin;
+ if(!satin&&$('method').value==='variable')$('method').value='known';
+ const method=$('method').value,depth=depthFor(finish,method);
+ const [,outer,tint]=finishes[finish],varied=method==='variable';
+ const on=$('on').checked,L=+$('angle').value,beam=$('beam').value==='slit'?1.4:8;
+ $('minus').disabled=!on||L===-31.5;$('plus').disabled=!on||L===31.5;$('angle').disabled=!on;
+ write('angleValue',on?deg(L):tr('off'));attr('angle','aria-valuetext',deg(L));
+ write('chosenDepth',fmt(depth,3)+' mm');write('realDepth',fmt(outer,3)+' mm');
+ label('choice',tr('close',{angle:on?deg(L):tr('off'),profile:tr(method)}));
+ label('truth',tr('close',{angle:on?deg(L):tr('off'),profile:tr('goal')}));
+ tourIndex=itinerary.findIndex(([f,m])=>finish===f&&method===m);
+ const story=on?(tourIndex>=0?'p'+tourIndex:'custom'):'offHint';
+ write('story',tr(story));
+ const cta=tr('a'+(tourIndex<0?7:tourIndex));
+ const text=$('tour').firstElementChild;if(text.textContent!==cta)text.textContent=cta;
+ samples(finish,method,+$('size').value,+$('phase').value,+$('taps').value,beam,L+31.5,on);
+ relief(beam,L+31.5);
+ nearPanel();
+ if(expose&&magnify){
+   const put=(id,p)=>$(id).getContext('2d',{alpha:false}).putImageData(p,0,0);
+   put('art',expose(depth,tint,varied,L,beam,on));
+   put('choice',magnify(depth,tint,varied,L,beam,on));
+   put('truth',magnify(outer,tint,satin,L,beam,on))
+ }
+}
+function guide(k){
+ const [finish,method,lamp]=itinerary[k];
+ $('section').value=finish;$('method').querySelector('[value=variable]').disabled=false;
+ $('method').value=method;$('angle').value=lamp;
+ $('on').checked=true;$('beam').value='slit';
+ render()
+}
+function reset(){
+ for(const [id,v] of Object.entries(defaults))$(id).value=v;
+ guide(0)
+}
+$('language').addEventListener('change',()=>{
+ lang=$('language').value;localize();render();
+ try{
+   url.searchParams.set('lang',lang);
+   history.replaceState(history.state,'',url)
+ }catch{}
+});
+for(const el of document.querySelectorAll('main select,#on'))el.addEventListener('change',render);
+$('angle').addEventListener('input',render);
+$('minus').onclick=()=>{$('angle').stepDown();render()};
+$('plus').onclick=()=>{$('angle').stepUp();render()};
+$('tour').onclick=()=>guide((tourIndex+1)%itinerary.length);
+$('reset').onclick=reset;
+localize();studioStart();reset();
+</script>
+</body>
+</html>

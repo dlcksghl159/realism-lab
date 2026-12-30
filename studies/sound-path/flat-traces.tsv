@@ -1,0 +1,421 @@
+case	world	answer	commands	heard_and_moved
+flat-service-nearest-5-0	wt00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-5-0	wr00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-5-0	et00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-5-0	er00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-5-0	at00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-5-0	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-sector-5-0	wt00	west	L?	L A0:mail@-1,0/25
+flat-mail-sector-5-0	wr00	west	L?	L A0:mail@-1,0/25
+flat-mail-sector-5-0	et00	east	L?LL?	L A0:freight@-1,0/25 L L B0:mail@1,0/25
+flat-mail-sector-5-0	er00	east	L?LL?	L A0:freight@-1,0/25 L L B0:mail@1,0/25
+flat-mail-sector-5-0	at00	absent	L?LL?	L A0:freight@-1,0/25 L L B0:freight@1,0/25
+flat-mail-sector-5-0	ar00	absent	L?LL?	L A0:freight@-1,0/25 L L B0:freight@1,0/25
+flat-service-sector-5-0	wt00	tickets	?	C:tickets@0,1/4
+flat-service-sector-5-0	wr00	repairs	?	C:repairs@0,1/4
+flat-service-sector-5-0	et00	tickets	?	C:tickets@0,1/4
+flat-service-sector-5-0	er00	repairs	?	C:repairs@0,1/4
+flat-service-sector-5-0	at00	tickets	?	C:tickets@0,1/4
+flat-service-sector-5-0	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-cycle-5-0	wt00	west	??	C:tickets@0,1/4 A0:mail@-1,0/25
+flat-mail-cycle-5-0	wr00	west	??	C:repairs@0,1/4 A0:mail@-1,0/25
+flat-mail-cycle-5-0	et00	east	???	C:tickets@0,1/4 A0:freight@-1,0/25 B0:mail@1,0/25
+flat-mail-cycle-5-0	er00	east	???	C:repairs@0,1/4 A0:freight@-1,0/25 B0:mail@1,0/25
+flat-mail-cycle-5-0	at00	absent	???	C:tickets@0,1/4 A0:freight@-1,0/25 B0:freight@1,0/25
+flat-mail-cycle-5-0	ar00	absent	???	C:repairs@0,1/4 A0:freight@-1,0/25 B0:freight@1,0/25
+flat-service-cycle-5-0	wt00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-5-0	wr00	repairs	?	C:repairs@0,1/4
+flat-service-cycle-5-0	et00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-5-0	er00	repairs	?	C:repairs@0,1/4
+flat-service-cycle-5-0	at00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-5-0	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-overview-5-0	wt00	west	?	C:tickets@0,1/4,A0:mail@-1,0/25,B0:freight@1,0/25
+flat-mail-overview-5-0	wr00	west	?	C:repairs@0,1/4,A0:mail@-1,0/25,B0:freight@1,0/25
+flat-mail-overview-5-0	et00	east	?	C:tickets@0,1/4,A0:freight@-1,0/25,B0:mail@1,0/25
+flat-mail-overview-5-0	er00	east	?	C:repairs@0,1/4,A0:freight@-1,0/25,B0:mail@1,0/25
+flat-mail-overview-5-0	at00	absent	?	C:tickets@0,1/4,A0:freight@-1,0/25,B0:freight@1,0/25
+flat-mail-overview-5-0	ar00	absent	?	C:repairs@0,1/4,A0:freight@-1,0/25,B0:freight@1,0/25
+flat-service-overview-5-0	wt00	tickets	?	C:tickets@0,1/4,A0:mail@-1,0/25,B0:freight@1,0/25
+flat-service-overview-5-0	wr00	repairs	?	C:repairs@0,1/4,A0:mail@-1,0/25,B0:freight@1,0/25
+flat-service-overview-5-0	et00	tickets	?	C:tickets@0,1/4,A0:freight@-1,0/25,B0:mail@1,0/25
+flat-service-overview-5-0	er00	repairs	?	C:repairs@0,1/4,A0:freight@-1,0/25,B0:mail@1,0/25
+flat-service-overview-5-0	at00	tickets	?	C:tickets@0,1/4,A0:freight@-1,0/25,B0:freight@1,0/25
+flat-service-overview-5-0	ar00	repairs	?	C:repairs@0,1/4,A0:freight@-1,0/25,B0:freight@1,0/25
+flat-mail-kind-5-0	wt00	west	?	A0:mail@-1,0/25
+flat-mail-kind-5-0	wr00	west	?	A0:mail@-1,0/25
+flat-mail-kind-5-0	et00	east	?	B0:mail@1,0/25
+flat-mail-kind-5-0	er00	east	?	B0:mail@1,0/25
+flat-mail-kind-5-0	at00	absent	?	empty
+flat-mail-kind-5-0	ar00	absent	?	empty
+flat-service-kind-5-0	wt00	tickets	?	C:tickets@0,1/4
+flat-service-kind-5-0	wr00	repairs	?	C:repairs@0,1/4
+flat-service-kind-5-0	et00	tickets	?	C:tickets@0,1/4
+flat-service-kind-5-0	er00	repairs	?	C:repairs@0,1/4
+flat-service-kind-5-0	at00	tickets	?	C:tickets@0,1/4
+flat-service-kind-5-0	ar00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-5-1	wt00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-5-1	wr00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-5-1	et00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-5-1	er00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-5-1	at00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-5-1	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-sector-5-1	wt00	west	L?	L A0:mail@-1,0/25
+flat-mail-sector-5-1	wr00	west	L?	L A0:mail@-1,0/25
+flat-mail-sector-5-1	et00	east	L?LL?	L A0:freight@-1,0/25 L L B0:mail@1,0/25
+flat-mail-sector-5-1	er00	east	L?LL?	L A0:freight@-1,0/25 L L B0:mail@1,0/25
+flat-mail-sector-5-1	at00	absent	L?LL?	L A0:freight@-1,0/25 L L B0:freight@1,0/25
+flat-mail-sector-5-1	ar00	absent	L?LL?	L A0:freight@-1,0/25 L L B0:freight@1,0/25
+flat-service-sector-5-1	wt00	tickets	?	C:tickets@0,1/4
+flat-service-sector-5-1	wr00	repairs	?	C:repairs@0,1/4
+flat-service-sector-5-1	et00	tickets	?	C:tickets@0,1/4
+flat-service-sector-5-1	er00	repairs	?	C:repairs@0,1/4
+flat-service-sector-5-1	at00	tickets	?	C:tickets@0,1/4
+flat-service-sector-5-1	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-cycle-5-1	wt00	west	??	C:tickets@0,1/4 A0:mail@-1,0/25
+flat-mail-cycle-5-1	wr00	west	??	C:repairs@0,1/4 A0:mail@-1,0/25
+flat-mail-cycle-5-1	et00	east	???	C:tickets@0,1/4 A0:freight@-1,0/25 B0:mail@1,0/25
+flat-mail-cycle-5-1	er00	east	???	C:repairs@0,1/4 A0:freight@-1,0/25 B0:mail@1,0/25
+flat-mail-cycle-5-1	at00	absent	???	C:tickets@0,1/4 A0:freight@-1,0/25 B0:freight@1,0/25
+flat-mail-cycle-5-1	ar00	absent	???	C:repairs@0,1/4 A0:freight@-1,0/25 B0:freight@1,0/25
+flat-service-cycle-5-1	wt00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-5-1	wr00	repairs	?	C:repairs@0,1/4
+flat-service-cycle-5-1	et00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-5-1	er00	repairs	?	C:repairs@0,1/4
+flat-service-cycle-5-1	at00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-5-1	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-overview-5-1	wt00	west	?	C:tickets@0,1/4,A0:mail@-1,0/25,B0:freight@1,0/25
+flat-mail-overview-5-1	wr00	west	?	C:repairs@0,1/4,A0:mail@-1,0/25,B0:freight@1,0/25
+flat-mail-overview-5-1	et00	east	?	C:tickets@0,1/4,A0:freight@-1,0/25,B0:mail@1,0/25
+flat-mail-overview-5-1	er00	east	?	C:repairs@0,1/4,A0:freight@-1,0/25,B0:mail@1,0/25
+flat-mail-overview-5-1	at00	absent	?	C:tickets@0,1/4,A0:freight@-1,0/25,B0:freight@1,0/25
+flat-mail-overview-5-1	ar00	absent	?	C:repairs@0,1/4,A0:freight@-1,0/25,B0:freight@1,0/25
+flat-service-overview-5-1	wt00	tickets	?	C:tickets@0,1/4,A0:mail@-1,0/25,B0:freight@1,0/25
+flat-service-overview-5-1	wr00	repairs	?	C:repairs@0,1/4,A0:mail@-1,0/25,B0:freight@1,0/25
+flat-service-overview-5-1	et00	tickets	?	C:tickets@0,1/4,A0:freight@-1,0/25,B0:mail@1,0/25
+flat-service-overview-5-1	er00	repairs	?	C:repairs@0,1/4,A0:freight@-1,0/25,B0:mail@1,0/25
+flat-service-overview-5-1	at00	tickets	?	C:tickets@0,1/4,A0:freight@-1,0/25,B0:freight@1,0/25
+flat-service-overview-5-1	ar00	repairs	?	C:repairs@0,1/4,A0:freight@-1,0/25,B0:freight@1,0/25
+flat-mail-kind-5-1	wt00	west	?	A0:mail@-1,0/25
+flat-mail-kind-5-1	wr00	west	?	A0:mail@-1,0/25
+flat-mail-kind-5-1	et00	east	?	B0:mail@1,0/25
+flat-mail-kind-5-1	er00	east	?	B0:mail@1,0/25
+flat-mail-kind-5-1	at00	absent	?	empty
+flat-mail-kind-5-1	ar00	absent	?	empty
+flat-service-kind-5-1	wt00	tickets	?	C:tickets@0,1/4
+flat-service-kind-5-1	wr00	repairs	?	C:repairs@0,1/4
+flat-service-kind-5-1	et00	tickets	?	C:tickets@0,1/4
+flat-service-kind-5-1	er00	repairs	?	C:repairs@0,1/4
+flat-service-kind-5-1	at00	tickets	?	C:tickets@0,1/4
+flat-service-kind-5-1	ar00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-5-2	wt00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-5-2	wr00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-5-2	et00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-5-2	er00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-5-2	at00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-5-2	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-sector-5-2	wt00	west	L?	L A0:mail@-1,0/25
+flat-mail-sector-5-2	wr00	west	L?	L A0:mail@-1,0/25
+flat-mail-sector-5-2	et00	east	L?LL?	L A0:freight@-1,0/25 L L B0:mail@1,0/25
+flat-mail-sector-5-2	er00	east	L?LL?	L A0:freight@-1,0/25 L L B0:mail@1,0/25
+flat-mail-sector-5-2	at00	absent	L?LL?	L A0:freight@-1,0/25 L L B0:freight@1,0/25
+flat-mail-sector-5-2	ar00	absent	L?LL?	L A0:freight@-1,0/25 L L B0:freight@1,0/25
+flat-service-sector-5-2	wt00	tickets	?	C:tickets@0,1/4
+flat-service-sector-5-2	wr00	repairs	?	C:repairs@0,1/4
+flat-service-sector-5-2	et00	tickets	?	C:tickets@0,1/4
+flat-service-sector-5-2	er00	repairs	?	C:repairs@0,1/4
+flat-service-sector-5-2	at00	tickets	?	C:tickets@0,1/4
+flat-service-sector-5-2	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-cycle-5-2	wt00	west	??	C:tickets@0,1/4 A0:mail@-1,0/25
+flat-mail-cycle-5-2	wr00	west	??	C:repairs@0,1/4 A0:mail@-1,0/25
+flat-mail-cycle-5-2	et00	east	???	C:tickets@0,1/4 A0:freight@-1,0/25 B0:mail@1,0/25
+flat-mail-cycle-5-2	er00	east	???	C:repairs@0,1/4 A0:freight@-1,0/25 B0:mail@1,0/25
+flat-mail-cycle-5-2	at00	absent	???	C:tickets@0,1/4 A0:freight@-1,0/25 B0:freight@1,0/25
+flat-mail-cycle-5-2	ar00	absent	???	C:repairs@0,1/4 A0:freight@-1,0/25 B0:freight@1,0/25
+flat-service-cycle-5-2	wt00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-5-2	wr00	repairs	?	C:repairs@0,1/4
+flat-service-cycle-5-2	et00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-5-2	er00	repairs	?	C:repairs@0,1/4
+flat-service-cycle-5-2	at00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-5-2	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-overview-5-2	wt00	west	?	C:tickets@0,1/4,A0:mail@-1,0/25,B0:freight@1,0/25
+flat-mail-overview-5-2	wr00	west	?	C:repairs@0,1/4,A0:mail@-1,0/25,B0:freight@1,0/25
+flat-mail-overview-5-2	et00	east	?	C:tickets@0,1/4,A0:freight@-1,0/25,B0:mail@1,0/25
+flat-mail-overview-5-2	er00	east	?	C:repairs@0,1/4,A0:freight@-1,0/25,B0:mail@1,0/25
+flat-mail-overview-5-2	at00	absent	?	C:tickets@0,1/4,A0:freight@-1,0/25,B0:freight@1,0/25
+flat-mail-overview-5-2	ar00	absent	?	C:repairs@0,1/4,A0:freight@-1,0/25,B0:freight@1,0/25
+flat-service-overview-5-2	wt00	tickets	?	C:tickets@0,1/4,A0:mail@-1,0/25,B0:freight@1,0/25
+flat-service-overview-5-2	wr00	repairs	?	C:repairs@0,1/4,A0:mail@-1,0/25,B0:freight@1,0/25
+flat-service-overview-5-2	et00	tickets	?	C:tickets@0,1/4,A0:freight@-1,0/25,B0:mail@1,0/25
+flat-service-overview-5-2	er00	repairs	?	C:repairs@0,1/4,A0:freight@-1,0/25,B0:mail@1,0/25
+flat-service-overview-5-2	at00	tickets	?	C:tickets@0,1/4,A0:freight@-1,0/25,B0:freight@1,0/25
+flat-service-overview-5-2	ar00	repairs	?	C:repairs@0,1/4,A0:freight@-1,0/25,B0:freight@1,0/25
+flat-mail-kind-5-2	wt00	west	?	A0:mail@-1,0/25
+flat-mail-kind-5-2	wr00	west	?	A0:mail@-1,0/25
+flat-mail-kind-5-2	et00	east	?	B0:mail@1,0/25
+flat-mail-kind-5-2	er00	east	?	B0:mail@1,0/25
+flat-mail-kind-5-2	at00	absent	?	empty
+flat-mail-kind-5-2	ar00	absent	?	empty
+flat-service-kind-5-2	wt00	tickets	?	C:tickets@0,1/4
+flat-service-kind-5-2	wr00	repairs	?	C:repairs@0,1/4
+flat-service-kind-5-2	et00	tickets	?	C:tickets@0,1/4
+flat-service-kind-5-2	er00	repairs	?	C:repairs@0,1/4
+flat-service-kind-5-2	at00	tickets	?	C:tickets@0,1/4
+flat-service-kind-5-2	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-nearest-5-3	wt00	west	www?eee	w w w A0:mail@-1,0/4 e e e
+flat-mail-nearest-5-3	wr00	west	www?eee	w w w A0:mail@-1,0/4 e e e
+flat-mail-nearest-5-3	et00	east	www?eeeeee?www	w w w A0:freight@-1,0/4 e e e e e e B0:mail@1,0/4 w w w
+flat-mail-nearest-5-3	er00	east	www?eeeeee?www	w w w A0:freight@-1,0/4 e e e e e e B0:mail@1,0/4 w w w
+flat-mail-nearest-5-3	at00	absent	www?eeeeee?www	w w w A0:freight@-1,0/4 e e e e e e B0:freight@1,0/4 w w w
+flat-mail-nearest-5-3	ar00	absent	www?eeeeee?www	w w w A0:freight@-1,0/4 e e e e e e B0:freight@1,0/4 w w w
+flat-service-nearest-5-3	wt00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-5-3	wr00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-5-3	et00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-5-3	er00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-5-3	at00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-5-3	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-sector-5-3	wt00	west	L?	L A0:mail@-1,0/25
+flat-mail-sector-5-3	wr00	west	L?	L A0:mail@-1,0/25
+flat-mail-sector-5-3	et00	east	L?LL?	L A0:freight@-1,0/25 L L B0:mail@1,0/25
+flat-mail-sector-5-3	er00	east	L?LL?	L A0:freight@-1,0/25 L L B0:mail@1,0/25
+flat-mail-sector-5-3	at00	absent	L?LL?	L A0:freight@-1,0/25 L L B0:freight@1,0/25
+flat-mail-sector-5-3	ar00	absent	L?LL?	L A0:freight@-1,0/25 L L B0:freight@1,0/25
+flat-service-sector-5-3	wt00	tickets	?	C:tickets@0,1/4
+flat-service-sector-5-3	wr00	repairs	?	C:repairs@0,1/4
+flat-service-sector-5-3	et00	tickets	?	C:tickets@0,1/4
+flat-service-sector-5-3	er00	repairs	?	C:repairs@0,1/4
+flat-service-sector-5-3	at00	tickets	?	C:tickets@0,1/4
+flat-service-sector-5-3	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-cycle-5-3	wt00	west	??	C:tickets@0,1/4 A0:mail@-1,0/25
+flat-mail-cycle-5-3	wr00	west	??	C:repairs@0,1/4 A0:mail@-1,0/25
+flat-mail-cycle-5-3	et00	east	???	C:tickets@0,1/4 A0:freight@-1,0/25 B0:mail@1,0/25
+flat-mail-cycle-5-3	er00	east	???	C:repairs@0,1/4 A0:freight@-1,0/25 B0:mail@1,0/25
+flat-mail-cycle-5-3	at00	absent	???	C:tickets@0,1/4 A0:freight@-1,0/25 B0:freight@1,0/25
+flat-mail-cycle-5-3	ar00	absent	???	C:repairs@0,1/4 A0:freight@-1,0/25 B0:freight@1,0/25
+flat-service-cycle-5-3	wt00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-5-3	wr00	repairs	?	C:repairs@0,1/4
+flat-service-cycle-5-3	et00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-5-3	er00	repairs	?	C:repairs@0,1/4
+flat-service-cycle-5-3	at00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-5-3	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-overview-5-3	wt00	west	?	C:tickets@0,1/4,A0:mail@-1,0/25,B0:freight@1,0/25
+flat-mail-overview-5-3	wr00	west	?	C:repairs@0,1/4,A0:mail@-1,0/25,B0:freight@1,0/25
+flat-mail-overview-5-3	et00	east	?	C:tickets@0,1/4,A0:freight@-1,0/25,B0:mail@1,0/25
+flat-mail-overview-5-3	er00	east	?	C:repairs@0,1/4,A0:freight@-1,0/25,B0:mail@1,0/25
+flat-mail-overview-5-3	at00	absent	?	C:tickets@0,1/4,A0:freight@-1,0/25,B0:freight@1,0/25
+flat-mail-overview-5-3	ar00	absent	?	C:repairs@0,1/4,A0:freight@-1,0/25,B0:freight@1,0/25
+flat-service-overview-5-3	wt00	tickets	?	C:tickets@0,1/4,A0:mail@-1,0/25,B0:freight@1,0/25
+flat-service-overview-5-3	wr00	repairs	?	C:repairs@0,1/4,A0:mail@-1,0/25,B0:freight@1,0/25
+flat-service-overview-5-3	et00	tickets	?	C:tickets@0,1/4,A0:freight@-1,0/25,B0:mail@1,0/25
+flat-service-overview-5-3	er00	repairs	?	C:repairs@0,1/4,A0:freight@-1,0/25,B0:mail@1,0/25
+flat-service-overview-5-3	at00	tickets	?	C:tickets@0,1/4,A0:freight@-1,0/25,B0:freight@1,0/25
+flat-service-overview-5-3	ar00	repairs	?	C:repairs@0,1/4,A0:freight@-1,0/25,B0:freight@1,0/25
+flat-mail-kind-5-3	wt00	west	?	A0:mail@-1,0/25
+flat-mail-kind-5-3	wr00	west	?	A0:mail@-1,0/25
+flat-mail-kind-5-3	et00	east	?	B0:mail@1,0/25
+flat-mail-kind-5-3	er00	east	?	B0:mail@1,0/25
+flat-mail-kind-5-3	at00	absent	?	empty
+flat-mail-kind-5-3	ar00	absent	?	empty
+flat-service-kind-5-3	wt00	tickets	?	C:tickets@0,1/4
+flat-service-kind-5-3	wr00	repairs	?	C:repairs@0,1/4
+flat-service-kind-5-3	et00	tickets	?	C:tickets@0,1/4
+flat-service-kind-5-3	er00	repairs	?	C:repairs@0,1/4
+flat-service-kind-5-3	at00	tickets	?	C:tickets@0,1/4
+flat-service-kind-5-3	ar00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-4-0	wt00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-4-0	wr00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-4-0	et00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-4-0	er00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-4-0	at00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-4-0	ar00	repairs	?	C:repairs@0,1/4
+flat-service-sector-4-0	wt00	tickets	?	C:tickets@0,1/4
+flat-service-sector-4-0	wr00	repairs	?	C:repairs@0,1/4
+flat-service-sector-4-0	et00	tickets	?	C:tickets@0,1/4
+flat-service-sector-4-0	er00	repairs	?	C:repairs@0,1/4
+flat-service-sector-4-0	at00	tickets	?	C:tickets@0,1/4
+flat-service-sector-4-0	ar00	repairs	?	C:repairs@0,1/4
+flat-service-cycle-4-0	wt00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-4-0	wr00	repairs	?	C:repairs@0,1/4
+flat-service-cycle-4-0	et00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-4-0	er00	repairs	?	C:repairs@0,1/4
+flat-service-cycle-4-0	at00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-4-0	ar00	repairs	?	C:repairs@0,1/4
+flat-service-overview-4-0	wt00	tickets	?	C:tickets@0,1/4
+flat-service-overview-4-0	wr00	repairs	?	C:repairs@0,1/4
+flat-service-overview-4-0	et00	tickets	?	C:tickets@0,1/4
+flat-service-overview-4-0	er00	repairs	?	C:repairs@0,1/4
+flat-service-overview-4-0	at00	tickets	?	C:tickets@0,1/4
+flat-service-overview-4-0	ar00	repairs	?	C:repairs@0,1/4
+flat-service-kind-4-0	wt00	tickets	?	C:tickets@0,1/4
+flat-service-kind-4-0	wr00	repairs	?	C:repairs@0,1/4
+flat-service-kind-4-0	et00	tickets	?	C:tickets@0,1/4
+flat-service-kind-4-0	er00	repairs	?	C:repairs@0,1/4
+flat-service-kind-4-0	at00	tickets	?	C:tickets@0,1/4
+flat-service-kind-4-0	ar00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-4-1	wt00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-4-1	wr00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-4-1	et00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-4-1	er00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-4-1	at00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-4-1	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-sector-4-1	wt00	west	wL?e	w L A0:mail@-1,0/16 e
+flat-mail-sector-4-1	wr00	west	wL?e	w L A0:mail@-1,0/16 e
+flat-mail-sector-4-1	et00	east	wL?eeLL?w	w L A0:freight@-1,0/16 e e L L B0:mail@1,0/16 w
+flat-mail-sector-4-1	er00	east	wL?eeLL?w	w L A0:freight@-1,0/16 e e L L B0:mail@1,0/16 w
+flat-mail-sector-4-1	at00	absent	wL?eeLL?w	w L A0:freight@-1,0/16 e e L L B0:freight@1,0/16 w
+flat-mail-sector-4-1	ar00	absent	wL?eeLL?w	w L A0:freight@-1,0/16 e e L L B0:freight@1,0/16 w
+flat-service-sector-4-1	wt00	tickets	?	C:tickets@0,1/4
+flat-service-sector-4-1	wr00	repairs	?	C:repairs@0,1/4
+flat-service-sector-4-1	et00	tickets	?	C:tickets@0,1/4
+flat-service-sector-4-1	er00	repairs	?	C:repairs@0,1/4
+flat-service-sector-4-1	at00	tickets	?	C:tickets@0,1/4
+flat-service-sector-4-1	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-cycle-4-1	wt00	west	w??e	w C:tickets@1,2/5 A0:mail@-1,0/16 e
+flat-mail-cycle-4-1	wr00	west	w??e	w C:repairs@1,2/5 A0:mail@-1,0/16 e
+flat-mail-cycle-4-1	et00	east	w??ee??w	w C:tickets@1,2/5 A0:freight@-1,0/16 e e C:tickets@-1,2/5 B0:mail@1,0/16 w
+flat-mail-cycle-4-1	er00	east	w??ee??w	w C:repairs@1,2/5 A0:freight@-1,0/16 e e C:repairs@-1,2/5 B0:mail@1,0/16 w
+flat-mail-cycle-4-1	at00	absent	w??ee??w	w C:tickets@1,2/5 A0:freight@-1,0/16 e e C:tickets@-1,2/5 B0:freight@1,0/16 w
+flat-mail-cycle-4-1	ar00	absent	w??ee??w	w C:repairs@1,2/5 A0:freight@-1,0/16 e e C:repairs@-1,2/5 B0:freight@1,0/16 w
+flat-service-cycle-4-1	wt00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-4-1	wr00	repairs	?	C:repairs@0,1/4
+flat-service-cycle-4-1	et00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-4-1	er00	repairs	?	C:repairs@0,1/4
+flat-service-cycle-4-1	at00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-4-1	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-overview-4-1	wt00	west	w?e	w C:tickets@1,2/5,A0:mail@-1,0/16 e
+flat-mail-overview-4-1	wr00	west	w?e	w C:repairs@1,2/5,A0:mail@-1,0/16 e
+flat-mail-overview-4-1	et00	east	w?ee?w	w C:tickets@1,2/5,A0:freight@-1,0/16 e e C:tickets@-1,2/5,B0:mail@1,0/16 w
+flat-mail-overview-4-1	er00	east	w?ee?w	w C:repairs@1,2/5,A0:freight@-1,0/16 e e C:repairs@-1,2/5,B0:mail@1,0/16 w
+flat-mail-overview-4-1	at00	absent	w?ee?w	w C:tickets@1,2/5,A0:freight@-1,0/16 e e C:tickets@-1,2/5,B0:freight@1,0/16 w
+flat-mail-overview-4-1	ar00	absent	w?ee?w	w C:repairs@1,2/5,A0:freight@-1,0/16 e e C:repairs@-1,2/5,B0:freight@1,0/16 w
+flat-service-overview-4-1	wt00	tickets	?	C:tickets@0,1/4
+flat-service-overview-4-1	wr00	repairs	?	C:repairs@0,1/4
+flat-service-overview-4-1	et00	tickets	?	C:tickets@0,1/4
+flat-service-overview-4-1	er00	repairs	?	C:repairs@0,1/4
+flat-service-overview-4-1	at00	tickets	?	C:tickets@0,1/4
+flat-service-overview-4-1	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-kind-4-1	wt00	west	w?e	w A0:mail@-1,0/16 e
+flat-mail-kind-4-1	wr00	west	w?e	w A0:mail@-1,0/16 e
+flat-mail-kind-4-1	et00	east	w?ee?w	w empty e e B0:mail@1,0/16 w
+flat-mail-kind-4-1	er00	east	w?ee?w	w empty e e B0:mail@1,0/16 w
+flat-mail-kind-4-1	at00	absent	w?ee?w	w empty e e empty w
+flat-mail-kind-4-1	ar00	absent	w?ee?w	w empty e e empty w
+flat-service-kind-4-1	wt00	tickets	?	C:tickets@0,1/4
+flat-service-kind-4-1	wr00	repairs	?	C:repairs@0,1/4
+flat-service-kind-4-1	et00	tickets	?	C:tickets@0,1/4
+flat-service-kind-4-1	er00	repairs	?	C:repairs@0,1/4
+flat-service-kind-4-1	at00	tickets	?	C:tickets@0,1/4
+flat-service-kind-4-1	ar00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-4-2	wt00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-4-2	wr00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-4-2	et00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-4-2	er00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-4-2	at00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-4-2	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-sector-4-2	wt00	west	wL?e	w L A0:mail@-1,0/16 e
+flat-mail-sector-4-2	wr00	west	wL?e	w L A0:mail@-1,0/16 e
+flat-mail-sector-4-2	et00	east	wL?eeLL?w	w L A0:freight@-1,0/16 e e L L B0:mail@1,0/16 w
+flat-mail-sector-4-2	er00	east	wL?eeLL?w	w L A0:freight@-1,0/16 e e L L B0:mail@1,0/16 w
+flat-mail-sector-4-2	at00	absent	wL?eeLL?w	w L A0:freight@-1,0/16 e e L L B0:freight@1,0/16 w
+flat-mail-sector-4-2	ar00	absent	wL?eeLL?w	w L A0:freight@-1,0/16 e e L L B0:freight@1,0/16 w
+flat-service-sector-4-2	wt00	tickets	?	C:tickets@0,1/4
+flat-service-sector-4-2	wr00	repairs	?	C:repairs@0,1/4
+flat-service-sector-4-2	et00	tickets	?	C:tickets@0,1/4
+flat-service-sector-4-2	er00	repairs	?	C:repairs@0,1/4
+flat-service-sector-4-2	at00	tickets	?	C:tickets@0,1/4
+flat-service-sector-4-2	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-cycle-4-2	wt00	west	w??e	w C:tickets@1,2/5 A0:mail@-1,0/16 e
+flat-mail-cycle-4-2	wr00	west	w??e	w C:repairs@1,2/5 A0:mail@-1,0/16 e
+flat-mail-cycle-4-2	et00	east	w??ee??w	w C:tickets@1,2/5 A0:freight@-1,0/16 e e C:tickets@-1,2/5 B0:mail@1,0/16 w
+flat-mail-cycle-4-2	er00	east	w??ee??w	w C:repairs@1,2/5 A0:freight@-1,0/16 e e C:repairs@-1,2/5 B0:mail@1,0/16 w
+flat-mail-cycle-4-2	at00	absent	w??ee??w	w C:tickets@1,2/5 A0:freight@-1,0/16 e e C:tickets@-1,2/5 B0:freight@1,0/16 w
+flat-mail-cycle-4-2	ar00	absent	w??ee??w	w C:repairs@1,2/5 A0:freight@-1,0/16 e e C:repairs@-1,2/5 B0:freight@1,0/16 w
+flat-service-cycle-4-2	wt00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-4-2	wr00	repairs	?	C:repairs@0,1/4
+flat-service-cycle-4-2	et00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-4-2	er00	repairs	?	C:repairs@0,1/4
+flat-service-cycle-4-2	at00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-4-2	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-overview-4-2	wt00	west	w?e	w C:tickets@1,2/5,A0:mail@-1,0/16 e
+flat-mail-overview-4-2	wr00	west	w?e	w C:repairs@1,2/5,A0:mail@-1,0/16 e
+flat-mail-overview-4-2	et00	east	w?ee?w	w C:tickets@1,2/5,A0:freight@-1,0/16 e e C:tickets@-1,2/5,B0:mail@1,0/16 w
+flat-mail-overview-4-2	er00	east	w?ee?w	w C:repairs@1,2/5,A0:freight@-1,0/16 e e C:repairs@-1,2/5,B0:mail@1,0/16 w
+flat-mail-overview-4-2	at00	absent	w?ee?w	w C:tickets@1,2/5,A0:freight@-1,0/16 e e C:tickets@-1,2/5,B0:freight@1,0/16 w
+flat-mail-overview-4-2	ar00	absent	w?ee?w	w C:repairs@1,2/5,A0:freight@-1,0/16 e e C:repairs@-1,2/5,B0:freight@1,0/16 w
+flat-service-overview-4-2	wt00	tickets	?	C:tickets@0,1/4
+flat-service-overview-4-2	wr00	repairs	?	C:repairs@0,1/4
+flat-service-overview-4-2	et00	tickets	?	C:tickets@0,1/4
+flat-service-overview-4-2	er00	repairs	?	C:repairs@0,1/4
+flat-service-overview-4-2	at00	tickets	?	C:tickets@0,1/4
+flat-service-overview-4-2	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-kind-4-2	wt00	west	w?e	w A0:mail@-1,0/16 e
+flat-mail-kind-4-2	wr00	west	w?e	w A0:mail@-1,0/16 e
+flat-mail-kind-4-2	et00	east	w?ee?w	w empty e e B0:mail@1,0/16 w
+flat-mail-kind-4-2	er00	east	w?ee?w	w empty e e B0:mail@1,0/16 w
+flat-mail-kind-4-2	at00	absent	w?ee?w	w empty e e empty w
+flat-mail-kind-4-2	ar00	absent	w?ee?w	w empty e e empty w
+flat-service-kind-4-2	wt00	tickets	?	C:tickets@0,1/4
+flat-service-kind-4-2	wr00	repairs	?	C:repairs@0,1/4
+flat-service-kind-4-2	et00	tickets	?	C:tickets@0,1/4
+flat-service-kind-4-2	er00	repairs	?	C:repairs@0,1/4
+flat-service-kind-4-2	at00	tickets	?	C:tickets@0,1/4
+flat-service-kind-4-2	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-nearest-4-3	wt00	west	www?eee	w w w A0:mail@-1,0/4 e e e
+flat-mail-nearest-4-3	wr00	west	www?eee	w w w A0:mail@-1,0/4 e e e
+flat-mail-nearest-4-3	et00	east	www?eeeeee?www	w w w A0:freight@-1,0/4 e e e e e e B0:mail@1,0/4 w w w
+flat-mail-nearest-4-3	er00	east	www?eeeeee?www	w w w A0:freight@-1,0/4 e e e e e e B0:mail@1,0/4 w w w
+flat-mail-nearest-4-3	at00	absent	www?eeeeee?www	w w w A0:freight@-1,0/4 e e e e e e B0:freight@1,0/4 w w w
+flat-mail-nearest-4-3	ar00	absent	www?eeeeee?www	w w w A0:freight@-1,0/4 e e e e e e B0:freight@1,0/4 w w w
+flat-service-nearest-4-3	wt00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-4-3	wr00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-4-3	et00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-4-3	er00	repairs	?	C:repairs@0,1/4
+flat-service-nearest-4-3	at00	tickets	?	C:tickets@0,1/4
+flat-service-nearest-4-3	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-sector-4-3	wt00	west	wL?e	w L A0:mail@-1,0/16 e
+flat-mail-sector-4-3	wr00	west	wL?e	w L A0:mail@-1,0/16 e
+flat-mail-sector-4-3	et00	east	wL?eeLL?w	w L A0:freight@-1,0/16 e e L L B0:mail@1,0/16 w
+flat-mail-sector-4-3	er00	east	wL?eeLL?w	w L A0:freight@-1,0/16 e e L L B0:mail@1,0/16 w
+flat-mail-sector-4-3	at00	absent	wL?eeLL?w	w L A0:freight@-1,0/16 e e L L B0:freight@1,0/16 w
+flat-mail-sector-4-3	ar00	absent	wL?eeLL?w	w L A0:freight@-1,0/16 e e L L B0:freight@1,0/16 w
+flat-service-sector-4-3	wt00	tickets	?	C:tickets@0,1/4
+flat-service-sector-4-3	wr00	repairs	?	C:repairs@0,1/4
+flat-service-sector-4-3	et00	tickets	?	C:tickets@0,1/4
+flat-service-sector-4-3	er00	repairs	?	C:repairs@0,1/4
+flat-service-sector-4-3	at00	tickets	?	C:tickets@0,1/4
+flat-service-sector-4-3	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-cycle-4-3	wt00	west	w??e	w C:tickets@1,2/5 A0:mail@-1,0/16 e
+flat-mail-cycle-4-3	wr00	west	w??e	w C:repairs@1,2/5 A0:mail@-1,0/16 e
+flat-mail-cycle-4-3	et00	east	w??ee??w	w C:tickets@1,2/5 A0:freight@-1,0/16 e e C:tickets@-1,2/5 B0:mail@1,0/16 w
+flat-mail-cycle-4-3	er00	east	w??ee??w	w C:repairs@1,2/5 A0:freight@-1,0/16 e e C:repairs@-1,2/5 B0:mail@1,0/16 w
+flat-mail-cycle-4-3	at00	absent	w??ee??w	w C:tickets@1,2/5 A0:freight@-1,0/16 e e C:tickets@-1,2/5 B0:freight@1,0/16 w
+flat-mail-cycle-4-3	ar00	absent	w??ee??w	w C:repairs@1,2/5 A0:freight@-1,0/16 e e C:repairs@-1,2/5 B0:freight@1,0/16 w
+flat-service-cycle-4-3	wt00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-4-3	wr00	repairs	?	C:repairs@0,1/4
+flat-service-cycle-4-3	et00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-4-3	er00	repairs	?	C:repairs@0,1/4
+flat-service-cycle-4-3	at00	tickets	?	C:tickets@0,1/4
+flat-service-cycle-4-3	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-overview-4-3	wt00	west	w?e	w C:tickets@1,2/5,A0:mail@-1,0/16 e
+flat-mail-overview-4-3	wr00	west	w?e	w C:repairs@1,2/5,A0:mail@-1,0/16 e
+flat-mail-overview-4-3	et00	east	w?ee?w	w C:tickets@1,2/5,A0:freight@-1,0/16 e e C:tickets@-1,2/5,B0:mail@1,0/16 w
+flat-mail-overview-4-3	er00	east	w?ee?w	w C:repairs@1,2/5,A0:freight@-1,0/16 e e C:repairs@-1,2/5,B0:mail@1,0/16 w
+flat-mail-overview-4-3	at00	absent	w?ee?w	w C:tickets@1,2/5,A0:freight@-1,0/16 e e C:tickets@-1,2/5,B0:freight@1,0/16 w
+flat-mail-overview-4-3	ar00	absent	w?ee?w	w C:repairs@1,2/5,A0:freight@-1,0/16 e e C:repairs@-1,2/5,B0:freight@1,0/16 w
+flat-service-overview-4-3	wt00	tickets	?	C:tickets@0,1/4
+flat-service-overview-4-3	wr00	repairs	?	C:repairs@0,1/4
+flat-service-overview-4-3	et00	tickets	?	C:tickets@0,1/4
+flat-service-overview-4-3	er00	repairs	?	C:repairs@0,1/4
+flat-service-overview-4-3	at00	tickets	?	C:tickets@0,1/4
+flat-service-overview-4-3	ar00	repairs	?	C:repairs@0,1/4
+flat-mail-kind-4-3	wt00	west	w?e	w A0:mail@-1,0/16 e
+flat-mail-kind-4-3	wr00	west	w?e	w A0:mail@-1,0/16 e
+flat-mail-kind-4-3	et00	east	w?ee?w	w empty e e B0:mail@1,0/16 w
+flat-mail-kind-4-3	er00	east	w?ee?w	w empty e e B0:mail@1,0/16 w
+flat-mail-kind-4-3	at00	absent	w?ee?w	w empty e e empty w
+flat-mail-kind-4-3	ar00	absent	w?ee?w	w empty e e empty w
+flat-service-kind-4-3	wt00	tickets	?	C:tickets@0,1/4
+flat-service-kind-4-3	wr00	repairs	?	C:repairs@0,1/4
+flat-service-kind-4-3	et00	tickets	?	C:tickets@0,1/4
+flat-service-kind-4-3	er00	repairs	?	C:repairs@0,1/4
+flat-service-kind-4-3	at00	tickets	?	C:tickets@0,1/4
+flat-service-kind-4-3	ar00	repairs	?	C:repairs@0,1/4

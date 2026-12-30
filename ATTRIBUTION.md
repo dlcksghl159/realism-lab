@@ -59,7 +59,7 @@ The original [lantern sections](web/shade/), [test conditions, sampling results 
 
 [Beacon Run](studies/arcade-keys/), [Orchard shift](studies/pivots/) and [The night bell](studies/line-audio/) include original interactive illustrations, generated nonmusical effects, observations, localized copy and scripts. The code is MIT licensed. Art, effects, writing and measurements are CC BY 4.0, Realism Lab contributors. Each study links to the external accounts behind its questions. No recordings, game files or art from those sources are included.
 
-The nine [hosted studies](tools/trials.py) add four [Reed Study](tools/trial_type.py) subsets of Noto Sans CJK. [Pinned original](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c) · [SIL OFL and notices](docs/fonts/reed-license.txt). Offline copies use local fonts.
+The ten [hosted studies](tools/trials.py) add four [Reed Study](tools/trial_type.py) subsets of Noto Sans CJK. [Pinned original](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c) · [SIL OFL and notices](docs/fonts/reed-license.txt). Offline copies use local fonts.
 
 ## The Last Tooth and A Fleck of Gold
 
@@ -76,6 +76,14 @@ The nine [hosted studies](tools/trials.py) add four [Reed Study](tools/trial_typ
 ## Can you read both stitches?
 
 The [loom observer study](studies/eyes/) contains an original drawing, proposed tasks, calculations and evidence review. [Sources and access limits](studies/eyes/observers.md) accompany the [search and screening records](studies/eyes/opportunities.tsv). The illustration and proposed trials reuse our own Night Loom geometry. No third-party figures, participant records or recordings are included.
+
+## The quiet pearl
+
+The [lotus tea caddy and relighting experiment](studies/glaze/) use original procedural artwork and measurements by Realism Lab contributors under CC BY 4.0. Code is MIT. The [methods and references](studies/glaze/bench.md) distinguish an illustrated reflection from two numerical models. No third-party images or models are distributed.
+
+## The mail chute
+
+The [ferry depot](studies/sound-path/) uses original geometry, command traces, diagrams and writing by Realism Lab contributors under CC BY 4.0. Code is MIT. [Developer guidance, player accounts and selection limits](studies/sound-path/evidence.md) inform the questions. The experiment contains no third-party assets, audio recordings or participant data.
 
 ## Glasshouse
 

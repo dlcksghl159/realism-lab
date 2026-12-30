@@ -1,0 +1,13 @@
+mail	reach	repeat	steps	at_fork	ground_answer	service_returns	entries	reported
+west	2	0	8	True	unresolved	0	0:C=tickets 4:C=tickets 8:C=tickets	0:C=tickets
+west	2	1	8	True	unresolved	2	0:C=tickets 4:C=tickets 8:C=tickets	0:C=tickets 4:C=tickets 8:C=tickets
+west	3	0	6	True	west	0	0:C=tickets 3:A0=mail 6:C=tickets	0:C=tickets 3:A0=mail
+west	3	1	6	True	west	1	0:C=tickets 3:A0=mail 6:C=tickets	0:C=tickets 3:A0=mail 6:C=tickets
+east	2	0	8	True	unresolved	0	0:C=tickets 4:C=tickets 8:C=tickets	0:C=tickets
+east	2	1	8	True	unresolved	2	0:C=tickets 4:C=tickets 8:C=tickets	0:C=tickets 4:C=tickets 8:C=tickets
+east	3	0	12	True	east	0	0:C=tickets 3:A0=freight 6:C=tickets 9:B0=mail 12:C=tickets	0:C=tickets 3:A0=freight 9:B0=mail
+east	3	1	12	True	east	2	0:C=tickets 3:A0=freight 6:C=tickets 9:B0=mail 12:C=tickets	0:C=tickets 3:A0=freight 6:C=tickets 9:B0=mail 12:C=tickets
+absent	2	0	8	True	unresolved	0	0:C=tickets 4:C=tickets 8:C=tickets	0:C=tickets
+absent	2	1	8	True	unresolved	2	0:C=tickets 4:C=tickets 8:C=tickets	0:C=tickets 4:C=tickets 8:C=tickets
+absent	3	0	12	True	absent	0	0:C=tickets 3:A0=freight 6:C=tickets 9:B0=freight 12:C=tickets	0:C=tickets 3:A0=freight 9:B0=freight
+absent	3	1	12	True	absent	2	0:C=tickets 3:A0=freight 6:C=tickets 9:B0=freight 12:C=tickets	0:C=tickets 3:A0=freight 6:C=tickets 9:B0=freight 12:C=tickets

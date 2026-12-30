@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="614" viewBox="0 0 1080 614" role="img" aria-labelledby="title desc">
+<title id="title">A choice at the ferry</title>
+<desc id="desc">Left, a plan of the landing. The service counter is two units north. Signs are five units west and east. Two side steps leave the counter closer. A third puts the side sign closer. Right, looking north. The east sign and another three east and four up are both five units away. Moving one unit east changes their distances to four and the square root of twenty.</desc>
+<defs>
+  <pattern id="grate" width="9" height="9" patternUnits="userSpaceOnUse">
+    <path d="M0 9L9 0" stroke="#999d90" stroke-width="2" opacity=".35"/>
+  </pattern>
+  <g id="board">
+    <rect x="-16" y="-16" width="32" height="32" rx="3" fill="#ae401f"/>
+    <path fill="none" stroke="#fffaf0" stroke-width="2.5" d="M-9-7H9M-9 0H9M-9 7H4"/>
+  </g>
+  <g id="step"><circle r="6" fill="#faf5e6" stroke="#26585c" stroke-width="3"/></g>
+  <g id="home"><path d="M0-16L16 0 0 16 -16 0Z" fill="#112f42"/><circle r="4" fill="white"/></g>
+</defs>
+<rect width="1080" height="614" fill="#faf5e6"/>
+<path d="M0 0H1080V110H0Z" fill="#112f42"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#112f42">
+  <text x="38" y="55" font-family="Georgia, serif" font-size="43" fill="#fffaf0">A choice at the ferry</text>
+  <text x="40" y="87" font-size="20" fill="#b9ded9">Check the public signs before taking either one-way chute.</text>
+  <g transform="translate(932 46)">
+    <path d="M-96 9H92L67 33H-78Z" fill="#f0ae73"/>
+    <path d="M-63 7V-17H46V-6H66V7Z" fill="#fffaf0"/>
+    <path d="M-24-17V-30H24V-17ZM-7-30V-38" stroke="#fffaf0" stroke-width="3" fill="#fffaf0"/>
+    <path d="M-52-5H38" stroke="#112f42" stroke-width="9" stroke-dasharray="9 5"/>
+    <path d="M-113 36Q-100 31-87 36T-61 36T-35 36T-9 36T17 36T43 36T69 36T95 36T121 36" fill="none" stroke="#b9ded9" stroke-width="3"/>
+  </g>
+  <path d="M540 139V590" stroke="#b9bfb0" stroke-width="2"/>
+  <g font-size="17" font-weight="bold" letter-spacing="2" fill="#245958">
+    <text x="38" y="153">01   /   PLAN</text>
+    <text x="571" y="153">02   /   SIDE VIEW</text>
+  </g>
+  <g font-family="Georgia, serif" font-size="28">
+    <text x="37" y="190">When does the nearest sign change?</text>
+    <text x="570" y="190">What if two signs share a direction?</text>
+  </g>
+  <g transform="translate(270 365)">
+    <path d="M-219-12H219V12H-219Z" fill="url(#grate)"/>
+    <rect x="-132" y="-12" width="264" height="24" fill="#b7d8ce"/>
+    <path d="M-220 0H220M0-88V0" stroke="#314e58" fill="none" stroke-width="2"/>
+    <path d="M88 0 0-88" stroke="#245958" stroke-dasharray="4 5" stroke-width="3"/>
+    <path d="M132 0 0-88" stroke="#ae401f" stroke-width="3" stroke-dasharray="9 5"/>
+    <circle cy="-88" r="14" fill="#245958"/>
+    <path d="M-7-89H7M-7-83H7M0-95V-89" stroke="white" stroke-width="2"/>
+    <g text-anchor="middle" font-size="19">
+      <text y="-121" font-weight="bold">Service</text>
+      <text x="-20" y="-38" text-anchor="end">2 north</text>
+      <text x="-220" y="-32">West</text>
+      <text x="220" y="-32">East</text>
+      <text x="-220" y="43">−5</text>
+      <text x="220" y="43">+5</text>
+      <text x="0" y="43">0</text>
+      <text x="44" y="43">1</text>
+      <text x="88" y="43" font-weight="bold" fill="#245958">2</text>
+      <text x="132" y="43" font-weight="bold" fill="#a33919">3</text>
+    </g>
+    <use href="#board" x="-220"/><use href="#board" x="220"/>
+    <use href="#step" x="-132"/><use href="#step" x="-88"/><use href="#step" x="-44"/>
+    <use href="#step" x="44"/><use href="#step" x="88"/>
+    <circle cx="132" r="7" stroke="#ae401f" stroke-width="3" fill="#faf5e6"/>
+    <use href="#home"/>
+    <path d="M-132 57V64H132V57" fill="none" stroke="#245958" stroke-width="1.5"/>
+    <text y="88" font-size="18" text-anchor="middle" fill="#245958">Room to return</text>
+  </g>
+  <g transform="translate(639 432)">
+    <path d="M0 0H368 M147-196H366" stroke="#9aa89e" stroke-width="3"/>
+    <path d="M0 0L147-196V0" fill="#daeadf"/>
+    <path d="M0 0H245M0 0L147-196" stroke="#112f42" stroke-width="3"/>
+    <path d="M147-196V0M49 0L147-196" fill="none" stroke="#245958" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M137 0V-10H147M0 15V24H147V15" stroke="#245958" fill="none" stroke-width="1.5"/>
+    <use href="#board" x="147" y="-196"/><use href="#board" x="245"/>
+    <use href="#home"/><use href="#step" x="49"/>
+    <g font-size="19">
+      <text x="178" y="-208" font-weight="bold">Upper sign</text>
+      <text x="267" y="-14" font-weight="bold">East sign</text>
+      <text x="165" y="-88">4 up</text>
+      <text x="73" y="48" text-anchor="middle">3 east</text>
+      <text x="56" y="-110" font-weight="bold">5</text>
+      <text x="193" y="-14" font-weight="bold">5</text>
+      <text x="29" y="-15">+1</text>
+    </g>
+  </g>
+  <path d="M37 497H504 M570 497H1044" stroke="#b9bfb0"/>
+  <g font-size="20">
+    <text x="38" y="535" font-weight="bold">From two steps east</text>
+    <text x="38" y="566">Service is 2.83 away. The east sign is 3 away.</text>
+    <text x="38" y="594">At step three the east sign is closer.</text>
+    <text x="571" y="535" font-weight="bold">From one step east</text>
+    <text x="571" y="566">The lower sign is 4 away. The upper is 4.47.</text>
+    <text x="571" y="594">Both were 5 away at the fork.</text>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,25 @@
+case	worlds	x	heading	request	same_response
+stack-mail-nearest-5-0	wt00/et00	0	N	1	C:tickets@0,1/4
+stack-mail-nearest+floor-5-0	wt00/et00	0	N	1	C:tickets-lower@0,1/4
+stack-mail-sector-5-0	wt23/et00	0	N	1	C:tickets@0,1/4
+stack-mail-sector-5-0	wt23/et00	0	W	1	A0:freight@-1,0/25
+stack-mail-sector-5-0	wt23/et00	0	E	1	B0:mail@1,0/25
+stack-mail-sector-5-0	wt23/et00	0	S	1	empty
+stack-mail-sector+floor-5-0	wt03/et03	0	N	1	C:tickets-lower@0,1/4
+stack-mail-sector+floor-5-0	wt03/et03	0	W	1	A0:freight-upper@-1,0/25
+stack-mail-sector+floor-5-0	wt03/et03	0	E	1	B0:freight-upper@1,0/25
+stack-mail-sector+floor-5-0	wt03/et03	0	S	1	empty
+stack-mail-cycle-5-0	wt23/et10	0	N	1	C:tickets@0,1/4
+stack-mail-cycle-5-0	wt23/et10	0	N	2	A0:freight@-1,0/25
+stack-mail-cycle-5-0	wt23/et10	0	N	3	A1:mail@-1,0/25
+stack-mail-cycle-5-0	wt23/et10	0	N	4	B0:mail@1,0/25
+stack-mail-cycle-5-0	wt23/et10	0	N	5	B1:freight@1,0/25
+stack-mail-overview-5-0	wt23/et10	0	N	1	C:tickets@0,1/4 A0:freight@-1,0/25 A1:mail@-1,0/25 B0:mail@1,0/25 B1:freight@1,0/25
+stack-mail-kind-5-0	wt01/et10	0	N	1	A1:mail@-1,0/25
+stack-mail-kind+floor-5-0	wt11/et11	0	N	1	A0:mail-upper@-1,0/25
+stack-mail-nearest-5-1	wt00/et00	0	N	1	C:tickets@0,1/4
+stack-mail-nearest-5-1	wt00/et00	-1	N	1	C:tickets@1,2/5
+stack-mail-nearest-5-1	wt00/et00	1	N	1	C:tickets@-1,2/5
+stack-mail-nearest+floor-5-1	wt00/et00	0	N	1	C:tickets-lower@0,1/4
+stack-mail-nearest+floor-5-1	wt00/et00	-1	N	1	C:tickets-lower@1,2/5
+stack-mail-nearest+floor-5-1	wt00/et00	1	N	1	C:tickets-lower@-1,2/5

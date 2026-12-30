@@ -63,6 +63,22 @@ try {
   }
 
   const exhibits = {
+    async glaze(swap) {
+      await id('section').selectOption('inlay')
+      await id('method').selectOption('borrowed')
+      await id('angle').press('End')
+      await id('radius').selectOption('r500')
+      await id('changes').selectOption('distance')
+      await swap()
+      assert.equal(await value('section'), 'inlay')
+      assert.equal(await value('method'), 'borrowed')
+      assert.equal(await value('radius'), 'r500')
+      assert.equal(await value('changes'), 'distance')
+      assert.equal(await value('angle'), '31.5')
+      assert.equal(await id('fallback').isVisible(), false)
+      await click('reset')
+      assert.equal(await value('angle'), '-3.5')
+    },
     async tray(swap) {
       await click('cut')
       await id('time').press('End')

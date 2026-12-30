@@ -39,6 +39,8 @@ CHECKS = (
     "studies/shuttle/check.py",
     "studies/bearings/check.py",
     "studies/eyes/check.py",
+    "studies/glaze/check.py",
+    "studies/sound-path/check.py",
     "studies/threshold/sources/check.py",
     "studies/threshold/verify_camera.py",
     "studies/threshold/engine/check.py",

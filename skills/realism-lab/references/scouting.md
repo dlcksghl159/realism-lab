@@ -59,6 +59,12 @@ Try the [berry row](../scripts/rowan.html). Start with the least paint that dist
 
 Keep the old choice and check it at each step. Record the first condition under which it loses and the cost of the replacement. Borrow a constraint from another field, test it in the game's own task and state which decision it changed. This does not establish that reading a particular source was necessary.
 
+### Compare what an author did with what a feature list promises
+
+Read the strongest developer example first. State the useful test it already implies. Then look for a public account of someone succeeding, failing or declining to use that feature. Preserve the action they chose and describe their workaround. Which constraint would make the workaround stop working?
+
+[Accounts of navigation without sight](https://github.com/dlcksghl159/realism-lab/blob/main/studies/sound-path/evidence.md) changed an overview test into an [out-and-back trip](hearing.md#hear-the-other-destination). General guidelines already considered nearby items. The added question was how far a player could search and still come back. The game and action came from different sources. Keep the fixture separate from the reported experience.
+
 ### When there is no bug report yet
 
 Ask people who make, illuminate and animate the same kind of object what they must preserve. Rank ideas separately. Revisit one low-ranked idea **before** merging the lists. The fourth suggestion in a [stage review](https://github.com/dlcksghl159/realism-lab/tree/main/studies/origins/) concerned light leaking through gauze. It made a useful pair with a maker's first suggestion about folding paper. In the same shot you can check the length of a painted strip even in darkness, then check illumination while the paper stays still.

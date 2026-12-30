@@ -133,6 +133,16 @@ Try ordinary diffuse and specular shading as a control. A highlight will travel 
 
 In [Reedlight](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/light.md) an ordinary highlight moved about 176 pixels over a close view. We kept a separate blue-minus-green measurement for the angular response. A subsequent adjustment cut the number of wing pixels near the output ceiling at one angle from 1,842 to 63 out of 80,874. These values describe that model and grade. [Compare the two passes](https://dlcksghl159.github.io/realism-lab/reed/bench.html#shine).
 
+## Follow a glint across a painted dot
+
+A carved bowl may have deep color under level glaze. A shallow depression with the same color can reflect a moving light on its two sides. Which layer is your normal map describing?
+
+- Keep the pigment fixed. Show the bare shape, a smooth coat and the proposed outer surface under a narrow moving light. Mark both flanks of one dot. Check the angle of the brightest reflection on each side and count which side lights first. Test the whole sweep. An average can improve while the glint travels the wrong way.
+- Match the bright angles first, then compare the width of each flash. A correct slope can still carry the wrong gloss. Try a flush inlay, a deeper cut and a broader source before applying a fit to every object. An estimate from one pair of glints depends on the base curvature, lens and light.
+- Move the camera in quarter-pixel steps at play distance. Repeat with more shading samples. A centered flat footprint can collect the very same slopes from a raised dot and a hollow, in reversed positions. Resolve one flank or move the lamp closer. Keep incidence direction and distance falloff as separate controls. Missing information at one sampling position can reappear at another.
+
+[Move the lamp](https://dlcksghl159.github.io/realism-lab/glaze/) over an illustrated tea caddy. In [the calibrated section](https://github.com/dlcksghl159/realism-lab/tree/main/studies/glaze/) the proposed fit reduced three-pixel mean error from 0.09465 to 0.00725. Reuse on a flush inlay reversed all 267 eligible nine-pixel contrasts. The separate point-light test uses a different coating model and different units. Check the actual game's shader, light and target display.
+
 ## Keep an authored shadow as the face turns
 
 Hold one mark in face UV space. Sweep the light parameter monotonically and write down lit and dark states at that texel. A single advancing threshold can represent one change. A passing lock of hair followed by a cheek shadow may need **lit → dark → lit → dark**. More pixels alone will not add those transitions.

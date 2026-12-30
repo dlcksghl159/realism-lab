@@ -71,6 +71,17 @@ Give each visit its own identity. End its ownership on every accepted advance. C
 
 If a soft cut is needed, ramp only the outgoing signal. Place a fresh sharp cue next to it and compare its onset and peak with an isolated render. One fade on a shared bus can change both. Test at the actual mix rate. Our [offline renders and interrupted runs](https://github.com/dlcksghl159/realism-lab/tree/main/studies/line-audio/) can locate leaked samples. They cannot establish what a listener detects on a particular speaker.
 
+## Hear the other destination
+
+A route cue guides the player to boarding. They still need to know which side chute accepts mail before turning into a one-way lane. Test this optional trip even if the route to boarding and every individual sound work.
+
+1. At the decision point put a public service sign straight ahead and closer than either exit. Keep that sign and the boarding guide fixed. Place the mail sign left, right and nowhere. Can the player request enough information to distinguish all three? Keep the information the game intends to conceal out of every result.
+2. Count safe steps to either side **and back** before the choice becomes irreversible. Repeat with no room to explore. Walk down the wrong side, turn around, and verify that a cue already heard once still works on the return. A missed return can coexist with a correct final choice.
+3. Add a second floor. Put the lower sign 5 units across, the upper one 3 across and 4 up. Both are 5 units away. Step toward them once. The distances are now 4 and about 4.47. Try speaking both as 4. Check what happens if the sorter rounds them before ordering the list. Keep a way to inspect another result and include the level on each one where it matters.
+4. Replay the same inputs with speech, a visual list and the intended local signals separately. Check for interruptions and overlapping cues with players. Count commands and unresolved cases before asking about the burden of listening. A complete inventory may reveal a secret or bury the useful reply.
+
+In [the ferry depot](https://github.com/dlcksghl159/realism-lab/tree/main/studies/sound-path/) a full list retained a clue in its exact order. Rounding early lost that clue. A search for just the nearest mail sign omitted the comparison altogether. Even a correct floor label on that single result left some layouts indistinguishable. These are command traces, with no human results.
+
 ## Render and caption
 
 - For the guard, project from the agent's ear and facing. For a player-facing cue, choose the character or camera listener deliberately. `direction(listener, forwardXZ, measuredPoint)` assumes +Y up, so facing +X puts +Z to the right. A camera facing −Z has +X on the right. Convert units, axes and handedness at the boundary. Handle a vertical camera by choosing a stable horizontal heading.

@@ -81,6 +81,10 @@ Check that the visible words are present in the accessible name. Keep a speech c
 
 A menu that works with a keyboard can still fail under narration. Compare the visual inventory with what a listener can recover in order, including stock, costs, requirements and status. Test native widgets with the system tools on each shipping platform. Mark which tests involved real players and assistive technology, which used simulation and which remain open. [Plan a session](playtest.md) · [Measure label backgrounds](hud.md) · [Reduce visual distractions](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/117)
 
+## Give the player a way to inspect the next sign
+
+Try a main route with two optional exits. The nearest sign may be a counter the player already knows about. Verify the intended alternatives at the last reversible position. Repeat after an empty detour and with a second floor. Check the order of the announcements as well as the words. [Try the mail chute task](hearing.md#hear-the-other-destination).
+
 ## Return to a spoken control
 
 Select a gauge, move away, change its reading and return. Delay the first reply until the second has started. Match object ID, focus visit, value revision and request before accepting a response. Recheck queued speech at playback and invalidate obsolete work when the panel closes. A valid request to repeat identical words should still play. Test a screen reader and the game voice together for duplicate announcements.
