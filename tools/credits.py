@@ -144,6 +144,10 @@ The [miniature](studies/thimble/), its artwork, rig, renders and measurements ar
 
 The [Enamel Arcade](studies/apparent-hit/), [night tram](studies/painted-shadow/) and [runner turning](studies/behind/) follow three questions from the [creator interviews](studies/liberties/). The rules, illustrations, rig tests and measurements are our own. Study pages link each interview. Original text, images and results are CC BY 4.0. Original code is MIT. The interviews and games remain with their creators.
 
+## Which drawing earns its place?
+
+[Thimble’s timing test](studies/thimble/reading/) uses the original miniature's recorded sole positions. We made the chart, calculations and summaries. The [source notes](studies/thimble/reading/sources.md) identify sixteen research papers and the limits of each reading. No stimuli, response data or illustrations from those papers are included. Code is MIT. Original text, diagrams and results are CC BY 4.0.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

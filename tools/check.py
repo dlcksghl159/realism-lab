@@ -77,6 +77,7 @@ CHECKS = (
     "studies/behind/check.py",
     "studies/painted-shadow/check.py",
     "studies/apparent-hit/check.py",
+    "studies/thimble/reading/check.py",
     "studies/forks/check.py",
     "studies/next-report/check.py",
     "studies/linger/check.py",

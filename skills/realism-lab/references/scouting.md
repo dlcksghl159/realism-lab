@@ -121,6 +121,12 @@ Ask people who make, illuminate and animate the same kind of object what they mu
 
 Try the winning pair without each source family. Keep a single idea that changes the choice under another brief. Follow references back to their source. Two video descriptions and a lecture can point to the same two talks. Count the underlying examples once and record any different test each explanation adds.
 
+### Start at the response button
+
+Two studies can disagree about the best moment in a stride. Write down what the observer had to do at the end of each one. Detect a walker, identify an action, choose left or right, or tell whether the film ran backward? Also compare exposure, background, distance and the alternative response. In [sixteen studies](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/reading/sources.md), a result for an expressive face had little bearing on a drifting foot. A disagreement about separated and crossing legs suggested a comparison with the same six drawings in opposite orders.
+
+Match the job in your build. If a character should keep aiming left during a retreat, test the very first visible face separately from how the feet step. If the character is hard to follow in a crowd, keep those pixels fixed and reverse only the nearby figures. Count decisions that follow the neighbors. A capture can verify that you held the target constant. It takes a person to tell you where they thought it was going.
+
 ## Decide whether a lead earns a test
 
 - **Find an existing exercise.** Search by the symptom and mechanism independently. Would it change the same decision for the same player, device and moment? If so, reuse it. A new language, title, engine or citation alone need not mean a new experiment.

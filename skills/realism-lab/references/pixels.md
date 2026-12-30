@@ -52,6 +52,12 @@ Try a belt that stays 107.375 art pixels from the left of the camera. Move the c
 
 A second test catches a broken contact. Put a foot and a ledge at the same world x of 160. At camera 53.375, `output` gives 427 and `remainder` gives 426. At 53.5 both give 426. Check the frame between two matching poses. Use the same projection, origin and tie rule for parts that must touch.
 
+### Which drawing earns its place?
+
+Keep the same frame budget and contact drawings. Try one cut that favors the spread of a stride, another that keeps the feet crossing. Fix the body on screen. Run each cut both ways with the same frames and the same holds reversed. Separate **where the face points**, **which way the action plays** and **where the body actually goes**. A backpedal can have three correct answers.
+
+Start anywhere. Compare the observed cues against every possible start in the opposite order. Repeat at the smallest grid, then at a quarter-pixel offset. In [one six-drawing cut](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/reading/method.md#which-extra-drawing), the two sole positions at 24 px could match the entire reversed loop at a different start. At 48 px they could not. Before adding frames, try protecting one boot's identity and checking the outline. Keep the planted foot still. A difference in the data only makes a distinction possible.
+
 ## On an isometric stair
 
 Separate entry from drawing. Inset the gap between the solid posts by half the foot's width on each side. On the right floor, test whether the foot's movement crosses that opening in the intended direction. Brush the side, reverse partway and try a step wider than one tile. A route through the lower opening still needs a clear exit.

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1060 648" width="1060" height="648" role="img" aria-labelledby="title desc">
+  <title id="title">Which way did the strip play?</title>
+  <desc id="desc">Each card shows two sole centers from Thimble's run without depth or identity. With four equal holds, ABAB matches its reverse from any entry. ABCB matches with a suitable entry. ABCD matches when the four source ticks all move six ticks later and playback starts at the second card. ABCE has no match until the positions are rounded to small cells.</desc>
+  <style>
+    text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 21px; fill: #153d40 }
+    .caption { font-size: 17px; letter-spacing: 1.6px; font-weight: 700; fill: #476760 }
+    .title { font-size: 40px; font-weight: 700; fill: #fff5db }
+    .light { fill: #fff5db }
+    .label { font-size: 23px; font-weight: 700 }
+    .note { font-size: 19px; fill: #375954 }
+    .indices { font-size: 20px; fill: #865023; font-weight: 600 }
+    .marks { fill: #174d52; stroke: #fff8e1; stroke-width: 1.8 }
+    .slot { font-size: 18px; fill: #6c481f; text-anchor: middle; font-weight: 700 }
+  </style>
+  <defs>
+    <g id="card">
+      <rect width="100" height="78" y="2" rx="11" fill="#d5c6a9"/>
+      <rect width="100" height="78" rx="11" fill="#fff9e9" stroke="#ddcdb0"/>
+      <path d="M9 41H91 M50 13V47" fill="none" stroke="#c6b894" stroke-width="1.4" stroke-dasharray="3 3"/>
+    </g>
+    <g id="A" data-tick="0">
+      <use xlink:href="#card"/>
+      <circle class="marks" cx="12.40" cy="29.90" r="6.7"/><circle class="marks" cx="77.00" cy="41.00" r="6.7"/>
+      <text class="slot" x="50" y="68">A</text>
+    </g>
+    <g id="B" data-tick="6">
+      <use xlink:href="#card"/>
+      <circle class="marks" cx="36.50" cy="41.00" r="6.7"/><circle class="marks" cx="72.12" cy="18.70" r="6.7"/>
+      <text class="slot" x="50" y="68">B</text>
+    </g>
+    <g id="C" data-tick="13">
+      <use xlink:href="#card"/>
+      <circle class="marks" cx="17.92" cy="25.61" r="6.7"/><circle class="marks" cx="70.25" cy="41.00" r="6.7"/>
+      <text class="slot" x="50" y="68">C</text>
+    </g>
+    <g id="D" data-tick="19">
+      <use xlink:href="#card"/>
+      <circle class="marks" cx="29.75" cy="41.00" r="6.7"/><circle class="marks" cx="80.88" cy="23.04" r="6.7"/>
+      <text class="slot" x="50" y="68">D</text>
+    </g>
+    <g id="E" data-tick="17">
+      <use xlink:href="#card"/>
+      <circle class="marks" cx="43.25" cy="41.00" r="6.7"/><circle class="marks" cx="61.57" cy="16.25" r="6.7"/>
+      <text class="slot" x="50" y="68">E</text>
+    </g>
+  </defs>
+  <rect width="1060" height="648" rx="20" fill="#f5ecd8"/>
+  <path d="M20 0H1040Q1060 0 1060 20V114H0V20Q0 0 20 0Z" fill="#103f43"/>
+  <text x="33" y="52" class="title">Which way did the strip play?</text>
+  <text x="34" y="89" class="light">Each card marks two soles, seen from the side. Can a backward loop match it?</text>
+  <g transform="translate(928 19) rotate(-11 41 38)" fill="none" stroke="#ffd587" stroke-width="3.3" stroke-linejoin="round">
+    <path d="M8 62L16 16Q18 4 40 4T64 16L72 62Z" fill="#225759"/>
+    <path d="M17 15Q40 24 63 15 M10 51H70 M6 59H74Q80 59 80 64T74 69H6Q0 69 0 64T6 59Z" fill="#edb965"/>
+    <path d="M26 29h.5M40 29h.5M54 29h.5M20 41h.5M33 41h.5M47 41h.5M60 41h.5" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="34" y="145" class="caption">SOURCE TICKS</text>
+  <text x="235" y="145" class="caption">FOUR EQUAL HOLDS</text>
+  <path d="M454 139H664m-8-6 9 6-9 6" fill="none" stroke="#9c622a" stroke-width="2"/>
+  <text x="697" y="145" class="caption">MATCH ON REVERSE</text>
+  <path d="M32 251H1028M32 352H1028M32 453H1028" fill="none" stroke="#d6c7a9"/>
+  <g transform="translate(0 161)" data-cut="0 6 12 18">
+    <text x="34" y="32" class="label">Even spacing</text>
+    <text x="35" y="61" class="indices">0 · 6 · 12 · 18</text>
+    <use x="235" xlink:href="#A"/><use x="346" xlink:href="#B"/><use x="457" xlink:href="#A"/><use x="568" xlink:href="#B"/>
+    <text x="697" y="32" class="label">Every entry</text>
+    <text x="697" y="61" class="note">Each A has a B on either side.</text>
+  </g>
+  <g transform="translate(0 262)" data-cut="0 6 13 18">
+    <text x="34" y="32" class="label">One later</text>
+    <text x="35" y="61" class="indices">0 · 6 · 13 · 18</text>
+    <use x="235" xlink:href="#A"/><use x="346" xlink:href="#B"/><use x="457" xlink:href="#C"/><use x="568" xlink:href="#B"/>
+    <text x="697" y="32" class="label">Choose the other B</text>
+    <text x="697" y="61" class="note">It hides which B came first.</text>
+  </g>
+  <g transform="translate(0 363)" data-cut="0 6 13 19">
+    <text x="34" y="32" class="label">Both later</text>
+    <text x="35" y="61" class="indices">0 · 6 · 13 · 19</text>
+    <use x="235" xlink:href="#A"/><use x="346" xlink:href="#B"/><use x="457" xlink:href="#C"/><use x="568" xlink:href="#D"/>
+    <text x="697" y="32" class="label">Shift the source by six</text>
+    <text x="697" y="61" class="note">Then rewind from card two.</text>
+  </g>
+  <g transform="translate(0 464)" data-cut="0 6 13 17">
+    <text x="34" y="32" class="label">Opposite shifts</text>
+    <text x="35" y="61" class="indices">0 · 6 · 13 · 17</text>
+    <use x="235" xlink:href="#A"/><use x="346" xlink:href="#B"/><use x="457" xlink:href="#C"/><use x="568" xlink:href="#E"/>
+    <text x="697" y="32" class="label">No exact match</text>
+    <text x="697" y="61" class="note">Try a coarser grid.</text>
+  </g>
+  <rect x="22" y="562" width="1016" height="65" rx="12" fill="#d9e8d8"/>
+  <g fill="#174d52" transform="translate(41 575)">
+    <rect width="55" height="39" rx="5" fill="#f9ffed"/>
+    <path d="M0 19.5H55M18.3 0V39M36.7 0V39" stroke="#9bbcb0" stroke-width="1.4"/>
+    <rect x="3" y="22" width="12" height="13" rx="2"/><rect x="40" y="3" width="12" height="13" rx="2"/>
+  </g>
+  <text x="115" y="602" font-weight="600">On the 24 px grid at its default origin, E lands in the same two cells as B.</text>
+</svg>
