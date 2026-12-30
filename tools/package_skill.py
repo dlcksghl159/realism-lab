@@ -228,6 +228,7 @@ CONTENTS = (
     "scripts/track_xz.hpp",
     "scripts/turns.mjs",
     "scripts/twist.mjs",
+    "scripts/viewcard.mjs",
     "scripts/visibility.py",
     "scripts/visible.mjs",
     "scripts/visible_id.gd",

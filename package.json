@@ -100,7 +100,7 @@
     "test:web": "node tests/recipes.mjs --web && node tests/browser.mjs && node tests/motion.mjs && node tests/prop.mjs && node tests/ground.mjs && node tests/light.mjs && node tests/flow.mjs",
     "test:studio": "node tests/lens.mjs && node tests/mesh.mjs && node tests/mesh-depth.mjs",
     "test:light": "node tests/light.mjs && node tests/flow.mjs",
-    "test:geometry": "node tests/support.mjs && node tests/profile.mjs",
+    "test:geometry": "node tests/viewcard.mjs && node tests/support.mjs && node tests/profile.mjs",
     "serve": "python tools/serve.py"
   },
   "devDependencies": {
