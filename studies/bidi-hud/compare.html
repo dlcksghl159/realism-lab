@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal Quay · Compare two calls</title>
+  <link rel="stylesheet" href="quay.css">
+  <link rel="stylesheet" href="fixtures.css">
+  <style>
+    h1 { text-wrap: balance }
+    .settings { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 }
+    .settings label { font-size: 15px; color: var(--muted); min-width: 0 }
+    .settings select {
+      width: 100%; display: block; padding-inline: 12px 6px; margin-top: 6px; color: #eef5ec; font-size: 16px
+    }
+    .links { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 20px }
+    #current { color:#ffda87 }
+    .cell { display: grid; grid-template-columns: 180px 320px 320px; gap: 10px; align-items: center }
+    .header, .want { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 6px }
+    .want { display: none }
+    .cell .call { border-radius: 7px }
+    section { padding: 14px 0; border-top: 1px solid var(--line) }
+    section h2 { font-size: 16px; margin: 0 0 7px; font-weight: 500 }
+    section p { color: #ffcc84; font-size: 14px; line-height: 1.35; margin: 0 }
+    [data-order=MN] { color: var(--mint) }
+    @media (max-width: 875px) {
+      .lab { max-width: 650px }
+      .header { display: none }
+      section.cell { grid-template-columns: 1fr 1fr; text-align: center }
+      .cell .call { width: 100% }
+      .heading { grid-column: 1 / -1 }
+      .want { display: block }
+    }
+    @media (max-width: 590px) {
+      .settings { grid-template-columns: 1fr 1fr }
+      .settings select { padding-left: 4px }
+      .links { gap: 11px }
+      section.cell { grid-template-columns: minmax(0, 320px); justify-content: center }
+    }
+  </style>
+</head>
+<body>
+  <main class="lab">
+    <div class="kicker"><a href="index.html">Signal Quay</a> · Two-way comparison</div>
+    <h1>Same parts, opposite docks</h1>
+    <p class="intro">One call wants the mark on the left. The other wants the number there. Change the caller while everything else stays fixed. Do the requests still look different?</p>
+    <div class="settings">
+      <label>Paragraph<select id="lang"></select></label>
+      <label>Caller<select id="caller"></select></label>
+      <label>Mark<select id="mark"></select></label>
+      <label>Number<select id="num"></select></label>
+    </div>
+    <nav class="links" aria-label="Examples">
+      <span id="current" role="status"></span>
+      <a href="#0">Latin mark</a>
+      <a href="#2">Arabic mark</a>
+      <a href="#18">Caller A</a>
+      <a href="#24">Caller B</a>
+    </nav>
+    <div class="header cell" aria-hidden="true"><span></span><span>Want mark on left</span><span>Want number on left</span></div>
+    <div id="rows"></div>
+    <p class="note">The notes compare the horizontal positions of the mark, hyphen and number on this device. They score physical signs even on the queue row. A queue has its own rule. Its first step belongs at the start of the line.</p>
+    <p class="note">Field positions alone cannot establish pixel equality, glyph coverage or legibility. The study compares complete images separately. Its cards are 320 pixels wide. This preview can shrink to fit.</p>
+    <p class="note"><a href="clock.html">Try the clock</a> · <a href="index.html">Return to the docks</a></p>
+  </main>
+  <script src="calls.js"></script>
+  <script src="measure.js"></script>
+  <script src="compare.js"></script>
+</body>
+</html>

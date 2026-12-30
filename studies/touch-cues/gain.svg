@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="637" viewBox="0 0 1200 637" role="img" aria-labelledby="title desc">
+<title id="title">Rounding can switch the larger channel</title>
+<desc id="desc">At one eighth intensity the same background goes from 31 low and zero high to 32 low and two high when the mix is rounded last. Allocating after scaling gives 32 low and zero high. The second option preserves a lead but loses some taps.</desc>
+<rect x="0" y="0" width="1200" height="637" rx="0" fill="#F5F1E8" stroke="none" stroke-width="1"/>
+<circle cx="56" cy="48" r="9" fill="#172937" stroke="none" stroke-width="1"/>
+<circle cx="56" cy="48" r="3.5" fill="#8AE2CB" stroke="none" stroke-width="1"/>
+<text x="78" y="54" text-anchor="start" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#087469">04   /   INTENSITY SETTINGS</text>
+<text x="44" y="112" text-anchor="start" font-size="43" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">The last rounding step can reverse a cue</text>
+<text x="46" y="154" text-anchor="start" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Texture (244, 2). A tap with a larger low channel gets (11, 10) of the available room at full scale.</text>
+<rect x="37" y="184" width="555" height="322" rx="22" fill="#FFFEF8" stroke="none" stroke-width="1"/>
+<text x="67" y="232" text-anchor="start" font-size="26" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">Round the finished mix</text>
+<text x="69" y="282" text-anchor="start" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Texture alone</text>
+<text x="264" y="282" text-anchor="end" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">31, 0</text>
+<text x="69" y="324" text-anchor="start" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">With the tap</text>
+<text x="264" y="324" text-anchor="end" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">32, 2</text>
+<path d="M295 259v87" stroke="#C9D1CF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="318" y="274" text-anchor="start" font-size="16" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#526370">INCREASE</text>
+<text x="318" y="306" text-anchor="start" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Low</text>
+<rect x="385" y="286" width="32" height="23" rx="4" fill="#B44126" stroke="none" stroke-width="1"/>
+<rect x="422" y="286" width="32" height="23" rx="4" fill="#E4EAE7" stroke="none" stroke-width="1"/>
+<rect x="459" y="286" width="32" height="23" rx="4" fill="#E4EAE7" stroke="none" stroke-width="1"/>
+<text x="549" y="306" text-anchor="end" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">+1</text>
+<text x="318" y="339" text-anchor="start" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">High</text>
+<rect x="385" y="319" width="32" height="23" rx="4" fill="#B44126" stroke="none" stroke-width="1"/>
+<rect x="422" y="319" width="32" height="23" rx="4" fill="#B44126" stroke="none" stroke-width="1"/>
+<rect x="459" y="319" width="32" height="23" rx="4" fill="#E4EAE7" stroke="none" stroke-width="1"/>
+<text x="549" y="339" text-anchor="end" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">+2</text>
+<rect x="63" y="374" width="503" height="61" rx="9" fill="#B44126" stroke="none" stroke-width="1"/>
+<text x="314" y="413" text-anchor="middle" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#FFFEF8">High gained more</text>
+<text x="314" y="479" text-anchor="middle" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">153 reversals   /   946 absent</text>
+<rect x="608" y="184" width="555" height="322" rx="22" fill="#FFFEF8" stroke="none" stroke-width="1"/>
+<text x="638" y="232" text-anchor="start" font-size="26" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">Allocate in smaller units</text>
+<text x="640" y="282" text-anchor="start" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Texture alone</text>
+<text x="835" y="282" text-anchor="end" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">31, 0</text>
+<text x="640" y="324" text-anchor="start" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">With the tap</text>
+<text x="835" y="324" text-anchor="end" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">32, 0</text>
+<path d="M866 259v87" stroke="#C9D1CF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="889" y="274" text-anchor="start" font-size="16" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#526370">INCREASE</text>
+<text x="889" y="306" text-anchor="start" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Low</text>
+<rect x="956" y="286" width="32" height="23" rx="4" fill="#087469" stroke="none" stroke-width="1"/>
+<rect x="993" y="286" width="32" height="23" rx="4" fill="#E4EAE7" stroke="none" stroke-width="1"/>
+<rect x="1030" y="286" width="32" height="23" rx="4" fill="#E4EAE7" stroke="none" stroke-width="1"/>
+<text x="1120" y="306" text-anchor="end" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">+1</text>
+<text x="889" y="339" text-anchor="start" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">High</text>
+<rect x="956" y="319" width="32" height="23" rx="4" fill="#E4EAE7" stroke="none" stroke-width="1"/>
+<rect x="993" y="319" width="32" height="23" rx="4" fill="#E4EAE7" stroke="none" stroke-width="1"/>
+<rect x="1030" y="319" width="32" height="23" rx="4" fill="#E4EAE7" stroke="none" stroke-width="1"/>
+<text x="1120" y="339" text-anchor="end" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">+0</text>
+<rect x="634" y="374" width="503" height="61" rx="9" fill="#087469" stroke="none" stroke-width="1"/>
+<text x="885" y="413" text-anchor="middle" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#FFFEF8">Low gained more</text>
+<text x="885" y="479" text-anchor="middle" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">0 reversals   /   1,024 absent</text>
+<text x="46" y="555" text-anchor="start" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">Both examples use 1/8 intensity and round halves up. The reduced ceiling is 32.</text>
+<text x="46" y="596" text-anchor="start" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Totals cover 65,536 textures for this tap. An absent tap leaves the pair unchanged.</text>
+</svg>

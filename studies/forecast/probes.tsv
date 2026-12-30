@@ -1,0 +1,17 @@
+id	area	short	action	exclude
+A	Input	Shortcut	Invoke a command by key or controller button. Check the command, binding and current input context.	Mouse clicks and text entry go elsewhere.
+B	Input	Map action	Point, drag or release in the world. Check which object, cell or order receives the action.	Exclude game rules governing whether the intended action is allowed.
+C	UI	Panel action	Open a panel or use a button, tab or toggle. Check that it is reachable and the intended panel or action takes effect.	Use D for list and field interactions. Use F for whether a preference works.
+D	UI	List or field	Enter and edit a value or move through a list. Check the accepted entry, focus, scrolling and chosen row.	Use G for purely visual clipping and I for a wrong value on display.
+E	Input	Camera move	Move, follow, rotate or zoom the world view. Check its target, orientation, speed and limits.	Use B for map picking and L for hidden objects.
+F	UI	Preference	Change a player preference. Verify that the game applies or remembers the requested value.	Exclude new preferences with no observable effect described and generic save integrity.
+G	UI	Panel fit	Open the affected panel or resize it. Check the boundaries, spacing, text fit and overlap of visible elements.	Exclude wrong wording, values or missing functionality.
+H	UI	Text rendering	Show a line with its language, glyphs and inserted text. Check for dropped, broken or unintended characters or substitutions.	Exclude editorial spelling, new translations alone and incorrect state values.
+I	UI	State readout	Compare a displayed state, count, list entry or progress indication with the underlying situation.	Exclude command hints and spatial markers.
+J	UI	Command hint	Inspect a label, icon, description or tooltip for a command or object. Check that it identifies or explains the right thing.	Exclude blanket copy changes and dynamic state readouts.
+K	Scene	Map cue	Show a world cursor, placement preview, highlight, range or marker. Check its alignment, meaning and visibility over the map.	Exclude the actual selection result and decorative effects.
+L	Scene	Depth order	Place two scene elements near each other or a view edge. Check which parts hide, clip or draw over the other.	Use M for a wrong element with no evidence of a visibility conflict.
+M	Scene	Object drawing	Show one map object or piece of terrain. Check its image, shape, material, orientation and placement against the intended object.	Exclude purely new assets and art fidelity without a concrete rendering action.
+N	Scene	Motion or effect	Start a visible movement or effect. Check its pose, frame progression, attachment, duration or exit.	Exclude pathfinding and simulation speed without a visible animation issue.
+O	Audio	Sound event	Trigger or stop a sound. Check which sound runs, when, its level and whether it stops.	Use F for an explicit preference failure. Exclude new recordings alone.
+P	Scene	Frame output	Show the game through the affected display or rendering mode. Inspect image formation, scaling, lighting or whole-frame artifacts.	Exclude benchmarks, renderer internals and failures confined to one identified object.

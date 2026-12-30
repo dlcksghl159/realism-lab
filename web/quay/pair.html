@@ -1,0 +1,32 @@
+<div class="case"><span id="case"></span><button id="cycle">[[switch]]<span data-t="change"></span></button></div>
+<!-- split -->
+<aside class="log" data-label="settings">
+  <div class="fields">
+    <label><span class="caption" data-t="lang"></span><span class="field"><select id="lang" aria-describedby="direction"></select>[[down]]</span></label>
+    <label><span class="caption" data-t="caller"></span><span class="field"><select id="caller"></select>[[down]]</span></label>
+    <label><span class="caption" data-t="mark"></span><span class="field"><select id="mark"></select>[[down]]</span></label>
+    <label><span class="caption" data-t="number"></span><span class="field"><select id="number"></select>[[down]]</span></label>
+  </div>
+  <div class="presets" role="group" data-label="presets">
+    <div class="caption" data-t="presets"></div>
+    <div class="links">
+      <button data-fixture="0" data-t="plainLatin"></button>
+      <button data-fixture="2" data-t="plainArabic"></button>
+      <button data-fixture="18" data-t="callerA"></button>
+      <button data-fixture="24" data-t="callerB"></button>
+    </div>
+  </div>
+  <div class="aside-notes">
+    <p class="hint" data-t="pairHint"></p>
+    <p class="hint"><strong id="direction"></strong> <span data-t="compareNote"></span></p>
+  </div>
+</aside>
+<section class="matrix" data-label="pair">
+  <div class="grid heading-row" aria-hidden="true">
+    <span class="caption" data-t="method"></span>
+    <div class="want" id="wantM"><span data-t="wantM"></span></div>
+    <div class="want" id="wantN"><span data-t="wantN"></span></div>
+  </div>
+  <div id="rows"></div>
+  <span class="sr" role="status" id="summary"></span>
+</section>

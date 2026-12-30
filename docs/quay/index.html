@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Built by web/build-quay.mjs from web/quay and studies/bidi-hud.
+Signal Quay artwork and original study text by Realism Lab contributors, CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+https://github.com/dlcksghl159/realism-lab/
+MIT License
+
+Copyright (c) 2026 dlcksghl159 and Realism Lab contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091e28">
+<title>Signal Quay · Realism Lab</title>
+<meta name="description" content="Choose the dock whose plates match the code in the call, from left to right.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%23091e28'/%3E%3Cpath d='M18 17h6l2 16H16Z M15 12l6-6 6 6Z' fill='%23fff3d4'/%3E%3Cpath d='m5 13 13 1v2L5 18ZM19 13h4v3h-4Z' fill='%23ffbd67'/%3E%3Cpath d='M5 32h28M9 35h13' stroke='%2396dcce' stroke-width='2'/%3E%3C/svg%3E">
+<style>/* Ink, lantern glass and a lighthouse keeper's paper log. */
+:root {
+  color-scheme: dark;
+  --sea: #0a202b;
+  --night: #071b25;
+  --glass: #153341;
+  --rule: #34505c;
+  --mist: #b7cdcf;
+  --cream: #f9f4e6;
+  --gold: #ffbd69;
+  --mint: #99dfcf;
+  --paper: #f6f1e2;
+  --ink: #132e37;
+  --fine: #4b6366;
+  --line: #c3c9bc;
+  --teal: #00675b;
+  --rust: #a23d19;
+  --ui: "Trebuchet MS","Avenir Next","Noto Sans","Helvetica Neue",sans-serif;
+  --book: Georgia,"Palatino Linotype","Iowan Old Style","Noto Serif CJK JP",serif;
+  --meter: "Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  --focus: var(--gold);
+  --gap: clamp(14px, 1.6vw, 24px);
+  --page: min(1240px, 100% - 4vw);
+  color: var(--cream);
+  background: var(--night);
+  font: 16px/1.45 var(--ui);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+:root:lang(ko) {
+  --ui: "Trebuchet MS",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --book: Georgia,"Nanum Myeongjo","AppleMyungjo","Batang",serif;
+  word-break: keep-all;
+}
+:root:lang(ja) {
+  --ui: "Trebuchet MS","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+  --book: Georgia,"Yu Mincho","Hiragino Mincho ProN",serif;
+}
+:root:lang(zh-Hans) {
+  --ui: "Trebuchet MS","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --book: Georgia,"Songti SC","Noto Serif CJK SC",SimSun,serif;
+}
+:root:lang(zh-Hant) {
+  --ui: "Trebuchet MS","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;
+  --book: Georgia,"Songti TC","Noto Serif CJK TC","PMingLiU",serif;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 24% -15%, #20465461, transparent 65%),
+    linear-gradient(to bottom, var(--sea) 60%, var(--night));
+}
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px }
+a:hover { color: var(--mint) }
+button, select, input { appearance: none; -webkit-appearance: none; font: inherit; color: inherit; margin: 0; padding: 0; background: transparent; border: 0; cursor: pointer }
+button, select { min-width: 0; line-height: 1.25 }
+button:not(.dock), .field { transition: background-color .16s, border-color .16s, color .16s }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px }
+:where(h1,h2,p) { margin: 0 }
+:where(h1,h2,p,.finding,.caption,.want,.page a,button:not(.dock)) { overflow-wrap: anywhere }
+[hidden] { display: none !important }
+.sr, .glyphs { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.ic { display: block; flex: none; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round }
+.page { width: var(--page); margin-inline: auto }
+header { border-bottom: 1px solid var(--rule); background: var(--night) }
+.mast { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: center; min-height: 65px }
+.mast a, .case, .case button, .tabs, .tabs button, .locale, .action, .note, #paper, .finding, .icon {
+  display: inline-flex; align-items: center; gap: 9px;
+}
+.mast a { min-height: 44px; color: var(--mist); font-weight: bold; text-decoration: none }
+.mast a:hover, .mast a[aria-current] { color: var(--cream) }
+#home { justify-self: start; color: var(--cream); font-size: 17px; letter-spacing: -.2px }
+#home .ic { color: var(--gold) }
+#home:hover { color: var(--gold) }
+nav { display: flex; align-self: stretch; gap: clamp(22px, 3.4vw, 54px) }
+nav a { position: relative; justify-content: center; text-align: center }
+nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: transparent }
+nav a[aria-current]::after { background: var(--gold) }
+nav small { font: 13px var(--meter); color: var(--mist) }
+nav a[aria-current] small { color: var(--gold) }
+.locale { justify-self: end; position: relative; min-height: 44px; color: var(--cream); cursor: pointer; font-size: 15px }
+.locale .ic { color: var(--mist); width: 19px; height: 19px }
+.locale .ic:last-of-type { width: 15px; height: 15px }
+.locale select { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; font-size: 16px }
+.locale:focus-within { outline: 3px solid var(--focus); outline-offset: 4px }
+.locale:hover, .locale:hover .ic { color: var(--gold) }
+main.page { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: var(--gap) }
+.workspace { grid-column: 1/-1 }
+.heading { display: flex; gap: clamp(14px, 1.6vw, 23px); padding: 28px 0; align-items: center }
+.emblem { width: clamp(82px, 7.8vw, 110px); flex: none; margin-left: -3px }
+.lede { flex: 1 }
+h1 { color: var(--cream); font: 400 clamp(40px, 3.9vw, 56px)/1.06 var(--book); letter-spacing: -.035em; text-wrap: balance }
+.lede p { color: #d4e3e1; font-size: clamp(16px, 1.35vw, 19px); margin-top: 8px; max-width: 740px; text-wrap: pretty }
+.tabs { padding: 4px; border: 1px solid #405d67; background: var(--night); border-radius: 9px; gap: 4px }
+.tabs button, .case button { min-height: 42px; padding: 8px 15px; gap: 7px; color: #d0e4e1; font-size: 16px; font-weight: bold; border-radius: 5px; justify-content: center }
+.tabs button:hover, .case button:hover { background: #284957 }
+.tabs button[aria-pressed=true] { color: var(--night); background: var(--gold) }
+.tabs .ic { width: 18px; height: 18px }
+.case { color: var(--gold); gap: 14px; font: 15px var(--meter) }
+#case { white-space: nowrap }
+.case button { font-family: var(--ui); border: 1px solid #4e6b74; min-height: 46px }
+.workspace { display: grid; grid-template-columns: minmax(366px, 1fr) minmax(0, 840px); align-items: stretch; gap: var(--gap) }
+[data-screen=route] .workspace { grid-template-columns: minmax(0, 840px) minmax(366px, 1fr) }
+.log {
+  --focus: #007168;
+  color: var(--ink);
+  color-scheme: light;
+  background: var(--paper);
+  border-radius: 6px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: inset 0 3px #fffcf5, 0 16px 26px #00101a24;
+}
+.log, .workspace > * { min-width: 0 }
+.caption { display: block; text-transform: uppercase; font-weight: bold; color: var(--fine); letter-spacing: .08em; font-size: 13px }
+.field { display: block; position: relative; border-radius: 4px; border: 1px solid #91a59e; background: #fffdf5; margin-top: 7px; min-width: 0 }
+.field:hover { border-color: var(--teal) }
+.field .ic { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--teal); width: 18px; height: 18px; pointer-events: none }
+.field select { display: block; width: 100%; padding: 10px 32px 10px 12px; min-height: 45px; font-size: 16px; font-weight: bold; border-radius: 4px }
+.hint { font-size: 15px; line-height: 1.43; color: var(--fine); text-wrap: pretty }
+.aside-notes { border-top: 1px solid var(--line); padding-top: 15px }
+.aside-notes p+p { margin-top: 12px }
+.finding { font-size: 15px; gap: 7px }
+.finding .ic { width: 18px; height: 18px }
+.finding[data-state=good] { color: var(--mint) }
+.finding[data-state=warn] { color: var(--gold) }
+.finding[data-state=info] { color: var(--mist) }
+.log .finding[data-state=good] { color: var(--teal) }
+.log .finding[data-state=warn] { color: var(--rust) }
+.want { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 15px }
+.badge { background: #ffdc91; color: var(--ink); box-shadow: inset 0 0 0 1px #dbad5a; display: inline-grid; grid-template-columns: 29px 12px 29px; border-radius: 3px; font: bold 14px/23px Arial, sans-serif; text-align: center }
+.badge i { font-style: normal; color: #744820 }
+footer { display: flex; padding: 23px 0 32px; gap: 24px; justify-content: space-between; color: var(--mist); font-size: 14px }
+.note { align-items: flex-start }
+.note .ic { width: 18px; height: 18px; margin-top: 1px }
+#paper { color: var(--mint); min-height: 40px; margin-top: -10px; align-self: flex-start; font-size: 15px; flex: none }
+#paper:hover { color: var(--cream) }
+#paper .ic { width: 17px; height: 17px }
+@keyframes sweep { from { transform: rotate(-16deg); opacity: .1 } to { transform: rotate(0); opacity: 1 } }
+@media (prefers-reduced-motion: no-preference) {
+  .beam { transform-origin: 46px 34px; animation: sweep .8s cubic-bezier(.2,.75,.25,1) }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important } }
+@media (max-width: 1160px) {
+  :root { --page: min(1090px, 100% - 36px) }
+  .mast { gap: 14px }
+  .heading { padding: 20px 0 }
+  .tabs button { padding-inline: 10px }
+  .log { padding: 20px; gap: 16px }
+}
+@media (max-width: 1020px) {
+  .mast { display: flex; justify-content: space-between; min-height: 62px }
+  nav { gap: 24px }
+  nav a { font-size: 15px }
+  .mast a { gap: 6px }
+  .emblem { width: 74px }
+  .tabs button, .case button { font-size: 15px }
+}
+@media (min-width: 881px) and (max-height: 820px) {
+  .mast { min-height: 58px }
+  .heading { padding: 15px 0 }
+  .heading .emblem { width: 80px }
+  .heading h1 { font-size: 44px }
+  .lede p { font-size: 17px; margin-top: 5px }
+  footer { padding: 17px 0 }
+}
+@media (max-width: 880px) {
+  :root { --page: min(840px, 100% - 32px) }
+  .mast { display: grid; grid-template-columns: 1fr 1fr; row-gap: 0; padding-top: 3px }
+  nav { grid-column: 1/-1; grid-row: 2; justify-content: space-between; gap: 10px }
+  nav a { flex: 1; padding: 6px 0 9px; min-width: 0 }
+  main.page { display: block }
+  .heading { gap: 14px; padding: 19px 0 14px }
+  .tabs, .case { display: flex; width: max-content; max-width: 100%; margin: 0 auto 16px }
+  .case, .times {
+    position: sticky; top: max(6px,env(safe-area-inset-top)); z-index: 2;
+    background: var(--night); box-shadow: 0 2px 10px #06182355;
+  }
+  .case { padding-left: 15px; border-radius: 6px }
+  body:not([data-screen=route]) .workspace :is(button,select) { scroll-margin-top: 84px }
+  footer { flex-direction: column; gap: 14px }
+  #paper { margin-left: 27px }
+}
+@media (max-width: 550px) {
+  :root { --page: calc(100% - 28px) }
+  .heading { align-items: flex-start; padding: 16px 0; gap: 12px }
+  .heading .lede { min-width: calc(100% - 70px) }
+  .heading h1 { font-size: 35px }
+  .lede p { font-size: 16px; line-height: 1.35; margin-left: -67px; margin-top: 12px }
+  .emblem { width: 58px; margin-top: -5px }
+  .tabs { width: 100%; justify-content: stretch }
+  .tabs button { padding-inline: 6px; flex: 1 }
+  .case { justify-content: space-between; width: 100%; gap: 7px; font-size: 14px }
+  .case button { padding-inline: 10px }
+  .mast { gap: 0 5px }
+  nav { gap: 12px }
+  nav small { display: none }
+  nav a { font-size: 14px }
+  #home { font-size: 16px }
+  .locale { font-size: 14px; gap: 6px }
+  footer { padding-top: 19px }
+}
+@media (max-width: 390px) {
+  .tabs .ic { display: none }
+  .heading h1 { font-size: 32px }
+  nav { gap: 6px }
+  .log { padding-inline: 16px }
+}
+@media (max-width: 360px) {
+  .locale .ic:first-child { display: none }
+  .locale { justify-self: end }
+  .mast { grid-template-columns: auto auto }
+  .heading, .tabs, .case { width: var(--page); margin-inline: auto }
+  main.page { width: 100% }
+}
+
+/* These are also the frozen test cards. Keep text in normal inline flow. */
+.call {
+  width: 320px;
+  height: 48px;
+  padding: 0;
+  margin: 0;
+  color: #81a6af;
+  background: #102c36;
+  font: normal 20px/48px Arial, sans-serif;
+  white-space: pre;
+  text-align: center;
+}
+.call .caller { color: #a4e2d7 }
+.call .code { color: #ffda87 }
+.call .clock { color: #d5e4ed }
+/* The plaques place the two real buttons in projected space. Each of
+   their three pieces has its own physical coordinate. */
+.dock {
+  position: absolute;
+  background: #ffda87;
+  color: #142d36;
+  border: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  direction: ltr;
+  box-shadow: inset 0 0 0 .065em #ffecc1, inset 0 -.13em 0 #ebaa56;
+}
+.dock::before, .dock::after {
+  content: "";
+  position: absolute;
+  top: 12%;
+  bottom: 16%;
+  width: 1px;
+  background: #a97735;
+}
+.dock::before { left: 40% }
+.dock::after { right: 40% }
+.dock span { position: absolute; top: 48%; transform: translate(-50%, -50%); white-space: nowrap }
+.dock .left { left: 22% }
+.dock .join { left: 50% }
+.dock .right { left: 78% }
+.dock:hover, .dock:focus-visible { outline: 3px solid #fff; outline-offset: 3px }
+.timer {
+  color: #ffe0a0; background: #102c36; width: 320px; height: 64px;
+  text-align: center; white-space: pre; font: normal 32px/64px Arial, sans-serif;
+}
+.timer .punct { color: #a4e2d7 }
+
+/* The measured calls, clocks and buttons come from the original stylesheet.
+   Keep new type size and tracking out of those three components. */
+.call, .timer, .dock {
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-transform: none;
+  text-shadow: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.pilot { align-self: start; background: #0c2530; box-shadow: 0 0 0 1px var(--rule),0 12px 25px #0002; border-radius: 6px }
+#picture { position: relative }
+#room { position: relative; overflow: hidden; border-radius: 6px 6px 0 0 }
+#stage { width: 840px; height: 420px; position: relative; overflow: hidden; transform-origin: 0 0 }
+#sea, #docks { position: absolute; inset: 0 }
+#sea svg { display: block }
+#signal {
+  background: #102c36;
+  width: 320px;
+  position: absolute;
+  top: 20px;
+  left: calc(50% - 160px);
+  z-index: 1;
+  box-shadow: 0 0 0 1px #88bfbe8a, 0 6px 20px #07182180;
+}
+#signal::before, #signal::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  width: 2px;
+  background: var(--gold);
+}
+#signal::before { left: -3px }
+#signal::after { right: -3px }
+.dock { appearance: auto }
+.dock[data-picked=yes] { outline: 4px solid #75fada; outline-offset: 4px }
+.dock[data-picked=no] { outline: 4px dashed #ff986c; outline-offset: 4px }
+.dock[data-picked]:focus-visible { box-shadow: inset 0 0 0 2px white, 0 0 0 3px #12232c, 0 0 0 10px white }
+.icon {
+  color: var(--cream);
+  background: var(--glass);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  flex: none;
+}
+.icon:hover { background: #295361 }
+#size { position: absolute; left: 10px; top: 12px; color: white; background: #0a242fd9; border: 1px solid #ceddda90; border-radius: 6px }
+#size:hover { background: #244752 }
+#reply { position: absolute; top: 12px; right: 10px; color: var(--night); background: #ff986c; border-radius: 50%; padding: 5px; pointer-events: none }
+#reply[data-correct=true] { background: #75fada }
+#reply .ic { width: 29px; height: 29px }
+.rail { display: flex; align-items: center; gap: 14px; padding: 12px 18px; background: #112f3d; border-top: 1px solid #46727e }
+#prev[aria-disabled=true] { opacity: .5; cursor: default }
+#next { color: var(--night); background: var(--gold) }
+#next:hover { background: #ffda9d }
+.scrub { display: flex; align-items: center; flex: 1; min-width: 0; gap: 20px }
+#step { color: var(--cream); font: 16px var(--meter); white-space: nowrap }
+#tick {
+  --bar: linear-gradient(to right, var(--gold) var(--progress), #58818b var(--progress));
+  width: 100%; min-width: 0; height: 40px; border-radius: 3px; cursor: ew-resize;
+  background: var(--bar) no-repeat center/100% 4px;
+}
+#tick::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; background: var(--gold); width: 17px; height: 17px; border-radius: 100%; box-shadow: 0 0 0 4px #14323e;
+}
+#tick::-moz-range-thumb { background: var(--gold); border: 0; width: 17px; height: 17px; border-radius: 100%; box-shadow: 0 0 0 4px #14323e }
+#result { display: flex; min-height: 50px; padding: 10px 18px; gap: 10px }
+#result .ic { width: 21px; height: 21px }
+[data-screen=route] .log { padding-inline: 22px; gap: 14px }
+.method, #samples, .action { width: min(320px, 100%); margin-inline: auto }
+#method { min-height: 48px }
+#advice { margin-top: 11px; min-height: 4.3em }
+#samples { padding-top: 13px; border-top: 1px solid var(--line) }
+#samples .record + .record { margin-top: 11px }
+#samples .want { margin-bottom: 6px }
+#samples .want > span:first-child { font-weight: bold }
+#order { margin-top: 15px; display: flex; font-weight: bold }
+.action { padding: 12px 16px; min-height: 47px; color: #fffdf1; background: var(--teal); justify-content: space-between; font-weight: bold; border-radius: 5px; text-align: left }
+.action:hover { background: #084d4c }
+
+/* Study sheets */
+.matrix { min-width: 0 }
+.grid { display: grid; align-items: center; gap: 12px }
+.heading-row { min-height: 45px; padding-bottom: 7px; align-items: center }
+.heading-row .caption { color: var(--mist) }
+.heading-row .want { padding-inline: 4px }
+.heading-row .badge { box-shadow: none }
+.data { border-top: 1px solid var(--rule); padding-block: 12px }
+.data:last-child { border-bottom: 1px solid var(--rule) }
+.data h2 { font: bold 16px/1.24 var(--ui); color: var(--cream) }
+.data h2, .finding span, .sequence, nav a span, button:not(.dock) span { text-wrap: balance }
+.data .finding { display: flex; gap: 6px; font-size: 14px; line-height: 1.22; margin-top: 6px }
+.data .finding .ic { width: 16px; height: 16px }
+.data .call, .data .timer { outline: 1px solid #27505a }
+.data:has(.sequence) .record { align-self: start }
+.sequence { color: var(--gold); font-size: 14px; line-height: 1.28; margin: 8px 0 0; padding-inline: 6px; text-align: center }
+[data-screen=pair] .grid { grid-template-columns: minmax(0,1fr) 320px 320px }
+.narrow-label { display: none }
+.fields, .links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.fields label { min-width: 0 }
+#lang, #caller, #mark, #number { padding-left: 8px }
+#caller, #mark, #number { font: 19px Arial,sans-serif }
+.links { margin-top: 8px; gap: 7px }
+.links button {
+  min-height: 44px;
+  border: 1px solid #a0b2a8;
+  background: transparent;
+  color: #174742;
+  border-radius: 4px;
+  padding: 7px 5px;
+  font-size: 15px;
+  line-height: 1.25;
+}
+.links button:hover { border-color: #426964; background: #e4e8d7 }
+.links button[aria-pressed=true] { background: var(--teal); color: white; border-color: var(--teal) }
+[data-screen=pair] .log { justify-content: flex-start; gap: 22px }
+#direction { display: block; color: var(--teal); margin-bottom: 4px }
+
+/* Clock movements and the physical minute and second slots. */
+.times button { font: bold 17px var(--meter); min-width: 70px; white-space: nowrap }
+[data-screen=time] .grid { grid-template-columns: 1fr 320px 1fr; gap: 20px }
+[data-screen=time] .data { padding-block: 16px }
+[data-screen=time] .fields { grid-template-columns: 1fr }
+.value { font: bold 19px/1.25 var(--meter); color: var(--cream) }
+.units { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; font: bold 13px/1.2 var(--ui); color: var(--mint) }
+.units span:first-child { text-align: right }
+.units span:last-child { text-align: left }
+.units.narrow-label { display: none }
+.dial-mark { display: flex; gap: 18px; align-items: center }
+.dial-mark svg { flex: none; width: 90px; height: 90px; color: var(--teal) }
+#needle { color: var(--rust) }
+#actual { color: var(--ink); font: 400 40px/1.2 var(--book); margin-top: 2px }
+
+/* Below the two-column size, let the selectors precede the measurements
+   and keep the notes after them. The sample cards retain their width. */
+@media (max-width: 1220px) {
+  body:not([data-screen=route]) .workspace { grid-template-columns: minmax(0,1fr); width: min(100%, 840px); margin-inline: auto; row-gap: 16px }
+  body:not([data-screen=route]) .log { display: contents }
+  body:not([data-screen=route]) .fields,
+  .presets, .aside-notes { border-radius: 5px; background: var(--paper); padding: 15px 18px; color: var(--ink) }
+  [data-screen=pair] .fields { grid-template-columns: repeat(4,1fr) }
+  [data-screen=time] .fields { grid-template-columns: 1.25fr 1fr }
+  .presets { margin-top: -20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 5px }
+  .presets .links { flex: 1 1 auto; display: flex; margin-top: 0 }
+  .presets button { flex: 1 }
+  .aside-notes { order: 2; display: flex; gap: 22px; padding-block: 20px; border-top: 0 }
+  .aside-notes p { flex: 1 }
+  .aside-notes p+p { margin: 0 }
+  .dial-mark { display: none }
+}
+@media (max-width: 880px) {
+  [data-screen=route] .workspace { grid-template-columns: minmax(0,1fr) }
+  [data-screen=route] .log { width: 100%; padding: 22px }
+  [data-screen=pair] .heading-row { display: none }
+  [data-screen=pair] .data { grid-template-columns: 320px 320px; justify-content: center; gap: 10px 20px }
+  [data-screen=pair] .data .name { grid-column: 1/-1; display: flex; justify-content: space-between; align-items: baseline; gap: 10px }
+  .record .narrow-label { display: block; font-size: 14px; color: var(--mist); text-align: center; margin-bottom: 6px }
+  .data .name .finding { margin: 0 }
+  .fields { gap: 10px }
+  .presets .caption { display: none }
+  .presets .links { width: 100% }
+  [data-screen=time] .data, [data-screen=time] .heading-row { gap: 12px }
+}
+@media (min-width: 750px) and (max-width: 880px) {
+  [data-screen=route] .log { display: grid; grid-template-columns: minmax(0,1fr) 320px; column-gap: 28px }
+  .method { align-self: start }
+  .action { align-self: end }
+  #samples { grid-column: 2; grid-row: 1/3; border-top: none; padding: 0 }
+}
+@media (max-width: 749px) {
+  .rail { padding: 9px 13px; gap: 12px }
+  .scrub { gap: 11px }
+  #step { font-size: 14px }
+  #result { padding: 8px 12px }
+  [data-screen=route] .log { padding: 18px 10px }
+  #advice { min-height: 0 }
+  .aside-notes { flex-direction: column; gap: 10px }
+  [data-screen=pair] .fields { grid-template-columns: 1fr 1fr }
+  .presets .links { display: grid; grid-template-columns: 1fr 1fr }
+  [data-screen=time] .heading-row { display: none }
+  [data-screen=time] .data { width: min(100%, 520px); grid-template-columns: 320px 1fr; margin-inline: auto; gap: 8px 18px }
+  [data-screen=time] .name { grid-column: 1/-1 }
+  .units.narrow-label { display: grid; margin-bottom: 5px }
+  .value { font-size: 17px }
+}
+@media (max-width: 704px) {
+  #signal { position: relative; left: auto; top: auto; margin-inline: auto; box-shadow: none }
+  #signal::before, #signal::after { content: none }
+  #room { border-radius: 0 }
+  #size, #reply { top: 60px }
+  [data-screen=pair] .data { grid-template-columns: 320px; justify-content: center; gap: 12px; padding-block: 19px }
+  [data-screen=pair] .data .name { display: block; text-align: center }
+  .data .name .finding { justify-content: center; margin-top: 7px }
+}
+@media (max-width: 640px) {
+  [data-screen=time] .fields { grid-template-columns: 1fr }
+}
+@media (max-width: 540px) {
+  [data-screen=time] .data { grid-template-columns: 320px; justify-content: center; text-align: center; padding-block: 14px }
+  .output { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; text-align: right }
+  .output .finding { margin-top: 0; text-align: left }
+  .value { flex: none; font-size: 16px }
+  .times button { min-width: 0; padding-inline: 4px; font-size: 16px }
+}
+@media (max-width: 390px) {
+  [data-screen=route] .log { padding-inline: 4px }
+  .rail { gap: 8px; padding-inline: 9px }
+  .log .method, .log .action { max-width: calc(100% - 20px) }
+  .log .want, #order { padding-inline: 11px }
+  body:not([data-screen=route]) .fields, .presets { padding-inline: 10px }
+}
+@media (max-width: 360px) {
+  [data-screen=route] .log { padding-inline: 0 }
+  .data .name, .output { padding-inline: 8px }
+  .log, .pilot, #room { border-radius: 0 }
+}
+@media (forced-colors: active) {
+  .icon, .tabs button, .case button, .action, .dock { border: 1px solid ButtonText }
+  .tabs button[aria-pressed=true], .links button[aria-pressed=true], nav [aria-current] { outline: 2px solid Highlight; outline-offset: -4px }
+  #tick { appearance: auto }
+}
+</style>
+</head>
+<body data-screen="route">
+<svg class="glyphs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H4m7 7-7-7 7-7"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 9h18M3 15h18"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3Zm7-3v15M15 6v15"/></symbol>
+    <symbol id="i-ship" viewBox="0 0 24 24"><path d="M12 3v14m0-14 6 9h-6M10 6l-5 7h5m-7 3h18l-3 4H6Z"/></symbol>
+    <symbol id="i-wide" viewBox="0 0 24 24"><path d="M9 4H4v5m0-5 6 6M15 4h5v5m0-5-6 6M9 20H4v-5m0 5 6-6m5 6h5v-5m0 5-6-6"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v7h7M4 10a8.5 8.5 0 1 1 2 8"/></symbol>
+    <symbol id="i-switch" viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3.5 3.5 5.5-6.5"/></symbol>
+    <symbol id="i-miss" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m9 9 6 6m0-6-6 6"/></symbol>
+    <symbol id="i-same" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 12v5m0-10v.5"/></symbol>
+    <symbol id="i-fixed" viewBox="0 0 24 24"><path d="M5 4H3v16h2M19 4h2v16h-2M7 8h10m-5 0v9m-2 0h4"/></symbol>
+    <symbol id="i-beacon" viewBox="0 0 24 24"><path d="M5 6q-5 6 0 12M8 9q-3 3 0 6M19 6q5 6 0 12M16 9q3 3 0 6"/><circle cx="12" cy="12" r="1.6"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="page mast">
+    <a id="home" href="../index.html" data-label="home"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><span lang="en">Realism Lab</span></a>
+    <nav data-label="pages">
+      <a id="to-route" href="index.html"><small aria-hidden="true">01</small><span data-t="route"></span></a>
+      <a id="to-pair" href="compare.html"><small aria-hidden="true">02</small><span data-t="pair"></span></a>
+      <a id="to-time" href="clock.html"><small aria-hidden="true">03</small><span data-t="time"></span></a>
+    </nav>
+    <div class="locale">
+      <svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span id="native" aria-hidden="true"></span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>
+      <select id="language" data-label="language"></select>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <div class="heading">
+    <svg class="emblem" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 100">
+  <defs>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#ffcc72" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#ffcc72" stop-opacity=".06"/>
+    </linearGradient>
+    <clipPath id="clip"><circle cx="54" cy="50" r="44"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#7cacac">
+    <path d="M8 50a46 46 0 0 1 92 0M20 82a46 46 0 0 0 68 0" stroke-dasharray="1 3"/>
+    <path d="M12 50a42 42 0 0 1 84 0M54 0v10M2 50h15m74 0h15" opacity=".6"/>
+  </g>
+  <g clip-path="url(#clip)">
+    <circle cx="54" cy="50" r="40" fill="#193741"/>
+    <circle cx="70" cy="49" r="12" fill="#ffbc65"/>
+    <path d="M32 57h44l3 3h19l-4 27H8V62h13Z" fill="#102936"/>
+    <path class="beam" d="m43 32-39-8v18l39-6h5l52 9V21L48 32Z" fill="url(#beam)"/>
+    <path d="M40 41h12l4 27H36Z" fill="#ffebbe"/>
+    <path d="m50 41 3 27h3l-4-27Zm-12 7h15v5H38Z" fill="#c8693d"/>
+    <path d="M45 61h3v7h-3Zm1-46 1 8 9 6H36l9-6ZM34 39h24v3H34Z" fill="#ffe9bc"/>
+    <path d="M40 30h12v8H40Z" fill="#ffb358"/>
+    <path d="M43 30v8m6-8v8" stroke="#735436"/>
+    <path d="m19 72 8-6 5 2 5-3 8 2 11-2 8 5 6 1-6 2H20Z" fill="#597d7c"/>
+    <g stroke="#93dacf" stroke-linecap="round">
+      <path d="M14 73h75M38 79h19m4 0h17m-54 0h6m10 6h26M71 65h21M10 60h15m6-3h-9M68 58h13"/>
+      <path d="M35 76h11m19-8h14m-22 9h13m-18 5h8" stroke="#ffcd84"/>
+    </g>
+  </g>
+</svg>
+
+    <div class="lede">
+      <h1 id="title"></h1>
+      <p id="prompt"></p>
+    </div>
+  </div>
+  <div class="tabs" role="group" data-label="switchView">
+  <button id="view" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-ship"/></svg><span>3D</span><span data-t="view"></span></button>
+  <button id="map" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span>2D</span><span data-t="map"></span></button>
+</div>
+  <div class="workspace">
+    <section class="pilot" data-label="stage">
+  <div id="picture">
+    <div id="signal" role="group" data-label="code"></div>
+    <div id="room">
+      <div id="stage" lang="en">
+        <div id="sea" aria-hidden="true"></div>
+        <div id="docks"></div>
+      </div>
+    </div>
+    <button class="icon" id="size" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-wide"/></svg></button>
+    <span id="reply" aria-hidden="true" hidden><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg></span>
+  </div>
+  <div class="rail">
+    <button class="icon" id="prev" data-label="previous"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button>
+    <label class="scrub">
+      <span id="step" aria-hidden="true"></span>
+      <input id="tick" type="range" min="1" max="12" value="2" step="1">
+    </label>
+    <button class="icon" id="next" data-label="next"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+  </div>
+  <div id="result" class="finding" role="status"><svg class="ic" aria-hidden="true"><use href="#i-beacon"/></svg><span></span></div>
+</section>
+<aside class="log" data-label="method">
+  <div class="method">
+    <label class="caption" for="method" data-t="method"></label>
+    <div class="field"><select id="method"></select><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></div>
+    <p class="hint" id="advice"></p>
+  </div>
+  <div id="samples">
+    <div class="record"><div class="want" id="wantM"><span data-t="wantM"></span></div><div id="markRow" role="group" aria-labelledby="wantM"></div></div>
+    <div class="record"><div class="want" id="wantN"><span data-t="wantN"></span></div><div id="numRow" role="group" aria-labelledby="wantN"></div></div>
+    <div id="order" class="finding" role="status"><svg class="ic" aria-hidden="true"><use href="#i-same"/></svg><span></span></div>
+  </div>
+  <button class="action" id="toggle"><span></span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</aside>
+  </div>
+</main>
+<footer class="page">
+  <span class="note"><svg class="ic" aria-hidden="true"><use href="#i-fixed"/></svg><span data-t="note"></span></span>
+  <a id="paper" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/bidi-hud/"><span data-t="study"></span><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+</footer>
+<script>(() => {
+  // <define:__QUAY_TEXT__>
+  var define_QUAY_TEXT_default = { en: { name: "English", mission: "Choose the dock whose plates match the code in the call, from left to right.", english: "English", arabic: "Arabic", hebrew: "Hebrew", raw: "Plain text", sender: "Isolate caller", auto: "Automatic code direction", ltr: "Left-to-right code", sign: "Separate parts in sign order", queue: "Separate parts in queue order", MN: "Both match the signs", NM: "Both are reversed", MM: "Mark on left in both", NN: "Number on left in both", unknown: "Check the positions", rawHint: "Caller and code share a line. The caller can change the order of the parts.", senderHint: "The caller has its own direction. The two parts of the code can still trade places.", autoHint: "The first strong letter sets the direction of the entire code.", ltrHint: "The whole code is set left to right. The mark and number still share one field.", signHint: "Separate fields keep the two plates in their physical positions.", queueHint: "The first step goes at the start of the line. A queue and a sign can need different orders.", useRaw: "Return to plain text", useSign: "Try sign order", readingL: "{lang} · left to right", readingR: "{lang} · right to left", plate: "Left plate {left}, right plate {right}", matched: "Correct dock. The plates match the request.", missM: "Other dock. The request puts the mark on the left.", missN: "Other dock. The request puts the number on the left.", step: "Step {n} of 12", restart: "Restart at step 1", camera: "Show the whole scene", zoom: "Zoom in on both docks", home: "Realism Lab home", pages: "Signal Quay experiments", route: "The docks", pair: "Two calls", time: "Countdown", language: "Language", switchView: "Choose a view", view: "Approach", map: "Map", stage: "Two docks", code: "Incoming call", previous: "Previous step", next: "Next step", method: "Call layout", wantM: "Mark on the left", wantN: "Number on the left", note: "Switching language changes the controls and notes. The test strings stay the same.", study: "Read the study in English" }, ko: { name: "한국어", mission: "무전 속 코드와 표지판 두 칸의 순서가 왼쪽부터 일치하는 선착장을 고르세요.", english: "영어", arabic: "아랍어", hebrew: "히브리어", raw: "일반 텍스트", sender: "발신자만 분리", auto: "코드 방향 자동 설정", ltr: "코드를 왼쪽부터 표시", sign: "두 칸을 표지판 순서로", queue: "두 칸을 진행 순서로", MN: "둘 다 표지판과 일치", NM: "둘 다 순서가 반대", MM: "둘 다 왼쪽이 문자", NN: "둘 다 왼쪽이 숫자", unknown: "위치 확인 필요", rawHint: "발신자와 코드가 한 줄에 있어 발신자가 바뀌면 코드의 순서도 바뀔 수 있습니다.", senderHint: "발신자의 표시 방향만 분리했습니다. 코드 안에서 두 칸의 위치는 바뀔 수 있습니다.", autoHint: "방향성이 강한 첫 글자가 코드 전체의 표시 방향을 정합니다.", ltrHint: "코드 전체를 왼쪽에서 오른쪽으로 표시합니다. 문자와 숫자는 여전히 한 필드에 있습니다.", signHint: "각 칸을 따로 표시해 표지판에서의 위치를 유지합니다.", queueHint: "첫 단계는 줄의 시작점에 놓입니다. 진행 순서와 표지판의 배치는 다를 수 있습니다.", useRaw: "일반 텍스트로 돌아가기", useSign: "표지판 순서로 보기", readingL: "{lang} · 왼쪽에서 오른쪽으로", readingR: "{lang} · 오른쪽에서 왼쪽으로", plate: "왼쪽 칸은 {left}, 오른쪽 칸은 {right}", matched: "맞습니다. 요청한 선착장입니다.", missM: "다른 선착장입니다. 요청한 표지판은 왼쪽이 문자입니다.", missN: "다른 선착장입니다. 요청한 표지판은 왼쪽이 숫자입니다.", step: "12단계 중 {n}단계", restart: "1단계부터 다시 시작", camera: "전체 장면 보기", zoom: "두 선착장 확대", home: "Realism Lab 홈", pages: "Signal Quay 실험", route: "선착장", pair: "두 요청", time: "카운트다운", language: "언어", switchView: "시점 선택", view: "접근", map: "지도", stage: "선착장 두 곳", code: "수신한 무전", previous: "이전 단계", next: "다음 단계", method: "무전 표시 방식", wantM: "왼쪽이 문자", wantN: "왼쪽이 숫자", note: "언어를 바꾸면 조작 메뉴와 설명만 바뀝니다. 실험에 쓰는 문자열은 그대로 유지됩니다.", study: "연구 글 읽기 (영어)" }, ja: { name: "日本語", mission: "無線のコードと同じ順に、左から2枚の札が並んでいる船着き場を選んでください。", english: "英語", arabic: "アラビア語", hebrew: "ヘブライ語", raw: "通常のテキスト", sender: "発信者だけ分離", auto: "コードの方向を自動判定", ltr: "コードを左から右へ", sign: "札の位置に合わせて分離", queue: "手順に合わせて分離", MN: "両方とも札と一致", NM: "両方とも逆順", MM: "両方とも文字が左", NN: "両方とも数字が左", unknown: "位置を要確認", rawHint: "発信者とコードを同じ行に並べます。発信者によってはコードの並びが変わります。", senderHint: "発信者の文字方向を独立させます。コード内の2項目は入れ替わることがあります。", autoHint: "最初に現れる強い方向性を持つ文字でコード全体の方向が決まります。", ltrHint: "コード全体を左から右に設定します。文字と数字は同じ欄に残ります。", signHint: "2項目を別々に扱い、札の左右の位置を保ちます。", queueHint: "最初の手順を行頭に置きます。進行方向と札の並びが合わない場合があります。", useRaw: "通常のテキストに戻す", useSign: "札の順で試す", readingL: "{lang} · 左から右", readingR: "{lang} · 右から左", plate: "左の札は{left}、右の札は{right}", matched: "正解です。指定された船着き場です。", missM: "もう一方です。指定された船着き場では文字の札が左です。", missN: "もう一方です。指定された船着き場では数字の札が左です。", step: "全12ステップの{n}番目", restart: "ステップ1に戻る", camera: "全景を表示", zoom: "2つの船着き場を拡大", home: "Realism Lab ホーム", pages: "Signal Quay の実験", route: "船着き場", pair: "2つの通信", time: "秒読み", language: "言語", switchView: "視点を選ぶ", view: "接近", map: "地図", stage: "2つの船着き場", code: "受信した通信", previous: "前のステップ", next: "次のステップ", method: "通信の表示方法", wantM: "文字が左", wantN: "数字が左", note: "言語を切り替えると操作項目と説明が変わります。テスト用の文字列はそのままです。", study: "研究記事を読む（英語）" }, "zh-Hans": { name: "简体中文", mission: "对照无线电指令中的代号，选出两块标牌从左到右与代号顺序一致的码头。", english: "英语", arabic: "阿拉伯语", hebrew: "希伯来语", raw: "普通文本", sender: "只隔离呼叫方", auto: "自动判断代号方向", ltr: "代号从左到右", sign: "按标牌位置分隔两项", queue: "按队列顺序分隔两项", MN: "均与标牌一致", NM: "两条都颠倒了", MM: "两条都是字母在左", NN: "两条都是数字在左", unknown: "请检查位置", rawHint: "呼叫方与代号在同一行。更换呼叫方可能改变代号中两项的顺序。", senderHint: "呼叫方的文字方向独立处理。代号内的两项仍有可能交换位置。", autoHint: "代号中第一个具有强方向性的字符决定整个代号的方向。", ltrHint: "整个代号设为从左到右。字母和数字仍在同一个字段里。", signHint: "分开处理两个字段，使它们与两块标牌的实际位置一致。", queueHint: "队列的第一项放在行首。队列的推进方向可能与标牌的排列顺序不同。", useRaw: "恢复普通文本", useSign: "试试按标牌位置排列", readingL: "{lang} · 从左到右", readingR: "{lang} · 从右到左", plate: "左侧标牌为 {left}，右侧标牌为 {right}", matched: "选对了。这里就是指令指定的码头。", missM: "应选另一座码头。指令要求字母在左。", missN: "应选另一座码头。指令要求数字在左。", step: "第 {n} 步，共 12 步", restart: "从第 1 步重新开始", camera: "显示全景", zoom: "放大两座码头", home: "Realism Lab 首页", pages: "Signal Quay 实验", route: "码头", pair: "两条指令", time: "倒计时", language: "语言", switchView: "选择视角", view: "靠近码头", map: "地图", stage: "两座码头", code: "收到的指令", previous: "上一步", next: "下一步", method: "指令排版", wantM: "字母在左", wantN: "数字在左", note: "切换语言只会更改操作界面和说明。测试用的字符串保持不变。", study: "阅读英文研究报告" }, "zh-Hant": { name: "繁體中文", mission: "對照無線電指令裡的代號，選出兩塊標牌從左到右與代號排列一致的碼頭。", english: "英語", arabic: "阿拉伯語", hebrew: "希伯來語", raw: "一般文字", sender: "僅隔離發話者", auto: "自動判斷代號方向", ltr: "代號由左至右", sign: "依標牌位置分開排列", queue: "依佇列順序分開排列", MN: "兩者都符合標牌", NM: "兩者都顛倒", MM: "兩者都是字母在左", NN: "兩者都是數字在左", unknown: "請檢查位置", rawHint: "發話者和代號排在同一行。換個發話者，代號裡兩個項目的順序也可能跟著改變。", senderHint: "獨立處理發話者的文字方向。代號內的兩個項目仍可能互換。", autoHint: "代號中第一個具有強方向性的字元決定整組代號的方向。", ltrHint: "整組代號設為由左至右。字母與數字仍在同一個欄位。", signHint: "分開處理兩個欄位，讓它們與兩塊標牌的實際位置一致。", queueHint: "佇列的第一項放在行首。佇列的前進方向和標牌的排列順序可能不同。", useRaw: "還原為一般文字", useSign: "試試依標牌位置排列", readingL: "{lang} · 由左至右", readingR: "{lang} · 由右至左", plate: "左側標牌是 {left}，右側標牌是 {right}", matched: "選對了。這裡就是指定的碼頭。", missM: "應該選另一座碼頭。指令指定的是字母在左邊的碼頭。", missN: "應該選另一座碼頭。指令指定的是數字在左邊的碼頭。", step: "第 {n} 步，共 12 步", restart: "從第 1 步重新開始", camera: "顯示全景", zoom: "放大兩座碼頭", home: "Realism Lab 首頁", pages: "Signal Quay 實驗", route: "碼頭", pair: "兩則指令", time: "倒數計時", language: "語言", switchView: "選擇視角", view: "進港", map: "地圖", stage: "兩座碼頭", code: "收到的指令", previous: "上一步", next: "下一步", method: "指令排版", wantM: "字母在左", wantN: "數字在左", note: "切換語言只會變更操作介面與說明。測試用的字串維持原樣。", study: "閱讀英文研究報告" }, es: { name: "Español", mission: "Lee el código del aviso de izquierda a derecha y elige el muelle cuyas placas sigan ese orden.", english: "Inglés", arabic: "Árabe", hebrew: "Hebreo", raw: "Texto normal", sender: "Aislar el emisor", auto: "Dirección automática", ltr: "Código de izquierda a derecha", sign: "Campos según las placas", queue: "Campos según la secuencia", MN: "Ambos coinciden", NM: "Ambos invertidos", MM: "Ambos con la letra a la izquierda", NN: "Ambos con el número a la izquierda", unknown: "Revisar posiciones", rawHint: "El emisor y el código comparten línea. Al cambiar de emisor, las partes del código pueden cambiar de posición.", senderHint: "El emisor tiene su propia dirección de escritura. Las dos partes del código aún pueden intercambiarse.", autoHint: "El primer carácter de dirección fuerte fija la dirección de todo el código.", ltrHint: "El código va de izquierda a derecha. La letra y el número siguen en el mismo campo.", signHint: "Al separar los campos se conserva la posición física de cada placa.", queueHint: "El primer paso va al principio de la línea. El sentido de la secuencia puede diferir del orden de las placas.", useRaw: "Volver al texto normal", useSign: "Probar el orden de las placas", readingL: "{lang} · de izquierda a derecha", readingR: "{lang} · de derecha a izquierda", plate: "Placa izquierda {left}, placa derecha {right}", matched: "Muelle correcto. Las placas coinciden con el aviso.", missM: "Era el otro muelle. El aviso pide la letra a la izquierda.", missN: "Era el otro muelle. El aviso pide el número a la izquierda.", step: "Paso {n} de 12", restart: "Volver al paso 1", camera: "Ver la escena completa", zoom: "Acercar la vista a los muelles", home: "Inicio de Realism Lab", pages: "Experimentos de Signal Quay", route: "Muelles", pair: "Dos avisos", time: "Cuenta atrás", language: "Idioma", switchView: "Elegir vista", view: "Aproximación", map: "Mapa", stage: "Dos muelles", code: "Aviso recibido", previous: "Paso anterior", next: "Paso siguiente", method: "Formato del aviso", wantM: "Letra a la izquierda", wantN: "Número a la izquierda", note: "Al cambiar de idioma se traducen los controles y las notas. Los textos de prueba se mantienen.", study: "Leer el estudio en inglés" }, "pt-BR": { name: "Português (Brasil)", mission: "Leia o código do aviso da esquerda para a direita e escolha o cais com as placas nessa ordem.", english: "Inglês", arabic: "Árabe", hebrew: "Hebraico", raw: "Texto simples", sender: "Isolar remetente", auto: "Direção automática", ltr: "Código da esquerda à direita", sign: "Campos na ordem das placas", queue: "Campos na ordem da fila", MN: "Ambos correspondem", NM: "Ambos invertidos", MM: "Letra à esquerda nos dois", NN: "Número à esquerda nos dois", unknown: "Verifique as posições", rawHint: "O remetente e o código ficam na mesma linha. A troca de remetente pode mudar a ordem das partes.", senderHint: "O nome do remetente tem direção própria. As duas partes do código ainda podem trocar de lugar.", autoHint: "O primeiro caractere com direção forte define a direção de todo o código.", ltrHint: "O código segue da esquerda para a direita. A letra e o número continuam no mesmo campo.", signHint: "Campos separados preservam a posição de cada placa.", queueHint: "O primeiro item fica no início da linha. A fila e as placas podem seguir ordens diferentes.", useRaw: "Voltar ao texto simples", useSign: "Testar a ordem das placas", readingL: "{lang} · da esquerda para a direita", readingR: "{lang} · da direita para a esquerda", plate: "Placa à esquerda {left}, placa à direita {right}", matched: "Cais correto. As placas correspondem ao aviso.", missM: "Era o outro cais. O aviso pede a letra à esquerda.", missN: "Era o outro cais. O aviso pede o número à esquerda.", step: "Etapa {n} de 12", restart: "Voltar à etapa 1", camera: "Ver a cena inteira", zoom: "Ampliar os dois cais", home: "Início do Realism Lab", pages: "Experimentos de Signal Quay", route: "Cais", pair: "Dois avisos", time: "Contagem regressiva", language: "Idioma", switchView: "Selecionar vista", view: "Aproximação", map: "Mapa", stage: "Dois cais", code: "Aviso recebido", previous: "Etapa anterior", next: "Próxima etapa", method: "Formato do aviso", wantM: "Letra à esquerda", wantN: "Número à esquerda", note: "Ao mudar de idioma, os controles e as notas são traduzidos. Os textos de teste permanecem como estão.", study: "Ler o estudo em inglês" }, de: { name: "Deutsch", mission: "Wähle den Anleger, dessen Schilder von links nach rechts zum Code im Funkspruch passen.", english: "Englisch", arabic: "Arabisch", hebrew: "Hebräisch", raw: "Einfacher Text", sender: "Absender isolieren", auto: "Automatische Coderichtung", ltr: "Code von links nach rechts", sign: "Felder in Schildreihenfolge", queue: "Felder in Schrittfolge", MN: "Beide passen", NM: "Beide vertauscht", MM: "Beide mit Buchstabe links", NN: "Beide mit Zahl links", unknown: "Positionen prüfen", rawHint: "Absender und Code stehen in einer Zeile. Ein anderer Absender kann die Reihenfolge im Code ändern.", senderHint: "Der Absender hat eine eigene Schreibrichtung. Die Teile des Codes können die Plätze noch tauschen.", autoHint: "Das erste Zeichen mit starker Richtung bestimmt die Richtung des ganzen Codes.", ltrHint: "Der Code läuft von links nach rechts. Buchstabe und Zahl stehen weiterhin im selben Feld.", signHint: "Getrennte Felder halten die Positionen der beiden Schilder ein.", queueHint: "Der erste Schritt steht am Zeilenanfang. Die Schrittfolge kann von der Anordnung der Schilder abweichen.", useRaw: "Zurück zum einfachen Text", useSign: "Schildreihenfolge testen", readingL: "{lang} · von links nach rechts", readingR: "{lang} · von rechts nach links", plate: "Linkes Schild {left}, rechtes Schild {right}", matched: "Richtiger Anleger. Die Schilder passen zum Auftrag.", missM: "Es ist der andere Anleger. Im Auftrag steht der Buchstabe links.", missN: "Es ist der andere Anleger. Im Auftrag steht die Zahl links.", step: "Schritt {n} von 12", restart: "Zurück zu Schritt 1", camera: "Ganze Szene zeigen", zoom: "Beide Anleger vergrößern", home: "Zur Startseite von Realism Lab", pages: "Versuche in Signal Quay", route: "Anleger", pair: "Zwei Funksprüche", time: "Countdown", language: "Sprache", switchView: "Ansicht wählen", view: "Anfahrt", map: "Karte", stage: "Zwei Anleger", code: "Eingehender Funkspruch", previous: "Voriger Schritt", next: "Nächster Schritt", method: "Anzeige des Funkspruchs", wantM: "Buchstabe links", wantN: "Zahl links", note: "Der Sprachwechsel betrifft die Bedienung und die Hinweise. Die Testtexte bleiben unverändert.", study: "Studie auf Englisch lesen" }, fr: { name: "Français", mission: "Choisissez le quai dont les plaques, de gauche à droite, correspondent au code du message.", english: "Anglais", arabic: "Arabe", hebrew: "Hébreu", raw: "Texte simple", sender: "Isoler l’expéditeur", auto: "Sens automatique du code", ltr: "Code de gauche à droite", sign: "Champs dans l’ordre des plaques", queue: "Champs dans l’ordre des étapes", MN: "Les deux correspondent", NM: "Les deux sont inversés", MM: "Lettre à gauche dans les deux", NN: "Nombre à gauche dans les deux", unknown: "Vérifier les positions", rawHint: "L’expéditeur et le code partagent une ligne. Changer d’expéditeur peut modifier l’ordre des éléments du code.", senderHint: "Le nom de l’expéditeur a son propre sens d’écriture. Les éléments du code peuvent encore s’inverser.", autoHint: "Le premier caractère de direction forte détermine le sens de tout le code.", ltrHint: "Le code va de gauche à droite. La lettre et le nombre occupent toujours le même champ.", signHint: "Les champs séparés conservent la position physique de chaque plaque.", queueHint: "La première étape se place en début de ligne. L’ordre des étapes peut différer de celui des plaques.", useRaw: "Revenir au texte simple", useSign: "Essayer l’ordre des plaques", readingL: "{lang} · de gauche à droite", readingR: "{lang} · de droite à gauche", plate: "Plaque de gauche {left}, plaque de droite {right}", matched: "Bon quai. Les plaques correspondent au message.", missM: "C’est l’autre quai. La lettre doit être à gauche.", missN: "C’est l’autre quai. Le nombre doit être à gauche.", step: "Étape {n} sur 12", restart: "Revenir à l’étape 1", camera: "Voir toute la scène", zoom: "Agrandir les deux quais", home: "Accueil de Realism Lab", pages: "Expériences de Signal Quay", route: "Les quais", pair: "Deux messages", time: "Compte à rebours", language: "Langue", switchView: "Choisir la vue", view: "Approche", map: "Carte", stage: "Deux quais", code: "Message reçu", previous: "Étape précédente", next: "Étape suivante", method: "Affichage du message", wantM: "Lettre à gauche", wantN: "Nombre à gauche", note: "Le choix de la langue modifie les commandes et les notes. Les textes du test restent identiques.", study: "Lire l’étude en anglais" } };
+
+  // studies/bidi-hud/calls.js
+  window.Quay = (() => {
+    const languages = ["en", "ar", "he"];
+    const callers = ["Maya", "رنا", "טל"];
+    const marks = ["R", "م", "ת"];
+    const numbers = ["27", "٢٧"];
+    const modes = {
+      raw: "Plain text",
+      sender: "Isolate the caller",
+      auto: "Automatic ID direction",
+      ltr: "Left-to-right ID",
+      sign: "Two parts in sign order",
+      queue: "Two parts in queue order"
+    };
+    function sample(kind, h, c, mark, num, seconds = 18) {
+      const lang = languages[h];
+      const clock = "00:" + String(seconds).padStart(2, "0");
+      return { kind, lang, dir: h ? "rtl" : "ltr", caller: callers[c], mark, num, clock };
+    }
+    const cases = [];
+    for (let h = 0; h < 3; h++)
+      for (let c = 0; c < 3; c++)
+        for (const mark of marks)
+          for (const num of numbers) cases.push(sample("base", h, c, mark, num));
+    for (const [i, mark] of ["HM", "نور", "ים"].entries())
+      for (const [j, num] of ["105", "١٠٥", "۱۰۵"].entries())
+        cases.push(sample("extra", (i + j) % 3, (i + 2 * j + 1) % 3, mark, num));
+    const trip2 = [-4.4, -3.6, -3.2, -2.9, -2.7, -2, -1.3, -0.6, 0, 0.6, 1.2, 2].map((camera, i) => {
+      const [h, m, n, target] = [
+        [1, 0, 0, "N"],
+        [1, 0, 1, "M"],
+        [2, 2, 0, "M"],
+        [0, 1, 1, "N"]
+      ][Math.floor(i / 3)];
+      return { ...sample("trip", h, i % 3, marks[m], numbers[n], 12 - i), target, camera };
+    });
+    cases.push(...trip2);
+    function fragment(className, text2, dir) {
+      const el = document.createElement(dir ? "bdi" : "span");
+      el.className = className;
+      if (dir) el.dir = dir;
+      if (text2 !== null) el.textContent = text2;
+      return el;
+    }
+    function call(s, method2, dock) {
+      const row = document.createElement("div");
+      row.className = "call";
+      row.lang = s.lang;
+      row.dir = s.dir;
+      const pair = method2 === "sign" || method2 === "queue";
+      const inside = pair ? "auto" : null;
+      const outer = { auto: "auto", ltr: "ltr", sign: "ltr", queue: s.dir }[method2];
+      const who = fragment("caller", s.caller, method2 === "raw" ? null : "auto");
+      const code = fragment("code", null, outer);
+      const mark = fragment("mark", s.mark, inside);
+      const num = fragment("num", s.num, inside);
+      const dash = fragment("dash", "-", null);
+      if (dock === "M") code.append(mark, dash, num);
+      else code.append(num, dash, mark);
+      row.append(who, " · ", code, " · ", fragment("clock", s.clock, "ltr"));
+      return row;
+    }
+    return { modes, call, cases, trip: trip2 };
+  })();
+
+  // studies/bidi-hud/scene.js
+  (() => {
+    const places = { M: [-1.2, 4], N: [1.2, 10] };
+    function project(view2, eye, x, z, y = 1.45) {
+      const k = view2 === "map" ? 55 : 340 / z;
+      return {
+        x: 420 + k * (x - eye),
+        y: view2 === "map" ? 420 - z * 24 : 99 + k * (3.6 - y),
+        k
+      };
+    }
+    function plaques(s, view2, pick) {
+      const group = document.createDocumentFragment();
+      for (const [dock, point] of Object.entries(places)) {
+        const p = project(view2, s.camera, ...point);
+        const button = document.createElement("button");
+        const width = 2.45 * p.k;
+        const height = 1.04 * p.k;
+        const [left, right] = dock === "M" ? [s.mark, s.num] : [s.num, s.mark];
+        button.type = "button";
+        button.className = "dock";
+        button.dataset.dock = dock;
+        button.setAttribute("aria-label", `Left plate ${left}, right plate ${right}`);
+        Object.assign(button.style, {
+          left: p.x - width / 2 + "px",
+          top: p.y - height / 2 + "px",
+          width: width + "px",
+          height: height + "px",
+          fontSize: p.k * 0.47 + "px",
+          borderRadius: p.k * 0.075 + "px"
+        });
+        for (const [name, text2] of [["left", left], ["join", "-"], ["right", right]]) {
+          const field = document.createElement("span");
+          field.className = name;
+          field.dir = "auto";
+          field.textContent = text2;
+          button.append(field);
+        }
+        button.onclick = () => pick(dock);
+        group.append(button);
+      }
+      return group;
+    }
+    function sea(s, view2, id = "w") {
+      let n = 51203;
+      const random = () => (n = n * 16807 % 2147483647) / 2147483647;
+      const parts = [`<svg xmlns="http://www.w3.org/2000/svg" width="840" height="420" viewBox="0 0 840 420" aria-hidden="true">`];
+      const put2 = (code) => parts.push(code);
+      const fill2 = (name) => `url(#${id}${name})`;
+      const path = (d, f, line = "none", w = 1, extra = "") => put2(`<path d="${d}" fill="${f}" stroke="${line}" stroke-width="${w}" ${extra}/>`);
+      const rect = (x, y, w, h, f, r = 0) => put2(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}"/>`);
+      const dot = (x, y, r, f) => put2(`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`);
+      const gradient = (name, a, b, c) => put2(`<linearGradient id="${id}${name}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".62" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`);
+      const group = (x, y, k = 1, alpha = 1) => put2(`<g transform="translate(${x} ${y}) scale(${k})" opacity="${alpha}">`);
+      const close = () => put2("</g>");
+      put2("<defs>");
+      gradient("sky", "#162940", "#635e79", "#ec9b72");
+      gradient("tide", "#538495", "#144c68", "#0f344e");
+      gradient("chart", "#13394b", "#18485a", "#143546");
+      gradient("shadow", "#142943", "#133d5300", "#133d5300");
+      put2("</defs>");
+      if (view2 === "map") {
+        rect(0, 0, 840, 420, fill2("chart"));
+        for (let i = -20; i <= 20; i++) {
+          const x = 420 + 55 * (i - s.camera);
+          path(`M${x} 0V420`, "none", "#255569", 0.8);
+        }
+        for (let i = 0; i < 9; i++) path(`M0 ${420 - i * 48}h840`, "none", "#26596b", 0.8);
+        for (const side of [0, 1]) {
+          put2(`<g transform="translate(${side ? 840 : 0} 0) scale(${side ? -1 : 1} 1)">`);
+          for (let i = 0; i < 4; i++) {
+            const x = 130 - i * 23;
+            path(
+              `M-10 32 Q${x} 24 ${x - 22} 78 T${x - 10} 162 Q${x + 16} 188 ${x - 45} 231 T${x + 6} 371 L${x - 45} 422 H-10 Z`,
+              i === 3 ? "#356966" : "none",
+              i === 3 ? "#77aa91" : "#326273",
+              1.3
+            );
+          }
+          close();
+        }
+        path("M420 365V101", "none", "#68aaae", 1.4, 'stroke-dasharray="4 8"');
+        for (let i = 0; i < 110; i++) {
+          const x = random() * 840;
+          const y = random() * 420;
+          path(`M${x} ${y}h${3 + random() * 8}`, "none", "#408098", 1);
+        }
+        group(58, 62);
+        dot(0, 0, 23, "#153344");
+        path("M0 -17L8 11L0 6L-8 11Z", "#b1e6d1");
+        path("M0 -17L0 6L-8 11Z", "#64a39e");
+        close();
+        group(420, 391);
+        dot(0, 0, 17, "#092938");
+        path("M0 -11L8 8L0 4L-8 8Z", "#a6eed7");
+        close();
+      } else {
+        rect(0, 0, 840, 100, fill2("sky"));
+        for (let i = 0; i < 85; i++) dot(random() * 840, random() * 73, random() * 0.95, "#f1e8d8");
+        dot(723, 45, 19, "#fff0bd");
+        for (let j = 0; j < 3; j++) {
+          let d = "M0 100";
+          for (let i = 0; i <= 45; i++) {
+            const x = i * 20;
+            const y = 67 + Math.sin(i / 2.3 + j) * 12 + 12 * random() + 10 * j;
+            d += `L${x} ${y}`;
+          }
+          path(d + "V103H0Z", ["#745b72", "#4e4a67", "#263c53"][j]);
+        }
+        group(117 - 4 * s.camera, 95);
+        path("M-7 0L-4 -32H4L7 0Z", "#e6c4a0");
+        path("M-4 -31L-5 -44H5L4 -31ZM-6 -44L0 -51L6 -44Z", "#173549");
+        rect(-3, -42, 6, 6, "#ffdf7f");
+        path("M3 -42L136 -54V-29L3 -36Z", "#ffe9ba30");
+        rect(-6, -31, 12, 3, "#523f51");
+        close();
+        rect(0, 99, 840, 321, fill2("tide"));
+        for (let i = 0; i < 500; i++) {
+          const v = random();
+          const y = 100 + 319 * v * v;
+          const x = random() * 840;
+          const c = Math.abs(x - 723) < 5 + v * 40 ? "#f9d69e" : i % 3 ? "#76acb95c" : "#0e3c578c";
+          const l = 3 + random() * (7 + v * 34);
+          path(`M${x - l / 2} ${y}l${l} ${v * (random() - 0.5) * 3}`, "none", c, 0.7 + v * 1.1);
+        }
+        for (let i = 0; i < 55; i++) {
+          const x = random() * 840;
+          const m = 1 + random() * 1.1;
+          dot(x, 94 - random() * 2.5, m, "#ffbc79");
+          rect(x - 0.65, 101, 1.3, 2 + random() * 8, "#ffcc8060");
+        }
+        for (const side of [-1, 1])
+          for (let i = 0; i < 5; i++) {
+            const p = project(view2, s.camera, side * 5.7, 6 + i * 3.2, 0);
+            group(p.x, p.y, p.k / 40);
+            path("M-5 0L-3 -6H3L5 0Z", "#172e41");
+            dot(0, -9, 2.3, side < 0 ? "#ff9071" : "#6ef1bc");
+            close();
+          }
+      }
+      for (const dock of ["N", "M"]) {
+        const p = project(view2, s.camera, ...places[dock]);
+        group(p.x, p.y, p.k / 100);
+        if (view2 === "map") {
+          rect(-159, -73, 318, 159, "#0b2b3b", 13);
+          rect(-150, -70, 300, 140, "#49838b", 11);
+          for (let i = 0; i < 11; i++) rect(i * 26 - 131, -81, 5, 18, "#7ab6ad");
+          for (const side of [-1, 1]) dot(side * 139, 5, 6, "#cceddb");
+        } else {
+          path("M-133 104H133L153 176H-153Z", "#0b2f42");
+          rect(-153, 174, 306, 23, "#112a3b", 4);
+          rect(-151, 179, 302, 3, "#4e6f75");
+          for (const side of [-1, 1]) {
+            rect(side * 123 - 9, 22, 18, 150, "#142b40");
+            rect(side * 123 - 9, 53, 3, 106, "#527983");
+            rect(side * 123 - 11, 145, 22, 11, "#875851");
+            dot(side * 132, -64, 9, "#173044");
+            dot(side * 132, -67, 4, "#bbffe9");
+            for (let j = 0; j < 5; j++) {
+              const size = 22 + random() * 23;
+              rect(side * 111 - size / 2, 201 + 7 * j, size, 2, "#ffc66e61");
+            }
+          }
+          path("M-107 81H107M-113 89H113M-121 97H121", "none", "#bb8356", 1.8);
+        }
+        rect(-140, -61, 280, 125, "#0e2435", 10);
+        rect(-132, -57, 264, 114, "#476674", 8);
+        close();
+      }
+      put2("</svg>");
+      return parts.join("");
+    }
+    Object.assign(Quay, { sea, plaques });
+  })();
+
+  // studies/bidi-hud/measure.js
+  (() => {
+    const round = (n) => Math.round(n * 100);
+    function position({ unresolved, mark, dash: [dash], num }) {
+      if (unresolved) return "?";
+      if (Math.max(...mark) < dash && dash < Math.min(...num)) return "M";
+      if (Math.max(...num) < dash && dash < Math.min(...mark)) return "N";
+      return "?";
+    }
+    function observe(row) {
+      const origin = row.getBoundingClientRect();
+      const range = document.createRange();
+      const rects = [];
+      const walk = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) {
+        range.selectNodeContents(walk.currentNode);
+        for (const r of range.getClientRects()) {
+          rects.push({
+            left: r.left - origin.left,
+            top: r.top - origin.top,
+            width: r.width,
+            height: r.height
+          });
+        }
+      }
+      let unresolved = 0;
+      function centers(selector) {
+        const text2 = row.querySelector(selector).firstChild;
+        if (!text2 || text2.nodeType !== Node.TEXT_NODE) throw Error("Missing token");
+        return Array.from(text2.data, (_, i) => {
+          range.setStart(text2, i);
+          range.setEnd(text2, i + 1);
+          const parts = Array.from(range.getClientRects()).filter((r) => r.width && r.height);
+          if (parts.length !== 1) unresolved++;
+          const box = range.getBoundingClientRect();
+          return round(box.left - origin.left + box.width * 0.5);
+        });
+      }
+      let fields;
+      if (row.classList.contains("call")) {
+        const caller = row.querySelector(".caller").getBoundingClientRect();
+        if (!caller.width || !caller.height) unresolved++;
+        fields = {
+          who: [round(caller.left - origin.left), round(caller.right - origin.left)],
+          mark: centers(".mark"),
+          dash: centers(".dash"),
+          num: centers(".num"),
+          clock: centers(".clock")
+        };
+      } else {
+        fields = {
+          minute: centers(".minute"),
+          punct: centers(".punct"),
+          second: centers(".second"),
+          span: round(row.querySelector(".pairing").getBoundingClientRect().width)
+        };
+      }
+      range.selectNodeContents(row);
+      const bounds = [
+        Math.min(...rects.map((r) => r.left)),
+        Math.min(...rects.map((r) => r.top)),
+        Math.max(...rects.map((r) => r.left + r.width)),
+        Math.max(...rects.map((r) => r.top + r.height))
+      ].map(round);
+      const data = {
+        logical: row.textContent,
+        selection: range.toString(),
+        direction: getComputedStyle(row).direction,
+        width: origin.width,
+        height: origin.height,
+        rects,
+        unresolved,
+        bounds,
+        ...fields
+      };
+      if (data.mark) data.position = position(data);
+      return data;
+    }
+    window.SignalRange = observe;
+  })();
+
+  // web/quay/core.mjs
+  var catalog = define_QUAY_TEXT_default;
+  var tags = Object.keys(catalog);
+  var paths = { route: "index.html", pair: "compare.html", time: "clock.html" };
+  var headings = { route: "", pair: "headingPairs", time: "headingTime" };
+  var prompts = { route: "mission", pair: "promptPairs", time: "promptTime" };
+  var screen = document.body.dataset.screen;
+  var $ = (id) => document.getElementById(id);
+  var all = (s) => Array.from(document.querySelectorAll(s));
+  var languageKeys = { en: "english", ar: "arabic", he: "hebrew" };
+  var listed = (choices, value, otherwise) => choices.includes(value) ? value : otherwise;
+  var integer = (s, a, b, otherwise) => /^\d{1,2}$/.test(s) && Number(s) >= a && Number(s) <= b ? Number(s) : otherwise;
+  var parse = () => {
+    const [tag2, ...bits] = location.hash.slice(1).split("/");
+    return { tag: listed(tags, tag2, "en"), bits };
+  };
+  var { tag } = parse();
+  var hash = (bits = []) => "#" + [tag, ...bits].join("/");
+  var text = (key, values = {}) => catalog[tag][key].replace(/\{(\w+)\}/g, (_, k) => values[k]);
+  var press = (button, on) => button.setAttribute("aria-pressed", String(on));
+  var put = (node, value) => {
+    if (node.textContent !== value) node.textContent = value;
+  };
+  var label = (node, value) => {
+    node.setAttribute("aria-label", value);
+    if (node.matches("button.icon")) node.title = value;
+  };
+  function make(parent, type, className, content = "") {
+    const node = document.createElement(type);
+    node.className = className;
+    node.textContent = content;
+    parent.append(node);
+    return node;
+  }
+  function fill(id, choices, title) {
+    const control = $(id);
+    control.replaceChildren();
+    for (const key of choices) {
+      const o = new Option(title(key), key);
+      o.dir = "auto";
+      control.add(o);
+    }
+  }
+  function icon(node, name) {
+    let use = node.querySelector("use");
+    if (!use) {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("class", "ic");
+      svg.setAttribute("aria-hidden", "true");
+      use = document.createElementNS(ns, "use");
+      svg.append(use);
+      node.prepend(svg);
+    }
+    use.setAttribute("href", "#i-" + name);
+  }
+  function finding(node, key, value, symbol, state) {
+    node.dataset.report = key;
+    node.dataset.state = state;
+    icon(node, symbol);
+    const span = node.querySelector("span") || make(node, "span", "");
+    put(span, value);
+  }
+  function order(node, a, b) {
+    const pair = [SignalRange(a), SignalRange(b)];
+    const code = pair.map((q) => q.position).join("");
+    const key = code.includes("?") ? "unknown" : code;
+    const symbol = { MN: "ok", NM: "switch", unknown: "help" }[key] || "same";
+    finding(node, key, text(key), symbol, key === "MN" ? "good" : "warn");
+    return pair;
+  }
+  function plates(node, s, dock) {
+    const pair = node.querySelector(".badge") || make(node, "span", "badge");
+    const [left, right] = dock === "M" ? [s.mark, s.num] : [s.num, s.mark];
+    pair.replaceChildren();
+    pair.setAttribute("aria-hidden", "true");
+    pair.dir = "ltr";
+    pair.lang = s.lang;
+    make(pair, "bdi", "", left).dir = "auto";
+    make(pair, "i", "", "-");
+    make(pair, "bdi", "", right).dir = "auto";
+  }
+  function install({ read: read2, write: write2, translate, draw: draw2, inspect, links = () => ({}) }) {
+    for (const language of tags) {
+      const option = new Option(catalog[language].name, language);
+      option.lang = language;
+      $("language").add(option);
+    }
+    $("to-" + screen).setAttribute("aria-current", "page");
+    function locale() {
+      document.documentElement.lang = tag;
+      $("home").href = "../index" + (tag === "en" ? "" : "." + tag) + ".html";
+      $("language").value = tag;
+      $("native").lang = tag;
+      put($("native"), catalog[tag].name);
+      all("[data-label]").forEach((node) => label(node, text(node.dataset.label)));
+      all("[data-t]").forEach((node) => put(node, text(node.dataset.t)));
+      const title = headings[screen] ? text(headings[screen]) : "Signal Quay";
+      $("title").lang = screen === "route" ? "en" : tag;
+      put($("title"), title);
+      put($("prompt"), text(prompts[screen]));
+      document.title = (screen === "route" ? "" : title + " · ") + "Signal Quay · Realism Lab";
+      document.querySelector("meta[name=description]").content = text(prompts[screen]);
+      translate();
+    }
+    function update2() {
+      draw2();
+      const peers = links();
+      for (const [page, file] of Object.entries(paths))
+        $("to-" + page).href = file + hash(page === screen ? write2() : peers[page]);
+      const url = hash(write2());
+      if (location.hash !== url) {
+        try {
+          history.replaceState(null, "", url);
+        } catch {
+          location.replace(url);
+        }
+      }
+    }
+    $("language").onchange = () => {
+      tag = $("language").value;
+      locale();
+      update2();
+    };
+    window.addEventListener("hashchange", () => {
+      const incoming = parse();
+      tag = incoming.tag;
+      if (incoming.bits.length) read2(incoming.bits);
+      locale();
+      update2();
+    });
+    read2(parse().bits);
+    locale();
+    update2();
+    window.render_game_to_text = () => JSON.stringify({ screen, language: tag, ...inspect() });
+    document.body.dataset.page = "quay";
+    return update2;
+  }
+
+  // web/quay/route.mjs
+  var methods = Object.keys(Quay.modes);
+  var trip = Quay.trip;
+  var step;
+  var view;
+  var method;
+  var wide;
+  var picked;
+  var sceneID = "";
+  var frame = () => trip[step - 1];
+  var fixture = () => Quay.cases.findIndex((s) => ["lang", "caller", "mark", "num"].every((key) => s[key] === frame()[key]));
+  function read([n, side, mode, fit2]) {
+    step = integer(n, 1, 12, 2);
+    view = listed(["map", "view"], side, "view");
+    method = listed(methods, mode, "raw");
+    wide = fit2 === "wide";
+    picked = null;
+  }
+  function write() {
+    if (step === 2 && view === "view" && method === "raw" && !wide) return [];
+    return wide ? [step, view, method, "wide"] : [step, view, method];
+  }
+  function fit() {
+    const w = $("room").clientWidth;
+    const narrow = w < 720;
+    const crop = narrow && !wide;
+    const k = Math.min(1, w / (crop ? 432 : 840));
+    let dx = 0;
+    if (crop) {
+      const rects = all(".dock");
+      const left = Math.min(...rects.map((b) => b.offsetLeft));
+      const right = Math.max(...rects.map((b) => b.offsetLeft + b.offsetWidth));
+      const x = Math.round(w / 2 - k * (left + right) / 2);
+      dx = Math.max(w - 840 * k, Math.min(0, x));
+    }
+    $("stage").style.transform = `translateX(${dx}px) scale(${k})`;
+    $("room").style.height = Math.round(420 * k) + "px";
+    $("size").hidden = !narrow;
+    label($("size"), text(crop ? "camera" : "zoom"));
+    icon($("size"), crop ? "wide" : "zoom");
+  }
+  function outcome() {
+    const s = frame();
+    for (const button of all(".dock")) {
+      const dock = button.dataset.dock;
+      const [left, right] = dock === "M" ? [s.mark, s.num] : [s.num, s.mark];
+      label(button, text("plate", { left, right }));
+      button.lang = document.documentElement.lang;
+      for (const part of button.children) part.lang = "en";
+      button.dataset.picked = picked === dock ? dock === s.target ? "yes" : "no" : "";
+    }
+    if (picked === null) {
+      $("reply").hidden = true;
+      const key = s.dir === "ltr" ? "readingL" : "readingR";
+      finding($("result"), key, text(key, { lang: text(languageKeys[s.lang]) }), "beacon", "info");
+    } else {
+      const ok = picked === s.target;
+      const key = ok ? "matched" : "miss" + s.target;
+      $("reply").hidden = false;
+      $("reply").dataset.correct = String(ok);
+      icon($("reply"), ok ? "ok" : "miss");
+      finding($("result"), key, text(key), ok ? "ok" : "miss", ok ? "good" : "warn");
+    }
+  }
+  function draw() {
+    const s = frame();
+    if (sceneID !== view + step) {
+      $("sea").innerHTML = Quay.sea(s, view);
+      $("docks").replaceChildren(Quay.plaques(s, view, (dock) => {
+        picked = dock;
+        outcome();
+      }));
+      sceneID = view + step;
+    }
+    outcome();
+    for (const key of ["view", "map"]) press($(key), view === key);
+    $("method").value = method;
+    put($("advice"), text(method + "Hint"));
+    const a = Quay.call(s, method, "M");
+    const b = Quay.call(s, method, "N");
+    $("markRow").replaceChildren(a);
+    $("numRow").replaceChildren(b);
+    $("signal").replaceChildren(Quay.call(s, method, s.target));
+    for (const d of ["M", "N"]) plates($("want" + d), s, d);
+    order($("order"), a, b);
+    put($("toggle").querySelector("span"), text(method === "sign" ? "useRaw" : "useSign"));
+    $("tick").value = step;
+    $("tick").style.setProperty("--progress", (step - 1) / 11 * 100 + "%");
+    const name = text("step", { n: step });
+    label($("tick"), name);
+    $("tick").setAttribute("aria-valuetext", name);
+    put($("step"), String(step).padStart(2, "0") + " / 12");
+    $("prev").setAttribute("aria-disabled", String(step === 1));
+    const done = step === trip.length;
+    icon($("next"), done ? "reset" : "next");
+    label($("next"), text(done ? "restart" : "next"));
+    fit();
+  }
+  var update = install({
+    read,
+    write,
+    draw,
+    translate: () => fill("method", methods, text),
+    links: () => ({ pair: [fixture()] }),
+    inspect: () => ({
+      step,
+      view,
+      method,
+      wide,
+      picked,
+      case: fixture(),
+      match: picked === null ? null : frame().target === picked,
+      call: $("signal").textContent,
+      order: $("order").dataset.report
+    })
+  });
+  function move(n) {
+    if (n < 1 || n === step) return;
+    step = n > trip.length ? 1 : n;
+    picked = null;
+    update();
+  }
+  $("prev").onclick = () => move(step - 1);
+  $("next").onclick = () => move(step + 1);
+  $("tick").oninput = (event) => move(Number(event.target.value));
+  $("size").onclick = () => {
+    wide = !wide;
+    update();
+  };
+  $("method").onchange = () => {
+    method = $("method").value;
+    update();
+  };
+  $("toggle").onclick = () => {
+    method = method === "sign" ? "raw" : "sign";
+    update();
+  };
+  for (const k of ["map", "view"]) $(k).onclick = () => {
+    view = k;
+    update();
+  };
+  window.addEventListener("resize", fit);
+})();
+</script>
+</body>
+</html>

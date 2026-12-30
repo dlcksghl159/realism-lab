@@ -1,0 +1,37 @@
+<div class="tabs times" role="group" data-label="remaining" id="seconds">
+  <button value="61"></button><button value="60"></button><button value="59"></button><button value="58"></button>
+</div>
+<!-- split -->
+<aside class="log" data-label="settings">
+  <div class="dial-mark" aria-hidden="true">
+    <svg viewBox="0 0 96 96">
+      <circle cx="48" cy="48" r="46" fill="none" stroke="currentColor"/>
+      <g id="ticks" stroke="currentColor"></g>
+      <path d="M41 18h14l-7 7Z" fill="currentColor"/>
+      <path id="needle" fill="currentColor" d="M47.5 11h1L50 59h-4Z"/>
+      <circle cx="48" cy="48" r="4" fill="currentColor"/>
+    </svg>
+    <div>
+      <div class="caption" data-t="remaining"></div>
+      <div id="actual"></div>
+    </div>
+  </div>
+  <div class="fields">
+    <label><span class="caption" data-t="digits"></span><span class="field"><select id="digits"></select>[[down]]</span></label>
+    <label><span class="caption" data-t="lang"></span><span class="field"><select id="lang"></select>[[down]]</span></label>
+  </div>
+  <div class="aside-notes">
+    <p class="hint" data-t="clockHint"></p>
+    <p class="hint" data-t="clockTry"></p>
+    <p class="hint" data-t="clockNote"></p>
+  </div>
+</aside>
+<section class="matrix" data-label="time">
+  <div class="grid heading-row" aria-hidden="true">
+    <span class="caption" data-t="style"></span>
+    <span class="units"><span data-t="minuteLabel"></span><span data-t="secondLabel"></span></span>
+    <span class="caption" data-t="read"></span>
+  </div>
+  <div id="rows"></div>
+  <span class="sr" role="status" id="summary"></span>
+</section>

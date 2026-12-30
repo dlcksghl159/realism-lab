@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal Quay · The last minute</title>
+  <link rel="stylesheet" href="quay.css">
+  <link rel="stylesheet" href="fixtures.css">
+  <style>
+    .lab { max-width: 710px }
+    .choices { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 16px }
+    .choices select { display: block; margin-top: 6px; font-size: 16px }
+    .choices button[aria-pressed="true"] { color: #0d2c38; background: var(--mint) }
+    #clocks { margin-top: 24px }
+    .pair { display: grid; grid-template-columns: 1fr 320px; align-items: center; gap: 10px; min-height: 74px }
+    .wells { min-height: 26px }
+    .wells > div { display: grid; grid-template-columns: 1fr 1fr; font-weight: bold; font-size: 13px; color: var(--mint); text-align: center; padding: 0 44px }
+    .wells > div span:first-child { text-align: right; padding-right: 16px }
+    .wells > div span:last-child { text-align: left; padding-left: 16px }
+    .pair > .timer { border-radius: 8px }
+    .pair strong { display: block; font-size: 17px; margin-bottom: 4px }
+    .pair small { color: var(--muted); font-size: 15px; line-height: 1.35 }
+    @media(max-width: 630px) {
+      .pair { display: flex; flex-direction: column; align-items: center; text-align: center; margin: 14px 0 }
+      .pair > .timer { width: min(320px, 100%) }
+      .wells { display: none }
+    }
+  </style>
+</head>
+<body>
+  <main class="lab">
+    <div class="kicker"><a href="index.html">Signal Quay</a> · Countdown</div>
+    <h1>The last minute</h1>
+    <p class="intro">The display has minutes on the left and seconds on the right. Watch the two fields as the count drops from 60 to 59 seconds.</p>
+    <div class="choices" id="seconds" role="group" aria-label="Time remaining"></div>
+    <div class="choices">
+      <label>Digit set
+        <select id="digits">
+          <option value="0">012 · European</option>
+          <option value="1" selected>٠١٢ · Arabic-Indic</option>
+          <option value="2">۰۱۲ · Extended Arabic-Indic</option>
+        </select>
+      </label>
+      <label>Outer paragraph
+        <select id="shell">
+          <option value="en">English</option>
+          <option value="ar" selected>Arabic</option>
+          <option value="he">Hebrew</option>
+        </select>
+      </label>
+    </div>
+    <div id="clocks"></div>
+    <p class="note">Every clock has the same left-to-right wrapper. The middle two rows use text spaces or CSS padding to give the separator room. Try changing only the digits. Switching paragraph direction changes none of the game rules.</p>
+    <p class="note">This demonstration uses your browser and available fonts. The expectations are specific to the two fixed fields on this instrument.</p>
+  </main>
+  <script src="dial.js"></script>
+  <script src="clock.js"></script>
+</body>
+</html>

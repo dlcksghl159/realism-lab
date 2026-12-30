@@ -7,6 +7,8 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/guide.html`](../scripts/guide.html) | Browse 61 checks, compare nine image pairs and tailor a request from 90 examples | Browser, opens offline in nine languages |
 | [`scripts/notes.py`](../scripts/notes.py) | [Search local field notes by problem, source or ID](playtest.md#find-a-relevant-test) | None |
 | [`scripts/decisions.mjs`](../scripts/decisions.mjs) | [Find how many deals one policy can win from visible clues](economy.md#check-a-small-decision-tree) | JavaScript module |
+| [`scripts/pen.html`](../scripts/pen.html) | [Time contact on a tilted board](animation.md#time-the-hand-and-draw-the-stroke) and inspect a missing stroke sample | Browser, offline in nine languages |
+| [`scripts/rays.py`](../scripts/rays.py) | [Compare beacon spacing](hud.md#move-the-viewer) from an assumed seat and look point | None |
 | [`scripts/wake.html`](../scripts/wake.html) | Compare [water](environment.md#read-the-line-that-was-drawn), [cloth](animation.md#give-the-pin-its-own-clock), [camera](camera.md#follow-a-target-between-samples) and [focus](menus.md#reverse-a-moving-highlight) in the same shot | Browser, offline in nine languages. 3D needs WebGL 2 |
 | [`scripts/swell.mjs`](../scripts/swell.mjs) | [Find the surface under a point, its normal and its speed](environment.md#put-a-marker-on-a-moving-crest) | JavaScript module |
 | [`scripts/follow.mjs`](../scripts/follow.mjs) | [Follow resolved motion or integrate a speed ramp](camera.md#follow-a-target-between-samples) | JavaScript module |
@@ -14,6 +16,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/strand.mjs`](../scripts/strand.mjs) | [Drive a flexible 2D or 3D attachment](animation.md#pin-a-strand-to-a-moving-hand) | JavaScript module |
 | [`scripts/cue_window.py`](../scripts/cue_window.py) | [Find repeated signals that could look identical through an obstruction](clarity.md#when-the-second-glimpse-repeats-the-first) | None |
 | [`scripts/cue_pair.py`](../scripts/cue_pair.py) | [Check whether two small signals survive separately](clarity.md#did-the-right-light-change) | None |
+| [`scripts/shortlist.py`](../scripts/shortlist.py) · [scores](../scripts/shortlist.tsv) · [outcomes](../scripts/shortlist-hits.tsv) | [Compare tied research priorities before and after opening the results](scouting.md#when-the-last-slot-is-tied) | None |
 | [`scripts/distinguish.py`](../scripts/distinguish.py) · [example readings](../scripts/distinguish.tsv) | [Choose checks that distinguish possible causes](findings.md#pick-the-next-measurement) | None |
 | [`scripts/first_try.py`](../scripts/first_try.py) · [blank tally](../scripts/first_try.tsv) | [Compare first attempts, repeat attempts and switches separately](playtest.md#is-the-first-attempt-the-question) | None |
 | [`scripts/pose_budget.py`](../scripts/pose_budget.py) | [Spend a limited number of pose updates on visible transitions](clarity.md#budget-the-end-of-a-warning) | None |

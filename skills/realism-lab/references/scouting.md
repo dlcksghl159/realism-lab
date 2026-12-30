@@ -45,6 +45,26 @@ The editorial rubric above is a starting point. Compare its choices with what a 
 
 **Put the same decision through two tests.** Recreate the approved camera lag, then ask which shot keeps the subject nearer the middle in [two projections](https://github.com/dlcksghl159/realism-lab/tree/main/studies/wake/follow/). A different winner can be a reason to ask which result the player depends on. A second implementation of the same metric can catch a calculation error but cannot choose your goal.
 
+## When the last slot is tied
+
+A team has time for three checks. One list favors what needed repairs in earlier builds. A second list favors features that just changed. Before opening the next build, write the **actual action** for each check and name what would count as a hit. Reserve any routine checks, agree on the budget and retain candidates with no evidence. Mark time and risk separately if checks cost very different amounts.
+
+From the skill folder, compare two rankings with [shortlist.py](../scripts/shortlist.py). It uses only the standard library. The first command needs just the [early scores](../scripts/shortlist.tsv). The second opens the [later outcomes](../scripts/shortlist-hits.tsv).
+
+```sh
+python scripts/shortlist.py scripts/shortlist.tsv
+python scripts/shortlist.py scripts/shortlist.tsv --hits scripts/shortlist-hits.tsv --shared
+```
+
+- Use UTF-8 tables separated by tabs. List one candidate per `pool` and `probe` pair. A pool can be a game, a device or a protected group of checks. Give all rows in that pool the same `slots` count. Remove reserved checks from both files.
+- Fill `a` and `b` with integers or comma-separated integer priorities. Higher comes first, comparing left to right. Keep the number of priorities consistent within each column of each pool. In the sample `2,3,2` represents two releases, three items and a last mention in release two. It beats `1,5,3`. A covers earlier fixes and B covers changes.
+- Inspect the guaranteed checks and those competing for the remaining slots. Record the order you will use **before** judging new evidence. Save each action, expected signal and failure with that plan. Keep the original priorities.
+- Later fill `hit` with 1 or 0 for **every** candidate. Unknown is missing evidence. Wait for it or show both possibilities. The baseline draws without replacement within each pool. The difference table counts B minus A, so a negative row favors A. `--shared` also tries the same ordering for both methods within each pool. Tied subsets are equally weighted for the independent column. Shared orders can rule out apparent leads. Add `--json` for exact fractions.
+
+In a [two-game replay](https://github.com/dlcksghl159/realism-lab/tree/main/studies/forecast/), the locked choice won 3–1 for changes. Among all 3,640 allowed pairs, 1,950 tied. With two slots the [mean lead changed sides](https://github.com/dlcksghl159/realism-lab/blob/main/studies/forecast/budget.md). Both rules scored zero for repeating the exact old action. An issue open before the cutoff is a reason to investigate now, even if a later fix would give a forecasting rule a point.
+
+Use this comparison for a small, defined menu. It cannot invent missing candidates or establish how much each failure matters. If you already have a failing moment, [pick measurements that separate its causes](findings.md#pick-the-next-measurement) instead.
+
 ## How the search changed the test
 
 | Search failure | New experiment | What could still go wrong |

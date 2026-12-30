@@ -1,0 +1,40 @@
+<div class="tabs" role="group" data-label="switchView">
+  <button id="view" aria-pressed="true">[[ship]]<span>3D</span><span data-t="view"></span></button>
+  <button id="map" aria-pressed="false">[[map]]<span>2D</span><span data-t="map"></span></button>
+</div>
+<!-- split -->
+<section class="pilot" data-label="stage">
+  <div id="picture">
+    <div id="signal" role="group" data-label="code"></div>
+    <div id="room">
+      <div id="stage" lang="en">
+        <div id="sea" aria-hidden="true"></div>
+        <div id="docks"></div>
+      </div>
+    </div>
+    <button class="icon" id="size" type="button" hidden>[[wide]]</button>
+    <span id="reply" aria-hidden="true" hidden>[[ok]]</span>
+  </div>
+  <div class="rail">
+    <button class="icon" id="prev" data-label="previous">[[prev]]</button>
+    <label class="scrub">
+      <span id="step" aria-hidden="true"></span>
+      <input id="tick" type="range" min="1" max="12" value="2" step="1">
+    </label>
+    <button class="icon" id="next" data-label="next">[[next]]</button>
+  </div>
+  <div id="result" class="finding" role="status">[[beacon]]<span></span></div>
+</section>
+<aside class="log" data-label="method">
+  <div class="method">
+    <label class="caption" for="method" data-t="method"></label>
+    <div class="field"><select id="method"></select>[[down]]</div>
+    <p class="hint" id="advice"></p>
+  </div>
+  <div id="samples">
+    <div class="record"><div class="want" id="wantM"><span data-t="wantM"></span></div><div id="markRow" role="group" aria-labelledby="wantM"></div></div>
+    <div class="record"><div class="want" id="wantN"><span data-t="wantN"></span></div><div id="numRow" role="group" aria-labelledby="wantN"></div></div>
+    <div id="order" class="finding" role="status">[[same]]<span></span></div>
+  </div>
+  <button class="action" id="toggle"><span></span>[[arrow]]</button>
+</aside>

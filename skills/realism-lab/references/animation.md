@@ -97,3 +97,13 @@ When a scarf twitches as the camera slows down, log **where the socket was sampl
 3. Revisit the same shot after editing a setting that should now be inactive. Compare world positions **and** the projected image. Try a narrow layout with the controls visible.
 
 In [Wake](../scripts/wake.html), set cloth to 90 Hz, switch to camera at 12 Hz and return via cloth at 15 Hz. Both trips should now give the same shot. [The first repair](https://github.com/dlcksghl159/realism-lab/blob/main/studies/wake/history.md) fixed the crop while a camera setting could still move the tip by 139 mm. When judging a cloth solver itself, repeat with a [second reference](https://github.com/dlcksghl159/realism-lab/tree/main/studies/wake/limit/). Two references can favor the same solver and disagree on whether it meets the art budget.
+
+## Time the hand and draw the stroke
+
+A pen can touch the right spot on a flat board and arrive early as soon as the camera turns. Decide which clock owns the contact. A finger touching a rune needs a shared time in object space. A flat progress scan can instead require constant screen speed.
+
+For a regular planar path `p(q)`, one timing experiment uses travel speed proportional to `|curvature|^(−1/3)`. Accumulate `|det(p′,p″)|^(1/3) dq`, normalize the cumulative time, then invert to find the parameter for a playback time. This amounts to stepping an ellipse uniformly in angle. For constant travel use accumulated distance. For nearly straight spans, stops and corners specify the time or impose speed limits. Compare the result in motion. The exponent is a candidate for a gesture, with no guarantee about how a viewer will rate it.
+
+- Lock the cue to the animation clock. Compare the hand and mark in the panel’s coordinates before and after projection. [Two identical ovals](https://dlcksghl159.github.io/realism-lab/pen/) put the projected pen **60.52 ms early** when the timing is recomputed after a 60° turn in perspective. Turning the board the other way makes it late.
+- Draw extra vertices **between** known pen positions where the curve cuts a corner. Check the screen-space gap including a dropped update. Keep the original clock for gameplay and sound. [Open the offline replay](../scripts/pen.html) and select **See the ink** to inspect one missing sample.
+- Shift the sample phase and inspect an extra point before fitting a motion law. [Four equal-time keys](https://github.com/dlcksghl159/realism-lab/tree/main/studies/pen-turns/) gave a perfect one-third fit to constant travel around the oval. Sixty samples exposed the mistake.

@@ -1,0 +1,82 @@
+row	draw	label	probe	other	prior	repeat	test
+W4.23	B18	Fix	C	I	.	.	Return from a map preview to the lobby list. Check that the old panel goes away.
+W4.24	B77	Fix	X	C	.	.	Affected spectator control named without a concrete fault.
+W4.31	B71	Fix	I	D	.	.	Reach the production cap and inspect which templates remain listed.
+W4.32	B20	Fix	X	.	.	.	Save generation. An earlier notification change provides context.
+W4.33	B61	Fix	I	.	.	.	Stop a repair before full health. Check that the bar follows the changed state.
+W4.36	B54	Fix	X	.	.	.	Backend initialization.
+W4.40	B74	Fix	X	.	.	.	Validation with no visible preview change specified.
+W4.42	B17	Fix	X	.	.	.	Editorial corrections.
+W4.44	B12	Fix	X	.	.	.	Connection delay.
+W4.45	B11	Fix	X	.	.	.	Lobby removal rule.
+W4.46	B28	Fix	X	.	.	.	Internal shutdown order.
+W4.47	B27	Fix	X	.	.	.	Synchronization.
+W4.48	B44	Fix	X	.	.	.	Networking event.
+W4.49	B79	Fix	X	.	.	.	Outside the reading scope. No details retained.
+W4.50	B9	Fix	X	.	.	.	Internal address parsing.
+W4.56	B3	Fix	X	.	.	.	Stability in diagnostics.
+W4.57	B58	Fix	X	.	.	.	Unspecified checks.
+W4.58	B31	Fix	X	.	.	.	Spawn placement logic.
+W4.59	B66	Fix	X	.	.	.	Ownership limits.
+W4.72	B23	Fix	X	B	.	.	Unit location may block construction by rule.
+W4.73	B39	Fix	M	N	.	.	Inspect a partially built gate for flicker.
+W4.74	B67	Fix	X	.	.	.	Simulation distance check.
+W4.75	B6	Fix	X	.	.	.	Processing cost.
+W4.76	B10	Fix	X	.	.	.	Automated targeting priorities.
+W4.77	B32	Fix	I	.	.	.	Watch for the save indicator during automatic recording.
+W4.78	B8	Fix	X	.	.	.	Startup and error handling.
+W4.79	B55	Fix	X	.	.	.	Unit behavior.
+W4.80	B36	Fix	X	.	.	.	Stability.
+W4.81	B72	Fix	E	.	.	.	Repeat one mouse pan across map sizes and camera speeds.
+W4.82	B5	Fix	X	I	.	.	Challenge metadata in a subsequent save. A visible title is plausible.
+W4.83	B26	Fix	X	.	.	.	Performance.
+W4.84	B29	Fix	X	.	.	.	Experience rules.
+W4.97	B38	Fix	M	P	.	.	Check shadows on industrial scenery.
+W4.98	B37	Fix	X	.	.	.	Debugger.
+W4.99	B25	Fix	M	P	.	.	Check shadows on debris and small buildings.
+W4.100	B81	Fix	L	X	.	.	Inspect objects crossing a clipping boundary. It could concern internal culling.
+W4.101	B13	Fix	M	N	.	.	Inspect the weapon joint on one vehicle for an unintended gap.
+W4.102	B24	Fix	M	.	.	.	Inspect a vehicle body for a visible join.
+W4.103	B30	Fix	M	P	.	.	Check the shadows of tower defenses.
+W4.104	B68	Fix	M	.	.	.	Inspect the gun mount seam.
+W4.137	B80	Fix	X	.	.	.	Campaign rules.
+W4.138	B42	Fix	X	.	.	.	Scripted unit groups.
+W4.139	B46	Fix	X	.	.	.	Scripted coordinates.
+W4.140	B75	Fix	X	.	.	.	AI resource choice.
+W4.141	B51	Fix	X	.	.	.	Unit replacement.
+W4.142	B49	Fix	X	.	.	.	Campaign production logic.
+W4.143	B53	Fix	X	.	.	.	Scripted unit production.
+W4.144	B64	Fix	X	.	.	.	Scripted landing location.
+W4.145	B14	Fix	X	.	.	.	Campaign targeting.
+W4.146	B33	Fix	X	.	.	.	Outcome at a time limit.
+W4.147	B63	Fix	X	.	.	.	Patrol routing.
+W4.148	B60	Fix	X	.	.	.	Patrol routing.
+W4.149	B62	Fix	X	.	.	.	Weapon behavior.
+W4.150	B59	Fix	X	.	.	.	Campaign reward.
+W4.157	B47	Fix	X	.	.	.	Map format support.
+W4.158	B15	Fix	X	.	.	.	Generated map constraints.
+W4.159	B40	Fix	G	.	.	.	Display replay controls alongside settings. Check for intersections.
+W4.160	B41	Fix	X	.	.	.	End condition.
+W4.161	B2	Fix	X	.	.	.	Host policy.
+W4.162	B16	Fix	X	.	.	.	Unit rules.
+W4.170	B19	Fix	X	.	.	.	Scripting internals.
+W4.171	B56	Fix	X	.	.	.	Synchronization.
+W4.172	B70	Fix	X	.	.	.	Internal scripting.
+W4.196	B7	Fix	X	.	.	.	Internal communications.
+W4.197	B35	Fix	X	.	.	.	Data processing.
+W4.198	B1	Fix	X	.	.	.	Stability on exit.
+W4.199	B4	Fix	X	.	.	.	Unspecified networking and lobby work.
+W4.214	B43	Fix	X	.	.	.	Performance.
+W4.215	B57	Fix	X	.	.	.	Build support.
+W4.216	B50	Fix	X	.	.	.	Stability.
+W4.217	B22	Fix	I	X	.	.	Remove a unit and inspect dependent interface state. A notification to code alone is possible.
+W4.218	B45	Fix	X	I	.	.	Transfer messages are mentioned without an observable failure.
+W4.219	B34	Fix	X	.	.	.	Internal allocation.
+W4.220	B78	Fix	L	N	.	.	Check the overlap of a plume and the foundation beneath it.
+W4.221	B52	Fix	X	M	.	.	Projection precision without a named visible error.
+W4.222	B21	Fix	L	X	.	.	Compare overlapping models for unstable drawing order. The change might be internal.
+W4.223	B76	Fix	X	.	.	.	Log formatting.
+W4.224	B48	Fix	X	C	.	.	Widget internals with no specific interaction.
+W4.225	B69	Fix	X	.	.	.	Checks with no visible message change stated.
+W4.226	B65	Fix	X	.	.	.	Internal lookup.
+W4.227	B73	Fix	M	X	.	.	Check the projected position of a raised tile against its surface.

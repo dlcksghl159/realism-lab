@@ -26,6 +26,15 @@ Start with a pseudo-locale for stress, including text expansion and marked edges
 
 If two views move from side by side to stacked on a phone, refer to stable labels such as A and B. Keep the comparison labels and settings unambiguous when a user swaps or isolates one side. Save a link to a nondefault moment, change language, reopen the link on another layout and check both the moment and the active side. [Try one frame of the wing study](https://dlcksghl159.github.io/realism-lab/reed/transfer.html#clock/82/b).
 
+## Give two choices opposite meanings
+
+Find two actions a player must tell apart. In [Signal Quay](https://dlcksghl159.github.io/realism-lab/quay/compare.html#en/24), the docks have two physical plates. A number on the left means a different destination from the same number on the right. Hold the caller, clock and camera still and swap only the requested dock. Capture the actual rendered calls.
+
+- If the two images are identical, the call alone cannot disambiguate the actions. If they differ, **match both to their signs**. In [54 cases](https://github.com/dlcksghl159/realism-lab/tree/main/studies/bidi-hud/) automatic direction on a whole ID kept every pair distinct but exchanged both meanings in 36 cases.
+- Keep stable IDs for commands. Set the message direction for its language. For fixed physical slots, isolate each slot’s contents, then group the slots in their specified order. In HTML use nested `<bdi>` elements. Leave prose order to translators.
+- [Move the camera](https://dlcksghl159.github.io/realism-lab/quay/#en/2/map/sign). Recheck the requested ID against both controls when their projected order reverses. Test focus order and the spoken prompt with a fluent reviewer.
+- [Cross a minute](https://dlcksghl159.github.io/realism-lab/quay/clock.html#en/61/1/ar). With Arabic-Indic digits, spaces around a separator can move minutes into the seconds slot. Exercise 61, 60, 59 and 58 with asymmetric values. Try padding for visual space.
+
 ## Run the return trip
 
 1. Open the shop, change quantity, sort it and open the confirmation. Switch language in place if supported. Otherwise save the selection and relaunch. Record the logical item and focused control before and after.

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="612" viewBox="0 0 1120 612" role="img" aria-labelledby="name desc">
+<title id="name">The same gap in pixels gives three angles</title>
+<desc id="desc">At the same spacing, the left, right and vertical centers make different angles. Looking left of the beacon makes the row radial. Looking above makes the stack radial.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="1120" height="612" rx="0" fill="#f1f5f5"/>
+  <text x="28" y="48" font-size="35" fill="#142945" text-anchor="start" font-weight="bold">The same gap in pixels gives three angles</text>
+  <text x="29" y="83" font-size="21" fill="#3c5470" text-anchor="start" font-weight="normal">Neighbors stay 44 px from the beacon, center to center. Each disk is 40 px wide.</text>
+  <rect x="24" y="109" width="524" height="438" rx="15" fill="#0d213b"/>
+  <rect x="512" y="109" width="36" height="438" rx="0" fill="#2c4768"/>
+  <rect x="512" y="109" width="1.7" height="438" rx="0" fill="#b5c8e3"/>
+  <g transform="translate(524 325) rotate(90)">
+  <text x="0" y="0" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="normal">24 px inset</text>
+  </g>
+  <text x="50" y="160" font-size="31" fill="#ffffff" text-anchor="start" font-weight="bold">Row</text>
+  <path d="M 124.578 426 L 416 426" fill="none" stroke="#5d8f98" stroke-width="2" stroke-dasharray="7 7"/>
+  <circle cx="124.578" cy="426" r="21" fill="#83edc8"/>
+  <text x="124.578" y="433" font-size="21" fill="#0d213b" text-anchor="middle" font-weight="bold">A</text>
+  <text x="52" y="219" font-size="21" fill="#83edc8" text-anchor="start" font-weight="bold">A</text>
+  <text x="89" y="219" font-size="22" fill="#ffffff" text-anchor="start" font-weight="normal">Radial</text>
+  <path d="M 416 149.153 L 416 426" fill="none" stroke="#5d8f98" stroke-width="2" stroke-dasharray="7 7"/>
+  <circle cx="416" cy="149.153" r="21" fill="#83edc8"/>
+  <text x="416" y="156.153" font-size="21" fill="#0d213b" text-anchor="middle" font-weight="bold">B</text>
+  <text x="52" y="258" font-size="21" fill="#83edc8" text-anchor="start" font-weight="bold">B</text>
+  <text x="89" y="258" font-size="22" fill="#ffffff" text-anchor="start" font-weight="normal">Tangential</text>
+  <g transform="translate(350 426) scale(-1 1)">
+  <circle cx="0" cy="0" r="30" fill="#aed8fc"/>
+  <circle cx="0" cy="0" r="25" fill="#d8ecfd"/>
+  <path d="M -17 -6 H 0 V -16 L 19 0 L 0 16 V 6 H -17 Z" fill="#0d213b"/>
+  </g>
+  <g transform="translate(416 426) scale(1 1)">
+  <circle cx="0" cy="0" r="30" fill="#ffb451"/>
+  <circle cx="0" cy="0" r="25" fill="#ffd57c"/>
+  <path d="M -17 -6 H 0 V -16 L 19 0 L 0 16 V 6 H -17 Z" fill="#0d213b"/>
+  </g>
+  <g transform="translate(482 426) scale(-1 1)">
+  <circle cx="0" cy="0" r="30" fill="#aed8fc"/>
+  <circle cx="0" cy="0" r="25" fill="#d8ecfd"/>
+  <path d="M -17 -6 H 0 V -16 L 19 0 L 0 16 V 6 H -17 Z" fill="#0d213b"/>
+  </g>
+  <rect x="350" y="481" width="132" height="2" rx="0" fill="#b6c8dc"/>
+  <rect x="349" y="475" width="2" height="14" rx="0" fill="#ffffff"/>
+  <rect x="415" y="475" width="2" height="14" rx="0" fill="#ffffff"/>
+  <rect x="481" y="475" width="2" height="14" rx="0" fill="#ffffff"/>
+  <text x="383" y="515" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">2.013°</text>
+  <text x="449" y="515" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">1.934°</text>
+  <rect x="572" y="109" width="524" height="438" rx="15" fill="#0d213b"/>
+  <rect x="1060" y="109" width="36" height="438" rx="0" fill="#2c4768"/>
+  <rect x="1060" y="109" width="1.7" height="438" rx="0" fill="#b5c8e3"/>
+  <g transform="translate(1072 325) rotate(90)">
+  <text x="0" y="0" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="normal">24 px inset</text>
+  </g>
+  <text x="598" y="160" font-size="31" fill="#ffffff" text-anchor="start" font-weight="bold">Stack</text>
+  <path d="M 672.578 426 L 964 426" fill="none" stroke="#5d8f98" stroke-width="2" stroke-dasharray="7 7"/>
+  <circle cx="672.578" cy="426" r="21" fill="#83edc8"/>
+  <text x="672.578" y="433" font-size="21" fill="#0d213b" text-anchor="middle" font-weight="bold">A</text>
+  <text x="600" y="219" font-size="21" fill="#83edc8" text-anchor="start" font-weight="bold">A</text>
+  <text x="637" y="219" font-size="22" fill="#ffffff" text-anchor="start" font-weight="normal">Tangential</text>
+  <path d="M 964 149.153 L 964 426" fill="none" stroke="#5d8f98" stroke-width="2" stroke-dasharray="7 7"/>
+  <circle cx="964" cy="149.153" r="21" fill="#83edc8"/>
+  <text x="964" y="156.153" font-size="21" fill="#0d213b" text-anchor="middle" font-weight="bold">B</text>
+  <text x="600" y="258" font-size="21" fill="#83edc8" text-anchor="start" font-weight="bold">B</text>
+  <text x="637" y="258" font-size="22" fill="#ffffff" text-anchor="start" font-weight="normal">Radial</text>
+  <g transform="translate(964 360) scale(-1 1)">
+  <circle cx="0" cy="0" r="30" fill="#aed8fc"/>
+  <circle cx="0" cy="0" r="25" fill="#d8ecfd"/>
+  <path d="M -17 -6 H 0 V -16 L 19 0 L 0 16 V 6 H -17 Z" fill="#0d213b"/>
+  </g>
+  <g transform="translate(964 426) scale(1 1)">
+  <circle cx="0" cy="0" r="30" fill="#ffb451"/>
+  <circle cx="0" cy="0" r="25" fill="#ffd57c"/>
+  <path d="M -17 -6 H 0 V -16 L 19 0 L 0 16 V 6 H -17 Z" fill="#0d213b"/>
+  </g>
+  <g transform="translate(964 492) scale(-1 1)">
+  <circle cx="0" cy="0" r="30" fill="#aed8fc"/>
+  <circle cx="0" cy="0" r="25" fill="#d8ecfd"/>
+  <path d="M -17 -6 H 0 V -16 L 19 0 L 0 16 V 6 H -17 Z" fill="#0d213b"/>
+  </g>
+  <rect x="909" y="360" width="2" height="132" rx="0" fill="#b6c8dc"/>
+  <rect x="903" y="359" width="14" height="2" rx="0" fill="#ffffff"/>
+  <rect x="903" y="425" width="14" height="2" rx="0" fill="#ffffff"/>
+  <rect x="903" y="491" width="14" height="2" rx="0" fill="#ffffff"/>
+  <text x="894" y="400" font-size="19" fill="#ffffff" text-anchor="end" font-weight="bold">2.275°</text>
+  <text x="894" y="466" font-size="19" fill="#ffffff" text-anchor="end" font-weight="bold">2.275°</text>
+  <text x="28" y="586" font-size="20" fill="#3c5470" text-anchor="start" font-weight="normal">A and B are possible look points, each 9.462° from the beacon at the 480 mm seat.</text>
+</g>
+</svg>

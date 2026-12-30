@@ -1,0 +1,61 @@
+row	draw	label	probe	other	prior	repeat	test
+R4.3	Q50	Improved	X	.	3	.	Additional construction parts.
+R4.4	Q25	Improved	X	.	4	.	New track pieces.
+R4.5	Q1	Improved	G	.	5	.	Widen a ride statistics panel and inspect the usable width.
+R4.6	Q18	Improved	J	.	6	.	Identify folders from their symbols in the file picker.
+R4.7	Q46	Improved	D	.	7	.	Type a file name in a save dialog and check the accepted input.
+R4.8	Q8	Improved	M	X	8	.	Check water and track graphics without optional legacy content. It may concern availability alone.
+R4.9	Q23	Improved	X	.	.	.	Translation revision.
+R4.10	Q48	Change	X	.	9	.	Object count limit.
+R4.11	Q47	Fix	X	.	10	.	A vehicle falls after being placed on a lift. No separate drawing fault.
+R4.12	Q19	Fix	O	.	.	.	Track the count of vocal cues through a long descent.
+R4.13	Q33	Fix	H	X	11	.	Send a formatted line to the game console and inspect the substitutions.
+R4.14	Q5	Fix	X	.	.	.	Tree distribution in a generator.
+R4.15	Q10	Fix	H	X	12	.	Print a monetary amount in the game console and inspect its formatting. The console may be treated as tooling.
+R4.16	Q38	Fix	H	X	13	.	Inspect text printed after assigning a console value. The precise formatting error is unclear.
+R4.17	Q15	Fix	N	P	14	.	Move an accessorized guest and inspect what remains after it leaves. Uncleared frame pixels are another reading.
+R4.18	Q52	Fix	M	N	16	.	Place a new vehicle while paused. Check whether its image appears before a simulation step.
+R4.19	Q31	Fix	X	C	.	.	The generator returns to a different panel after an image choice. It is an editing tool.
+R4.20	Q60	Fix	X	M	.	.	Water tint in a vehicle thumbnail. The probe checks the map object.
+R4.21	Q13	Fix	X	M	.	.	The same distinction between a preview image and a scene applies to a boat.
+R4.22	Q22	Fix	X	M	.	.	Another water tint problem confined to a preview.
+R4.23	Q36	Fix	X	M	.	.	Another train preview with the wrong water appearance.
+R5.3	Q45	Feature	X	.	.	.	Costume extensibility.
+R5.4	Q58	Feature	X	.	.	.	Additional geometry options.
+R5.5	Q16	Improved	X	.	.	.	Construction rule.
+R5.6	Q43	Improved	D	I	.	.	Browse the costume list and check its ordering.
+R5.7	Q39	Improved	I	F	.	.	Display file sizes in the browser and compare them with the files.
+R5.8	Q37	Improved	X	.	.	.	Command-line asset conversion.
+R5.9	Q55	Improved	G	D	.	.	Inspect the arrangement of columns and dividers in a part chooser.
+R5.10	Q54	Improved	E	C	.	.	Rotate by the optional toolbar command and check the turn direction.
+R5.11	Q28	Change	X	.	.	.	More available costumes.
+R5.12	Q24	Fix	I	X	.	.	Ask the game console for a location and compare the returned values with the scene.
+R5.13	Q12	Fix	N	M	.	.	Inspect car orientation on the opening frames of a descending roll.
+R5.14	Q41	Fix	X	I	.	.	A timing statistic is written to a file. No displayed incorrect value is stated.
+R5.15	Q57	Fix	X	I	.	.	Refund amount at altitude. The note does not mention a separate preview.
+R5.16	Q29	Fix	K	.	.	.	Raise a path tile with both construction tools open and count the guide planes.
+R5.17	Q34	Fix	X	.	.	.	Brake behavior.
+R5.18	Q9	Fix	X	.	.	.	Extension data and guest behavior.
+R5.19	Q42	Fix	G	X	.	.	Inspect button alignment in the design installer. It could count as tooling.
+R5.20	Q59	Fix	X	.	.	.	Whether a track configuration is allowed is a construction rule.
+W4.3	Q3	Change	X	.	.	.	Repair radius in simulation.
+W4.4	Q56	Remove	X	.	.	.	Experimental rule removed.
+W4.5	Q53	Fix	X	.	.	.	Transport unloading with no concrete player interaction identified.
+W4.7	Q6	Fix	X	.	.	.	Damage rule.
+W4.9	Q17	Fix	X	I	.	.	Chat state bookkeeping. A player-visible mismatch is unspecified.
+W4.10	Q51	Fix	I	.	.	.	Inspect the strategy panel as concealed names become available.
+W4.11	Q40	Fix	X	.	.	.	Damage rule.
+W4.13	Q2	Fix	X	.	.	.	Internal concurrency.
+W4.15	Q14	Add	X	.	.	.	Extension data.
+W4.17	Q4	Change	X	.	.	.	General localization work.
+W4.19	Q49	Other	X	.	.	.	Documentation generation.
+W5.3	Q21	Fix	X	.	.	.	Unsupported graphics drivers.
+W5.4	Q32	Fix	X	.	.	.	Reloading local modifications at session exit.
+W5.5	Q20	Fix	X	.	.	.	Initialization timing.
+W5.7	Q26	Fix	X	.	.	.	Campaign coordinate generation.
+W5.9	Q30	Add	X	F	.	.	Host configuration with no player-facing control described.
+W5.10	Q27	Add	I	X	.	.	Check that participants can read the host configuration. Backend transfer alone is possible.
+W5.11	Q7	Fix	X	.	.	.	Outside the reading scope. No details retained.
+W5.12	Q11	Fix	X	I	.	.	The readiness rule and warning are grouped. A wrong displayed status is possible.
+W5.14	Q44	Fix	X	.	.	.	Internal connection cleanup.
+W5.16	Q35	Change	X	.	.	.	Translation work.

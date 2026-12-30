@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="915" viewBox="0 0 1200 915" role="img" aria-labelledby="title desc">
+<title id="title">Where the tap changes the command</title>
+<desc id="desc">Each square tests all 65,536 pairs of texture levels against a tap of 48 low and 16 high. Max leaves the pair unchanged in 49,920 cases. Clipping reverses the larger increment in 3,960. Allocation never reverses it but can reduce or erase it.</desc>
+<rect x="0" y="0" width="1200" height="915" rx="0" fill="#F5F1E8" stroke="none" stroke-width="1"/>
+<circle cx="56" cy="48" r="9" fill="#172937" stroke="none" stroke-width="1"/>
+<circle cx="56" cy="48" r="3.5" fill="#8AE2CB" stroke="none" stroke-width="1"/>
+<text x="78" y="54" text-anchor="start" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#087469">02   /   CHANNEL MIXING</text>
+<text x="44" y="112" text-anchor="start" font-size="43" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">Which channel gained more?</text>
+<text x="46" y="154" text-anchor="start" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Add a tap of 48 low, 16 high. Compare each command with the same texture alone.</text>
+<rect x="48" y="188" width="21" height="21" rx="4" fill="#087469" stroke="none" stroke-width="1"/>
+<text x="80" y="205" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#172937">Exact tap</text>
+<rect x="224" y="188" width="21" height="21" rx="4" fill="#43586B" stroke="none" stroke-width="1"/>
+<text x="256" y="205" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#172937">No change</text>
+<rect x="413" y="188" width="21" height="21" rx="4" fill="#D95435" stroke="none" stroke-width="1"/>
+<text x="445" y="205" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#172937">High gained more</text>
+<rect x="677" y="188" width="21" height="21" rx="4" fill="#9E82C2" stroke="none" stroke-width="1"/>
+<text x="709" y="205" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#172937">Tied above zero</text>
+<rect x="929" y="188" width="21" height="21" rx="4" fill="#ECB64C" stroke="none" stroke-width="1"/>
+<text x="961" y="205" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#172937">Low still leads</text>
+<rect x="37" y="242" width="366" height="543" rx="22" fill="#FFFEF8" stroke="none" stroke-width="1"/>
+<text x="220" y="288" text-anchor="middle" font-size="25" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">Maximum</text>
+<g transform="translate(98 313)" shape-rendering="crispEdges">
+<path d="M0 255h1v1h-1Z" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill="#087469"/>
+<path d="M48 0h208v240h-208Z" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill="#43586B"/>
+<path d="M33 255h223v1h-223ZM34 254h222v1h-222ZM35 253h221v1h-221ZM36 252h220v1h-220ZM37 251h219v1h-219ZM38 250h218v1h-218ZM39 249h217v1h-217ZM40 248h216v1h-216ZM41 247h215v1h-215ZM42 246h214v1h-214ZM43 245h213v1h-213ZM44 244h212v1h-212ZM45 243h211v1h-211ZM46 242h210v1h-210ZM47 241h209v1h-209ZM48 240h208v1h-208Z" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill="#D95435"/>
+<path d="M32 255h1v1h-1ZM33 254h1v1h-1ZM34 253h1v1h-1ZM35 252h1v1h-1ZM36 251h1v1h-1ZM37 250h1v1h-1ZM38 249h1v1h-1ZM39 248h1v1h-1ZM40 247h1v1h-1ZM41 246h1v1h-1ZM42 245h1v1h-1ZM43 244h1v1h-1ZM44 243h1v1h-1ZM45 242h1v1h-1ZM46 241h1v1h-1ZM47 240h1v1h-1Z" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill="#9E82C2"/>
+<path d="M1 255h31v1h-31ZM0 254h33v1h-33ZM0 253h34v1h-34ZM0 252h35v1h-35ZM0 251h36v1h-36ZM0 250h37v1h-37ZM0 249h38v1h-38ZM0 248h39v1h-39ZM0 247h40v1h-40ZM0 246h41v1h-41ZM0 245h42v1h-42ZM0 244h43v1h-43ZM0 243h44v1h-44ZM0 242h45v1h-45ZM0 241h46v1h-46ZM0 240h47v1h-47ZM0 0h48v240h-48Z" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill="#ECB64C"/>
+</g>
+<rect x="97" y="312" width="258" height="258" rx="0" fill="none" stroke="#172937" stroke-width="1"/>
+<text x="91" y="318" text-anchor="end" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">255</text>
+<text x="90" y="574" text-anchor="end" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">0</text>
+<text x="355" y="593" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">255</text>
+<text x="98" y="593" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">0</text>
+<text x="226" y="593" text-anchor="middle" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#526370">Low</text>
+<g transform="translate(77 441) rotate(-90)">
+<text x="0" y="0" text-anchor="middle" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#526370">High</text>
+</g>
+<circle cx="349.5" cy="456.5" r="9" fill="none" stroke="#172937" stroke-width="2.3"/>
+<circle cx="349.5" cy="456.5" r="6" fill="none" stroke="#FFFEF8" stroke-width="2.3"/>
+<path d="M67 614h306" stroke="#C9D1CF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="72" y="635" width="16" height="16" rx="3" fill="#087469" stroke="none" stroke-width="1"/>
+<text x="102" y="649" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Exact</text>
+<text x="369" y="649" text-anchor="end" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">1</text>
+<rect x="72" y="669" width="16" height="16" rx="3" fill="#43586B" stroke="none" stroke-width="1"/>
+<text x="102" y="683" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">No change</text>
+<text x="369" y="683" text-anchor="end" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">49,920</text>
+<rect x="72" y="703" width="16" height="16" rx="3" fill="#D95435" stroke="none" stroke-width="1"/>
+<text x="102" y="717" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Reversed lead</text>
+<text x="369" y="717" text-anchor="end" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">3,448</text>
+<circle cx="80" cy="753" r="8" fill="none" stroke="#172937" stroke-width="2.5"/>
+<text x="102" y="759" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">At the ring</text>
+<text x="369" y="759" text-anchor="end" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">0, 0</text>
+<rect x="417" y="242" width="366" height="543" rx="22" fill="#FFFEF8" stroke="none" stroke-width="1"/>
+<text x="600" y="288" text-anchor="middle" font-size="25" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">Add and clip</text>
+<g transform="translate(478 313)" shape-rendering="crispEdges">
+<path d="M0 16h208v240h-208Z" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill="#087469"/>
+<path d="M255 0h1v1h-1Z" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill="#43586B"/>
+<path d="M240 16h16v240h-16ZM241 15h15v1h-15ZM242 14h14v1h-14ZM243 13h13v1h-13ZM244 12h12v1h-12ZM245 11h11v1h-11ZM246 10h10v1h-10ZM247 9h9v1h-9ZM248 8h8v1h-8ZM249 7h7v1h-7ZM250 6h6v1h-6ZM251 5h5v1h-5ZM252 4h4v1h-4ZM253 3h3v1h-3ZM254 2h2v1h-2ZM255 1h1v1h-1Z" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill="#D95435"/>
+<path d="M239 16h1v240h-1ZM240 15h1v1h-1ZM241 14h1v1h-1ZM242 13h1v1h-1ZM243 12h1v1h-1ZM244 11h1v1h-1ZM245 10h1v1h-1ZM246 9h1v1h-1ZM247 8h1v1h-1ZM248 7h1v1h-1ZM249 6h1v1h-1ZM250 5h1v1h-1ZM251 4h1v1h-1ZM252 3h1v1h-1ZM253 2h1v1h-1ZM254 1h1v1h-1Z" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill="#9E82C2"/>
+<path d="M208 16h31v240h-31ZM0 15h240v1h-240ZM0 14h241v1h-241ZM0 13h242v1h-242ZM0 12h243v1h-243ZM0 11h244v1h-244ZM0 10h245v1h-245ZM0 9h246v1h-246ZM0 8h247v1h-247ZM0 7h248v1h-248ZM0 6h249v1h-249ZM0 5h250v1h-250ZM0 4h251v1h-251ZM0 3h252v1h-252ZM0 2h253v1h-253ZM0 1h254v1h-254ZM0 0h255v1h-255Z" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill="#ECB64C"/>
+</g>
+<rect x="477" y="312" width="258" height="258" rx="0" fill="none" stroke="#172937" stroke-width="1"/>
+<text x="471" y="318" text-anchor="end" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">255</text>
+<text x="470" y="574" text-anchor="end" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">0</text>
+<text x="735" y="593" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">255</text>
+<text x="478" y="593" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">0</text>
+<text x="606" y="593" text-anchor="middle" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#526370">Low</text>
+<g transform="translate(457 441) rotate(-90)">
+<text x="0" y="0" text-anchor="middle" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#526370">High</text>
+</g>
+<circle cx="729.5" cy="456.5" r="9" fill="none" stroke="#172937" stroke-width="2.3"/>
+<circle cx="729.5" cy="456.5" r="6" fill="none" stroke="#FFFEF8" stroke-width="2.3"/>
+<path d="M447 614h306" stroke="#C9D1CF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="452" y="635" width="16" height="16" rx="3" fill="#087469" stroke="none" stroke-width="1"/>
+<text x="482" y="649" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Exact</text>
+<text x="749" y="649" text-anchor="end" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">49,920</text>
+<rect x="452" y="669" width="16" height="16" rx="3" fill="#43586B" stroke="none" stroke-width="1"/>
+<text x="482" y="683" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">No change</text>
+<text x="749" y="683" text-anchor="end" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">1</text>
+<rect x="452" y="703" width="16" height="16" rx="3" fill="#D95435" stroke="none" stroke-width="1"/>
+<text x="482" y="717" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Reversed lead</text>
+<text x="749" y="717" text-anchor="end" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">3,960</text>
+<circle cx="460" cy="753" r="8" fill="none" stroke="#172937" stroke-width="2.5"/>
+<text x="482" y="759" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">At the ring</text>
+<text x="749" y="759" text-anchor="end" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">4, 16</text>
+<rect x="797" y="242" width="366" height="543" rx="22" fill="#FFFEF8" stroke="none" stroke-width="1"/>
+<text x="980" y="288" text-anchor="middle" font-size="25" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">Allocate</text>
+<g transform="translate(858 313)" shape-rendering="crispEdges">
+<path d="M0 64h208v192h-208Z" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill="#087469"/>
+<path d="M255 0h1v256h-1Z" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill="#43586B"/>
+<path d="M208 64h47v192h-47ZM0 0h255v64h-255Z" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill="#ECB64C"/>
+</g>
+<rect x="857" y="312" width="258" height="258" rx="0" fill="none" stroke="#172937" stroke-width="1"/>
+<text x="851" y="318" text-anchor="end" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">255</text>
+<text x="850" y="574" text-anchor="end" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">0</text>
+<text x="1115" y="593" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">255</text>
+<text x="858" y="593" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">0</text>
+<text x="986" y="593" text-anchor="middle" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#526370">Low</text>
+<g transform="translate(837 441) rotate(-90)">
+<text x="0" y="0" text-anchor="middle" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#526370">High</text>
+</g>
+<circle cx="1109.5" cy="456.5" r="9" fill="none" stroke="#172937" stroke-width="2.3"/>
+<circle cx="1109.5" cy="456.5" r="6" fill="none" stroke="#FFFEF8" stroke-width="2.3"/>
+<path d="M827 614h306" stroke="#C9D1CF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="832" y="635" width="16" height="16" rx="3" fill="#087469" stroke="none" stroke-width="1"/>
+<text x="862" y="649" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Exact</text>
+<text x="1129" y="649" text-anchor="end" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">39,936</text>
+<rect x="832" y="669" width="16" height="16" rx="3" fill="#43586B" stroke="none" stroke-width="1"/>
+<text x="862" y="683" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">No change</text>
+<text x="1129" y="683" text-anchor="end" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">256</text>
+<rect x="832" y="703" width="16" height="16" rx="3" fill="#D95435" stroke="none" stroke-width="1"/>
+<text x="862" y="717" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Reversed lead</text>
+<text x="1129" y="717" text-anchor="end" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">0</text>
+<circle cx="840" cy="753" r="8" fill="none" stroke="#172937" stroke-width="2.5"/>
+<text x="862" y="759" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">At the ring</text>
+<text x="1129" y="759" text-anchor="end" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">4, 3</text>
+<text x="47" y="836" text-anchor="start" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">The ring marks a texture of 251 low, 112 high. Read the increase on each channel.</text>
+<text x="47" y="873" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Every square covers all 65,536 texture pairs. A one-level lead is a mathematical distinction.</text>
+</svg>

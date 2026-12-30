@@ -1,0 +1,49 @@
+/* These are also the frozen test cards. Keep text in normal inline flow. */
+.call {
+  width: 320px;
+  height: 48px;
+  padding: 0;
+  margin: 0;
+  color: #81a6af;
+  background: #102c36;
+  font: normal 20px/48px Arial, sans-serif;
+  white-space: pre;
+  text-align: center;
+}
+.call .caller { color: #a4e2d7 }
+.call .code { color: #ffda87 }
+.call .clock { color: #d5e4ed }
+/* The plaques place the two real buttons in projected space. Each of
+   their three pieces has its own physical coordinate. */
+.dock {
+  position: absolute;
+  background: #ffda87;
+  color: #142d36;
+  border: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  direction: ltr;
+  box-shadow: inset 0 0 0 .065em #ffecc1, inset 0 -.13em 0 #ebaa56;
+}
+.dock::before, .dock::after {
+  content: "";
+  position: absolute;
+  top: 12%;
+  bottom: 16%;
+  width: 1px;
+  background: #a97735;
+}
+.dock::before { left: 40% }
+.dock::after { right: 40% }
+.dock span { position: absolute; top: 48%; transform: translate(-50%, -50%); white-space: nowrap }
+.dock .left { left: 22% }
+.dock .join { left: 50% }
+.dock .right { left: 78% }
+.dock:hover, .dock:focus-visible { outline: 3px solid #fff; outline-offset: 3px }
+.timer {
+  color: #ffe0a0; background: #102c36; width: 320px; height: 64px;
+  text-align: center; white-space: pre; font: normal 32px/64px Arial, sans-serif;
+}
+.timer .punct { color: #a4e2d7 }

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="829" viewBox="0 0 1200 829" role="img" aria-labelledby="title desc">
+<title id="title">One stall changes which duration costs less</title>
+<desc id="desc">A brush ends at 58 milliseconds. The next application update is at 96. In the gap a short deadline drops the texture and a long deadline extends the brush. The choice with less absolute level error flips when the texture changes.</desc>
+<rect x="0" y="0" width="1200" height="829" rx="0" fill="#F5F1E8" stroke="none" stroke-width="1"/>
+<circle cx="56" cy="48" r="9" fill="#172937" stroke="none" stroke-width="1"/>
+<circle cx="56" cy="48" r="3.5" fill="#8AE2CB" stroke="none" stroke-width="1"/>
+<text x="78" y="54" text-anchor="start" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#087469">03   /   A MISSED UPDATE</text>
+<text x="44" y="112" text-anchor="start" font-size="43" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">What stays on until the writer returns?</text>
+<text x="46" y="154" text-anchor="start" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">The joystick still receives service every millisecond. The application misses its release update.</text>
+<rect x="37" y="187" width="1126" height="345" rx="21" fill="#FFFEF8" stroke="none" stroke-width="1"/>
+<path d="M292 235V496" stroke="#C9D1CF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+<text x="292" y="222" text-anchor="middle" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#526370">40 ms</text>
+<path d="M490 235V496" stroke="#C9D1CF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+<text x="490" y="222" text-anchor="middle" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#526370">58 ms</text>
+<path d="M908 235V496" stroke="#C9D1CF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+<text x="908" y="222" text-anchor="middle" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#526370">96 ms</text>
+<path d="M1128 235V496" stroke="#C9D1CF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+<text x="1128" y="222" text-anchor="middle" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#526370">116 ms</text>
+<path d="M490 485v10H908v-10" stroke="#B44126" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="699.0" y="520" text-anchor="middle" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#B44126">38 ms to restore the texture</text>
+<text x="67" y="273" text-anchor="start" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">Target</text>
+<text x="67" y="297" text-anchor="start" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Light texture</text>
+<rect x="292" y="251" width="198" height="57" rx="0" fill="#172937" stroke="none" stroke-width="1"/>
+<text x="391.0" y="287" text-anchor="middle" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#FFFEF8">28, 56</text>
+<rect x="490" y="251" width="638" height="57" rx="0" fill="#087469" stroke="none" stroke-width="1"/>
+<text x="809.0" y="287" text-anchor="middle" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#FFFEF8">12, 8</text>
+<text x="67" y="354" text-anchor="start" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">Short</text>
+<text x="67" y="378" text-anchor="start" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Stop at 58 ms</text>
+<rect x="292" y="332" width="198" height="57" rx="0" fill="#172937" stroke="none" stroke-width="1"/>
+<text x="391.0" y="368" text-anchor="middle" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#FFFEF8">28, 56</text>
+<rect x="490" y="332" width="418" height="57" rx="0" fill="#FFDCD0" stroke="none" stroke-width="1"/>
+<text x="699.0" y="368" text-anchor="middle" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#B44126">0, 0</text>
+<rect x="908" y="332" width="220" height="57" rx="0" fill="#087469" stroke="none" stroke-width="1"/>
+<text x="1018.0" y="368" text-anchor="middle" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#FFFEF8">12, 8</text>
+<text x="67" y="435" text-anchor="start" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">Long</text>
+<text x="67" y="459" text-anchor="start" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Hold the sum</text>
+<rect x="292" y="413" width="616" height="57" rx="0" fill="#172937" stroke="none" stroke-width="1"/>
+<text x="600.0" y="449" text-anchor="middle" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#FFFEF8">28, 56</text>
+<rect x="908" y="413" width="220" height="57" rx="0" fill="#087469" stroke="none" stroke-width="1"/>
+<text x="1018.0" y="449" text-anchor="middle" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#FFFEF8">12, 8</text>
+<path d="M490 419v45" stroke="#FFFEF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+<text x="47" y="575" text-anchor="start" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">Absolute error over the gap</text>
+<text x="1155" y="575" text-anchor="end" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="400" fill="#526370">Sum of both channels in level × ms</text>
+<rect x="37" y="596" width="555" height="202" rx="21" fill="#FFFEF8" stroke="none" stroke-width="1"/>
+<text x="63" y="639" text-anchor="start" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">Light texture   (12, 8)</text>
+<text x="65" y="687" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#526370">Short</text>
+<rect x="140" y="664" width="335" height="32" rx="4" fill="#EAEFEA" stroke="none" stroke-width="1"/>
+<rect x="140" y="664" width="25.46" height="32" rx="4" fill="#087469" stroke="none" stroke-width="1"/>
+<text x="559" y="688" text-anchor="end" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#087469">760</text>
+<text x="65" y="738" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#526370">Long</text>
+<rect x="140" y="715" width="335" height="32" rx="4" fill="#EAEFEA" stroke="none" stroke-width="1"/>
+<rect x="140" y="715" width="81.47" height="32" rx="4" fill="#43586B" stroke="none" stroke-width="1"/>
+<text x="559" y="739" text-anchor="end" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#43586B">2,432</text>
+<rect x="608" y="596" width="555" height="202" rx="21" fill="#FFFEF8" stroke="none" stroke-width="1"/>
+<text x="634" y="639" text-anchor="start" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#172937">Rolling texture   (144, 96)</text>
+<text x="636" y="687" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#526370">Short</text>
+<rect x="711" y="664" width="335" height="32" rx="4" fill="#EAEFEA" stroke="none" stroke-width="1"/>
+<rect x="711" y="664" width="305.52" height="32" rx="4" fill="#43586B" stroke="none" stroke-width="1"/>
+<text x="1130" y="688" text-anchor="end" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#43586B">9,120</text>
+<text x="636" y="738" text-anchor="start" font-size="19" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#526370">Long</text>
+<rect x="711" y="715" width="335" height="32" rx="4" fill="#EAEFEA" stroke="none" stroke-width="1"/>
+<rect x="711" y="715" width="81.47" height="32" rx="4" fill="#087469" stroke="none" stroke-width="1"/>
+<text x="1130" y="739" text-anchor="end" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#087469">2,432</text>
+</svg>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal Quay · Two signs, one call</title>
+  <link rel="stylesheet" href="quay.css">
+  <link rel="stylesheet" href="fixtures.css">
+</head>
+<body>
+  <main class="lab">
+    <div class="mast">
+      <div>
+        <span class="kicker">A game interface experiment</span>
+        <h1>Signal Quay</h1>
+      </div>
+      <div class="switch" aria-label="Camera" role="group">
+        <button type="button" id="map" aria-pressed="false">Map</button>
+        <button type="button" id="view" aria-pressed="true">Approach</button>
+      </div>
+    </div>
+    <p class="intro">Choose the dock whose plates match the middle of the call, from left to right.</p>
+    <div id="frame">
+      <div id="signal"></div>
+      <div id="room" role="region" tabindex="0" aria-label="View of the two docks">
+        <div id="stage">
+          <div id="sea" aria-hidden="true"></div>
+          <div id="docks"></div>
+        </div>
+      </div>
+    </div>
+    <button id="enlarge" type="button" aria-pressed="false">Show at full size</button>
+    <div class="rail">
+      <button id="back" type="button">Back</button>
+      <label class="progress"><span id="count">Step 1 of 12</span>
+        <input id="tick" type="range" min="1" max="12" value="1" step="1" aria-label="Approach step">
+      </label>
+      <button id="next" type="button">Next</button>
+    </div>
+    <div class="desk">
+      <div>
+        <label for="method" class="kicker">How to display the call</label>
+        <select id="method"></select>
+        <p id="notice" role="status"></p>
+      </div>
+      <div id="review">
+        <div class="kicker">Both requests at this instant</div>
+        <div class="examples">
+          <span>Mark on left</span><div id="markRow"></div>
+          <span>Number on left</span><div id="numRow"></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Each call gives the sender, dock and seconds remaining. Some displays make the two requests look identical. Try changing the method at a fixed step, then switch cameras. The queue setting treats the pair as successive steps in the interface direction.</p>
+    <p class="note"><a href="compare.html">Compare all six methods while the clock stands still</a></p>
+    <p class="note"><a href="clock.html">Try a countdown with spaces around its colon</a></p>
+    <p class="note">The names and marks are synthetic test strings. This is an English tool for inspecting text layout, with no fluency or player testing.</p>
+  </main>
+  <script src="calls.js"></script>
+  <script src="scene.js"></script>
+  <script src="lab.js"></script>
+</body>
+</html>
