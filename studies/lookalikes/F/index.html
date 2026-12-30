@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lantern Run</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: #0c1e28;
+      color: #fff2d7;
+      font-family: "Segoe UI", sans-serif;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+    }
+    main { width: min(1120px, 96vw, calc((100svh - 166px) * 1.723)); min-width: min(620px, 92vw) }
+    header, nav, button { display: flex; align-items: center }
+    header { gap: 14px; margin-bottom: 16px }
+    svg { width: 36px; color: #ffb067 }
+    h1 { font: italic bold 36px/1 Georgia, serif; margin: 0; letter-spacing: -1.6px }
+    p { margin: 0 0 0 auto; font-size: 16px; color: #d6e1d8 }
+    canvas { display: block; width: 100%; border-radius: 16px }
+    nav { flex-wrap: wrap; gap: 16px; margin-top: 18px }
+    button {
+      border: none; padding: 9px; border-radius: 10px;
+      font: 600 15px/1 "Segoe UI", sans-serif;
+      cursor: pointer; gap: 9px; color: inherit; background: transparent;
+    }
+    button:hover, button:focus-visible { background: #223743 }
+    button:focus-visible { outline: 3px solid #ffe7ab }
+    kbd {
+      font: bold 13px/1 "Segoe UI", sans-serif; letter-spacing: .5px;
+      min-width: 29px; padding: 7px; border: 1px solid #51636a;
+      border-bottom-width: 2px; border-radius: 6px; background: #1c313d;
+    }
+    button:first-child { margin-right: -16px; padding-left: 0 }
+    button:nth-child(2) { margin-left: -12px }
+    button:last-child { margin-left: auto; padding-inline: 18px; color: #182836; background: #ffb369 }
+    button:last-child:hover { background: #ffd196 }
+    button:last-child kbd { background: transparent; border-color: #b36e41 }
+    @media (max-width: 780px) {
+      body { padding: 10px }
+      main { width: 94vw }
+      header, nav { flex-wrap: wrap; gap: 7px }
+      p { width: 100%; font-size: 14px }
+      button { padding: 5px; font-size: 13px }
+      button:nth-child(2) { margin-left: 0 }
+      button:first-child { margin-right: -7px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <svg viewBox="0 0 36 36" aria-hidden="true" fill="currentColor">
+        <path d="M1 23h34l-5 4H6zm7 7h20l-4 3H12zM5 20a13 13 0 0 1 26 0h-9l-4-11-4 11z"/>
+      </svg>
+      <h1>Lantern Run</h1>
+      <p>One photo. Catch the balloon’s burner at its brightest.</p>
+    </header>
+    <canvas id="game" width="1120" height="650" aria-label="A camera launch on a mountain lake"></canvas>
+    <nav aria-label="Game controls">
+      <button data-code="ArrowLeft" aria-label="Set course west"><kbd>←</kbd></button>
+      <button data-code="ArrowRight" aria-label="Set course east"><kbd>→</kbd>Course</button>
+      <button data-code="KeyV"><kbd>V</kbd>Swap bank</button>
+      <button data-code="KeyR"><kbd>R</kbd>Reset</button>
+      <button data-code="Space"><kbd>Space</kbd><span id="action">Cast off</span></button>
+    </nav>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

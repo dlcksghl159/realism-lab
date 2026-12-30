@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gullwing Post</title>
+  <style>
+    * { box-sizing: border-box }
+    :root { --ink: #14354b; --paper: #fff4d9; color: var(--ink) }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: #12354a;
+      background-image: repeating-linear-gradient(115deg, #0c364500 0 14px, #103145 14px 15px);
+      font: 16px "Trebuchet MS", Arial, sans-serif;
+    }
+    main {
+      width: min(calc(100vw - 36px), max(780px, calc(200svh - 408px)), 1160px);
+      margin: 16px auto;
+      background: var(--paper);
+      border-radius: 8px;
+      box-shadow: 0 18px 55px #072237a6;
+      overflow: hidden;
+    }
+    main::before, main::after {
+      content: "";
+      display: block;
+      height: 7px;
+      background: repeating-linear-gradient(-50deg,
+        #ec5a41 0 20px, transparent 20px 38px, #235474 38px 58px, transparent 58px 76px);
+    }
+    header, nav {
+      margin: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 0;
+    }
+    h1 {
+      margin: 0;
+      font: bold italic clamp(30px,3.3vw,43px)/1 Georgia, serif;
+      letter-spacing: -2px;
+      white-space: nowrap;
+    }
+    p {
+      font-size: clamp(14px,1.22vw,17px);
+      margin: 0;
+      line-height: 1.3;
+      max-width: 38ch;
+      font-weight: 600;
+    }
+    output {
+      border-left: 2px dashed #b9b5a1;
+      padding-left: 17px;
+      min-width: 152px;
+      display: grid;
+      gap: 4px;
+    }
+    small {
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: bold;
+      color: #8f4831;
+      text-transform: uppercase;
+    }
+    strong { font-size: 20px; white-space: nowrap }
+    canvas {
+      display: block;
+      width: calc(100% - 36px);
+      height: auto;
+      margin: 0 18px;
+      border-radius: 3px;
+      outline: 2px solid var(--ink);
+    }
+    nav { padding-bottom: 19px }
+    button {
+      appearance: none;
+      background: var(--button, var(--ink));
+      color: white;
+      font: bold 18px "Trebuchet MS", Arial, sans-serif;
+      padding: 0 14px;
+      height: 48px;
+      border: 0;
+      border-radius: 5px;
+      box-shadow: 0 4px var(--shadow, #072336);
+      cursor: pointer;
+      flex: 1;
+      touch-action: manipulation;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+    button:focus-visible { outline: 3px solid #ed9933; outline-offset: 4px }
+    button:disabled { opacity: .78; cursor: default }
+    button:enabled:hover { filter: brightness(1.08) }
+    button:enabled:active { transform: translateY(3px); box-shadow: none }
+    #pip { --button: #c64030; --shadow: #8d3329 }
+    #kit { --button: #1865c1; --shadow: #0f427c }
+    kbd {
+      min-width: 26px;
+      background: var(--paper);
+      border-radius: 3px;
+      padding: 4px 6px;
+      color: var(--button, var(--ink));
+      font: bold 14px/1.1 "Trebuchet MS", Arial, sans-serif;
+    }
+    @media (max-width: 800px), (orientation: landscape) and (max-height: 575px) {
+      main { width: calc(100vw - 16px) }
+      header, nav { margin: 0 9px; gap: 9px; flex-wrap: wrap; padding: 11px 0 14px }
+      h1 { font-size: 29px }
+      p { order: 3; max-width: none; flex-basis: 100%; font-size: 14px }
+      output { min-width: 108px; padding-left: 10px; gap: 2px }
+      strong { font-size: 16px }
+      small { font-size: 10px; letter-spacing: 1px }
+      canvas { width: calc(100% - 18px); margin: 0 9px }
+      button { gap: 6px; font-size: 15px; padding: 0 6px }
+    }
+    @media (max-width: 590px) {
+      kbd, .prefix { display: none }
+      h1 { font-size: 25px }
+    }
+    @media (orientation: landscape) and (max-height: 575px) {
+      main { width: min(calc(100vw - 12px), max(390px, 200svh - 252px)); margin: 0 auto }
+      header, nav { flex-wrap: nowrap; padding: 6px 0 8px }
+      h1 { font-size: 23px }
+      p { order: 0; flex: 1; font-size: 12px }
+      button { height: 36px }
+      kbd, .prefix { display: none }
+    }
+    @media (orientation: landscape) and (max-height: 370px) {
+      h1 { display: none }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Gullwing Post</h1>
+      <p id="instructions">One parcel. Send it when a plane’s envelope lines up with its matching lighthouse beam.</p>
+      <output aria-live="polite">
+        <small id="wind"></small>
+        <strong id="result"></strong>
+      </output>
+    </header>
+    <canvas id="game" width="1120" height="560" aria-describedby="instructions" aria-label="Pip's red plane and Kit's blue plane crossing the harbor"></canvas>
+    <nav aria-label="Flight controls">
+      <button id="pip" aria-keyshortcuts="F"><kbd>F</kbd><span><span class="prefix">Send with </span>Pip</span></button>
+      <button id="launch" aria-keyshortcuts="Space"><kbd>Space</kbd><span id="action">Launch</span></button>
+      <button id="kit" aria-keyshortcuts="J"><kbd>J</kbd><span><span class="prefix">Send with </span>Kit</span></button>
+    </nav>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

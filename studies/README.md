@@ -4,6 +4,7 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [Would you leave the game alone?](lookalikes/) | Try [six scenes](lookalikes/games.webp) and [94 challenges to the grading](lookalikes/before.md) | Replace the way a correct image reaches the screen. Try an intentionally lasting effect next to a stale one. |
 | [How do we choose the next study?](../skills/realism-lab/references/scouting.md) | A decision, an alternative and a control to keep | Use a different search route. Check which decision changed and why. |
 | [What if the photo test is already there?](doors/) | Try twelve invented requests in five languages | Switch from the notebook to the guide. Compare [the next test plan](first-route/plan.md). |
 | [Is the splash under cover wrong?](weather/) | Move a ferry under vertical rain, then stop | Compare with a parked ferry at the same mark. Change the drop speed. |

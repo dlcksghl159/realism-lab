@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calico Shoal</title>
+  <style>
+    :root {
+      font-family: system-ui, sans-serif;
+      color: #fff2cb;
+      background: #062e37;
+      color-scheme: dark;
+    }
+    body {
+      margin: 0;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      background: radial-gradient(ellipse at 42% 20%, #105566, #052933 82%);
+    }
+    main {
+      width: min(96vw, 1100px, 138vh);
+      padding: 16px 0;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+      box-shadow: 0 18px 50px #001c2580, 0 0 0 1px #daeec333;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .controls, .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    .controls { margin: 14px 4px 0; }
+    p { margin: 0 auto 0 0; font-size: clamp(13px, 1.45vw, 16px); }
+    strong { color: #94e8d3; }
+    button {
+      padding: 9px 15px;
+      border: 1px solid #c7f7df55;
+      border-radius: 12px;
+      background: #104454;
+      font: 700 15px system-ui, sans-serif;
+      color: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:first-child { background: #ffbe6e; color: #123744; border-color: #ffda99; }
+    kbd { padding: 1px 5px; margin-left: 3px; border-radius: 4px; border: 1px solid currentColor; font: 500 12px system-ui; }
+    button:hover { filter: brightness(1.12); }
+    button:active { transform: translateY(1px); }
+    :focus-visible { outline: 3px solid #ffe38f; outline-offset: 3px; }
+    @media (max-width: 740px) {
+      p { width: 100%; text-align: center; }
+      canvas { border-radius: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas id="game" width="1024" height="640" tabindex="0" aria-label="Calico Shoal" aria-describedby="guide"></canvas>
+    <div class="controls">
+      <p id="guide"></p>
+      <div class="actions">
+        <button type="button" id="dive"></button>
+        <button type="button" id="reset"></button>
+      </div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

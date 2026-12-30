@@ -57,6 +57,7 @@ CHECKS = (
     "studies/presets/check.py",
     "studies/distant/check.py",
     "studies/awning/check.py",
+    "studies/lookalikes/instrument.py",
     "studies/threshold/sources/check.py",
     "studies/threshold/verify_camera.py",
     "studies/threshold/engine/check.py",

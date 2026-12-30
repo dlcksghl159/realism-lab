@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moonpost • Lotus Pond</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center;
+      color: #faf5d9; background: #08191e; font: 16px system-ui, sans-serif }
+    main { width: min(96vw, 1200px, 139svh); border-radius: 20px;
+      background: #0c282d; overflow: hidden; box-shadow: 0 22px 62px #020c10b3 }
+    canvas { display: block; width: 100%; height: auto }
+    nav { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 12px; padding: 14px 20px 18px }
+    button { color: #f6edd1; padding: 14px 6px; background: #143940; font: inherit;
+      font-size: clamp(12px, 2vw, 16px); font-weight: 600; cursor: pointer; border-radius: 12px;
+      border: 1px solid #336066; touch-action: none; user-select: none; -webkit-user-select: none }
+    button:focus-visible { outline: 2px solid #fff }
+    button:hover { filter: brightness(1.12) }
+    button:active { transform: translateY(1px) }
+    #jump { color: #37291d; background: #ffcc73; border-color: #ffdf96 }
+    kbd { display: inline-block; margin-right: 10px; padding: 1px 7px; border-radius: 5px;
+      border: 1px solid currentColor; opacity: .75; font: 600 .82em system-ui, sans-serif }
+    @media (max-width: 630px) {
+      kbd { display: none }
+      nav { padding: 8px; gap: 6px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas id="game" width="1200" height="720" aria-label="Moonpost. Hold Space and release in the gold band to jump to the lanterns. V changes the view. R resets."></canvas>
+    <nav aria-label="Game controls">
+      <button id="reset"><kbd>R</kbd>Reset</button>
+      <button id="jump"><kbd>Space</kbd>Hold to jump</button>
+      <button id="view"><kbd>V</kbd><span>View</span></button>
+    </nav>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

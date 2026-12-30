@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tidewire · Subsea relay</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 36%, #123445, #071620 74%);
+      font-family: "Segoe UI", sans-serif;
+    }
+    main {
+      width: min(1160px, 97vw, 152dvh);
+      aspect-ratio: 1160 / 740;
+      position: relative;
+      container-type: inline-size;
+      border-radius: 2.1cqw;
+      box-shadow: 0 0 0 1px #47818b77, 0 24px 64px #010b12aa;
+      overflow: hidden;
+      user-select: none;
+    }
+    canvas { width: 100%; height: 100%; display: block }
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .75cqw;
+      cursor: pointer;
+      font: 650 1.48cqw "Segoe UI", sans-serif;
+      color: #eef9fa;
+      letter-spacing: .02em;
+      background: transparent;
+      border: none;
+      padding: 0;
+      border-radius: .9cqw;
+      touch-action: manipulation;
+    }
+    button:hover { filter: brightness(1.15) }
+    button:focus-visible { outline: .24cqw solid #ffdc88; outline-offset: .24cqw }
+    nav {
+      position: absolute;
+      display: flex;
+      top: 2.55cqw;
+      right: 3.05cqw;
+      gap: .36cqw;
+      padding: .36cqw;
+      background: #06202fcb;
+      box-shadow: 0 0 0 1px #9febe933;
+      border-radius: 1.1cqw;
+    }
+    nav button { font-size: 1.25cqw; height: 3.3cqw; padding: 0 1.25cqw; color: #b3d8e2 }
+    nav button[aria-pressed="true"] { background: #d5f3e8; color: #0e3541 }
+    nav button:hover { background-color: #2485955c }
+    nav button:last-child { font-size: 2.35cqw; line-height: 1; width: 3.45cqw; padding: 0 }
+    small { font-size: 1cqw; font-family: Consolas, monospace; opacity: .8 }
+    #controls {
+      position: absolute;
+      top: 53.75cqw;
+      left: 35.7cqw;
+      right: 3.4cqw;
+      height: 6.35cqw;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1.12fr;
+      gap: 1.12cqw;
+    }
+    #controls button {
+      border: .1cqw solid #7293a2;
+      border-top-color: #9ab9c0;
+      background: linear-gradient(#385566, #253f50);
+      box-shadow: 0 .44cqw #152938, 0 .6cqw .15cqw #06121b, inset 0 .12cqw #ffffff1a;
+    }
+    #controls button:active { transform: translateY(.29cqw); box-shadow: 0 .2cqw #091822 }
+    #controls span { display: grid; gap: .18cqw; text-align: left }
+    #controls small { color: #c5e4ea; font-size: 1.06cqw; font-weight: 400; letter-spacing: 0 }
+    kbd {
+      font: bold 1.22cqw Consolas, monospace;
+      border-radius: .44cqw; min-width: 2.8cqw; line-height: 2.68cqw;
+      padding: 0 .46cqw; background: #102a39; box-shadow: 0 .12cqw #7798a8;
+    }
+    #controls button:last-child {
+      font-size: 1.68cqw;
+      color: #302114;
+      background: linear-gradient(#ffcf70,#ff9b49);
+      border-color: #ffdd8b;
+      box-shadow: 0 .44cqw #a64f23, 0 .6cqw .15cqw #06121b;
+    }
+    #controls button:last-child kbd {
+      color: #422910; font-size: 1.04cqw;
+      background: #ffdd90; box-shadow: 0 .12cqw #b76825;
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="Tidewire">
+    <canvas id="game" width="1160" height="740"
+            aria-label="Bring the probes together, then ping the relay."></canvas>
+    <nav aria-label="Station">
+      <button data-action="shelf" aria-label="Kelp Shelf"><small>01</small> Kelp Shelf</button>
+      <button data-action="trench" aria-label="Blue Trench"><small>02</small> Blue Trench</button>
+      <button data-action="reset" aria-label="Reset station" title="Reset station (R)">↻</button>
+    </nav>
+    <div id="controls" role="group" aria-label="Probe controls">
+      <button data-action="feed" aria-label="Feed"><kbd>F</kbd><span>Feed<small>1 mm</small></span></button>
+      <button data-action="back" aria-label="Back"><kbd>←</kbd><span>Back<small>0.01 mm</small></span></button>
+      <button data-action="trim" aria-label="Trim"><kbd>→</kbd><span>Trim<small>0.01 mm</small></span></button>
+      <button data-action="ping" aria-label="Ping"><kbd>SPACE</kbd>Ping</button>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

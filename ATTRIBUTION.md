@@ -117,6 +117,10 @@ The [kingfisher](studies/landfall/), [boats](studies/rowing/) and [portraits](st
 
 [The coupler](studies/distant/) is an original Godot study by Realism Lab contributors with AI assistance. Code is MIT. The report, diagram and data are CC BY 4.0. Godot is a separately installed engine. The study includes no engine binaries or external artwork.
 
+## Lookalikes
+
+[Six small games](studies/lookalikes/), all their variations, artwork and test examples were created for this comparison. Code is MIT. Original art, captures, text and research data are CC BY 4.0. The [readings](studies/lookalikes/reading.md) and [method sources](studies/lookalikes/plan.md) inspired the questions. No art or code from those games is included.
+
 ## A roof over the kites
 
 The tram, coastal town, WebGL renderer, procedural skyline, original paper designs and kite motion in `web/sky/` were created for this project. The original photographs, masks, data and writing in [the station study](studies/awning/) are CC BY 4.0. Source code is MIT. The study links to Virtual KITTI and BOP as measurement references. No example data or source assets from those projects are distributed.

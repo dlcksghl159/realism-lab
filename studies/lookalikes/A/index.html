@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koi Courier</title>
+  <style>
+    :root { color-scheme: dark; color: #fff0d3; background: #141528; font-family: "Segoe UI", sans-serif }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at top, #32304b, transparent 76%);
+    }
+    main { width: min(1080px, 95vw, calc((100svh - 146px) * 1.8)); min-width: min(95vw, 568px); padding: 16px 0 }
+    header, footer, nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+    header, footer { justify-content: space-between }
+    header { margin-bottom: 16px }
+    h1 { margin: 0; font: italic bold clamp(26px, 4vw, 41px)/1 Georgia, serif; letter-spacing: -1px }
+    h1::before { content: "✧"; color: #ffb77e; font: .83em serif; margin-right: .35em }
+    nav > div { display: flex; background: #191b30; border-radius: 24px }
+    button {
+      cursor: pointer;
+      font: 600 14px/1.2 "Segoe UI", sans-serif;
+      color: #edddd1;
+      border: 1px solid transparent;
+      padding: 9px 19px;
+      border-radius: 24px;
+      background: transparent;
+    }
+    button:hover { color: white; background: #444460 }
+    button:focus-visible { outline: 2px solid #ffcb82; outline-offset: 3px }
+    button[aria-pressed="true"] { background: #ffcb92; color: #322032 }
+    #restart { border-color: #665568 }
+    canvas { display: block; width: 100%; aspect-ratio: 1.8; border-radius: 16px; cursor: crosshair; touch-action: none }
+    footer { color: #cbc7d9; font-size: 14px; margin: 16px 1px 0; gap: 8px }
+    kbd { display: inline-block; font: 15px/1.2 sans-serif; padding: 2px 6px; border-radius: 5px; background: #35364e; color: #fff4de }
+    @media (max-width: 620px) {
+      main { padding: 12px 0 }
+      header, footer { justify-content: center }
+      header, nav { gap: 6px }
+      button { padding: 7px 11px }
+      canvas { border-radius: 10px }
+      footer { font-size: 13px }
+    }
+    @media (orientation: landscape) and (max-height: 500px) {
+      main { width: min(95vw, calc((100svh - 102px) * 1.8)); min-width: min(95vw, 345px); padding: 4px 0 }
+      header { margin-bottom: 5px; gap: 4px }
+      h1 { font-size: 22px }
+      button { padding: 7px 10px; font-size: 13px }
+      footer { font-size: 12px; justify-content: center; margin-top: 4px; gap: 3px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Koi Courier</h1>
+      <nav aria-label="Flight">
+        <div role="group" aria-label="Sky">
+          <button data-sky="dawn" aria-pressed="true">Dawn</button>
+          <button data-sky="dusk" aria-pressed="false">Dusk</button>
+        </div>
+        <button id="restart">Restart</button>
+      </nav>
+    </header>
+    <canvas id="game" width="1080" height="600" aria-label="A clockwork koi over a mountain pass. Fly up to each lantern to light it." aria-describedby="controls"></canvas>
+    <footer id="controls">
+      <span>Fly with <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> or tap a destination.</span>
+      <span role="status" id="status">Light all three lanterns. The clock starts when you move.</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
