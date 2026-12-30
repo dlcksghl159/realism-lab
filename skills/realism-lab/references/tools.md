@@ -5,7 +5,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | Tool | Purpose | Extras |
 | --- | --- | --- |
 | [`scripts/guide.html`](../scripts/guide.html) | Browse 61 checks, compare nine image pairs and tailor a request from 90 examples | Browser, opens offline in nine languages |
-| [`scripts/notes.py`](../scripts/notes.py) | [Search local field notes by problem, source or ID](playtest.md#find-a-relevant-test) | None |
+| [`scripts/notes.py`](../scripts/notes.py) | [Search local field notes in nine editions by problem, source or ID](playtest.md#find-a-relevant-test) | None |
 | [`scripts/decisions.mjs`](../scripts/decisions.mjs) | [Find how many deals one policy can win from visible clues](economy.md#check-a-small-decision-tree) | JavaScript module |
 | [`scripts/pen.html`](../scripts/pen.html) | [Time contact on a tilted board](animation.md#time-the-hand-and-draw-the-stroke) and inspect a missing stroke sample | Browser, offline in nine languages |
 | [`scripts/rays.py`](../scripts/rays.py) | [Compare beacon spacing](hud.md#move-the-viewer) from an assumed seat and look point | None |

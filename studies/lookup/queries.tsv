@@ -1,0 +1,13 @@
+id	symptom	concept	reason
+p458	앞으로 가다가 키보드를 뽑았는데 캐릭터가 안 멈춰요	키보드 연결 해제 시 입력 초기화	Unplug one keyboard and then the last one while moving to separate a stuck direction from a valid held input on another device.
+q291	손전등을 꺼도 안개에 빛줄기가 남아요	볼류메트릭 포그 잔상	Repeat the same flashlight sweep and cutoff with its fog contribution disabled to isolate the lingering beam.
+q280	팔이 짧은 캐릭터에 같은 동작을 넣었더니 손이 손잡이에 안 닿아요	팔 리타기팅 기준 포즈	Comparing the starting pose and mapped arm chain could explain the missed reach before adding a hand correction.
+p585	울퉁불퉁한 길에서 바퀴 하나가 허공에 떠요	차체 관절과 바퀴 접지	Measuring all four tyre gaps on the same ground tests whether one chassis joint improves contact.
+p985	도움말을 읽으려고 마우스를 그쪽으로 옮기면 바로 사라져요	툴팁 호버 영역	Crossing the gap between trigger and explanation can expose where the pointer loses the popup. Keyboard focus supplies a second route.
+p915	키 설정을 바꾸려는데 마우스를 살짝 움직이면 바로 등록돼요	키 재지정 이벤트 필터링	Moving the pointer and then trying cancel and a gamepad reveals which event the binding screen actually accepts.
+q246	밝은 물체가 지나갈 때 문 안쪽이 갑자기 까매져요	자동 노출 보정	A locked view of the doorway with fixed and estimated exposure isolates the response to the moving bright patch.
+n204	대사가 빨라지면 캐릭터가 ㅁ 소리에도 입을 안 다물어요	립싱크 타이밍	Checking lip contact against fast syllables while tracking expression timing separately can locate the missed closure.
+p813	컵을 한 번 흔들었는데 물 높이가 계속 내려가요	수면 시뮬레이션 타임스텝	Comparing mean level and wave decay at the centre and wall over two step sizes separates drift from a settling wave.
+p718	인벤토리 창을 두 개 열면 다 쓴 아이템이 한쪽엔 계속 보여요	인벤토리 상태 동기화	Spending the last item in one view and accepting the old offer in the other tests both stale display and stale action.
+p909	스페이스바를 꾹 눌러 문을 열면 다음 대화까지 넘어가요	키를 뗄 때까지 재입력 차단	Releasing just before and just after completion tests whether a held key carries into the next prompt.
+q263	가만히 있던 상자를 옮기면 그림자 렌더링 시간이 튀어요	그림자 캐시 무효화	Moving just the occluder and then just the light tests when shadow work can be reused.

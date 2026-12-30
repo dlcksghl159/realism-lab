@@ -8,11 +8,15 @@ Use the [local index](field-notes.jsonl) one line at a time. Search from the ins
 
 ```sh
 python scripts/notes.py hitstop
+python scripts/notes.py --edition ko --lang en "자막"
+python scripts/notes.py --partial "손전등을 꺼도 안개에 빛줄기가 남아요"
 python scripts/notes.py --topic interface --limit 3
 python scripts/notes.py p340 --json
 ```
 
-Search words are combined. Limit to a language (`--lang ko`) or a review scope (`--scope paper`) where useful. Run `--help` for available filters. Without Python, search the file for a tag or a quoted ID. The local guide is `references/<guide>.md`. Each `related` example explores a nearby technique. It may use a different engine or omit the problem entirely.
+Choose the reading edition with `--edition`. Use `en`, `ko`, `ja`, `zh-Hans`, `zh-Hant`, `es`, `pt-BR`, `de` or `fr`. With no option the command looks for Hangul, then kana, then Han characters and otherwise searches in English. Give a language explicitly for Latin script, Traditional Chinese or a Japanese title with only kanji. Set `--lang` only to constrain the source language. `--scope paper` limits the kind of material reviewed. Explicit editions add `title`, `test` and `edition` to `--json` records.
+
+When the list is empty, try a shorter verb or an English term. `--partial` can additionally return up to four notes with overlapping characters, labeled with the shared fragments. Read the action in the note. A sliding foot can bring up waves. Never use these matches as evidence of relevance. With no Python, search the [translated tables](editions/ko.tsv) in `references/editions` and look up the ID in the original file. The local guide is `references/<guide>.md`. Each `related` example explores a nearby technique. It may use a different engine or omit the problem entirely.
 
 A note is our test proposal. Cite the linked source and the scope actually reviewed if you use its ideas. An abstract supplies a lead. A selected caption segment can be mistranscribed. Treat a studio report as a description of that production. Read the relevant material before extending a claim. Keep notes, published observations and measurements in this project separate.
 

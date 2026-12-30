@@ -130,7 +130,7 @@ Las [1.000 notas](https://dlcksghl159.github.io/realism-lab/library/es.html) enl
 
 **¿Qué conviene probar ahora?** En dos juegos, el mejor criterio de selección cambió según el número de pruebas. [Varía la cantidad](../../studies/forecast/budget.md) · [Compara tus propias opciones](../../skills/realism-lab/references/scouting.md#when-the-last-slot-is-tied)
 
-Para buscar sin conexión, ejecuta `python scripts/notes.py "foot sliding"` desde la carpeta de la skill. Para probar todos los ejemplos, descarga el repositorio completo y ejecuta este comando desde la raíz con Python 3.10 o posterior.
+Para buscar sin conexión, ejecuta `python scripts/notes.py --edition es "deslizamiento del pie"` desde la carpeta de la skill. Para probar todos los ejemplos, descarga el repositorio completo y ejecuta este comando desde la raíz con Python 3.10 o posterior.
 
 ```sh
 python tools/serve.py

@@ -130,7 +130,7 @@ As [1.000 notas de pesquisa](https://dlcksghl159.github.io/realism-lab/library/p
 
 **Qual deve ser o próximo teste?** Nos dois jogos analisados, o critério que saiu na frente mudou conforme o número de testes. [Veja os resultados por quantidade](../../studies/forecast/budget.md) · [Compare suas opções](../../skills/realism-lab/references/scouting.md#when-the-last-slot-is-tied)
 
-Para pesquisar sem internet, rode `python scripts/notes.py "foot sliding"` na pasta da skill. Para testar todos os exemplos, baixe o repositório completo e execute o comando abaixo na raiz com o Python 3.10 ou posterior.
+Para pesquisar sem internet, rode `python scripts/notes.py --edition pt-BR "deslizamento do pé"` na pasta da skill. Para testar todos os exemplos, baixe o repositório completo e execute o comando abaixo na raiz com o Python 3.10 ou posterior.
 
 ```sh
 python tools/serve.py

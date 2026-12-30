@@ -1,6 +1,8 @@
 import { index, exampleArt, examples as art } from './catalog.js'
 import { normalize, readEdition, search, makePrompt, line } from './edition.js'
 
+import { partial, excerpts } from './partial.js'
+
 const $ = (id) => document.getElementById(id)
 const tag = document.documentElement.lang
 const {
@@ -14,7 +16,10 @@ const {
   chips: terms,
 } = JSON.parse($('words').textContent)
 const featuredSearch = Object.fromEntries(
-  Object.entries(terms).map(([key, list]) => [key, new Map(list.map((v, i) => [normalize(v), terms.en[i]]))]),
+  Object.entries(terms).map(([key, list]) => [
+    key,
+    new Map(list.map((v, i) => [normalize(v), terms.en[i]])),
+  ]),
 )
 const localized = new Map()
 const notes = () => localized.get(tag)
@@ -45,12 +50,15 @@ let rows = [],
   page = 1,
   displayed = 0
 let linkTimer, feedbackTimer
+let partialMatches = new Map()
+let opened = false
 const read = () => Object.fromEntries(fields.map((k) => [k, $(k).value]))
 const nameFor = (r) => r.source + ' · ' + r.lang.toUpperCase()
 
 function stateURL(target = tag) {
   const query = new URLSearchParams()
   for (const [key, value] of Object.entries(read())) if (value) query.set(key, value)
+  if (opened) query.set('partial', '1')
   if (page > 1) query.set('page', page)
   if (current) query.set('note', current.id)
   if ($('q').value && searchTag !== target) query.set('in', searchTag)
@@ -87,6 +95,12 @@ function option(id, r) {
   const ordinal = build('span', 'num', String(id + 1).padStart(2, '0'))
   ordinal.setAttribute('aria-hidden', 'true')
   left.append(build('strong', '', displayName(r)), build('small', '', nameFor(r)))
+  if (opened) {
+    const sample = excerpts($('q').value, r, localized.get(searchTag), partialMatches.get(r))
+    const detail = build('small', 'fragments', sample)
+    detail.lang = searchTag
+    left.append(detail)
+  }
   const caret = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
   caret.setAttribute('aria-hidden', 'true')
   const use = document.createElementNS(caret.namespaceURI, 'use')
@@ -186,15 +200,23 @@ function choose(r) {
   $('thumb').src = exampleArt(image)
   relocate()
 }
-function draw(pick = '') {
+function draw(pick = '', extra = false) {
   $('notice').hidden = true
   matches = search(rows, read(), localized.get(searchTag), featuredSearch[searchTag])
+  const next = matches.length ? [] : partial(rows, read(), localized.get(searchTag))
+  partialMatches = new Map(next.map(({ row, words }) => [row, words]))
+  opened = extra && partialMatches.size > 0
+  $('partial').hidden = !partialMatches.size || opened
+  $('overlap').hidden = !opened
+  if (opened) matches = Array.from(partialMatches.keys())
   const selected = matches.findIndex((r) => r.id === pick)
   const total = Math.ceil(matches.length / perPage)
   if (selected !== -1) page = Math.floor(selected / perPage) + 1
   page = Math.min(Math.max(page, 1), total || 1)
   const at = (page - 1) * perPage
-  $('count').textContent = line(matches.length === 1 ? ui.one : ui.many, { n: formatCount(matches.length) })
+  $('count').textContent = opened
+    ? ui.pieces
+    : line(matches.length === 1 ? ui.one : ui.many, { n: formatCount(matches.length) })
   $('empty').hidden = matches.length !== 0
   $('layout').hidden = !matches.length
   $('prev').disabled = page === 1
@@ -230,7 +252,7 @@ function restore() {
   }
   page = /^\d{1,6}$/.test(query.get('page')) ? Number(query.get('page')) : 1
   const note = query.get('note')
-  draw(note)
+  draw(note, query.get('partial') === '1')
   if (note && current?.id !== note) {
     $('notice').hidden = false
     $('notice').textContent = ui.missing
@@ -284,6 +306,15 @@ function bind() {
   $('share').onclick = () => copy('share')
   $('reset').onclick = reset
   $('all').onclick = reset
+  $('partial').onclick = () => {
+    if (!partialMatches.size || writing) return
+    // Resolve the current search before adding the expanded list to history.
+    setURL('replace')
+    draw('', true)
+    setURL('push')
+    $('results').scrollIntoView({ block: 'start' })
+    items.querySelector('.note')?.focus({ preventScroll: true })
+  }
   $('edition').onchange = () => {
     const next = $('edition').value
     if (next === tag || !Object.hasOwn(terms, next)) return
@@ -310,7 +341,9 @@ function bind() {
     if (e.key === 'Enter' && !writing && !e.isComposing) {
       e.preventDefault()
       $('results').scrollIntoView({ block: 'start' })
-      items.querySelector('button.note')?.focus({ preventScroll: true })
+      const first =
+        items.querySelector('button.note') || (!$('partial').hidden ? $('partial') : $('all'))
+      first.focus({ preventScroll: true })
     }
   }
   for (const id of Object.keys(filters)) {
@@ -392,6 +425,8 @@ async function boot() {
       else $('results').scrollIntoView({ block: 'start' })
     }
   } catch {
+    $('partial').hidden = true
+    $('overlap').hidden = true
     $('layout').hidden = true
     $('count').textContent = ui.unavailable
     $('empty').hidden = false

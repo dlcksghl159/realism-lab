@@ -98,3 +98,54 @@ class Notebook(unittest.TestCase):
             self.assertIn("references/playtest.md", run("p340").stdout)
             self.assertIn("0 of 0 matches", run("xyzq000zz").stdout)
             self.assertNotEqual(run("--limit", "0").returncode, 0)
+
+            shelf = notes.EDITIONS
+            lookup = ROOT / "studies" / "lookup"
+            prompts = (lookup / "needs.tsv").read_text(encoding="utf8").splitlines()
+            title = next(s for s in prompts if s.startswith("n45\t")).split("\t")[1:]
+            for code, query in zip(shelf, title, strict=True):
+                with self.subTest(edition=code):
+                    proc = run("--edition", code, "--json", query)
+                    self.assertEqual(proc.returncode, 0, proc.stderr)
+                    matching = next(i for i in json.loads(proc.stdout) if i["id"] == "n45")
+                    self.assertEqual(matching["edition"], code)
+                    self.assertEqual(
+                        (matching["title"], matching["test"]), notes.translated(matching, code)
+                    )
+                    self.assertEqual(matching["href"], next(i["href"] for i in self.rows if i["id"] == "n45"))
+            self.assertEqual(json.loads(run("p340", "--json").stdout),
+                             [r for r in self.rows if r["id"] == "p340"])
+            self.assertNotEqual(run("--edition", "../README").returncode, 0)
+            words = "손전등을 꺼도 안개에 빛줄기가 남아요"
+            self.assertEqual(json.loads(run("--json", words).stdout), [])
+            first = json.loads(run("--partial", "--json", "--limit", "1", words).stdout)
+            self.assertEqual(first[0]["id"], "q291")
+            self.assertIn("전등", first[0]["fragments"])
+            exact = json.loads(run("--partial", "--json", "--lang", "en", "--edition", "ko", "자막").stdout)
+            self.assertEqual(exact[0]["id"], "p386")
+            self.assertTrue(all(r["lang"] == "en" and "fragments" not in r for r in exact))
+
+    def test_language_and_filters(self):
+        import unicodedata
+        camera = "카메라 떨림"
+        self.assertEqual(notes.choose_edition(unicodedata.normalize("NFD", camera)), "ko")
+        self.assertEqual(notes.choose_edition("ﾄﾞｯﾄ絵"), "ja")
+        self.assertEqual(notes.choose_edition("滑步"), "zh-Hans")
+        self.assertEqual(notes.choose_edition("control"), "en")
+        self.assertNotEqual(notes.normalize("か"), notes.normalize("が"))
+        self.assertEqual(notes.normalize("câmera"), "camera")
+        self.assertEqual(
+            [r["id"] for r in notes.find(self.rows, camera, edition="auto")][:2], ["p639", "p640"]
+        )
+        self.assertEqual(
+            notes.find(self.rows, camera, edition="ko"),
+            notes.find(self.rows, unicodedata.normalize("NFD", camera), edition="auto"),
+        )
+        for q in ("", "   ", "p99999", "xqzzzzwq", "g", "ㅁ"):
+            self.assertFalse(notes.partial(self.rows, q))
+        self.assertFalse(notes.find(self.rows, "안개에 남는 빛", lang="ko", edition="ko"))
+        for r, _ in notes.partial(self.rows, "손전등을 꺼도 안개에 빛줄기가 남아요", lang="ko"):
+            self.assertEqual(r["lang"], "ko")
+            self.assertNotEqual(r["id"], "q291")
+        with self.assertRaises(ValueError):
+            notes.find(self.rows, "fog", edition="it")

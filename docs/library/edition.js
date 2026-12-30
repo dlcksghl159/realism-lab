@@ -1,5 +1,6 @@
 /** The original rows keep all source and review information. A TSV adds just a title and exercise. */
 import { find } from './catalog.js'
+import { phrases } from './phrases.js'
 
 export const line = (template, fields) => template.replace(/\{([a-z]+)\}/g, (_, key) => fields[key])
 
@@ -15,7 +16,8 @@ export function normalize(s) {
 
 export function readEdition(text, rows) {
   const lines = text.replaceAll('\r\n', '\n').trimEnd().split('\n')
-  if (lines.shift() !== 'id\ttitle\ttest' || lines.length !== rows.length) throw Error('Wrong notebook size')
+  if (lines.shift() !== 'id\ttitle\ttest' || lines.length !== rows.length)
+    throw Error('Wrong notebook size')
   const data = new Map()
   for (const [i, raw] of lines.entries()) {
     const fields = raw.split('\t')
@@ -27,8 +29,32 @@ export function readEdition(text, rows) {
   return data
 }
 
+// Keep literal and technical matches available when a term has multiple meanings.
+const terms = new Map()
+for (const [english, ...aliases] of phrases) {
+  for (const phrase of aliases) {
+    const normalized = normalize(phrase)
+    if (normalized !== normalize(english)) terms.set(normalized, english)
+  }
+}
+
 export function search(rows, params, translations, shortcuts) {
-  const needle = normalize(params.q)
+  const matches = original(rows, params, translations, shortcuts)
+  const query = normalize(params.q || '')
+  if (!query || /^[nvpq]\d+$/.test(query)) return matches
+  const exact = translations
+    ? (shortcuts.has(query) ? find(rows, { ...params, q: '' }) : matches).filter(
+        (r) => translations.get(r.id)?.heading === query,
+      )
+    : []
+  const keyword = terms.get(query)
+  const broader = keyword ? find(rows, { ...params, q: keyword }) : []
+  if (!exact.length && !broader.length) return matches
+  return [...new Map([...exact, ...matches, ...broader].map((r) => [r.id, r])).values()]
+}
+
+export function original(rows, params, translations, shortcuts) {
+  const needle = normalize(params.q || '')
   if (!translations || !needle || /^[nvpq]\d+$/.test(needle)) return find(rows, params)
   const alias = shortcuts.get(needle)
   if (alias) return find(rows, { ...params, q: alias })
@@ -46,7 +72,8 @@ export function search(rows, params, translations, shortcuts) {
     const local = translations.get(r.id)
     if (!local) continue
     const { heading, body } = local
-    let score = heading === needle ? 1000 : heading.includes(needle) ? 80 : body.includes(needle) ? 8 : 0
+    let score =
+      heading === needle ? 1000 : heading.includes(needle) ? 80 : body.includes(needle) ? 8 : 0
     let hit = false,
       valid = true
     for (const word of words) {

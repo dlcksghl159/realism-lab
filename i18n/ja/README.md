@@ -130,7 +130,7 @@ $realism-lab 急に方向を変えると、次の屋根が画面から消えま�
 
 **次は何を試す？** ゲーム2本を調べると、選ぶテストの数によって有利な選び方が変わりました。 [件数ごとの結果を見る](../../studies/forecast/budget.md) · [自分の候補を比べる](../../skills/realism-lab/references/scouting.md#when-the-last-slot-is-tied)
 
-スキルのフォルダーで `python scripts/notes.py "foot sliding"` を実行するとオフラインで検索できます。作例をすべて試すには、リポジトリ本体のルートで Python 3.10 以降を使い、次のコマンドを実行します。
+スキルのフォルダーで `python scripts/notes.py --edition ja "足滑り"` を実行するとオフラインで検索できます。作例をすべて試すには、リポジトリ本体のルートで Python 3.10 以降を使い、次のコマンドを実行します。
 
 ```sh
 python tools/serve.py

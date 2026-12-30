@@ -5,6 +5,7 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
 | [How do we choose the next study?](../skills/realism-lab/references/scouting.md) | A decision, an alternative and a control to keep | Use a different search route. Check which decision changed and why. |
+| [Can a symptom find its test?](lookup/) | 80 terms, 80 alternative wordings and [24 independent Korean prompts](lookup/queries.tsv) | [Turn off the flashlight](https://dlcksghl159.github.io/realism-lab/library/ko.html?note=q291#results). Describe the fog without using the title. |
 | [Who gets to keep going right?](player-questions/) | Two German group reports, seven questions and [112 paired replays](player-questions/results.md) | Let a new partner move after the view turns. Judge the same stick against two promises. |
 | [How can three screens erase a moth?](print-screen/) | A print problem, [eight joint states](print-screen/method.md) and a projected cutout | Keep every pair correct. Change the distance to the third layer. |
 | [What does the second press give away?](patch-notes/) | [267 change items](patch-notes/counts.md) in eight releases and a scanner with four posts | Keep the defaults and the destination counts. Compare each route in order. |

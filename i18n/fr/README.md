@@ -130,7 +130,7 @@ Les [1 000 notes de recherche](https://dlcksghl159.github.io/realism-lab/libra
 
 **Que tester ensuite ?** Dans deux jeux, la méthode de sélection en tête a changé selon le nombre de tests retenus. [Voir les résultats par nombre de tests](../../studies/forecast/budget.md) · [Comparer ses propres pistes](../../skills/realism-lab/references/scouting.md#when-the-last-slot-is-tied)
 
-Pour chercher hors ligne, lancez `python scripts/notes.py "foot sliding"` dans le dossier du skill. Pour essayer tous les exemples, téléchargez le dépôt complet et exécutez cette commande à la racine avec Python 3.10 ou une version ultérieure.
+Pour chercher hors ligne, lancez `python scripts/notes.py --edition fr "glissement du pied"` dans le dossier du skill. Pour essayer tous les exemples, téléchargez le dépôt complet et exécutez cette commande à la racine avec Python 3.10 ou une version ultérieure.
 
 ```sh
 python tools/serve.py

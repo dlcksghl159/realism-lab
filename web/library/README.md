@@ -6,6 +6,7 @@ Try [light on fabric in English](https://dlcksghl159.github.io/realism-lab/libra
 
 - Open the reading language at the top. The source filter limits the language of the original material. These choices are independent.
 - Search in the selected language, by a creator name, by an English term or by ID. Press `/` to focus the search. Enter moves from search to the results. Move with the up and down arrows. Enter opens the selected record and Escape returns to its row.
+- A glossary adds technical matches after local ones. On an empty search you may see a button for partial matches. This separates notes that share some characters from full results. Inspect the matching letters and the action described. [See the comparison and failures](../../studies/lookup/). The installed skill provides the same option with `python scripts/notes.py --partial --edition ko "발이 밀려요"`.
 - Changing language keeps the filters, the active record and the search order. A URL with `in=ko` continues to interpret the existing query in Korean. Typing a new query uses the language on screen.
 - The share button copies a link to one record in the current edition. It omits the search string. The prompt button includes the exercise, the stable ID and the relative guide path in the installed skill. If automatic copying fails, the selected text is available for manual copying.
 - The short check is a related example in the illustrated guide. The technical article describes the broader topic in English. Download the translated table for offline reading. Join it to the [source index](../../docs/notebook.json) by `id` to work with citations locally.
@@ -17,7 +18,9 @@ The [original catalog](../../docs/notebook.json) owns source names, URLs, review
 Change labels, example names and prompt wording in [words](words/). Keep placeholders and keys. The [template](index.html) builds a separate document for each edition. A reader only requests the original catalog and the tables needed for the current view. No external translation API is involved.
 
 ```sh
+python tools/readings.py --write
 npm run build:library
+npm run check:lookup
 python -m unittest discover -s tests -p test_library_editions.py
 python tools/serve.py
 ```

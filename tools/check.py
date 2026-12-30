@@ -8,6 +8,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 CHECKS = (
     "tools/credits.py",
+    "tools/readings.py",
+    "studies/lookup/check.py",
     "studies/discovery/analyze.py",
     "studies/hud/headings/check.py",
     "studies/horizon/check.py",

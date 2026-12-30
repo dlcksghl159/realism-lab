@@ -130,7 +130,7 @@ Die [1.000 Notizen](https://dlcksghl159.github.io/realism-lab/library/de.html) v
 
 **Was testen wir als Nächstes?** In zwei Spielen hing es von der Anzahl der Tests ab, welches Auswahlverfahren vorn lag. [Ergebnisse nach Anzahl ansehen](../../studies/forecast/budget.md) · [Eigene Vorschläge vergleichen](../../skills/realism-lab/references/scouting.md#when-the-last-slot-is-tied)
 
-Die Offline-Suche startest du im Ordner des Skills mit `python scripts/notes.py "foot sliding"`. Für alle Beispiele lädst du das vollständige Repository herunter und führst im Stammverzeichnis mit Python ab Version 3.10 folgenden Befehl aus.
+Die Offline-Suche startest du im Ordner des Skills mit `python scripts/notes.py --edition de "Fußrutschen"`. Für alle Beispiele lädst du das vollständige Repository herunter und führst im Stammverzeichnis mit Python ab Version 3.10 folgenden Befehl aus.
 
 ```sh
 python tools/serve.py

@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
 import sys
 import unicodedata
@@ -28,6 +29,7 @@ SCOPES = {
 }
 
 
+@lru_cache(maxsize=6500)
 def fold(value):
     decomposed = unicodedata.normalize("NFKD", value.lower())
     return "".join(
@@ -217,7 +219,7 @@ def strength(term, title, keys, body):
     return 0
 
 
-def find(rows, query="", topic=None, scope=None, lang=None):
+def original(rows, query="", topic=None, scope=None, lang=None):
     """Match all words. Short acronyms must match whole tokens."""
     words = [item for token in fold(query).split() for item in WORDS.get(token, token).split()]
     preferred = next(
@@ -260,26 +262,235 @@ def find(rows, query="", topic=None, scope=None, lang=None):
     return [row for _, row in sorted(found, key=lambda item: -item[0])]
 
 
+def normalize(text):
+    """Match the shelf. Keep voiced kana and Hangul syllables intact."""
+    base = unicodedata.normalize("NFKC", text).lower()
+    clean = []
+    for char in base:
+        if ord(char) > 127 and unicodedata.name(char, "").startswith("LATIN"):
+            clean.extend(c for c in unicodedata.normalize("NFD", char)
+                         if not unicodedata.category(c).startswith("M"))
+        else:
+            clean.append(char if char.isalnum() or unicodedata.category(char).startswith("M") else " ")
+    return " ".join("".join(clean).split())
+
+
+FOLDER = INDEX.parent / "editions"
+EDITIONS = ("en", "ko", "ja", "zh-Hans", "zh-Hant", "es", "pt-BR", "de", "fr")
+
+
+@lru_cache(maxsize=8)
+def reading(tag):
+    if tag not in EDITIONS:
+        raise ValueError("Unknown reading edition")
+    if tag == "en":
+        return {}
+    lines = (FOLDER / (tag + ".tsv")).read_text(encoding="utf8").splitlines()
+    if lines[0] != "id\ttitle\ttest":
+        raise ValueError(f"Wrong header for {tag}")
+    result = {}
+    for line in lines[1:]:
+        key, title, test = line.split("\t")
+        if key in result or not title or not test:
+            raise ValueError(f"Invalid entry for {tag} {key}")
+        result[key] = (title, test, normalize(title), normalize(test))
+    return result
+
+
+@lru_cache(maxsize=2)
+def vocabulary(shortcuts=False):
+    path = FOLDER / "shortcuts.tsv" if shortcuts else INDEX.parent / "phrases.tsv"
+    lines = path.read_text(encoding="utf8").splitlines()
+    if tuple(lines[0].split("\t")) != EDITIONS:
+        raise ValueError(f"Check glossary header in {path.name}")
+    result = {t: {} for t in EDITIONS} if shortcuts else {}
+    for line in lines[1:]:
+        words = line.split("\t")
+        for tag, word in zip(EDITIONS, words, strict=True):
+            key = normalize(word)
+            if shortcuts:
+                result[tag][key] = words[0]
+            elif key != normalize(words[0]):
+                if key in result and result[key] != words[0]:
+                    raise ValueError(f"Conflicting technical term {word}")
+                result[key] = words[0]
+    return result
+
+
+def choose_edition(query):
+    query = unicodedata.normalize("NFKC", query)
+    if re.search("[가-힣ㄱ-ㅎ]", query):
+        return "ko"
+    if re.search("[ぁ-ヿ]", query):
+        return "ja"
+    if re.search("[一-鿿]", query):
+        return "zh-Hans"
+    return "en"
+
+
+def filtered(row, topic, scope, lang):
+    if topic and row["topic"] != topic or lang and row["lang"] != lang:
+        return False
+    return not scope or row["scope"] == scope
+
+
+def localized(rows, query, tag, topic, scope, lang):
+    """Headings and exercise text first. The catalog keeps the source metadata."""
+    table = reading(tag)
+    needle = normalize(query)
+    if not table or not needle or re.fullmatch(r"[nvpq]\d+", needle):
+        return [], original(rows, query, topic, scope, lang)
+    alias = vocabulary(True)[tag].get(needle)
+    normal = original(rows, alias or query, topic, scope, lang)
+    exact, ranked = [], []
+    parts = needle.split()
+    for row in rows:
+        if not filtered(row, topic, scope, lang):
+            continue
+        heading, body = table[row["id"]][2:]
+        if needle == heading:
+            exact.append(row)
+            continue
+        if alias:
+            continue
+        score = 80 if needle in heading else 8 if needle in body else 0
+        hit = False
+        for word in parts:
+            if word in heading:
+                score += 10
+                hit = True
+            elif word in body:
+                score += 2
+                hit = True
+            elif word not in fallback_words(row):
+                break
+        else:
+            if hit:
+                ranked.append((score, row))
+    return exact, [r for _, r in sorted(ranked, key=lambda entry: -entry[0])] + normal
+
+
+def fallback_words(row):
+    source = row["source"]
+    return (
+        fold(row["tag"] + " " + source + " " + ALIASES.get(source, "")).split()
+        + fold(row["topic"] + " " + row.get("keywords", "")).split()
+        + fold(row["guide"] + " " + row["en"]).split()
+    )
+
+
+def find(rows, query="", topic=None, scope=None, lang=None, *, edition="en"):
+    """Return original records. The reading edition is independent of source filters."""
+    tag = choose_edition(query) if edition == "auto" else edition
+    exact, candidates = localized(rows, query, tag, topic, scope, lang)
+    term = vocabulary().get(normalize(query))
+    if term:
+        candidates += original(rows, term, topic, scope, lang)
+    return list({row["id"]: row for row in exact + candidates}.values())
+
+
+def translated(row, tag):
+    if tag == "en":
+        return row["tag"], row["en"]
+    return reading(tag)[row["id"]][:2]
+
+
+def fragments(text):
+    """Use character pairs for Han, kana and Hangul. Use fours for Latin runs."""
+    runs = re.findall(
+        r"[\u1100-\u11ff\u3041-\u3096\u309d-\u309f\u30a1-\u30fa\u30fc-\u30ff"
+        r"\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7a3\U00020000-\U000323af]+"
+        r"|[a-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f\u1e00-\u1eff]+",
+        text,
+    )
+    for word in runs:
+        length = 4 if unicodedata.name(word[0], "").startswith("LATIN") else 2
+        for i in range(len(word) - length + 1):
+            yield word[i:i + length]
+
+
+def partial(rows, query, topic=None, scope=None, lang=None, *, edition="auto"):
+    """Rank partial text overlaps using the frequency in the full reading edition."""
+    text = normalize(query)
+    if not text or re.fullmatch(r"[nvpq]\d+", text):
+        return []
+    tokens = tuple(dict.fromkeys(fragments(text)))
+    if not tokens:
+        return []
+    tag = choose_edition(query) if edition == "auto" else edition
+    data = reading(tag)
+    possible = []
+    counts = dict.fromkeys(tokens, 0)
+    for row in rows:
+        if data:
+            heading, body = data[row["id"]][2:]
+        else:
+            heading, body = normalize(row["tag"]), normalize(row["en"])
+        hits = {part: 3 if part in heading else 1 for part in tokens
+                if part in heading or part in body}
+        for part in hits:
+            counts[part] += 1
+        if hits and filtered(row, topic, scope, lang):
+            possible.append((row, hits))
+
+    def weight(hit):
+        return sum(v * (4096 // (5 + counts[k])) for k, v in hit[1].items())
+
+    return [(row, list(hits)) for row, hits in sorted(possible, key=weight, reverse=True)[:4]]
+
+
 def main(argv=None):
     rows = read_notes()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("words", nargs="*", help="ID, search words or a creator name")
-    for field in ("topic", "lang", "scope"):
+    parser.add_argument("--edition", choices=("auto", *EDITIONS), default="auto",
+                        help="Search and print exercises in this edition. Auto detects Hangul, kana and Han text.")
+    parser.add_argument("--lang", choices=sorted({row["lang"] for row in rows}),
+                        help="Filter the language of the original source, independently of --edition.")
+    for field in ("topic", "scope"):
         parser.add_argument("--" + field, choices=sorted({row[field] for row in rows}))
     parser.add_argument("--limit", type=int, default=4, help="Maximum notes to print (default 4)")
+    parser.add_argument("--partial", action="store_true",
+                        help="On no matches only, show up to four partial character overlaps. "
+                             "These may be unrelated. Adds fragments to partial JSON results.")
     parser.add_argument("--json", action="store_true", help="Emit a JSON array")
     args = parser.parse_args(argv)
     if args.limit < 1:
         parser.error("--limit must be positive")
-    matches = find(rows, " ".join(args.words), args.topic, args.scope, args.lang)
+    query = " ".join(args.words)
+    tag = choose_edition(query) if args.edition == "auto" else args.edition
+    matches = find(rows, query, args.topic, args.scope, args.lang, edition=tag)
+    pieces = {}
+    if not matches and args.partial:
+        hits = partial(rows, query, args.topic, args.scope, args.lang, edition=tag)
+        pieces = {row["id"]: words for row, words in hits}
+        matches = [row for row, words in hits]
     shown = matches[: args.limit]
     if args.json:
+        if args.edition != "auto":
+            shown = [dict(row, edition=tag, title=translated(row, tag)[0], test=translated(row, tag)[1])
+                     for row in shown]
+        if pieces:
+            shown = [dict(row, fragments=pieces[row["id"]]) for row in shown]
         print(json.dumps(shown, ensure_ascii=False, indent=2))
         return
-    print(f"{len(shown)} of {len(matches)} matches. These are proposed tests.")
+    if pieces:
+        print("No full matches. These notes share characters with your query and may be unrelated.")
+    else:
+        print(f"{len(shown)} of {len(matches)} matches. These are proposed tests.")
+    if not shown:
+        print("Try fewer words, an English technical term or another --edition. "
+              "Use --lang only to restrict the original sources.")
+        if not args.partial and next(fragments(normalize(query)), None):
+            print("Try --partial to inspect shared characters. The topic may be different.")
     for item in shown:
-        print(f"\n{item['id']} · {item['tag']} · {item['topic']}")
-        print(item["en"])
+        name, test = translated(item, tag)
+        print(f"\n{item['id']} · {name} · {item['topic']}")
+        if pieces:
+            print("Shared text · " + " · ".join(pieces[item["id"]][:5]))
+        print(test)
+        if tag != "en":
+            print(f"EN · {item['tag']} · {item['en']}")
         print(f"{item['source']} · {SCOPES[item['scope']]} · {item['lang'].upper()}")
         print(item["href"])
         print(f"Guide  references/{item['guide']}.md")

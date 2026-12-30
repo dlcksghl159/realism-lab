@@ -130,7 +130,7 @@ $realism-lab 빠르게 방향을 틀면 다음 지붕이 안 보여. 점프 규�
 
 **다음엔 무엇을 실험할까요?** 게임 두 편을 조사했더니 실험을 몇 개 고르느냐에 따라 유리한 선정 기준이 달라졌어요. [실험 개수별 결과 보기](../../studies/forecast/budget.md) · [직접 후보 비교하기](../../skills/realism-lab/references/scouting.md#when-the-last-slot-is-tied)
 
-설치한 스킬 폴더에서 `python scripts/notes.py "foot sliding"`으로 오프라인 검색이 가능합니다. 예제 전체를 실행하려면 메인 저장소를 내려받고 루트에서 Python 3.10 이상으로 아래 명령을 실행하세요.
+설치한 스킬 폴더에서 `python scripts/notes.py --edition ko "발 미끄러짐"`으로 오프라인 검색이 가능합니다. 예제 전체를 실행하려면 메인 저장소를 내려받고 루트에서 Python 3.10 이상으로 아래 명령을 실행하세요.
 
 ```sh
 python tools/serve.py

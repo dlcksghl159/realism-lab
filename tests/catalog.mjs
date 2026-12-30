@@ -1,6 +1,7 @@
 /** Retrieval regressions. These queries guided tuning and are not an independent user study. */
 import { readFileSync, existsSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
+import { search } from '../docs/library/edition.js'
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import {
@@ -169,14 +170,14 @@ const lookup = JSON.parse(
       '-X',
       'utf8',
       '-c',
-      'from scripts.notes import read_notes,find\nimport json,sys\nrows=read_notes()\nprint(json.dumps([[r["id"] for r in find(rows,q)] for q in json.load(sys.stdin)]))',
+      'from scripts.notes import read_notes,find,original\nimport json,sys\nrows=read_notes()\nprint(json.dumps([[[r["id"] for r in f(rows,q)] for f in (original,find)] for q in json.load(sys.stdin)]))',
     ],
     { cwd: skill, input: JSON.stringify(queries), maxBuffer: 4 << 20 },
   ),
 )
 for (const [i, q] of queries.entries())
   assert.deepEqual(
-    find(rows, { q }).map((r) => r.id),
+    [find(rows, { q }), search(rows, { q })].map((list) => list.map((r) => r.id)),
     lookup[i],
     q,
   )

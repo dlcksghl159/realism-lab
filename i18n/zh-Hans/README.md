@@ -130,7 +130,7 @@ $realism-lab 快速转向时，下一处屋顶会从画面里消失。请保留�
 
 **接下来测什么？** 我们研究了两款游戏。选取的测试数量变了，表现较好的筛选方法也随之改变。 [按测试数量查看结果](../../studies/forecast/budget.md) · [比较自己的候选项](../../skills/realism-lab/references/scouting.md#when-the-last-slot-is-tied)
 
-在技能目录中运行 `python scripts/notes.py "foot sliding"` 可离线检索。如需运行全部示例，请下载完整仓库，在根目录下用 Python 3.10 或更高版本运行下方命令。
+在技能目录中运行 `python scripts/notes.py --edition zh-Hans "滑步"` 可离线检索。如需运行全部示例，请下载完整仓库，在根目录下用 Python 3.10 或更高版本运行下方命令。
 
 ```sh
 python tools/serve.py

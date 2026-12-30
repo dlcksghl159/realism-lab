@@ -175,7 +175,7 @@ We kept the whole track for this puzzle. Undo is cheap. If one wrong move costs 
 
 ## Research you can use
 
-[Search 1,000 notes](https://dlcksghl159.github.io/realism-lab/library/) from sources in nine languages. Start with [art direction](https://dlcksghl159.github.io/realism-lab/library/?q=art%20direction), [hitstop](https://dlcksghl159.github.io/realism-lab/library/?q=hitstop), [lighting](https://dlcksghl159.github.io/realism-lab/library/?topic=light) or [interface design](https://dlcksghl159.github.io/realism-lab/library/?topic=interface). From an installed skill folder, use `python scripts/notes.py "foot sliding"`.
+[Search 1,000 notes](https://dlcksghl159.github.io/realism-lab/library/) from sources in nine languages. Start with [art direction](https://dlcksghl159.github.io/realism-lab/library/?q=art%20direction), [hitstop](https://dlcksghl159.github.io/realism-lab/library/?q=hitstop), [lighting](https://dlcksghl159.github.io/realism-lab/library/?topic=light) or [interface design](https://dlcksghl159.github.io/realism-lab/library/?topic=interface). Search offline from the installed skill folder with `python scripts/notes.py "foot sliding"`. Pick a reading language with `--edition`, or try [a symptom instead of a term](studies/lookup/).
 
 Each note links a source to an exercise, a guide and an example. The review label tells you whether we used a caption segment, an abstract, a technical guide or another kind of material. See [what we tested directly](studies/) for measurements, limits and counterexamples.
 

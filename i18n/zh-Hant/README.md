@@ -130,7 +130,7 @@ $realism-lab 快速轉向時，下一個屋頂會從畫面消失。請保留跳�
 
 **接下來測什麼？** 我們研究了兩款遊戲。選取的測試數量變了，表現較好的篩選方法也跟著變。 [依測試數量查看結果](../../studies/forecast/budget.md) · [比較自己的候選項目](../../skills/realism-lab/references/scouting.md#when-the-last-slot-is-tied)
 
-在技能資料夾執行 `python scripts/notes.py "foot sliding"` 即可離線搜尋。若要執行全部範例，請下載完整儲存庫，在根目錄使用 Python 3.10 或更新版本執行以下指令。
+在技能資料夾執行 `python scripts/notes.py --edition zh-Hant "滑步"` 即可離線搜尋。若要執行全部範例，請下載完整儲存庫，在根目錄使用 Python 3.10 或更新版本執行以下指令。
 
 ```sh
 python tools/serve.py
