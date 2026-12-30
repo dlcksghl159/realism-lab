@@ -23,7 +23,7 @@ From the skill directory, `node scripts/start.mjs --guide --edition en "two cont
 
 Open [Small diagonals vanish](https://dlcksghl159.github.io/realism-lab/guide/#en/q-deadzone). Use the angle slider or the arrow keys. At **42°** the per-axis result points horizontally. At **45°** it vanishes. At **0°** both methods agree. The triangle marks the input. The bright dot is the output and the faint trail traces the entire turn. Both plots enlarge the same output range. The sample uses screen coordinates with positive Y down.
 
-**Compare fine aim** opens the same sample and bearing in [Stick Check](https://dlcksghl159.github.io/realism-lab/look/#fine/42). At 45°, each component of a quarter push is about 0.177. Each falls inside the 0.18 threshold. The length of the whole vector still exceeds 0.18. Try a real trace before deciding which treatment belongs in your game. [Data and assumptions](../../studies/look/README.md#where-the-diagonal-went)
+**Compare fine aim** opens the same sample and bearing in [Stick Check](https://dlcksghl159.github.io/realism-lab/look/#fine/42). The tool keeps the reader’s language. Try the [Korean result at 42°](https://dlcksghl159.github.io/realism-lab/look/#ko/fine/42) or [Japanese at 45°](https://dlcksghl159.github.io/realism-lab/look/#ja/fine/45). At 45°, each component of a quarter push is about 0.177. Each falls inside the 0.18 threshold. The length of the whole vector still exceeds 0.18. Try a real trace before deciding which treatment belongs in your game. [Data and assumptions](../../studies/look/README.md#where-the-diagonal-went)
 
 ## What each comparison shows
 

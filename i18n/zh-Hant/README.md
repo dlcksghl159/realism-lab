@@ -100,7 +100,7 @@ $realism-lab 快速轉向時，下一個屋頂會從畫面消失。請保留跳�
 | --- | --- |
 | **水面反射** · [拖曳分隔線](https://dlcksghl159.github.io/realism-lab/orchard/?view=current&mask=1)，觀察橋下的水面。金色標示出改變的像素。[重現實驗](../../studies/line/reflection.md) | **文字可讀性** · [切換兩個畫面](https://dlcksghl159.github.io/realism-lab/teahouse/#ink)。在相同條件下比對 1,680 個標籤樣本，未達對比度目標的樣本從 44 個降為 0 個。[查看測量方式](../../studies/tea/lettering.md) |
 
-**斜向輸入怎麼不見了？** 在 [Stick Check](https://dlcksghl159.github.io/realism-lab/look/) 選擇 **Compare fine aim**。模擬搖桿畫小圓時，分別設定兩軸的死區，會讓 360 個方向中有 12 個沒有反應。套用一次圓形死區，所有方向都有反應。重複套用兩次，所有方向都失效。[重現同一組輸入](../../studies/look/)
+**斜向輸入怎麼不見了？** 在 [Stick Check](https://dlcksghl159.github.io/realism-lab/look/#zh-Hant) 選擇 **比較瞄準微調**。模擬搖桿畫小圓時，分別設定兩軸的死區，會讓 360 個方向中有 12 個沒有反應。套用一次圓形死區，所有方向都有反應。重複套用兩次，所有方向都失效。[重現同一組輸入](../../studies/look/)
 
 [**試著拖曳時間軸。**](https://dlcksghl159.github.io/realism-lab/hud/#zh-Hant) 看清鳥爪落在樹枝上的瞬間後，換個畫面，看看同一個位置會不會擋住翼尖。也能[用自己的遊戲截圖比較兩種配置](../../studies/hud/)，再匯出比較圖。 [觀看 20 秒比較影片](https://dlcksghl159.github.io/realism-lab/hud/hud.zh-Hant.mp4)
 

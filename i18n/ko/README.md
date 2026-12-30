@@ -100,7 +100,7 @@ $realism-lab 빠르게 방향을 틀면 다음 지붕이 안 보여. 점프 규�
 | --- | --- |
 | **반사광** · [경계선을 움직여](https://dlcksghl159.github.io/realism-lab/orchard/?view=current&mask=1) 다리 아래를 보세요. 금색은 달라진 픽셀입니다. [실험 방법](../../studies/line/reflection.md) | **글자 가독성** · [두 화면을 번갈아 보세요](https://dlcksghl159.github.io/realism-lab/teahouse/#ink). 같은 조건의 글자 표본 1,680개 중 대비 목표에 못 미친 표본은 44개에서 0개로 줄었습니다. [측정 기준](../../studies/tea/lettering.md) |
 
-**대각선 입력이 왜 사라질까요?** [Stick Check](https://dlcksghl159.github.io/realism-lab/look/)에서 **Compare fine aim**을 누르세요. 스틱을 작은 원으로 돌리는 테스트에서 축마다 데드존을 따로 적용하면 360방향 중 12방향이 사라졌습니다. 원형 데드존을 한 번 적용하면 모두 남았지만, 두 번 적용하면 전부 사라졌습니다. [같은 입력으로 재현하기](../../studies/look/)
+**대각선 입력이 왜 사라질까요?** [Stick Check](https://dlcksghl159.github.io/realism-lab/look/#ko)에서 **미세 조준 비교**을 누르세요. 스틱을 작은 원으로 돌리는 테스트에서 축마다 데드존을 따로 적용하면 360방향 중 12방향이 사라졌습니다. 원형 데드존을 한 번 적용하면 모두 남았지만, 두 번 적용하면 전부 사라졌습니다. [같은 입력으로 재현하기](../../studies/look/)
 
 [**시간 막대를 직접 옮겨 보세요.**](https://dlcksghl159.github.io/realism-lab/hud/#ko) 물총새 발이 가지에 닿는 순간이 잘 보이나요? 이번에는 날개 끝도 보이는지 확인하세요. [내 게임 화면으로 두 배치를 비교](../../studies/hud/)하고 결과를 이미지로 저장할 수도 있습니다. [20초 비교 영상 보기](https://dlcksghl159.github.io/realism-lab/hud/hud.ko.mp4)
 

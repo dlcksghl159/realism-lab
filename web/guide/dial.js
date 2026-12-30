@@ -118,7 +118,8 @@ function drawFine() {
     'aria-valuetext',
     k + '°, ' + words.radial + ' ' + readings[0] + ', ' + words.axes + ' ' + readings[1],
   )
-  $('tool').href = (local ? 'stick.html' : '../look/') + '#fine/' + k
+  $('tool').href =
+    (local ? 'stick.html' : '../look/') + (language === 'en' ? '#fine/' : '#' + language + '/fine/') + k
   for (const b of $('fine').querySelectorAll('[data-turn]'))
     b.setAttribute('aria-pressed', String(Number(b.dataset.turn) === k))
 }

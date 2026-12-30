@@ -5,29 +5,17 @@ function label(id, text) {
   const el = $(id)
   if (el.textContent !== text) el.textContent = text
 }
-const tell = (s) => label('notice', s)
-const names = { radial: 'Radial', axes: 'Per axis', twice: 'Double', cut: 'Cutoff' }
-const descriptions = {
-  radial: 'Filter by distance from center. Keep the direction of each movement.',
-  axes: 'Filter each axis independently. A diagonal can turn into a straight line.',
-  twice: 'Run the same radial filter twice. Check what disappears after a second pass.',
-  cut: 'Stop each component below the threshold. Keep the rest and limit the final length to one.',
+const catalog = __STICK_TEXT__
+const statistics = ['silent', 'maxError', 'peak']
+let words = catalog.en,
+  decimal = '.',
+  notice = null
+const format = (key, values) => words[key].replace(/\{(\w+)\}/g, (_, name) => values[name])
+const fixed = (value, digits) => value.toFixed(digits).replace('.', decimal)
+function tell(key, values) {
+  notice = { key, values }
+  label('notice', key ? format(key, values) : '')
 }
-const instructions = {
-  spiral:
-    'Follow the spiral from center to rim. Raise the exponent to slow small corrections. Check how much room remains for a fast turn.',
-  circle:
-    'At one quarter of full travel, switch to Per axis. Some diagonals go quiet. Double can silence the whole circle. Which numbers changed?',
-  ledge:
-    'Imagine walking a narrow ledge to the right. A little vertical motion might be a mistake. Which filter keeps the line perfectly horizontal?',
-  drift:
-    'These small motions imitate a released stick. Lower the inner dead zone until the output moves. Try the same test with the stick at rest on your controller.',
-  rim: 'The stick reaches only 0.80 to the right. Reduce the outer limit to 0.80. Check where full output starts on the healthy side.',
-  trace:
-    'Try a straight push, a slow circle and a small correction. Check when the output begins to move. Record rest and travel separately.',
-}
-const aboutFile = 'Files stay in this tab. Use x,y as the first line.'
-const padInfo = 'Press a button on a standard gamepad, then choose a stick.'
 const mapRows = {}
 const arrows = {
   ArrowUp: [0, -1],
@@ -42,7 +30,7 @@ let method = 'radial',
   trace = [],
   report,
   position = 0,
-  title = '',
+  source = null,
   caseName = '',
   pending = 0
 let prefs = { inner: 0.18, outer: 0.94, power: 1.4 }
@@ -65,49 +53,88 @@ for (const key of methods) {
   const tr = element('tr', $('compare'))
   const th = element('th', tr)
   th.scope = 'row'
-  const button = element('button', th, names[key])
+  const button = element('button', th)
   button.dataset.map = key
   mapRows[key] = [element('td', tr), element('td', tr), element('td', tr)]
 }
-for (const cells of Object.values(mapRows))
-  cells.forEach((cell, i) => (cell.dataset.name = ['Silent', 'Max error', 'Peak'][i]))
-for (const dir of ['Right', 'Down-right', 'Down', 'Down-left', 'Left', 'Up-left', 'Up', 'Up-right']) {
-  const el = element('span', $('compass'), dir)
+for (const dir of ['right', 'downRight', 'down', 'downLeft', 'left', 'upLeft', 'up', 'upRight']) {
+  const el = element('span', $('compass'))
+  element('span', el).dataset.t = dir
   compass.push(element('b', el))
 }
 const buttons = Array.from(document.querySelectorAll('[data-map]'))
+for (const [tag, entry] of Object.entries(catalog)) {
+  const opt = element('option', $('lang'), entry.name)
+  opt.value = opt.lang = tag
+}
+
+function localize(tag) {
+  words = catalog[tag]
+  // Keep the instrument's rounding and change only the displayed decimal separator.
+  decimal = new Intl.NumberFormat(tag).formatToParts(1.1).find((part) => part.type === 'decimal').value
+  document.documentElement.lang = tag
+  $('lang').value = tag
+  document.title =
+    tag === 'en' ? 'Stick Check · Realism Lab' : 'Stick Check · ' + words.tools + ' · Realism Lab'
+  document.querySelector('meta[name=description]').content = words.description
+  $('home').href =
+    'https://dlcksghl159.github.io/realism-lab/' + (tag === 'en' ? '' : 'index.' + tag + '.html')
+  label('langName', words.name)
+  for (const el of document.querySelectorAll('[data-t]')) el.textContent = words[el.dataset.t]
+  for (const el of document.querySelectorAll('[data-label]'))
+    el.setAttribute('aria-label', words[el.dataset.label])
+  for (const el of document.querySelectorAll('[data-manual]')) {
+    const parts = words[el.dataset.manual].split(/\{(\w+)\}/)
+    el.replaceChildren()
+    parts.forEach((part, i) => {
+      if (i % 2 === 0) el.append(part)
+      else if (part === 'header') element('code', el, 'x,y')
+      else element('strong', el, words[part])
+    })
+  }
+  for (const b of buttons) b.textContent = words[b.dataset.map]
+  for (const cells of Object.values(mapRows))
+    cells.forEach((cell, i) => (cell.dataset.name = words[statistics[i]]))
+  for (const opt of $('port').options)
+    opt.textContent = opt.value ? padName(Number(opt.value)) : words.waiting
+  label('record', recording ? words.stop : words.record)
+  if (notice) tell(notice.key, notice.values)
+  if (report) {
+    transport()
+    summary()
+    select(method)
+  }
+}
 function bar(id) {
   const el = $(id),
     f = (el.valueAsNumber - Number(el.min)) / (Number(el.max) - Number(el.min) || 1)
   el.style.setProperty('--value', 100 * clamp(f, 0, 1) + '%')
 }
-const signed = (v) => (v < -0.0005 ? '−' : '+') + Math.abs(v).toFixed(3)
+const signed = (v) => (v < -0.0005 ? '−' : '+') + fixed(Math.abs(v), 3)
 const pair = (x, y) => 'X ' + signed(x) + '   Y ' + signed(y)
-const degrees = (v) => (v == null ? '—' : Math.abs(v).toFixed(1) + '°')
+const degrees = (v) => (v == null ? '—' : fixed(Math.abs(v), 1) + '°')
 function draw() {
   const rows = report[method].rows
   $('point').max = rows.length
   const d = rows[position]
   dial($('input'), true, rows, position, prefs, method, zoom)
   dial($('output'), false, rows, position, prefs, method, zoom)
-  label('raw', d.src.toFixed(3))
-  label('processed', d.dst.toFixed(3))
+  label('raw', fixed(d.src, 3))
+  label('processed', fixed(d.dst, 3))
   label('before', pair(d.x, d.y))
   label('after', pair(d.u, d.v))
-  label('delta', d.angle == null ? (d.src ? 'Silent' : 'Centered') : 'Error ' + degrees(d.angle))
+  if (d.angle == null) label('delta', d.src ? words.silent : words.centered)
+  else label('delta', format('error', { angle: degrees(d.angle) }))
   label('counter', position + 1 + ' / ' + rows.length)
   $('point').value = position + 1
   $('point').setAttribute(
     'aria-valuetext',
-    'Reading ' +
-      (position + 1) +
-      ' of ' +
-      rows.length +
-      '. Input ' +
-      pair(d.x, d.y) +
-      '. Output ' +
-      pair(d.u, d.v) +
-      '.',
+    format('readingText', {
+      current: position + 1,
+      count: rows.length,
+      input: pair(d.x, d.y),
+      output: pair(d.u, d.v),
+    }),
   )
   bar('point')
 }
@@ -117,12 +144,18 @@ function summary() {
     const [silent, error, peak] = mapRows[key]
     silent.textContent = String(m.stopped)
     error.textContent = degrees(m.peak)
-    peak.textContent = m.output.toFixed(3)
+    peak.textContent = fixed(m.output, 3)
   }
   compass.forEach((el, i) => {
     const max = report.radial.reach[i]
-    el.textContent = max ? max.toFixed(3) : '—'
+    el.textContent = max ? fixed(max, 3) : '—'
   })
+}
+const padName = (i) => format('padName', { n: i + 1 })
+function sourceName() {
+  if (caseName !== 'trace') return words.sample + ' · ' + words[caseName]
+  if (source.key === 'pad') return padName(source.index) + ' · ' + words[source.stick]
+  return words[source.key]
 }
 function transport() {
   const locked = !!recording || cursor !== null
@@ -131,24 +164,25 @@ function transport() {
   $('go')
     .querySelector('use')
     .setAttribute('href', running ? '#pause' : '#start')
-  $('go').setAttribute('aria-label', running ? 'Pause path' : 'Play path')
-  label('source', title)
-  label(
-    'hint',
-    recording
-      ? 'Move the stick. Stop to inspect the path.'
-      : caseName === 'trace'
-        ? 'Drag on the input dial to start a new path.'
-        : 'Drag on the input dial or play the path.',
-  )
+  $('go').setAttribute('aria-label', running ? words.pause : words.play)
+  label('source', sourceName())
+  label('hint', recording ? words.recordHint : caseName === 'trace' ? words.traceHint : words.playHint)
+  label('prompt', words[caseName + 'Prompt'])
 }
 function select(key) {
   method = key
   buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.map === key)))
-  label('explain', descriptions[method])
+  label('explain', words[method + 'Description'])
   $('outer').disabled = $('power').disabled = key === 'cut'
-  label('outv', key === 'cut' ? 'Off' : prefs.outer.toFixed(2))
-  label('pow', key === 'cut' ? 'Off' : prefs.power.toFixed(2))
+  for (const [id, value] of [
+    ['inner', 'inn'],
+    ['outer', 'outv'],
+    ['power', 'pow'],
+  ]) {
+    const text = $(id).disabled ? words.off : fixed(prefs[id], 2)
+    $(id).setAttribute('aria-valuetext', text)
+    label(value, text)
+  }
   curve($('curve'), prefs, method)
   draw()
 }
@@ -166,10 +200,8 @@ function update(event) {
   }
   for (const id of ['inner', 'outer', 'power']) {
     prefs[id] = $(id).valueAsNumber / 100
-    $(id).setAttribute('aria-valuetext', prefs[id].toFixed(2))
     bar(id)
   }
-  label('inn', prefs.inner.toFixed(2))
   rebuild()
 }
 function defaults(linear = false) {
@@ -187,13 +219,12 @@ function stop() {
   tick = 0
   transport()
 }
-function replace(points, name, kind = 'trace', index = 0) {
+function replace(points, origin, kind = 'trace', index = 0) {
   fresh = true
   trace = points
-  title = name
+  source = origin
   caseName = kind
   position = index
-  label('prompt', instructions[kind])
   $('sample').value = kind === 'trace' ? 'other' : kind
   stop()
   rebuild()
@@ -205,7 +236,7 @@ function sample(key, at) {
   $('sample').value = key
   replace(
     val,
-    'Sample · ' + $('sample').selectedOptions[0].textContent,
+    null,
     key,
     at ?? Math.floor((val.length - 1) * (key === 'spiral' ? 0.926 : key === 'circle' ? 0.119 : 0.5)),
   )
@@ -257,16 +288,16 @@ function pointNext(point, refresh = true) {
     summary()
   }
 }
-function endPad(text = '') {
+function endPad(message) {
   if (recording) {
     recording = null
-    label('record', 'Record')
+    label('record', words.record)
     $('port').disabled = $('which').disabled = false
     transport()
     summary()
     draw()
   }
-  if (text) tell(text)
+  if (message) tell(message)
 }
 function closePad() {
   cancelAnimationFrame(pollId)
@@ -291,7 +322,7 @@ function samplePad(p) {
 }
 function padError() {
   closePad()
-  tell('Controller access is unavailable here. Try a secure page with gamepad access, or open a CSV.')
+  tell('padError')
 }
 function poll(now) {
   if ($('live').hidden) return
@@ -301,12 +332,12 @@ function poll(now) {
     if (recording) {
       const p = chosen(pads)
       if (!p || recording.index !== p.index || recording.id !== p.id)
-        endPad('Controller changed. Trace stopped.')
+        endPad('padChanged')
       else {
         const refresh = now - recording.draw >= 32
         pointNext(samplePad(p), refresh)
         if (refresh) recording.draw = now
-        if (trace.length === MAX) endPad('8,192 readings captured. Recording stopped.')
+        if (trace.length === MAX) endPad('padFull')
       }
     }
     if (ports !== list) {
@@ -315,12 +346,12 @@ function poll(now) {
       ports = list
       $('port').replaceChildren()
       if (pads.length === 0) {
-        element('option', $('port'), 'Waiting…').value = ''
-        tell('No standard gamepad detected. ' + padInfo)
+        element('option', $('port'), words.waiting).value = ''
+        tell('padMissing')
       } else {
-        for (const p of pads) element('option', $('port'), 'Pad ' + (p.index + 1)).value = p.index
+        for (const p of pads) element('option', $('port'), padName(p.index)).value = p.index
         if (pads.some((p) => String(p.index) === old)) $('port').value = old
-        if (wasWaiting || $('notice').textContent === padInfo) tell('Ready. Record starts a new trace.')
+        if (wasWaiting || notice?.key === 'padInfo') tell('padReady')
       }
       $('record').disabled = !pads.length
     }
@@ -342,18 +373,18 @@ $('pad').addEventListener('click', () => {
   disarm()
   if (opening) {
     stop()
-    tell(padInfo)
+    tell('padInfo')
     $('live').hidden = false
     $('pad').setAttribute('aria-expanded', 'true')
     poll(performance.now())
   }
 })
 $('record').addEventListener('click', () => {
-  if (recording) return endPad('Recording stopped. Use the slider to inspect it.')
+  if (recording) return endPad('padStopped')
   try {
     const p = chosen(available())
     if (!p) {
-      tell(padInfo)
+      tell('padInfo')
       return
     }
     const xy = samplePad(p)
@@ -362,8 +393,8 @@ $('record').addEventListener('click', () => {
     tell('')
     recording = { index: p.index, id: p.id, draw: performance.now() }
     $('port').disabled = $('which').disabled = true
-    label('record', 'Stop')
-    replace([xy], 'Pad ' + (p.index + 1) + ' · ' + ($('which').value === '2' ? 'Right' : 'Left'))
+    label('record', words.stop)
+    replace([xy], { key: 'pad', index: p.index, stick: $('which').value === '2' ? 'right' : 'left' })
   } catch {
     padError()
   }
@@ -374,14 +405,14 @@ $('close').addEventListener('click', () => {
 })
 window.addEventListener('gamepaddisconnected', (e) => {
   if (recording?.index === e.gamepad?.index && recording)
-    endPad('Gamepad disconnected. Recording stopped.')
+    endPad('padDisconnected')
 })
 function interrupt() {
   release()
   if (!$('live').hidden) {
-    const text = recording ? 'Recording stopped.' : 'Polling stopped.'
+    const key = recording ? 'recordInterrupted' : 'pollInterrupted'
     closePad()
-    tell(text + ' Choose Gamepad to reconnect.')
+    tell(key)
   }
   stop()
 }
@@ -410,14 +441,14 @@ pad.addEventListener('pointerdown', (e) => {
     return
   }
   cursor = e.pointerId
-  replace([finger(e)], 'Hand · Drag')
+  replace([finger(e)], { key: 'drag' })
 })
 pad.addEventListener('pointermove', (e) => {
   if (e.pointerId !== cursor) return
   pointNext(finger(e))
   if (trace.length >= MAX) {
     release()
-    tell('Trace full. Drag again for a new path.')
+    tell('traceFull')
   }
 })
 for (const type of ['lostpointercapture', 'pointerup', 'pointercancel'])
@@ -443,8 +474,8 @@ pad.addEventListener('keydown', (e) => {
   e.preventDefault()
   disarm()
   stop()
-  if (title !== 'Hand · Keys' || e.key === 'Home' || trace.length >= MAX)
-    replace([[0, 0]], 'Hand · Keys')
+  if (source?.key !== 'keys' || e.key === 'Home' || trace.length >= MAX)
+    replace([[0, 0]], { key: 'keys' })
   if (e.key !== 'Home') {
     const speed = e.shiftKey ? 0.1 : 0.01
     const p = trace
@@ -475,29 +506,40 @@ $('dismiss').addEventListener('click', () => $('manual').close())
 $('browse').addEventListener('click', () => {
   disarm()
   stop()
-  tell(aboutFile)
+  tell('aboutFile')
   $('file').value = ''
   $('file').click()
 })
+// The standalone CSV parser reports errors in English. Show only known messages
+// and the parser's line number, never the file contents or a raw exception.
+function fileError(error) {
+  if (!(error instanceof DOMException)) {
+    const line = error.message?.match(/line (\d+)\.$/)?.[1]
+    const errors = ['csvSize', 'csvHeader', 'csvCount', 'csvColumns', 'csvNumber', 'csvStep', 'csvAxis']
+    for (const key of errors)
+      if (catalog.en[key].replace('{line}', line) === error.message) return tell(key, { line })
+  }
+  tell('readError')
+}
 $('file').addEventListener('change', async () => {
   const file = $('file').files?.[0]
   if (!file) return
   const id = ++pending
-  if (file.size > bytes) return tell('Use a CSV up to 1 MiB.')
+  if (file.size > bytes) return tell('csvSize')
   try {
     const body = await file.text()
     if (id !== pending) return
     const points = parseCSV(body)
-    replace(points, 'CSV · Local')
-    tell('Imported ' + points.length + ' readings. Check your filters.')
+    replace(points, { key: 'local' })
+    tell('imported', { count: points.length })
   } catch (e) {
-    if (id === pending) tell(e instanceof DOMException ? 'Unable to read this file.' : e.message)
+    if (id === pending) fileError(e)
   } finally {
     $('file').value = ''
   }
 })
 $('download').addEventListener('click', () => {
-  if (recording) endPad('Recording stopped for export.')
+  if (recording) endPad('exportStopped')
   const data = traceCSV(trace, prefs, method)
   const file = URL.createObjectURL(new Blob([data], { type: 'text/csv' }))
   const a = element('a', document.body)
@@ -507,14 +549,34 @@ $('download').addEventListener('click', () => {
   a.remove()
   setTimeout(() => URL.revokeObjectURL(file), 5000)
 })
-// A link from the small comparison opens just this sample and bearing.
-// Read it once so a hash change cannot replace a user's live trace.
-const requested = /^#fine\/(0|[1-9]\d{0,2})$/.exec(location.hash)
-if (requested && Number(requested[1]) < 360) {
+// Read a guide link's bearing only at startup. Subsequent language changes
+// redraw the labels without replacing the trace, replay position or recording.
+function address() {
+  const parts = location.hash.slice(1).split('/')
+  const tag = Object.hasOwn(catalog, parts[0]) ? parts.shift() : 'en'
+  const fine = /^fine\/(0|[1-9]\d{0,2})$/.exec(parts.join('/'))
+  return { tag, at: fine && Number(fine[1]) < 360 ? Number(fine[1]) : null }
+}
+$('lang').addEventListener('change', () => {
+  const tag = $('lang').value
+  const { at } = address()
+  const route =
+    at == null || caseName !== 'circle' ? tag : (tag === 'en' ? '' : tag + '/') + 'fine/' + at
+  try {
+    history.replaceState(history.state, '', '#' + route)
+  } catch {
+    location.hash = route
+  }
+  localize(tag)
+})
+window.addEventListener('hashchange', () => localize(address().tag))
+const { tag, at } = address()
+localize(tag)
+if (at != null) {
   $('power').value = 100
   prefs.power = 1
   method = 'axes'
-  sample('circle', Number(requested[1]))
+  sample('circle', at)
 } else {
   sample('spiral')
 }

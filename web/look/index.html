@@ -35,6 +35,11 @@
         <path d="M12 12l5-5m-5 4v2m-1-1h2" />
       </symbol>
       <symbol id="restore" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 6" /></symbol>
+      <symbol id="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <ellipse cx="12" cy="12" rx="4" ry="9" />
+        <path d="M3 12h18" />
+      </symbol>
       <symbol id="start" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l12-8z" /></symbol>
       <symbol id="pause" viewBox="0 0 24 24">
         <path fill="currentColor" d="M7 5h3v14H7zm7 0h3v14h-3z" />
@@ -43,18 +48,24 @@
     <div class="wrap">
       <header>
         <div class="brand">
-          <a href="https://dlcksghl159.github.io/realism-lab/" aria-label="Realism Lab home"
+          <a href="https://dlcksghl159.github.io/realism-lab/" id="home" data-label="home"
             ><svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="m2 6 10-5 10 5v11l-10 6-10-6zm0 0 10 6 10-6M12 12v11M7 3.5l10 5.6" /></svg
             >Realism Lab</a
           >
           <span class="divider"></span>
-          <span>Input tools</span>
+          <span data-t="tools"></span>
         </div>
-        <nav aria-label="File">
-          <button id="help">How to read</button
-          ><button id="download">
-            <svg aria-hidden="true"><use href="#out" /></svg>Export CSV
+        <label class="language">
+          <svg aria-hidden="true"><use href="#globe" /></svg>
+          <span id="langName" aria-hidden="true"></span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+          <select id="lang" data-label="language"></select>
+        </label>
+        <nav data-label="file">
+          <button id="help" data-t="help" aria-haspopup="dialog"></button>
+          <button id="download">
+            <svg aria-hidden="true"><use href="#out" /></svg><span data-t="download"></span>
           </button>
         </nav>
       </header>
@@ -62,79 +73,86 @@
         <div class="intro">
           <div>
             <h1>Stick Check</h1>
-            <p>See how a controller turns a camera.</p>
+            <p data-t="intro"></p>
           </div>
-          <div class="sources" role="group" aria-label="Input">
+          <div class="sources" role="group" data-label="input">
             <label class="sample"
               ><svg aria-hidden="true"><use href="#disk" /></svg
-              ><select aria-label="Sample path" id="sample">
-                <option value="spiral">Spiral</option>
-                <option value="circle">Fine circle</option>
-                <option value="rim">Worn rim</option>
-                <option value="ledge">Ledge</option>
-                <option value="drift">Drift</option>
-                <option value="other" disabled hidden>Samples</option>
+              ><select data-label="samplePath" id="sample">
+                <option value="spiral" data-t="spiral"></option>
+                <option value="circle" data-t="circle"></option>
+                <option value="rim" data-t="rim"></option>
+                <option value="ledge" data-t="ledge"></option>
+                <option value="drift" data-t="drift"></option>
+                <option value="other" data-t="samples" disabled hidden></option>
               </select></label
             >
             <button id="pad">
-              <svg aria-hidden="true"><use href="#controller" /></svg>Gamepad
+              <svg aria-hidden="true"><use href="#controller" /></svg><span data-t="gamepad"></span>
             </button>
             <button id="browse">
-              <svg aria-hidden="true"><use href="#in" /></svg>Open CSV
+              <svg aria-hidden="true"><use href="#in" /></svg><span data-t="browse"></span>
             </button>
-            <input hidden type="file" id="file" accept=".csv,text/csv" />
+            <input hidden type="file" id="file" data-label="browse" accept=".csv,text/csv" />
           </div>
         </div>
         <div id="notice" role="status" aria-atomic="true"></div>
         <div class="pad-bar" id="live" hidden>
-          <label>Controller<select id="port" aria-label="Controller"></select></label>
-          <label
-            >Stick<select id="which">
-              <option value="2">Right</option>
-              <option value="0">Left</option>
-            </select></label
-          >
-          <button id="record">Record</button><button id="close">Close gamepad</button>
+          <label>
+            <span data-t="controller"></span><select id="port" data-label="controller"></select>
+          </label>
+          <label>
+            <span data-t="stick"></span>
+            <select id="which" data-label="stick">
+              <option value="2" data-t="right"></option>
+              <option value="0" data-t="left"></option>
+            </select>
+          </label>
+          <button id="record"></button><button id="close" data-t="closePad"></button>
         </div>
         <noscript>This offline tool needs JavaScript for the dials and comparisons.</noscript>
         <div class="instrument">
-          <section class="screen" aria-label="Live comparison">
+          <section class="screen" data-label="live">
             <div class="heads">
-              <span id="source">Sample · Spiral</span
-              ><button id="loupe" aria-pressed="false">Center ×3</button>
+              <span id="source"></span>
+              <button id="loupe" aria-pressed="false" data-t="loupe"></button>
             </div>
             <div class="plots">
               <figure>
-                <figcaption><span class="pip"></span> Input <b id="raw">0.00</b></figcaption>
+                <figcaption>
+                  <span class="pip"></span><span data-t="input"></span><b id="raw"></b>
+                </figcaption>
                 <canvas
                   id="input"
                   width="500"
                   height="500"
                   tabindex="0"
                   role="group"
-                  aria-label="Input dial. Drag or use the arrow keys to trace a path. Home centers the stick."
+                  data-label="inputDial"
                 ></canvas>
                 <div class="coords" id="before"></div>
               </figure>
               <figure>
-                <figcaption><span class="pip"></span> Output <b id="processed">0.00</b></figcaption>
+                <figcaption>
+                  <span class="pip"></span><span data-t="output"></span><b id="processed"></b>
+                </figcaption>
                 <canvas
                   id="output"
                   width="500"
                   height="500"
                   role="img"
-                  aria-label="Movement after mapping."
+                  data-label="outputDial"
                 ></canvas>
                 <div class="coords" id="after"></div>
               </figure>
             </div>
             <div class="rail">
-              <button id="go" aria-label="Play path">
+              <button id="go">
                 <svg aria-hidden="true"><use href="#start" /></svg>
               </button>
               <input
                 id="point"
-                aria-label="Reading"
+                data-label="reading"
                 type="range"
                 min="1"
                 max="720"
@@ -144,31 +162,29 @@
               <span id="counter"></span>
             </div>
             <div class="caption">
-              <span id="hint">Drag on the input dial or play the path.</span><span id="delta"></span>
+              <span id="hint"></span><span id="delta"></span>
             </div>
           </section>
           <section class="settings" aria-labelledby="mapping">
             <div class="row">
-              <h2 id="mapping">Response</h2>
+              <h2 id="mapping" data-t="response"></h2>
               <button id="reset">
-                <svg aria-hidden="true"><use href="#restore" /></svg>Reset
+                <svg aria-hidden="true"><use href="#restore" /></svg><span data-t="reset"></span>
               </button>
             </div>
-            <div class="methods" role="group" aria-label="Mapping">
-              <button data-map="radial" aria-pressed="true">Radial</button>
-              <button data-map="axes" aria-pressed="false">Per axis</button>
-              <button data-map="twice" aria-pressed="false">Double</button>
-              <button data-map="cut" aria-pressed="false">Cutoff</button>
+            <div class="methods" role="group" data-label="mapping">
+              <button data-map="radial" aria-pressed="true"></button>
+              <button data-map="axes" aria-pressed="false"></button>
+              <button data-map="twice" aria-pressed="false"></button>
+              <button data-map="cut" aria-pressed="false"></button>
             </div>
-            <p class="describe" id="explain">
-              Filter by distance from center. Keep the direction of each movement.
-            </p>
+            <p class="describe" id="explain"></p>
             <div class="sliders">
-              <label for="inner">Inner dead zone <span id="inn"></span></label>
+              <label for="inner"><span data-t="inner"></span><span id="inn"></span></label>
               <input type="range" min="0" max="65" id="inner" value="18" />
-              <label for="outer">Outer limit <span id="outv"></span></label>
+              <label for="outer"><span data-t="outer"></span><span id="outv"></span></label>
               <input type="range" min="20" max="100" id="outer" value="94" />
-              <label for="power">Exponent <span id="pow"></span></label>
+              <label for="power"><span data-t="power"></span><span id="pow"></span></label>
               <input type="range" min="50" max="300" id="power" value="140" step="5" />
             </div>
             <div class="curve">
@@ -177,7 +193,7 @@
                 width="600"
                 height="196"
                 role="img"
-                aria-label="Output versus travel for a straight push and a diagonal."
+                data-label="curve"
               ></canvas>
               <div><span>0°</span><span>45°</span></div>
             </div>
@@ -185,87 +201,52 @@
         </div>
         <section class="analysis" aria-labelledby="results">
           <div class="readings">
-            <h2 id="results">Across the path</h2>
-            <p>Choose a row to see its response on the dials.</p>
+            <h2 id="results" data-t="results"></h2>
+            <p data-t="choose"></p>
             <table>
               <thead>
                 <tr>
-                  <th scope="col">Mapping</th>
-                  <th scope="col">Silent</th>
-                  <th scope="col">Max error</th>
-                  <th scope="col">Peak</th>
+                  <th scope="col" data-t="mapping"></th>
+                  <th scope="col" data-t="silent"></th>
+                  <th scope="col" data-t="maxError"></th>
+                  <th scope="col" data-t="peak"></th>
                 </tr>
               </thead>
               <tbody id="compare"></tbody>
             </table>
           </div>
           <div class="comment">
-            <h2>Try this</h2>
+            <h2 data-t="tryThis"></h2>
             <p id="prompt"></p>
-            <button id="demo">Compare fine aim</button>
+            <button id="demo" data-t="compareFine"></button>
           </div>
         </section>
         <details id="travel">
-          <summary>Travel by direction</summary>
-          <p>
-            Each spoke uses the largest input radius in its 45° sector. An empty sector means no reading
-            in that direction. Push all the way around, then repeat in reverse. Check a drift trace
-            separately.
-          </p>
+          <summary data-t="travel"></summary>
+          <p data-t="sectors"></p>
           <div id="compass"></div>
         </details>
       </main>
       <footer>
-        <span>Processed in this tab. No uploads or saved input history.</span
-        ><a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/look"
-          >Study and test cases ↗</a
-        >
+        <span data-t="privacy"></span>
+        <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/look" data-t="study"></a>
       </footer>
     </div>
     <dialog aria-labelledby="title" id="manual">
       <div class="row">
-        <h2 id="title">Reading the dials</h2>
-        <button id="dismiss">Close</button>
+        <h2 id="title" data-t="manual"></h2>
+        <button id="dismiss" data-t="dismiss"></button>
       </div>
-      <p>
-        Choose <strong>Fine circle</strong>. The sample holds the stick at one quarter of full travel for
-        a complete turn. Try <strong>Per axis</strong> and then <strong>Double</strong>. Use the slider
-        under the dials to examine a reading. Drag on the input dial to replace the sample. There is no
-        timer.
-      </p>
-      <h3>Readings</h3>
-      <p>
-        The left dial is the input to this tool. A device, driver or engine may already have changed it.
-        Right is positive X. Down is positive Y. Each axis ranges from −1 to 1, so the distance at a
-        corner can exceed one. The numbers above the dials are vector lengths. A triangle at the rim
-        marks a point beyond the view.
-      </p>
-      <p>
-        The output represents a fraction of full turn rate. <strong>Silent</strong> counts nonzero inputs
-        with no output, including intended drift suppression. <strong>Max error</strong> is the largest
-        direction change among moving outputs. A dash means there was no direction to compare.
-        <strong>Peak</strong> is the largest output length.
-      </p>
-      <h3>Filters</h3>
-      <p>
-        The inner dead zone stops small movements. The outer limit is where the response reaches full
-        speed. Higher exponents slow the start. The small graph plots output length against travel from
-        zero to one for straight and diagonal pushes. The solid and dashed lines may overlap.
-      </p>
-      <h3>Gamepad</h3>
-      <p>
-        Select Gamepad, focus this page and press a controller button. Pick a standard controller and a
-        stick. Record with the stick released, then make a separate recording of a full sweep. Recording
-        starts a new trace and stops on focus loss, disconnection or after 8,192 readings. Samples follow
-        browser frames, not physical polling intervals.
-      </p>
+      <p data-manual="walkthrough"></p>
+      <h3 data-t="readings"></h3>
+      <p data-t="coordinates"></p>
+      <p data-manual="metrics"></p>
+      <h3 data-t="filters"></h3>
+      <p data-t="responseGuide"></p>
+      <h3 data-t="gamepad"></h3>
+      <p data-manual="padGuide"></p>
       <h3>CSV</h3>
-      <p>
-        Open a local UTF-8 file with the header <code>x,y</code> followed by one pair per line. Use up to
-        8,192 rows and 1 MiB. An export includes step numbers and current output coordinates. Opening an
-        export again uses only the input columns. Set the filters separately. Playback shows the readings
-        in order at a demonstration pace.
-      </p>
+      <p data-manual="csvGuide"></p>
       <pre>
 x,y
 0,0

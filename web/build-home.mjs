@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { writeFile, readdir } from 'node:fs/promises'
 import { edition, file, git, htmlName, languages, read, site } from './prompts/guide.mjs'
 import { lessons } from '../docs/lessons.js'
+import { guides } from './prompts/field.mjs'
 
 const codes = { ko: 'kr', ja: 'jp', 'zh-Hans': 'sc', 'zh-Hant': 'tc' }
 // Native names need only a few glyphs even if no CJK fonts are installed.
@@ -112,6 +113,8 @@ async function render(tag) {
   const book = await edition(tag)
   const { issues, groups, ui } = book
   const copy = await words(tag)
+  assert(copy.get.overview.includes('{guides}'))
+  copy.get.overview = copy.get.overview.replace('{guides}', String(guides.length))
   validate(tag, copy)
   const defaults = tag === 'en'
   const ending = defaults ? '' : '.' + tag
@@ -140,7 +143,7 @@ async function render(tag) {
     references,
     guide: defaults ? 'guide/' : 'guide/#' + tag,
     hud: defaults ? 'hud/' : 'hud/#' + tag,
-    stick: 'look/',
+    stick: defaults ? 'look/' : 'look/#' + tag,
     frames: 'frame/',
     zip: git + '/releases/latest/download/realism-lab.zip',
   }

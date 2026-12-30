@@ -17,6 +17,12 @@
 * {
   box-sizing: border-box;
 }
+body {
+  overflow-wrap: anywhere;
+}
+:lang(ko) {
+  word-break: keep-all;
+}
 [hidden] {
   display: none !important;
 }
@@ -47,6 +53,7 @@ summary {
   touch-action: manipulation;
 }
 button,
+.language,
 .sample,
 select {
   display: inline-flex;
@@ -64,6 +71,7 @@ select {
   min-height: 2.65rem;
 }
 button:not(:disabled):hover,
+.language:hover,
 select:hover,
 .sample:hover {
   background: #1529200c;
@@ -82,6 +90,7 @@ select {
   max-width: 100%;
 }
 button svg,
+.language svg,
 .sample svg,
 .brand svg {
   height: 1.23em;
@@ -93,7 +102,8 @@ button svg,
   stroke-linejoin: round;
   stroke-width: 1.8;
 }
-:focus-visible {
+:focus-visible,
+.language:focus-within {
   outline: 3px solid #994418;
   outline-offset: 3px;
 }
@@ -126,6 +136,23 @@ header {
 .brand {
   font-size: 0.9rem;
   color: #475448;
+  margin-right: auto;
+}
+.language {
+  position: relative;
+  padding-inline: 0.72rem;
+  gap: 0.38rem;
+  max-width: 100%;
+}
+.language svg:last-of-type {
+  width: 1em;
+}
+.language select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
 }
 .brand a {
   display: flex;
@@ -336,7 +363,7 @@ figure canvas {
 #counter,
 #delta,
 .curve div,
-.sliders label span,
+.sliders label span[id],
 td {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
@@ -430,7 +457,7 @@ td {
 .sliders label + input {
   margin: 0.02rem 0 0.77rem;
 }
-.sliders label span {
+.sliders label span[id] {
   font-weight: 500;
   letter-spacing: -0.03em;
 }
@@ -594,10 +621,12 @@ summary {
   gap: 1.5rem;
   margin: 1.3rem 0 2rem;
 }
-#compass span {
+#compass > span {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.28rem;
   border-top: 1px solid var(--line);
   padding-top: 0.51rem;
 }
@@ -722,6 +751,7 @@ body:has(dialog[open]) {
     gap: 0.3rem;
   }
   button,
+  .language,
   select,
   #reset {
     font-size: 0.83rem;
@@ -742,7 +772,7 @@ body:has(dialog[open]) {
     width: 100%;
   }
   .sample {
-    flex: 1;
+    flex: 1 1 auto;
   }
   .sample select {
     width: 100%;
@@ -983,11 +1013,35 @@ figure {
   header {
     padding: 0.65rem 0;
   }
-}
-@container tool (width < 27rem) {
   .brand .divider,
   .brand span {
     display: none;
+  }
+  #compass {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container tool (width < 40rem) {
+  nav {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 0.4rem;
+  }
+  nav button {
+    flex: 1 1 auto;
+  }
+  .sample {
+    flex: 1 0 auto;
+  }
+  .sample select {
+    width: 100%;
+  }
+}
+@container tool (width < 27rem) {
+  .language {
+    padding-inline: 0.52rem;
+    gap: 0.26rem;
+    font-size: 0.82rem;
   }
   header {
     gap: 0.32rem;
@@ -1000,8 +1054,11 @@ figure {
     padding-left: 2.04rem;
     min-width: min(100%, 7.4rem);
   }
-  .sample {
-    flex: 1 1 6.65rem;
+  .sources .sample {
+    flex: 1 0 100%;
+  }
+  .sources button {
+    flex: 1 1 auto;
   }
   .sample svg {
     left: 0.53rem;
@@ -1040,6 +1097,10 @@ figure {
   }
   .sample select {
     width: 100%;
+    padding-inline: 0.36rem 0.12rem;
+  }
+  .sample svg {
+    display: none;
   }
   .brand a {
     font-size: 0.96rem;
@@ -1093,7 +1154,7 @@ figure {
     flex: 1 1 100%;
   }
 }
-@container scores (width < 16.25rem) {
+@container scores (width < 18rem) {
   table,
   tbody,
   tr,
@@ -1130,7 +1191,7 @@ figure {
     color: #475448;
   }
 }
-@container scores (16.25rem <= width < 23rem) {
+@container scores (18rem <= width < 23rem) {
   td,
   th {
     padding-inline: 0.18rem;
@@ -1167,7 +1228,14 @@ figure {
 }
 @media (max-width: 23rem) {
   dialog {
-    padding: 1rem;
-    overflow-wrap: anywhere;
+    max-width: 95vw;
+    padding: 4vw;
+  }
+  dialog h2 {
+    font-size: clamp(1rem, 7.2vw, 1.44rem);
+  }
+  dialog pre {
+    font-size: 0.86rem;
+    padding-inline: 0.37rem;
   }
 }

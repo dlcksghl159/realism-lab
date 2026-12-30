@@ -100,7 +100,7 @@ La pose, la iluminación y la cámara permanecen fijas. Primero se aprecia la fo
 | --- | --- |
 | **Reflejos** · [Arrastra el separador](https://dlcksghl159.github.io/realism-lab/orchard/?view=current&mask=1) y mira el agua bajo el puente. El dorado marca los píxeles que cambiaron. [Reproducir la prueba](../../studies/line/reflection.md). | **Legibilidad** · [Alterna entre las dos pantallas](https://dlcksghl159.github.io/realism-lab/teahouse/#ink). De 1.680 etiquetas comparadas en las mismas condiciones, 44 quedaron por debajo del contraste previsto antes del ajuste y ninguna después. [Ver las muestras](../../studies/tea/lettering.md). |
 
-**¿Dónde quedaron las diagonales?** Abre [Stick Check](https://dlcksghl159.github.io/realism-lab/look/) y elige **Compare fine aim**. Al trazar un círculo pequeño con el stick, una zona muerta por eje anuló 12 de 360 direcciones. Una zona circular conservó las 360. Al aplicarla dos veces se perdieron todas. [Repetir la prueba](../../studies/look/).
+**¿Dónde quedaron las diagonales?** Abre [Stick Check](https://dlcksghl159.github.io/realism-lab/look/#es) y elige **Comparar ajustes de mira**. Al trazar un círculo pequeño con el stick, una zona muerta por eje anuló 12 de 360 direcciones. Una zona circular conservó las 360. Al aplicarla dos veces se perdieron todas. [Repetir la prueba](../../studies/look/).
 
 [**Mueve la barra de tiempo**](https://dlcksghl159.github.io/realism-lab/hud/#es) hasta que veas dónde se posan las patas. Pasa a la punta del ala. ¿Sirve la misma posición? Puedes [comparar dos diseños sobre tus propias capturas](../../studies/hud/) y guardar la imagen. [Ver la comparación · 20 s](https://dlcksghl159.github.io/realism-lab/hud/hud.es.mp4)
 

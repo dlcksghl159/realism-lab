@@ -70,7 +70,7 @@
     "test:hearing": "node tests/hearing.mjs && python -S studies/echo/arrivals.py && python -S studies/echo/continuous.py && python -S studies/echo/web.py",
     "test:actors": "node tests/exposure.mjs && node studies/watch/notice.mjs && node studies/watch/notice.mjs --edges && node tests/track.mjs && python -S studies/watch/memory.py && python -S studies/watch/ports.py",
     "build:stick": "node web/build-stick.mjs",
-    "test:stick": "node web/build-stick.mjs --check && node tests/stick-data.mjs && node tests/stick.mjs",
+    "test:stick": "node web/build-stick.mjs --check && node tests/stick-data.mjs && node tests/stick.mjs && node tests/stick-editions.mjs",
     "build:twins": "node web/build-twins.mjs",
     "test:twins": "node web/build-twins.mjs --check && node studies/bearings/test.mjs && node studies/bearings/replay.mjs && node studies/bearings/bridge.mjs && node tests/twins.mjs",
     "build:rowan": "node web/build-rowan.mjs",

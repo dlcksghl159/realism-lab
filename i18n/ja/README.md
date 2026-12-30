@@ -100,7 +100,7 @@ $realism-lab 急に方向を変えると、次の屋根が画面から消えま�
 | --- | --- |
 | **水面の反射** · [境界線を動かして](https://dlcksghl159.github.io/realism-lab/orchard/?view=current&mask=1)橋の下を見てください。変化したピクセルを金色で示しています。[再現手順](../../studies/line/reflection.md) | **文字の読みやすさ** · [画面を切り替えて比較](https://dlcksghl159.github.io/realism-lab/teahouse/#ink)。同じ条件で調べたラベル 1,680 件のうち、目標のコントラストを下回ったものは 44 件から 0 件になりました。[測定方法](../../studies/tea/lettering.md) |
 
-**斜め入力はどこへ？** [Stick Check](https://dlcksghl159.github.io/realism-lab/look/) で **Compare fine aim** を選びます。スティックで小さな円を描くテストでは、軸ごとにデッドゾーンを設けると 360 方向のうち 12 方向が無反応になりました。円形のデッドゾーンを 1 回適用すると全方向で反応し、2 回適用すると全方向で反応がなくなりました。[同じテストを試す](../../studies/look/)
+**斜め入力はどこへ？** [Stick Check](https://dlcksghl159.github.io/realism-lab/look/#ja) で **微調整を比べる** を選びます。スティックで小さな円を描くテストでは、軸ごとにデッドゾーンを設けると 360 方向のうち 12 方向が無反応になりました。円形のデッドゾーンを 1 回適用すると全方向で反応し、2 回適用すると全方向で反応がなくなりました。[同じテストを試す](../../studies/look/)
 
 [**タイムバーを動かしてみましょう。**](https://dlcksghl159.github.io/realism-lab/hud/#ja) 足が枝に触れるところが見えたら、同じ配置で翼の先も見えるか確認します。[自分のゲーム画面で二つの配置を比べ](../../studies/hud/)、画像に保存できます。 [20 秒で比較を見る](https://dlcksghl159.github.io/realism-lab/hud/hud.ja.mp4)
 

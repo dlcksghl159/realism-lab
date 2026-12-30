@@ -200,6 +200,9 @@ class Editions(unittest.TestCase):
                     wake if href == trial else wake + "watch.html" if href == film else href
                     for href in body
                 ]
+                stick = SITE + "look/" + ("" if tag == "en" else "#" + tag)
+                self.assertEqual(body.count(stick), 2 if tag == "en" else 1)
+                body = [SITE + "look/" if href == stick else href for href in body]
                 hud = SITE + "hud/" + ("" if tag == "en" else "#" + tag)
                 self.assertEqual(body.count(hud), 1)
                 self.assertEqual(links((ROOT / "i18n/README.md").read_text(encoding="utf8")).count(hud), 1)

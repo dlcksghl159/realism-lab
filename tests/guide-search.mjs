@@ -137,37 +137,38 @@ async function dial(url) {
     const moving = once(x) !== 0 || once(y) !== 0
     assert.equal(a, i + '°')
     assert.equal(b, moving ? ((angle + 360) % 360) + '°' : '움직임 없음')
-    assert.equal(jump, '#fine/' + i)
+    assert.equal(jump, '#ko/fine/' + i)
     if (!moving) off++
   }
   assert.equal(off, 12)
   for (const [i, delta] of [
-    [42, 'Error 42.0°'],
-    [45, 'Silent'],
-    [0, 'Error 0.0°'],
+    [42, '오차 42.0°'],
+    [45, '무반응'],
+    [0, '오차 0.0°'],
   ]) {
     await page.locator('[data-turn="' + i + '"]').click()
     const href = await page.locator('#tool').getAttribute('href')
     const target = new URL(href, page.url())
-    assert.ok(target.href.endsWith((url === local ? 'stick.html' : 'look/') + '#fine/' + i))
+    assert.ok(target.href.endsWith((url === local ? 'stick.html' : 'look/') + '#ko/fine/' + i))
     const to = await browser.newPage()
     await to.goto(target.href)
+    assert.equal(await to.locator('#lang').inputValue(), 'ko')
     assert.equal(await to.locator('#delta').textContent(), delta)
     assert.equal(await to.locator('#point').inputValue(), String(i + 1))
     assert.equal(await to.locator('#sample').inputValue(), 'circle')
     await to.locator('[data-map=radial]').first().click()
-    assert.equal(await to.locator('#delta').textContent(), 'Error 0.0°')
+    assert.equal(await to.locator('#delta').textContent(), '오차 0.0°')
     await to.close()
   }
   await page.locator('#direction').press('ArrowRight')
   assert.equal(await page.locator('#bearing').textContent(), '1°')
   await page.locator('#lang').selectOption('fr')
   assert.equal(await page.locator('#bearing').textContent(), '1°')
-  assert.match(await page.locator('#tool').getAttribute('href'), /#fine\/1$/)
+  assert.match(await page.locator('#tool').getAttribute('href'), /#fr\/fine\/1$/)
   await page.locator('#next').click()
   assert.equal(await page.locator('#fine').isVisible(), false)
   assert.equal(await page.locator('#plate').isVisible(), true)
-  assert.ok(!(await page.locator('#tool').getAttribute('href')).includes('#fine'))
+  assert.ok(!(await page.locator('#tool').getAttribute('href')).includes('fine/'))
   await page.close()
 }
 async function sizing(url) {

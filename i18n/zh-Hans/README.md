@@ -100,7 +100,7 @@ $realism-lab 快速转向时，下一处屋顶会从画面里消失。请保留�
 | --- | --- |
 | **水面反射** · [拖动分界线](https://dlcksghl159.github.io/realism-lab/orchard/?view=current&mask=1)，观察桥下的水面。金色标出了发生变化的像素。[复现实验](../../studies/line/reflection.md) | **文字可读性** · [切换两个画面](https://dlcksghl159.github.io/realism-lab/teahouse/#ink)。在相同条件下对比 1,680 个标签样本，未达到对比度目标的样本从 44 个降至 0 个。[查看测量方法](../../studies/tea/lettering.md) |
 
-**斜向输入去哪了？** 在 [Stick Check](https://dlcksghl159.github.io/realism-lab/look/) 中选择 **Compare fine aim**。模拟摇杆画小圆时，分别设置两轴的死区会使 360 个方向中的 12 个没有响应。应用一次圆形死区时所有方向都有响应，重复应用两次则全部失效。[复现同一组输入](../../studies/look/)
+**斜向输入去哪了？** 在 [Stick Check](https://dlcksghl159.github.io/realism-lab/look/#zh-Hans) 中选择 **对比微调瞄准**。模拟摇杆画小圆时，分别设置两轴的死区会使 360 个方向中的 12 个没有响应。应用一次圆形死区时所有方向都有响应，重复应用两次则全部失效。[复现同一组输入](../../studies/look/)
 
 [**试着拖动时间条。**](https://dlcksghl159.github.io/realism-lab/hud/#zh-Hans) 看清鸟爪落在树枝上的瞬间后，换个画面，看看同一位置会不会挡住翼尖。也可以[用自己的游戏截图比较两种布局](../../studies/hud/)，然后导出对比图。 [观看 20 秒对比视频](https://dlcksghl159.github.io/realism-lab/hud/hud.zh-Hans.mp4)
 

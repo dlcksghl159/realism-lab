@@ -100,7 +100,7 @@ Mantivemos a pose, a luz e a câmera fixas. Primeiro, usamos um material neutro 
 | --- | --- |
 | **Reflexos** · [Arraste a divisória](https://dlcksghl159.github.io/realism-lab/orchard/?view=current&mask=1) e observe a água sob a ponte. Os pixels que mudaram aparecem em dourado. [Reproduzir o teste](../../studies/line/reflection.md). | **Legibilidade** · [Alterne entre as duas telas](https://dlcksghl159.github.io/realism-lab/teahouse/#ink). Entre 1.680 rótulos comparados nas mesmas condições, 44 ficaram abaixo da meta de contraste antes do ajuste e nenhum depois. [Ver as amostras](../../studies/tea/lettering.md). |
 
-**Cadê as diagonais?** Abra o [Stick Check](https://dlcksghl159.github.io/realism-lab/look/) e selecione **Compare fine aim**. Ao simular um círculo pequeno com o analógico, uma zona morta por eixo anulou 12 das 360 direções. Uma zona morta circular manteve todas as direções. Quando aplicada duas vezes, anulou todas. [Repetir o teste](../../studies/look/).
+**Cadê as diagonais?** Abra o [Stick Check](https://dlcksghl159.github.io/realism-lab/look/#pt-BR) e selecione **Comparar ajustes de mira**. Ao simular um círculo pequeno com o analógico, uma zona morta por eixo anulou 12 das 360 direções. Uma zona morta circular manteve todas as direções. Quando aplicada duas vezes, anulou todas. [Repetir o teste](../../studies/look/).
 
 [**Mova a barra de tempo**](https://dlcksghl159.github.io/realism-lab/hud/#pt-BR) até ver onde os pés tocam o galho. Mude de quadro. A ponta da asa também ficou visível? Você pode [comparar dois layouts nas suas capturas](../../studies/hud/) e salvar o resultado. [Veja a comparação · 20 s](https://dlcksghl159.github.io/realism-lab/hud/hud.pt-BR.mp4)
 

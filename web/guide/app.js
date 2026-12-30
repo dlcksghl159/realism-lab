@@ -409,7 +409,7 @@
     if (tool) {
       const [name, file, web] = tool
       put('#tool span', name)
-      const hash = file === 'hud' ? '#' + language : ''
+      const hash = file === 'hud' || file === 'stick' ? '#' + language : ''
       $('tool').href = (local ? file + '.html' : '../' + web + '/') + hash
     } else $('tool').removeAttribute('href')
     fineView(kind === 'prompt' && selected === 'deadzone')

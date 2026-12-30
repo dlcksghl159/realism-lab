@@ -61,6 +61,12 @@ SOFTWARE.
 * {
   box-sizing: border-box;
 }
+body {
+  overflow-wrap: anywhere;
+}
+:lang(ko) {
+  word-break: keep-all;
+}
 [hidden] {
   display: none !important;
 }
@@ -91,6 +97,7 @@ summary {
   touch-action: manipulation;
 }
 button,
+.language,
 .sample,
 select {
   display: inline-flex;
@@ -108,6 +115,7 @@ select {
   min-height: 2.65rem;
 }
 button:not(:disabled):hover,
+.language:hover,
 select:hover,
 .sample:hover {
   background: #1529200c;
@@ -126,6 +134,7 @@ select {
   max-width: 100%;
 }
 button svg,
+.language svg,
 .sample svg,
 .brand svg {
   height: 1.23em;
@@ -137,7 +146,8 @@ button svg,
   stroke-linejoin: round;
   stroke-width: 1.8;
 }
-:focus-visible {
+:focus-visible,
+.language:focus-within {
   outline: 3px solid #994418;
   outline-offset: 3px;
 }
@@ -170,6 +180,23 @@ header {
 .brand {
   font-size: 0.9rem;
   color: #475448;
+  margin-right: auto;
+}
+.language {
+  position: relative;
+  padding-inline: 0.72rem;
+  gap: 0.38rem;
+  max-width: 100%;
+}
+.language svg:last-of-type {
+  width: 1em;
+}
+.language select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
 }
 .brand a {
   display: flex;
@@ -380,7 +407,7 @@ figure canvas {
 #counter,
 #delta,
 .curve div,
-.sliders label span,
+.sliders label span[id],
 td {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
@@ -474,7 +501,7 @@ td {
 .sliders label + input {
   margin: 0.02rem 0 0.77rem;
 }
-.sliders label span {
+.sliders label span[id] {
   font-weight: 500;
   letter-spacing: -0.03em;
 }
@@ -638,10 +665,12 @@ summary {
   gap: 1.5rem;
   margin: 1.3rem 0 2rem;
 }
-#compass span {
+#compass > span {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.28rem;
   border-top: 1px solid var(--line);
   padding-top: 0.51rem;
 }
@@ -766,6 +795,7 @@ body:has(dialog[open]) {
     gap: 0.3rem;
   }
   button,
+  .language,
   select,
   #reset {
     font-size: 0.83rem;
@@ -786,7 +816,7 @@ body:has(dialog[open]) {
     width: 100%;
   }
   .sample {
-    flex: 1;
+    flex: 1 1 auto;
   }
   .sample select {
     width: 100%;
@@ -1027,11 +1057,35 @@ figure {
   header {
     padding: 0.65rem 0;
   }
-}
-@container tool (width < 27rem) {
   .brand .divider,
   .brand span {
     display: none;
+  }
+  #compass {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container tool (width < 40rem) {
+  nav {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 0.4rem;
+  }
+  nav button {
+    flex: 1 1 auto;
+  }
+  .sample {
+    flex: 1 0 auto;
+  }
+  .sample select {
+    width: 100%;
+  }
+}
+@container tool (width < 27rem) {
+  .language {
+    padding-inline: 0.52rem;
+    gap: 0.26rem;
+    font-size: 0.82rem;
   }
   header {
     gap: 0.32rem;
@@ -1044,8 +1098,11 @@ figure {
     padding-left: 2.04rem;
     min-width: min(100%, 7.4rem);
   }
-  .sample {
-    flex: 1 1 6.65rem;
+  .sources .sample {
+    flex: 1 0 100%;
+  }
+  .sources button {
+    flex: 1 1 auto;
   }
   .sample svg {
     left: 0.53rem;
@@ -1084,6 +1141,10 @@ figure {
   }
   .sample select {
     width: 100%;
+    padding-inline: 0.36rem 0.12rem;
+  }
+  .sample svg {
+    display: none;
   }
   .brand a {
     font-size: 0.96rem;
@@ -1137,7 +1198,7 @@ figure {
     flex: 1 1 100%;
   }
 }
-@container scores (width < 16.25rem) {
+@container scores (width < 18rem) {
   table,
   tbody,
   tr,
@@ -1174,7 +1235,7 @@ figure {
     color: #475448;
   }
 }
-@container scores (16.25rem <= width < 23rem) {
+@container scores (18rem <= width < 23rem) {
   td,
   th {
     padding-inline: 0.18rem;
@@ -1211,8 +1272,15 @@ figure {
 }
 @media (max-width: 23rem) {
   dialog {
-    padding: 1rem;
-    overflow-wrap: anywhere;
+    max-width: 95vw;
+    padding: 4vw;
+  }
+  dialog h2 {
+    font-size: clamp(1rem, 7.2vw, 1.44rem);
+  }
+  dialog pre {
+    font-size: 0.86rem;
+    padding-inline: 0.37rem;
   }
 }
 
@@ -1232,6 +1300,11 @@ figure {
         <path d="M12 12l5-5m-5 4v2m-1-1h2" />
       </symbol>
       <symbol id="restore" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 6" /></symbol>
+      <symbol id="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <ellipse cx="12" cy="12" rx="4" ry="9" />
+        <path d="M3 12h18" />
+      </symbol>
       <symbol id="start" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l12-8z" /></symbol>
       <symbol id="pause" viewBox="0 0 24 24">
         <path fill="currentColor" d="M7 5h3v14H7zm7 0h3v14h-3z" />
@@ -1240,18 +1313,24 @@ figure {
     <div class="wrap">
       <header>
         <div class="brand">
-          <a href="https://dlcksghl159.github.io/realism-lab/" aria-label="Realism Lab home"
+          <a href="https://dlcksghl159.github.io/realism-lab/" id="home" data-label="home"
             ><svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="m2 6 10-5 10 5v11l-10 6-10-6zm0 0 10 6 10-6M12 12v11M7 3.5l10 5.6" /></svg
             >Realism Lab</a
           >
           <span class="divider"></span>
-          <span>Input tools</span>
+          <span data-t="tools"></span>
         </div>
-        <nav aria-label="File">
-          <button id="help">How to read</button
-          ><button id="download">
-            <svg aria-hidden="true"><use href="#out" /></svg>Export CSV
+        <label class="language">
+          <svg aria-hidden="true"><use href="#globe" /></svg>
+          <span id="langName" aria-hidden="true"></span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+          <select id="lang" data-label="language"></select>
+        </label>
+        <nav data-label="file">
+          <button id="help" data-t="help" aria-haspopup="dialog"></button>
+          <button id="download">
+            <svg aria-hidden="true"><use href="#out" /></svg><span data-t="download"></span>
           </button>
         </nav>
       </header>
@@ -1259,79 +1338,86 @@ figure {
         <div class="intro">
           <div>
             <h1>Stick Check</h1>
-            <p>See how a controller turns a camera.</p>
+            <p data-t="intro"></p>
           </div>
-          <div class="sources" role="group" aria-label="Input">
+          <div class="sources" role="group" data-label="input">
             <label class="sample"
               ><svg aria-hidden="true"><use href="#disk" /></svg
-              ><select aria-label="Sample path" id="sample">
-                <option value="spiral">Spiral</option>
-                <option value="circle">Fine circle</option>
-                <option value="rim">Worn rim</option>
-                <option value="ledge">Ledge</option>
-                <option value="drift">Drift</option>
-                <option value="other" disabled hidden>Samples</option>
+              ><select data-label="samplePath" id="sample">
+                <option value="spiral" data-t="spiral"></option>
+                <option value="circle" data-t="circle"></option>
+                <option value="rim" data-t="rim"></option>
+                <option value="ledge" data-t="ledge"></option>
+                <option value="drift" data-t="drift"></option>
+                <option value="other" data-t="samples" disabled hidden></option>
               </select></label
             >
             <button id="pad">
-              <svg aria-hidden="true"><use href="#controller" /></svg>Gamepad
+              <svg aria-hidden="true"><use href="#controller" /></svg><span data-t="gamepad"></span>
             </button>
             <button id="browse">
-              <svg aria-hidden="true"><use href="#in" /></svg>Open CSV
+              <svg aria-hidden="true"><use href="#in" /></svg><span data-t="browse"></span>
             </button>
-            <input hidden type="file" id="file" accept=".csv,text/csv" />
+            <input hidden type="file" id="file" data-label="browse" accept=".csv,text/csv" />
           </div>
         </div>
         <div id="notice" role="status" aria-atomic="true"></div>
         <div class="pad-bar" id="live" hidden>
-          <label>Controller<select id="port" aria-label="Controller"></select></label>
-          <label
-            >Stick<select id="which">
-              <option value="2">Right</option>
-              <option value="0">Left</option>
-            </select></label
-          >
-          <button id="record">Record</button><button id="close">Close gamepad</button>
+          <label>
+            <span data-t="controller"></span><select id="port" data-label="controller"></select>
+          </label>
+          <label>
+            <span data-t="stick"></span>
+            <select id="which" data-label="stick">
+              <option value="2" data-t="right"></option>
+              <option value="0" data-t="left"></option>
+            </select>
+          </label>
+          <button id="record"></button><button id="close" data-t="closePad"></button>
         </div>
         <noscript>This offline tool needs JavaScript for the dials and comparisons.</noscript>
         <div class="instrument">
-          <section class="screen" aria-label="Live comparison">
+          <section class="screen" data-label="live">
             <div class="heads">
-              <span id="source">Sample · Spiral</span
-              ><button id="loupe" aria-pressed="false">Center ×3</button>
+              <span id="source"></span>
+              <button id="loupe" aria-pressed="false" data-t="loupe"></button>
             </div>
             <div class="plots">
               <figure>
-                <figcaption><span class="pip"></span> Input <b id="raw">0.00</b></figcaption>
+                <figcaption>
+                  <span class="pip"></span><span data-t="input"></span><b id="raw"></b>
+                </figcaption>
                 <canvas
                   id="input"
                   width="500"
                   height="500"
                   tabindex="0"
                   role="group"
-                  aria-label="Input dial. Drag or use the arrow keys to trace a path. Home centers the stick."
+                  data-label="inputDial"
                 ></canvas>
                 <div class="coords" id="before"></div>
               </figure>
               <figure>
-                <figcaption><span class="pip"></span> Output <b id="processed">0.00</b></figcaption>
+                <figcaption>
+                  <span class="pip"></span><span data-t="output"></span><b id="processed"></b>
+                </figcaption>
                 <canvas
                   id="output"
                   width="500"
                   height="500"
                   role="img"
-                  aria-label="Movement after mapping."
+                  data-label="outputDial"
                 ></canvas>
                 <div class="coords" id="after"></div>
               </figure>
             </div>
             <div class="rail">
-              <button id="go" aria-label="Play path">
+              <button id="go">
                 <svg aria-hidden="true"><use href="#start" /></svg>
               </button>
               <input
                 id="point"
-                aria-label="Reading"
+                data-label="reading"
                 type="range"
                 min="1"
                 max="720"
@@ -1341,31 +1427,29 @@ figure {
               <span id="counter"></span>
             </div>
             <div class="caption">
-              <span id="hint">Drag on the input dial or play the path.</span><span id="delta"></span>
+              <span id="hint"></span><span id="delta"></span>
             </div>
           </section>
           <section class="settings" aria-labelledby="mapping">
             <div class="row">
-              <h2 id="mapping">Response</h2>
+              <h2 id="mapping" data-t="response"></h2>
               <button id="reset">
-                <svg aria-hidden="true"><use href="#restore" /></svg>Reset
+                <svg aria-hidden="true"><use href="#restore" /></svg><span data-t="reset"></span>
               </button>
             </div>
-            <div class="methods" role="group" aria-label="Mapping">
-              <button data-map="radial" aria-pressed="true">Radial</button>
-              <button data-map="axes" aria-pressed="false">Per axis</button>
-              <button data-map="twice" aria-pressed="false">Double</button>
-              <button data-map="cut" aria-pressed="false">Cutoff</button>
+            <div class="methods" role="group" data-label="mapping">
+              <button data-map="radial" aria-pressed="true"></button>
+              <button data-map="axes" aria-pressed="false"></button>
+              <button data-map="twice" aria-pressed="false"></button>
+              <button data-map="cut" aria-pressed="false"></button>
             </div>
-            <p class="describe" id="explain">
-              Filter by distance from center. Keep the direction of each movement.
-            </p>
+            <p class="describe" id="explain"></p>
             <div class="sliders">
-              <label for="inner">Inner dead zone <span id="inn"></span></label>
+              <label for="inner"><span data-t="inner"></span><span id="inn"></span></label>
               <input type="range" min="0" max="65" id="inner" value="18" />
-              <label for="outer">Outer limit <span id="outv"></span></label>
+              <label for="outer"><span data-t="outer"></span><span id="outv"></span></label>
               <input type="range" min="20" max="100" id="outer" value="94" />
-              <label for="power">Exponent <span id="pow"></span></label>
+              <label for="power"><span data-t="power"></span><span id="pow"></span></label>
               <input type="range" min="50" max="300" id="power" value="140" step="5" />
             </div>
             <div class="curve">
@@ -1374,7 +1458,7 @@ figure {
                 width="600"
                 height="196"
                 role="img"
-                aria-label="Output versus travel for a straight push and a diagonal."
+                data-label="curve"
               ></canvas>
               <div><span>0°</span><span>45°</span></div>
             </div>
@@ -1382,87 +1466,52 @@ figure {
         </div>
         <section class="analysis" aria-labelledby="results">
           <div class="readings">
-            <h2 id="results">Across the path</h2>
-            <p>Choose a row to see its response on the dials.</p>
+            <h2 id="results" data-t="results"></h2>
+            <p data-t="choose"></p>
             <table>
               <thead>
                 <tr>
-                  <th scope="col">Mapping</th>
-                  <th scope="col">Silent</th>
-                  <th scope="col">Max error</th>
-                  <th scope="col">Peak</th>
+                  <th scope="col" data-t="mapping"></th>
+                  <th scope="col" data-t="silent"></th>
+                  <th scope="col" data-t="maxError"></th>
+                  <th scope="col" data-t="peak"></th>
                 </tr>
               </thead>
               <tbody id="compare"></tbody>
             </table>
           </div>
           <div class="comment">
-            <h2>Try this</h2>
+            <h2 data-t="tryThis"></h2>
             <p id="prompt"></p>
-            <button id="demo">Compare fine aim</button>
+            <button id="demo" data-t="compareFine"></button>
           </div>
         </section>
         <details id="travel">
-          <summary>Travel by direction</summary>
-          <p>
-            Each spoke uses the largest input radius in its 45° sector. An empty sector means no reading
-            in that direction. Push all the way around, then repeat in reverse. Check a drift trace
-            separately.
-          </p>
+          <summary data-t="travel"></summary>
+          <p data-t="sectors"></p>
           <div id="compass"></div>
         </details>
       </main>
       <footer>
-        <span>Processed in this tab. No uploads or saved input history.</span
-        ><a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/look"
-          >Study and test cases ↗</a
-        >
+        <span data-t="privacy"></span>
+        <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/look" data-t="study"></a>
       </footer>
     </div>
     <dialog aria-labelledby="title" id="manual">
       <div class="row">
-        <h2 id="title">Reading the dials</h2>
-        <button id="dismiss">Close</button>
+        <h2 id="title" data-t="manual"></h2>
+        <button id="dismiss" data-t="dismiss"></button>
       </div>
-      <p>
-        Choose <strong>Fine circle</strong>. The sample holds the stick at one quarter of full travel for
-        a complete turn. Try <strong>Per axis</strong> and then <strong>Double</strong>. Use the slider
-        under the dials to examine a reading. Drag on the input dial to replace the sample. There is no
-        timer.
-      </p>
-      <h3>Readings</h3>
-      <p>
-        The left dial is the input to this tool. A device, driver or engine may already have changed it.
-        Right is positive X. Down is positive Y. Each axis ranges from −1 to 1, so the distance at a
-        corner can exceed one. The numbers above the dials are vector lengths. A triangle at the rim
-        marks a point beyond the view.
-      </p>
-      <p>
-        The output represents a fraction of full turn rate. <strong>Silent</strong> counts nonzero inputs
-        with no output, including intended drift suppression. <strong>Max error</strong> is the largest
-        direction change among moving outputs. A dash means there was no direction to compare.
-        <strong>Peak</strong> is the largest output length.
-      </p>
-      <h3>Filters</h3>
-      <p>
-        The inner dead zone stops small movements. The outer limit is where the response reaches full
-        speed. Higher exponents slow the start. The small graph plots output length against travel from
-        zero to one for straight and diagonal pushes. The solid and dashed lines may overlap.
-      </p>
-      <h3>Gamepad</h3>
-      <p>
-        Select Gamepad, focus this page and press a controller button. Pick a standard controller and a
-        stick. Record with the stick released, then make a separate recording of a full sweep. Recording
-        starts a new trace and stops on focus loss, disconnection or after 8,192 readings. Samples follow
-        browser frames, not physical polling intervals.
-      </p>
+      <p data-manual="walkthrough"></p>
+      <h3 data-t="readings"></h3>
+      <p data-t="coordinates"></p>
+      <p data-manual="metrics"></p>
+      <h3 data-t="filters"></h3>
+      <p data-t="responseGuide"></p>
+      <h3 data-t="gamepad"></h3>
+      <p data-manual="padGuide"></p>
       <h3>CSV</h3>
-      <p>
-        Open a local UTF-8 file with the header <code>x,y</code> followed by one pair per line. Use up to
-        8,192 rows and 1 MiB. An export includes step numbers and current output coordinates. Opening an
-        export again uses only the input columns. Set the filters separately. Playback shows the readings
-        in order at a demonstration pace.
-      </p>
+      <p data-manual="csvGuide"></p>
       <pre>
 x,y
 0,0
@@ -1472,6 +1521,9 @@ x,y
     </dialog>
     <script>
       (() => {
+  // <define:__STICK_TEXT__>
+  var define_STICK_TEXT_default = { en: { name: "English", language: "Language", home: "Realism Lab home", tools: "Input tools", description: "Compare controller dead zones, aim curves and drift in a local stick tester. Try a sample, draw a path or connect a gamepad.", file: "File", help: "How to read", download: "Export CSV", intro: "See how a controller turns a camera.", input: "Input", output: "Output", samplePath: "Sample path", spiral: "Spiral", circle: "Fine circle", rim: "Worn rim", ledge: "Ledge", drift: "Drift", samples: "Samples", gamepad: "Gamepad", browse: "Open CSV", controller: "Controller", stick: "Stick", right: "Right", left: "Left", record: "Record", stop: "Stop", closePad: "Close gamepad", live: "Live comparison", loupe: "Center ×3", inputDial: "Input dial. Drag or use the arrow keys to trace a path. Home centers the stick.", outputDial: "Movement after mapping.", reading: "Reading", readingText: "Reading {current} of {count}. Input {input}. Output {output}.", play: "Play path", pause: "Pause path", sample: "Sample", recordHint: "Move the stick. Stop to inspect the path.", traceHint: "Drag on the input dial to start a new path.", playHint: "Drag on the input dial or play the path.", centered: "Centered", error: "Error {angle}", response: "Response", reset: "Reset", mapping: "Mapping", radial: "Radial", axes: "Per axis", twice: "Double", cut: "Cutoff", radialDescription: "Filter by distance from center. Keep the direction of each movement.", axesDescription: "Filter each axis independently. A diagonal can turn into a straight line.", twiceDescription: "Run the same radial filter twice. Check what disappears after a second pass.", cutDescription: "Stop each component below the threshold. Keep the rest and limit the final length to one.", inner: "Inner dead zone", outer: "Outer limit", power: "Exponent", off: "Off", curve: "Output versus travel for a straight push at 0° and a diagonal at 45°.", results: "Across the path", choose: "Choose a row to see its response on the dials.", silent: "Silent", maxError: "Max error", peak: "Peak", tryThis: "Try this", compareFine: "Compare fine aim", spiralPrompt: "Follow the spiral from center to rim. Raise the exponent to slow small corrections. Check how much room remains for a fast turn.", circlePrompt: "At one quarter of full travel, switch to Per axis. Some diagonals go quiet. Double can silence the whole circle. Which numbers changed?", rimPrompt: "The stick reaches only 0.80 to the right. Reduce the outer limit to 0.80. Check where full output starts on the healthy side.", ledgePrompt: "Imagine walking a narrow ledge to the right. A little vertical motion might be a mistake. Which filter keeps the line perfectly horizontal?", driftPrompt: "These small motions imitate a released stick. Lower the inner dead zone until the output moves. Try the same test with the stick at rest on your controller.", tracePrompt: "Try a straight push, a slow circle and a small correction. Check when the output begins to move. Record rest and travel separately.", travel: "Travel by direction", sectors: "Each spoke uses the largest input radius in its 45° sector. An empty sector means no reading in that direction. Push all the way around, then repeat in reverse. Check a drift trace separately.", downRight: "Down-right", down: "Down", downLeft: "Down-left", upLeft: "Up-left", up: "Up", upRight: "Up-right", privacy: "Processed in this tab. No uploads or saved input history.", study: "Study and test cases ↗", manual: "Reading the dials", dismiss: "Close", walkthrough: "Choose {circle}. The sample holds the stick at one quarter of full travel for a complete turn. Try {axes} and then {twice}. Use the slider under the dials to examine a reading. Drag on the input dial to replace the sample. There is no timer.", readings: "Readings", coordinates: "The input dial shows what this tool receives. A device, driver or engine may already have changed it. Right is positive X. Down is positive Y. Each axis ranges from −1 to 1, so the distance at a corner can exceed one. The numbers above the dials are vector lengths. A triangle at the rim marks a point beyond the view.", metrics: "The output represents a fraction of full turn rate. {silent} counts nonzero inputs with no output, including intended drift suppression. {maxError} is the largest direction change among moving outputs. A dash means there was no direction to compare. {peak} is the largest output length.", filters: "Filters", responseGuide: "The inner dead zone stops small movements. The outer limit is where the response reaches full speed. Higher exponents slow the start. The small graph plots output length against travel from zero to one for straight and diagonal pushes. The solid and dashed lines may overlap.", padGuide: "Select {gamepad}, focus this page and press a controller button. Pick a standard controller and a stick. Record with the stick released, then make a separate recording of a full sweep. Recording starts a new trace and stops on focus loss, disconnection or after 8,192 readings. Samples follow browser frames, so their timing can differ from the device’s polling interval.", csvGuide: "Open a local UTF-8 file with the header {header} followed by one pair per line. Use a decimal point. The limits are 8,192 rows and 1 MiB. An export includes step numbers and current output coordinates. Opening an export again uses only the input columns. Set the filters separately. Playback shows the readings in order at a demonstration pace.", padName: "Pad {n}", waiting: "Waiting…", padInfo: "Press a button on a standard gamepad, then choose a stick.", padMissing: "No standard gamepad detected. Press a button on a standard gamepad, then choose a stick.", padReady: "Ready. Record starts a new trace.", padError: "Controller access is unavailable here. Try a secure page with gamepad access, or open a CSV.", padChanged: "Controller changed. Trace stopped.", padFull: "8,192 readings captured. Recording stopped.", padStopped: "Recording stopped. Use the slider to inspect it.", padDisconnected: "Gamepad disconnected. Recording stopped.", recordInterrupted: "Recording stopped. Choose Gamepad to reconnect.", pollInterrupted: "Polling stopped. Choose Gamepad to reconnect.", exportStopped: "Recording stopped for export.", drag: "Hand · Drag", keys: "Hand · Keys", traceFull: "Trace full. Drag again for a new path.", aboutFile: "Files stay in this tab. Use x,y as the first line.", local: "CSV · Local", imported: "Readings imported · {count}. Check your filters.", readError: "Unable to read this file.", csvSize: "Use a CSV up to 1 MiB.", csvHeader: "Use the header x,y or a Stick Check export.", csvCount: "Include 1 to 8,192 readings.", csvColumns: "Check the column count on line {line}.", csvNumber: "Expected numbers on line {line}.", csvStep: "Keep step numbers in order from zero.", csvAxis: "Use −1 to 1 per axis on line {line}." }, ko: { name: "한국어", language: "언어", home: "Realism Lab 홈", tools: "입력 도구", description: "스틱의 데드존과 조준 반응 곡선, 쏠림을 기기에서 바로 비교해 보세요. 예시를 고르거나 직접 경로를 그리거나 게임패드를 연결할 수 있어요.", file: "파일", help: "보는 법", download: "CSV 내보내기", intro: "스틱을 움직일 때 카메라가 어떻게 도는지 확인해 보세요.", input: "입력", output: "출력", samplePath: "예시 경로", spiral: "나선", circle: "작은 원", rim: "가장자리 마모", ledge: "좁은 발판", drift: "스틱 쏠림", samples: "예시", gamepad: "게임패드", browse: "CSV 열기", controller: "컨트롤러", stick: "스틱", right: "오른쪽", left: "왼쪽", record: "기록", stop: "중지", closePad: "게임패드 닫기", live: "실시간 비교", loupe: "중심 3배 확대", inputDial: "입력 눈금판이에요. 드래그하거나 방향키로 경로를 그리세요. Home 키를 누르면 스틱이 중앙으로 돌아와요.", outputDial: "입력 처리 후의 움직임", reading: "측정값", readingText: "전체 {count}개 중 {current}번째 측정값. 입력 {input}. 출력 {output}.", play: "경로 재생", pause: "경로 일시 정지", sample: "예시", recordHint: "스틱을 움직여 보세요. 기록을 중지하면 경로를 살펴볼 수 있어요.", traceHint: "입력 눈금판에서 드래그해 새 경로를 그려 보세요.", playHint: "입력 눈금판에서 드래그하거나 경로를 재생해 보세요.", centered: "중앙", error: "오차 {angle}", response: "반응", reset: "초기화", mapping: "처리 방식", radial: "원형", axes: "축별", twice: "원형 두 번", cut: "차단", radialDescription: "중심에서 떨어진 거리에 따라 입력을 거르면서 움직이는 방향은 그대로 유지해요.", axesDescription: "두 축을 따로 처리해요. 대각선 입력이 수평이나 수직으로 바뀔 수 있어요.", twiceDescription: "같은 원형 필터를 두 번 적용해요. 두 번째에 어떤 입력이 사라지는지 확인해 보세요.", cutDescription: "각 축에서 기준보다 작은 입력만 0으로 만들어요. 나머지는 그대로 두고 최종 벡터 길이를 1 이하로 제한해요.", inner: "안쪽 데드존", outer: "바깥쪽 한계", power: "지수", off: "꺼짐", curve: "스틱을 수평으로 밀 때(0°)와 대각선으로 밀 때(45°) 이동 거리에 따른 출력", results: "전체 경로", choose: "행을 고르면 해당 방식의 반응이 눈금판에 나타나요.", silent: "무반응", maxError: "최대 오차", peak: "최대 출력", tryThis: "직접 해 보기", compareFine: "미세 조준 비교", spiralPrompt: "중심에서 가장자리까지 나선을 따라가 보세요. 지수를 높이면 작은 움직임에 더 느리게 반응해요. 빠르게 돌릴 수 있는 구간은 얼마나 남을까요?", circlePrompt: "스틱을 4분의 1만큼 민 상태에서 ‘축별’을 골라 보세요. 대각선 입력 일부가 사라져요. ‘원형 두 번’을 고르면 원 전체가 사라질 수도 있어요. 어떤 수치가 바뀌었나요?", rimPrompt: "오른쪽으로는 0.80까지만 밀려요. 바깥쪽 한계를 0.80으로 낮춰 보세요. 정상인 반대쪽에서는 어디부터 최대 출력이 나오나요?", ledgePrompt: "좁은 발판을 따라 오른쪽으로 걸어간다고 생각해 보세요. 위아래로 살짝 움직인 건 실수일 수 있어요. 어떤 필터를 써야 수평을 유지할 수 있나요?", driftPrompt: "스틱에서 손을 뗐을 때 생기는 작은 움직임을 재현했어요. 출력이 움직일 때까지 안쪽 데드존을 줄여 보세요. 내 게임패드에서도 스틱을 놓고 같은 방법으로 확인해 보세요.", tracePrompt: "똑바로 밀고, 천천히 원을 그리고, 조금씩 방향을 바꿔 보세요. 출력이 언제부터 움직이나요? 스틱을 놓았을 때와 움직일 때는 따로 기록하세요.", travel: "방향별 이동 거리", sectors: "45°씩 나눈 구간마다 중심에서 가장 멀리 떨어진 입력값을 표시해요. 빈 구간은 그 방향의 측정값이 없다는 뜻이에요. 스틱을 끝까지 밀어 한 바퀴 돌린 뒤 반대로도 돌려 보세요. 쏠림은 따로 기록해 확인하세요.", downRight: "오른쪽 아래", down: "아래", downLeft: "왼쪽 아래", upLeft: "왼쪽 위", up: "위", upRight: "오른쪽 위", privacy: "이 탭에서만 처리해요. 입력 기록을 업로드하거나 저장하지 않아요.", study: "실험 기록과 테스트 사례 · 영어 ↗", manual: "눈금판 보는 법", dismiss: "닫기", walkthrough: "{circle}을 선택하세요. 스틱을 4분의 1만큼 밀고 한 바퀴 돌리는 예시예요. {axes}을 고른 뒤 {twice}을 눌러 보세요. 눈금판 아래 슬라이더로 측정값을 하나씩 살펴볼 수 있어요. 입력 눈금판에서 드래그하면 예시 대신 새 경로가 그려져요. 시간제한은 없어요.", readings: "측정값", coordinates: "입력 눈금판에는 이 도구가 받은 값이 표시돼요. 기기나 드라이버, 게임 엔진에서 이미 보정한 값일 수 있어요. 오른쪽이 X축의 양의 방향이고 아래쪽이 Y축의 양의 방향이에요. 각 축의 범위는 −1부터 1까지라서 모서리에서는 중심과의 거리가 1을 넘을 수 있어요. 눈금판 위의 숫자는 벡터 길이예요. 가장자리의 삼각형은 표시 범위 밖에 있는 점을 가리켜요.", metrics: "출력은 최대 회전 속도에 대한 비율이에요. {silent}은 0이 아닌 입력 중 출력이 0인 횟수예요. 의도적으로 쏠림을 걸러 낸 경우도 포함해요. {maxError}는 출력이 0이 아닐 때 입력과 출력의 방향 차이가 가장 컸던 각도예요. 비교할 방향이 없으면 줄표로 표시해요. {peak}은 출력 벡터 길이의 최댓값이에요.", filters: "필터", responseGuide: "안쪽 데드존은 작은 움직임을 걸러 내요. 바깥쪽 한계에 닿으면 최대 속도가 나와요. 지수가 높을수록 처음에 더 느리게 반응해요. 작은 그래프는 스틱을 수평과 대각선으로 0부터 1까지 밀 때 출력 벡터의 길이를 보여 줘요. 실선과 점선은 겹칠 수 있어요.", padGuide: "{gamepad}를 선택하고 이 페이지가 활성화된 상태에서 컨트롤러의 버튼을 누르세요. 표준 컨트롤러와 스틱을 고르세요. 스틱을 놓은 상태를 먼저 기록하고, 끝까지 밀어 한 바퀴 돌린 과정은 따로 기록하세요. 기록할 때마다 새 경로를 만들어요. 다른 창이나 탭으로 옮기거나 연결이 끊기거나 측정값이 8,192개에 도달하면 기록이 멈춰요. 브라우저 프레임마다 값을 읽으므로 기기의 입력 주기와 다를 수 있어요.", csvGuide: "첫 줄이 {header}인 UTF-8 파일을 기기에서 여세요. 한 줄에 좌표 한 쌍을 쓰고 소수점은 마침표로 표시하세요. 최대 8,192행, 1 MiB까지 지원해요. 내보낸 파일에는 순번과 현재 출력 좌표도 들어 있어요. 다시 열면 입력 열만 사용하므로 필터는 따로 설정하세요. 재생할 때는 시연용 속도로 측정값을 순서대로 보여 줘요.", padName: "패드 {n}", waiting: "연결 대기 중…", padInfo: "표준 게임패드에서 버튼을 누른 뒤 스틱을 고르세요.", padMissing: "표준 게임패드를 찾지 못했어요. 게임패드의 버튼을 누른 뒤 스틱을 고르세요.", padReady: "준비됐어요. 기록을 누르면 새 경로가 시작돼요.", padError: "여기서는 컨트롤러에 접근할 수 없어요. 게임패드 접근을 허용한 보안 페이지에서 시도하거나 CSV를 여세요.", padChanged: "컨트롤러가 바뀌어 기록을 중지했어요.", padFull: "측정값 8,192개를 수집해 기록을 중지했어요.", padStopped: "기록을 중지했어요. 슬라이더로 살펴보세요.", padDisconnected: "게임패드 연결이 끊겨 기록을 중지했어요.", recordInterrupted: "기록을 중지했어요. 다시 연결하려면 게임패드를 선택하세요.", pollInterrupted: "입력 확인을 중지했어요. 다시 연결하려면 게임패드를 선택하세요.", exportStopped: "내보내기 위해 기록을 중지했어요.", drag: "직접 입력 · 드래그", keys: "직접 입력 · 키보드", traceFull: "경로가 가득 찼어요. 다시 드래그하면 새 경로가 시작돼요.", aboutFile: "파일은 이 탭에서만 처리해요. 첫 줄에 x,y를 입력하세요.", local: "CSV · 로컬 파일", imported: "측정값 {count}개를 가져왔어요. 필터 설정을 확인하세요.", readError: "파일을 읽을 수 없어요.", csvSize: "1 MiB 이하의 CSV를 사용하세요.", csvHeader: "첫 줄에 x,y를 쓰거나 Stick Check에서 내보낸 파일을 사용하세요.", csvCount: "측정값을 1개에서 8,192개까지 넣어 주세요.", csvColumns: "{line}번째 줄의 열 개수를 확인하세요.", csvNumber: "{line}번째 줄에는 숫자가 필요해요.", csvStep: "순번은 0부터 차례로 매겨 주세요.", csvAxis: "{line}번째 줄의 각 축에 −1부터 1까지의 값을 쓰세요." }, ja: { name: "日本語", language: "言語", home: "Realism Lab ホーム", tools: "入力ツール", description: "スティックのデッドゾーン、照準の反応曲線、ドリフトを手元で比較できます。サンプルを選ぶか、軌跡を描くか、ゲームパッドを接続してください。", file: "ファイル", help: "見方", download: "CSV を書き出す", intro: "スティックの動きに合わせてカメラがどう回るか確かめましょう。", input: "入力", output: "出力", samplePath: "軌跡のサンプル", spiral: "らせん", circle: "小さな円", rim: "外周の摩耗", ledge: "狭い足場", drift: "ドリフト", samples: "サンプル", gamepad: "ゲームパッド", browse: "CSV を開く", controller: "コントローラー", stick: "スティック", right: "右", left: "左", record: "記録", stop: "停止", closePad: "ゲームパッドを閉じる", live: "リアルタイム比較", loupe: "中心を3倍に拡大", inputDial: "入力メーター。ドラッグか矢印キーで軌跡を描きます。Home キーでスティックが中央に戻ります。", outputDial: "入力を処理した後の動き", reading: "測定値", readingText: "全 {count} 件のうち {current} 件目。入力 {input}。出力 {output}。", play: "軌跡を再生", pause: "再生を一時停止", sample: "サンプル", recordHint: "スティックを動かしてください。記録を停止すると軌跡を確認できます。", traceHint: "入力メーター上をドラッグすると新しい軌跡を描けます。", playHint: "入力メーター上をドラッグするか、軌跡を再生してください。", centered: "中央", error: "誤差 {angle}", response: "反応", reset: "元に戻す", mapping: "処理方法", radial: "円形", axes: "軸ごと", twice: "2回適用", cut: "切り捨て", radialDescription: "中心からの距離で入力を処理します。動きの方向は保たれます。", axesDescription: "軸を別々に処理します。斜めの入力が水平方向や垂直方向に変わることがあります。", twiceDescription: "同じ円形フィルターを2回かけます。2回目でどの入力が消えるか確認してください。", cutDescription: "しきい値未満の成分だけをゼロにします。残りはそのままにして、最後にベクトルの長さを1以下に抑えます。", inner: "内側のデッドゾーン", outer: "外側の上限", power: "指数", off: "オフ", curve: "水平（0°）と斜め（45°）に倒したときの移動量と出力の関係", results: "軌跡全体の比較", choose: "行を選ぶと、その処理方法での反応をメーターで確認できます。", silent: "無反応", maxError: "最大誤差", peak: "最大出力", tryThis: "試してみましょう", compareFine: "微調整を比べる", spiralPrompt: "中心から外周までらせんをたどります。指数を上げると微調整時の反応が遅くなります。素早く振り向ける範囲はどれだけ残りますか？", circlePrompt: "スティックを4分の1倒した状態で「軸ごと」に切り替えると、斜め入力の一部が消えます。「2回適用」では円全体が消えることもあります。どの数値が変わりましたか？", rimPrompt: "右には 0.80 までしか倒せません。外側の上限を 0.80 に下げてください。正常な側ではどこから最大出力になりますか？", ledgePrompt: "狭い足場を右に歩く場面を考えてください。わずかな上下の動きは操作ミスかもしれません。水平を保てるのはどのフィルターでしょうか？", driftPrompt: "手を離したスティックのわずかな動きを再現しています。出力が動き始めるまで内側のデッドゾーンを狭くしてください。手元のコントローラーでもスティックを離して試してみましょう。", tracePrompt: "まっすぐ倒し、ゆっくり円を描き、少しだけ向きを変えてみます。出力がいつ動き始めるかを見てください。静止中と操作中は別々に記録します。", travel: "方向ごとの移動量", sectors: "45°ずつに分けた各方向で、中心から最も離れた入力の距離を示します。空欄はその方向に測定値がないことを表します。スティックを端まで倒して一周し、逆回りでも試してください。ドリフトは別の記録で確認します。", downRight: "右下", down: "下", downLeft: "左下", upLeft: "左上", up: "上", upRight: "右上", privacy: "処理はこのタブ内で完結します。入力履歴の送信や保存は行いません。", study: "検証記録とテスト例・英語 ↗", manual: "メーターの見方", dismiss: "閉じる", walkthrough: "「{circle}」を選びます。スティックを4分の1倒したまま一周させる例です。「{axes}」、次に「{twice}」を試してください。メーター下のスライダーで測定値を一つずつ確認できます。入力メーターをドラッグするとサンプルが新しい軌跡に置き換わります。時間制限はありません。", readings: "測定値", coordinates: "入力メーターにはこのツールが受け取った値が表示されます。機器、ドライバー、ゲームエンジンですでに補正されている場合があります。右が X の正方向、下が Y の正方向です。各軸の範囲は −1 から 1 なので、隅では中心からの距離が 1 を超えることがあります。メーター上部の数値はベクトルの長さです。外周の三角は表示範囲外の点を示します。", metrics: "出力は最大旋回速度に対する割合です。{silent}はゼロ以外の入力に対して出力がゼロになった回数で、意図的にドリフトを抑えた場合も含みます。{maxError}は出力がゼロでないときの入力方向と出力方向の差の最大値です。比較できる方向がなければ横線を表示します。{peak}は出力ベクトルの長さの最大値です。", filters: "フィルター", responseGuide: "内側のデッドゾーンは小さな動きを抑えます。外側の上限に達すると最高速度になります。指数が高いほど動き始めが遅くなります。小さなグラフは水平と斜めに 0 から 1 まで倒したときの出力の長さを示します。実線と破線は重なる場合があります。", padGuide: "「{gamepad}」を選び、このページをアクティブにしてコントローラーのボタンを押します。標準のコントローラーとスティックを選びます。手を離した状態と、端まで倒して一周させた動きは別々に記録します。記録のたびに新しい軌跡が始まり、ページがフォーカスを失ったとき、接続が切れたとき、または 8,192 件に達したときに停止します。ブラウザーのフレームごとに測定するため、機器の読み取り間隔とは異なる場合があります。", csvGuide: "先頭行が {header} の UTF-8 ファイルを手元の端末から開きます。1 行に 1 組の座標を書き、小数点にはピリオドを使います。上限は 8,192 行、1 MiB です。書き出すと連番と現在の出力座標も含まれます。再度開くと入力列だけを読み込みます。フィルターは別途設定してください。再生時はデモ用の速度で測定値を順に表示します。", padName: "パッド {n}", waiting: "接続待ち…", padInfo: "標準のゲームパッドでボタンを押し、スティックを選んでください。", padMissing: "標準のゲームパッドが見つかりません。ゲームパッドのボタンを押し、スティックを選んでください。", padReady: "準備ができました。「記録」で新しい軌跡を開始します。", padError: "ここではコントローラーを使用できません。ゲームパッドへのアクセスを許可した安全なページで試すか、CSV を開いてください。", padChanged: "コントローラーが変わったため、記録を停止しました。", padFull: "8,192 件に達したため、記録を停止しました。", padStopped: "記録を停止しました。スライダーで確認してください。", padDisconnected: "ゲームパッドの接続が切れたため、記録を停止しました。", recordInterrupted: "記録を停止しました。再接続するには「ゲームパッド」を選んでください。", pollInterrupted: "入力の読み取りを停止しました。再接続するには「ゲームパッド」を選んでください。", exportStopped: "書き出すために記録を停止しました。", drag: "手動 · ドラッグ", keys: "手動 · キー操作", traceFull: "記録が上限に達しました。もう一度ドラッグして新しい軌跡を描いてください。", aboutFile: "ファイルはこのタブ内で処理します。先頭行に x,y と書いてください。", local: "CSV · ローカル", imported: "{count} 件を読み込みました。フィルターを確認してください。", readError: "このファイルを読み取れません。", csvSize: "1 MiB 以下の CSV を使用してください。", csvHeader: "先頭行を x,y にするか、Stick Check で書き出したファイルを使用してください。", csvCount: "測定値は 1 件から 8,192 件までにしてください。", csvColumns: "{line} 行目の列数を確認してください。", csvNumber: "{line} 行目には数値を入力してください。", csvStep: "連番は 0 から順に付けてください。", csvAxis: "{line} 行目の各軸に −1 から 1 までの値を使ってください。" }, "zh-Hans": { name: "简体中文", language: "语言", home: "Realism Lab 首页", tools: "输入工具", description: "在本地对比手柄摇杆的死区、瞄准响应曲线和漂移。可以选择示例、绘制轨迹或连接手柄。", file: "文件", help: "使用说明", download: "导出 CSV", intro: "看看推动摇杆时，镜头会怎样转动。", input: "输入", output: "输出", samplePath: "示例轨迹", spiral: "螺旋", circle: "小圆", rim: "边缘磨损", ledge: "窄台", drift: "漂移", samples: "示例", gamepad: "手柄", browse: "打开 CSV", controller: "控制器", stick: "摇杆", right: "右", left: "左", record: "录制", stop: "停止", closePad: "关闭手柄面板", live: "实时对比", loupe: "中心放大 3 倍", inputDial: "输入表盘。拖动或使用方向键绘制轨迹。按 Home 键让摇杆回到中心。", outputDial: "处理输入后的移动", reading: "读数", readingText: "第 {current} 个读数，共 {count} 个。输入 {input}。输出 {output}。", play: "播放轨迹", pause: "暂停播放", sample: "示例", recordHint: "推动摇杆。停止录制后即可检查轨迹。", traceHint: "在输入表盘上拖动，绘制新轨迹。", playHint: "在输入表盘上拖动，或播放轨迹。", centered: "已回中", error: "误差 {angle}", response: "响应", reset: "重置", mapping: "处理方式", radial: "圆形", axes: "分轴", twice: "两次", cut: "截断", radialDescription: "按与中心的距离过滤输入，保持原来的移动方向。", axesDescription: "分别处理 X 轴和 Y 轴。斜向输入可能变成水平或垂直移动。", twiceDescription: "连续应用两次相同的圆形滤波器。看看第二次会滤掉哪些输入。", cutDescription: "将低于阈值的轴分量归零，保留其余分量，最后将向量长度限制在 1 以内。", inner: "内死区", outer: "外侧上限", power: "指数", off: "关闭", curve: "水平（0°）和斜向（45°）推动摇杆时，输出随行程的变化。", results: "整条轨迹", choose: "选择一行，在表盘上查看该方式的响应。", silent: "无响应", maxError: "最大误差", peak: "峰值", tryThis: "动手试试", compareFine: "对比微调瞄准", spiralPrompt: "沿着螺旋从中心移到边缘。增大指数，让小幅调整的响应变慢。看看还剩多少行程可以快速转身。", circlePrompt: "将摇杆推到四分之一行程，切换到“分轴”，部分斜向输入会消失。选择“两次”可能会让整个圆都失去响应。哪些数值变了？", rimPrompt: "摇杆向右只能推到 0.80。将外侧上限降到 0.80，看看正常的一侧从哪里开始达到最大输出。", ledgePrompt: "想象你正沿着窄台向右走。轻微的上下移动可能是误操作。哪种滤波方式能保持水平移动？", driftPrompt: "这些小幅移动模拟松开摇杆后的漂移。逐渐缩小内死区，直到输出开始变化。用自己的手柄再试一次，测试时别碰摇杆。", tracePrompt: "试着沿直线推动摇杆、慢慢画圆，再稍微调整方向。看看输出何时开始变化。请分别录制静止和移动时的轨迹。", travel: "各方向的行程", sectors: "每个方向显示所在 45° 扇区内的最大输入半径。空白表示该方向没有读数。把摇杆推到底，转一圈，再反向转一圈。请另录一条轨迹检查漂移。", downRight: "右下", down: "下", downLeft: "左下", upLeft: "左上", up: "上", upRight: "右上", privacy: "数据仅在此标签页中处理，不会上传或保存输入记录。", study: "实验记录与测试用例 · 英文 ↗", manual: "如何看表盘", dismiss: "关闭", walkthrough: "选择“{circle}”。这个示例将摇杆保持在四分之一行程并转一整圈。先试“{axes}”，再试“{twice}”。使用表盘下方的滑块逐个查看读数。在输入表盘上拖动可以用新轨迹替换示例。没有时间限制。", readings: "读数", coordinates: "输入表盘显示本工具收到的值。设备、驱动程序或游戏引擎可能已经调整过这些值。向右为 X 轴正方向，向下为 Y 轴正方向。每个轴的范围是 −1 到 1，因此角落到中心的距离可能超过 1。表盘上方的数字是向量长度。边缘的三角形表示该点在显示范围之外。", metrics: "输出表示当前转速占最大转速的比例。“{silent}”统计输入非零而输出为零的次数，包括有意抑制漂移的情况。“{maxError}”是输出非零时输入与输出之间最大的方向偏差。横线表示没有可比较的方向。“{peak}”是输出向量的最大长度。", filters: "滤波器", responseGuide: "内死区会滤掉小幅移动。达到外侧上限时，转速达到最大值。指数越高，起步越慢。小图显示水平和斜向推动时，输出长度随行程从 0 到 1 的变化。实线和虚线可能重合。", padGuide: "选择“{gamepad}”，让当前页面获得焦点，再按一下手柄上的按钮。选择标准控制器和摇杆。先录制松开摇杆时的数据，再单独录制将摇杆推到底并转一圈的轨迹。每次录制都会开始一条新轨迹。页面失去焦点、手柄断开连接或读数达到 8,192 个时，录制会停止。采样跟随浏览器的画面帧，间隔可能与设备轮询间隔不同。", csvGuide: "打开本地 UTF-8 文件。第一行写 {header}，之后每行写一对坐标。请使用英文句点作为小数点。文件最多 8,192 行，大小不超过 1 MiB。导出时还会写入序号和当前输出坐标。重新打开导出的文件时只读取输入列，滤波器需要另行设置。播放时按演示速度依次显示读数。", padName: "手柄 {n}", waiting: "等待连接…", padInfo: "按一下标准手柄上的按钮，然后选择摇杆。", padMissing: "未检测到标准手柄。按一下手柄上的按钮，然后选择摇杆。", padReady: "已就绪。选择“录制”即可开始一条新轨迹。", padError: "此处无法访问控制器。请在允许访问手柄的安全页面重试，或打开 CSV。", padChanged: "控制器已更换，录制已停止。", padFull: "已采集 8,192 个读数，录制已停止。", padStopped: "录制已停止。使用滑块查看读数。", padDisconnected: "手柄已断开连接，录制已停止。", recordInterrupted: "录制已停止。选择“手柄”可重新连接。", pollInterrupted: "已停止读取输入。选择“手柄”可重新连接。", exportStopped: "为导出数据，已停止录制。", drag: "手动 · 拖动", keys: "手动 · 按键", traceFull: "轨迹已达到上限。再次拖动可绘制新轨迹。", aboutFile: "文件仅在此标签页中处理。请在第一行写 x,y。", local: "CSV · 本地文件", imported: "已导入 {count} 个读数。请检查滤波器设置。", readError: "无法读取此文件。", csvSize: "请使用不超过 1 MiB 的 CSV。", csvHeader: "请在第一行写 x,y，或使用 Stick Check 导出的文件。", csvCount: "请提供 1 到 8,192 个读数。", csvColumns: "请检查第 {line} 行的列数。", csvNumber: "第 {line} 行需要填写数字。", csvStep: "序号必须从 0 开始依次递增。", csvAxis: "第 {line} 行各轴的值必须在 −1 到 1 之间。" }, "zh-Hant": { name: "繁體中文", language: "語言", home: "Realism Lab 首頁", tools: "輸入工具", description: "在本機比較手把搖桿的死區、瞄準反應曲線和飄移。可以選取範例、繪製軌跡或連接手把。", file: "檔案", help: "使用說明", download: "匯出 CSV", intro: "看看推動搖桿時，鏡頭會怎麼轉動。", input: "輸入", output: "輸出", samplePath: "範例軌跡", spiral: "螺旋", circle: "小圓", rim: "邊緣磨損", ledge: "窄台", drift: "飄移", samples: "範例", gamepad: "手把", browse: "開啟 CSV", controller: "控制器", stick: "搖桿", right: "右", left: "左", record: "錄製", stop: "停止", closePad: "關閉手把面板", live: "即時比較", loupe: "中心放大 3 倍", inputDial: "輸入錶盤。拖曳或使用方向鍵繪製軌跡。按 Home 鍵讓搖桿回到中央。", outputDial: "處理輸入後的移動", reading: "讀值", readingText: "第 {current} 筆讀值，共 {count} 筆。輸入 {input}。輸出 {output}。", play: "播放軌跡", pause: "暫停播放", sample: "範例", recordHint: "推動搖桿。停止錄製後就能檢查軌跡。", traceHint: "在輸入錶盤上拖曳，繪製新軌跡。", playHint: "在輸入錶盤上拖曳，或播放軌跡。", centered: "已回到中央", error: "誤差 {angle}", response: "反應", reset: "重設", mapping: "處理方式", radial: "圓形", axes: "分軸", twice: "兩次", cut: "截斷", radialDescription: "依照與中心的距離過濾輸入，保留原本的移動方向。", axesDescription: "分別處理 X 軸和 Y 軸。斜向輸入可能變成水平或垂直移動。", twiceDescription: "連續套用兩次相同的圓形濾波器。看看第二次會濾掉哪些輸入。", cutDescription: "將低於門檻的軸分量歸零，保留其餘分量，最後將向量長度限制在 1 以內。", inner: "內側死區", outer: "外側上限", power: "指數", off: "關閉", curve: "水平（0°）和斜向（45°）推動搖桿時，輸出隨行程的變化。", results: "整條軌跡", choose: "選取一列，在錶盤上查看對應的反應。", silent: "無反應", maxError: "最大誤差", peak: "峰值", tryThis: "動手試試", compareFine: "比較瞄準微調", spiralPrompt: "沿著螺旋從中心移到邊緣。調高指數，讓小幅調整的反應變慢。看看還剩多少行程能快速轉身。", circlePrompt: "將搖桿推到四分之一行程，切換到「分軸」，部分斜向輸入會消失。選擇「兩次」可能會讓整個圓都失去反應。哪些數值變了？", rimPrompt: "搖桿往右只能推到 0.80。把外側上限降到 0.80，看看正常的那一側從哪裡開始達到最大輸出。", ledgePrompt: "想像你正沿著窄台往右走。輕微的上下移動可能是操作失誤。哪種濾波方式能維持水平移動？", driftPrompt: "這些小幅移動模擬放開搖桿後的飄移。逐漸縮小內側死區，直到輸出開始變化。用自己的手把再試一次，測試時別碰搖桿。", tracePrompt: "試著沿直線推動搖桿、慢慢畫圓，再稍微調整方向。看看輸出何時開始變化。請分別錄製靜止和移動時的軌跡。", travel: "各方向的行程", sectors: "每個方向都會顯示該 45° 扇形區域內的最大輸入半徑。空白代表該方向沒有讀值。把搖桿推到底，轉一圈，再反向轉一圈。請另外錄製一條軌跡來檢查飄移。", downRight: "右下", down: "下", downLeft: "左下", upLeft: "左上", up: "上", upRight: "右上", privacy: "資料僅在這個分頁中處理，不會上傳或儲存輸入紀錄。", study: "實驗紀錄與測試案例 · 英文 ↗", manual: "如何看錶盤", dismiss: "關閉", walkthrough: "選擇「{circle}」。這個範例讓搖桿維持在四分之一行程並轉一整圈。先試「{axes}」，再試「{twice}」。用錶盤下方的滑桿逐筆查看讀值。在輸入錶盤上拖曳，就能以新軌跡取代範例。沒有時間限制。", readings: "讀值", coordinates: "輸入錶盤顯示這個工具收到的值。裝置、驅動程式或遊戲引擎可能已經調整過這些值。向右為 X 軸正方向，向下為 Y 軸正方向。各軸的範圍是 −1 到 1，因此角落到中心的距離可能超過 1。錶盤上方的數字是向量長度。邊緣的三角形代表該點在顯示範圍外。", metrics: "輸出代表目前轉速占最大轉速的比例。「{silent}」統計輸入非零而輸出為零的次數，包括刻意抑制飄移的情況。「{maxError}」是輸出非零時輸入與輸出之間最大的方向偏差。橫線代表沒有可比較的方向。「{peak}」是輸出向量的最大長度。", filters: "濾波器", responseGuide: "內側死區會濾掉小幅移動。達到外側上限時，轉速會達到最大值。指數越高，起步越慢。小圖顯示水平和斜向推動時，輸出長度隨行程從 0 到 1 的變化。實線和虛線可能重疊。", padGuide: "選擇「{gamepad}」，讓這個頁面取得焦點，再按一下手把上的按鈕。選擇標準控制器和搖桿。先錄製放開搖桿時的資料，再另外錄製將搖桿推到底並轉一圈的軌跡。每次錄製都會開始一條新軌跡。頁面失去焦點、手把中斷連線或讀值達到 8,192 筆時，錄製就會停止。取樣跟著瀏覽器的畫面更新，間隔可能與裝置的輪詢間隔不同。", csvGuide: "開啟本機的 UTF-8 檔案。第一行寫 {header}，之後每行寫一對座標。請用英文句點作為小數點。檔案最多 8,192 筆資料，大小不能超過 1 MiB。匯出時還會寫入序號和目前的輸出座標。重新開啟匯出的檔案時只會讀取輸入欄位，濾波器需要另外設定。播放時依示範速度逐筆顯示讀值。", padName: "手把 {n}", waiting: "等待連線…", padInfo: "按一下標準手把上的按鈕，再選擇搖桿。", padMissing: "找不到標準手把。按一下手把上的按鈕，再選擇搖桿。", padReady: "已就緒。選擇「錄製」即可開始一條新軌跡。", padError: "這裡無法存取控制器。請在允許存取手把的安全頁面重試，或開啟 CSV。", padChanged: "控制器已更換，錄製已停止。", padFull: "已取得 8,192 筆讀值，錄製已停止。", padStopped: "錄製已停止。請用滑桿查看讀值。", padDisconnected: "手把已中斷連線，錄製已停止。", recordInterrupted: "錄製已停止。選擇「手把」可重新連線。", pollInterrupted: "已停止讀取輸入。選擇「手把」可重新連線。", exportStopped: "為了匯出資料，已停止錄製。", drag: "手動 · 拖曳", keys: "手動 · 按鍵", traceFull: "軌跡已達上限。再次拖曳可繪製新軌跡。", aboutFile: "檔案僅在這個分頁中處理。請在第一行寫 x,y。", local: "CSV · 本機檔案", imported: "已匯入 {count} 筆讀值。請檢查濾波器設定。", readError: "無法讀取這個檔案。", csvSize: "請使用不超過 1 MiB 的 CSV。", csvHeader: "請在第一行寫 x,y，或使用 Stick Check 匯出的檔案。", csvCount: "請提供 1 到 8,192 筆讀值。", csvColumns: "請檢查第 {line} 行的欄位數。", csvNumber: "第 {line} 行需要填入數字。", csvStep: "序號必須從 0 開始依序遞增。", csvAxis: "第 {line} 行各軸的值必須介於 −1 到 1 之間。" }, es: { name: "Español", language: "Idioma", home: "Inicio de Realism Lab", tools: "Pruebas de entrada", description: "Compara las zonas muertas, las curvas de respuesta de la mira y la deriva del mando en tu dispositivo. Elige un ejemplo, dibuja una trayectoria o conecta un mando.", file: "Archivo", help: "Cómo leer los datos", download: "Exportar CSV", intro: "Comprueba cómo gira la cámara al mover la palanca.", input: "Entrada", output: "Salida", samplePath: "Trayectoria de ejemplo", spiral: "Espiral", circle: "Círculo pequeño", rim: "Borde gastado", ledge: "Cornisa", drift: "Deriva", samples: "Ejemplos", gamepad: "Mando", browse: "Abrir CSV", controller: "Mando", stick: "Palanca", right: "Derecha", left: "Izquierda", record: "Grabar", stop: "Detener", closePad: "Cerrar panel del mando", live: "Comparación en directo", loupe: "Centro ×3", inputDial: "Dial de entrada. Arrastra o usa las flechas para dibujar una trayectoria. La tecla Inicio centra la palanca.", outputDial: "Movimiento tras aplicar el filtro.", reading: "Lectura", readingText: "Lectura {current} de {count}. Entrada {input}. Salida {output}.", play: "Reproducir trayectoria", pause: "Pausar reproducción", sample: "Ejemplo", recordHint: "Mueve la palanca. Detén la grabación para examinar la trayectoria.", traceHint: "Arrastra en el dial de entrada para dibujar una nueva trayectoria.", playHint: "Arrastra en el dial de entrada o reproduce la trayectoria.", centered: "En el centro", error: "Error {angle}", response: "Respuesta", reset: "Restablecer", mapping: "Filtro", radial: "Radial", axes: "Por eje", twice: "Doble", cut: "Umbral", radialDescription: "Filtra según la distancia al centro y conserva la dirección de cada movimiento.", axesDescription: "Filtra cada eje por separado. Una diagonal puede volverse horizontal o vertical.", twiceDescription: "Aplica dos veces el mismo filtro radial. Observa qué desaparece en la segunda pasada.", cutDescription: "Anula los componentes que no alcanzan el umbral. Conserva los demás y limita la longitud final a uno.", inner: "Zona muerta interna", outer: "Límite exterior", power: "Exponente", off: "Inactivo", curve: "Salida según el recorrido de la palanca en horizontal (0°) y en diagonal (45°).", results: "Toda la trayectoria", choose: "Elige una fila para ver la respuesta en los diales.", silent: "Sin salida", maxError: "Error máx.", peak: "Pico", tryThis: "Haz la prueba", compareFine: "Comparar ajustes de mira", spiralPrompt: "Sigue la espiral desde el centro hasta el borde. Sube el exponente para que las pequeñas correcciones sean más lentas. ¿Cuánto recorrido queda para girar rápido?", circlePrompt: "Con la palanca a un cuarto del recorrido, elige «Por eje». Algunas diagonales desaparecen. Con «Doble» puede desaparecer todo el círculo. ¿Qué cifras cambian?", rimPrompt: "Hacia la derecha, la palanca solo llega a 0,80. Baja el límite exterior a 0,80. ¿En qué punto del lado intacto se alcanza la salida máxima?", ledgePrompt: "Imagina que caminas hacia la derecha por una cornisa estrecha. Un pequeño movimiento vertical podría ser un error. ¿Qué filtro mantiene la trayectoria horizontal?", driftPrompt: "Estos movimientos simulan lo que pasa cuando sueltas la palanca. Reduce la zona muerta interna hasta que la salida se mueva. Repite la prueba con la palanca de tu mando en reposo.", tracePrompt: "Empuja en línea recta, dibuja un círculo despacio y corrige un poco la dirección. ¿Cuándo empieza a moverse la salida? Graba el reposo y el movimiento por separado.", travel: "Recorrido por dirección", sectors: "Cada dirección muestra la distancia máxima al centro en su sector de 45°. Un sector vacío indica que no hubo lecturas en esa dirección. Empuja hasta el borde y da una vuelta completa. Repite en sentido contrario. Comprueba la deriva en otra grabación.", downRight: "Abajo a la derecha", down: "Abajo", downLeft: "Abajo a la izquierda", upLeft: "Arriba a la izquierda", up: "Arriba", upRight: "Arriba a la derecha", privacy: "Los datos se procesan en esta pestaña. No se envían ni se guardan las entradas.", study: "Estudio y casos de prueba · inglés ↗", manual: "Cómo leer los diales", dismiss: "Cerrar", walkthrough: "Elige «{circle}». La palanca se mantiene a un cuarto del recorrido mientras da una vuelta completa. Prueba «{axes}» y luego «{twice}». Usa el control deslizante bajo los diales para examinar cada lectura. Arrastra en el dial de entrada para sustituir el ejemplo. No hay límite de tiempo.", readings: "Lecturas", coordinates: "El dial de entrada muestra lo que recibe esta herramienta. El dispositivo, el controlador o el motor del juego pueden haber modificado los valores. X es positivo hacia la derecha e Y hacia abajo. Cada eje va de −1 a 1, así que la distancia al centro puede superar uno en las esquinas. Los números sobre los diales son las longitudes de los vectores. Un triángulo en el borde indica que el punto está fuera de la vista.", metrics: "La salida es una fracción de la velocidad máxima de giro. «{silent}» cuenta las entradas distintas de cero que no producen salida, incluso cuando se corrige la deriva de forma intencionada. «{maxError}» indica el mayor cambio de dirección entre las salidas distintas de cero. Una raya significa que no había dirección que comparar. «{peak}» es la longitud máxima del vector de salida.", filters: "Filtros", responseGuide: "La zona muerta interna bloquea los movimientos pequeños. En el límite exterior se alcanza la velocidad máxima. Un exponente mayor ralentiza el inicio. El gráfico pequeño muestra la longitud de salida al mover la palanca de cero a uno en horizontal y en diagonal. La línea continua y la discontinua pueden superponerse.", padGuide: "Elige «{gamepad}», activa esta página y pulsa un botón del mando. Selecciona un mando estándar y una palanca. Graba primero con la palanca suelta y luego, por separado, una vuelta completa por el borde. Cada grabación inicia una trayectoria nueva y se detiene si la página pierde el foco, se desconecta el mando o se alcanzan 8192 lecturas. El navegador toma una muestra por fotograma. El intervalo puede diferir del que usa el dispositivo.", csvGuide: "Abre un archivo UTF-8 local con {header} en la primera línea y un par de coordenadas por línea a continuación. Usa el punto decimal. Los límites son 8192 filas de datos y 1 MiB. La exportación incluye los números de paso y las coordenadas de salida actuales. Al abrirla de nuevo solo se usan las columnas de entrada. Ajusta los filtros por separado. La reproducción muestra las lecturas en orden a un ritmo de demostración.", padName: "Mando {n}", waiting: "Esperando…", padInfo: "Pulsa un botón de un mando estándar y elige una palanca.", padMissing: "No se ha detectado ningún mando estándar. Pulsa un botón del mando y elige una palanca.", padReady: "Todo listo. «Grabar» inicia una trayectoria nueva.", padError: "Aquí no se puede acceder al mando. Prueba en una página segura con acceso al mando o abre un CSV.", padChanged: "El mando ha cambiado. Se ha detenido la grabación.", padFull: "Se han capturado 8192 lecturas. Se ha detenido la grabación.", padStopped: "Grabación detenida. Usa el control deslizante para examinarla.", padDisconnected: "Mando desconectado. Se ha detenido la grabación.", recordInterrupted: "Grabación detenida. Elige «Mando» para volver a conectarlo.", pollInterrupted: "Se ha detenido la lectura del mando. Elige «Mando» para volver a conectarlo.", exportStopped: "Se ha detenido la grabación para exportarla.", drag: "Manual · Arrastre", keys: "Manual · Teclado", traceFull: "Has alcanzado el límite. Arrastra de nuevo para iniciar otra trayectoria.", aboutFile: "El archivo se queda en esta pestaña. Escribe x,y en la primera línea.", local: "CSV · Archivo local", imported: "Lecturas importadas · {count}. Comprueba los filtros.", readError: "No se puede leer este archivo.", csvSize: "Usa un CSV de hasta 1 MiB.", csvHeader: "Escribe x,y en la primera línea o usa un archivo exportado desde Stick Check.", csvCount: "Incluye entre 1 y 8192 lecturas.", csvColumns: "Comprueba el número de columnas en la línea {line}.", csvNumber: "La línea {line} debe contener números.", csvStep: "Numera los pasos en orden a partir de cero.", csvAxis: "En la línea {line}, usa valores de −1 a 1 para cada eje." }, "pt-BR": { name: "Português (Brasil)", language: "Idioma", home: "Página inicial do Realism Lab", tools: "Testes de entrada", description: "Compare zonas mortas, curvas de resposta da mira e desvio do analógico no seu dispositivo. Escolha um exemplo, desenhe uma trajetória ou conecte um controle.", file: "Arquivo", help: "Como ler os dados", download: "Exportar CSV", intro: "Veja como a câmera gira ao mover o analógico.", input: "Entrada", output: "Saída", samplePath: "Trajetória de exemplo", spiral: "Espiral", circle: "Círculo pequeno", rim: "Borda gasta", ledge: "Beirada", drift: "Desvio", samples: "Exemplos", gamepad: "Controle", browse: "Abrir CSV", controller: "Controle", stick: "Analógico", right: "À direita", left: "À esquerda", record: "Gravar", stop: "Parar", closePad: "Fechar painel", live: "Comparação ao vivo", loupe: "Centro ×3", inputDial: "Mostrador de entrada. Arraste ou use as setas para traçar uma trajetória. A tecla Home centraliza o analógico.", outputDial: "Movimento após aplicar o filtro.", reading: "Leitura", readingText: "Leitura {current} de {count}. Entrada {input}. Saída {output}.", play: "Reproduzir trajetória", pause: "Pausar reprodução", sample: "Exemplo", recordHint: "Mova o analógico. Pare a gravação para examinar a trajetória.", traceHint: "Arraste no mostrador de entrada para traçar uma nova trajetória.", playHint: "Arraste no mostrador de entrada ou reproduza a trajetória.", centered: "No centro", error: "Erro {angle}", response: "Resposta", reset: "Redefinir", mapping: "Filtro", radial: "Radial", axes: "Por eixo", twice: "Duplo", cut: "Corte", radialDescription: "Filtra pela distância ao centro e mantém a direção de cada movimento.", axesDescription: "Filtra cada eixo separadamente. Uma diagonal pode virar um movimento horizontal ou vertical.", twiceDescription: "Aplica o mesmo filtro radial duas vezes. Veja o que desaparece na segunda passagem.", cutDescription: "Zera os componentes abaixo do limite. Mantém os demais e limita o comprimento final a um.", inner: "Zona morta interna", outer: "Limite externo", power: "Expoente", off: "Inativo", curve: "Saída conforme o deslocamento do analógico na horizontal (0°) e na diagonal (45°).", results: "Trajetória completa", choose: "Escolha uma linha para ver a resposta nos mostradores.", silent: "Sem saída", maxError: "Erro máx.", peak: "Pico", tryThis: "Faça o teste", compareFine: "Comparar ajustes de mira", spiralPrompt: "Siga a espiral do centro até a borda. Aumente o expoente para deixar as pequenas correções mais lentas. Quanto espaço ainda sobra para um giro rápido?", circlePrompt: "Com o analógico a um quarto do curso, escolha “Por eixo”. Algumas diagonais desaparecem. Com “Duplo”, o círculo inteiro pode sumir. Quais números mudaram?", rimPrompt: "Para a direita, o analógico só chega a 0,80. Reduza o limite externo para 0,80. Veja em que ponto o lado sem desgaste atinge a saída máxima.", ledgePrompt: "Imagine que você está andando para a direita pela beirada de uma plataforma estreita. Um pequeno movimento vertical pode ser um erro. Qual filtro mantém a trajetória na horizontal?", driftPrompt: "Esses movimentos simulam o desvio do analógico solto. Reduza a zona morta interna até a saída começar a se mover. Repita o teste no seu controle sem tocar no analógico.", tracePrompt: "Empurre em linha reta, faça um círculo devagar e ajuste um pouco a direção. Veja quando a saída começa a se mover. Grave o repouso e o movimento separadamente.", travel: "Curso por direção", sectors: "Cada direção mostra a maior distância ao centro no seu setor de 45°. Um setor vazio indica que não houve leitura nessa direção. Empurre o analógico até a borda e dê uma volta completa. Repita no sentido contrário. Verifique o desvio em uma gravação separada.", downRight: "Baixo à direita", down: "Baixo", downLeft: "Baixo à esquerda", upLeft: "Cima à esquerda", up: "Cima", upRight: "Cima à direita", privacy: "Os dados são processados nesta aba. O histórico de entradas não é enviado nem salvo.", study: "Estudo e casos de teste · inglês ↗", manual: "Como ler os mostradores", dismiss: "Fechar", walkthrough: "Escolha “{circle}”. O exemplo mantém o analógico a um quarto do curso durante uma volta completa. Experimente “{axes}” e depois “{twice}”. Use o controle deslizante abaixo dos mostradores para examinar cada leitura. Arraste no mostrador de entrada para substituir o exemplo. Não há limite de tempo.", readings: "Leituras", coordinates: "O mostrador de entrada exibe os valores que a ferramenta recebe. O dispositivo, o driver ou o motor do jogo já podem ter alterado esses valores. X é positivo para a direita e Y para baixo. Cada eixo vai de −1 a 1, então a distância ao centro pode passar de um nos cantos. Os números acima dos mostradores são os comprimentos dos vetores. Um triângulo na borda indica um ponto fora da área visível.", metrics: "A saída representa uma fração da velocidade máxima de giro. “{silent}” conta as entradas diferentes de zero que resultam em saída zero, inclusive quando o filtro corrige um desvio de propósito. “{maxError}” mostra a maior mudança de direção entre as saídas diferentes de zero. Um traço indica que não havia direção para comparar. “{peak}” é o comprimento máximo do vetor de saída.", filters: "Filtros", responseGuide: "A zona morta interna bloqueia movimentos pequenos. No limite externo, a resposta atinge a velocidade máxima. Um expoente maior deixa o início mais lento. O gráfico pequeno mostra o comprimento da saída ao mover o analógico de zero a um na horizontal e na diagonal. A linha contínua e a tracejada podem se sobrepor.", padGuide: "Escolha “{gamepad}”, mantenha esta página em foco e pressione um botão do controle. Selecione um controle padrão e um analógico. Grave primeiro com o analógico solto e depois, em outra gravação, dê uma volta completa pela borda. Cada gravação inicia uma trajetória e para quando a página perde o foco, o controle é desconectado ou o total chega a 8.192 leituras. O navegador coleta uma amostra por quadro. Esse intervalo pode ser diferente do intervalo de leitura do dispositivo.", csvGuide: "Abra um arquivo UTF-8 local com {header} na primeira linha e um par de coordenadas por linha a seguir. Use ponto decimal. Os limites são 8.192 linhas de dados e 1 MiB. A exportação inclui os números dos passos e as coordenadas de saída atuais. Ao reabrir o arquivo, só as colunas de entrada são usadas. Ajuste os filtros separadamente. A reprodução exibe as leituras em ordem, em um ritmo de demonstração.", padName: "Controle {n}", waiting: "Aguardando…", padInfo: "Pressione um botão de um controle padrão e escolha um analógico.", padMissing: "Nenhum controle padrão detectado. Pressione um botão do controle e escolha um analógico.", padReady: "Tudo pronto. “Gravar” inicia uma nova trajetória.", padError: "Não é possível acessar o controle aqui. Tente em uma página segura que permita o acesso ao controle ou abra um CSV.", padChanged: "O controle mudou. A gravação foi interrompida.", padFull: "Foram registradas 8.192 leituras. A gravação foi encerrada.", padStopped: "Gravação encerrada. Use o controle deslizante para examiná-la.", padDisconnected: "Controle desconectado. A gravação foi interrompida.", recordInterrupted: "Gravação interrompida. Escolha “Controle” para reconectar.", pollInterrupted: "Leitura interrompida. Escolha “Controle” para reconectar.", exportStopped: "A gravação foi encerrada para exportar os dados.", drag: "Manual · Arraste", keys: "Manual · Teclado", traceFull: "A trajetória atingiu o limite. Arraste de novo para iniciar outra.", aboutFile: "O arquivo fica nesta aba. Escreva x,y na primeira linha.", local: "CSV · Arquivo local", imported: "Leituras importadas · {count}. Confira os filtros.", readError: "Não foi possível ler este arquivo.", csvSize: "Use um CSV de até 1 MiB.", csvHeader: "Escreva x,y na primeira linha ou use um arquivo exportado pelo Stick Check.", csvCount: "Inclua de 1 a 8.192 leituras.", csvColumns: "Confira o número de colunas na linha {line}.", csvNumber: "A linha {line} deve conter números.", csvStep: "Numere os passos em ordem a partir de zero.", csvAxis: "Na linha {line}, use valores de −1 a 1 para cada eixo." }, de: { name: "Deutsch", language: "Sprache", home: "Startseite von Realism Lab", tools: "Eingabetests", description: "Vergleiche Totzonen, Zielkurven und Stick-Drift lokal. Wähle ein Beispiel, zeichne eine Spur oder schließe ein Gamepad an.", file: "Datei", help: "Anleitung", download: "CSV exportieren", intro: "Prüfe, wie der Stick die Kamera dreht.", input: "Eingabe", output: "Ausgabe", samplePath: "Beispielspur", spiral: "Spirale", circle: "Kleiner Kreis", rim: "Abnutzung", ledge: "Sims", drift: "Drift", samples: "Beispiele", gamepad: "Gamepad", browse: "CSV öffnen", controller: "Controller", stick: "Stick", right: "Rechts", left: "Links", record: "Aufnehmen", stop: "Stopp", closePad: "Gamepad schließen", live: "Live-Vergleich", loupe: "Mitte 3×", inputDial: "Eingabeanzeige. Zeichne eine Spur durch Ziehen oder mit den Pfeiltasten. Pos1 zentriert den Stick.", outputDial: "Bewegung nach der Verarbeitung.", reading: "Messwert", readingText: "Messwert {current} von {count}. Eingabe {input}. Ausgabe {output}.", play: "Spur abspielen", pause: "Wiedergabe anhalten", sample: "Beispiel", recordHint: "Bewege den Stick. Halte die Aufnahme an, um die Spur zu prüfen.", traceHint: "Ziehe auf der Eingabeanzeige, um eine neue Spur zu zeichnen.", playHint: "Ziehe auf der Eingabeanzeige oder spiele die Spur ab.", centered: "Zentriert", error: "Fehler {angle}", response: "Reaktion", reset: "Zurücksetzen", mapping: "Filter", radial: "Radial", axes: "Pro Achse", twice: "Doppelt", cut: "Schwelle", radialDescription: "Der Abstand zur Mitte bestimmt die Stärke. Die Richtung bleibt erhalten.", axesDescription: "Jede Achse wird einzeln gefiltert. Eine Diagonale kann waagerecht oder senkrecht werden.", twiceDescription: "Derselbe radiale Filter wird zweimal angewendet. Prüfe, was beim zweiten Durchgang wegfällt.", cutDescription: "Werte unter dem Schwellenwert werden je Achse auf null gesetzt. Die anderen bleiben erhalten. Die Länge wird am Ende auf eins begrenzt.", inner: "Innere Totzone", outer: "Äußere Grenze", power: "Exponent", off: "Aus", curve: "Ausgabe im Verhältnis zum Stickweg bei waagerechter (0°) und diagonaler Bewegung (45°).", results: "Gesamte Spur", choose: "Wähle eine Zeile, um die Reaktion auf beiden Anzeigen zu sehen.", silent: "Ohne Ausgabe", maxError: "Max. Fehler", peak: "Spitze", tryThis: "Ausprobieren", compareFine: "Feinzielen vergleichen", spiralPrompt: "Folge der Spirale von der Mitte zum Rand. Erhöhe den Exponenten, damit kleine Korrekturen langsamer wirken. Wie viel Weg bleibt für eine schnelle Drehung?", circlePrompt: "Wähle bei einem Viertel des Stickwegs „Pro Achse“. Einige Diagonalen fallen weg. Bei „Doppelt“ kann der ganze Kreis verschwinden. Welche Werte ändern sich?", rimPrompt: "Nach rechts erreicht der Stick nur 0,80. Senke die äußere Grenze auf 0,80. Wo erreicht die intakte Seite jetzt die volle Ausgabe?", ledgePrompt: "Du gehst auf einem schmalen Sims nach rechts. Kleine Bewegungen nach oben oder unten könnten unbeabsichtigt sein. Welcher Filter hält die Spur genau waagerecht?", driftPrompt: "Diese kleinen Bewegungen simulieren einen losgelassenen Stick. Verkleinere die innere Totzone, bis sich die Ausgabe bewegt. Teste dann deinen eigenen Controller, ohne den Stick zu berühren.", tracePrompt: "Drücke den Stick gerade, ziehe langsam einen Kreis und korrigiere die Richtung leicht. Wann reagiert die Ausgabe? Nimm Ruhe und Bewegung getrennt auf.", travel: "Stickweg nach Richtung", sectors: "Jede Richtung zeigt den größten Abstand zur Mitte in ihrem 45°-Sektor. Ein leerer Sektor enthält keine Messwerte. Führe den Stick einmal am Rand entlang und dann zurück. Prüfe die Drift in einer eigenen Aufnahme.", downRight: "Rechts unten", down: "Unten", downLeft: "Links unten", upLeft: "Links oben", up: "Oben", upRight: "Rechts oben", privacy: "Alles bleibt in diesem Tab. Eingaben werden weder hochgeladen noch gespeichert.", study: "Studie und Testfälle · Englisch ↗", manual: "Die Anzeigen lesen", dismiss: "Schließen", walkthrough: "Wähle „{circle}“. Der Stick bewegt sich bei einem Viertel seines vollen Ausschlags einmal im Kreis. Probiere zuerst „{axes}“ und dann „{twice}“. Mit dem Regler unter den Anzeigen prüfst du einzelne Messwerte. Ziehe auf der Eingabeanzeige, um das Beispiel zu ersetzen. Es gibt kein Zeitlimit.", readings: "Messwerte", coordinates: "Die Eingabeanzeige zeigt, was dieses Werkzeug empfängt. Gerät, Treiber oder Spiel-Engine können die Werte bereits verändert haben. Positive X-Werte zeigen nach rechts, positive Y-Werte nach unten. Jede Achse reicht von −1 bis 1. In den Ecken kann der Abstand zur Mitte daher größer als eins sein. Über den Anzeigen steht die jeweilige Vektorlänge. Ein Dreieck am Rand markiert einen Punkt außerhalb der Ansicht.", metrics: "Die Ausgabe gibt den Anteil an der maximalen Drehgeschwindigkeit an. „{silent}“ zählt Eingaben ungleich null mit Ausgabe null, auch bei gewollter Driftunterdrückung. „{maxError}“ zeigt die größte Richtungsabweichung bei Ausgaben ungleich null. Ein Strich bedeutet, dass keine Richtung zum Vergleich vorlag. „{peak}“ ist die größte Länge des Ausgabevektors.", filters: "Filter", responseGuide: "Die innere Totzone unterdrückt kleine Bewegungen. An der äußeren Grenze wird die volle Geschwindigkeit erreicht. Ein höherer Exponent verlangsamt den Anfang. Das kleine Diagramm zeigt die Ausgabelänge für waagerechte und diagonale Bewegungen über einen Stickweg von null bis eins. Die durchgezogene und die gestrichelte Linie können sich überdecken.", padGuide: "Wähle „{gamepad}“, aktiviere diese Seite und drücke eine Taste am Controller. Wähle einen Standardcontroller und einen Stick. Nimm zuerst den losgelassenen Stick auf, dann in einer eigenen Aufnahme einen vollen Umlauf am Rand. Jede Aufnahme beginnt eine neue Spur. Sie endet bei Fokusverlust, Verbindungsabbruch oder nach 8.192 Messwerten. Der Browser erfasst die Werte pro Bild. Der zeitliche Abstand kann vom Abfrageintervall des Geräts abweichen.", csvGuide: "Öffne eine lokale UTF-8-Datei mit {header} in der ersten Zeile. Darunter steht pro Zeile ein Koordinatenpaar mit Punkt als Dezimalzeichen. Die Grenzen sind 8.192 Datenzeilen und 1 MiB. Ein Export enthält auch die laufende Nummer und die aktuellen Ausgabekoordinaten. Beim erneuten Öffnen werden nur die Eingabespalten gelesen. Stelle die Filter separat ein. Die Wiedergabe zeigt die Werte der Reihe nach in einem vorgegebenen Tempo.", padName: "Pad {n}", waiting: "Warten…", padInfo: "Drücke eine Taste auf einem Standard-Gamepad und wähle einen Stick.", padMissing: "Kein Standard-Gamepad erkannt. Drücke eine Taste am Gamepad und wähle einen Stick.", padReady: "Bereit. Mit „Aufnehmen“ beginnt eine neue Spur.", padError: "Hier ist kein Zugriff auf den Controller möglich. Versuche es auf einer sicheren Seite mit Gamepad-Zugriff oder öffne eine CSV-Datei.", padChanged: "Controller gewechselt. Aufnahme gestoppt.", padFull: "8.192 Messwerte erfasst. Aufnahme gestoppt.", padStopped: "Aufnahme gestoppt. Prüfe die Spur mit dem Regler.", padDisconnected: "Gamepad getrennt. Aufnahme gestoppt.", recordInterrupted: "Aufnahme gestoppt. Wähle „Gamepad“, um die Verbindung wiederherzustellen.", pollInterrupted: "Abfrage gestoppt. Wähle „Gamepad“, um die Verbindung wiederherzustellen.", exportStopped: "Aufnahme für den Export gestoppt.", drag: "Manuell · Ziehen", keys: "Manuell · Tasten", traceFull: "Spur voll. Ziehe erneut, um eine neue Spur zu beginnen.", aboutFile: "Die Datei bleibt in diesem Tab. Schreibe x,y in die erste Zeile.", local: "CSV · Lokal", imported: "Importierte Messwerte · {count}. Prüfe die Filter.", readError: "Diese Datei lässt sich nicht lesen.", csvSize: "Verwende eine CSV-Datei mit höchstens 1 MiB.", csvHeader: "Schreibe x,y in die erste Zeile oder öffne einen Export aus Stick Check.", csvCount: "Gib 1 bis 8.192 Messwerte an.", csvColumns: "Prüfe die Spaltenzahl in Zeile {line}.", csvNumber: "In Zeile {line} müssen Zahlen stehen.", csvStep: "Nummeriere die Schritte ab null fortlaufend.", csvAxis: "Verwende in Zeile {line} für jede Achse Werte von −1 bis 1." }, fr: { name: "Français", language: "Langue", home: "Accueil de Realism Lab", tools: "Tests de manette", description: "Comparez les zones mortes, les courbes de visée et la dérive du stick en local. Choisissez un exemple, dessinez un tracé ou branchez une manette.", file: "Fichier", help: "Mode d’emploi", download: "Exporter en CSV", intro: "Vérifiez comment le stick fait tourner la caméra.", input: "Entrée", output: "Sortie", samplePath: "Exemple de tracé", spiral: "Spirale", circle: "Petit cercle", rim: "Bord usé", ledge: "Corniche", drift: "Dérive", samples: "Exemples", gamepad: "Manette", browse: "Ouvrir un CSV", controller: "Manette", stick: "Stick", right: "À droite", left: "À gauche", record: "Enregistrer", stop: "Arrêter", closePad: "Fermer le panneau", live: "Comparaison en direct", loupe: "Centre ×3", inputDial: "Cadran d’entrée. Faites glisser le pointeur ou utilisez les flèches pour dessiner le tracé. La touche Origine recentre le stick.", outputDial: "Mouvement après traitement.", reading: "Mesure", readingText: "Mesure {current} sur {count}. Entrée {input}. Sortie {output}.", play: "Lire le tracé", pause: "Suspendre la lecture", sample: "Exemple", recordHint: "Bougez le stick. Arrêtez l’enregistrement pour examiner le tracé.", traceHint: "Faites glisser le pointeur sur le cadran d’entrée pour créer un nouveau tracé.", playHint: "Dessinez sur le cadran d’entrée ou lancez la lecture.", centered: "Au centre", error: "Écart {angle}", response: "Réponse", reset: "Réinitialiser", mapping: "Filtre", radial: "Radial", axes: "Par axe", twice: "Double", cut: "Seuil", radialDescription: "Le filtre utilise la distance au centre et conserve la direction du mouvement.", axesDescription: "Chaque axe est filtré séparément. Une diagonale peut devenir horizontale ou verticale.", twiceDescription: "Le même filtre radial est appliqué deux fois. Observez ce qui disparaît au second passage.", cutDescription: "Les composantes sous le seuil passent à zéro. Les autres sont conservées, puis la longueur finale est limitée à un.", inner: "Zone morte interne", outer: "Limite externe", power: "Exposant", off: "Inactif", curve: "Sortie selon la course du stick à l’horizontale (0°) et en diagonale (45°).", results: "Sur tout le tracé", choose: "Sélectionnez une ligne pour voir la réponse sur les cadrans.", silent: "Sans sortie", maxError: "Écart max.", peak: "Pic", tryThis: "À essayer", compareFine: "Comparer la visée fine", spiralPrompt: "Suivez la spirale du centre au bord. Augmentez l’exposant pour ralentir les petites corrections. Quelle course reste-t-il pour tourner vite ?", circlePrompt: "Au quart de la course, choisissez « Par axe ». Certaines diagonales disparaissent. Avec « Double », tout le cercle peut disparaître. Quels chiffres changent ?", rimPrompt: "Vers la droite, le stick ne dépasse pas 0,80. Abaissez la limite externe à 0,80. Où la sortie atteint-elle son maximum du côté intact ?", ledgePrompt: "Imaginez que vous avancez vers la droite sur une corniche étroite. Un léger mouvement vertical peut être involontaire. Quel filtre maintient le tracé à l’horizontale ?", driftPrompt: "Ces petits mouvements simulent un stick relâché. Réduisez la zone morte interne jusqu’à ce que la sortie bouge. Répétez le test sur votre manette en relâchant le stick.", tracePrompt: "Poussez le stick tout droit, décrivez lentement un cercle et corrigez légèrement la direction. Quand la sortie commence-t-elle à bouger ? Enregistrez séparément le repos et le mouvement.", travel: "Course par direction", sectors: "Chaque direction indique la distance maximale au centre dans son secteur de 45°. Un secteur vide indique l’absence de mesure. Faites un tour complet en butée, puis un autre en sens inverse. Vérifiez la dérive sur un tracé distinct.", downRight: "Bas à droite", down: "Bas", downLeft: "Bas à gauche", upLeft: "Haut à gauche", up: "Haut", upRight: "Haut à droite", privacy: "Tout reste dans cet onglet. Aucune donnée d’entrée n’est envoyée ni conservée.", study: "Étude et cas de test · anglais ↗", manual: "Lire les cadrans", dismiss: "Fermer", walkthrough: "Choisissez « {circle} ». Le stick reste au quart de sa course pendant un tour complet. Essayez « {axes} », puis « {twice} ». Le curseur sous les cadrans permet d’examiner chaque mesure. Dessinez sur le cadran d’entrée pour remplacer l’exemple. Il n’y a pas de limite de temps.", readings: "Mesures", coordinates: "Le cadran d’entrée indique les valeurs reçues par cet outil. Le périphérique, le pilote ou le moteur de jeu a pu les modifier. X est positif vers la droite et Y vers le bas. Chaque axe va de −1 à 1. Dans un coin, la distance au centre peut donc dépasser un. Les nombres au-dessus des cadrans sont les longueurs des vecteurs. Un triangle sur le bord signale un point hors du cadre.", metrics: "La sortie indique une fraction de la vitesse de rotation maximale. « {silent} » compte les entrées non nulles dont la sortie est nulle, y compris lorsque le filtre corrige une dérive. « {maxError} » indique le plus grand écart de direction pour les sorties non nulles. Un tiret indique qu’aucune direction ne permet la comparaison. « {peak} » donne la longueur maximale du vecteur de sortie.", filters: "Filtres", responseGuide: "La zone morte interne bloque les petits mouvements. La vitesse atteint son maximum à la limite externe. Un exposant plus élevé ralentit le départ. Le petit graphique montre la longueur de sortie pour une course de zéro à un, à l’horizontale et en diagonale. Le trait plein et les tirets peuvent se superposer.", padGuide: "Choisissez « {gamepad} », activez cette page et appuyez sur un bouton de la manette. Sélectionnez une manette standard et un stick. Enregistrez le stick au repos, puis faites un autre enregistrement avec un tour complet en butée. Chaque enregistrement crée un tracé. Il s’arrête si la page perd le focus, si la manette se déconnecte ou après 8 192 mesures. Les mesures suivent les images du navigateur. Leur rythme peut différer de celui du périphérique.", csvGuide: "Ouvrez un fichier UTF-8 local avec {header} en première ligne, puis une paire de coordonnées par ligne. Utilisez le point décimal. Les limites sont de 8 192 lignes de données et de 1 Mio. L’export inclut les numéros d’ordre et les coordonnées de sortie actuelles. À la réouverture, seules les colonnes d’entrée sont utilisées. Réglez les filtres séparément. La lecture affiche les mesures dans l’ordre, à un rythme de démonstration.", padName: "Manette {n}", waiting: "En attente…", padInfo: "Appuyez sur un bouton d’une manette standard, puis sélectionnez un stick.", padMissing: "Aucune manette standard détectée. Appuyez sur un bouton de la manette, puis sélectionnez un stick.", padReady: "Prêt. « Enregistrer » lance un nouveau tracé.", padError: "La manette est inaccessible ici. Essayez sur une page sécurisée qui autorise l’accès aux manettes ou ouvrez un CSV.", padChanged: "Changement de manette. Enregistrement arrêté.", padFull: "8 192 mesures relevées. Enregistrement arrêté.", padStopped: "Enregistrement arrêté. Utilisez le curseur pour examiner le tracé.", padDisconnected: "Manette déconnectée. Enregistrement arrêté.", recordInterrupted: "Enregistrement arrêté. Choisissez « Manette » pour vous reconnecter.", pollInterrupted: "Lecture des entrées arrêtée. Choisissez « Manette » pour vous reconnecter.", exportStopped: "Enregistrement arrêté pour l’export.", drag: "Manuel · Tracé", keys: "Manuel · Clavier", traceFull: "Tracé complet. Faites glisser de nouveau le pointeur pour commencer un autre tracé.", aboutFile: "Le fichier reste dans cet onglet. Écrivez x,y en première ligne.", local: "CSV · Fichier local", imported: "Mesures importées · {count}. Vérifiez les filtres.", readError: "Impossible de lire ce fichier.", csvSize: "Utilisez un CSV de 1 Mio maximum.", csvHeader: "Écrivez x,y en première ligne ou utilisez un export de Stick Check.", csvCount: "Le fichier doit contenir de 1 à 8 192 mesures.", csvColumns: "Vérifiez le nombre de colonnes à la ligne {line}.", csvNumber: "La ligne {line} doit contenir des nombres.", csvStep: "Numérotez les étapes dans l’ordre à partir de zéro.", csvAxis: "À la ligne {line}, utilisez une valeur comprise entre −1 et 1 pour chaque axe." } };
+
   // skills/realism-lab/scripts/look.mjs
   var radians = Math.PI / 180;
   function demand(ok) {
@@ -1814,24 +1866,17 @@ x,y
     const el = $(id);
     if (el.textContent !== text) el.textContent = text;
   }
-  var tell = (s) => label("notice", s);
-  var names = { radial: "Radial", axes: "Per axis", twice: "Double", cut: "Cutoff" };
-  var descriptions = {
-    radial: "Filter by distance from center. Keep the direction of each movement.",
-    axes: "Filter each axis independently. A diagonal can turn into a straight line.",
-    twice: "Run the same radial filter twice. Check what disappears after a second pass.",
-    cut: "Stop each component below the threshold. Keep the rest and limit the final length to one."
-  };
-  var instructions = {
-    spiral: "Follow the spiral from center to rim. Raise the exponent to slow small corrections. Check how much room remains for a fast turn.",
-    circle: "At one quarter of full travel, switch to Per axis. Some diagonals go quiet. Double can silence the whole circle. Which numbers changed?",
-    ledge: "Imagine walking a narrow ledge to the right. A little vertical motion might be a mistake. Which filter keeps the line perfectly horizontal?",
-    drift: "These small motions imitate a released stick. Lower the inner dead zone until the output moves. Try the same test with the stick at rest on your controller.",
-    rim: "The stick reaches only 0.80 to the right. Reduce the outer limit to 0.80. Check where full output starts on the healthy side.",
-    trace: "Try a straight push, a slow circle and a small correction. Check when the output begins to move. Record rest and travel separately."
-  };
-  var aboutFile = "Files stay in this tab. Use x,y as the first line.";
-  var padInfo = "Press a button on a standard gamepad, then choose a stick.";
+  var catalog = define_STICK_TEXT_default;
+  var statistics = ["silent", "maxError", "peak"];
+  var words = catalog.en;
+  var decimal = ".";
+  var notice = null;
+  var format = (key, values) => words[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+  var fixed = (value, digits) => value.toFixed(digits).replace(".", decimal);
+  function tell(key, values) {
+    notice = { key, values };
+    label("notice", key ? format(key, values) : "");
+  }
   var mapRows = {};
   var arrows = {
     ArrowUp: [0, -1],
@@ -1846,7 +1891,7 @@ x,y
   var trace = [];
   var report;
   var position = 0;
-  var title = "";
+  var source = null;
   var caseName = "";
   var pending = 0;
   var prefs = { inner: 0.18, outer: 0.94, power: 1.4 };
@@ -1869,40 +1914,83 @@ x,y
     const tr = element("tr", $("compare"));
     const th = element("th", tr);
     th.scope = "row";
-    const button = element("button", th, names[key]);
+    const button = element("button", th);
     button.dataset.map = key;
     mapRows[key] = [element("td", tr), element("td", tr), element("td", tr)];
   }
-  for (const cells of Object.values(mapRows))
-    cells.forEach((cell, i) => cell.dataset.name = ["Silent", "Max error", "Peak"][i]);
-  for (const dir of ["Right", "Down-right", "Down", "Down-left", "Left", "Up-left", "Up", "Up-right"]) {
-    const el = element("span", $("compass"), dir);
+  for (const dir of ["right", "downRight", "down", "downLeft", "left", "upLeft", "up", "upRight"]) {
+    const el = element("span", $("compass"));
+    element("span", el).dataset.t = dir;
     compass.push(element("b", el));
   }
   var buttons = Array.from(document.querySelectorAll("[data-map]"));
+  for (const [tag2, entry] of Object.entries(catalog)) {
+    const opt = element("option", $("lang"), entry.name);
+    opt.value = opt.lang = tag2;
+  }
+  function localize(tag2) {
+    words = catalog[tag2];
+    decimal = new Intl.NumberFormat(tag2).formatToParts(1.1).find((part) => part.type === "decimal").value;
+    document.documentElement.lang = tag2;
+    $("lang").value = tag2;
+    document.title = tag2 === "en" ? "Stick Check · Realism Lab" : "Stick Check · " + words.tools + " · Realism Lab";
+    document.querySelector("meta[name=description]").content = words.description;
+    $("home").href = "https://dlcksghl159.github.io/realism-lab/" + (tag2 === "en" ? "" : "index." + tag2 + ".html");
+    label("langName", words.name);
+    for (const el of document.querySelectorAll("[data-t]")) el.textContent = words[el.dataset.t];
+    for (const el of document.querySelectorAll("[data-label]"))
+      el.setAttribute("aria-label", words[el.dataset.label]);
+    for (const el of document.querySelectorAll("[data-manual]")) {
+      const parts = words[el.dataset.manual].split(/\{(\w+)\}/);
+      el.replaceChildren();
+      parts.forEach((part, i) => {
+        if (i % 2 === 0) el.append(part);
+        else if (part === "header") element("code", el, "x,y");
+        else element("strong", el, words[part]);
+      });
+    }
+    for (const b of buttons) b.textContent = words[b.dataset.map];
+    for (const cells of Object.values(mapRows))
+      cells.forEach((cell, i) => cell.dataset.name = words[statistics[i]]);
+    for (const opt of $("port").options)
+      opt.textContent = opt.value ? padName(Number(opt.value)) : words.waiting;
+    label("record", recording ? words.stop : words.record);
+    if (notice) tell(notice.key, notice.values);
+    if (report) {
+      transport();
+      summary();
+      select(method);
+    }
+  }
   function bar(id) {
     const el = $(id), f = (el.valueAsNumber - Number(el.min)) / (Number(el.max) - Number(el.min) || 1);
     el.style.setProperty("--value", 100 * clamp(f, 0, 1) + "%");
   }
-  var signed = (v) => (v < -5e-4 ? "−" : "+") + Math.abs(v).toFixed(3);
+  var signed = (v) => (v < -5e-4 ? "−" : "+") + fixed(Math.abs(v), 3);
   var pair2 = (x, y) => "X " + signed(x) + "   Y " + signed(y);
-  var degrees = (v) => v == null ? "—" : Math.abs(v).toFixed(1) + "°";
+  var degrees = (v) => v == null ? "—" : fixed(Math.abs(v), 1) + "°";
   function draw() {
     const rows = report[method].rows;
     $("point").max = rows.length;
     const d = rows[position];
     dial($("input"), true, rows, position, prefs, method, zoom);
     dial($("output"), false, rows, position, prefs, method, zoom);
-    label("raw", d.src.toFixed(3));
-    label("processed", d.dst.toFixed(3));
+    label("raw", fixed(d.src, 3));
+    label("processed", fixed(d.dst, 3));
     label("before", pair2(d.x, d.y));
     label("after", pair2(d.u, d.v));
-    label("delta", d.angle == null ? d.src ? "Silent" : "Centered" : "Error " + degrees(d.angle));
+    if (d.angle == null) label("delta", d.src ? words.silent : words.centered);
+    else label("delta", format("error", { angle: degrees(d.angle) }));
     label("counter", position + 1 + " / " + rows.length);
     $("point").value = position + 1;
     $("point").setAttribute(
       "aria-valuetext",
-      "Reading " + (position + 1) + " of " + rows.length + ". Input " + pair2(d.x, d.y) + ". Output " + pair2(d.u, d.v) + "."
+      format("readingText", {
+        current: position + 1,
+        count: rows.length,
+        input: pair2(d.x, d.y),
+        output: pair2(d.u, d.v)
+      })
     );
     bar("point");
   }
@@ -1912,32 +2000,43 @@ x,y
       const [silent, error, peak] = mapRows[key];
       silent.textContent = String(m.stopped);
       error.textContent = degrees(m.peak);
-      peak.textContent = m.output.toFixed(3);
+      peak.textContent = fixed(m.output, 3);
     }
     compass.forEach((el, i) => {
       const max = report.radial.reach[i];
-      el.textContent = max ? max.toFixed(3) : "—";
+      el.textContent = max ? fixed(max, 3) : "—";
     });
+  }
+  var padName = (i) => format("padName", { n: i + 1 });
+  function sourceName() {
+    if (caseName !== "trace") return words.sample + " · " + words[caseName];
+    if (source.key === "pad") return padName(source.index) + " · " + words[source.stick];
+    return words[source.key];
   }
   function transport() {
     const locked = !!recording || cursor !== null;
     $("point").max = trace.length;
     $("point").disabled = $("go").disabled = locked || trace.length === 1;
     $("go").querySelector("use").setAttribute("href", running ? "#pause" : "#start");
-    $("go").setAttribute("aria-label", running ? "Pause path" : "Play path");
-    label("source", title);
-    label(
-      "hint",
-      recording ? "Move the stick. Stop to inspect the path." : caseName === "trace" ? "Drag on the input dial to start a new path." : "Drag on the input dial or play the path."
-    );
+    $("go").setAttribute("aria-label", running ? words.pause : words.play);
+    label("source", sourceName());
+    label("hint", recording ? words.recordHint : caseName === "trace" ? words.traceHint : words.playHint);
+    label("prompt", words[caseName + "Prompt"]);
   }
   function select(key) {
     method = key;
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.map === key)));
-    label("explain", descriptions[method]);
+    label("explain", words[method + "Description"]);
     $("outer").disabled = $("power").disabled = key === "cut";
-    label("outv", key === "cut" ? "Off" : prefs.outer.toFixed(2));
-    label("pow", key === "cut" ? "Off" : prefs.power.toFixed(2));
+    for (const [id, value] of [
+      ["inner", "inn"],
+      ["outer", "outv"],
+      ["power", "pow"]
+    ]) {
+      const text = $(id).disabled ? words.off : fixed(prefs[id], 2);
+      $(id).setAttribute("aria-valuetext", text);
+      label(value, text);
+    }
     curve($("curve"), prefs, method);
     draw();
   }
@@ -1954,10 +2053,8 @@ x,y
     }
     for (const id of ["inner", "outer", "power"]) {
       prefs[id] = $(id).valueAsNumber / 100;
-      $(id).setAttribute("aria-valuetext", prefs[id].toFixed(2));
       bar(id);
     }
-    label("inn", prefs.inner.toFixed(2));
     rebuild();
   }
   function defaults(linear = false) {
@@ -1975,27 +2072,26 @@ x,y
     tick = 0;
     transport();
   }
-  function replace(points, name, kind = "trace", index = 0) {
+  function replace(points, origin, kind = "trace", index = 0) {
     fresh = true;
     trace = points;
-    title = name;
+    source = origin;
     caseName = kind;
     position = index;
-    label("prompt", instructions[kind]);
     $("sample").value = kind === "trace" ? "other" : kind;
     stop();
     rebuild();
   }
-  function sample(key, at) {
+  function sample(key, at2) {
     const val = example(key);
     zoom = key === "circle" || key === "drift" ? 3 : 1;
     $("loupe").setAttribute("aria-pressed", String(zoom === 3));
     $("sample").value = key;
     replace(
       val,
-      "Sample · " + $("sample").selectedOptions[0].textContent,
+      null,
       key,
-      at ?? Math.floor((val.length - 1) * (key === "spiral" ? 0.926 : key === "circle" ? 0.119 : 0.5))
+      at2 ?? Math.floor((val.length - 1) * (key === "spiral" ? 0.926 : key === "circle" ? 0.119 : 0.5))
     );
   }
   function playback(now) {
@@ -2045,16 +2141,16 @@ x,y
       summary();
     }
   }
-  function endPad(text = "") {
+  function endPad(message) {
     if (recording) {
       recording = null;
-      label("record", "Record");
+      label("record", words.record);
       $("port").disabled = $("which").disabled = false;
       transport();
       summary();
       draw();
     }
-    if (text) tell(text);
+    if (message) tell(message);
   }
   function closePad() {
     cancelAnimationFrame(pollId);
@@ -2079,7 +2175,7 @@ x,y
   }
   function padError() {
     closePad();
-    tell("Controller access is unavailable here. Try a secure page with gamepad access, or open a CSV.");
+    tell("padError");
   }
   function poll(now) {
     if ($("live").hidden) return;
@@ -2089,12 +2185,12 @@ x,y
       if (recording) {
         const p = chosen(pads);
         if (!p || recording.index !== p.index || recording.id !== p.id)
-          endPad("Controller changed. Trace stopped.");
+          endPad("padChanged");
         else {
           const refresh = now - recording.draw >= 32;
           pointNext(samplePad(p), refresh);
           if (refresh) recording.draw = now;
-          if (trace.length === MAX) endPad("8,192 readings captured. Recording stopped.");
+          if (trace.length === MAX) endPad("padFull");
         }
       }
       if (ports !== list) {
@@ -2103,12 +2199,12 @@ x,y
         ports = list;
         $("port").replaceChildren();
         if (pads.length === 0) {
-          element("option", $("port"), "Waiting…").value = "";
-          tell("No standard gamepad detected. " + padInfo);
+          element("option", $("port"), words.waiting).value = "";
+          tell("padMissing");
         } else {
-          for (const p of pads) element("option", $("port"), "Pad " + (p.index + 1)).value = p.index;
+          for (const p of pads) element("option", $("port"), padName(p.index)).value = p.index;
           if (pads.some((p) => String(p.index) === old)) $("port").value = old;
-          if (wasWaiting || $("notice").textContent === padInfo) tell("Ready. Record starts a new trace.");
+          if (wasWaiting || notice?.key === "padInfo") tell("padReady");
         }
         $("record").disabled = !pads.length;
       }
@@ -2130,18 +2226,18 @@ x,y
     disarm();
     if (opening) {
       stop();
-      tell(padInfo);
+      tell("padInfo");
       $("live").hidden = false;
       $("pad").setAttribute("aria-expanded", "true");
       poll(performance.now());
     }
   });
   $("record").addEventListener("click", () => {
-    if (recording) return endPad("Recording stopped. Use the slider to inspect it.");
+    if (recording) return endPad("padStopped");
     try {
       const p = chosen(available());
       if (!p) {
-        tell(padInfo);
+        tell("padInfo");
         return;
       }
       const xy = samplePad(p);
@@ -2150,8 +2246,8 @@ x,y
       tell("");
       recording = { index: p.index, id: p.id, draw: performance.now() };
       $("port").disabled = $("which").disabled = true;
-      label("record", "Stop");
-      replace([xy], "Pad " + (p.index + 1) + " · " + ($("which").value === "2" ? "Right" : "Left"));
+      label("record", words.stop);
+      replace([xy], { key: "pad", index: p.index, stick: $("which").value === "2" ? "right" : "left" });
     } catch {
       padError();
     }
@@ -2162,14 +2258,14 @@ x,y
   });
   window.addEventListener("gamepaddisconnected", (e) => {
     if (recording?.index === e.gamepad?.index && recording)
-      endPad("Gamepad disconnected. Recording stopped.");
+      endPad("padDisconnected");
   });
   function interrupt() {
     release();
     if (!$("live").hidden) {
-      const text = recording ? "Recording stopped." : "Polling stopped.";
+      const key = recording ? "recordInterrupted" : "pollInterrupted";
       closePad();
-      tell(text + " Choose Gamepad to reconnect.");
+      tell(key);
     }
     stop();
   }
@@ -2197,14 +2293,14 @@ x,y
       return;
     }
     cursor = e.pointerId;
-    replace([finger(e)], "Hand · Drag");
+    replace([finger(e)], { key: "drag" });
   });
   pad.addEventListener("pointermove", (e) => {
     if (e.pointerId !== cursor) return;
     pointNext(finger(e));
     if (trace.length >= MAX) {
       release();
-      tell("Trace full. Drag again for a new path.");
+      tell("traceFull");
     }
   });
   for (const type of ["lostpointercapture", "pointerup", "pointercancel"])
@@ -2222,8 +2318,8 @@ x,y
     e.preventDefault();
     disarm();
     stop();
-    if (title !== "Hand · Keys" || e.key === "Home" || trace.length >= MAX)
-      replace([[0, 0]], "Hand · Keys");
+    if (source?.key !== "keys" || e.key === "Home" || trace.length >= MAX)
+      replace([[0, 0]], { key: "keys" });
     if (e.key !== "Home") {
       const speed = e.shiftKey ? 0.1 : 0.01;
       const p = trace.at(-1).map((v, i) => Math.round(clamp(v + speed * arrows[e.key][i], -1, 1) * 100) / 100);
@@ -2252,29 +2348,38 @@ x,y
   $("browse").addEventListener("click", () => {
     disarm();
     stop();
-    tell(aboutFile);
+    tell("aboutFile");
     $("file").value = "";
     $("file").click();
   });
+  function fileError(error) {
+    if (!(error instanceof DOMException)) {
+      const line2 = error.message?.match(/line (\d+)\.$/)?.[1];
+      const errors = ["csvSize", "csvHeader", "csvCount", "csvColumns", "csvNumber", "csvStep", "csvAxis"];
+      for (const key of errors)
+        if (catalog.en[key].replace("{line}", line2) === error.message) return tell(key, { line: line2 });
+    }
+    tell("readError");
+  }
   $("file").addEventListener("change", async () => {
     const file = $("file").files?.[0];
     if (!file) return;
     const id = ++pending;
-    if (file.size > bytes) return tell("Use a CSV up to 1 MiB.");
+    if (file.size > bytes) return tell("csvSize");
     try {
       const body = await file.text();
       if (id !== pending) return;
       const points = parseCSV(body);
-      replace(points, "CSV · Local");
-      tell("Imported " + points.length + " readings. Check your filters.");
+      replace(points, { key: "local" });
+      tell("imported", { count: points.length });
     } catch (e) {
-      if (id === pending) tell(e instanceof DOMException ? "Unable to read this file." : e.message);
+      if (id === pending) fileError(e);
     } finally {
       $("file").value = "";
     }
   });
   $("download").addEventListener("click", () => {
-    if (recording) endPad("Recording stopped for export.");
+    if (recording) endPad("exportStopped");
     const data = traceCSV(trace, prefs, method);
     const file = URL.createObjectURL(new Blob([data], { type: "text/csv" }));
     const a = element("a", document.body);
@@ -2284,12 +2389,31 @@ x,y
     a.remove();
     setTimeout(() => URL.revokeObjectURL(file), 5e3);
   });
-  var requested = /^#fine\/(0|[1-9]\d{0,2})$/.exec(location.hash);
-  if (requested && Number(requested[1]) < 360) {
+  function address() {
+    const parts = location.hash.slice(1).split("/");
+    const tag2 = Object.hasOwn(catalog, parts[0]) ? parts.shift() : "en";
+    const fine = /^fine\/(0|[1-9]\d{0,2})$/.exec(parts.join("/"));
+    return { tag: tag2, at: fine && Number(fine[1]) < 360 ? Number(fine[1]) : null };
+  }
+  $("lang").addEventListener("change", () => {
+    const tag2 = $("lang").value;
+    const { at: at2 } = address();
+    const route = at2 == null || caseName !== "circle" ? tag2 : (tag2 === "en" ? "" : tag2 + "/") + "fine/" + at2;
+    try {
+      history.replaceState(history.state, "", "#" + route);
+    } catch {
+      location.hash = route;
+    }
+    localize(tag2);
+  });
+  window.addEventListener("hashchange", () => localize(address().tag));
+  var { tag, at } = address();
+  localize(tag);
+  if (at != null) {
     $("power").value = 100;
     prefs.power = 1;
     method = "axes";
-    sample("circle", Number(requested[1]));
+    sample("circle", at);
   } else {
     sample("spiral");
   }

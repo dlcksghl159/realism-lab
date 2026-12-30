@@ -38,7 +38,7 @@ Use the project's native path if it already does the job.
 
 ## Compare a trace offline
 
-Open [Stick Check](../scripts/stick.html) directly in a browser. Choose **Compare fine aim** for the 0.25-radius example. Step across the diagonal with the slider under the dials. Compare **Silent** with the peak direction error. A silent output has no direction. Then try **Ledge** and see which setting holds exactly horizontal.
+Open [Stick Check](../scripts/stick.html) directly in a browser. Switch among nine languages while keeping your input trace. Choose **Compare fine aim** for the 0.25-radius example. Step across the diagonal with the slider under the dials. Compare **Silent** with the peak direction error. A silent output has no direction. Then try **Ledge** and see which setting holds exactly horizontal.
 
 - For a controller, choose **Gamepad**, press a button on the desired device, select the stick and record the release separately from the outer sweep. Stop before switching windows. Inspect **Travel by direction**. A sector reports the maximum among observed samples. It may miss a peak. Empty means unobserved.
 - If the browser or mapping is unsupported, use a local CSV with header `x,y` and up to 8,192 readings in order, one pair per line, each component between −1 and 1. Capture both sides of your game's processing separately. Remove identifiers before sharing. No network connection is required.
