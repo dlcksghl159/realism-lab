@@ -18,6 +18,12 @@ At a smooth air–water interface, an index near 1.33 gives about 2% normal-inci
 
 Read [wet material heuristics](https://www.shaderic.com/projects/realistic_material_wetness/), [a rain implementation](https://www.cyanilux.com/tutorials/rain-effects-breakdown/), [reflection methods, Chinese](https://www.cnblogs.com/jeason1997/p/18237567) and [wave reflection filtering](https://link.springer.com/article/10.1007/s41095-021-0204-1). A heuristic that maps roughness to porosity needs an artist override.
 
+### A splash under a roof
+
+Check a moving platform under vertical rain. At the same instant after braking, compare with a platform that was parked there all along. A drop needs time to fall from the roof to the deck. Test the roof at the **earlier crossing**, including its pose at that time. Repeat with two drop speeds. A new splash under cover can still be right.
+
+Track a few world-space hits through a fixed and a riding camera. Count how many changed location or disappeared. Equal totals hid a loss of five sixths of the protected area in the [ferry test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/weather/). A distant effect can approximate average coverage. If a visible streak causes a foot splash, keep them on the same path.
+
 ## A lake or a planar mirror
 
 For an implementation with a cropped capture and an oblique clip plane, see [flat reflections](mirror.md).

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="354" viewBox="0 0 1160 354" role="img" aria-labelledby="heading description">
+  <title id="heading">Side view of the two camera shapes</title>
+  <desc id="description">A camera looks left with 90 degrees of vertical field of view. Its eye is 15 cm below a flat roof. The near plane at 20 cm reaches 5 cm into the roof. At 10 cm, its upper edge clears by 5 cm. The center line misses in both views.</desc>
+  <rect width="1160" height="354" fill="#fbfaf5"/>
+  <g font-family="Arial, sans-serif" fill="#163531" font-size="20">
+    <g font-weight="700" font-size="27">
+      <text x="40" y="44">20 cm near plane</text>
+      <text x="610" y="44">10 cm near plane</text>
+    </g>
+    <path d="M40 66H550V116H40Z M610 66H1120V116H610Z" fill="#dce3dc"/>
+    <text x="54" y="98">Roof</text><text x="624" y="98">Roof</text>
+    <path d="M40 116H550 M610 116H1120" stroke="#475e5a" stroke-width="2"/>
+    <path d="M242 91L342 191L242 291Z" fill="#f1d6c5"/>
+    <path d="M242 91L267 116H242Z" fill="#ad4125"/>
+    <path d="M862 141L912 191L862 241Z" fill="#bce0d6"/>
+    <path d="M242 91L342 191L242 291Z M213 91H225M219 91V116M213 116H225" fill="none" stroke="#ad4125" stroke-width="3"/>
+    <path d="M862 141L912 191L862 241Z M833 116H845M839 116V141M833 141H845" fill="none" stroke="#006d5d" stroke-width="3"/>
+    <path d="M40 191H418 M610 191H988" fill="none" stroke="#475e5a" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <path d="M47 186L40 191L47 196 M617 186L610 191L617 196" fill="none" stroke="#475e5a" stroke-width="2"/>
+    <path d="M412 116H424M418 116V191M412 191H424 M982 116H994M988 116V191M982 191H994" fill="none" stroke="#475e5a" stroke-width="2"/>
+    <text x="431" y="161">15 cm</text><text x="1001" y="161">15 cm</text>
+    <circle cx="342" cy="191" r="6" fill="#163531"/><circle cx="912" cy="191" r="6" fill="#163531"/>
+    <text x="342" y="223">Eye</text><text x="912" y="223">Eye</text>
+    <path d="M219 119L186 147H160" fill="none" stroke="#ad4125" stroke-width="1.5"/>
+    <text x="54" y="154" font-weight="700" fill="#a03d22">5 cm in</text>
+    <text x="696" y="139" font-weight="700" fill="#006d5d">5 cm clear</text>
+    <text x="40" y="327" fill="#475e5a">Side view at the same eye position. The dashed center ray misses the roof in both views.</text>
+  </g>
+</svg>

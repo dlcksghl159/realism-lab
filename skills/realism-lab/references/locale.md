@@ -50,6 +50,12 @@ Keep the decision under a stable ID. Resolve it for the current language on disp
 
 [Compare a moving target against the final labels](hud.md#check-the-shot-under-the-controls). The [Reedlight journal experiment](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/field#keep-the-photo-when-the-words-change) includes a delayed photo, switched export and older records.
 
+### When Enter chooses a word
+
+Use a local receiver, no real posts. Choose a candidate with Enter. Release, read the field and count attempted sends. Compare selecting by another route and then pressing a fresh Enter. Type an ordinary letter immediately after conversion. Repeat across focus changes and a held key.
+
+Keep draft changes separate from commands. Log the field session, order within the tick and which press the input method consumed. Preserve that decision through repeats and release. Some hosts lose the ownership signal. When accidental sends matter, try a distinct, keyboard-reachable Send control and check for an implicit submission path. The [keyboard study](https://github.com/dlcksghl159/realism-lab/tree/main/studies/route-test/) includes conflicting histories with identical visible events. A timer alone cannot distinguish them.
+
 ## Check space and time separately
 
 A control can fit its box while its last letter drops onto another line. A caption can fit one line and still leave too little time to read. A third failure appears when two individually reasonable messages compete for the same second.

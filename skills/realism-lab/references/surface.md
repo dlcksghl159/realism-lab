@@ -53,6 +53,14 @@ If the metal looks right up close but sparkles as the camera pulls back, freeze 
 
 References include [glTF 2.0 materials](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#materials), [Khronos sample assets](https://github.com/KhronosGroup/glTF-Sample-Assets), [Castaño on alpha mipmaps](https://www.ludicon.com/castano/blog/articles/computing-alpha-mipmaps/), [Unity coverage control](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityeditor/textureimportersettings/mipmapspreservecoverage) and [Three.js color management](https://threejs.org/manual/pages/color-management.html).
 
+## A thread and a rib on moving cloth
+
+Draw two marks on one thread and pull the top of a patch sideways. A separate embroidered line should follow those moving marks. Leave a line already painted into the warped image alone. In 3D, add raised ribs across the patch and shine a low light along a crest. Then turn both light and ribs by a quarter turn. Track a slope in material coordinates.
+
+For a locally flat patch let `F` map small displacements in the original cloth to the deformed surface, in matching physical units. A yarn pointing along `d` follows `normalize(F d)`. For physical height derivatives `g` solve `(FᵀF) a = g`. The slope in the surface is `F a`. Preserve its magnitude when forming `normalize(baseNormal − F a)`. Reject collapsed charts and test mirrored seams. Curved surfaces and baked tangent-space normals need their own model.
+
+Check a long line between landmarks at the final zoom. The [stitched cuff](https://github.com/dlcksghl159/realism-lab/tree/main/studies/drape/) passes three positions yet slips by 2.24 pixels between them.
+
 ## When contact disappears in shade
 
 Move the object under a larger shadow, then lift it, turn it and move it away. Compare indirect light alone, direct alone and the final image. A sun shadow has little effect in an already sunless spot. A permanently painted patch can stay behind after a vehicle leaves.

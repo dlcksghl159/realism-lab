@@ -30,6 +30,10 @@ PREAMBLE = """# Attribution and licenses
 
 The render generator runs in [Blender](https://www.blender.org/), and video encoding uses [FFmpeg](https://ffmpeg.org/). Neither executable is distributed here. Python and npm development dependencies retain their own licenses.
 
+## Rain, cloth, camera and field tests
+
+The [weather](studies/weather/), [cloth](studies/drape/), [camera](studies/retreat/), [input method](studies/route-test/) and [crane](studies/price/) diagrams, art, prose, compiled observations and synthetic measurements are original to Realism Lab under CC BY 4.0. Code is MIT licensed. The [search requests](studies/doors/) are original adaptations. The input study links to public reports. Their authors retain their rights.
+
 ## Glasshouse
 
 The [trolley, citrus trees, conservatory, signs and overhead drawing](web/glass/), [captures and masks](studies/threshold/), [wheel profile](studies/rolling/) and [plant sections](studies/citrus/) are original. The code is MIT licensed. The original art, descriptions and compiled readings are CC BY 4.0. The two browser builds include Three.js and its MIT notice. The hosted edition uses project fonts credited above. The Godot checks use original test geometry. The linked references retain their own terms.

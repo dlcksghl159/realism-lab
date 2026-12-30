@@ -1,0 +1,13 @@
+goal	policy	first	roots	plans	pixels	calls	mean	peak	min_peak
+lead	adaptive	0,-2/1x1	1	8	48	48	12	18	17
+lead	ordered	0,-2/1x1	1	8	48	48	12	18	17
+lead	batch	-1,2/9x1	1	1	324	36	17	17	17
+witness	adaptive	-1,2/9x1	1	2	784	72	340/9	40	40
+witness	ordered	-2,-6/5x3	1	1	1080	48	122/3	76	76
+witness	batch	-2,-6/5x3	2	2	2160	72	76	76	76
+name	adaptive	-7,2/15x1	1	16	591	57	349/12	34	33
+name	ordered	6,1/2x4	1	1	1443	69	665/12	59	59
+name	batch	6,1/2x4	2	2	1548	72	59	59	59
+finish	adaptive	-2,-6/5x3	1	1	1080	48	122/3	76	76
+finish	ordered	-2,-6/5x3	1	1	1080	48	122/3	76	76
+finish	batch	-2,-6/5x3	2	2	2160	72	76	76	76

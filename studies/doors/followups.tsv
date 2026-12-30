@@ -1,0 +1,66 @@
+route	edition	terms	result
+notes	ko	아이소	0|-|p410,p422,p476,p608
+notes	ko	아이소메트릭	0|-|p410,p422,p476,p608
+notes	ko	계단	6|n45,n16,n56,n78|-
+notes	ko	텍셀 밀도	0|-|p559,n27,n190,n224
+notes	ko	저폴리	0|-|-
+notes	ko	한 손	28|p504,p937,p939,n163|-
+notes	ko	한쪽 스틱	0|-|p348,p457,p964,p350
+notes	ko	패드 연결 해제	0|-|p425,p496,p675,p890
+notes	ko	재연결	0|-|p458,p512,p808,n161
+notes	ko	2인	0|-|-
+notes	en	isometric	1|p428|-
+notes	en	y sort	0|-|p659,p721,p825
+notes	en	depth sorting	0|-|p721,n23,n95,n111
+notes	en	stairs	1|n16|-
+notes	en	texel density	0|-|p559,n11,n27,p332
+notes	en	UV overlap	0|-|p302,p309,p317,p398
+notes	en	UV islands	1|q276|-
+notes	en	shared UV	0|-|n175,p689,p787,p810
+notes	en	single stick	0|-|p348,p994,p457,p701
+notes	en	one stick	7|p933,p964,p976,p349|-
+notes	en	one handed	3|p430,p964,p937|-
+notes	en	controller disconnect	0|-|p440,p472,n142,p458
+notes	en	controller reconnect	2|p941,p965|-
+notes	en	local multiplayer	1|p685|-
+notes	en	controller ownership	0|-|p308,p472,p306,p703
+notes	en	player reconnect	1|p941|-
+notes	en	motion sickness	0|-|q274,p522,p798,n16
+notes	en	first person third person	0|-|p326,p747,p356,p755
+notes	en	dither	0|-|p711,p423,p453,p665
+notes	en	dithering	0|-|q259,p711,p772,p852
+notes	en	quantization	1|p865|-
+notes	en	palette	4|p656,p678,p323,p980|-
+notes	en	pixel art 3D	0|-|q300,p446,p647,v8
+notes	en	hold toggle	2|p951,p329|-
+notes	en	throw	0|-|q292,p352,p392,p427
+notes	en	rotated atlas	0|-|p645,p646,p419,q279
+notes	en	photography	0|-|v9,n157,p369,n190
+notes	en	photo mode	0|-|n190,v9,n157,n182
+notes	en	scoring	0|-|p751,p672,n84,n112
+notes	en	shutter	0|-|n173,p496,n232,q247
+notes	en	calibrate	1|p933|-
+notes	en	rhythm	6|p478,p938,p797,p659|-
+notes	en	Bluetooth	1|p903|-
+notes	en	latency	20|n170,n229,q252,q264|-
+notes	en	audio latency	6|p631,p617,p622,p628|-
+notes	ja	アトラス 回転	0|-|p524,p768,p935,p645
+notes	ja	写真モード	0|-|n157,v9,p944,p976
+notes	ja	撮影	7|n88,n191,v10,q272|-
+notes	ja	採点	0|-|-
+notes	es	cámara obstáculo	4|n31,n174,n47,v34|-
+notes	es	cámara pared	2|p591,n117|-
+notes	pt-BR	latência de áudio	0|-|p630,p631,n170,n229
+notes	pt-BR	latência	5|n170,n229,n12,n223|-
+notes	pt-BR	Bluetooth	1|p903|-
+notes	pt-BR	ritmo	8|p797,n11,p659,p742|-
+guide	ko	재연결	bindings|-
+guide	ko	스틱	surface,deadzone,delta,railaim|surface,look
+guide	en	photo mode	expose,carriers|-
+guide	en	stick	deck,deadzone,delta,railaim,spray|look,teaching
+guide	en	switch	doorloop,practice,switch,quiet|environment,geometry
+guide	en	aim	deadzone,aimzoom,delta,pinch,catchup,railaim,eyes|look
+guide	ja	写真	expose,pupil,stroke,spray,join,carriers|shutter
+guide	ja	採点	expose|-
+guide	ja	アトラス	tiles|-
+guide	pt-BR	latência	sync|-

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="980" height="410" viewBox="0 0 980 410" role="img" aria-labelledby="title desc">
+  <title id="title">Three ways to finish the same word</title>
+  <desc id="desc">One composing key goes down before the field settles and comes up after. If the field settles first, the game can receive identical idle key events for a conversion and a fresh request to send.</desc>
+  <defs>
+    <g id="link" stroke="#74929b" stroke-linejoin="round" stroke-width="2.5" fill="none">
+      <path d="M0 0h24m-7-7 7 7-7 7"/>
+    </g>
+    <g id="line">
+      <use xlink:href="#link" x="385" y="0"/>
+      <use xlink:href="#link" x="578" y="0"/>
+    </g>
+    <rect id="key" x="-77" y="-24" width="154" height="48" rx="7" fill="#e2ebee" stroke="#74929b" stroke-width="1.5"/>
+    <rect id="ready" x="-77" y="-24" width="154" height="48" rx="7" fill="#bfebe3" stroke="#338378" stroke-width="1.5"/>
+    <g id="settled">
+      <use xlink:href="#ready" x="301"/>
+      <use xlink:href="#key" x="494"/>
+      <use xlink:href="#key" x="687"/>
+      <use xlink:href="#line"/>
+    </g>
+    <g id="keep">
+      <rect x="811" y="-24" width="139" height="48" rx="24" fill="#27566c"/>
+      <path d="M836-7v14m7-14v14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="980" height="410" rx="15" fill="#102937"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f2f7f6">
+    <text x="31" y="44" font-size="29" font-weight="700">Three ways to finish the same word</text>
+    <text x="32" y="74" font-size="19" fill="#c1d6d9">Down and up belong to the same Enter. The game sees the three events in the middle.</text>
+    <g fill="#a4c1c9" font-size="15" font-weight="700" letter-spacing="1.5">
+      <text x="32" y="116">CASE</text>
+      <text x="224" y="116">DELIVERY ORDER</text>
+      <text x="822" y="116">INTENT</text>
+    </g>
+    <rect x="208" y="204" width="572" height="152" rx="16" fill="#223e4a" stroke="#f5c379" stroke-width="2" stroke-dasharray="7 5"/>
+    <g font-size="20" font-weight="600" text-anchor="middle">
+      <g transform="translate(0 161)" id="a">
+        <use xlink:href="#key" x="301"/>
+        <use xlink:href="#ready" x="494"/>
+        <use xlink:href="#key" x="687"/>
+        <use xlink:href="#line"/>
+        <use xlink:href="#keep"/>
+        <text x="31" y="7" text-anchor="start">1  ·  Key first</text>
+        <g fill="#102937">
+          <text x="301" y="7">Down active</text><text x="494" y="7">Word ready</text><text x="687" y="7">Up idle</text>
+        </g>
+        <text x="894" y="7">Keep</text>
+      </g>
+      <g transform="translate(0 245)" id="b">
+        <use xlink:href="#settled"/>
+        <use xlink:href="#keep"/>
+        <text x="31" y="7" text-anchor="start">2  ·  End first</text>
+        <g fill="#102937">
+          <text x="301" y="7">Word ready</text><text x="494" y="7">Down idle</text><text x="687" y="7">Up idle</text>
+        </g>
+        <text x="894" y="7">Keep</text>
+      </g>
+      <g transform="translate(0 315)" id="c">
+        <use xlink:href="#settled"/>
+        <rect x="811" y="-24" width="139" height="48" rx="24" fill="#f5c379"/>
+        <path d="M830 0h17m-7-7 7 7-7 7" fill="none" stroke="#102937" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="31" y="7" text-anchor="start">3  ·  Fresh key</text>
+        <g fill="#102937">
+          <text x="301" y="7">Word ready</text><text x="494" y="7">Down idle</text><text x="687" y="7">Up idle</text>
+        </g>
+        <text x="894" y="7" fill="#102937">Send</text>
+      </g>
+    </g>
+    <text x="494" y="388" text-anchor="middle" fill="#f5c379" font-size="19" font-weight="600">Cases 2 and 3 can have identical timestamps too.</text>
+  </g>
+</svg>

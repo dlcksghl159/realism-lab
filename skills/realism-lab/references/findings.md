@@ -217,3 +217,9 @@ Each comparison needs two known, different readings. Missing data can leave an a
 After choosing, **look for a reason to reject it**. Change the rate, input, scale and threshold independently. Recompute the clean replay. Try a plausible combination you left out. The same pattern can describe different problems across devices. Report ties and contradictions. If every row leaves two alternatives tied, add a different observation or say what is missing.
 
 In [our buoy experiment](https://github.com/dlcksghl159/realism-lab/tree/main/studies/panels/), four broad checks detected all ten listed changes. They separated 44 of 55 pairs. Another four separated 53. A later set of five separated every listed pair on the first shot, then gave a wrong unique answer for an unlisted combination. Six other choices with the same initial score flagged the combination as unseen. A table can suggest an experiment. Verify the cause by changing it and checking the predicted result.
+
+### When a cheap test chooses an expensive fix
+
+List **acceptable actions** beside every plausible explanation. After a reading, intersect those lists across all remaining cases. Three cases can agree in every pair and have no action in common. Keep missing information explicit.
+
+Price the setup, the work inside each capture and the worst case separately. Compare with a fixed order that stops at the first decisive answer. Then widen a mask, change the display or try an unseen blocker. In the [crane study](https://github.com/dlcksghl159/realism-lab/tree/main/studies/price/) two sampled dots led to a blocked placement on 13 of 36 wider-cable replays. A direct check found 15 usable placements and left 21 unresolved. Inspect the actual edit when a wrong recommendation is costly.

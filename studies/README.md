@@ -5,6 +5,12 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
 | [How do we choose the next study?](../skills/realism-lab/references/scouting.md) | A decision, an alternative and a control to keep | Use a different search route. Check which decision changed and why. |
+| [What if the photo test is already there?](doors/) | Try twelve invented requests in five languages | Switch from the notebook to the guide. Compare [the next test plan](first-route/plan.md). |
+| [Is the splash under cover wrong?](weather/) | Move a ferry under vertical rain, then stop | Compare with a parked ferry at the same mark. Change the drop speed. |
+| [Which arrow follows a thread?](drape/) | Shear a stitched 2D sleeve and a 3D ribbed cuff | Rotate the light and ribs together. Double the zoom on the bow. |
+| [Why does the camera jump on the way out?](retreat/) | Switch near planes under a roof | Reverse twice. Measure arm length at the same mark on both visits. |
+| [Can Enter finish a word without sending it?](route-test/) | Compare engine reports with text input guides | Repeat with an explicit Send control and count extra activations. |
+| [Which measurement should you buy?](price/) | Price direct and indirect answers on a crane mask | Allow a fixed plan to stop early. Widen the cable. |
 | [Glasshouse](threshold/) | [Carry a crate through a gate](https://dlcksghl159.github.io/realism-lab/glass/), check a real [physics cast](threshold/engine/) and inspect [the arrowhead](threshold/ink/) | Move the turn one tick. Mirror the shoulder and leave the arrow pointing right. |
 | [Which turn did you pause on?](threshold/film/) | [Pause inside a 3D shot or a 2D diagram](https://dlcksghl159.github.io/realism-lab/glass/film.html#en/452) and follow its clock into the game | Compare the image and the time separately at both sides of a cut. |
 | [Where is the gap in the brass?](threshold/metal/) | Slice the actual load at the front, middle and back of the opening | Move the start half a millisecond earlier. Compare the score with the solid strip. |

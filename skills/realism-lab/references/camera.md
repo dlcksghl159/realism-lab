@@ -50,6 +50,8 @@ Switch **Sightline** between its two frames in [Glasshouse](../scripts/glass.htm
 3. If inward steps are large, test `anticipate(spec, boxes, cast, previousSpec, previousDistance, dt, options)` from [lead.mjs](../scripts/lead.mjs) before the spring. It extrapolates recent Y-up anchor and angular motion. Pass the whole forecast corridor to the broad phase. Revalidate the actual pose even when the prediction looks safe. Measure the extra time spent close, especially around a reversal. A speed limit on prediction cannot override a real obstruction.
 4. For shoulder swaps, shake or positional smoothing applied later, validate the final lens volume and target sight again. Play the result without debug overlays at normal speed. Check discomfort, orientation and aim with people.
 
+**Reverse under the obstruction.** If the rig can shorten the near plane, cast twice at the same pose. Log the arm each plane allows, the active choice and the actual inward step. The usual lens may fit only when the eye is almost on the actor. Try restoring it when it preserves current reach. Stop twice at one mark, going in and coming out. Check near props, player visibility, time spent with the shorter near plane and depth precision. On the [low roof replay](https://github.com/dlcksghl159/realism-lab/tree/main/studies/retreat/) two collision-free rules gave jumps of 3.80 m and 0.03 m. A smoothed return must still respect current clearance.
+
 ## Cover missing fixtures
 
 Compare the collision layer with the decoded, transformed mesh. For a static scene the optional supplement below subdivides uncovered triangle bounds into grid cells and merges compatible runs. Exclude triggers and transparent cards deliberately. Evaluate animated solids separately at runtime.
