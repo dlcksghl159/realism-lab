@@ -1,0 +1,452 @@
+{
+  "prototype": [
+    "design",
+    "line/crossing",
+    "Polish one moment."
+  ],
+  "look": [
+    "design",
+    "line/mill",
+    "Find an art direction."
+  ],
+  "screen": [
+    "design",
+    "line/inspector",
+    "Design the first screen."
+  ],
+  "tutorial": [
+    "design",
+    "line/rail",
+    "Teach one move."
+  ],
+  "pair": [
+    "design",
+    "line/exchange",
+    "I lose track of my partner."
+  ],
+  "speed": [
+    "design",
+    "route/crossing",
+    "The corner comes too soon."
+  ],
+  "snap": [
+    "paper",
+    "line/pixel",
+    "A sprite jitters during a pan."
+  ],
+  "edge": [
+    "paper",
+    "line/pixel",
+    "I miss the edge of a roof."
+  ],
+  "stamp": [
+    "paper",
+    "line/inspector",
+    "A pickup fades into the sky."
+  ],
+  "tiles": [
+    "paper",
+    "line/creek",
+    "The tiles have seams."
+  ],
+  "attachment": [
+    "paper",
+    "line/pixel",
+    "An accessory shakes loose."
+  ],
+  "hint": [
+    "paper",
+    "line/courier",
+    "The controls hide a landing."
+  ],
+  "first": [
+    "yard",
+    "line/rail",
+    "A hint hides the next move."
+  ],
+  "target": [
+    "yard",
+    "line/pick",
+    "A tap selects the wrong item."
+  ],
+  "costs": [
+    "yard",
+    "line/crossing",
+    "The target is too small."
+  ],
+  "markers": [
+    "yard",
+    "line/gear",
+    "A fast move loses its sound."
+  ],
+  "undo": [
+    "yard",
+    "line/mill",
+    "Undo repeats a reward."
+  ],
+  "rails": [
+    "yard",
+    "line/gear",
+    "The wheels slide on a curve."
+  ],
+  "controls": [
+    "play",
+    "route/crossing",
+    "My jump never happens."
+  ],
+  "interrupt": [
+    "play",
+    "moon/run",
+    "Two warnings cover each other."
+  ],
+  "interaction": [
+    "play",
+    "harbor/transfer",
+    "A failed action still works."
+  ],
+  "bindings": [
+    "play",
+    "harbor/crossing",
+    "Remapping breaks a control."
+  ],
+  "deck": [
+    "play",
+    "harbor/shore-b",
+    "I slide off a moving deck."
+  ],
+  "loop": [
+    "play",
+    "play/bar",
+    "I lose the goal after a retry."
+  ],
+  "framing": [
+    "ui",
+    "moon/frame-blocked45",
+    "A prop hides the player."
+  ],
+  "camera": [
+    "ui",
+    "route/pairs/pan-78",
+    "The camera clips through walls."
+  ],
+  "readability": [
+    "ui",
+    "route/backed",
+    "The HUD disappears in sunlight."
+  ],
+  "marker": [
+    "ui",
+    "harbor/marker-a",
+    "The marker covers my character."
+  ],
+  "glyph": [
+    "ui",
+    "harbor/crossing",
+    "Small text looks blurry."
+  ],
+  "focus": [
+    "ui",
+    "moon/desk",
+    "I get stuck in a menu."
+  ],
+  "hinge": [
+    "world",
+    "moon/open",
+    "Armor clips mid-animation."
+  ],
+  "gait": [
+    "world",
+    "harbor/boots-b",
+    "The feet skate in a turn."
+  ],
+  "contact": [
+    "world",
+    "ground/mesh-lit",
+    "Objects float above the floor."
+  ],
+  "surface": [
+    "world",
+    "desk-mapped-sm",
+    "Metal looks like plastic."
+  ],
+  "budget": [
+    "world",
+    "play/triangles",
+    "The silhouette pops at a distance."
+  ],
+  "skyline": [
+    "world",
+    "harbor/basin",
+    "The skyline loses its shape."
+  ],
+  "deadzone": [
+    "turn",
+    "court/rigid",
+    "Small diagonals vanish."
+  ],
+  "aimzoom": [
+    "turn",
+    "moon/focus",
+    "Zoom breaks my aim."
+  ],
+  "delta": [
+    "turn",
+    "court/courtyard",
+    "A mouse turn depends on FPS."
+  ],
+  "pinch": [
+    "turn",
+    "moon/clear",
+    "The pinch drifts off target."
+  ],
+  "catchup": [
+    "turn",
+    "route/relay",
+    "One hitch swings the camera."
+  ],
+  "railaim": [
+    "turn",
+    "line/arrival",
+    "The stick drifts off a ledge."
+  ],
+  "doorway": [
+    "sound",
+    "moon/desk",
+    "Sound points through a wall."
+  ],
+  "sync": [
+    "sound",
+    "reed/dive",
+    "A splash sounds early."
+  ],
+  "cue": [
+    "sound",
+    "court/point",
+    "A footstep disappears."
+  ],
+  "caption": [
+    "sound",
+    "moon/owl",
+    "The cue needs a caption."
+  ],
+  "doorloop": [
+    "sound",
+    "moon/chain",
+    "A hum switches sides."
+  ],
+  "cutcue": [
+    "sound",
+    "reed/return",
+    "A sound repeats at a cut."
+  ],
+  "expose": [
+    "capture",
+    "shot-2",
+    "Save the shot I saw."
+  ],
+  "pupil": [
+    "capture",
+    "shot-1",
+    "Keep the subject in focus."
+  ],
+  "stroke": [
+    "capture",
+    "shot-5",
+    "A wing seems to stop."
+  ],
+  "spray": [
+    "capture",
+    "shot-4",
+    "A drop sticks in midair."
+  ],
+  "join": [
+    "capture",
+    "shot-3",
+    "The edit jumps."
+  ],
+  "carriers": [
+    "capture",
+    "shot-6",
+    "The model folds on export."
+  ],
+  "mirror": [
+    "graphics",
+    "moon/mirror-coat",
+    "Reflections look painted on."
+  ],
+  "bounce": [
+    "graphics",
+    "lens/table-b-full-16",
+    "My room looks flat."
+  ],
+  "water": [
+    "graphics",
+    "harbor/reflection-b",
+    "The water reflects the wrong thing."
+  ],
+  "trees": [
+    "graphics",
+    "harbor/trees-b",
+    "Trees shimmer when I move."
+  ],
+  "history": [
+    "graphics",
+    "motion/cover",
+    "Moving objects leave trails."
+  ],
+  "cost": [
+    "graphics",
+    "harbor/shore-b",
+    "A cheaper effect is still slow."
+  ],
+  "bell": [
+    "npc",
+    "moon/owl",
+    "A guard ignores a decoy."
+  ],
+  "eyes": [
+    "npc",
+    "watch/eyes",
+    "The guard sees through walls."
+  ],
+  "sight": [
+    "npc",
+    "watch/sight",
+    "A visible target disappears."
+  ],
+  "suspicion": [
+    "npc",
+    "watch/suspicion",
+    "I get caught behind cover."
+  ],
+  "reset": [
+    "npc",
+    "watch/reset",
+    "An NPC moves after a restart."
+  ],
+  "chase": [
+    "npc",
+    "watch/chase",
+    "My companion keeps turning back."
+  ],
+  "wager": [
+    "choices",
+    "tea/ticket",
+    "A choice feels like a guess."
+  ],
+  "shortage": [
+    "choices",
+    "tea/yuja",
+    "A craft locks the next task."
+  ],
+  "practice": [
+    "choices",
+    "tea/bloom",
+    "Two orders look the same."
+  ],
+  "tactic": [
+    "choices",
+    "tea/ticket",
+    "A disabled option looks usable."
+  ],
+  "promise": [
+    "choices",
+    "tea/stamp",
+    "A choice leaves no trace."
+  ],
+  "invite": [
+    "choices",
+    "line/gear",
+    "A link replaces my save."
+  ],
+  "switch": [
+    "access",
+    "tea/switch",
+    "Play with a single switch."
+  ],
+  "large": [
+    "access",
+    "tea/ticket",
+    "Some labels get cut off."
+  ],
+  "paperink": [
+    "access",
+    "tea/switch",
+    "Text disappears in motion."
+  ],
+  "reader": [
+    "access",
+    "tea/stamp",
+    "Menus advance too soon."
+  ],
+  "quiet": [
+    "access",
+    "tea/bloom",
+    "The game moves too much."
+  ],
+  "words": [
+    "access",
+    "line/moon",
+    "An alert relies on sound."
+  ],
+  "seating": [
+    "motion",
+    "tea/yuja",
+    "A prop floats above a dish."
+  ],
+  "jet": [
+    "motion",
+    "tea/drop",
+    "A pour feels weightless."
+  ],
+  "fold": [
+    "motion",
+    "wing-after",
+    "A moving surface turns black."
+  ],
+  "joints": [
+    "motion",
+    "line/gear",
+    "Linked parts drift apart."
+  ],
+  "flare": [
+    "motion",
+    "tea/bloom",
+    "Gloss hides the action."
+  ],
+  "warmup": [
+    "motion",
+    "tea/switch",
+    "One animation hitches once."
+  ],
+  "swing": [
+    "combat",
+    "impact/chord",
+    "A fast swing misses."
+  ],
+  "dodge": [
+    "combat",
+    "impact/above",
+    "A clean dodge takes damage."
+  ],
+  "double": [
+    "combat",
+    "impact/pivot",
+    "One blow hits me twice."
+  ],
+  "graze": [
+    "combat",
+    "impact/macro",
+    "A graze changes after import."
+  ],
+  "many": [
+    "combat",
+    "impact/angle",
+    "A crowded fight stalls."
+  ],
+  "parry": [
+    "combat",
+    "impact/tile",
+    "A late guard saves me."
+  ]
+}

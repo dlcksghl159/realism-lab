@@ -25,7 +25,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1.000&nbsp;notas&nbsp;de&nbsp;investigación</a>
 </p>
 
-**Realism Lab** ayuda a tu agente de programación a pulir **los gráficos, los controles y la experiencia de juego** en proyectos 2D y 3D. Tú decides las reglas y el estilo visual. Si al girar pierdes de vista el lugar de aterrizaje o un botón tarda en responder, reproduce ese instante y prueba un cambio cada vez.
+[**Realism Lab**](https://dlcksghl159.github.io/realism-lab/index.es.html) ayuda a tu agente de programación a pulir **los gráficos, los controles y la experiencia de juego** en proyectos 2D y 3D. Tú decides las reglas y el estilo visual. Si al girar pierdes de vista el lugar de aterrizaje o un botón tarda en responder, reproduce ese instante y prueba un cambio cada vez.
 
 **¿Qué imagen debería guardar la cámara?** [Haz una foto justo antes de que el martín pescador parpadee](https://dlcksghl159.github.io/realism-lab/reed/index.es.html). Comparamos el último fotograma que el juego había terminado de dibujar con el siguiente. La valoración de la foto cambió en [42 de 54 pares elegidos por su dificultad](../../studies/reed/shutter.md). Esa proporción no mide la frecuencia del problema en una partida normal.
 
@@ -95,6 +95,8 @@ La pose, la iluminación y la cámara permanecen fijas. Primero se aprecia la fo
 **¿Dónde quedaron las diagonales?** Abre [Stick Check](https://dlcksghl159.github.io/realism-lab/look/) y elige **Compare fine aim**. Al trazar un círculo pequeño con el stick, una zona muerta por eje anuló 12 de 360 direcciones. Una zona circular conservó las 360. Al aplicarla dos veces se perdieron todas. [Repetir la prueba](../../studies/look/).
 
 [**Mueve la barra de tiempo**](https://dlcksghl159.github.io/realism-lab/hud/#es) hasta que veas dónde se posan las patas. Pasa a la punta del ala. ¿Sirve la misma posición? Puedes [comparar dos diseños sobre tus propias capturas](../../studies/hud/) y guardar la imagen. [Ver la comparación · 20 s](https://dlcksghl159.github.io/realism-lab/hud/hud.es.mp4)
+
+[Amplía el texto al 200 %](https://dlcksghl159.github.io/realism-lab/cover/#es/200/eye). ¿Dónde pondrías los tres botones para que se siga viendo el ojo del ave?
 
 Abre los archivos HTML de [Stick Check](../../skills/realism-lab/scripts/stick.html), [HUD Check](../../skills/realism-lab/scripts/hud.html) y [Frame Check](../../skills/realism-lab/scripts/frame.html) incluidos en la skill. Funcionan sin conexión y procesan los registros de entrada y las capturas en la pestaña. Los juegos, los vídeos y los modelos se ofrecen por separado.
 

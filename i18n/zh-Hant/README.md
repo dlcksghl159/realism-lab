@@ -25,7 +25,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1,000&nbsp;篇&#8288;研&#8288;究&#8288;筆&#8288;記</a>
 </p>
 
-**Realism Lab** 是一套開源技能，讓程式開發用的 AI 代理在你的 2D 或 3D 遊戲中細修**畫面、操作手感與介面體驗**。玩法與美術風格由你決定。快速轉身時看不到落腳處，或按下按鈕後遲遲沒有回饋？先重現那一刻，每次只改一個細節，邊玩邊比較。
+[**Realism Lab**](https://dlcksghl159.github.io/realism-lab/index.zh-Hant.html) 是一套開源技能，讓程式開發用的 AI 代理在你的 2D 或 3D 遊戲中細修**畫面、操作手感與介面體驗**。玩法與美術風格由你決定。快速轉身時看不到落腳處，或按下按鈕後遲遲沒有回饋？先重現那一刻，每次只改一個細節，邊玩邊比較。
 
 **按下快門時，該存下哪個畫面？** [試著在翠鳥眨眼前拍下牠](https://dlcksghl159.github.io/realism-lab/reed/index.zh-Hant.html)。我們比較了兩種做法，一種儲存剛繪製完成的畫面，另一種等到下一個畫面。在刻意挑選、容易看出差異的場景中，[54 組有 42 組的照片判定跟著改變](../../studies/reed/shutter.md)。這個比例無法用來推算實際遊玩時的出錯率。
 
@@ -95,6 +95,8 @@ $realism-lab 快速轉向時，下一個屋頂會從畫面消失。請保留跳�
 **斜向輸入怎麼不見了？** 在 [Stick Check](https://dlcksghl159.github.io/realism-lab/look/) 選擇 **Compare fine aim**。模擬搖桿畫小圓時，分別設定兩軸的死區，會讓 360 個方向中有 12 個沒有反應。套用一次圓形死區，所有方向都有反應。重複套用兩次，所有方向都失效。[重現同一組輸入](../../studies/look/)
 
 [**試著拖曳時間軸。**](https://dlcksghl159.github.io/realism-lab/hud/#zh-Hant) 看清鳥爪落在樹枝上的瞬間後，換個畫面，看看同一個位置會不會擋住翼尖。也能[用自己的遊戲截圖比較兩種配置](../../studies/hud/)，再匯出比較圖。 [觀看 20 秒比較影片](https://dlcksghl159.github.io/realism-lab/hud/hud.zh-Hant.mp4)
+
+[把字體放大到 200%。](https://dlcksghl159.github.io/realism-lab/cover/#zh-Hant/200/eye)三個按鈕放在哪裡才不會遮住鳥的眼睛？
 
 直接開啟技能內附的 [Stick Check](../../skills/realism-lab/scripts/stick.html)、[HUD Check](../../skills/realism-lab/scripts/hud.html) 和 [Frame Check](../../skills/realism-lab/scripts/frame.html) 的 HTML 檔案即可離線使用。輸入紀錄和螢幕截圖只在目前的分頁中處理。遊戲、影片與模型另外提供。
 

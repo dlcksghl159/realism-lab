@@ -26,7 +26,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/library/">Search&nbsp;1,000&nbsp;notes</a>
 </p>
 
-**Realism Lab** helps a coding agent refine **game graphics, controls and UX** in your own 2D or 3D project. Keep your rules and art direction. Pick one moment, like losing sight of a landing or missing a button press. Compare a small change in motion and [check where it breaks](skills/realism-lab/references/polish.md).
+[**Realism Lab**](https://dlcksghl159.github.io/realism-lab/) helps a coding agent refine **game graphics, controls and UX** in your own 2D or 3D project. Keep your rules and art direction. Pick one moment, like losing sight of a landing or missing a button press. Compare a small change in motion and [check where it breaks](skills/realism-lab/references/polish.md).
 
 **Try the shutter.** [Take a photograph](https://dlcksghl159.github.io/realism-lab/reed/) just before the bird blinks. Should the game save the frame you aimed at or the next one it draws? In [42 of 54 deliberately tricky pairs](studies/reed/shutter.md), that choice changed the verdict on the shot.
 
@@ -101,6 +101,8 @@ The head, light and camera stay put across these views. First give the bird a ne
 ### Can you see the landing?
 
 [**Move the time bar**](https://dlcksghl159.github.io/realism-lab/hud/) until you can see where the feet meet the branch. Switch to the wingtip. Does the same position work? [Try two placements on your own screenshots](studies/hud/) and export the result. [Watch the comparison · 20 s](https://dlcksghl159.github.io/realism-lab/hud/hud.mp4)
+
+[Double the text size](https://dlcksghl159.github.io/realism-lab/cover/#en/200/eye). Can you still see the bird’s eye when the three buttons move?
 
 [Stick Check](skills/realism-lab/scripts/stick.html), [HUD Check](skills/realism-lab/scripts/hud.html) and [Frame Check](skills/realism-lab/scripts/frame.html) come with the skill. Open any of the three HTML files locally. Your input traces and screenshots stay in the tab.
 

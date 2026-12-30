@@ -1,17 +1,96 @@
-import { lessons, picture } from './lessons.js'
-
 const $ = (s) => document.querySelector(s)
 const $$ = (s) => [...document.querySelectorAll(s)]
+const lessons = JSON.parse($('#localized').textContent)
+const labels = JSON.parse($('#responses').textContent)
+const language = document.documentElement.lang
+const picker = $('.locale')
+const switcher = picker.querySelector('summary')
+const choices = $$('.choices a').map((a) => [a, a.href])
+const entry = new URL(location.href)
 const pages = $$('[data-page]')
 const order = pages.map((b) => b.dataset.page)
 const tabs = $$('[data-topic]')
+let lesson = 'prototype'
+let view = 'studio'
+let terminal = false
+
+// Carry only the selected examples across languages, never a search or clipboard value.
+function updateChoices() {
+  for (const [link, target] of choices) {
+    const u = new URL(target)
+    if (lesson !== 'prototype' || entry.searchParams.has('guide')) u.searchParams.set('guide', lesson)
+    if (view !== 'studio') u.searchParams.set('view', view)
+    if (terminal) u.searchParams.set('install', 'terminal')
+    if (['#games', '#guide', '#experiments', '#install'].includes(location.hash)) u.hash = location.hash
+    link.href = u.href
+  }
+}
+picker.addEventListener('toggle', () => {
+  if (picker.open) updateChoices()
+})
+document.addEventListener('keydown', (e) => {
+  if (picker.open && e.key === 'Escape') {
+    picker.open = false
+    switcher.focus()
+  }
+})
+for (const event of ['pointerdown', 'focusin'])
+  document.addEventListener(event, (e) => {
+    if (picker.open && !picker.contains(e.target)) picker.open = false
+  })
+addEventListener('hashchange', updateChoices)
+
+const invalidate = {}
+for (const button of $$('[data-copy]')) {
+  const key = button.dataset.copy
+  const caption = button.querySelector('span')
+  const element = $('#' + key)
+  let timer,
+    revision = 0
+  invalidate[key] = () => {
+    clearTimeout(timer)
+    revision++
+    caption.textContent = key === 'prompt' ? labels.copy : terminal ? labels.command : labels.install
+  }
+  button.onclick = async () => {
+    invalidate[key]()
+    const run = revision
+    const text = element.innerText.trim()
+    try {
+      await navigator.clipboard.writeText(text)
+      if (run !== revision) return
+      caption.textContent = labels.copied
+    } catch {
+      if (run !== revision) return
+      const range = document.createRange()
+      range.selectNodeContents(element)
+      const selection = getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      caption.textContent = labels.manual
+    }
+    timer = setTimeout(invalidate[key], 2800)
+  }
+}
 for (const tab of tabs)
   tab.onclick = () => {
     if (tab.getAttribute('aria-pressed') === 'true') return
     openLesson(pages.find((b) => b.dataset.group === tab.dataset.topic).dataset.page, true, false)
   }
+
+let writes = []
+let queued
+function setLessonLink() {
+  const u = new URL(location.href)
+  u.searchParams.set('guide', lesson)
+  u.hash = 'guide'
+  history.replaceState(null, '', u)
+  writes.push(performance.now())
+  updateChoices()
+}
 function openLesson(id, link = false, scroll = true) {
   if (!Object.hasOwn(lessons, id)) return
+  lesson = id
   const [chapter, title, answer, prompt, href, label] = lessons[id]
   const page = pages[order.indexOf(id)]
   for (const b of tabs) b.setAttribute('aria-pressed', String(page.dataset.group === b.dataset.topic))
@@ -19,7 +98,7 @@ function openLesson(id, link = false, scroll = true) {
     b.hidden = b.dataset.group !== page.dataset.group
     b.setAttribute('aria-pressed', String(page === b))
   }
-  $('#lesson-frame').src = picture(id, page.dataset.group, page.dataset.still)
+  $('#lesson-frame').src = page.dataset.image
   $('#chapter').textContent = chapter
   $('#place').textContent =
     String(order.indexOf(id) + 1).padStart(2, '0') + ' / ' + String(order.length).padStart(2, '0')
@@ -29,12 +108,19 @@ function openLesson(id, link = false, scroll = true) {
   $('#more span').textContent = label
   $('#more').href = href
   $('#prompt-index').hash = id
-  $('[data-copy=prompt] span').textContent = 'Copy prompt'
+  $('#edit-prompt').hash = language + '/q-' + id
+  invalidate.prompt()
   if (link) {
-    const u = new URL(location.href)
-    u.searchParams.set('guide', id)
-    u.hash = 'guide'
-    history.replaceState(null, '', u)
+    clearTimeout(queued)
+    // A topic also selects its first item. Do not charge the same entry twice.
+    const current = new URL(location.href)
+    if (current.searchParams.get('guide') !== lesson || current.hash !== '#guide') {
+      const now = performance.now()
+      writes = writes.filter((t) => now - t < 10200)
+      // WebKit limits History API writes to 100 per 10 s. Leave room for navigation.
+      if (writes.length < 90) setLessonLink()
+      else queued = setTimeout(setLessonLink, Math.ceil(10200 - (now - writes[0])))
+    }
     if (
       scroll &&
       matchMedia('(max-width: 700px)').matches &&
@@ -44,9 +130,10 @@ function openLesson(id, link = false, scroll = true) {
     }
   }
 }
-for (const button of $$('[data-page]')) button.onclick = () => openLesson(button.dataset.page, true)
-const requested = new URLSearchParams(location.search).get('guide')
+for (const button of pages) button.onclick = () => openLesson(button.dataset.page, true)
+const requested = entry.searchParams.get('guide')
 openLesson(order.includes(requested) ? requested : 'prototype')
+
 for (const button of $$('[data-look]'))
   button.onclick = async () => {
     const name = button.dataset.look
@@ -54,62 +141,35 @@ for (const button of $$('[data-look]'))
     try {
       await $('#' + name).decode()
       if (button.getAttribute('aria-pressed') !== 'true') return
-      $('#showcase').dataset.mode = name
-      $('#description').textContent = {
-        basic: 'Clay. The pale bird still has separate feather edges and shadows. Reeds are in focus.',
-        paint: 'Color. Look for the bright crown and the reflection in the eye. Reeds are still crisp.',
-        studio: 'Lens. Focus stays on the near eye. The reeds soften to green.',
-      }[name]
+      view = name
+      $('#showcase').dataset.mode = view
+      $('#description').textContent = labels[view]
+      updateChoices()
     } catch {
       if (button.getAttribute('aria-pressed') !== 'true') return
-      const shown = $('#showcase').dataset.mode || 'studio'
-      for (const b of $$('[data-look]')) b.setAttribute('aria-pressed', String(b.dataset.look === shown))
-      $('#description').textContent = 'The comparison image could not be loaded.'
+      for (const b of $$('[data-look]')) b.setAttribute('aria-pressed', String(b.dataset.look === view))
+      $('#description').textContent = labels.error
     }
   }
-for (const button of $$('[data-copy]')) {
-  let timer
-  const caption = button.querySelector('span'),
-    label = caption.textContent
-  button.onclick = async () => {
-    clearTimeout(timer)
-    const element = $('#' + button.dataset.copy)
-    try {
-      await navigator.clipboard.writeText(element.innerText.trim())
-      caption.textContent = 'Copied'
-    } catch {
-      const range = document.createRange()
-      range.selectNodeContents(element)
-      const selection = getSelection()
-      selection.removeAllRanges()
-      selection.addRange(range)
-      caption.textContent = 'Text selected. Use Copy.'
-    }
-    timer = setTimeout(() => {
-      if (caption.textContent === 'Copied' || caption.textContent === 'Text selected. Use Copy.')
-        caption.textContent =
-          button.dataset.copy === 'command' &&
-          $('[data-install=terminal]').getAttribute('aria-pressed') === 'true'
-            ? 'Copy command'
-            : label
-    }, 2400)
-  }
-}
+const initialView = entry.searchParams.get('view')
+if (['basic', 'paint'].includes(initialView)) $('[data-look="' + initialView + '"]').click()
+
 const codexCommand = $('#command').textContent.trim().replace(/\s+/g, ' ')
 const codexHelp = $('#method').textContent
 $('#command').textContent = codexCommand
 for (const button of $$('[data-install]'))
   button.onclick = () => {
-    const cli = button.dataset.install === 'terminal'
+    terminal = button.dataset.install === 'terminal'
     for (const el of $$('[data-install]')) el.setAttribute('aria-pressed', String(el === button))
-    $('#command').textContent = cli
+    $('#command').textContent = terminal
       ? 'npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab --agent codex'
       : codexCommand
-    $('#method').textContent = cli
-      ? 'Run from your project root with Node 22.20 or later. Change the agent flag for another client.'
-      : codexHelp
-    $('[data-copy=command] span').textContent = cli ? 'Copy command' : 'Copy install prompt'
+    $('#method').textContent = terminal ? labels.cli : codexHelp
+    invalidate.command()
+    updateChoices()
   }
+if (entry.searchParams.get('install') === 'terminal') $('[data-install="terminal"]').click()
+updateChoices()
 const modal = $('dialog'),
   video = $('video')
 const cc = $('#cc')

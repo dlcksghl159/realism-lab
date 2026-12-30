@@ -25,7 +25,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1,000&nbsp;篇&#8288;研&#8288;究&#8288;笔&#8288;记</a>
 </p>
 
-**Realism Lab** 是一项开源技能，让编程智能体在你的 2D 或 3D 游戏中打磨**画面、操控手感和界面体验**。玩法和美术风格由你决定。快速转身时看不见落脚点，或按下按钮后迟迟没有反馈？先复现那一刻，再逐项调整，边玩边比较。
+[**Realism Lab**](https://dlcksghl159.github.io/realism-lab/index.zh-Hans.html) 是一项开源技能，让编程智能体在你的 2D 或 3D 游戏中打磨**画面、操控手感和界面体验**。玩法和美术风格由你决定。快速转身时看不见落脚点，或按下按钮后迟迟没有反馈？先复现那一刻，再逐项调整，边玩边比较。
 
 **按下快门时，该存哪一帧？** [试着在翠鸟眨眼前拍下它](https://dlcksghl159.github.io/realism-lab/reed/index.zh-Hans.html)。我们比较了两种做法，一种保存刚绘制完成的画面，另一种等下一帧。专挑容易出现差异的场景测试，[54 组中有 42 组的照片判定发生了变化](../../studies/reed/shutter.md)。这个比例不能用来推算实际游玩时的出错率。
 
@@ -95,6 +95,8 @@ $realism-lab 快速转向时，下一处屋顶会从画面里消失。请保留�
 **斜向输入去哪了？** 在 [Stick Check](https://dlcksghl159.github.io/realism-lab/look/) 中选择 **Compare fine aim**。模拟摇杆画小圆时，分别设置两轴的死区会使 360 个方向中的 12 个没有响应。应用一次圆形死区时所有方向都有响应，重复应用两次则全部失效。[复现同一组输入](../../studies/look/)
 
 [**试着拖动时间条。**](https://dlcksghl159.github.io/realism-lab/hud/#zh-Hans) 看清鸟爪落在树枝上的瞬间后，换个画面，看看同一位置会不会挡住翼尖。也可以[用自己的游戏截图比较两种布局](../../studies/hud/)，然后导出对比图。 [观看 20 秒对比视频](https://dlcksghl159.github.io/realism-lab/hud/hud.zh-Hans.mp4)
+
+[把字号调到 200%。](https://dlcksghl159.github.io/realism-lab/cover/#zh-Hans/200/eye)三个按钮放在哪里才不会挡住鸟的眼睛？
 
 直接打开技能自带的 [Stick Check](../../skills/realism-lab/scripts/stick.html)、[HUD Check](../../skills/realism-lab/scripts/hud.html) 和 [Frame Check](../../skills/realism-lab/scripts/frame.html) 的 HTML 文件即可离线使用。输入记录和截图只在当前标签页内处理。游戏、影片和模型单独提供。
 

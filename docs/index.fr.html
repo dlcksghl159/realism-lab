@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Realism Lab · Graphismes, commandes et expérience de jeu</title>
+    <meta
+      name="description"
+      content="Un skill open source pour soigner les graphismes, les commandes et le confort de jeu en 2D et 3D. Essayez neuf jeux, comparez les versions et explorez 1 000 notes de recherche."
+    />
+    <meta name="theme-color" content="#10110f" />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/index.fr.html" />
+    <link rel="alternate" hreflang="en" href="https://dlcksghl159.github.io/realism-lab/" />
+    <link rel="alternate" hreflang="ko" href="https://dlcksghl159.github.io/realism-lab/index.ko.html" />
+    <link rel="alternate" hreflang="ja" href="https://dlcksghl159.github.io/realism-lab/index.ja.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://dlcksghl159.github.io/realism-lab/index.zh-Hans.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://dlcksghl159.github.io/realism-lab/index.zh-Hant.html" />
+    <link rel="alternate" hreflang="es" href="https://dlcksghl159.github.io/realism-lab/index.es.html" />
+    <link rel="alternate" hreflang="pt-BR" href="https://dlcksghl159.github.io/realism-lab/index.pt-BR.html" />
+    <link rel="alternate" hreflang="de" href="https://dlcksghl159.github.io/realism-lab/index.de.html" />
+    <link rel="alternate" hreflang="fr" href="https://dlcksghl159.github.io/realism-lab/index.fr.html" />
+    <link rel="alternate" hreflang="x-default" href="https://dlcksghl159.github.io/realism-lab/" />
+    <meta property="og:url" content="https://dlcksghl159.github.io/realism-lab/index.fr.html" />
+    <meta property="og:title" content="Realism Lab · Un skill open source pour les graphismes, les commandes et le confort de jeu" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Photographiez le plongeon d’un martin-pêcheur. Comparez trois rendus du même plan et testez la caméra, les commandes et l’interface dans votre jeu."
+    />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/reed/stills/realism-lab.jpg"
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <script>
+      // Preserve study links published before the game and the field guide.
+      if (
+        /^#(compare|stillViewer|motion|materials|library|live|findings|studies|lightLab|grainLab|matrix|stage|scenes|probeRail|grainRail)\b/.test(
+          location.hash,
+        ) ||
+        /[?&](scene|motion|area|model|study|brush|budget|pair|score)=/.test(location.search)
+      ) {
+        location.replace('lab.html' + location.search + location.hash)
+      }
+    </script>
+    <link rel="preload" href="fonts/lab-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <style>@font-face{font-family:Namekr;src:url(fonts/reed-kr-labels.woff2) format("woff2");font-display:swap;unicode-range:U+2E80-FFFF}
+  .choices a[lang="ko"],option[lang="ko"]{font-family:I,Namekr,system-ui,sans-serif}
+@font-face{font-family:Namejp;src:url(fonts/reed-jp-labels.woff2) format("woff2");font-display:swap;unicode-range:U+2E80-FFFF}
+  .choices a[lang="ja"],option[lang="ja"]{font-family:I,Namejp,system-ui,sans-serif}
+@font-face{font-family:Namesc;src:url(fonts/reed-sc-labels.woff2) format("woff2");font-display:swap;unicode-range:U+2E80-FFFF}
+  .choices a[lang="zh-Hans"],option[lang="zh-Hans"]{font-family:I,Namesc,system-ui,sans-serif}
+@font-face{font-family:Nametc;src:url(fonts/reed-tc-labels.woff2) format("woff2");font-display:swap;unicode-range:U+2E80-FFFF}
+  .choices a[lang="zh-Hant"],option[lang="zh-Hant"]{font-family:I,Nametc,system-ui,sans-serif}</style>
+    <link rel="stylesheet" href="front.css" />
+    <script type="application/json" id="localized">{"prototype":["Pour commencer","Peaufiner un moment du jeu","Rejouez une action à vitesse normale avec le HUD visible. Repérez le premier instant où l’image, la commande ou la réponse contredit ce que la personne attend.","Peaufine un moment de mon jeu en conservant ses règles et son identité visuelle. À vitesse de jeu, repère le premier défaut d’image, de commande ou de retour d’action. Compare une modification à l’original avec la même caméra et teste un changement de sens.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/polish.md","Lire le guide · EN"],"look":["Pour commencer","Trouver une direction artistique","Définissez une ambiance et une action à remarquer absolument. Gardez la caméra de jeu et modifiez la répartition de la lumière, des silhouettes et des espaces vides.","Propose deux directions visuelles pour la première rencontre. Montre les deux à distance de jeu avec l’interface. Teste l’une en mouvement, lors d’un échec et à la nouvelle tentative. Garde un contre-exemple où l’autre fonctionne mieux.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/direction.md","Lire le guide · EN"],"screen":["Pour commencer","Concevoir le premier écran","Montrez un choix réel et son coût. Préparez les états normal, ciblé, enfoncé et indisponible. Revenez du menu suivant avec un autre périphérique.","Crée le premier écran utilisable de mon jeu. Montre la décision et son coût. Vérifie le focus, les textes longs, la navigation à une main et le retour depuis une action indisponible. Capture le résultat au plus petit format visé.","frame/","Voir la démo · EN"],"tutorial":["Pour commencer","Apprendre un geste","Proposez un premier essai sans danger et un second dans un autre contexte. Retirez l’indication et cherchez ce qui incite encore à choisir ce geste.","Fais découvrir une action grâce à la disposition du niveau. Crée une situation inédite qui suit sans indice et essaie de la terminer sans utiliser cette action. Propose un court protocole pour la tester avec quelqu’un qui découvre le jeu.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/teaching.md","Lire le guide · EN"],"pair":["Pour commencer","Je perds mon partenaire de vue","Observez l’échange des deux côtés sans voix. Qui tient l’objet ? Qui peut l’atteindre ? À quel moment la transmission peut-elle échouer ?","Rejoue un passage d’objet en coopération des deux points de vue, sans discussion vocale. Montre qui possède l’objet avant, pendant et après une interruption. Garde les règles. Précise ce qu’il faudra tester à deux.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/genres.md#cooperative-and-online-play","Lire le guide · EN"],"speed":["Pour commencer","Le virage arrive trop vite","À pleine vitesse, mesurez le temps entre le moment où l’on comprend le virage et la dernière chance de freiner. Un adversaire peut cacher le panneau ou la suite de la route.","Conserve le circuit et la conduite. Repère le premier instant où la sortie est visible et le dernier point de freinage utile. Compare une modification de caméra à deux vitesses, avec un adversaire devant et une inclinaison de caméra réduite.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/genres.md#racing-and-vehicles","Lire le guide · EN"],"snap":["2D et sprites","Le sprite tremble pendant le panoramique","Déplacez le personnage et la caméra à la même vitesse. Arrondissez chaque position séparément, puis seulement la différence finale. Gardez la même trajectoire de collision.","Reproduis le tremblement avec ma caméra. Garde un pied immobile à l’écran. Compare l’arrondi des positions dans le monde à celui effectué après soustraction de la position de la caméra. Teste une coordonnée négative, un panoramique lent et un redimensionnement.","pixel/#study","Voir la démo · EN"],"edge":["2D et sprites","Je rate le bord du toit","Comparez le pied dessiné, son appui et le moment où la zone d’atterrissage devient visible. Recommencez à l’arrêt et en pleine course.","Teste un appui bref et un appui maintenu pour le saut le plus serré. Marque la fenêtre de départ et teste ses deux limites à l’arrêt et à pleine vitesse. Précise les conditions de saisie que suppose chaque indice.","pixel/?auto\u0026full\u0026marks\u0026pace=.7","Voir la démo · EN"],"stamp":["2D et sprites","Un objet à ramasser se confond avec le ciel","Gardez le centre de la petite icône fixe et modifiez son fond. Réduisez l’image, décalez la grille d’un pixel et observez si le contour reste lisible.","Compare l’objet sans contour puis avec deux épaisseurs de trait. Teste sa taille normale et sa taille réduite de moitié sur l’image la plus claire. Explique ce que le contraste mesuré permet de conclure et ce qui reste à tester en jeu avec une personne.","frame/","Voir la démo · EN"],"tiles":["2D et sprites","Des fentes apparaissent entre les tuiles","Déplacez la caméra vers la gauche et vérifiez le bord commun de deux tuiles. Examinez séparément la marge de l’atlas, l’échelle de rendu et le filtrage.","Suis un raccord du dessin de la tuile au facteur d’échelle final en passant par le bord de l’atlas. Teste une position négative dans le monde et le zoom minimal. Préserve la grille de collision et montre où la fente apparaît.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/pixels.md","Lire le guide · EN"],"attachment":["2D et sprites","Un accessoire se détache","Comparez les règles d’arrondi et d’interpolation du bras, de l’accessoire et de l’ombre. Faites demi-tour sur l’image où la posture change.","Attache l’accessoire à un point d’ancrage nommé dans chaque pose du sprite. Compare la marche, le demi-tour, la réception et une image en miroir à deux niveaux de zoom. Marque le plus grand écart involontaire.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/pixels.md","Lire le guide · EN"],"hint":["2D et sprites","Les commandes cachent la réception","Appuyez en même temps sur le déplacement et le saut près d’un bord. Réservez la place des grands sous-titres et tournez l’appareil sans relâcher les commandes.","Dégage la vue sur la prochaine zone de réception dans la disposition tactile. Teste deux contacts dans les deux ordres, un geste annulé, un redimensionnement en plein saut et un bouton maintenu à la reprise.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/controls.md","Lire le guide · EN"],"first":["Énigmes","Un indice masque le coup suivant","Regardez le plateau à la fin du premier coup. Éloignez l’indice des cases modifiées et tentez le tour suivant sans aide.","Rejoue les deux premiers coups de mon énigme. Garde la solution et la difficulté. Repère où l’indice cache une case modifiée ou arrive trop tard. Compare une modification et refais le test sans indice.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/puzzles.md","Lire le guide · EN"],"target":["Énigmes","Un appui sélectionne le mauvais objet","Une cible plus large reçoit aussi des pressions destinées à sa voisine. Comparez un geste dans le vide à un geste visant clairement un objet.","Sur mon écran le plus chargé, rejoue des appuis précis, des contacts à la limite et des appuis délibérés dans les intervalles. Distingue les erreurs des absences de réponse. Inverse l’ordre des candidats et fais varier le coût d’un mauvais choix.","pick/","Voir la démo · EN"],"costs":["Énigmes","La cible est trop petite","Si le wagon, son icône et le rail déclenchent la même action, réunissez-les en un seul choix. Testez cette règle là où une erreur coûte cher à annuler.","Compare la surface réelle de l’objet sélectionnable et une zone élargie. Pour les mêmes décalages, compte les bons choix, les erreurs et les appuis manqués. Montre à quel coût d’une erreur la recommandation s’inverse.","orchard/#study","Voir la démo · EN"],"markers":["Énigmes","Le son se perd pendant un geste rapide","Franchissez plusieurs signaux en une mise à jour. Relevez les marques traversées pendant tout l’intervalle. Essayez la pause, le retour en arrière et le second tour.","Déclenche chaque signal de mouvement une seule fois, même quand une image tarde ou que la vitesse change. Compare les traces des événements avant et après, avec saut dans le temps, reprise et animation interrompue.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/events.md","Lire le guide · EN"],"undo":["Énigmes","Annuler redonne la récompense","Séparez le plateau validé de l’animation qui montre le changement. Interrompez au début, au milieu et à la fin. Vérifiez l’état actuel et le prochain coup autorisé.","Permets d’annuler et de rétablir un coup réel. Interromps l’animation, joue un autre coup après annulation et repars d’un point de contrôle. Vérifie le plateau, la monnaie, le compteur de tours et les effets uniques.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/history.md","Lire le guide · EN"],"rails":["Énigmes","Les roues glissent en courbe","Deux essieux liés à un châssis rigide restent à distance fixe. Ajustez cette corde dans un virage serré et vérifiez chaque roue sur la surface de son rail.","Suis les deux essieux et la bielle dans la courbe la plus serrée. Mesure le glissement et le contact à vitesse de jeu puis franchis le raccord en marche arrière. Distingue le maillage visible de la forme de collision.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/miniatures.md","Lire le guide · EN"],"controls":["Commandes","Mon saut ne part pas","Notez l’heure de la pression, l’image qui la reçoit et le pas de simulation qui la traite. Appuyez entre deux images, puis juste avant de toucher le sol. Comptez aussi les sauts involontaires.","Reproduis un saut manqué. Teste des appuis brefs à 30, 60 et 120 Hz puis retarde leur transmission. Montre les sauts perdus, tardifs ou involontaires avant et après une correction.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/handling.md","Lire le guide · EN"],"interrupt":["Commandes","Deux alertes se masquent","Faites coïncider une alerte, une commande contextuelle et un sous-titre. Réservez un emplacement visible à l’action qui peut encore sauver la partie et gardez les autres informations accessibles.","Rejoue deux signaux simultanés sur mon plus petit écran, avec sous-titres et grands caractères. Garde l’action urgente lisible. Teste un raccourci long, un pouce sur l’écran et une interruption. Relève le texte caché, les chevauchements et le temps de réponse.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/navigation.md","Lire le guide · EN"],"interaction":["Commandes","Une action échoue mais se déclenche","Une pression mémorisée peut rester valable à l’atterrissage. Si le jeu annonce un échec au premier pas, on peut encore ramasser l’objet après ce son. Donnez un seul résultat à chaque essai.","Suis un appui sur « Utiliser » juste avant la réception jusqu’au dernier pas de simulation admissible. Compte les messages contradictoires et les actions accidentelles après la pause. Mesure le temps perdu lors d’un véritable échec.","farwater.html?station=0\u0026press=-3#timing","Voir la démo · EN"],"bindings":["Commandes","Changer une touche casse une commande","Changez une commande en pause. Vérifiez l’avertissement de conflit, l’indication du HUD et l’action après rechargement. Rebranchez la manette en inclinant le stick.","Teste les conflits d’affectation, l’annulation, la réinitialisation et la reconnexion. Actualise les indications de touches dans le jeu. Vérifie qu’un appui dans le menu ne déclenche aucune action en jeu.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/controls.md","Lire le guide · EN"],"deck":["Commandes","Je glisse d’une plateforme mobile","Notez le dernier pas en appui. Au bord, la capsule peut encore toucher le bateau alors que le rayon central le manque. Quel système applique le dernier déplacement ?","Sors d’une plateforme mobile en ligne droite puis saute depuis son bord. Compare appui, dérive relative, vitesse de départ et point de réception à plusieurs fréquences de simulation et pendant une rotation.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/landing/transfer.md","Lire le guide · EN"],"loop":["Commandes","Je perds mon objectif après un nouvel essai","Relancez pendant l’animation du résultat. Vérifiez l’objectif, le compteur et le prochain bouton disponible sur la première image qui accepte une commande.","Rejoue une réussite, un échec et une nouvelle tentative pendant le retour visuel. Vérifie quand l’objectif, le résultat et l’action suivante deviennent lisibles. Corrige une indication périmée en conservant les règles de sauvegarde et de récompense.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/feedback.md","Lire le guide · EN"],"framing":["Caméra et interface","Un objet cache mon personnage","Même avec une ligne dégagée jusqu’au dos, une épaule peut rester cachée. Suivez le contour projeté pendant la rotation et mesurez le temps d’anticipation perdu en relevant la caméra.","Fais passer la silhouette du personnage derrière l’obstacle le plus proche en portrait et en paysage. Compare un rayon central à la visibilité des contours. Ajuste le cadrage, mesure le temps d’anticipation et examine la première image masquée.","moonwinder.html?pair=camera#compare","Voir la démo · EN"],"camera":["Caméra et interface","La caméra traverse les murs","Un coin de l’écran peut traverser un mur quand le centre est dégagé. Balayez le trajet avec un volume qui couvre le plan proche. Vérifiez le retour de la caméra après un virage.","Enregistre un angle rentrant, une porte basse et un virage le long d’un mur. Compare un rayon central au balayage du volume de la caméra. Compte les coins traversés et mesure le délai de retour à la distance normale.","dispatch.html?pan=78#camera","Voir la démo · EN"],"readability":["Caméra et interface","Le soleil efface l’interface","Placez le plus petit texte devant la fenêtre la plus claire, puis dans l’ombre la plus dense. Essayez un fond stable. Vérifiez séparément couleur, échelle, ordre du focus et grandes lettres.","Teste l’interface sur des scènes claires et sombres. Garde une action et un objectif lisibles sur téléphone, avec le texte à 200 % et sans couleur. Préserve les commandes au clavier et au toucher.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/wayfinding.md#can-the-words-survive-the-light","Lire le guide · EN"],"marker":["Caméra et interface","Le repère masque mon personnage","Réservez la place du personnage, du colis et des commandes. Placez le repère entier, flèche comprise, dans l’espace libre. Regardez où il revient après une interruption.","Rejoue un saut et un virage brusque. Évite que le repère de destination recouvre le personnage ou les commandes. Compte les chevauchements, les images masquées et les déplacements brusques. Montre la pire transition.","dispatch.html?mark=130#marker","Voir la démo · EN"],"glyph":["Caméra et interface","Les petits caractères sont flous","Comparez avec un rendu des lettres en haute résolution à la même taille. Distinguez le flou du glyphe de celui dû à l’agrandissement de l’interface. Changez de densité de pixels.","Capture la plus petite indication de touche en portrait et paysage à deux densités de pixels. Compare la rastérisation à taille d’affichage fixe. Montre les gains et les pertes de netteté. Vérifie que le texte tient après réaffectation.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/type.md","Lire le guide · EN"],"focus":["Caméra et interface","Je reste bloqué dans le menu","Modifiez un réglage, annulez et fermez le menu. Suivez le focus visible et le destinataire de chaque pression. Débranchez la manette avec le stick incliné.","Parcours les options uniquement à la manette. Rétablis le focus au retour, permets de reprendre avec un autre périphérique après une déconnexion et vérifie que fermer le menu ne déclenche aucune action en jeu.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/menus.md","Lire le guide · EN"],"hinge":["Scène 3D","L’armure traverse le corps","Examinez toute la course. Un volet peut éviter le genou aux deux extrémités et le traverser entre les deux. Comparez deux trajectoires avant de retirer de la matière.","Vérifie une pièce articulée sur un cycle complet, avec les poses intermédiaires importées et le retour. Mesure le jeu entre les pièces en précisant l’unité. Préserve la silhouette et revérifie l’articulation la plus proche après une modification.","moonwinder.html?pair=hinge#compare","Voir la démo · EN"],"gait":["Scène 3D","Les pieds glissent dans les virages","Marquez un point sur la semelle en appui. Suivez-le dans le repère du pont quand le bateau tourne. Un pied immobile dans le monde peut glisser sur le pont.","Compare des pas ajustés à la vitesse et un pied ancré sur une plateforme mobile. Mesure le glissement local en ligne droite et en virage. Vérifie le décollage des orteils, le pas dans le vide et le genou en extension complète.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/gait.md","Lire le guide · EN"],"contact":["Scène 3D","Des objets flottent au-dessus du sol","La boîte en rotation peut toucher le sol avant le pneu. Mesurez l’écart à partir du sommet transformé le plus bas pendant un tour. Comparez la forme de l’appui.","Trouve un objet qui flotte ou s’enfonce. Mesure l’écart signé à la surface d’appui pendant une rotation. Teste une forme ajustée avant de modifier l’ombre. Montre la pose où l’écart est maximal.","ground.html","Voir la démo · EN"],"surface":["Scène 3D","Le métal ressemble à du plastique","Fixez la vue. Remplacez une à une les cartes de métal, de rugosité et de normales. Contrôlez l’espace colorimétrique des données et la base tangente avant de changer la lumière.","Examine le matériau d’un objet au premier plan. Fixe la caméra, l’exposition et l’éclairage. Modifie un seul canal, capture la différence puis vérifie sous un angle rasant.","lab.html?scene=desk#compare","Voir la démo · EN"],"budget":["Scène 3D","La silhouette change brusquement au loin","Arrêtez l’image avant et après la transition. Vérifiez la silhouette, les appuis et l’ombre. Gardez le même nombre de triangles en déplaçant le détail vers les erreurs visibles.","Compare deux niveaux de maillage sur le même trajet de caméra. Examine l’écart le plus visible et un point de contact. Garde la limite de triangles et teste un nouvel angle après la modification.","mesh.html","Voir la démo · EN"],"skyline":["Scène 3D","La ligne d’horizon perd sa forme","Déplacez des triangles vers la crête et vérifiez l’horizon depuis plusieurs nouvelles vues. Mesurez aussi le déplacement du sol. Une belle silhouette peut masquer plusieurs mètres d’erreur.","Garde un nombre fixe de triangles pour le terrain. Compare la ligne d’horizon depuis le point de réception et deux nouveaux points de vue. Mesure séparément les erreurs du sol praticable avant de choisir le maillage.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/ridge.md","Lire le guide · EN"],"deadzone":["Visée","Les petites diagonales disparaissent","Poussez le stick droit juste au-delà du repos. Comparez la direction du périphérique, de l’affectation et de la caméra. Deux zones mortes successives peuvent absorber toute une couronne de valeurs.","Mesure la dérive du stick au repos. Compare une zone morte circulaire et une zone par axe avec la même suite de commandes dans mon jeu. Compte les virages manqués et montre où une diagonale volontaire est déformée pour la première fois.","look/","Voir la démo · EN"],"aimzoom":["Visée","Le zoom dérègle ma visée","Le même angle paraît différent au téléobjectif. Comparez une rotation fixe et un déplacement fixe en pixels près du centre. Répétez sur le côté.","Compare deux règles de sensibilité aux champs de vision le plus large et le plus étroit. Teste une petite correction près du réticule et une rotation rapide vers la même cible dans le décor. Explique le compromis avant de régler la valeur par défaut.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#choose-a-zoom-rule","Lire le guide · EN"],"delta":["Visée","La rotation à la souris dépend de la fréquence d’images","La souris indique un déplacement. Un stick incliné commande souvent une vitesse. Rejouez un geste et une inclinaison constante avec un nombre d’images différent.","Enregistre séparément les déplacements de la souris et les valeurs du stick. Reproduis une rotation à deux fréquences de rendu avec une image en retard. Vérifie l’angle total, le plus grand saut, les entrées pendant la pause et la première rotation au retour du focus.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#name-the-unit-before-tuning-the-value","Lire le guide · EN"],"pinch":["Visée","Le zoom à deux doigts dévie","Suivez le point sous le milieu des deux doigts pendant qu’ils s’écartent et se déplacent. Si seule la focale change, la cible peut s’échapper.","Garde l’objet sous mes doigts pendant un pincement en mouvement. Teste un second contact près d’une commande, une annulation, un redimensionnement et une limite de zoom. Vérifie si le doigt restant produit un balayage involontaire.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#keep-the-center-of-a-pinch-still","Lire le guide · EN"],"catchup":["Visée","Une saccade fait pivoter la caméra","Marquez une entrée juste avant que plusieurs pas physiques partagent une image. Suivez la rotation dans la simulation, la caméra et la sélection. Vérifiez la direction d’une commande du même pas.","Impose trois pas de simulation avant un rendu et vise dans cet intervalle. Compte les applications de la commande, relève la direction de l’action et vérifie qu’elle correspond au réticule.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/look/","Lire le guide · EN"],"railaim":["Visée","Le stick me fait quitter la passerelle","Longez un passage étroit avec une petite déviation latérale. Un réglage favorable à la visée fine peut transformer un léger tremblement en chute.","Compare deux courbes de réponse sur une passerelle étroite et lors d’une rotation précise de la caméra. Rejoue les mêmes données brutes. Mesure la dérive par rapport au bord et la plus petite rotation volontaire. Sépare les réglages si les résultats le justifient.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/look.md#inspect-the-stick-at-three-places","Lire le guide · EN"],"doorway":["Son","Le son semble traverser un mur","Interposez un mur entre la source et le personnage. Tournez sur place et ouvrez une seconde porte. Comparez la direction directe à celle de la première ouverture par laquelle le son arrive.","Trace deux trajets entre un son et l’auditeur dans mon niveau. Déplace une porte et compare la direction apparente, le gain et le sous-titre. Dessine le parcours et nomme l’approximation retenue.","echo.html","Voir la démo · EN"],"sync":["Son","Le bruit de l’eau arrive trop tôt","Une éclaboussure peut être vue et entendue à des phases différentes. Localisez le contact entre deux mises à jour. Écoutez la variation du décalage au ralenti.","Mesure le contact visible et le début de l’effet à deux vitesses de lecture. Relève l’instant de l’événement, l’échantillon audio programmé et la première image visible. Isole la latence du matériel audio.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/sound.md","Lire le guide · EN"],"cue":["Son","Un bruit de pas disparaît","Franchissez deux pas en une mise à jour, puis arrêtez-vous sur une marque et bouclez l’animation. Décidez si le retour en arrière doit émettre un son.","Préserve chaque bruit de pas prévu malgré une saccade. Teste un bouclage, une pause, un saut dans le temps, l’instant final exact et la lecture inverse. Montre que chaque signal sonore se déclenche une fois.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/markers.md#traverse-an-interval","Lire le guide · EN"],"caption":["Son","Un son a besoin de sous-titres","Coupez le son et cherchez la source. Le sous-titre doit permettre d’agir sans révéler un ennemi que le système audio a gardé inaudible.","Traduis un son essentiel en un signal visuel qui permette d’agir, avec direction et durée. Teste sans son, en tournant et avec deux événements superposés. Vérifie que le sous-titre suit les mêmes règles de visibilité.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/hearing.md#render-and-caption","Lire le guide · EN"],"doorloop":["Son","Un bourdonnement change de côté","Passez d’un trajet sonore à un autre de longueur presque égale. Notez les changements de trajet et la vitesse de déplacement du son au casque. Recommencez après avoir fermé une porte.","Stabilise la direction apparente du son près de deux ouvertures similaires. Compte les changements de trajet lors d’une traversée lente puis ferme le trajet actif. Mesure le délai avant que l’autre trajet prenne le relais.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/hearing.md#keep-a-loop-stable","Lire le guide · EN"],"cutcue":["Son","Un son se répète au changement de plan","Suivez le même contact sur deux coupes et un ralenti. Notez à quels passages le son doit se déclencher et le sort du son déjà en cours au début de la reprise.","Synchronise un effet avec ce montage dont le rythme a été modifié. Marque le temps source, l’image de sortie et l’échantillon audio. Teste un événement exactement à la coupe et un autre répété sous un autre angle.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/markers.md#match-a-replay-to-a-new-camera-edit","Lire le guide · EN"],"expose":["Photo et vidéo","Enregistrer la photo que j’ai vue","Suivez le déclenchement de la visée jusqu’au rendu suivant. Zoomez pendant le même pas. Comparez la photo enregistrée, la dernière vue complète et la justification de la note.","Crée un mode photo pour mon jeu. Enregistre le dernier rendu terminé sans l’interface. Teste une rotation, un clignement d’œil et un redimensionnement au déclenchement. Montre la photo enregistrée et la vue exacte utilisée pour le score.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/shutter.md","Lire le guide · EN"],"pupil":["Photo et vidéo","Garder le sujet net","Placez un objet mince devant le sujet. Modifiez la mise au point, puis l’ouverture. Examinez les interstices au bord du cadre en gardant le même champ de vision.","Crée un test de mise au point pour la caméra. Place un fond lumineux derrière un sujet sombre et un obstacle étroit près de l’objectif. Compare deux ouvertures à exposition constante et recommence en portrait.","reed/bench.html#lens","Voir la démo · EN"],"stroke":["Photo et vidéo","Une aile semble immobile","Comparez le cycle du geste à l’intervalle d’affichage. Notez la phase captée et la visibilité d’un repère. Une pose longue peut adoucir les contours et laisser le mouvement paraître inversé.","Teste un mouvement rapide et répétitif à trois fréquences d’images et pendant une saccade. Suis la phase d’un point visible. Modifie le rythme et l’ombrage séparément puis compare les résultats en mouvement.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/cadence.md","Lire le guide · EN"],"spray":["Photo et vidéo","Une goutte reste en l’air","Suivez un point au contact, au détachement et lors d’un changement brusque de caméra. Tenez compte du mouvement du support. Vérifiez profondeur et traînée avant d’ajouter des particules.","Détache proprement cet effet de son objet parent en mouvement. Prends en compte la rotation au point de séparation. Fige l’objet, déplace seulement la caméra et vérifie la particule par rapport à la surface avant et après le contact.","reed/film.fr.html#spray","Voir la démo"],"join":["Photo et vidéo","Le raccord de caméra saute","Arrêtez le temps du sujet et changez seulement la vue. Rejouez le montage avec l’ancienne caméra sur la même horloge. Examinez aussi le mouvement avant et après la coupe.","Choisis la transition de caméra la plus difficile du jeu. Compare une coupe et un mouvement continu aux mêmes instants de simulation. Suis un œil ou une poignée dans les deux versions. Vérifie quand je peux de nouveau agir.","reed/film.fr.html#cuts","Voir la démo"],"carriers":["Photo et vidéo","Le modèle se plie à l’export","Isolez la transformation de la partie rigide, puis ajustez la déformation restante. Vérifiez les poses entre deux clés et les reflets des deux faces après importation.","Compare un maillage animé unique et un rig par groupes. Utilise les mêmes poses sources, un budget de formes fixe et de nouveaux instants de mesure. Montre l’erreur maximale à l’extrémité et les normales inversées. Mesure la taille des fichiers et teste le lecteur cible.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/carrier.md","Lire le guide · EN"],"mirror":["Rendu","Les reflets semblent peints","Repérez un pied sur le sol poli. Un reflet lointain peut éclairer le sol et omettre l’objet posé dessus. Suivez le bord réfléchi depuis le contact et comparez un détail lumineux en hauteur.","Fixe la rugosité, l’éclairage et la caméra. Compare une sonde lointaine et un reflet local sur un point de contact et une arête surélevée. Examine les angles dégradés, les objets hors champ et le coût par image.","moonwinder.html?pair=mirror#compare","Voir la démo · EN"],"bounce":["Rendu","Ma pièce manque de relief","Fixez l’exposition. Testez séparément lumière directe, rebond diffus et reflet. Tournez la caméra pour faire sortir la fenêtre du cadre tout en la gardant visible dans une cuillère.","Compare une carte d’environnement seule à un reflet local associé à un éclairage indirect. Retire une contribution à la fois. Montre une arête en mouvement et le pire angle de caméra. Mesure ensuite le coût sur le GPU.","lens.html","Voir la démo · EN"],"water":["Rendu","L’eau reflète le mauvais objet","Colorez la partie immergée du ponton pour le diagnostic. La caméra de réflexion peut la voir avant l’eau. Recadrez uniquement le reflet en préservant la vue normale et les ombres.","Vérifie un reflet planaire depuis des points de vue bas, hauts et obliques. Isole la géométrie immergée et confirme que le plan de coupe préserve toutes les parties visibles hors de l’eau. Teste aussi la vue normale et la passe des ombres.","farwater.html?view=reflection\u0026split=45#compare","Voir la démo · EN"],"trees":["Rendu","Les arbres scintillent en mouvement","Faites les deux mêmes pas près de l’arbre de référence et de sa version allégée. Mesurez la couverture. Plus de couches peuvent rapprocher les contours et dégrader le mouvement.","Compare un feuillage plat et un feuillage en couches à leur hauteur réelle en pixels. Aligne les seuils de découpe alpha. Examine un court panoramique image par image et distingue la couverture fixe des écarts entre images.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/canopy.md","Lire le guide · EN"],"history":["Rendu","Les objets laissent des traînées","Faites passer la pale derrière la grille. Arrêtez la caméra, puis le rotor. Repérez les pixels qui conservent une ancienne valeur lorsque le premier plan change.","Rejoue le même mouvement avec et sans historique. Compare le personnage, son arrière-plan et la première image après l’arrêt. Distingue les images fantômes du scintillement.","lab.html#motion","Voir la démo · EN"],"cost":["Rendu","L’effet simplifié reste lent","Rejouez le même trajet en alternant les réglages. Mesurez séparément le dessin sur GPU, les scripts et la présentation. Réduire une fenêtre sur PC conserve le même processeur graphique.","Alterne les mesures de performance sur un trajet reproductible. Compare le travail du GPU, les intervalles complets entre images et les dépassements de budget. Précise la scène la plus lente, les concessions visuelles et le matériel non testé.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/budget.md","Lire le guide · EN"],"bell":["Personnages","Un garde ignore le leurre","En marchant, on change le lieu et l’heure du dépôt de la clochette. Fixez l’un et variez l’autre. Examinez le détour autour de l’obstacle, l’état du garde à chaque son et l’alarme suivante.","Reproduis une diversion manquée. Fais varier séparément la position de la source et le pas de simulation. Relève le trajet et le seuil d’audition. Distingue réception du son, rotation et capture. Compare au silence à plusieurs étapes de la patrouille.","moonwinder.html#bell","Voir la démo · EN"],"eyes":["Personnages","Le garde voit à travers les murs","Derrière un mur, tournez à gauche, puis rejouez à droite avec les mêmes sons et la même graine aléatoire. Si le garde change de cible avant un nouvel indice, vérifiez la position qu’il a lue.","Rejoue deux sorties dissimulées derrière le même mur. Fixe les indices et la graine aléatoire. Repère la première différence de visée, de marqueur, de demande de trajet ou de mouvement du corps. Vérifie que le garde réagit quand il me revoit.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/watch/README.md#two-hidden-turns","Lire le guide · EN"],"sight":["Personnages","Une cible visible disparaît","Une rampe peut masquer tous les points d’une grille régulière. Gardez la rampe fixe et déplacez les points sur la cible. Vérifiez sous un autre angle.","Compare un rayon vers le torse, une grille et des échantillons de la surface visible derrière le même abri. Relève les échecs complets avec la moitié de la silhouette exposée. Tourne la caméra et compte les changements d’alerte.","sight.html#sight","Voir la démo · EN"],"suspicion":["Personnages","On me repère derrière un abri","La jauge peut continuer à monter après la fermeture d’une porte. Décalez le passage par rapport au cycle de vision du garde. Quelle règle déclenche une alarme dans une vue vide ?","Enregistre la dernière observation à jour et la première alerte. Décale les instants d’échantillonnage. Compare une confirmation lors de l’alerte à une mise à jour quand la porte bouge. Relève les détections manquées et le coût maximal des rayons.","sight.html#timing","Voir la démo · EN"],"reset":["Personnages","Un PNJ bouge après le redémarrage","Retardez le premier trajet jusqu’après la remise à zéro. Une réponse tardive peut lancer la marche vers une cible disparue. Contrôlez à nouveau le numéro de la demande au moment d’activer le trajet.","Retarde une réponse de calcul de trajet jusqu’après la réinitialisation. Enregistre demande, retour, activation et mouvement après la reprise. Écarte les réponses périmées et montre qu’une nouvelle destination fonctionne toujours.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/watch/moving.md","Lire le guide · EN"],"chase":["Personnages","Mon compagnon fait sans cesse demi-tour","En attendant son chemin, le compagnon peut dépasser le premier virage. Repartir de l’origine le fait reculer. Essayez de rejoindre le trajet plus loin après avoir vérifié que tout le corps passe.","Rejoue une cible mobile avec des réponses de trajet tardives. Compare annulation, seuil de distance, redémarrage et raccord au trajet par balayage. Mesure les demi-tours, le délai de rattrapage et les passages à travers les obstacles.","sight.html#pursuit","Voir la démo · EN"],"wager":["Choix","J’ai l’impression de choisir au hasard","Cherchez deux départs avec les mêmes indices visibles et des coups gagnants différents. Révélez un seul indice. Permet-il de distinguer les situations au moment de décider ?","Trouve une décision qui semble se prendre au hasard. Compare les actions permises et les informations dont dispose le joueur quand il s’engage. Essaie un indice de plus et rejoue les deux issues sans aide.","teahouse/#order","Voir la démo · EN"],"shortage":["Choix","Un achat bloque la tâche suivante","Deux recettes peuvent autoriser le même ingrédient de remplacement. Vérifiez les besoins du groupe après un achat. Évitez de retrancher la même marge dans plusieurs bacs.","Reproduis un achat ou une fabrication qui bloque la tâche suivante. Trouve le plus petit groupe de tâches en concurrence pour les objets restants. Montre le manque avant le paiement puis teste une autre solution et un remboursement.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/inventory.md","Lire le guide · EN"],"practice":["Choix","Deux commandes se ressemblent","Rapprochez deux commandes semblables et repérez la ligne modifiée. Conservez le texte et testez une forme ou un espacement distinctif sans couleur.","Choisis deux commandes à remplir ou deux objectifs similaires dans mon jeu. Rends leur différence essentielle visible au premier coup d’œil, sans dépendre de la couleur. Teste un texte long, un écran étroit et un changement rapide.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/clarity.md","Lire le guide · EN"],"tactic":["Choix","Une option désactivée semble disponible","Vérifiez ensemble le libellé, l’indicateur de focus et l’explication. Rendez la raison accessible sans survol, puis observez ce qui change quand l’option devient disponible.","Repère une action indisponible qui semble active. Conserve sa condition d’accès. Rends la raison claire au toucher, au clavier et à la manette. Vérifie la mise à jour du repère et du focus quand l’action devient disponible.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/menus.md","Lire le guide · EN"],"promise":["Choix","Un choix ne laisse aucune trace","Comparez deux sauvegardes dans la même scène ultérieure. Examinez une réplique, un accessoire et le journal. Retracez ce que chaque personnage peut savoir.","Utilise deux branches existantes d’une scène ultérieure. Rappelle le choix antérieur en une réplique, un objet ou une note de journal. Préserve le récit. Teste l’annulation, une nouvelle partie et une ancienne sauvegarde sans choix enregistré.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/stories.md","Lire le guide · EN"],"invite":["Choix","Un lien remplace ma sauvegarde","Ouvrez un défi partagé sur un autre en cours. Annulez et rechargez. Acceptez ensuite et rechargez à nouveau. Cherchez les objets perdus, les récompenses en double et les départs répétés.","Ouvre une invitation ou une rediffusion pendant un niveau inachevé. Compare annulation et acceptation après rechargement, nouvel accès au lien et identifiant invalide. Garde l’ancien point de contrôle jusqu’à la confirmation du nouveau départ.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/history.md","Lire le guide · EN"],"switch":["Accessibilité","Jouer avec un seul contacteur","Parcourez tout le chemin du lancement au mauvais choix puis à la correction. Incluez réglages, lecture et sortie. Gardez la commande enfoncée quand le menu suivant apparaît.","Rends le parcours principal jouable avec un bouton. Inclus l’échec, l’annulation, les réglages modifiés et le dernier écran. Teste un appui maintenu et une perte de focus. Précise les vérifications simulées et celles qui exigent encore une personne.","tea/?scan\u0026still","Voir la démo · EN"],"large":["Accessibilité","Des libellés sont coupés","Sur le plus petit écran visé, agrandissez le texte puis les espaces entre lignes et mots. Séparez ce qui doit grandir, passer à la ligne ou défiler. Gardez l’action en cours visible.","Teste le plus petit écran pris en charge avec de grands caractères et de longues traductions. Réorganise un écran chargé en gardant ensemble la valeur active, sa conséquence et le moyen de revenir en arrière. Vérifie clavier et tactile.","tea/?read\u0026still","Voir la démo · EN"],"paperink":["Accessibilité","Le texte disparaît en mouvement","Mesurez le fond sous les lettres. Conservez caméra, pose et formulation. Essayez une ombre locale, une encre plus sombre ou un petit fond. Vérifiez la vue suivante.","Repère un instant où le décor en mouvement masque une instruction. Mesure si possible le fond sous les caractères. Compare deux corrections locales au même instant de la caméra. Teste ensuite une scène intacte et des commandes désactivées.","teahouse/#ink","Voir la démo · EN"],"reader":["Accessibilité","Le texte défile trop vite","Offrez un état stable pour les textes longs. Suspendez le balayage automatique pendant la lecture. Dépliez la suite sans la sauter et reprenez le balayage sur la commande actuelle.","Suis le message le plus long, le défilement, le saut et la reprise dans ce jeu. Laisse-moi contrôler le rythme de lecture avec mes commandes habituelles. Vérifie le focus à l’ouverture des réglages, au retour et à la fin de la dernière ligne.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/switch.md","Lire le guide · EN"],"quiet":["Accessibilité","L’image bouge trop","Isolez les mouvements de caméra, les éclairs et la pression du temps. Fixez d’abord la caméra. Vérifiez que le résultat, l’interruption et la reprise restent perceptibles.","Ajoute une variante à mouvements réduits à une séquence existante. Préserve les décisions et les signaux quand la caméra s’arrête ou qu’une transition est sautée. Teste le changement en pleine action, la pause et un nouvel essai sans son.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/access.md","Lire le guide · EN"],"words":["Accessibilité","Une alerte dépend du son","Identifiez ce que le son communique. Affichez le signal nécessaire à l’instant prévu sans dévoiler d’information derrière un mur. Superposez deux alertes.","Reproduis une alerte à durée limitée sans son. Préserve son identité, son urgence et sa direction si nécessaire. Compare le temps restant pour agir, les chevauchements de sous-titres et le comportement derrière un abri.","echo.html","Voir la démo · EN"],"seating":["Animation 3D","Un objet flotte au-dessus d’un plat","Choisissez la direction de pose. Projetez le support et le dessous de l’objet sur le même plan. Trouvez le premier contact et vérifiez-le sur le maillage du jeu.","Pose un objet libre sur une surface courbe de cette scène. Compare le placement par pivot à un ajustement par contact des triangles. Montre le contact sous un angle bas. Vérifie le maillage exporté, un niveau de détail simplifié et le risque de basculement.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/placement.md","Lire le guide · EN"],"jet":["Animation 3D","Le liquide versé semble sans poids","Distinguez départ, vol et arrivée. Mesurez ce qui est sorti, ce qui a atteint le récipient et ce qui reste en l’air. Déclenchez le son au contact et essayez de sauter l’effet en plein vol.","Suis un effet mobile du départ à l’impact. Synchronise la trajectoire visible, le son et la quantité reçue. Teste la pause, le ralenti, la cible manquée et le saut de séquence sans double décompte.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/tea/pouring.md","Lire le guide · EN"],"fold":["Animation 3D","Une surface devient noire en mouvement","Sur une image défectueuse, comparez les positions des sommets et les orientations de surface importées. La forme peut être correcte et l’éclairage hérité d’un mauvais maillage de base.","Inspecte un objet déformable après export. Compare les positions et les normales dans la source et le moteur cible aux mêmes instants. Essaie une autre pose de base si nécessaire. Vérifie la vue la plus proche, deux instants entre images clés et le coût.","reed/model.fr.html#poses","Voir la démo"],"joints":["Animation 3D","Les pièces liées s’écartent","Marquez les attaches correspondantes sur les deux pièces. Examinez les intervalles entre les clés et la lecture à pleine vitesse. Protégez les instants critiques et vérifiez un cycle entier.","Réduis les clés d’une animation de pièces rigides sans perdre un contact. Dans le logiciel cible, compare toutes les clés, la réduction automatique et la protection de quelques événements. Indique le plus grand écart et l’image concernée.","bench/?camera=piston","Voir la démo · EN"],"flare":["Animation 3D","La brillance masque l’action","Fixez la caméra, la lumière et l’exposition. Comparez une surface lisse et une surface détaillée à distance de jeu. Rejouez le geste sous un autre éclairage.","Isole la couleur, la rugosité, les détails des normales et le reflet du matériau qui attire le plus le regard. Fixe l’exposition. Montre la comparaison à distance de jeu, en mouvement et avec un second éclairage.","tea/?inspect\u0026compare","Voir la démo · EN"],"warmup":["Animation 3D","Une animation saccade une seule fois","Mesurez la première utilisation après un démarrage à froid. Marquez animation, préparation des shaders et changement d’interface. Testez séparément et ensemble. Comptez le temps reporté au lancement.","Enregistre la première et la deuxième exécution de l’animation qui saccade. Examine le plus long intervalle côté jeu, interface et rendu. Teste deux causes probables séparément. Indique les temps par image, le coût de démarrage et la mémoire.","teahouse/#timing","Voir la démo · EN"],"swing":["Combat","Un coup rapide manque sa cible","Sur une lame en rotation, un point suit une courbe. Des segments entre les échantillons coupent le virage. Même avec un échantillonnage serré, vérifiez les intervalles le long de la lame.","Rejoue une attaque à deux fréquences d’échantillonnage et avec deux phases de départ. Superpose la forme testée et l’arme réelle. Compte les contacts manqués et les faux impacts à l’intérieur de l’arc. Propose la correction la moins coûteuse qui préserve l’esquive sûre.","arc/","Voir la démo · EN"],"dodge":["Combat","Je prends des dégâts malgré une esquive","Dessinez le corps dans la pose vue à l’écran. Une recherche large peut retenir les bons candidats et valider du vide. Identifiez la forme qui a tranché.","Enregistre une esquive qui passe juste à côté de l’arme. Compare les candidats du premier filtrage aux contacts confirmés en tenant compte de l’écart vertical. Teste un coup de justesse, un coup évité de peu et le premier pas après la fin de l’invulnérabilité.","arc/?case=1438","Voir la démo · EN"],"double":["Combat","Un seul coup me touche deux fois","Le bras et l’épaule peuvent toucher la lame ensemble. Rattachez les deux volumes au même personnage. Comptez une seule touche et activez séparément le deuxième coup voulu.","Enregistre l’attaque, le personnage, la pièce et l’instant pendant une phase de dégâts. Inverse l’ordre des candidats, ajoute une seconde forme de collision et rejoue après une annulation. Préserve les attaques à impacts multiples voulus.","https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/strike.md","Lire le guide · EN"],"graze":["Combat","Un coup rasant change après import","À angle rasant, une faible variation de position déplace le premier contact dans le temps. Avec la même entrée, comparez la pose d’origine, les valeurs importées et le calcul.","Reproduis un coup rasant dans le moteur cible. Compare la pose d’origine aux valeurs reçues par la détection de collision. Distingue l’arrondi des entrées de la requête elle-même. Conserve tout intervalle de temps encore incertain.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/space.md","Lire le guide · EN"],"many":["Combat","Le combat ralentit dans la foule","Une cible initialement hors de portée peut entrer dans la trajectoire. Comparez le test direct avec des boîtes couvrant les mouvements des deux côtés. Mesurez aussi la préparation.","Mesure un coup contre de petits et de grands groupes en espace ouvert et étroit. Compare des tests directs à un filtre couvrant le mouvement des deux côtés. Relève les coups perdus, les candidats restants, la préparation et le temps total.","https://github.com/dlcksghl159/realism-lab/blob/main/studies/impact/crowd.md","Lire le guide · EN"],"parry":["Combat","Une garde tardive me sauve","La garde peut commencer entre le premier contact et le premier chevauchement détecté. Comparez ces deux instants et vérifiez la règle en cas de simultanéité.","Rejoue une attaque en levant la garde juste avant, au moment et après le contact. Note impact, parade ou incertitude. Vérifie qu’un blocage tardif ne peut effacer des dégâts antérieurs puis teste l’annulation à la limite.","arc/#parry","Voir la démo · EN"]}</script>
+    <script type="application/json" id="responses">{"basic":"Argile. On distingue les bords et les ombres des plumes claires. Les roseaux sont nets.","paint":"Couleur. Observez le sommet de la tête et le reflet dans l’œil. Les roseaux restent nets.","studio":"Optique. L’œil le plus proche reste net. Les roseaux se fondent dans le vert.","error":"Impossible de charger l’image de comparaison.","cli":"Lancez la commande à la racine du projet avec Node.js 22.20 ou une version ultérieure. Modifiez l’option --agent pour un autre client.","command":"Copier la commande","copy":"Copier la requête","copied":"Copié","manual":"Le texte est sélectionné. Utilisez la fonction de copie de votre appareil.","install":"Copier la demande d’installation"}</script>
+    <script type="module" src="front.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#guide">Aller au guide</a>
+    <svg class="defs" aria-hidden="true">
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" /></symbol>
+      <symbol id="triangle" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M5 2.8c0-.8.8-1 1.5-.6l15 9c.6.4.6 1.2 0 1.6l-15 9c-.7.4-1.5 0-1.5-.7Z"
+        />
+      </symbol>
+      <symbol id="duplicate" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M16 4V3H3v13h1" />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          d="M15 22v-3.2c0-1.1-.1-2-1-2.5 3.5-.4 6.8-1.6 6.8-7 0-1.5-.6-2.7-1.5-3.6.1-.4.6-1.8-.2-3.6 0 0-1.3-.4-4.3 1.6a15.3 15.3 0 0 0-5.7 0C6.2 1.7 4.8 2.1 4.8 2.1c-.7 1.8-.3 3.2-.1 3.6a5.2 5.2 0 0 0-1.6 3.6c0 5.4 3.4 6.6 6.9 7-.5.3-.8 1-1 1.9V22m0-2.5c-5 .9-4.2-2.1-6.3-2.7"
+        />
+      </symbol>
+    </svg>
+    <header class="frame">
+      <a class="wordmark" href="#top"><img src="mark.svg" width="37" height="37" alt="" />Realism Lab</a>
+      <nav aria-label="Navigation principale">
+        <a href="#games">Jeux</a><a href="#guide">Guide pratique</a><a href="#experiments">Expériences</a
+        ><a href="library/">Bibliothèque</a>
+      </nav>
+      <div class="links">
+        <details class="locale">
+          <summary aria-label="Langue · Français">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>
+            <span lang="fr">FR</span>
+          </summary>
+          <div class="choices">
+            <a href="./" lang="en" hreflang="en">English</a>
+            <a href="index.ko.html" lang="ko" hreflang="ko">한국어</a>
+            <a href="index.ja.html" lang="ja" hreflang="ja">日本語</a>
+            <a href="index.zh-Hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+            <a href="index.zh-Hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+            <a href="index.es.html" lang="es" hreflang="es">Español</a>
+            <a href="index.pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+            <a href="index.de.html" lang="de" hreflang="de">Deutsch</a>
+            <a href="index.fr.html" lang="fr" hreflang="fr" aria-current="page">Français</a>
+          </div>
+        </details>
+        <a href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/fr/README.md" class="git" aria-label="GitHub"
+          ><svg aria-hidden="true"><use href="#github" /></svg>GitHub</a
+        ><a href="#install" class="install"
+          >Installer <svg><use href="#next" /></svg
+        ></a>
+      </div>
+    </header>
+    <main>
+      <section id="showcase" aria-label="Comparaison des matériaux et de la mise au point dans Reedlight">
+        <div class="room" id="passes">
+          <img
+            id="studio"
+            src="media/reed/lens.webp"
+            width="1920"
+            height="1080"
+            fetchpriority="high"
+            alt="Martin-pêcheur bleu et orange devant des roseaux verts flous, la mise au point sur l’œil le plus proche."
+          />
+          <img
+            id="paint"
+            src="media/reed/color.webp"
+            width="1920"
+            height="1080"
+            fetchpriority="low"
+            alt=""
+            aria-hidden="true"
+          />
+          <img
+            id="basic"
+            src="media/reed/clay.webp"
+            width="1920"
+            height="1080"
+            fetchpriority="low"
+            alt=""
+            aria-hidden="true"
+          />
+        </div>
+        <div class="frame stage">
+          <div class="headline">
+            <p class="eyebrow"><i></i> Skill open source pour agents</p>
+            <h1>Donnez vie<br />à votre <em>jeu.</em></h1>
+            <p class="intro">
+              Avec votre agent de programmation, ajustez la lumière, le mouvement ou le temps de réponse. Essayez chaque changement en jeu et observez ce qui se passe à l’écran.
+            </p>
+            <div class="row">
+              <a class="primary btn" href="reed/index.fr.html"
+                ><svg><use href="#triangle" /></svg>Jouer à Reedlight</a
+              >
+              <a class="watch" href="reed/reedlight.mp4"><span>Voir le film</span><small>0:24</small></a>
+            </div>
+          </div>
+          <div class="switch" role="group" aria-label="Comparer trois rendus du même plan">
+            <a class="inspect" href="reed/bench.html" aria-label="Comparer cinq changements dans la vue 3D"
+              >Explorer <svg aria-hidden="true"><use href="#out" /></svg
+            ></a>
+            <div>
+              <button
+                data-look="basic"
+                aria-controls="passes"
+                aria-pressed="false"
+                aria-label="Argile et arrière-plan net"
+              >
+                Argile
+              </button>
+              <button
+                data-look="paint"
+                aria-controls="passes"
+                aria-pressed="false"
+                aria-label="Couleur et ombrage des plumes sur fond net"
+              >
+                Couleur
+              </button>
+              <button
+                data-look="studio"
+                aria-controls="passes"
+                aria-pressed="true"
+                aria-label="Mise au point sur l’œil avec un arrière-plan flou"
+              >
+                Optique
+              </button>
+            </div>
+          </div>
+        </div>
+        <span class="sr" id="description" role="status">Optique. L’œil le plus proche reste net. Les roseaux se fondent dans le vert.</span>
+      </section>
+      <section id="games" class="frame" aria-labelledby="arcade">
+        <div class="section-title">
+          <div>
+            <h2 id="arcade">Neuf jeux à essayer</h2>
+            <p>Jouez dans le navigateur sans rien installer. Reedlight est disponible en français. Les huit autres jeux sont en anglais.</p>
+          </div>
+          <div role="group" class="browse" aria-label="Parcourir les jeux">
+            <button
+              type="button"
+              id="back"
+              aria-label="Jeux précédents"
+              aria-controls="rail"
+              aria-disabled="true"
+            >
+              <svg aria-hidden="true"><use href="#next" /></svg>
+            </button>
+            <button type="button" id="forward" aria-label="Jeux suivants" aria-controls="rail">
+              <svg aria-hidden="true"><use href="#next" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="rail" id="rail">
+          <a class="game" href="reed/index.fr.html">
+            <div class="still">
+              <img src="media/reed/return.webp" alt="" width="768" height="432" loading="lazy" />
+              <svg aria-hidden="true"><use href="#triangle" /></svg>
+            </div>
+            <h3>Reedlight</h3>
+            <p>Photo animalière<i aria-hidden="true"></i>Saisir l’atterrissage</p>
+          </a>
+          <a class="game" href="tea/">
+            <div class="still">
+              <img src="media/tea/counter.webp" alt="" width="768" height="432" loading="lazy" />
+              <svg aria-hidden="true"><use href="#triangle" /></svg>
+            </div>
+            <h3>Yuja House</h3>
+            <p>Énigme au salon de thé<i aria-hidden="true"></i>Garder la dernière fleur</p>
+          </a>
+          <a class="game" href="line/">
+            <div class="still">
+              <img src="media/line/crossing.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>The Orchard Line</h3>
+            <p>Casse-tête ferroviaire<i aria-hidden="true"></i>Acheminer la cargaison</p>
+          </a>
+          <a class="game" href="pixel/">
+            <div class="still">
+              <img src="pixel/postcard.png" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>Rooftop Post</h3>
+            <p>Plateforme en pixel art<i aria-hidden="true"></i>Livrer trois lettres</p>
+          </a>
+          <a class="game" href="court/">
+            <div class="still">
+              <img src="media/line/exchange.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>The Lacquer Court</h3>
+            <p>Duel à l’épée<i aria-hidden="true"></i>Parer un coup</p>
+          </a>
+          <a class="game" href="moon/">
+            <div class="still">
+              <img src="media/line/moon.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>Moonwinder</h3>
+            <p>Infiltration mécanique<i aria-hidden="true"></i>Tromper la chouette</p>
+          </a>
+          <a class="game" href="harbor/">
+            <div class="still">
+              <img src="media/line/ferry.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>Farwater</h3>
+            <p>Exploration des îles<i aria-hidden="true"></i>Allumer la balise</p>
+          </a>
+          <a class="game" href="route/">
+            <div class="still">
+              <img src="media/line/courier.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>Last Dispatch</h3>
+            <p>Contre-la-montre<i aria-hidden="true"></i>Battre son fantôme</p>
+          </a>
+          <a class="game" href="play/">
+            <div class="still">
+              <img src="media/line/pour.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>Morning Shift</h3>
+            <p>Jeu de précision<i aria-hidden="true"></i>Arrêter la pompe</p>
+          </a>
+        </div>
+      </section>
+      <section id="guide" class="frame block">
+        <div class="label"><b>01</b> Guide pratique</div>
+        <div class="section-title">
+          <h2>Que souhaitez-vous améliorer ?</h2>
+          <p><a id="prompt-index" href="prompts/fr.html#controls">Chercher parmi 90 requêtes par thème ou par langue ↗</a></p>
+        </div>
+        <div class="guide-body">
+          <div class="lesson-choices">
+            <div role="group" class="topics" aria-label="Choisir un thème">
+              <button data-topic="design" aria-pressed="false" aria-controls="symptoms">Pour commencer</button>
+              <button data-topic="paper" aria-pressed="false" aria-controls="symptoms">2D et sprites</button>
+              <button data-topic="yard" aria-pressed="false" aria-controls="symptoms">Énigmes</button>
+              <button data-topic="play" aria-pressed="true" aria-controls="symptoms">Commandes</button>
+              <button data-topic="ui" aria-pressed="false" aria-controls="symptoms">Caméra et interface</button>
+              <button data-topic="world" aria-pressed="false" aria-controls="symptoms">Scène 3D</button>
+              <button data-topic="turn" aria-pressed="false" aria-controls="symptoms">Visée</button>
+              <button data-topic="sound" aria-pressed="false" aria-controls="symptoms">Son</button>
+              <button data-topic="capture" aria-pressed="false" aria-controls="symptoms">Photo et vidéo</button>
+              <button data-topic="graphics" aria-pressed="false" aria-controls="symptoms">Rendu</button>
+              <button data-topic="npc" aria-pressed="false" aria-controls="symptoms">Personnages</button>
+              <button data-topic="choices" aria-pressed="false" aria-controls="symptoms">Choix</button>
+              <button data-topic="access" aria-pressed="false" aria-controls="symptoms">Accessibilité</button>
+              <button data-topic="motion" aria-pressed="false" aria-controls="symptoms">Animation 3D</button>
+              <button data-topic="combat" aria-pressed="false" aria-controls="symptoms">Combat</button>
+            </div>
+            <div class="directory" id="symptoms" role="group" aria-label="Éléments à créer ou à améliorer">
+              <button data-page="prototype" data-group="design" data-still="line/crossing" data-image="media/line/crossing.webp" aria-pressed="false" aria-controls="recipe" hidden>Peaufiner un moment du jeu<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="look" data-group="design" data-still="line/mill" data-image="media/line/mill.webp" aria-pressed="false" aria-controls="recipe" hidden>Trouver une direction artistique<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="screen" data-group="design" data-still="line/inspector" data-image="media/line/inspector.webp" aria-pressed="false" aria-controls="recipe" hidden>Concevoir le premier écran<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="tutorial" data-group="design" data-still="line/rail" data-image="media/line/rail.webp" aria-pressed="false" aria-controls="recipe" hidden>Apprendre un geste<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="pair" data-group="design" data-still="line/exchange" data-image="media/line/exchange.webp" aria-pressed="false" aria-controls="recipe" hidden>Je perds mon partenaire de vue<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="speed" data-group="design" data-still="route/crossing" data-image="media/route/crossing.webp" aria-pressed="false" aria-controls="recipe" hidden>Le virage arrive trop vite<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="snap" data-group="paper" data-still="line/pixel" data-image="media/line/pixel.webp" aria-pressed="false" aria-controls="recipe" hidden>Le sprite tremble pendant le panoramique<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="edge" data-group="paper" data-still="line/pixel" data-image="media/line/pixel.webp" aria-pressed="false" aria-controls="recipe" hidden>Je rate le bord du toit<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="stamp" data-group="paper" data-still="line/inspector" data-image="media/line/inspector.webp" aria-pressed="false" aria-controls="recipe" hidden>Un objet à ramasser se confond avec le ciel<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="tiles" data-group="paper" data-still="line/creek" data-image="media/line/creek.webp" aria-pressed="false" aria-controls="recipe" hidden>Des fentes apparaissent entre les tuiles<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="attachment" data-group="paper" data-still="line/pixel" data-image="media/line/pixel.webp" aria-pressed="false" aria-controls="recipe" hidden>Un accessoire se détache<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="hint" data-group="paper" data-still="line/courier" data-image="media/line/courier.webp" aria-pressed="false" aria-controls="recipe" hidden>Les commandes cachent la réception<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="first" data-group="yard" data-still="line/rail" data-image="media/line/rail.webp" aria-pressed="false" aria-controls="recipe" hidden>Un indice masque le coup suivant<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="target" data-group="yard" data-still="line/pick" data-image="media/line/pick.webp" aria-pressed="false" aria-controls="recipe" hidden>Un appui sélectionne le mauvais objet<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="costs" data-group="yard" data-still="line/crossing" data-image="media/line/crossing.webp" aria-pressed="false" aria-controls="recipe" hidden>La cible est trop petite<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="markers" data-group="yard" data-still="line/gear" data-image="media/line/gear.webp" aria-pressed="false" aria-controls="recipe" hidden>Le son se perd pendant un geste rapide<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="undo" data-group="yard" data-still="line/mill" data-image="media/line/mill.webp" aria-pressed="false" aria-controls="recipe" hidden>Annuler redonne la récompense<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="rails" data-group="yard" data-still="line/gear" data-image="media/line/gear.webp" aria-pressed="false" aria-controls="recipe" hidden>Les roues glissent en courbe<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="controls" data-group="play" data-still="route/crossing" data-image="media/route/crossing.webp" aria-pressed="true" aria-controls="recipe">Mon saut ne part pas<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="interrupt" data-group="play" data-still="moon/run" data-image="media/moon/run.webp" aria-pressed="false" aria-controls="recipe">Deux alertes se masquent<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="interaction" data-group="play" data-still="harbor/transfer" data-image="media/harbor/transfer.webp" aria-pressed="false" aria-controls="recipe">Une action échoue mais se déclenche<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="bindings" data-group="play" data-still="harbor/crossing" data-image="media/harbor/crossing.webp" aria-pressed="false" aria-controls="recipe">Changer une touche casse une commande<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="deck" data-group="play" data-still="harbor/shore-b" data-image="media/harbor/shore-b.webp" aria-pressed="false" aria-controls="recipe">Je glisse d’une plateforme mobile<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="loop" data-group="play" data-still="play/bar" data-image="media/play/bar.webp" aria-pressed="false" aria-controls="recipe">Je perds mon objectif après un nouvel essai<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="framing" data-group="ui" data-still="moon/frame-blocked45" data-image="media/moon/frame-blocked45.webp" aria-pressed="false" aria-controls="recipe" hidden>Un objet cache mon personnage<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="camera" data-group="ui" data-still="route/pairs/pan-78" data-image="media/route/pairs/pan-78.webp" aria-pressed="false" aria-controls="recipe" hidden>La caméra traverse les murs<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="readability" data-group="ui" data-still="route/backed" data-image="media/route/backed.webp" aria-pressed="false" aria-controls="recipe" hidden>Le soleil efface l’interface<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="marker" data-group="ui" data-still="harbor/marker-a" data-image="media/harbor/marker-a.webp" aria-pressed="false" aria-controls="recipe" hidden>Le repère masque mon personnage<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="glyph" data-group="ui" data-still="harbor/crossing" data-image="media/harbor/crossing.webp" aria-pressed="false" aria-controls="recipe" hidden>Les petits caractères sont flous<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="focus" data-group="ui" data-still="moon/desk" data-image="media/moon/desk.webp" aria-pressed="false" aria-controls="recipe" hidden>Je reste bloqué dans le menu<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="hinge" data-group="world" data-still="moon/open" data-image="media/moon/open.webp" aria-pressed="false" aria-controls="recipe" hidden>L’armure traverse le corps<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="gait" data-group="world" data-still="harbor/boots-b" data-image="media/harbor/boots-b.webp" aria-pressed="false" aria-controls="recipe" hidden>Les pieds glissent dans les virages<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="contact" data-group="world" data-still="ground/mesh-lit" data-image="media/ground/mesh-lit.webp" aria-pressed="false" aria-controls="recipe" hidden>Des objets flottent au-dessus du sol<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="surface" data-group="world" data-still="desk-mapped-sm" data-image="media/desk-mapped-sm.webp" aria-pressed="false" aria-controls="recipe" hidden>Le métal ressemble à du plastique<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="budget" data-group="world" data-still="play/triangles" data-image="media/play/triangles.webp" aria-pressed="false" aria-controls="recipe" hidden>La silhouette change brusquement au loin<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="skyline" data-group="world" data-still="harbor/basin" data-image="media/harbor/basin.webp" aria-pressed="false" aria-controls="recipe" hidden>La ligne d’horizon perd sa forme<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="deadzone" data-group="turn" data-still="court/rigid" data-image="media/court/rigid.webp" aria-pressed="false" aria-controls="recipe" hidden>Les petites diagonales disparaissent<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="aimzoom" data-group="turn" data-still="moon/focus" data-image="media/moon/focus.webp" aria-pressed="false" aria-controls="recipe" hidden>Le zoom dérègle ma visée<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="delta" data-group="turn" data-still="court/courtyard" data-image="media/court/courtyard.webp" aria-pressed="false" aria-controls="recipe" hidden>La rotation à la souris dépend de la fréquence d’images<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="pinch" data-group="turn" data-still="moon/clear" data-image="media/moon/clear.webp" aria-pressed="false" aria-controls="recipe" hidden>Le zoom à deux doigts dévie<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="catchup" data-group="turn" data-still="route/relay" data-image="media/route/relay.webp" aria-pressed="false" aria-controls="recipe" hidden>Une saccade fait pivoter la caméra<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="railaim" data-group="turn" data-still="line/arrival" data-image="media/line/arrival.webp" aria-pressed="false" aria-controls="recipe" hidden>Le stick me fait quitter la passerelle<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="doorway" data-group="sound" data-still="moon/desk" data-image="media/moon/desk.webp" aria-pressed="false" aria-controls="recipe" hidden>Le son semble traverser un mur<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="sync" data-group="sound" data-still="reed/dive" data-image="media/reed/dive.webp" aria-pressed="false" aria-controls="recipe" hidden>Le bruit de l’eau arrive trop tôt<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="cue" data-group="sound" data-still="court/point" data-image="media/court/point.webp" aria-pressed="false" aria-controls="recipe" hidden>Un bruit de pas disparaît<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="caption" data-group="sound" data-still="moon/owl" data-image="media/moon/owl.webp" aria-pressed="false" aria-controls="recipe" hidden>Un son a besoin de sous-titres<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="doorloop" data-group="sound" data-still="moon/chain" data-image="media/moon/chain.webp" aria-pressed="false" aria-controls="recipe" hidden>Un bourdonnement change de côté<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="cutcue" data-group="sound" data-still="reed/return" data-image="media/reed/return.webp" aria-pressed="false" aria-controls="recipe" hidden>Un son se répète au changement de plan<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="expose" data-group="capture" data-still="shot-2" data-image="reed/stills/shot-2.webp" aria-pressed="false" aria-controls="recipe" hidden>Enregistrer la photo que j’ai vue<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="pupil" data-group="capture" data-still="shot-1" data-image="reed/stills/shot-1.webp" aria-pressed="false" aria-controls="recipe" hidden>Garder le sujet net<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="stroke" data-group="capture" data-still="shot-5" data-image="reed/stills/shot-5.webp" aria-pressed="false" aria-controls="recipe" hidden>Une aile semble immobile<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="spray" data-group="capture" data-still="shot-4" data-image="reed/stills/shot-4.webp" aria-pressed="false" aria-controls="recipe" hidden>Une goutte reste en l’air<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="join" data-group="capture" data-still="shot-3" data-image="reed/stills/shot-3.webp" aria-pressed="false" aria-controls="recipe" hidden>Le raccord de caméra saute<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="carriers" data-group="capture" data-still="shot-6" data-image="reed/stills/shot-6.webp" aria-pressed="false" aria-controls="recipe" hidden>Le modèle se plie à l’export<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="mirror" data-group="graphics" data-still="moon/mirror-coat" data-image="media/moon/mirror-coat.webp" aria-pressed="false" aria-controls="recipe" hidden>Les reflets semblent peints<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="bounce" data-group="graphics" data-still="lens/table-b-full-16" data-image="media/lens/table-b-full-16.webp" aria-pressed="false" aria-controls="recipe" hidden>Ma pièce manque de relief<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="water" data-group="graphics" data-still="harbor/reflection-b" data-image="media/harbor/reflection-b.webp" aria-pressed="false" aria-controls="recipe" hidden>L’eau reflète le mauvais objet<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="trees" data-group="graphics" data-still="harbor/trees-b" data-image="media/harbor/trees-b.webp" aria-pressed="false" aria-controls="recipe" hidden>Les arbres scintillent en mouvement<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="history" data-group="graphics" data-still="motion/cover" data-image="media/motion/cover.webp" aria-pressed="false" aria-controls="recipe" hidden>Les objets laissent des traînées<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="cost" data-group="graphics" data-still="harbor/shore-b" data-image="media/harbor/shore-b.webp" aria-pressed="false" aria-controls="recipe" hidden>L’effet simplifié reste lent<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="bell" data-group="npc" data-still="moon/owl" data-image="media/moon/owl.webp" aria-pressed="false" aria-controls="recipe" hidden>Un garde ignore le leurre<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="eyes" data-group="npc" data-still="watch/eyes" data-image="media/watch/eyes.webp" aria-pressed="false" aria-controls="recipe" hidden>Le garde voit à travers les murs<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="sight" data-group="npc" data-still="watch/sight" data-image="media/watch/sight.webp" aria-pressed="false" aria-controls="recipe" hidden>Une cible visible disparaît<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="suspicion" data-group="npc" data-still="watch/suspicion" data-image="media/watch/suspicion.webp" aria-pressed="false" aria-controls="recipe" hidden>On me repère derrière un abri<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="reset" data-group="npc" data-still="watch/reset" data-image="media/watch/reset.webp" aria-pressed="false" aria-controls="recipe" hidden>Un PNJ bouge après le redémarrage<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="chase" data-group="npc" data-still="watch/chase" data-image="media/watch/chase.webp" aria-pressed="false" aria-controls="recipe" hidden>Mon compagnon fait sans cesse demi-tour<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="wager" data-group="choices" data-still="tea/ticket" data-image="media/tea/ticket.webp" aria-pressed="false" aria-controls="recipe" hidden>J’ai l’impression de choisir au hasard<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="shortage" data-group="choices" data-still="tea/yuja" data-image="media/tea/yuja.webp" aria-pressed="false" aria-controls="recipe" hidden>Un achat bloque la tâche suivante<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="practice" data-group="choices" data-still="tea/bloom" data-image="media/tea/bloom.webp" aria-pressed="false" aria-controls="recipe" hidden>Deux commandes se ressemblent<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="tactic" data-group="choices" data-still="tea/ticket" data-image="media/tea/ticket.webp" aria-pressed="false" aria-controls="recipe" hidden>Une option désactivée semble disponible<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="promise" data-group="choices" data-still="tea/stamp" data-image="media/tea/stamp.webp" aria-pressed="false" aria-controls="recipe" hidden>Un choix ne laisse aucune trace<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="invite" data-group="choices" data-still="line/gear" data-image="media/line/gear.webp" aria-pressed="false" aria-controls="recipe" hidden>Un lien remplace ma sauvegarde<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="switch" data-group="access" data-still="tea/switch" data-image="media/tea/switch.webp" aria-pressed="false" aria-controls="recipe" hidden>Jouer avec un seul contacteur<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="large" data-group="access" data-still="tea/ticket" data-image="media/tea/ticket.webp" aria-pressed="false" aria-controls="recipe" hidden>Des libellés sont coupés<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="paperink" data-group="access" data-still="tea/switch" data-image="media/tea/switch.webp" aria-pressed="false" aria-controls="recipe" hidden>Le texte disparaît en mouvement<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="reader" data-group="access" data-still="tea/stamp" data-image="media/tea/stamp.webp" aria-pressed="false" aria-controls="recipe" hidden>Le texte défile trop vite<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="quiet" data-group="access" data-still="tea/bloom" data-image="media/tea/bloom.webp" aria-pressed="false" aria-controls="recipe" hidden>L’image bouge trop<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="words" data-group="access" data-still="line/moon" data-image="media/line/moon.webp" aria-pressed="false" aria-controls="recipe" hidden>Une alerte dépend du son<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="seating" data-group="motion" data-still="tea/yuja" data-image="media/tea/yuja.webp" aria-pressed="false" aria-controls="recipe" hidden>Un objet flotte au-dessus d’un plat<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="jet" data-group="motion" data-still="tea/drop" data-image="media/tea/drop.webp" aria-pressed="false" aria-controls="recipe" hidden>Le liquide versé semble sans poids<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="fold" data-group="motion" data-still="wing-after" data-image="reed/stills/wing-after.webp" aria-pressed="false" aria-controls="recipe" hidden>Une surface devient noire en mouvement<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="joints" data-group="motion" data-still="line/gear" data-image="media/line/gear.webp" aria-pressed="false" aria-controls="recipe" hidden>Les pièces liées s’écartent<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="flare" data-group="motion" data-still="tea/bloom" data-image="media/tea/bloom.webp" aria-pressed="false" aria-controls="recipe" hidden>La brillance masque l’action<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="warmup" data-group="motion" data-still="tea/switch" data-image="media/tea/switch.webp" aria-pressed="false" aria-controls="recipe" hidden>Une animation saccade une seule fois<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="swing" data-group="combat" data-still="impact/chord" data-image="media/impact/chord.webp" aria-pressed="false" aria-controls="recipe" hidden>Un coup rapide manque sa cible<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="dodge" data-group="combat" data-still="impact/above" data-image="media/impact/above.webp" aria-pressed="false" aria-controls="recipe" hidden>Je prends des dégâts malgré une esquive<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="double" data-group="combat" data-still="impact/pivot" data-image="media/impact/pivot.webp" aria-pressed="false" aria-controls="recipe" hidden>Un seul coup me touche deux fois<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="graze" data-group="combat" data-still="impact/macro" data-image="media/impact/macro.webp" aria-pressed="false" aria-controls="recipe" hidden>Un coup rasant change après import<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="many" data-group="combat" data-still="impact/angle" data-image="media/impact/angle.webp" aria-pressed="false" aria-controls="recipe" hidden>Le combat ralentit dans la foule<svg aria-hidden="true"><use href="#next" /></svg></button>
+              <button data-page="parry" data-group="combat" data-still="impact/tile" data-image="media/impact/tile.webp" aria-pressed="false" aria-controls="recipe" hidden>Une garde tardive me sauve<svg aria-hidden="true"><use href="#next" /></svg></button>
+            </div>
+            <form class="lookup" method="get" action="library/" role="search">
+              <label for="search">Parcourir 1 000 notes de terrain</label>
+              <div>
+                <input
+                  id="search"
+                  type="search"
+                  name="q"
+                  placeholder="En anglais, essayez hitstop ou art direction"
+                /><button aria-label="Chercher dans la bibliothèque">
+                  <svg aria-hidden="true"><use href="#next" /></svg>
+                </button>
+              </div>
+            </form>
+          </div>
+          <article aria-live="polite" id="recipe">
+            <div class="recipe-title">
+              <span id="chapter">Commandes</span><span id="place">19 / 90</span>
+            </div>
+            <h3 id="question">Mon saut ne part pas</h3>
+            <p id="answer">
+              Notez l’heure de la pression, l’image qui la reçoit et le pas de simulation qui la traite. Appuyez entre deux images, puis juste avant de toucher le sol. Comptez aussi les sauts involontaires.
+            </p>
+            <div class="snippet">
+              <p id="prompt">
+                $realism-lab Reproduis un saut manqué. Teste des appuis brefs à 30, 60 et 120 Hz puis retarde leur transmission. Montre les sauts perdus, tardifs ou involontaires avant et après une correction.
+              </p>
+              <button data-copy="prompt">
+                <svg><use href="#duplicate" /></svg><span>Copier la requête</span>
+              </button>
+            </div>
+            <a class="edit-prompt" id="edit-prompt" href="guide/#fr/q-controls">Modifier cette requête <svg><use href="#next" /></svg></a>
+            <a
+              id="more"
+              class="text-link"
+              href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/route/handling.md"
+              ><img
+                id="lesson-frame"
+                width="1920"
+                height="1080"
+                alt=""
+                src="media/route/crossing.webp"
+                loading="lazy" /><span>Lire le guide · EN</span><svg><use href="#out" /></svg
+            ></a>
+          </article>
+        </div>
+        <noscript
+          ><a href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/fr/GUIDE.md"
+            >Lire le guide en français</a
+          ></noscript
+        >
+      </section>
+      <section class="frame block" id="experiments">
+        <div class="label"><b>02</b> Expériences</div>
+        <div class="section-title">
+          <h2>Qu’est-ce qui change ?</h2>
+          <a class="text-link" href="lab.html"
+            >Labo graphique <svg><use href="#next" /></svg
+          ></a>
+        </div>
+        <article class="bench-callout reed-callout">
+          <a href="reed/film.fr.html" class="thumbnail">
+            <img
+              src="media/reed/dive.webp"
+              width="960"
+              height="540"
+              loading="lazy"
+              alt="Le martin-pêcheur plonge vers l’étang, les ailes rabattues en arrière."
+            />
+            <svg aria-hidden="true"><use href="#triangle" /></svg>
+          </a>
+          <div>
+            <span>Reedlight / Film et caméra</span>
+            <h3>Suivez le plongeon</h3>
+            <p>
+              Suspendez le vol au ras de l’eau. Avancez image par image dans le même plan avec deux caméras. Suivez ensuite une goutte depuis l’étang jusqu’au sommet de sa course.
+            </p>
+            <div>
+              <a class="text-link" href="reed/film.fr.html#cuts"
+                >Parcourir le montage <svg aria-hidden="true"><use href="#next" /></svg
+              ></a>
+              <a class="text-link" href="reed/bench.html#water">Déplacer le reflet</a>
+              <a class="text-link" href="cover/#fr/200/eye">Comparer avec le texte à 200 %</a>
+            </div>
+          </div>
+        </article>
+        <article class="bench-callout tea-callout">
+          <a href="teahouse/" class="thumbnail">
+            <img
+              src="teahouse/pour.jpg"
+              width="1600"
+              height="900"
+              loading="lazy"
+              alt="Une tranche de yuzu remonte à mesure que la tasse se remplit."
+            />
+            <svg aria-hidden="true"><use href="#triangle" /></svg>
+          </a>
+          <div>
+            <span>Yuja House / Expérience interactive</span>
+            <h3>Une dernière fleur</h3>
+            <p>
+              Choisissez une garniture, retournez la dernière commande et réessayez. Observez le mouvement du thé, repérez le texte disparu et cherchez la cause de la saccade à la première tasse.
+            </p>
+            <div>
+              <a class="text-link" href="teahouse/#order"
+                >Essayer les deux ordres <svg aria-hidden="true"><use href="#next" /></svg
+              ></a>
+              <a class="text-link" href="tea/?inspect&amp;compare">Comparer les surfaces en 3D</a>
+            </div>
+          </div>
+        </article>
+        <article class="bench-callout">
+          <a href="bench/" class="thumbnail">
+            <img
+              src="bench/engine.webp"
+              width="1600"
+              height="960"
+              loading="lazy"
+              alt="Locomotive verte et laiton sur l’établi."
+            />
+            <svg aria-hidden="true"><use href="#out" /></svg>
+          </a>
+          <div>
+            <span>Animation / Godot et Blender</span>
+            <h3>La rotation manquante</h3>
+            <p>
+              Retirez 236 clés d’animation à une locomotive en marche. Le piston rejoint-il encore son logement ? Arrêtez la roue, changez de séquence et mesurez l’écart.
+            </p>
+            <div>
+              <a class="text-link" href="bench/?camera=piston"
+                >Examiner le piston <svg aria-hidden="true"><use href="#next" /></svg
+              ></a>
+              <a class="text-link" href="bench/#kit">Télécharger le kit Godot</a>
+            </div>
+          </div>
+        </article>
+        <div class="cases">
+          <a class="feature" href="orchard/"
+            ><div class="thumbnail">
+              <img
+                src="media/line/creek.webp"
+                alt="La locomotive et son reflet dans le ruisseau du moulin."
+                loading="lazy"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>La lumière sous le pont</h3>
+            <p>
+              Faites glisser la séparation sur la rivière. Activez et coupez les reflets, puis inspectez cinq autres changements sur la ligne ferroviaire.
+            </p></a
+          >
+          <a class="feature" href="frame/"
+            ><div class="thumbnail">
+              <img
+                src="media/line/inspector.webp"
+                alt="Un outil de contraste mesure une enveloppe claire devant le ciel."
+                loading="lazy"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Ouvrez votre propre image</h3>
+            <p>
+              Examinez un contour à mi-taille et répétez le test avec deux captures de votre jeu. Les images restent sur votre appareil.
+            </p></a
+          >
+          <a class="feature" href="pick/"
+            ><div class="thumbnail">
+              <img
+                src="pick/cover.webp"
+                alt="Deux zones de sélection se chevauchent sur une carte des îles."
+                loading="lazy"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Où va le toucher ?</h3>
+            <p>
+              Touchez une petite île, puis visez une cible mobile à travers une ouverture. Comparez les sélections accidentelles que chaque règle accepte.
+            </p></a
+          >
+          <a class="feature" href="pixel/#study"
+            ><div class="thumbnail">
+              <img
+                src="pixel/postcard.png"
+                alt="Un chat blanc saute entre deux toits de tuiles."
+                loading="lazy"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Un pixel de battement</h3>
+            <p>
+              Figez la foulée et changez l’arrondi de la position de la caméra. Observez la boucle du coursier par rapport à un repère fixe.
+            </p></a
+          >
+          <a class="feature" href="duel/">
+            <div class="thumbnail">
+              <img
+                src="media/court/film.webp"
+                width="1600"
+                height="900"
+                loading="lazy"
+                alt="Heron bloque l’épée d’Ember dans une gerbe d’étincelles."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Dans The Lacquer Court</h3>
+            <p>
+              Accorderiez-vous cette touche ? Arrêtez le geste, observez l’écart et refaites la même attaque en duel.
+            </p>
+          </a>
+          <a class="feature" href="studio/">
+            <div class="thumbnail">
+              <img
+                src="studio/parry.webp"
+                loading="lazy"
+                alt="Deux personnages articulés croisent le fer sur un plateau tournant."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Entre deux clés</h3>
+            <p>
+              Avancez le modèle 3D d’un demi-pas de simulation. L’épée alignée à 120 Hz rate sa cible de 36 mm. Essayez un autre ajustement.
+            </p>
+          </a>
+          <a class="spot" href="arc/">
+            <div class="thumbnail">
+              <img
+                src="media/impact/tile.webp"
+                loading="lazy"
+                width="1440"
+                height="810"
+                alt="Un mécanisme en laiton fait passer une fine lame devant une cible orange."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <div>
+              <span class="label">Combat interactif</span>
+              <h3>Touché ?</h3>
+              <p>
+                Le coup porte à 24 Hz et manque à 144 Hz. Suivez la lame en 3D, explorez l’intervalle entre deux mesures et décidez si la parade réussit.
+              </p>
+              <span class="text-link"
+                >Examiner le geste <svg><use href="#next" /></svg
+              ></span></div
+          ></a>
+          <a class="feature" href="moonwinder.html">
+            <div class="thumbnail">
+              <img
+                src="media/moon/open.webp"
+                loading="lazy"
+                width="1280"
+                height="720"
+                alt="Les élytres vert jade se soulèvent et révèlent le mécanisme."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Dans Moonwinder</h3>
+            <p>
+              Posez une clochette et faufilez-vous entre les chouettes. Changez de caméra, décalez la pose d’un pas de simulation et regardez sous la carapace.
+            </p></a
+          >
+          <a class="feature" href="farwater.html">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/harbor/transfer.webp"
+                width="1248"
+                height="702"
+                alt="Un marin porte la batterie sur la plateforme tournante du générateur."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Dans Farwater</h3>
+            <p>
+              Changez de caméra en plein saut. Comparez six paires d’images, puis appuyez sur « Utiliser » juste avant l’atterrissage.
+            </p>
+          </a>
+          <a class="feature" href="dispatch.html">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/route/crossing.webp"
+                width="1920"
+                height="1080"
+                alt="Un robot chargé saute par-dessus le tapis roulant vers la porte d’expédition."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Dans Last Dispatch</h3>
+            <p>
+              Retrouvez le moment où un panneau masque la caméra. Suivez la flèche au-dessus du colis et comparez six éclairages.
+            </p>
+          </a>
+          <a class="feature" href="play/">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/play/bar.webp"
+                width="1920"
+                height="1080"
+                alt="Le soleil éclaire la machine à expresso, la tasse et le manomètre."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Jouez à Morning Shift</h3>
+            <p>
+              Relâchez la commande un peu avant les 12 ml. Le café encore en l’air compte aussi. Changez de caméra pour surveiller l’aiguille ou la tasse.
+            </p>
+          </a>
+          <a class="spot second" href="timing/">
+            <div class="thumbnail">
+              <img
+                src="media/timing/lit.webp"
+                loading="lazy"
+                width="1536"
+                height="1024"
+                alt="Un voyant en laiton brille derrière une lentille ambrée striée."
+              />
+              <svg><use href="#out" /></svg>
+            </div>
+            <div>
+              <span class="label">Commandes interactives</span>
+              <h3>L’alerte disparue</h3>
+              <p>
+                Un éclair sur deux écrans. Décalez la saccade de quelques images et observez pourquoi une personne ne voit jamais l’alerte.
+              </p>
+              <span class="text-link"
+                >Revoir image par image <svg><use href="#next" /></svg
+              ></span>
+            </div>
+          </a>
+          <a href="moonwinder.html?pair=mirror#compare">
+            <div class="thumbnail">
+              <img
+                src="media/moon/mirror-coat.webp"
+                loading="lazy"
+                width="1280"
+                height="720"
+                alt="Deux yeux lumineux se reflètent dans un cadran laqué."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Le reflet de la pièce</h3>
+            <p>
+              Faites glisser la séparation sur la laque. Repérez la jonction du pied et de son reflet, puis suivez l’éclat de l’œil.
+            </p></a
+          >
+          <a href="sight.html">
+            <div class="thumbnail">
+              <img
+                src="media/watch/sight.jpg"
+                loading="lazy"
+                width="1280"
+                height="640"
+                alt="Une batterie bleue vue à travers une rambarde."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Vous a-t-on vu ?</h3>
+            <p>
+              Déplacez une cible derrière une rambarde. Comparez la surface visible pour le garde aux points contrôlés par son test de visibilité.
+            </p></a
+          >
+          <a href="echo.html">
+            <div class="thumbnail">
+              <img
+                src="media/echo/doors.jpg"
+                loading="lazy"
+                width="1280"
+                height="640"
+                alt="Deux trajets sonores contournent le même mur."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Quelle porte ?</h3>
+            <p>
+              Écoutez les coups derrière le coin du mur. Passez de cinq points de mesure à trois et repérez la porte par laquelle arrive le son.
+            </p></a
+          >
+          <a href="farwater.html?view=shore&amp;split=52#compare">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/harbor/basin.webp"
+                width="1600"
+                height="900"
+                alt="Le lac de montagne de Farwater, ses bateaux et sa rive boisée au soleil de l’après-midi."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Créez un lac dans Godot</h3>
+            <p>
+              Regardez sous le ponton. Comparez une rive approximative à une carte du rivage. Désactivez les reflets des bateaux et retirez les arbres.
+            </p>
+          </a>
+          <a href="mesh.html">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/play/triangles.webp"
+                width="1280"
+                height="720"
+                alt="Le café en fil de fer et en rendu final, sous le même angle."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Répartissez les triangles</h3>
+            <p>
+              Faites le tour du café. Sélectionnez une pièce pour voir où passent les 365 000 triangles. Examinez l’angle le moins favorable de chaque test.
+            </p>
+          </a>
+          <a href="lens.html">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/lens/table-b-full-16.webp"
+                width="1280"
+                height="720"
+                alt="Une assiette, une pâtisserie, une cuillère et un café au lait en lumière rasante."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Accordez les lumières</h3>
+            <p>
+              Comparez le jeu à un rendu par tracé de chemins. Retirez un rebond de lumière ou un reflet. Quel détail disparaît ?
+            </p>
+          </a>
+          <a href="light.html"
+            ><div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/light/light.jpg"
+                width="1200"
+                height="675"
+                alt="Le soleil éclaire la machine à café et le petit déjeuner sur le comptoir."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Suivez la lumière du matin</h3>
+            <p>
+              Regardez les 21 secondes du film réalisé dans Cycles. Déplacez le soleil et voyez comment le mélange de deux éclairages peut dédoubler une ombre.
+            </p></a
+          >
+          <a href="ground.html"
+            ><div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/ground/mesh-lit.webp"
+                width="720"
+                height="405"
+                alt="Un pneu en caoutchouc touche le sol de l’atelier."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Trouvez le point de contact</h3>
+            <p>
+              Avancez image par image en suivant le pneu. Observez comment un coin vide de sa boîte de collision peut le soulever.
+            </p></a
+          >
+          <a href="flow.html"
+            ><div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/light/flow.jpg"
+                width="1200"
+                height="675"
+                alt="Un jet d’expresso entraîne un tourbillon clair à la surface de la tasse."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Suivez un tourbillon coloré</h3>
+            <p>
+              Déplacez un motif dans les deux sens sur le GPU ou le CPU. Retrouvez l’erreur qui se cache sous le jet.
+            </p></a
+          >
+          <a href="lab.html#motion"
+            ><div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/motion/cover.webp"
+                width="1200"
+                height="675"
+                alt="Une grille métallique devant un ventilateur en marche."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Traquez une image fantôme</h3>
+            <p>
+              Synchronisez deux enregistrements d’un ventilateur. Cherchez le moment où l’erreur de couleur baisse alors que le scintillement augmente.
+            </p></a
+          >
+          <a href="lab.html?scene=desk#compare"
+            ><div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/desk-mapped-sm.webp"
+                width="960"
+                height="540"
+                alt="Un appareil photo noir à poignée en cuir et bords en laiton usés."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>Décomposez un matériau</h3>
+            <p>
+              Gardez la caméra fixe. Coupez tour à tour la carte de normales, la rugosité et le caractère métallique. Suivez le reflet.
+            </p></a
+          >
+          <a href="light.html#glass"
+            ><div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/light/dial.webp"
+                width="960"
+                height="540"
+                alt="Une aiguille rouge sous le verre d’un manomètre en laiton."
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>À travers le verre</h3>
+            <p>
+              Déplacez la lumière et observez l’ombre sur le cadran. Examinez séparément le bord et l’aiguille.
+            </p></a
+          >
+        </div>
+      </section>
+      <section id="install" class="frame block">
+        <div>
+          <div class="label"><b>03</b> Installation</div>
+          <h2>À vous de jouer <br />dans votre projet.</h2>
+          <p>Comparez neuf paires d’images et adaptez une requête à votre jeu dans le <a href="guide/#fr">guide illustré</a>. Consultez les <a href="https://github.com/dlcksghl159/realism-lab/tree/main/skills/realism-lab/references">60 guides techniques en anglais</a>. Repérez les commandes qui masquent l’action avec <a href="hud/#fr">HUD Check</a>, vérifiez le stick avec <a href="look/">Stick Check</a> et analysez vos captures avec <a href="frame/">Frame Check</a>. Le guide illustré et les trois outils fonctionnent hors ligne.</p>
+        </div>
+        <div class="install-copy">
+          <div role="group" class="installer" aria-label="Méthode d’installation">
+            <button data-install="codex" aria-pressed="true" aria-controls="command">Codex</button>
+            <button data-install="terminal" aria-pressed="false" aria-controls="command">
+              Terminal
+            </button>
+          </div>
+          <p id="method">Collez cette demande dans Codex pour installer le skill depuis GitHub.</p>
+          <div class="snippet">
+            <code id="command"
+              >$skill-installer install
+              https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab</code
+            >
+            <button data-copy="command">
+              <svg><use href="#duplicate" /></svg><span>Copier la demande d’installation</span>
+            </button>
+          </div>
+          <p>Dans votre projet, commencez la prochaine demande par <code>$realism-lab</code>. Pour une installation manuelle, décompressez la <a href="https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip">dernière archive ZIP</a> dans <code>~/.agents/skills/</code>. Si le skill ne s’affiche pas, redémarrez Codex.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="frame">
+      <a class="wordmark" href="#top"><img width="29" height="29" src="mark.svg" alt="" />Realism Lab</a>
+      <a href="library/">Notes de terrain</a>
+      <a href="https://github.com/dlcksghl159/realism-lab/blob/main/ATTRIBUTION.md"
+        >Crédits et licences</a
+      >
+      <a href="https://github.com/dlcksghl159/realism-lab/blob/main/CONTRIBUTING.md">Contribuer</a>
+      <a href="https://github.com/dlcksghl159/realism-lab/blob/main/i18n/fr/README.md"
+        >GitHub <svg><use href="#out" /></svg
+      ></a>
+    </footer>
+    <dialog aria-label="Film Reedlight">
+      <div>
+        <strong>Reedlight</strong
+        ><button id="cc" aria-label="Sous-titres français" aria-pressed="false" hidden>CC</button
+        ><button id="dismiss" aria-label="Fermer le film">×</button>
+      </div>
+      <video
+        controls
+        playsinline
+        preload="none"
+        aria-label="En six plans, le martin-pêcheur quitte sa branche, plonge dans l’étang et revient."
+        poster="reed/stills/shot-1.webp"
+      >
+        <track kind="captions" srclang="fr" default src="reed/reedlight.fr.vtt" label="Français" />
+      </video>
+      <p id="problem" role="status" hidden>
+        <a class="text-link" href="reed/film.fr.html#description">Ouvrir le film et sa transcription ↗</a>
+      </p>
+      <div>
+        <a class="text-link" href="reed/film.fr.html#cuts">Comparer les images</a
+        ><a class="text-link" href="reed/index.fr.html"
+          >Jouer à Reedlight <svg><use href="#next" /></svg
+        ></a>
+      </div>
+    </dialog>
+  </body>
+</html>

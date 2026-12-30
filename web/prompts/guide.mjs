@@ -12,25 +12,14 @@ export const number = (i) => String(i).padStart(2, '0')
 const text = (s) => s.replace(/\s+/g, ' ').trim().replaceAll('&amp;', '&')
 const json = async (key) => JSON.parse(await read(key))
 const english = await json('web/prompts/words/en.json')
-const home = await read('docs/index.html')
-const directory = [
-  ...home.matchAll(
-    /<button\s+data-page="([\w-]+)"\s+data-group="(\w+)"\s+data-still="([\w/-]+)"[^>]*>([^<]+)<svg/g,
-  ),
-]
-const topicNames = [...home.matchAll(/<button data-topic="(\w+)"[^>]*>([^<]+)/g)]
+const directory = Object.entries(await json('web/prompts/directory.json'))
 const slots = Object.keys(english.groups)
 assert.deepEqual(
-  topicNames.map((m) => m[1]),
-  slots,
-)
-assert.deepEqual(
-  directory.map((m) => m[1]),
+  directory.map(([id]) => id),
   Object.keys(lessons),
 )
 assert.equal(slots.length, 15)
 assert.equal(directory.length, 90)
-assert.equal(text(home.match(/id="prompt">([^<]+)/)[1]), '$realism-lab ' + lessons.controls[3])
 const approved = await json('web/reed/editions.json')
 const ready = await readdir(file('web/prompts/words/'))
 export const languages = {}
@@ -41,7 +30,7 @@ for (const tag of Object.keys(approved)) {
 }
 
 assert.equal(ready.filter((k) => k.endsWith('.json')).length, Object.keys(languages).length)
-const base = directory.map(([, id, group, still, label], i) => {
+const base = directory.map(([id, [group, still, label]], i) => {
   assert.equal(group, slots[Math.floor(i / 6)])
   assert.match(id, /^[a-z][a-z0-9-]*$/)
   const [, , , prompt, href] = lessons[id]

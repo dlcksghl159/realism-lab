@@ -25,7 +25,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1.000&nbsp;Forschungsnotizen</a>
 </p>
 
-**Realism Lab** ist ein freier Skill, mit dem dein Programmieragent **Grafik, Steuerung und Bedienung** deines 2D- oder 3D-Spiels verbessern kann. Regeln und Bildsprache bestimmst du. Verschwindet bei einer schnellen Drehung der Landeplatz aus dem Blick? Reagiert eine Taste zu spät? Spiele den Moment erneut durch und ändere jeweils nur ein Detail.
+[**Realism Lab**](https://dlcksghl159.github.io/realism-lab/index.de.html) ist ein freier Skill, mit dem dein Programmieragent **Grafik, Steuerung und Bedienung** deines 2D- oder 3D-Spiels verbessern kann. Regeln und Bildsprache bestimmst du. Verschwindet bei einer schnellen Drehung der Landeplatz aus dem Blick? Reagiert eine Taste zu spät? Spiele den Moment erneut durch und ändere jeweils nur ein Detail.
 
 **Welches Bild gehört in die Kamera?** [Drück kurz vor dem Blinzeln des Eisvogels ab](https://dlcksghl159.github.io/realism-lab/reed/index.de.html). Wir haben das zuletzt fertig gerenderte Bild mit dem nächsten verglichen. Bei [42 von 54 bewusst schwierigen Bildpaaren](../../studies/reed/shutter.md) fiel die Bewertung des Fotos unterschiedlich aus. Daraus lässt sich keine Fehlerquote für eine normale Partie ableiten.
 
@@ -95,6 +95,8 @@ Pose, Licht und Kamera bleiben gleich. Zuerst zeigt ein neutrales Material die F
 **Wo bleiben die Diagonalen?** Öffne [Stick Check](https://dlcksghl159.github.io/realism-lab/look/) und wähle **Compare fine aim**. Bei einer kleinen Kreisbewegung des Sticks fielen mit getrennten Totzonen für beide Achsen 12 von 360 Richtungen weg. Eine kreisförmige Totzone ließ alle Richtungen durch. Zweimal angewandt blockierte sie alle. [Test wiederholen](../../studies/look/).
 
 [**Verschiebe die Zeitleiste**](https://dlcksghl159.github.io/realism-lab/hud/#de), bis du siehst, wo die Füße den Ast berühren. Bleibt im anderen Bild auch die Flügelspitze sichtbar? Du kannst [zwei Layouts auf eigenen Screenshots vergleichen](../../studies/hud/) und das Ergebnis als Bild speichern. [Vergleich ansehen · 20 s](https://dlcksghl159.github.io/realism-lab/hud/hud.de.mp4)
+
+[Vergrößere den Text auf 200 %](https://dlcksghl159.github.io/realism-lab/cover/#de/200/eye). Wo würdest du die drei Tasten platzieren, damit das Auge des Vogels sichtbar bleibt?
 
 Öffne die mitgelieferten HTML-Dateien [Stick Check](../../skills/realism-lab/scripts/stick.html), [HUD Check](../../skills/realism-lab/scripts/hud.html) und [Frame Check](../../skills/realism-lab/scripts/frame.html) direkt im Browser. Alle drei funktionieren offline. Eingabedaten und Screenshots bleiben im Tab. Die Spiele, Filme und Modelle sind separat erhältlich.
 

@@ -114,6 +114,17 @@ class Editions(unittest.TestCase):
                         )
                 suffix = "" if tag == "en" else f".{tag}"
                 body = links(page.split("</p>", 1)[1])
+                index = links((ROOT / "i18n/README.md").read_text(encoding="utf8"))
+                landing = SITE + (f"index{suffix}.html" if suffix else "")
+                preview = SITE + f"cover/#{tag}/200/eye"
+                for target in (landing, preview):
+                    self.assertEqual(body.count(target), 1)
+                    self.assertEqual(index.count(target), 1)
+                start = (ROOT / "docs" / f"index{suffix}.html").read_text(encoding="utf8")
+                self.assertIn(f'<html lang="{tag}">', start)
+                self.assertIn(f'href="cover/#{tag}/200/eye"', start)
+                body = [SITE if href == landing else href for href in body]
+                body = [SITE + "cover/" if href == preview else href for href in body]
                 folder = SITE + "reed/"
                 filename = f"index{suffix}.html"
                 game = folder + (filename if suffix else "")

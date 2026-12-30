@@ -25,7 +25,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/library/">研&#8288;究&#8288;ノ&#8288;ー&#8288;ト&nbsp;1,000&nbsp;件</a>
 </p>
 
-**Realism Lab** は、コーディングエージェントと一緒に、2D・3D ゲームの**画づくり、操作感、UI と UX**を磨くためのスキルです。ルールや作風はそのままに、着地点が見えなくなる瞬間や、ボタンを押しても反応が遅れる場面を再現し、ひとつずつ変更を試します。
+[**Realism Lab**](https://dlcksghl159.github.io/realism-lab/index.ja.html) は、コーディングエージェントと一緒に、2D・3D ゲームの**画づくり、操作感、UI と UX**を磨くためのスキルです。ルールや作風はそのままに、着地点が見えなくなる瞬間や、ボタンを押しても反応が遅れる場面を再現し、ひとつずつ変更を試します。
 
 **シャッターを切ると、どの瞬間が写るでしょうか。** [カワセミがまばたきする直前を狙ってみてください](https://dlcksghl159.github.io/realism-lab/reed/index.ja.html)。最後に描画を終えた画面を保存する場合と、次の描画を待つ場合を比べました。差が出やすい場面を選んだところ、[54 組のうち 42 組で写真の判定が変わりました](../../studies/reed/shutter.md)。通常のプレイでこの頻度で起きるという意味ではありません。
 
@@ -95,6 +95,8 @@ $realism-lab 急に方向を変えると、次の屋根が画面から消えま�
 **斜め入力はどこへ？** [Stick Check](https://dlcksghl159.github.io/realism-lab/look/) で **Compare fine aim** を選びます。スティックで小さな円を描くテストでは、軸ごとにデッドゾーンを設けると 360 方向のうち 12 方向が無反応になりました。円形のデッドゾーンを 1 回適用すると全方向で反応し、2 回適用すると全方向で反応がなくなりました。[同じテストを試す](../../studies/look/)
 
 [**タイムバーを動かしてみましょう。**](https://dlcksghl159.github.io/realism-lab/hud/#ja) 足が枝に触れるところが見えたら、同じ配置で翼の先も見えるか確認します。[自分のゲーム画面で二つの配置を比べ](../../studies/hud/)、画像に保存できます。 [20 秒で比較を見る](https://dlcksghl159.github.io/realism-lab/hud/hud.ja.mp4)
+
+[文字を200%に拡大してみましょう。](https://dlcksghl159.github.io/realism-lab/cover/#ja/200/eye)3つのボタンをどこに置けば、鳥の目が見えますか？
 
 同梱の [Stick Check](../../skills/realism-lab/scripts/stick.html)、[HUD Check](../../skills/realism-lab/scripts/hud.html) と [Frame Check](../../skills/realism-lab/scripts/frame.html) は HTML ファイルを開くだけでオフラインで使えます。入力記録やスクリーンショットはタブ内で処理します。ゲーム、映像、モデルは別途公開しています。
 

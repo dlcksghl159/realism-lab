@@ -25,7 +25,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1.000&nbsp;notas&nbsp;de&nbsp;pesquisa</a>
 </p>
 
-**Realism Lab** é uma skill de código aberto que ajuda seu agente de programação a aprimorar **os gráficos, os controles e a experiência de quem joga** em projetos 2D e 3D. Você define as regras e o estilo visual. Se o ponto de aterrissagem some numa curva ou um botão demora a responder, reproduza esse momento e teste uma mudança por vez.
+[**Realism Lab**](https://dlcksghl159.github.io/realism-lab/index.pt-BR.html) é uma skill de código aberto que ajuda seu agente de programação a aprimorar **os gráficos, os controles e a experiência de quem joga** em projetos 2D e 3D. Você define as regras e o estilo visual. Se o ponto de aterrissagem some numa curva ou um botão demora a responder, reproduza esse momento e teste uma mudança por vez.
 
 **Que imagem a câmera deve salvar?** [Tire uma foto pouco antes de o martim-pescador piscar](https://dlcksghl159.github.io/realism-lab/reed/index.pt-BR.html). Comparamos o último quadro que o jogo terminou de desenhar com o quadro seguinte. A avaliação da foto mudou em [42 dos 54 pares escolhidos pela dificuldade](../../studies/reed/shutter.md). Essa proporção não indica com que frequência o problema acontece numa partida comum.
 
@@ -95,6 +95,8 @@ Mantivemos a pose, a luz e a câmera fixas. Primeiro, usamos um material neutro 
 **Cadê as diagonais?** Abra o [Stick Check](https://dlcksghl159.github.io/realism-lab/look/) e selecione **Compare fine aim**. Ao simular um círculo pequeno com o analógico, uma zona morta por eixo anulou 12 das 360 direções. Uma zona morta circular manteve todas as direções. Quando aplicada duas vezes, anulou todas. [Repetir o teste](../../studies/look/).
 
 [**Mova a barra de tempo**](https://dlcksghl159.github.io/realism-lab/hud/#pt-BR) até ver onde os pés tocam o galho. Mude de quadro. A ponta da asa também ficou visível? Você pode [comparar dois layouts nas suas capturas](../../studies/hud/) e salvar o resultado. [Veja a comparação · 20 s](https://dlcksghl159.github.io/realism-lab/hud/hud.pt-BR.mp4)
+
+[Aumente o texto para 200%](https://dlcksghl159.github.io/realism-lab/cover/#pt-BR/200/eye). Onde você colocaria os três botões para deixar o olho da ave à vista?
 
 Abra os arquivos HTML do [Stick Check](../../skills/realism-lab/scripts/stick.html), do [HUD Check](../../skills/realism-lab/scripts/hud.html) e do [Frame Check](../../skills/realism-lab/scripts/frame.html) incluídos na skill. Eles funcionam sem internet e processam os registros dos controles e as capturas de tela na própria aba. Os jogos, vídeos e modelos são distribuídos separadamente.
 

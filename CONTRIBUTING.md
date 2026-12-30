@@ -23,6 +23,8 @@ node web/reed/jacket.mjs print .local/ko .local/ko-frames --lang=ko
 python -m unittest discover -s tests -p "test_editions.py"
 ```
 
+For the [homepage and the live cover comparison](web/home/), add short button labels, a first check for each example and the comparison copy. Keep the 90 IDs unchanged. Run `npm run build:home` before `npm run test:home` against the local server. Test the longest label at 200% text size.
+
 Review both `realism-lab.jpg` and `cover.webp` at narrow width. Keep a static fallback. Publish the two files alongside the translation. Technical links and the installed skill stay shared across editions. For the localized film, supply the same keys as the [English catalog](web/reed/words/en.json) and ten short sound descriptions under `sounds`. The [Korean catalog](web/reed/words/ko.json) shows the structure. Run `node web/build-reed.mjs` and open the new page with scripts both enabled and disabled. Check fast switches, text zoom and the original cue timing.
 
 For the [playable camera](studies/reed/field/), edit the [field catalog](web/reed/field/) in that language. Keep action keys, slot names like `{title}` and bracketed button tokens intact. Keep the [old English text](web/reed/legacy.json) intact as lookup keys for older journals. Rebuild the [type subsets](tools/reading_type.py) when adding characters. Run `npm run build:reed` and `npm run test:camera` with the local server running. Try a shot, change languages with `L`, open the journal and export a sheet. Check the eye and feet with the time controls open. Please note which screens you read and whether you tested on a device.

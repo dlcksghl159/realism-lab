@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#10110f">
+<meta name="description" content="Compare two layouts of the same 320 px page. Change text size, select the eye, crown or bill and measure how much a control covers.">
+<meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/reed/stills/realism-lab.jpg">
+<link rel="icon" href="../mark.svg">
+<title>Can you see the eye? · Realism Lab</title>
+<style>@font-face {
+  font-family: I;
+  src: url(../fonts/instrument.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Book;
+  src: url(../fonts/lab-display.woff2);
+  font-weight: 590;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    500 100%/1.5 I,
+    Home,
+    system-ui,
+    sans-serif;
+  --bg: #10110f;
+  --paper: #f9f6ea;
+  --accent: #ffbb51;
+  --fade: #c2c4b9;
+  --line: #393b36;
+  background: var(--bg);
+  color: var(--paper);
+  color-scheme: dark;
+}
+html:lang(ko) {
+  word-break: keep-all;
+}
+body {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+a,
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+input[type='range'] {
+  touch-action: pan-y;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+h1,
+h2,
+p,
+button,
+fieldset,
+legend,
+figure {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  background: none;
+}
+a {
+  text-decoration: none;
+}
+a:hover {
+  color: var(--accent);
+}
+svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  flex: none;
+}
+.sr {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+header,
+main,
+noscript {
+  display: flex;
+  margin-inline: auto;
+  width: min(1180px, 100% - clamp(32px, 8vw, 112px));
+}
+header {
+  align-items: center;
+  justify-content: space-between;
+  min-height: 78px;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-block: 10px;
+}
+.logo,
+.language,
+.slug,
+.value,
+.points,
+#visibility,
+.scale-steps,
+h2,
+.reading,
+.selection {
+  display: flex;
+  align-items: center;
+}
+.logo {
+  gap: 8px;
+  font-weight: 730;
+  letter-spacing: -0.045em;
+  font-size: 1.4rem;
+}
+.language {
+  gap: 5px;
+  font-size: 0.973rem;
+  max-width: 100%;
+}
+select {
+  background: var(--bg);
+  border: 0;
+  min-height: 44px;
+  max-width: calc(100% - 25px);
+  padding-inline: 3px 5px;
+}
+main {
+  display: grid;
+  grid-template-areas: 'lead pair' 'controls pair' 'extras pair' 'notes pair';
+  grid-template-columns: minmax(0, 1fr) minmax(664px, 1.55fr);
+  align-items: start;
+  align-content: center;
+  column-gap: clamp(34px, 5vw, 80px);
+  min-height: calc(100svh - 92px);
+  padding-block: clamp(36px, 5vw, 80px);
+}
+.lead {
+  grid-area: lead;
+}
+.slug {
+  font-size: 0.8rem;
+  font-weight: 680;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  color: var(--fade);
+  gap: 10px;
+}
+.slug i {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  flex: none;
+}
+h1 {
+  font:
+    590 clamp(3.1rem, 5.25vw, 5rem)/0.994 Book,
+    Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  margin-block: 18px;
+  text-wrap: balance;
+}
+:lang(ko) h1,
+:lang(ja) h1,
+:lang(zh) h1 {
+  font:
+    670 clamp(2.5rem, 4.4vw, 3.8rem)/1.13 I,
+    Home,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+#intro {
+  font-size: 1.13rem;
+  letter-spacing: -0.01em;
+  color: #e3e5dc;
+  line-height: 1.56;
+  text-wrap: pretty;
+  max-width: 46ch;
+}
+.controls {
+  grid-area: controls;
+  margin-top: 24px;
+}
+.extras {
+  grid-area: extras;
+  margin-bottom: 22px;
+}
+.selection strong {
+  display: block;
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.selection button[data-state='clear'] strong {
+  color: #75e1bb;
+}
+.selection button:is([data-state='hidden'], [data-state='touch']) strong {
+  color: #ffab80;
+}
+.selection [aria-pressed='true'][data-state='clear'] strong {
+  color: #17634f;
+}
+.selection [aria-pressed='true']:is([data-state='hidden'], [data-state='touch']) strong {
+  color: #993d19;
+}
+.value {
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.value label,
+legend {
+  font-weight: 620;
+  font-size: 1.02rem;
+}
+#amount {
+  font-size: 1.54rem;
+  font-weight: 670;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+#size {
+  display: block;
+  width: 100%;
+  accent-color: var(--accent);
+  margin: 0;
+  height: 38px;
+}
+.scale-steps {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.scale-steps button {
+  min-height: 36px;
+  min-width: 44px;
+  color: var(--fade);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.scale-steps [aria-pressed='true'] {
+  color: var(--accent);
+  font-weight: 690;
+}
+fieldset {
+  min-width: 0;
+  margin-block: 17px 10px;
+}
+.points,
+.selection {
+  gap: 4px;
+  border: 1px solid var(--line);
+  padding: 4px;
+  border-radius: 14px;
+  background: #1a1c18;
+  margin-top: 10px;
+  align-items: stretch;
+}
+.points button,
+.selection button {
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 7px 6px;
+  flex: 1;
+  line-height: 1.28;
+  min-width: 0;
+  font-weight: 640;
+  overflow-wrap: anywhere;
+}
+:is(.points, .selection) [aria-pressed='true'] {
+  color: #11140e;
+  background: var(--paper);
+}
+#visibility {
+  width: fit-content;
+  min-height: 44px;
+  gap: 10px;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+#outlines {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+  flex: none;
+}
+#pair {
+  grid-area: pair;
+  align-self: center;
+  /* Two 320 px frames, four borders and a 20 px gutter keep both pixel grids aligned. */
+  max-width: 664px;
+  width: 100%;
+  justify-self: center;
+}
+#pair[aria-busy='true'] .shot,
+#pair[aria-busy='true'] .reading {
+  opacity: 0.25;
+}
+.panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+article {
+  position: relative;
+  background: #10110f;
+  border: 1px solid #42463d;
+  border-radius: 18px;
+  display: flex;
+  flex-flow: column;
+  align-items: stretch;
+  min-width: 0;
+  overflow: hidden;
+  --signal: #e5e7dd;
+}
+article[data-state='clear'] {
+  --signal: #75e1bb;
+}
+article[data-state='hidden'],
+article[data-state='touch'] {
+  --signal: #ffab80;
+}
+h2 {
+  gap: 12px;
+  line-height: 1.2;
+  font-size: 1.04rem;
+  font-weight: 660;
+  letter-spacing: -0.018em;
+  min-height: 65px;
+  padding: 12px 15px;
+}
+h2 b {
+  font-size: 0.91rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #63675e;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+.shot {
+  position: relative;
+  height: var(--height, 410px);
+  width: 100%;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+}
+.shot iframe,
+.shot .marks {
+  background: transparent;
+  display: block;
+  border: none;
+  position: absolute;
+  inset: 0 auto auto 50%;
+  width: 320px;
+  height: 844px;
+  transform: translateX(-50%) scale(var(--scale, 1));
+  transform-origin: top center;
+  pointer-events: none;
+}
+.marks {
+  stroke: var(--signal);
+  stroke-width: 2.3;
+  overflow: visible;
+}
+.marks .shadow {
+  stroke: #050805;
+  stroke-width: 4.6;
+  opacity: 0.83;
+}
+.marks rect {
+  stroke-dasharray: 5 4;
+}
+.marks .guide {
+  stroke: var(--signal);
+}
+#pair.unmarked .marks {
+  visibility: hidden;
+}
+.reading {
+  margin-top: auto;
+  gap: 4px 8px;
+  justify-content: space-between;
+  padding: 14px 18px;
+  min-height: 75px;
+  color: var(--signal);
+  flex-wrap: wrap;
+}
+.reading span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.97rem;
+  font-weight: 620;
+}
+.reading span:before {
+  content: '';
+  flex: none;
+  background: var(--signal);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.reading strong {
+  font-size: 1.67rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  font-weight: 640;
+  letter-spacing: -0.025em;
+}
+#compare {
+  text-align: center;
+  font-size: 0.94rem;
+  color: var(--fade);
+  margin: 18px auto 0;
+  text-wrap: balance;
+}
+aside {
+  grid-area: notes;
+  font-size: 0.95rem;
+  color: var(--fade);
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+}
+aside p + p {
+  margin-top: 9px;
+}
+.links {
+  display: flex;
+  gap: 2px 22px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+  color: var(--accent);
+  font-weight: 640;
+}
+.links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+}
+.links a:hover,
+button:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#failure {
+  text-align: center;
+  margin-top: 1rem;
+  color: var(--paper);
+}
+#retry {
+  color: var(--accent);
+  min-height: 44px;
+}
+@media (max-width: 1150px) {
+  header,
+  main {
+    width: min(840px, 100% - 54px);
+  }
+  main {
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-areas: 'lead controls' 'lead extras' 'pair pair' 'notes notes';
+    gap: 0 34px;
+    padding-block: 34px;
+  }
+  .controls,
+  .extras {
+    margin: 0;
+  }
+  #pair {
+    margin-block: 26px;
+  }
+  h1 {
+    font-size: clamp(2.9rem, 6.5vw, 4rem);
+  }
+  #intro {
+    font-size: 1.05rem;
+  }
+  fieldset {
+    margin-top: 6px;
+  }
+  aside {
+    columns: auto;
+    max-width: 73ch;
+  }
+  aside p + p {
+    margin-top: 6px;
+  }
+}
+@media (max-width: 820px) {
+  main,
+  header {
+    width: min(740px, 100% - 30px);
+  }
+  h2 {
+    min-height: 50px;
+  }
+}
+@media (min-width: 701px) {
+  @supports (grid-template-rows: subgrid) {
+    .panels {
+      grid-template-rows: auto auto auto;
+    }
+    article {
+      display: grid;
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+}
+@media (max-width: 700px) {
+  main,
+  header {
+    width: min(490px, 100% - 32px);
+  }
+  header {
+    min-height: 60px;
+    padding-block: 6px;
+  }
+  .logo {
+    font-size: 1.16rem;
+    gap: 6px;
+  }
+  .logo img {
+    width: 25px;
+    height: 25px;
+  }
+  .language {
+    font-size: 0.9rem;
+    gap: 2px;
+  }
+  select {
+    max-width: calc(100% - 22px);
+  }
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'lead' 'controls' 'pair' 'extras' 'notes';
+    gap: 13px;
+    padding-block: 24px 42px;
+  }
+  h1,
+  :lang(zh) h1,
+  :lang(ja) h1,
+  :lang(ko) h1 {
+    font-size: clamp(2.15rem, 8vw, 3.1rem);
+    margin: 9px 0 10px;
+  }
+  #intro {
+    font-size: 1rem;
+    line-height: 1.48;
+  }
+  .value label,
+  legend {
+    font-size: 0.972rem;
+  }
+  .value #amount {
+    font-size: 1.25rem;
+  }
+  fieldset {
+    margin-top: 5px;
+    margin-bottom: 0;
+  }
+  .points {
+    margin-top: 6px;
+  }
+  .points button,
+  .selection button {
+    font-size: 0.938rem;
+  }
+  .selection:not([hidden]) {
+    display: flex;
+    margin: 0 0 9px;
+  }
+  .selection span {
+    margin-left: 3px;
+  }
+  .selection button {
+    font-size: 0.87rem;
+  }
+  #pair {
+    margin: 0;
+  }
+  .reading {
+    display: none;
+  }
+  .panels {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  article {
+    grid-area: 1/1;
+    max-width: 388px;
+    width: 100%;
+    margin: auto;
+  }
+  #pair[data-view='a'] #panel-b,
+  #pair[data-view='b'] #panel-a {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  #pair h2 {
+    display: none;
+  }
+  #compare {
+    margin-top: 12px;
+  }
+  .slug {
+    font-size: 0.74rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .points button,
+  .selection button {
+    transition:
+      background 0.15s,
+      color 0.15s;
+  }
+}
+</style>
+<style id="type"></style>
+</head>
+<body>
+<header>
+  <a id="home" class="logo" href="../"><img src="../mark.svg" width="32" height="32" alt="">Realism Lab</a>
+  <label class="language">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>
+    <span class="sr" data-key="language"></span>
+    <select id="language"><option lang="en" value="en">English</option><option lang="ko" value="ko">한국어</option><option lang="ja" value="ja">日本語</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="es" value="es">Español</option><option lang="pt-BR" value="pt-BR">Português (Brasil)</option><option lang="de" value="de">Deutsch</option><option lang="fr" value="fr">Français</option></select>
+  </label>
+</header>
+<main>
+  <div class="lead">
+    <p class="slug"><i></i><span data-key="meter"></span></p>
+    <h1 data-key="title">Can you see the eye?</h1>
+    <p id="intro" data-key="intro"></p>
+  </div>
+  <div class="controls">
+    <div class="value"><label for="size" data-key="zoom"></label><output for="size" id="amount" aria-live="off">200%</output></div>
+    <input type="range" min="100" max="200" value="200" step="1" id="size" dir="ltr">
+    <div class="scale-steps">
+      <button data-size="100" aria-pressed="false">100%</button>
+      <button data-size="133" aria-pressed="false">133%</button>
+      <button data-size="200" aria-pressed="true">200%</button>
+    </div>
+  </div>
+  <section id="pair" aria-busy="true" data-view="a">
+    <div class="selection" hidden>
+      <button data-view="a" aria-pressed="true">A <span data-key="prior"></span><strong></strong></button>
+      <button data-view="b" aria-pressed="false">B <span data-key="revised"></span><strong></strong></button>
+    </div>
+    <div class="panels">
+      <article id="panel-a">
+    <h2><b>A</b><span data-key="prior"></span></h2>
+    <div class="shot" aria-hidden="true">
+      <iframe width="320" height="844" tabindex="-1" sandbox="allow-same-origin"></iframe>
+      <svg class="marks" aria-hidden="true">
+        <rect class="shadow"/><rect class="guide"/>
+        <circle class="shadow"/><circle class="guide"/>
+      </svg>
+    </div>
+    <div class="reading"><span></span><strong>…</strong></div>
+  </article><article id="panel-b">
+    <h2><b>B</b><span data-key="revised"></span></h2>
+    <div class="shot" aria-hidden="true">
+      <iframe width="320" height="844" tabindex="-1" sandbox="allow-same-origin"></iframe>
+      <svg class="marks" aria-hidden="true">
+        <rect class="shadow"/><rect class="guide"/>
+        <circle class="shadow"/><circle class="guide"/>
+      </svg>
+    </div>
+    <div class="reading"><span></span><strong>…</strong></div>
+  </article>
+    </div>
+    <p id="compare" data-key="change"></p>
+    <p id="results" class="sr" aria-live="polite" aria-atomic="true"></p>
+    <div id="failure" role="alert" hidden>
+      <p data-key="error"></p><button type="button" data-key="retry" id="retry"></button>
+    </div>
+  </section>
+  <div class="extras">
+    <fieldset>
+      <legend data-key="point"></legend>
+      <div class="points">
+        <button data-key="eye" data-point="eye" aria-pressed="true"></button>
+        <button data-key="crown" data-point="crown" aria-pressed="false"></button>
+        <button data-key="tip" data-point="tip" aria-pressed="false"></button>
+      </div>
+    </fieldset>
+    <label id="visibility"><input id="outlines" type="checkbox" checked><span data-key="show"></span></label>
+  </div>
+  <aside>
+    <p data-key="explain" id="explain"></p>
+    <p data-key="limitation"></p>
+    <div class="links">
+      <a id="method" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/cover"><span data-key="method">How we measured</span> ↗</a>
+      <a id="hud" href="../hud/"><span data-key="own">Test your game</span> ↗</a>
+    </div>
+  </aside>
+</main>
+<noscript><p><a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/cover">View both layouts and the measurements on GitHub</a></p></noscript>
+<script id="data" type="application/json">{"rules":["@font-face {\n  font-family: I;\n  src: url(../fonts/instrument.woff2);\n  font-weight: 100 900;\n  font-display: swap;\n}\n@font-face {\n  font-family: LabDisplay;\n  font-weight: 590;\n  src: url(../fonts/lab-display.woff2);\n  font-display: swap;\n}\n:root {\n  color-scheme: dark;\n  --bg: #10110f;\n  --line: #383935;\n  --paper: #faf7ef;\n  --ink: #181913;\n  --orange: #ffb443;\n  --muted: #bbbcb4;\n  --gutter: max(5.3vw, 24px);\n  font:\n    500 100%/1.46 I,\n    sans-serif;\n  color: var(--paper);\n  background: var(--bg);\n}\n* {\n  box-sizing: border-box;\n}\nbody,\nh1,\nh2,\nh3,\np {\n  margin: 0;\n}\na,\nbutton {\n  font: inherit;\n  color: inherit;\n  text-decoration: none;\n  cursor: pointer;\n  touch-action: manipulation;\n  background: none;\n  border: 0;\n  padding: 0;\n}\n:focus-visible {\n  outline: 3px solid #ffe099;\n  outline-offset: 5px;\n}\nbutton:disabled {\n  cursor: wait;\n}\nsvg {\n  width: 20px;\n  height: 20px;\n  stroke: currentColor;\n  fill: none;\n  stroke-width: 1.9;\n  stroke-linejoin: round;\n  stroke-linecap: round;\n  flex: none;\n}\n.defs,\n.sr {\n  position: absolute;\n  clip-path: inset(50%);\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  white-space: nowrap;\n}\n.skip {\n  position: fixed;\n  z-index: 9;\n  top: 16px;\n  left: 16px;\n  padding: 12px;\n  background: var(--paper);\n  color: var(--ink);\n  transform: translateY(-175%);\n}\n.skip:focus {\n  transform: none;\n}\n.frame {\n  width: min(100% - 2 * var(--gutter), 1536px);\n  margin-inline: auto;\n}\nheader,\nfooter,\n.wordmark,\nnav,\n.links,\n.links a,\n.install,\n.row,\n.btn,\n.watch,\n.switch,\n.switch div,\n.eyebrow,\n.text-link,\n.label,\n.section-title,\n.directory button,\n.recipe-title,\n.snippet button,\ndialog div {\n  display: flex;\n  align-items: center;\n}\nheader {\n  height: 81px;\n  justify-content: space-between;\n  gap: 24px;\n}\n.wordmark {\n  font-weight: 720;\n  letter-spacing: -0.045em;\n  font-size: 1.625rem;\n  gap: 10px;\n  line-height: 1;\n  white-space: nowrap;\n}\nnav,\n.links {\n  font-size: 1rem;\n  font-weight: 570;\n  gap: clamp(16px, 2.45vw, 46px);\n}\nnav {\n  color: #dbdcd6;\n}\n.links {\n  gap: 26px;\n}\n.links a {\n  gap: 8px;\n}\n.git svg {\n  height: 23px;\n  width: 23px;\n}\n.install,\n.btn {\n  border-radius: 9px;\n  justify-content: center;\n  white-space: nowrap;\n  font-weight: 680;\n  letter-spacing: -0.015em;\n}\n.install {\n  padding: 11px 17px 11px 20px;\n  background: var(--paper);\n  color: var(--ink);\n}\n.install svg {\n  width: 17px;\n  height: 17px;\n}\n#showcase {\n  position: relative;\n  background: #0c0e0c;\n  isolation: isolate;\n  border-block: 1px solid #ffffff14;\n}\n.room,\n.room img,\n.room:after {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n.room {\n  z-index: -1;\n  overflow: hidden;\n  max-width: 2300px;\n  margin: auto;\n}\n.room img {\n  object-fit: cover;\n  object-position: 51% 45%;\n}\n.room:after {\n  content: '';\n  background:\n    linear-gradient(90deg, #061813fa, #061914e6 21%, #061913b3 34%, #06191461 44%, transparent 56%),\n    linear-gradient(0deg, #0b0d0bf3 0, transparent 26%);\n}\n#paint,\n#basic {\n  opacity: 0;\n}\n[data-mode='paint'] #paint,\n[data-mode='basic'] #basic {\n  opacity: 1;\n}\n.stage {\n  width: min(100% - 2 * var(--gutter), 1990px);\n  min-height: clamp(556px, 44vw, 982px);\n  padding-block: clamp(58px, 5.25vw, 109px) clamp(75px, 6.15vw, 130px);\n  display: flex;\n  align-items: center;\n  position: relative;\n}\n.headline {\n  width: 53%;\n}\n.eyebrow,\n.label,\n.recipe-title {\n  font-weight: 680;\n  text-transform: uppercase;\n  font-size: 0.8125rem;\n  letter-spacing: 0.115em;\n  gap: 12px;\n}\n.eyebrow {\n  color: #fff5e4;\n}\n.eyebrow i {\n  display: inline-block;\n  width: 9px;\n  height: 9px;\n  border-radius: 50%;\n  background: var(--orange);\n}\n:where(.headline) h1 {\n  font:\n    590 clamp(4.0625rem, 6.41vw, 8.1875rem) / 0.975 LabDisplay,\n    serif;\n  letter-spacing: -0.027em;\n  word-spacing: 0.036em;\n  margin: 24px 0 25px -0.03em;\n  text-shadow: 0 3px 14px #05181282;\n}\nh1 em {\n  color: var(--orange);\n  font-style: normal;\n}\n.intro {\n  font-size: clamp(1.125rem, 1.4vw, 1.5625rem);\n  color: #f6f2e9;\n  max-width: 21.4em;\n  line-height: 1.43;\n  text-shadow: 0 2px 5px #090a07;\n  letter-spacing: -0.0125em;\n}\n.row {\n  margin-top: 37px;\n  gap: clamp(20px, 2.1vw, 38px);\n}\n.primary {\n  background: var(--orange);\n  color: #170f08;\n  gap: 11px;\n  padding: 17px 24px;\n  font-size: 1.125rem;\n}\n.primary svg {\n  width: 19px;\n  height: 19px;\n}\n.watch {\n  font-weight: 630;\n  gap: 10px;\n  text-shadow: 0 2px 3px #120c0a;\n  white-space: nowrap;\n}\n.watch span {\n  padding-block: 10px 6px;\n  border-bottom: 1px solid #fffbefa8;\n}\n.watch small {\n  font-size: 0.8125rem;\n  color: #faf3e8;\n  letter-spacing: 0.02em;\n  font-variant-numeric: tabular-nums;\n}\n.switch {\n  position: absolute;\n  right: 0;\n  bottom: 32px;\n  gap: 14px;\n  color: #fff9f0;\n  font-weight: 600;\n  font-size: 0.9375rem;\n  text-shadow: 0 1px 3px #111;\n}\n.switch .inspect {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  min-height: 40px;\n}\n.switch .inspect:hover {\n  text-decoration: underline;\n  text-underline-offset: 4px;\n}\n.switch .inspect svg {\n  width: 16px;\n  height: 16px;\n}\n.switch div {\n  background: #111310d9;\n  border: 1px solid #fff4;\n  border-radius: 50px;\n  padding: 4px;\n  font-size: 0.875rem;\n}\n.switch button {\n  height: 36px;\n  padding: 0 20px;\n  color: var(--paper);\n  border-radius: 50px;\n}\n.switch button[aria-pressed='true'] {\n  color: #161710;\n  background: var(--paper);\n  font-weight: 660;\n}\n.block {\n  border-bottom: 1px solid var(--line);\n  padding-block: clamp(65px, 7vw, 123px);\n}\n.label {\n  font-size: 0.8125rem;\n  color: var(--muted);\n}\n.label b {\n  color: var(--orange);\n  font-weight: 650;\n  letter-spacing: 0.03em;\n}\n.label b:after {\n  content: '/';\n  margin-left: 12px;\n  color: #64645d;\n}\n.section-title {\n  justify-content: space-between;\n  gap: 24px;\n  margin: 19px 0 42px;\n}\nh2 {\n  font-size: clamp(2.6875rem, 4.3vw, 4.9375rem);\n  letter-spacing: -0.057em;\n  font-weight: 625;\n  line-height: 1.02;\n}\n.section-title p,\n.cases p,\n#answer,\n#install p {\n  color: var(--muted);\n  font-size: clamp(1.0625rem, 1.28vw, 1.3125rem);\n  line-height: 1.5;\n  letter-spacing: -0.01em;\n}\n.section-title p {\n  align-self: flex-end;\n  padding-bottom: 4px;\n}\n.guide-body {\n  display: grid;\n  grid-template-columns: 0.85fr 1.25fr;\n  gap: clamp(48px, 6vw, 120px);\n}\n.lesson-choices {\n  display: flex;\n  flex-direction: column;\n  align-items: stretch;\n  min-width: 0;\n}\n.topics {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0 clamp(14px, 1.4vw, 26px);\n  border-bottom: 1px solid var(--line);\n}\n.topics button {\n  font-weight: 610;\n  font-size: clamp(0.875rem, 1.08vw, 1.1875rem);\n  color: var(--muted);\n  min-height: 46px;\n  border-bottom: 2px solid transparent;\n  letter-spacing: -0.02em;\n}\n.topics button[aria-pressed='true'] {\n  color: var(--paper);\n  border-color: var(--orange);\n}\n#lesson-frame {\n  position: absolute;\n  inset: 0;\n  z-index: -2;\n  margin-top: 0;\n  width: 100%;\n  object-fit: cover;\n  height: 100%;\n  border-radius: 8px;\n}\n.directory [hidden] {\n  display: none;\n}\n.directory {\n  display: grid;\n  grid-auto-rows: minmax(51px, auto);\n}\n.directory button {\n  justify-content: space-between;\n  gap: 14px;\n  padding: 14px 0;\n  border-bottom: 1px solid var(--line);\n  font-weight: 540;\n  font-size: clamp(1.1875rem, 1.5vw, 1.6875rem);\n  text-align: left;\n  letter-spacing: -0.025em;\n}\n.directory svg {\n  opacity: 0.35;\n}\n.directory button[aria-pressed='true'] {\n  color: var(--orange);\n}\n.directory button[aria-pressed='true'] svg {\n  opacity: 1;\n}\n#recipe {\n  padding: clamp(26px, 3vw, 56px);\n  background: #1c1e1a;\n  border: 1px solid #3c3d36;\n  border-radius: 14px;\n  display: flex;\n  align-items: flex-start;\n  flex-direction: column;\n}\n.recipe-title {\n  justify-content: space-between;\n  width: 100%;\n  font-size: 0.75rem;\n  letter-spacing: 0.1em;\n  color: var(--muted);\n}\n#chapter {\n  color: #ffc571;\n}\nh3 {\n  font-size: clamp(1.5rem, 2.5vw, 2.625rem);\n  letter-spacing: -0.036em;\n  font-weight: 610;\n  line-height: 1.15;\n}\n#question {\n  margin: 25px 0 13px;\n  text-wrap: balance;\n}\n.snippet {\n  border: 1px solid #3c3d36;\n  background: #10110f;\n  padding: 18px 22px;\n  margin: 24px 0;\n  border-radius: 9px;\n  width: 100%;\n}\n.snippet p,\ncode {\n  font:\n    500 0.875rem/1.6 ui-monospace,\n    Consolas,\n    monospace;\n  overflow-wrap: anywhere;\n  color: #f4efe1;\n}\n.snippet button {\n  gap: 8px;\n  font-size: 0.9375rem;\n  color: #ffc571;\n  margin-top: 14px;\n  font-weight: 620;\n  min-height: 32px;\n}\n.snippet svg {\n  width: 16px;\n  height: 16px;\n}\n.text-link {\n  font-weight: 620;\n  gap: 10px;\n  min-height: 36px;\n}\n.text-link svg,\nfooter svg {\n  width: 17px;\n  height: 17px;\n}\n#more {\n  width: 100%;\n  margin-top: auto;\n  position: relative;\n  isolation: isolate;\n  border-radius: 9px;\n  overflow: hidden;\n  padding: 18px 21px;\n  min-height: clamp(128px, 10.6vw, 209px);\n  align-items: flex-end;\n  justify-content: space-between;\n  background: #10110f;\n  text-shadow: 0 1px 3px #10110f;\n}\n#more:before {\n  content: '';\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(0deg, #030600f0 0%, #070904c9 18%, transparent 84%);\n  z-index: -1;\n}\n#more svg {\n  margin-bottom: 3px;\n}\n#more:hover span {\n  text-decoration: underline;\n  text-underline-offset: 3px;\n}\n.cases {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: clamp(22px, 2.4vw, 54px);\n}\n@media (min-width: 701px) and (max-width: 1190px) {\n  .cases {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    row-gap: 36px;\n  }\n}\n.thumbnail {\n  position: relative;\n  overflow: hidden;\n  border-radius: 10px;\n  aspect-ratio: 16/10;\n  background: #1c1c18;\n}\n.thumbnail img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n.thumbnail svg {\n  position: absolute;\n  top: 15px;\n  right: 15px;\n  background: #181713d9;\n  border: 1px solid #fff2;\n  color: var(--paper);\n  width: 38px;\n  height: 38px;\n  padding: 9px;\n  border-radius: 50%;\n}\n.feature .thumbnail {\n  aspect-ratio: 16 / 9;\n}\n@media (min-width: 1191px) {\n  .cases .feature {\n    grid-column: span 2;\n    padding-bottom: 18px;\n  }\n  .cases .feature p {\n    max-width: 58ch;\n  }\n  .cases .feature h3 {\n    font-size: clamp(2rem, 2.58vw, 3rem);\n  }\n}\n.cases h3 {\n  margin: 22px 0 12px;\n  font-size: clamp(1.375rem, 1.9vw, 2rem);\n}\n.cases p {\n  max-width: 38ch;\n}\n#install {\n  display: grid;\n  grid-template-columns: 1fr 1.23fr;\n  gap: 9vw;\n}\n#install h2 {\n  margin-block: 23px;\n}\n#install h3 {\n  font-size: 1.625rem;\n}\n#install .snippet {\n  background: #1b1e19;\n}\n#install p \u003e a {\n  text-decoration: underline;\n  text-underline-offset: 4px;\n  color: var(--paper);\n}\nfooter {\n  padding: 40px 0 52px;\n  gap: 36px;\n  font-size: 0.9375rem;\n  color: #cccac2;\n}\nfooter .wordmark {\n  margin-right: auto;\n  color: var(--paper);\n  font-size: 1.4375rem;\n}\nfooter a:last-child {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n}\ndialog {\n  padding: 0;\n  color: var(--paper);\n  width: min(1140px, 95vw);\n  border-radius: 11px;\n  background: #111310;\n  border: 1px solid #ffffff2b;\n}\n#cc {\n  margin-left: auto;\n  border: 1px solid #caccc6;\n  font-size: 0.875rem;\n  letter-spacing: 0.045em;\n  min-width: 44px;\n  min-height: 35px;\n  border-radius: 5px;\n  font-weight: 700;\n}\n#cc[aria-pressed='true'] {\n  background: var(--paper);\n  color: var(--ink);\n}\n#problem {\n  padding: 12px;\n  text-align: center;\n}\ndialog::backdrop {\n  background: #090906e6;\n}\ndialog div {\n  padding: 12px 21px;\n  justify-content: space-between;\n  gap: 12px;\n}\ndialog video {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  max-height: 70dvh;\n  background: black;\n}\ndialog span {\n  color: var(--muted);\n  font-size: 0.9375rem;\n}\n#dismiss {\n  font-size: 1.9375rem;\n  line-height: 1;\n  width: 38px;\n  height: 38px;\n}\n@media (hover: hover) {\n  a:hover,\n  .snippet button:hover,\n  .directory button:hover {\n    color: #ffd27f;\n  }\n  .primary:hover,\n  .install:hover {\n    color: var(--ink);\n    background: var(--paper);\n    box-shadow: 0 2px 0 #ffb443;\n  }\n  .install:hover,\n  .switch button[aria-pressed='false']:hover {\n    background: #ffd27f;\n    color: var(--ink);\n  }\n  .cases a:hover .thumbnail svg {\n    background: var(--orange);\n    color: var(--ink);\n  }\n}\n@media (min-width: 2020px) {\n  .room:after {\n    box-shadow:\n      inset -100px -15px 100px -25px #0c0e0c,\n      inset 180px 0 95px -16px #0c0e0c;\n  }\n}\n@media (max-width: 1120px) {\n  .stage {\n    min-height: 558px;\n    padding: 64px 0 108px;\n  }\n  .headline {\n    width: 56%;\n  }\n  h1 {\n    font-size: clamp(2.875rem, 6.15vw, 4.25rem);\n  }\n  .intro {\n    max-width: 20em;\n  }\n  .primary {\n    font-size: 1rem;\n    padding: 15px 18px;\n  }\n  .row {\n    gap: 22px;\n  }\n  .room:after {\n    background:\n      linear-gradient(90deg, #080e14fc, #0b1015e8 37%, #0c121873 51%, transparent 65%),\n      linear-gradient(0deg, #10110fea, transparent 22%);\n  }\n  .guide-body {\n    gap: 38px;\n  }\n  footer {\n    gap: 25px;\n  }\n}\n@media (max-width: 880px) {\n  .frame {\n    --gutter: 28px;\n  }\n  nav {\n    display: none;\n  }\n  .room img {\n    object-position: 34% 62%;\n  }\n  .headline {\n    width: 58%;\n  }\n  .intro {\n    font-size: 1.0625rem;\n    max-width: 19em;\n  }\n  .stage {\n    padding: 67px 0 97px;\n    min-height: 505px;\n  }\n  .watch small {\n    display: none;\n  }\n  .guide-body {\n    grid-template-columns: 0.95fr 1.14fr;\n    gap: 26px;\n  }\n  .section-title {\n    margin-bottom: 30px;\n  }\n  .section-title p {\n    display: none;\n  }\n  .cases {\n    gap: 18px;\n  }\n  .cases p {\n    font-size: 1rem;\n  }\n  .directory button {\n    font-size: 1.125rem;\n  }\n  #install {\n    gap: 32px;\n  }\n  footer {\n    flex-wrap: wrap;\n    gap: 16px 25px;\n  }\n}\n@media (min-width: 701px) and (max-width: 1000px) {\n  .room img {\n    height: min(100%, 56.25vw);\n    top: max(0px, 50% - 28.125vw);\n    mask-image: linear-gradient(transparent, black 18%, black 78%, transparent);\n  }\n  .intro {\n    max-width: min(19em, 37vw);\n  }\n  .room:after {\n    background: linear-gradient(90deg, #060e10fa, #060e10df 29%, #060e104a 47%, transparent 58%);\n  }\n}\n@media (max-width: 700px) {\n  .frame {\n    --gutter: 22px;\n  }\n  header {\n    height: 66px;\n    gap: 12px;\n  }\n  .links {\n    gap: 17px;\n  }\n  .wordmark {\n    font-size: 1.375rem;\n    gap: 8px;\n  }\n  .wordmark img {\n    width: 30px;\n    height: 30px;\n  }\n  .links .git {\n    font-size: 0;\n    gap: 0;\n    min-height: 42px;\n  }\n  .install {\n    font-size: 0.875rem;\n    padding: 10px 13px;\n  }\n  .install svg {\n    display: none;\n  }\n  #showcase {\n    background: var(--bg);\n  }\n  .stage {\n    min-height: 0;\n    padding: clamp(261px, 77vw, 440px) 0 38px;\n  }\n  .room {\n    bottom: auto;\n    height: clamp(308px, 87vw, 528px);\n  }\n  .room img {\n    object-position: 100% 64%;\n  }\n  .room:after {\n    background:\n      linear-gradient(0deg, #10110f, #10110f5c 13%, transparent 31%),\n      linear-gradient(#06090dbc, transparent 22%);\n  }\n  .switch {\n    top: 14px;\n    left: 0;\n    right: auto;\n    bottom: auto;\n  }\n  .switch .inspect {\n    font-size: 0.8125rem;\n    font-weight: 650;\n    text-shadow:\n      0 1px 3px #000,\n      0 0 12px #000;\n  }\n  .switch div {\n    font-size: 0.8125rem;\n    padding: 3px;\n  }\n  .switch button {\n    padding: 0 12px;\n    height: 37px;\n  }\n  .headline {\n    width: 100%;\n  }\n  h1 {\n    font-size: clamp(2.6875rem, 13.1vw, 5rem);\n    line-height: 0.94;\n    margin-block: 15px 18px;\n  }\n  .eyebrow,\n  .label {\n    font-size: 0.6875rem;\n    gap: 9px;\n  }\n  .eyebrow i {\n    width: 7px;\n    height: 7px;\n  }\n  .intro {\n    max-width: 31em;\n    line-height: 1.42;\n  }\n  .row {\n    margin-top: 23px;\n    gap: 23px;\n  }\n  .primary,\n  .watch {\n    font-size: 1rem;\n  }\n  .primary {\n    padding-inline: 17px;\n  }\n  .block {\n    padding-block: 48px;\n  }\n  h2 {\n    font-size: clamp(2.3125rem, 8.6vw, 3.25rem);\n  }\n  .section-title {\n    align-items: flex-start;\n    margin: 13px 0 23px;\n    flex-direction: column;\n    gap: 9px;\n  }\n  .section-title .text-link {\n    font-size: 1rem;\n  }\n  .guide-body,\n  #install {\n    grid-template-columns: 100%;\n    gap: 25px;\n  }\n  #more {\n    padding: 14px 15px;\n    min-height: 114px;\n  }\n  .directory {\n    display: flex;\n    flex-direction: column;\n  }\n  .directory button {\n    font-size: 1.0625rem;\n    padding: 13px 0;\n    min-height: 50px;\n  }\n  #recipe {\n    padding: 23px;\n  }\n  .snippet {\n    padding: 16px;\n  }\n  .snippet button {\n    min-height: 40px;\n  }\n  .cases {\n    grid-template-columns: 1fr;\n    gap: 39px;\n  }\n  .thumbnail {\n    aspect-ratio: 16/9;\n  }\n  .cases h3 {\n    margin: 16px 0 7px;\n    font-size: 1.5rem;\n  }\n  .cases p {\n    max-width: none;\n    font-size: 1.0625rem;\n  }\n  #install h2 {\n    margin: 14px 0;\n  }\n  #install h2 br {\n    display: none;\n  }\n  #install h2 br:after {\n    content: ' ';\n  }\n  #install h3 {\n    font-size: 1.3125rem;\n  }\n  #install .snippet {\n    margin: 12px 0;\n  }\n  footer {\n    padding: 26px 0 43px;\n    gap: 17px 25px;\n    font-size: 0.875rem;\n  }\n  footer .wordmark {\n    width: 100%;\n  }\n  dialog div {\n    padding-inline: 13px;\n  }\n  dialog span {\n    font-size: 0.8125rem;\n  }\n}\n@media (min-width: 701px) and (max-width: 1190px), (max-width: 460px) {\n  .topics {\n    display: grid;\n    grid-template-columns: 1fr auto 1fr;\n    gap: 0 8px;\n  }\n  .topics button {\n    text-align: center;\n  }\n  .topics button:nth-child(3n + 1) {\n    text-align: left;\n  }\n}\n@media (max-width: 390px) {\n  .frame {\n    --gutter: 16px;\n  }\n  .links {\n    gap: 10px;\n  }\n  .wordmark {\n    font-size: 1.25rem;\n  }\n  .wordmark img {\n    width: 26px;\n    height: 26px;\n  }\n  .primary,\n  .watch {\n    font-size: 0.875rem;\n  }\n  .row {\n    gap: 15px;\n  }\n  .primary {\n    gap: 7px;\n    padding-inline: 12px;\n  }\n  #recipe {\n    padding: 19px;\n  }\n}\n@media (max-width: 365px) {\n  .watch small {\n    display: none;\n  }\n  .row {\n    gap: 10px;\n  }\n  .primary {\n    padding-inline: 10px;\n  }\n  .primary svg {\n    width: 16px;\n  }\n}\n@media (prefers-reduced-motion: no-preference) {\n  #paint,\n  #basic {\n    transition: opacity 0.18s;\n  }\n  .primary,\n  .install {\n    transition: background 0.14s;\n  }\n}\n.cases .spot {\n  display: grid;\n  grid-template-columns: 1.1fr 1fr;\n  align-items: center;\n  grid-column: 1/-1;\n  gap: 6%;\n  padding-bottom: clamp(12px, 2vw, 35px);\n  margin-bottom: 8px;\n  border-bottom: 1px solid var(--line);\n}\n.spot .thumbnail {\n  aspect-ratio: 1.86;\n}\n.cases .spot.second {\n  border-top: 1px solid var(--line);\n  padding-block: clamp(24px, 3.5vw, 53px);\n}\n@media (min-width: 701px) {\n  .second .thumbnail {\n    order: 1;\n  }\n  .cases .spot.second h3 {\n    font-size: clamp(2.25rem, 4.1vw, 4.25rem);\n  }\n}\n.spot .label {\n  color: var(--orange);\n}\n.cases .spot h3 {\n  font-size: clamp(2.6875rem, 5vw, 5.5rem);\n  letter-spacing: -0.025em;\n  margin: 12px 0 16px;\n  line-height: 1;\n}\n.spot .text-link {\n  margin-top: 21px;\n}\n@media (min-width: 701px), (max-width: 560px) {\n  .topics {\n    display: grid;\n    grid-template-columns: 1fr 1fr 1fr;\n    gap: 0 7px;\n  }\n  .topics button:nth-child(3n + 1) {\n    text-align: left;\n  }\n  .topics button:nth-child(3n) {\n    text-align: right;\n  }\n}\n@media (min-width: 701px) and (max-width: 950px) {\n  .cases .spot {\n    grid-template-columns: 1fr 1fr;\n    gap: 4%;\n  }\n  .spot .thumbnail {\n    aspect-ratio: 1.29;\n  }\n  .spot .text-link {\n    margin-top: 12px;\n  }\n}\n@media (max-width: 700px) {\n  .cases .spot {\n    grid-template-columns: 1fr;\n    gap: 19px;\n    padding-bottom: 28px;\n    margin-bottom: 0;\n  }\n  .cases .spot h3 {\n    font-size: 2.375rem;\n    margin: 12px 0;\n  }\n  .spot .text-link {\n    margin-top: 12px;\n  }\n  .cases .spot p {\n    max-width: unset;\n  }\n}\n@media (max-width: 365px) {\n  .topics button {\n    font-size: 0.8125rem;\n  }\n}\n/* Games are links even without the carousel controls. */\n#games {\n  padding-block: clamp(34px, 3.6vw, 69px) clamp(44px, 4.6vw, 76px);\n  border-bottom: 1px solid var(--line);\n}\n#games .section-title {\n  margin: 0 0 clamp(20px, 1.75vw, 29px);\n  flex-direction: row;\n  align-items: center;\n}\n#games h2 {\n  font-size: clamp(1.8125rem, 2.6vw, 2.875rem);\n  letter-spacing: -0.048em;\n}\n#games .section-title p {\n  font-size: clamp(1rem, 1.11vw, 1.25rem);\n  margin-top: 8px;\n}\n.browse {\n  display: flex;\n  gap: 10px;\n  flex: none;\n}\n.browse button {\n  display: grid;\n  place-items: center;\n  width: 44px;\n  height: 44px;\n  border-radius: 100%;\n  border: 1px solid #62635e;\n}\n.browse button[aria-disabled='true'] {\n  opacity: 0.5;\n  cursor: default;\n}\n.browse button[aria-disabled='false']:hover {\n  background: var(--paper);\n  color: var(--ink);\n}\n#back svg {\n  transform: rotate(180deg);\n}\n.rail {\n  --gap: clamp(16px, 1.5vw, 25px);\n  display: grid;\n  grid-auto-columns: calc((100% - var(--gap) * 3.35) / 4.35);\n  grid-auto-flow: column;\n  grid-template-rows: auto;\n  padding: 6px;\n  margin: -6px;\n  gap: var(--gap);\n  overflow-x: auto;\n  scrollbar-width: none;\n  scroll-snap-type: x mandatory;\n  scroll-padding-inline: 6px;\n}\n.rail::-webkit-scrollbar {\n  display: none;\n}\n.game {\n  display: block;\n  scroll-snap-align: start;\n}\n.game:focus-visible {\n  outline-offset: 3px;\n  border-radius: 9px;\n}\n.still {\n  position: relative;\n  overflow: hidden;\n  border-radius: 9px;\n  aspect-ratio: 16/9;\n  background: #20231d;\n}\n.still img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  display: block;\n}\n.still svg {\n  position: absolute;\n  inset: auto auto 13px 13px;\n  background: #101211c4;\n  border: 1px solid #fdf4dc82;\n  width: 32px;\n  height: 32px;\n  border-radius: 50%;\n  padding: 8px;\n  color: white;\n}\n.game:is(:focus-visible, :hover) .still svg {\n  border-color: transparent;\n  color: var(--ink);\n  background: var(--orange);\n}\n.game h3 {\n  letter-spacing: -0.035em;\n  font-size: clamp(1.25rem, 1.58vw, 1.8125rem);\n  margin: 13px 0 4px;\n}\n.game p {\n  display: flex;\n  gap: 7px;\n  align-items: center;\n  flex-wrap: wrap;\n  color: #c6c6ba;\n  font-size: clamp(0.8125rem, 1.02vw, 1.0625rem);\n}\n.game p i {\n  display: block;\n  width: 3px;\n  height: 3px;\n  border-radius: 50%;\n  background: #aaa896;\n}\n@media (max-width: 1250px) {\n  .rail {\n    grid-auto-columns: calc((100% - var(--gap) * 2.36) / 3.36);\n  }\n}\n@media (max-width: 945px) {\n  .rail {\n    grid-auto-columns: calc((100% - var(--gap) * 1.55) / 2.55);\n  }\n}\n@media (max-width: 700px) {\n  .rail {\n    grid-auto-columns: clamp(241px, 73%, 330px);\n  }\n  .browse {\n    gap: 6px;\n  }\n  .browse button {\n    width: 39px;\n    height: 39px;\n  }\n  #games h2 {\n    font-size: clamp(1.4375rem, 5.8vw, 2rem);\n  }\n  .game h3 {\n    font-size: 1.3125rem;\n  }\n  #games {\n    padding-block: 27px 37px;\n  }\n}\n@media (max-width: 365px) {\n  .browse button {\n    width: 34px;\n    height: 34px;\n  }\n  #games h2 {\n    font-size: 1.375rem;\n  }\n}\n.lookup {\n  margin-top: 25px;\n}\n.lookup label {\n  display: block;\n  font-weight: 620;\n  letter-spacing: -0.025em;\n  font-size: 1.125rem;\n}\n.lookup div {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-top: 10px;\n  background: #1c1e1a;\n  border-radius: 8px;\n  border: 1px solid #56564e;\n}\n.lookup input {\n  background: none;\n  border: none;\n  font: inherit;\n  color: var(--paper);\n  width: 100%;\n  min-width: 0;\n  padding: 11px 14px;\n}\n.lookup input::placeholder {\n  color: #bebfb7;\n}\n.lookup button {\n  padding: 12px 16px;\n  display: flex;\n  align-items: center;\n  color: #ffc571;\n}\n.lookup button:hover {\n  color: white;\n}\n.installer {\n  display: flex;\n  gap: 25px;\n  border-bottom: 1px solid var(--line);\n  margin-bottom: 18px;\n}\n.installer button {\n  min-height: 49px;\n  border-bottom: 2px solid transparent;\n  font-weight: 620;\n  letter-spacing: -0.02em;\n  font-size: 1.25rem;\n  color: var(--muted);\n}\n.installer button[aria-pressed='true'] {\n  color: var(--paper);\n  border-color: var(--orange);\n}\n#install .snippet code {\n  min-height: 3.2em;\n  display: block;\n  user-select: all;\n}\n@media (max-width: 880px) {\n  header {\n    display: flex;\n    flex-wrap: wrap;\n    height: auto;\n    gap: 0;\n    row-gap: 6px;\n    padding: 13px 0 1px;\n  }\n  header nav {\n    order: 3;\n    width: 100%;\n    display: flex;\n    justify-content: space-between;\n    gap: 10px;\n    border-top: 1px solid var(--line);\n    margin-top: 6px;\n    font-size: 0.9375rem;\n  }\n  header nav a {\n    display: flex;\n    align-items: center;\n    min-height: 41px;\n  }\n}\n@media (max-width: 700px) {\n  .lookup {\n    margin-top: 18px;\n  }\n  .lookup label {\n    font-size: 1rem;\n  }\n  .lookup div {\n    margin-top: 6px;\n  }\n  .lookup button {\n    padding: 11px 14px;\n  }\n  header nav {\n    font-size: 0.875rem;\n  }\n}\n@media (max-width: 390px) {\n  header nav {\n    font-size: 0.8125rem;\n    gap: 5px;\n  }\n}\n.bench-callout {\n  display: grid;\n  align-items: center;\n  gap: clamp(24px, 4vw, 70px);\n  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);\n  padding-bottom: clamp(32px, 4.4vw, 82px);\n  margin-bottom: clamp(32px, 4.4vw, 82px);\n  border-bottom: 1px solid var(--line);\n}\n.bench-callout .thumbnail {\n  display: block;\n  aspect-ratio: 16/9;\n}\n.bench-callout span {\n  font-weight: 640;\n  color: var(--orange);\n  text-transform: uppercase;\n  letter-spacing: 0.1em;\n  font-size: 0.8125rem;\n}\n.bench-callout h3 {\n  font-size: clamp(2.375rem, 3.68vw, 4.375rem);\n  line-height: 1.02;\n  margin: 20px 0 16px;\n}\n.bench-callout p {\n  font-size: clamp(1.0625rem, 1.37vw, 1.4375rem);\n  max-width: 42ch;\n  color: var(--muted);\n}\n.bench-callout \u003e div \u003e div {\n  display: flex;\n  align-items: center;\n  gap: 6px 28px;\n  flex-wrap: wrap;\n  margin-top: 20px;\n}\n.bench-callout .text-link {\n  min-height: 42px;\n}\n.bench-callout .text-link:last-child {\n  color: var(--paper);\n}\n@media (max-width: 880px) {\n  .bench-callout {\n    grid-template-columns: 1fr;\n  }\n  .bench-callout p {\n    max-width: 62ch;\n  }\n  .bench-callout \u003e div \u003e div {\n    margin-top: 14px;\n  }\n}\n#prompt-index {\n  color: var(--orange);\n  text-decoration: underline;\n  text-decoration-thickness: 1px;\n  text-underline-offset: 0.36em;\n  line-height: 1.8;\n}\n#prompt-index:hover {\n  color: var(--paper);\n}\n/* Language control and translated headings */\nheader {\n  position: relative;\n  z-index: 3;\n}\nheader .links {\n  gap: clamp(12px, 1.5vw, 24px);\n}\nheader nav,\nheader .links {\n  white-space: nowrap;\n}\n.locale {\n  position: relative;\n}\n.locale summary {\n  display: flex;\n  min-height: 44px;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  cursor: pointer;\n  list-style: none;\n  font-size: 0.875rem;\n  font-weight: 650;\n}\n.locale summary::-webkit-details-marker {\n  display: none;\n}\n.locale summary svg {\n  stroke-width: 1.55;\n}\n.locale[open] summary,\n.locale summary:hover {\n  color: var(--orange);\n}\n.locale .choices {\n  display: grid;\n  position: absolute;\n  min-width: 214px;\n  top: calc(100% + 7px);\n  right: 0;\n  max-height: min(475px, calc(100vh - 92px));\n  max-height: min(475px, calc(100dvh - 92px));\n  overflow-y: auto;\n  padding: 7px;\n  border: 1px solid #444740;\n  border-radius: 12px;\n  background: #171916;\n  box-shadow: 0 16px 49px #05060587;\n  overscroll-behavior: contain;\n}\n.locale .choices a {\n  display: flex;\n  padding: 9px 13px;\n  min-height: 44px;\n  font-size: 0.9375rem;\n  justify-content: space-between;\n  border-radius: 7px;\n  outline-offset: -3px;\n  color: var(--paper);\n}\n.locale .choices [aria-current] {\n  color: var(--orange);\n}\n.locale .choices [aria-current]:after {\n  content: '✓';\n}\n.locale .choices a:hover {\n  background: #32352e;\n}\n.edit-prompt {\n  display: inline-flex;\n  align-items: center;\n  gap: 9px;\n  min-height: 44px;\n  margin: 8px 0 19px;\n  color: var(--orange);\n  font-weight: 620;\n  line-height: 1.35;\n}\n.edit-prompt:hover {\n  text-decoration: underline;\n  text-underline-offset: 4px;\n}\n.edit-prompt svg {\n  width: 17px;\n}\n#recipe,\n.section-title \u003e *,\n#install \u003e *,\n.snippet,\n.cases \u003e a,\n.spot \u003e div {\n  min-width: 0;\n}\n.snippet button {\n  max-width: 100%;\n  white-space: normal;\n  line-height: 1.45;\n  text-align: left;\n}\n.snippet button span {\n  min-width: 0;\n}\n#prompt,\n#answer,\n#question,\n.cases h3,\n.section-title,\n#install,\n.topics button,\n.edit-prompt {\n  overflow-wrap: anywhere;\n}\n#guide .section-title p,\n#games .section-title p {\n  display: block;\n}\n#guide .section-title {\n  flex-wrap: wrap;\n  row-gap: 13px;\n}\n#guide .section-title p {\n  margin: 0;\n}\n#games .section-title p {\n  max-width: 65ch;\n}\n#more {\n  line-height: 1.32;\n  text-wrap: pretty;\n}\nhtml:not(:lang(en)) .intro {\n  text-wrap: pretty;\n}\nhtml:not(:lang(en)) h1 {\n  font-size: clamp(2.8125rem, 5.7vw, 7.625rem);\n  line-height: 1.03;\n}\nhtml:not(:lang(en)) :is(.row, footer) {\n  flex-wrap: wrap;\n  row-gap: 11px;\n}\nhtml:not(:lang(en)) .switch {\n  gap: 13px;\n}\nhtml:not(:lang(en)) :is(#games h2, .section-title h2, #install h2, .spot h3) {\n  text-wrap: balance;\n  line-height: 1.09;\n}\nhtml:is(:lang(ko), :lang(ja), :lang(zh)) {\n  font-family: I, Home, system-ui, sans-serif;\n}\nhtml:is(:lang(ko), :lang(ja), :lang(zh)) h1 {\n  font-family: LabDisplay, Mast, serif;\n  font-size: min(5.69vw, 7.375rem);\n  font-weight: 500;\n  letter-spacing: -0.05em;\n  word-spacing: 0.08em;\n  line-height: 1.19;\n}\nhtml:is(:lang(ko), :lang(ja), :lang(zh)) :is(h2, h3, #games h2, .section-title h2, #install h2, .spot h3) {\n  line-height: 1.24;\n  letter-spacing: -0.04em;\n}\nhtml:is(:lang(ko), :lang(ja), :lang(zh)) :is(.intro, .cases p, #answer, #prompt, #install p) {\n  line-height: 1.67;\n}\nhtml:is(:lang(ko), :lang(ja), :lang(zh)) .intro {\n  max-width: 23em;\n}\nhtml:is(:lang(ko), :lang(ja), :lang(zh)) .eyebrow {\n  letter-spacing: 0.04em;\n  font-size: 0.9375rem;\n}\nhtml:lang(ko) {\n  word-break: keep-all;\n  overflow-wrap: anywhere;\n}\n@media (min-width: 881px) and (max-width: 1260px) {\n  header {\n    gap: 12px;\n  }\n  header .links,\n  header nav {\n    font-size: 0.9375rem;\n    gap: clamp(12px, 1.4vw, 17px);\n  }\n  header .wordmark {\n    font-size: 1.4375rem;\n  }\n  .links .git {\n    font-size: 0;\n    gap: 0;\n    min-height: 41px;\n  }\n  .install {\n    padding: 10px 13px;\n  }\n}\n@media (min-width: 881px) and (max-width: 1040px) {\n  header nav {\n    font-size: 0.875rem;\n    gap: 11px;\n  }\n  header .links {\n    font-size: 0.875rem;\n  }\n  header .wordmark {\n    font-size: 1.3125rem;\n    gap: 6px;\n  }\n  .install svg {\n    display: none;\n  }\n}\n@media (min-width: 701px) and (max-width: 1120px) {\n  html:is(:lang(ko), :lang(ja), :lang(zh)) .intro {\n    max-width: min(21em, 42vw);\n  }\n  html:not(:lang(en)) .watch small {\n    display: none;\n  }\n  html:not(:lang(en)) .row {\n    gap: 13px;\n  }\n}\n@media (max-width: 880px) {\n  header {\n    row-gap: 6px;\n  }\n  .links .install {\n    padding: 10px 13px;\n  }\n  .section-title {\n    flex-wrap: wrap;\n    row-gap: 16px;\n  }\n  #games .section-title {\n    flex-wrap: nowrap;\n  }\n  html:not(:lang(en)) .topics {\n    display: flex;\n    gap: 0 14px;\n  }\n  html:not(:lang(en)) .topics button {\n    text-align: left;\n  }\n  #games .section-title p {\n    line-height: 1.55;\n  }\n  html:not(:lang(en)) .topics button {\n    min-width: 0;\n  }\n}\n@media (max-width: 700px) {\n  header .links {\n    gap: 14px;\n  }\n  .locale {\n    position: static;\n  }\n  .locale .choices {\n    top: 60px;\n    right: 0;\n    min-width: min(100%, 220px);\n  }\n  html:not(:lang(en)) h1 {\n    font-size: min(11.8vw, 4.625rem);\n  }\n  html:is(:lang(ko), :lang(ja), :lang(zh)) h1 {\n    font-size: min(11.1vw, 4.4375rem);\n  }\n  html:is(:lang(ko), :lang(ja), :lang(zh)) .intro {\n    max-width: 28em;\n  }\n  html:not(:lang(en)) .watch {\n    font-size: 0.875rem;\n  }\n  html:not(:lang(en)) .watch small {\n    display: none;\n  }\n  html:not(:lang(en)) .primary {\n    font-size: 0.9375rem;\n    padding: 14px 14px;\n    gap: 7px;\n  }\n  html:not(:lang(en)) .row {\n    gap: 12px;\n  }\n  html:not(:lang(en)) .switch button {\n    padding: 0 11px;\n  }\n  html:not(:lang(en)) .switch .inspect {\n    gap: 3px;\n  }\n  html:not(:lang(en)) .switch {\n    gap: 10px;\n  }\n  #games .section-title {\n    align-items: flex-start;\n  }\n  #games .section-title p {\n    font-size: 0.875rem;\n  }\n  #guide .section-title p {\n    font-size: 1rem;\n  }\n  .section-title p {\n    align-self: flex-start;\n  }\n}\n@media (max-width: 510px) {\n  .links .git {\n    display: none;\n  }\n  header .wordmark {\n    font-size: 1.25rem;\n    gap: 5px;\n  }\n  header .wordmark img {\n    width: 27px;\n    height: 27px;\n  }\n  .links .install {\n    padding: 10px 12px;\n  }\n  header .links {\n    gap: 11px;\n  }\n  header nav {\n    flex-wrap: wrap;\n    row-gap: 0;\n  }\n  .locale summary {\n    font-size: 0.8125rem;\n    gap: 4px;\n  }\n  .locale summary svg {\n    width: 18px;\n    height: 18px;\n  }\n  #games .section-title {\n    position: relative;\n    display: block;\n  }\n  #games .section-title h2 {\n    margin-right: 112px;\n    overflow-wrap: anywhere;\n  }\n  #games .browse {\n    position: absolute;\n    right: 0;\n    top: -6px;\n  }\n  #games .section-title p {\n    margin-top: 15px;\n  }\n}\n@media (max-width: 400px) {\n  header .wordmark {\n    font-size: 1.125rem;\n  }\n  header .wordmark img {\n    width: 24px;\n    height: 24px;\n  }\n  .locale summary span {\n    display: none;\n  }\n  .locale summary {\n    min-width: 36px;\n  }\n  .locale summary svg {\n    width: 20px;\n    height: 20px;\n  }\n  header .links {\n    gap: 6px;\n  }\n  header .links .install {\n    font-size: 0.8125rem;\n    padding-inline: 9px;\n  }\n  html:not(:lang(en)) .switch button {\n    padding: 0 9px;\n  }\n  html:not(:lang(en)) .switch .inspect svg {\n    display: none;\n  }\n  html:not(:lang(en)) .primary {\n    padding-inline: 10px;\n    font-size: 0.875rem;\n  }\n  #games .section-title h2 {\n    font-size: 1.4375rem;\n  }\n}\n\n/* Font size and narrow columns */\nbody {\n  container: page / inline-size;\n}\n.locale .choices {\n  background-color: #171916;\n}\n.locale .choices a {\n  white-space: normal;\n  overflow-wrap: anywhere;\n  padding-block: 8px;\n}\n.switch button {\n  height: auto;\n  min-height: max(38px, 2em);\n}\n:is(\n  .game,\n  .rail p,\n  .spot,\n  .case,\n  .thumbnail,\n  .bench-callout,\n  .reed-callout,\n  .tea-callout,\n  .text-link,\n  .snippet,\n  .installer,\n  .recipe-title,\n  #install\n) {\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n.snippet button,\n.installer,\n.recipe-title {\n  flex-wrap: wrap;\n  row-gap: 6px;\n}\n#more span {\n  overflow-wrap: anywhere;\n}\n.section-title p {\n  text-wrap: pretty;\n}\ndialog div {\n  flex-wrap: wrap;\n  row-gap: 5px;\n}\nvideo {\n  max-width: 100%;\n}\n@container page (max-width:75rem) {\n  .cases {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    row-gap: 36px;\n  }\n  .cases .feature {\n    grid-column: auto;\n  }\n}\n@container page (max-width:55rem) {\n  header.frame {\n    display: flex;\n    flex-wrap: wrap;\n    height: auto;\n    gap: 0;\n    row-gap: 6px;\n    padding: 13px 0 1px;\n  }\n  header nav {\n    order: 3;\n    width: 100%;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-between;\n    gap: 0 9px;\n    border-top: 1px solid var(--line);\n  }\n  header nav a {\n    display: flex;\n    align-items: center;\n    min-height: 41px;\n  }\n  .section-title {\n    flex-wrap: wrap;\n    row-gap: 10px;\n  }\n  .bench-callout,\n  .reed-callout,\n  .tea-callout {\n    grid-template-columns: minmax(0, 1fr);\n  }\n  .bench-callout .thumbnail,\n  .reed-callout .thumbnail,\n  .tea-callout .thumbnail {\n    order: 0;\n  }\n  :is(.bench-callout, .reed-callout, .tea-callout) \u003e div {\n    min-width: 0;\n  }\n  .headline .row {\n    flex-wrap: wrap;\n  }\n  .stage {\n    padding-bottom: 110px;\n  }\n  .rail {\n    grid-auto-columns: min(80%, 20rem);\n  }\n}\n@container page (max-width:44rem) {\n  .guide-body,\n  .cases,\n  .cases .spot,\n  #install {\n    grid-template-columns: minmax(0, 1fr);\n  }\n  .cases .spot {\n    gap: 25px;\n  }\n  .second .thumbnail {\n    order: 0;\n  }\n  .topics,\n  html:not(:lang(en)) .topics {\n    display: flex;\n    gap: 0 14px;\n    flex-wrap: wrap;\n  }\n  .topics button {\n    text-align: left;\n    min-width: 0;\n  }\n  .topics button:nth-child(n) {\n    text-align: left;\n  }\n  header .links {\n    gap: 10px;\n  }\n  header .links .git {\n    display: none;\n  }\n  .install svg {\n    display: none;\n  }\n  footer {\n    flex-wrap: wrap;\n    gap: 14px 20px;\n  }\n  .primary,\n  .install,\n  .watch {\n    white-space: normal;\n  }\n  .watch small {\n    display: none;\n  }\n}\n@container page (max-width:32rem) {\n  header nav {\n    white-space: normal;\n    column-gap: 8px;\n  }\n  .links .install {\n    padding-inline: 10px;\n  }\n  .locale {\n    position: static;\n  }\n  .locale .choices {\n    top: 60px;\n    max-width: 100%;\n    max-height: min(100dvh - 88px, 16rem);\n  }\n  .locale summary {\n    min-width: 36px;\n  }\n  .locale summary span {\n    display: none;\n  }\n  .switch {\n    max-width: 100%;\n    flex-wrap: wrap;\n  }\n  .switch button,\n  html:not(:lang(en)) .switch button {\n    padding: 0 9px;\n  }\n}\n@container page (max-width:19.9rem) {\n  header.frame {\n    row-gap: 10px;\n  }\n  header .links {\n    width: 100%;\n    justify-content: space-between;\n  }\n  header .wordmark {\n    font-size: 1.12rem;\n  }\n  header nav {\n    display: grid;\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    font-size: 0.8125rem;\n  }\n  header nav a {\n    overflow-wrap: anywhere;\n    padding-block: 6px;\n  }\n  .locale summary span {\n    display: inline;\n  }\n  .locale .choices {\n    top: 5rem;\n    width: 100%;\n  }\n  .switch div {\n    width: 100%;\n    flex-wrap: wrap;\n    border-radius: 1.2em;\n  }\n  .switch {\n    width: 100%;\n  }\n  .switch button,\n  html:not(:lang(en)) .switch button {\n    min-width: 0;\n    max-width: 100%;\n    flex: 1 0 max-content;\n    overflow-wrap: anywhere;\n    padding-inline: 5px;\n    font-weight: 660;\n  }\n  .switch .inspect {\n    min-height: 33px;\n  }\n  #games .section-title h2 {\n    margin-right: 0;\n  }\n  #games .section-title {\n    display: flex;\n    flex-flow: column;\n    align-items: stretch;\n  }\n  #games .browse {\n    position: static;\n  }\n  .eyebrow,\n  .label,\n  .recipe-title {\n    letter-spacing: 0.04em;\n  }\n  .snippet {\n    padding-inline: 12px;\n  }\n  .text-link {\n    white-space: normal;\n  }\n  .snippet button {\n    justify-content: flex-start;\n  }\n  .primary {\n    max-width: 100%;\n  }\n  .watch {\n    white-space: normal;\n  }\n  .row {\n    flex-wrap: wrap;\n  }\n}\n@media (max-width: 700px) {\n  .stage {\n    padding-bottom: 38px;\n  }\n  .locale .choices {\n    top: 60px;\n  }\n}\n","/* Cover framing */\n.intro {\n  overflow-wrap: anywhere;\n  hyphens: auto;\n}\n@media (min-width: 701px) {\n  .stage .headline .intro {\n    max-width: min(21.4em, 39vw);\n  }\n  html:is(:lang(ko), :lang(ja), :lang(zh)) .stage .headline .intro {\n    max-width: min(23em, 39vw);\n  }\n  .stage :is(.headline, .row) {\n    min-width: 0;\n  }\n  .stage .row {\n    max-width: 42vw;\n    flex-wrap: wrap;\n  }\n  .room img {\n    height: min(100%, 56.25vw);\n    top: max(0px, 50% - 28.125vw);\n  }\n}\n@container page (max-width: 72rem) {\n  @media (min-width: 1001px) {\n    .room img {\n      mask-image: linear-gradient(transparent, black 13%, black 84%, transparent);\n    }\n  }\n}\n@container page (max-width:19.9rem) {\n  #showcase {\n    display: grid;\n    grid-template-columns: 100%;\n    background: var(--bg);\n  }\n  .room {\n    position: relative;\n    z-index: 0;\n    grid-row: 1;\n    height: auto;\n    aspect-ratio: 1.3;\n    width: 100%;\n  }\n  .room:after {\n    background: linear-gradient(transparent 70%, var(--bg));\n  }\n  .stage {\n    display: contents;\n  }\n  .switch {\n    position: static;\n    grid-row: 2;\n    width: min(100% - 30px, 600px);\n    margin-inline: auto;\n    gap: 9px;\n  }\n  .switch div {\n    order: -1;\n  }\n  .switch .inspect {\n    padding: 8px 4px;\n  }\n  .headline {\n    grid-row: 3;\n    width: auto;\n    margin: 21px var(--gutter) 35px;\n  }\n  .headline .eyebrow {\n    font-size: 0.73rem;\n    letter-spacing: 0.03em;\n  }\n  .headline .eyebrow i {\n    flex: none;\n  }\n}\n/* Headline measure */\n@media (min-width: 701px) {\n  .stage h1 {\n    max-width: min(43vw, 980px);\n    overflow-wrap: anywhere;\n    text-wrap: balance;\n  }\n  .stage .row {\n    max-width: 100%;\n  }\n  .stage .headline .intro {\n    hyphens: manual;\n  }\n  .stage .headline .eyebrow {\n    max-width: min(42vw, 980px);\n  }\n}\n@media (min-width: 1700px) {\n  html:is(:lang(ko), :lang(ja), :lang(zh)) h1 {\n    font-size: min(5.69vw, 7.375rem, 164px);\n  }\n}\n/* Hold the photographed area constant in the compact layouts. */\n@container page (max-width:19.9rem) {\n  .room {\n    height: clamp(308px, 87vw, 528px);\n    aspect-ratio: auto;\n  }\n  .room:after {\n    background:\n      linear-gradient(0deg, #10110f, #10110f5c 13%, transparent 31%),\n      linear-gradient(#06090dbc, transparent 22%);\n  }\n  .switch {\n    padding-top: 10px;\n  }\n}\n"],"pages":{"en":{"name":"English","words":{"title":"Can you see the eye?","intro":"Two layouts of the same Reedlight frame, each 320 pixels wide. Change the text size and watch where the buttons land.","zoom":"Text size","point":"Measure from","eye":"Eye","crown":"Crown","tip":"Bill","show":"Show outlines","prior":"First layout","revised":"Revised layout","meter":"Compare at 320 px","change":"The camera stays fixed. Only the layout changes.","clear":"Clear","hidden":"Covered","touch":"Touching","explain":"A positive value is the gap to the three buttons. A negative value is how far the marked circle would have to move to clear them. All distances are in CSS pixels.","method":"How we measured","own":"Test your game","language":"Language","home":"Home","error":"The comparison could not load. Try again or read the study.","retry":"Retry","link":"Compare the page at 200% text size","langLabel":"Change the language of this example","panels":"First and revised layouts","alt":"The edge of the group of three buttons and the marked circle.","limitation":"A circle marks one detail in the scene. Ask players what they noticed."},"fonts":"@font-face{font-family:Namekr;src:url(../fonts/reed-kr-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ko\"],option[lang=\"ko\"]{font-family:I,Namekr,system-ui,sans-serif}\n@font-face{font-family:Namejp;src:url(../fonts/reed-jp-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ja\"],option[lang=\"ja\"]{font-family:I,Namejp,system-ui,sans-serif}\n@font-face{font-family:Namesc;src:url(../fonts/reed-sc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hans\"],option[lang=\"zh-Hans\"]{font-family:I,Namesc,system-ui,sans-serif}\n@font-face{font-family:Nametc;src:url(../fonts/reed-tc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hant\"],option[lang=\"zh-Hant\"]{font-family:I,Nametc,system-ui,sans-serif}","body":"\u003csvg class=\"defs\" aria-hidden=\"true\"\u003e\n      \u003csymbol id=\"out\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M5 19 19 5M6 5h13v13\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"next\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M2 12h19m-8-8 8 8-8 8\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"triangle\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          fill=\"currentColor\"\n          stroke=\"none\"\n          d=\"M5 2.8c0-.8.8-1 1.5-.6l15 9c.6.4.6 1.2 0 1.6l-15 9c-.7.4-1.5 0-1.5-.7Z\"\n        /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"duplicate\" viewBox=\"0 0 24 24\"\u003e\n        \u003crect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"2\" /\u003e\n        \u003cpath d=\"M16 4V3H3v13h1\" /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"github\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          d=\"M15 22v-3.2c0-1.1-.1-2-1-2.5 3.5-.4 6.8-1.6 6.8-7 0-1.5-.6-2.7-1.5-3.6.1-.4.6-1.8-.2-3.6 0 0-1.3-.4-4.3 1.6a15.3 15.3 0 0 0-5.7 0C6.2 1.7 4.8 2.1 4.8 2.1c-.7 1.8-.3 3.2-.1 3.6a5.2 5.2 0 0 0-1.6 3.6c0 5.4 3.4 6.6 6.9 7-.5.3-.8 1-1 1.9V22m0-2.5c-5 .9-4.2-2.1-6.3-2.7\"\n        /\u003e\n      \u003c/symbol\u003e\n    \u003c/svg\u003e\u003csection id=\"showcase\" aria-label=\"Reedlight material and focus comparison\"\u003e\n        \u003cdiv class=\"room\" id=\"passes\"\u003e\n          \u003cimg\n            id=\"studio\"\n            src=\"../media/reed/lens.webp\"\n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"high\"\n            alt=\"A blue and orange kingfisher with the nearer eye in focus against soft green reeds.\"\n          /\u003e\n          \u003cimg\n            id=\"paint\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n          \u003cimg\n            id=\"basic\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"frame stage\"\u003e\n          \u003cdiv class=\"headline\"\u003e\n            \u003cp class=\"eyebrow\"\u003e\u003ci\u003e\u003c/i\u003e Open source agent skill\u003c/p\u003e\n            \u003ch1\u003eBuild games\u003cbr /\u003ethat \u003cem\u003efeel real.\u003c/em\u003e\u003c/h1\u003e\n            \u003cp class=\"intro\"\u003e\n              Give your coding agent a field guide to game graphics, controls and UX. See how a change to light, motion or timing feels in play.\n            \u003c/p\u003e\n            \u003cdiv class=\"row\"\u003e\n              \u003ca class=\"primary btn\" \n                \u003e\u003csvg\u003e\u003cuse href=\"#triangle\" /\u003e\u003c/svg\u003ePlay Reedlight\u003c/a\n              \u003e\n              \u003ca class=\"watch\" \u003e\u003cspan\u003eWatch film\u003c/span\u003e\u003csmall\u003e0:24\u003c/small\u003e\u003c/a\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"switch\" role=\"group\" aria-label=\"Compare three views of the same shot\"\u003e\n            \u003ca class=\"inspect\"  aria-label=\"Compare five changes in the 3D viewer\"\n              \u003eExplore \u003csvg aria-hidden=\"true\"\u003e\u003cuse href=\"#out\" /\u003e\u003c/svg\n            \u003e\u003c/a\u003e\n            \u003cdiv\u003e\n              \u003cbutton\n                data-look=\"basic\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"Clay material and a sharp background\"\n              \u003e\n                Clay\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"paint\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"Color and feather shading with a sharp background\"\n              \u003e\n                Color\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"studio\"\n                aria-controls=\"passes\"\n                aria-pressed=\"true\"\n                aria-label=\"Lens focused on the eye with a soft background\"\n              \u003e\n                Lens\n              \u003c/button\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n        \u003c/div\u003e\n        \u003cspan class=\"sr\" id=\"description\" role=\"status\"\u003eLens. Focus stays on the near eye. The reeds soften to green.\u003c/span\u003e\n      \u003c/section\u003e"},"ko":{"name":"한국어","words":{"title":"눈이 보이나요?","intro":"폭 320픽셀인 두 화면에 Reedlight의 같은 장면을 담았어요. 글자를 키우면 버튼이 어디로 가는지 보세요.","zoom":"글자 크기","point":"측정할 곳","eye":"눈","crown":"정수리","tip":"부리 끝","show":"윤곽선 표시","prior":"처음 배치","revised":"수정한 배치","meter":"320px에서 비교","change":"카메라는 고정하고 배치만 바꿨어요.","clear":"여유","hidden":"가림","touch":"맞닿음","explain":"양수는 동그라미와 버튼 세 개를 감싼 테두리 사이의 거리예요. 음수는 겹침을 없애려면 동그라미를 얼마나 옮겨야 하는지 나타내요. 단위는 CSS 픽셀이에요.","method":"측정 방법","own":"내 게임으로 실험하기","language":"언어","home":"홈","error":"비교 화면을 열지 못했어요. 다시 시도하거나 연구 글을 읽어 보세요.","retry":"다시 시도","link":"글자 크기 200%에서 비교하기","langLabel":"이 예시의 언어 변경","panels":"처음 배치와 수정한 배치","alt":"버튼 세 개의 바깥 테두리와 측정할 부분에 그린 동그라미.","limitation":"동그라미는 장면에서 눈여겨볼 곳을 표시해요. 실제로 플레이어가 무엇을 봤는지는 따로 확인해야 해요."},"fonts":"@font-face{font-family:Namekr;src:url(../fonts/reed-kr-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ko\"],option[lang=\"ko\"]{font-family:I,Namekr,system-ui,sans-serif}\n@font-face{font-family:Namejp;src:url(../fonts/reed-jp-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ja\"],option[lang=\"ja\"]{font-family:I,Namejp,system-ui,sans-serif}\n@font-face{font-family:Namesc;src:url(../fonts/reed-sc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hans\"],option[lang=\"zh-Hans\"]{font-family:I,Namesc,system-ui,sans-serif}\n@font-face{font-family:Nametc;src:url(../fonts/reed-tc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hant\"],option[lang=\"zh-Hant\"]{font-family:I,Nametc,system-ui,sans-serif}@font-face{font-family:Home;src:url(../fonts/reed-kr-home.woff2) format(\"woff2\");font-weight:400;font-display:swap;unicode-range:U+2E80-FFFF}\n@font-face{font-family:Mast;src:url(../fonts/reed-kr-mast.woff2) format(\"woff2\");font-weight:500;font-display:swap;unicode-range:U+2E80-FFFF}","body":"\u003csvg class=\"defs\" aria-hidden=\"true\"\u003e\n      \u003csymbol id=\"out\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M5 19 19 5M6 5h13v13\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"next\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M2 12h19m-8-8 8 8-8 8\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"triangle\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          fill=\"currentColor\"\n          stroke=\"none\"\n          d=\"M5 2.8c0-.8.8-1 1.5-.6l15 9c.6.4.6 1.2 0 1.6l-15 9c-.7.4-1.5 0-1.5-.7Z\"\n        /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"duplicate\" viewBox=\"0 0 24 24\"\u003e\n        \u003crect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"2\" /\u003e\n        \u003cpath d=\"M16 4V3H3v13h1\" /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"github\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          d=\"M15 22v-3.2c0-1.1-.1-2-1-2.5 3.5-.4 6.8-1.6 6.8-7 0-1.5-.6-2.7-1.5-3.6.1-.4.6-1.8-.2-3.6 0 0-1.3-.4-4.3 1.6a15.3 15.3 0 0 0-5.7 0C6.2 1.7 4.8 2.1 4.8 2.1c-.7 1.8-.3 3.2-.1 3.6a5.2 5.2 0 0 0-1.6 3.6c0 5.4 3.4 6.6 6.9 7-.5.3-.8 1-1 1.9V22m0-2.5c-5 .9-4.2-2.1-6.3-2.7\"\n        /\u003e\n      \u003c/symbol\u003e\n    \u003c/svg\u003e\u003csection id=\"showcase\" aria-label=\"Reedlight 재질과 초점 비교\"\u003e\n        \u003cdiv class=\"room\" id=\"passes\"\u003e\n          \u003cimg\n            id=\"studio\"\n            src=\"../media/reed/lens.webp\"\n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"high\"\n            alt=\"푸른 깃과 주황색 가슴을 가진 물총새. 가까운 쪽 눈에 초점이 맞고 뒤의 초록 갈대는 흐리다.\"\n          /\u003e\n          \u003cimg\n            id=\"paint\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n          \u003cimg\n            id=\"basic\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"frame stage\"\u003e\n          \u003cdiv class=\"headline\"\u003e\n            \u003cp class=\"eyebrow\"\u003e\u003ci\u003e\u003c/i\u003e 오픈 소스 에이전트 스킬\u003c/p\u003e\n            \u003ch1\u003e게임 속 한순간을\u003cbr /\u003e\u003cem\u003e더 생생하게\u003c/em\u003e\u003c/h1\u003e\n            \u003cp class=\"intro\"\u003e\n              빛의 방향, 날갯짓, 셔터를 누르는 타이밍. 하나씩 바꿔 보며 코딩 에이전트와 함께 게임의 그래픽과 조작감, UX를 다듬어 보세요.\n            \u003c/p\u003e\n            \u003cdiv class=\"row\"\u003e\n              \u003ca class=\"primary btn\" \n                \u003e\u003csvg\u003e\u003cuse href=\"#triangle\" /\u003e\u003c/svg\u003eReedlight 플레이\u003c/a\n              \u003e\n              \u003ca class=\"watch\" \u003e\u003cspan\u003e영상 보기\u003c/span\u003e\u003csmall\u003e0:24\u003c/small\u003e\u003c/a\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"switch\" role=\"group\" aria-label=\"같은 장면 세 가지로 비교하기\"\u003e\n            \u003ca class=\"inspect\"  aria-label=\"3D 화면에서 다섯 가지 변경 사항 비교\"\n              \u003e살펴보기 \u003csvg aria-hidden=\"true\"\u003e\u003cuse href=\"#out\" /\u003e\u003c/svg\n            \u003e\u003c/a\u003e\n            \u003cdiv\u003e\n              \u003cbutton\n                data-look=\"basic\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"무채색 재질과 선명한 배경\"\n              \u003e\n                형태\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"paint\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"깃털에 색과 음영을 넣고 배경은 선명하게\"\n              \u003e\n                색\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"studio\"\n                aria-controls=\"passes\"\n                aria-pressed=\"true\"\n                aria-label=\"눈에 초점을 맞추고 배경을 흐리게\"\n              \u003e\n                렌즈\n              \u003c/button\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n        \u003c/div\u003e\n        \u003cspan class=\"sr\" id=\"description\" role=\"status\"\u003e렌즈. 가까운 쪽 눈에 초점이 맞고 뒤쪽 갈대는 부드럽게 흐려져요.\u003c/span\u003e\n      \u003c/section\u003e"},"ja":{"name":"日本語","words":{"title":"目は見えますか？","intro":"幅320ピクセルの二つの画面に、同じ『Reedlight』の場面を表示します。文字を大きくして、ボタンがどこに動くか見てみましょう。","zoom":"文字サイズ","point":"測る位置","eye":"目","crown":"頭頂","tip":"くちばし","show":"輪郭を表示","prior":"最初の配置","revised":"修正後","meter":"幅320pxで比較","change":"カメラを固定し、配置だけを変えました。","clear":"余白","hidden":"重なり","touch":"接触","explain":"正の値は円と三つのボタンを囲む枠との距離です。負の値は重なりを解消するために円を動かす距離を示します。単位はCSSピクセルです。","method":"測定方法","own":"自分のゲームで試す","language":"言語","home":"ホーム","error":"比較を読み込めませんでした。再試行するか、実験の記録をお読みください。","retry":"再試行","link":"文字サイズ200%で比較","langLabel":"この例の言語を変更","panels":"修正前と修正後の配置","alt":"三つのボタンの外枠と目印の円。","limitation":"円が示すのは画面上の目印です。プレイヤーが実際に何に気づいたかは別に確かめる必要があります。"},"fonts":"@font-face{font-family:Namekr;src:url(../fonts/reed-kr-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ko\"],option[lang=\"ko\"]{font-family:I,Namekr,system-ui,sans-serif}\n@font-face{font-family:Namejp;src:url(../fonts/reed-jp-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ja\"],option[lang=\"ja\"]{font-family:I,Namejp,system-ui,sans-serif}\n@font-face{font-family:Namesc;src:url(../fonts/reed-sc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hans\"],option[lang=\"zh-Hans\"]{font-family:I,Namesc,system-ui,sans-serif}\n@font-face{font-family:Nametc;src:url(../fonts/reed-tc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hant\"],option[lang=\"zh-Hant\"]{font-family:I,Nametc,system-ui,sans-serif}@font-face{font-family:Home;src:url(../fonts/reed-jp-home.woff2) format(\"woff2\");font-weight:400;font-display:swap;unicode-range:U+2E80-FFFF}\n@font-face{font-family:Mast;src:url(../fonts/reed-jp-mast.woff2) format(\"woff2\");font-weight:500;font-display:swap;unicode-range:U+2E80-FFFF}","body":"\u003csvg class=\"defs\" aria-hidden=\"true\"\u003e\n      \u003csymbol id=\"out\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M5 19 19 5M6 5h13v13\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"next\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M2 12h19m-8-8 8 8-8 8\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"triangle\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          fill=\"currentColor\"\n          stroke=\"none\"\n          d=\"M5 2.8c0-.8.8-1 1.5-.6l15 9c.6.4.6 1.2 0 1.6l-15 9c-.7.4-1.5 0-1.5-.7Z\"\n        /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"duplicate\" viewBox=\"0 0 24 24\"\u003e\n        \u003crect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"2\" /\u003e\n        \u003cpath d=\"M16 4V3H3v13h1\" /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"github\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          d=\"M15 22v-3.2c0-1.1-.1-2-1-2.5 3.5-.4 6.8-1.6 6.8-7 0-1.5-.6-2.7-1.5-3.6.1-.4.6-1.8-.2-3.6 0 0-1.3-.4-4.3 1.6a15.3 15.3 0 0 0-5.7 0C6.2 1.7 4.8 2.1 4.8 2.1c-.7 1.8-.3 3.2-.1 3.6a5.2 5.2 0 0 0-1.6 3.6c0 5.4 3.4 6.6 6.9 7-.5.3-.8 1-1 1.9V22m0-2.5c-5 .9-4.2-2.1-6.3-2.7\"\n        /\u003e\n      \u003c/symbol\u003e\n    \u003c/svg\u003e\u003csection id=\"showcase\" aria-label=\"Reedlightの材質とピントの比較\"\u003e\n        \u003cdiv class=\"room\" id=\"passes\"\u003e\n          \u003cimg\n            id=\"studio\"\n            src=\"../media/reed/lens.webp\"\n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"high\"\n            alt=\"ぼけた緑の葦を背景に、手前の目にピントが合った青とオレンジのカワセミ。\"\n          /\u003e\n          \u003cimg\n            id=\"paint\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n          \u003cimg\n            id=\"basic\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"frame stage\"\u003e\n          \u003cdiv class=\"headline\"\u003e\n            \u003cp class=\"eyebrow\"\u003e\u003ci\u003e\u003c/i\u003e オープンソースのエージェントスキル\u003c/p\u003e\n            \u003ch1\u003eゲームの一瞬に\u003cbr /\u003e\u003cem\u003e手応えを\u003c/em\u003e\u003c/h1\u003e\n            \u003cp class=\"intro\"\u003e\n              光の向き、羽ばたき、シャッターを切るタイミング。プレイしながら違いを確かめ、コーディングエージェントと一緒に画面と操作感を磨きましょう。\n            \u003c/p\u003e\n            \u003cdiv class=\"row\"\u003e\n              \u003ca class=\"primary btn\" \n                \u003e\u003csvg\u003e\u003cuse href=\"#triangle\" /\u003e\u003c/svg\u003eReedlightで遊ぶ\u003c/a\n              \u003e\n              \u003ca class=\"watch\" \u003e\u003cspan\u003e映像を見る\u003c/span\u003e\u003csmall\u003e0:24\u003c/small\u003e\u003c/a\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"switch\" role=\"group\" aria-label=\"同じ構図の3段階を比較\"\u003e\n            \u003ca class=\"inspect\"  aria-label=\"3Dビューアで5つの変更を比べる\"\n              \u003e詳しく見る \u003csvg aria-hidden=\"true\"\u003e\u003cuse href=\"#out\" /\u003e\u003c/svg\n            \u003e\u003c/a\u003e\n            \u003cdiv\u003e\n              \u003cbutton\n                data-look=\"basic\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"無彩色の模型と鮮明な背景\"\n              \u003e\n                形\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"paint\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"羽の色と陰影、鮮明な背景\"\n              \u003e\n                色\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"studio\"\n                aria-controls=\"passes\"\n                aria-pressed=\"true\"\n                aria-label=\"目にピントを合わせて背景をぼかす\"\n              \u003e\n                レンズ\n              \u003c/button\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n        \u003c/div\u003e\n        \u003cspan class=\"sr\" id=\"description\" role=\"status\"\u003eレンズ。手前の目にピントが合い、葦は緑色にぼけます。\u003c/span\u003e\n      \u003c/section\u003e"},"zh-Hans":{"name":"简体中文","words":{"title":"还能看见眼睛吗？","intro":"同一个 Reedlight 场景，两种布局，宽度都是 320 像素。放大文字，看看按钮移到了哪里。","zoom":"文字大小","point":"测量位置","eye":"眼睛","crown":"头顶","tip":"喙尖","show":"显示轮廓","prior":"原布局","revised":"调整后","meter":"在 320 px 宽度下比较","change":"固定镜头，只改变布局。","clear":"间距","hidden":"遮挡","touch":"相切","explain":"正数是圆圈到三个按钮外框的距离。负数表示让圆圈移出遮挡范围所需的距离。单位为 CSS 像素。","method":"测量方法","own":"用自己的游戏测试","language":"语言","home":"首页","error":"无法加载对比画面。请重试或阅读实验记录。","retry":"重试","link":"对比文字放大到 200% 时的布局","langLabel":"切换示例语言","panels":"调整前后的布局","alt":"三个按钮的外框和标出细节的圆圈。","limitation":"圆圈标出了场景中的细节。玩家实际注意到了什么，还需要另行验证。"},"fonts":"@font-face{font-family:Namekr;src:url(../fonts/reed-kr-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ko\"],option[lang=\"ko\"]{font-family:I,Namekr,system-ui,sans-serif}\n@font-face{font-family:Namejp;src:url(../fonts/reed-jp-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ja\"],option[lang=\"ja\"]{font-family:I,Namejp,system-ui,sans-serif}\n@font-face{font-family:Namesc;src:url(../fonts/reed-sc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hans\"],option[lang=\"zh-Hans\"]{font-family:I,Namesc,system-ui,sans-serif}\n@font-face{font-family:Nametc;src:url(../fonts/reed-tc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hant\"],option[lang=\"zh-Hant\"]{font-family:I,Nametc,system-ui,sans-serif}@font-face{font-family:Home;src:url(../fonts/reed-sc-home.woff2) format(\"woff2\");font-weight:400;font-display:swap;unicode-range:U+2E80-FFFF}\n@font-face{font-family:Mast;src:url(../fonts/reed-sc-mast.woff2) format(\"woff2\");font-weight:500;font-display:swap;unicode-range:U+2E80-FFFF}","body":"\u003csvg class=\"defs\" aria-hidden=\"true\"\u003e\n      \u003csymbol id=\"out\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M5 19 19 5M6 5h13v13\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"next\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M2 12h19m-8-8 8 8-8 8\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"triangle\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          fill=\"currentColor\"\n          stroke=\"none\"\n          d=\"M5 2.8c0-.8.8-1 1.5-.6l15 9c.6.4.6 1.2 0 1.6l-15 9c-.7.4-1.5 0-1.5-.7Z\"\n        /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"duplicate\" viewBox=\"0 0 24 24\"\u003e\n        \u003crect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"2\" /\u003e\n        \u003cpath d=\"M16 4V3H3v13h1\" /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"github\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          d=\"M15 22v-3.2c0-1.1-.1-2-1-2.5 3.5-.4 6.8-1.6 6.8-7 0-1.5-.6-2.7-1.5-3.6.1-.4.6-1.8-.2-3.6 0 0-1.3-.4-4.3 1.6a15.3 15.3 0 0 0-5.7 0C6.2 1.7 4.8 2.1 4.8 2.1c-.7 1.8-.3 3.2-.1 3.6a5.2 5.2 0 0 0-1.6 3.6c0 5.4 3.4 6.6 6.9 7-.5.3-.8 1-1 1.9V22m0-2.5c-5 .9-4.2-2.1-6.3-2.7\"\n        /\u003e\n      \u003c/symbol\u003e\n    \u003c/svg\u003e\u003csection id=\"showcase\" aria-label=\"对比 Reedlight 的材质与对焦\"\u003e\n        \u003cdiv class=\"room\" id=\"passes\"\u003e\n          \u003cimg\n            id=\"studio\"\n            src=\"../media/reed/lens.webp\"\n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"high\"\n            alt=\"蓝橙相间的翠鸟，靠近镜头的眼睛清晰，背景是虚化的绿色芦苇。\"\n          /\u003e\n          \u003cimg\n            id=\"paint\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n          \u003cimg\n            id=\"basic\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"frame stage\"\u003e\n          \u003cdiv class=\"headline\"\u003e\n            \u003cp class=\"eyebrow\"\u003e\u003ci\u003e\u003c/i\u003e 开源智能体技能\u003c/p\u003e\n            \u003ch1\u003e让游戏里的\u003cbr /\u003e每一刻\u003cem\u003e更真实\u003c/em\u003e\u003c/h1\u003e\n            \u003cp class=\"intro\"\u003e\n              光线的方向、振翅的节奏、按下快门的时机。和编程智能体一起边玩边比较，打磨游戏的画面、操控和体验。\n            \u003c/p\u003e\n            \u003cdiv class=\"row\"\u003e\n              \u003ca class=\"primary btn\" \n                \u003e\u003csvg\u003e\u003cuse href=\"#triangle\" /\u003e\u003c/svg\u003e试玩 Reedlight\u003c/a\n              \u003e\n              \u003ca class=\"watch\" \u003e\u003cspan\u003e观看短片\u003c/span\u003e\u003csmall\u003e0:24\u003c/small\u003e\u003c/a\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"switch\" role=\"group\" aria-label=\"对比同一构图的三种效果\"\u003e\n            \u003ca class=\"inspect\"  aria-label=\"在 3D 视图中对比五项改动\"\n              \u003e深入观察 \u003csvg aria-hidden=\"true\"\u003e\u003cuse href=\"#out\" /\u003e\u003c/svg\n            \u003e\u003c/a\u003e\n            \u003cdiv\u003e\n              \u003cbutton\n                data-look=\"basic\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"白模与清晰的背景\"\n              \u003e\n                白模\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"paint\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"带色彩和明暗的羽毛，背景清晰\"\n              \u003e\n                色彩\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"studio\"\n                aria-controls=\"passes\"\n                aria-pressed=\"true\"\n                aria-label=\"焦点在眼睛上，背景虚化\"\n              \u003e\n                镜头\n              \u003c/button\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n        \u003c/div\u003e\n        \u003cspan class=\"sr\" id=\"description\" role=\"status\"\u003e镜头。焦点停在靠近镜头的眼睛上，芦苇化作柔和的绿色。\u003c/span\u003e\n      \u003c/section\u003e"},"zh-Hant":{"name":"繁體中文","words":{"title":"還看得到眼睛嗎？","intro":"同一個 Reedlight 場景，兩種配置，寬度都是 320 像素。放大文字，看看按鈕移到了哪裡。","zoom":"文字大小","point":"量測位置","eye":"眼睛","crown":"頭頂","tip":"喙尖","show":"顯示輪廓","prior":"原本的配置","revised":"調整後","meter":"以 320 px 寬度比較","change":"固定鏡頭，只改變配置。","clear":"間距","hidden":"遮擋","touch":"相切","explain":"正數是圓圈到三個按鈕外框的距離。負數代表要讓圓圈離開遮擋範圍所需移動的距離。單位為 CSS 像素。","method":"量測方法","own":"用自己的遊戲測試","language":"語言","home":"首頁","error":"無法載入比較畫面。請再試一次或閱讀實驗記錄。","retry":"再試一次","link":"比較文字放大到 200% 時的配置","langLabel":"切換範例語言","panels":"調整前後的配置","alt":"三個按鈕的外框和標出細節的圓圈。","limitation":"圓圈標示場景中的細節。玩家實際注意到什麼，還需要另外驗證。"},"fonts":"@font-face{font-family:Namekr;src:url(../fonts/reed-kr-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ko\"],option[lang=\"ko\"]{font-family:I,Namekr,system-ui,sans-serif}\n@font-face{font-family:Namejp;src:url(../fonts/reed-jp-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ja\"],option[lang=\"ja\"]{font-family:I,Namejp,system-ui,sans-serif}\n@font-face{font-family:Namesc;src:url(../fonts/reed-sc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hans\"],option[lang=\"zh-Hans\"]{font-family:I,Namesc,system-ui,sans-serif}\n@font-face{font-family:Nametc;src:url(../fonts/reed-tc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hant\"],option[lang=\"zh-Hant\"]{font-family:I,Nametc,system-ui,sans-serif}@font-face{font-family:Home;src:url(../fonts/reed-tc-home.woff2) format(\"woff2\");font-weight:400;font-display:swap;unicode-range:U+2E80-FFFF}\n@font-face{font-family:Mast;src:url(../fonts/reed-tc-mast.woff2) format(\"woff2\");font-weight:500;font-display:swap;unicode-range:U+2E80-FFFF}","body":"\u003csvg class=\"defs\" aria-hidden=\"true\"\u003e\n      \u003csymbol id=\"out\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M5 19 19 5M6 5h13v13\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"next\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M2 12h19m-8-8 8 8-8 8\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"triangle\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          fill=\"currentColor\"\n          stroke=\"none\"\n          d=\"M5 2.8c0-.8.8-1 1.5-.6l15 9c.6.4.6 1.2 0 1.6l-15 9c-.7.4-1.5 0-1.5-.7Z\"\n        /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"duplicate\" viewBox=\"0 0 24 24\"\u003e\n        \u003crect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"2\" /\u003e\n        \u003cpath d=\"M16 4V3H3v13h1\" /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"github\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          d=\"M15 22v-3.2c0-1.1-.1-2-1-2.5 3.5-.4 6.8-1.6 6.8-7 0-1.5-.6-2.7-1.5-3.6.1-.4.6-1.8-.2-3.6 0 0-1.3-.4-4.3 1.6a15.3 15.3 0 0 0-5.7 0C6.2 1.7 4.8 2.1 4.8 2.1c-.7 1.8-.3 3.2-.1 3.6a5.2 5.2 0 0 0-1.6 3.6c0 5.4 3.4 6.6 6.9 7-.5.3-.8 1-1 1.9V22m0-2.5c-5 .9-4.2-2.1-6.3-2.7\"\n        /\u003e\n      \u003c/symbol\u003e\n    \u003c/svg\u003e\u003csection id=\"showcase\" aria-label=\"比較 Reedlight 的材質與對焦\"\u003e\n        \u003cdiv class=\"room\" id=\"passes\"\u003e\n          \u003cimg\n            id=\"studio\"\n            src=\"../media/reed/lens.webp\"\n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"high\"\n            alt=\"藍橘相間的翠鳥，靠近鏡頭的眼睛清晰，背景是模糊的綠色蘆葦。\"\n          /\u003e\n          \u003cimg\n            id=\"paint\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n          \u003cimg\n            id=\"basic\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"frame stage\"\u003e\n          \u003cdiv class=\"headline\"\u003e\n            \u003cp class=\"eyebrow\"\u003e\u003ci\u003e\u003c/i\u003e 開源代理程式技能\u003c/p\u003e\n            \u003ch1\u003e讓遊戲裡的\u003cbr /\u003e每一刻\u003cem\u003e更真實\u003c/em\u003e\u003c/h1\u003e\n            \u003cp class=\"intro\"\u003e\n              光線的方向、振翅的節奏、按下快門的時機。和程式設計代理一起邊玩邊比較，調整遊戲的畫面、操作和手感。\n            \u003c/p\u003e\n            \u003cdiv class=\"row\"\u003e\n              \u003ca class=\"primary btn\" \n                \u003e\u003csvg\u003e\u003cuse href=\"#triangle\" /\u003e\u003c/svg\u003e試玩 Reedlight\u003c/a\n              \u003e\n              \u003ca class=\"watch\" \u003e\u003cspan\u003e觀看短片\u003c/span\u003e\u003csmall\u003e0:24\u003c/small\u003e\u003c/a\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"switch\" role=\"group\" aria-label=\"比較相同構圖的三種效果\"\u003e\n            \u003ca class=\"inspect\"  aria-label=\"在 3D 檢視器比較五項改動\"\n              \u003e深入觀察 \u003csvg aria-hidden=\"true\"\u003e\u003cuse href=\"#out\" /\u003e\u003c/svg\n            \u003e\u003c/a\u003e\n            \u003cdiv\u003e\n              \u003cbutton\n                data-look=\"basic\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"白模與清晰的背景\"\n              \u003e\n                白模\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"paint\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"帶色彩和明暗的羽毛，背景清晰\"\n              \u003e\n                色彩\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"studio\"\n                aria-controls=\"passes\"\n                aria-pressed=\"true\"\n                aria-label=\"焦點在眼睛上，背景模糊\"\n              \u003e\n                鏡頭\n              \u003c/button\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n        \u003c/div\u003e\n        \u003cspan class=\"sr\" id=\"description\" role=\"status\"\u003e鏡頭。焦點停在靠近鏡頭的眼睛上，蘆葦化成柔和的綠色。\u003c/span\u003e\n      \u003c/section\u003e"},"es":{"name":"Español","words":{"title":"¿Se ve el ojo?","intro":"La misma escena de Reedlight en dos páginas de 320 píxeles de ancho. Aumenta el texto y mira dónde quedan los botones.","zoom":"Tamaño del texto","point":"Medir desde","eye":"Ojo","crown":"Coronilla","tip":"Pico","show":"Ver contornos","prior":"Diseño inicial","revised":"Tras el ajuste","meter":"Comparar a 320 px","change":"La cámara se mantiene fija. Solo cambia la distribución.","clear":"Espacio","hidden":"Tapado","touch":"Contacto","explain":"Un valor positivo indica la distancia entre el círculo y el borde del grupo de tres botones. Uno negativo indica cuánto habría que mover el círculo para despejarlo. Se mide en píxeles CSS.","method":"Cómo lo medimos","own":"Prueba tu juego","language":"Idioma","home":"Inicio","error":"No se ha podido cargar la comparación. Inténtalo de nuevo o lee el estudio.","retry":"Reintentar","link":"Comparar con el texto al 200 %","langLabel":"Cambiar el idioma del ejemplo","panels":"Diseño inicial y revisado","alt":"El borde de los tres botones y el círculo que marca el detalle.","limitation":"El círculo señala un detalle de la escena. Hay que preguntar a los jugadores para saber qué vieron."},"fonts":"@font-face{font-family:Namekr;src:url(../fonts/reed-kr-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ko\"],option[lang=\"ko\"]{font-family:I,Namekr,system-ui,sans-serif}\n@font-face{font-family:Namejp;src:url(../fonts/reed-jp-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ja\"],option[lang=\"ja\"]{font-family:I,Namejp,system-ui,sans-serif}\n@font-face{font-family:Namesc;src:url(../fonts/reed-sc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hans\"],option[lang=\"zh-Hans\"]{font-family:I,Namesc,system-ui,sans-serif}\n@font-face{font-family:Nametc;src:url(../fonts/reed-tc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hant\"],option[lang=\"zh-Hant\"]{font-family:I,Nametc,system-ui,sans-serif}","body":"\u003csvg class=\"defs\" aria-hidden=\"true\"\u003e\n      \u003csymbol id=\"out\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M5 19 19 5M6 5h13v13\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"next\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M2 12h19m-8-8 8 8-8 8\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"triangle\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          fill=\"currentColor\"\n          stroke=\"none\"\n          d=\"M5 2.8c0-.8.8-1 1.5-.6l15 9c.6.4.6 1.2 0 1.6l-15 9c-.7.4-1.5 0-1.5-.7Z\"\n        /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"duplicate\" viewBox=\"0 0 24 24\"\u003e\n        \u003crect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"2\" /\u003e\n        \u003cpath d=\"M16 4V3H3v13h1\" /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"github\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          d=\"M15 22v-3.2c0-1.1-.1-2-1-2.5 3.5-.4 6.8-1.6 6.8-7 0-1.5-.6-2.7-1.5-3.6.1-.4.6-1.8-.2-3.6 0 0-1.3-.4-4.3 1.6a15.3 15.3 0 0 0-5.7 0C6.2 1.7 4.8 2.1 4.8 2.1c-.7 1.8-.3 3.2-.1 3.6a5.2 5.2 0 0 0-1.6 3.6c0 5.4 3.4 6.6 6.9 7-.5.3-.8 1-1 1.9V22m0-2.5c-5 .9-4.2-2.1-6.3-2.7\"\n        /\u003e\n      \u003c/symbol\u003e\n    \u003c/svg\u003e\u003csection id=\"showcase\" aria-label=\"Comparación de materiales y enfoque en Reedlight\"\u003e\n        \u003cdiv class=\"room\" id=\"passes\"\u003e\n          \u003cimg\n            id=\"studio\"\n            src=\"../media/reed/lens.webp\"\n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"high\"\n            alt=\"Martín pescador azul y naranja con el ojo más cercano enfocado y juncos verdes desenfocados detrás.\"\n          /\u003e\n          \u003cimg\n            id=\"paint\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n          \u003cimg\n            id=\"basic\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"frame stage\"\u003e\n          \u003cdiv class=\"headline\"\u003e\n            \u003cp class=\"eyebrow\"\u003e\u003ci\u003e\u003c/i\u003e Skill de código abierto\u003c/p\u003e\n            \u003ch1\u003eDale vida\u003cbr /\u003ea tu \u003cem\u003ejuego.\u003c/em\u003e\u003c/h1\u003e\n            \u003cp class=\"intro\"\u003e\n              Prueba con tu agente de programación cómo cambian los gráficos y los controles al ajustar la luz, el movimiento o el instante de una respuesta.\n            \u003c/p\u003e\n            \u003cdiv class=\"row\"\u003e\n              \u003ca class=\"primary btn\" \n                \u003e\u003csvg\u003e\u003cuse href=\"#triangle\" /\u003e\u003c/svg\u003eJugar a Reedlight\u003c/a\n              \u003e\n              \u003ca class=\"watch\" \u003e\u003cspan\u003eVer el corto\u003c/span\u003e\u003csmall\u003e0:24\u003c/small\u003e\u003c/a\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"switch\" role=\"group\" aria-label=\"Comparar tres versiones de la misma toma\"\u003e\n            \u003ca class=\"inspect\"  aria-label=\"Comparar cinco cambios en el visor 3D\"\n              \u003eExplorar \u003csvg aria-hidden=\"true\"\u003e\u003cuse href=\"#out\" /\u003e\u003c/svg\n            \u003e\u003c/a\u003e\n            \u003cdiv\u003e\n              \u003cbutton\n                data-look=\"basic\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"Arcilla con el fondo nítido\"\n              \u003e\n                Arcilla\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"paint\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"Color y sombreado de las plumas con el fondo nítido\"\n              \u003e\n                Color\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"studio\"\n                aria-controls=\"passes\"\n                aria-pressed=\"true\"\n                aria-label=\"Lente enfocada en el ojo con el fondo borroso\"\n              \u003e\n                Lente\n              \u003c/button\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n        \u003c/div\u003e\n        \u003cspan class=\"sr\" id=\"description\" role=\"status\"\u003eLente. El ojo más cercano sigue enfocado. Los juncos se difuminan en verde.\u003c/span\u003e\n      \u003c/section\u003e"},"pt-BR":{"name":"Português (Brasil)","words":{"title":"Dá para ver o olho?","intro":"A mesma cena de Reedlight em duas páginas com 320 pixels de largura. Aumente o texto e veja onde os botões vão parar.","zoom":"Tamanho do texto","point":"Medir a partir de","eye":"Olho","crown":"Topo da cabeça","tip":"Bico","show":"Ver contornos","prior":"Layout inicial","revised":"Após o ajuste","meter":"Comparar a 320 px","change":"A câmera fica fixa. Só muda a disposição dos elementos.","clear":"Folga","hidden":"Coberto","touch":"Contato","explain":"O valor positivo indica a distância do círculo até a borda do grupo de três botões. O negativo indica quanto seria preciso mover o círculo para desfazer a sobreposição. Os valores estão em pixels CSS.","method":"Como medimos","own":"Teste seu jogo","language":"Idioma","home":"Início","error":"Não foi possível carregar a comparação. Tente de novo ou leia o estudo.","retry":"Tentar de novo","link":"Comparar o texto a 200%","langLabel":"Mudar o idioma deste exemplo","panels":"Layout inicial e revisado","alt":"Borda do conjunto de três botões e círculo que marca o detalhe.","limitation":"O círculo indica um detalhe da cena. Para saber o que as pessoas perceberam, precisamos ouvi-las."},"fonts":"@font-face{font-family:Namekr;src:url(../fonts/reed-kr-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ko\"],option[lang=\"ko\"]{font-family:I,Namekr,system-ui,sans-serif}\n@font-face{font-family:Namejp;src:url(../fonts/reed-jp-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ja\"],option[lang=\"ja\"]{font-family:I,Namejp,system-ui,sans-serif}\n@font-face{font-family:Namesc;src:url(../fonts/reed-sc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hans\"],option[lang=\"zh-Hans\"]{font-family:I,Namesc,system-ui,sans-serif}\n@font-face{font-family:Nametc;src:url(../fonts/reed-tc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hant\"],option[lang=\"zh-Hant\"]{font-family:I,Nametc,system-ui,sans-serif}","body":"\u003csvg class=\"defs\" aria-hidden=\"true\"\u003e\n      \u003csymbol id=\"out\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M5 19 19 5M6 5h13v13\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"next\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M2 12h19m-8-8 8 8-8 8\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"triangle\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          fill=\"currentColor\"\n          stroke=\"none\"\n          d=\"M5 2.8c0-.8.8-1 1.5-.6l15 9c.6.4.6 1.2 0 1.6l-15 9c-.7.4-1.5 0-1.5-.7Z\"\n        /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"duplicate\" viewBox=\"0 0 24 24\"\u003e\n        \u003crect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"2\" /\u003e\n        \u003cpath d=\"M16 4V3H3v13h1\" /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"github\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          d=\"M15 22v-3.2c0-1.1-.1-2-1-2.5 3.5-.4 6.8-1.6 6.8-7 0-1.5-.6-2.7-1.5-3.6.1-.4.6-1.8-.2-3.6 0 0-1.3-.4-4.3 1.6a15.3 15.3 0 0 0-5.7 0C6.2 1.7 4.8 2.1 4.8 2.1c-.7 1.8-.3 3.2-.1 3.6a5.2 5.2 0 0 0-1.6 3.6c0 5.4 3.4 6.6 6.9 7-.5.3-.8 1-1 1.9V22m0-2.5c-5 .9-4.2-2.1-6.3-2.7\"\n        /\u003e\n      \u003c/symbol\u003e\n    \u003c/svg\u003e\u003csection id=\"showcase\" aria-label=\"Comparação de materiais e foco em Reedlight\"\u003e\n        \u003cdiv class=\"room\" id=\"passes\"\u003e\n          \u003cimg\n            id=\"studio\"\n            src=\"../media/reed/lens.webp\"\n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"high\"\n            alt=\"Martim-pescador azul e laranja, com o olho mais próximo em foco e juncos verdes desfocados ao fundo.\"\n          /\u003e\n          \u003cimg\n            id=\"paint\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n          \u003cimg\n            id=\"basic\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"frame stage\"\u003e\n          \u003cdiv class=\"headline\"\u003e\n            \u003cp class=\"eyebrow\"\u003e\u003ci\u003e\u003c/i\u003e Skill de código aberto\u003c/p\u003e\n            \u003ch1\u003eDê vida\u003cbr /\u003eao seu \u003cem\u003ejogo.\u003c/em\u003e\u003c/h1\u003e\n            \u003cp class=\"intro\"\u003e\n              Com seu agente de programação, ajuste a luz, o movimento ou o tempo de resposta. Jogue para sentir a diferença na imagem e nos controles.\n            \u003c/p\u003e\n            \u003cdiv class=\"row\"\u003e\n              \u003ca class=\"primary btn\" \n                \u003e\u003csvg\u003e\u003cuse href=\"#triangle\" /\u003e\u003c/svg\u003eJogar Reedlight\u003c/a\n              \u003e\n              \u003ca class=\"watch\" \u003e\u003cspan\u003eVer o curta\u003c/span\u003e\u003csmall\u003e0:24\u003c/small\u003e\u003c/a\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"switch\" role=\"group\" aria-label=\"Comparar três versões do mesmo plano\"\u003e\n            \u003ca class=\"inspect\"  aria-label=\"Comparar cinco mudanças no visualizador 3D\"\n              \u003eExplorar \u003csvg aria-hidden=\"true\"\u003e\u003cuse href=\"#out\" /\u003e\u003c/svg\n            \u003e\u003c/a\u003e\n            \u003cdiv\u003e\n              \u003cbutton\n                data-look=\"basic\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"Argila com fundo nítido\"\n              \u003e\n                Argila\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"paint\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"Penas com cor e sombra e fundo nítido\"\n              \u003e\n                Cor\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"studio\"\n                aria-controls=\"passes\"\n                aria-pressed=\"true\"\n                aria-label=\"Foco no olho e fundo desfocado\"\n              \u003e\n                Lente\n              \u003c/button\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n        \u003c/div\u003e\n        \u003cspan class=\"sr\" id=\"description\" role=\"status\"\u003eLente. O foco fica no olho mais próximo. Os juncos viram manchas verdes suaves.\u003c/span\u003e\n      \u003c/section\u003e"},"de":{"name":"Deutsch","words":{"title":"Ist das Auge zu sehen?","intro":"Dieselbe Szene aus Reedlight auf zwei 320 Pixel breiten Seiten. Vergrößere die Schrift und beobachte, wo die Tasten landen.","zoom":"Schriftgröße","point":"Messpunkt","eye":"Auge","crown":"Scheitel","tip":"Schnabel","show":"Umrisse zeigen","prior":"Erster Entwurf","revised":"Überarbeitet","meter":"Bei 320 px vergleichen","change":"Die Kamera bleibt stehen. Nur die Anordnung ändert sich.","clear":"Abstand","hidden":"Verdeckt","touch":"Berührung","explain":"Ein positiver Wert ist der Abstand vom Kreis zum Rahmen um die drei Tasten. Ein negativer Wert gibt an, wie weit der Kreis aus der Überlappung bewegt werden müsste. Die Einheit ist ein CSS-Pixel.","method":"So messen wir","own":"Eigenes Spiel testen","language":"Sprache","home":"Startseite","error":"Der Vergleich konnte nicht geladen werden. Versuche es erneut oder lies die Studie.","retry":"Erneut versuchen","link":"Mit 200 % Schriftgröße vergleichen","langLabel":"Sprache des Beispiels ändern","panels":"Erster und überarbeiteter Entwurf","alt":"Rahmen um die drei Tasten und Kreis um den Messpunkt.","limitation":"Der Kreis markiert ein Detail der Szene. Was die Spielenden bemerkt haben, erfährst du, wenn du sie fragst."},"fonts":"@font-face{font-family:Namekr;src:url(../fonts/reed-kr-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ko\"],option[lang=\"ko\"]{font-family:I,Namekr,system-ui,sans-serif}\n@font-face{font-family:Namejp;src:url(../fonts/reed-jp-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ja\"],option[lang=\"ja\"]{font-family:I,Namejp,system-ui,sans-serif}\n@font-face{font-family:Namesc;src:url(../fonts/reed-sc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hans\"],option[lang=\"zh-Hans\"]{font-family:I,Namesc,system-ui,sans-serif}\n@font-face{font-family:Nametc;src:url(../fonts/reed-tc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hant\"],option[lang=\"zh-Hant\"]{font-family:I,Nametc,system-ui,sans-serif}","body":"\u003csvg class=\"defs\" aria-hidden=\"true\"\u003e\n      \u003csymbol id=\"out\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M5 19 19 5M6 5h13v13\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"next\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M2 12h19m-8-8 8 8-8 8\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"triangle\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          fill=\"currentColor\"\n          stroke=\"none\"\n          d=\"M5 2.8c0-.8.8-1 1.5-.6l15 9c.6.4.6 1.2 0 1.6l-15 9c-.7.4-1.5 0-1.5-.7Z\"\n        /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"duplicate\" viewBox=\"0 0 24 24\"\u003e\n        \u003crect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"2\" /\u003e\n        \u003cpath d=\"M16 4V3H3v13h1\" /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"github\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          d=\"M15 22v-3.2c0-1.1-.1-2-1-2.5 3.5-.4 6.8-1.6 6.8-7 0-1.5-.6-2.7-1.5-3.6.1-.4.6-1.8-.2-3.6 0 0-1.3-.4-4.3 1.6a15.3 15.3 0 0 0-5.7 0C6.2 1.7 4.8 2.1 4.8 2.1c-.7 1.8-.3 3.2-.1 3.6a5.2 5.2 0 0 0-1.6 3.6c0 5.4 3.4 6.6 6.9 7-.5.3-.8 1-1 1.9V22m0-2.5c-5 .9-4.2-2.1-6.3-2.7\"\n        /\u003e\n      \u003c/symbol\u003e\n    \u003c/svg\u003e\u003csection id=\"showcase\" aria-label=\"Material und Schärfe in Reedlight vergleichen\"\u003e\n        \u003cdiv class=\"room\" id=\"passes\"\u003e\n          \u003cimg\n            id=\"studio\"\n            src=\"../media/reed/lens.webp\"\n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"high\"\n            alt=\"Ein blau-oranger Eisvogel vor unscharfem grünem Schilf. Der Fokus liegt auf dem näheren Auge.\"\n          /\u003e\n          \u003cimg\n            id=\"paint\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n          \u003cimg\n            id=\"basic\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"frame stage\"\u003e\n          \u003cdiv class=\"headline\"\u003e\n            \u003cp class=\"eyebrow\"\u003e\u003ci\u003e\u003c/i\u003e Open-Source-Skill für Agenten\u003c/p\u003e\n            \u003ch1\u003eSpiele, die\u003cbr /\u003e\u003cem\u003eecht wirken.\u003c/em\u003e\u003c/h1\u003e\n            \u003cp class=\"intro\"\u003e\n              Feile mit deinem Programmieragenten an Grafik und Steuerung. Ändere Licht, Bewegung oder Reaktionszeit und spüre den Unterschied beim Spielen.\n            \u003c/p\u003e\n            \u003cdiv class=\"row\"\u003e\n              \u003ca class=\"primary btn\" \n                \u003e\u003csvg\u003e\u003cuse href=\"#triangle\" /\u003e\u003c/svg\u003eReedlight spielen\u003c/a\n              \u003e\n              \u003ca class=\"watch\" \u003e\u003cspan\u003eFilm ansehen\u003c/span\u003e\u003csmall\u003e0:24\u003c/small\u003e\u003c/a\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"switch\" role=\"group\" aria-label=\"Drei Fassungen einer Einstellung vergleichen\"\u003e\n            \u003ca class=\"inspect\"  aria-label=\"Fünf Änderungen in der 3D-Ansicht vergleichen\"\n              \u003eErkunden \u003csvg aria-hidden=\"true\"\u003e\u003cuse href=\"#out\" /\u003e\u003c/svg\n            \u003e\u003c/a\u003e\n            \u003cdiv\u003e\n              \u003cbutton\n                data-look=\"basic\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"Tonmodell vor scharfem Hintergrund\"\n              \u003e\n                Form\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"paint\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"Farbe und Schattierung der Federn vor scharfem Hintergrund\"\n              \u003e\n                Farbe\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"studio\"\n                aria-controls=\"passes\"\n                aria-pressed=\"true\"\n                aria-label=\"Fokus auf dem Auge vor unscharfem Hintergrund\"\n              \u003e\n                Optik\n              \u003c/button\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n        \u003c/div\u003e\n        \u003cspan class=\"sr\" id=\"description\" role=\"status\"\u003eObjektiv. Das nähere Auge bleibt scharf. Das Schilf verschwimmt zu weichem Grün.\u003c/span\u003e\n      \u003c/section\u003e"},"fr":{"name":"Français","words":{"title":"Où est passé l’œil ?","intro":"La même scène de Reedlight sur deux pages de 320 pixels de large. Agrandissez le texte et regardez où se placent les boutons.","zoom":"Taille du texte","point":"Point de mesure","eye":"Œil","crown":"Sommet","tip":"Bec","show":"Voir les contours","prior":"Vue initiale","revised":"Après réglage","meter":"Comparer à 320 px","change":"La caméra reste fixe. Seule la disposition change.","clear":"Écart","hidden":"Masqué","touch":"Contact","explain":"Une valeur positive mesure la distance entre le cercle et le cadre des trois boutons. Une valeur négative indique de combien il faudrait déplacer le cercle pour le dégager. L’unité est le pixel CSS.","method":"Notre méthode","own":"Tester votre jeu","language":"Langue","home":"Accueil","error":"Impossible de charger la comparaison. Réessayez ou consultez l’étude.","retry":"Réessayer","link":"Comparer avec le texte à 200 %","langLabel":"Changer la langue de cet exemple","panels":"Disposition initiale et modifiée","alt":"Cadre des trois boutons et cercle autour du détail.","limitation":"Le cercle signale un détail de la scène. Pour savoir ce que les joueurs ont remarqué, il faut leur poser la question."},"fonts":"@font-face{font-family:Namekr;src:url(../fonts/reed-kr-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ko\"],option[lang=\"ko\"]{font-family:I,Namekr,system-ui,sans-serif}\n@font-face{font-family:Namejp;src:url(../fonts/reed-jp-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"ja\"],option[lang=\"ja\"]{font-family:I,Namejp,system-ui,sans-serif}\n@font-face{font-family:Namesc;src:url(../fonts/reed-sc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hans\"],option[lang=\"zh-Hans\"]{font-family:I,Namesc,system-ui,sans-serif}\n@font-face{font-family:Nametc;src:url(../fonts/reed-tc-labels.woff2) format(\"woff2\");font-display:swap;unicode-range:U+2E80-FFFF}\n  .choices a[lang=\"zh-Hant\"],option[lang=\"zh-Hant\"]{font-family:I,Nametc,system-ui,sans-serif}","body":"\u003csvg class=\"defs\" aria-hidden=\"true\"\u003e\n      \u003csymbol id=\"out\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M5 19 19 5M6 5h13v13\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"next\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M2 12h19m-8-8 8 8-8 8\" /\u003e\u003c/symbol\u003e\n      \u003csymbol id=\"triangle\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          fill=\"currentColor\"\n          stroke=\"none\"\n          d=\"M5 2.8c0-.8.8-1 1.5-.6l15 9c.6.4.6 1.2 0 1.6l-15 9c-.7.4-1.5 0-1.5-.7Z\"\n        /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"duplicate\" viewBox=\"0 0 24 24\"\u003e\n        \u003crect x=\"8\" y=\"8\" width=\"13\" height=\"13\" rx=\"2\" /\u003e\n        \u003cpath d=\"M16 4V3H3v13h1\" /\u003e\n      \u003c/symbol\u003e\n      \u003csymbol id=\"github\" viewBox=\"0 0 24 24\"\u003e\n        \u003cpath\n          d=\"M15 22v-3.2c0-1.1-.1-2-1-2.5 3.5-.4 6.8-1.6 6.8-7 0-1.5-.6-2.7-1.5-3.6.1-.4.6-1.8-.2-3.6 0 0-1.3-.4-4.3 1.6a15.3 15.3 0 0 0-5.7 0C6.2 1.7 4.8 2.1 4.8 2.1c-.7 1.8-.3 3.2-.1 3.6a5.2 5.2 0 0 0-1.6 3.6c0 5.4 3.4 6.6 6.9 7-.5.3-.8 1-1 1.9V22m0-2.5c-5 .9-4.2-2.1-6.3-2.7\"\n        /\u003e\n      \u003c/symbol\u003e\n    \u003c/svg\u003e\u003csection id=\"showcase\" aria-label=\"Comparaison des matériaux et de la mise au point dans Reedlight\"\u003e\n        \u003cdiv class=\"room\" id=\"passes\"\u003e\n          \u003cimg\n            id=\"studio\"\n            src=\"../media/reed/lens.webp\"\n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"high\"\n            alt=\"Martin-pêcheur bleu et orange devant des roseaux verts flous, la mise au point sur l’œil le plus proche.\"\n          /\u003e\n          \u003cimg\n            id=\"paint\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n          \u003cimg\n            id=\"basic\"\n            \n            width=\"1920\"\n            height=\"1080\"\n            fetchpriority=\"low\"\n            alt=\"\"\n            aria-hidden=\"true\"\n          /\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"frame stage\"\u003e\n          \u003cdiv class=\"headline\"\u003e\n            \u003cp class=\"eyebrow\"\u003e\u003ci\u003e\u003c/i\u003e Skill open source pour agents\u003c/p\u003e\n            \u003ch1\u003eDonnez vie\u003cbr /\u003eà votre \u003cem\u003ejeu.\u003c/em\u003e\u003c/h1\u003e\n            \u003cp class=\"intro\"\u003e\n              Avec votre agent de programmation, ajustez la lumière, le mouvement ou le temps de réponse. Essayez chaque changement en jeu et observez ce qui se passe à l’écran.\n            \u003c/p\u003e\n            \u003cdiv class=\"row\"\u003e\n              \u003ca class=\"primary btn\" \n                \u003e\u003csvg\u003e\u003cuse href=\"#triangle\" /\u003e\u003c/svg\u003eJouer à Reedlight\u003c/a\n              \u003e\n              \u003ca class=\"watch\" \u003e\u003cspan\u003eVoir le film\u003c/span\u003e\u003csmall\u003e0:24\u003c/small\u003e\u003c/a\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"switch\" role=\"group\" aria-label=\"Comparer trois rendus du même plan\"\u003e\n            \u003ca class=\"inspect\"  aria-label=\"Comparer cinq changements dans la vue 3D\"\n              \u003eExplorer \u003csvg aria-hidden=\"true\"\u003e\u003cuse href=\"#out\" /\u003e\u003c/svg\n            \u003e\u003c/a\u003e\n            \u003cdiv\u003e\n              \u003cbutton\n                data-look=\"basic\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"Argile et arrière-plan net\"\n              \u003e\n                Argile\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"paint\"\n                aria-controls=\"passes\"\n                aria-pressed=\"false\"\n                aria-label=\"Couleur et ombrage des plumes sur fond net\"\n              \u003e\n                Couleur\n              \u003c/button\u003e\n              \u003cbutton\n                data-look=\"studio\"\n                aria-controls=\"passes\"\n                aria-pressed=\"true\"\n                aria-label=\"Mise au point sur l’œil avec un arrière-plan flou\"\n              \u003e\n                Optique\n              \u003c/button\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n        \u003c/div\u003e\n        \u003cspan class=\"sr\" id=\"description\" role=\"status\"\u003eOptique. L’œil le plus proche reste net. Les roseaux se fondent dans le vert.\u003c/span\u003e\n      \u003c/section\u003e"}}}</script>
+<script>(()=>{function G(t=document){let o=i=>t.querySelector(i),e=o("#studio"),{naturalWidth:u,naturalHeight:l}=e,a=e.getBoundingClientRect(),c=t.defaultView.getComputedStyle(e),p=c.objectPosition.split(/\s+/);if(u!==1920||l!==1080||c.objectFit!=="cover"||p.length!==2||p.some(i=>!i.endsWith("%")))throw Error("Remeasure the cover image");let d=Math.max(a.width/u,a.height/l),[y,C]=p.map(i=>parseFloat(i)/100),M=a.left+(a.width-u*d)*y,S=a.top+(a.height-l*d)*C,b=[["eye",1500,406,42],["crown",1396,274,18],["tip",980,460,10]].map(([i,s,g,w])=>({id:i,x:M+s*d,y:S+g*d,radius:w*d})),m=o("#showcase").getBoundingClientRect(),n=[Math.max(a.left,m.left),Math.max(a.top,m.top),Math.min(a.right,m.right),Math.min(a.bottom,m.bottom)],h=[];function v(i,s){s.width>0&&s.height>0&&h.push({id:i,rect:[s.left,s.top,s.right,s.bottom]})}for(let i of[".eyebrow","h1",".intro"]){let s=t.createRange();s.selectNodeContents(o(i));for(let g of s.getClientRects())v(i,g)}for(let i of[".primary",".watch",".switch div",".inspect",".eyebrow i"])v(i,o(i).getBoundingClientRect());return{view:n,marks:b,overlays:h}}function I(t,o,e,u=0){let l=n=>Array.isArray(n)&&n.length===4&&Array.from(n).every(Number.isFinite)&&n[0]<=n[2]&&n[1]<=n[3],a=n=>typeof n?.id=="string"&&n.id.trim().length>0;if(!l(t)||t[0]===t[2]||t[1]===t[3]||!Array.isArray(o)||!Array.isArray(e)||!Number.isFinite(u)||u<0)throw new RangeError("Expected a positive viewport, two arrays and a nonnegative margin");let[c,p,d,y]=t,C=[];for(let n of e){if(!a(n)||!l(n.rect))throw new RangeError("Expected a named rectangle");let[h,v,i,s]=n.rect,g=Math.max(c,h),w=Math.max(p,v),q=Math.min(d,i),R=Math.min(y,s);g<q&&w<R&&C.push({id:n.id,l:g,t:w,r:q,f:R})}let M=null,S=[],b=[],m=new Set;for(let n of o){if(!a(n)||m.has(n.id)||![n.x,n.y,n.radius].every(Number.isFinite)||n.radius<0)throw new RangeError("Expected a unique named landmark with a finite center and nonnegative radius");let{id:h,x:v,y:i,radius:s}=n;m.add(h),(v-s<c||i-s<p||v+s>d||i+s>y)&&b.push(h);let g=new Map;for(let{id:w,l:q,t:R,r:_,f:tt}of C){let H=Math.max(q-v,v-_),W=Math.max(R-i,i-tt),B=Math.hypot(Math.max(H,0),Math.max(W,0))+Math.min(Math.max(H,W),0)-s;if(!Number.isFinite(B))throw new RangeError("Gap exceeds finite screen units");(!g.has(w)||B<g.get(w))&&g.set(w,B)}for(let[w,q]of g){let R={target:h,overlay:w,gap:q};(!M||q<M.gap)&&(M=R),q<=u&&S.push(R)}}return{blocked:S,clipped:b,closest:M}}var r=t=>document.querySelector(t),x=t=>Array.from(document.querySelectorAll(t)),{pages:L,rules:J}=JSON.parse(r("#data").textContent),A=r("#pair"),$=x("#pair article"),Q=matchMedia("(max-width:700px)"),et=x("[data-point]").map(t=>t.dataset.point),k=r("#size"),O,f,E,U,j=!1,F=0,V=0,Z=0,N=410;function X(){let t=$[0].querySelector(".shot").getBoundingClientRect().width/320;t&&(A.style.setProperty("--scale",t),A.style.setProperty("--height",Math.ceil(N*t+2)+"px"))}function P(t){A.dataset.view=t,r(".selection").hidden=!Q.matches;for(let o of x("button[data-view]"))o.setAttribute("aria-pressed",o.dataset.view===t)}function K(t,o,e){for(let u of t.querySelectorAll(".marks "+o))for(let[l,a]of Object.entries(e))u.setAttribute(l,a)}function D(){j=!1,A.setAttribute("aria-busy","false"),r("#failure").hidden=!1,r(".panels").hidden=!0,r("#results").textContent=""}function ot(){if(j)try{let t=[];N=310;for(let[o,e]of $.entries()){let u=e.querySelector("iframe").contentDocument,{marks:l,overlays:a}=G(u),c=l.find(h=>h.id===E),p=a.find(h=>h.id===".switch div"),[d,y,C,M]=p.rect,{gap:S}=I([0,0,320,844],[c],[p]).closest,b=S>0?"clear":S<0?"hidden":"touch";K(e,"circle",{cx:c.x,cy:c.y,r:c.radius}),K(e,"rect",{x:d,y,width:C-d,height:M-y}),N=Math.max(N,u.querySelector(".switch").getBoundingClientRect().bottom+12);let m=U.format(S)+" px";e.dataset.state=b,e.querySelector(".reading span").textContent=f[b],e.querySelector("strong").textContent=m;let n=r("button[data-view="+(o?"b":"a")+"]");n.querySelector("strong").textContent=m,n.dataset.state=b,n.setAttribute("aria-label",[o?"B":"A",f[o?"revised":"prior"],f[b],m].join(" ")),t.push([f[o?"revised":"prior"],f[b],m].join(" "))}X(),r("#results").textContent=[f[E],...t].join(". "),A.setAttribute("aria-busy","false")}catch{D()}}function nt(){cancelAnimationFrame(V),V=requestAnimationFrame(ot)}function z(t=!0){let o=k.value+"%";r("#amount").textContent=o,k.setAttribute("aria-valuetext",o);for(let e of x("[data-size]"))e.setAttribute("aria-pressed",e.dataset.size===k.value);for(let e of x("[data-point]"))e.setAttribute("aria-pressed",e.dataset.point===E);if(j){for(let e of x(".shot iframe"))e.contentDocument.documentElement.style.fontSize=o;nt()}clearTimeout(Z),t&&(Z=setTimeout(()=>{history.replaceState(null,"","#"+[O,k.value,E].join("/"))},160))}async function at(t,o,e){let{body:u,fonts:l}=L[e],a=t.querySelector("iframe"),c=a.cloneNode(!1),p=new Promise((y,C)=>{c.onload=y,c.onerror=C});if(c.title=f[o?"revised":"prior"],c.srcdoc=`<!doctype html><html lang="${e}" style="font-size:${k.value}%">
+    <head><meta charset="utf-8"><style>${l}${J[0]}${o?J[1]:""}
+    html,body{overflow:hidden} .headline{visibility:hidden}</style></head>
+    <body inert>${u}</body></html>`,a.replaceWith(c),await p,!c.isConnected)return;let d=c.contentDocument;if(await d.querySelector("#studio").decode(),await d.fonts.ready,Array.from(d.fonts).some(y=>y.status==="error"))throw Error("Font unavailable")}async function T(t,o=!0){let e=++F;O=t,f=L[t].words,j=!1,U=new Intl.NumberFormat(t,{minimumFractionDigits:1,maximumFractionDigits:1,signDisplay:"exceptZero"}),r("#failure").hidden=!0,r(".panels").hidden=!1,A.setAttribute("aria-busy","true"),document.documentElement.lang=t,r("#type").textContent=L[t].fonts,document.title=f.title+" \xB7 Realism Lab",document.querySelector("meta[name=description]").content=f.intro,r("#language").value=t,r("#language").setAttribute("aria-label",f.langLabel),r("#home").href=t==="en"?"../":"../index."+t+".html",r("#home").setAttribute("aria-label","Realism Lab \xB7 "+f.home),r("#hud").href="../hud/#"+t,A.setAttribute("aria-label",f.panels),r("#outlines").title=f.alt;for(let l of x("[data-key]"))l.textContent=f[l.dataset.key];z(o);let u=setTimeout(()=>{e===F&&(++F,D())},2e4);try{if(await Promise.all($.map((l,a)=>at(l,a,t))),e!==F)return;j=!0,z(o)}catch{e===F&&D()}finally{clearTimeout(u)}}function Y(){let[t,o,e]=location.hash.slice(1).split("/");E=et.includes(e)?e:"eye",k.value=/^(1\d\d|200)$/.test(o)?o:"200",T(Object.hasOwn(L,t)?t:"en",!1)}r("#language").onchange=t=>T(t.target.value);r("#retry").onclick=()=>T(O);r("#outlines").onchange=t=>A.classList.toggle("unmarked",!t.target.checked);k.oninput=()=>z();for(let t of x("[data-size]"))t.onclick=()=>{k.value=t.dataset.size,z()};for(let t of x("[data-point]"))t.onclick=()=>{E=t.dataset.point,z()};for(let t of x("button[data-view]"))t.onclick=()=>P(t.dataset.view);window.addEventListener("hashchange",Y);Q.addEventListener("change",()=>P(A.dataset.view));new ResizeObserver(()=>requestAnimationFrame(X)).observe($[0]);P("a");Y();})();
+</script>
+</body>
+</html>

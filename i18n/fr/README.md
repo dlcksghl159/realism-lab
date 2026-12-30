@@ -25,7 +25,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/library/">1 000&nbsp;notes&nbsp;de&nbsp;recherche</a>
 </p>
 
-**Realism Lab** est un skill open source qui aide votre agent de programmation à affiner **les graphismes, les commandes et l’expérience de jeu** de vos projets 2D et 3D. Vous gardez la main sur les règles et la direction artistique. Si la zone d’atterrissage disparaît dans un virage ou si un bouton tarde à réagir, rejouez cet instant et modifiez un seul détail à la fois.
+[**Realism Lab**](https://dlcksghl159.github.io/realism-lab/index.fr.html) est un skill open source qui aide votre agent de programmation à affiner **les graphismes, les commandes et l’expérience de jeu** de vos projets 2D et 3D. Vous gardez la main sur les règles et la direction artistique. Si la zone d’atterrissage disparaît dans un virage ou si un bouton tarde à réagir, rejouez cet instant et modifiez un seul détail à la fois.
 
 **Quelle image enregistrer au déclenchement ?** [Prenez une photo juste avant que le martin-pêcheur ne cligne des yeux](https://dlcksghl159.github.io/realism-lab/reed/index.fr.html). Nous avons comparé la dernière image que le jeu avait fini de dessiner et la suivante. Le verdict sur la photo a changé dans [42 des 54 paires choisies pour leur difficulté](../../studies/reed/shutter.md). Cette proportion ne donne pas la fréquence du problème en partie normale.
 
@@ -95,6 +95,8 @@ La pose, la lumière et la caméra restent fixes. Un matériau neutre permet d�
 **Où sont passées les diagonales ?** Dans [Stick Check](https://dlcksghl159.github.io/realism-lab/look/), choisissez **Compare fine aim**. Pour un petit cercle décrit au stick, une zone morte par axe a neutralisé 12 directions sur 360. Une zone circulaire a préservé les 360 directions. Appliquée deux fois, elle les a toutes neutralisées. [Refaire le test](../../studies/look/).
 
 [**Déplacez la barre de temps**](https://dlcksghl159.github.io/realism-lab/hud/#fr) pour voir où les pattes touchent la branche. Passez à l’autre image. Le bout de l’aile reste-t-il visible ? Vous pouvez [comparer deux dispositions sur vos propres captures](../../studies/hud/) et enregistrer le résultat. [Voir la comparaison · 20 s](https://dlcksghl159.github.io/realism-lab/hud/hud.fr.mp4)
+
+[Agrandissez le texte à 200 %](https://dlcksghl159.github.io/realism-lab/cover/#fr/200/eye). Où placer les trois boutons pour garder l’œil de l’oiseau bien visible ?
 
 Ouvrez les fichiers HTML [Stick Check](../../skills/realism-lab/scripts/stick.html), [HUD Check](../../skills/realism-lab/scripts/hud.html) et [Frame Check](../../skills/realism-lab/scripts/frame.html) fournis avec le skill. Ils fonctionnent hors ligne. Les relevés de commandes et les captures d’écran restent dans l’onglet. Les jeux, les films et les modèles sont distribués séparément.
 

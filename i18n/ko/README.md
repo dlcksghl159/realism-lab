@@ -25,7 +25,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/library/">연&#8288;구&nbsp;노&#8288;트&nbsp;1,000&#8288;개</a>
 </p>
 
-**Realism Lab** 스킬은 코딩 에이전트가 2D·3D 게임의 **그래픽과 조작감, UI와 UX**를 다듬도록 돕습니다. 어떤 재미를 줄지는 만드는 사람이 정합니다. 달리다가 착지할 곳이 시야에서 사라지거나 버튼을 눌러도 반응이 늦다면, 그 순간을 똑같이 재현하고 한 가지씩 바꿔 봅니다.
+[**Realism Lab**](https://dlcksghl159.github.io/realism-lab/index.ko.html) 스킬은 코딩 에이전트가 2D·3D 게임의 **그래픽과 조작감, UI와 UX**를 다듬도록 돕습니다. 어떤 재미를 줄지는 만드는 사람이 정합니다. 달리다가 착지할 곳이 시야에서 사라지거나 버튼을 눌러도 반응이 늦다면, 그 순간을 똑같이 재현하고 한 가지씩 바꿔 봅니다.
 
 **셔터를 누른 순간, 어떤 사진이 남아야 할까요?** [물총새가 눈을 감기 직전에 찍어 보세요](https://dlcksghl159.github.io/realism-lab/reed/index.ko.html). 게임이 마지막으로 그린 화면을 저장할 때와 다음 화면을 기다릴 때를 비교했습니다. 일부러 차이가 나기 쉬운 상황을 골랐더니 [54쌍 중 42쌍에서 사진 판정이 달라졌습니다](../../studies/reed/shutter.md). 실제 플레이에서 실수가 생길 확률을 뜻하지는 않습니다.
 
@@ -95,6 +95,8 @@ $realism-lab 빠르게 방향을 틀면 다음 지붕이 안 보여. 점프 규�
 **대각선 입력이 왜 사라질까요?** [Stick Check](https://dlcksghl159.github.io/realism-lab/look/)에서 **Compare fine aim**을 누르세요. 스틱을 작은 원으로 돌리는 테스트에서 축마다 데드존을 따로 적용하면 360방향 중 12방향이 사라졌습니다. 원형 데드존을 한 번 적용하면 모두 남았지만, 두 번 적용하면 전부 사라졌습니다. [같은 입력으로 재현하기](../../studies/look/)
 
 [**시간 막대를 직접 옮겨 보세요.**](https://dlcksghl159.github.io/realism-lab/hud/#ko) 물총새 발이 가지에 닿는 순간이 잘 보이나요? 이번에는 날개 끝도 보이는지 확인하세요. [내 게임 화면으로 두 배치를 비교](../../studies/hud/)하고 결과를 이미지로 저장할 수도 있습니다. [20초 비교 영상 보기](https://dlcksghl159.github.io/realism-lab/hud/hud.ko.mp4)
+
+[글자를 200%로 키워 보세요.](https://dlcksghl159.github.io/realism-lab/cover/#ko/200/eye) 버튼 세 개를 어디에 두어야 새의 눈이 보일까요?
 
 스킬에 들어 있는 [Stick Check](../../skills/realism-lab/scripts/stick.html), [HUD Check](../../skills/realism-lab/scripts/hud.html)와 [Frame Check](../../skills/realism-lab/scripts/frame.html)는 HTML 파일을 직접 열어 오프라인으로 쓸 수 있습니다. 입력 기록과 화면 캡처는 브라우저 탭 안에서만 처리합니다. 게임·영상·모델은 별도로 제공합니다.
 

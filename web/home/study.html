@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#10110f">
+<meta name="description" content="Compare two layouts of the same 320 px page. Change text size, select the eye, crown or bill and measure how much a control covers.">
+<meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/reed/stills/realism-lab.jpg">
+<link rel="icon" href="../mark.svg">
+<title>Can you see the eye? · Realism Lab</title>
+<style>{{style}}</style>
+<style id="type"></style>
+</head>
+<body>
+<header>
+  <a id="home" class="logo" href="../"><img src="../mark.svg" width="32" height="32" alt="">Realism Lab</a>
+  <label class="language">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>
+    <span class="sr" data-key="language"></span>
+    <select id="language">{{langs}}</select>
+  </label>
+</header>
+<main>
+  <div class="lead">
+    <p class="slug"><i></i><span data-key="meter"></span></p>
+    <h1 data-key="title">Can you see the eye?</h1>
+    <p id="intro" data-key="intro"></p>
+  </div>
+  <div class="controls">
+    <div class="value"><label for="size" data-key="zoom"></label><output for="size" id="amount" aria-live="off">200%</output></div>
+    <input type="range" min="100" max="200" value="200" step="1" id="size" dir="ltr">
+    <div class="scale-steps">
+      <button data-size="100" aria-pressed="false">100%</button>
+      <button data-size="133" aria-pressed="false">133%</button>
+      <button data-size="200" aria-pressed="true">200%</button>
+    </div>
+  </div>
+  <section id="pair" aria-busy="true" data-view="a">
+    <div class="selection" hidden>
+      <button data-view="a" aria-pressed="true">A <span data-key="prior"></span><strong></strong></button>
+      <button data-view="b" aria-pressed="false">B <span data-key="revised"></span><strong></strong></button>
+    </div>
+    <div class="panels">
+      {{plates}}
+    </div>
+    <p id="compare" data-key="change"></p>
+    <p id="results" class="sr" aria-live="polite" aria-atomic="true"></p>
+    <div id="failure" role="alert" hidden>
+      <p data-key="error"></p><button type="button" data-key="retry" id="retry"></button>
+    </div>
+  </section>
+  <div class="extras">
+    <fieldset>
+      <legend data-key="point"></legend>
+      <div class="points">
+        <button data-key="eye" data-point="eye" aria-pressed="true"></button>
+        <button data-key="crown" data-point="crown" aria-pressed="false"></button>
+        <button data-key="tip" data-point="tip" aria-pressed="false"></button>
+      </div>
+    </fieldset>
+    <label id="visibility"><input id="outlines" type="checkbox" checked><span data-key="show"></span></label>
+  </div>
+  <aside>
+    <p data-key="explain" id="explain"></p>
+    <p data-key="limitation"></p>
+    <div class="links">
+      <a id="method" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/cover"><span data-key="method">How we measured</span> ↗</a>
+      <a id="hud" href="../hud/"><span data-key="own">Test your game</span> ↗</a>
+    </div>
+  </aside>
+</main>
+<noscript><p><a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/cover">View both layouts and the measurements on GitHub</a></p></noscript>
+<script id="data" type="application/json">{{data}}</script>
+<script>{{script}}</script>
+</body>
+</html>

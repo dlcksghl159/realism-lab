@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Realism Lab · {{meta.title}}</title>
+    <meta
+      name="description"
+      content="{{meta.description}}"
+    />
+    <meta name="theme-color" content="#10110f" />
+    <link rel="canonical" href="{{url}}" />
+    {{alternates}}
+    <meta property="og:url" content="{{url}}" />
+    <meta property="og:title" content="Realism Lab · {{meta.share}}" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="{{meta.card}}"
+    />
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/reed/stills/realism-lab.jpg"
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <script>
+      // Preserve study links published before the game and the field guide.
+      if (
+        /^#(compare|stillViewer|motion|materials|library|live|findings|studies|lightLab|grainLab|matrix|stage|scenes|probeRail|grainRail)\b/.test(
+          location.hash,
+        ) ||
+        /[?&](scene|motion|area|model|study|brush|budget|pair|score)=/.test(location.search)
+      ) {
+        location.replace('lab.html' + location.search + location.hash)
+      }
+    </script>
+    <link rel="preload" href="fonts/lab-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    {{regional}}
+    <link rel="stylesheet" href="front.css" />
+    {{lessonData}}
+    <script type="application/json" id="responses">{{states}}</script>
+    <script type="module" src="front.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#guide">{{nav.skip}}</a>
+    <svg class="defs" aria-hidden="true">
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" /></symbol>
+      <symbol id="triangle" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M5 2.8c0-.8.8-1 1.5-.6l15 9c.6.4.6 1.2 0 1.6l-15 9c-.7.4-1.5 0-1.5-.7Z"
+        />
+      </symbol>
+      <symbol id="duplicate" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M16 4V3H3v13h1" />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          d="M15 22v-3.2c0-1.1-.1-2-1-2.5 3.5-.4 6.8-1.6 6.8-7 0-1.5-.6-2.7-1.5-3.6.1-.4.6-1.8-.2-3.6 0 0-1.3-.4-4.3 1.6a15.3 15.3 0 0 0-5.7 0C6.2 1.7 4.8 2.1 4.8 2.1c-.7 1.8-.3 3.2-.1 3.6a5.2 5.2 0 0 0-1.6 3.6c0 5.4 3.4 6.6 6.9 7-.5.3-.8 1-1 1.9V22m0-2.5c-5 .9-4.2-2.1-6.3-2.7"
+        />
+      </symbol>
+    </svg>
+    <header class="frame">
+      <a class="wordmark" href="#top"><img src="mark.svg" width="37" height="37" alt="" />Realism Lab</a>
+      <nav aria-label="{{aria.main}}">
+        <a href="#games">{{nav.games}}</a><a href="#guide">{{nav.guide}}</a><a href="#experiments">{{nav.lab}}</a
+        ><a href="{{library}}">{{nav.library}}</a>
+      </nav>
+      <div class="links">
+        {{languages}}
+        <a href="{{repo}}" class="git" aria-label="GitHub"
+          ><svg aria-hidden="true"><use href="#github" /></svg>GitHub</a
+        ><a href="#install" class="install"
+          >{{nav.install}} <svg><use href="#next" /></svg
+        ></a>
+      </div>
+    </header>
+    <main>
+      <section id="showcase" aria-label="{{aria.scene}}">
+        <div class="room" id="passes">
+          <img
+            id="studio"
+            src="media/reed/lens.webp"
+            width="1920"
+            height="1080"
+            fetchpriority="high"
+            alt="{{aria.bird}}"
+          />
+          <img
+            id="paint"
+            src="media/reed/color.webp"
+            width="1920"
+            height="1080"
+            fetchpriority="low"
+            alt=""
+            aria-hidden="true"
+          />
+          <img
+            id="basic"
+            src="media/reed/clay.webp"
+            width="1920"
+            height="1080"
+            fetchpriority="low"
+            alt=""
+            aria-hidden="true"
+          />
+        </div>
+        <div class="frame stage">
+          <div class="headline">
+            <p class="eyebrow"><i></i> {{hero.byline}}</p>
+            <h1>{{hero.first}}<br />{{hero.middle}}<em>{{hero.em}}</em></h1>
+            <p class="intro">
+              {{hero.intro}}
+            </p>
+            <div class="row">
+              <a class="primary btn" href="{{play}}"
+                ><svg><use href="#triangle" /></svg>{{hero.play}}</a
+              >
+              <a class="watch" href="reed/reedlight.mp4"><span>{{hero.watch}}</span><small>0:24</small></a>
+            </div>
+          </div>
+          <div class="switch" role="group" aria-label="{{aria.compare}}">
+            <a class="inspect" href="reed/bench.html" aria-label="{{aria.lab}}"
+              >{{hero.compare}} <svg aria-hidden="true"><use href="#out" /></svg
+            ></a>
+            <div>
+              <button
+                data-look="basic"
+                aria-controls="passes"
+                aria-pressed="false"
+                aria-label="{{aria.clay}}"
+              >
+                {{hero.clay}}
+              </button>
+              <button
+                data-look="paint"
+                aria-controls="passes"
+                aria-pressed="false"
+                aria-label="{{aria.color}}"
+              >
+                {{hero.color}}
+              </button>
+              <button
+                data-look="studio"
+                aria-controls="passes"
+                aria-pressed="true"
+                aria-label="{{aria.lens}}"
+              >
+                {{hero.lens}}
+              </button>
+            </div>
+          </div>
+        </div>
+        <span class="sr" id="description" role="status">{{status.studio}}</span>
+      </section>
+      <section id="games" class="frame" aria-labelledby="arcade">
+        <div class="section-title">
+          <div>
+            <h2 id="arcade">{{row.title}}</h2>
+            <p>{{row.about}}</p>
+          </div>
+          <div role="group" class="browse" aria-label="{{aria.games}}">
+            <button
+              type="button"
+              id="back"
+              aria-label="{{aria.previous}}"
+              aria-controls="rail"
+              aria-disabled="true"
+            >
+              <svg aria-hidden="true"><use href="#next" /></svg>
+            </button>
+            <button type="button" id="forward" aria-label="{{aria.next}}" aria-controls="rail">
+              <svg aria-hidden="true"><use href="#next" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="rail" id="rail">
+          <a class="game" href="{{play}}">
+            <div class="still">
+              <img src="media/reed/return.webp" alt="" width="768" height="432" loading="lazy" />
+              <svg aria-hidden="true"><use href="#triangle" /></svg>
+            </div>
+            <h3>Reedlight</h3>
+            <p>{{games.reedGenre}}<i aria-hidden="true"></i>{{games.reedAction}}</p>
+          </a>
+          <a class="game" href="tea/">
+            <div class="still">
+              <img src="media/tea/counter.webp" alt="" width="768" height="432" loading="lazy" />
+              <svg aria-hidden="true"><use href="#triangle" /></svg>
+            </div>
+            <h3>Yuja House</h3>
+            <p>{{games.teaGenre}}<i aria-hidden="true"></i>{{games.teaAction}}</p>
+          </a>
+          <a class="game" href="line/">
+            <div class="still">
+              <img src="media/line/crossing.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>The Orchard Line</h3>
+            <p>{{games.lineGenre}}<i aria-hidden="true"></i>{{games.lineAction}}</p>
+          </a>
+          <a class="game" href="pixel/">
+            <div class="still">
+              <img src="pixel/postcard.png" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>Rooftop Post</h3>
+            <p>{{games.roofGenre}}<i aria-hidden="true"></i>{{games.roofAction}}</p>
+          </a>
+          <a class="game" href="court/">
+            <div class="still">
+              <img src="media/line/exchange.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>The Lacquer Court</h3>
+            <p>{{games.courtGenre}}<i aria-hidden="true"></i>{{games.courtAction}}</p>
+          </a>
+          <a class="game" href="moon/">
+            <div class="still">
+              <img src="media/line/moon.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>Moonwinder</h3>
+            <p>{{games.moonGenre}}<i aria-hidden="true"></i>{{games.moonAction}}</p>
+          </a>
+          <a class="game" href="harbor/">
+            <div class="still">
+              <img src="media/line/ferry.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>Farwater</h3>
+            <p>{{games.farwaterGenre}}<i aria-hidden="true"></i>{{games.farwaterAction}}</p>
+          </a>
+          <a class="game" href="route/">
+            <div class="still">
+              <img src="media/line/courier.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>Last Dispatch</h3>
+            <p>{{games.dispatchGenre}}<i aria-hidden="true"></i>{{games.dispatchAction}}</p>
+          </a>
+          <a class="game" href="play/">
+            <div class="still">
+              <img src="media/line/pour.webp" alt="" width="608" height="342" loading="lazy" /><svg
+                aria-hidden="true"
+              >
+                <use href="#triangle" />
+              </svg>
+            </div>
+            <h3>Morning Shift</h3>
+            <p>{{games.morningGenre}}<i aria-hidden="true"></i>{{games.morningAction}}</p>
+          </a>
+        </div>
+      </section>
+      <section id="guide" class="frame block">
+        <div class="label"><b>01</b> {{nav.guide}}</div>
+        <div class="section-title">
+          <h2>{{guide.heading}}</h2>
+          <p><a id="prompt-index" href="{{prompts}}#controls">{{guide.browse}}</a></p>
+        </div>
+        <div class="guide-body">
+          <div class="lesson-choices">
+            <div role="group" class="topics" aria-label="{{aria.topic}}">
+              {{topicButtons}}
+            </div>
+            <div class="directory" id="symptoms" role="group" aria-label="{{aria.issues}}">
+              {{pageButtons}}
+            </div>
+            <form class="lookup" method="get" action="{{library}}" role="search">
+              <label for="search">{{guide.search}}</label>
+              <div>
+                <input
+                  id="search"
+                  type="search"
+                  name="q"
+                  placeholder="{{aria.search}}"
+                /><button aria-label="{{aria.submit}}">
+                  <svg aria-hidden="true"><use href="#next" /></svg>
+                </button>
+              </div>
+            </form>
+          </div>
+          <article aria-live="polite" id="recipe">
+            <div class="recipe-title">
+              <span id="chapter">{{chapter}}</span><span id="place">19 / 90</span>
+            </div>
+            <h3 id="question">{{question}}</h3>
+            <p id="answer">
+              {{answer}}
+            </p>
+            <div class="snippet">
+              <p id="prompt">
+                {{prompt}}
+              </p>
+              <button data-copy="prompt">
+                <svg><use href="#duplicate" /></svg><span>{{copy}}</span>
+              </button>
+            </div>
+            <a class="edit-prompt" id="edit-prompt" href="guide/#{{lang}}/q-controls">{{guide.edit}} <svg><use href="#next" /></svg></a>
+            <a
+              id="more"
+              class="text-link"
+              href="{{lessonHref}}"
+              ><img
+                id="lesson-frame"
+                width="1920"
+                height="1080"
+                alt=""
+                src="media/route/crossing.webp"
+                loading="lazy" /><span>{{more}}</span><svg><use href="#out" /></svg
+            ></a>
+          </article>
+        </div>
+        <noscript
+          ><a href="{{written}}"
+            >{{guide.read}}</a
+          ></noscript
+        >
+      </section>
+      <section class="frame block" id="experiments">
+        <div class="label"><b>02</b> {{nav.lab}}</div>
+        <div class="section-title">
+          <h2>{{lab.title}}</h2>
+          <a class="text-link" href="lab.html"
+            >{{lab.link}} <svg><use href="#next" /></svg
+          ></a>
+        </div>
+        <article class="bench-callout reed-callout">
+          <a href="{{film}}" class="thumbnail">
+            <img
+              src="media/reed/dive.webp"
+              width="960"
+              height="540"
+              loading="lazy"
+              alt="{{alt.reed}}"
+            />
+            <svg aria-hidden="true"><use href="#triangle" /></svg>
+          </a>
+          <div>
+            <span>{{study.reedOver}}</span>
+            <h3>{{study.reedTitle}}</h3>
+            <p>
+              {{study.reedAbout}}
+            </p>
+            <div>
+              <a class="text-link" href="{{film}}#cuts"
+                >{{study.reedTry}} <svg aria-hidden="true"><use href="#next" /></svg
+              ></a>
+              <a class="text-link" href="reed/bench.html#water">{{study.reedRead}}</a>
+              <a class="text-link" href="cover/#{{lang}}/200/eye">{{zoomLab}}</a>
+            </div>
+          </div>
+        </article>
+        <article class="bench-callout tea-callout">
+          <a href="teahouse/" class="thumbnail">
+            <img
+              src="teahouse/pour.jpg"
+              width="1600"
+              height="900"
+              loading="lazy"
+              alt="{{alt.tea}}"
+            />
+            <svg aria-hidden="true"><use href="#triangle" /></svg>
+          </a>
+          <div>
+            <span>{{study.teaOver}}</span>
+            <h3>{{study.teaTitle}}</h3>
+            <p>
+              {{study.teaAbout}}
+            </p>
+            <div>
+              <a class="text-link" href="teahouse/#order"
+                >{{study.teaTry}} <svg aria-hidden="true"><use href="#next" /></svg
+              ></a>
+              <a class="text-link" href="tea/?inspect&amp;compare">{{study.teaRead}}</a>
+            </div>
+          </div>
+        </article>
+        <article class="bench-callout">
+          <a href="bench/" class="thumbnail">
+            <img
+              src="bench/engine.webp"
+              width="1600"
+              height="960"
+              loading="lazy"
+              alt="{{alt.train}}"
+            />
+            <svg aria-hidden="true"><use href="#out" /></svg>
+          </a>
+          <div>
+            <span>{{study.trainOver}}</span>
+            <h3>{{study.trainTitle}}</h3>
+            <p>
+              {{study.trainAbout}}
+            </p>
+            <div>
+              <a class="text-link" href="bench/?camera=piston"
+                >{{study.trainTry}} <svg aria-hidden="true"><use href="#next" /></svg
+              ></a>
+              <a class="text-link" href="bench/#kit">{{study.trainRead}}</a>
+            </div>
+          </div>
+        </article>
+        <div class="cases">
+          <a class="feature" href="orchard/"
+            ><div class="thumbnail">
+              <img
+                src="media/line/creek.webp"
+                alt="{{alt.river}}"
+                loading="lazy"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.riverTitle}}</h3>
+            <p>
+              {{cases.riverAbout}}
+            </p></a
+          >
+          <a class="feature" href="frame/"
+            ><div class="thumbnail">
+              <img
+                src="media/line/inspector.webp"
+                alt="{{alt.frame}}"
+                loading="lazy"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.frameTitle}}</h3>
+            <p>
+              {{cases.frameAbout}}
+            </p></a
+          >
+          <a class="feature" href="pick/"
+            ><div class="thumbnail">
+              <img
+                src="pick/cover.webp"
+                alt="{{alt.tap}}"
+                loading="lazy"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.tapTitle}}</h3>
+            <p>
+              {{cases.tapAbout}}
+            </p></a
+          >
+          <a class="feature" href="pixel/#study"
+            ><div class="thumbnail">
+              <img
+                src="pixel/postcard.png"
+                alt="{{alt.pixel}}"
+                loading="lazy"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.pixelTitle}}</h3>
+            <p>
+              {{cases.pixelAbout}}
+            </p></a
+          >
+          <a class="feature" href="duel/">
+            <div class="thumbnail">
+              <img
+                src="media/court/film.webp"
+                width="1600"
+                height="900"
+                loading="lazy"
+                alt="{{alt.court}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.courtTitle}}</h3>
+            <p>
+              {{cases.courtAbout}}
+            </p>
+          </a>
+          <a class="feature" href="studio/">
+            <div class="thumbnail">
+              <img
+                src="studio/parry.webp"
+                loading="lazy"
+                alt="{{alt.keys}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.keysTitle}}</h3>
+            <p>
+              {{cases.keysAbout}}
+            </p>
+          </a>
+          <a class="spot" href="arc/">
+            <div class="thumbnail">
+              <img
+                src="media/impact/tile.webp"
+                loading="lazy"
+                width="1440"
+                height="810"
+                alt="{{alt.swing}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <div>
+              <span class="label">{{cases.swingOver}}</span>
+              <h3>{{cases.swingTitle}}</h3>
+              <p>
+                {{cases.swingAbout}}
+              </p>
+              <span class="text-link"
+                >{{cases.swingLink}} <svg><use href="#next" /></svg
+              ></span></div
+          ></a>
+          <a class="feature" href="moonwinder.html">
+            <div class="thumbnail">
+              <img
+                src="media/moon/open.webp"
+                loading="lazy"
+                width="1280"
+                height="720"
+                alt="{{alt.owl}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.owlTitle}}</h3>
+            <p>
+              {{cases.owlAbout}}
+            </p></a
+          >
+          <a class="feature" href="farwater.html">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/harbor/transfer.webp"
+                width="1248"
+                height="702"
+                alt="{{alt.farwater}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.farwaterTitle}}</h3>
+            <p>
+              {{cases.farwaterAbout}}
+            </p>
+          </a>
+          <a class="feature" href="dispatch.html">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/route/crossing.webp"
+                width="1920"
+                height="1080"
+                alt="{{alt.dispatch}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.dispatchTitle}}</h3>
+            <p>
+              {{cases.dispatchAbout}}
+            </p>
+          </a>
+          <a class="feature" href="play/">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/play/bar.webp"
+                width="1920"
+                height="1080"
+                alt="{{alt.espresso}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.espressoTitle}}</h3>
+            <p>
+              {{cases.espressoAbout}}
+            </p>
+          </a>
+          <a class="spot second" href="timing/">
+            <div class="thumbnail">
+              <img
+                src="media/timing/lit.webp"
+                loading="lazy"
+                width="1536"
+                height="1024"
+                alt="{{alt.warning}}"
+              />
+              <svg><use href="#out" /></svg>
+            </div>
+            <div>
+              <span class="label">{{cases.warningOver}}</span>
+              <h3>{{cases.warningTitle}}</h3>
+              <p>
+                {{cases.warningAbout}}
+              </p>
+              <span class="text-link"
+                >{{cases.warningLink}} <svg><use href="#next" /></svg
+              ></span>
+            </div>
+          </a>
+          <a href="moonwinder.html?pair=mirror#compare">
+            <div class="thumbnail">
+              <img
+                src="media/moon/mirror-coat.webp"
+                loading="lazy"
+                width="1280"
+                height="720"
+                alt="{{alt.mirror}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.mirrorTitle}}</h3>
+            <p>
+              {{cases.mirrorAbout}}
+            </p></a
+          >
+          <a href="sight.html">
+            <div class="thumbnail">
+              <img
+                src="media/watch/sight.jpg"
+                loading="lazy"
+                width="1280"
+                height="640"
+                alt="{{alt.watch}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.watchTitle}}</h3>
+            <p>
+              {{cases.watchAbout}}
+            </p></a
+          >
+          <a href="echo.html">
+            <div class="thumbnail">
+              <img
+                src="media/echo/doors.jpg"
+                loading="lazy"
+                width="1280"
+                height="640"
+                alt="{{alt.door}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.doorTitle}}</h3>
+            <p>
+              {{cases.doorAbout}}
+            </p></a
+          >
+          <a href="farwater.html?view=shore&amp;split=52#compare">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/harbor/basin.webp"
+                width="1600"
+                height="900"
+                alt="{{alt.lake}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.lakeTitle}}</h3>
+            <p>
+              {{cases.lakeAbout}}
+            </p>
+          </a>
+          <a href="mesh.html">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/play/triangles.webp"
+                width="1280"
+                height="720"
+                alt="{{alt.mesh}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.meshTitle}}</h3>
+            <p>
+              {{cases.meshAbout}}
+            </p>
+          </a>
+          <a href="lens.html">
+            <div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/lens/table-b-full-16.webp"
+                width="1280"
+                height="720"
+                alt="{{alt.bounce}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.bounceTitle}}</h3>
+            <p>
+              {{cases.bounceAbout}}
+            </p>
+          </a>
+          <a href="light.html"
+            ><div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/light/light.jpg"
+                width="1200"
+                height="675"
+                alt="{{alt.sun}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.sunTitle}}</h3>
+            <p>
+              {{cases.sunAbout}}
+            </p></a
+          >
+          <a href="ground.html"
+            ><div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/ground/mesh-lit.webp"
+                width="720"
+                height="405"
+                alt="{{alt.tire}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.tireTitle}}</h3>
+            <p>
+              {{cases.tireAbout}}
+            </p></a
+          >
+          <a href="flow.html"
+            ><div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/light/flow.jpg"
+                width="1200"
+                height="675"
+                alt="{{alt.pour}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.pourTitle}}</h3>
+            <p>
+              {{cases.pourAbout}}
+            </p></a
+          >
+          <a href="lab.html#motion"
+            ><div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/motion/cover.webp"
+                width="1200"
+                height="675"
+                alt="{{alt.motion}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.motionTitle}}</h3>
+            <p>
+              {{cases.motionAbout}}
+            </p></a
+          >
+          <a href="lab.html?scene=desk#compare"
+            ><div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/desk-mapped-sm.webp"
+                width="960"
+                height="540"
+                alt="{{alt.material}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.materialTitle}}</h3>
+            <p>
+              {{cases.materialAbout}}
+            </p></a
+          >
+          <a href="light.html#glass"
+            ><div class="thumbnail">
+              <img
+                loading="lazy"
+                src="media/light/dial.webp"
+                width="960"
+                height="540"
+                alt="{{alt.dial}}"
+              /><svg><use href="#out" /></svg>
+            </div>
+            <h3>{{cases.dialTitle}}</h3>
+            <p>
+              {{cases.dialAbout}}
+            </p></a
+          >
+        </div>
+      </section>
+      <section id="install" class="frame block">
+        <div>
+          <div class="label"><b>03</b> {{get.title}}</div>
+          <h2>{{get.first}} <br />{{get.end}}</h2>
+          <p>{{overview}}</p>
+        </div>
+        <div class="install-copy">
+          <div role="group" class="installer" aria-label="{{aria.install}}">
+            <button data-install="codex" aria-pressed="true" aria-controls="command">Codex</button>
+            <button data-install="terminal" aria-pressed="false" aria-controls="command">
+              {{get.terminal}}
+            </button>
+          </div>
+          <p id="method">{{get.how}}</p>
+          <div class="snippet">
+            <code id="command"
+              >$skill-installer install
+              https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab</code
+            >
+            <button data-copy="command">
+              <svg><use href="#duplicate" /></svg><span>{{get.copy}}</span>
+            </button>
+          </div>
+          <p>{{manual}}</p>
+        </div>
+      </section>
+    </main>
+    <footer class="frame">
+      <a class="wordmark" href="#top"><img width="29" height="29" src="mark.svg" alt="" />Realism Lab</a>
+      <a href="{{library}}">{{foot.notes}}</a>
+      <a href="https://github.com/dlcksghl159/realism-lab/blob/main/ATTRIBUTION.md"
+        >{{foot.licenses}}</a
+      >
+      <a href="https://github.com/dlcksghl159/realism-lab/blob/main/CONTRIBUTING.md">{{foot.contribute}}</a>
+      <a href="{{repo}}"
+        >GitHub <svg><use href="#out" /></svg
+      ></a>
+    </footer>
+    <dialog aria-label="{{aria.film}}">
+      <div>
+        <strong>Reedlight</strong
+        ><button id="cc" aria-label="{{aria.captions}}" aria-pressed="false" hidden>CC</button
+        ><button id="dismiss" aria-label="{{aria.close}}">×</button>
+      </div>
+      <video
+        controls
+        playsinline
+        preload="none"
+        aria-label="{{aria.story}}"
+        poster="reed/stills/shot-1.webp"
+      >
+        <track kind="captions" srclang="{{lang}}" default src="{{vtt}}" label="{{name}}" />
+      </video>
+      <p id="problem" role="status" hidden>
+        <a class="text-link" href="{{film}}#description">{{film.transcript}}</a>
+      </p>
+      <div>
+        <a class="text-link" href="{{film}}#cuts">{{film.compare}}</a
+        ><a class="text-link" href="{{play}}"
+          >{{hero.play}} <svg><use href="#next" /></svg
+        ></a>
+      </div>
+    </dialog>
+  </body>
+</html>

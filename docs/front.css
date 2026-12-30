@@ -20,7 +20,7 @@
   --muted: #bbbcb4;
   --gutter: max(5.3vw, 24px);
   font:
-    500 16px/1.46 I,
+    500 100%/1.46 I,
     sans-serif;
   color: var(--paper);
   background: var(--bg);
@@ -120,14 +120,14 @@ header {
 .wordmark {
   font-weight: 720;
   letter-spacing: -0.045em;
-  font-size: 26px;
+  font-size: 1.625rem;
   gap: 10px;
   line-height: 1;
   white-space: nowrap;
 }
 nav,
 .links {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 570;
   gap: clamp(16px, 2.45vw, 46px);
 }
@@ -215,7 +215,7 @@ nav {
 .recipe-title {
   font-weight: 680;
   text-transform: uppercase;
-  font-size: 13px;
+  font-size: 0.8125rem;
   letter-spacing: 0.115em;
   gap: 12px;
 }
@@ -231,7 +231,7 @@ nav {
 }
 :where(.headline) h1 {
   font:
-    590 clamp(65px, 6.41vw, 131px) / 0.975 LabDisplay,
+    590 clamp(4.0625rem, 6.41vw, 8.1875rem) / 0.975 LabDisplay,
     serif;
   letter-spacing: -0.027em;
   word-spacing: 0.036em;
@@ -243,7 +243,7 @@ h1 em {
   font-style: normal;
 }
 .intro {
-  font-size: clamp(18px, 1.4vw, 25px);
+  font-size: clamp(1.125rem, 1.4vw, 1.5625rem);
   color: #f6f2e9;
   max-width: 21.4em;
   line-height: 1.43;
@@ -259,7 +259,7 @@ h1 em {
   color: #170f08;
   gap: 11px;
   padding: 17px 24px;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 .primary svg {
   width: 19px;
@@ -276,7 +276,7 @@ h1 em {
   border-bottom: 1px solid #fffbefa8;
 }
 .watch small {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #faf3e8;
   letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
@@ -288,7 +288,7 @@ h1 em {
   gap: 14px;
   color: #fff9f0;
   font-weight: 600;
-  font-size: 15px;
+  font-size: 0.9375rem;
   text-shadow: 0 1px 3px #111;
 }
 .switch .inspect {
@@ -310,7 +310,7 @@ h1 em {
   border: 1px solid #fff4;
   border-radius: 50px;
   padding: 4px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .switch button {
   height: 36px;
@@ -328,7 +328,7 @@ h1 em {
   padding-block: clamp(65px, 7vw, 123px);
 }
 .label {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 .label b {
@@ -347,7 +347,7 @@ h1 em {
   margin: 19px 0 42px;
 }
 h2 {
-  font-size: clamp(43px, 4.3vw, 79px);
+  font-size: clamp(2.6875rem, 4.3vw, 4.9375rem);
   letter-spacing: -0.057em;
   font-weight: 625;
   line-height: 1.02;
@@ -357,7 +357,7 @@ h2 {
 #answer,
 #install p {
   color: var(--muted);
-  font-size: clamp(17px, 1.28vw, 21px);
+  font-size: clamp(1.0625rem, 1.28vw, 1.3125rem);
   line-height: 1.5;
   letter-spacing: -0.01em;
 }
@@ -384,7 +384,7 @@ h2 {
 }
 .topics button {
   font-weight: 610;
-  font-size: clamp(14px, 1.08vw, 19px);
+  font-size: clamp(0.875rem, 1.08vw, 1.1875rem);
   color: var(--muted);
   min-height: 46px;
   border-bottom: 2px solid transparent;
@@ -417,7 +417,7 @@ h2 {
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
   font-weight: 540;
-  font-size: clamp(19px, 1.5vw, 27px);
+  font-size: clamp(1.1875rem, 1.5vw, 1.6875rem);
   text-align: left;
   letter-spacing: -0.025em;
 }
@@ -442,7 +442,7 @@ h2 {
 .recipe-title {
   justify-content: space-between;
   width: 100%;
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: var(--muted);
 }
@@ -450,7 +450,7 @@ h2 {
   color: #ffc571;
 }
 h3 {
-  font-size: clamp(24px, 2.5vw, 42px);
+  font-size: clamp(1.5rem, 2.5vw, 2.625rem);
   letter-spacing: -0.036em;
   font-weight: 610;
   line-height: 1.15;
@@ -470,7 +470,7 @@ h3 {
 .snippet p,
 code {
   font:
-    500 14px/1.6 ui-monospace,
+    500 0.875rem/1.6 ui-monospace,
     Consolas,
     monospace;
   overflow-wrap: anywhere;
@@ -478,7 +478,7 @@ code {
 }
 .snippet button {
   gap: 8px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: #ffc571;
   margin-top: 14px;
   font-weight: 620;
@@ -573,12 +573,12 @@ footer svg {
     max-width: 58ch;
   }
   .cases .feature h3 {
-    font-size: clamp(32px, 2.58vw, 48px);
+    font-size: clamp(2rem, 2.58vw, 3rem);
   }
 }
 .cases h3 {
   margin: 22px 0 12px;
-  font-size: clamp(22px, 1.9vw, 32px);
+  font-size: clamp(1.375rem, 1.9vw, 2rem);
 }
 .cases p {
   max-width: 38ch;
@@ -592,7 +592,7 @@ footer svg {
   margin-block: 23px;
 }
 #install h3 {
-  font-size: 26px;
+  font-size: 1.625rem;
 }
 #install .snippet {
   background: #1b1e19;
@@ -605,13 +605,13 @@ footer svg {
 footer {
   padding: 40px 0 52px;
   gap: 36px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: #cccac2;
 }
 footer .wordmark {
   margin-right: auto;
   color: var(--paper);
-  font-size: 23px;
+  font-size: 1.4375rem;
 }
 footer a:last-child {
   display: flex;
@@ -629,7 +629,7 @@ dialog {
 #cc {
   margin-left: auto;
   border: 1px solid #caccc6;
-  font-size: 14px;
+  font-size: 0.875rem;
   letter-spacing: 0.045em;
   min-width: 44px;
   min-height: 35px;
@@ -661,10 +661,10 @@ dialog video {
 }
 dialog span {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 #dismiss {
-  font-size: 31px;
+  font-size: 1.9375rem;
   line-height: 1;
   width: 38px;
   height: 38px;
@@ -707,13 +707,13 @@ dialog span {
     width: 56%;
   }
   h1 {
-    font-size: clamp(46px, 6.15vw, 68px);
+    font-size: clamp(2.875rem, 6.15vw, 4.25rem);
   }
   .intro {
     max-width: 20em;
   }
   .primary {
-    font-size: 16px;
+    font-size: 1rem;
     padding: 15px 18px;
   }
   .row {
@@ -745,7 +745,7 @@ dialog span {
     width: 58%;
   }
   .intro {
-    font-size: 17px;
+    font-size: 1.0625rem;
     max-width: 19em;
   }
   .stage {
@@ -769,10 +769,10 @@ dialog span {
     gap: 18px;
   }
   .cases p {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .directory button {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   #install {
     gap: 32px;
@@ -807,7 +807,7 @@ dialog span {
     gap: 17px;
   }
   .wordmark {
-    font-size: 22px;
+    font-size: 1.375rem;
     gap: 8px;
   }
   .wordmark img {
@@ -820,7 +820,7 @@ dialog span {
     min-height: 42px;
   }
   .install {
-    font-size: 14px;
+    font-size: 0.875rem;
     padding: 10px 13px;
   }
   .install svg {
@@ -852,14 +852,14 @@ dialog span {
     bottom: auto;
   }
   .switch .inspect {
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 650;
     text-shadow:
       0 1px 3px #000,
       0 0 12px #000;
   }
   .switch div {
-    font-size: 13px;
+    font-size: 0.8125rem;
     padding: 3px;
   }
   .switch button {
@@ -870,13 +870,13 @@ dialog span {
     width: 100%;
   }
   h1 {
-    font-size: clamp(43px, 13.1vw, 80px);
+    font-size: clamp(2.6875rem, 13.1vw, 5rem);
     line-height: 0.94;
     margin-block: 15px 18px;
   }
   .eyebrow,
   .label {
-    font-size: 11px;
+    font-size: 0.6875rem;
     gap: 9px;
   }
   .eyebrow i {
@@ -893,7 +893,7 @@ dialog span {
   }
   .primary,
   .watch {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .primary {
     padding-inline: 17px;
@@ -902,7 +902,7 @@ dialog span {
     padding-block: 48px;
   }
   h2 {
-    font-size: clamp(37px, 8.6vw, 52px);
+    font-size: clamp(2.3125rem, 8.6vw, 3.25rem);
   }
   .section-title {
     align-items: flex-start;
@@ -911,7 +911,7 @@ dialog span {
     gap: 9px;
   }
   .section-title .text-link {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .guide-body,
   #install {
@@ -927,7 +927,7 @@ dialog span {
     flex-direction: column;
   }
   .directory button {
-    font-size: 17px;
+    font-size: 1.0625rem;
     padding: 13px 0;
     min-height: 50px;
   }
@@ -949,11 +949,11 @@ dialog span {
   }
   .cases h3 {
     margin: 16px 0 7px;
-    font-size: 24px;
+    font-size: 1.5rem;
   }
   .cases p {
     max-width: none;
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
   #install h2 {
     margin: 14px 0;
@@ -965,7 +965,7 @@ dialog span {
     content: ' ';
   }
   #install h3 {
-    font-size: 21px;
+    font-size: 1.3125rem;
   }
   #install .snippet {
     margin: 12px 0;
@@ -973,7 +973,7 @@ dialog span {
   footer {
     padding: 26px 0 43px;
     gap: 17px 25px;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   footer .wordmark {
     width: 100%;
@@ -982,7 +982,7 @@ dialog span {
     padding-inline: 13px;
   }
   dialog span {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
 }
 @media (min-width: 701px) and (max-width: 1190px), (max-width: 460px) {
@@ -1006,7 +1006,7 @@ dialog span {
     gap: 10px;
   }
   .wordmark {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
   .wordmark img {
     width: 26px;
@@ -1014,7 +1014,7 @@ dialog span {
   }
   .primary,
   .watch {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .row {
     gap: 15px;
@@ -1073,14 +1073,14 @@ dialog span {
     order: 1;
   }
   .cases .spot.second h3 {
-    font-size: clamp(36px, 4.1vw, 68px);
+    font-size: clamp(2.25rem, 4.1vw, 4.25rem);
   }
 }
 .spot .label {
   color: var(--orange);
 }
 .cases .spot h3 {
-  font-size: clamp(43px, 5vw, 88px);
+  font-size: clamp(2.6875rem, 5vw, 5.5rem);
   letter-spacing: -0.025em;
   margin: 12px 0 16px;
   line-height: 1;
@@ -1121,7 +1121,7 @@ dialog span {
     margin-bottom: 0;
   }
   .cases .spot h3 {
-    font-size: 38px;
+    font-size: 2.375rem;
     margin: 12px 0;
   }
   .spot .text-link {
@@ -1133,7 +1133,7 @@ dialog span {
 }
 @media (max-width: 365px) {
   .topics button {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
 }
 /* Games are links even without the carousel controls. */
@@ -1147,11 +1147,11 @@ dialog span {
   align-items: center;
 }
 #games h2 {
-  font-size: clamp(29px, 2.6vw, 46px);
+  font-size: clamp(1.8125rem, 2.6vw, 2.875rem);
   letter-spacing: -0.048em;
 }
 #games .section-title p {
-  font-size: clamp(16px, 1.11vw, 20px);
+  font-size: clamp(1rem, 1.11vw, 1.25rem);
   margin-top: 8px;
 }
 .browse {
@@ -1234,7 +1234,7 @@ dialog span {
 }
 .game h3 {
   letter-spacing: -0.035em;
-  font-size: clamp(20px, 1.58vw, 29px);
+  font-size: clamp(1.25rem, 1.58vw, 1.8125rem);
   margin: 13px 0 4px;
 }
 .game p {
@@ -1243,7 +1243,7 @@ dialog span {
   align-items: center;
   flex-wrap: wrap;
   color: #c6c6ba;
-  font-size: clamp(13px, 1.02vw, 17px);
+  font-size: clamp(0.8125rem, 1.02vw, 1.0625rem);
 }
 .game p i {
   display: block;
@@ -1274,10 +1274,10 @@ dialog span {
     height: 39px;
   }
   #games h2 {
-    font-size: clamp(23px, 5.8vw, 32px);
+    font-size: clamp(1.4375rem, 5.8vw, 2rem);
   }
   .game h3 {
-    font-size: 21px;
+    font-size: 1.3125rem;
   }
   #games {
     padding-block: 27px 37px;
@@ -1289,7 +1289,7 @@ dialog span {
     height: 34px;
   }
   #games h2 {
-    font-size: 22px;
+    font-size: 1.375rem;
   }
 }
 .lookup {
@@ -1299,7 +1299,7 @@ dialog span {
   display: block;
   font-weight: 620;
   letter-spacing: -0.025em;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 .lookup div {
   display: flex;
@@ -1342,7 +1342,7 @@ dialog span {
   border-bottom: 2px solid transparent;
   font-weight: 620;
   letter-spacing: -0.02em;
-  font-size: 20px;
+  font-size: 1.25rem;
   color: var(--muted);
 }
 .installer button[aria-pressed='true'] {
@@ -1371,7 +1371,7 @@ dialog span {
     gap: 10px;
     border-top: 1px solid var(--line);
     margin-top: 6px;
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   header nav a {
     display: flex;
@@ -1384,7 +1384,7 @@ dialog span {
     margin-top: 18px;
   }
   .lookup label {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .lookup div {
     margin-top: 6px;
@@ -1393,35 +1393,68 @@ dialog span {
     padding: 11px 14px;
   }
   header nav {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 }
 @media (max-width: 390px) {
   header nav {
-    font-size: 13px;
+    font-size: 0.8125rem;
     gap: 5px;
   }
 }
 .bench-callout {
-  display:grid;
-  align-items:center;
-  gap:clamp(24px,4vw,70px);
-  grid-template-columns: minmax(0,1.25fr) minmax(0,1fr);
-  padding-bottom:clamp(32px,4.4vw,82px);
-  margin-bottom:clamp(32px,4.4vw,82px);
-  border-bottom:1px solid var(--line);
+  display: grid;
+  align-items: center;
+  gap: clamp(24px, 4vw, 70px);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  padding-bottom: clamp(32px, 4.4vw, 82px);
+  margin-bottom: clamp(32px, 4.4vw, 82px);
+  border-bottom: 1px solid var(--line);
 }
-.bench-callout .thumbnail {display:block; aspect-ratio:16/9;}
-.bench-callout span{font-weight:640;color:var(--orange);text-transform:uppercase;letter-spacing:.1em;font-size:13px}
-.bench-callout h3{font-size:clamp(38px,3.68vw,70px);line-height:1.02;margin:20px 0 16px;}
-.bench-callout p{font-size:clamp(17px,1.37vw,23px);max-width:42ch;color:var(--muted)}
-.bench-callout>div>div{display:flex;align-items:center;gap:6px 28px;flex-wrap:wrap;margin-top:20px}
-.bench-callout .text-link{min-height:42px}
-.bench-callout .text-link:last-child{color:var(--paper)}
-@media(max-width:880px){
- .bench-callout{grid-template-columns:1fr}
- .bench-callout p{max-width:62ch}
- .bench-callout>div>div{margin-top:14px}
+.bench-callout .thumbnail {
+  display: block;
+  aspect-ratio: 16/9;
+}
+.bench-callout span {
+  font-weight: 640;
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.8125rem;
+}
+.bench-callout h3 {
+  font-size: clamp(2.375rem, 3.68vw, 4.375rem);
+  line-height: 1.02;
+  margin: 20px 0 16px;
+}
+.bench-callout p {
+  font-size: clamp(1.0625rem, 1.37vw, 1.4375rem);
+  max-width: 42ch;
+  color: var(--muted);
+}
+.bench-callout > div > div {
+  display: flex;
+  align-items: center;
+  gap: 6px 28px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.bench-callout .text-link {
+  min-height: 42px;
+}
+.bench-callout .text-link:last-child {
+  color: var(--paper);
+}
+@media (max-width: 880px) {
+  .bench-callout {
+    grid-template-columns: 1fr;
+  }
+  .bench-callout p {
+    max-width: 62ch;
+  }
+  .bench-callout > div > div {
+    margin-top: 14px;
+  }
 }
 #prompt-index {
   color: var(--orange);
@@ -1432,4 +1465,799 @@ dialog span {
 }
 #prompt-index:hover {
   color: var(--paper);
+}
+/* Language control and translated headings */
+header {
+  position: relative;
+  z-index: 3;
+}
+header .links {
+  gap: clamp(12px, 1.5vw, 24px);
+}
+header nav,
+header .links {
+  white-space: nowrap;
+}
+.locale {
+  position: relative;
+}
+.locale summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.locale summary::-webkit-details-marker {
+  display: none;
+}
+.locale summary svg {
+  stroke-width: 1.55;
+}
+.locale[open] summary,
+.locale summary:hover {
+  color: var(--orange);
+}
+.locale .choices {
+  display: grid;
+  position: absolute;
+  min-width: 214px;
+  top: calc(100% + 7px);
+  right: 0;
+  max-height: min(475px, calc(100vh - 92px));
+  max-height: min(475px, calc(100dvh - 92px));
+  overflow-y: auto;
+  padding: 7px;
+  border: 1px solid #444740;
+  border-radius: 12px;
+  background: #171916;
+  box-shadow: 0 16px 49px #05060587;
+  overscroll-behavior: contain;
+}
+.locale .choices a {
+  display: flex;
+  padding: 9px 13px;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  justify-content: space-between;
+  border-radius: 7px;
+  outline-offset: -3px;
+  color: var(--paper);
+}
+.locale .choices [aria-current] {
+  color: var(--orange);
+}
+.locale .choices [aria-current]:after {
+  content: '✓';
+}
+.locale .choices a:hover {
+  background: #32352e;
+}
+.edit-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin: 8px 0 19px;
+  color: var(--orange);
+  font-weight: 620;
+  line-height: 1.35;
+}
+.edit-prompt:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.edit-prompt svg {
+  width: 17px;
+}
+#recipe,
+.section-title > *,
+#install > *,
+.snippet,
+.cases > a,
+.spot > div {
+  min-width: 0;
+}
+.snippet button {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.45;
+  text-align: left;
+}
+.snippet button span {
+  min-width: 0;
+}
+#prompt,
+#answer,
+#question,
+.cases h3,
+.section-title,
+#install,
+.topics button,
+.edit-prompt {
+  overflow-wrap: anywhere;
+}
+#guide .section-title p,
+#games .section-title p {
+  display: block;
+}
+#guide .section-title {
+  flex-wrap: wrap;
+  row-gap: 13px;
+}
+#guide .section-title p {
+  margin: 0;
+}
+#games .section-title p {
+  max-width: 65ch;
+}
+#more {
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+html:not(:lang(en)) .intro {
+  text-wrap: pretty;
+}
+html:not(:lang(en)) h1 {
+  font-size: clamp(2.8125rem, 5.7vw, 7.625rem);
+  line-height: 1.03;
+}
+html:not(:lang(en)) :is(.row, footer) {
+  flex-wrap: wrap;
+  row-gap: 11px;
+}
+html:not(:lang(en)) .switch {
+  gap: 13px;
+}
+html:not(:lang(en)) :is(#games h2, .section-title h2, #install h2, .spot h3) {
+  text-wrap: balance;
+  line-height: 1.09;
+}
+html:is(:lang(ko), :lang(ja), :lang(zh)) {
+  font-family: I, Home, system-ui, sans-serif;
+}
+html:is(:lang(ko), :lang(ja), :lang(zh)) h1 {
+  font-family: LabDisplay, Mast, serif;
+  font-size: min(5.69vw, 7.375rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  word-spacing: 0.08em;
+  line-height: 1.19;
+}
+html:is(:lang(ko), :lang(ja), :lang(zh)) :is(h2, h3, #games h2, .section-title h2, #install h2, .spot h3) {
+  line-height: 1.24;
+  letter-spacing: -0.04em;
+}
+html:is(:lang(ko), :lang(ja), :lang(zh)) :is(.intro, .cases p, #answer, #prompt, #install p) {
+  line-height: 1.67;
+}
+html:is(:lang(ko), :lang(ja), :lang(zh)) .intro {
+  max-width: 23em;
+}
+html:is(:lang(ko), :lang(ja), :lang(zh)) .eyebrow {
+  letter-spacing: 0.04em;
+  font-size: 0.9375rem;
+}
+html:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 881px) and (max-width: 1260px) {
+  header {
+    gap: 12px;
+  }
+  header .links,
+  header nav {
+    font-size: 0.9375rem;
+    gap: clamp(12px, 1.4vw, 17px);
+  }
+  header .wordmark {
+    font-size: 1.4375rem;
+  }
+  .links .git {
+    font-size: 0;
+    gap: 0;
+    min-height: 41px;
+  }
+  .install {
+    padding: 10px 13px;
+  }
+}
+@media (min-width: 881px) and (max-width: 1040px) {
+  header nav {
+    font-size: 0.875rem;
+    gap: 11px;
+  }
+  header .links {
+    font-size: 0.875rem;
+  }
+  header .wordmark {
+    font-size: 1.3125rem;
+    gap: 6px;
+  }
+  .install svg {
+    display: none;
+  }
+}
+@media (min-width: 701px) and (max-width: 1120px) {
+  html:is(:lang(ko), :lang(ja), :lang(zh)) .intro {
+    max-width: min(21em, 42vw);
+  }
+  html:not(:lang(en)) .watch small {
+    display: none;
+  }
+  html:not(:lang(en)) .row {
+    gap: 13px;
+  }
+}
+@media (max-width: 880px) {
+  header {
+    row-gap: 6px;
+  }
+  .links .install {
+    padding: 10px 13px;
+  }
+  .section-title {
+    flex-wrap: wrap;
+    row-gap: 16px;
+  }
+  #games .section-title {
+    flex-wrap: nowrap;
+  }
+  html:not(:lang(en)) .topics {
+    display: flex;
+    gap: 0 14px;
+  }
+  html:not(:lang(en)) .topics button {
+    text-align: left;
+  }
+  #games .section-title p {
+    line-height: 1.55;
+  }
+  html:not(:lang(en)) .topics button {
+    min-width: 0;
+  }
+}
+@media (max-width: 700px) {
+  header .links {
+    gap: 14px;
+  }
+  .locale {
+    position: static;
+  }
+  .locale .choices {
+    top: 60px;
+    right: 0;
+    min-width: min(100%, 220px);
+  }
+  html:not(:lang(en)) h1 {
+    font-size: min(11.8vw, 4.625rem);
+  }
+  html:is(:lang(ko), :lang(ja), :lang(zh)) h1 {
+    font-size: min(11.1vw, 4.4375rem);
+  }
+  html:is(:lang(ko), :lang(ja), :lang(zh)) .intro {
+    max-width: 28em;
+  }
+  html:not(:lang(en)) .watch {
+    font-size: 0.875rem;
+  }
+  html:not(:lang(en)) .watch small {
+    display: none;
+  }
+  html:not(:lang(en)) .primary {
+    font-size: 0.9375rem;
+    padding: 14px 14px;
+    gap: 7px;
+  }
+  html:not(:lang(en)) .row {
+    gap: 12px;
+  }
+  html:not(:lang(en)) .switch button {
+    padding: 0 11px;
+  }
+  html:not(:lang(en)) .switch .inspect {
+    gap: 3px;
+  }
+  html:not(:lang(en)) .switch {
+    gap: 10px;
+  }
+  #games .section-title {
+    align-items: flex-start;
+  }
+  #games .section-title p {
+    font-size: 0.875rem;
+  }
+  #guide .section-title p {
+    font-size: 1rem;
+  }
+  .section-title p {
+    align-self: flex-start;
+  }
+}
+@media (max-width: 510px) {
+  .links .git {
+    display: none;
+  }
+  header .wordmark {
+    font-size: 1.25rem;
+    gap: 5px;
+  }
+  header .wordmark img {
+    width: 27px;
+    height: 27px;
+  }
+  .links .install {
+    padding: 10px 12px;
+  }
+  header .links {
+    gap: 11px;
+  }
+  header nav {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .locale summary {
+    font-size: 0.8125rem;
+    gap: 4px;
+  }
+  .locale summary svg {
+    width: 18px;
+    height: 18px;
+  }
+  #games .section-title {
+    position: relative;
+    display: block;
+  }
+  #games .section-title h2 {
+    margin-right: 112px;
+    overflow-wrap: anywhere;
+  }
+  #games .browse {
+    position: absolute;
+    right: 0;
+    top: -6px;
+  }
+  #games .section-title p {
+    margin-top: 15px;
+  }
+}
+@media (max-width: 400px) {
+  header .wordmark {
+    font-size: 1.125rem;
+  }
+  header .wordmark img {
+    width: 24px;
+    height: 24px;
+  }
+  .locale summary span {
+    display: none;
+  }
+  .locale summary {
+    min-width: 36px;
+  }
+  .locale summary svg {
+    width: 20px;
+    height: 20px;
+  }
+  header .links {
+    gap: 6px;
+  }
+  header .links .install {
+    font-size: 0.8125rem;
+    padding-inline: 9px;
+  }
+  html:not(:lang(en)) .switch button {
+    padding: 0 9px;
+  }
+  html:not(:lang(en)) .switch .inspect svg {
+    display: none;
+  }
+  html:not(:lang(en)) .primary {
+    padding-inline: 10px;
+    font-size: 0.875rem;
+  }
+  #games .section-title h2 {
+    font-size: 1.4375rem;
+  }
+}
+
+/* Font size and narrow columns */
+body {
+  container: page / inline-size;
+}
+.locale .choices {
+  background-color: #171916;
+}
+.locale .choices a {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding-block: 8px;
+}
+.switch button {
+  height: auto;
+  min-height: max(38px, 2em);
+}
+:is(
+  .game,
+  .rail p,
+  .spot,
+  .case,
+  .thumbnail,
+  .bench-callout,
+  .reed-callout,
+  .tea-callout,
+  .text-link,
+  .snippet,
+  .installer,
+  .recipe-title,
+  #install
+) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.snippet button,
+.installer,
+.recipe-title {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+#more span {
+  overflow-wrap: anywhere;
+}
+.section-title p {
+  text-wrap: pretty;
+}
+dialog div {
+  flex-wrap: wrap;
+  row-gap: 5px;
+}
+video {
+  max-width: 100%;
+}
+@container page (max-width:75rem) {
+  .cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 36px;
+  }
+  .cases .feature {
+    grid-column: auto;
+  }
+}
+@container page (max-width:55rem) {
+  header.frame {
+    display: flex;
+    flex-wrap: wrap;
+    height: auto;
+    gap: 0;
+    row-gap: 6px;
+    padding: 13px 0 1px;
+  }
+  header nav {
+    order: 3;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 9px;
+    border-top: 1px solid var(--line);
+  }
+  header nav a {
+    display: flex;
+    align-items: center;
+    min-height: 41px;
+  }
+  .section-title {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .bench-callout,
+  .reed-callout,
+  .tea-callout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bench-callout .thumbnail,
+  .reed-callout .thumbnail,
+  .tea-callout .thumbnail {
+    order: 0;
+  }
+  :is(.bench-callout, .reed-callout, .tea-callout) > div {
+    min-width: 0;
+  }
+  .headline .row {
+    flex-wrap: wrap;
+  }
+  .stage {
+    padding-bottom: 110px;
+  }
+  .rail {
+    grid-auto-columns: min(80%, 20rem);
+  }
+}
+@container page (max-width:44rem) {
+  .guide-body,
+  .cases,
+  .cases .spot,
+  #install {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cases .spot {
+    gap: 25px;
+  }
+  .second .thumbnail {
+    order: 0;
+  }
+  .topics,
+  html:not(:lang(en)) .topics {
+    display: flex;
+    gap: 0 14px;
+    flex-wrap: wrap;
+  }
+  .topics button {
+    text-align: left;
+    min-width: 0;
+  }
+  .topics button:nth-child(n) {
+    text-align: left;
+  }
+  header .links {
+    gap: 10px;
+  }
+  header .links .git {
+    display: none;
+  }
+  .install svg {
+    display: none;
+  }
+  footer {
+    flex-wrap: wrap;
+    gap: 14px 20px;
+  }
+  .primary,
+  .install,
+  .watch {
+    white-space: normal;
+  }
+  .watch small {
+    display: none;
+  }
+}
+@container page (max-width:32rem) {
+  header nav {
+    white-space: normal;
+    column-gap: 8px;
+  }
+  .links .install {
+    padding-inline: 10px;
+  }
+  .locale {
+    position: static;
+  }
+  .locale .choices {
+    top: 60px;
+    max-width: 100%;
+    max-height: min(100dvh - 88px, 16rem);
+  }
+  .locale summary {
+    min-width: 36px;
+  }
+  .locale summary span {
+    display: none;
+  }
+  .switch {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .switch button,
+  html:not(:lang(en)) .switch button {
+    padding: 0 9px;
+  }
+}
+@container page (max-width:19.9rem) {
+  header.frame {
+    row-gap: 10px;
+  }
+  header .links {
+    width: 100%;
+    justify-content: space-between;
+  }
+  header .wordmark {
+    font-size: 1.12rem;
+  }
+  header nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 0.8125rem;
+  }
+  header nav a {
+    overflow-wrap: anywhere;
+    padding-block: 6px;
+  }
+  .locale summary span {
+    display: inline;
+  }
+  .locale .choices {
+    top: 5rem;
+    width: 100%;
+  }
+  .switch div {
+    width: 100%;
+    flex-wrap: wrap;
+    border-radius: 1.2em;
+  }
+  .switch {
+    width: 100%;
+  }
+  .switch button,
+  html:not(:lang(en)) .switch button {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 0 max-content;
+    overflow-wrap: anywhere;
+    padding-inline: 5px;
+    font-weight: 660;
+  }
+  .switch .inspect {
+    min-height: 33px;
+  }
+  #games .section-title h2 {
+    margin-right: 0;
+  }
+  #games .section-title {
+    display: flex;
+    flex-flow: column;
+    align-items: stretch;
+  }
+  #games .browse {
+    position: static;
+  }
+  .eyebrow,
+  .label,
+  .recipe-title {
+    letter-spacing: 0.04em;
+  }
+  .snippet {
+    padding-inline: 12px;
+  }
+  .text-link {
+    white-space: normal;
+  }
+  .snippet button {
+    justify-content: flex-start;
+  }
+  .primary {
+    max-width: 100%;
+  }
+  .watch {
+    white-space: normal;
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 700px) {
+  .stage {
+    padding-bottom: 38px;
+  }
+  .locale .choices {
+    top: 60px;
+  }
+}
+/* Cover framing */
+.intro {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+@media (min-width: 701px) {
+  .stage .headline .intro {
+    max-width: min(21.4em, 39vw);
+  }
+  html:is(:lang(ko), :lang(ja), :lang(zh)) .stage .headline .intro {
+    max-width: min(23em, 39vw);
+  }
+  .stage :is(.headline, .row) {
+    min-width: 0;
+  }
+  .stage .row {
+    max-width: 42vw;
+    flex-wrap: wrap;
+  }
+  .room img {
+    height: min(100%, 56.25vw);
+    top: max(0px, 50% - 28.125vw);
+  }
+}
+@container page (max-width: 72rem) {
+  @media (min-width: 1001px) {
+    .room img {
+      mask-image: linear-gradient(transparent, black 13%, black 84%, transparent);
+    }
+  }
+}
+@container page (max-width:19.9rem) {
+  #showcase {
+    display: grid;
+    grid-template-columns: 100%;
+    background: var(--bg);
+  }
+  .room {
+    position: relative;
+    z-index: 0;
+    grid-row: 1;
+    height: auto;
+    aspect-ratio: 1.3;
+    width: 100%;
+  }
+  .room:after {
+    background: linear-gradient(transparent 70%, var(--bg));
+  }
+  .stage {
+    display: contents;
+  }
+  .switch {
+    position: static;
+    grid-row: 2;
+    width: min(100% - 30px, 600px);
+    margin-inline: auto;
+    gap: 9px;
+  }
+  .switch div {
+    order: -1;
+  }
+  .switch .inspect {
+    padding: 8px 4px;
+  }
+  .headline {
+    grid-row: 3;
+    width: auto;
+    margin: 21px var(--gutter) 35px;
+  }
+  .headline .eyebrow {
+    font-size: 0.73rem;
+    letter-spacing: 0.03em;
+  }
+  .headline .eyebrow i {
+    flex: none;
+  }
+}
+/* Headline measure */
+@media (min-width: 701px) {
+  .stage h1 {
+    max-width: min(43vw, 980px);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .stage .row {
+    max-width: 100%;
+  }
+  .stage .headline .intro {
+    hyphens: manual;
+  }
+  .stage .headline .eyebrow {
+    max-width: min(42vw, 980px);
+  }
+}
+@media (min-width: 1700px) {
+  html:is(:lang(ko), :lang(ja), :lang(zh)) h1 {
+    font-size: min(5.69vw, 7.375rem, 164px);
+  }
+}
+/* Hold the photographed area constant in the compact layouts. */
+@container page (max-width:19.9rem) {
+  .room {
+    height: clamp(308px, 87vw, 528px);
+    aspect-ratio: auto;
+  }
+  .room:after {
+    background:
+      linear-gradient(0deg, #10110f, #10110f5c 13%, transparent 31%),
+      linear-gradient(#06090dbc, transparent 22%);
+  }
+  .switch {
+    padding-top: 10px;
+  }
 }
