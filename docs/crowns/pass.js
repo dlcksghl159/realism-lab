@@ -52,9 +52,40 @@ function crownPose (g, stand, tick, step, rule) {
   const byId = id => document.getElementById(id)
   const [stand, speed, rail, play, prev, next, turn, track, mask, left, right] =
     ['stand', 'speed', 'rail', 'play', 'prev', 'next', 'turn', 'track', 'mask', 'left', 'right'].map(byId)
+  const catalog = JSON.parse(byId('crowns-copy').textContent)
+  const language = byId('language')
+  const requested = new URLSearchParams(location.search).get('lang')
+  language.value = Object.hasOwn(catalog, requested) ? requested : 'en'
+  let words, metres, pixels
+
+  // Relabel in place. Do not seek, change the playback clock or replant the stands.
+  function localize () {
+    const tag = language.value
+    document.documentElement.lang = tag
+    words = catalog[tag]
+    // Match the recorded viewer's toFixed rounding in every language.
+    const decimal = new Intl.NumberFormat(tag).formatToParts(1.2).find(part => part.type === 'decimal').value
+    metres = n => n.toFixed(1).replace('.', decimal)
+    pixels = n => n.toFixed(2).replace('.', decimal)
+    document.title = words.title + ' · ' + words.study
+    for (const el of document.querySelectorAll('[data-copy]')) el.textContent = words[el.dataset.copy]
+    for (const option of stand.options) option.textContent = option.value + ' · ' + words[option.dataset.size]
+    for (const [el, key] of [[rail, 'position'], [prev, 'prev'], [next, 'next']]) {
+      el.setAttribute('aria-label', words[key])
+    }
+    for (const { canvas, method } of panels) {
+      const id = canvas.id.toUpperCase()
+      canvas.closest('section').setAttribute('aria-label', words.view.replace('{id}', id))
+      method.setAttribute('aria-label', words.method.replace('{id}', id))
+      for (const option of method.options) option.textContent = words[option.value]
+    }
+    const links = { '{results}': byId('results'), '{trace}': byId('trace') }
+    for (const a of Object.values(links)) a.textContent = words[a.id]
+    byId('download').replaceChildren(...words.download.split(/(\{results\}|\{trace\})/).map(part => links[part] ?? part))
+    playCaption()
+  }
   const warn = () => {
     byId('warning').hidden = false
-    byId('warning').textContent = 'Using the flat colour preview. The same 3D vertices and readouts are active.'
   }
   const panels = ['a', 'b'].map((name, i) => {
     const canvas = byId(name)
@@ -89,7 +120,7 @@ function crownPose (g, stand, tick, step, rule) {
       method.replaceChildren()
       for (const rule of g.rules) {
         if (!limited || ['cut', 'both', 'shoulders'].includes(rule.key)) {
-          method.add(new Option(rule.name, rule.key))
+          method.add(new Option(words[rule.key], rule.key))
         }
       }
       method.value = wanted
@@ -116,8 +147,10 @@ function crownPose (g, stand, tick, step, rule) {
         left: x(l - 2), top: y(top - 2), width: x(r - l + 4), height: y(b - top + 4)
       })
     }
-    const items = [['Width', width.toFixed(2) + ' px'], ['Row', row.toFixed(2) + ' px'],
-      ['Triangles', state.count]]
+    const label = panel.method.previousElementSibling
+    if (label.textContent !== words[rule.key]) label.textContent = words[rule.key]
+    const items = [[words.width, pixels(width) + ' px'], [words.row, pixels(row) + ' px'],
+      [words.triangles, state.count]]
     panel.meter.replaceChildren(...items.map(([label, value]) => {
       const span = document.createElement('span')
       const strong = document.createElement('strong')
@@ -125,29 +158,35 @@ function crownPose (g, stand, tick, step, rule) {
       span.append(label + ' ', strong)
       return span
     }))
-    panel.canvas.setAttribute('aria-label',
-      rule.name + ', ' + items.map(([label, value]) => label + ' ' + value).join(', '))
+    const scene = words.scene.replace('{id}', panel.canvas.id.toUpperCase())
+    panel.canvas.setAttribute('aria-label', [scene, words[rule.key],
+      ...items.map(([label, value]) => label + ' ' + value)].join(', '))
   }
 
   function paint () {
     for (const panel of panels) display(panel)
     const distance = (g.end + step * Math.abs(frame - span)) / 1000
     const back = frame > span
-    const where = (back ? 'Retreat' : frame === span ? 'Turn' : 'Approach') + ' · ' + distance.toFixed(1) + ' m'
+    const where = (back ? words.retreat : frame === span ? words.turn : words.approach) + ' · ' + metres(distance) + ' m'
+    const sample = words.sample.replace('{n}', frame).replace('{total}', span * 2)
     byId('leg').textContent = where
-    byId('frame').textContent = 'Sample ' + frame + ' of ' + span * 2
-    turn.textContent = back ? 'Approach' : 'Retreat'
+    byId('frame').textContent = sample
+    turn.textContent = back ? words.approach : words.retreat
     turn.disabled = frame === span
     prev.disabled = frame === 0
     next.disabled = frame === span * 2
     rail.value = frame
-    rail.setAttribute('aria-valuetext', where + ', sample ' + frame)
+    rail.setAttribute('aria-valuetext', where + ', ' + sample)
+  }
+
+  function playCaption () {
+    play.textContent = running ? words.pause : frame === span * 2 ? words.replay : words.play
   }
 
   function pause () {
     running = false
     cancelAnimationFrame(animation)
-    play.textContent = frame === span * 2 ? 'Replay' : 'Play'
+    playCaption()
   }
 
   function seek (value) {
@@ -160,7 +199,7 @@ function crownPose (g, stand, tick, step, rule) {
     if (running) return pause()
     if (frame === span * 2) seek(0)
     running = true
-    play.textContent = 'Pause'
+    playCaption()
     const start = performance.now()
     const base = frame
     function update (time) {
@@ -182,6 +221,14 @@ function crownPose (g, stand, tick, step, rule) {
   turn.onclick = () => seek(2 * span - frame)
   for (const el of [track, mask, left, right]) el.onchange = () => seek(frame)
   stand.onchange = () => { choices(); seek(frame) }
+  language.onchange = () => {
+    localize()
+    paint()
+    const url = new URL(location.href)
+    url.searchParams.set('lang', language.value)
+    // Some file viewers disable history changes. The current ride still works.
+    try { history.replaceState(history.state, '', url) } catch {}
+  }
   speed.onchange = () => {
     const progress = frame / span
     step = Number(speed.value) * 1000 / 30
@@ -197,6 +244,7 @@ function crownPose (g, stand, tick, step, rule) {
       seek(frame + (e.key === 'ArrowRight' ? 1 : -1))
     }
   })
+  localize()
   choices()
   paint()
 })()

@@ -244,6 +244,20 @@ html:lang(ko) { word-break:keep-all; }
 @container (width < 39rem) { nav { flex:1 1 100%; } #language { margin-left:auto; } }
 @container (width < 25rem) { #language { margin-left:0; } }
 </style>
+<style data-study>
+@font-face { font-family: "Reed Study KR"; src: url(../fonts/reed-kr-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(ko) { font-family: "Reed Study KR", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(ko) { font-family: "Reed Study KR", Georgia, serif !important }
+@font-face { font-family: "Reed Study JP"; src: url(../fonts/reed-jp-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(ja) { font-family: "Reed Study JP", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(ja) { font-family: "Reed Study JP", Georgia, serif !important }
+@font-face { font-family: "Reed Study SC"; src: url(../fonts/reed-sc-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(zh-Hans) { font-family: "Reed Study SC", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(zh-Hans) { font-family: "Reed Study SC", Georgia, serif !important }
+@font-face { font-family: "Reed Study TC"; src: url(../fonts/reed-tc-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(zh-Hant) { font-family: "Reed Study TC", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(zh-Hant) { font-family: "Reed Study TC", Georgia, serif !important }
+</style>
 </head>
 <body>
 <noscript>Thimble Post needs JavaScript to draw the board.</noscript>

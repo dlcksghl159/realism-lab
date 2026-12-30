@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e6">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./paper.css">
+  <title>Orchard shift</title>
+  <script defer src="./trace.js"></script>
+  <script defer src="./motion.js"></script>
+  <script defer src="./orchard.js"></script>
+  <script defer src="./lens.js"></script>
+  <script defer src="./cab-art.js"></script>
+  <script defer src="./words.js"></script>
+  <script defer src="./viewer.js"></script>
+<style data-study>
+@font-face { font-family: "Reed Study KR"; src: url(../fonts/reed-kr-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(ko) { font-family: "Reed Study KR", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(ko) { font-family: "Reed Study KR", Georgia, serif !important }
+@font-face { font-family: "Reed Study JP"; src: url(../fonts/reed-jp-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(ja) { font-family: "Reed Study JP", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(ja) { font-family: "Reed Study JP", Georgia, serif !important }
+@font-face { font-family: "Reed Study SC"; src: url(../fonts/reed-sc-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(zh-Hans) { font-family: "Reed Study SC", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(zh-Hans) { font-family: "Reed Study SC", Georgia, serif !important }
+@font-face { font-family: "Reed Study TC"; src: url(../fonts/reed-tc-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(zh-Hant) { font-family: "Reed Study TC", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(zh-Hant) { font-family: "Reed Study TC", Georgia, serif !important }
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 76 76" aria-hidden="true">
+          <circle cx="38" cy="38" r="36" fill="#173f3b"/>
+          <path d="M12 34H64M17 25H59M24 16H52" stroke="#f1dba3" stroke-width="1.5"/>
+          <circle cx="38" cy="34" r="18" fill="#ffae32" stroke="#173f3b" stroke-width="3"/>
+          <path d="M6 38H70V44H6Z" fill="#173f3b"/>
+          <path d="M11 42H65M15 50Q30 44 46 42M20 57Q35 46 55 42M30 63Q42 49 62 42M43 64Q51 53 64 48M56 60L61 55" stroke="#f8edcb" stroke-width="3" fill="none"/>
+        </svg>
+        <div><h1 data-copy="title"></h1><p data-copy="subtitle"></p></div>
+      </div>
+      <div class="choices">
+        <nav>
+          <button id="yard" data-copy="yard"></button>
+          <button id="cab" data-copy="cab"></button>
+        </nav>
+        <label class="language">
+          <span data-copy="language"></span>
+          <select id="language">
+            <option value="en" lang="en">English</option>
+            <option value="ko" lang="ko">한국어</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+            <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+            <option value="fr" lang="fr">Français</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+            <option value="es" lang="es">Español</option>
+          </select>
+        </label>
+      </div>
+    </header>
+    <noscript>
+      <p>This study needs JavaScript. The offline numerical tables are in the same folder.</p>
+      <p lang="ko">실험에는 JavaScript가 필요합니다. 같은 폴더에서 오프라인용 수치 표를 볼 수 있습니다.</p>
+      <p lang="ja">この実験には JavaScript が必要です。同じフォルダーにオフライン用の数値表があります。</p>
+      <p lang="zh-Hant">這項實驗需要 JavaScript。離線數據表在同一個資料夾中。</p>
+      <p lang="zh-Hans">本实验需要 JavaScript。离线数据表位于同一文件夹中。</p>
+      <p lang="fr">Cette expérience nécessite JavaScript. Les tableaux de données sont disponibles hors ligne dans le même dossier.</p>
+      <p lang="de">Für diesen Versuch ist JavaScript erforderlich. Die Tabellen im selben Ordner sind offline verfügbar.</p>
+      <p lang="pt-BR">Este experimento requer JavaScript. As tabelas de dados estão disponíveis offline na mesma pasta.</p>
+      <p lang="es">Este experimento requiere JavaScript. Las tablas de datos están disponibles sin conexión en la misma carpeta.</p>
+    </noscript>
+    <div class="layout">
+      <section class="stage" aria-labelledby="question">
+        <div class="intro">
+          <h2 id="question"></h2>
+          <button id="reset" data-copy="reset"></button>
+        </div>
+        <p id="help"></p>
+        <canvas id="field" width="1600" height="1000" role="img" tabindex="0" aria-describedby="keys"></canvas>
+        <div class="ledger">
+          <dl id="values" aria-live="polite" aria-atomic="true"></dl>
+        </div>
+        <div class="below">
+          <label><input id="guides" type="checkbox" checked><span data-copy="guides"></span></label>
+          <p id="keys"></p>
+        </div>
+      </section>
+      <aside>
+        <div id="commands"></div>
+        <div class="trial">
+          <h3 data-copy="challenge"></h3>
+          <p id="note"></p>
+        </div>
+      </aside>
+    </div>
+    <footer><p data-copy="note"></p><p data-copy="credits"></p></footer>
+  </main>
+</body>
+</html>

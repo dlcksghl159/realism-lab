@@ -62,6 +62,12 @@ The shortlists, comparisons and proposed experiments in [Origins](studies/origin
 
 The original [lantern sections](web/shade/), [test conditions, sampling results and observations](studies/shade/) are by Realism Lab contributors. Code is MIT licensed. Original descriptions, designs and data are CC BY 4.0. The [maker and stage accounts](studies/origins/) remain with their authors.
 
+## Cabinet, cab and dialogue
+
+[Beacon Run](studies/arcade-keys/), [Orchard shift](studies/pivots/) and [The night bell](studies/line-audio/) include original interactive illustrations, generated nonmusical effects, observations, localized copy and scripts. The code is MIT licensed. Art, effects, writing and measurements are CC BY 4.0, Realism Lab contributors. Each study links to the external accounts behind its questions. No recordings, game files or art from those sources are included.
+
+The six [hosted studies](tools/trials.py) add four [Reed Study](tools/trial_type.py) subsets of Noto Sans CJK. [Pinned original](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c) · [SIL OFL and notices](docs/fonts/reed-license.txt). Offline copies use local fonts.
+
 ## Glasshouse
 
 The [trolley, citrus trees, conservatory, signs and overhead drawing](web/glass/), [captures and masks](studies/threshold/), [wheel profile](studies/rolling/) and [plant sections](studies/citrus/) are original. The code is MIT licensed. The original art, descriptions and compiled readings are CC BY 4.0. The two browser builds include Three.js and its MIT notice. The hosted edition uses project fonts credited above. The Godot checks use original test geometry. The linked references retain their own terms.

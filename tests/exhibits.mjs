@@ -1,0 +1,192 @@
+/** Run the public exhibits from LAB_URL. Exercise the available renderer on each engine. */
+import assert from 'node:assert/strict'
+import { openBrowser, engine } from './engines.mjs'
+
+const home = process.env.LAB_URL || 'http://127.0.0.1:4178/'
+const tags = ['en', 'ko', 'ja', 'zh-Hant', 'zh-Hans', 'fr', 'de', 'pt-BR', 'es']
+const browser = await openBrowser({
+  channel: 'chromium',
+  args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio'],
+})
+const faults = []
+let ponds = 0
+try {
+  const p = await browser.newPage({ reducedMotion: 'reduce' })
+  p.on('pageerror', (e) => faults.push([p.url(), e.message]))
+  p.on('response', (r) => {
+    if (!r.ok() && r.status() !== 304) faults.push([r.status(), r.url()])
+  })
+  const id = (s) => p.locator('#' + s)
+  const click = (s) => id(s).click()
+  const value = (s) => id(s).inputValue()
+  const text = (s) => id(s).textContent()
+  const pressed = (s) => id(s).getAttribute('aria-pressed')
+  const picker = p.locator('select#language, select#locale')
+  async function language(tag) {
+    assert.equal(await picker.inputValue(), tag)
+    assert.equal(await p.locator('html').getAttribute('lang'), tag)
+    assert.equal(new URL(p.url()).searchParams.get('lang'), tag)
+  }
+  async function layout(narrow = false) {
+    if (narrow) await p.setViewportSize({ width: 320, height: 760 })
+    const bad = await p.evaluate(async (large) => {
+      const root = document.documentElement
+      if (large) root.style.fontSize = '200%'
+      root.getBoundingClientRect()
+      await document.fonts.ready
+      const out = []
+      const tag = root.lang
+      const region = { ko: 'KR', ja: 'JP', 'zh-Hans': 'SC', 'zh-Hant': 'TC' }[tag]
+      if (region && document.querySelector('style[data-study]')) {
+        const face = 'Reed Study ' + region
+        const h = document.querySelector('h1')
+        if (!getComputedStyle(h || document.body).fontFamily.includes(face))
+          out.push('Missing family ' + face)
+        const loaded = [...document.fonts].some((f) => f.family.includes(face) && f.status === 'loaded')
+        if (!loaded) out.push('Never loaded ' + face)
+      }
+      if (root.scrollWidth > root.clientWidth + 1) out.push('page')
+      if (/\{\w+\}|undefined|\[object Object\]|\bNaN\b/.test(document.body.innerText)) out.push('text')
+      for (const el of document.querySelectorAll('button, select, label, summary, input, h1, h2')) {
+        const box = el.getBoundingClientRect()
+        if (!box.width) continue
+        if (
+          box.left < -1 ||
+          box.right > root.clientWidth + 1 ||
+          (el.clientWidth && el.scrollWidth > el.clientWidth + 1)
+        )
+          out.push([el.id || el.tagName, box.left, box.right, el.scrollWidth - el.clientWidth])
+      }
+      return out
+    }, narrow)
+    assert.deepEqual(bad, [], [p.url(), p.viewportSize().width, JSON.stringify(bad)].join(' '))
+  }
+
+  const exhibits = {
+    async postman(swap) {
+      await p.keyboard.press('ArrowLeft')
+      await p.waitForFunction(() => document.getElementById('steps').textContent === '1')
+      await swap()
+      assert.equal(await text('steps'), '1')
+      await click('undo')
+      assert.equal(await text('steps'), '0')
+      await click('study')
+      await click('next')
+      assert(Number(await value('time')) > 0)
+    },
+    async 'line-audio'(swap) {
+      // Stay on the silent visual timeline, including during the language change.
+      assert.equal(await pressed('sound'), 'false')
+      await click('compare')
+      await p.locator('#edit summary').click()
+      await id('first').press('End')
+      await id('play').press('Enter')
+      await swap()
+      assert.equal(await pressed('sound'), 'false')
+      assert.equal(await value('take'), 'custom')
+      assert.equal(await value('first'), '1400')
+      assert.equal(await value('method'), 'strict')
+      assert.equal(await p.locator('#play.playing').count(), 1)
+      await p.keyboard.press('Escape')
+      assert.equal(await p.locator('#play.playing').count(), 0)
+    },
+    async 'arcade-keys'(swap) {
+      await click('calibrate')
+      await id('letter').fill('g')
+      await id('letter').press('Enter')
+      await click('play')
+      await p.keyboard.press('d')
+      await p.keyboard.press('g')
+      await swap()
+      await click('localeReturn')
+      await p.keyboard.press('g')
+      const s = await p.evaluate(() => JSON.parse(window.render_game_to_text()))
+      assert.deepEqual([s.layer, s.activeKey, s.boat, s.shots, s.lit], ['cabinet', 'G', 4, 2, [4]])
+    },
+    async pivots(swap) {
+      await id('field').press('ArrowRight')
+      await click('profile-tilt')
+      await swap()
+      assert.equal(new URL(p.url()).hash, '#cab')
+      assert.equal(await value('frame'), '5')
+      assert.equal(await pressed('profile-tilt'), 'true')
+      await layout(true)
+      await click('yard')
+      await id('field').press('d')
+      assert.equal(await pressed('side-D'), 'true')
+      assert.equal(new URL(p.url()).hash, '')
+    },
+    async crowns(swap) {
+      await id('rail').press('ArrowRight')
+      assert.match(await text('data-a'), /40[.,]26 px/)
+      assert.match(await text('data-b'), /41[.,]16 px/)
+      await click('turn')
+      await id('speed').selectOption('3')
+      await id('stand').selectOption('802')
+      await id('left').selectOption('both')
+      await id('track').check()
+      await id('mask').check()
+      await swap()
+      assert.equal(await value('rail'), '800')
+      assert.equal(await value('left'), 'both')
+      assert.equal(await id('mask').isChecked(), true)
+      assert.equal(await p.locator('.marker:visible').count(), 2)
+      assert.equal(await p.locator('#right option').count(), 3)
+    },
+    async fireflies(swap) {
+      if (await id('controls').isHidden()) {
+        const image = p.locator('#still img')
+        const alt = await image.getAttribute('alt')
+        await swap()
+        assert.notEqual(await image.getAttribute('alt'), alt)
+        assert(
+          (await image.isVisible()) &&
+            (await image.evaluate((el) => el.complete && el.naturalWidth > 0)),
+        )
+        return
+      }
+      ponds++
+      const score = (n) =>
+        p.waitForFunction((v) => document.getElementById('errors').textContent === v, String(n))
+      await score(829)
+      await p.locator('input[value=late]').check()
+      await id('angle').press('End')
+      await id('post').press('Home')
+      await id('lower').check()
+      await score(670)
+      await click('compare')
+      await score(0)
+      await swap()
+      assert.equal(await value('angle'), '210')
+      assert.equal(await value('post'), '-1.6')
+      assert(await id('lower').isChecked())
+      await click('compare')
+      await score(670)
+      await click('restore')
+      await score(829)
+    },
+  }
+  for (const [name, run] of Object.entries(exhibits)) {
+    for (const [i, tag] of tags.entries()) {
+      // Keep the next direct URL distinct. Changing only #cab preserves the last journey.
+      const next = tags[(i + 2) % tags.length]
+      const hash = name === 'pivots' ? '#cab' : ''
+      await p.setViewportSize({ width: [1152, 390, 768][i % 3], height: 812 })
+      await p.goto(new URL(name + '/?lang=' + tag + hash, home).href)
+      await language(tag)
+      await layout()
+      const title = await p.title()
+      await run(async () => {
+        await picker.selectOption(next)
+        await language(next)
+        assert.notEqual(await p.title(), title)
+      })
+      await layout(true)
+      assert.deepEqual(faults, [])
+    }
+    console.log(engine, name, tags.length, 'languages, live changes and 320px at 200%')
+  }
+  console.log(engine, 'WebGL 2 pond views', ponds, 'still views', tags.length - ponds)
+} finally {
+  await browser.close()
+}

@@ -198,6 +198,12 @@ An aiming ring can sit perfectly on a tracked pen while the pen misses the desk.
 
 In a [constructed three-camera replay](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reacquire/), moving the shared origin left the pen's ring unchanged with a 250 mm room error. [Work through the basis change](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reacquire/basis.md) and the [record selection cases](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reacquire/signals.md) before tuning a return. Test real tracking, prediction and comfort on the device.
 
+## A bump in the seat
+
+Hold the cab and road fixed. Turn the head a quarter turn, then add a roll. With a fixed 80 mm seat lift the displacement should still point up **in seat coordinates**. Composing the lift after the head rotation can preserve its full magnitude and send 40 mm sideways at 30° roll. A yaw alone may conceal the error.
+
+Toggle travel while keeping the look input and seat mount. Track an off-axis bolt against an independent projection. Step through the crest and try another vehicle whose slot numbers differ. Keep authored seat travel, camera effects and tracked head motion separately controllable. This probe cannot decide comfort or establish actual tracker behavior. [Inspect the cab](https://dlcksghl159.github.io/realism-lab/pivots/#cab) · [Check the transforms](https://github.com/dlcksghl159/realism-lab/blob/main/studies/pivots/seat.md).
+
 ## When two views meet
 
 First decide which marks belong to each player. Two independent views may both need a marker. A temporary single picture during a split may need it exactly once. A tiled render of one shared camera has a simpler test. Reassemble its tiles and compare with the uncropped reference.

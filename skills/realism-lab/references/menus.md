@@ -14,6 +14,12 @@ Use the smallest problematic input route. For instance, start on Help, press Up 
 - **Reveal focus in motion.** Inspect the full focused rectangle plus indicator after scrolling, and during easing. Account for sticky headings, overscan, the virtual keyboard and partially clipped lists. A hover highlight alone disappears when the mouse stops moving. Do not let a parked cursor steal selection.
 - **Keep a sequential route.** Check every essential action without a pointer or analog precision. Include a long list, the last row, an empty state, a disabled item, disconnected pad and a closed dialog reopened at increased text size. Test the actual controls through resume and retry.
 
+### A highlight can survive lost focus
+
+Highlight the second command, click a gap, move down once and confirm. Record **which command received the activation**. Compare a hover and a click on another button. Repeat inside a conversation. In the [harbor cabinet](https://dlcksghl159.github.io/realism-lab/arcade-keys/), returning to the first item gives one activation on the wrong row. Dropping focus leaves the marker but gives none.
+
+Log the pointer press, default focus change, release and click. A repair on click may be late. If the background is inert, preserve focus only for the relevant game buttons on that surface. Try the same action with a draft text field. It may need to blur to accept an edit. Preserve intentional dismissal, Tab navigation and the platform’s own focus rules. [Replay the 60 cases](https://github.com/dlcksghl159/realism-lab/tree/main/studies/arcade-keys/).
+
 ## Changing the range while a control has focus
 
 Test the longest replay, inventory stack or zoom range first. Move past the end of a shorter range. Switch to that shorter item. Then come back. Log the model value and every UI callback in order. In one replay viewer, switching from frame 915 of 1,345 to a 144-frame shot should have selected frame 81. The widget clamped the former value to 144 and sent an edit back into the new shot.

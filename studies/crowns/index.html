@@ -6,39 +6,550 @@
 <meta name="color-scheme" content="light">
 <title>Copper Pass · A tree detail study</title>
 <link rel="stylesheet" href="pass.css">
+<script type="application/json" id="crowns-copy">
+{
+  "en": {
+    "title": "Copper Pass",
+    "study": "A tree detail study",
+    "intro": "Watch the first copper tree to the right of the rails. Step once across the switch.",
+    "language": "Language",
+    "stand": "Stand",
+    "narrow": "Narrow",
+    "wide": "Wide",
+    "speed": "Speed",
+    "warning": "Using the flat colour preview. The same 3D vertices and readouts are active.",
+    "view": "View {id}",
+    "method": "Method {id}",
+    "scene": "Rail view {id}",
+    "cut": "Instant",
+    "far": "Farther out",
+    "offset": "Staggered",
+    "hold": "Hysteresis",
+    "fit": "Fit + hold",
+    "morph": "Morph + hold",
+    "both": "Fit + morph + hold",
+    "cheap": "Always coarse",
+    "fine": "Always fine",
+    "shoulders": "Raised shoulders",
+    "width": "Width",
+    "row": "Row",
+    "triangles": "Triangles",
+    "position": "Ride position",
+    "approach": "Approach",
+    "retreat": "Retreat",
+    "turn": "Turn",
+    "sample": "Sample {n} of {total}",
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Replay",
+    "prev": "Previous sample",
+    "next": "Next sample",
+    "first": "First switch",
+    "track": "Mark the tree",
+    "mask": "Crowns only",
+    "how": "Width follows one tree in a 384 × 216 view. The row value adds the four front trees’ absolute width changes after subtracting the change from perspective. Triangles count all twelve crowns.",
+    "summary": "How to read the ride",
+    "stepTitle": "Try one step",
+    "step": "First switch goes to the last instant before the front row changes under the Instant method. Compare the next sample with +1. Drag the slider to stop. Both panels share the same viewpoint, lighting and sample.",
+    "trip": "Play travels from the current position to the end of the return. Retreat shows the same position on the way back. The counter keeps the history of the selected leg even if you scrub backwards.",
+    "shapeTitle": "Try another tree shape",
+    "stands": "47 and 319 start with narrow crowns. 918 and 802 start wide. We saved 319 and 802 for a second test. They include just the three methods measured there.",
+    "shape": "Compare Fit + morph + hold with Raised shoulders. They agree on width at every step. Turn on Crowns only and check the gaps around the upper branches.",
+    "limitsTitle": "Check the limits",
+    "limits": "Thirty samples model one second. Slow devices can skip displayed samples during playback. Pause and use the slider’s arrow keys to inspect each one. Camera turns, wind and changing cast shadows are outside this test.",
+    "download": "Read the {results} or the {trace}. The figures come from projected vertices and separate coverage tests before scenery or colour.",
+    "results": "results",
+    "trace": "width trace"
+  },
+  "ko": {
+    "title": "구릿빛 고개",
+    "study": "나무의 세부 묘사 비교",
+    "intro": "선로 오른쪽 첫 번째 구릿빛 나무를 보세요. 한 칸 앞으로 가면 나무의 표현이 바뀝니다.",
+    "language": "언어",
+    "stand": "나무 무리",
+    "narrow": "좁음",
+    "wide": "넓음",
+    "speed": "속도",
+    "warning": "단색 미리보기를 사용합니다. 3D 꼭짓점과 측정값은 그대로입니다.",
+    "view": "화면 {id}",
+    "method": "방식 {id}",
+    "scene": "선로 풍경 {id}",
+    "cut": "즉시 전환",
+    "far": "먼 거리에서 전환",
+    "offset": "순차 전환",
+    "hold": "전환 상태 유지",
+    "fit": "폭 맞춤 + 유지",
+    "morph": "점진 변형 + 유지",
+    "both": "폭 맞춤 + 점진 변형 + 유지",
+    "cheap": "항상 단순하게",
+    "fine": "항상 정밀하게",
+    "shoulders": "어깨 높이기",
+    "width": "폭",
+    "row": "앞줄",
+    "triangles": "삼각형",
+    "position": "선로 위 위치",
+    "approach": "접근",
+    "retreat": "후퇴",
+    "turn": "반환점",
+    "sample": "표본 {n} / {total}",
+    "play": "재생",
+    "pause": "일시 정지",
+    "replay": "다시 재생",
+    "prev": "이전 표본",
+    "next": "다음 표본",
+    "first": "첫 전환",
+    "track": "나무 표시",
+    "mask": "수관만 표시",
+    "how": "폭은 384 × 216 화면에서 나무 한 그루의 너비입니다. 앞줄 값은 맨 앞 네 그루 각각의 폭 변화에서 원근에 따른 변화를 뺀 뒤 절댓값을 더한 수치입니다. 삼각형 수는 열두 그루의 수관(가지와 잎이 모인 윗부분)을 모두 합산합니다.",
+    "summary": "비교 방법",
+    "stepTitle": "한 칸씩 살펴보기",
+    "step": "‘첫 전환’을 누르면 ‘즉시 전환’ 방식에서 앞줄이 바뀌기 직전으로 이동합니다. +1을 눌러 다음 표본과 비교하세요. 슬라이더를 끌면 재생이 멈춥니다. 두 화면의 시점과 조명, 표본은 같습니다.",
+    "trip": "‘재생’을 누르면 현재 위치에서 출발해 돌아오는 길 끝까지 이동합니다. ‘후퇴’를 누르면 돌아오는 길의 같은 위치를 보여 줍니다. 슬라이더를 뒤로 움직여도 삼각형 수에는 선택한 진행 방향의 전환 이력이 반영됩니다.",
+    "shapeTitle": "다른 나무 모양 비교하기",
+    "stands": "47과 319는 나무 윗부분이 좁은 상태로 시작하고 918과 802는 넓은 상태로 시작합니다. 두 번째 실험을 위해 남겨 둔 319와 802에서는 그때 측정한 세 가지 방식만 선택할 수 있습니다.",
+    "shape": "‘폭 맞춤 + 점진 변형 + 유지’와 ‘어깨 높이기’를 비교하세요. 두 방식의 폭은 매 순간 같습니다. ‘수관만 표시’를 켜고 위쪽 가지 주변의 빈틈을 살펴보세요.",
+    "limitsTitle": "실험의 한계",
+    "limits": "1초를 표본 30개로 나타냅니다. 느린 기기에서는 재생 중 일부 표본이 화면에 나타나지 않을 수 있습니다. 일시 정지한 뒤 슬라이더에서 방향키로 하나씩 확인하세요. 카메라 회전, 바람, 드리운 그림자의 변화는 실험에서 제외했습니다.",
+    "download": "{results} 또는 {trace}을 확인하세요. 수치는 배경과 색을 넣기 전에 투영한 꼭짓점과 화면을 덮는 면적을 따로 측정해 얻었습니다.",
+    "results": "실험 결과",
+    "trace": "폭 변화 기록"
+  },
+  "ja": {
+    "title": "赤銅の峠",
+    "study": "木の細かさを比べる",
+    "intro": "線路の右手、手前にある赤銅色の木に注目してください。1コマ進めて切り替わる様子を見てみましょう。",
+    "language": "言語",
+    "stand": "木立",
+    "narrow": "幅が狭い",
+    "wide": "幅が広い",
+    "speed": "速度",
+    "warning": "単色の簡易表示です。3Dの頂点と測定値は同じです。",
+    "view": "画面 {id}",
+    "method": "方式 {id}",
+    "scene": "線路の風景 {id}",
+    "cut": "即時切り替え",
+    "far": "遠くで切り替え",
+    "offset": "順次切り替え",
+    "hold": "ヒステリシス",
+    "fit": "幅合わせ＋維持",
+    "morph": "変形＋維持",
+    "both": "幅合わせ＋変形＋維持",
+    "cheap": "常に粗く",
+    "fine": "常に細かく",
+    "shoulders": "肩を高くする",
+    "width": "幅",
+    "row": "最前列",
+    "triangles": "三角形数",
+    "position": "線路上の位置",
+    "approach": "接近",
+    "retreat": "後退",
+    "turn": "折り返し",
+    "sample": "コマ {n} / {total}",
+    "play": "再生",
+    "pause": "一時停止",
+    "replay": "もう一度",
+    "prev": "前のコマ",
+    "next": "次のコマ",
+    "first": "最初の切り替え",
+    "track": "木に印を付ける",
+    "mask": "樹冠のみ",
+    "how": "幅は384 × 216の画面で見た木1本の幅です。最前列の値は、手前の4本それぞれの幅の変化から遠近による変化を引き、その絶対値を足したものです。三角形数は12本の樹冠の合計です。",
+    "summary": "比較の見方",
+    "stepTitle": "1コマ進めてみる",
+    "step": "「最初の切り替え」で「即時切り替え」の最前列が変わる直前に移動します。+1で次のコマと比べてください。スライダーを動かすと再生が止まります。両画面の視点、照明、コマは同じです。",
+    "trip": "「再生」で現在の位置から帰り道の終点まで進みます。「後退」で帰り道の同じ位置に移れます。スライダーを逆に動かしても、三角形数には選んだ進行方向での切り替え履歴が反映されます。",
+    "shapeTitle": "木の形を変えてみる",
+    "stands": "47と319は樹冠の幅が狭く、918と802は広い状態から始まります。再検証用に残した319と802で選べるのは、そのとき測定した3方式だけです。",
+    "shape": "「幅合わせ＋変形＋維持」と「肩を高くする」を比べてください。どのコマでも幅は同じです。「樹冠のみ」をオンにして上の枝の周りの隙間を見てみましょう。",
+    "limitsTitle": "検証の範囲",
+    "limits": "1秒を30コマで表します。処理が遅い端末では再生中にコマが飛ぶことがあります。一時停止してスライダーの矢印キーで1コマずつ確認できます。カメラの回転、風、落ちる影の変化は検証の対象外です。",
+    "download": "{results}や{trace}を確認できます。数値は背景や色を加える前の頂点の投影と、画面を覆う面積の個別測定から求めました。",
+    "results": "測定結果",
+    "trace": "幅の推移"
+  },
+  "zh-Hant": {
+    "title": "銅色山口",
+    "study": "比較樹木的細節層次",
+    "intro": "盯著鐵軌右側第一棵銅色的樹。往前一步，看看切換時有什麼變化。",
+    "language": "語言",
+    "stand": "樹群",
+    "narrow": "窄樹冠",
+    "wide": "寬樹冠",
+    "speed": "速度",
+    "warning": "目前使用平塗預覽。3D 頂點和測量數值都維持不變。",
+    "view": "畫面 {id}",
+    "method": "方法 {id}",
+    "scene": "鐵道景觀 {id}",
+    "cut": "立即切換",
+    "far": "遠處切換",
+    "offset": "錯開切換",
+    "hold": "遲滯切換",
+    "fit": "調寬度＋保留",
+    "morph": "漸變＋保留",
+    "both": "調寬度＋漸變＋保留",
+    "cheap": "一律用粗略模型",
+    "fine": "一律用精細模型",
+    "shoulders": "抬高樹冠兩肩",
+    "width": "寬度",
+    "row": "前排",
+    "triangles": "三角形數",
+    "position": "鐵軌上的位置",
+    "approach": "靠近",
+    "retreat": "後退",
+    "turn": "折返點",
+    "sample": "取樣點 {n} / {total}",
+    "play": "播放",
+    "pause": "暫停",
+    "replay": "重播",
+    "prev": "上一個取樣點",
+    "next": "下一個取樣點",
+    "first": "首次切換",
+    "track": "標記這棵樹",
+    "mask": "只顯示樹冠",
+    "how": "寬度是單棵樹在 384 × 216 畫面中的寬度。計算前排數值時，先從最前面四棵樹各自的寬度變化中扣除透視造成的變化，再將所得的絕對值相加。三角形數涵蓋全部十二棵樹的樹冠。",
+    "summary": "如何比較這段路程",
+    "stepTitle": "往前一步",
+    "step": "按「首次切換」，就能回到「立即切換」方法下前排即將變化的時刻。按 +1 與下一個取樣點比較。拖曳滑桿就會停止播放。兩幅畫面的視點、光照和取樣點都相同。",
+    "trip": "按「播放」會從目前位置走到回程終點。按「後退」可查看回程中的相同位置。即使往回拖曳滑桿，三角形數仍會依照所選方向的切換歷程計算。",
+    "shapeTitle": "試試其他樹形",
+    "stands": "47 和 319 起初的樹冠較窄，918 和 802 則較寬。319 和 802 是為第二次測試保留的樹群，只能選擇當時測量的三種方法。",
+    "shape": "比較「調寬度＋漸變＋保留」和「抬高樹冠兩肩」。每一步的寬度都一樣。勾選「只顯示樹冠」，觀察上方樹枝周圍的空隙。",
+    "limitsTitle": "測試範圍",
+    "limits": "每秒有 30 個取樣點。速度較慢的裝置在播放時可能跳過部分畫面。可先暫停，再選取滑桿並用方向鍵逐一查看。本測試未涵蓋攝影機旋轉、風和投影陰影的變化。",
+    "download": "查看{results}或{trace}。數據來自加入景物和色彩前的頂點投影，以及另行測量的畫面覆蓋範圍。",
+    "results": "測試結果",
+    "trace": "寬度變化紀錄"
+  },
+  "zh-Hans": {
+    "title": "铜色山口",
+    "study": "比较树木的细节层次",
+    "intro": "盯着铁轨右侧第一棵铜色的树。往前一步，看看切换时有什么变化。",
+    "language": "语言",
+    "stand": "树群",
+    "narrow": "窄树冠",
+    "wide": "宽树冠",
+    "speed": "速度",
+    "warning": "当前使用平涂预览。3D 顶点和测量数值保持不变。",
+    "view": "画面 {id}",
+    "method": "方法 {id}",
+    "scene": "铁道景观 {id}",
+    "cut": "立即切换",
+    "far": "远处切换",
+    "offset": "错开切换",
+    "hold": "滞回切换",
+    "fit": "调宽度＋保留",
+    "morph": "渐变＋保留",
+    "both": "调宽度＋渐变＋保留",
+    "cheap": "始终用粗略模型",
+    "fine": "始终用精细模型",
+    "shoulders": "抬高树冠两肩",
+    "width": "宽度",
+    "row": "前排",
+    "triangles": "三角形数",
+    "position": "铁轨上的位置",
+    "approach": "靠近",
+    "retreat": "后退",
+    "turn": "折返点",
+    "sample": "采样点 {n} / {total}",
+    "play": "播放",
+    "pause": "暂停",
+    "replay": "重播",
+    "prev": "上一个采样点",
+    "next": "下一个采样点",
+    "first": "首次切换",
+    "track": "标记这棵树",
+    "mask": "只显示树冠",
+    "how": "宽度是单棵树在 384 × 216 画面中的宽度。计算前排数值时，先从最前面四棵树各自的宽度变化中扣除透视造成的变化，再将所得的绝对值相加。三角形数涵盖全部十二棵树的树冠。",
+    "summary": "如何比较这段路程",
+    "stepTitle": "往前一步",
+    "step": "点按“首次切换”，就能回到“立即切换”方式下前排即将发生变化的时刻。点按 +1 与下一个采样点比较。拖动滑块就会停止播放。两幅画面的视点、光照和采样点都相同。",
+    "trip": "点按“播放”会从当前位置走到回程终点。点按“后退”可查看回程中的相同位置。即使往回拖动滑块，三角形数仍会根据所选方向的切换历史计算。",
+    "shapeTitle": "试试其他树形",
+    "stands": "47 和 319 起初的树冠较窄，918 和 802 则较宽。319 和 802 是为第二次测试保留的树群，只能选择当时测量的三种方法。",
+    "shape": "比较“调宽度＋渐变＋保留”和“抬高树冠两肩”。每一步的宽度都一样。勾选“只显示树冠”，观察上方树枝周围的空隙。",
+    "limitsTitle": "测试范围",
+    "limits": "每秒有 30 个采样点。速度较慢的设备在播放时可能跳过部分画面。可先暂停，再选中滑块并用方向键逐一查看。本测试未涵盖摄像机旋转、风和投射阴影的变化。",
+    "download": "查看{results}或{trace}。数据来自添加景物和色彩前的顶点投影，以及单独测量的画面覆盖范围。",
+    "results": "测试结果",
+    "trace": "宽度变化记录"
+  },
+  "fr": {
+    "title": "Col de cuivre",
+    "study": "Le niveau de détail des arbres",
+    "intro": "Observez le premier arbre cuivré à droite des rails. Avancez d’un pas pour voir le changement de modèle.",
+    "language": "Langue",
+    "stand": "Bosquet",
+    "narrow": "Étroit",
+    "wide": "Large",
+    "speed": "Vitesse",
+    "warning": "Aperçu en aplats de couleur. Les sommets 3D et les mesures restent les mêmes.",
+    "view": "Vue {id}",
+    "method": "Méthode {id}",
+    "scene": "Vue de la voie {id}",
+    "cut": "Bascule instantanée",
+    "far": "Bascule de plus loin",
+    "offset": "Bascule échelonnée",
+    "hold": "Hystérésis",
+    "fit": "Ajustement + maintien",
+    "morph": "Déformation + maintien",
+    "both": "Ajustement + déformation + maintien",
+    "cheap": "Toujours simplifié",
+    "fine": "Toujours détaillé",
+    "shoulders": "Épaules relevées",
+    "width": "Largeur",
+    "row": "Rangée",
+    "triangles": "Triangles",
+    "position": "Position sur la voie",
+    "approach": "Approche",
+    "retreat": "Recul",
+    "turn": "Demi-tour",
+    "sample": "Échantillon {n} sur {total}",
+    "play": "Lire",
+    "pause": "Pause",
+    "replay": "Relire",
+    "prev": "Échantillon précédent",
+    "next": "Échantillon suivant",
+    "first": "Première bascule",
+    "track": "Repérer l’arbre",
+    "mask": "Houppiers seuls",
+    "how": "La largeur suit un arbre dans une vue de 384 × 216. Pour chaque arbre de la première rangée, on retire de la variation de largeur la part due à la perspective. La valeur de la rangée additionne les quatre écarts en valeur absolue. Le nombre de triangles couvre les douze houppiers.",
+    "summary": "Comment lire le trajet",
+    "stepTitle": "Avancez d’un pas",
+    "step": "« Première bascule » vous place juste avant le changement de la première rangée en mode « Bascule instantanée ». Appuyez sur +1 pour comparer avec l’échantillon suivant. Déplacez le curseur pour arrêter la lecture. Les deux vues partagent le même point de vue, le même éclairage et le même échantillon.",
+    "trip": "« Lire » lance le trajet de la position actuelle à la fin du retour. « Recul » montre la même position au retour. Même si vous déplacez le curseur en sens inverse, le compteur tient compte des bascules déjà effectuées dans le sens choisi.",
+    "shapeTitle": "Essayez une autre forme d’arbre",
+    "stands": "Au départ, les houppiers sont étroits en 47 et 319, larges en 918 et 802. Nous avons réservé les bosquets 319 et 802 à un second essai. Seules les trois méthodes mesurées lors de cet essai y figurent.",
+    "shape": "Comparez « Ajustement + déformation + maintien » et « Épaules relevées ». Les largeurs coïncident à chaque pas. Cochez « Houppiers seuls » et observez les vides autour des branches hautes.",
+    "limitsTitle": "Limites de l’essai",
+    "limits": "Une seconde correspond à 30 échantillons. Sur un appareil lent, la lecture peut en sauter. Faites une pause, sélectionnez le curseur et utilisez les flèches du clavier pour les examiner un à un. L’essai exclut les rotations de caméra, le vent et les variations des ombres portées.",
+    "download": "Consultez les {results} ou le {trace}. Les chiffres proviennent des sommets projetés et de mesures distinctes de la surface couverte, avant l’ajout du décor et des couleurs.",
+    "results": "résultats",
+    "trace": "relevé des largeurs"
+  },
+  "de": {
+    "title": "Kupferpass",
+    "study": "Detailstufen von Bäumen im Vergleich",
+    "intro": "Achte auf den ersten kupferfarbenen Baum rechts neben den Gleisen. Geh einen Schritt weiter und beobachte den Wechsel.",
+    "language": "Sprache",
+    "stand": "Baumgruppe",
+    "narrow": "Schmal",
+    "wide": "Breit",
+    "speed": "Tempo",
+    "warning": "Die Vorschau zeigt flächige Farben. Die 3D-Eckpunkte und Messwerte bleiben gleich.",
+    "view": "Ansicht {id}",
+    "method": "Methode {id}",
+    "scene": "Blick aufs Gleis {id}",
+    "cut": "Sofort",
+    "far": "Aus größerer Entfernung",
+    "offset": "Gestaffelt",
+    "hold": "Hysterese",
+    "fit": "Anpassen + halten",
+    "morph": "Verformen + halten",
+    "both": "Anpassen + verformen + halten",
+    "cheap": "Immer grob",
+    "fine": "Immer fein",
+    "shoulders": "Höhere Schultern",
+    "width": "Breite",
+    "row": "Reihe",
+    "triangles": "Dreiecke",
+    "position": "Position auf der Strecke",
+    "approach": "Hinfahrt",
+    "retreat": "Rückfahrt",
+    "turn": "Wendepunkt",
+    "sample": "Messpunkt {n} von {total}",
+    "play": "Start",
+    "pause": "Pause",
+    "replay": "Noch einmal",
+    "prev": "Voriger Messpunkt",
+    "next": "Nächster Messpunkt",
+    "first": "Erster Wechsel",
+    "track": "Baum markieren",
+    "mask": "Nur Baumkronen",
+    "how": "Die Breite bezieht sich auf einen Baum in einer Ansicht von 384 × 216 Pixeln. Für jeden der vier vorderen Bäume ziehen wir von der Breitenänderung den Anteil durch die Perspektive ab. Der Reihenwert addiert die Beträge dieser vier Differenzen. Die Dreieckszahl umfasst alle zwölf Kronen.",
+    "summary": "So vergleichst du die Fahrt",
+    "stepTitle": "Einen Schritt weiter",
+    "step": "„Erster Wechsel“ bringt dich zum letzten Moment, bevor die vordere Reihe bei „Sofort“ wechselt. Vergleiche mit +1 den nächsten Messpunkt. Zieh am Regler, um anzuhalten. Beide Ansichten zeigen denselben Messpunkt bei gleicher Kameraposition und Beleuchtung.",
+    "trip": "„Start“ spielt die Fahrt von der aktuellen Position bis zum Ende der Rückfahrt ab. „Rückfahrt“ zeigt dieselbe Stelle auf dem Rückweg. Auch wenn du den Regler zurückziehst, berücksichtigt der Zähler alle vorangegangenen Wechsel in der gewählten Fahrtrichtung.",
+    "shapeTitle": "Andere Kronenformen testen",
+    "stands": "Bei 47 und 319 sind die Kronen anfangs schmal, bei 918 und 802 breit. Die Baumgruppen 319 und 802 waren für einen zweiten Test reserviert. Dort stehen nur die drei Methoden aus diesem Test zur Wahl.",
+    "shape": "Vergleiche „Anpassen + verformen + halten“ mit „Höhere Schultern“. Die Breiten stimmen bei jedem Schritt überein. Aktiviere „Nur Baumkronen“ und achte auf Lücken um die oberen Äste.",
+    "limitsTitle": "Grenzen des Tests",
+    "limits": "30 Messpunkte entsprechen einer Sekunde. Langsame Geräte können bei der Wiedergabe Messpunkte überspringen. Drücke „Pause“, wähle den Regler und gehe mit den Pfeiltasten jeden Punkt einzeln durch. Kameradrehungen, Wind und wechselnde Schlagschatten sind vom Test ausgenommen.",
+    "download": "Hier findest du die {results} und den {trace}. Die Werte stammen von projizierten Eckpunkten und getrennten Messungen der bedeckten Fläche, bevor Landschaft und Farben hinzukamen.",
+    "results": "Ergebnisse",
+    "trace": "Breitenverlauf"
+  },
+  "pt-BR": {
+    "title": "Passo do Cobre",
+    "study": "Níveis de detalhe das árvores",
+    "intro": "Observe a primeira árvore cor de cobre à direita dos trilhos. Avance um passo para ver a troca de modelo.",
+    "language": "Idioma",
+    "stand": "Bosque",
+    "narrow": "Estreito",
+    "wide": "Largo",
+    "speed": "Velocidade",
+    "warning": "Prévia com cores chapadas. Os vértices 3D e as medidas continuam os mesmos.",
+    "view": "Vista {id}",
+    "method": "Método {id}",
+    "scene": "Vista dos trilhos {id}",
+    "cut": "Troca imediata",
+    "far": "Troca mais longe",
+    "offset": "Troca escalonada",
+    "hold": "Histerese",
+    "fit": "Ajuste + retenção",
+    "morph": "Deformação + retenção",
+    "both": "Ajuste + deformação + retenção",
+    "cheap": "Sempre simples",
+    "fine": "Sempre detalhado",
+    "shoulders": "Ombros elevados",
+    "width": "Largura",
+    "row": "Fileira",
+    "triangles": "Triângulos",
+    "position": "Posição no trajeto",
+    "approach": "Aproximação",
+    "retreat": "Retorno",
+    "turn": "Inversão",
+    "sample": "Amostra {n} de {total}",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "replay": "Repetir",
+    "prev": "Amostra anterior",
+    "next": "Próxima amostra",
+    "first": "Primeira troca",
+    "track": "Marcar a árvore",
+    "mask": "Só as copas",
+    "how": "A largura acompanha uma árvore em uma vista de 384 × 216. Para cada árvore da primeira fileira, descontamos da variação de largura a parte causada pela perspectiva. O valor da fileira soma os valores absolutos dessas quatro diferenças. A contagem de triângulos inclui as doze copas.",
+    "summary": "Como comparar o trajeto",
+    "stepTitle": "Avance um passo",
+    "step": "“Primeira troca” leva ao instante anterior à mudança da primeira fileira no método “Troca imediata”. Use +1 para comparar com a próxima amostra. Arraste o controle deslizante para parar. As duas vistas usam a mesma posição da câmera, iluminação e amostra.",
+    "trip": "“Reproduzir” segue da posição atual até o fim da volta. “Retorno” mostra a mesma posição no caminho de volta. Mesmo ao arrastar o controle para trás, o contador considera as trocas anteriores no sentido escolhido.",
+    "shapeTitle": "Teste outro formato de copa",
+    "stands": "As copas começam estreitas em 47 e 319 e largas em 918 e 802. Reservamos os bosques 319 e 802 para um segundo teste. Neles, só estão disponíveis os três métodos avaliados nesse teste.",
+    "shape": "Compare “Ajuste + deformação + retenção” com “Ombros elevados”. As larguras são iguais a cada passo. Ative “Só as copas” e observe os espaços entre os galhos superiores.",
+    "limitsTitle": "Limites do teste",
+    "limits": "Trinta amostras representam um segundo. Em dispositivos lentos, a reprodução pode pular algumas. Pause, selecione o controle deslizante e use as setas do teclado para examinar uma por uma. O teste deixa de fora giros da câmera, vento e mudanças nas sombras projetadas.",
+    "download": "Confira os {results} ou o {trace}. Os números vêm dos vértices projetados e de testes separados de área coberta, antes de aplicar o cenário e as cores.",
+    "results": "resultados",
+    "trace": "histórico de largura"
+  },
+  "es": {
+    "title": "Puerto de Cobre",
+    "study": "Niveles de detalle de los árboles",
+    "intro": "Fíjate en el primer árbol cobrizo a la derecha de las vías. Avanza un paso para ver el cambio de modelo.",
+    "language": "Idioma",
+    "stand": "Arboleda",
+    "narrow": "Estrecha",
+    "wide": "Ancha",
+    "speed": "Velocidad",
+    "warning": "Vista previa con colores planos. Los vértices 3D y las mediciones siguen siendo los mismos.",
+    "view": "Vista {id}",
+    "method": "Método {id}",
+    "scene": "Vista de la vía {id}",
+    "cut": "Cambio inmediato",
+    "far": "Cambio más lejos",
+    "offset": "Cambio escalonado",
+    "hold": "Histéresis",
+    "fit": "Ajuste + retención",
+    "morph": "Deformación + retención",
+    "both": "Ajuste + deformación + retención",
+    "cheap": "Siempre simple",
+    "fine": "Siempre detallado",
+    "shoulders": "Hombros elevados",
+    "width": "Ancho",
+    "row": "Fila",
+    "triangles": "Triángulos",
+    "position": "Posición en el recorrido",
+    "approach": "Acercamiento",
+    "retreat": "Regreso",
+    "turn": "Punto de retorno",
+    "sample": "Muestra {n} de {total}",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "replay": "Repetir",
+    "prev": "Muestra anterior",
+    "next": "Muestra siguiente",
+    "first": "Primer cambio",
+    "track": "Marcar el árbol",
+    "mask": "Solo copas",
+    "how": "El ancho corresponde a un árbol en una vista de 384 × 216. Para cada árbol de la primera fila, restamos de la variación de ancho la parte que se debe a la perspectiva. El valor de la fila suma los valores absolutos de esas cuatro diferencias. El recuento de triángulos incluye las doce copas.",
+    "summary": "Cómo comparar el recorrido",
+    "stepTitle": "Avanza un paso",
+    "step": "«Primer cambio» te sitúa justo antes de que cambie la primera fila con el método «Cambio inmediato». Pulsa +1 para comparar con la siguiente muestra. Arrastra el control deslizante para detener la reproducción. Las dos vistas comparten punto de vista, iluminación y muestra.",
+    "trip": "«Reproducir» recorre el trayecto desde la posición actual hasta el final de la vuelta. «Regreso» muestra la misma posición en el camino de vuelta. Aunque arrastres el control hacia atrás, el contador tiene en cuenta los cambios anteriores en el sentido elegido.",
+    "shapeTitle": "Prueba otra forma de copa",
+    "stands": "En 47 y 319 las copas empiezan estrechas y en 918 y 802, anchas. Reservamos las arboledas 319 y 802 para una segunda prueba. En ellas solo se pueden elegir los tres métodos que se evaluaron entonces.",
+    "shape": "Compara «Ajuste + deformación + retención» con «Hombros elevados». Los anchos coinciden en cada paso. Activa «Solo copas» y observa los huecos alrededor de las ramas superiores.",
+    "limitsTitle": "Límites de la prueba",
+    "limits": "Treinta muestras representan un segundo. En dispositivos lentos, la reproducción puede saltarse algunas. Haz una pausa, selecciona el control deslizante y usa las flechas del teclado para verlas una a una. La prueba excluye los giros de cámara, el viento y las variaciones de las sombras proyectadas.",
+    "download": "Consulta los {results} o el {trace}. Las cifras proceden de los vértices proyectados y de pruebas independientes de la superficie cubierta, antes de añadir el paisaje y el color.",
+    "results": "resultados",
+    "trace": "registro de anchos"
+  }
+}
+</script>
 <script defer src="grove-data.js"></script>
 <script defer src="landscape.js"></script>
 <script defer src="pass.js"></script>
+<noscript><style>main { display: none }</style></noscript>
 </head>
 <body>
+<noscript>
+  <p lang="en">This comparison needs JavaScript. <a href="summary.tsv" download>results</a> · <a href="trace.tsv" download>width trace</a></p>
+  <p lang="ko">이 비교 화면에는 자바스크립트가 필요합니다. <a href="summary.tsv" download>실험 결과</a> · <a href="trace.tsv" download>폭 변화 기록</a></p>
+  <p lang="ja">比較には JavaScript が必要です。 <a href="summary.tsv" download>測定結果</a> · <a href="trace.tsv" download>幅の推移</a></p>
+  <p lang="zh-Hant">比較畫面需要 JavaScript。 <a href="summary.tsv" download>測試結果</a> · <a href="trace.tsv" download>寬度變化紀錄</a></p>
+  <p lang="zh-Hans">比较画面需要 JavaScript。 <a href="summary.tsv" download>测试结果</a> · <a href="trace.tsv" download>宽度变化记录</a></p>
+  <p lang="fr">Cette comparaison nécessite JavaScript. <a href="summary.tsv" download>résultats</a> · <a href="trace.tsv" download>relevé des largeurs</a></p>
+  <p lang="de">Für diesen Vergleich ist JavaScript erforderlich. <a href="summary.tsv" download>Ergebnisse</a> · <a href="trace.tsv" download>Breitenverlauf</a></p>
+  <p lang="pt-BR">Esta comparação requer JavaScript. <a href="summary.tsv" download>resultados</a> · <a href="trace.tsv" download>histórico de largura</a></p>
+  <p lang="es">Esta comparación requiere JavaScript. <a href="summary.tsv" download>resultados</a> · <a href="trace.tsv" download>registro de anchos</a></p>
+</noscript>
 <main>
   <header>
-    <div>
-      <h1>Copper Pass</h1>
-      <p>Watch the first copper tree to the right of the rails. Step once across the switch.</p>
+    <div class="intro">
+      <h1 data-copy="title">Copper Pass</h1>
+      <p data-copy="intro">Watch the first copper tree to the right of the rails. Step once across the switch.</p>
     </div>
     <div class="setup">
-      <label>Stand
+      <label><span data-copy="stand">Stand</span>
         <select id="stand">
-          <option value="47">47 · Narrow</option>
-          <option value="918">918 · Wide</option>
-          <option value="319">319 · Narrow</option>
-          <option value="802">802 · Wide</option>
+          <option value="47" data-size="narrow">47 · Narrow</option>
+          <option value="918" data-size="wide">918 · Wide</option>
+          <option value="319" data-size="narrow">319 · Narrow</option>
+          <option value="802" data-size="wide">802 · Wide</option>
         </select>
       </label>
-      <label>Speed
+      <label><span data-copy="speed">Speed</span>
         <select id="speed">
           <option value="24">24 m/s</option>
           <option value="3">3 m/s</option>
         </select>
       </label>
+      <label><span data-copy="language">Language</span>
+        <select id="language">
+          <option lang="en" value="en">English</option>
+          <option lang="ko" value="ko">한국어</option>
+          <option lang="ja" value="ja">日本語</option>
+          <option lang="zh-Hant" value="zh-Hant">繁體中文</option>
+          <option lang="zh-Hans" value="zh-Hans">简体中文</option>
+          <option lang="fr" value="fr">Français</option>
+          <option lang="de" value="de">Deutsch</option>
+          <option lang="pt-BR" value="pt-BR">Português</option>
+          <option lang="es" value="es">Español</option>
+        </select>
+      </label>
     </div>
   </header>
-  <noscript>This comparison needs JavaScript. The study includes stills and the measured widths.</noscript>
-  <p id="warning" hidden role="status"></p>
+  <p id="warning" hidden role="status" data-copy="warning"></p>
   <div class="views">
     <section aria-label="View A">
-      <label class="view-title"><b>A</b><select id="left" aria-label="Method A"></select></label>
+      <label class="view-title">
+        <b>A</b>
+        <span class="method">
+          <span aria-hidden="true"></span>
+          <select id="left" aria-label="Method A"></select>
+        </span>
+      </label>
       <div class="window">
         <canvas width="768" height="432" id="a" aria-label="Rail view A"></canvas>
         <span class="marker" hidden></span>
@@ -46,7 +557,13 @@
       <div class="meter" id="data-a"></div>
     </section>
     <section aria-label="View B">
-      <label class="view-title"><b>B</b><select id="right" aria-label="Method B"></select></label>
+      <label class="view-title">
+        <b>B</b>
+        <span class="method">
+          <span aria-hidden="true"></span>
+          <select id="right" aria-label="Method B"></select>
+        </span>
+      </label>
       <div class="window">
         <canvas width="768" height="432" id="b" aria-label="Rail view B"></canvas>
         <span class="marker" hidden></span>
@@ -59,34 +576,36 @@
     <input type="range" min="0" max="120" value="19" id="rail" aria-label="Ride position">
     <div class="buttons">
       <button id="play" type="button">Play</button>
-      <button id="prev" type="button" aria-label="Previous sample">−1</button>
-      <button id="next" type="button" aria-label="Next sample">+1</button>
-      <button id="switch" type="button">First switch</button>
+      <span class="steps">
+        <button id="prev" type="button" aria-label="Previous sample">−1</button>
+        <button id="next" type="button" aria-label="Next sample">+1</button>
+      </span>
+      <button id="switch" type="button" data-copy="first">First switch</button>
       <button id="turn" type="button">Retreat</button>
     </div>
     <div class="toggles">
-      <label><input type="checkbox" id="track"> Mark the tree</label>
-      <label><input type="checkbox" id="mask"> Crowns only</label>
+      <label><input type="checkbox" id="track"> <span data-copy="track">Mark the tree</span></label>
+      <label><input type="checkbox" id="mask"> <span data-copy="mask">Crowns only</span></label>
     </div>
   </div>
-  <p class="how">Width follows one tree in a 384 × 216 view. The row value adds the four front trees’ absolute width changes after subtracting the change from perspective. Triangles count all twelve crowns.</p>
+  <p class="how" data-copy="how">Width follows one tree in a 384 × 216 view. The row value adds the four front trees’ absolute width changes after subtracting the change from perspective. Triangles count all twelve crowns.</p>
   <details>
-    <summary>How to read the ride</summary>
+    <summary data-copy="summary">How to read the ride</summary>
     <div class="guide">
       <div>
-        <h2>Try one step</h2>
-        <p>First switch goes to the last instant before the front row changes. Compare the next sample with +1. Drag anywhere to stop. The two panels share the same eye, lighting and sample.</p>
-        <p>Play travels from the current position to the end of the return. Retreat shows the same position on the way back. The counter keeps the history of the selected leg even if you scrub backwards.</p>
+        <h2 data-copy="stepTitle">Try one step</h2>
+        <p data-copy="step">First switch goes to the last instant before the front row changes under the Instant method. Compare the next sample with +1. Drag the slider to stop. Both panels share the same viewpoint, lighting and sample.</p>
+        <p data-copy="trip">Play travels from the current position to the end of the return. Retreat shows the same position on the way back. The counter keeps the history of the selected leg even if you scrub backwards.</p>
       </div>
       <div>
-        <h2>Try another tree shape</h2>
-        <p>47 and 319 start with narrow crowns. 918 and 802 start wide. 319 and 802 were held back for a second test. They include just the three methods measured there.</p>
-        <p>Compare Fit + morph + hold with Raised shoulders. They agree on width at every step. Turn on Crowns only and check the gaps around the upper branches.</p>
+        <h2 data-copy="shapeTitle">Try another tree shape</h2>
+        <p data-copy="stands">47 and 319 start with narrow crowns. 918 and 802 start wide. We saved 319 and 802 for a second test. They include just the three methods measured there.</p>
+        <p data-copy="shape">Compare Fit + morph + hold with Raised shoulders. They agree on width at every step. Turn on Crowns only and check the gaps around the upper branches.</p>
       </div>
       <div>
-        <h2>Check the limits</h2>
-        <p>Thirty samples model one second. Slow devices can skip displayed samples during playback. Pause and use the slider’s arrow keys to inspect each one. Camera turns, wind and changing cast shadows are outside this test.</p>
-        <p>Read the <a href="summary.tsv" download>results</a> or the <a href="trace.tsv" download>width trace</a>. The figures come from projected vertices and separate coverage tests before scenery or colour.</p>
+        <h2 data-copy="limitsTitle">Check the limits</h2>
+        <p data-copy="limits">Thirty samples model one second. Slow devices can skip displayed samples during playback. Pause and use the slider’s arrow keys to inspect each one. Camera turns, wind and changing cast shadows are outside this test.</p>
+        <p id="download">Read the <a id="results" href="summary.tsv" download>results</a> or the <a id="trace" href="trace.tsv" download>width trace</a>. The figures come from projected vertices and separate coverage tests before scenery or colour.</p>
       </div>
     </div>
   </details>

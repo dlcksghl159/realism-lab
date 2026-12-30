@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The night bell · Realism Lab</title>
+<noscript><style>.tools,.intro,.grid,footer{display:none!important}</style></noscript>
+<style>
+:root{--ink:#173b3b;--deep:#102e31;--paper:#faf4e5;--edge:#c8c6b3;--soft:#566354;--copper:#963823;--gold:#ffc969;--teal:#126c60}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.45 "Trebuchet MS",Candara,sans-serif;overflow-wrap:anywhere}
+main,header,footer{width:min(92%,73rem);margin:auto}
+main{container-type:inline-size}
+:lang(ja),:lang(zh){text-spacing-trim:space-all}
+:lang(ko){word-break:keep-all}
+header,footer,.row,.toolbar,.legend,.buttons,.fields,.spread{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+header{padding:.75rem 0;border-bottom:1px solid var(--edge)}
+h1,h2,p,blockquote,figure{margin:0}
+h1,h2,blockquote{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.12}
+h1{font-size:clamp(2.25rem,6vw,4.5rem);letter-spacing:-.05em;text-wrap:balance}
+h2{font-size:1.6rem;letter-spacing:-.025em}
+h3{margin:0 0 .5rem;font-size:1rem}
+button,select,input{font:inherit;color:inherit;accent-color:var(--teal);cursor:pointer}
+button,select{border:1px solid var(--ink);border-radius:.32rem;min-height:2.8rem;background:none;padding:.54rem .85rem;font-weight:700;max-width:100%;touch-action:manipulation}
+button:hover,select:hover{background:#e9e6d2}
+button:active{transform:translateY(1px)}
+button:disabled{cursor:default;opacity:.8}
+:focus-visible{outline:3px solid #bb4b17;outline-offset:4px}
+a{color:var(--teal);text-underline-offset:.22em}
+header a{text-decoration:none;color:inherit}
+label{display:block;min-width:0}
+small,.note,.legend,footer,.status{font-size:.88rem;color:var(--soft)}
+.icon{display:inline-block;width:1.23em;height:1.23em;vertical-align:-.25em;flex:none}
+.brand,.smallcaps,.number{font:700 .79rem/1.35 "Lucida Console",Consolas,monospace;letter-spacing:.11em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:.6rem;min-width:0}
+.brand svg{width:1.85rem;height:1.85rem;flex:none}
+.brand span{border-left:1px solid var(--edge);padding-left:.7rem;color:var(--soft)}
+.tools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%}
+#language{margin:0;width:auto;font-size:.94rem;min-width:0}
+#sound{font-size:.94rem;display:flex;gap:.5rem;align-items:center}
+#soundLabel{min-width:0;text-align:start}
+#sound[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#sound[aria-pressed=true] .cross,#sound[aria-pressed=false] .waves{display:none}
+.intro{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem 1.5rem;margin:1rem 0}
+.intro p{font-size:1.05rem;color:var(--soft)}
+.grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:2rem;align-items:start}
+.stage{background:var(--deep);color:var(--paper);border-radius:.65rem;overflow:hidden;position:relative}
+#scene{display:block;width:100%;height:auto}
+#scene [data-line]{display:none}
+#scene[data-show=A] [data-line=A],#scene[data-show=B] [data-line=B],#scene[data-show=C] [data-line=C]{display:inline}
+.dialogue{padding:1.1rem 1.45rem 1.5rem}
+.number{color:var(--gold)}
+blockquote{font-size:clamp(1.45rem,2.25vw,2rem);padding-top:.55rem}
+#caption{margin:.6rem 0 0;color:#bfdbd5;font-size:.94rem}
+.reserve{display:grid}
+.reserve span{visibility:hidden;grid-area:1/1}
+.reserve span:first-child{visibility:visible}
+.buttons{margin:.95rem 0 .55rem;justify-content:flex-start}
+.buttons button{flex:1 1 8rem}
+.primary{background:var(--ink);color:white}
+.primary:hover{background:#255656}
+#play .square,#play.playing .triangle{display:none}
+#play.playing .square{display:inline-block}
+.fields{align-items:flex-start;gap:.75rem;justify-content:flex-start}
+.fields label{font-weight:bold;flex:1 1 8.5rem}
+select{display:block;width:100%;font:inherit;margin-top:.28rem;padding-inline:.52rem}
+#purpose{margin-top:.85rem;min-height:3em}
+.result{background:#ede8d4;padding:.75rem .9rem;margin:1rem 0;border-left:4px solid var(--teal)}
+.result.warn{border-color:var(--copper)}
+.result strong{display:block;font:700 1.2rem/1.35 Georgia,serif}
+.result.warn strong{color:var(--copper)}
+#explain{margin:.3rem 0 0}
+.chart{position:relative;min-width:0;font-variant-numeric:tabular-nums}
+.track{display:grid;grid-template-columns:minmax(4.8rem,22%) minmax(0,1fr);gap:.5rem;align-items:center;font-weight:bold;font-size:.87rem}
+.track canvas{display:block;width:100%;height:2.06rem;background:#f3eddb}
+.track+.track canvas{border-top:1px solid var(--edge)}
+.axis{padding:.48rem 0 0;color:var(--soft);font:400 .83rem Consolas,monospace}
+.legend{margin:.7rem 0 0;justify-content:flex-start;gap:.5rem 1.05rem}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.legend span::before{content:"";display:inline-block;width:.85rem;height:.65rem;background:var(--teal);flex:none}
+.legend .late::before{background:var(--copper);border-radius:100%}
+.legend .lost::before{background:repeating-linear-gradient(135deg,transparent 0 2px,var(--ink) 2px 4px);border:1px solid var(--ink)}
+.legend .tap::before{height:1rem;width:0;border-left:2px dashed var(--ink);background:none}
+details{margin-top:1.2rem;border-top:1px solid var(--edge)}
+summary{padding:.85rem 0;cursor:pointer;font-weight:700;min-height:2.8rem}
+details p{margin:.25rem 0 .8rem}
+details input{width:100%;min-height:2rem;margin:.25rem 0 .75rem}
+output{font-variant-numeric:tabular-nums}
+ol{padding-left:1.5rem}
+li{margin:.38rem 0}
+footer{margin-block:2.2rem 0;border-top:1px solid var(--edge);padding:1.1rem 0 2rem}
+.status:empty{display:none}
+.status{color:var(--copper);font-weight:700;margin-top:.6rem}
+[hidden]{display:none!important}
+@media(max-width:53em){.grid{grid-template-columns:1fr;gap:1.4rem}main,header,footer{max-width:36rem}.intro{margin-top:1rem}#purpose,blockquote{min-height:0}}
+@media(max-width:28em){header{padding:.75rem 0}.brand span{display:none}.dialogue{padding:.8rem 1rem 1rem}.intro p{font-size:.98rem}.fields{gap:.5rem}}
+@container (width < 18rem){.track{display:block}.track span{line-height:1.7}.track canvas{height:1.4rem}.track+.track canvas{border:0}.axis>span{display:none}}
+@container (width < 18rem){h1{font-size:1.52rem}.dialogue{padding-inline:.75rem}.number{letter-spacing:.035em}}
+section,.chart{min-width:0;container-type:inline-size}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="https://dlcksghl159.github.io/realism-lab/">
+<svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 28h32M4 25h28m-26 0C6 7 30 7 30 25M18 12V7m-4 0h8M3 18q1-4 4-7m26 7q-1-4-4-7"/></svg>
+Realism Lab <span data-copy="series"></span>
+</a>
+<div class="tools">
+<select id="language" aria-label="Language"></select>
+<button id="sound" aria-pressed="false">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="cross" d="m16 9 6 6m0-6-6 6"/><path class="waves" d="M16 9q2 3 0 6m3-9q5 6 0 12"/></svg>
+<span id="soundLabel" data-copy="off"></span>
+</button>
+</div>
+</header>
+<main>
+<noscript><h1>The night bell</h1><p>Advance at 360 ms during the bell, then at 720 ms during the boots. Only rain should remain. Retire each visit’s playing and queued effects, including late starts. Match cleanup to the exact playback. This interactive comparison needs JavaScript.</p><a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/line-audio">Read the study</a></noscript>
+<div class="intro"><h1 data-copy="title"></h1><p data-copy="intro"></p></div>
+<div class="grid">
+<section>
+<figure class="stage">
+<svg id="scene" viewBox="0 0 720 380" aria-hidden="true" data-show="A" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="night" x2=".65" y2="1"><stop stop-color="#12334b"/><stop offset=".74" stop-color="#4a9398"/><stop offset="1" stop-color="#91bdad"/></linearGradient>
+ <linearGradient id="wood" x2=".18" y2="1"><stop stop-color="#a45732"/><stop offset=".38" stop-color="#743724"/><stop offset="1" stop-color="#351e20"/></linearGradient>
+ <linearGradient id="brass" x2=".96" y2=".12"><stop stop-color="#633722"/><stop offset=".1" stop-color="#cf6f30"/><stop offset=".23" stop-color="#ffbd54"/><stop offset=".49" stop-color="#ffd477"/><stop offset=".7" stop-color="#ce7332"/><stop offset=".94" stop-color="#713722"/><stop offset="1" stop-color="#db9647"/></linearGradient>
+ <linearGradient id="rim" x2="1" y2="0"><stop stop-color="#533229"/><stop offset=".19" stop-color="#ffd37e"/><stop offset=".44" stop-color="#d97b31"/><stop offset=".58" stop-color="#844427"/><stop offset=".88" stop-color="#432b25"/><stop offset="1" stop-color="#d28a40"/></linearGradient>
+ <linearGradient id="shade" x1=".18" x2=".22" y2="1"><stop stop-color="#713921" stop-opacity="0"/><stop offset=".52" stop-color="#643424" stop-opacity=".3"/><stop offset=".74" stop-color="#37252a" stop-opacity=".85"/><stop offset="1" stop-color="#542e23" stop-opacity=".2"/></linearGradient>
+ <linearGradient id="silk" x2=".7" y2="1"><stop stop-color="#f09741"/><stop offset=".6" stop-color="#ffe9a1"/><stop offset="1" stop-color="#ffbc5f"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#ffd488" stop-opacity=".68"/><stop offset="1" stop-color="#e2a96d" stop-opacity="0"/></radialGradient>
+ <pattern id="rain" patternUnits="userSpaceOnUse" width="85" height="115">
+ <path d="M31 0 22 31m6 28-4 17m-9 20-4 19M71 5l-7 24M8 21l-6 20m54-3-10 36m26 3-8 28" stroke="#b9ddd4" stroke-opacity=".4" stroke-width="1.2"/>
+ <path d="M45 3 39 23M19 44 8 78m75-51-6 24m-24 34-6 24" stroke="#b9ddd4" stroke-opacity=".25" stroke-width=".8"/>
+ <g fill="#d9e7d0" opacity=".6"><ellipse cx="36" cy="73" rx="1.3" ry="2.5"/><circle cx="74" cy="35" r="1.2"/><circle cx="8" cy="90" r="1"/></g>
+ </pattern>
+ <pattern id="lights" patternUnits="userSpaceOnUse" width="44" height="26"><path d="M3 2h6v10H3zm14 0h6v10h-6z" fill="#f6c27a"/><path d="M31 2h6v10h-6z" fill="#66867e"/></pattern>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="3" stitchTiles="stitch"/></filter>
+ <path id="dome" d="M112 291C126 282 128 269 132 237C140 173 181 149 233 144C286 145 337 173 346 237C350 265 351 279 365 291Q262 334 112 291"/>
+</defs>
+<path fill="url(#night)" d="M0 0h720v275H0z"/>
+<g fill="#255663"><path d="M0 121 40 101 90 123 146 82 190 123 249 70 315 134 365 116 443 162 518 108 570 151 637 65 720 145V246H0z"/><path d="M402 161l11-96h7l12 96m-27-90 11-15 12 15z"/></g>
+<path fill="#173e4d" d="m0 155 35-19 44 7 79-32 82 65 78-43 65 20 111-57 59 44 110 9 57-54v129H0z"/>
+<path fill="url(#lights)" d="M10 161h142v37H10zm292 10h84v27h-84zm153-31h87v55h-87zm123 23h93v39h-93z"/>
+<path d="M304 166h57m106-33h63m-29-6h10m-91 63h-38" stroke="#a8c9b4" stroke-width="3"/>
+<path d="M0 204h720v57H0z" fill="#417479"/><path d="M306 215h152m-33 8h85m-94 8h22m-23 16h51m8-31h134m-47 4h111m-59 17h43" fill="none" stroke="#8bb9ae" stroke-width="2"/>
+<path d="M485 208h27m-35 4h37m-26 5h15m-20 6h31m-27 8h21m-17 9h19" stroke="#d9af76" stroke-width="2"/>
+<g data-line="B">
+<path d="M425 171Q445 109 502 119Q553 127 569 190Q551 176 526 184Q493 165 468 175Q446 161 425 171Z" fill="#782e2c"/>
+<path d="M425 171Q447 109 503 119Q466 121 468 175Q444 161 425 171M502 119Q531 138 526 184Q552 176 569 190Q551 128 502 119" fill="#ba4930"/>
+<path d="M500 121Q449 113 425 171M502 119Q549 127 569 190" fill="none" stroke="#fd9558" stroke-width="3"/>
+<path d="M504 113 488 228" stroke="#221f29" stroke-width="4"/>
+<path d="M454 266 466 221 481 204Q464 184 486 171Q510 165 508 193L515 202 535 260Z" fill="#132d39"/>
+<path d="M482 205 467 219 457 240" fill="none" stroke="#bf7750" stroke-width="4"/>
+</g>
+<g data-line="C" fill="none" stroke="#b1d5c1" stroke-width="2"><ellipse cx="504" cy="239" rx="29" ry="4"/><ellipse cx="435" cy="213" rx="15" ry="2"/></g>
+<path d="M0 0h720v265H0z" fill="url(#rain)"/>
+<g fill="#11333a"><path d="M65 0h20v264H65zm287 0h23v264h-23zm245 0h27v264h-27zM0 47h720v10H0zm0 204h720v26H0z"/><path d="M680 0h40v278h-54z" fill="#1c272d"/></g>
+<path d="M85 0v252m290-252v252m249-252v251M0 249h720" fill="none" stroke="#bb844f" stroke-width="3"/>
+<path d="M0 0h48l3 85-26 47 24 126H0z" fill="#582c27"/><path d="M24 0q17 84-9 129L6 0zm-6 139 17 106H22z" fill="#7c3827"/>
+<path d="M0 261h720v119H0z" fill="url(#wood)"/>
+<path d="M0 289h439m-439 37h720M0 362h720" stroke="#412323" stroke-width="2"/>
+<path d="M5 271h87m-43 6h84m236-4h188m-181 5h51M4 301h57m374-4h77M15 341h122m80 4h86m-157 14h65m51-7h130" stroke="#e89250" stroke-opacity=".48" stroke-width="2"/>
+<ellipse cx="633" cy="281" rx="126" ry="13" fill="#2b1b20"/>
+<path d="M627 83h15v162l45 19 4 12q-51 17-115 0l4-12 47-19z" fill="url(#rim)" stroke="#432c29" stroke-width="3"/>
+<path d="M580 265q53 12 106 0m-73-20h41m-37-5h35" fill="none" stroke="#fec266" stroke-width="3"/>
+<ellipse cx="608" cy="96" rx="164" ry="167" fill="url(#halo)" opacity=".65"/>
+<path d="M574-18h107l44 120q-100 23-207 0z" fill="url(#silk)" stroke="#884325" stroke-width="3"/>
+<path d="M518 102q110 26 204 1m-197-14q88 20 191 1M579-5l-26 103m41-103-13 110M612-5l-6 111m23-111 1 111m15-111 8 111m5-111 18 103m-1-103 27 96" fill="none" stroke="#bc6633" stroke-width="2" opacity=".62"/>
+<path d="M683 111v72" stroke="#6c3a25" stroke-width="2"/><circle cx="683" cy="187" r="6" fill="url(#rim)"/>
+<g transform="translate(411 284) rotate(5)">
+<path d="M0 9 222 0l84 72L78 94-17 32z" fill="#281c20"/>
+<path d="M-9 22 229 6l76 66L72 84z" fill="#335554" stroke="#172f32" stroke-width="5"/>
+<path d="M0 12 226 3l67 54v9L76 77 0 23z" fill="#b58b5a"/>
+<path d="M0 11Q54-2 123 7Q167-8 227 3l65 54q-65-8-106 9-70-9-114 5z" fill="#e1c286"/>
+<path d="M0 11Q66-1 123 7l63 59Q116 56 72 71z" fill="#f5db9d"/>
+<path d="M123 7 186 66M36 18l76-4m-68 11 76-4M54 32l76-4m-68 12 76-4m-68 12 76-4m-66 12 76-4" stroke="#aa7750" stroke-width="1.4"/>
+<path d="M182 12q24-6 50-4m-42 13q24-6 50-4m-42 13q24-6 50-4" stroke="#976443" fill="none"/>
+<path d="m127 7 65 58 14 26-9-3-4 7-10-28z" fill="#a23b27"/>
+</g>
+<g transform="translate(357 335) rotate(-12)">
+<path d="M16 7h87v6H87v12h-9V15h-6v6h-8v-8H16" fill="#492529"/>
+<path d="M16 4h87v6H87v12h-9V12h-6v6h-8v-8H16" fill="url(#brass)" stroke="#703920" stroke-width="1.5"/>
+<ellipse cx="5" cy="7" rx="18" ry="12" fill="none" stroke="#ebae52" stroke-width="5"/>
+</g>
+<ellipse cx="204" cy="316" rx="196" ry="22" fill="#271d24"/>
+<path d="M90 290h294v21c-4 27-283 27-294 0z" fill="#151e24" stroke="#281e1c" stroke-width="4"/>
+<ellipse cx="237" cy="291" rx="147" ry="28" fill="#77503b" stroke="#311e24" stroke-width="4"/>
+<ellipse cx="237" cy="292" rx="135" ry="24" fill="#2c2021"/>
+<path d="M111 279v15c14 31 241 27 254-2v-14z" fill="url(#rim)" stroke="#382326" stroke-width="3"/>
+<path d="M229 125h17v36h-17z" fill="url(#rim)"/><ellipse cx="237" cy="132" rx="33" ry="9" fill="#40262a"/>
+<path d="M205 122h64v9q-28 10-64 0z" fill="url(#rim)"/><ellipse cx="237" cy="122" rx="32" ry="7" fill="#ffd678" stroke="#b56331" stroke-width="2"/>
+<use href="#dome" fill="url(#brass)" stroke="#593321" stroke-width="3"/><use href="#dome" fill="url(#shade)"/>
+<path d="M149 219Q175 153 236 153Q204 160 176 217z" fill="#fff3ae" opacity=".88"/>
+<path d="M156 250q4-16 13-25h-20l-8 26zm47-89q-13 10-19 25l5-3q12-17 22-24z" fill="#efb358"/>
+<path d="M279 164Q313 180 322 219l-24-6Q285 183 279 164" fill="#763524" opacity=".6"/>
+<path d="M284 171Q310 187 316 207M151 223l-8 18M134 266q97 30 209 0M116 291q120 31 243 1" fill="none" stroke="#ffcb63" stroke-width="3"/>
+<path d="M130 273q111 31 218-1" stroke="#402527" stroke-width="5" fill="none"/>
+<path d="M327 224q8 15 9 24m-10-7 3 11" stroke="#f7a64d" stroke-width="4"/>
+<g data-line="A" fill="none" stroke="#ffe2a1" stroke-width="3.5" stroke-linecap="round">
+<path d="M175 159q-19 13-29 35m16-51q-25 17-36 44m157-36q23 12 35 31m-25-47q25 10 40 33"/>
+<path d="M237 92v12m-32-9 7 11m58-11-7 11"/>
+</g>
+<path fill="#fff" opacity=".095" filter="url(#grain)" d="M0 0h720v380H0z"/>
+</svg>
+<figcaption class="dialogue">
+<span id="line" class="number"></span>
+<blockquote class="reserve"><span id="quote"></span></blockquote>
+<p class="reserve" id="caption"><span id="sounds"></span></p>
+</figcaption>
+</figure>
+<div class="buttons">
+<button class="primary" id="play">
+<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="triangle" d="M6 4v16l14-8z"/><path class="square" d="M5 5h14v14H5z"/></svg>
+<span data-copy="play"></span>
+</button>
+<button id="compare" data-copy="compare"></button>
+</div>
+<p class="note" id="hint" data-copy="hint"></p>
+<p id="status" class="status" role="status"></p>
+<details id="edit">
+<summary data-copy="timing"></summary>
+<label><span data-copy="first"></span> <output for="first" id="firstMs"></output><input id="first" type="range" min="1" max="1400" step="1" value="360"></label>
+<label><span data-copy="second"></span> <output for="second" id="secondMs"></output><input id="second" type="range" min="1" max="900" step="1" value="360"></label>
+<p class="note" data-copy="timingHelp"></p>
+</details>
+</section>
+<section>
+<div class="fields">
+<label><span data-copy="take"></span><select id="take"></select></label>
+<label><span data-copy="method"></span><select id="method"></select></label>
+</div>
+<p id="purpose"></p>
+<div class="result" role="status" aria-atomic="true"><strong id="result"></strong><p id="explain"></p></div>
+<div class="chart" aria-hidden="true">
+<div id="tracks"></div>
+<div class="track axis"><span></span><div class="spread"><span>0</span><span id="duration"></span></div></div>
+</div>
+<div class="legend" aria-hidden="true"><span data-copy="on"></span><span class="late" data-copy="late"></span><span class="lost" data-copy="lost"></span><span class="tap" data-copy="tap"></span></div>
+<details id="log">
+<summary data-copy="record"></summary>
+<p id="when"></p>
+<ol id="transcript"></ol>
+<h3 data-copy="cues"></h3>
+<ol id="ledger"></ol>
+<p class="note" data-copy="limits"></p>
+</details>
+</section>
+</div>
+</main>
+<footer>
+<a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/line-audio" hreflang="en" data-copy="study"></a>
+<span data-copy="credits"></span>
+</footer>
+<script type="application/json" id="line-audio-copy">
+{
+  "en": {
+    "series": "Sound study",
+    "title": "The night bell",
+    "intro": "Two taps. Only the rain should stay.",
+    "again": "Three taps. Visit the bell line twice.",
+    "off": "Sound off",
+    "sound": "Sound on",
+    "play": "Play scene",
+    "stop": "Stop",
+    "back": "Switch back",
+    "compare": "Try full stop",
+    "hint": "Silent preview. Enable sound before playing to hear the mix.",
+    "enabled": "Quiet replay. Turn sound off at any time.",
+    "ready": "Sound will start on your next pass.",
+    "blocked": "Audio is unavailable. You can still play the picture and inspect each cue.",
+    "timing": "Set your own pace",
+    "first": "Bell line",
+    "second": "Footstep line",
+    "timingHelp": "Move a slider to try your own read. At 460 ms a click is due. At 600 ms a latch finishes loading.",
+    "take": "Reading",
+    "method": "Stop rule",
+    "on": "On time",
+    "late": "Late",
+    "lost": "Missing",
+    "tap": "Tap",
+    "takes": {
+      "fast": "Quick",
+      "slow": "Slow",
+      "again": "Return",
+      "recycle": "Reuse",
+      "custom": "Your pace"
+    },
+    "rules": {
+      "leave": ["Let play", "Let all the effects finish, even after the reader moves on."],
+      "wait": ["Wait", "Hold each line until all of its effects have finished."],
+      "all": ["Cut all", "Stop every sound on advance. Rain shares the same stop command."],
+      "replace": ["New cue", "Retire the old line when the next sound starts. The last line has no sound of its own."],
+      "active": ["Playing", "Stop playing effects and reject late loads. Leave scheduled starts in the audio queue."],
+      "handles": ["Handles", "Stop playing and scheduled effects. A load that finishes later can still start a new sound."],
+      "name": ["Line ID", "Accept a late load if its line name matches. Try Return to visit the bell line twice."],
+      "slot": ["Slot", "Allow delayed cleanup to stop the current occupant of an old playback slot."],
+      "visit": ["Visit", "Check the visit on cleanup. Try Reuse to give both boots the same slot within one visit."],
+      "strict": ["Full stop", "Close the visit on advance. Stop its effects, reject late loads and match cleanup to the exact playback."],
+      "release": ["4 ms fade", "Fade playing effects for up to 4 ms. Cancel pending starts immediately. A short tail remains."]
+    },
+    "quotes": {
+      "A": "“Who rang the bell?”",
+      "B": "“I heard boots on the stairs.”",
+      "C": "“Just the rain now.”"
+    },
+    "labels": {
+      "bell": "Bell",
+      "click": "Click",
+      "latch": "Latch",
+      "boot": "Boot 1",
+      "shoe": "Boot 2",
+      "rain": "Rain"
+    },
+    "line": "Night clerk  /  Line {n}",
+    "waiting": "Quiet",
+    "end": "End of pass",
+    "tapAt": "Taps at {taps}.",
+    "record": "Read the whole pass",
+    "cues": "Playback times",
+    "skipped": "Cancelled",
+    "study": "Read the study and replay the measurements (English)",
+    "credits": "Realism Lab · Code MIT · Art, text and data CC BY 4.0",
+    "limits": "The picture follows scheduled audio time. A screen can miss a brief line. The trace counts each effect separately, even when they overlap.",
+    "good": "Only rain remains",
+    "intact": "Every effect stays within its line. Rain continues and both taps advance the text.",
+    "intactMany": "Every visit keeps its own effects. The text advances on every tap.",
+    "warning": "{time} of old effects",
+    "erased": "{time} missing from the boots",
+    "dry": "{time} of rain lost",
+    "delay": "{time} maximum text delay",
+    "rainLost": "The first tap also silences the room.",
+    "held": "The final line appears at {time}.",
+    "remains": "Past the final tap — {tails}.",
+    "stolen": "A late cleanup stops the new boot in the same slot.",
+    "queued": "{cue} starts from the old queue after its line has closed.",
+    "loaded": "The late latch starts after its line has closed.",
+    "twice": "The first latch slips into a second visit to the bell line.",
+    "fading": "Each active voice fades separately. Overlapping tails count twice.",
+    "ms": "{n} ms",
+    "overlap": "Several old effects can run together.",
+    "name": "English",
+    "language": "Language",
+    "interval": "{start} to {end}",
+    "latePart": "{time} late",
+    "lostPart": "{time} missing",
+    "spoken": "{n} milliseconds",
+    "single": "{n} millisecond",
+    "home": "Realism Lab home"
+  },
+  "ko": {
+    "series": "소리 실험",
+    "title": "한밤의 호출 벨",
+    "intro": "두 번 넘기면 빗소리만 남아야 합니다.",
+    "again": "세 번 넘깁니다. 벨이 울리는 대사가 두 번 나옵니다.",
+    "off": "소리 꺼짐",
+    "sound": "소리 켜짐",
+    "play": "장면 재생",
+    "stop": "정지",
+    "back": "이전 방식",
+    "compare": "대사별 정지로 비교",
+    "hint": "처음에는 소리가 꺼져 있습니다. 소리를 켠 다음 장면을 재생하세요.",
+    "enabled": "작은 음량으로 재생합니다. 언제든지 소리를 끌 수 있습니다.",
+    "ready": "다음 재생부터 소리가 납니다.",
+    "blocked": "소리를 재생할 수 없습니다. 화면으로 장면과 각 효과음의 재생 시점을 확인할 수 있습니다.",
+    "timing": "내 속도로 넘기기",
+    "first": "벨 대사 길이",
+    "second": "발소리 대사 길이",
+    "timingHelp": "슬라이더로 대사 길이를 바꾸세요. 딸깍 소리는 460밀리초에 나도록 예약돼 있고, 빗장 소리는 600밀리초에 불러오기가 끝납니다.",
+    "take": "대사 넘기기",
+    "method": "정지 방식",
+    "on": "제때 재생",
+    "late": "넘긴 뒤",
+    "lost": "잘림",
+    "tap": "넘긴 시점",
+    "takes": {
+      "fast": "빠르게",
+      "slow": "천천히",
+      "again": "돌아가기",
+      "recycle": "재사용",
+      "custom": "내 속도"
+    },
+    "rules": {
+      "leave": ["끝까지 재생", "대사를 넘겨도 모든 효과음을 끝까지 재생합니다."],
+      "wait": ["기다리기", "해당 대사의 효과음이 모두 끝나야 다음 대사로 넘어갑니다."],
+      "all": ["전체 정지", "대사를 넘기면 빗소리까지 모두 끕니다."],
+      "replace": ["다음 소리", "다음 효과음이 시작될 때 이전 대사의 소리를 끕니다. 마지막 대사에는 새 효과음이 없습니다."],
+      "active": ["재생 중", "재생 중인 소리를 끄고 뒤늦게 불러온 소리를 막습니다. 재생 예약은 그대로 둡니다."],
+      "handles": ["재생 핸들", "재생 중이거나 예약된 소리를 끕니다. 나중에 불러오기가 끝난 소리는 여전히 시작될 수 있습니다."],
+      "name": ["대사 ID", "늦게 불러온 소리도 현재 대사와 ID가 같으면 재생합니다. ‘돌아가기’로 벨 대사를 두 번 들어 보세요."],
+      "slot": ["슬롯", "이전에 예약된 정리 작업이 그 슬롯에서 지금 재생되는 소리를 끌 수 있습니다."],
+      "visit": ["표시 회차", "소리를 끌 때 대사의 표시 회차를 확인합니다. ‘재사용’에서는 한 회차에 두 발소리가 같은 슬롯을 씁니다."],
+      "strict": ["대사별 정지", "대사를 넘기면 그 회차의 재생과 예약을 중단하고 늦게 불러온 소리를 막습니다. 정리할 때는 개별 재생 기록도 확인합니다."],
+      "release": ["4 ms 감쇠", "재생 중인 소리를 최대 4밀리초 동안 서서히 줄입니다. 예약은 즉시 취소하고 짧은 여운만 남깁니다."]
+    },
+    "quotes": {
+      "A": "“누가 벨을 눌렀죠?”",
+      "B": "“계단에서 구둣발 소리가 났어요.”",
+      "C": "“이젠 빗소리뿐이네요.”"
+    },
+    "labels": {
+      "bell": "호출 벨",
+      "click": "딸깍",
+      "latch": "빗장",
+      "boot": "발소리 1",
+      "shoe": "발소리 2",
+      "rain": "빗소리"
+    },
+    "line": "야간 직원  /  대사 {n}",
+    "waiting": "고요함",
+    "end": "재생 종료",
+    "tapAt": "대사를 넘긴 시점은 {taps}입니다.",
+    "record": "장면 전체 기록",
+    "cues": "효과음 재생 구간",
+    "skipped": "취소됨",
+    "study": "연구 내용과 측정 재현 방법 보기(영어)",
+    "credits": "Realism Lab · 코드 MIT · 그림, 글, 데이터 CC BY 4.0",
+    "limits": "화면은 예약된 오디오 시간을 따릅니다. 아주 짧은 대사는 화면에 안 보일 수 있습니다. 효과음이 겹치면 각각의 재생 시간을 더합니다.",
+    "good": "빗소리만 남습니다",
+    "intact": "각 대사 안에서 효과음이 끝납니다. 빗소리는 이어지고 두 번 모두 누르는 즉시 대사가 넘어갑니다.",
+    "intactMany": "각 회차의 효과음이 따로 관리됩니다. 누를 때마다 바로 다음 대사가 나옵니다.",
+    "warning": "이전 효과음이 총 {time} 남습니다",
+    "erased": "발소리가 {time} 잘립니다",
+    "dry": "빗소리가 {time} 잘립니다",
+    "delay": "대사 표시가 최대 {time} 늦어집니다",
+    "rainLost": "처음 넘길 때 주변 소리까지 사라집니다.",
+    "held": "마지막 대사가 {time}에 나옵니다.",
+    "remains": "마지막 대사까지 이어진 소리 — {tails}.",
+    "stolen": "늦게 실행된 정리 작업이 같은 슬롯에 있는 새 발소리를 끕니다.",
+    "queued": "이전 대사에 예약된 소리({cue})가 대사를 넘긴 뒤에 시작됩니다.",
+    "loaded": "뒤늦게 불러온 빗장 소리가 대사를 넘긴 뒤에 시작됩니다.",
+    "twice": "처음 예약한 빗장 소리가 벨 대사로 돌아왔을 때 납니다.",
+    "fading": "재생 중인 소리를 하나씩 줄입니다. 여운이 겹치는 시간은 각각 더합니다.",
+    "ms": "{n}밀리초",
+    "overlap": "이전 대사의 여러 효과음이 겹칠 수 있습니다.",
+    "name": "한국어",
+    "language": "언어",
+    "interval": "{start}부터 {end}까지",
+    "latePart": "넘긴 뒤 {time}",
+    "lostPart": "{time} 잘림",
+    "spoken": "{n}밀리초",
+    "single": "{n}밀리초",
+    "home": "Realism Lab 홈"
+  },
+  "ja": {
+    "series": "音の実験",
+    "title": "夜更けの呼び鈴",
+    "intro": "2回送ったら、雨音だけが残るはずです。",
+    "again": "3回送ります。呼び鈴の台詞に一度戻ります。",
+    "off": "音声オフ",
+    "sound": "音声オン",
+    "play": "場面を再生",
+    "stop": "停止",
+    "back": "元の方法に戻す",
+    "compare": "行ごとの停止を試す",
+    "hint": "最初は無音です。音を聴くには、音声をオンにしてから再生してください。",
+    "enabled": "小さめの音量で再生します。いつでも音を消せます。",
+    "ready": "次の再生から音が出ます。",
+    "blocked": "音を再生できません。映像と効果音の記録は確認できます。",
+    "timing": "自分の速さで送る",
+    "first": "呼び鈴の行の長さ",
+    "second": "足音の行の長さ",
+    "timingHelp": "スライダーで各行の長さを変えます。カチッという音は460ミリ秒後に鳴る予定です。600ミリ秒で掛け金の音の読み込みが終わります。",
+    "take": "台詞送り",
+    "method": "止め方",
+    "on": "行内で再生",
+    "late": "行を越えて再生",
+    "lost": "途切れ",
+    "tap": "送った時点",
+    "takes": {
+      "fast": "早送り",
+      "slow": "ゆっくり",
+      "again": "戻る",
+      "recycle": "再利用",
+      "custom": "自分の速さ"
+    },
+    "rules": {
+      "leave": ["最後まで", "台詞を送っても、すべての効果音を最後まで流します。"],
+      "wait": ["待つ", "その行の効果音がすべて終わるまで、次の行を表示しません。"],
+      "all": ["全停止", "台詞を送ると雨音も含めてすべての音が止まります。"],
+      "replace": ["次の音", "次の効果音が始まると、前の行の音を止めます。最後の行には新しい効果音がありません。"],
+      "active": ["再生中のみ", "再生中の音を止め、遅れて読み込まれた音を破棄します。再生予約は残します。"],
+      "handles": ["ハンドル", "再生中と予約済みの音を止めます。後から読み込みが終わると、その音が鳴ることがあります。"],
+      "name": ["行のID", "読み込みが遅れても、現在の行とIDが同じなら再生します。「戻る」で呼び鈴の行にもう一度進んでみてください。"],
+      "slot": ["スロット", "遅れて実行された終了処理が、同じスロットで今鳴っている音を止めます。"],
+      "visit": ["表示ごと", "終了処理でその行を表示した回を確認します。「再利用」では同じ行の二つの足音が同じスロットを使います。"],
+      "strict": ["行ごとに停止", "台詞を送ったら、その回の音と予約を止め、遅れた読み込みを破棄します。終了処理は再生ごとに区別します。"],
+      "release": ["4 msで消す", "再生中の音を最長4ミリ秒で徐々に消し、予約をすぐに取り消します。短い余韻が残ります。"]
+    },
+    "quotes": {
+      "A": "「誰がベルを鳴らしたの？」",
+      "B": "「階段で靴音がしたんです」",
+      "C": "「もう雨音しか聞こえないね」"
+    },
+    "labels": {
+      "bell": "呼び鈴",
+      "click": "カチッ",
+      "latch": "掛け金",
+      "boot": "足音1",
+      "shoe": "足音2",
+      "rain": "雨音"
+    },
+    "line": "夜勤の受付  /  {n}行目",
+    "waiting": "無音",
+    "end": "再生終了",
+    "tapAt": "送った時点は{taps}です。",
+    "record": "場面全体の記録を見る",
+    "cues": "音の再生時間",
+    "skipped": "取り消し",
+    "study": "研究と測定の再現手順を読む（英語）",
+    "credits": "Realism Lab · コード MIT · 絵と文章とデータ CC BY 4.0",
+    "limits": "映像は音の再生予定に合わせて進みます。短い台詞は画面に出ないことがあります。音が重なる時間はそれぞれの音に加算します。",
+    "good": "雨音だけが残ります",
+    "intact": "効果音はその行で止まり、雨音は続きます。2回ともすぐに次の台詞が表示されます。",
+    "intactMany": "同じ行を表示するたびに音を区別します。送るとすぐに台詞が進みます。",
+    "warning": "前の行の音が合計{time}残ります",
+    "erased": "足音が{time}途切れます",
+    "dry": "雨音が{time}途切れます",
+    "delay": "台詞の表示が最大{time}遅れます",
+    "rainLost": "最初に送った時点で周囲の音も消えます。",
+    "held": "最後の台詞は{time}で表示されます。",
+    "remains": "最後に送った後の音 — {tails}。",
+    "stolen": "前の音の終了処理が遅れて、同じスロットの新しい足音を止めます。",
+    "queued": "前の行で予約した音（{cue}）が台詞を送った後に鳴ります。",
+    "loaded": "掛け金の音の読み込みが遅れ、台詞を送った後に鳴ります。",
+    "twice": "呼び鈴の行に戻ると、初回の掛け金の音が鳴ります。",
+    "fading": "鳴っている音を一つずつ弱めます。余韻が重なる時間は両方に加算します。",
+    "ms": "{n}ミリ秒",
+    "overlap": "前の行の音がいくつも重なることがあります。",
+    "name": "日本語",
+    "language": "言語",
+    "interval": "{start}から{end}まで",
+    "latePart": "送った後も{time}",
+    "lostPart": "途切れ{time}",
+    "spoken": "{n}ミリ秒",
+    "single": "{n}ミリ秒",
+    "home": "Realism Lab のホーム"
+  },
+  "zh-Hant": {
+    "series": "聲音實驗",
+    "title": "深夜的櫃檯鈴",
+    "intro": "按兩下後，應該只剩雨聲。",
+    "again": "按三下，途中會回到響鈴的那句對白。",
+    "off": "聲音關閉",
+    "sound": "聲音開啟",
+    "play": "播放場景",
+    "stop": "停止",
+    "back": "換回原設定",
+    "compare": "試試逐句停止",
+    "hint": "預設為靜音。想聽到混音效果，請先開啟聲音再播放。",
+    "enabled": "以較低音量播放，隨時可以靜音。",
+    "ready": "下次播放時就會有聲音。",
+    "blocked": "無法播放聲音。你仍然可以觀看畫面，查看每個音效的播放時間。",
+    "timing": "自訂換句速度",
+    "first": "響鈴這句的長度",
+    "second": "腳步聲這句的長度",
+    "timingHelp": "移動滑桿來調整對白長度。喀噠聲預定在 460 毫秒時響起，門閂聲則在 600 毫秒時載入完成。",
+    "take": "對白節奏",
+    "method": "停止方式",
+    "on": "句內播放",
+    "late": "跨句播放",
+    "lost": "被截斷",
+    "tap": "換句",
+    "takes": {
+      "fast": "快速",
+      "slow": "慢速",
+      "again": "返回",
+      "recycle": "重複使用",
+      "custom": "自訂"
+    },
+    "rules": {
+      "leave": ["播完", "換到下一句後，仍讓所有音效播完。"],
+      "wait": ["等待", "等這句的所有音效都播完，才顯示下一句。"],
+      "all": ["全部停止", "換句時停止所有聲音，連雨聲也會停。"],
+      "replace": ["等新音效", "等下一個音效響起才停止上一句的聲音。最後一句沒有新的音效。"],
+      "active": ["播放中", "停止正在播放的音效，捨棄太晚載入的聲音。已排定的音效照常開始。"],
+      "handles": ["已登記", "停止播放中和已排定的音效。稍後完成載入的音效依然能開始播放。"],
+      "name": ["對白編號", "只要對白編號相同，延遲載入的聲音也能播放。選「返回」來回到響鈴的那一句。"],
+      "slot": ["播放槽", "延遲執行的清理作業會停止同一個播放槽裡正在播放的音效。"],
+      "visit": ["顯示次數", "清理時檢查這是該句第幾次出現。選「重複使用」，讓同次對白的兩個腳步聲共用一個播放槽。"],
+      "strict": ["逐句停止", "換句時停止這次播放的所有音效、取消排程，並捨棄太晚載入的聲音。清理時核對每一次播放的識別碼。"],
+      "release": ["4 毫秒淡出", "正在播放的音效會在 4 毫秒內淡出，留下很短的尾音。尚未開始的音效會立刻取消。"]
+    },
+    "quotes": {
+      "A": "「是誰按了鈴？」",
+      "B": "「我聽到樓梯上有靴子的腳步聲。」",
+      "C": "「現在只剩雨聲了。」"
+    },
+    "labels": {
+      "bell": "櫃檯鈴",
+      "click": "喀噠聲",
+      "latch": "門閂",
+      "boot": "腳步一",
+      "shoe": "腳步二",
+      "rain": "雨聲"
+    },
+    "line": "夜班櫃檯  /  第 {n} 句",
+    "waiting": "無聲",
+    "end": "播放結束",
+    "tapAt": "換句時間為 {taps}。",
+    "record": "查看完整播放紀錄",
+    "cues": "各音效的播放時間",
+    "skipped": "已取消",
+    "study": "閱讀研究並重現測量結果（英文）",
+    "credits": "Realism Lab · 程式碼 MIT · 圖畫、文字及資料 CC BY 4.0",
+    "limits": "畫面依預定的音效時間播放。太短的對白可能來不及顯示。每個音效分開計時，重疊的部分也會分別計入。",
+    "good": "只剩雨聲",
+    "intact": "每句的音效都在句內結束。雨聲持續，兩次按下都會立刻換句。",
+    "intactMany": "每次對白出現時都單獨管理音效。每次按下都會立刻換句。",
+    "warning": "先前的音效合計多播了 {time}",
+    "erased": "腳步聲少了 {time}",
+    "dry": "雨聲少了 {time}",
+    "delay": "對白最長延遲 {time}",
+    "rainLost": "按第一下時，周遭的聲音也消失了。",
+    "held": "最後一句在 {time} 時出現。",
+    "remains": "最後一次換句後還在響的音效 — {tails}。",
+    "stolen": "先前的清理作業執行得太晚，停止了同一個播放槽裡新的腳步聲。",
+    "queued": "上一句已排定的「{cue}」在換句後才響起。",
+    "loaded": "門閂聲載入太晚，換句後才響起。",
+    "twice": "回到響鈴那一句時，第一次的門閂聲才響起。",
+    "fading": "正在播放的音效各自淡出。兩個尾音重疊的時間會計算兩次。",
+    "ms": "{n} 毫秒",
+    "overlap": "先前的多個音效可能會一起響起。",
+    "name": "繁體中文",
+    "language": "語言",
+    "interval": "{start} 至 {end}",
+    "latePart": "多播 {time}",
+    "lostPart": "少播 {time}",
+    "spoken": "{n} 毫秒",
+    "single": "{n} 毫秒",
+    "home": "Realism Lab 首頁"
+  },
+  "zh-Hans": {
+    "series": "声音实验",
+    "title": "深夜的前台铃",
+    "intro": "连按两次后，应该只剩下雨声。",
+    "again": "按三次，中途会回到响铃的那句台词。",
+    "off": "声音已关",
+    "sound": "声音已开",
+    "play": "播放场景",
+    "stop": "停止",
+    "back": "切回原设置",
+    "compare": "试试逐句停止",
+    "hint": "默认为静音。想听混音效果，请先打开声音，再播放场景。",
+    "enabled": "音量较低，随时可以静音。",
+    "ready": "下次播放时就会有声音。",
+    "blocked": "无法播放声音。仍可观看画面，查看每个音效的播放时间。",
+    "timing": "自定义切换速度",
+    "first": "响铃这句的时长",
+    "second": "脚步声这句的时长",
+    "timingHelp": "拖动滑块调整每句台词的时长。咔嗒声计划在 460 毫秒时响起，门闩声在 600 毫秒时加载完成。",
+    "take": "台词节奏",
+    "method": "停止方式",
+    "on": "句内播放",
+    "late": "跨句播放",
+    "lost": "被截断",
+    "tap": "换句",
+    "takes": {
+      "fast": "快速",
+      "slow": "慢速",
+      "again": "返回",
+      "recycle": "复用",
+      "custom": "自定义"
+    },
+    "rules": {
+      "leave": ["播完", "切到下一句后，仍然让所有音效播完。"],
+      "wait": ["等待", "等这句台词的所有音效都播完，再显示下一句。"],
+      "all": ["全部停止", "切换台词时关掉所有声音，连雨声也会停。"],
+      "replace": ["等新音效", "等下一个音效响起才停止上一句的声音。最后一句没有新音效。"],
+      "active": ["播放中", "停止正在播放的音效，丢弃延迟加载的声音。已排好时间的音效仍会开始播放。"],
+      "handles": ["已登记", "停止正在播放和已排好时间的音效。稍后加载完成的音效仍能开始播放。"],
+      "name": ["台词编号", "只要台词编号相同，延迟加载的声音也能播放。选「返回」来重听响铃的那句台词。"],
+      "slot": ["播放槽", "延迟执行的清理操作会停止同一个播放槽里正在播放的音效。"],
+      "visit": ["显示次数", "清理时检查这句台词是第几次出现。选「复用」，让同一句台词里的两个脚步声共用一个播放槽。"],
+      "strict": ["逐句停止", "切换台词时停止本次播放的全部音效、取消排队并丢弃延迟加载的声音。清理时核对每次播放的标识。"],
+      "release": ["4 毫秒淡出", "正在播放的音效会在 4 毫秒内淡出，留下很短的尾音。尚未开始的音效会立即取消。"]
+    },
+    "quotes": {
+      "A": "“谁按的铃？”",
+      "B": "“我听见楼梯上有靴子的脚步声。”",
+      "C": "“现在只剩雨声了。”"
+    },
+    "labels": {
+      "bell": "前台铃",
+      "click": "咔嗒声",
+      "latch": "门闩",
+      "boot": "脚步一",
+      "shoe": "脚步二",
+      "rain": "雨声"
+    },
+    "line": "夜班前台  /  第 {n} 句",
+    "waiting": "无声",
+    "end": "播放结束",
+    "tapAt": "切换时间为 {taps}。",
+    "record": "查看完整播放记录",
+    "cues": "各音效的播放时间",
+    "skipped": "已取消",
+    "study": "阅读研究并复现测量结果（英文）",
+    "credits": "Realism Lab · 代码 MIT · 美术、文字和数据 CC BY 4.0",
+    "limits": "画面按预定的音效时间播放。很短的台词可能来不及显示。每个音效单独计时，重叠的部分也会分别计入。",
+    "good": "只剩雨声",
+    "intact": "每句台词的音效都在句内结束。雨声持续，两次按下都会立即显示下一句。",
+    "intactMany": "每次显示台词时都单独管理音效。每次按下都会立即显示下一句。",
+    "warning": "先前的音效共多播了 {time}",
+    "erased": "脚步声少了 {time}",
+    "dry": "雨声少了 {time}",
+    "delay": "台词最多延迟 {time}",
+    "rainLost": "按第一次时，周围的声音也消失了。",
+    "held": "最后一句在 {time} 时显示。",
+    "remains": "最后一次切换后还在响的音效 — {tails}。",
+    "stolen": "先前的清理操作执行得太晚，截断了同一个播放槽里的新脚步声。",
+    "queued": "上一句排好时间的“{cue}”在切换台词后才响起。",
+    "loaded": "门闩声加载太晚，切换台词后才响起。",
+    "twice": "回到响铃那句时，第一次的门闩声才响起。",
+    "fading": "正在播放的音效各自淡出。两个尾音重叠的时间会计算两次。",
+    "ms": "{n} 毫秒",
+    "overlap": "先前的多个音效可能同时响起。",
+    "name": "简体中文",
+    "language": "语言",
+    "interval": "{start} 至 {end}",
+    "latePart": "多播 {time}",
+    "lostPart": "少播 {time}",
+    "spoken": "{n} 毫秒",
+    "single": "{n} 毫秒",
+    "home": "Realism Lab 首页"
+  },
+  "fr": {
+    "series": "Étude sonore",
+    "title": "La sonnette de nuit",
+    "intro": "Après deux pressions, seule la pluie devrait rester.",
+    "again": "Trois pressions pour repasser par la réplique de la sonnette.",
+    "off": "Son coupé",
+    "sound": "Son activé",
+    "play": "Lire la scène",
+    "stop": "Arrêter",
+    "back": "Revenir au réglage précédent",
+    "compare": "Tester par réplique",
+    "hint": "Le son est coupé au départ. Activez-le avant de lancer la scène pour entendre le mixage.",
+    "enabled": "Le volume est faible. Vous pouvez couper le son à tout moment.",
+    "ready": "Le son sera actif à la prochaine lecture.",
+    "blocked": "Le son est indisponible. Vous pouvez suivre la scène et consulter le détail des effets.",
+    "timing": "Choisir son rythme",
+    "first": "Durée de la réplique avec sonnette",
+    "second": "Durée de la réplique avec pas",
+    "timingHelp": "Réglez les durées avec les curseurs. Le déclic est prévu à 460 ms. Le son du loquet finit de se charger à 600 ms.",
+    "take": "Lecture",
+    "method": "Arrêt",
+    "on": "À temps",
+    "late": "En retard",
+    "lost": "Coupé",
+    "tap": "Pression",
+    "takes": {
+      "fast": "Rapide",
+      "slow": "Lente",
+      "again": "Retour",
+      "recycle": "Réemploi",
+      "custom": "Au choix"
+    },
+    "rules": {
+      "leave": ["Laisser", "Laisser chaque effet se terminer, même après le passage à la réplique suivante."],
+      "wait": ["Attendre", "Attendre la fin de tous les effets d’une réplique avant de passer à la suivante."],
+      "all": ["Tout couper", "Arrêter tous les sons à chaque pression. La pluie s’arrête aussi."],
+      "replace": ["Son suivant", "Couper les effets précédents quand le son suivant démarre. La dernière réplique n’a pas de son propre."],
+      "active": ["En cours", "Couper les effets en cours et ignorer les chargements tardifs. Conserver les départs programmés."],
+      "handles": ["Inscrits", "Couper les effets en cours et programmés. Un effet qui finit de se charger plus tard peut encore démarrer."],
+      "name": ["ID de ligne", "Accepter un chargement tardif si l’identifiant de la réplique est le même. Essayez « Retour » pour réafficher la première réplique."],
+      "slot": ["Piste", "Un ordre d’arrêt tardif coupe le son qui occupe désormais la même piste."],
+      "visit": ["Passage", "Vérifier le passage dans la réplique au moment de l’arrêt. Essayez « Réemploi » pour placer les deux pas sur la même piste au cours d’un seul passage."],
+      "strict": ["Réplique", "À chaque changement, couper les effets de ce passage, annuler les départs et ignorer les chargements tardifs. Vérifier l’identité exacte du son à arrêter."],
+      "release": ["Fondu 4 ms", "Atténuer les sons en cours sur 4 ms au maximum. Annuler aussitôt les départs prévus. Un bref résidu sonore subsiste."]
+    },
+    "quotes": {
+      "A": "« Qui a sonné ? »",
+      "B": "« J’ai entendu des bottes dans l’escalier. »",
+      "C": "« Il ne reste que la pluie. »"
+    },
+    "labels": {
+      "bell": "Sonnette",
+      "click": "Déclic",
+      "latch": "Loquet",
+      "boot": "Pas 1",
+      "shoe": "Pas 2",
+      "rain": "Pluie"
+    },
+    "line": "Veilleur de nuit  /  Réplique {n}",
+    "waiting": "Silence",
+    "end": "Fin de la scène",
+    "tapAt": "Pressions à {taps}.",
+    "record": "Lire le déroulé complet",
+    "cues": "Durée des sons",
+    "skipped": "Annulé",
+    "study": "Lire l’étude et reproduire les mesures (en anglais)",
+    "credits": "Realism Lab · Code MIT · Dessins, texte et données CC BY 4.0",
+    "limits": "L’image suit le temps prévu pour le son. Une réplique très brève peut passer entre deux images. On compte la durée de chaque effet, même quand plusieurs sons se superposent.",
+    "good": "Seule la pluie reste",
+    "intact": "Chaque effet s’arrête à la fin de sa réplique. La pluie continue et le texte avance à chaque pression sans délai.",
+    "intactMany": "Chaque passage a ses propres effets. Chaque pression fait aussitôt avancer le texte.",
+    "warning": "{time} d’effets en trop",
+    "erased": "Il manque {time} de pas",
+    "dry": "Il manque {time} de pluie",
+    "delay": "Retard maximal du texte de {time}",
+    "rainLost": "La première pression coupe aussi le son ambiant.",
+    "held": "La dernière réplique apparaît à {time}.",
+    "remains": "Après la dernière pression — {tails}.",
+    "stolen": "Un ancien ordre d’arrêt coupe le nouveau pas sur la même piste.",
+    "queued": "Le son « {cue} » était en attente. Il démarre après sa réplique.",
+    "loaded": "Le loquet finit de se charger trop tard et retentit après sa réplique.",
+    "twice": "Le premier loquet retentit au second passage de la réplique de la sonnette.",
+    "fading": "Chaque effet en cours s’atténue séparément. Les fins qui se superposent comptent deux fois.",
+    "ms": "{n} ms",
+    "overlap": "Plusieurs effets des répliques précédentes peuvent se superposer.",
+    "name": "Français",
+    "language": "Langue",
+    "interval": "de {start} à {end}",
+    "latePart": "{time} en trop",
+    "lostPart": "{time} en moins",
+    "spoken": "{n} millisecondes",
+    "single": "{n} milliseconde",
+    "home": "Accueil de Realism Lab"
+  },
+  "de": {
+    "series": "Klangstudie",
+    "title": "Die Nachtglocke",
+    "intro": "Zweimal weiter. Dann sollte nur noch der Regen zu hören sein.",
+    "again": "Dreimal weiter. Die Zeile mit der Glocke kommt zweimal vor.",
+    "off": "Ton aus",
+    "sound": "Ton an",
+    "play": "Szene starten",
+    "stop": "Stopp",
+    "back": "Zurück zum Vergleich",
+    "compare": "Zeilenstopp testen",
+    "hint": "Die Wiedergabe beginnt stumm. Schalte vor dem Start den Ton ein, um die Mischung zu hören.",
+    "enabled": "Die Szene läuft mit geringer Lautstärke. Du kannst den Ton jederzeit ausschalten.",
+    "ready": "Beim nächsten Durchlauf ist der Ton an.",
+    "blocked": "Der Ton ist nicht verfügbar. Du kannst die Szene ansehen und die Zeiten der Effekte prüfen.",
+    "timing": "Eigenes Lesetempo",
+    "first": "Zeile mit der Glocke",
+    "second": "Zeile mit den Schritten",
+    "timingHelp": "Mit den Reglern änderst du die Dauer jeder Zeile. Der Klick ist für 460 ms geplant. Bei 600 ms ist der Ton des Riegels geladen.",
+    "take": "Lesetempo",
+    "method": "Stoppregel",
+    "on": "In der Zeile",
+    "late": "Zu spät",
+    "lost": "Fehlt",
+    "tap": "Weiter",
+    "takes": {
+      "fast": "Schnell",
+      "slow": "Langsam",
+      "again": "Rückkehr",
+      "recycle": "Neu belegt",
+      "custom": "Eigenes"
+    },
+    "rules": {
+      "leave": ["Auslaufen", "Alle Effekte laufen bis zum Ende, auch wenn der Text bereits weitergeht."],
+      "wait": ["Warten", "Erst wenn alle Effekte beendet sind, erscheint die nächste Zeile."],
+      "all": ["Alles aus", "Beim Zeilenwechsel verstummen alle Geräusche, auch der Regen."],
+      "replace": ["Neuer Ton", "Der nächste Ton stoppt die Effekte der alten Zeile. Die letzte Zeile hat keinen eigenen Ton."],
+      "active": ["Aktiv", "Laufende Effekte stoppen und verspätet geladene Töne verwerfen. Geplante Starts bleiben bestehen."],
+      "handles": ["Erfasst", "Laufende und geplante Effekte stoppen. Ein Ton, der erst später geladen ist, kann noch starten."],
+      "name": ["Zeilen-ID", "Ein spät geladener Ton darf starten, wenn die Zeilen-ID stimmt. Mit „Rückkehr“ erscheint die erste Zeile erneut."],
+      "slot": ["Kanal", "Ein später Stoppbefehl beendet den Ton, der den alten Kanal jetzt belegt."],
+      "visit": ["Aufruf", "Beim Aufräumen zählt, zu welchem Aufruf der Zeile ein Ton gehört. Bei „Neu belegt“ nutzen beide Schritte im selben Aufruf einen Kanal."],
+      "strict": ["Zeilenstopp", "Beim Wechsel die Effekte der Zeile stoppen, Starts absagen und Nachzügler verwerfen. Für jeden Stopp die einzelne Wiedergabe prüfen."],
+      "release": ["Ausblenden", "Laufende Töne in höchstens 4 ms ausblenden. Geplante Starts sofort absagen. Ein kurzer Ausklang bleibt."]
+    },
+    "quotes": {
+      "A": "„Wer hat geklingelt?“",
+      "B": "„Ich habe Stiefel auf der Treppe gehört.“",
+      "C": "„Jetzt höre ich nur noch Regen.“"
+    },
+    "labels": {
+      "bell": "Glocke",
+      "click": "Klick",
+      "latch": "Riegel",
+      "boot": "Schritt 1",
+      "shoe": "Schritt 2",
+      "rain": "Regen"
+    },
+    "line": "Nachtdienst  /  Zeile {n}",
+    "waiting": "Stille",
+    "end": "Ende der Szene",
+    "tapAt": "Weiter bei {taps}.",
+    "record": "Gesamten Ablauf lesen",
+    "cues": "Spielzeiten",
+    "skipped": "Abgesagt",
+    "study": "Studie lesen und Messungen wiederholen (Englisch)",
+    "credits": "Realism Lab · Code MIT · Bild, Text und Daten CC BY 4.0",
+    "limits": "Das Bild folgt dem Zeitplan der Töne. Eine kurze Zeile kann zwischen zwei Bildern liegen. Die Dauer jedes Effekts zählt einzeln, auch wenn sich Töne überlagern.",
+    "good": "Nur der Regen bleibt",
+    "intact": "Jeder Effekt endet in seiner Zeile. Der Regen läuft weiter und der Text wechselt beide Male sofort.",
+    "intactMany": "Bei jedem Aufruf gehören die Effekte nur zu diesem Durchgang. Der Text wechselt sofort.",
+    "warning": "Alte Effekte laufen insgesamt {time} zu lang",
+    "erased": "Bei den Schritten fehlen {time}",
+    "dry": "Vom Regen fehlen {time}",
+    "delay": "Der Text verspätet sich um bis zu {time}",
+    "rainLost": "Schon beim ersten Wechsel verstummt auch der Regen.",
+    "held": "Die letzte Zeile erscheint bei {time}.",
+    "remains": "Nach dem letzten Wechsel — {tails}.",
+    "stolen": "Ein alter Stoppbefehl unterbricht den neuen Schritt auf demselben Kanal.",
+    "queued": "„{cue}“ war noch eingeplant und startet erst nach dem Zeilenwechsel.",
+    "loaded": "Der Riegel ist zu spät geladen und erst nach dem Zeilenwechsel zu hören.",
+    "twice": "Der erste Riegel ist beim zweiten Aufruf der Zeile mit der Glocke zu hören.",
+    "fading": "Jeder Ton klingt einzeln aus. Überschneiden sich zwei Töne, zählt diese Zeit doppelt.",
+    "ms": "{n} ms",
+    "overlap": "Mehrere ältere Effekte können gleichzeitig weiterlaufen.",
+    "name": "Deutsch",
+    "language": "Sprache",
+    "interval": "{start} bis {end}",
+    "latePart": "{time} zu lang",
+    "lostPart": "{time} fehlen",
+    "spoken": "{n} Millisekunden",
+    "single": "{n} Millisekunde",
+    "home": "Startseite von Realism Lab"
+  },
+  "pt-BR": {
+    "series": "Estudo de som",
+    "title": "A campainha da noite",
+    "intro": "Depois de dois toques, só a chuva deve continuar.",
+    "again": "Três toques. A fala da campainha aparece duas vezes.",
+    "off": "Som desligado",
+    "sound": "Som ligado",
+    "play": "Reproduzir cena",
+    "stop": "Parar",
+    "back": "Voltar ao modo anterior",
+    "compare": "Testar por fala",
+    "hint": "A prévia começa sem som. Para ouvir a mixagem, ligue o som antes de reproduzir.",
+    "enabled": "O volume é baixo. Você pode desligar o som a qualquer momento.",
+    "ready": "O som começa na próxima reprodução.",
+    "blocked": "O áudio está indisponível. Você ainda pode ver a cena e conferir os tempos de cada efeito.",
+    "timing": "Definir seu ritmo",
+    "first": "Duração da fala com a campainha",
+    "second": "Duração da fala com os passos",
+    "timingHelp": "Ajuste o tempo de cada fala. O clique está previsto para 460 ms. O som do trinco termina de carregar em 600 ms.",
+    "take": "Leitura",
+    "method": "Regra de corte",
+    "on": "Na fala",
+    "late": "Depois da fala",
+    "lost": "Cortado",
+    "tap": "Toque",
+    "takes": {
+      "fast": "Rápida",
+      "slow": "Lenta",
+      "again": "Volta",
+      "recycle": "Reuso",
+      "custom": "Seu ritmo"
+    },
+    "rules": {
+      "leave": ["Até o fim", "Deixar cada efeito tocar até o fim, mesmo após a mudança de fala."],
+      "wait": ["Esperar", "Esperar todos os efeitos da fala terminarem antes de mostrar a próxima."],
+      "all": ["Cortar tudo", "Parar todos os sons ao avançar. O som da chuva também para."],
+      "replace": ["Novo som", "O início de outro som interrompe os efeitos da fala anterior. A última fala não tem som próprio."],
+      "active": ["Ativos", "Parar os efeitos em reprodução e descartar os que carregam tarde. Os sons agendados continuam na fila."],
+      "handles": ["Na lista", "Parar os efeitos em reprodução e os já agendados. Um efeito que carrega mais tarde ainda pode começar a tocar."],
+      "name": ["ID da fala", "Aceitar um efeito atrasado se o ID da fala for igual. Escolha “Volta” para ver de novo a fala da campainha."],
+      "slot": ["Canal", "Uma ordem de parada atrasada corta o som que agora ocupa o mesmo canal."],
+      "visit": ["Exibição", "Conferir a qual exibição da fala pertence o som antes de pará-lo. Em “Reuso”, os dois passos usam o mesmo canal na mesma exibição."],
+      "strict": ["Por fala", "Ao avançar, parar os sons dessa exibição, cancelar os agendados e descartar os atrasados. Conferir a identidade de cada reprodução antes de encerrá-la."],
+      "release": ["Suave 4 ms", "Reduzir o volume dos efeitos ativos até o silêncio em no máximo 4 ms. Cancelar os agendados na hora. Sobra um breve final de som."]
+    },
+    "quotes": {
+      "A": "“Quem tocou a campainha?”",
+      "B": "“Ouvi passos de botas na escada.”",
+      "C": "“Agora só ouço a chuva.”"
+    },
+    "labels": {
+      "bell": "Campainha",
+      "click": "Clique",
+      "latch": "Trinco",
+      "boot": "Passo 1",
+      "shoe": "Passo 2",
+      "rain": "Chuva"
+    },
+    "line": "Recepção noturna  /  Fala {n}",
+    "waiting": "Silêncio",
+    "end": "Fim da cena",
+    "tapAt": "Toques em {taps}.",
+    "record": "Ler a cena inteira",
+    "cues": "Tempos de reprodução",
+    "skipped": "Cancelado",
+    "study": "Ler o estudo e repetir as medições (em inglês)",
+    "credits": "Realism Lab · Código MIT · Arte, texto e dados CC BY 4.0",
+    "limits": "A imagem segue os tempos programados para o áudio. Uma fala curta pode passar entre dois quadros. Cada efeito conta separadamente, mesmo quando os sons se sobrepõem.",
+    "good": "Só resta a chuva",
+    "intact": "Cada efeito termina na própria fala. A chuva continua e o texto avança na hora nos dois toques.",
+    "intactMany": "Cada exibição da fala tem seus próprios efeitos. O texto avança assim que você toca.",
+    "warning": "{time} a mais de efeitos anteriores",
+    "erased": "Faltam {time} dos passos",
+    "dry": "Faltam {time} de chuva",
+    "delay": "Atraso máximo do texto de {time}",
+    "rainLost": "O primeiro toque também corta o som ambiente.",
+    "held": "A última fala aparece em {time}.",
+    "remains": "Depois do último toque — {tails}.",
+    "stolen": "Uma ordem de parada atrasada corta o novo passo no mesmo canal.",
+    "queued": "O som “{cue}” ficou na fila e começou depois do fim da fala.",
+    "loaded": "O trinco terminou de carregar tarde e tocou depois do fim da fala.",
+    "twice": "O som do primeiro trinco toca quando a fala da campainha aparece de novo.",
+    "fading": "Cada efeito ativo perde volume aos poucos. Quando dois finais se sobrepõem, esse tempo entra duas vezes na soma.",
+    "ms": "{n} ms",
+    "overlap": "Vários efeitos de falas anteriores podem tocar ao mesmo tempo.",
+    "name": "Português",
+    "language": "Idioma",
+    "interval": "de {start} a {end}",
+    "latePart": "{time} a mais",
+    "lostPart": "{time} a menos",
+    "spoken": "{n} milissegundos",
+    "single": "{n} milissegundo",
+    "home": "Início do Realism Lab"
+  },
+  "es": {
+    "series": "Estudio de sonido",
+    "title": "El timbre de medianoche",
+    "intro": "Tras dos pulsaciones, solo debería oírse la lluvia.",
+    "again": "Tres pulsaciones. La primera frase aparece dos veces.",
+    "off": "Sin sonido",
+    "sound": "Con sonido",
+    "play": "Reproducir escena",
+    "stop": "Detener",
+    "back": "Volver al ajuste anterior",
+    "compare": "Probar por frase",
+    "hint": "La vista previa empieza en silencio. Activa el sonido antes de reproducir la escena para oír la mezcla.",
+    "enabled": "El volumen es bajo. Puedes silenciar el sonido cuando quieras.",
+    "ready": "Oirás el sonido en la próxima reproducción.",
+    "blocked": "El sonido no está disponible. Puedes ver la escena y consultar los tiempos de cada efecto.",
+    "timing": "Ajustar el ritmo",
+    "first": "Duración de la frase con timbre",
+    "second": "Duración de la frase con pasos",
+    "timingHelp": "Mueve los controles para ajustar cada duración. El clic está previsto para los 460 ms. El sonido del pestillo termina de cargarse a los 600 ms.",
+    "take": "Lectura",
+    "method": "Regla de corte",
+    "on": "En su frase",
+    "late": "Fuera de frase",
+    "lost": "Recorte",
+    "tap": "Pulsación",
+    "takes": {
+      "fast": "Rápida",
+      "slow": "Lenta",
+      "again": "Regreso",
+      "recycle": "Reutilizar",
+      "custom": "A tu ritmo"
+    },
+    "rules": {
+      "leave": ["Hasta el fin", "Dejar que cada efecto termine aunque el texto ya haya avanzado."],
+      "wait": ["Esperar", "Esperar a que terminen todos los efectos de la frase antes de mostrar la siguiente."],
+      "all": ["Cortar todo", "Detener todos los sonidos al avanzar. La lluvia también se interrumpe."],
+      "replace": ["Otro sonido", "Detener los efectos anteriores cuando empiece otro sonido. La última frase no tiene sonido propio."],
+      "active": ["Activos", "Detener los efectos en curso y descartar los que se cargan tarde. Los que ya están programados siguen en cola."],
+      "handles": ["En lista", "Detener los efectos en curso y los programados. Un efecto que se carga más tarde todavía puede sonar."],
+      "name": ["ID de frase", "Aceptar un sonido tardío si coincide el ID de la frase. Prueba «Regreso» para repetir la frase del timbre."],
+      "slot": ["Canal", "Una orden tardía detiene el sonido que ocupa ahora el mismo canal."],
+      "visit": ["Visita", "Comprobar en qué visita a la frase empezó el sonido antes de detenerlo. Con «Reutilizar», ambos pasos usan el mismo canal en una sola visita."],
+      "strict": ["Por frase", "Al avanzar, detener los efectos de esa visita, cancelar los inicios programados y descartar los sonidos tardíos. Comprobar la identidad de cada reproducción al detenerla."],
+      "release": ["Suave 4 ms", "Atenuar los efectos en curso hasta el silencio en un máximo de 4 ms. Cancelar de inmediato los programados. Queda una breve cola de sonido."]
+    },
+    "quotes": {
+      "A": "«¿Quién ha tocado el timbre?»",
+      "B": "«Oí unas botas en la escalera».",
+      "C": "«Ya solo se oye la lluvia»."
+    },
+    "labels": {
+      "bell": "Timbre",
+      "click": "Clic",
+      "latch": "Pestillo",
+      "boot": "Paso 1",
+      "shoe": "Paso 2",
+      "rain": "Lluvia"
+    },
+    "line": "Recepción de noche  /  Frase {n}",
+    "waiting": "Silencio",
+    "end": "Fin de la escena",
+    "tapAt": "Pulsaciones a los {taps}.",
+    "record": "Leer la escena completa",
+    "cues": "Tiempos de reproducción",
+    "skipped": "Cancelado",
+    "study": "Leer el estudio y repetir las mediciones (en inglés)",
+    "credits": "Realism Lab · Código MIT · Arte, texto y datos CC BY 4.0",
+    "limits": "La imagen sigue los tiempos previstos del audio. Una frase muy breve puede pasar entre dos fotogramas. Cada efecto se cuenta por separado, aunque coincida con otro.",
+    "good": "Solo queda la lluvia",
+    "intact": "Cada efecto termina dentro de su frase. La lluvia continúa y ambas pulsaciones hacen avanzar el texto al instante.",
+    "intactMany": "Cada visita a una frase tiene sus propios efectos. El texto avanza al instante con cada pulsación.",
+    "warning": "{time} de efectos anteriores",
+    "erased": "Faltan {time} de los pasos",
+    "dry": "Faltan {time} de lluvia",
+    "delay": "El texto se retrasa hasta {time}",
+    "rainLost": "La primera pulsación también corta el sonido ambiente.",
+    "held": "La última frase aparece a los {time}.",
+    "remains": "Tras la última pulsación — {tails}.",
+    "stolen": "Una orden tardía interrumpe el nuevo paso en el mismo canal.",
+    "queued": "El sonido «{cue}» quedó en cola y empieza después de su frase.",
+    "loaded": "El pestillo termina de cargarse tarde y suena después de su frase.",
+    "twice": "El primer pestillo suena al volver a la frase del timbre.",
+    "fading": "Cada efecto se atenúa por separado. Cuando dos colas coinciden, ese tiempo se cuenta dos veces.",
+    "ms": "{n} ms",
+    "overlap": "Varios efectos anteriores pueden seguir sonando a la vez.",
+    "name": "Español",
+    "language": "Idioma",
+    "interval": "de {start} a {end}",
+    "latePart": "{time} de más",
+    "lostPart": "{time} de menos",
+    "spoken": "{n} milisegundos",
+    "single": "{n} milisegundo",
+    "home": "Inicio de Realism Lab"
+  }
+}
+</script>
+<script>
+"use strict"
+// Realism Lab contributors. MIT code. Original art, text and data under CC BY 4.0.
+const el = id => document.getElementById(id)
+const set = (id,value) => { if (el(id).textContent !== value) el(id).textContent = value }
+const editions = JSON.parse(el("line-audio-copy").textContent)
+const selectedLocale = new URLSearchParams(location.search).get("lang")
+let locale = Object.hasOwn(editions,selectedLocale) ? selectedLocale : "en"
+let copy = editions[locale], numbers, shownFrame = 0
+function say(key,values) {
+  return copy[key].replace(/\{(\w+)\}/g,(_,field) => values[field])
+}
+const ms = n => say("ms",{n:numbers.format(n)})
+function joinTimes(stamps) {
+  return stamps.join(locale === "ja" || locale.startsWith("zh") ? "、" : ", ")
+}
+for (const [tag,words] of Object.entries(editions)) {
+  const option = new Option(words.name,tag)
+  option.lang = tag
+  el("language").add(option)
+}
+for (const k of Object.keys(copy.takes)) el("take").add(new Option("",k))
+for (const k of Object.keys(copy.rules)) el("method").add(new Option("",k))
+el("take").value = "fast"
+el("method").value = "replace"
+function showLanguage(tag) {
+  locale = tag
+  copy = editions[tag]
+  numbers = new Intl.NumberFormat(tag,{useGrouping:false,maximumFractionDigits:2})
+  document.documentElement.lang = tag
+  document.title = copy.title+" · Realism Lab"
+  document.querySelector(".brand").setAttribute("aria-label",copy.home)
+  el("language").value = tag
+  el("language").setAttribute("aria-label",copy.language)
+  for (const e of document.querySelectorAll("[data-copy]")) e.textContent = copy[e.dataset.copy]
+  for (const o of el("take").options) o.textContent = copy.takes[o.value]
+  for (const o of el("method").options) o.textContent = copy.rules[o.value][0]
+  for (const name of lanes) canvas[name].previousElementSibling.textContent = copy.labels[name]
+  reserve("quote",Object.values(copy.quotes))
+  if (el("status").textContent) set("status",copy.blocked)
+  if (run) el("play").querySelector("span").textContent = copy.stop
+  displayPace()
+  if (trace) {
+    const previous = shownFrame
+    report()
+    displayLine(previous)
+    showSound()
+  }
+}
+el("language").onchange = () => {
+  const tag = el("language").value
+  const url = new URL(location.href)
+  url.searchParams.set("lang",tag)
+  // Some file viewers restrict URL changes. Switching still works offline.
+  try { history.replaceState(null,"",url.href) } catch {}
+  showLanguage(tag)
+}
+function displayPace() {
+  for (const id of ["first","second"]) {
+    const input = el(id), value = Number(input.value)
+    input.setAttribute("aria-label",copy[id])
+    input.setAttribute("aria-valuetext",say(value === 1 ? "single" : "spoken",{n:numbers.format(value)}))
+    set(id+"Ms",ms(value))
+  }
+}
+const lengths = {bell:1300,click:150,latch:250,boot:460,shoe:420}
+const noiseSeeds = {rain:17,bell:39,click:51,latch:23,boot:67,shoe:99}
+const lanes = [...Object.keys(lengths),"rain"]
+const options = {fast:[360,720],slow:[1400,2300],again:[260,520,1600],recycle:[360,1100]}
+function reserve(id, lines) {
+  const parent = el(id).parentElement
+  while (parent.children.length > 1) parent.lastElementChild.remove()
+  for (const text of lines) {
+    const sample = document.createElement("span")
+    sample.setAttribute("aria-hidden","true")
+    sample.textContent = text
+    parent.append(sample)
+  }
+}
+// Compile a replay in audio frames. Each visit has a distinct identity even on a return.
+function plan(rule, take, rate, custom) {
+  const f = value => Math.round(value * rate / 1000)
+  const presses = [0, ...(take === "custom" ? custom : options[take]).map(f)]
+  const times = [...presses]
+  const script = take === "again" ? "ABAC" : "ABC"
+  const shoe = take === "recycle" ? 460 : 240
+  if (rule === "wait") {
+    for (let i = 1; i < times.length; i++) {
+      const duration = script[i-1] === "A" ? 1300 : shoe + 420
+      times[i] = Math.max(presses[i], times[i-1]+f(duration))
+    }
+  }
+  const visits = Array.from(script, (line,i) => ({line, start:times[i], end:times[i+1]}))
+  const total = times.at(-1)+f(1400)
+  const events = []
+  const cleanups = []
+  const fade = Math.floor(rate * .004)
+  for (const visit of visits) {
+    const {line,start,end} = visit
+    if (line === "C") continue
+    const cues = line === "A" ? [["bell",0,0],["click",460,1],["latch",600,2]]
+                              : [["boot",0,0],["shoe",shoe,Number(shoe < 460)]]
+    for (const [name,offset,slot] of cues) {
+      const at = start + f(offset), natural = at + f(lengths[name])
+      const expected = Math.max(at,Math.min(natural,end))
+      let stop = natural
+      const delayed = name === "latch"
+      const next = visits.find(v => v.start === end)
+      if (rule !== "leave" && (rule !== "replace" || next.line !== "C")) {
+        if (!delayed && rule === "active" && at >= end) {
+          // A start is queued on the audio clock, outside the playing list.
+        } else if (delayed && at >= end && rule === "handles") {
+          // No playback handle existed at the time of the stop.
+        } else if (delayed && rule === "name") {
+          const seen = visits.find(v => at >= v.start && at < (v.end ?? total))
+          stop = seen.line === line ? Math.min(natural,seen.end) : at
+        } else stop = Math.max(at,Math.min(natural,end))
+      }
+      const tail = rule === "release" && stop > at && stop < natural ? Math.min(fade,natural-stop) : 0
+      const event = {name,visit,at,slot,natural,expected,stop:stop+tail,tail}
+      events.push(event)
+      if (name === "bell" && stop < natural) cleanups.push([event,stop+f(100)])
+      if (take === "recycle" && name === "boot" && stop === natural) cleanups.push([event,stop+f(40)])
+    }
+  }
+  for (const [old,when] of cleanups) {
+    // The earlier cleanup may already have interrupted the first boot.
+    if (old.name === "boot" && old.stop !== old.natural) continue
+    for (const current of events) {
+      if (current.slot !== old.slot || current.at > when || current.stop <= when) continue
+      const matches = rule === "slot" || (rule === "visit" ? current.visit === old.visit : current === old)
+      if (matches) current.stop = when
+    }
+  }
+  const rain = rule === "all" ? times[1] : total
+  events.push({name:"rain",at:0,expected:total,natural:total,stop:rain,tail:0})
+  const late = events.reduce((n,v) => n+Math.max(0,v.stop-v.expected),0)
+  const lost = events.reduce((n,v) => n+Math.max(0,v.expected-v.stop),0)
+  const hold = Math.max(...times.map((t,i) => t-presses[i]))
+  return {rate,rule,take,times,visits,presses,events,total,rain,late,lost,hold}
+}
+
+// Every sample originates here. Rates are intentionally separate realizations of the noise.
+function synth(name,rate,n) {
+  const data = new Float32Array(n)
+  const {sin,exp,abs,min,PI} = Math, tau = 2*PI
+  let mid = 0, low = 0, wet = 0, seed = noiseSeeds[name]
+  for (let i = 0; i < n; i++) {
+    const t = i/rate
+    seed = (1664525*seed + 1013904223) >>> 0
+    const noise = seed/2147483648 - 1
+    mid += .26*(noise-mid)
+    low += .035*(noise-low)
+    let x
+    if (name === "rain") {
+      wet = seed < 700000 ? 1 : wet*.998
+      x = .003*noise + .025*mid + .038*low + .032*wet*mid
+    } else if (name === "bell") {
+      x = .059*exp(-2.7*t)*sin(tau*902*t) + .035*exp(-6*t)*sin(tau*2014*t)
+        + .021*exp(-10*t)*sin(tau*3469*t) + .035*exp(-110*t)*noise
+    } else if (name === "boot" || name === "shoe") {
+      const hz = name === "boot" ? 104 : 128
+      const toe = exp(-27*abs(t-.087))
+      x = (name === "boot" ? 1 : .8) * (.078*exp(-15*t)*sin(tau*(hz*t-52*t*t))
+          + .21*exp(-9*t)*low + .064*toe*mid + .045*exp(-8*t)*mid)
+    } else {
+      const hz = name === "click" ? 1821 : 558
+      x = exp(-24*t)*(.053*sin(tau*hz*t)+.085*mid+.035*noise)
+    }
+    data[i] = x * min(1,t / (name === "rain" ? .05 : .001),(n-1-i)/(rate*.04))
+  }
+  return data
+}
+const samples = new Map()
+function bank({events,rate}) {
+  const result = {}
+  for (const {name,at,natural} of events) {
+    const old = samples.get(name)
+    if (!old || old.rate !== rate || old.data.length !== natural-at) {
+      samples.set(name,{rate,data:synth(name,rate,natural-at)})
+    }
+    result[name] = samples.get(name).data
+  }
+  return result
+}
+
+// Pre-schedule the selected trace. Late loads and callbacks are simulated in plan().
+function schedule(ctx,trace,origin,port) {
+  const clips = bank(trace), nodes = []
+  const t = frame => origin+frame/trace.rate
+  for (const event of trace.events) {
+    const {at,stop,name,tail,visit} = event
+    if (name === "latch" && stop === at) continue
+    const data = clips[name], node = ctx.createBufferSource()
+    const output = port(event)
+    node.buffer = ctx.createBuffer(1,data.length,trace.rate)
+    node.buffer.copyToChannel(data,0)
+    if (tail) {
+      const envelope = ctx.createGain()
+      envelope.gain.setValueAtTime(1,t(stop-tail))
+      envelope.gain.linearRampToValueAtTime(0,t(stop))
+      node.connect(envelope).connect(output)
+    } else node.connect(output)
+    node.start(t(at))
+    // A scheduled source may be stopped before its first frame.
+    node.stop(t(stop === at ? Math.min(visit.end,at) : stop))
+    nodes.push(node)
+  }
+  return nodes
+}
+const canvas = {}
+for (const name of lanes) {
+  const row = document.createElement("div"), label = document.createElement("span")
+  row.className = "track"
+  label.textContent = copy.labels[name]
+  canvas[name] = document.createElement("canvas")
+  row.append(label,canvas[name])
+  el("tracks").append(row)
+}
+let trace, run = null, context, sound = false, rival = "replace"
+const reduced = matchMedia("(prefers-reduced-motion: reduce)")
+const chart = new Map()
+function draw(cursor = -1) {
+  for (const [name,base] of chart) {
+    const view = canvas[name], c = view.getContext("2d")
+    if (!c) continue
+    c.drawImage(base,0,0)
+    if (cursor >= 0 && !reduced.matches) {
+      c.fillStyle = "#111"
+      c.fillRect(Math.floor(view.width*cursor/trace.total),0,Math.ceil(2*devicePixelRatio),view.height)
+    }
+  }
+}
+function graph() {
+  const clips = bank(trace)
+  const scale = Math.min(3,devicePixelRatio)
+  for (const name of lanes) {
+    const view = canvas[name], base = document.createElement("canvas")
+    const w = view.width = base.width = Math.max(1,Math.round(view.clientWidth*scale))
+    const h = view.height = base.height = Math.max(1,Math.round(view.clientHeight*scale))
+    const c = base.getContext("2d")
+    if (!c) continue
+    chart.set(name,base)
+    const x = time => w*time/trace.total
+    c.fillStyle="#f3eddb"
+    c.fillRect(0,0,w,h)
+    c.fillStyle = "#c9c9af"
+    c.fillRect(0,Math.round(h/2),w,scale)
+    for (const v of trace.events.filter(e => e.name === name)) {
+      const data = clips[name], edge = Math.max(v.stop,v.expected)
+      if (edge <= v.at) continue
+      for (let p = Math.floor(x(v.at)); p < x(edge); p++) {
+        const first = Math.max(v.at,Math.floor(trace.total*p/w))
+        const limit = Math.min(edge,Math.ceil(trace.total*(p+1)/w))
+        let peak = 0
+        for (let i = first; i < limit; i++) {
+          const g = i >= v.stop-v.tail && i < v.stop ? (v.stop-i)/v.tail : 1
+          peak = Math.max(peak,Math.abs(data[i-v.at]*g))
+        }
+        const wrong = first >= v.expected, lost = first >= v.stop
+        const size = Math.max(1.5*scale,h*.46*Math.min(1,peak*(name === "rain" ? 20 : 9)))
+        c.fillStyle = wrong ? "#a83d22" : lost ? "#243b3b" : "#166d5e"
+        if (!lost || Math.floor(p/(scale*2))%2 === 0) c.fillRect(p,h/2-size,1,2*size)
+      }
+    }
+    c.strokeStyle = "#173b3b"
+    c.lineWidth = 1.25*scale
+    c.setLineDash([3*scale,2*scale])
+    for (const at of trace.presses.slice(1)) {
+      c.beginPath()
+      c.moveTo(x(at),0)
+      c.lineTo(x(at),h)
+      c.stroke()
+    }
+  }
+  draw()
+}
+function soundsAt(at) {
+  const names = trace.events.filter(v => at >= v.at && at < v.stop).map(v => copy.labels[v.name])
+  return at >= trace.total ? copy.end : names.join(" · ") || copy.waiting
+}
+function displayLine(at) {
+  const visit = trace.visits.find(v => at >= v.start && at < (v.end ?? Infinity))
+  if (!visit) return
+  shownFrame = at
+  if (el("scene").dataset.show !== visit.line) el("scene").dataset.show = visit.line
+  set("line",say("line",{n:1+trace.visits.indexOf(visit)}))
+  set("quote",copy.quotes[visit.line])
+  set("sounds",soundsAt(at))
+}
+function report() {
+  const {hold,late,lost,rule,take,times,presses,events,total,visits,rate} = trace
+  const time = frame => ms(frame*1000/rate)
+  const first = events.find(v => v.stop > v.expected)
+  let title = copy.good, detail = take === "again" ? copy.intactMany : copy.intact
+  if (hold) {
+    title = say("delay",{time:time(hold)})
+    detail = say("held",{time:time(times.at(-1))})
+  } else if (lost) {
+    title = say(rule === "all" ? "dry" : "erased",{time:time(lost)})
+    detail = rule === "all" ? copy.rainLost : copy.stolen
+  } else if (late) {
+    title = say("warning",{time:time(late)})
+    const spills = events.filter(v => v.stop > v.expected)
+    const tails = spills.map(v => copy.labels[v.name]+" · "+time(v.stop-v.expected))
+    detail = ({release:copy.fading,name:copy.twice,handles:copy.loaded,
+      active:say("queued",{cue:copy.labels[first.name]}),leave:copy.overlap})[rule]
+      ?? say("remains",{tails:joinTimes(tails)})
+  }
+  document.querySelector('[data-copy="intro"]').textContent = take === "again" ? copy.again : copy.intro
+  set("purpose",copy.rules[rule][1])
+  set("result",title)
+  set("explain",detail)
+  el("result").parentElement.classList.toggle("warn",!!(hold || lost || late))
+  set("duration",time(total))
+  set("when",say("tapAt",{taps:joinTimes(presses.slice(1).map(time))}))
+  const list = (id,items) => el(id).replaceChildren(...items.map(item => {
+    const li = document.createElement("li")
+    li.textContent = item
+    return li
+  }))
+  list("transcript",visits.map(v => time(v.start)+" · "+copy.quotes[v.line]))
+  list("ledger",events.map(v => {
+    const actual = v.stop === v.at ? copy.skipped : say("interval",{start:time(v.at),end:time(v.stop)})
+    const d = v.stop-v.expected
+    const status = d ? " · "+say(d>0 ? "latePart" : "lostPart",{time:time(Math.abs(d))}) : ""
+    return copy.labels[v.name]+" · "+actual+status
+  }))
+  set("compare",rule === "strict" ? copy.back : copy.compare)
+  reserve("sounds",new Set(events.flatMap(v => [soundsAt(v.at),soundsAt(v.stop)])))
+  displayLine(0)
+}
+
+function silence(playing) {
+  if (!playing) return
+  playing.muted = true
+  playing.gain?.disconnect()
+  for (const node of playing.nodes || []) node.stop()
+  playing.nodes = []
+}
+function finish(complete = false) {
+  const old = run
+  if (!old) return
+  run = null
+  cancelAnimationFrame(old.frame)
+  silence(old)
+  el("play").classList.remove("playing")
+  el("play").querySelector("span").textContent = copy.play
+  draw()
+  displayLine(complete ? trace.total : 0)
+  showSound()
+}
+function showSound() {
+  el("sound").setAttribute("aria-pressed",String(sound))
+  set("soundLabel",sound ? copy.sound : copy.off)
+  el("hint").hidden = el("sound").disabled
+  set("hint",sound ? (run?.muted ? copy.ready : copy.enabled) : copy.hint)
+}
+function noSound() {
+  silence(run)
+  sound = false
+  showSound()
+  set("status",copy.blocked)
+}
+el("sound").onclick = () => {
+  sound = !sound
+  if (!sound) silence(run)
+  set("status","")
+  showSound()
+}
+function selected(rate) {
+  const a = +el("first").value, b = +el("second").value
+  return plan(el("method").value,el("take").value,rate,[a,a+b])
+}
+async function play() {
+  if (run) { finish(); return }
+  const next = run = {muted:!sound}
+  el("play").classList.add("playing")
+  el("play").querySelector("span").textContent = copy.stop
+  displayLine(0)
+  let start, audio = false
+  if (sound) {
+    try {
+      context ??= new AudioContext()
+      if (context.state !== "running") {
+        await Promise.race([context.resume(),new Promise(done => setTimeout(done,500))])
+      }
+      if (run !== next) return
+      if (context.state !== "running") throw new Error()
+      if (!next.muted) {
+        trace = selected(context.sampleRate)
+        graph()
+        report()
+        next.gain = context.createGain()
+        next.gain.gain.value = .6
+        next.gain.connect(context.destination)
+        start = context.currentTime + .05
+        next.nodes = schedule(context,trace,start,() => next.gain)
+        audio = true
+      }
+    } catch {
+      if (run !== next) return
+      noSound()
+    }
+  }
+  if (!audio) start = performance.now()/1000
+  function tick() {
+    if (run !== next) return
+    if (audio && context.state !== "running") { finish(); noSound(); return }
+    const now = audio ? context.currentTime : performance.now()/1000
+    const frame = Math.max(0,Math.floor((now-start)*trace.rate))
+    if (frame >= trace.total) { finish(true); return }
+    displayLine(frame)
+    draw(frame)
+    next.frame = requestAnimationFrame(tick)
+  }
+  tick()
+}
+function update() {
+  finish()
+  trace = selected(48000)
+  if (trace.rule !== "strict") rival = trace.rule
+  displayPace()
+  graph()
+  report()
+  showSound()
+}
+el("compare").onclick = () => {
+  el("method").value = trace.rule === "strict" ? rival : "strict"
+  update()
+}
+el("play").onclick = play
+el("method").onchange = update
+el("take").onchange = () => {
+  if (el("take").value === "custom") el("edit").open = true
+  update()
+}
+for (const id of ["first","second"]) {
+  el(id).oninput = () => { el("take").value = "custom"; update() }
+}
+document.addEventListener("visibilitychange",() => { if (document.hidden) finish() })
+document.addEventListener("keydown",e => { if (e.key === "Escape") finish() })
+window.addEventListener("pagehide",() => finish())
+showLanguage(locale)
+if (!window.AudioContext) { noSound(); el("sound").disabled = true }
+update()
+if (window.ResizeObserver) new ResizeObserver(graph).observe(el("tracks"))
+else window.addEventListener("resize",graph)
+</script>
+</body>
+</html>

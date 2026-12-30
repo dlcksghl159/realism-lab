@@ -4,30 +4,58 @@ const canvas = form.querySelector('canvas')
 const modes = form.elements.mode
 let painter, previous = 'range', pending = 0
 
-function describe(mode, drop, blocked, wrong) {
-  switch (mode) {
-    case 'range':
-      return drop ? 'Each swarm gets one distance. Parts above and below the sheet need opposite orders.'
-        : 'Glass dims lights that float above it. Try Glass first, then slide the stone across them.'
-    case 'late':
-      return drop ? 'The lower lights shine at full strength through glass. Compare the split.'
-        : 'The glass draws before the lights. Move the stone to test whether it still hides them.'
-    case 'overlay':
-      return blocked ? 'The lights bypass the solid depth test. Some now shine through the stone.'
-        : 'The lights bypass the solid depth test. Try the camera at 30° and the stone at +1.6 m.'
-    case 'write':
-      return drop ? 'Glass now stops the lower lights completely. It should let 12% of their light through.'
-        : 'The glass also writes depth. Lower the swarms to see what it blocks.'
-    case 'center':
-      return wrong ? 'One center places the entire disc on one side. Its glow can cross the glass.'
-        : 'Each disc stays on one side of the glass. Try lowering both swarms.'
-    case 'clip':
-      return drop ? 'Light below the sheet draws first. The glass transmits 12% of it. The upper part draws last.'
-        : 'Each point of light draws on its own side of the glass. The stone still hides what it covers.'
-  }
+const books = JSON.parse(byId('words').textContent)
+const picker = byId('locale')
+let copy, number, decimal, labels, stillReason = 'unavailable'
+
+function message(key, values = labels) {
+  return copy[key].replace(/\{(\w+)\}/g, (_, field) => values[field])
 }
 
-function show() {
+function metres(post) {
+  const sign = post > 0 ? '+' : post < 0 ? '−' : ''
+  return sign + decimal.format(Math.abs(post)) + ' m'
+}
+
+function setLanguage(tag) {
+  const language = Object.keys(books).find(key => key.toLowerCase() === tag.toLowerCase()) || 'en'
+  document.documentElement.lang = language
+  picker.value = language
+  copy = books[language]
+  picker.setAttribute('aria-label', copy.language)
+  picker.title = copy.language
+  picker.parentElement.hidden = false
+  number = new Intl.NumberFormat(language)
+  decimal = new Intl.NumberFormat(language, {minimumFractionDigits: 1, maximumFractionDigits: 1})
+  labels = {...copy, positive: metres(1.6), negative: metres(-1.6), drop: '49 cm'}
+  document.title = copy.title + ' · Realism Lab'
+  for (const node of document.querySelectorAll('[data-msg]')) {
+    node.textContent = copy[node.dataset.msg]
+  }
+  // Keep the examples in sync with the actual labels, even when a sentence reorders them.
+  for (const node of document.querySelectorAll('[data-rich]')) {
+    const pieces = copy[node.dataset.rich].split(/\{(\w+)\}/)
+    node.replaceChildren(...pieces.map((piece, i) => {
+      if (i % 2 === 0) return piece
+      if (piece === 'positive' || piece === 'negative') return labels[piece]
+      const emphasis = document.createElement('b')
+      emphasis.textContent = labels[piece]
+      return emphasis
+    }))
+  }
+  byId('still').querySelector('img').alt = copy.poster
+  byId('fallback').textContent = copy[stillReason]
+  readControls()
+  refresh()
+}
+
+function describe(mode, drop, blocked, wrong) {
+  if (mode === 'overlay') return message(blocked ? 'overlayOn' : 'overlayOff')
+  if (mode === 'center') return message(wrong ? 'centerLow' : 'centerHigh')
+  return message(mode + (drop ? 'Low' : 'High'))
+}
+
+function readControls() {
   const angle = Number(byId('angle').value), post = Number(byId('post').value)
   const drop = byId('lower').checked ? pond.drop : 0
   const mode = modes.value
@@ -35,20 +63,24 @@ function show() {
   const row = readings.find(([y, a, x]) => y === drop && a === angle && Math.abs(x - post) < 0.001)
   const [, , , total, blocked, range, late, write, center, clip] = row
   const wrong = {range, late, overlay: late + blocked, write, center, clip}[mode]
-  const format = n => n.toLocaleString('en-US')
-  byId('degrees').value = angle + '°'
-  byId('metres').value = (post > 0 ? '+' : '') + post.toFixed(1).replace('-', '−') + ' m'
-  byId('post').setAttribute('aria-valuetext', byId('metres').value)
-  byId('angle').setAttribute('aria-valuetext', byId('degrees').value)
-  byId('samples').textContent = format(total)
-  byId('errors').textContent = format(wrong)
+  const angleText = message('angleText', {value: number.format(angle)})
+  const postText = message('postText', {value: number.format(post)})
+  byId('degrees').value = number.format(angle) + '°'
+  byId('metres').value = metres(post)
+  byId('post').setAttribute('aria-valuetext', postText)
+  byId('angle').setAttribute('aria-valuetext', angleText)
+  byId('samples').textContent = number.format(total)
+  byId('errors').textContent = number.format(wrong)
   byId('errors').classList.toggle('exact', wrong === 0)
-  byId('covered').textContent = format(blocked)
+  byId('covered').textContent = number.format(blocked)
   byId('note').textContent = describe(mode, drop, blocked, wrong)
-  const title = form.querySelector('input[value="' + previous + '"]').nextElementSibling.textContent
-  byId('compare').textContent = mode === 'clip' ? 'Back to ' + title : 'See the split'
-  canvas.setAttribute('aria-label', 'Two amber swarms ' + (drop ? 'crossing' : 'above') +
-    ' a glass path. View at ' + angle + ' degrees. Stone at ' + post + ' metres.')
+  byId('compare').textContent = mode === 'clip' ? message('back', {name: copy[previous]}) : copy.compare
+  canvas.setAttribute('aria-label', message(drop ? 'sceneLow' : 'sceneHigh', {angle: angleText, post: postText}))
+  return {angle, post, mode, drop}
+}
+
+function show() {
+  const {angle, post, mode, drop} = readControls()
   const width = Math.min(1600, Math.max(320, Math.round(canvas.clientWidth * devicePixelRatio / 16) * 16))
   if (canvas.width !== width) {
     canvas.width = width
@@ -64,7 +96,9 @@ function refresh() {
     if (!form.hidden) show()
   })
 }
-function fallback() {
+function fallback(reason = 'unavailable') {
+  stillReason = reason
+  byId('fallback').textContent = copy[reason]
   form.hidden = true
   byId('still').hidden = false
 }
@@ -81,7 +115,7 @@ function start() {
 }
 canvas.addEventListener('webglcontextlost', event => {
   event.preventDefault()
-  fallback()
+  fallback('lost')
 })
 canvas.addEventListener('webglcontextrestored', start)
 form.addEventListener('submit', event => event.preventDefault())
@@ -95,4 +129,15 @@ byId('restore').addEventListener('click', () => {
   refresh()
 })
 window.addEventListener('resize', refresh)
+picker.addEventListener('change', () => {
+  setLanguage(picker.value)
+  const url = new URL(location.href)
+  url.searchParams.set('lang', picker.value)
+  try {
+    history.replaceState(history.state, '', url)
+  } catch {
+    // Restricted local viewers can still switch languages for the current visit.
+  }
+})
+setLanguage(new URL(location.href).searchParams.get('lang') || 'en')
 start()

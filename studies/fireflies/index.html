@@ -21,34 +21,51 @@
         </svg>
         Realism Lab
       </div>
-      <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/fireflies">Study F15 <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/fireflies"><span data-msg="study">Study F15</span> <span aria-hidden="true">↗</span></a>
+      <label class="language" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/>
+          <path d="M2 12h20"/>
+        </svg>
+        <select id="locale" aria-label="Language">
+          <option lang="en" value="en">English</option>
+          <option lang="ko" value="ko">한국어</option>
+          <option lang="ja" value="ja">日本語</option>
+          <option lang="zh-Hant" value="zh-Hant">繁體中文</option>
+          <option lang="zh-Hans" value="zh-Hans">简体中文</option>
+          <option lang="fr" value="fr">Français</option>
+          <option lang="de" value="de">Deutsch</option>
+          <option lang="pt-BR" value="pt-BR">Português</option>
+          <option lang="es" value="es">Español</option>
+        </select>
+      </label>
     </header>
     <div class="intro">
-      <h1>Firefly crossing</h1>
-      <p>Bring back the distant swarm. Keep the stone solid.</p>
+      <h1 data-msg="title">Firefly crossing</h1>
+      <p data-msg="intro">Bring back the distant swarm. Keep the stone solid.</p>
     </div>
     <form id="controls" hidden>
       <figure>
         <canvas width="960" height="540" role="img" aria-label="Two amber swarms above a glass path through a lily pond" aria-describedby="note"></canvas>
         <figcaption>
           <div class="numbers" role="status" aria-atomic="true">
-            <span class="metric"><strong id="errors"></strong> <span>wrong</span></span>
-            <span class="metric"><strong id="covered"></strong> <span>behind stone</span></span>
-            <span class="metric"><strong id="samples"></strong> <span>samples</span></span>
+            <span class="metric"><strong id="errors"></strong> <span data-msg="wrong">wrong</span></span>
+            <span class="metric"><strong id="covered"></strong> <span data-msg="covered">behind stone</span></span>
+            <span class="metric"><strong id="samples"></strong> <span data-msg="samples">samples</span></span>
           </div>
-          <div class="scale">Ray model · 320 × 180</div>
+          <div class="scale" data-msg="scale">Ray model · 320 × 180</div>
         </figcaption>
       </figure>
 
       <aside>
         <fieldset id="methods">
-          <legend>Draw order</legend>
-          <label><input type="radio" name="mode" value="range" checked><span>Sort by distance</span></label>
-          <label><input type="radio" name="mode" value="late"><span>Glass first</span></label>
-          <label><input type="radio" name="mode" value="overlay"><span>Ignore the stone</span></label>
-          <label><input type="radio" name="mode" value="write"><span>Glass writes depth</span></label>
-          <label><input type="radio" name="mode" value="center"><span>Use each light’s center</span></label>
-          <label><input type="radio" name="mode" value="clip"><span>Split at the glass</span></label>
+          <legend data-msg="order">Draw order</legend>
+          <label><input type="radio" name="mode" value="range" checked><span data-msg="range">Sort by distance</span></label>
+          <label><input type="radio" name="mode" value="late"><span data-msg="late">Glass first</span></label>
+          <label><input type="radio" name="mode" value="overlay"><span data-msg="overlay">Ignore the stone</span></label>
+          <label><input type="radio" name="mode" value="write"><span data-msg="write">Glass writes depth</span></label>
+          <label><input type="radio" name="mode" value="center"><span data-msg="center">Use each light’s center</span></label>
+          <label><input type="radio" name="mode" value="clip"><span data-msg="clip">Split at the glass</span></label>
         </fieldset>
         <div class="reading">
           <p aria-live="polite" id="note"></p>
@@ -58,17 +75,17 @@
 
       <div class="position">
         <div class="slider">
-          <label for="angle">Camera <output id="degrees" for="angle"></output></label>
+          <label for="angle"><span data-msg="camera">Camera</span> <output id="degrees" for="angle"></output></label>
           <input type="range" id="angle" min="30" max="210" step="15" value="30">
         </div>
         <div class="slider">
-          <label for="post">Stone <output id="metres" for="post"></output></label>
+          <label for="post"><span data-msg="stone">Stone</span> <output id="metres" for="post"></output></label>
           <input type="range" id="post" min="-1.6" max="1.6" step="0.8" value="0">
         </div>
-        <label class="lower"><input type="checkbox" id="lower"><span>Lower both swarms <b>49 cm</b></span></label>
+        <label class="lower"><input type="checkbox" id="lower"><span data-rich="lower">Lower both swarms <b>49 cm</b></span></label>
         <button type="button" id="restore">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>
-          Reset
+          <span data-msg="reset">Reset</span>
         </button>
       </div>
     </form>
@@ -77,13 +94,431 @@
       <p id="fallback">This still shows both swarms with the glass drawn first. The controls use JavaScript and WebGL 2.</p>
     </section>
     <details>
-      <summary>How to read the crossing</summary>
+      <summary data-msg="guide">How to read the crossing</summary>
       <div class="explain">
-        <p>Switch from distance sorting to <b>Glass first</b>. Slide the stone to +1.6 m. Try <b>Ignore the stone</b> to see what slips through. Move the camera to 210° and the stone to −1.6 m to check the return view.</p>
-        <p>Lower both swarms. Each light is a glowing disc. Some discs now pass through the glass. Compare <b>Use each light’s center</b> with <b>Split at the glass</b>. Look for a light cut by a straight line.</p>
-        <p>The numbers come from a separate 320 × 180 ray model. It counts each light at each covered pixel, including overlaps and faint edges. A sample is wrong when its light is too dim, too bright or visible through solid stone.</p>
+        <p data-rich="move">Switch from distance sorting to <b>Glass first</b>. Slide the stone to +1.6 m. Try <b>Ignore the stone</b> to see what slips through. Move the camera to 210° and the stone to −1.6 m to check the return view.</p>
+        <p data-rich="cut">Lower both swarms. Each light is a glowing disc. Some discs now pass through the glass. Compare <b>Use each light’s center</b> with <b>Split at the glass</b>. Look for a light cut by a straight line.</p>
+        <p data-msg="model">The numbers come from a separate 320 × 180 ray model. It counts each light at each covered pixel, including overlaps and faint edges. A sample is wrong when its light is too dim, too bright or visible through solid stone.</p>
       </div>
     </details>
   </main>
+  <script id="words" type="application/json">
+{
+  "en": {
+    "title": "Firefly crossing",
+    "study": "Study F15",
+    "language": "Language",
+    "intro": "Bring back the distant swarm. Keep the stone solid.",
+    "wrong": "wrong",
+    "covered": "behind stone",
+    "samples": "samples",
+    "scale": "Ray model · 320 × 180",
+    "order": "Draw order",
+    "range": "Sort by distance",
+    "late": "Glass first",
+    "overlay": "Ignore the stone",
+    "write": "Glass writes depth",
+    "center": "Use each light’s center",
+    "clip": "Split at the glass",
+    "compare": "See the split",
+    "back": "Back to {name}",
+    "camera": "Camera",
+    "stone": "Stone",
+    "lower": "Lower both swarms {drop}",
+    "reset": "Reset",
+    "angleText": "{value} degrees",
+    "postText": "{value} metres",
+    "sceneHigh": "Two amber swarms above a glass path. View at {angle}. Stone at {post}.",
+    "sceneLow": "Two amber swarms crossing a glass path. View at {angle}. Stone at {post}.",
+    "poster": "Two glowing swarms and an engraved post over a paneled jade bridge surrounded by koi and lotus flowers.",
+    "unavailable": "This still shows both swarms with the glass drawn first. The interactive view needs WebGL 2, which is unavailable here.",
+    "lost": "The graphics connection was interrupted. This still shows the glass drawn first. Your settings will return if the connection recovers.",
+    "guide": "How to read the crossing",
+    "move": "Switch from distance sorting to {late}. Slide the stone to {positive}. Try {overlay} to see what slips through. Move the camera to 210° and the stone to {negative} to check the return view.",
+    "cut": "Lower both swarms. Each light is a glowing disc. Some discs now pass through the glass. Compare {center} with {clip}. Look for a light cut by a straight line.",
+    "model": "The numbers come from a separate 320 × 180 ray model. It counts each light at each covered pixel, including overlaps and faint edges. A sample is wrong when its light is too dim, too bright or visible through solid stone.",
+    "rangeHigh": "Glass dims lights that float above it. Try {late}, then slide the stone across them.",
+    "rangeLow": "Each swarm gets one distance. Parts above and below the sheet need opposite orders.",
+    "lateHigh": "The glass draws before the lights. Move the stone to test whether it still hides them.",
+    "lateLow": "The lower lights shine at full strength through glass. Compare the split.",
+    "overlayOff": "The lights bypass the solid depth test. Try the camera at 30° and the stone at {positive}.",
+    "overlayOn": "The lights bypass the solid depth test. Some now shine through the stone.",
+    "writeHigh": "The glass also writes depth. Lower the swarms to see what it blocks.",
+    "writeLow": "Glass now stops the lower lights completely. It should let 12% of their light through.",
+    "centerHigh": "Each disc stays on one side of the glass. Try lowering both swarms.",
+    "centerLow": "One center places the entire disc on one side. Its glow can cross the glass.",
+    "clipHigh": "Each point of light draws on its own side of the glass. The stone still hides what it covers.",
+    "clipLow": "Light below the sheet draws first. The glass transmits 12% of it. The upper part draws last."
+  },
+  "ko": {
+    "title": "반딧불이 다리",
+    "study": "연구 F15",
+    "language": "언어",
+    "intro": "먼 쪽 반딧불이를 다시 밝히세요. 돌기둥 뒤에 숨은 빛은 보여선 안 돼요.",
+    "wrong": "오류",
+    "covered": "돌기둥 뒤",
+    "samples": "표본",
+    "scale": "광선 모형 · 320 × 180",
+    "order": "그리기 순서",
+    "range": "거리순 정렬",
+    "late": "유리 먼저 그리기",
+    "overlay": "돌기둥 무시",
+    "write": "유리 깊이 기록",
+    "center": "빛마다 중심으로 판정",
+    "clip": "유리 면에서 나누기",
+    "compare": "나눠 그린 결과 보기",
+    "back": "‘{name}’ 다시 보기",
+    "camera": "카메라",
+    "stone": "돌기둥",
+    "lower": "두 무리 모두 {drop} 내리기",
+    "reset": "초기화",
+    "angleText": "{value}도",
+    "postText": "{value}미터",
+    "sceneHigh": "호박빛 반딧불이 두 무리가 유리 다리 위에 떠 있습니다. 카메라 각도는 {angle}, 돌기둥 위치는 {post}입니다.",
+    "sceneLow": "호박빛 반딧불이 두 무리가 유리 다리의 위아래에 걸쳐 있습니다. 카메라 각도는 {angle}, 돌기둥 위치는 {post}입니다.",
+    "poster": "비단잉어와 연꽃에 둘러싸인 옥빛 유리 다리 위에 빛나는 두 무리와 무늬가 새겨진 돌기둥이 있습니다.",
+    "unavailable": "유리를 먼저 그린 정지 화면입니다. 두 무리가 모두 보입니다. 이 환경에서는 조작에 필요한 WebGL 2를 사용할 수 없습니다.",
+    "lost": "그래픽 연결이 끊어져 유리를 먼저 그린 정지 화면을 표시합니다. 연결이 복구되면 기존 설정으로 돌아갑니다.",
+    "guide": "다리 위의 빛을 살펴보는 법",
+    "move": "거리순 정렬에서 {late}로 바꾸세요. 돌기둥을 {positive}까지 옮기세요. {overlay}를 선택해 어떤 빛이 새어 나오는지 보세요. 반대편에서 보려면 카메라를 210°로 돌리고 돌기둥을 {negative}로 옮기세요.",
+    "cut": "두 무리를 모두 내리세요. 각각의 빛은 원반 모양입니다. 이제 일부 원반이 유리 면에 걸칩니다. {center}과 {clip}를 비교하세요. 빛이 직선으로 잘리는 곳을 찾아보세요.",
+    "model": "수치는 별도의 320 × 180 광선 모형으로 계산합니다. 빛이 닿는 픽셀마다 빛 하나를 표본 하나로 셉니다. 겹치는 빛과 희미한 가장자리도 포함합니다. 빛이 너무 어둡거나 밝거나 돌기둥을 뚫고 보이면 오류로 셉니다.",
+    "rangeHigh": "유리 위에 떠 있는 빛까지 유리 때문에 어두워집니다. {late}로 바꾼 뒤 돌기둥을 움직여 빛을 가려 보세요.",
+    "rangeLow": "무리마다 거리 하나만 사용합니다. 유리 위와 아래에 있는 부분은 유리와의 그리기 순서가 반대여야 합니다.",
+    "lateHigh": "유리를 빛보다 먼저 그립니다. 돌기둥을 움직여 여전히 빛을 가리는지 확인하세요.",
+    "lateLow": "유리 아래의 빛이 밝기 그대로 비칩니다. 나눠 그린 결과와 비교하세요.",
+    "overlayOff": "빛을 그릴 때 불투명한 물체의 깊이 검사를 건너뜁니다. 카메라를 30°로, 돌기둥을 {positive}로 설정하세요.",
+    "overlayOn": "빛을 그릴 때 불투명한 물체의 깊이 검사를 건너뜁니다. 일부 빛이 돌기둥을 뚫고 보입니다.",
+    "writeHigh": "이제 유리도 깊이를 기록합니다. 두 무리를 내려 무엇이 가려지는지 보세요.",
+    "writeLow": "유리가 아래의 빛을 완전히 차단합니다. 원래는 그 빛의 12%가 통과해야 합니다.",
+    "centerHigh": "각 원반이 유리의 한쪽에만 있습니다. 두 무리를 모두 내려 보세요.",
+    "centerLow": "중심만 보고 원반 전체를 유리의 한쪽에 놓습니다. 빛의 가장자리는 유리 반대편까지 뻗을 수 있습니다.",
+    "clipHigh": "빛을 이루는 각 점이 유리 위에 있는지 아래에 있는지에 따라 그립니다. 돌기둥 뒤의 빛은 여전히 가려집니다.",
+    "clipLow": "유리 아래 부분을 먼저 그립니다. 유리는 그 빛의 12%를 통과시킵니다. 유리 위 부분을 마지막에 그립니다."
+  },
+  "ja": {
+    "title": "ホタルの渡り橋",
+    "study": "研究 F15",
+    "language": "言語",
+    "intro": "遠くの群れに光を取り戻そう。石柱の奥の光は隠れたままに。",
+    "wrong": "誤り",
+    "covered": "石柱の裏",
+    "samples": "標本",
+    "scale": "光線モデル · 320 × 180",
+    "order": "描画順",
+    "range": "距離順に並べる",
+    "late": "ガラスを先に描く",
+    "overlay": "石柱を無視する",
+    "write": "ガラスの深度を書き込む",
+    "center": "光ごとの中心で判定",
+    "clip": "ガラス面で分割",
+    "compare": "分割した結果を見る",
+    "back": "「{name}」に戻る",
+    "camera": "カメラ",
+    "stone": "石柱",
+    "lower": "両方の群れを {drop} 下げる",
+    "reset": "リセット",
+    "angleText": "{value}度",
+    "postText": "{value}メートル",
+    "sceneHigh": "琥珀色に光る二つの群れがガラスの橋の上に浮かんでいます。カメラの角度は{angle}、石柱の位置は{post}です。",
+    "sceneLow": "琥珀色に光る二つの群れがガラスの橋の上下にまたがっています。カメラの角度は{angle}、石柱の位置は{post}です。",
+    "poster": "錦鯉とハスの花に囲まれた翡翠色のガラス橋。その上に光る二つの群れと、模様を刻んだ石柱があります。",
+    "unavailable": "ガラスを先に描いた静止画です。二つの群れが見えます。この環境では操作に必要な WebGL 2 が使えません。",
+    "lost": "描画が中断したため、ガラスを先に描いた静止画を表示しています。描画が復旧すると元の設定に戻ります。",
+    "guide": "橋の上の光を見比べるには",
+    "move": "距離順から「{late}」に切り替え、石柱を {positive} に動かします。「{overlay}」で、どの光が透けて見えるか確かめましょう。反対側から見るには、カメラを 210°、石柱を {negative} にします。",
+    "cut": "両方の群れを下げます。光の一つひとつは発光する円盤です。一部の円盤がガラス面をまたぐようになります。「{center}」と「{clip}」を比べ、光が直線で区切られるところを探しましょう。",
+    "model": "数値は別の 320 × 180 の光線モデルで求めます。光がかかる画素ごとに、光一つを標本一つとして数えます。重なりや薄い縁も含みます。光が暗すぎる、明るすぎる、または石柱越しに見える標本を誤りとします。",
+    "rangeHigh": "ガラスの上に浮かぶ光まで暗くなっています。「{late}」に切り替え、石柱を動かして光に重ねてみましょう。",
+    "rangeLow": "各群れを一つの距離で扱います。ガラスの上と下では、ガラスとの描画順を逆にする必要があります。",
+    "lateHigh": "光より先にガラスを描きます。石柱を動かして、光がきちんと隠れるか試しましょう。",
+    "lateLow": "ガラスの下の光が元の明るさのまま透けて見えます。分割した結果と比べましょう。",
+    "overlayOff": "光を描くときに不透明な物体の深度テストを省きます。カメラを 30°、石柱を {positive} にしてみましょう。",
+    "overlayOn": "光を描くときに不透明な物体の深度テストを省きます。一部の光が石柱越しに見えます。",
+    "writeHigh": "ガラスも深度を書き込みます。両方の群れを下げて、何が隠れるか見てみましょう。",
+    "writeLow": "ガラスが下の光を完全に遮っています。本来はその光の 12% が通るはずです。",
+    "centerHigh": "各円盤はガラスの片側に収まっています。両方の群れを下げてみましょう。",
+    "centerLow": "中心だけで判定すると円盤全体がガラスの片側に置かれます。光の縁は反対側に届くことがあります。",
+    "clipHigh": "光の各点をガラスの上か下かに応じて描きます。石柱の奥の光は隠れたままです。",
+    "clipLow": "最初にガラスの下の部分を描きます。ガラスはその光の 12% を通します。最後に上の部分を描きます。"
+  },
+  "zh-Hant": {
+    "title": "螢火蟲之橋",
+    "study": "研究 F15",
+    "language": "語言",
+    "intro": "讓遠處的螢火蟲重現光芒，石柱後方的光仍要遮住。",
+    "wrong": "錯誤",
+    "covered": "石柱後方",
+    "samples": "樣本",
+    "scale": "光線模型 · 320 × 180",
+    "order": "繪製順序",
+    "range": "依距離排序",
+    "late": "先畫玻璃",
+    "overlay": "忽略石柱",
+    "write": "寫入玻璃深度",
+    "center": "以各光點的中心判斷",
+    "clip": "沿玻璃面分割",
+    "compare": "查看分割結果",
+    "back": "返回「{name}」",
+    "camera": "相機",
+    "stone": "石柱",
+    "lower": "兩群一起下降 {drop}",
+    "reset": "重設",
+    "angleText": "{value} 度",
+    "postText": "{value} 公尺",
+    "sceneHigh": "兩群泛著琥珀色光芒的螢火蟲停在玻璃橋上方。相機角度為 {angle}，石柱位置為 {post}。",
+    "sceneLow": "兩群泛著琥珀色光芒的螢火蟲橫跨玻璃橋的上下兩側。相機角度為 {angle}，石柱位置為 {post}。",
+    "poster": "錦鯉和荷花環繞著由翠綠玻璃板鋪成的橋。橋上有兩群發光的螢火蟲和一根刻有花紋的石柱。",
+    "unavailable": "這張靜態圖先畫玻璃，兩群螢火蟲都看得見。此環境無法使用互動場景所需的 WebGL 2。",
+    "lost": "繪圖中斷，目前顯示先畫玻璃的靜態圖。繪圖功能恢復後，會沿用先前的設定。",
+    "guide": "如何觀察橋上的光",
+    "move": "將依距離排序改為「{late}」，再把石柱移到 {positive}。試試「{overlay}」，看看哪些光透了出來。將相機轉到 210°，石柱移到 {negative}，從另一側觀察。",
+    "cut": "讓兩群螢火蟲一起下降。每個光點都是一個發光的圓盤，現在有些圓盤橫跨玻璃面。比較「{center}」與「{clip}」，找出亮度沿著一直線變化的光點。",
+    "model": "數值來自另一套 320 × 180 的光線模型。每個光點覆蓋的每個像素都算一個樣本，重疊的光和微弱的邊緣也計入。光太暗、太亮或穿透石柱時，該樣本就算錯誤。",
+    "rangeHigh": "玻璃讓飄在上方的光也變暗了。試試「{late}」，再移動石柱遮住光點。",
+    "rangeLow": "每一群只用一個距離排序。玻璃下方的部分要先於玻璃繪製，上方的部分要在玻璃之後繪製。",
+    "lateHigh": "先畫玻璃，再畫光點。移動石柱，確認它是否仍能遮住光點。",
+    "lateLow": "玻璃下方的光以原來的亮度透了出來。請與分割後的結果比較。",
+    "overlayOff": "繪製光點時略過不透明物體的深度測試。試著把相機轉到 30°，將石柱移到 {positive}。",
+    "overlayOn": "繪製光點時略過不透明物體的深度測試。現在有些光穿透了石柱。",
+    "writeHigh": "玻璃也會寫入深度。讓兩群螢火蟲下降，看看哪些光被擋住。",
+    "writeLow": "玻璃完全擋住下方的光。原本應該有 12% 的光透過。",
+    "centerHigh": "各圓盤都在玻璃的其中一側。試著讓兩群螢火蟲一起下降。",
+    "centerLow": "只看中心會把整個圓盤歸在玻璃的同一側，光暈卻可能延伸到另一側。",
+    "clipHigh": "光點的各部分依照在玻璃上方或下方分別繪製。石柱後方的光仍會被遮住。",
+    "clipLow": "先畫玻璃下方的部分。玻璃讓其中 12% 的光透過。最後畫上方的部分。"
+  },
+  "zh-Hans": {
+    "title": "萤火虫之桥",
+    "study": "研究 F15",
+    "language": "语言",
+    "intro": "让远处的萤火虫重新亮起来，同时让石柱挡住背后的光。",
+    "wrong": "错误",
+    "covered": "石柱后方",
+    "samples": "样本",
+    "scale": "光线模型 · 320 × 180",
+    "order": "绘制顺序",
+    "range": "按距离排序",
+    "late": "先画玻璃",
+    "overlay": "忽略石柱",
+    "write": "写入玻璃深度",
+    "center": "按各光点的中心判断",
+    "clip": "沿玻璃面分割",
+    "compare": "查看分割结果",
+    "back": "返回“{name}”",
+    "camera": "相机",
+    "stone": "石柱",
+    "lower": "两群一起下降 {drop}",
+    "reset": "重置",
+    "angleText": "{value} 度",
+    "postText": "{value} 米",
+    "sceneHigh": "两群发着琥珀色光芒的萤火虫悬在玻璃桥上方。相机角度为 {angle}，石柱位置为 {post}。",
+    "sceneLow": "两群发着琥珀色光芒的萤火虫分布在玻璃桥的上下两侧。相机角度为 {angle}，石柱位置为 {post}。",
+    "poster": "锦鲤和荷花环绕着一座用翠绿色玻璃板铺成的桥。桥上有两群发光的萤火虫和一根刻有花纹的石柱。",
+    "unavailable": "这张静态图先画玻璃，两群萤火虫都能看到。当前环境无法使用交互场景所需的 WebGL 2。",
+    "lost": "图形渲染中断，暂时显示先画玻璃的静态图。渲染恢复后会沿用之前的设置。",
+    "guide": "如何观察桥上的光",
+    "move": "把按距离排序改成“{late}”，再将石柱移到 {positive}。试试“{overlay}”，看看哪些光透了出来。将相机转到 210°，把石柱移到 {negative}，从另一侧观察。",
+    "cut": "让两群萤火虫一起下降。每个光点都是一个发光的圆盘，现在有些圆盘穿过了玻璃面。比较“{center}”和“{clip}”，找出亮度沿一条直线变化的光点。",
+    "model": "数值来自另一套 320 × 180 的光线模型。每个光点覆盖的每个像素都算一个样本，重叠的光和微弱的边缘也计算在内。光太暗、太亮或穿透石柱时，这个样本就算错误。",
+    "rangeHigh": "玻璃让浮在上方的光也变暗了。试试“{late}”，再移动石柱挡住光点。",
+    "rangeLow": "每一群只用一个距离排序。玻璃下方的部分要在画玻璃之前绘制，上方的部分要在画玻璃之后绘制。",
+    "lateHigh": "先画玻璃，再画光点。移动石柱，看看它是否还能挡住光点。",
+    "lateLow": "玻璃下方的光以原来的亮度透了出来。请与分割后的结果比较。",
+    "overlayOff": "绘制光点时跳过了不透明物体的深度测试。试试把相机转到 30°，将石柱移到 {positive}。",
+    "overlayOn": "绘制光点时跳过了不透明物体的深度测试。现在有些光穿透了石柱。",
+    "writeHigh": "玻璃也会写入深度。让两群萤火虫下降，看看哪些光被挡住了。",
+    "writeLow": "玻璃完全挡住了下方的光。原本应该有 12% 的光透过来。",
+    "centerHigh": "每个圆盘都只在玻璃的一侧。试试让两群萤火虫一起下降。",
+    "centerLow": "只看中心会把整个圆盘划到玻璃的同一侧，光晕却可能延伸到另一侧。",
+    "clipHigh": "光点的各部分按其在玻璃上方还是下方分别绘制。石柱背后的光仍然会被挡住。",
+    "clipLow": "先画玻璃下方的部分。玻璃让其中 12% 的光透过来。最后画上方的部分。"
+  },
+  "fr": {
+    "title": "Le pont des lucioles",
+    "study": "Étude F15",
+    "language": "Langue",
+    "intro": "Rendez son éclat à l’essaim lointain. La borne en pierre doit toujours masquer les lumières derrière elle.",
+    "wrong": "erreurs",
+    "covered": "derrière la borne",
+    "samples": "échantillons",
+    "scale": "Lancer de rayons · 320 × 180",
+    "order": "Ordre de rendu",
+    "range": "Trier par distance",
+    "late": "Dessiner le verre en premier",
+    "overlay": "Ignorer la borne",
+    "write": "Écrire la profondeur du verre",
+    "center": "Prendre le centre de chaque lumière",
+    "clip": "Découper au niveau du verre",
+    "compare": "Voir la découpe",
+    "back": "Revenir à « {name} »",
+    "camera": "Caméra",
+    "stone": "Borne",
+    "lower": "Abaisser les deux essaims de {drop}",
+    "reset": "Réinitialiser",
+    "angleText": "{value} degrés",
+    "postText": "{value} mètres",
+    "sceneHigh": "Deux essaims aux reflets ambrés flottent au-dessus d’un pont en verre. Angle de vue de {angle}. Borne à {post}.",
+    "sceneLow": "Deux essaims aux reflets ambrés traversent la surface d’un pont en verre. Angle de vue de {angle}. Borne à {post}.",
+    "poster": "Deux essaims lumineux et une borne en pierre gravée sur un pont en dalles de verre couleur jade, entouré de carpes koï et de fleurs de lotus.",
+    "unavailable": "Sur cette image fixe, le verre a été dessiné en premier. Les deux essaims sont visibles. La vue interactive nécessite WebGL 2, indisponible ici.",
+    "lost": "Le rendu a été interrompu. Cette image fixe montre le verre dessiné en premier. Si le rendu reprend, vous retrouverez vos réglages.",
+    "guide": "Comment observer le passage",
+    "move": "Passez du tri par distance à « {late} ». Déplacez la borne à {positive}. Essayez « {overlay} » pour repérer les lumières qui passent au travers. Réglez la caméra sur 210° et la borne sur {negative} pour voir l’autre côté.",
+    "cut": "Abaissez les deux essaims. Chaque lumière est un disque lumineux. Certains disques traversent maintenant le verre. Comparez « {center} » et « {clip} ». Cherchez une lumière coupée par une ligne droite.",
+    "model": "Les chiffres proviennent d’un modèle distinct de lancer de rayons en 320 × 180. Il compte un échantillon par lumière et par pixel couvert, même en cas de chevauchement ou de lueur très faible au bord. Une lumière trop faible, trop vive ou visible à travers la pierre constitue une erreur.",
+    "rangeHigh": "Le verre atténue les lumières qui flottent au-dessus. Essayez « {late} », puis faites passer la borne devant les lumières.",
+    "rangeLow": "Une seule distance est attribuée à chaque essaim. Les parties situées de part et d’autre du verre exigent des ordres de rendu inverses.",
+    "lateHigh": "Le verre est dessiné avant les lumières. Déplacez la borne pour vérifier qu’elle les masque toujours.",
+    "lateLow": "Les lumières sous le verre brillent de tout leur éclat à travers lui. Comparez avec la découpe.",
+    "overlayOff": "Les lumières échappent au test de profondeur des objets opaques. Essayez la caméra à 30° et la borne à {positive}.",
+    "overlayOn": "Les lumières échappent au test de profondeur des objets opaques. Certaines traversent maintenant la pierre.",
+    "writeHigh": "Le verre écrit aussi sa profondeur. Abaissez les essaims pour voir ce qu’il masque.",
+    "writeLow": "Le verre bloque toute la lumière venant du dessous. Il devrait en laisser passer 12 %.",
+    "centerHigh": "Chaque disque reste d’un seul côté du verre. Essayez d’abaisser les deux essaims.",
+    "centerLow": "Le centre détermine de quel côté placer le disque entier. Son halo peut s’étendre de l’autre côté du verre.",
+    "clipHigh": "Chaque point lumineux est dessiné du bon côté du verre. La borne masque toujours ce qui se trouve derrière elle.",
+    "clipLow": "On dessine d’abord la partie sous le verre. Le verre laisse passer 12 % de cette lumière. On dessine ensuite la partie au-dessus."
+  },
+  "de": {
+    "title": "Steg der Glühwürmchen",
+    "study": "Studie F15",
+    "language": "Sprache",
+    "intro": "Lass den fernen Schwarm wieder leuchten. Der Stein soll das Licht dahinter weiterhin verdecken.",
+    "wrong": "Fehler",
+    "covered": "hinter dem Stein",
+    "samples": "Stichproben",
+    "scale": "Strahlenmodell · 320 × 180",
+    "order": "Reihenfolge beim Zeichnen",
+    "range": "Nach Abstand sortieren",
+    "late": "Glas zuerst zeichnen",
+    "overlay": "Stein ignorieren",
+    "write": "Glastiefe schreiben",
+    "center": "Je Licht den Mittelpunkt prüfen",
+    "clip": "An der Glasfläche teilen",
+    "compare": "Teilung anzeigen",
+    "back": "Zurück zu „{name}“",
+    "camera": "Kamera",
+    "stone": "Stein",
+    "lower": "Beide Schwärme um {drop} senken",
+    "reset": "Zurücksetzen",
+    "angleText": "{value} Grad",
+    "postText": "{value} Meter",
+    "sceneHigh": "Zwei bernsteinfarben leuchtende Schwärme schweben über einem Glassteg. Blickwinkel {angle}. Stein bei {post}.",
+    "sceneLow": "Zwei bernsteinfarben leuchtende Schwärme durchqueren die Oberfläche eines Glasstegs. Blickwinkel {angle}. Stein bei {post}.",
+    "poster": "Zwei leuchtende Schwärme und ein verzierter Steinpfeiler auf einem Steg aus jadegrünen Glasplatten. Koi und Lotusblüten umgeben den Steg.",
+    "unavailable": "Das Standbild zeigt beide Schwärme mit zuerst gezeichnetem Glas. Die interaktive Ansicht braucht WebGL 2. Das steht hier nicht zur Verfügung.",
+    "lost": "Die Grafikausgabe wurde unterbrochen. Das Standbild zeigt das zuerst gezeichnete Glas. Wenn die Ausgabe wieder möglich ist, gelten deine bisherigen Einstellungen.",
+    "guide": "So vergleichst du die Ansichten",
+    "move": "Wechsle von der Sortierung nach Abstand zu „{late}“. Schiebe den Stein auf {positive}. Mit „{overlay}“ siehst du, welches Licht durchdringt. Stelle die Kamera auf 210° und den Stein auf {negative}, um die Gegenseite zu prüfen.",
+    "cut": "Senke beide Schwärme ab. Jedes Licht ist eine leuchtende Scheibe. Einige Scheiben schneiden jetzt das Glas. Vergleiche „{center}“ und „{clip}“. Suche nach einem Licht, das von einer geraden Linie geteilt wird.",
+    "model": "Die Zahlen stammen aus einem eigenen Strahlenmodell mit 320 × 180 Pixeln. Jedes Licht zählt pro bedecktem Pixel einmal. Überlagerungen und schwach leuchtende Ränder zählen mit. Eine Stichprobe ist fehlerhaft, wenn das Licht zu dunkel, zu hell oder durch den Stein sichtbar ist.",
+    "rangeHigh": "Das Glas dämpft Licht, das darüber schwebt. Probiere „{late}“ aus und schiebe den Stein vor die Lichter.",
+    "rangeLow": "Jeder Schwarm hat nur einen Abstand. Der Teil unter dem Glas muss vor dem Glas gezeichnet werden, der Teil darüber danach.",
+    "lateHigh": "Das Glas wird vor den Lichtern gezeichnet. Verschiebe den Stein, um zu prüfen, ob er sie noch verdeckt.",
+    "lateLow": "Die Lichter unter dem Glas scheinen in voller Stärke hindurch. Vergleiche das mit der geteilten Ansicht.",
+    "overlayOff": "Die Lichter umgehen den Tiefentest für undurchsichtige Objekte. Probiere 30° für die Kamera und {positive} für den Stein.",
+    "overlayOn": "Die Lichter umgehen den Tiefentest für undurchsichtige Objekte. Einige scheinen jetzt durch den Stein.",
+    "writeHigh": "Das Glas schreibt jetzt auch seinen Tiefenwert. Senke die Schwärme ab, um zu sehen, was es verdeckt.",
+    "writeLow": "Das Glas blockiert das Licht darunter vollständig. Es sollte 12 % davon durchlassen.",
+    "centerHigh": "Jede Scheibe liegt ganz auf einer Seite des Glases. Senke beide Schwärme ab.",
+    "centerLow": "Der Mittelpunkt legt die Seite für die ganze Scheibe fest. Der Lichtschein kann bis auf die andere Seite des Glases reichen.",
+    "clipHigh": "Jeder Lichtpunkt wird auf seiner Seite des Glases gezeichnet. Was hinter dem Stein liegt, bleibt verdeckt.",
+    "clipLow": "Zuerst wird der Teil unter dem Glas gezeichnet. Das Glas lässt 12 % dieses Lichts durch. Der obere Teil kommt zuletzt."
+  },
+  "pt-BR": {
+    "title": "Ponte dos vaga-lumes",
+    "study": "Estudo F15",
+    "language": "Idioma",
+    "intro": "Faça o enxame distante voltar a brilhar. A coluna de pedra ainda deve esconder a luz atrás dela.",
+    "wrong": "erros",
+    "covered": "atrás da coluna",
+    "samples": "amostras",
+    "scale": "Modelo de raios · 320 × 180",
+    "order": "Ordem de desenho",
+    "range": "Ordenar por distância",
+    "late": "Desenhar o vidro primeiro",
+    "overlay": "Ignorar a coluna",
+    "write": "Gravar a profundidade do vidro",
+    "center": "Usar o centro de cada luz",
+    "clip": "Dividir na superfície do vidro",
+    "compare": "Ver a divisão",
+    "back": "Voltar a “{name}”",
+    "camera": "Câmera",
+    "stone": "Coluna",
+    "lower": "Baixar os dois enxames em {drop}",
+    "reset": "Redefinir",
+    "angleText": "{value} graus",
+    "postText": "{value} metros",
+    "sceneHigh": "Dois enxames com brilho âmbar flutuam sobre uma ponte de vidro. Ângulo de visão de {angle}. Coluna a {post}.",
+    "sceneLow": "Dois enxames com brilho âmbar atravessam a superfície de uma ponte de vidro. Ângulo de visão de {angle}. Coluna a {post}.",
+    "poster": "Dois enxames brilhantes e uma coluna de pedra entalhada sobre uma ponte de placas de vidro verde-jade, cercada por carpas e flores de lótus.",
+    "unavailable": "Nesta imagem estática, o vidro foi desenhado primeiro e os dois enxames estão visíveis. A versão interativa precisa de WebGL 2, indisponível aqui.",
+    "lost": "A renderização foi interrompida. Nesta imagem estática, o vidro foi desenhado primeiro. Se a renderização voltar, seus ajustes serão mantidos.",
+    "guide": "Como observar a travessia",
+    "move": "Troque a ordenação por distância por “{late}”. Mova a coluna até {positive}. Teste “{overlay}” para ver quais luzes atravessam a pedra. Ajuste a câmera para 210° e a coluna para {negative} para observar o outro lado.",
+    "cut": "Baixe os dois enxames. Cada luz é um disco luminoso. Alguns discos agora atravessam o vidro. Compare “{center}” com “{clip}”. Procure uma luz cortada por uma linha reta.",
+    "model": "Os números vêm de um modelo de raios separado, com 320 × 180 pixels. Ele conta uma amostra por luz em cada pixel coberto, incluindo as sobreposições e as bordas tênues. A amostra está errada quando a luz fica fraca ou forte demais ou aparece através da pedra.",
+    "rangeHigh": "O vidro escurece as luzes que flutuam acima dele. Teste “{late}” e mova a coluna na frente das luzes.",
+    "rangeLow": "Cada enxame recebe uma única distância. As partes acima e abaixo do vidro exigem ordens opostas em relação a ele.",
+    "lateHigh": "O vidro é desenhado antes das luzes. Mova a coluna para conferir se ela ainda as esconde.",
+    "lateLow": "As luzes sob o vidro passam por ele com toda a intensidade. Compare com a divisão.",
+    "overlayOff": "As luzes ignoram o teste de profundidade dos objetos opacos. Teste a câmera a 30° e a coluna a {positive}.",
+    "overlayOn": "As luzes ignoram o teste de profundidade dos objetos opacos. Algumas agora aparecem através da pedra.",
+    "writeHigh": "O vidro também grava sua profundidade. Baixe os enxames para ver o que ele bloqueia.",
+    "writeLow": "O vidro bloqueia toda a luz que vem de baixo. Deveria deixar passar 12% dela.",
+    "centerHigh": "Cada disco fica de um só lado do vidro. Experimente baixar os dois enxames.",
+    "centerLow": "O centro coloca o disco inteiro de um só lado. O brilho pode se estender até o outro lado do vidro.",
+    "clipHigh": "Cada ponto de luz é desenhado do seu lado do vidro. A coluna continua escondendo o que está atrás dela.",
+    "clipLow": "A parte sob o vidro é desenhada primeiro. O vidro deixa passar 12% dessa luz. A parte de cima é desenhada por último."
+  },
+  "es": {
+    "title": "El puente de las luciérnagas",
+    "study": "Estudio F15",
+    "language": "Idioma",
+    "intro": "Devuelve el brillo al enjambre lejano. El pilar de piedra debe seguir ocultando las luces que hay detrás.",
+    "wrong": "errores",
+    "covered": "tras el pilar",
+    "samples": "muestras",
+    "scale": "Modelo de rayos · 320 × 180",
+    "order": "Orden de dibujo",
+    "range": "Ordenar por distancia",
+    "late": "Dibujar el vidrio primero",
+    "overlay": "Ignorar el pilar",
+    "write": "Escribir la profundidad del vidrio",
+    "center": "Usar el centro de cada luz",
+    "clip": "Dividir en el plano del vidrio",
+    "compare": "Ver la división",
+    "back": "Volver a «{name}»",
+    "camera": "Cámara",
+    "stone": "Pilar",
+    "lower": "Bajar ambos enjambres {drop}",
+    "reset": "Restablecer",
+    "angleText": "{value} grados",
+    "postText": "{value} metros",
+    "sceneHigh": "Dos enjambres de color ámbar flotan sobre un puente de vidrio. Ángulo de visión de {angle}. Pilar a {post}.",
+    "sceneLow": "Dos enjambres de color ámbar atraviesan la superficie de un puente de vidrio. Ángulo de visión de {angle}. Pilar a {post}.",
+    "poster": "Dos enjambres luminosos y un pilar de piedra tallada sobre un puente de placas de vidrio verde jade, rodeado de carpas koi y flores de loto.",
+    "unavailable": "En esta imagen fija, el vidrio se dibujó primero y se ven los dos enjambres. La vista interactiva requiere WebGL 2, que aquí no está disponible.",
+    "lost": "Se ha interrumpido el renderizado. En esta imagen fija, el vidrio se dibujó primero. Si se recupera el renderizado, se conservarán tus ajustes.",
+    "guide": "Cómo observar el paso",
+    "move": "Cambia la ordenación por distancia a «{late}». Desplaza el pilar hasta {positive}. Prueba «{overlay}» para ver qué luces atraviesan la piedra. Gira la cámara a 210° y mueve el pilar a {negative} para comprobar la vista desde el otro lado.",
+    "cut": "Baja ambos enjambres. Cada luz es un disco luminoso. Algunos discos atraviesan ahora el vidrio. Compara «{center}» con «{clip}». Busca una luz cortada por una línea recta.",
+    "model": "Las cifras proceden de un modelo de rayos independiente de 320 × 180 píxeles. Cuenta una muestra por luz en cada píxel cubierto, incluidas las zonas superpuestas y los bordes tenues. Una muestra es errónea si la luz es demasiado débil o intensa, o si se ve a través de la piedra.",
+    "rangeHigh": "El vidrio atenúa las luces que flotan sobre él. Prueba «{late}» y mueve el pilar por delante de ellas.",
+    "rangeLow": "Cada enjambre recibe una sola distancia. Las partes de arriba y de abajo necesitan órdenes de dibujo opuestos con respecto al vidrio.",
+    "lateHigh": "El vidrio se dibuja antes que las luces. Mueve el pilar para ver si todavía las oculta.",
+    "lateLow": "Las luces bajo el vidrio brillan a plena intensidad a través de él. Compara el resultado con la división.",
+    "overlayOff": "Las luces omiten la prueba de profundidad de los objetos opacos. Prueba la cámara a 30° y el pilar a {positive}.",
+    "overlayOn": "Las luces omiten la prueba de profundidad de los objetos opacos. Algunas se ven ahora a través de la piedra.",
+    "writeHigh": "El vidrio también escribe su profundidad. Baja los enjambres para ver qué oculta.",
+    "writeLow": "El vidrio bloquea toda la luz que viene de abajo. Debería dejar pasar un 12 %.",
+    "centerHigh": "Cada disco queda a un solo lado del vidrio. Prueba a bajar ambos enjambres.",
+    "centerLow": "El centro sitúa el disco entero a un lado del vidrio. El resplandor puede llegar hasta el otro lado.",
+    "clipHigh": "Cada punto de luz se dibuja en el lado del vidrio que le corresponde. El pilar sigue ocultando lo que hay detrás.",
+    "clipLow": "Primero se dibuja la parte situada bajo el vidrio. El vidrio deja pasar el 12 % de esa luz. La parte de arriba se dibuja al final."
+  }
+}
+  </script>
 </body>
 </html>

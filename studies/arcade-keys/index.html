@@ -1,0 +1,2093 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Beacon Run</title>
+<link rel="icon" href="data:,">
+<!-- Original illustration and writing CC BY 4.0. Code MIT. Realism Lab contributors, 2026. -->
+<style>
+:root {
+  --ink: #09272e;
+  --deep: #061e24;
+  --sea: #113c43;
+  --line: #47716b;
+  --mint: #bee2d7;
+  --paper: #fff1ce;
+  --sun: #ffbf4e;
+  --orange: #ff8f61;
+  --beam: #8dfde3;
+  --body: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif;
+  --type: "Lucida Console", Consolas, monospace;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0; min-height: 100vh;
+  background: radial-gradient(ellipse at 25% 0%, #16484c, transparent 65%), var(--deep);
+  color: var(--paper); font: 1rem/1.48 var(--body);
+  overflow-wrap: anywhere;
+}
+main { width: min(74rem, 94%); margin: 0 auto; padding: clamp(18px,4vw,58px) 0 28px; container-type:inline-size }
+main { display:grid; grid-template-columns:minmax(0,1fr) auto }
+main > * { grid-column:1/-1; min-width:0 }
+h1,h2,p,figure,ol { margin: 0 }
+button,select,input { font: inherit; color: inherit; min-width: 0; max-width: 100% }
+button,summary,select,label[for],label.option { cursor: pointer }
+button,select,input[type=text],summary { min-height: 48px }
+button { background: none; border: 1px solid var(--line); border-radius: 6px; padding: .52em .84em; overflow-wrap: anywhere }
+button:active { box-shadow: inset 0 3px 0 #0004 }
+:focus { outline: 3px solid var(--beam); outline-offset: 3px }
+:where(button,input,summary,select) { scroll-margin: 12px }
+@media (hover:hover) {
+  button:hover,summary:hover { color: #fff; border-color: var(--mint) }
+  .command:hover { text-decoration: underline; text-underline-offset: .17em }
+}
+.top {
+  display: flex; align-items: center; gap: min(2.3vw,25px);
+  margin: 0 4px clamp(14px,2.5vw,30px);
+  grid-area:1/1/2/2;
+}
+.top > div { min-width:0 }
+.languages {
+  grid-area:1/2/2/3; display:flex; align-items:center; justify-self:end;
+  max-width:100%; align-self:center; gap:10px; font-size:.93rem;
+  margin: 0 0 clamp(14px,2.5vw,30px); padding-inline-start:1rem;
+}
+.languages > svg { color:var(--mint); width:22px; flex-shrink:0 }
+#locale { width: auto; min-width:0; margin:0; padding-inline:.4em; border-color:#789b90 }
+#localeReturn { padding:0; min-width:46px; display:grid; place-items:center; color:var(--mint) }
+#localeReturn svg { width:22px }
+.stamp { width: clamp(40px,8vw,100px); flex-shrink: 0; color: var(--sun) }
+.eyebrow, .plate, .caption, .tag, .stitch, label[for=letter] {
+  font: bold .81rem/1.4 var(--type); letter-spacing: .1em; text-transform: uppercase;
+}
+.eyebrow { color: var(--mint); letter-spacing: .2em }
+h1 {
+  color: var(--paper); font: 900 italic clamp(2.2rem,6.6vw,5.3rem)/1.09 Georgia,serif;
+  letter-spacing: -.055em; text-shadow: 0 .045em #a8422c;
+}
+:lang(ko) h1,:lang(ja) h1,:lang(zh) h1 {
+  letter-spacing: -.025em; line-height:1.22; font-style:normal; word-break:keep-all;
+}
+:lang(ko) body { word-break:keep-all }
+:lang(fr) h1,:lang(es) h1,:lang(pt) h1,:lang(de) h1 { font-size:clamp(2.1rem,5.4vw,4.4rem) }
+.rays {
+  flex: 1; height: 26px; min-width: 0; transform: skew(-27deg);
+  background: linear-gradient(to bottom,var(--sun) 0 20%,transparent 20% 40%, var(--orange) 40% 62%,transparent 62% 80%, #da5946 80%);
+}
+.tag { color: var(--sun); max-width: 14em; text-align: end }
+.cabinet {
+  border: 1px solid #74978b; padding: clamp(9px,1.5vw,18px);
+  border-radius: 16px; background: #0d3239;
+  box-shadow: 0 3px 0 #040e114d, inset 0 3px 0 #ffffff16, 0 14px 28px #03101242;
+  display: grid; grid-template-columns: minmax(0,1.97fr) minmax(18.4rem,1fr);
+  gap: clamp(14px,2vw,30px); align-items: start;
+}
+figure { min-width: 0 }
+.glass {
+  overflow: hidden; background: #071b24; border: 6px solid #071b24;
+  outline: 1px solid #527b78; border-radius: 7px;
+}
+canvas { width: 100%; height: auto; display: block; aspect-ratio: 5 / 3; border-radius: 3px }
+figcaption {
+  min-height: 3rem; display: flex; align-items: center; justify-content: space-between;
+  gap: .6em; margin: 12px 0 0; flex-wrap: wrap;
+}
+#location { flex: 1 1 10em; text-align: center; font-weight: bold; color: var(--mint) }
+#location span { display: block }
+#location strong { color: var(--paper) }
+.nudge {
+  flex: 1 1 4em; max-width: 10em; background: #173f44;
+  border: 1px solid #769d92; color: var(--paper); font-weight: bold; padding-inline: .5em;
+}
+.nudge span { display: inline-block }
+.nudge .arrow { color: var(--sun); margin: 0 .2em }
+.console { padding: 6px 7px 6px 0; min-width: 0 }
+.plate { display:flex; align-items:center; gap: 12px; color: var(--orange) }
+.plate::after {
+  content:""; flex:1; min-width:8px; height:10px;
+  background: repeating-linear-gradient(-55deg, #3a625f 0 3px, transparent 3px 7px)
+}
+h2 { margin: .25em 0 .24em; font: bold 1.83rem/1.18 Georgia,serif; letter-spacing: -.02em }
+#objective { color: var(--mint); margin: .35em 0 1em; max-width: 42em }
+#choices { display: grid; gap: 12px; grid-template-columns: minmax(0,1fr) }
+.command {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  gap: .55em; text-align: left; min-height: 56px; line-height: 1.25;
+  background: var(--deep); color: var(--paper); border-color:#517c78;
+  font-weight:bold; box-shadow: 0 3px 0 #02161a; padding: .75em .82em;
+}
+.command::before { content: ""; box-sizing: border-box; flex: 0 0 .54em; height:.54em; border: 2px solid #8aafa6; transform: rotate(45deg) }
+.command span { flex:1 }
+.command.current { background: var(--sun); color: var(--ink); border-color:#ffda81 }
+.current::before { background: var(--ink); border-color: var(--ink) }
+.command kbd { flex-shrink: 0; font: bold .87em/1.2 var(--type); padding: .2em .35em; border: 1px solid currentColor; border-bottom-width: 3px; border-radius: 4px }
+#edit { margin-top: 1em }
+#edit p { color: var(--mint); margin-top: .22em; font-size: .96rem }
+#letter { width: 3em; padding: .35em .5em; text-transform: uppercase; text-align: center; font: bold 1rem var(--type); background: var(--deep); border: 1px solid var(--mint); border-radius: 4px }
+#save { font-weight: bold; border-color: var(--mint) }
+.pair { display: flex; flex-wrap: wrap; gap: .5em; margin: .55em 0 }
+#notice { margin-top: 1.14em; padding-top: .9em; border-top: 1px dashed var(--line); font-size: 1rem; color: var(--paper) }
+#notice strong { color: var(--sun) }
+#notice:empty { margin:0; padding:0; border:0 }
+.reading { margin: .7em 0 0; font: .84rem/1.5 var(--type); color: var(--mint) }
+#labFlag { border-inline-start: 4px solid var(--orange); padding-inline-start: .7em; color: var(--orange); margin-top: 1em; font-weight: bold }
+.legend { display: flex; flex-wrap: wrap; column-gap: 1.5em; row-gap: .25em; padding: 18px 6px 16px; color: var(--mint); font-size: .95rem }
+.legend span { display: inline-block }
+.legend b { color: var(--paper) }
+.tools { display:grid; gap: 18px; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start }
+details { border-block: 1px solid var(--line); min-width: 0 }
+summary { padding: .8em 3px; font-weight: bold; color: var(--paper) }
+summary::marker { color: var(--sun) }
+.pad { padding: 4px 4px 1.16em; color: var(--mint) }
+.pad p+p,.pad ol { margin-top: .65em }
+.pad ol { padding: 0 0 0 1.5em }
+.pad li+li { margin-top: .58em }
+.pad strong { color: var(--paper) }
+.option { display: flex; align-items: center; gap: .75em; margin: .94em 0 .45em; color: var(--paper); min-height: 44px }
+input[type=checkbox] { width: 1.28em; height: 1.28em; flex-shrink: 0; accent-color: var(--sun); margin: 0 }
+select { display: block; width:100%; color: var(--paper); background: var(--ink); border: 1px solid var(--line); border-radius: 4px; margin-top: .25em; padding: .45em .25em }
+#resume,#clear { margin-block: 1em .2em; margin-inline-end: .55em; color: var(--paper) }
+#trace { margin: 1em 0 0; font: .87rem/1.5 var(--type); color: var(--mint); padding-inline-start: 2em }
+#trace li:first-child { color: var(--paper) }
+.caption { color: var(--orange); margin-top: 1.4em }
+#focusLine { font: .9rem/1.5 var(--type); margin-top: .7em }
+footer { margin-top: 1.7em; font: .8rem/1.6 var(--type); color: #a6c5bc }
+@container (max-width: 64rem) {
+  .tag { display:none }
+}
+@container (max-width: 46rem) {
+  .top { grid-area:1/1/2/3 }
+  .languages { grid-area:2/1/3/3; padding-inline-start:0 }
+  .cabinet, .tools { grid-template-columns: minmax(0,1fr) }
+  .console { padding: 0 6px 4px }
+  .rays,.tag { display:none }
+  .top { margin-inline: 0 }
+  .legend { display:grid }
+  .tools { gap: 0 }
+  details+details { border-top: 0 }
+  figcaption { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
+  #location { grid-area: 1/1/2/3 }
+  .nudge { max-width: none }
+  #left { grid-row: 2 }
+  #right { grid-row: 2 }
+}
+@container (max-width: 16rem) {
+  figcaption { grid-template-columns:minmax(0,1fr) }
+  #location { grid-column:1 }
+  #right { grid-row:3 }
+  .command { padding-inline:.5em; gap:.36em }
+  .command span { min-width:0; hyphens:auto }
+  .eyebrow,.plate,.caption { letter-spacing:.045em }
+  .languages { width:100%; justify-content:end }
+  #locale { flex:1 }
+  :lang(ja) h1,:lang(zh) h1 { word-break:normal }
+}
+@media (max-width: 360px) {
+  .top { align-items: flex-start }
+  .stamp { margin-top: 5px }
+  .nudge { padding-inline: .15em }
+  .arrow { display: none !important }
+}
+@media (forced-colors:active) {
+  .command.current { border: 3px solid Highlight }
+  .command::before { border-color: ButtonText }
+  .command.current::before { background-color: Highlight; forced-color-adjust: none }
+  :focus { outline-color: Highlight }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <svg class="stamp" viewBox="0 0 90 90" aria-hidden="true">
+      <circle cx="45" cy="45" r="42" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path fill="currentColor" d="M43 9v7L32 23h26l-11-7V9zM34 25v10h22V25zm-5 12v4h5l-4 25h30l-4-25h5v-4zM11 22l21 6v4l-23 8zm68 0-21 6v4l23 8z"/>
+      <path fill="#11363c" d="M35 44h21v6l-23 6zM41 66v-6a4 4 0 0 1 8 0v6z"/>
+      <path fill="none" stroke="currentColor" stroke-width="3" d="M14 61q7-5 14 0m34 0q7-5 14 0M21 69q6-4 12 0t12 0 12 0 12 0M31 76q6-4 12 0t12 0"/>
+    </svg>
+    <div><p class="eyebrow" data-msg="brand"></p><h1 data-msg="title"></h1></div>
+    <div class="rays" aria-hidden="true"></div><p class="tag" data-msg="tag"></p>
+  </header>
+  <section class="cabinet" id="game" aria-labelledby="layer">
+    <figure>
+      <div class="glass"><canvas id="bay" width="1200" height="720" role="img"></canvas></div>
+      <figcaption>
+        <button id="left" class="nudge" type="button"><span class="arrow" aria-hidden="true">◀</span> <span data-msg="left"></span></button>
+        <div id="location"><strong id="lane"></strong><span id="aim"></span></div>
+        <button id="right" class="nudge" type="button"><span data-msg="right"></span> <span class="arrow" aria-hidden="true">▶</span></button>
+      </figcaption>
+    </figure>
+    <section class="console" aria-labelledby="layer">
+      <p class="plate" id="plate"></p>
+      <h2 id="layer"></h2>
+      <p id="objective"></p>
+      <div id="choices"></div>
+      <div id="edit" hidden>
+        <label for="letter" data-msg="letter"></label>
+        <div class="pair">
+          <input id="letter" type="text" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="rules">
+          <button id="save" type="button" data-msg="save"></button>
+        </div>
+        <p id="rules" data-msg="rules"></p>
+      </div>
+      <p role="status" aria-atomic="true" id="notice"></p>
+      <p class="reading" id="count"></p>
+    </section>
+  </section>
+  <p id="labFlag" hidden></p>
+  <div class="legend">
+    <span><b data-msg="ws"></b> <span data-msg="nav"></span></span>
+    <span><b data-msg="ad"></b> <span data-msg="steer"></span></span>
+    <span><b data-msg="ok"></b> <span data-msg="choose"></span></span>
+    <span><b data-msg="cancel"></b> <span data-msg="return"></span></span>
+  </div>
+  <div class="tools">
+    <details id="help"><summary data-msg="how"></summary><div class="pad">
+      <p data-msg="how1"></p><p data-msg="how2"></p><p data-msg="pad"></p><p id="padState"></p>
+    </div></details>
+    <details id="lab"><summary data-msg="compare"></summary><div class="pad">
+      <p data-msg="compareIntro"></p>
+      <ol><li data-msg="route1"></li><li data-msg="route2"></li></ol>
+      <label class="option"><input type="checkbox" id="factory"><span data-msg="factory"></span></label>
+      <label for="gap" data-msg="gap"></label>
+      <select id="gap">
+        <option value="keep" data-msg="keep"></option>
+        <option value="drop" data-msg="drop"></option>
+        <option value="first" data-msg="first"></option>
+      </select>
+      <button id="resume" type="button" data-msg="resume"></button>
+      <button id="clear" type="button" data-msg="reset"></button>
+      <p class="caption" data-msg="recent"></p><p id="focusLine"></p>
+      <ol id="trace" reversed></ol>
+    </div></details>
+  </div>
+  <div class="languages">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M3 8h18M3 16h18"/>
+    </svg>
+    <select id="locale">
+      <option value="en" lang="en">English</option>
+      <option value="ko" lang="ko">한국어</option>
+      <option value="ja" lang="ja">日本語</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="pt-BR" lang="pt-BR">Português</option>
+      <option value="es" lang="es">Español</option>
+    </select>
+    <button type="button" id="localeReturn">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20 5v7a3 3 0 0 1-3 3H4m6-6-6 6 6 6"/>
+      </svg>
+    </button>
+  </div>
+  <footer data-msg="credit"></footer>
+</main>
+<noscript>
+  <p lang="en">Enable JavaScript to play Beacon Run.</p>
+  <p lang="ko">‘뱃길을 밝혀라’를 플레이하려면 자바스크립트를 켜세요.</p>
+  <p lang="ja">「灯りの航路」を遊ぶには JavaScript を有効にしてください。</p>
+  <p lang="zh-Hant">請啟用 JavaScript 來玩《點亮航標》。</p>
+  <p lang="zh-Hans">请启用 JavaScript 来玩《点亮航标》。</p>
+  <p lang="fr">Activez JavaScript pour jouer aux Feux du port.</p>
+  <p lang="de">Aktiviere JavaScript, um Licht im Hafen zu spielen.</p>
+  <p lang="pt-BR">Ative o JavaScript para jogar Luzes do porto.</p>
+  <p lang="es">Activa JavaScript para jugar a Luces del puerto.</p>
+</noscript>
+<script id="words" type="application/json">
+{
+  "en": {
+    "title": "Beacon Run",
+    "brand": "Pier arcade",
+    "tag": "A Realism Lab study",
+    "left": "Left",
+    "right": "Right",
+    "letter": "Custom letter",
+    "save": "Set key",
+    "rules": "Use A–Z except A, D, E and Q. The key follows the typed letter.",
+    "ws": "↑ ↓",
+    "nav": "Browse",
+    "ad": "A D / ← →",
+    "steer": "Steer",
+    "ok": "E / Enter",
+    "choose": "Choose",
+    "cancel": "Q / Esc",
+    "return": "Back",
+    "how": "How to play",
+    "compare": "Compare inputs",
+    "how1": "Click a button or Tab into the game. Move one lane per press. Launch when the boat sits below the yellow diamond. Light three beacons. You can take each step separately.",
+    "how2": "On the pier, W and S also browse. Try Launch key, then Use C. Press W and E to play. The choice lasts until reload. A yellow row marks your place. The mint outline shows focus. Tab can always leave.",
+    "pad": "Use a standard gamepad. Press and release a button to connect. The D-pad steers and browses. The lower face button chooses and the right one goes back. Use Return to game if focus leaves.",
+    "padWaiting": "Waiting for a standard gamepad.",
+    "padReady": "Standard gamepad connected.",
+    "padBlocked": "Gamepad unavailable here. Keyboard and pointer controls still work.",
+    "padUnknown": "Unknown mapping. Use a standard gamepad.",
+    "compareIntro": "Try each route first with the defaults. Change one setting, return to the game and repeat. Reload for a fresh run.",
+    "route1": "Set Launch to C. In the cabinet hold D, press C, then try K. Leave and repeat with A. Which key sent each flare?",
+    "route2": "Highlight the second row on the pier or in the call. Click the sea. Press Down and confirm once. Watch which row opens.",
+    "factory": "Cabinet reads K only",
+    "gap": "Clicking empty space",
+    "keep": "Keep focus",
+    "drop": "Allow blur",
+    "first": "Go to first",
+    "resume": "Return to game",
+    "reset": "Stop testing",
+    "recent": "Last eight actions",
+    "credit": "Realism Lab contributors · 2026 · Code MIT · Art and writing CC BY 4.0",
+    "harbor": "At the pier",
+    "harborGoal": "Step up to the cabinet or call the lighthouse keeper for a tip.",
+    "harborPlate": "Harbor menu",
+    "radio": "“Do you copy?”",
+    "radioGoal": "“The fog is coming in. What do you want to know?”",
+    "radioPlate": "Keeper on air",
+    "binding": "Launch key",
+    "bindingGoal": "You launch with {key}. Set another letter near your steering hand.",
+    "bindingPlate": "Cabinet controls",
+    "cabinet": "Send a flare",
+    "cabinetGoal": "Line up under the yellow diamond. Light three beacons.",
+    "cabinetPlate": "Arcade cabinet",
+    "won": "Safe passage",
+    "wonGoal": "All three beacons are lit. The fleet is home.",
+    "play": "Play cabinet",
+    "calibrate": "Launch key",
+    "call": "Call keeper",
+    "preset": "Use C",
+    "restore": "Use K",
+    "back": "Back to pier",
+    "radioAim": "Where do I aim?",
+    "radioKeys": "How do I steer?",
+    "radioEnd": "Over and out",
+    "launch": "Launch",
+    "leave": "Leave cabinet",
+    "newRound": "Play again",
+    "harborBoat": "Pier lane {lane} of 5",
+    "cabinetBoat": "Boat {lane} of 5",
+    "nextAim": "Target {lane} of 5",
+    "full": "All lit",
+    "total": "Lit {hits}/3 · Flares {shots}",
+    "start": "Tab in or choose a button to begin.",
+    "here": "Boat in lane {lane}.",
+    "aligned": "Boat in lane {lane}. Ready to launch.",
+    "moved": "Boat in lane {lane}. Aim for lane {aim}.",
+    "edge": "End of the channel. Boat in lane {lane}.",
+    "prompt": "Launch with {key} or choose Launch.",
+    "old": "{key} sent no flare.",
+    "saved": "Launch set to {key}.",
+    "letterError": "Choose one letter from A to Z.",
+    "conflict": "{key} already controls {action}. Try a different letter.",
+    "actorMove": "steering",
+    "actorConfirm": "confirmation",
+    "actorBack": "Back",
+    "tip1": "“Move below the diamond. Match the lane numbers.”",
+    "tip2": "“A and D move one lane. Tap Left or Right if you prefer.”",
+    "goodbye": "The keeper signs off.",
+    "returned": "Back at the pier. Boat in lane {lane}.",
+    "hit": "Flare {shot} lit lane {lane}. Next is {aim}.",
+    "miss": "Flare {shot} missed in lane {lane}. Aim for {aim}.",
+    "complete": "Flare {shot} lit the last beacon.",
+    "again": "New round. Aim for lane {aim}.",
+    "test": "Comparison active · {mode}",
+    "testK": "Factory K",
+    "both": "Factory K · {gap}",
+    "focus": "Game focus · {who}",
+    "none": "Outside",
+    "gapSeen": "Sea or gap",
+    "focusKept": "Kept {who}",
+    "focusLost": "Focus left the game",
+    "focusFirst": "Returned to the first row",
+    "traceLine": "{from} · {source} → {result}",
+    "traceHeld": "{from} · {source} with {held} held → {result}",
+    "traceLaunch": "Flare {shot} in lane {lane}",
+    "traceMove": "Lane {lane}",
+    "traceNo": "No launch",
+    "traceNav": "Focus on {who}",
+    "button": "Button",
+    "padBtn": "Gamepad",
+    "pointer": "Pointer",
+    "input": "Letter field",
+    "picture": "A fishing boat passes a red and ivory lighthouse at sunset. Lanes run left to right.",
+    "pictureGame": "A fishing boat in lane {lane}. The next signal is in lane {aim}. Lanes run left to right.",
+    "pictureWin": "Three lit beacons above a boat in lane {lane}.",
+    "outside": "Use Tab or Return to game to recover focus.",
+    "recovered": "Game controls are active again.",
+    "padLeft": "D-pad left",
+    "padRight": "D-pad right",
+    "coordinates": "Lane 1 is at the left. Lane 5 is at the right.",
+    "language": "Language",
+    "keyUp": "ArrowUp",
+    "keyDown": "ArrowDown",
+    "keyLeft": "ArrowLeft",
+    "keyRight": "ArrowRight",
+    "keyEnter": "Enter",
+    "keyEscape": "Escape"
+  },
+  "ko": {
+    "title": "뱃길을 밝혀라",
+    "brand": "부두 오락실",
+    "tag": "Realism Lab 연구",
+    "left": "왼쪽",
+    "right": "오른쪽",
+    "letter": "직접 입력",
+    "save": "키 지정",
+    "rules": "A, D, E, Q를 뺀 영문자 한 개를 입력하세요. 키보드 배열이 바뀌어도 지정한 글자를 사용합니다.",
+    "ws": "↑ ↓",
+    "nav": "메뉴 이동",
+    "ad": "A D / ← →",
+    "steer": "배 이동",
+    "ok": "E / Enter",
+    "choose": "선택",
+    "cancel": "Q / Esc",
+    "return": "뒤로",
+    "how": "게임 방법",
+    "compare": "입력 비교",
+    "how1": "버튼을 누르거나 Tab으로 게임에 들어오세요. 한 번 누르면 한 칸 이동합니다. 배가 노란 마름모 아래에 오면 신호탄을 쏘세요. 등불 세 개를 켜면 됩니다. 키를 하나씩 눌러도 됩니다.",
+    "how2": "부두에서는 W와 S로도 메뉴를 이동할 수 있어요. ‘발사 키’에서 ‘C 사용’을 고르고 W와 E를 차례로 누르세요. 설정은 새로고침할 때까지 유지됩니다. 노란색 줄은 선택 위치, 민트색 테두리는 포커스를 나타냅니다. 언제든 Tab으로 나갈 수 있어요.",
+    "pad": "표준 게임패드의 버튼을 눌렀다 놓으면 연결됩니다. 방향 패드로 배와 메뉴를 이동하세요. 오른쪽 버튼 묶음에서 아래쪽은 선택, 오른쪽은 뒤로입니다. 포커스가 벗어나면 ‘게임으로 돌아가기’를 누르세요.",
+    "padWaiting": "표준 게임패드를 기다리는 중입니다.",
+    "padReady": "표준 게임패드가 연결되었습니다.",
+    "padBlocked": "여기서는 게임패드를 사용할 수 없습니다. 키보드나 화면 버튼을 사용하세요.",
+    "padUnknown": "지원하지 않는 버튼 배열입니다. 표준 게임패드를 사용하세요.",
+    "compareIntro": "먼저 기본 설정으로 두 가지 경로를 시도하세요. 설정을 하나만 바꾸고 게임에 돌아가 반복해 보세요. 처음부터 하려면 새로고침하세요.",
+    "route1": "발사 키를 C로 정하세요. 게임기에서 D를 누른 채 C를 누르고 K도 눌러 보세요. 나갔다 돌아와서 A로 반복하세요. 어느 키가 신호탄을 쏘았나요?",
+    "route2": "부두나 무전 메뉴에서 둘째 줄을 선택하세요. 바다를 클릭한 뒤 아래쪽 키를 누르고 한 번만 확인하세요. 어느 항목이 실행되나요?",
+    "factory": "게임기는 K로만 발사",
+    "gap": "빈 곳을 클릭할 때",
+    "keep": "포커스 유지",
+    "drop": "포커스 해제",
+    "first": "첫째 줄로",
+    "resume": "게임으로 돌아가기",
+    "reset": "비교 끄기",
+    "recent": "최근 동작 8개",
+    "credit": "Realism Lab 기여자 · 2026 · 코드 MIT · 그림과 글 CC BY 4.0",
+    "harbor": "부두에서",
+    "harborGoal": "게임을 시작하거나 등대지기에게 무전으로 도움을 청하세요.",
+    "harborPlate": "항구 메뉴",
+    "radio": "“잘 들리나요?”",
+    "radioGoal": "“안개가 몰려오네요. 뭐가 궁금하세요?”",
+    "radioPlate": "등대지기와 무전",
+    "binding": "발사 키",
+    "bindingGoal": "지금은 {key} 키로 발사합니다. 배를 움직이는 손이 닿는 곳에 다른 키를 지정해 보세요.",
+    "bindingPlate": "게임기 조작",
+    "cabinet": "신호탄 발사",
+    "cabinetGoal": "노란 마름모 아래에 배를 맞추고 등불 세 개를 켜세요.",
+    "cabinetPlate": "오락실 게임기",
+    "won": "무사 귀항",
+    "wonGoal": "등불 세 개가 모두 켜졌습니다. 배들이 무사히 돌아왔어요.",
+    "play": "게임 시작",
+    "calibrate": "발사 키",
+    "call": "등대지기 호출",
+    "preset": "C 사용",
+    "restore": "K 사용",
+    "back": "부두로 돌아가기",
+    "radioAim": "어디를 겨누죠?",
+    "radioKeys": "배는 어떻게 움직이죠?",
+    "radioEnd": "무전 종료",
+    "launch": "발사",
+    "leave": "게임기 나가기",
+    "newRound": "다시 하기",
+    "harborBoat": "부두 {lane} / 5",
+    "cabinetBoat": "배 {lane} / 5",
+    "nextAim": "목표 {lane} / 5",
+    "full": "모두 켜짐",
+    "total": "등불 {hits}/3 · 신호탄 {shots}발",
+    "start": "Tab을 누르거나 버튼을 골라 시작하세요.",
+    "here": "배는 {lane}번 칸에 있습니다.",
+    "aligned": "배가 {lane}번 칸에 맞았어요. 발사하세요.",
+    "moved": "배는 {lane}번 칸에 있습니다. 목표는 {aim}번 칸입니다.",
+    "edge": "뱃길 끝입니다. 배는 {lane}번 칸에 있습니다.",
+    "prompt": "{key} 키나 ‘발사’ 버튼을 누르세요.",
+    "old": "{key} 키로는 신호탄이 나가지 않았습니다.",
+    "saved": "발사 키를 {key} 키로 지정했습니다.",
+    "letterError": "영문자 A부터 Z까지 중 한 글자를 고르세요.",
+    "conflict": "{key} 키는 이미 {action}에 쓰입니다. 다른 글자를 고르세요.",
+    "actorMove": "배 이동",
+    "actorConfirm": "선택",
+    "actorBack": "뒤로 가기",
+    "tip1": "“마름모 아래로 가세요. 배와 목표의 번호를 맞추면 돼요.”",
+    "tip2": "“A나 D로 한 칸씩 움직여요. 왼쪽이나 오른쪽 버튼을 눌러도 됩니다.”",
+    "goodbye": "등대지기가 무전을 마쳤습니다.",
+    "returned": "부두로 돌아왔습니다. 배는 {lane}번 칸에 있습니다.",
+    "hit": "{shot}번째 신호탄이 {lane}번 칸을 밝혔어요. 다음은 {aim}번입니다.",
+    "miss": "{shot}번째 신호탄이 {lane}번 칸에서 빗나갔어요. {aim}번을 겨누세요.",
+    "complete": "{shot}번째 신호탄이 마지막 등불을 켰습니다.",
+    "again": "새 게임입니다. {aim}번 칸을 겨누세요.",
+    "test": "비교 중 · {mode}",
+    "testK": "기본 키 K",
+    "both": "기본 키 K · {gap}",
+    "focus": "게임 포커스 · {who}",
+    "none": "게임 밖",
+    "gapSeen": "바다 또는 빈 곳",
+    "focusKept": "‘{who}’ 유지",
+    "focusLost": "게임에서 포커스가 벗어남",
+    "focusFirst": "첫째 줄로 돌아감",
+    "traceLine": "{from} · {source} → {result}",
+    "traceHeld": "{from} · {held} 누른 채 {source} → {result}",
+    "traceLaunch": "{lane}번 칸에 신호탄 {shot}발째",
+    "traceMove": "{lane}번 칸",
+    "traceNo": "발사 안 됨",
+    "traceNav": "‘{who}’에 포커스",
+    "button": "버튼",
+    "padBtn": "게임패드",
+    "pointer": "포인터",
+    "input": "글자 입력란",
+    "picture": "노을 진 바다에서 어선 한 척이 빨간색과 상아색 줄무늬 등대를 지납니다. 칸 번호는 왼쪽부터 시작합니다.",
+    "pictureGame": "어선은 {lane}번 칸, 다음 목표는 {aim}번 칸입니다. 왼쪽부터 번호를 셉니다.",
+    "pictureWin": "{lane}번 칸에 있는 배 위로 등불 세 개가 켜졌습니다.",
+    "outside": "Tab을 누르거나 ‘게임으로 돌아가기’를 선택해 포커스를 되찾으세요.",
+    "recovered": "다시 게임을 조작할 수 있습니다.",
+    "padLeft": "방향 패드 왼쪽",
+    "padRight": "방향 패드 오른쪽",
+    "coordinates": "왼쪽 끝은 1번, 오른쪽 끝은 5번 칸입니다.",
+    "language": "언어",
+    "keyUp": "위쪽 화살표",
+    "keyDown": "아래쪽 화살표",
+    "keyLeft": "왼쪽 화살표",
+    "keyRight": "오른쪽 화살표",
+    "keyEnter": "Enter",
+    "keyEscape": "Esc"
+  },
+  "ja": {
+    "title": "灯りの航路",
+    "brand": "波止場のゲームセンター",
+    "tag": "Realism Lab の研究",
+    "left": "左",
+    "right": "右",
+    "letter": "好きな文字",
+    "save": "キーを設定",
+    "rules": "A、D、E、Qを除く英字を1文字入力します。配列が変わっても指定した文字で操作します。",
+    "ws": "↑ ↓",
+    "nav": "項目を移動",
+    "ad": "A D / ← →",
+    "steer": "船を動かす",
+    "ok": "E / Enter",
+    "choose": "決定",
+    "cancel": "Q / Esc",
+    "return": "戻る",
+    "how": "遊び方",
+    "compare": "入力を比べる",
+    "how1": "ボタンを押すか、Tabでゲームに入ります。押すたびに船が1列移動します。黄色いひし形の真下に来たら信号弾を打ち上げ、3つの灯りをともしましょう。すべての操作を1つずつ行えます。",
+    "how2": "波止場ではWとSでも項目を移動できます。「発射キー」で「Cを使う」を選び、W、Eの順に押してみましょう。設定は再読み込みまで有効です。黄色の行は選択位置、ミント色の枠はフォーカスを表します。Tabでいつでも外に出られます。",
+    "pad": "標準のゲームパッドでボタンを押して離すと接続します。方向パッドで船や選択位置を動かします。右側のボタンのうち下で決定、右で戻ります。フォーカスが外れたら「ゲームに戻る」を選びます。",
+    "padWaiting": "標準のゲームパッドを待っています。",
+    "padReady": "標準のゲームパッドに接続しました。",
+    "padBlocked": "ここではゲームパッドを使えません。キーボードか画面のボタンを使ってください。",
+    "padUnknown": "未対応のボタン配列です。標準のゲームパッドを使ってください。",
+    "compareIntro": "まず初期設定で両方の手順を試します。設定を1つ変えてゲームに戻り、同じ操作を繰り返します。最初から試すには再読み込みしてください。",
+    "route1": "発射キーをCにします。ゲーム機でDを押したままC、次にKを押します。一度出てからもう一度入り、今度はAで試します。信号弾が出たのはどのキーですか？",
+    "route2": "波止場か無線のメニューで2行目に合わせます。海をクリックして下を押し、1回だけ決定します。どの項目が選ばれましたか？",
+    "factory": "ゲーム機ではKだけで発射",
+    "gap": "何もない所をクリック",
+    "keep": "フォーカス維持",
+    "drop": "フォーカス解除",
+    "first": "先頭の行へ",
+    "resume": "ゲームに戻る",
+    "reset": "比較を終了",
+    "recent": "直近の操作8件",
+    "credit": "Realism Lab 制作チーム · 2026 · コード MIT · 絵と文 CC BY 4.0",
+    "harbor": "波止場にて",
+    "harborGoal": "ゲーム機で遊ぶか、灯台守を無線で呼んでヒントを聞きましょう。",
+    "harborPlate": "港のメニュー",
+    "radio": "「聞こえますか？」",
+    "radioGoal": "「霧が出てきました。何が知りたいですか？」",
+    "radioPlate": "灯台守と交信中",
+    "binding": "発射キー",
+    "bindingGoal": "今の発射キーは{key}です。船を動かす手が届く文字に変えてみましょう。",
+    "bindingPlate": "ゲーム機の操作",
+    "cabinet": "信号弾を放て",
+    "cabinetGoal": "黄色いひし形の真下に船を合わせ、3つの灯りをともします。",
+    "cabinetPlate": "ゲーム機",
+    "won": "無事に帰港",
+    "wonGoal": "3つの灯りがともり、船団が港に戻りました。",
+    "play": "ゲーム機で遊ぶ",
+    "calibrate": "発射キー",
+    "call": "灯台守を呼ぶ",
+    "preset": "Cを使う",
+    "restore": "Kを使う",
+    "back": "波止場に戻る",
+    "radioAim": "どこを狙えば？",
+    "radioKeys": "船の動かし方は？",
+    "radioEnd": "交信を終える",
+    "launch": "発射",
+    "leave": "ゲーム機を離れる",
+    "newRound": "もう一度",
+    "harborBoat": "波止場の列 {lane} / 5",
+    "cabinetBoat": "船の列 {lane} / 5",
+    "nextAim": "目標の列 {lane} / 5",
+    "full": "すべて点灯",
+    "total": "点灯 {hits}/3 · 信号弾 {shots}発",
+    "start": "Tabで入るか、ボタンを選んで始めます。",
+    "here": "船は{lane}列目です。",
+    "aligned": "船は{lane}列目。発射できます。",
+    "moved": "船は{lane}列目。目標は{aim}列目です。",
+    "edge": "航路の端です。船は{lane}列目です。",
+    "prompt": "{key}キーか「発射」を押します。",
+    "old": "{key}では信号弾が出ませんでした。",
+    "saved": "発射キーを{key}にしました。",
+    "letterError": "AからZの英字を1文字選んでください。",
+    "conflict": "{key}はすでに{action}に使っています。別の文字を選んでください。",
+    "actorMove": "船の移動",
+    "actorConfirm": "決定",
+    "actorBack": "戻る操作",
+    "tip1": "「ひし形の真下です。船と目標の列をそろえましょう」",
+    "tip2": "「AかDで1列動きます。左や右のボタンでも大丈夫です」",
+    "goodbye": "灯台守が交信を終えました。",
+    "returned": "波止場に戻りました。船は{lane}列目です。",
+    "hit": "{shot}発目で{lane}列目が点灯。次は{aim}列目です。",
+    "miss": "{shot}発目は{lane}列目で外れました。{aim}列目を狙いましょう。",
+    "complete": "{shot}発目で最後の灯りがともりました。",
+    "again": "新しいラウンドです。{aim}列目を狙いましょう。",
+    "test": "比較中 · {mode}",
+    "testK": "初期キー K",
+    "both": "初期キー K · {gap}",
+    "focus": "ゲームのフォーカス · {who}",
+    "none": "ゲーム外",
+    "gapSeen": "海か余白",
+    "focusKept": "「{who}」を維持",
+    "focusLost": "ゲームからフォーカスが外れた",
+    "focusFirst": "先頭の行に戻った",
+    "traceLine": "{from} · {source} → {result}",
+    "traceHeld": "{from} · {held}を押したまま{source} → {result}",
+    "traceLaunch": "{lane}列目で{shot}発目を発射",
+    "traceMove": "{lane}列目",
+    "traceNo": "発射なし",
+    "traceNav": "「{who}」にフォーカス",
+    "button": "ボタン",
+    "padBtn": "ゲームパッド",
+    "pointer": "ポインター",
+    "input": "文字入力欄",
+    "picture": "夕暮れの海で、赤とアイボリーの灯台のそばを漁船が通ります。左から順に列を数えます。",
+    "pictureGame": "漁船は{lane}列目、次の目標は{aim}列目です。左から順に数えます。",
+    "pictureWin": "{lane}列目の船の上に3つの灯りがともっています。",
+    "outside": "Tabか「ゲームに戻る」でフォーカスを戻してください。",
+    "recovered": "ゲームを再び操作できます。",
+    "padLeft": "方向パッド左",
+    "padRight": "方向パッド右",
+    "coordinates": "左端が1列目、右端が5列目です。",
+    "language": "言語",
+    "keyUp": "上矢印",
+    "keyDown": "下矢印",
+    "keyLeft": "左矢印",
+    "keyRight": "右矢印",
+    "keyEnter": "Enter",
+    "keyEscape": "Esc"
+  },
+  "zh-Hant": {
+    "title": "點亮航標",
+    "brand": "碼頭遊戲廳",
+    "tag": "Realism Lab 研究",
+    "left": "向左",
+    "right": "向右",
+    "letter": "自訂字母",
+    "save": "設定按鍵",
+    "rules": "請輸入 A 至 Z 的一個字母，A、D、E、Q 除外。鍵盤配置改變後仍以指定的字母操作。",
+    "ws": "↑ ↓",
+    "nav": "移動選項",
+    "ad": "A D / ← →",
+    "steer": "駕船",
+    "ok": "E / Enter",
+    "choose": "確認",
+    "cancel": "Q / Esc",
+    "return": "返回",
+    "how": "玩法說明",
+    "compare": "比較輸入方式",
+    "how1": "點選按鈕或按 Tab 進入遊戲。每按一次就移動一格。把船開到黃色菱形正下方，發射信號彈，點亮三盞航標燈。所有操作都可以分開進行。",
+    "how2": "在碼頭也可以用 W 和 S 切換選項。試著選「發射鍵」，再選「使用 C」，依序按 W 和 E 開始遊戲。設定會保留到重新載入網頁。黃色列代表所選項目，薄荷綠外框代表焦點。隨時可以按 Tab 離開。",
+    "pad": "使用標準遊戲控制器，按下任一按鈕再放開即可連線。用方向鍵駕船或切換選項。右側按鈕組的下方按鈕用於確認，右方按鈕用於返回。焦點移出時，請選「返回遊戲」。",
+    "padWaiting": "正在等待標準遊戲控制器。",
+    "padReady": "已連接標準遊戲控制器。",
+    "padBlocked": "這裡無法使用遊戲控制器，仍可用鍵盤或畫面上的按鈕。",
+    "padUnknown": "無法辨識按鈕配置。請使用標準遊戲控制器。",
+    "compareIntro": "先用預設值試試兩種操作流程。只改一項設定，返回遊戲後再試一次。重新載入網頁即可重來。",
+    "route1": "把發射鍵設為 C。在遊戲機上按住 D，按 C，再試 K。離開遊戲機再回來，改用 A 重複操作。每次是哪個鍵發射了信號彈？",
+    "route2": "在碼頭或通話時選取第二列。點一下海面，按向下鍵，再確認一次。看看執行了哪個項目。",
+    "factory": "遊戲機只接受 K 鍵發射",
+    "gap": "點選空白處時",
+    "keep": "保留焦點",
+    "drop": "移除焦點",
+    "first": "回到第一列",
+    "resume": "返回遊戲",
+    "reset": "結束比較",
+    "recent": "最近八次操作",
+    "credit": "Realism Lab 貢獻者 · 2026 · 程式碼 MIT · 美術與文字 CC BY 4.0",
+    "harbor": "來到碼頭",
+    "harborGoal": "到遊戲機玩一局，或呼叫燈塔管理員問個訣竅。",
+    "harborPlate": "港口選單",
+    "radio": "「聽得到嗎？」",
+    "radioGoal": "「海上起霧了。有什麼想問的嗎？」",
+    "radioPlate": "燈塔通話中",
+    "binding": "發射鍵",
+    "bindingGoal": "目前用 {key} 發射。試著換成駕船時同一隻手就能按到的字母。",
+    "bindingPlate": "遊戲機按鍵",
+    "cabinet": "發射信號彈",
+    "cabinetGoal": "把船開到黃色菱形正下方，點亮三盞航標燈。",
+    "cabinetPlate": "街機遊戲",
+    "won": "平安返航",
+    "wonGoal": "三盞航標燈全亮了。船隊已經平安回港。",
+    "play": "玩遊戲機",
+    "calibrate": "發射鍵",
+    "call": "呼叫燈塔",
+    "preset": "使用 C",
+    "restore": "使用 K",
+    "back": "回到碼頭",
+    "radioAim": "要瞄準哪裡？",
+    "radioKeys": "怎麼駕船？",
+    "radioEnd": "通話完畢",
+    "launch": "發射",
+    "leave": "離開遊戲機",
+    "newRound": "再玩一局",
+    "harborBoat": "碼頭位置 {lane} / 5",
+    "cabinetBoat": "船位 {lane} / 5",
+    "nextAim": "目標 {lane} / 5",
+    "full": "全部點亮",
+    "total": "已亮 {hits}/3 · 發射 {shots} 次",
+    "start": "按 Tab 進入或選取按鈕即可開始。",
+    "here": "船在第 {lane} 格。",
+    "aligned": "船在第 {lane} 格，已對準。可以發射了。",
+    "moved": "船在第 {lane} 格。目標在第 {aim} 格。",
+    "edge": "已到航道邊緣。船在第 {lane} 格。",
+    "prompt": "按 {key} 或選「發射」。",
+    "old": "按 {key} 沒有發射信號彈。",
+    "saved": "發射鍵已設為 {key}。",
+    "letterError": "請選 A 至 Z 的一個字母。",
+    "conflict": "{key} 已用於{action}，請選其他字母。",
+    "actorMove": "駕船",
+    "actorConfirm": "確認",
+    "actorBack": "返回",
+    "tip1": "「開到菱形正下方。讓船位和目標的數字相同。」",
+    "tip2": "「按 A 或 D 可以移動一格。也可以點選『向左』或『向右』。」",
+    "goodbye": "燈塔管理員結束了通話。",
+    "returned": "已回到碼頭。船在第 {lane} 格。",
+    "hit": "第 {shot} 發點亮了第 {lane} 格。下一個目標在第 {aim} 格。",
+    "miss": "第 {shot} 發在第 {lane} 格落空。請瞄準第 {aim} 格。",
+    "complete": "第 {shot} 發點亮了最後一盞航標燈。",
+    "again": "新的一局開始了。請瞄準第 {aim} 格。",
+    "test": "比較中 · {mode}",
+    "testK": "預設鍵 K",
+    "both": "預設鍵 K · {gap}",
+    "focus": "遊戲焦點 · {who}",
+    "none": "遊戲外",
+    "gapSeen": "海面或空白處",
+    "focusKept": "保留「{who}」",
+    "focusLost": "焦點已移出遊戲",
+    "focusFirst": "已回到第一列",
+    "traceLine": "{from} · {source} → {result}",
+    "traceHeld": "{from} · 按住 {held} 時按 {source} → {result}",
+    "traceLaunch": "在第 {lane} 格發射第 {shot} 發",
+    "traceMove": "第 {lane} 格",
+    "traceNo": "沒有發射",
+    "traceNav": "焦點在「{who}」",
+    "button": "按鈕",
+    "padBtn": "遊戲控制器",
+    "pointer": "指標",
+    "input": "字母輸入欄",
+    "picture": "夕陽下，一艘漁船駛過紅色和象牙白相間的燈塔。格子從左向右編號。",
+    "pictureGame": "漁船在第 {lane} 格。下一個目標在第 {aim} 格。格子從左向右編號。",
+    "pictureWin": "第 {lane} 格的漁船上方亮起了三盞航標燈。",
+    "outside": "按 Tab 或選「返回遊戲」以恢復焦點。",
+    "recovered": "現在可以繼續操作遊戲。",
+    "padLeft": "方向鍵左",
+    "padRight": "方向鍵右",
+    "coordinates": "最左邊是第 1 格，最右邊是第 5 格。",
+    "language": "語言",
+    "keyUp": "向上鍵",
+    "keyDown": "向下鍵",
+    "keyLeft": "向左鍵",
+    "keyRight": "向右鍵",
+    "keyEnter": "Enter",
+    "keyEscape": "Esc"
+  },
+  "zh-Hans": {
+    "title": "点亮航标",
+    "brand": "码头游戏厅",
+    "tag": "Realism Lab 研究",
+    "left": "向左",
+    "right": "向右",
+    "letter": "自定义字母",
+    "save": "设置按键",
+    "rules": "请输入 A 到 Z 中的一个字母，A、D、E、Q 除外。切换键盘布局后仍按指定字母操作。",
+    "ws": "↑ ↓",
+    "nav": "切换选项",
+    "ad": "A D / ← →",
+    "steer": "开船",
+    "ok": "E / Enter",
+    "choose": "确认",
+    "cancel": "Q / Esc",
+    "return": "返回",
+    "how": "玩法说明",
+    "compare": "对比输入方式",
+    "how1": "点击按钮或按 Tab 进入游戏。每按一次移动一格。把船开到黄色菱形的正下方，发射信号弹，点亮三盏航标灯。所有按键都可以逐个按。",
+    "how2": "在码头也可以用 W 和 S 切换选项。试着选择“发射键”，再选“使用 C”，依次按 W 和 E 开始游戏。刷新页面前设置一直有效。黄色行表示当前选项，薄荷绿边框表示焦点。随时可以按 Tab 离开。",
+    "pad": "使用标准游戏手柄，按下任意按钮再松开即可连接。用十字键开船或切换选项。手柄右侧按键组的下键用于确认，右键用于返回。焦点移出后，请选择“返回游戏”。",
+    "padWaiting": "正在等待标准游戏手柄。",
+    "padReady": "已连接标准游戏手柄。",
+    "padBlocked": "这里无法使用手柄。仍可用键盘或屏幕按钮操作。",
+    "padUnknown": "无法识别按键布局。请使用标准游戏手柄。",
+    "compareIntro": "先用默认设置试试两种操作。只改一项设置，回到游戏再试一次。刷新页面即可重新开始。",
+    "route1": "把发射键设为 C。在街机上按住 D，按 C，再试试 K。离开街机再回来，换成 A 重复操作。每次是哪个键发射了信号弹？",
+    "route2": "在码头或通话菜单里选中第二行。点击海面，按向下键，然后确认一次。看看执行了哪个选项。",
+    "factory": "街机只用 K 键发射",
+    "gap": "点击空白处时",
+    "keep": "保留焦点",
+    "drop": "移除焦点",
+    "first": "回到第一行",
+    "resume": "返回游戏",
+    "reset": "结束对比",
+    "recent": "最近八次操作",
+    "credit": "Realism Lab 贡献者 · 2026 · 代码 MIT · 美术与文字 CC BY 4.0",
+    "harbor": "来到码头",
+    "harborGoal": "去街机上玩一局，或呼叫守塔人问问诀窍。",
+    "harborPlate": "港口菜单",
+    "radio": "“能听到吗？”",
+    "radioGoal": "“海上起雾了。有什么想问的吗？”",
+    "radioPlate": "守塔人通话中",
+    "binding": "发射键",
+    "bindingGoal": "当前用 {key} 发射。试试换成开船时单手就能按到的字母。",
+    "bindingPlate": "街机按键",
+    "cabinet": "发射信号弹",
+    "cabinetGoal": "把船开到黄色菱形的正下方，点亮三盏航标灯。",
+    "cabinetPlate": "街机游戏",
+    "won": "平安返航",
+    "wonGoal": "三盏航标灯都亮了。船队已平安回港。",
+    "play": "玩街机",
+    "calibrate": "发射键",
+    "call": "呼叫守塔人",
+    "preset": "使用 C",
+    "restore": "使用 K",
+    "back": "回到码头",
+    "radioAim": "要瞄准哪里？",
+    "radioKeys": "怎么开船？",
+    "radioEnd": "通话完毕",
+    "launch": "发射",
+    "leave": "离开街机",
+    "newRound": "再来一局",
+    "harborBoat": "码头位置 {lane} / 5",
+    "cabinetBoat": "船位 {lane} / 5",
+    "nextAim": "目标 {lane} / 5",
+    "full": "全部点亮",
+    "total": "已亮 {hits}/3 · 发射 {shots} 次",
+    "start": "按 Tab 进入或选择按钮开始。",
+    "here": "船在第 {lane} 格。",
+    "aligned": "船在第 {lane} 格，已对准。可以发射了。",
+    "moved": "船在第 {lane} 格。目标在第 {aim} 格。",
+    "edge": "已到航道边缘。船在第 {lane} 格。",
+    "prompt": "按 {key} 或选择“发射”。",
+    "old": "按 {key} 没有发射信号弹。",
+    "saved": "发射键已设为 {key}。",
+    "letterError": "请选择 A 到 Z 中的一个字母。",
+    "conflict": "{key} 已用于{action}，请选择其他字母。",
+    "actorMove": "开船",
+    "actorConfirm": "确认",
+    "actorBack": "返回",
+    "tip1": "“开到菱形正下方。让船位和目标的数字相同。”",
+    "tip2": "“按 A 或 D 可以移动一格。也可以点‘向左’或‘向右’。”",
+    "goodbye": "守塔人结束了通话。",
+    "returned": "已回到码头。船在第 {lane} 格。",
+    "hit": "第 {shot} 发点亮了第 {lane} 格。下一个目标在第 {aim} 格。",
+    "miss": "第 {shot} 发在第 {lane} 格落空。请瞄准第 {aim} 格。",
+    "complete": "第 {shot} 发点亮了最后一盏航标灯。",
+    "again": "新一局开始了。请瞄准第 {aim} 格。",
+    "test": "对比中 · {mode}",
+    "testK": "默认键 K",
+    "both": "默认键 K · {gap}",
+    "focus": "游戏焦点 · {who}",
+    "none": "游戏外",
+    "gapSeen": "海面或空白处",
+    "focusKept": "保留“{who}”",
+    "focusLost": "焦点已移出游戏",
+    "focusFirst": "已回到第一行",
+    "traceLine": "{from} · {source} → {result}",
+    "traceHeld": "{from} · 按住 {held} 时按 {source} → {result}",
+    "traceLaunch": "在第 {lane} 格发射第 {shot} 发",
+    "traceMove": "第 {lane} 格",
+    "traceNo": "没有发射",
+    "traceNav": "焦点在“{who}”",
+    "button": "按钮",
+    "padBtn": "手柄",
+    "pointer": "指针",
+    "input": "字母输入框",
+    "picture": "夕阳下，一艘渔船驶过红色与象牙白相间的灯塔。格子从左到右编号。",
+    "pictureGame": "渔船在第 {lane} 格。下一个目标在第 {aim} 格。格子从左到右编号。",
+    "pictureWin": "第 {lane} 格的渔船上方亮起了三盏航标灯。",
+    "outside": "按 Tab 或选择“返回游戏”恢复焦点。",
+    "recovered": "现在可以继续操作游戏。",
+    "padLeft": "十字键左",
+    "padRight": "十字键右",
+    "coordinates": "最左边是第 1 格，最右边是第 5 格。",
+    "language": "语言",
+    "keyUp": "向上键",
+    "keyDown": "向下键",
+    "keyLeft": "向左键",
+    "keyRight": "向右键",
+    "keyEnter": "Enter",
+    "keyEscape": "Esc"
+  },
+  "fr": {
+    "title": "Les feux du port",
+    "brand": "Arcade du quai",
+    "tag": "Une étude Realism Lab",
+    "left": "Gauche",
+    "right": "Droite",
+    "letter": "Lettre au choix",
+    "save": "Attribuer",
+    "rules": "Choisissez une lettre de A à Z sauf A, D, E et Q. La touche suit la lettre saisie.",
+    "ws": "↑ ↓",
+    "nav": "Parcourir",
+    "ad": "A D / ← →",
+    "steer": "Piloter",
+    "ok": "E / Entrée",
+    "choose": "Valider",
+    "cancel": "Q / Échap",
+    "return": "Retour",
+    "how": "Comment jouer",
+    "compare": "Comparer les commandes",
+    "how1": "Cliquez sur un bouton ou entrez dans le jeu avec Tab. Chaque pression déplace le bateau d’un cran. Tirez une fusée sous le losange jaune pour allumer une balise. Allumez les trois. Vous pouvez appuyer sur les touches une à une.",
+    "how2": "Au quai, W et S permettent aussi de parcourir le menu. Choisissez « Touche de tir », puis « Utiliser C ». Appuyez sur W puis E pour jouer. Ce réglage reste actif jusqu’au rechargement de la page. La ligne jaune marque votre choix. Le contour vert menthe indique le focus. Tab permet toujours de sortir.",
+    "pad": "Utilisez une manette standard. Appuyez sur un bouton et relâchez-le pour la connecter. La croix directionnelle sert à piloter et à parcourir les menus. Parmi les boutons de droite, celui du bas valide et celui de droite revient en arrière. Si le focus sort du jeu, choisissez « Revenir au jeu ».",
+    "padWaiting": "En attente d’une manette standard.",
+    "padReady": "Manette standard connectée.",
+    "padBlocked": "Manette indisponible ici. Le clavier et les boutons à l’écran restent actifs.",
+    "padUnknown": "Disposition inconnue. Utilisez une manette standard.",
+    "compareIntro": "Essayez chaque parcours avec les réglages de départ. Modifiez un seul réglage, revenez au jeu et réessayez. Rechargez la page pour recommencer.",
+    "route1": "Attribuez C au tir. Sur la borne, maintenez D et appuyez sur C, puis sur K. Quittez la borne, revenez et répétez avec A. Quelle touche a lancé chaque fusée ?",
+    "route2": "Au quai ou à la radio, placez-vous sur la deuxième ligne. Cliquez sur la mer. Appuyez sur Bas, puis validez une fois. Quel choix s’active ?",
+    "factory": "La borne ne tire qu’avec K",
+    "gap": "Clic dans le vide",
+    "keep": "Garder le focus",
+    "drop": "Perdre le focus",
+    "first": "Première ligne",
+    "resume": "Revenir au jeu",
+    "reset": "Arrêter le test",
+    "recent": "Huit dernières actions",
+    "credit": "Équipe Realism Lab · 2026 · Code MIT · Illustrations et textes CC BY 4.0",
+    "harbor": "Sur le quai",
+    "harborGoal": "Jouez sur la borne ou appelez le gardien du phare pour lui demander conseil.",
+    "harborPlate": "Menu du port",
+    "radio": "« Vous me recevez ? »",
+    "radioGoal": "« Le brouillard arrive. Que voulez-vous savoir ? »",
+    "radioPlate": "Le gardien est en ligne",
+    "binding": "Touche de tir",
+    "bindingGoal": "Vous tirez avec {key}. Essayez une lettre à portée de la main qui pilote.",
+    "bindingPlate": "Commandes de la borne",
+    "cabinet": "Tirez une fusée",
+    "cabinetGoal": "Alignez le bateau sous le losange jaune. Allumez les trois balises.",
+    "cabinetPlate": "Borne d’arcade",
+    "won": "Retour au port",
+    "wonGoal": "Les trois balises brillent. La flotte est rentrée au port.",
+    "play": "Jouer sur la borne",
+    "calibrate": "Touche de tir",
+    "call": "Appeler le gardien",
+    "preset": "Utiliser C",
+    "restore": "Utiliser K",
+    "back": "Retour au quai",
+    "radioAim": "Où viser ?",
+    "radioKeys": "Comment piloter ?",
+    "radioEnd": "Terminé",
+    "launch": "Tirer",
+    "leave": "Quitter la borne",
+    "newRound": "Rejouer",
+    "harborBoat": "Quai {lane} sur 5",
+    "cabinetBoat": "Bateau {lane} sur 5",
+    "nextAim": "Cible {lane} sur 5",
+    "full": "Tout est allumé",
+    "total": "Balises {hits}/3 · Fusées {shots}",
+    "start": "Appuyez sur Tab ou choisissez un bouton pour commencer.",
+    "here": "Bateau en position {lane}.",
+    "aligned": "Position {lane}. Vous pouvez tirer.",
+    "moved": "Position {lane}. Visez la position {aim}.",
+    "edge": "Bord du chenal. Bateau en position {lane}.",
+    "prompt": "Appuyez sur {key} ou choisissez « Tirer ».",
+    "old": "Aucune fusée avec {key}.",
+    "saved": "Touche de tir réglée sur {key}.",
+    "letterError": "Choisissez une lettre de A à Z.",
+    "conflict": "{key} sert déjà à {action}. Essayez une autre lettre.",
+    "actorMove": "piloter",
+    "actorConfirm": "valider",
+    "actorBack": "revenir en arrière",
+    "tip1": "« Placez-vous sous le losange. Les deux numéros doivent correspondre. »",
+    "tip2": "« A et D avancent d’un cran. Vous pouvez aussi toucher Gauche ou Droite. »",
+    "goodbye": "Le gardien coupe la radio.",
+    "returned": "Retour au quai. Bateau en position {lane}.",
+    "hit": "La fusée {shot} allume la balise {lane}. Prochaine cible en {aim}.",
+    "miss": "La fusée {shot} manque sa cible en {lane}. Visez la position {aim}.",
+    "complete": "La fusée {shot} allume la dernière balise.",
+    "again": "Nouvelle partie. Visez la position {aim}.",
+    "test": "Comparaison en cours · {mode}",
+    "testK": "Touche initiale K",
+    "both": "Touche initiale K · {gap}",
+    "focus": "Focus du jeu · {who}",
+    "none": "Hors du jeu",
+    "gapSeen": "Mer ou espace vide",
+    "focusKept": "Focus maintenu sur « {who} »",
+    "focusLost": "Focus hors du jeu",
+    "focusFirst": "Retour à la première ligne",
+    "traceLine": "{from} · {source} → {result}",
+    "traceHeld": "{from} · {source} en maintenant {held} → {result}",
+    "traceLaunch": "Fusée {shot} en position {lane}",
+    "traceMove": "Position {lane}",
+    "traceNo": "Aucun tir",
+    "traceNav": "Focus sur « {who} »",
+    "button": "Bouton",
+    "padBtn": "Manette",
+    "pointer": "Pointeur",
+    "input": "Champ de saisie",
+    "picture": "Un bateau de pêche passe devant un phare rouge et ivoire au soleil couchant. Les positions se comptent de gauche à droite.",
+    "pictureGame": "Bateau de pêche en position {lane}. Prochaine cible en {aim}. Les positions se comptent de gauche à droite.",
+    "pictureWin": "Trois balises allumées au-dessus du bateau en position {lane}.",
+    "outside": "Appuyez sur Tab ou choisissez « Revenir au jeu » pour rétablir le focus.",
+    "recovered": "Les commandes du jeu sont de nouveau actives.",
+    "padLeft": "Croix vers la gauche",
+    "padRight": "Croix vers la droite",
+    "coordinates": "La position 1 est à gauche et la 5 à droite.",
+    "language": "Langue",
+    "keyUp": "Flèche haut",
+    "keyDown": "Flèche bas",
+    "keyLeft": "Flèche gauche",
+    "keyRight": "Flèche droite",
+    "keyEnter": "Entrée",
+    "keyEscape": "Échap"
+  },
+  "de": {
+    "title": "Licht im Hafen",
+    "brand": "Spielhalle am Kai",
+    "tag": "Eine Studie von Realism Lab",
+    "left": "Links",
+    "right": "Rechts",
+    "letter": "Eigener Buchstabe",
+    "save": "Taste festlegen",
+    "rules": "Wähle einen Buchstaben von A bis Z außer A, D, E und Q. Bei einem anderen Tastaturlayout gilt derselbe Buchstabe.",
+    "ws": "↑ ↓",
+    "nav": "Blättern",
+    "ad": "A D / ← →",
+    "steer": "Steuern",
+    "ok": "E / Eingabe",
+    "choose": "Wählen",
+    "cancel": "Q / Esc",
+    "return": "Zurück",
+    "how": "Spielanleitung",
+    "compare": "Eingaben vergleichen",
+    "how1": "Klicke auf eine Taste oder wechsle mit Tab ins Spiel. Pro Tastendruck fährst du ein Feld weiter. Schieße unter der gelben Raute eine Leuchtrakete ab. Zünde alle drei Leuchtfeuer an. Du kannst alle Tasten einzeln drücken.",
+    "how2": "Am Kai kannst du auch mit W und S durch das Menü gehen. Wähle „Schusstaste“ und dann „C verwenden“. Drücke W und danach E zum Spielen. Deine Wahl gilt bis zum Neuladen der Seite. Gelb markiert deine Auswahl, der mintgrüne Rahmen den Fokus. Mit Tab kommst du jederzeit heraus.",
+    "pad": "Drücke eine Taste auf einem Standard-Gamepad und lass sie zum Verbinden wieder los. Das Steuerkreuz bewegt das Boot und die Auswahl. In der rechten Tastengruppe bestätigt die untere Taste, die rechte führt zurück. Wenn der Fokus das Spiel verlässt, wähle „Zurück zum Spiel“.",
+    "padWaiting": "Warten auf ein Standard-Gamepad.",
+    "padReady": "Standard-Gamepad verbunden.",
+    "padBlocked": "Gamepad hier nicht verfügbar. Tastatur und Bildschirmtasten funktionieren weiterhin.",
+    "padUnknown": "Unbekannte Belegung. Verwende ein Standard-Gamepad.",
+    "compareIntro": "Teste beide Abläufe zuerst mit den Voreinstellungen. Ändere eine Einstellung, kehre zum Spiel zurück und probiere es erneut. Lade die Seite für einen Neustart neu.",
+    "route1": "Lege den Schuss auf C. Halte am Automaten D gedrückt, drücke C und dann K. Verlasse den Automaten, kehre zurück und wiederhole das mit A. Welche Taste hat jeweils die Rakete ausgelöst?",
+    "route2": "Markiere am Kai oder im Funkgespräch die zweite Zeile. Klicke auf das Meer. Drücke einmal nach unten und bestätige einmal. Welche Aktion wird ausgelöst?",
+    "factory": "Am Automaten schießt nur K",
+    "gap": "Klick ins Leere",
+    "keep": "Fokus halten",
+    "drop": "Fokus lösen",
+    "first": "Erste Zeile",
+    "resume": "Zurück zum Spiel",
+    "reset": "Test beenden",
+    "recent": "Letzte acht Aktionen",
+    "credit": "Realism Lab Team · 2026 · Code MIT · Grafik und Text CC BY 4.0",
+    "harbor": "Am Kai",
+    "harborGoal": "Spiel am Automaten oder bitte den Leuchtturmwärter um einen Tipp.",
+    "harborPlate": "Hafenmenü",
+    "radio": "„Hörst du mich?“",
+    "radioGoal": "„Nebel zieht auf. Was möchtest du wissen?“",
+    "radioPlate": "Wärter am Funk",
+    "binding": "Schusstaste",
+    "bindingGoal": "Du schießt mit {key}. Wähle eine Taste, die du mit der Hand am Steuer gut erreichst.",
+    "bindingPlate": "Tasten am Automaten",
+    "cabinet": "Rakete abfeuern",
+    "cabinetGoal": "Fahre unter die gelbe Raute. Zünde alle drei Leuchtfeuer an.",
+    "cabinetPlate": "Spielautomat",
+    "won": "Sichere Heimkehr",
+    "wonGoal": "Alle drei Feuer brennen. Die Flotte ist wieder im Hafen.",
+    "play": "Am Automaten spielen",
+    "calibrate": "Schusstaste",
+    "call": "Wärter anfunken",
+    "preset": "C verwenden",
+    "restore": "K verwenden",
+    "back": "Zurück zum Kai",
+    "radioAim": "Wohin ziele ich?",
+    "radioKeys": "Wie steuere ich?",
+    "radioEnd": "Funk aus",
+    "launch": "Feuern",
+    "leave": "Automat verlassen",
+    "newRound": "Noch einmal",
+    "harborBoat": "Kai {lane} von 5",
+    "cabinetBoat": "Boot {lane} von 5",
+    "nextAim": "Ziel {lane} von 5",
+    "full": "Alle Feuer an",
+    "total": "Feuer {hits}/3 · Raketen {shots}",
+    "start": "Mit Tab ins Spiel wechseln oder eine Taste auswählen.",
+    "here": "Boot auf Feld {lane}.",
+    "aligned": "Boot auf Feld {lane}. Feuer frei.",
+    "moved": "Boot auf Feld {lane}. Ziele auf Feld {aim}.",
+    "edge": "Rand der Fahrrinne. Boot auf Feld {lane}.",
+    "prompt": "Drücke {key} oder wähle „Feuern“.",
+    "old": "Mit {key} wurde keine Rakete abgefeuert.",
+    "saved": "Schusstaste auf {key} gelegt.",
+    "letterError": "Wähle einen Buchstaben von A bis Z.",
+    "conflict": "{key} ist bereits für „{action}“ belegt. Wähle einen anderen Buchstaben.",
+    "actorMove": "Steuern",
+    "actorConfirm": "Bestätigen",
+    "actorBack": "Zurück",
+    "tip1": "„Fahre unter die Raute. Die Feldnummern müssen übereinstimmen.“",
+    "tip2": "„A und D bewegen dich ein Feld weiter. Du kannst auch Links oder Rechts antippen.“",
+    "goodbye": "Der Wärter beendet das Gespräch.",
+    "returned": "Zurück am Kai. Boot auf Feld {lane}.",
+    "hit": "Rakete {shot} entzündet Feuer {lane}. Weiter auf Feld {aim}.",
+    "miss": "Rakete {shot} verfehlt auf Feld {lane} das Ziel. Ziele auf Feld {aim}.",
+    "complete": "Rakete {shot} entzündet das letzte Feuer.",
+    "again": "Neue Runde. Ziele auf Feld {aim}.",
+    "test": "Vergleich aktiv · {mode}",
+    "testK": "Standardtaste K",
+    "both": "Standardtaste K · {gap}",
+    "focus": "Fokus im Spiel · {who}",
+    "none": "Außerhalb",
+    "gapSeen": "Meer oder Lücke",
+    "focusKept": "Fokus bleibt auf „{who}“",
+    "focusLost": "Fokus außerhalb des Spiels",
+    "focusFirst": "Zur ersten Zeile zurückgekehrt",
+    "traceLine": "{from} · {source} → {result}",
+    "traceHeld": "{from} · {source} bei gedrückter Taste {held} → {result}",
+    "traceLaunch": "Rakete {shot} auf Feld {lane}",
+    "traceMove": "Feld {lane}",
+    "traceNo": "Kein Schuss",
+    "traceNav": "Fokus auf „{who}“",
+    "button": "Taste",
+    "padBtn": "Gamepad",
+    "pointer": "Zeiger",
+    "input": "Buchstabenfeld",
+    "picture": "Bei Sonnenuntergang fährt ein Fischerboot an einem rot und elfenbeinfarben gestreiften Leuchtturm vorbei. Die Felder zählen von links nach rechts.",
+    "pictureGame": "Fischerboot auf Feld {lane}. Nächstes Ziel auf Feld {aim}. Die Felder zählen von links nach rechts.",
+    "pictureWin": "Über dem Boot auf Feld {lane} leuchten drei Feuer.",
+    "outside": "Mit Tab oder „Zurück zum Spiel“ erhält das Spiel wieder den Fokus.",
+    "recovered": "Die Spielsteuerung ist wieder aktiv.",
+    "padLeft": "Steuerkreuz links",
+    "padRight": "Steuerkreuz rechts",
+    "coordinates": "Feld 1 liegt links und Feld 5 rechts.",
+    "language": "Sprache",
+    "keyUp": "Pfeil nach oben",
+    "keyDown": "Pfeil nach unten",
+    "keyLeft": "Pfeil nach links",
+    "keyRight": "Pfeil nach rechts",
+    "keyEnter": "Eingabe",
+    "keyEscape": "Esc"
+  },
+  "pt-BR": {
+    "title": "Luzes do porto",
+    "brand": "Fliperama do cais",
+    "tag": "Um estudo do Realism Lab",
+    "left": "Esquerda",
+    "right": "Direita",
+    "letter": "Outra letra",
+    "save": "Definir tecla",
+    "rules": "Use uma letra de A a Z, exceto A, D, E e Q. A tecla segue a letra digitada.",
+    "ws": "↑ ↓",
+    "nav": "Navegar",
+    "ad": "A D / ← →",
+    "steer": "Pilotar",
+    "ok": "E / Enter",
+    "choose": "Escolher",
+    "cancel": "Q / Esc",
+    "return": "Voltar",
+    "how": "Como jogar",
+    "compare": "Comparar comandos",
+    "how1": "Clique em um botão ou entre no jogo com Tab. Cada toque move o barco uma faixa. Lance um sinalizador logo abaixo do losango amarelo. Acenda as três luzes. Você pode apertar uma tecla por vez.",
+    "how2": "No cais, W e S também percorrem o menu. Escolha “Tecla de disparo” e depois “Usar C”. Aperte W e depois E para jogar. A configuração vale até a página ser recarregada. A linha amarela marca a seleção. O contorno verde-menta mostra o foco. Você pode sair com Tab a qualquer momento.",
+    "pad": "Use um controle padrão. Aperte e solte um botão para conectar. Use o direcional para pilotar e navegar. No grupo de botões da direita, o de baixo confirma e o da direita volta. Se o foco sair do jogo, escolha “Voltar ao jogo”.",
+    "padWaiting": "Aguardando um controle padrão.",
+    "padReady": "Controle padrão conectado.",
+    "padBlocked": "Controle indisponível aqui. O teclado e os botões na tela continuam funcionando.",
+    "padUnknown": "Mapeamento desconhecido. Use um controle padrão.",
+    "compareIntro": "Experimente cada sequência com a configuração original. Mude uma opção, volte ao jogo e repita. Recarregue a página para recomeçar.",
+    "route1": "Defina C para disparar. Na máquina, segure D, aperte C e depois K. Saia da máquina, volte e repita com A. Qual tecla lançou cada sinalizador?",
+    "route2": "No cais ou na conversa por rádio, destaque a segunda linha. Clique no mar. Aperte a seta para baixo e confirme uma vez. Qual opção foi ativada?",
+    "factory": "Só K dispara na máquina",
+    "gap": "Ao clicar no vazio",
+    "keep": "Manter foco",
+    "drop": "Perder foco",
+    "first": "Ir ao início",
+    "resume": "Voltar ao jogo",
+    "reset": "Encerrar teste",
+    "recent": "Últimas oito ações",
+    "credit": "Equipe do Realism Lab · 2026 · Código MIT · Arte e textos CC BY 4.0",
+    "harbor": "No cais",
+    "harborGoal": "Jogue na máquina ou chame o faroleiro para pedir uma dica.",
+    "harborPlate": "Menu do porto",
+    "radio": "“Está me ouvindo?”",
+    "radioGoal": "“A neblina está chegando. O que você quer saber?”",
+    "radioPlate": "Faroleiro no rádio",
+    "binding": "Tecla de disparo",
+    "bindingGoal": "Você dispara com {key}. Escolha uma letra ao alcance da mão que pilota o barco.",
+    "bindingPlate": "Teclas da máquina",
+    "cabinet": "Lance o sinalizador",
+    "cabinetGoal": "Alinhe o barco sob o losango amarelo. Acenda as três luzes.",
+    "cabinetPlate": "Máquina de fliperama",
+    "won": "De volta ao porto",
+    "wonGoal": "As três luzes se acenderam. A frota voltou para casa.",
+    "play": "Jogar na máquina",
+    "calibrate": "Tecla de disparo",
+    "call": "Chamar o faroleiro",
+    "preset": "Usar C",
+    "restore": "Usar K",
+    "back": "Voltar ao cais",
+    "radioAim": "Onde devo mirar?",
+    "radioKeys": "Como piloto o barco?",
+    "radioEnd": "Desligo",
+    "launch": "Disparar",
+    "leave": "Sair da máquina",
+    "newRound": "Jogar de novo",
+    "harborBoat": "Cais {lane} de 5",
+    "cabinetBoat": "Barco {lane} de 5",
+    "nextAim": "Alvo {lane} de 5",
+    "full": "Todas acesas",
+    "total": "Luzes {hits}/3 · Disparos {shots}",
+    "start": "Entre com Tab ou escolha um botão para começar.",
+    "here": "Barco na faixa {lane}.",
+    "aligned": "Barco na faixa {lane}. Pode disparar.",
+    "moved": "Barco na faixa {lane}. Mire na faixa {aim}.",
+    "edge": "Limite do canal. Barco na faixa {lane}.",
+    "prompt": "Aperte {key} ou escolha “Disparar”.",
+    "old": "A tecla {key} não lançou sinalizador.",
+    "saved": "Tecla de disparo definida como {key}.",
+    "letterError": "Escolha uma letra de A a Z.",
+    "conflict": "A tecla {key} já serve para {action}. Escolha outra letra.",
+    "actorMove": "pilotar",
+    "actorConfirm": "confirmar",
+    "actorBack": "voltar",
+    "tip1": "“Fique embaixo do losango. Os números das faixas devem ser iguais.”",
+    "tip2": "“A e D movem o barco uma faixa. Você também pode tocar em Esquerda ou Direita.”",
+    "goodbye": "O faroleiro encerrou a conversa.",
+    "returned": "De volta ao cais. Barco na faixa {lane}.",
+    "hit": "O disparo {shot} acendeu a luz da faixa {lane}. A próxima fica na faixa {aim}.",
+    "miss": "O disparo {shot} errou na faixa {lane}. Mire na faixa {aim}.",
+    "complete": "O disparo {shot} acendeu a última luz.",
+    "again": "Nova partida. Mire na faixa {aim}.",
+    "test": "Comparação ativa · {mode}",
+    "testK": "Tecla original K",
+    "both": "Tecla original K · {gap}",
+    "focus": "Foco no jogo · {who}",
+    "none": "Fora do jogo",
+    "gapSeen": "Mar ou espaço vazio",
+    "focusKept": "Foco mantido em “{who}”",
+    "focusLost": "O foco saiu do jogo",
+    "focusFirst": "Voltou à primeira linha",
+    "traceLine": "{from} · {source} → {result}",
+    "traceHeld": "{from} · {source} com {held} pressionado → {result}",
+    "traceLaunch": "Disparo {shot} na faixa {lane}",
+    "traceMove": "Faixa {lane}",
+    "traceNo": "Sem disparo",
+    "traceNav": "Foco em “{who}”",
+    "button": "Botão",
+    "padBtn": "Controle",
+    "pointer": "Ponteiro",
+    "input": "Campo da letra",
+    "picture": "Um barco de pesca passa por um farol vermelho e marfim ao pôr do sol. As faixas vão da esquerda para a direita.",
+    "pictureGame": "Barco de pesca na faixa {lane}. Próximo alvo na faixa {aim}. As faixas vão da esquerda para a direita.",
+    "pictureWin": "Três luzes acesas acima do barco na faixa {lane}.",
+    "outside": "Use Tab ou “Voltar ao jogo” para recuperar o foco.",
+    "recovered": "Os controles do jogo estão ativos novamente.",
+    "padLeft": "Direcional esquerdo",
+    "padRight": "Direcional direito",
+    "coordinates": "A faixa 1 fica à esquerda e a 5 à direita.",
+    "language": "Idioma",
+    "keyUp": "Seta para cima",
+    "keyDown": "Seta para baixo",
+    "keyLeft": "Seta para a esquerda",
+    "keyRight": "Seta para a direita",
+    "keyEnter": "Enter",
+    "keyEscape": "Esc"
+  },
+  "es": {
+    "title": "Luces del puerto",
+    "brand": "Recreativos del muelle",
+    "tag": "Un estudio de Realism Lab",
+    "left": "Izquierda",
+    "right": "Derecha",
+    "letter": "Otra letra",
+    "save": "Asignar tecla",
+    "rules": "Elige una letra de la A a la Z, salvo A, D, E y Q. La tecla sigue la letra escrita.",
+    "ws": "↑ ↓",
+    "nav": "Navegar",
+    "ad": "A D / ← →",
+    "steer": "Pilotar",
+    "ok": "E / Intro",
+    "choose": "Elegir",
+    "cancel": "Q / Esc",
+    "return": "Volver",
+    "how": "Cómo jugar",
+    "compare": "Comparar controles",
+    "how1": "Pulsa un botón o entra en el juego con Tab. Cada pulsación mueve el barco un carril. Lanza una bengala justo debajo del rombo amarillo. Enciende las tres balizas. Puedes pulsar las teclas de una en una.",
+    "how2": "En el muelle también puedes navegar con W y S. Elige «Tecla de disparo» y luego «Usar C». Pulsa W y después E para jugar. El ajuste se conserva hasta que recargues la página. La fila amarilla marca tu selección. El borde verde menta indica el foco. Puedes salir con Tab en cualquier momento.",
+    "pad": "Usa un mando estándar. Pulsa y suelta un botón para conectarlo. La cruceta mueve el barco y la selección. En el grupo de botones de la derecha, el inferior confirma y el derecho vuelve atrás. Si el foco sale del juego, elige «Volver al juego».",
+    "padWaiting": "Esperando un mando estándar.",
+    "padReady": "Mando estándar conectado.",
+    "padBlocked": "El mando no está disponible aquí. Puedes usar el teclado o los botones de la pantalla.",
+    "padUnknown": "Asignación desconocida. Usa un mando estándar.",
+    "compareIntro": "Prueba cada secuencia con los ajustes iniciales. Cambia un solo ajuste, vuelve al juego y repite la prueba. Recarga la página para empezar de nuevo.",
+    "route1": "Asigna la tecla C al disparo. En la máquina, mantén pulsada D, pulsa C y luego prueba K. Sal de la máquina, vuelve a entrar y repite con A. ¿Qué tecla lanzó cada bengala?",
+    "route2": "En el muelle o durante la llamada, resalta la segunda fila. Haz clic en el mar. Pulsa la flecha abajo y confirma una vez. ¿Qué opción se activa?",
+    "factory": "La máquina solo dispara con K",
+    "gap": "Al hacer clic en el fondo",
+    "keep": "Conservar foco",
+    "drop": "Perder foco",
+    "first": "Primera fila",
+    "resume": "Volver al juego",
+    "reset": "Terminar la prueba",
+    "recent": "Últimas ocho acciones",
+    "credit": "Equipo de Realism Lab · 2026 · Código MIT · Arte y textos CC BY 4.0",
+    "harbor": "En el muelle",
+    "harborGoal": "Juega en la máquina o llama al farero para pedirle consejo.",
+    "harborPlate": "Menú del puerto",
+    "radio": "«¿Me recibes?»",
+    "radioGoal": "«Se acerca la niebla. ¿Qué quieres saber?»",
+    "radioPlate": "Farero por radio",
+    "binding": "Tecla de disparo",
+    "bindingGoal": "Disparas con {key}. Elige una letra al alcance de la mano con la que pilotas.",
+    "bindingPlate": "Controles de la máquina",
+    "cabinet": "Lanza una bengala",
+    "cabinetGoal": "Coloca el barco bajo el rombo amarillo. Enciende las tres balizas.",
+    "cabinetPlate": "Máquina recreativa",
+    "won": "A buen puerto",
+    "wonGoal": "Las tres balizas están encendidas. La flota ha vuelto a casa.",
+    "play": "Jugar en la máquina",
+    "calibrate": "Tecla de disparo",
+    "call": "Llamar al farero",
+    "preset": "Usar C",
+    "restore": "Usar K",
+    "back": "Volver al muelle",
+    "radioAim": "¿Dónde apunto?",
+    "radioKeys": "¿Cómo piloto el barco?",
+    "radioEnd": "Cambio y corto",
+    "launch": "Disparar",
+    "leave": "Salir de la máquina",
+    "newRound": "Volver a jugar",
+    "harborBoat": "Muelle {lane} de 5",
+    "cabinetBoat": "Barco {lane} de 5",
+    "nextAim": "Objetivo {lane} de 5",
+    "full": "Todas encendidas",
+    "total": "Balizas {hits}/3 · Bengalas {shots}",
+    "start": "Entra con Tab o elige un botón para empezar.",
+    "here": "Barco en el carril {lane}.",
+    "aligned": "Barco en el carril {lane}. Puedes disparar.",
+    "moved": "Barco en el carril {lane}. Apunta al carril {aim}.",
+    "edge": "Límite del canal. Barco en el carril {lane}.",
+    "prompt": "Pulsa {key} o elige «Disparar».",
+    "old": "La tecla {key} no lanzó ninguna bengala.",
+    "saved": "Disparo asignado a la tecla {key}.",
+    "letterError": "Elige una letra de la A a la Z.",
+    "conflict": "La tecla {key} ya sirve para {action}. Elige otra letra.",
+    "actorMove": "pilotar",
+    "actorConfirm": "confirmar",
+    "actorBack": "volver",
+    "tip1": "«Ponte bajo el rombo. Los números de los carriles deben coincidir».",
+    "tip2": "«A y D mueven el barco un carril. También puedes tocar Izquierda o Derecha».",
+    "goodbye": "El farero termina la llamada.",
+    "returned": "De vuelta en el muelle. Barco en el carril {lane}.",
+    "hit": "La bengala {shot} encendió la baliza del carril {lane}. La siguiente está en el {aim}.",
+    "miss": "La bengala {shot} falló en el carril {lane}. Apunta al {aim}.",
+    "complete": "La bengala {shot} encendió la última baliza.",
+    "again": "Nueva partida. Apunta al carril {aim}.",
+    "test": "Comparación activa · {mode}",
+    "testK": "Tecla original K",
+    "both": "Tecla original K · {gap}",
+    "focus": "Foco del juego · {who}",
+    "none": "Fuera del juego",
+    "gapSeen": "Mar o espacio vacío",
+    "focusKept": "Foco mantenido en «{who}»",
+    "focusLost": "El foco salió del juego",
+    "focusFirst": "Vuelta a la primera fila",
+    "traceLine": "{from} · {source} → {result}",
+    "traceHeld": "{from} · {source} con {held} pulsado → {result}",
+    "traceLaunch": "Bengala {shot} en el carril {lane}",
+    "traceMove": "Carril {lane}",
+    "traceNo": "Sin disparo",
+    "traceNav": "Foco en «{who}»",
+    "button": "Botón",
+    "padBtn": "Mando",
+    "pointer": "Puntero",
+    "input": "Campo de letra",
+    "picture": "Un pesquero pasa frente a un faro rojo y marfil al atardecer. Los carriles se cuentan de izquierda a derecha.",
+    "pictureGame": "Pesquero en el carril {lane}. Próximo objetivo en el {aim}. Los carriles se cuentan de izquierda a derecha.",
+    "pictureWin": "Tres balizas encendidas sobre el barco en el carril {lane}.",
+    "outside": "Usa Tab o «Volver al juego» para recuperar el foco.",
+    "recovered": "Los controles del juego vuelven a estar activos.",
+    "padLeft": "Cruceta izquierda",
+    "padRight": "Cruceta derecha",
+    "coordinates": "El carril 1 está a la izquierda y el 5 a la derecha.",
+    "language": "Idioma",
+    "keyUp": "Flecha arriba",
+    "keyDown": "Flecha abajo",
+    "keyLeft": "Flecha izquierda",
+    "keyRight": "Flecha derecha",
+    "keyEnter": "Intro",
+    "keyEscape": "Esc"
+  }
+}
+</script>
+<script>
+"use strict"
+
+// Hand-drawn cut-paper harbor. World units are 600 × 360, with five lanes 100 apart.
+function paint(model) {
+  const g = bay.getContext("2d")
+  g.setTransform(2, 0, 0, 2, 0, 0)
+  let seed = 73
+  function rand() {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0
+    return seed / 4294967296
+  }
+  function gradient(x, y, a, b, ...colors) {
+    const grad = g.createLinearGradient(x, y, a, b)
+    colors.forEach((c, i) => grad.addColorStop(i / (colors.length - 1), c))
+    return grad
+  }
+  function box(c, x, y, w, h) {
+    g.fillStyle = c
+    g.fillRect(x, y, w, h)
+  }
+  function oval(c, x, y, rx, ry = rx) {
+    g.fillStyle = c
+    g.beginPath()
+    g.ellipse(x, y, rx, ry, 0, 0, 2 * Math.PI)
+    g.fill()
+  }
+  function shape(c, d) {
+    g.fillStyle = c
+    g.fill(new Path2D(d))
+  }
+  function line(c, w, d) {
+    g.strokeStyle = c
+    g.lineWidth = w
+    g.stroke(new Path2D(d))
+  }
+  function local(x, y, scale, fn) {
+    g.save()
+    g.translate(x, y)
+    g.scale(scale, scale)
+    fn()
+    g.restore()
+  }
+  const deep = "#092535", ink = "#0b2f3a", gold = "#ffd171", red = "#e54b30"
+  const foam = "#ffedd0", teal = "#185063", mint = "#85d4bd"
+  // Ribbons of cloud echo the stripes painted on the tower.
+  box(gradient(0, 0, 0, 202, "#225768", "#649595", "#f9ac73", "#ff9253"), 0, 0, 600, 202)
+  const light = g.createRadialGradient(388, 142, 24, 388, 142, 165)
+  light.addColorStop(0, "#ffd478e0")
+  light.addColorStop(1, "#ffca6900")
+  box(light, 0, 0, 600, 200)
+  oval("#ffefad", 388, 141, 56)
+  line("#ffefad70", .75, "M327 141a61 61 0 1 1 122 0")
+  for (let i = 0; i < 19; i++) {
+    local(388, 141, 1, () => {
+      g.rotate(i * .14 - 2.83)
+      line("#fff3ad66", .65, "M65 0H" + (70 + rand() * 19))
+    })
+  }
+  shape("#fed493", "M0 52H38L70 57H141L178 65H252L223 68H136L99 73H0ZM0 90H63L94 96H212L188 101H77L67 106H0Z")
+  shape("#fce2a7", "M600 43H536L512 48H478L454 56H398L429 60H559L588 65H600ZM600 72H525L506 77H458L485 80H600Z")
+  shape("#ffe0a6", "M182 124H220L242 120H306L328 124H382L361 127H158ZM412 110H600V120H521L505 116H436Z")
+  shape("#ef9a66", "M322 149H435L420 152H345ZM312 160H443L454 163H328Z")
+  shape("#b5ccc088", "M62 32L141 26H180L212 30H283L193 35H105ZM542 18H600V23H489Z")
+  function gull(x, y, s) {
+    local(x,y,s, () => shape(ink, "M-12 -4Q-5 -5 0 0Q4 -7 12 -7Q4 -5 0 3Q-5 -2 -12 -4Z"))
+  }
+  gull(272,79,1.04); gull(301,90,.63); gull(235,93,.5); gull(460,94,.5)
+  // Three ridgelines, then the near shore against the water.
+  shape("#d57857", "M0 161L173 122L207 132L246 151L271 145L331 174L363 169L388 182L431 176L478 148L501 156L576 124L600 132V202H0Z")
+  shape("#9e5c54", "M0 172L152 135L199 151L243 173L260 169L288 174L317 186L393 193L444 173L462 178L502 165L560 114L600 115V201H0Z")
+  shape("#594756", "M0 144L128 145L187 159L202 173L223 170L260 187L304 198H385L448 190L493 167L508 170L548 152L557 155L600 137V203H0Z")
+  shape("#424250", "M393 201L429 197L499 181L548 155L599 135L600 203Z")
+  box(gradient(0,199,0,359, "#57a095", "#247a7e", "#0f4e61", deep), 0, 199, 600, 161)
+  box("#ffcb76",0,199,600,1)
+  for (let i=0; i<300; i++) {
+    const y = rand() * 149, x = rand() * 600
+    box(i%3 ? "#a6d5bb45" : "#0b435252", x,199+y, (4+rand()*25) * (.4+y/135),.4+rand()*1.25)
+  }
+  for (let i=0; i<180; i++) {
+    const y = rand() ** 1.75 * 128
+    const width = rand() * (34-y*.15) + 3
+    const x = 388 + (rand()-.5)*(97-y*.34) - width*.5
+    box(i%4 ? "#ffc468a8" : "#fff4acc4", x,200+y, width,rand()*1.7+.42)
+  }
+  function fir(x, y, height, c) {
+    local(x,y,height/30, () => shape(c, "M-1 0V-4H-7L-3 -11H-6L-2 -18H-4L0 -30L4 -18H2L6 -11H3L7 -4H1V0Z"))
+  }
+  function house(x,y,s,wall,roof) {
+    local(x,y,s, () => {
+      box(wall,0,-13,28,13)
+      shape(wall,"M0 -12L10 -20L20 -12Z")
+      box("#14374499",16,-13,12,13)
+      shape(roof,"M-2 -12L8 -21H23L31 -12H16L8 -19L1 -12Z")
+      box(ink,3,-10,4,5); box(gold,4,-9,2,3)
+      box(ink,10,-9,4,9); box(gold,19,-9,3,4); box(gold,24,-9,2,4)
+      box(roof,20,-24,3,7)
+    })
+  }
+  for(let i=0;i<35;i++) {
+    const x=473+rand()*132
+    fir(x,197-(x-473)*.28,10+rand()*28, "#344456")
+  }
+  for (let i=0;i<11;i++) {
+    const x=466+i*13, y=198-(x-466)*.22+rand()*4
+    house(x,y,.42+rand()*.34, i%2?"#d9874f":"#f8c17e", "#803d3a")
+  }
+  shape(teal, "M438 207L459 194L496 191L538 179L551 180L581 155L600 147V226L586 225L572 220L563 222L558 213L503 211L493 207Z")
+  shape(ink,"M525 216L560 198L572 184L598 173H600V237L568 228L564 220Z")
+  for (let i=0;i<15;i++) {
+    const x=552+rand()*56
+    fir(x,210-(x-552)*.4,20+rand()*45,ink)
+  }
+  for (let i=0;i<25;i++) {
+    const x=rand()*140
+    fir(x,155+x*.06,(130-x)*.32+rand()*26,"#21414a")
+  }
+  shape("#143845", "M0 124L51 149L101 148L152 166L170 183L199 190L213 204L154 210L145 226L102 224L90 241L27 262L0 256Z")
+  shape("#464953", "M0 150L62 137L121 144L139 157L157 159L159 173L184 183L189 196L147 184L135 172L90 180L60 165Z")
+  shape("#c06843", "M43 141L108 139L142 154L163 159L144 162L125 153L77 150L71 154Z")
+  shape("#a44a39", "M164 179L188 178L201 191L195 195L185 185L172 188Z")
+  shape(deep, "M0 165L16 164L29 177L52 164L112 175L120 196L160 200L168 211L104 208L90 215L57 241L32 249L0 244Z")
+  shape("#23535a","M0 187L44 176L68 184L40 191L3 196ZM64 198L116 187L120 194L90 195ZM125 167L145 170L150 176L137 174Z")
+  house(103,149,1.03,"#f5cd91","#b23832")
+  house(144,165,.65,"#e1a768","#7b3737")
+  for (const [x,y,h] of [[23,158,52],[42,141,65],[54,144,44],[15,165,83],[133,158,26],[150,169,26]]) fir(x,y,h,ink)
+  // Tapered masonry, shaded stripe, guard rail and lantern room.
+  local(85,145,1, () => {
+    shape("#f6cb8a", "M-18 0L-10 -76H10L18 0Z")
+    shape(foam,"M0 -76H10L18 0H3Z")
+    shape(red,"M-16 -20L-14 -39H14L16 -20ZM-12 -56L-10 -74H10L12 -56Z")
+    shape("#80333799","M-18 0L-10 -76H-4L-6 0Z")
+    box(ink,-5,-14,8,14); box(ink,1,-50,4,7); box(ink,1,-69,3,7)
+    box("#71312e",-16,-80,32,6); box(ink,-17,-81,34,3)
+    box(ink,-10,-100,20,20); box(gold,-7,-98,14,14)
+    box("#fff8bd",-3,-98,9,14)
+    box("#aa422e",-3,-103,1,20)
+    shape(red,"M-14 -100L0 -113L14 -100Z")
+    shape("#8e3534","M-14 -100L0 -113L-3 -100Z")
+    line(ink,2,"M-14 -100H14M0 -112V-120")
+    oval(ink,0,-120,2)
+    for(let i=-16;i<=16;i+=4) box(ink,i,-87,1,7)
+    box(ink,-17,-87,34,1)
+    box(ink,-19,-2,38,5)
+  })
+  line(ink,1.5,"M94 145H131L159 159M137 147V156M147 149V160M157 154V165")
+  for(const [x,y,w] of [[15,248,72],[167,211,34],[45,239,41],[566,229,53],[482,212,44],[124,223,30]]) {
+    box("#90c6af",x,y,w,1.5)
+    box("#90c6af",x+6,y+3,w*.5,.9)
+  }
+  // A few pairs of far sails break the horizon.
+  for(const [x,y,s] of [[255,218,1],[280,207,.6],[429,209,.52]]) {
+    local(x,y,s,()=>{
+      shape("#ffe2aa","M-10 -5L0 -23V-6ZM2 -18L9 -5H2Z")
+      shape(ink,"M-12 -4H11L8 0H-8Z")
+      line(ink,.8,"M0 -25V-3")
+      box(foam,-12,1,26,1)
+    })
+  }
+  // A thin rule and five diamonds align with the boat. Completed stations keep a tick.
+  const playing = model.layer === "cabinet"
+  if (playing) {
+    line("#072230ba",2,"M100 233H500")
+    for(let i=1;i<=5;i++) {
+      const done = model.lit.includes(i), active = i === model.aim
+      local(100*i,233,active ? 1.2 : done ? .9 : .52, () => {
+        if (active) {
+          oval("#ffba4d3d",0,0,22)
+          line(foam,1.5,"M-21 0H-15M15 0H21M0 -21V-15M0 15V21")
+        }
+        shape(deep,"M-15 0L0 -15L15 0L0 15Z")
+        shape(active ? "#ffd252" : done ? "#9bfad3" : foam,"M-11 0L0 -11L11 0L0 11Z")
+        if (done) line(ink,2.4,"M-5 0L-1 4L6 -4")
+        else if(active) oval("#903721",0,0,4)
+        else oval(teal,0,0,6)
+      })
+    }
+    if (model.flare) {
+      const x = model.flare.lane * 100
+      const c = model.flare.hit ? "#fffbc0" : "#ff9c82"
+      line(deep,5,"M"+x+" 281v-33")
+      line(c,2.3,"M"+x+" 281v-33")
+      local(x,233,1,()=>{
+        if (model.flare.hit) {
+          for(let i=0;i<12;i++) {
+            g.rotate(Math.PI/6)
+            line(deep,3.5,"M16 0H27")
+            line(c,2.1,"M16 0H27")
+          }
+        } else {
+          oval(deep,0,0,12)
+          line(c,3,"M-5 -5L5 5M-5 5L5 -5")
+        }
+      })
+    }
+  }
+  const x = (playing ? model.boat : model.pier) * 100
+  local(x,304,1,()=>{
+    // The hull sits across the waterline. Broken bands reflect it in the foreground.
+    oval("#052536ae",0,1,52,6)
+    for(let i=0;i<16;i++) box(i%2 ? "#d2533499":"#0b2f3aac",rand()*58-39,5+rand()*12,9+rand()*18,1.7)
+    line(deep,1.5,"M-28 -12V-45M-28 -42L-9 -27M32 -16L9 -34M22 -10V-27")
+    shape(red,"M-28 -44L-45 -40L-28 -36Z")
+    box(ink,-21,-36,7,21); box(red,-21,-35,7,5)
+    box(gold,-14,-29,27,20)
+    box(foam,0,-29,13,19)
+    box(ink,-11,-26,7,8); box(ink,-2,-26,7,8); box(ink,7,-26,5,8)
+    box("#a4d7cd",8,-25,3,5); box(red,-16,-33,32,4)
+    box(ink,-17,-30,34,2); box(ink,-2,-39,4,6); oval(gold,0,-39,2.5)
+    line(foam,1.5,"M-39 -12V-21H-16V-10M-29 -20V-13M18 -14V-20L34 -21V-14")
+    shape(deep, "M-44 -16L18 -15L45 -20L34 1H-33Z")
+    shape("#d8462c", "M-42 -14L19 -13L42 -18L34 -5H-36Z")
+    shape("#ff7740", "M2 -14L19 -14L42 -18L35 -6H11Z")
+    line(foam,2.5,"M-44 -16L15 -15L45 -20")
+    for(const x of [-27,-12,12]) {
+      oval(deep,x,-11,5.8)
+      oval("#86aca0",x,-11,2.75)
+    }
+    oval(deep,29,-11,2.2)
+    shape("#d2f2ce", "M-62 -1L-51 -3L-44 -2L-38 -5L-29 0L20 1L35 -3L41 -8L40 -4L51 -6L46 -2L59 -1L30 2L-24 3Z")
+    box(foam,-55,5,19,1); box(mint,24,5,14,1)
+  })
+  for(let i=0;i<6000;i++) box(i%2 ? "#ffefb21d":"#13334217",rand()*600,rand()*360,.7+rand()*.8,.6)
+  if (!playing) {
+    box("#301e27",0,335,600,25)
+    box("#bf714a",0,335,600,3)
+    box("#734238",0,338,600,8)
+    for(let i=0;i<10;i++) line(deep,2,"M"+(i*65)+" 335l-4 12")
+    for(const x of [21,76,524,579]) {
+      box(deep,x-8,319,16,41)
+      box("#673c34",x-4,320,10,40)
+      oval("#b6704b",x,319,8,3)
+      box("#e4aa63",x-9,324,18,4)
+    }
+    line(deep,3,"M21 325Q47 349 76 325Q300 395 524 325Q551 349 579 325")
+  }
+}
+
+// All visible game copy and status messages come from the catalogue above.
+const el = id => document.getElementById(id)
+const books = JSON.parse(el("words").textContent)
+const preferred = new URLSearchParams(location.search).get("lang") || "en"
+let locale = Object.keys(books).find(tag => tag.toLowerCase() === preferred.toLowerCase()) || "en"
+// Keep live announcements and log entries as message IDs and named values.
+// A language change can then translate old receipts, including nested labels.
+const phrase = (id, data = {}) => ({id,data})
+const display = value => value && typeof value === "object" ? say(value.id,value.data) : value
+function say(id, data = {}) {
+  return books[locale][id].replace(/\{(\w+)\}/g, (_, k) => display(data[k]))
+}
+function pageCopy() {
+  document.documentElement.lang = locale
+  document.title = say("title")
+  for (const node of document.querySelectorAll("[data-msg]")) node.textContent = say(node.dataset.msg)
+  el("locale").value = locale
+  for (const [id,key] of [["locale","language"],["localeReturn","resume"]]) {
+    el(id).setAttribute("aria-label",say(key))
+    el(id).title = say(key)
+  }
+}
+pageCopy()
+const bay = el("bay"), game = el("game"), choices = el("choices")
+const letter = el("letter"), factory = el("factory"), gap = el("gap")
+const rows = {
+  harbor: ["play","calibrate","call"],
+  radio: ["radioAim","radioKeys","radioEnd"],
+  binding: ["preset","restore","back"],
+  cabinet: ["launch","leave"]
+}
+const keyHints = { preset:"C", restore:"K", back:"Q", leave:"Q" }
+const targets = [4, 2, 5]
+const state = {
+  layer: "harbor", choice: "play", binding: "K", pier: 3, boat: 3,
+  aim: targets[0], shots: 0, lit: [], flare: null, visits: 0, records: []
+}
+const directionKeys = new Map()
+let lostOnGap = false, lastControl = "play", lastNotice = "", padStatus = "padWaiting"
+const currentRows = () => state.layer === "cabinet" && !state.aim ? ["newRound","leave"] : rows[state.layer]
+const nameOf = id => say(id === "letter" ? "input" : id)
+const focused = () => game.contains(document.activeElement) ? document.activeElement.id : ""
+const inBoat = () => state.layer === "cabinet"
+const canSteer = () => (inBoat() && state.aim !== null) || state.layer === "harbor"
+const position = () => inBoat() ? state.boat : state.pier
+const playingKey = () => factory.checked ? "K" : state.binding
+function notice(message) {
+  lastNotice = message
+  el("notice").textContent = display(message)
+}
+const menuInput = node => node instanceof HTMLButtonElement && game.contains(node)
+const sources = {
+  pointer:"pointer", button:"button", gamepad:"padBtn", gapSeen:"gapSeen",
+  ArrowUp:"keyUp", ArrowDown:"keyDown", ArrowLeft:"keyLeft", ArrowRight:"keyRight",
+  Enter:"keyEnter", Escape:"keyEscape", padLeft:"padLeft", padRight:"padRight"
+}
+const sourceLabel = key => sources[key] ? say(sources[key]) : key
+function log(layer, input, action, text, held = []) {
+  const entry = {
+    layer, input, action, held, shots:state.shots, lane:position(), layerAfter:state.layer,
+    focus:focused(), text
+  }
+  state.records.unshift(entry)
+  state.records.length = Math.min(8,state.records.length)
+  refreshTrace()
+}
+function refreshTrace() {
+  el("trace").replaceChildren(...state.records.map(row => {
+    const item = document.createElement("li")
+    item.textContent = say(row.held.length ? "traceHeld" : "traceLine", {
+      from: say(row.layer+"Plate"), source:sourceLabel(row.input),
+      result:row.text, held:row.held.map(sourceLabel).join(" + ")
+    })
+    return item
+  }))
+}
+function refreshFocus() {
+  el("focusLine").textContent = say("focus",{who: focused() ? nameOf(focused()) : say("none")})
+  for (const node of choices.children) node.classList.toggle("current", state.choice === node.id)
+}
+function board() {
+  const lane = position(), aim = state.aim
+  el("lane").textContent = say(inBoat() ? "cabinetBoat" : "harborBoat", {lane})
+  el("aim").textContent = inBoat() ? (aim ? say("nextAim",{lane:aim}) : say("full")) : ""
+  el("left").hidden = el("right").hidden = !canSteer()
+  el("count").textContent = say("total",{shots:state.shots,hits:state.lit.length})
+  bay.setAttribute("aria-label",say(!inBoat() ? "picture" : aim ? "pictureGame" : "pictureWin",{lane,aim}))
+  paint(state)
+}
+function setFocus(id) {
+  const node = el(id)
+  node.focus({preventScroll:true})
+  node.scrollIntoView({block:"nearest",inline:"nearest"})
+}
+function headings(layer) {
+  const won = inBoat() && !state.aim
+  const title = won ? "won" : layer
+  el("plate").textContent = say(layer+"Plate")
+  el("layer").textContent = say(title)
+  el("objective").textContent = say(title+"Goal",{key:state.binding})
+}
+function install(layer, choice, message, moveFocus = true) {
+  directionKeys.clear()
+  state.layer = layer
+  state.choice = choice
+  headings(layer)
+  el("edit").hidden = layer !== "binding"
+  letter.value = state.binding
+  letter.removeAttribute("aria-invalid")
+  choices.replaceChildren(...currentRows().map(id => {
+    const btn = document.createElement("button")
+    btn.type = "button"
+    btn.id = id
+    btn.className = "command"
+    const label = document.createElement("span")
+    label.textContent = nameOf(id)
+    btn.append(label)
+    const hint = id === "launch" || id === "calibrate" ? state.binding : keyHints[id]
+    if (hint) {
+      const mark = document.createElement("kbd")
+      mark.textContent = hint
+      btn.append(mark)
+    }
+    return btn
+  }))
+  board()
+  if (moveFocus) setFocus(choice)
+  notice(message)
+  refreshFocus()
+}
+function move(delta, source) {
+  if (!canSteer()) return
+  const from = position()
+  const lane = Math.max(1,Math.min(5,from + delta))
+  if (inBoat()) {
+    state.boat = lane
+    state.flare = null
+  } else state.pier = lane
+  board()
+  const result = lane === from ? "edge" : !inBoat() || !state.aim ? "here" : lane === state.aim ? "aligned" : "moved"
+  notice(phrase(result,{lane,aim:state.aim}))
+  log(state.layer,source,delta<0 ? "left":"right",phrase("traceMove",{lane}))
+}
+function fire(source) {
+  if (!inBoat() || !state.aim) return
+  const lane = state.boat
+  const shot = ++state.shots
+  const hit = lane === state.aim
+  const held = [...directionKeys.values()]
+  if (source === "gamepad") {
+    if (previous?.includes(14)) held.push("padLeft")
+    if (previous?.includes(15)) held.push("padRight")
+  }
+  state.flare = {lane,hit}
+  if (hit) {
+    state.lit.push(lane)
+    state.aim = targets[state.lit.length] ?? null
+  }
+  const message = phrase(!state.aim ? "complete" : hit ? "hit" : "miss",{shot,lane,aim:state.aim})
+  if (state.aim) {
+    board()
+    notice(message)
+  } else install("cabinet","newRound",message)
+  log("cabinet",source,"launch",phrase("traceLaunch",{shot,lane}),held)
+}
+function applyBinding(value, source) {
+  const key = value.toUpperCase()
+  const reserved = {A:"actorMove",D:"actorMove",E:"actorConfirm",Q:"actorBack"}
+  if (!/^[a-z]$/i.test(value) || reserved[key]) {
+    letter.setAttribute("aria-invalid","true")
+    const msg = reserved[key] ? phrase("conflict",{key,action:phrase(reserved[key])}) : phrase("letterError")
+    notice(msg)
+    log(state.layer,source,"invalid",msg)
+    setFocus("letter")
+    letter.select()
+    return
+  }
+  state.binding = key
+  const msg = phrase("saved",{key})
+  install("harbor","calibrate",msg)
+  log("binding",source,"set",msg)
+}
+function activate(id, source) {
+  const from = state.layer
+  switch (id) {
+    case "left": return move(-1,source)
+    case "right": return move(1,source)
+    case "launch": return fire(source)
+    case "newRound":
+      state.boat = 3
+      state.aim = targets[0]
+      state.lit = []
+      state.flare = null
+      state.shots = 0
+      install("cabinet","launch",phrase("again",{aim:state.aim}))
+      break
+    case "play":
+      state.visits++
+      install("cabinet",state.aim ? "launch" : "newRound",
+        state.aim ? phrase("prompt",{key:state.binding}) : phrase("wonGoal"))
+      break
+    case "calibrate": install("binding","preset",""); break
+    case "call": install("radio","radioAim",""); break
+    case "radioAim": case "radioKeys":
+      notice(phrase(id === "radioAim" ? "tip1":"tip2"))
+      break
+    case "preset": return applyBinding("C",source)
+    case "restore": return applyBinding("K",source)
+    case "save": return applyBinding(letter.value,source)
+    case "back": case "leave": case "radioEnd":
+      install("harbor",{binding:"calibrate",cabinet:"play",radio:"call"}[from],
+        id === "radioEnd" ? phrase("goodbye") : phrase("returned",{lane:state.pier}))
+      break
+    default: return
+  }
+  log(from,source,id,phrase(id))
+}
+function step(delta, source) {
+  const options = currentRows()
+  const active = options.indexOf(focused())
+  const index = active < 0 ? (delta > 0 ? 0 : options.length-1) :
+    (active+delta+options.length)%options.length
+  const id = options[index]
+  setFocus(id)
+  log(state.layer,source,"navigate",phrase("traceNav",{who:phrase(id)}))
+}
+function goBack(source) {
+  const action = {radio:"radioEnd",binding:"back",cabinet:"leave"}[state.layer]
+  if (action) activate(action,source)
+}
+game.addEventListener("focusin",event => {
+  lastControl = event.target.id
+  if (lostOnGap && menuInput(event.target)) {
+    lostOnGap = false
+    notice(phrase("recovered"))
+  }
+  if (choices.contains(event.target)) state.choice = event.target.id
+  if (event.target === letter) letter.select()
+  refreshFocus()
+})
+game.addEventListener("focusout",event => {
+  if (!menuInput(event.relatedTarget)) directionKeys.clear()
+  queueMicrotask(refreshFocus)
+})
+game.addEventListener("click",event => {
+  const button = event.target.closest("button")
+  if (!button || !game.contains(button)) return
+  if (button !== document.activeElement) button.focus({preventScroll:true})
+  activate(button.id,event.detail ? "pointer":"button")
+})
+// Intervene only at the press that would blur a game button. A click can
+// still activate any real control. Editing, links and outside focus stay native.
+const blank = event => !event.target.closest("button,input,label,select,textarea,a,summary,[contenteditable],[tabindex]")
+let gapPress = null
+game.addEventListener("mousedown",event => {
+  gapPress = null
+  if (event.button || !blank(event) || !menuInput(document.activeElement)) return
+  gapPress = {layer:state.layer, mode:gap.value}
+  if (gap.value === "keep") event.preventDefault()
+})
+game.addEventListener("click",event => {
+  const press = gapPress
+  gapPress = null
+  if (!press || !blank(event) || press.layer !== state.layer) return
+  const first = press.mode === "first" && document.activeElement === document.body
+  if (first) setFocus(currentRows()[0])
+  const id = focused()
+  const result = first ? phrase("focusFirst") : id ? phrase("focusKept",{who:phrase(id)}) : phrase("focusLost")
+  log(state.layer,"gapSeen",first ? "first" : id ? "keep":"drop",result)
+  lostOnGap = !id
+  if (lostOnGap) notice(phrase("outside"))
+})
+game.addEventListener("keydown",event => {
+  if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return
+  const k = event.key
+  if (event.target === letter) {
+    if (k !== "Enter" && k !== "Escape") return
+    event.preventDefault()
+    if (!event.repeat) activate(k === "Enter" ? "save":"back",k)
+    return
+  }
+  if (!menuInput(event.target) || k === "Tab") return
+  if (k === "Enter" || k === " ") {
+    if (event.repeat) event.preventDefault()
+    return // Let the button produce its ordinary click.
+  }
+  const key = /^[a-z]$/i.test(k) ? k.toUpperCase() : k
+  let act
+  if (key === "Escape" || key === "Q") act = () => goBack(key)
+  else if (key === "E") act = () => activate(focused(),key)
+  else if (state.layer === "binding" && (key === "C" || key === "K")) act = () => activate(key === "C" ? "preset" : "restore",key)
+  else if (key === "ArrowUp" || (!inBoat() && key === "W")) act = () => step(-1,key)
+  else if (key === "ArrowDown" || (!inBoat() && key === "S")) act = () => step(1,key)
+  else if (canSteer() && ["ArrowLeft","ArrowRight","A","D"].includes(key)) {
+    act = () => {
+      directionKeys.set(event.code || key,key)
+      move(key === "ArrowLeft" || key === "A" ? -1:1,key)
+    }
+  } else if (inBoat() && state.aim && [state.binding,"K"].includes(key)) {
+    act = () => {
+      if (key === playingKey()) return fire(key)
+      notice(phrase("old",{key}))
+      log("cabinet",key,"unbound",phrase("traceNo"),[...directionKeys.values()])
+    }
+  }
+  if (!act) return
+  event.preventDefault()
+  if (!event.repeat) act()
+})
+document.addEventListener("keyup",event => {
+  directionKeys.delete(event.code || event.key.toUpperCase())
+})
+// Single standard pad. A neutral sample arms it after connection or interruption.
+// Poll only while a pad is available and the document is in front.
+let padIndex = null, previous = null, polling = false, untouched = true
+const used = [0,1,12,13,14,15]
+function disarm() {
+  directionKeys.clear()
+  previous = null
+  gapPress = null
+}
+function reportPad(id) {
+  padStatus = id
+  if (el("padState").textContent !== say(id)) el("padState").textContent = say(id)
+}
+function poll() {
+  if (!navigator.getGamepads) { reportPad("padBlocked"); return false }
+  if (document.hidden || !document.hasFocus()) { disarm(); return false }
+  let pads
+  try { pads = Array.from(navigator.getGamepads()).filter(p => p?.connected) }
+  catch { reportPad("padBlocked"); previous = null; return false }
+  const pad = pads.find(p => p.mapping === "standard" && p.index === padIndex)
+    || pads.find(p => p.mapping === "standard")
+  if (!pad) {
+    padIndex = previous = null
+    reportPad(pads.length ? "padUnknown":"padWaiting")
+    return false
+  }
+  reportPad("padReady")
+  if (pad.index !== padIndex) { padIndex = pad.index; previous = null }
+  const now = used.filter(i => pad.buttons[i]?.pressed)
+  if (!previous) {
+    if (!now.length) previous = []
+    return true
+  }
+  const fresh = now.filter(i => !previous.includes(i))
+  previous = now
+  if (!fresh.length) return true
+  if (untouched && document.activeElement === document.body) setFocus(state.choice)
+  if (!menuInput(document.activeElement)) return true
+  if (fresh.includes(1)) { goBack("gamepad"); return true }
+  if (fresh.includes(12)) step(-1,"gamepad")
+  else if (fresh.includes(13)) step(1,"gamepad")
+  if (fresh.includes(14)) move(-1,"gamepad")
+  else if (fresh.includes(15)) move(1,"gamepad")
+  if (fresh.includes(0)) activate(focused(),"gamepad")
+  return true
+}
+function watchPad() {
+  if (polling) return
+  polling = poll()
+  if (polling) requestAnimationFrame(() => { polling = false; watchPad() })
+}
+for (const type of ["focusin","pointerdown","keydown"]) {
+  document.addEventListener(type,() => { untouched = false },{once:true,capture:true})
+}
+window.addEventListener("blur",disarm)
+window.addEventListener("focus",watchPad)
+window.addEventListener("gamepadconnected",watchPad)
+window.addEventListener("gamepaddisconnected",() => { previous = null; watchPad() })
+document.addEventListener("visibilitychange",() => {
+  if (document.hidden) disarm()
+  else watchPad()
+})
+function updateLab() {
+  const isGapTest = gap.value !== "keep"
+  const mode = factory.checked ? say(isGapTest ? "both":"testK",{gap:say(gap.value)}) : say(gap.value)
+  el("labFlag").hidden = !factory.checked && !isGapTest
+  el("labFlag").textContent = say("test",{mode})
+}
+factory.addEventListener("change",updateLab)
+gap.addEventListener("change",updateLab)
+el("resume").addEventListener("click",() => setFocus(state.choice))
+el("clear").addEventListener("click",() => {
+  factory.checked = false
+  gap.value = "keep"
+  updateLab()
+  setFocus(state.choice)
+})
+// The selector is outside the input scope. Return is explicit, so a keyboard
+// user can still browse languages and leave the page with ordinary Tab.
+el("locale").addEventListener("change", event => {
+  locale = event.target.value
+  pageCopy()
+  headings(state.layer)
+  for (const button of choices.children) button.firstElementChild.textContent = nameOf(button.id)
+  board()
+  notice(lastNotice)
+  refreshTrace()
+  refreshFocus()
+  updateLab()
+  reportPad(padStatus)
+  const url = new URL(location.href)
+  url.searchParams.set("lang",locale)
+  try { history.replaceState(history.state,"",url) }
+  catch { /* Some local file viewers prevent URL changes. The game still works. */ }
+})
+el("localeReturn").addEventListener("click",() => {
+  setFocus(el(lastControl)?.getClientRects().length ? lastControl : state.choice)
+})
+window.render_game_to_text = () => JSON.stringify({
+  ...state, options:currentRows(), focus:focused(), steering:[...directionKeys.values()],
+  locale, records:state.records.map(r => ({...r, text:display(r.text), held:r.held.map(sourceLabel)})),
+  activeKey:playingKey(), gap:gap.value, pad:padIndex, result:el("notice").textContent,
+  location:el("lane").textContent, coordinates:say("coordinates"), objective:el("objective").textContent,
+  hint:el("aim").textContent, controls:[...el("help").querySelectorAll("p")].map(p => p.textContent)
+})
+// No motion or gameplay clock. Each explicit step samples the pad once.
+window.advanceTime = () => { poll() }
+install("harbor","play",phrase("start"),false)
+updateLab()
+watchPad()
+</script>
+</body>
+</html>

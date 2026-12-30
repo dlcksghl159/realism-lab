@@ -63,6 +63,14 @@ An excessive margin can keep a door forever. Sweep past the tie in both directio
 
 For a lure, thrown object or player-made noise, [separate placement time and position](actors.md#does-a-distraction-help). Test a preview at the range limit, then inspect the point actually sampled after movement. Use a distance budget to describe reach. Show delivery separately after any state or priority gate.
 
+## Advance twice into silence
+
+Use a line with a bell, a line with two footsteps and a line with **no new effect**. Keep the room tone running. Tap twice before the second foot lands. Listen to [The night bell](https://dlcksghl159.github.io/realism-lab/line-audio/) with sound enabled or inspect the silent timeline. Replacing the previous effect on play cannot clean up a line that advances to silence.
+
+Give each visit its own identity. End its ownership on every accepted advance. Cancel playing and scheduled sources, reject delayed loads for a departed visit and check the individual playback before delayed cleanup touches a reused slot. Return to the same line while the old load is outstanding. The script line number can match twice. Keep rain and room tails under their own intended owner.
+
+If a soft cut is needed, ramp only the outgoing signal. Place a fresh sharp cue next to it and compare its onset and peak with an isolated render. One fade on a shared bus can change both. Test at the actual mix rate. Our [offline renders and interrupted runs](https://github.com/dlcksghl159/realism-lab/tree/main/studies/line-audio/) can locate leaked samples. They cannot establish what a listener detects on a particular speaker.
+
 ## Render and caption
 
 - For the guard, project from the agent's ear and facing. For a player-facing cue, choose the character or camera listener deliberately. `direction(listener, forwardXZ, measuredPoint)` assumes +Y up, so facing +X puts +Z to the right. A camera facing −Z has +X on the right. Convert units, axes and handedness at the boundary. Handle a vertical camera by choosing a stable horizontal heading.

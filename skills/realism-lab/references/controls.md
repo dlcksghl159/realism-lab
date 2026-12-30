@@ -56,6 +56,18 @@ This table has one control per action and requires unique strings. An invalid sa
 | Unity Input System | Choose the binding within its control scheme. Save and restore [binding overrides](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/ActionBindings.html). Test each composite part and the [UI input module](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/UISupport.html). |
 | Unreal | Check active [mapping contexts and modifiers](https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine). Where available, inspect [MapPlayerKey and its failure reasons](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UEnhancedInputUserSettings) per local player. Check what [CommonUI](https://dev.epicgames.com/documentation/en-us/unreal-engine/input-fundamentals-for-commonui-in-unreal-engine) restores when the menu closes. |
 
+### A visible remap with no effect
+
+Rebind Launch from K to C on the pier. Enter the boat. Steer and keep that direction pressed while trying **C first, then K**. Check the shot count and binding source after each key. Leave the boat and test steering again. Even with a broken remap the correct total can appear. In [Beacon Run](https://dlcksghl159.github.io/realism-lab/arcade-keys/), both routes finish with the same flare. [The history](https://github.com/dlcksghl159/realism-lab/tree/main/studies/arcade-keys/) shows which key fired it.
+
+Give Launch the same letter as a menu direction. Enter while still holding it. Compare a repeat with a release and a fresh down. For a sampled pad, include a neutral sample. An observed held state alone cannot prove there was a new press between screens. If neither key arrives while steering, inspect the device and event path before changing the lookup.
+
+### Whose left is it?
+
+Point down on a map. Ask for one left step relative to the character, then one relative to the screen. Both can be perpendicular and send the character in opposite directions. Test the sign of the step in the intended frame as well as its length. A finite sideways step can increase range to a target. Holding the range exactly calls for a different path.
+
+On a bank, start with the oriented ground normal `n` and look vector `f`. With right-handed axes, +Y up and forward −Z, `normalize(n × f)` gives left. Check the length before normalizing. Define what happens when the aim points into the roof. Hold the last valid tangent projected onto the new ground, or stop if that matches the brief. In [Orchard shift](https://dlcksghl159.github.io/realism-lab/pivots/), try Down and A. The [roof test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/pivots/) shows a one-metre move leaving a bank by half a metre when it uses world up.
+
 ## When no event arrives
 
 Hold two directions. Trigger the label action once. An empty event log is consistent with several stories. Write a practice sequence **outside** the log. Show one requested chord at a time, with an independent way to skip it. Record attempted, skipped and unknown trials separately. Compare a press alone, the two held keys, all three together, and releases in another order. Check focus and device identity first.
