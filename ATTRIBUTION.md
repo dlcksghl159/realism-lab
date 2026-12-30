@@ -113,6 +113,10 @@ The [kingfisher](studies/landfall/), [boats](studies/rowing/) and [portraits](st
 
 [Scene coordinates, camera trials and measurements](studies/presets/) are original work by Realism Lab contributors with AI assistance. Code is MIT. Writing, diagrams and data are CC BY 4.0. Links to official game documentation, testing guidance and forum posts are for context. No game art or player posts are included.
 
+## Inspection overlay
+
+[The coupler](studies/distant/) is an original Godot study by Realism Lab contributors with AI assistance. Code is MIT. The report, diagram and data are CC BY 4.0. Godot is a separately installed engine. The study includes no engine binaries or external artwork.
+
 ## Glasshouse
 
 The [trolley, citrus trees, conservatory, signs and overhead drawing](web/glass/), [captures and masks](studies/threshold/), [wheel profile](studies/rolling/) and [plant sections](studies/citrus/) are original. The code is MIT licensed. The original art, descriptions and compiled readings are CC BY 4.0. The two browser builds include Three.js and its MIT notice. The hosted edition uses project fonts credited above. The Godot checks use original test geometry. The linked references retain their own terms.

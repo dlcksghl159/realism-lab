@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 556" width="1024" height="556" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways to lose the same 2 mm gap</title>
+  <desc id="desc">In the wide view on tick 2, the bars have half a pixel between them at the origin until the game rounds their positions. Forty kilometres away the tips already coincide before rounding. Both whole-pixel overlays light the lamp. Their first different sample is tick 43.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #1c302f; font-size: 18px; }
+    .headline { font-size: 30px; font-weight: bold; }
+    .place { font-size: 24px; font-weight: bold; }
+    .row { font-size: 18px; font-weight: bold; }
+    .meta { font-size: 16px; fill: #465e5a; }
+    .val { font-size: 17px; text-anchor: middle; }
+    .on { fill: #b83422; }
+    .off { fill: #fffdf7; stroke: #586d66; stroke-width: 2; }
+    .active { fill: none; stroke: #b83422; stroke-width: 20; }
+  </style>
+  <rect width="1024" height="556" fill="#fffdf7"/>
+  <text class="headline" x="40" y="45">Two ways to lose the same 2 mm gap</text>
+  <text class="meta" x="984" y="43" text-anchor="end">WIDE VIEW  /  TICK 2</text>
+  <path d="M40 64H984 M512 83V316 M40 344H984" stroke="#b6c3bd" fill="none"/>
+  <g id="tips">
+    <g transform="translate(40 0)">
+      <text class="place" x="0" y="101">At the origin</text>
+      <text class="row" x="0" y="140">Unrounded bars</text>
+      <rect x="0" y="154" width="160" height="26" fill="#d49748"/>
+      <rect x="224" y="154" width="140" height="26" fill="#8c5724"/>
+      <text class="val" x="192" y="206">640.5   and   641 px</text>
+      <circle cx="393" cy="167" r="8" class="off"/>
+      <text x="410" y="173">Off</text>
+      <text class="row" x="0" y="250">Whole-pixel bars</text>
+      <rect x="0" y="264" width="224" height="26" fill="#d49748"/>
+      <rect x="224" y="264" width="140" height="26" fill="#8c5724"/>
+      <text class="val" x="224" y="316">641 px</text>
+      <circle cx="393" cy="277" r="8" class="on"/>
+      <text x="410" y="283">On</text>
+    </g>
+    <g transform="translate(542 0)">
+      <text class="place" x="0" y="101">40 km from the origin</text>
+      <text class="row" x="0" y="140">Unrounded bars</text>
+      <rect x="0" y="154" width="221" height="26" fill="#d49748"/>
+      <rect x="221" y="154" width="143" height="26" fill="#8c5724"/>
+      <text class="val" x="221" y="206">640.9765625 px</text>
+      <circle cx="393" cy="167" r="8" class="on"/>
+      <text x="410" y="173">On</text>
+      <text class="row" x="0" y="250">Whole-pixel bars</text>
+      <rect x="0" y="264" width="224" height="26" fill="#d49748"/>
+      <rect x="224" y="264" width="140" height="26" fill="#8c5724"/>
+      <text class="val" x="224" y="316">641 px</text>
+      <circle cx="393" cy="277" r="8" class="on"/>
+      <text x="410" y="283">On</text>
+    </g>
+  </g>
+  <text class="place" x="40" y="385">Lamp with whole-pixel bars</text>
+  <text class="meta" x="670" y="385" text-anchor="middle">First difference</text>
+  <text class="meta" x="984" y="385" text-anchor="end">Lit samples</text>
+  <text x="40" y="442">Origin</text>
+  <text x="40" y="484">40 km</text>
+  <rect x="148" y="426" width="732" height="20" fill="#e0e6df"/>
+  <rect x="148" y="468" width="732" height="20" fill="#e0e6df"/>
+  <path id="near" class="active" d="M172 436h24 M220 436h24 M268 436h24 M316 436h24 M364 436h24 M412 436h24 M460 436h24 M508 436h24 M556 436h24 M604 436h24 M652 436h24 M700 436h24 M748 436h24 M796 436h24 M844 436h24"/>
+  <path id="far" class="active" d="M172 478h24 M220 478h24 M268 478h24 M316 478h24 M364 478h24 M412 478h24 M460 478h24 M508 478h24 M556 478h24 M604 478h24 M652 478h12 M688 478h24 M736 478h24 M784 478h24 M832 478h24"/>
+  <path d="M670 394V413 M664 413L670 420L676 413Z" fill="#1c302f" stroke="#1c302f" stroke-width="2"/>
+  <rect x="663" y="422" width="14" height="70" fill="none" stroke="#1c302f" stroke-width="2"/>
+  <text x="984" y="442" text-anchor="end">30 / 61</text>
+  <text x="984" y="484" text-anchor="end">29 / 61</text>
+  <text class="meta" x="40" y="523">Tick</text>
+  <g class="ticks" text-anchor="middle">
+    <text class="meta" x="154" y="523">0</text>
+    <text class="meta" x="274" y="523">10</text>
+    <text class="meta" x="394" y="523">20</text>
+    <text class="meta" x="514" y="523">30</text>
+    <text class="meta" x="634" y="523">40</text>
+    <text class="meta" x="670" y="523">43</text>
+    <text class="meta" x="754" y="523">50</text>
+    <text class="meta" x="874" y="523">60</text>
+  </g>
+</svg>

@@ -114,6 +114,12 @@ Draw only a finite centre. Use `cue.zw` as the outward direction on an edge. Tes
 
 The [Farwater sweep](https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/guide.md) checked projection against a second calculation at 77,760 new orientations and layouts. All 306 direction errors disappeared. Some legal placements still moved abruptly around buttons.
 
+## When a display reports a contact
+
+A tiny projected gap can disappear at two different stages. Keep the actor positions, projected edges, final rectangles and displayed state on the same tick. Compare the original camera with a translated copy. For each, repeat with and without snapping. Look for the first stage where the edges coincide.
+
+An [inspection overlay](https://github.com/dlcksghl159/realism-lab/tree/main/studies/distant/) had identical whole-pixel readings for the first 43 samples near the origin and 40 km away. Removing rounding helped at the origin. In the far shot the gap was already gone in the [stored vectors](geometry.md#a-small-step-disappears-far-from-home). For a game state such as “connected”, drive the indicator from the actual connection. Give it a distinct shape or label even when the view cannot show the gap.
+
 ## Move the viewer
 
 A row of icons and a stack with the same pixel gaps can put different angles between neighboring centers near an edge. For a HUD or a projected tag, mark the target, one neighbor and a plausible look point in the final capture. Measure the displayed image width and viewing distance in millimeters. From the skill directory run this [calculator](../scripts/rays.py) for a flat, square-pixel image and an eye opposite the center.

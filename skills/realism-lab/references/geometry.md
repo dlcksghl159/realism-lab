@@ -10,6 +10,14 @@ Use this when a mesh must fit a smaller budget, an object pops at distance or a 
 - Prefer the engine's LOD path. In [Godot](https://docs.godotengine.org/en/stable/tutorials/3d/mesh_lod.html) compare wireframe with mesh LOD off and on. Use [visibility ranges](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html) for a manually grouped replacement. In [Unity](https://docs.unity3d.com/6000.0/Documentation/Manual/class-LODGroup.html) inspect group bounds and the screen height fraction at the switch. In [Unreal](https://dev.epicgames.com/documentation/unreal-engine/nanite-technical-details) inspect actual triangles and overdraw under Nanite, plus any non-Nanite paths the product needs. In an offline asset pass, test [attribute-aware simplification](https://github.com/zeux/meshoptimizer#simplification) for UV, normal and color seams. Verify against the installed engine version.
 - Walk through each switch in both directions. Stop exactly at the boundary and oscillate. Add hysteresis if tiers flap. A cross-fade can double draws, shimmer or expose flat normals. Repeat with jitter, shadows, reflections and the actual temporal filter. Profile during the transition.
 
+## A small step disappears far from home
+
+Translate the entire setup, including the camera. Keep the same **local** movement and gap in every shot. Check one step of motion, two close points, a true contact and a large separation. Count stalls, jumps and changed events separately.
+
+Log the intended local coordinates, the stored endpoints, the camera origin, the projection and the edges after [screen layout](hud.md#when-a-display-reports-a-contact). Test two calculations. In the first, subtract a nearby reference in the original high-precision representation before packing positions. In the second, pack absolute positions first. Once two values become identical, subtracting the same origin cannot recover their difference.
+
+In an [orthographic Godot trial](https://github.com/dlcksghl159/realism-lab/tree/main/studies/distant/) a moving marker repeated on 29 of 60 steps at 20 km without ever reporting a closed switch. At 40 km the two tips collapsed together on 29 of 61 samples. These distances depend on units, precision and the detail the shot must show. Repeat on the project’s coordinates and target build.
+
 ## A row of trees changes shape
 
 Mark one crown. Cross the transition both ways at walking and travel speeds. Compare with the same poses at full detail. Subtract ordinary growth as you approach. Record the worst single width step, the sum of absolute steps along the row, the visible canopy mask and peak cost.
