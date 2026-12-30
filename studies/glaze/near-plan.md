@@ -1,0 +1,9 @@
+# A nearby light · follow-up before its readings
+
+The [section plan](plan.md) and the first sweep are already complete. The flat centered aperture erased the sign of the relief. There is a tempting overreach here. Does a whole square pixel under a moving point light have to erase the sign too?
+
+Test a separate full two-dimensional aperture on the flat patch. Keep the same 2.4 mm square centered on the dot. Set p = max(0, 1 − (x² + y²) / 1.44)² and h = −A p, with A = ±0.135 mm. Use the orthographic camera on +z, direct reflection only, no texture or shadow. Apply an isotropic clear-coat lobe with GGX distribution, Kelemen visibility and Schlick Fresnel as described in [Filament’s material model](https://google.github.io/filament/main/filament.html). Use α = 0.05 and normal-incidence reflectance 0.04. Normalize to unit return from a flat surface under a distant head-on source.
+
+First compare parallel rays. Then move a point emitter along an arc of radius 500, 56 or 20 mm centered on the original plane, at the same 64 angles as the section. Scale the power with squared radius so the unmarked center keeps its irradiance at each angle. Include crossed controls with the direction held at the center value or the distance falloff held at unity. The finite settings change the direction and distance across the footprint. An inversion of sample position can no longer substitute the opposite height field point for point.
+
+Report the largest and mean absolute difference of the two sequences and the signed difference at +0.5°. No threshold for visibility. Compare 48 × 48 and 96 × 96 Cartesian midpoint grids to a second integration over the circular support, where all outside differences vanish. Keep both the distant case and the weakest separation. This follow-up challenges the scope of the symmetry claim. It cannot validate the first optical model or a specific fired object.
