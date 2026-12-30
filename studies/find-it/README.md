@@ -54,6 +54,8 @@ Both searches surfaced a jointly direct suggestion in [nine additional cases](se
 
 Readers can still be too generous. The selected Q17 test moves a jump press across takeoff and landing. The original request includes a steep slope. A controller could pass every timing test on level ground and still count a glancing touch on that slope as another landing. Change the surface normal as well as the time of the press.
 
+**Can a direct suggestion pass a broken example?** We later tried two. The [jump](../slope-tap/) passed all 51 flat checks and still failed on the slope. On the [quay](../tile-swap/) a change of artwork preserved every tracked position. These are two counterexamples chosen by the implementer, with no estimate of how often a direct suggestion fails.
+
 ### Five tests worth trying next
 
 These five received only partial or off-target suggestions under the new reading. A gap in these choices leaves open the possibility of a better test elsewhere. Here is what we would still need to observe.

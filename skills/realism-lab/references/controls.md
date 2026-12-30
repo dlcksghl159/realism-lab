@@ -86,6 +86,12 @@ Hold a control through the transition from **act** to **next**. Test pointer, ke
 
 Write down the edge used by each route. Map the timestamp to the game clock at the last resume or speed change, before rounding for display. Keep the old segments for delayed events if that matters. Compare a press just before, on and after the threshold under different paint schedules. [Glasshouse timing tests](https://github.com/dlcksghl159/realism-lab/blob/main/studies/threshold/clock.md) separate the input edge, frame and completion deadline.
 
+## What authorized the second jump?
+
+Move the second press across a real landing **and** a glancing contact during descent. Record the support, the time it qualified, the input time and the vertical speed on either side of the launch. A press can be early and valid for the approaching landing. A brush can also spend it first. Repeat after leaving a legitimate ledge. Keep any intended wall jump separate.
+
+In [one fixture](https://github.com/dlcksghl159/realism-lab/tree/main/studies/slope-tap/), three controllers pass 51 flat checks. One mistaken tick of support then grants **15 possible launch timings**. Turning off both timers still grants a jump on the tick itself. Trace each surface normal against the design’s slope limit and check approach speed relative to the surface. Averaging a steep V can give an upright normal, while a steep neighbor can hide a usable ledge. See [moving platforms](platforms.md#depart-fall-land).
+
 ## Carry a short press to a fixed tick
 
 Queue each press edge. Maintain held state separately. Use active milliseconds on one monotonic timeline for events and advances. An edge between ticks goes to the next boundary. Its step runs when enough time has elapsed to finish that tick. Repeating a sampled state across multiple catch-up ticks can invent or lose actions.

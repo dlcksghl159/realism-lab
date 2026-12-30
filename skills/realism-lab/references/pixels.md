@@ -66,6 +66,12 @@ Freeze at the top. Pick a boot pixel that should cover the landing and a coat pi
 - **A thin line blurs only while moving.** Inspect derivatives before and after repeating UVs. A jump at the wrap can drive a coarse mip choice. Where the API supports explicit gradients, use derivatives from the continuous coordinate with the correct atlas scale. Compare a texture array if the platform supports it.
 - **A good tile looks wrong in the level.** Check inherited layer scroll, parallax origin, sorting pivot and collision offsets after export. Repeat with a flipped sprite and a light moving past it. Normal and specular maps have different jobs. Verify lighting on both sides.
 
+### The right shape, the wrong tile
+
+Track **which cell supplied the drawing** at the first reversal. Compare the map read, tileset, orientation, scheduled frame and final pixels for three neighbors at the same camera pose. In [a quay scene](https://github.com/dlcksghl159/realism-lab/tree/main/studies/tile-swap/), the boot, ledge, three bolts and color totals all matched. A fish had moved one cell. A lookup error and a later exchange of artwork produced identical images. The map read separated them.
+
+For repeated artwork, number the original inputs and run the same test with a matching numbered reference. A mark added after drawing only shows where you put it. Check an animated tile at matching times before reporting a swap.
+
 ## Keep two messages on one object
 
 [Reduce this row to a quarter](../scripts/rowan.html#en/small). The fruit tells the player what is ready. The striped tag says which bush they chose. Toggle Keep both signs. The art has fewer pixels but every bush keeps its original hit target.

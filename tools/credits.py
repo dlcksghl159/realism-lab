@@ -128,6 +128,10 @@ The [kingfisher](studies/landfall/), [boats](studies/rowing/) and [portraits](st
 
 The original diagrams, writing and synthetic traces in [Key Up](studies/key-up/), [Touch Start](studies/touch-start/) and [Wall Cue](studies/wall-cue/) are CC BY 4.0. Code is MIT. Each study links the reports, interviews, papers or documentation that motivated the comparison. The models and measurements are ours. No third-party recordings or game materials are included.
 
+## Keeping a price in view, touching a slope and identifying a tile
+
+The [inventory routes](studies/inspect/), [jump comparisons](studies/slope-tap/) and [harbor drawings](studies/tile-swap/) use original scenes, geometry, tests and results. Code is MIT. The writing, art and comparisons are CC BY 4.0. The cited reports and documentation belong to their respective authors.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

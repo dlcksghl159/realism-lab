@@ -63,6 +63,12 @@ Call `frame` before a press and verify that the previously drawn command still e
 
 For an action game, let an entire lap elapse while the player needs a guard or a dodge. If the deadline expires, test a different control model. A command wheel can stop the simulation, an automatic guard can be paired with manual positioning, or one context action can expose a predictable next move. Record which decisions survive. In shared real time, pausing one client's UI cannot pause the match. Consider a separate ruleset, a supported role or a training space. Share exactly which modes each feature covers. [Medeiros and Coutinho's one-switch game study](https://www.sbgames.org/sbgames2015/anaispdf/computacao-short/147604.pdf)
 
+## Move from the item to its description
+
+Try the player's magnification and pointer size. Keep the item selected, move the magnified view to its last line and reach the next control. Log the system pointer and any virtual game cursor separately. Check which one moves the view and which one receives the next press. A large cursor can obscure a number even when the number fits inside the crop.
+
+Try crossing a neighboring item and approaching from below. In [a small inventory](https://github.com/dlcksghl159/realism-lab/tree/main/studies/inspect/), the earliest clear view trapped one cursor. Both could finish from a later view. If you let players pin a card, preserve its identity and check any changing value again before acting. Try a second item, cancel and return focus.
+
 ## Keep reading under the player's control
 
 Hold the viewport constant and change one of font scale, line height, letter spacing, word spacing or paragraph spacing. Then combine them. A card can keep the same bounding box while its middle row has zero height. For each visible line check that the text itself fits, the next sibling begins below it and every action remains reachable. Reflow to a scrolling layout before reducing text size. Allow a manual choice when automatic checks miss a local style or custom font.
