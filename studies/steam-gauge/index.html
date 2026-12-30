@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The twitching needle · Steam gauge study</title>
+<style>
+:root{color-scheme:light;--paper:#f7efd9;--ink:#143539;--rust:#a43320;--rule:#b3a88d;--ochre:#dea952}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.4 system-ui,sans-serif;overflow-wrap:anywhere}
+main{width:min(1200px,94%);margin:0 auto;padding:clamp(14px,2vh,24px) 0;container-type:inline-size}
+header,.heading,.controls,.track,.utility,.kicker,.edition,footer{display:flex;align-items:center;gap:12px}
+header,.heading,.controls,footer{justify-content:space-between;flex-wrap:wrap}
+a,summary{color:var(--ink);text-underline-offset:.18em}
+a:hover,summary:hover{color:var(--rust)}
+.kicker{font:700 .78rem/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.13em;text-decoration:none;color:var(--rust);gap:.55rem}
+.kicker svg{width:42px;height:25px;fill:currentColor}
+.kicker:hover{text-decoration:underline}
+.edition{gap:.45rem;max-width:100%}
+.edition svg{width:19px;min-width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.5}
+select{min-width:0;max-width:100%;font:600 .88rem system-ui,sans-serif;color:var(--ink);background-color:var(--paper);border:0;border-bottom:1px solid var(--rule);border-radius:0;cursor:pointer;padding:.3rem .12rem;min-height:38px}
+.heading{gap:.15rem .8rem;margin:.42rem 0 .26rem}
+h1{margin:0;font:500 clamp(2rem,4.8vw,4rem)/1.07 Georgia,serif;letter-spacing:-.046em;text-wrap:balance}
+:lang(ko) h1,:lang(ja) h1,:lang(zh) h1{letter-spacing:-.025em;line-height:1.17}
+p{margin:.4em 0 .9em}
+b{font-weight:700}
+.rust{color:var(--rust)}
+fieldset{margin:0;padding:0;border:0;min-width:0;max-width:100%}
+legend{float:left;font:700 .74rem/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;padding:.8rem .66rem .5rem 0}
+.radios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+fieldset label{position:relative;cursor:pointer;min-width:0}
+fieldset span,button{display:inline-flex;align-items:center;justify-content:center;min-width:0;min-height:43px;font:650 .92rem/1.35 system-ui,sans-serif;text-align:center;border:1px solid var(--ink);padding:.42rem .83rem;color:var(--ink);background:transparent}
+fieldset span{width:100%;height:100%}
+fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+fieldset input:checked+span,.play{color:var(--paper);background:var(--ink)}
+fieldset label+label span{border-left:0}
+button{cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.5}
+button:hover:enabled,fieldset label:hover input:not(:checked)+span{background:var(--ochre);color:var(--ink)}
+button:active:enabled{transform:translateY(1px)}
+:focus-visible,fieldset input:focus-visible+span{outline:3px solid var(--rust);outline-offset:3px}
+canvas{display:block;width:100%;height:auto;background:var(--ink)}
+.controls{padding:16px 0;border-bottom:1px solid var(--rule)}
+.controls button{flex:0 0 10.5rem;border-color:var(--rust);color:var(--rust)}
+.readings{display:flex;justify-content:space-evenly;align-items:center;flex:1;gap:12px;font-weight:650;text-align:center}
+.readings small{display:block;font-size:.72rem;font-weight:650;text-transform:uppercase;letter-spacing:.07em}
+.readings output{font-variant-numeric:tabular-nums}
+.track{padding-top:16px}
+.play{min-width:8.2rem}
+#rail{flex:1;cursor:pointer;margin:0;min-width:3rem;accent-color:var(--rust);height:32px}
+#clock{font-size:.86rem;font-variant-numeric:tabular-nums}
+.utility{font-size:.88rem;justify-content:space-between;align-items:baseline;padding-top:12px}
+.utility p{margin:.35em 0}
+.utility details{max-width:49%}
+summary{cursor:pointer;text-decoration:underline}
+#hint{max-width:56%}
+footer{margin-top:1rem;padding-top:.72rem;border-top:1px solid var(--rule);font-size:.8rem}
+footer a{font-weight:650}
+@container (max-width:60rem){
+.controls button{flex-basis:8.8rem}
+.readings{font-size:.93rem}
+.readings small{font-size:.66rem}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#rail{grid-column:1/4;grid-row:1;width:100%}
+#clock{grid-column:4;grid-row:1;text-align:right}
+.play{min-width:0}
+}
+@media(max-width:700px){main{width:min(94%,520px);padding:9px 0}}
+@container (max-width:41rem){
+header{gap:4px 8px}
+.kicker{font-size:.68rem;letter-spacing:.08em;gap:.3rem}
+.kicker svg{width:33px}
+h1{margin:0 0 .18em}
+p{font-size:.91rem;margin:.5em 0 .65em}
+legend{font-size:.66rem;padding-right:.48em}
+fieldset span,button{font-size:.86rem;padding:.34rem .48rem}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:9px 0;gap:9px}
+.readings{grid-row:1;grid-column:1/3;gap:5px;justify-content:space-around;font-size:.87rem}
+.track{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:6px}
+#rail{grid-column:1/3}
+#clock{grid-column:3}
+#pulse{grid-column:1/4}
+.utility{display:block;padding-top:4px}
+#hint,.utility details{max-width:none}
+footer{gap:.5em}
+}
+@container (max-width:24rem){
+fieldset{width:100%}
+legend{float:none;padding:0 0 .28rem}
+}
+@container (max-width:18rem){
+.edition svg{display:none}
+p,h1{hyphens:auto}
+.readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.readings div:first-child{grid-column:1/3}
+.track{grid-template-columns:repeat(2,minmax(0,1fr))}
+#rail{grid-column:1}
+#clock{grid-column:2}
+#pulse{grid-column:auto}
+}
+@container (max-width:13rem){
+.radios,.controls,.track{grid-template-columns:minmax(0,1fr)}
+fieldset label+label span{border:1px solid var(--ink);border-top:none}
+.readings{grid-column:1}
+#rail{grid-row:2}
+#clock{grid-column:1;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){button:active:enabled{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a class="kicker" id="home" href="https://dlcksghl159.github.io/realism-lab/"><svg aria-hidden="true" viewBox="0 0 60 30"><path d="M0 28 21 4 29 13 39 1 60 28ZM12 22 21 12 24 15 21 14ZM25 24 39 8 47 18 40 14 36 19 35 16Z" fill-rule="evenodd"/></svg>Realism Lab</a>
+<label class="edition">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12H22M4 6Q12 9 20 6M4 18Q12 15 20 18"/></svg>
+<select id="edition" aria-label="Language">
+<option lang="en" value="en">English</option>
+<option lang="ko" value="ko">한국어</option>
+<option lang="ja" value="ja">日本語</option>
+<option lang="zh-Hans" value="zh-Hans">简体中文</option>
+<option lang="zh-Hant" value="zh-Hant">繁體中文</option>
+<option lang="es" value="es">Español</option>
+<option lang="pt-BR" value="pt-BR">Português (Brasil)</option>
+<option lang="de" value="de">Deutsch</option>
+<option lang="fr" value="fr">Français</option>
+</select>
+</label>
+</header>
+<div class="heading">
+<h1 id="title">The twitching needle</h1>
+<fieldset><legend id="timing">Pointer</legend><div class="radios"><label><input type="radio" name="timing" id="live" checked><span id="liveText">Live · 60 Hz</span></label><label><input type="radio" name="timing" id="held"><span id="heldText">Held · 5 Hz</span></label></div></fieldset>
+</div>
+<p id="lead"></p>
+<canvas id="scene" width="1248" height="444" tabindex="0" role="img" aria-keyshortcuts="ArrowLeft ArrowRight Space D F" aria-describedby="readings"></canvas>
+<section class="controls" id="pump">
+<button id="left"></button>
+<div class="readings" id="readings" role="status" aria-atomic="true">
+<div><small id="steam"></small><output id="actual"></output></div>
+<div><small id="readsA"></small><output id="shared"></output></div>
+<div><small id="readsB"></small><output id="split"></output></div>
+</div>
+<button id="right"></button>
+</section>
+<section class="track" id="track">
+<button id="play" class="play"></button>
+<button id="step"></button>
+<button id="draw"></button>
+<input type="range" id="rail" min="0" max="359" value="12">
+<span id="clock" aria-live="off"></span>
+<button id="pulse"></button>
+</section>
+<div class="utility">
+<p id="hint"></p>
+<details><summary id="guide"></summary>
+<p id="how"></p>
+<p id="timings"></p>
+<p id="example"></p>
+</details>
+</div>
+<footer>
+<a id="study" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/steam-gauge/" hreflang="en"></a>
+<span id="credits"></span>
+</footer>
+</main>
+<script type="application/json" id="score">
+{"hz":60,"ticks":360,"stride":12,"ink":[0,1,0,1,1,0,1,0,1,0],"steam":[[0,2],[121,1],[137,0],[155,1],[166,2],[179,3],[193,4],[211,5],[235,4],[241,3],[245,2],[255,3],[261,2],[276,3],[324,2]]}
+</script>
+<script>
+/* Original study code under MIT. Artwork and results under CC BY 4.0. */
+'use strict';
+const $ = id => document.getElementById(id);
+const score = JSON.parse($('score').textContent);
+// Only presentation changes with the language. The pressure score and controls stay in place.
+const editions={
+en:{
+  language:'Language',home:'Realism Lab home',title:'The twitching needle',
+  timing:'Pointer',liveText:'Live · 60 Hz',heldText:'Held · 5 Hz',
+  lead:'Both rigs share the same steam. A <b class="rust">red pointer</b> to the <b>right</b> of its black notch means high pressure.',
+  scene:'Two pairs of pressure gauges. In A both marks shift together. In B the notches shift the other way.',
+  pump:'Manual pump',left:'← Pump left',right:'Pump right →',
+  leftTip:'Pump one unit to the left tank',rightTip:'Pump one unit to the right tank',
+  steam:'Steam L / R',readsA:'A reads',readsB:'B reads',high:['Left high','Right high'],
+  track:'Recorded pressure trace',play:['Play trace','Pause','Replay trace'],
+  step:'+1 tick',stepTip:'Advance one 60 Hz tick',draw:'Next ink',drawTip:'Advance to the next 5 Hz drawing',
+  rail:'Choose a tick in the recorded pressure trace',tick:'Tick ~',pulse:'Short pulse',pulseTip:'Show tick 255 of the recording',
+  hints:['Manual pressure. Next ink keeps the steam fixed.',
+    'Pressure holds through tick 119. Step the ink and watch the notches.',
+    'The left tank is high for six ticks. Compare Live and Held.',
+    'The recording moves five units of steam between the tanks.'],
+  guide:'Controls & timing',
+  how:'Focus the drawing to use ← or → to transfer one unit. The pump pauses the recording. Space advances a tick, D jumps to the next drawing and F toggles full screen. Play or scrub to return to the recording.',
+  timings:'Live follows the pressure every tick. Held updates every twelfth tick. Both rigs redraw the ink at that slower rate. The scene starts paused. Reduce motion in your device settings to keep the scenery still during playback.',
+  example:'Try Next ink with two units on the left. Which rig changes its answer? Then choose Short pulse and switch to Held. The left tank goes high and low again between drawings.',
+  study:'Read the study in English',credits:'Realism Lab · Code MIT · Art and text CC BY 4.0',
+  panel:['A  ·  Shared ink','B  ·  Split ink'],face:['LEFT','RIGHT','LOW','HIGH']
+},
+ko:{
+  language:'언어 선택',home:'Realism Lab 홈',title:'흔들리는 바늘',
+  timing:'바늘 갱신',liveText:'실시간 · 60 Hz',heldText:'유지 · 5 Hz',
+  lead:'두 장치는 같은 증기 탱크를 측정합니다. <b class="rust">빨간 바늘</b>이 검은 눈금보다 <b>오른쪽</b>에 있으면 고압입니다.',
+  scene:'두 쌍의 압력계입니다. A에서는 바늘과 눈금이 함께 움직이고, B에서는 서로 반대로 움직입니다.',
+  pump:'수동 펌프',left:'← 왼쪽으로',right:'오른쪽으로 →',
+  leftTip:'왼쪽 탱크로 증기 한 단위 보내기',rightTip:'오른쪽 탱크로 증기 한 단위 보내기',
+  steam:'증기 좌 / 우',readsA:'A의 표시',readsB:'B의 표시',high:['왼쪽 고압','오른쪽 고압'],
+  track:'압력 변화 기록',play:['기록 재생','일시 정지','처음부터 재생'],
+  step:'+1틱',stepTip:'1/60초 앞으로',draw:'다음 그림',drawTip:'초당 다섯 번 바뀌는 그림을 한 장 넘기기',
+  rail:'압력 기록에서 틱 선택',tick:'~틱',pulse:'짧은 압력 상승',pulseTip:'기록의 255번째 틱 보기',
+  hints:['수동 모드입니다. 다음 그림을 눌러도 증기량은 그대로입니다.',
+    '119틱까지 압력이 일정합니다. 다음 그림을 누르며 검은 눈금을 살펴보세요.',
+    '왼쪽 탱크가 6틱 동안 고압입니다. 실시간과 유지를 비교해 보세요.',
+    '이 기록에서는 증기 다섯 단위가 두 탱크 사이를 오갑니다.'],
+  guide:'조작법과 갱신 주기',
+  how:'그림에 초점을 맞춘 뒤 ← 또는 → 키로 증기 한 단위를 옮기세요. 펌프를 쓰면 기록 재생이 멈춥니다. 스페이스바로 한 틱, D로 그림 한 장을 넘깁니다. F로 전체 화면을 켜거나 끕니다. 재생하거나 슬라이더를 움직이면 기록으로 돌아갑니다.',
+  timings:'실시간은 매 틱마다, 유지는 12틱마다 바늘에 압력을 반영합니다. 두 장치 모두 그림은 12틱마다 다시 그립니다. 처음에는 멈춰 있습니다. 기기에서 동작 줄이기를 켜면 재생 중에도 배경이 움직이지 않습니다.',
+  example:'왼쪽 증기량이 2일 때 다음 그림을 눌러 보세요. 어느 장치의 표시가 달라지나요? 짧은 압력 상승을 누르고 유지로 바꿔 보세요. 그림이 바뀌기 전에 왼쪽 압력이 올랐다가 다시 내려갑니다.',
+  study:'연구 글 읽기 (영어)',credits:'Realism Lab · 코드 MIT · 그림과 글 CC BY 4.0',
+  panel:['A  ·  같은 방향','B  ·  반대 방향'],face:['왼쪽','오른쪽','저압','고압']
+},
+ja:{
+  language:'言語を選択',home:'Realism Lab ホーム',title:'揺れる針',
+  timing:'針の更新',liveText:'即時 · 60 Hz',heldText:'保持 · 5 Hz',
+  lead:'2組の計器は同じタンクの蒸気圧を示します。<b class="rust">赤い針</b>が黒い目盛りより<b>右</b>にあれば高圧です。',
+  scene:'2組の圧力計。Aの針と目盛りは同じ方向に動き、Bでは逆方向に動きます。',
+  pump:'手動ポンプ',left:'← 左に送る',right:'右に送る →',
+  leftTip:'左のタンクに蒸気を1単位送る',rightTip:'右のタンクに蒸気を1単位送る',
+  steam:'蒸気量 左 / 右',readsA:'Aの表示',readsB:'Bの表示',high:['左が高圧','右が高圧'],
+  track:'圧力変化の記録',play:['記録を再生','一時停止','最初から再生'],
+  step:'+1ティック',stepTip:'1/60秒進める',draw:'次の絵',drawTip:'毎秒5枚の絵を1枚進める',
+  rail:'圧力の記録からティックを選択',tick:'~ティック',pulse:'一瞬の上昇',pulseTip:'記録のティック255に移動',
+  hints:['手動操作中です。次の絵に進んでも蒸気量は変わりません。',
+    'ティック119まで圧力は一定です。次の絵に進めて黒い目盛りを見てください。',
+    '左のタンクが6ティックの間だけ高圧になります。即時と保持を比べてください。',
+    'この記録では5単位の蒸気が左右のタンクを行き来します。'],
+  guide:'操作と更新の間隔',
+  how:'絵にフォーカスを合わせ、←か→で蒸気を1単位移します。ポンプを使うと再生が止まります。スペースキーで1ティック、Dで絵を1枚進め、Fで全画面表示を切り替えます。再生するかスライダーを動かすと記録に戻ります。',
+  timings:'即時では毎ティック、保持では12ティックごとに針が圧力を反映します。両方の計器とも絵を描き直すのは12ティックごとです。最初は停止しています。端末で視差効果や動きを減らす設定を有効にすると、再生中も背景が静止します。',
+  example:'左の蒸気量が2のときに次の絵へ進めてください。表示が変わるのはどちらでしょうか。一瞬の上昇を選んで保持に切り替えると、次の絵までに左の圧力が上がり、また下がります。',
+  study:'研究記事を読む（英語）',credits:'Realism Lab · コード MIT · 絵と文章 CC BY 4.0',
+  panel:['A  ·  同じ向き','B  ·  逆向き'],face:['左','右','低圧','高圧']
+},
+'zh-Hans':{
+  language:'选择语言',home:'Realism Lab 首页',title:'跳动的指针',
+  timing:'指针更新',liveText:'实时 · 60 Hz',heldText:'保持 · 5 Hz',
+  lead:'两组仪表测量同一对蒸汽罐。<b class="rust">红色指针</b>在黑色刻线<b>右侧</b>时表示高压。',
+  scene:'两组压力表。A 组的指针和刻线同向移动，B 组的指针和刻线反向移动。',
+  pump:'手动泵',left:'← 向左泵送',right:'向右泵送 →',
+  leftTip:'向左罐输送一个单位的蒸汽',rightTip:'向右罐输送一个单位的蒸汽',
+  steam:'蒸汽量 左 / 右',readsA:'A 组读数',readsB:'B 组读数',high:['左罐高压','右罐高压'],
+  track:'压力变化记录',play:['播放记录','暂停','从头播放'],
+  step:'+1 步',stepTip:'前进 1/60 秒',draw:'下一幅',drawTip:'前进到下一幅画，每秒重绘五次',
+  rail:'选择压力记录中的步数',tick:'第 ~ 步',pulse:'短脉冲',pulseTip:'跳到记录的第 255 步',
+  hints:['手动模式。切换到下一幅时，蒸汽量保持不变。',
+    '直到第 119 步，压力都不变。切换到下一幅，观察黑色刻线。',
+    '左罐处于高压状态，持续六步。比较实时和保持两种模式。',
+    '记录中共有五个单位的蒸汽，在两个罐之间来回输送。'],
+  guide:'操作和更新频率',
+  how:'将焦点移到画面上，按 ← 或 → 转移一个单位的蒸汽。手动泵送会暂停播放。按空格键前进一步，按 D 切换到下一幅，按 F 切换全屏。播放或拖动滑块即可回到记录。',
+  timings:'实时模式每步更新指针，保持模式每 12 步更新一次。两组仪表都每 12 步重绘一次。页面打开时处于暂停状态。在设备上开启减少动态效果后，播放时背景会保持静止。',
+  example:'左罐蒸汽量为 2 时，按下一幅。哪组仪表的读数变了？再选择短脉冲，切换到保持模式。左罐的压力在两次重绘之间升高又回落。',
+  study:'阅读研究文章（英文）',credits:'Realism Lab · 代码 MIT · 图文 CC BY 4.0',
+  panel:['A  ·  同向移动','B  ·  反向移动'],face:['左罐','右罐','低压','高压']
+},
+'zh-Hant':{
+  language:'選擇語言',home:'Realism Lab 首頁',title:'跳動的指針',
+  timing:'指針更新',liveText:'即時 · 60 Hz',heldText:'維持 · 5 Hz',
+  lead:'兩組儀表測量同一對蒸汽槽。<b class="rust">紅色指針</b>在黑色刻度線的<b>右側</b>時代表高壓。',
+  scene:'兩組壓力表。A 組的指針和刻度線朝同一方向移動，B 組則朝相反方向移動。',
+  pump:'手動幫浦',left:'← 送往左槽',right:'送往右槽 →',
+  leftTip:'將一單位的蒸汽送往左槽',rightTip:'將一單位的蒸汽送往右槽',
+  steam:'蒸汽量 左 / 右',readsA:'A 組讀值',readsB:'B 組讀值',high:['左槽高壓','右槽高壓'],
+  track:'壓力變化紀錄',play:['播放紀錄','暫停','從頭播放'],
+  step:'+1 步',stepTip:'前進 1/60 秒',draw:'下一張',drawTip:'每秒重繪五次，切換到下一張圖',
+  rail:'選擇壓力紀錄中的步數',tick:'第 ~ 步',pulse:'短脈衝',pulseTip:'跳到紀錄的第 255 步',
+  hints:['手動模式。切換到下一張時，蒸汽量維持不變。',
+    '直到第 119 步，壓力都維持不變。切換到下一張，觀察黑色刻度線。',
+    '左槽處於高壓狀態，持續六步。比較即時和維持兩種模式。',
+    '紀錄中共有五單位的蒸汽，在兩個槽之間來回移動。'],
+  guide:'操作方式與更新頻率',
+  how:'將焦點移到畫面上，按 ← 或 → 移動一單位的蒸汽。使用手動幫浦會暫停播放。按空白鍵前進一步，按 D 切換到下一張，按 F 切換全螢幕。播放或拖曳滑桿即可回到紀錄。',
+  timings:'即時模式每步更新指針，維持模式每 12 步更新一次。兩組儀表都每 12 步重繪一次。開啟頁面時會先暫停。在裝置上啟用減少動態效果後，播放時背景會維持靜止。',
+  example:'左槽蒸汽量為 2 時，按下一張。哪組儀表的讀值變了？接著選擇短脈衝，切換到維持模式。左槽的壓力在兩次重繪之間升高又回落。',
+  study:'閱讀研究文章（英文）',credits:'Realism Lab · 程式碼 MIT · 圖文 CC BY 4.0',
+  panel:['A  ·  同向移動','B  ·  反向移動'],face:['左槽','右槽','低壓','高壓']
+},
+es:{
+  language:'Idioma',home:'Inicio de Realism Lab',title:'La aguja inquieta',
+  timing:'Aguja',liveText:'En vivo · 60 Hz',heldText:'Retenida · 5 Hz',
+  lead:'Los dos pares de manómetros miden los mismos depósitos. Si la <b class="rust">aguja roja</b> está a la <b>derecha</b> de la marca negra, la presión es alta.',
+  scene:'Dos pares de manómetros. En A, la aguja y la marca se mueven juntas. En B, se mueven en sentidos opuestos.',
+  pump:'Bomba manual',left:'← A la izquierda',right:'A la derecha →',
+  leftTip:'Enviar una unidad de vapor al depósito izquierdo',rightTip:'Enviar una unidad de vapor al depósito derecho',
+  steam:'Vapor izq. / der.',readsA:'Presión alta en A',readsB:'Presión alta en B',high:['Izquierda','Derecha'],
+  track:'Registro de presión',play:['Reproducir','Pausa','Repetir'],
+  step:'+1 paso',stepTip:'Avanzar 1/60 de segundo',draw:'Otro dibujo',drawTip:'Pasar al siguiente dibujo de los cinco por segundo',
+  rail:'Elegir un paso del registro de presión',tick:'Paso ~',pulse:'Pulso breve',pulseTip:'Ir al paso 255 del registro',
+  hints:['Bomba manual. Al pasar a otro dibujo se conserva la cantidad de vapor.',
+    'La presión se mantiene hasta el paso 119. Pulsa Otro dibujo y observa las marcas negras.',
+    'La presión del lado izquierdo es alta durante seis pasos. Compara En vivo y Retenida.',
+    'El registro muestra el traslado de cinco unidades de vapor entre los depósitos.'],
+  guide:'Controles y tiempos',
+  how:'Con el foco en el dibujo, usa ← o → para transferir una unidad. La bomba pausa la reproducción. Avanza un paso con la barra espaciadora, cambia de dibujo con D y activa o desactiva la pantalla completa con F. Reproduce el registro o mueve el deslizador para volver a él.',
+  timings:'En vivo actualiza la aguja a cada paso. Retenida la actualiza cada doce pasos. Ambos pares de manómetros se redibujan cada doce pasos. La escena empieza en pausa. Activa la opción de reducir el movimiento en tu dispositivo para que el fondo permanezca quieto.',
+  example:'Con dos unidades a la izquierda, pulsa Otro dibujo. ¿Qué par cambia de lectura? Después elige Pulso breve y cambia a Retenida. La presión del lado izquierdo sube y vuelve a bajar entre dos dibujos.',
+  study:'Leer el estudio en inglés',credits:'Realism Lab · Código MIT · Ilustraciones y texto CC BY 4.0',
+  panel:['A  ·  Trazo común','B  ·  Trazo opuesto'],face:['IZQUIERDA','DERECHA','BAJA','ALTA']
+},
+'pt-BR':{
+  language:'Idioma',home:'Página inicial do Realism Lab',title:'O ponteiro trêmulo',
+  timing:'Ponteiro',liveText:'Ao vivo · 60 Hz',heldText:'Retido · 5 Hz',
+  lead:'Os dois pares de manômetros medem os mesmos tanques. Quando o <b class="rust">ponteiro vermelho</b> fica à <b>direita</b> da marca preta, a pressão está alta.',
+  scene:'Dois pares de manômetros. Em A, o ponteiro e a marca se movem juntos. Em B, eles se movem em sentidos opostos.',
+  pump:'Bomba manual',left:'← Para a esquerda',right:'Para a direita →',
+  leftTip:'Enviar uma unidade de vapor ao tanque esquerdo',rightTip:'Enviar uma unidade de vapor ao tanque direito',
+  steam:'Vapor esq. / dir.',readsA:'Pressão alta em A',readsB:'Pressão alta em B',high:['Esquerda','Direita'],
+  track:'Registro da pressão',play:['Reproduzir','Pausar','Repetir'],
+  step:'+1 passo',stepTip:'Avançar 1/60 de segundo',draw:'Novo desenho',drawTip:'Avançar para o próximo desenho, a cinco por segundo',
+  rail:'Escolher um passo do registro de pressão',tick:'Passo ~',pulse:'Pulso curto',pulseTip:'Ir para o passo 255 do registro',
+  hints:['Bomba manual. A quantidade de vapor não muda ao trocar de desenho.',
+    'A pressão se mantém até o passo 119. Selecione Novo desenho e observe as marcas pretas.',
+    'A pressão do tanque esquerdo fica alta por seis passos. Compare Ao vivo e Retido.',
+    'O registro mostra a transferência de cinco unidades de vapor entre os tanques.'],
+  guide:'Controles e intervalos',
+  how:'Com o foco no desenho, use ← ou → para transferir uma unidade. A bomba pausa a reprodução. A barra de espaço avança um passo, D troca o desenho e F alterna a tela cheia. Para voltar ao registro, inicie a reprodução ou arraste a barra.',
+  timings:'No modo Ao vivo, o ponteiro muda a cada passo. No modo Retido, ele é atualizado a cada doze passos. Os dois pares de manômetros são redesenhados a cada doze passos. A cena começa em pausa. Ative a redução de movimento no dispositivo para manter o fundo parado durante a reprodução.',
+  example:'Com duas unidades à esquerda, selecione Novo desenho. Qual par mudou de leitura? Agora selecione Pulso curto e mude para Retido. A pressão à esquerda sobe e volta a cair entre dois desenhos.',
+  study:'Ler o estudo em inglês',credits:'Realism Lab · Código MIT · Arte e texto CC BY 4.0',
+  panel:['A  ·  Traço comum','B  ·  Traço oposto'],face:['ESQUERDA','DIREITA','BAIXA','ALTA']
+},
+de:{
+  language:'Sprache',home:'Realism Lab Startseite',title:'Der zitternde Zeiger',
+  timing:'Zeiger',liveText:'Direkt · 60 Hz',heldText:'Gehalten · 5 Hz',
+  lead:'Beide Anzeigenpaare messen dieselben Tanks. Steht der <b class="rust">rote Zeiger</b> <b>rechts</b> von der schwarzen Marke, ist der Druck hoch.',
+  scene:'Zwei Paar Druckmesser. Bei A bewegen sich Zeiger und Marke gemeinsam, bei B in entgegengesetzte Richtungen.',
+  pump:'Handpumpe',left:'← Nach links',right:'Nach rechts →',
+  leftTip:'Eine Einheit Dampf in den linken Tank pumpen',rightTip:'Eine Einheit Dampf in den rechten Tank pumpen',
+  steam:'Dampf L / R',readsA:'Hoch bei A',readsB:'Hoch bei B',high:['Links','Rechts'],
+  track:'Druckverlauf',play:['Abspielen','Pause','Wiederholen'],
+  step:'+1 Schritt',stepTip:'Eine Sechzigstelsekunde weiter',draw:'Nächstes Bild',drawTip:'Zum nächsten der fünf Bilder pro Sekunde springen',
+  rail:'Schritt im Druckverlauf auswählen',tick:'Schritt ~',pulse:'Kurzer Impuls',pulseTip:'Zu Schritt 255 der Aufzeichnung springen',
+  hints:['Handbetrieb. Beim Bildwechsel bleibt die Dampfmenge gleich.',
+    'Bis einschließlich Schritt 119 bleibt der Druck gleich. Wähle Nächstes Bild und beobachte die schwarzen Marken.',
+    'Für sechs Schritte herrscht links hoher Druck. Vergleiche Direkt und Gehalten.',
+    'Die Aufzeichnung zeigt, wie fünf Einheiten Dampf zwischen den Tanks wechseln.'],
+  guide:'Steuerung und Takt',
+  how:'Wenn die Zeichnung den Fokus hat, verschiebst du mit ← oder → eine Einheit Dampf. Die Pumpe pausiert die Wiedergabe. Die Leertaste geht einen Schritt weiter, D springt zum nächsten Bild und F schaltet den Vollbildmodus um. Starte die Wiedergabe oder bewege den Regler, um zur Aufzeichnung zurückzukehren.',
+  timings:'Bei Direkt wird der Zeiger in jedem Schritt aktualisiert, bei Gehalten alle zwölf Schritte. Beide Anzeigenpaare werden alle zwölf Schritte neu gezeichnet. Die Szene startet pausiert. Wenn du auf deinem Gerät Bewegungen reduzierst, bleibt der Hintergrund auch bei der Wiedergabe ruhig.',
+  example:'Wähle Nächstes Bild, wenn links zwei Einheiten sind. Welches Paar zeigt jetzt etwas anderes an? Wähle dann Kurzer Impuls und wechsle zu Gehalten. Zwischen zwei Bildern steigt der Druck links an und fällt wieder ab.',
+  study:'Studie auf Englisch lesen',credits:'Realism Lab · Code MIT · Bilder und Text CC BY 4.0',
+  panel:['A  ·  Gemeinsam','B  ·  Gegenläufig'],face:['LINKS','RECHTS','TIEF','HOCH']
+},
+fr:{
+  language:'Langue',home:'Accueil de Realism Lab',title:'L’aiguille qui tremble',
+  timing:'Aiguille',liveText:'En direct · 60 Hz',heldText:'Maintenue · 5 Hz',
+  lead:'Les deux paires de manomètres mesurent les mêmes réservoirs. Si l’<b class="rust">aiguille rouge</b> se trouve à <b>droite</b> du repère noir, la pression est élevée.',
+  scene:'Deux paires de manomètres. En A, l’aiguille et le repère se déplacent ensemble. En B, ils vont en sens opposés.',
+  pump:'Pompe manuelle',left:'← Vers la gauche',right:'Vers la droite →',
+  leftTip:'Envoyer une unité de vapeur dans le réservoir de gauche',rightTip:'Envoyer une unité de vapeur dans le réservoir de droite',
+  steam:'Vapeur G / D',readsA:'Haute pression A',readsB:'Haute pression B',high:['À gauche','À droite'],
+  track:'Relevé de pression',play:['Lire le relevé','Pause','Relire'],
+  step:'+1 pas',stepTip:'Avancer de 1/60 de seconde',draw:'Dessin suivant',drawTip:'Passer au dessin suivant, à raison de cinq par seconde',
+  rail:'Choisir un pas dans le relevé de pression',tick:'Pas ~',pulse:'Brève impulsion',pulseTip:'Afficher le pas 255 du relevé',
+  hints:['Pompe manuelle. La quantité de vapeur reste la même au dessin suivant.',
+    'La pression reste constante jusqu’au pas 119 inclus. Choisissez Dessin suivant et observez les repères noirs.',
+    'La pression est élevée à gauche pendant six pas. Comparez En direct et Maintenue.',
+    'Le relevé montre le transfert de cinq unités de vapeur entre les réservoirs.'],
+  guide:'Commandes et cadence',
+  how:'Placez le focus sur le dessin, puis utilisez ← ou → pour transférer une unité. La pompe suspend la lecture. La barre d’espace avance d’un pas, D passe au dessin suivant et F active ou désactive le plein écran. Relancez la lecture ou déplacez le curseur pour revenir au relevé.',
+  timings:'En direct, l’aiguille suit la pression à chaque pas. En mode Maintenue, elle se met à jour tous les douze pas. Les deux paires sont redessinées tous les douze pas. La scène démarre en pause. Activez la réduction des animations sur votre appareil pour que le décor reste immobile pendant la lecture.',
+  example:'Avec deux unités à gauche, choisissez Dessin suivant. Quelle paire change d’indication ? Sélectionnez ensuite Brève impulsion et passez à Maintenue. Entre deux dessins, la pression monte puis redescend à gauche.',
+  study:'Lire l’étude en anglais',credits:'Realism Lab · Code MIT · Illustrations et texte CC BY 4.0',
+  panel:['A  ·  Traits liés','B  ·  Traits opposés'],face:['GAUCHE','DROITE','BASSE','HAUTE']
+}
+};
+let words=editions.en;
+function translate(){
+  const code=location.hash.slice(1);
+  const key=Object.hasOwn(editions,code)?code:'en';
+  words=editions[key];
+  document.documentElement.lang=key;
+  document.title=words.title+' · Realism Lab';
+  $('edition').value=key;
+  for(const id of ['title','timing','liveText','heldText','left','right','steam','readsA','readsB',
+    'step','draw','pulse','guide','how','timings','example','study','credits']) say(id,words[id]);
+  // Emphasis may change position in each fixed translation.
+  $('lead').innerHTML=words.lead;
+  for(const [id,word] of Object.entries({home:'home',edition:'language',scene:'scene',pump:'pump',
+    left:'leftTip',right:'rightTip',track:'track',rail:'rail'})) $(id).setAttribute('aria-label',words[word]);
+  for(const id of ['step','draw','pulse','left','right']) $(id).title=words[id+'Tip'];
+  plates.clear();
+}
+$('edition').onchange=()=>{
+  location.hash=$('edition').value;
+  translate();
+  render();
+};
+window.addEventListener('hashchange',()=>{
+  if(document.documentElement.lang===location.hash.slice(1)) return;
+  translate();
+  render();
+});
+const stage = $('scene');
+const narrow = matchMedia('(max-width:700px)');
+const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+const W = 624, H = 444, Y = 257, centers = [173,451], unit = 11;
+const dark = '#102c32', blue = '#183e43', teal = '#23615c', green = '#45927d';
+const copper = '#aa4b2e', red = '#ce3922', gold = '#eaae53', light = '#ffdf8f', ivory = '#fff0c8';
+const black = '#12252a', paper = '#f7efd9';
+let g = stage.getContext('2d',{alpha:false,willReadFrequently:true});
+function box(x,y,w,h,c) {
+  g.fillStyle = c;
+  g.fillRect(x,y,w,h);
+}
+function dot(x,y,r,c) {
+  g.fillStyle = c;
+  g.beginPath();
+  g.arc(x,y,r,0,Math.PI*2);
+  g.fill();
+}
+function line(x,y,x2,y2,w,c) {
+  g.beginPath();
+  g.moveTo(x,y);
+  g.lineTo(x2,y2);
+  g.strokeStyle = c;
+  g.lineWidth = w;
+  g.stroke();
+}
+function shape(pts,c) {
+  g.fillStyle = c;
+  g.beginPath();
+  g.moveTo(pts[0],pts[1]);
+  for (let i=2; i<pts.length; i+=2) g.lineTo(pts[i],pts[i+1]);
+  g.closePath();
+  g.fill();
+}
+function curve(path,w,c) {
+  g.strokeStyle = c;
+  g.lineWidth = w;
+  g.stroke(new Path2D(path));
+}
+function label(str,x,y,size,c,limit=Infinity) {
+  g.fillStyle = c;
+  g.font = '700 '+size+'px Georgia,serif';
+  const width=g.measureText(str).width;
+  if(width>limit) g.font='700 '+(size*limit/width)+'px Georgia,serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText(str,x,y);
+}
+function seed(n) {
+  return () => (n=Math.imul(1664525,n)+1013904223>>>0)/4294967296;
+}
+function rivet(x,y,r=5) {
+  dot(x,y+2,r+1,dark);
+  dot(x,y,r,gold);
+  dot(x-1,y-1,r*.68,light);
+  line(x-r*.57,y+r*.5,x+r*.57,y-r*.5,1.6,copper);
+}
+function pine(x,y,h,c) {
+  const w=h*.24;
+  shape([x,y-h, x+w*.61,y-h*.49,x+w*.26,y-h*.54,x+w*.88,y-h*.18,x+w*.48,y-h*.26,
+    x+w,y,x-w,y,x-w*.42,y-h*.29,x-w*.82,y-h*.22,x-w*.25,y-h*.55,x-w*.55,y-h*.49],c);
+}
+function mountains(x0) {
+  g.save();
+  g.translate(-x0,0);
+  box(0,0,2*W,H,'#ea754b');
+  box(0,64,2*W,80,'#f69152');
+  box(0,99,2*W,120,'#f8b560');
+  dot(841,84,62,'#ffeb9e');
+  const rand=seed(17);
+  for(let i=0;i<55;i++) {
+    let x=rand()*2*W, y=4+rand()*105;
+    box(x,y,6+rand()*40,1.6,'#ffda85');
+  }
+  for(const [x,y,w] of [[89,40,160],[245,22,84],[777,74,124],[921,33,135],[1028,70,80],[451,39,110]]) {
+    shape([x,y,x+.31*w,y-5,x+.37*w,y-11,x+.66*w,y-11,x+.69*w,y-6,x+.91*w,y-4,x+w,y], '#ffe099');
+    box(x+w*.13,y+4,w*.53,2,'#ffe099');
+  }
+  shape([0,92,67,59,135,90,173,66,231,89,290,33,311,52,342,26,368,46,388,42,480,102,568,33,
+        622,84,672,49,779,108,859,74,902,99,1008,51,1075,94,1140,55,1248,88,1248,252,0,252], '#bc513a');
+  shape([0,129,38,100,76,113,139,49,164,73,180,68,215,98,262,73,305,125,367,99,428,43,447,61,463,55,
+        527,114,536,108,617,167,704,95,740,108,780,85,831,121,920,48,936,61,952,45,1032,124,
+        1094,70,1115,85,1171,35,1248,104,1248,254,0,254], '#713d37');
+  for(const [x,y,w] of [[139,49,53],[428,43,51],[920,48,41],[1171,35,51]]) {
+    shape([x-w,y+w*1.04,x,y,x+21,y+20,x+2,y+12,x-7,y+28,x-10,y+18,x-30,y+41,x-24,y+26], '#ffcb78');
+    shape([x,y,x+2,y+12,x-5,y+13,x-11,y+31,x-16,y+28], '#ffe49b');
+    for (let i=0;i<6;i++) line(x+7*i,y+31+4*i,x+12+7*i,y+51+4*i,2.6,'#ab523a');
+  }
+  shape([0,117,34,84,95,141,162,109,258,179,374,103,445,131,509,70,602,133,674,98,742,150,
+        793,112,878,145,982,88,1036,133,1125,79,1188,113,1248,87,1248,254,0,254], '#3e4440');
+  for(let x=0;x<2*W;x+=9) {
+    const base=144+21*Math.sin(x/77);
+    pine(x,base,18+rand()*38,'#3e4440');
+    pine(x+5,base+34,35+rand()*43,blue);
+  }
+  box(0,172,2*W,H,dark);
+  for(const [x,y,s] of [[731,37,1.2],[758,26,.77],[768,43,.5],[246,56,.55],[259,47,.82]]) {
+    curve('M'+x+' '+y+' q'+(5*s)+' -9 '+(14*s)+' 0 q'+(7*s)+' -8 '+(16*s)+' -3',2.5*s,blue);
+  }
+  g.restore();
+}
+function chimney(x,wind) {
+  g.save();
+  g.translate(x,0);
+  for(let i=0;i<6;i++) {
+    const cx=wind*4+i*8, cy=77-i*11;
+    dot(cx,cy,8+i*1.9,'#ffe4a0');
+    box(cx-4,cy+5,21+i*2,3,'#ffe4a0');
+  }
+  box(-13,91,26,108,dark);
+  box(-10,91,16,108,copper);
+  box(-7,91,5,108,gold);
+  for(const y of [77,90,119,126]) {
+    box(-18,y-3,36,10,dark);
+    box(-17,y-2,34,5,gold);
+    box(-15,y-2,21,2,light);
+  }
+  box(-14,81,28,6,red);
+  g.restore();
+}
+function pipe(path) {
+  curve(path,33,dark);
+  curve(path,24,'#7c3a28');
+  curve(path,18,'#c56b33');
+  g.save();
+  g.translate(-3,-3);
+  curve(path,9,gold);
+  curve(path,3,light);
+  g.restore();
+}
+function wheel(x,y) {
+  dot(x,y+4,30,dark);
+  dot(x,y,26,'#852b20');
+  dot(x,y-2,25,red);
+  dot(x,y-2,19,dark);
+  for(let i=0;i<6;i++) {
+    const a=i*Math.PI/3;
+    line(x,y-2,x+21*Math.cos(a),y-2+21*Math.sin(a),6,red);
+  }
+  curve('M'+(x-21)+' '+(y-5)+' q4 -20 24 -18',2.5,gold);
+  dot(x,y-2,12,'#852b20');
+  rivet(x,y-2,8);
+}
+function scrawl(ink) {
+  // Two pen passes over the same brass. Keep the enamel opening clean.
+  const rand=seed(273+ink*17);
+  for(let k=0;k<25;k++) {
+    const a=.03+k*.25+rand()*.09;
+    const r=109+rand()*4;
+    g.save();
+    g.rotate(a);
+    for(let i=0;i<4;i++) {
+      const y=i*2;
+      line(r-.8+rand(),y,r+4+rand(),y-1.5,.86,'#a35b34');
+    }
+    g.restore();
+  }
+  for(let i=0;i<44;i++) {
+    const a=i*.143+rand()*.04;
+    const r=121+rand()*2.1;
+    line(Math.cos(a)*r,Math.sin(a)*r,Math.cos(a+.095)*(r-.8),Math.sin(a+.095)*(r-.8),1.3,dark);
+  }
+}
+function face(cx,wind) {
+  g.save();
+  g.translate(cx,Y);
+  dot(0,6,126,dark);
+  dot(0,0,126,dark);
+  dot(0,0,122,copper);
+  dot(0,-3,120,gold);
+  dot(0,-5,117,light);
+  dot(0,-2,116,'#d98c3d');
+  dot(0,1,113,gold);
+  dot(0,0,107,dark);
+  dot(0,0,103,teal);
+  dot(0,0,101,blue);
+  dot(0,0,97,'#dd9c52');
+  dot(0,4,94,ivory);
+  dot(0,1,93,ivory);
+  scrawl(wind);
+  for(let i=0;i<12;i++) {
+    const a=(i+.5)*Math.PI/6;
+    rivet(Math.cos(a)*114,Math.sin(a)*114,4.3);
+  }
+  for(let i=0;i<86;i++) {
+    const a=Math.PI*i/43;
+    const l=(i%5===0?9:4);
+    if(Math.abs(Math.sin(a))<.48) continue;
+    line(Math.cos(a)*88,Math.sin(a)*88,Math.cos(a)*(88-l),Math.sin(a)*(88-l),1.6,'#966339');
+  }
+  label(words.face[cx<W/2?0:1],0,-56,20,blue,110);
+  line(-62,-35,62,-35,1.6,'#ce9559');
+  line(-62,35,62,35,1.6,'#ce9559');
+  for(let i=-6;i<=6;i++) {
+    const x=i*unit;
+    line(x,-35,x,-35-(i%2?3:7),1.4,'#ce9559');
+    line(x,35,x,35+(i%2?3:7),1.4,'#ce9559');
+  }
+  shape([-54,54,-46,49,-46,59],blue);
+  shape([54,54,46,49,46,59],red);
+  label(words.face[2],-24,55,13,blue,41);
+  label(words.face[3],23,55,13,'#b22f20',41);
+  dot(0,70,3,copper);
+  box(-82,-30,165,61,ivory);
+  g.restore();
+}
+function cabinet(panel,wind) {
+  mountains(panel*W);
+  chimney(37,wind);
+  chimney(W-39,wind);
+  shape([0,179,22,158,91,158,126,129,233,129,253,148,372,148,391,129,521,129,535,158,601,158,624,179,
+        624,H,0,H],dark);
+  box(0,183,W,H,blue);
+  box(0,185,W,5,green);
+  box(0,194,W,H,teal);
+  for(let x=0;x<W;x+=14) line(x,215,x-58,H,2,'#307269');
+  for(const x of [12,612]) {
+    box(x-5,177,10,260,dark);
+    box(x-4,177,3,260,green);
+    for(let y=185;y<426;y+=46) rivet(x,y);
+  }
+  pipe('M35 125 V346 q0 42 42 42 H262 q28 0 28 -28 V208 q0 -22 22 -22 q22 0 22 22 V360 q0 28 28 28 H548 q41 0 41 -42 V125');
+  for(const x of [35,589]) {
+    for(const y of [153,207,322]) {
+      box(x-19,y-3,38,20,dark);
+      box(x-16,y,32,13,teal);
+      box(x-10,y,8,13,green);
+      box(x-15,y+2,30,2,green);
+    }
+  }
+  box(0,403,W,41,dark);
+  box(0,411,W,27,blue);
+  for(let x=20;x<W-10;x+=36) {
+    box(x,416,22,12,dark);
+    box(x,429,22,2,green);
+  }
+  for(const x of [91,218,406,533]) {
+    box(x-20,372,40,31,dark);
+    box(x-16,375,32,25,blue);
+    box(x-12,378,24,19,teal);
+    rivet(x,388,6);
+  }
+  for(const x of centers) face(x,wind);
+  for(const y of [233,307,364]) rivet(W/2,y,6);
+  wheel(W/2,393);
+  // Brass works plate and enamel insert.
+  const cx=W/2;
+  shape([cx-122,104,cx-110,91,cx+110,91,cx+122,104,cx+122,135,cx+110,148,cx-110,148,cx-122,135],dark);
+  shape([cx-117,105,cx-107,95,cx+107,95,cx+117,105,cx+117,130,cx+107,140,cx-107,140,cx-117,130],gold);
+  shape([cx-114,106,cx-105,98,cx+105,98,cx+114,106,cx+114,129,cx+105,137,cx-105,137,cx-114,129],dark);
+  rivet(cx-104,117,4);
+  rivet(cx+104,117,4);
+  label(words.panel[panel],cx,118,24,ivory,190);
+  box(0,0,W,5,dark);
+  box(0,H-6,W,6,dark);
+  box(0,0,5,H,dark);
+  box(W-5,0,5,H,dark);
+}
+// Pixel rows preserve the area of a translated mark at native resolution.
+function pointer(x,top) {
+  const c=top?red:black;
+  for(let y=3;y<=26;y++) {
+    const width=y<16?Math.floor((y-2)*.84):y<18?10:y<24?3:5;
+    box(x-width,Y+(top?-y:y),2*width+1,1,c);
+  }
+}
+const plates=new Map();
+function painted(panel,wind) {
+  const key=2*panel+wind;
+  if(!plates.has(key)) {
+    const front=g, plate=document.createElement('canvas');
+    plate.width=W; plate.height=H;
+    g=plate.getContext('2d',{alpha:false});
+    cabinet(panel,wind);
+    g=front;
+    plates.set(key,plate);
+  }
+  return plates.get(key);
+}
+function draw(v) {
+  for(let i=0;i<2;i++) {
+    g.save();
+    g.translate(narrow.matches?0:W*i,narrow.matches?H*i:0);
+    g.drawImage(painted(i,reduced.matches?0:v.ink),0,0);
+    for(let j=0;j<2;j++) {
+      const k=(j===0?1:-1)*unit;
+      pointer(centers[j]+k*(2*v.shown-5+v.ink),true);
+      pointer(centers[j]+k*(i===0?v.ink:-v.ink),false);
+    }
+    g.restore();
+  }
+}
+let tick=12, manual=null, held=null, running=false, prior=0, remainder=0, timer=0;
+function pressure(t) {
+  let p=0;
+  for(const [time,value] of score.steam) {
+    if(t<time) break;
+    p=value;
+  }
+  return p;
+}
+function state() {
+  const paint=tick-tick%score.stride, ink=score.ink[paint/score.stride%score.ink.length];
+  const p=manual??pressure(tick), latched=held??pressure(paint), live=$('live').checked;
+  const shown=live?p:latched;
+  return {tick,ink,p,shown,live,latched,high:p>=3?'Left':'Right',
+    a:shown>=3?'Left':'Right',b:2*shown-5+2*ink>0?'Left':'Right'};
+}
+function say(id,text) {
+  if($(id).textContent!==text) $(id).textContent=text;
+}
+function render() {
+  const v=state();
+  draw(v);
+  $('rail').value=tick;
+  $('left').disabled=v.p>=5;
+  $('right').disabled=v.p<=0;
+  say('play',words.play[running?1:manual===null&&tick!==score.ticks-1?0:2]);
+  const printedTick=words.tick.replace('~',String(tick).padStart(3,'0'));
+  say('clock',printedTick);
+  $('rail').setAttribute('aria-valuetext',printedTick);
+  const pressureName=side=>words.high[side==='Left'?0:1];
+  say('actual',v.p+' / '+(5-v.p)+' · '+pressureName(v.high));
+  for(const [name,read] of [['shared',v.a],['split',v.b]]) {
+    say(name,pressureName(read));
+    $(name).classList.toggle('rust',read!==v.high);
+  }
+  say('hint',words.hints[manual!==null?0:tick<120?1:tick>=255&&tick<261?2:3]);
+}
+function layout() {
+  stage.width=narrow.matches?W:W*2;
+  stage.height=narrow.matches?H*2:H;
+  render();
+}
+function halt() {
+  cancelAnimationFrame(timer);
+  running=false;
+  remainder=0;
+}
+function jump(t) {
+  halt();
+  manual=null;
+  held=null;
+  tick=t;
+  render();
+}
+function advance(n) {
+  if(manual!==null && n>=score.stride-tick%score.stride) held=manual;
+  tick=(tick+n)%score.ticks;
+}
+function step(n) {
+  halt();
+  advance(n);
+  render();
+}
+function transfer(delta) {
+  halt();
+  const v=state();
+  manual=Math.max(0,Math.min(5,v.p+delta));
+  held=tick%score.stride?v.latched:manual;
+  render();
+}
+function pulse(now) {
+  if(!running) return;
+  remainder+=Math.max(0,now-prior)*score.hz/1000;
+  prior=now;
+  const n=Math.floor(remainder);
+  remainder-=n;
+  if(tick+n>=score.ticks-1) {
+    jump(score.ticks-1);
+    return;
+  }
+  if(n>0) {
+    advance(n);
+    render();
+  }
+  timer=requestAnimationFrame(pulse);
+}
+function toggle() {
+  if(running) halt();
+  else {
+    if(manual!==null || tick===score.ticks-1) jump(0);
+    running=true;
+    prior=performance.now();
+    timer=requestAnimationFrame(pulse);
+  }
+  render();
+}
+$('play').onclick=toggle;
+$('rail').oninput=()=>jump(Number($('rail').value));
+$('left').onclick=()=>transfer(1);
+$('right').onclick=()=>transfer(-1);
+$('step').onclick=()=>step(1);
+$('draw').onclick=()=>step(score.stride-tick%score.stride);
+$('pulse').onclick=()=>jump(255);
+$('live').onchange=$('held').onchange=()=>{halt();render()};
+narrow.addEventListener('change',layout);
+reduced.addEventListener('change',()=>{halt();render()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){halt();render()}});
+document.addEventListener('keydown',event=>{
+  if(event.defaultPrevented||event.isComposing||event.metaKey||event.altKey||event.ctrlKey) return;
+  if(event.target.closest('select,input,textarea,button,a,summary,[contenteditable]')) return;
+  const key=event.key.toLowerCase();
+  if(key==='f' && document.fullscreenEnabled) {
+    if(document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen().catch(()=>{});
+    return;
+  }
+  if(key==='arrowleft') transfer(1);
+  else if(key==='arrowright') transfer(-1);
+  else if(key===' ') step(1);
+  else if(key==='d') step(score.stride-tick%score.stride);
+  else return;
+  event.preventDefault();
+});
+window.render_game_to_text=()=>{
+  const v=state();
+  return JSON.stringify({...v,rightPressure:5-v.p,source:manual===null?'trace':'pump',
+    running,axis:'Origin at upper left. x increases right. y increases down. Red right of black means high.',
+    stack:narrow.matches,reduced:reduced.matches});
+};
+window.advanceTime=ms=>{
+  if(!Number.isFinite(ms)||ms<0) return;
+  cancelAnimationFrame(timer);
+  running=false;
+  const ticks=remainder+ms*score.hz/1000;
+  const whole=Math.floor(ticks+1e-9);
+  remainder=ticks-whole;
+  advance(whole);
+  render();
+};
+translate();
+layout();
+</script>
+</body>
+</html>

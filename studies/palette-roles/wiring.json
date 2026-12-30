@@ -1,0 +1,114 @@
+{
+  "bank": {
+    "east": {
+      "direction": "east",
+      "lead": 30,
+      "source": "bank-east.png",
+      "tail": 31
+    },
+    "west": {
+      "direction": "west",
+      "lead": 30,
+      "source": "bank-west.png",
+      "tail": 31
+    }
+  },
+  "half": {
+    "east": {
+      "direction": "east",
+      "lead": 14,
+      "source": "half-east.png",
+      "tail": 15
+    },
+    "west": {
+      "direction": "west",
+      "lead": 14,
+      "source": "half-west.png",
+      "tail": 15
+    }
+  },
+  "merge": {
+    "east": {
+      "direction": "east",
+      "lead": 14,
+      "source": "merged.png",
+      "tail": 14
+    },
+    "west": {
+      "direction": "west",
+      "lead": 14,
+      "source": "merged.png",
+      "tail": 14
+    }
+  },
+  "original": {
+    "east": {
+      "direction": "east",
+      "lead": 14,
+      "source": "east.png",
+      "tail": 15
+    },
+    "west": {
+      "direction": "west",
+      "lead": 14,
+      "source": "west.png",
+      "tail": 15
+    }
+  },
+  "shared": {
+    "east": {
+      "direction": "east",
+      "lead": 14,
+      "source": "east.png",
+      "tail": 15
+    },
+    "west": {
+      "direction": "west",
+      "lead": 14,
+      "source": "east.png",
+      "tail": 15
+    }
+  },
+  "shift": {
+    "east": {
+      "direction": "east",
+      "lead": 30,
+      "source": "shift-east.png",
+      "tail": 31
+    },
+    "west": {
+      "direction": "west",
+      "lead": 30,
+      "source": "shift-west.png",
+      "tail": 31
+    }
+  },
+  "swap": {
+    "east": {
+      "direction": "east",
+      "lead": 14,
+      "source": "west.png",
+      "tail": 15
+    },
+    "west": {
+      "direction": "west",
+      "lead": 14,
+      "source": "east.png",
+      "tail": 15
+    }
+  },
+  "wired": {
+    "east": {
+      "direction": "east",
+      "lead": 14,
+      "source": "east.png",
+      "tail": 15
+    },
+    "west": {
+      "direction": "west",
+      "lead": 15,
+      "source": "east.png",
+      "tail": 14
+    }
+  }
+}

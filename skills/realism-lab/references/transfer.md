@@ -11,6 +11,10 @@ Choose a point where the player notices a difference. A sword needs a grip and a
 3. Match timestamps in seconds. Include the two sides of contacts, key midpoints, curve extrema, direction changes and holds. Request the final pose before wrapping and the first pose after wrapping. Repeat a sample after seeking backwards. Keep repeated visits distinct. Check [event delivery](markers.md) separately.
 4. Set tolerances before judging. In an orthographic view covering 80 mm at 1,000 pixels, a quarter pixel spans 0.020 mm. In perspective, project each marker through both recorded view and projection matrices at the actual render size. A small screen error can still cross a gameplay threshold. Test the latch, hit or landing with the controller.
 
+### What should still be editable?
+
+Send a second instruction with an asset. Ask for a change to just one of two identical colors, one hand on a shared clip or one wheel of two instances. Save the before and after in the **destination**. Did the intended region change? Did the other copy move? Try the same change in the opposite direction. An unchanged first image can hide a lost control. A different internal ID can still preserve it. [Try this on a tram](https://github.com/dlcksghl159/realism-lab/tree/main/studies/palette-roles/).
+
 ## Compare matching captures
 
 Write two CSVs with the same integer sample IDs, marker names and seconds at each ID. Use decimal seconds and coordinates in **metres**. Use a common clock to avoid comparing two rounded frame rates. Here a landing target sits 4 mm behind a platform in depth.

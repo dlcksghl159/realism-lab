@@ -58,6 +58,8 @@ Keep the same frame budget and contact drawings. Try one cut that favors the spr
 
 Start anywhere. Compare the observed cues against every possible start in the opposite order. Repeat at the smallest grid, then at a quarter-pixel offset. In [one six-drawing cut](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/reading/method.md#which-extra-drawing), the two sole positions at 24 px could match the entire reversed loop at a different start. At 48 px they could not. Before adding frames, try protecting one boot's identity and checking the outline. Keep the planted foot still. A difference in the data only makes a distinction possible.
 
+**Compare the finished boot.** At the smallest size, crop a region that the choice should change. Keep the edges, then add the colors. For [the same wide stride](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/windows/) the two dots missed seven changed cells in the bottom quarter of the outline. That quarter alone distinguished every full stride from every reverse. Even the whole picture could repeat for four ticks inside a long hold. Try another starting tick before redrawing the step. Keep the direction of travel fixed while reversing the drawings.
+
 ## On an isometric stair
 
 Separate entry from drawing. Inset the gap between the solid posts by half the foot's width on each side. On the right floor, test whether the foot's movement crosses that opening in the intended direction. Brush the side, reverse partway and try a step wider than one tile. A route through the lower opening still needs a clear exit.
@@ -83,6 +85,12 @@ For repeated artwork, number the original inputs and run the same test with a ma
 [Reduce this row to a quarter](../scripts/rowan.html#en/small). The fruit tells the player what is ready. The striped tag says which bush they chose. Toggle Keep both signs. The art has fewer pixels but every bush keeps its original hit target.
 
 Compare otherwise identical frames with one state flipped. Move a foreground leaf, test every camera alignment through a pixel stride and repeat after outlines, lighting and scaling. Check the smallest surviving connected mark. Independently hide the state cue and measure which selection pixels it covered. If both compete, use separate space on the last grid or offer a larger view. In [this drawing](https://github.com/dlcksghl159/realism-lab/blob/main/studies/rowan/smaller.md) two small signs require twelve rows and the smallest view only has eight. Test ownership and meaning with a reader at play size.
+
+## Which lamp should change?
+
+After exporting an indexed sprite, make **one edit in the recipient’s file**. Light the leading lamp alone. Mark the exact pixels that changed against the intended region. Leave the glints, cutout, other lamp and a second vehicle on the screen. Repeat facing the other way, then repeat with the second lamp. Check the unedited background too.
+
+In [Snowline](https://dlcksghl159.github.io/realism-lab/snowline/), both lamps start amber. Reusing one frame can move all 54 changed pixels to the other end while preserving every color count. A different palette mapping per direction recovers both controls. Renumbering a slot is fine if the intended edit still works. If the recipient just wants a preset of distinct visible colors, merging the ambers may be the entire job. [Try both briefs](https://github.com/dlcksghl159/realism-lab/tree/main/studies/palette-roles/).
 
 ## A palette that moves
 

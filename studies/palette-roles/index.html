@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Snowline · Which lamp leads?</title>
+<!-- Original illustrations, text and results CC BY 4.0. Code MIT. Realism Lab contributors. -->
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--ink:#17182f;--paper:#fff4df;--sky:#c7d6ef;--aqua:#72efd1;--peach:#ffad83;--edge:#69739f}
+body{margin:0;background:var(--ink);color:var(--paper);font:1rem/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:1216px;margin:auto;padding:18px clamp(14px,3vw,32px) 30px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(2rem,4vw,3rem)/1.12 Georgia,serif;text-wrap:balance}
+html:lang(ko){word-break:keep-all}
+header p,details p,#explain{text-wrap:pretty}
+h2{font-size:1.13rem}
+header,.top,.brand,.caption,.summary,.slips,.btn,.facts,footer nav,.chooser{display:flex;align-items:center;gap:10px}
+header,.top,.caption,.summary,.slips{justify-content:space-between}
+.top{margin-bottom:10px;gap:10px 16px;flex-wrap:wrap}
+.brand{letter-spacing:.18em;font-weight:750;font-size:.88rem}
+.brand svg{width:40px;height:24px;flex:none}
+.top small{font-weight:600;color:var(--sky);font-size:.86rem;flex:1 1 10rem}
+header p{margin-top:6px;color:var(--sky);max-width:70ch}
+header{flex-wrap:wrap;gap:12px}
+header>div:first-child{flex:2 1 26rem}
+.chooser{flex-wrap:wrap;gap:5px 11px;max-width:100%}
+.top .chooser{flex:0 1 auto}
+header .chooser{display:block;flex:1 1 16rem;max-width:23rem}
+.chooser label,legend{color:var(--sky);font-weight:600;font-size:.84rem}
+.select,.btn{font:600 .94rem/1.35 system-ui,sans-serif;color:var(--paper);background:#222644;border-radius:8px;border:1px solid var(--edge);min-height:44px;padding:9px 12px;cursor:pointer}
+.select{display:flex;align-items:center;justify-content:space-between;position:relative;gap:13px;max-width:100%}
+header .select{margin-top:4px;font-size:1rem}
+.select::after{content:"";transform:rotate(45deg);width:8px;height:8px;border:solid var(--sky);border-width:0 2px 2px 0;margin:0 2px 4px 0;flex:none}
+.select select,.btn input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+select{font:1rem system-ui,sans-serif;color:var(--paper);background:var(--ink)}
+input:focus-visible,summary:focus-visible,a:focus-visible,.select:focus-within,.btn:focus-within{outline:3px solid #ffdf77;outline-offset:3px}
+.select:hover,.btn:hover{border-color:var(--sky)}
+fieldset{border:0;padding:0;margin:0}
+legend{padding:0 0 5px;max-width:100%}
+.bar{margin:17px 0 21px;padding:13px 17px 17px;background:#232746;border-radius:13px;gap:12px 20px;display:flex;align-items:end;flex-wrap:wrap}
+.bar fieldset:first-child{flex:1 1 13rem}
+#edit{flex:2.5 1 29rem}
+.role{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#edit .role{grid-template-columns:repeat(4,minmax(0,1fr))}
+.btn{position:relative;justify-content:center;text-align:center;gap:6px;padding:8px}
+.btn:has(:checked){background:var(--aqua);border-color:var(--aqua);color:var(--ink)}
+.btn:has(:checked)::before{content:"";display:block;width:7px;height:7px;flex:none;background:currentColor;transform:rotate(45deg)}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;max-width:100%;cursor:pointer;font-size:.95rem;color:var(--paper)}
+.check input{margin:0;width:20px;height:20px;flex:none;accent-color:var(--aqua)}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.caption{gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.caption span{font-size:.92rem;color:var(--sky);font-variant-numeric:tabular-nums}
+.stage{overflow:hidden;border-radius:11px}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.slips{margin-top:6px;gap:10px;font-size:.96rem;font-weight:600;color:var(--sky);font-variant-numeric:tabular-nums}
+.slips span:last-child{text-align:right}
+.slips .on{color:var(--aqua)}
+.summary{align-items:flex-start;border-top:1px solid var(--edge);margin:18px 0 9px;padding-top:14px;gap:15px;flex-wrap:wrap}
+#status{font-weight:700;font-size:1.14rem;color:var(--aqua)}
+#status[data-problem]{color:var(--peach)}
+.facts{gap:8px 19px;flex-wrap:wrap;font-size:.92rem;color:var(--sky)}
+.facts b{color:var(--paper);font-weight:650}
+#explain{max-width:88ch;color:var(--sky)}
+details,footer{margin-top:16px;padding:13px 0 0;border-top:1px solid #4a5277}
+summary{font-weight:600;cursor:pointer}
+details p{max-width:80ch;margin-top:10px;color:var(--sky)}
+.strip{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));align-items:center;gap:2px;max-width:480px;margin-top:7px;list-style:none;padding:0}
+.strip li{display:block;border:1px solid var(--edge);aspect-ratio:1;border-radius:3px}
+#preset .strip:last-child{margin-bottom:0}
+#preset h3{font-size:.92rem;color:var(--paper);margin:15px 0 0}
+#preset .amber{border:2px solid var(--paper)}
+footer{font-size:.86rem;color:var(--sky)}
+footer nav{flex-wrap:wrap;gap:7px 20px}
+a{display:inline-block;color:var(--aqua);text-underline-offset:3px;padding:5px 0}
+footer p{margin-top:4px}
+@media(max-width:950px){
+  .bar{padding:10px 12px;gap:10px}
+  .check{min-height:38px}
+  header .chooser{max-width:100%}
+}
+@media(max-width:750px){
+  .top{margin-bottom:7px}
+  .top small{display:none}
+  .bar{margin:12px 0;padding:9px 11px}
+  .role{gap:5px}
+  .btn{min-height:42px}
+  .views{gap:13px}
+  .caption span,.slips{font-size:.88rem}
+}
+@media(max-width:590px){
+  main{padding-top:12px}
+  header p{font-size:.92rem;margin-top:4px}
+  .views{grid-template-columns:1fr;gap:15px}
+  .bar{gap:6px 12px}
+  .bar fieldset:first-child,#edit{flex-basis:100%}
+  #edit .role{grid-template-columns:repeat(2,minmax(0,1fr))}
+  legend{padding-bottom:3px}
+  .btn{font-size:.91rem;padding:7px 6px}
+  .stage{position:relative;aspect-ratio:132/56}
+  .stage canvas{position:absolute;left:-22.7273%;top:-71.4286%;width:145.4546%}
+  .btn:has(:checked)::before{display:none}
+  .btn:has(:checked){text-decoration:underline;text-underline-offset:3px}
+  .check{font-size:.9rem;min-height:36px}
+  .caption{margin-bottom:5px}
+  .slips{margin-top:4px}
+  .summary{margin-top:13px;gap:5px}
+  .facts{gap:4px 10px}
+  #status{font-size:1.02rem}
+  h2{font-size:1rem}
+}
+@supports(container-type:inline-size){
+  .bar{container-type:inline-size}
+  @container(max-width:16rem){.role,#edit .role{grid-template-columns:1fr}}
+}
+@media(forced-colors:active){
+  .btn:has(:checked){border:3px solid Highlight;text-decoration:underline}
+  .btn:focus-within,.select:focus-within{outline:3px solid Highlight}
+  .strip li{forced-color-adjust:none}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <div class="brand">
+    <svg viewBox="0 0 40 24" aria-hidden="true">
+      <path fill="#ffad83" d="M24 3h7v2h3v9H23V4h1z"/>
+      <path fill="#c7d6ef" d="M0 22v-3h3v-3h3v-3h3v-3h3V7h3V4h4v3h3v3h3v3h3v3h3v3h3v3z"/>
+      <path fill="#17182f" d="M6 22v-3h3v-3h3v-3h3v3h4v-3h3v3h3v3h3v3z"/>
+      <path fill="#72efd1" d="M22 22v-3h3v-3h3v-3h5v3h3v3h3v3z"/>
+    </svg>
+    SNOWLINE
+  </div>
+  <small data-t="workshop">Indexed PNG workshop</small>
+  <div class="chooser">
+    <label for="language" data-t="language">Language</label>
+    <div class="select">
+      <span aria-hidden="true" id="languageLabel">English</span>
+      <select id="language">
+        <option value="en" lang="en">English</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+        <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+        <option value="es" lang="es">Español</option>
+        <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </div>
+  </div>
+</div>
+<header>
+  <div><h1 data-t="title">Which lamp leads?</h1><p data-t="intro">Try both amber. Change just the lead lamp. Reverse the route.</p></div>
+  <div class="chooser">
+    <label for="case" data-t="handoff">Handoff</label>
+    <div class="select">
+      <span aria-hidden="true" id="caseLabel">Shared frame</span>
+      <select id="case">
+      <option value="shared">Shared frame</option>
+      <option value="wired">Shared with new controls</option>
+      <option value="original">Original slots</option>
+      <option value="swap">Crossed lamps</option>
+      <option value="bank">Renumbered bank</option>
+      <option value="merge">Merged amber</option>
+      <option value="shift">Shifted cutout</option>
+      <option value="half">Half a lens</option>
+      </select>
+    </div>
+  </div>
+</header>
+<div class="bar">
+  <fieldset><legend data-t="travel">Travel direction</legend>
+    <div class="role">
+      <label class="btn"><input type="radio" name="route" value="west" checked><span data-t="west">← West</span></label>
+      <label class="btn"><input type="radio" name="route" value="east"><span data-t="east">East →</span></label>
+    </div>
+  </fieldset>
+  <fieldset id="edit"><legend data-t="edit">Palette edit</legend>
+    <div class="role">
+      <label class="btn"><input type="radio" name="paint" value="none"><span data-t="none">Both amber</span></label>
+      <label class="btn"><input type="radio" name="paint" value="lead" checked><span data-t="lead">Lead mint</span></label>
+      <label class="btn"><input type="radio" name="paint" value="tail"><span data-t="tail">Tail mint</span></label>
+      <label class="btn"><input type="radio" name="paint" value="both"><span data-t="both">Both mint</span></label>
+    </div>
+  </fieldset>
+  <label class="check"><input id="mask" type="checkbox"><span data-t="trace">Trace edited pixels</span></label>
+</div>
+<section class="views" aria-label="Sprite comparison">
+  <article id="source">
+    <div class="caption"><h2 data-t="source">Original</h2><span></span></div>
+    <div class="stage"><canvas width="192" height="112" role="img" aria-label="Original tram"></canvas></div>
+    <div class="slips"><span></span><span></span></div>
+  </article>
+  <article id="dest">
+    <div class="caption"><h2 data-t="dest">After handoff</h2><span></span></div>
+    <div class="stage"><canvas width="192" height="112" role="img" aria-label="Delivered tram"></canvas></div>
+    <div class="slips"><span></span><span></span></div>
+  </article>
+</section>
+<div aria-live="polite" aria-atomic="true">
+  <div class="summary">
+    <div id="status"></div>
+    <div class="facts"><span><span data-t="base">Before edit</span> <b id="base"></b></span><span><span data-t="slotCounts">Slot counts</span> <b id="slots"></b></span><span><span data-t="colorCounts">Color counts</span> <b id="counts"></b></span></div>
+  </div>
+  <p id="explain"></p>
+</div>
+<details id="preset">
+  <summary data-t="presetQuestion">When should the two ambers merge?</summary>
+  <p data-t="presetBody">For a reusable strip of unique colors, a second amber adds nothing. This preset has every visible ink from the tram once. Its job ends there. A working tram still needs two independent controls.</p>
+  <h3 data-t="oldPalette">15 visible tram entries, including two ambers</h3>
+  <ul class="strip" id="old"></ul>
+  <h3 data-t="newPalette">14 distinct colors in the preset</h3>
+  <ul class="strip" id="new"></ul>
+</details>
+<details>
+  <summary data-t="guide">How to read the comparison</summary>
+  <p data-t="g1">Travel sets which end leads. Each edit begins from the same two amber lamps. Both amber restores the original appearance. The numbers under each picture count the pixels that responded to this edit on each side.</p>
+  <p data-t="g2">Before edit compares the original and delivered RGBA pixels. Slot counts compare the number of pixels using each index. Color counts compare the number of pixels of each RGBA color after your edit. They ignore where those pixels landed.</p>
+  <p data-t="g3">Trace edited pixels draws the affected pixels in white over a dimmed scene. The numbers and masks concern the 113 by 77 tram sprite before compositing onto the pass. On narrow screens the view crops in on the lamps. Slots start at zero. All eight handoffs are local examples.</p>
+</details>
+<footer>
+  <nav>
+    <a href="https://dlcksghl159.github.io/realism-lab/" data-t="home">Realism Lab home</a>
+    <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/palette-roles/" hreflang="en" data-t="article">Read the study in English</a>
+  </nav>
+  <p data-t="credits">Realism Lab contributors · Art and text CC BY 4.0 · Code MIT</p>
+</footer>
+<noscript>
+  <a lang="en" hreflang="en" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/palette-roles/">Read the study in English</a>
+  <a lang="ko" hreflang="en" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/palette-roles/">연구 글 읽기 (영어)</a>
+  <a lang="ja" hreflang="en" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/palette-roles/">英語の研究記事を読む</a>
+  <a lang="zh-Hans" hreflang="en" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/palette-roles/">阅读英文研究文章</a>
+  <a lang="zh-Hant" hreflang="en" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/palette-roles/">閱讀英文研究文章</a>
+  <a lang="es" hreflang="en" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/palette-roles/">Leer el estudio en inglés</a>
+  <a lang="pt-BR" hreflang="en" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/palette-roles/">Ler o estudo em inglês</a>
+  <a lang="de" hreflang="en" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/palette-roles/">Studie auf Englisch lesen</a>
+  <a lang="fr" hreflang="en" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/palette-roles/">Lire l’étude en anglais</a>
+</noscript>
+</main>
+<script id="languages" type="application/json">
+{
+  "en": {
+    "title": "Which lamp leads?",
+    "workshop": "Indexed PNG workshop",
+    "language": "Language",
+    "intro": "Try both amber. Change just the lead lamp. Reverse the route.",
+    "handoff": "Handoff",
+    "travel": "Travel direction",
+    "west": "← West",
+    "east": "East →",
+    "edit": "Palette edit",
+    "none": "Both amber",
+    "lead": "Lead mint",
+    "tail": "Tail mint",
+    "both": "Both mint",
+    "trace": "Trace edited pixels",
+    "pair": "Sprite comparison",
+    "source": "Original",
+    "dest": "After handoff",
+    "base": "Before edit",
+    "slotCounts": "Slot counts",
+    "colorCounts": "Color counts",
+    "presetQuestion": "When should the two ambers merge?",
+    "presetBody": "For a reusable strip of unique colors, a second amber adds nothing. This preset has every visible ink from the tram once. Its job ends there. A working tram still needs two independent controls.",
+    "oldPalette": "15 visible tram entries, including two ambers",
+    "newPalette": "14 distinct colors in the preset",
+    "guide": "How to read the comparison",
+    "g1": "Travel sets which end leads. Each edit begins from the same two amber lamps. Both amber restores the original appearance. The numbers under each picture count the pixels that responded to this edit on each side.",
+    "g2": "Before edit compares the original and delivered RGBA pixels. Slot counts compare the number of pixels using each index. Color counts compare the number of pixels of each RGBA color after your edit. They ignore where those pixels landed.",
+    "g3": "Trace edited pixels draws the affected pixels in white over a dimmed scene. The numbers and masks concern the 113 by 77 tram sprite before compositing onto the pass. On narrow screens the view crops in on the lamps. Slots start at zero. All eight handoffs are local examples.",
+    "slots": "Lead {a} · Tail {b}",
+    "left": "Left · {n} edited",
+    "right": "Right · {n} edited",
+    "altSource": "Original red tram.",
+    "altDest": "Delivered red tram.",
+    "altSourceMask": "Original change mask.",
+    "altDestMask": "Delivered change mask.",
+    "altCounts": "{l} pixels changed on the left and {r} on the right.",
+    "same": "Same",
+    "differ": "Differ",
+    "different": "{n} differ",
+    "bad": "{m} missed · {e} extra pixels",
+    "cutout": "The cutout changed",
+    "plain": "Both amber pictures match",
+    "match": "Same pixels changed",
+    "sharedWest": "Both routes reuse the eastbound frame. The westbound lead should be on the left. Try Shared with new controls to keep the same image and fix the lamp.",
+    "sharedEast": "Both routes reuse the eastbound frame. East still works. Try West with only one lamp set to mint.",
+    "traceLegend": "White marks the edited pixels.",
+    "originalNote": "Each direction keeps its own leading lamp. Changing one slot should reach the other end when the route reverses.",
+    "swapNote": "Both lamp assignments changed places. The two inks occupy equal areas. Even a color count after the edit can miss the exchange.",
+    "bankNote": "The artist moved the opaque entries by 16 and moved both controls with them. The transparent cutout stayed at slot 0.",
+    "mergeNote": "Both controls now point to one amber. Editing either lamp changes both. Try Both mint to see why a shared edit hides this.",
+    "wiredNote": "The routes still share one picture. The westbound controls now point to opposite slots. Change direction and check the two numbers above the delivered tram.",
+    "shiftNote": "The cutout moved from transparent slot 0 to opaque slot 16. The lamps can still respond correctly over a broken background.",
+    "halfNote": "Half of each lamp now obeys the other control. The edited area has the right size. Trace it to see the split.",
+    "swatch": "Slot {i}, #{hex}",
+    "home": "Realism Lab home",
+    "article": "Read the study in English",
+    "credits": "Realism Lab contributors · Art and text CC BY 4.0 · Code MIT",
+    "labels": {
+      "shared": "Shared frame",
+      "wired": "Shared with new controls",
+      "original": "Original slots",
+      "swap": "Crossed lamps",
+      "bank": "Renumbered bank",
+      "merge": "Merged amber",
+      "shift": "Shifted cutout",
+      "half": "Half a lens"
+    }
+  },
+  "ko": {
+    "title": "앞등은 어느 쪽일까요?",
+    "workshop": "인덱스 컬러 PNG 실습",
+    "language": "언어",
+    "intro": "양쪽을 호박색으로 맞춰 보세요. 앞등만 민트색으로 바꾼 다음 진행 방향을 바꿔 보세요.",
+    "handoff": "전달 방식",
+    "travel": "진행 방향",
+    "west": "← 서쪽",
+    "east": "동쪽 →",
+    "edit": "팔레트 편집",
+    "none": "양쪽 호박색",
+    "lead": "앞등 민트색",
+    "tail": "뒷등 민트색",
+    "both": "양쪽 민트색",
+    "trace": "바뀐 픽셀 표시",
+    "pair": "스프라이트 비교",
+    "source": "원본",
+    "dest": "전달 후",
+    "base": "편집 전 그림",
+    "slotCounts": "번호별 픽셀 수",
+    "colorCounts": "색상별 픽셀 수",
+    "presetQuestion": "두 호박색을 합쳐도 될 때는 언제일까요?",
+    "presetBody": "서로 다른 색을 하나씩 모아 다시 쓸 견본을 만든다면 같은 호박색을 두 번 넣을 필요가 없습니다. 이 팔레트에는 전차에 보이는 색이 하나씩 들어 있습니다. 실제 전차에서 두 등을 따로 바꾸려면 여전히 각각의 조절 항목이 필요합니다.",
+    "oldPalette": "전차에 쓰인 불투명 항목 15개 중 호박색 2개",
+    "newPalette": "견본에 남은 서로 다른 색 14개",
+    "guide": "비교 결과 읽는 법",
+    "g1": "진행 방향에 따라 앞등의 위치가 달라집니다. 매번 양쪽이 호박색인 상태에서 편집을 시작합니다. ‘양쪽 호박색’을 선택하면 처음 모습으로 돌아갑니다. 그림 아래 숫자는 이번 편집으로 왼쪽과 오른쪽에서 각각 바뀐 픽셀 수입니다.",
+    "g2": "‘편집 전 그림’은 원본과 전달본의 픽셀별 RGBA 값을 비교합니다. ‘번호별 픽셀 수’는 각 팔레트 번호를 쓰는 픽셀 수를, ‘색상별 픽셀 수’는 편집 후 RGBA 색상별 픽셀 수를 비교합니다. 개수만으로는 픽셀의 위치를 알 수 없습니다.",
+    "g3": "‘바뀐 픽셀 표시’를 켜면 배경을 어둡게 하고 바뀐 부분을 흰색으로 보여 줍니다. 픽셀 수와 마스크는 산길 배경에 합성하기 전의 113 × 77 전차 스프라이트를 기준으로 합니다. 화면이 좁을 때는 등 주변을 확대합니다. 팔레트 번호는 0부터 시작합니다. 여덟 가지 예제를 모두 기기 안에서 실행합니다.",
+    "slots": "앞등 {a} · 뒷등 {b}",
+    "left": "왼쪽 · {n}픽셀 변경",
+    "right": "오른쪽 · {n}픽셀 변경",
+    "altSource": "원본의 빨간 전차.",
+    "altDest": "전달 후의 빨간 전차.",
+    "altSourceMask": "원본에서 바뀐 부분을 나타내는 마스크.",
+    "altDestMask": "전달본에서 바뀐 부분을 나타내는 마스크.",
+    "altCounts": "왼쪽 {l}픽셀, 오른쪽 {r}픽셀이 바뀌었습니다.",
+    "same": "같음",
+    "differ": "다름",
+    "different": "{n}픽셀 다름",
+    "bad": "누락 {m}픽셀 · 의도치 않은 변경 {e}픽셀",
+    "cutout": "투명 영역이 달라졌습니다",
+    "plain": "두 그림 모두 호박색으로 같습니다",
+    "match": "같은 위치의 픽셀이 바뀌었습니다",
+    "sharedWest": "양방향 모두 동쪽으로 가는 그림을 씁니다. 서쪽으로 갈 때는 왼쪽이 앞등입니다. ‘공유 그림에 번호 재연결’을 선택하면 그림은 그대로 두고 앞등을 바로잡을 수 있습니다.",
+    "sharedEast": "양방향 모두 동쪽으로 가는 그림을 씁니다. 동쪽으로 갈 때는 잘 작동합니다. 등 하나만 민트색으로 바꾸고 서쪽으로 가 보세요.",
+    "traceLegend": "흰색은 바뀐 픽셀입니다.",
+    "originalNote": "방향별로 앞등이 따로 지정되어 있습니다. 방향을 바꾸면 같은 번호를 편집해도 반대쪽 등이 바뀌어야 합니다.",
+    "swapNote": "앞등과 뒷등에 연결된 번호가 서로 바뀌었습니다. 두 색의 면적이 같아서 편집 후 색상별 픽셀 수를 세어도 문제가 드러나지 않을 수 있습니다.",
+    "bankNote": "불투명 항목의 번호에 16을 더하고 두 등의 연결도 함께 옮겼습니다. 투명 영역은 0번을 유지했습니다.",
+    "mergeNote": "두 등이 같은 호박색 항목을 씁니다. 한쪽만 편집해도 양쪽이 바뀝니다. ‘양쪽 민트색’을 선택하면 이 문제가 왜 보이지 않는지 알 수 있습니다.",
+    "wiredNote": "여전히 양방향에 같은 그림을 씁니다. 서쪽으로 갈 때만 앞등과 뒷등에 연결된 번호를 맞바꿨습니다. 방향을 바꾸면서 전달본 위의 숫자 두 개를 확인하세요.",
+    "shiftNote": "투명 영역이 투명한 0번에서 불투명한 16번으로 옮겨졌습니다. 배경이 가려져도 등은 제대로 바뀔 수 있습니다.",
+    "halfNote": "각 등의 절반이 반대쪽 번호에 연결됐습니다. 바뀐 면적은 정확합니다. 바뀐 픽셀을 표시해 어디서 나뉘는지 확인하세요.",
+    "swatch": "팔레트 {i}번, #{hex}",
+    "home": "Realism Lab 홈",
+    "article": "연구 글 읽기 (영어)",
+    "credits": "Realism Lab 기여자 · 그림과 글 CC BY 4.0 · 코드 MIT",
+    "labels": {
+      "shared": "그림 한 장 공유",
+      "wired": "공유 그림에 번호 재연결",
+      "original": "원본 번호 유지",
+      "swap": "등 위치 맞바꿈",
+      "bank": "팔레트 번호 이동",
+      "merge": "호박색 통합",
+      "shift": "투명 영역 이동",
+      "half": "렌즈 절반 교체"
+    }
+  },
+  "ja": {
+    "title": "前のランプはどっち？",
+    "workshop": "インデックスカラー PNG 実習",
+    "language": "言語",
+    "intro": "両方を琥珀色にしてから、前だけミント色に変えてみましょう。次に進行方向を逆にします。",
+    "handoff": "受け渡し方法",
+    "travel": "進行方向",
+    "west": "← 西行き",
+    "east": "東行き →",
+    "edit": "パレット編集",
+    "none": "両方とも琥珀色",
+    "lead": "前だけミント",
+    "tail": "後ろだけミント",
+    "both": "両方ともミント",
+    "trace": "変化したピクセルを表示",
+    "pair": "スプライトの比較",
+    "source": "元の画像",
+    "dest": "受け渡し後",
+    "base": "編集前の画像",
+    "slotCounts": "色番号別の画素数",
+    "colorCounts": "色別の画素数",
+    "presetQuestion": "2つの琥珀色をまとめてよいのはいつ？",
+    "presetBody": "別の絵でも使える色見本を作るなら、同じ琥珀色を2つ残す必要はありません。この見本は車両に見える色を1つずつ収めています。車両の前後のランプを別々に塗り替えるには、それぞれに独立した指定が必要です。",
+    "oldPalette": "車両の不透明な15項目のうち、2つが琥珀色",
+    "newPalette": "色見本に残した14色",
+    "guide": "比較の見方",
+    "g1": "進行方向によって前のランプが決まります。毎回、両方とも琥珀色の状態から編集します。「両方とも琥珀色」を選ぶと元の見た目に戻ります。画像の下の数字は、今回の操作で左右それぞれ何ピクセル変わったかを示します。",
+    "g2": "「編集前の画像」は受け渡し前後の各ピクセルのRGBA値を比較します。「色番号別の画素数」は各番号を使う画素の数、「色別の画素数」は編集後のRGBA値ごとの画素の数を比較します。数だけでは位置の違いは分かりません。",
+    "g3": "「変化したピクセルを表示」を選ぶと、背景を暗くして変化した部分を白く示します。数値とマスクは背景に重ねる前の113 × 77ピクセルの車両が対象です。画面が狭いときはランプの周囲を拡大します。色番号は0から始まります。8通りの例はすべて端末内で動きます。",
+    "slots": "前 {a} 番 · 後ろ {b} 番",
+    "left": "左 · {n}画素変更",
+    "right": "右 · {n}画素変更",
+    "altSource": "元の赤い電車。",
+    "altDest": "受け渡し後の赤い電車。",
+    "altSourceMask": "元の画像の変更マスク。",
+    "altDestMask": "受け渡し後の変更マスク。",
+    "altCounts": "左で{l}画素、右で{r}画素が変わりました。",
+    "same": "一致",
+    "differ": "不一致",
+    "different": "{n}画素が不一致",
+    "bad": "変更漏れ {m}画素 · 余分な変更 {e}画素",
+    "cutout": "透明部分が変わりました",
+    "plain": "琥珀色の2枚は一致しています",
+    "match": "同じ位置の画素が変わりました",
+    "sharedWest": "東行きの絵を両方向で使っています。西行きでは左が前です。「共有して番号を付け替え」を選ぶと、絵はそのままでランプの指定を直せます。",
+    "sharedEast": "東行きの絵を両方向で使っています。東行きでは正しく動きます。片方だけミント色にして、西行きに変えてみましょう。",
+    "traceLegend": "白い部分が変化した画素です。",
+    "originalNote": "進行方向ごとに前のランプを指定しています。向きを変えると、同じ番号の編集で反対側のランプが変わるはずです。",
+    "swapNote": "前後のランプの指定が入れ替わっています。面積が等しいため、編集後に色別の画素数を比べても違いが出ません。",
+    "bankNote": "不透明な色の番号に16を加え、前後のランプの指定も移しました。透明部分は0番のままです。",
+    "mergeNote": "両方とも同じ琥珀色の項目を使います。片方を編集すると両方が変わります。「両方ともミント」ではこの問題が見えなくなることを確かめてください。",
+    "wiredNote": "両方向で同じ絵を使いながら、西行きだけ前後の番号を入れ替えました。進行方向を変えて、受け渡し後の画像の上にある2つの番号を見てください。",
+    "shiftNote": "透明だった0番の部分まで不透明な16番に移りました。背景が隠れてもランプだけは正しく変わります。",
+    "halfNote": "各ランプの半分がもう一方の指定で変わります。変更面積は同じです。変化したピクセルを表示して境目を見つけてください。",
+    "swatch": "色番号 {i}、#{hex}",
+    "home": "Realism Lab ホーム",
+    "article": "英語の研究記事を読む",
+    "credits": "Realism Lab 制作チーム · 絵と文章 CC BY 4.0 · コード MIT",
+    "labels": {
+      "shared": "1枚の絵を共有",
+      "wired": "共有して番号を付け替え",
+      "original": "元の色番号",
+      "swap": "ランプの指定を交換",
+      "bank": "色番号を移動",
+      "merge": "琥珀色を統合",
+      "shift": "透明部分も移動",
+      "half": "レンズを半分ずつ交換"
+    }
+  },
+  "zh-Hans": {
+    "title": "哪盏灯在车头？",
+    "workshop": "索引色 PNG 实验室",
+    "language": "语言",
+    "intro": "先把两盏灯都设为琥珀色。只把前灯改成薄荷绿，再调转行驶方向。",
+    "handoff": "交付方式",
+    "travel": "行驶方向",
+    "west": "← 向西",
+    "east": "向东 →",
+    "edit": "编辑调色板",
+    "none": "两灯琥珀色",
+    "lead": "前灯薄荷绿",
+    "tail": "尾灯薄荷绿",
+    "both": "两灯薄荷绿",
+    "trace": "标出改动的像素",
+    "pair": "精灵图对比",
+    "source": "原图",
+    "dest": "交付后",
+    "base": "编辑前的图像",
+    "slotCounts": "各索引的像素数",
+    "colorCounts": "各颜色的像素数",
+    "presetQuestion": "什么时候可以合并两项琥珀色？",
+    "presetBody": "如果要制作一条可复用的色卡，每种颜色只需保留一次，第二项琥珀色就多余了。这条色卡收录了电车上所有可见的颜色。要分别给两盏灯换色，仍需保留两个独立的控制项。",
+    "oldPalette": "电车有 15 个不透明色项，其中两项是琥珀色",
+    "newPalette": "色卡包含 14 种不同的颜色",
+    "guide": "如何看懂对比结果",
+    "g1": "行驶方向决定哪盏灯在前。每次编辑都从两盏琥珀色的灯开始。选择“两灯琥珀色”即可恢复原貌。图下的数字表示本次编辑分别改动了左右两侧的多少个像素。",
+    "g2": "“编辑前的图像”逐个比较原图与交付图的 RGBA 像素值。“各索引的像素数”比较使用每个调色板编号的像素数。“各颜色的像素数”比较编辑后每种 RGBA 颜色的像素数。只看数量无法判断位置。",
+    "g3": "勾选“标出改动的像素”后，画面变暗，改动处以白色显示。计数和蒙版以叠加到山景前的 113 × 77 电车精灵图为准。窄屏会放大车灯附近的区域。调色板从 0 开始编号。八种交付示例均在本机运行。",
+    "slots": "前灯 {a} 号 · 尾灯 {b} 号",
+    "left": "左侧 · 改动 {n} 个像素",
+    "right": "右侧 · 改动 {n} 个像素",
+    "altSource": "原图中的红色电车。",
+    "altDest": "交付图中的红色电车。",
+    "altSourceMask": "原图的改动蒙版。",
+    "altDestMask": "交付图的改动蒙版。",
+    "altCounts": "左侧改动了 {l} 个像素，右侧改动了 {r} 个像素。",
+    "same": "相同",
+    "differ": "不同",
+    "different": "{n} 个像素不同",
+    "bad": "漏改 {m} 个像素 · 多改 {e} 个像素",
+    "cutout": "透明区域发生了变化",
+    "plain": "两张图的琥珀色车灯一致",
+    "match": "改动的像素位置一致",
+    "sharedWest": "两个方向都使用向东行驶的画面。向西时，前灯应该在左侧。选择“共用画面并重新绑定”即可保留这张图并修正灯位。",
+    "sharedEast": "两个方向都使用向东行驶的画面。向东时一切正常。试着只把一盏灯改成薄荷绿，再切换到向西。",
+    "traceLegend": "白色标出了改动的像素。",
+    "originalNote": "两个方向各自指定了前灯。反向行驶时，编辑同一编号应该会改变另一端的灯。",
+    "swapNote": "两盏灯的绑定位置互换了。两种色项覆盖的面积相等，编辑后按颜色统计像素数也发现不了这次互换。",
+    "bankNote": "美术师把所有不透明色项的编号加了 16，两个车灯的绑定也随之移动。透明区域仍然使用 0 号。",
+    "mergeNote": "两盏灯都绑定到同一个琥珀色项。改动一盏灯，两盏都会变。试试“两灯薄荷绿”，看看为什么一起改色会掩盖问题。",
+    "wiredNote": "两个方向仍共用一张图，但向西时对调了前后灯的绑定编号。切换方向，观察交付图上方的两个编号。",
+    "shiftNote": "透明区域从透明的 0 号移到了不透明的 16 号。即使背景被遮住，两盏灯仍可能正确变色。",
+    "halfNote": "每盏灯都有一半受另一盏灯的控制。改动总面积不变。标出改动的像素就能看到分界。",
+    "swatch": "调色板第 {i} 号，#{hex}",
+    "home": "Realism Lab 首页",
+    "article": "阅读英文研究文章",
+    "credits": "Realism Lab 贡献者 · 图文 CC BY 4.0 · 代码 MIT",
+    "labels": {
+      "shared": "共用画面",
+      "wired": "共用画面并重新绑定",
+      "original": "保留原始编号",
+      "swap": "对调车灯",
+      "bank": "更换色组编号",
+      "merge": "合并琥珀色",
+      "shift": "移动透明区域",
+      "half": "交换半个灯面"
+    }
+  },
+  "zh-Hant": {
+    "title": "哪盞燈在車頭？",
+    "workshop": "索引色 PNG 工作坊",
+    "language": "語言",
+    "intro": "先把兩盞燈都設成琥珀色。只將前燈改成薄荷綠，再調轉行駛方向。",
+    "handoff": "交付方式",
+    "travel": "行駛方向",
+    "west": "← 往西",
+    "east": "往東 →",
+    "edit": "編輯調色盤",
+    "none": "兩燈琥珀色",
+    "lead": "前燈薄荷綠",
+    "tail": "尾燈薄荷綠",
+    "both": "兩燈薄荷綠",
+    "trace": "標出變更的像素",
+    "pair": "精靈圖比較",
+    "source": "原圖",
+    "dest": "交付後",
+    "base": "編輯前的圖像",
+    "slotCounts": "各索引的像素數",
+    "colorCounts": "各顏色的像素數",
+    "presetQuestion": "什麼時候可以合併兩個琥珀色的色格？",
+    "presetBody": "如果要做一條可重複使用的色票，每種顏色只需出現一次，第二個琥珀色色格就多餘了。這條色票收錄了電車上所有看得見的顏色。若要分別為兩盞燈換色，仍須保留兩個獨立的控制項。",
+    "oldPalette": "電車有 15 個不透明色格，其中兩格是琥珀色",
+    "newPalette": "色票含有 14 種不同的顏色",
+    "guide": "如何閱讀比較結果",
+    "g1": "行駛方向決定哪盞燈在前。每次編輯都從兩盞琥珀色的燈開始。選取「兩燈琥珀色」即可恢復原貌。圖下的數字表示這次編輯分別改動了左右兩側的多少個像素。",
+    "g2": "「編輯前的圖像」逐一比較原圖和交付圖的 RGBA 像素值。「各索引的像素數」比較使用各個色格編號的像素數。「各顏色的像素數」比較編輯後每種 RGBA 顏色的像素數。只看數量無法判斷位置。",
+    "g3": "勾選「標出變更的像素」後，畫面會變暗，改動處會以白色顯示。計數和遮色片以疊上山景前的 113 × 77 電車精靈圖為準。窄螢幕會放大車燈附近的區域。調色盤從 0 開始編號。八種交付範例都在本機執行。",
+    "slots": "前燈 {a} 號 · 尾燈 {b} 號",
+    "left": "左側 · 改動 {n} 個像素",
+    "right": "右側 · 改動 {n} 個像素",
+    "altSource": "原圖中的紅色電車。",
+    "altDest": "交付圖中的紅色電車。",
+    "altSourceMask": "原圖的變更遮色片。",
+    "altDestMask": "交付圖的變更遮色片。",
+    "altCounts": "左側改動了 {l} 個像素，右側改動了 {r} 個像素。",
+    "same": "相同",
+    "differ": "不同",
+    "different": "{n} 個像素不同",
+    "bad": "漏改 {m} 個像素 · 多改 {e} 個像素",
+    "cutout": "透明區域變了",
+    "plain": "兩張圖的琥珀色車燈一致",
+    "match": "改動的像素位置一致",
+    "sharedWest": "兩個方向都沿用往東的畫面。往西時，前燈應該在左側。選擇「共用畫面並重新指定」即可保留這張圖並修正燈位。",
+    "sharedEast": "兩個方向都沿用往東的畫面。往東時一切正常。試著只把一盞燈改成薄荷綠，再切換到往西。",
+    "traceLegend": "白色標出了變更的像素。",
+    "originalNote": "兩個方向各自指定了前燈。反向行駛時，編輯同一編號應該會改變另一端的車燈。",
+    "swapNote": "前後燈對應的編號互換了。兩個色格涵蓋的面積相等，即使編輯後按顏色統計像素數，也看不出這次互換。",
+    "bankNote": "美術人員把所有不透明色格的編號加了 16，兩盞燈對應的編號也跟著變動。透明區域仍然使用 0 號。",
+    "mergeNote": "兩盞燈都指向同一個琥珀色色格。改動一盞燈，兩盞都會變。試試「兩燈薄荷綠」，看看為什麼一起換色會掩蓋問題。",
+    "wiredNote": "兩個方向仍共用同一張圖，但往西時對調了前後燈對應的編號。切換方向，留意交付圖上方的兩個編號。",
+    "shiftNote": "透明區域從透明的 0 號移到不透明的 16 號。即使背景被遮住，兩盞燈仍可能正確變色。",
+    "halfNote": "每盞燈都有一半由另一盞燈控制。改動的總面積不變。標出變更的像素就能看見分界。",
+    "swatch": "調色盤第 {i} 號，#{hex}",
+    "home": "Realism Lab 首頁",
+    "article": "閱讀英文研究文章",
+    "credits": "Realism Lab 貢獻者 · 圖文 CC BY 4.0 · 程式碼 MIT",
+    "labels": {
+      "shared": "共用畫面",
+      "wired": "共用畫面並重新指定",
+      "original": "保留原始編號",
+      "swap": "對調車燈",
+      "bank": "更換色組編號",
+      "merge": "合併琥珀色",
+      "shift": "移動透明區域",
+      "half": "交換半個燈面"
+    }
+  },
+  "es": {
+    "title": "¿Cuál es el faro delantero?",
+    "workshop": "Taller de PNG indexados",
+    "language": "Idioma",
+    "intro": "Pon los dos faros en ámbar. Cambia solo el delantero a verde menta. Invierte la marcha.",
+    "handoff": "Método de entrega",
+    "travel": "Sentido de la marcha",
+    "west": "← Oeste",
+    "east": "Este →",
+    "edit": "Editar la paleta",
+    "none": "Ambos en ámbar",
+    "lead": "Delantero en menta",
+    "tail": "Trasero en menta",
+    "both": "Ambos en menta",
+    "trace": "Resaltar los píxeles editados",
+    "pair": "Comparación de los sprites",
+    "source": "Original",
+    "dest": "Tras la entrega",
+    "base": "Imagen inicial",
+    "slotCounts": "Píxeles por índice",
+    "colorCounts": "Píxeles por color",
+    "presetQuestion": "¿Cuándo conviene unir los dos tonos ámbar?",
+    "presetBody": "En un muestrario reutilizable de colores únicos sobra la segunda entrada ámbar. Esta paleta recoge una vez cada color visible del tranvía. Para editar los dos faros por separado, el tranvía sigue necesitando dos controles independientes.",
+    "oldPalette": "15 entradas visibles del tranvía, dos de ellas ámbar",
+    "newPalette": "14 colores distintos en el muestrario",
+    "guide": "Cómo interpretar la comparación",
+    "g1": "El sentido de la marcha determina qué faro va delante. Cada edición parte de dos faros ámbar. Elige «Ambos en ámbar» para recuperar el aspecto original. Las cifras bajo las imágenes indican cuántos píxeles han cambiado en cada lado.",
+    "g2": "«Imagen inicial» compara los valores RGBA del original y de la copia entregada, píxel a píxel. «Píxeles por índice» compara cuántos píxeles usan cada índice de la paleta. «Píxeles por color» compara cuántos tienen cada valor RGBA tras la edición. Estas cantidades no indican dónde están.",
+    "g3": "Al resaltar los píxeles editados, se ven en blanco sobre la escena oscurecida. Los recuentos y las máscaras corresponden al sprite de 113 × 77 píxeles antes de colocarlo sobre el paisaje. En pantallas estrechas se amplía la zona de los faros. El primer índice es el 0. Los ocho ejemplos funcionan en tu dispositivo.",
+    "slots": "Delantero {a} · Trasero {b}",
+    "left": "Izquierda · {n} cambios",
+    "right": "Derecha · {n} cambios",
+    "altSource": "Tranvía rojo original.",
+    "altDest": "Tranvía rojo tras la entrega.",
+    "altSourceMask": "Máscara de cambios del original.",
+    "altDestMask": "Máscara de cambios tras la entrega.",
+    "altCounts": "Han cambiado {l} píxeles a la izquierda y {r} a la derecha.",
+    "same": "Coinciden",
+    "differ": "Difieren",
+    "different": "{n} diferencias",
+    "bad": "Faltan {m} píxeles · Sobran {e}",
+    "cutout": "Ha cambiado la zona transparente",
+    "plain": "Las dos imágenes con faros ámbar coinciden",
+    "match": "Han cambiado los mismos píxeles",
+    "sharedWest": "Ambos trayectos usan la imagen del viaje al este. Hacia el oeste, el faro delantero debería quedar a la izquierda. Prueba «Imagen compartida con ajuste» para corregir el faro sin cambiar de imagen.",
+    "sharedEast": "Ambos trayectos usan la imagen del viaje al este. Hacia el este funciona bien. Pon solo un faro en verde menta y prueba el trayecto al oeste.",
+    "traceLegend": "Los píxeles editados aparecen en blanco.",
+    "originalNote": "Cada sentido tiene su propio faro delantero. Al invertir la marcha, editar el mismo índice debería cambiar el faro del otro extremo.",
+    "swapNote": "Se han intercambiado las asignaciones de los faros. Ambos colores cubren la misma superficie. Contar los píxeles de cada color tras la edición tampoco revela el intercambio.",
+    "bankNote": "El artista sumó 16 a los índices opacos y ajustó los dos controles. La zona transparente se quedó en el índice 0.",
+    "mergeNote": "Los dos controles apuntan a la misma entrada ámbar. Editar un faro cambia los dos. Elige «Ambos en menta» para ver por qué una edición conjunta oculta el problema.",
+    "wiredNote": "Ambos trayectos siguen compartiendo una imagen. Hacia el oeste se han intercambiado los índices de los controles. Invierte la marcha y mira los dos números sobre el tranvía entregado.",
+    "shiftNote": "El recorte pasó del índice transparente 0 al índice opaco 16. Los faros pueden responder bien aunque se tape el fondo.",
+    "halfNote": "La mitad de cada faro obedece al otro control. La superficie editada es la correcta. Resalta los píxeles para ver la división.",
+    "swatch": "Índice {i}, #{hex}",
+    "home": "Inicio de Realism Lab",
+    "article": "Leer el estudio en inglés",
+    "credits": "Equipo de Realism Lab · Arte y texto CC BY 4.0 · Código MIT",
+    "labels": {
+      "shared": "Imagen compartida",
+      "wired": "Imagen compartida con ajuste",
+      "original": "Índices originales",
+      "swap": "Faros intercambiados",
+      "bank": "Banco renumerado",
+      "merge": "Entradas ámbar unidas",
+      "shift": "Transparencia desplazada",
+      "half": "Media lente"
+    }
+  },
+  "pt-BR": {
+    "title": "Qual luz fica na frente?",
+    "workshop": "Oficina de PNG indexado",
+    "language": "Idioma",
+    "intro": "Deixe as duas luzes em âmbar. Mude só a dianteira para verde-menta. Inverta o sentido.",
+    "handoff": "Método de entrega",
+    "travel": "Sentido da viagem",
+    "west": "← Oeste",
+    "east": "Leste →",
+    "edit": "Editar a paleta",
+    "none": "Ambas em âmbar",
+    "lead": "Frente em menta",
+    "tail": "Traseira em menta",
+    "both": "Ambas em menta",
+    "trace": "Destacar pixels editados",
+    "pair": "Comparação dos sprites",
+    "source": "Original",
+    "dest": "Após a entrega",
+    "base": "Imagem inicial",
+    "slotCounts": "Pixels por índice",
+    "colorCounts": "Pixels por cor",
+    "presetQuestion": "Quando vale a pena unir as duas entradas em âmbar?",
+    "presetBody": "Ao montar uma cartela reutilizável de cores únicas, basta uma entrada em âmbar. Esta cartela reúne cada cor visível do bonde uma única vez. Para editar cada luz do bonde em separado, ainda são necessários dois controles independentes.",
+    "oldPalette": "15 entradas visíveis do bonde, duas delas em âmbar",
+    "newPalette": "14 cores distintas na cartela",
+    "guide": "Como interpretar a comparação",
+    "g1": "O sentido da viagem determina qual luz fica na frente. Cada edição começa com as duas luzes em âmbar. Escolha “Ambas em âmbar” para voltar à aparência inicial. Os números abaixo das imagens indicam quantos pixels mudaram em cada lado.",
+    "g2": "“Imagem inicial” compara os valores RGBA do original e da cópia entregue, pixel por pixel. “Pixels por índice” compara quantos pixels usam cada índice da paleta. “Pixels por cor” compara a quantidade de pixels de cada cor RGBA após a edição. Essas contagens não indicam onde eles ficam.",
+    "g3": "Ao destacar os pixels editados, eles aparecem em branco sobre a cena escurecida. As contagens e máscaras usam o sprite do bonde de 113 × 77 pixels antes da composição com a paisagem. Em telas estreitas, a área das luzes aparece ampliada. A numeração começa em zero. Os oito exemplos funcionam no próprio dispositivo.",
+    "slots": "Dianteira {a} · Traseira {b}",
+    "left": "Esquerda · {n} pixels",
+    "right": "Direita · {n} pixels",
+    "altSource": "Bonde vermelho original.",
+    "altDest": "Bonde vermelho após a entrega.",
+    "altSourceMask": "Máscara de alterações do original.",
+    "altDestMask": "Máscara de alterações após a entrega.",
+    "altCounts": "Mudaram {l} pixels à esquerda e {r} à direita.",
+    "same": "Iguais",
+    "differ": "Diferentes",
+    "different": "{n} diferenças",
+    "bad": "Faltaram {m} pixels · {e} pixels a mais",
+    "cutout": "A área transparente mudou",
+    "plain": "As duas imagens com luzes em âmbar são iguais",
+    "match": "Os mesmos pixels mudaram",
+    "sharedWest": "Os dois sentidos usam a imagem da viagem para leste. Para oeste, a luz dianteira deveria ficar à esquerda. Experimente “Imagem compartilhada com ajuste” para corrigir a luz usando a mesma imagem.",
+    "sharedEast": "Os dois sentidos usam a imagem da viagem para leste. Para leste, tudo funciona. Mude só uma luz para verde-menta e experimente seguir para oeste.",
+    "traceLegend": "Os pixels editados aparecem em branco.",
+    "originalNote": "Cada sentido tem sua própria luz dianteira. Ao inverter a direção, editar o mesmo índice deve mudar a luz na outra ponta do bonde.",
+    "swapNote": "As luzes trocaram de índice. Como as duas cores ocupam áreas iguais, nem a contagem de pixels por cor após a edição revela a troca.",
+    "bankNote": "O artista somou 16 aos índices opacos e ajustou os dois controles. A área transparente continuou no índice 0.",
+    "mergeNote": "Os dois controles usam a mesma entrada em âmbar. Editar uma luz muda as duas. Escolha “Ambas em menta” para ver como editar as duas juntas esconde o problema.",
+    "wiredNote": "Os dois sentidos ainda compartilham a mesma imagem. Na viagem para oeste, os controles trocaram de índice. Inverta o sentido e observe os dois números acima do bonde entregue.",
+    "shiftNote": "O recorte passou do índice transparente 0 para o índice opaco 16. As luzes ainda podem responder corretamente mesmo com o fundo encoberto.",
+    "halfNote": "Metade de cada luz responde ao controle da outra. O tamanho da área editada está certo. Destaque os pixels para ver a divisão.",
+    "swatch": "Índice {i}, #{hex}",
+    "home": "Início do Realism Lab",
+    "article": "Ler o estudo em inglês",
+    "credits": "Equipe do Realism Lab · Arte e texto CC BY 4.0 · Código MIT",
+    "labels": {
+      "shared": "Imagem compartilhada",
+      "wired": "Imagem compartilhada com ajuste",
+      "original": "Índices originais",
+      "swap": "Luzes trocadas",
+      "bank": "Banco renumerado",
+      "merge": "Entradas em âmbar unidas",
+      "shift": "Transparência deslocada",
+      "half": "Meia lente"
+    }
+  },
+  "de": {
+    "title": "Welches Licht ist vorn?",
+    "workshop": "Werkstatt für indizierte PNGs",
+    "language": "Sprache",
+    "intro": "Beide Lampen leuchten bernsteinfarben. Ändere nur die vordere auf Mintgrün. Kehre dann die Fahrtrichtung um.",
+    "handoff": "Übergabe",
+    "travel": "Fahrtrichtung",
+    "west": "← Westen",
+    "east": "Osten →",
+    "edit": "Palette bearbeiten",
+    "none": "Beide bernsteinfarben",
+    "lead": "Vorn mintgrün",
+    "tail": "Hinten mintgrün",
+    "both": "Beide mintgrün",
+    "trace": "Geänderte Pixel markieren",
+    "pair": "Vergleich der Sprites",
+    "source": "Original",
+    "dest": "Nach der Übergabe",
+    "base": "Bild vor der Bearbeitung",
+    "slotCounts": "Pixel pro Index",
+    "colorCounts": "Pixel pro Farbe",
+    "presetQuestion": "Wann ist ein einziger Bernsteinton sinnvoll?",
+    "presetBody": "Für eine wiederverwendbare Farbkarte reicht ein Eintrag pro Farbe. Die Karte enthält jede sichtbare Farbe der Bahn genau einmal. Wer die Lampen getrennt umfärben möchte, braucht dafür weiterhin zwei unabhängige Einstellungen.",
+    "oldPalette": "15 sichtbare Einträge für die Bahn, davon zwei in Bernstein",
+    "newPalette": "14 verschiedene Farben auf der Farbkarte",
+    "guide": "So liest du den Vergleich",
+    "g1": "Die Fahrtrichtung bestimmt, welche Lampe vorn ist. Jede Änderung beginnt mit zwei bernsteinfarbenen Lampen. „Beide bernsteinfarben“ stellt den Ausgangszustand wieder her. Unter den Bildern steht, wie viele Pixel sich dabei auf jeder Seite geändert haben.",
+    "g2": "„Bild vor der Bearbeitung“ vergleicht die RGBA-Werte von Original und übergebenem Bild Pixel für Pixel. „Pixel pro Index“ vergleicht die Pixelzahl pro Paletteneintrag. „Pixel pro Farbe“ vergleicht die Pixelzahl pro RGBA-Farbe nach der Änderung. Die Zahlen allein verraten keine Positionen.",
+    "g3": "„Geänderte Pixel markieren“ zeigt die betroffenen Pixel weiß vor abgedunkeltem Hintergrund. Die Zahlen und Masken beziehen sich auf das 113 × 77 Pixel große Sprite vor dem Einfügen in die Landschaft. Auf schmalen Bildschirmen siehst du einen Ausschnitt um die Lampen. Die Nummerierung beginnt bei 0. Alle acht Beispiele laufen lokal.",
+    "slots": "Vorn {a} · Hinten {b}",
+    "left": "Links · {n} geändert",
+    "right": "Rechts · {n} geändert",
+    "altSource": "Rote Bahn im Original.",
+    "altDest": "Rote Bahn nach der Übergabe.",
+    "altSourceMask": "Änderungsmaske des Originals.",
+    "altDestMask": "Änderungsmaske nach der Übergabe.",
+    "altCounts": "Links haben sich {l} Pixel geändert, rechts {r}.",
+    "same": "Gleich",
+    "differ": "Verschieden",
+    "different": "{n} Unterschiede",
+    "bad": "{m} Pixel fehlen · {e} zu viel",
+    "cutout": "Die transparente Fläche hat sich geändert",
+    "plain": "Beide Bilder mit bernsteinfarbenen Lampen stimmen überein",
+    "match": "Dieselben Pixel haben sich geändert",
+    "sharedWest": "Beide Richtungen verwenden das Bild für die Fahrt nach Osten. Nach Westen muss die vordere Lampe links liegen. Mit „Ein Bild mit neuer Zuordnung“ lässt sich die Lampe im selben Bild richtig ansteuern.",
+    "sharedEast": "Beide Richtungen verwenden das Bild für die Fahrt nach Osten. Nach Osten funktioniert alles. Stell nur eine Lampe auf Mintgrün und fahr nach Westen.",
+    "traceLegend": "Geänderte Pixel erscheinen weiß.",
+    "originalNote": "Für jede Richtung ist eine eigene vordere Lampe festgelegt. Nach dem Richtungswechsel sollte derselbe Index die Lampe am anderen Ende ändern.",
+    "swapNote": "Die Zuordnungen der Lampen wurden vertauscht. Die Farben belegen gleich große Flächen. Selbst nach der Änderung fällt der Tausch beim Zählen der Pixel pro Farbe nicht auf.",
+    "bankNote": "Alle deckenden Einträge sind um 16 Plätze verschoben. Beide Lampen wurden neu zugeordnet. Die transparente Fläche bleibt bei Index 0.",
+    "mergeNote": "Beide Lampen verweisen auf denselben Bernsteinton. Beim Ändern einer Lampe wechseln beide die Farbe. „Beide mintgrün“ zeigt, warum eine gemeinsame Änderung das Problem verdeckt.",
+    "wiredNote": "Beide Fahrtrichtungen verwenden weiterhin ein Bild. Für die Fahrt nach Westen wurden die Indizes der Lampen getauscht. Wechsle die Richtung und beobachte die Zahlen über der Bahn nach der Übergabe.",
+    "shiftNote": "Die transparente Fläche wurde von Index 0 auf den deckenden Index 16 verschoben. Auch wenn der Hintergrund verdeckt ist, können die Lampen richtig reagieren.",
+    "halfNote": "Jede Lampe reagiert zur Hälfte auf die Einstellung der anderen. Die Größe der geänderten Fläche stimmt. Markiere die Pixel, um die Teilung zu sehen.",
+    "swatch": "Index {i}, #{hex}",
+    "home": "Realism Lab Startseite",
+    "article": "Studie auf Englisch lesen",
+    "credits": "Realism Lab Team · Grafik und Text CC BY 4.0 · Code MIT",
+    "labels": {
+      "shared": "Ein gemeinsames Bild",
+      "wired": "Ein Bild mit neuer Zuordnung",
+      "original": "Ursprüngliche Indizes",
+      "swap": "Lampen vertauscht",
+      "bank": "Neu nummerierte Palette",
+      "merge": "Bernsteintöne vereint",
+      "shift": "Transparenz verschoben",
+      "half": "Halbe Linse"
+    }
+  },
+  "fr": {
+    "title": "Quel feu est à l’avant ?",
+    "workshop": "Atelier PNG à couleurs indexées",
+    "language": "Langue",
+    "intro": "Réglez les deux feux sur ambre. Passez le feu avant au vert menthe, puis inversez le sens de marche.",
+    "handoff": "Mode de transfert",
+    "travel": "Sens de marche",
+    "west": "← Ouest",
+    "east": "Est →",
+    "edit": "Modifier la palette",
+    "none": "Deux feux ambre",
+    "lead": "Avant menthe",
+    "tail": "Arrière menthe",
+    "both": "Deux feux menthe",
+    "trace": "Marquer les pixels modifiés",
+    "pair": "Comparaison des sprites",
+    "source": "Original",
+    "dest": "Après transfert",
+    "base": "Image initiale",
+    "slotCounts": "Pixels par indice",
+    "colorCounts": "Pixels par couleur",
+    "presetQuestion": "Quand faut-il fusionner les deux entrées ambre ?",
+    "presetBody": "Pour un nuancier réutilisable, une seule entrée par couleur suffit. Chaque couleur visible du tramway y figure une fois. Pour modifier séparément les deux feux du tramway, il faut toujours deux commandes indépendantes.",
+    "oldPalette": "15 entrées visibles pour le tramway, dont deux en ambre",
+    "newPalette": "14 couleurs distinctes dans le nuancier",
+    "guide": "Comment lire la comparaison",
+    "g1": "Le sens de marche détermine quel feu est à l’avant. Chaque modification part de deux feux ambre. Sélectionnez « Deux feux ambre » pour retrouver l’aspect initial. Les nombres sous les images indiquent combien de pixels ont changé de chaque côté.",
+    "g2": "« Image initiale » compare les valeurs RGBA de l’original et de la copie, pixel par pixel. « Pixels par indice » compare le nombre de pixels associés à chaque entrée de la palette. « Pixels par couleur » compare le nombre de pixels de chaque couleur RGBA après modification. Ces nombres ne donnent pas la position des pixels.",
+    "g3": "« Marquer les pixels modifiés » affiche les pixels concernés en blanc sur la scène assombrie. Les nombres et les masques portent sur le sprite de 113 × 77 pixels avant son ajout au paysage. Sur un écran étroit, le cadrage se resserre sur les feux. Les indices commencent à zéro. Les huit exemples fonctionnent sur votre appareil.",
+    "slots": "Avant {a} · Arrière {b}",
+    "left": "Gauche · {n} modifiés",
+    "right": "Droite · {n} modifiés",
+    "altSource": "Tramway rouge d’origine.",
+    "altDest": "Tramway rouge après transfert.",
+    "altSourceMask": "Masque des modifications sur l’original.",
+    "altDestMask": "Masque des modifications après transfert.",
+    "altCounts": "À gauche, {l} pixels ont changé. À droite, {r}.",
+    "same": "Identiques",
+    "differ": "Différents",
+    "different": "{n} écarts",
+    "bad": "{m} pixels oubliés · {e} en trop",
+    "cutout": "La zone transparente a changé",
+    "plain": "Les deux images aux feux ambre sont identiques",
+    "match": "Les mêmes pixels ont changé",
+    "sharedWest": "Les deux sens utilisent l’image du trajet vers l’est. Vers l’ouest, le feu avant devrait être à gauche. Essayez « Image partagée avec réaffectation » pour corriger le feu tout en gardant la même image.",
+    "sharedEast": "Les deux sens utilisent l’image du trajet vers l’est. Vers l’est, tout fonctionne. Essayez le trajet vers l’ouest avec un seul feu vert menthe.",
+    "traceLegend": "Les pixels modifiés apparaissent en blanc.",
+    "originalNote": "Chaque sens possède sa propre affectation du feu avant. Quand le sens change, modifier le même indice doit agir sur l’autre extrémité.",
+    "swapNote": "Les deux feux ont échangé leurs indices. Les deux couleurs occupent la même surface. Compter les pixels par couleur après la modification ne révèle pas l’échange.",
+    "bankNote": "L’artiste a décalé les entrées opaques de 16 places et adapté les deux commandes. La zone transparente conserve l’indice 0.",
+    "mergeNote": "Les deux commandes désignent la même entrée ambre. Modifier un feu change les deux. Essayez « Deux feux menthe » pour voir comment une modification commune masque ce problème.",
+    "wiredNote": "Les deux sens partagent toujours la même image. Vers l’ouest, les indices des deux feux sont inversés. Changez de sens et observez les deux nombres au-dessus du tramway après transfert.",
+    "shiftNote": "La découpe est passée de l’indice transparent 0 à l’indice opaque 16. Les feux peuvent réagir correctement même si le décor est masqué.",
+    "halfNote": "Chaque feu obéit pour moitié à la commande de l’autre. La surface modifiée a la bonne taille. Marquez les pixels pour voir la séparation.",
+    "swatch": "Indice {i}, #{hex}",
+    "home": "Accueil de Realism Lab",
+    "article": "Lire l’étude en anglais",
+    "credits": "Équipe de Realism Lab · Illustrations et texte CC BY 4.0 · Code MIT",
+    "labels": {
+      "shared": "Image partagée",
+      "wired": "Image partagée avec réaffectation",
+      "original": "Indices d’origine",
+      "swap": "Feux inversés",
+      "bank": "Palette renumérotée",
+      "merge": "Ambres fusionnés",
+      "shift": "Transparence décalée",
+      "half": "Moitié du verre"
+    }
+  }
+}
+</script>
+<script id="fixtures" type="application/json">{"cases":{"bank":{"east":{"direction":"east","lead":30,"source":"bank-east.png","tail":31},"west":{"direction":"west","lead":30,"source":"bank-west.png","tail":31}},"half":{"east":{"direction":"east","lead":14,"source":"half-east.png","tail":15},"west":{"direction":"west","lead":14,"source":"half-west.png","tail":15}},"merge":{"east":{"direction":"east","lead":14,"source":"merged.png","tail":14},"west":{"direction":"west","lead":14,"source":"merged.png","tail":14}},"original":{"east":{"direction":"east","lead":14,"source":"east.png","tail":15},"west":{"direction":"west","lead":14,"source":"west.png","tail":15}},"shared":{"east":{"direction":"east","lead":14,"source":"east.png","tail":15},"west":{"direction":"west","lead":14,"source":"east.png","tail":15}},"shift":{"east":{"direction":"east","lead":30,"source":"shift-east.png","tail":31},"west":{"direction":"west","lead":30,"source":"shift-west.png","tail":31}},"swap":{"east":{"direction":"east","lead":14,"source":"west.png","tail":15},"west":{"direction":"west","lead":14,"source":"east.png","tail":15}},"wired":{"east":{"direction":"east","lead":14,"source":"east.png","tail":15},"west":{"direction":"west","lead":15,"source":"east.png","tail":14}}},"files":{"bank-east.png":[113,77,["19193200","191932ff","383153ff","556488ff","8c9fc1ff","fff4dfff","c8ddeaff","7b233dff","b82c43ff","ee5844ff","ff9461ff","ffc86dff","904652ff","f8dba1ff","ffdf38ff","ffdf38ff","191932ff","191932ff","383153ff","556488ff","8c9fc1ff","fff4dfff","c8ddeaff","7b233dff","b82c43ff","ee5844ff","ff9461ff","ffc86dff","904652ff","f8dba1ff","ffdf38ff","ffdf38ff"],"MQAOEWAAFBFdABQRYAACEQETCQABEwIRYAACEQITCwACEwIRXAACEQITDwACEwIRWAACEQITEwACEwIRVAACEQITFwACEwIRUAABFgERAhMbAAETAREBFk8AAhMEERYABBECE1EABBMEEQ4ABBEEEzoAAxEKFQIRDgAEEwQRBwADEQQTDwADEQoVAhEgAAERDRMBERIABBMHEQMTEwABEQ0TAREgAAERAhMBEQITARECEwERAhMBEQETAREMAAURERQEEQ0AARECEwERAhMBEQITARECEwERARMBERsAPhEHFRYREwADEQIWDxUDEQwWGhEXFQURBRYDEQ8AHBUdFicVAhQMAAMRAhUBFgEVARYHFQIWBBUBFAkVKRQBFgoUARYLFQEWBBUBFgEVAxEIAAERBBMBFgETARYHEwIWNxMBFgoTARYLEwEWARMDFQEWARUCEwERCAABEQQTARYBEwEWBxMBFh0TBxEBFQcRFxMBFgsTARYIEwERCAAuEQETAxIBFQESARUBEgEVAxIBEy4RCAAuEQETBBIDFQQSARMuEQgALhEBEwISBxUCEgETLhEIAC0XAREBEwQSAxUEEgETAREtFwgAARcoGgURARMDEgEVARIBFQESARUDEgETBREoGgEXCAABFwIaJh0BEQMXAREGEwEVBhMBEQMXAREmHQIaARcHAAERARcCGiYdAREBFwIZDxECGQEXAREmHQIaARcBEQUAAhEBFwIaCxECHQsRAh0LEQEdAREBFwkZARcJGQEXAREBHQsRAh0LEQIdCxECGgEXAhEEAAIRARcCGgERCRcBEQIdAREJFwERAh0BEQkXAREBHQERARcJEQEXCREBFwERAR0BEQkXARECHQERCRcBEQIdAREJFwERAhoBFwIRBAACEQEXAhoBEQEaAxUFGgERAh0BEQEaAxUFGgERAh0BEQEaAxUFGgERAR0BEQEXAREHEgERARcBEQcSAREBFwERAR0BEQEaAxUFGgERAh0BEQEaAxUFGgERAh0BEQEaAxUFGgERAhoBFwIRBAACEQEXAhoBEQEbAxUFGwERAh0BEQEbAxUFGwERAh0BEQEbAxUFGwERAR0BEQEXAREHEgERARcBEQcSAREBFwERAR0BEQEbAxUFGwERAh0BEQEbAxUFGwERAh0BEQEbAxUFGwERAhoBFwIRBAACEQEXAhoBEQYdARsCHQERAh0BEQYdARsCHQERAh0BEQYdARsCHQERAR0BEQEXAREFEwEUARMBEQEXAREFEwEUARMBEQEXAREBHQERBh0BGwIdARECHQERBh0BGwIdARECHQERBh0BGwIdARECGgEXAhEEAAIRARcCGgERBh0BGwIdARECHQERBh0BGwIdARECHQERBh0BGwIdAREBHQERARcBEQQTARQCEwERARcBEQQTARQCEwERARcBEQEdAREGHQEbAh0BEQIdAREGHQEbAh0BEQIdAREGHQEbAh0BEQIaARcCEQQAAhEBFwIaAREFHQEbAx0BEQIdAREFHQEbAx0BEQIdAREFHQEbAx0BEQEdAREBFwERAxMBFAITARQBEQEXAREDEwEUAhMBFAERARcBEQEdAREFHQEbAx0BEQIdAREFHQEbAx0BEQIdAREFHQEbAx0BEQIaARcCEQQAAhEBFwIaAREEHQEbBB0BEQIdAREEHQEbBB0BEQIdAREEHQEbBB0BEQEdAREBFwERAhMBFAITARQBEwERARcBEQITARQCEwEUARMBEQEXAREBHQERBB0BGwQdARECHQERBB0BGwQdARECHQERBB0BGwQdARECGgEXAhEEAAIRARcCGgERCR0BEQIdAREJHQERAh0BEQkdAREBHQERARcBEQETARQCEwEUAhMBEQEXAREBEwEUAhMBFAITAREBFwERAR0BEQkdARECHQERCR0BEQIdAREJHQERAhoBFwIRBAACEQEXAhoBEQkbARECHQERAhsEHAMbARECHQERCRsBEQEdAREBFwERARQCEwEUAxMBEQEXAREBFAITARQDEwERARcBEQEdAREJGwERAh0BEQIbBBwDGwERAh0BEQkbARECGgEXAhEEAAIRARcCGgERCRoBEQIdARECGgUcAhoBEQIdAREJGgERAR0BEQEXARECEwEUBBMBEQEXARECEwEUBBMBEQEXAREBHQERCRoBEQIdARECGgUcAhoBEQIdAREJGgERAhoBFwIRBAACEQEXAhoBEQkcARECHQERCRwBEQIdAREJHAERAR0BEQEXAREBEwEUBRMBEQEXAREBEwEUBRMBEQEXAREBHQERCRwBEQIdAREJHAERAh0BEQkcARECGgEXAhEEAAIRARcCGgERCRwBEQIdAREJHAERAh0BEQkcAREBHQERARcBEQEUBhMBEQEXAREBFAYTAREBFwERAR0BEQkcARECHQERCRwBEQIdAREJHAERAhoBFwIRBAACEQEXAhoBEggTAhICHQESCBMCEgIdARIIEwISAR0BEQEXAREHEwERARcBEQcTAREBFwERAR0BEggTAhICHQESCBMCEgIdARIIEwISAhoBFwIRBAACEQEXAhoLEgIdCxICHQsSAR0BEQEXAREHEgERARcBEQcSAREBFwERAR0LEgIdCxICHQsSAhoBFwIRBAACEQEXKBsBEQEXAREHEgERARcBEQcSAREBFwERKBsBFwIRBAACEQEXKBsBEQEXCREBFwkRARcBESgbARcCEQQALBEBFwkZARcJGQEXLBEEAAERAhgHGQERIBkBEQEXCRkBFwkZARcBESAZAREHGQIYAREEAAERAhgEGQMRARoDER0ZAREBFwYYAR0CGAEXAhgBHQYYARcBER0ZAxEBGgMRBBkCGAERBAABEQIYAxkBEQMaARwDGgERHBkBEQEXBhgBHQIYARcCGAEdBhgBFwERHBkBEQMaARwDGgERAxkCGAERBAABEQIYAhkBEQEaAhwDHwIcARoBEQQYARoSGAEaAxgBEQEXAhgEFwEdAhgBFwIYAR0EFwIYARcBEQIYARoSGAEaBRgBEQEaAhwDHgIcARoBEQIZAhgBEQQAARECGAEZAREBGgIcBR8CHAEaAREDGAEXDRgBHQUYARcCGAERARcCGAEXAxgBHQIYARcCGAEdAxgBFwIYARcBEQIYARcNGAEdBRgBFwMYAREBGgIcBR4CHAEaAREBGQIYAREEAAERAhgBGQERARoBHAIfARUEHwEcARoBEQMYARcGGAEdBRgBHQEYAR0EGAEXAhgBEQEXAhgBFwMYAR0CGAEXAhgBHQMYARcCGAEXARECGAEXBhgBHQUYAR0BGAEdBBgBFwMYAREBGgEcAh4BFQQeARwBGgERARkCGAERBAABEQIYARkBEQEaAh8CFQUfARoBEQMYARcFGAEdARgBHQIYBh0DGAEXAhgBEQEXAhgBFwMYAR0CGAEXAhgBHQMYARcCGAEXARECGAEXBRgBHQEYAR0CGAYdAxgBFwMYAREBGgIeAhUFHgEaAREBGQIYAREEAAERAhgBEQEaARwJHwEcARoBEQIYARcDGAcdBRgBHQMYARcCGAERARcCGAEXAxgBFwIYARcCGAEXAxgBFwIYARcBEQIYARcDGAcdBRgBHQMYARcCGAERARoBHAkeARwBGgERAhgBEQQAARECGAEXAREBGgkfARoBEQEXAhgBFwIYAR0GGAEdBhgBHQIYARcCGAERARcCGAEXAxgBFwIYARcCGAEXAxgBFwIYARcBEQIYARcCGAEdBhgBHQYYAR0CGAEXAhgBFwERARoJHgEaAREBFwIYAREEAAERAhgBGQERARoBHAcfARwBGgERAxgBFwEYAR0IGAEdBhgBHQEYARcCGAERARcCGAEXAxgBFwIYARcCGAEXAxgBFwIYARcBEQIYARcBGAEdCBgBHQYYAR0BGAEXAxgBEQEaARwHHgEcARoBEQEZAhgBEQQAARECGAEZAREBGgIcBR8CHAEaAREDGAEXExgBFwIYAREBFwIYARcDGAEXAhgBFwIYARcDGAEXAhgBFwERAhgBFxMYARcDGAERARoCHAUeAhwBGgERARkCGAERBAABEQIYARkBFwERARoCHAMfAhwBGgERARcDGAEXExkBFwIYAREBFwIYARcDGAEXAhgBFwIYARcDGAEXAhgBFwERAhgBFxMZARcDGAEXAREBGgIcAx4CHAEaAREBFwEZAhgBEQUAAREBFwIZARcBEQMaARwDGgERARcEGBUXAhgBEQEXAhgBFwMYARcCGAEXAhgBFwMYARcCGAEXARECGBUXBBgBFwERAxoBHAMaAREBFwIZARcBEQYAAREBFwIZARgBFwMRARoDEQEXHBgBEQEXAhgFFwIYARcCGAUXAhgBFwERHBgBFwMRARoDEQEXARgCGQEXAREGAAIRBxcBESAXAREBFwkYARcJGAEXAREgFwERBxcCEQMABRMBFwYaARcgGgERARcJGAEXCRgBFwERIBoBFwYaARcEEwIRAhQCEQIXJhkBERUXAREmGQIXChEoFwERFRcBESgXDREkEgIRFRQCESQSCBEGAGUREQACEQITBRICEwkRAhMFEgITIRECEwUSAhMJEQITBRICEwIRFgACEQETAxIBEQISDRECEgERAxIBEwYRFRQGEQETAxIBEQISDRECEgERAxIBEwIREgACEQsTDRELExkRCxMNEQsTAhEOAA4RCxIxEQsSDhEOAAIRARQHEQEUAxELEgMRARQHEQEUAhEVFAIRARQHEQEUAxELEgMRARQHEQEUAhEOAGMREgACEQITBRINEQUSAhMCER0AAhECEwUSDREFEgITAhEXAAIRAxMBEgMTAhEHAAIRAxMBEgMTAhEfAAIRAxMBEgMTAhEHAAIRAxMBEgMTAhEZAAQRARMEEQkABBEBEwQRIQAEEQETBBEJAAQRARMEERsABxELAAcRIwAHEQsABxEfAAEREQABESkAARERAAERggA="],"bank-west.png":[113,77,["19193200","191932ff","383153ff","556488ff","8c9fc1ff","fff4dfff","c8ddeaff","7b233dff","b82c43ff","ee5844ff","ff9461ff","ffc86dff","904652ff","f8dba1ff","ffdf38ff","ffdf38ff","191932ff","191932ff","383153ff","556488ff","8c9fc1ff","fff4dfff","c8ddeaff","7b233dff","b82c43ff","ee5844ff","ff9461ff","ffc86dff","904652ff","f8dba1ff","ffdf38ff","ffdf38ff"],"MQAOEWAAFBFdABQRYAACEQETCQABEwIRYAACEQITCwACEwIRXAACEQITDwACEwIRWAACEQITEwACEwIRVAACEQITFwACEwIRUAABFgERAhMbAAETAREBFk8AAhMEERYABBECE1EABBMEEQ4ABBEEEzoAAxEKFQIRDgAEEwQRBwADEQQTDwADEQoVAhEgAAERDRMBERIABBMHEQMTEwABEQ0TAREgAAERAhMBEQITARECEwERAhMBEQETAREMAAURERQEEQ0AARECEwERAhMBEQITARECEwERARMBERsAPhEHFRYREwADEQIWDxUDEQwWGhEXFQURBRYDEQ8AHBUdFicVAhQMAAMRAhUBFgEVARYHFQIWBBUBFAkVKRQBFgoUARYLFQEWBBUBFgEVAxEIAAERBBMBFgETARYHEwIWNxMBFgoTARYLEwEWARMDFQEWARUCEwERCAABEQQTARYBEwEWBxMBFh0TBxEBFQcRFxMBFgsTARYIEwERCAAuEQETAxIBFQESARUBEgEVAxIBEy4RCAAuEQETBBIDFQQSARMuEQgALhEBEwISBxUCEgETLhEIAC0XAREBEwQSAxUEEgETAREtFwgAARcoGgURARMDEgEVARIBFQESARUDEgETBREoGgEXCAABFwIaJh0BEQMXAREGEwEVBhMBEQMXAREmHQIaARcHAAERARcCGiYdAREBFwIZDxECGQEXAREmHQIaARcBEQUAAhEBFwIaCxECHQsRAh0LEQEdAREBFwkZARcJGQEXAREBHQsRAh0LEQIdCxECGgEXAhEEAAIRARcCGgERCRcBEQIdAREJFwERAh0BEQkXAREBHQERARcJEQEXCREBFwERAR0BEQkXARECHQERCRcBEQIdAREJFwERAhoBFwIRBAACEQEXAhoBEQEaAxUFGgERAh0BEQEaAxUFGgERAh0BEQEaAxUFGgERAR0BEQEXAREHEgERARcBEQcSAREBFwERAR0BEQEaAxUFGgERAh0BEQEaAxUFGgERAh0BEQEaAxUFGgERAhoBFwIRBAACEQEXAhoBEQEbAxUFGwERAh0BEQEbAxUFGwERAh0BEQEbAxUFGwERAR0BEQEXAREHEgERARcBEQcSAREBFwERAR0BEQEbAxUFGwERAh0BEQEbAxUFGwERAh0BEQEbAxUFGwERAhoBFwIRBAACEQEXAhoBEQYdARsCHQERAh0BEQYdARsCHQERAh0BEQYdARsCHQERAR0BEQEXAREFEwEUARMBEQEXAREFEwEUARMBEQEXAREBHQERBh0BGwIdARECHQERBh0BGwIdARECHQERBh0BGwIdARECGgEXAhEEAAIRARcCGgERBh0BGwIdARECHQERBh0BGwIdARECHQERBh0BGwIdAREBHQERARcBEQQTARQCEwERARcBEQQTARQCEwERARcBEQEdAREGHQEbAh0BEQIdAREGHQEbAh0BEQIdAREGHQEbAh0BEQIaARcCEQQAAhEBFwIaAREFHQEbAx0BEQIdAREFHQEbAx0BEQIdAREFHQEbAx0BEQEdAREBFwERAxMBFAITARQBEQEXAREDEwEUAhMBFAERARcBEQEdAREFHQEbAx0BEQIdAREFHQEbAx0BEQIdAREFHQEbAx0BEQIaARcCEQQAAhEBFwIaAREEHQEbBB0BEQIdAREEHQEbBB0BEQIdAREEHQEbBB0BEQEdAREBFwERAhMBFAITARQBEwERARcBEQITARQCEwEUARMBEQEXAREBHQERBB0BGwQdARECHQERBB0BGwQdARECHQERBB0BGwQdARECGgEXAhEEAAIRARcCGgERCR0BEQIdAREJHQERAh0BEQkdAREBHQERARcBEQETARQCEwEUAhMBEQEXAREBEwEUAhMBFAITAREBFwERAR0BEQkdARECHQERCR0BEQIdAREJHQERAhoBFwIRBAACEQEXAhoBEQkbARECHQERAhsEHAMbARECHQERCRsBEQEdAREBFwERARQCEwEUAxMBEQEXAREBFAITARQDEwERARcBEQEdAREJGwERAh0BEQIbBBwDGwERAh0BEQkbARECGgEXAhEEAAIRARcCGgERCRoBEQIdARECGgUcAhoBEQIdAREJGgERAR0BEQEXARECEwEUBBMBEQEXARECEwEUBBMBEQEXAREBHQERCRoBEQIdARECGgUcAhoBEQIdAREJGgERAhoBFwIRBAACEQEXAhoBEQkcARECHQERCRwBEQIdAREJHAERAR0BEQEXAREBEwEUBRMBEQEXAREBEwEUBRMBEQEXAREBHQERCRwBEQIdAREJHAERAh0BEQkcARECGgEXAhEEAAIRARcCGgERCRwBEQIdAREJHAERAh0BEQkcAREBHQERARcBEQEUBhMBEQEXAREBFAYTAREBFwERAR0BEQkcARECHQERCRwBEQIdAREJHAERAhoBFwIRBAACEQEXAhoBEggTAhICHQESCBMCEgIdARIIEwISAR0BEQEXAREHEwERARcBEQcTAREBFwERAR0BEggTAhICHQESCBMCEgIdARIIEwISAhoBFwIRBAACEQEXAhoLEgIdCxICHQsSAR0BEQEXAREHEgERARcBEQcSAREBFwERAR0LEgIdCxICHQsSAhoBFwIRBAACEQEXKBsBEQEXAREHEgERARcBEQcSAREBFwERKBsBFwIRBAACEQEXKBsBEQEXCREBFwkRARcBESgbARcCEQQALBEBFwkZARcJGQEXLBEEAAERAhgHGQERIBkBEQEXCRkBFwkZARcBESAZAREHGQIYAREEAAERAhgEGQMRARoDER0ZAREBFwYYAR0CGAEXAhgBHQYYARcBER0ZAxEBGgMRBBkCGAERBAABEQIYAxkBEQMaARwDGgERHBkBEQEXBhgBHQIYARcCGAEdBhgBFwERHBkBEQMaARwDGgERAxkCGAERBAABEQIYAhkBEQEaAhwDHgIcARoBEQQYARoSGAEaAxgBEQEXAhgEFwEdAhgBFwIYAR0EFwIYARcBEQIYARoSGAEaBRgBEQEaAhwDHwIcARoBEQIZAhgBEQQAARECGAEZAREBGgIcBR4CHAEaAREDGAEXDRgBHQUYARcCGAERARcCGAEXAxgBHQIYARcCGAEdAxgBFwIYARcBEQIYARcNGAEdBRgBFwMYAREBGgIcBR8CHAEaAREBGQIYAREEAAERAhgBGQERARoBHAIeARUEHgEcARoBEQMYARcGGAEdBRgBHQEYAR0EGAEXAhgBEQEXAhgBFwMYAR0CGAEXAhgBHQMYARcCGAEXARECGAEXBhgBHQUYAR0BGAEdBBgBFwMYAREBGgEcAh8BFQQfARwBGgERARkCGAERBAABEQIYARkBEQEaAh4CFQUeARoBEQMYARcFGAEdARgBHQIYBh0DGAEXAhgBEQEXAhgBFwMYAR0CGAEXAhgBHQMYARcCGAEXARECGAEXBRgBHQEYAR0CGAYdAxgBFwMYAREBGgIfAhUFHwEaAREBGQIYAREEAAERAhgBEQEaARwJHgEcARoBEQIYARcDGAcdBRgBHQMYARcCGAERARcCGAEXAxgBFwIYARcCGAEXAxgBFwIYARcBEQIYARcDGAcdBRgBHQMYARcCGAERARoBHAkfARwBGgERAhgBEQQAARECGAEXAREBGgkeARoBEQEXAhgBFwIYAR0GGAEdBhgBHQIYARcCGAERARcCGAEXAxgBFwIYARcCGAEXAxgBFwIYARcBEQIYARcCGAEdBhgBHQYYAR0CGAEXAhgBFwERARoJHwEaAREBFwIYAREEAAERAhgBGQERARoBHAceARwBGgERAxgBFwEYAR0IGAEdBhgBHQEYARcCGAERARcCGAEXAxgBFwIYARcCGAEXAxgBFwIYARcBEQIYARcBGAEdCBgBHQYYAR0BGAEXAxgBEQEaARwHHwEcARoBEQEZAhgBEQQAARECGAEZAREBGgIcBR4CHAEaAREDGAEXExgBFwIYAREBFwIYARcDGAEXAhgBFwIYARcDGAEXAhgBFwERAhgBFxMYARcDGAERARoCHAUfAhwBGgERARkCGAERBAABEQIYARkBFwERARoCHAMeAhwBGgERARcDGAEXExkBFwIYAREBFwIYARcDGAEXAhgBFwIYARcDGAEXAhgBFwERAhgBFxMZARcDGAEXAREBGgIcAx8CHAEaAREBFwEZAhgBEQUAAREBFwIZARcBEQMaARwDGgERARcEGBUXAhgBEQEXAhgBFwMYARcCGAEXAhgBFwMYARcCGAEXARECGBUXBBgBFwERAxoBHAMaAREBFwIZARcBEQYAAREBFwIZARgBFwMRARoDEQEXHBgBEQEXAhgFFwIYARcCGAUXAhgBFwERHBgBFwMRARoDEQEXARgCGQEXAREGAAIRBxcBESAXAREBFwkYARcJGAEXAREgFwERBxcCEQMABRMBFwYaARcgGgERARcJGAEXCRgBFwERIBoBFwYaARcEEwIRAhQCEQIXJhkBERUXAREmGQIXChEoFwERFRcBESgXDREkEgIRFRQCESQSCBEGAGUREQACEQITBRICEwkRAhMFEgITIRECEwUSAhMJEQITBRICEwIRFgACEQETAxIBEQISDRECEgERAxIBEwYRFRQGEQETAxIBEQISDRECEgERAxIBEwIREgACEQsTDRELExkRCxMNEQsTAhEOAA4RCxIxEQsSDhEOAAIRARQHEQEUAxELEgMRARQHEQEUAhEVFAIRARQHEQEUAxELEgMRARQHEQEUAhEOAGMREgACEQITBRINEQUSAhMCER0AAhECEwUSDREFEgITAhEXAAIRAxMBEgMTAhEHAAIRAxMBEgMTAhEfAAIRAxMBEgMTAhEHAAIRAxMBEgMTAhEZAAQRARMEEQkABBEBEwQRIQAEEQETBBEJAAQRARMEERsABxELAAcRIwAHEQsABxEfAAEREQABESkAARERAAERggA="],"east.png":[113,77,["19193200","191932ff","383153ff","556488ff","8c9fc1ff","fff4dfff","c8ddeaff","7b233dff","b82c43ff","ee5844ff","ff9461ff","ffc86dff","904652ff","f8dba1ff","ffdf38ff","ffdf38ff"],"MQAOAWAAFAFdABQBYAACAQEDCQABAwIBYAACAQIDCwACAwIBXAACAQIDDwACAwIBWAACAQIDEwACAwIBVAACAQIDFwACAwIBUAABBgEBAgMbAAEDAQEBBk8AAgMEARYABAECA1EABAMEAQ4ABAEEAzoAAwEKBQIBDgAEAwQBBwADAQQDDwADAQoFAgEgAAEBDQMBARIABAMHAQMDEwABAQ0DAQEgAAEBAgMBAQIDAQECAwEBAgMBAQEDAQEMAAUBEQQEAQ0AAQECAwEBAgMBAQIDAQECAwEBAQMBARsAPgEHBRYBEwADAQIGDwUDAQwGGgEXBQUBBQYDAQ8AHAUdBicFAgQMAAMBAgUBBgEFAQYHBQIGBAUBBAkFKQQBBgoEAQYLBQEGBAUBBgEFAwEIAAEBBAMBBgEDAQYHAwIGNwMBBgoDAQYLAwEGAQMDBQEGAQUCAwEBCAABAQQDAQYBAwEGBwMBBh0DBwEBBQcBFwMBBgsDAQYIAwEBCAAuAQEDAwIBBQECAQUBAgEFAwIBAy4BCAAuAQEDBAIDBQQCAQMuAQgALgEBAwICBwUCAgEDLgEIAC0HAQEBAwQCAwUEAgEDAQEtBwgAAQcoCgUBAQMDAgEFAQIBBQECAQUDAgEDBQEoCgEHCAABBwIKJg0BAQMHAQEGAwEFBgMBAQMHAQEmDQIKAQcHAAEBAQcCCiYNAQEBBwIJDwECCQEHAQEmDQIKAQcBAQUAAgEBBwIKCwECDQsBAg0LAQENAQEBBwkJAQcJCQEHAQEBDQsBAg0LAQINCwECCgEHAgEEAAIBAQcCCgEBCQcBAQINAQEJBwEBAg0BAQkHAQEBDQEBAQcJAQEHCQEBBwEBAQ0BAQkHAQECDQEBCQcBAQINAQEJBwEBAgoBBwIBBAACAQEHAgoBAQEKAwUFCgEBAg0BAQEKAwUFCgEBAg0BAQEKAwUFCgEBAQ0BAQEHAQEHAgEBAQcBAQcCAQEBBwEBAQ0BAQEKAwUFCgEBAg0BAQEKAwUFCgEBAg0BAQEKAwUFCgEBAgoBBwIBBAACAQEHAgoBAQELAwUFCwEBAg0BAQELAwUFCwEBAg0BAQELAwUFCwEBAQ0BAQEHAQEHAgEBAQcBAQcCAQEBBwEBAQ0BAQELAwUFCwEBAg0BAQELAwUFCwEBAg0BAQELAwUFCwEBAgoBBwIBBAACAQEHAgoBAQYNAQsCDQEBAg0BAQYNAQsCDQEBAg0BAQYNAQsCDQEBAQ0BAQEHAQEFAwEEAQMBAQEHAQEFAwEEAQMBAQEHAQEBDQEBBg0BCwINAQECDQEBBg0BCwINAQECDQEBBg0BCwINAQECCgEHAgEEAAIBAQcCCgEBBg0BCwINAQECDQEBBg0BCwINAQECDQEBBg0BCwINAQEBDQEBAQcBAQQDAQQCAwEBAQcBAQQDAQQCAwEBAQcBAQENAQEGDQELAg0BAQINAQEGDQELAg0BAQINAQEGDQELAg0BAQIKAQcCAQQAAgEBBwIKAQEFDQELAw0BAQINAQEFDQELAw0BAQINAQEFDQELAw0BAQENAQEBBwEBAwMBBAIDAQQBAQEHAQEDAwEEAgMBBAEBAQcBAQENAQEFDQELAw0BAQINAQEFDQELAw0BAQINAQEFDQELAw0BAQIKAQcCAQQAAgEBBwIKAQEEDQELBA0BAQINAQEEDQELBA0BAQINAQEEDQELBA0BAQENAQEBBwEBAgMBBAIDAQQBAwEBAQcBAQIDAQQCAwEEAQMBAQEHAQEBDQEBBA0BCwQNAQECDQEBBA0BCwQNAQECDQEBBA0BCwQNAQECCgEHAgEEAAIBAQcCCgEBCQ0BAQINAQEJDQEBAg0BAQkNAQEBDQEBAQcBAQEDAQQCAwEEAgMBAQEHAQEBAwEEAgMBBAIDAQEBBwEBAQ0BAQkNAQECDQEBCQ0BAQINAQEJDQEBAgoBBwIBBAACAQEHAgoBAQkLAQECDQEBAgsEDAMLAQECDQEBCQsBAQENAQEBBwEBAQQCAwEEAwMBAQEHAQEBBAIDAQQDAwEBAQcBAQENAQEJCwEBAg0BAQILBAwDCwEBAg0BAQkLAQECCgEHAgEEAAIBAQcCCgEBCQoBAQINAQECCgUMAgoBAQINAQEJCgEBAQ0BAQEHAQECAwEEBAMBAQEHAQECAwEEBAMBAQEHAQEBDQEBCQoBAQINAQECCgUMAgoBAQINAQEJCgEBAgoBBwIBBAACAQEHAgoBAQkMAQECDQEBCQwBAQINAQEJDAEBAQ0BAQEHAQEBAwEEBQMBAQEHAQEBAwEEBQMBAQEHAQEBDQEBCQwBAQINAQEJDAEBAg0BAQkMAQECCgEHAgEEAAIBAQcCCgEBCQwBAQINAQEJDAEBAg0BAQkMAQEBDQEBAQcBAQEEBgMBAQEHAQEBBAYDAQEBBwEBAQ0BAQkMAQECDQEBCQwBAQINAQEJDAEBAgoBBwIBBAACAQEHAgoBAggDAgICDQECCAMCAgINAQIIAwICAQ0BAQEHAQEHAwEBAQcBAQcDAQEBBwEBAQ0BAggDAgICDQECCAMCAgINAQIIAwICAgoBBwIBBAACAQEHAgoLAgINCwICDQsCAQ0BAQEHAQEHAgEBAQcBAQcCAQEBBwEBAQ0LAgINCwICDQsCAgoBBwIBBAACAQEHKAsBAQEHAQEHAgEBAQcBAQcCAQEBBwEBKAsBBwIBBAACAQEHKAsBAQEHCQEBBwkBAQcBASgLAQcCAQQALAEBBwkJAQcJCQEHLAEEAAEBAggHCQEBIAkBAQEHCQkBBwkJAQcBASAJAQEHCQIIAQEEAAEBAggECQMBAQoDAR0JAQEBBwYIAQ0CCAEHAggBDQYIAQcBAR0JAwEBCgMBBAkCCAEBBAABAQIIAwkBAQMKAQwDCgEBHAkBAQEHBggBDQIIAQcCCAENBggBBwEBHAkBAQMKAQwDCgEBAwkCCAEBBAABAQIIAgkBAQEKAgwDDwIMAQoBAQQIAQoSCAEKAwgBAQEHAggEBwENAggBBwIIAQ0EBwIIAQcBAQIIAQoSCAEKBQgBAQEKAgwDDgIMAQoBAQIJAggBAQQAAQECCAEJAQEBCgIMBQ8CDAEKAQEDCAEHDQgBDQUIAQcCCAEBAQcCCAEHAwgBDQIIAQcCCAENAwgBBwIIAQcBAQIIAQcNCAENBQgBBwMIAQEBCgIMBQ4CDAEKAQEBCQIIAQEEAAEBAggBCQEBAQoBDAIPAQUEDwEMAQoBAQMIAQcGCAENBQgBDQEIAQ0ECAEHAggBAQEHAggBBwMIAQ0CCAEHAggBDQMIAQcCCAEHAQECCAEHBggBDQUIAQ0BCAENBAgBBwMIAQEBCgEMAg4BBQQOAQwBCgEBAQkCCAEBBAABAQIIAQkBAQEKAg8CBQUPAQoBAQMIAQcFCAENAQgBDQIIBg0DCAEHAggBAQEHAggBBwMIAQ0CCAEHAggBDQMIAQcCCAEHAQECCAEHBQgBDQEIAQ0CCAYNAwgBBwMIAQEBCgIOAgUFDgEKAQEBCQIIAQEEAAEBAggBAQEKAQwJDwEMAQoBAQIIAQcDCAcNBQgBDQMIAQcCCAEBAQcCCAEHAwgBBwIIAQcCCAEHAwgBBwIIAQcBAQIIAQcDCAcNBQgBDQMIAQcCCAEBAQoBDAkOAQwBCgEBAggBAQQAAQECCAEHAQEBCgkPAQoBAQEHAggBBwIIAQ0GCAENBggBDQIIAQcCCAEBAQcCCAEHAwgBBwIIAQcCCAEHAwgBBwIIAQcBAQIIAQcCCAENBggBDQYIAQ0CCAEHAggBBwEBAQoJDgEKAQEBBwIIAQEEAAEBAggBCQEBAQoBDAcPAQwBCgEBAwgBBwEIAQ0ICAENBggBDQEIAQcCCAEBAQcCCAEHAwgBBwIIAQcCCAEHAwgBBwIIAQcBAQIIAQcBCAENCAgBDQYIAQ0BCAEHAwgBAQEKAQwHDgEMAQoBAQEJAggBAQQAAQECCAEJAQEBCgIMBQ8CDAEKAQEDCAEHEwgBBwIIAQEBBwIIAQcDCAEHAggBBwIIAQcDCAEHAggBBwEBAggBBxMIAQcDCAEBAQoCDAUOAgwBCgEBAQkCCAEBBAABAQIIAQkBBwEBAQoCDAMPAgwBCgEBAQcDCAEHEwkBBwIIAQEBBwIIAQcDCAEHAggBBwIIAQcDCAEHAggBBwEBAggBBxMJAQcDCAEHAQEBCgIMAw4CDAEKAQEBBwEJAggBAQUAAQEBBwIJAQcBAQMKAQwDCgEBAQcECBUHAggBAQEHAggBBwMIAQcCCAEHAggBBwMIAQcCCAEHAQECCBUHBAgBBwEBAwoBDAMKAQEBBwIJAQcBAQYAAQEBBwIJAQgBBwMBAQoDAQEHHAgBAQEHAggFBwIIAQcCCAUHAggBBwEBHAgBBwMBAQoDAQEHAQgCCQEHAQEGAAIBBwcBASAHAQEBBwkIAQcJCAEHAQEgBwEBBwcCAQMABQMBBwYKAQcgCgEBAQcJCAEHCQgBBwEBIAoBBwYKAQcEAwIBAgQCAQIHJgkBARUHAQEmCQIHCgEoBwEBFQcBASgHDQEkAgIBFQQCASQCCAEGAGUBEQACAQIDBQICAwkBAgMFAgIDIQECAwUCAgMJAQIDBQICAwIBFgACAQEDAwIBAQICDQECAgEBAwIBAwYBFQQGAQEDAwIBAQICDQECAgEBAwIBAwIBEgACAQsDDQELAxkBCwMNAQsDAgEOAA4BCwIxAQsCDgEOAAIBAQQHAQEEAwELAgMBAQQHAQEEAgEVBAIBAQQHAQEEAwELAgMBAQQHAQEEAgEOAGMBEgACAQIDBQINAQUCAgMCAR0AAgECAwUCDQEFAgIDAgEXAAIBAwMBAgMDAgEHAAIBAwMBAgMDAgEfAAIBAwMBAgMDAgEHAAIBAwMBAgMDAgEZAAQBAQMEAQkABAEBAwQBIQAEAQEDBAEJAAQBAQMEARsABwELAAcBIwAHAQsABwEfAAEBEQABASkAAQERAAEBggA="],"half-east.png":[113,77,["19193200","191932ff","383153ff","556488ff","8c9fc1ff","fff4dfff","c8ddeaff","7b233dff","b82c43ff","ee5844ff","ff9461ff","ffc86dff","904652ff","f8dba1ff","ffdf38ff","ffdf38ff"],"MQAOAWAAFAFdABQBYAACAQEDCQABAwIBYAACAQIDCwACAwIBXAACAQIDDwACAwIBWAACAQIDEwACAwIBVAACAQIDFwACAwIBUAABBgEBAgMbAAEDAQEBBk8AAgMEARYABAECA1EABAMEAQ4ABAEEAzoAAwEKBQIBDgAEAwQBBwADAQQDDwADAQoFAgEgAAEBDQMBARIABAMHAQMDEwABAQ0DAQEgAAEBAgMBAQIDAQECAwEBAgMBAQEDAQEMAAUBEQQEAQ0AAQECAwEBAgMBAQIDAQECAwEBAQMBARsAPgEHBRYBEwADAQIGDwUDAQwGGgEXBQUBBQYDAQ8AHAUdBicFAgQMAAMBAgUBBgEFAQYHBQIGBAUBBAkFKQQBBgoEAQYLBQEGBAUBBgEFAwEIAAEBBAMBBgEDAQYHAwIGNwMBBgoDAQYLAwEGAQMDBQEGAQUCAwEBCAABAQQDAQYBAwEGBwMBBh0DBwEBBQcBFwMBBgsDAQYIAwEBCAAuAQEDAwIBBQECAQUBAgEFAwIBAy4BCAAuAQEDBAIDBQQCAQMuAQgALgEBAwICBwUCAgEDLgEIAC0HAQEBAwQCAwUEAgEDAQEtBwgAAQcoCgUBAQMDAgEFAQIBBQECAQUDAgEDBQEoCgEHCAABBwIKJg0BAQMHAQEGAwEFBgMBAQMHAQEmDQIKAQcHAAEBAQcCCiYNAQEBBwIJDwECCQEHAQEmDQIKAQcBAQUAAgEBBwIKCwECDQsBAg0LAQENAQEBBwkJAQcJCQEHAQEBDQsBAg0LAQINCwECCgEHAgEEAAIBAQcCCgEBCQcBAQINAQEJBwEBAg0BAQkHAQEBDQEBAQcJAQEHCQEBBwEBAQ0BAQkHAQECDQEBCQcBAQINAQEJBwEBAgoBBwIBBAACAQEHAgoBAQEKAwUFCgEBAg0BAQEKAwUFCgEBAg0BAQEKAwUFCgEBAQ0BAQEHAQEHAgEBAQcBAQcCAQEBBwEBAQ0BAQEKAwUFCgEBAg0BAQEKAwUFCgEBAg0BAQEKAwUFCgEBAgoBBwIBBAACAQEHAgoBAQELAwUFCwEBAg0BAQELAwUFCwEBAg0BAQELAwUFCwEBAQ0BAQEHAQEHAgEBAQcBAQcCAQEBBwEBAQ0BAQELAwUFCwEBAg0BAQELAwUFCwEBAg0BAQELAwUFCwEBAgoBBwIBBAACAQEHAgoBAQYNAQsCDQEBAg0BAQYNAQsCDQEBAg0BAQYNAQsCDQEBAQ0BAQEHAQEFAwEEAQMBAQEHAQEFAwEEAQMBAQEHAQEBDQEBBg0BCwINAQECDQEBBg0BCwINAQECDQEBBg0BCwINAQECCgEHAgEEAAIBAQcCCgEBBg0BCwINAQECDQEBBg0BCwINAQECDQEBBg0BCwINAQEBDQEBAQcBAQQDAQQCAwEBAQcBAQQDAQQCAwEBAQcBAQENAQEGDQELAg0BAQINAQEGDQELAg0BAQINAQEGDQELAg0BAQIKAQcCAQQAAgEBBwIKAQEFDQELAw0BAQINAQEFDQELAw0BAQINAQEFDQELAw0BAQENAQEBBwEBAwMBBAIDAQQBAQEHAQEDAwEEAgMBBAEBAQcBAQENAQEFDQELAw0BAQINAQEFDQELAw0BAQINAQEFDQELAw0BAQIKAQcCAQQAAgEBBwIKAQEEDQELBA0BAQINAQEEDQELBA0BAQINAQEEDQELBA0BAQENAQEBBwEBAgMBBAIDAQQBAwEBAQcBAQIDAQQCAwEEAQMBAQEHAQEBDQEBBA0BCwQNAQECDQEBBA0BCwQNAQECDQEBBA0BCwQNAQECCgEHAgEEAAIBAQcCCgEBCQ0BAQINAQEJDQEBAg0BAQkNAQEBDQEBAQcBAQEDAQQCAwEEAgMBAQEHAQEBAwEEAgMBBAIDAQEBBwEBAQ0BAQkNAQECDQEBCQ0BAQINAQEJDQEBAgoBBwIBBAACAQEHAgoBAQkLAQECDQEBAgsEDAMLAQECDQEBCQsBAQENAQEBBwEBAQQCAwEEAwMBAQEHAQEBBAIDAQQDAwEBAQcBAQENAQEJCwEBAg0BAQILBAwDCwEBAg0BAQkLAQECCgEHAgEEAAIBAQcCCgEBCQoBAQINAQECCgUMAgoBAQINAQEJCgEBAQ0BAQEHAQECAwEEBAMBAQEHAQECAwEEBAMBAQEHAQEBDQEBCQoBAQINAQECCgUMAgoBAQINAQEJCgEBAgoBBwIBBAACAQEHAgoBAQkMAQECDQEBCQwBAQINAQEJDAEBAQ0BAQEHAQEBAwEEBQMBAQEHAQEBAwEEBQMBAQEHAQEBDQEBCQwBAQINAQEJDAEBAg0BAQkMAQECCgEHAgEEAAIBAQcCCgEBCQwBAQINAQEJDAEBAg0BAQkMAQEBDQEBAQcBAQEEBgMBAQEHAQEBBAYDAQEBBwEBAQ0BAQkMAQECDQEBCQwBAQINAQEJDAEBAgoBBwIBBAACAQEHAgoBAggDAgICDQECCAMCAgINAQIIAwICAQ0BAQEHAQEHAwEBAQcBAQcDAQEBBwEBAQ0BAggDAgICDQECCAMCAgINAQIIAwICAgoBBwIBBAACAQEHAgoLAgINCwICDQsCAQ0BAQEHAQEHAgEBAQcBAQcCAQEBBwEBAQ0LAgINCwICDQsCAgoBBwIBBAACAQEHKAsBAQEHAQEHAgEBAQcBAQcCAQEBBwEBKAsBBwIBBAACAQEHKAsBAQEHCQEBBwkBAQcBASgLAQcCAQQALAEBBwkJAQcJCQEHLAEEAAEBAggHCQEBIAkBAQEHCQkBBwkJAQcBASAJAQEHCQIIAQEEAAEBAggECQMBAQoDAR0JAQEBBwYIAQ0CCAEHAggBDQYIAQcBAR0JAwEBCgMBBAkCCAEBBAABAQIIAwkBAQMKAQwDCgEBHAkBAQEHBggBDQIIAQcCCAENBggBBwEBHAkBAQMKAQwDCgEBAwkCCAEBBAABAQIIAgkBAQEKAgwDDgIMAQoBAQQIAQoSCAEKAwgBAQEHAggEBwENAggBBwIIAQ0EBwIIAQcBAQIIAQoSCAEKBQgBAQEKAgwDDwIMAQoBAQIJAggBAQQAAQECCAEJAQEBCgIMBQ4CDAEKAQEDCAEHDQgBDQUIAQcCCAEBAQcCCAEHAwgBDQIIAQcCCAENAwgBBwIIAQcBAQIIAQcNCAENBQgBBwMIAQEBCgIMBQ8CDAEKAQEBCQIIAQEEAAEBAggBCQEBAQoBDAIOAQUEDgEMAQoBAQMIAQcGCAENBQgBDQEIAQ0ECAEHAggBAQEHAggBBwMIAQ0CCAEHAggBDQMIAQcCCAEHAQECCAEHBggBDQUIAQ0BCAENBAgBBwMIAQEBCgEMAg8BBQQPAQwBCgEBAQkCCAEBBAABAQIIAQkBAQEKAg4CBQUOAQoBAQMIAQcFCAENAQgBDQIIBg0DCAEHAggBAQEHAggBBwMIAQ0CCAEHAggBDQMIAQcCCAEHAQECCAEHBQgBDQEIAQ0CCAYNAwgBBwMIAQEBCgIPAgUFDwEKAQEBCQIIAQEEAAEBAggBAQEKAQwGDgMPAQwBCgEBAggBBwMIBw0FCAENAwgBBwIIAQEBBwIIAQcDCAEHAggBBwIIAQcDCAEHAggBBwEBAggBBwMIBw0FCAENAwgBBwIIAQEBCgEMBg8DDgEMAQoBAQIIAQEEAAEBAggBBwEBAQoJDwEKAQEBBwIIAQcCCAENBggBDQYIAQ0CCAEHAggBAQEHAggBBwMIAQcCCAEHAggBBwMIAQcCCAEHAQECCAEHAggBDQYIAQ0GCAENAggBBwIIAQcBAQEKCQ4BCgEBAQcCCAEBBAABAQIIAQkBAQEKAQwHDwEMAQoBAQMIAQcBCAENCAgBDQYIAQ0BCAEHAggBAQEHAggBBwMIAQcCCAEHAggBBwMIAQcCCAEHAQECCAEHAQgBDQgIAQ0GCAENAQgBBwMIAQEBCgEMBw4BDAEKAQEBCQIIAQEEAAEBAggBCQEBAQoCDAUPAgwBCgEBAwgBBxMIAQcCCAEBAQcCCAEHAwgBBwIIAQcCCAEHAwgBBwIIAQcBAQIIAQcTCAEHAwgBAQEKAgwFDgIMAQoBAQEJAggBAQQAAQECCAEJAQcBAQEKAgwDDwIMAQoBAQEHAwgBBxMJAQcCCAEBAQcCCAEHAwgBBwIIAQcCCAEHAwgBBwIIAQcBAQIIAQcTCQEHAwgBBwEBAQoCDAMOAgwBCgEBAQcBCQIIAQEFAAEBAQcCCQEHAQEDCgEMAwoBAQEHBAgVBwIIAQEBBwIIAQcDCAEHAggBBwIIAQcDCAEHAggBBwEBAggVBwQIAQcBAQMKAQwDCgEBAQcCCQEHAQEGAAEBAQcCCQEIAQcDAQEKAwEBBxwIAQEBBwIIBQcCCAEHAggFBwIIAQcBARwIAQcDAQEKAwEBBwEIAgkBBwEBBgACAQcHAQEgBwEBAQcJCAEHCQgBBwEBIAcBAQcHAgEDAAUDAQcGCgEHIAoBAQEHCQgBBwkIAQcBASAKAQcGCgEHBAMCAQIEAgECByYJAQEVBwEBJgkCBwoBKAcBARUHAQEoBw0BJAICARUEAgEkAggBBgBlAREAAgECAwUCAgMJAQIDBQICAyEBAgMFAgIDCQECAwUCAgMCARYAAgEBAwMCAQECAg0BAgIBAQMCAQMGARUEBgEBAwMCAQECAg0BAgIBAQMCAQMCARIAAgELAw0BCwMZAQsDDQELAwIBDgAOAQsCMQELAg4BDgACAQEEBwEBBAMBCwIDAQEEBwEBBAIBFQQCAQEEBwEBBAMBCwIDAQEEBwEBBAIBDgBjARIAAgECAwUCDQEFAgIDAgEdAAIBAgMFAg0BBQICAwIBFwACAQMDAQIDAwIBBwACAQMDAQIDAwIBHwACAQMDAQIDAwIBBwACAQMDAQIDAwIBGQAEAQEDBAEJAAQBAQMEASEABAEBAwQBCQAEAQEDBAEbAAcBCwAHASMABwELAAcBHwABAREAAQEpAAEBEQABAYIA"],"half-west.png":[113,77,["19193200","191932ff","383153ff","556488ff","8c9fc1ff","fff4dfff","c8ddeaff","7b233dff","b82c43ff","ee5844ff","ff9461ff","ffc86dff","904652ff","f8dba1ff","ffdf38ff","ffdf38ff"],"MQAOAWAAFAFdABQBYAACAQEDCQABAwIBYAACAQIDCwACAwIBXAACAQIDDwACAwIBWAACAQIDEwACAwIBVAACAQIDFwACAwIBUAABBgEBAgMbAAEDAQEBBk8AAgMEARYABAECA1EABAMEAQ4ABAEEAzoAAwEKBQIBDgAEAwQBBwADAQQDDwADAQoFAgEgAAEBDQMBARIABAMHAQMDEwABAQ0DAQEgAAEBAgMBAQIDAQECAwEBAgMBAQEDAQEMAAUBEQQEAQ0AAQECAwEBAgMBAQIDAQECAwEBAQMBARsAPgEHBRYBEwADAQIGDwUDAQwGGgEXBQUBBQYDAQ8AHAUdBicFAgQMAAMBAgUBBgEFAQYHBQIGBAUBBAkFKQQBBgoEAQYLBQEGBAUBBgEFAwEIAAEBBAMBBgEDAQYHAwIGNwMBBgoDAQYLAwEGAQMDBQEGAQUCAwEBCAABAQQDAQYBAwEGBwMBBh0DBwEBBQcBFwMBBgsDAQYIAwEBCAAuAQEDAwIBBQECAQUBAgEFAwIBAy4BCAAuAQEDBAIDBQQCAQMuAQgALgEBAwICBwUCAgEDLgEIAC0HAQEBAwQCAwUEAgEDAQEtBwgAAQcoCgUBAQMDAgEFAQIBBQECAQUDAgEDBQEoCgEHCAABBwIKJg0BAQMHAQEGAwEFBgMBAQMHAQEmDQIKAQcHAAEBAQcCCiYNAQEBBwIJDwECCQEHAQEmDQIKAQcBAQUAAgEBBwIKCwECDQsBAg0LAQENAQEBBwkJAQcJCQEHAQEBDQsBAg0LAQINCwECCgEHAgEEAAIBAQcCCgEBCQcBAQINAQEJBwEBAg0BAQkHAQEBDQEBAQcJAQEHCQEBBwEBAQ0BAQkHAQECDQEBCQcBAQINAQEJBwEBAgoBBwIBBAACAQEHAgoBAQEKAwUFCgEBAg0BAQEKAwUFCgEBAg0BAQEKAwUFCgEBAQ0BAQEHAQEHAgEBAQcBAQcCAQEBBwEBAQ0BAQEKAwUFCgEBAg0BAQEKAwUFCgEBAg0BAQEKAwUFCgEBAgoBBwIBBAACAQEHAgoBAQELAwUFCwEBAg0BAQELAwUFCwEBAg0BAQELAwUFCwEBAQ0BAQEHAQEHAgEBAQcBAQcCAQEBBwEBAQ0BAQELAwUFCwEBAg0BAQELAwUFCwEBAg0BAQELAwUFCwEBAgoBBwIBBAACAQEHAgoBAQYNAQsCDQEBAg0BAQYNAQsCDQEBAg0BAQYNAQsCDQEBAQ0BAQEHAQEFAwEEAQMBAQEHAQEFAwEEAQMBAQEHAQEBDQEBBg0BCwINAQECDQEBBg0BCwINAQECDQEBBg0BCwINAQECCgEHAgEEAAIBAQcCCgEBBg0BCwINAQECDQEBBg0BCwINAQECDQEBBg0BCwINAQEBDQEBAQcBAQQDAQQCAwEBAQcBAQQDAQQCAwEBAQcBAQENAQEGDQELAg0BAQINAQEGDQELAg0BAQINAQEGDQELAg0BAQIKAQcCAQQAAgEBBwIKAQEFDQELAw0BAQINAQEFDQELAw0BAQINAQEFDQELAw0BAQENAQEBBwEBAwMBBAIDAQQBAQEHAQEDAwEEAgMBBAEBAQcBAQENAQEFDQELAw0BAQINAQEFDQELAw0BAQINAQEFDQELAw0BAQIKAQcCAQQAAgEBBwIKAQEEDQELBA0BAQINAQEEDQELBA0BAQINAQEEDQELBA0BAQENAQEBBwEBAgMBBAIDAQQBAwEBAQcBAQIDAQQCAwEEAQMBAQEHAQEBDQEBBA0BCwQNAQECDQEBBA0BCwQNAQECDQEBBA0BCwQNAQECCgEHAgEEAAIBAQcCCgEBCQ0BAQINAQEJDQEBAg0BAQkNAQEBDQEBAQcBAQEDAQQCAwEEAgMBAQEHAQEBAwEEAgMBBAIDAQEBBwEBAQ0BAQkNAQECDQEBCQ0BAQINAQEJDQEBAgoBBwIBBAACAQEHAgoBAQkLAQECDQEBAgsEDAMLAQECDQEBCQsBAQENAQEBBwEBAQQCAwEEAwMBAQEHAQEBBAIDAQQDAwEBAQcBAQENAQEJCwEBAg0BAQILBAwDCwEBAg0BAQkLAQECCgEHAgEEAAIBAQcCCgEBCQoBAQINAQECCgUMAgoBAQINAQEJCgEBAQ0BAQEHAQECAwEEBAMBAQEHAQECAwEEBAMBAQEHAQEBDQEBCQoBAQINAQECCgUMAgoBAQINAQEJCgEBAgoBBwIBBAACAQEHAgoBAQkMAQECDQEBCQwBAQINAQEJDAEBAQ0BAQEHAQEBAwEEBQMBAQEHAQEBAwEEBQMBAQEHAQEBDQEBCQwBAQINAQEJDAEBAg0BAQkMAQECCgEHAgEEAAIBAQcCCgEBCQwBAQINAQEJDAEBAg0BAQkMAQEBDQEBAQcBAQEEBgMBAQEHAQEBBAYDAQEBBwEBAQ0BAQkMAQECDQEBCQwBAQINAQEJDAEBAgoBBwIBBAACAQEHAgoBAggDAgICDQECCAMCAgINAQIIAwICAQ0BAQEHAQEHAwEBAQcBAQcDAQEBBwEBAQ0BAggDAgICDQECCAMCAgINAQIIAwICAgoBBwIBBAACAQEHAgoLAgINCwICDQsCAQ0BAQEHAQEHAgEBAQcBAQcCAQEBBwEBAQ0LAgINCwICDQsCAgoBBwIBBAACAQEHKAsBAQEHAQEHAgEBAQcBAQcCAQEBBwEBKAsBBwIBBAACAQEHKAsBAQEHCQEBBwkBAQcBASgLAQcCAQQALAEBBwkJAQcJCQEHLAEEAAEBAggHCQEBIAkBAQEHCQkBBwkJAQcBASAJAQEHCQIIAQEEAAEBAggECQMBAQoDAR0JAQEBBwYIAQ0CCAEHAggBDQYIAQcBAR0JAwEBCgMBBAkCCAEBBAABAQIIAwkBAQMKAQwDCgEBHAkBAQEHBggBDQIIAQcCCAENBggBBwEBHAkBAQMKAQwDCgEBAwkCCAEBBAABAQIIAgkBAQEKAgwDDwIMAQoBAQQIAQoSCAEKAwgBAQEHAggEBwENAggBBwIIAQ0EBwIIAQcBAQIIAQoSCAEKBQgBAQEKAgwDDgIMAQoBAQIJAggBAQQAAQECCAEJAQEBCgIMBQ8CDAEKAQEDCAEHDQgBDQUIAQcCCAEBAQcCCAEHAwgBDQIIAQcCCAENAwgBBwIIAQcBAQIIAQcNCAENBQgBBwMIAQEBCgIMBQ4CDAEKAQEBCQIIAQEEAAEBAggBCQEBAQoBDAIPAQUEDwEMAQoBAQMIAQcGCAENBQgBDQEIAQ0ECAEHAggBAQEHAggBBwMIAQ0CCAEHAggBDQMIAQcCCAEHAQECCAEHBggBDQUIAQ0BCAENBAgBBwMIAQEBCgEMAg4BBQQOAQwBCgEBAQkCCAEBBAABAQIIAQkBAQEKAg8CBQUPAQoBAQMIAQcFCAENAQgBDQIIBg0DCAEHAggBAQEHAggBBwMIAQ0CCAEHAggBDQMIAQcCCAEHAQECCAEHBQgBDQEIAQ0CCAYNAwgBBwMIAQEBCgIOAgUFDgEKAQEBCQIIAQEEAAEBAggBAQEKAQwGDwMOAQwBCgEBAggBBwMIBw0FCAENAwgBBwIIAQEBBwIIAQcDCAEHAggBBwIIAQcDCAEHAggBBwEBAggBBwMIBw0FCAENAwgBBwIIAQEBCgEMBg4DDwEMAQoBAQIIAQEEAAEBAggBBwEBAQoJDgEKAQEBBwIIAQcCCAENBggBDQYIAQ0CCAEHAggBAQEHAggBBwMIAQcCCAEHAggBBwMIAQcCCAEHAQECCAEHAggBDQYIAQ0GCAENAggBBwIIAQcBAQEKCQ8BCgEBAQcCCAEBBAABAQIIAQkBAQEKAQwHDgEMAQoBAQMIAQcBCAENCAgBDQYIAQ0BCAEHAggBAQEHAggBBwMIAQcCCAEHAggBBwMIAQcCCAEHAQECCAEHAQgBDQgIAQ0GCAENAQgBBwMIAQEBCgEMBw8BDAEKAQEBCQIIAQEEAAEBAggBCQEBAQoCDAUOAgwBCgEBAwgBBxMIAQcCCAEBAQcCCAEHAwgBBwIIAQcCCAEHAwgBBwIIAQcBAQIIAQcTCAEHAwgBAQEKAgwFDwIMAQoBAQEJAggBAQQAAQECCAEJAQcBAQEKAgwDDgIMAQoBAQEHAwgBBxMJAQcCCAEBAQcCCAEHAwgBBwIIAQcCCAEHAwgBBwIIAQcBAQIIAQcTCQEHAwgBBwEBAQoCDAMPAgwBCgEBAQcBCQIIAQEFAAEBAQcCCQEHAQEDCgEMAwoBAQEHBAgVBwIIAQEBBwIIAQcDCAEHAggBBwIIAQcDCAEHAggBBwEBAggVBwQIAQcBAQMKAQwDCgEBAQcCCQEHAQEGAAEBAQcCCQEIAQcDAQEKAwEBBxwIAQEBBwIIBQcCCAEHAggFBwIIAQcBARwIAQcDAQEKAwEBBwEIAgkBBwEBBgACAQcHAQEgBwEBAQcJCAEHCQgBBwEBIAcBAQcHAgEDAAUDAQcGCgEHIAoBAQEHCQgBBwkIAQcBASAKAQcGCgEHBAMCAQIEAgECByYJAQEVBwEBJgkCBwoBKAcBARUHAQEoBw0BJAICARUEAgEkAggBBgBlAREAAgECAwUCAgMJAQIDBQICAyEBAgMFAgIDCQECAwUCAgMCARYAAgEBAwMCAQECAg0BAgIBAQMCAQMGARUEBgEBAwMCAQECAg0BAgIBAQMCAQMCARIAAgELAw0BCwMZAQsDDQELAwIBDgAOAQsCMQELAg4BDgACAQEEBwEBBAMBCwIDAQEEBwEBBAIBFQQCAQEEBwEBBAMBCwIDAQEEBwEBBAIBDgBjARIAAgECAwUCDQEFAgIDAgEdAAIBAgMFAg0BBQICAwIBFwACAQMDAQIDAwIBBwACAQMDAQIDAwIBHwACAQMDAQIDAwIBBwACAQMDAQIDAwIBGQAEAQEDBAEJAAQBAQMEASEABAEBAwQBCQAEAQEDBAEbAAcBCwAHASMABwELAAcBHwABAREAAQEpAAEBEQABAYIA"],"merged.png":[113,77,["19193200","191932ff","383153ff","556488ff","8c9fc1ff","fff4dfff","c8ddeaff","7b233dff","b82c43ff","ee5844ff","ff9461ff","ffc86dff","904652ff","f8dba1ff","ffdf38ff"],"MQAOAWAAFAFdABQBYAACAQEDCQABAwIBYAACAQIDCwACAwIBXAACAQIDDwACAwIBWAACAQIDEwACAwIBVAACAQIDFwACAwIBUAABBgEBAgMbAAEDAQEBBk8AAgMEARYABAECA1EABAMEAQ4ABAEEAzoAAwEKBQIBDgAEAwQBBwADAQQDDwADAQoFAgEgAAEBDQMBARIABAMHAQMDEwABAQ0DAQEgAAEBAgMBAQIDAQECAwEBAgMBAQEDAQEMAAUBEQQEAQ0AAQECAwEBAgMBAQIDAQECAwEBAQMBARsAPgEHBRYBEwADAQIGDwUDAQwGGgEXBQUBBQYDAQ8AHAUdBicFAgQMAAMBAgUBBgEFAQYHBQIGBAUBBAkFKQQBBgoEAQYLBQEGBAUBBgEFAwEIAAEBBAMBBgEDAQYHAwIGNwMBBgoDAQYLAwEGAQMDBQEGAQUCAwEBCAABAQQDAQYBAwEGBwMBBh0DBwEBBQcBFwMBBgsDAQYIAwEBCAAuAQEDAwIBBQECAQUBAgEFAwIBAy4BCAAuAQEDBAIDBQQCAQMuAQgALgEBAwICBwUCAgEDLgEIAC0HAQEBAwQCAwUEAgEDAQEtBwgAAQcoCgUBAQMDAgEFAQIBBQECAQUDAgEDBQEoCgEHCAABBwIKJg0BAQMHAQEGAwEFBgMBAQMHAQEmDQIKAQcHAAEBAQcCCiYNAQEBBwIJDwECCQEHAQEmDQIKAQcBAQUAAgEBBwIKCwECDQsBAg0LAQENAQEBBwkJAQcJCQEHAQEBDQsBAg0LAQINCwECCgEHAgEEAAIBAQcCCgEBCQcBAQINAQEJBwEBAg0BAQkHAQEBDQEBAQcJAQEHCQEBBwEBAQ0BAQkHAQECDQEBCQcBAQINAQEJBwEBAgoBBwIBBAACAQEHAgoBAQEKAwUFCgEBAg0BAQEKAwUFCgEBAg0BAQEKAwUFCgEBAQ0BAQEHAQEHAgEBAQcBAQcCAQEBBwEBAQ0BAQEKAwUFCgEBAg0BAQEKAwUFCgEBAg0BAQEKAwUFCgEBAgoBBwIBBAACAQEHAgoBAQELAwUFCwEBAg0BAQELAwUFCwEBAg0BAQELAwUFCwEBAQ0BAQEHAQEHAgEBAQcBAQcCAQEBBwEBAQ0BAQELAwUFCwEBAg0BAQELAwUFCwEBAg0BAQELAwUFCwEBAgoBBwIBBAACAQEHAgoBAQYNAQsCDQEBAg0BAQYNAQsCDQEBAg0BAQYNAQsCDQEBAQ0BAQEHAQEFAwEEAQMBAQEHAQEFAwEEAQMBAQEHAQEBDQEBBg0BCwINAQECDQEBBg0BCwINAQECDQEBBg0BCwINAQECCgEHAgEEAAIBAQcCCgEBBg0BCwINAQECDQEBBg0BCwINAQECDQEBBg0BCwINAQEBDQEBAQcBAQQDAQQCAwEBAQcBAQQDAQQCAwEBAQcBAQENAQEGDQELAg0BAQINAQEGDQELAg0BAQINAQEGDQELAg0BAQIKAQcCAQQAAgEBBwIKAQEFDQELAw0BAQINAQEFDQELAw0BAQINAQEFDQELAw0BAQENAQEBBwEBAwMBBAIDAQQBAQEHAQEDAwEEAgMBBAEBAQcBAQENAQEFDQELAw0BAQINAQEFDQELAw0BAQINAQEFDQELAw0BAQIKAQcCAQQAAgEBBwIKAQEEDQELBA0BAQINAQEEDQELBA0BAQINAQEEDQELBA0BAQENAQEBBwEBAgMBBAIDAQQBAwEBAQcBAQIDAQQCAwEEAQMBAQEHAQEBDQEBBA0BCwQNAQECDQEBBA0BCwQNAQECDQEBBA0BCwQNAQECCgEHAgEEAAIBAQcCCgEBCQ0BAQINAQEJDQEBAg0BAQkNAQEBDQEBAQcBAQEDAQQCAwEEAgMBAQEHAQEBAwEEAgMBBAIDAQEBBwEBAQ0BAQkNAQECDQEBCQ0BAQINAQEJDQEBAgoBBwIBBAACAQEHAgoBAQkLAQECDQEBAgsEDAMLAQECDQEBCQsBAQENAQEBBwEBAQQCAwEEAwMBAQEHAQEBBAIDAQQDAwEBAQcBAQENAQEJCwEBAg0BAQILBAwDCwEBAg0BAQkLAQECCgEHAgEEAAIBAQcCCgEBCQoBAQINAQECCgUMAgoBAQINAQEJCgEBAQ0BAQEHAQECAwEEBAMBAQEHAQECAwEEBAMBAQEHAQEBDQEBCQoBAQINAQECCgUMAgoBAQINAQEJCgEBAgoBBwIBBAACAQEHAgoBAQkMAQECDQEBCQwBAQINAQEJDAEBAQ0BAQEHAQEBAwEEBQMBAQEHAQEBAwEEBQMBAQEHAQEBDQEBCQwBAQINAQEJDAEBAg0BAQkMAQECCgEHAgEEAAIBAQcCCgEBCQwBAQINAQEJDAEBAg0BAQkMAQEBDQEBAQcBAQEEBgMBAQEHAQEBBAYDAQEBBwEBAQ0BAQkMAQECDQEBCQwBAQINAQEJDAEBAgoBBwIBBAACAQEHAgoBAggDAgICDQECCAMCAgINAQIIAwICAQ0BAQEHAQEHAwEBAQcBAQcDAQEBBwEBAQ0BAggDAgICDQECCAMCAgINAQIIAwICAgoBBwIBBAACAQEHAgoLAgINCwICDQsCAQ0BAQEHAQEHAgEBAQcBAQcCAQEBBwEBAQ0LAgINCwICDQsCAgoBBwIBBAACAQEHKAsBAQEHAQEHAgEBAQcBAQcCAQEBBwEBKAsBBwIBBAACAQEHKAsBAQEHCQEBBwkBAQcBASgLAQcCAQQALAEBBwkJAQcJCQEHLAEEAAEBAggHCQEBIAkBAQEHCQkBBwkJAQcBASAJAQEHCQIIAQEEAAEBAggECQMBAQoDAR0JAQEBBwYIAQ0CCAEHAggBDQYIAQcBAR0JAwEBCgMBBAkCCAEBBAABAQIIAwkBAQMKAQwDCgEBHAkBAQEHBggBDQIIAQcCCAENBggBBwEBHAkBAQMKAQwDCgEBAwkCCAEBBAABAQIIAgkBAQEKAgwDDgIMAQoBAQQIAQoSCAEKAwgBAQEHAggEBwENAggBBwIIAQ0EBwIIAQcBAQIIAQoSCAEKBQgBAQEKAgwDDgIMAQoBAQIJAggBAQQAAQECCAEJAQEBCgIMBQ4CDAEKAQEDCAEHDQgBDQUIAQcCCAEBAQcCCAEHAwgBDQIIAQcCCAENAwgBBwIIAQcBAQIIAQcNCAENBQgBBwMIAQEBCgIMBQ4CDAEKAQEBCQIIAQEEAAEBAggBCQEBAQoBDAIOAQUEDgEMAQoBAQMIAQcGCAENBQgBDQEIAQ0ECAEHAggBAQEHAggBBwMIAQ0CCAEHAggBDQMIAQcCCAEHAQECCAEHBggBDQUIAQ0BCAENBAgBBwMIAQEBCgEMAg4BBQQOAQwBCgEBAQkCCAEBBAABAQIIAQkBAQEKAg4CBQUOAQoBAQMIAQcFCAENAQgBDQIIBg0DCAEHAggBAQEHAggBBwMIAQ0CCAEHAggBDQMIAQcCCAEHAQECCAEHBQgBDQEIAQ0CCAYNAwgBBwMIAQEBCgIOAgUFDgEKAQEBCQIIAQEEAAEBAggBAQEKAQwJDgEMAQoBAQIIAQcDCAcNBQgBDQMIAQcCCAEBAQcCCAEHAwgBBwIIAQcCCAEHAwgBBwIIAQcBAQIIAQcDCAcNBQgBDQMIAQcCCAEBAQoBDAkOAQwBCgEBAggBAQQAAQECCAEHAQEBCgkOAQoBAQEHAggBBwIIAQ0GCAENBggBDQIIAQcCCAEBAQcCCAEHAwgBBwIIAQcCCAEHAwgBBwIIAQcBAQIIAQcCCAENBggBDQYIAQ0CCAEHAggBBwEBAQoJDgEKAQEBBwIIAQEEAAEBAggBCQEBAQoBDAcOAQwBCgEBAwgBBwEIAQ0ICAENBggBDQEIAQcCCAEBAQcCCAEHAwgBBwIIAQcCCAEHAwgBBwIIAQcBAQIIAQcBCAENCAgBDQYIAQ0BCAEHAwgBAQEKAQwHDgEMAQoBAQEJAggBAQQAAQECCAEJAQEBCgIMBQ4CDAEKAQEDCAEHEwgBBwIIAQEBBwIIAQcDCAEHAggBBwIIAQcDCAEHAggBBwEBAggBBxMIAQcDCAEBAQoCDAUOAgwBCgEBAQkCCAEBBAABAQIIAQkBBwEBAQoCDAMOAgwBCgEBAQcDCAEHEwkBBwIIAQEBBwIIAQcDCAEHAggBBwIIAQcDCAEHAggBBwEBAggBBxMJAQcDCAEHAQEBCgIMAw4CDAEKAQEBBwEJAggBAQUAAQEBBwIJAQcBAQMKAQwDCgEBAQcECBUHAggBAQEHAggBBwMIAQcCCAEHAggBBwMIAQcCCAEHAQECCBUHBAgBBwEBAwoBDAMKAQEBBwIJAQcBAQYAAQEBBwIJAQgBBwMBAQoDAQEHHAgBAQEHAggFBwIIAQcCCAUHAggBBwEBHAgBBwMBAQoDAQEHAQgCCQEHAQEGAAIBBwcBASAHAQEBBwkIAQcJCAEHAQEgBwEBBwcCAQMABQMBBwYKAQcgCgEBAQcJCAEHCQgBBwEBIAoBBwYKAQcEAwIBAgQCAQIHJgkBARUHAQEmCQIHCgEoBwEBFQcBASgHDQEkAgIBFQQCASQCCAEGAGUBEQACAQIDBQICAwkBAgMFAgIDIQECAwUCAgMJAQIDBQICAwIBFgACAQEDAwIBAQICDQECAgEBAwIBAwYBFQQGAQEDAwIBAQICDQECAgEBAwIBAwIBEgACAQsDDQELAxkBCwMNAQsDAgEOAA4BCwIxAQsCDgEOAAIBAQQHAQEEAwELAgMBAQQHAQEEAgEVBAIBAQQHAQEEAwELAgMBAQQHAQEEAgEOAGMBEgACAQIDBQINAQUCAgMCAR0AAgECAwUCDQEFAgIDAgEXAAIBAwMBAgMDAgEHAAIBAwMBAgMDAgEfAAIBAwMBAgMDAgEHAAIBAwMBAgMDAgEZAAQBAQMEAQkABAEBAwQBIQAEAQEDBAEJAAQBAQMEARsABwELAAcBIwAHAQsABwEfAAEBEQABASkAAQERAAEBggA="],"pass.png":[192,112,["172144ff","24345bff","374874ff","566293ff","7e85aeff","a9bbd1ff","eaf0e9ff","fff2d7ff","302854ff","574680ff","896392ff","b47896ff","d88988ff","f4a082ff","f7bf8bff","ffdfa0ff","5b719aff","364970ff","213458ff","182847ff","1d1d39ff","39233eff","613c50ff","b36356ff","ff8557ff","fcbb60ff","a95049ff","fdd9c7ff","43476dff","765777ff","c8a2abff","151c39ff"],"MAgBG/8IQQgBBCQIAQZbCAEGTQgzCQELYwkBC1oJAQYlCQEbgAkBBBcJAR4BBwEevgkBBmcJAQYXCQEGaAkBCwsJAQZJCQEeAQcBHigJARtJCQEeAQcBHkkJAQZOCQEEJQkBBjUJAQQkCQEGIAkBBzoJAQZhCREKDgkDCgMHXAoCCQELCAlECgEeEAoBBQQHHgoBG0EKDwkwCgEEBQoBBgcKCAgGCgEFBAdcCgEGCgoBBQ0KAQ8JCggIHQoBHgEHBwgICgkIAwcjCgEENgoBHgEHAR4CCgEGDwoFDwoICAoHCBAKAwgBBgQIEwoBBQQHCggRChILMQoBBg4KCggBBwYPEgoICAQKBAgECgEbCQoIBgQKAgUJBwUKDAgFChILGwoBGxgKDAgCCgQPCQcEDwEKCAYPCgQIEQoCFAgcARQCCgIFAgcBBQYHAQUDCgEEDAoKCAEeBAgKCxIOEAoQCA0KAw8NBwIPARQIHAIUEgoBBQoKBxwIFAkcBgcfCiwIHAoDDwcHChwIFAccEAoIHAgKBRQDCggFChw/CgMbDgoBBBIKChwJBwIPAQoFFAUKAhsBBQgcBAoEHBALBRQCCwoFAgcDHgIFAgsMHDELAR0FGxQLDBwBDxMHAg8FFAQLBBsBBQcLBBwUCwUUAgsKBQEeAQcFHg4LDxwhCwgbAR4CCxAcCgsDDxMHAg8FFAMLAQMEGwIFHgsFFAELCAUBAgIFCB4cCywcAwsBHhYLAg8VBwEPBRQDDgUbAwUdCwUUCAUCAgEeAQUJHgcLAQUxCwEdBBsCHgYbAR4aCwIPEwcDDgUUAg4HGwMFHAsFFAcFAwIBHgEFAQIJHiELAR0VCwEdAhsCHQUeBRsBHhkLAg8VBwEPBRQBCwEEAxsBBQEEAhsEBQEDGgsGFAYFAwICHgECCR4KCwEdFQsDHRMLBR0IHgQbAR4YCwIPFQcBDwYUAhsCBQEECAUBAxILAR0GCwUUAQUBFAEDAwUEAgIeAgIIHgEGCAsEHRILBR0QCwYdCx4DGwIeFQsCDw8HARsHBwUUARsBFAIFBAQEBQEDAgUBAwQLDAwEHQQMBRQCAwEUAgUFAgIeAwIJHgUMAR0BBQYdDwwHHQ4MBx0NHgIbAh4VDAIPDQcDGwUHAQ8FFAEeAQUBFAYEAwUCAwIFAQMGDAESCAwFHQMMBRQDAwIUBQIBHgUCCR4DDAQFBx0MDAkdDAwHHQEeAQUEHgEdDB4UDAIPDAcFGwQHAQ8FFAMFAhQFBAMFAgMCBQEDBQwBEgcMCB0BDAUUAwMBBQEDARQEAgEeAgIBBAMCCR4BAwYFBx0KDAsdCQwJHQQeBB0MHgkMCw4BDwsHBxsBAwIHAQ8FFAIFAwQBFAQEAgMBBQMDAgUBAwMMAhIGDAMdExQDAgEeCAIGHgkFCB0HDAwdCAwJHQQeBh0FHgEdBh4EDBQOBgcFGxMUAwQIAwEFAQMCDAMSAwwBBAEDCR0BBQEDAR0CFAUDBgIBHgoCAx4LBQkdBAwOHQYMBh0BBgMdAh4JHQQeAx0GHhAMAw8IBwcbAgMCGwEDAQ8BAwEdAhQBBQsECAMBBQIMAxIBDAUEAgMFHQMDAR0CFAQDBAIBHgICAR4MAgMeCQULHQEMEB0DDAsdAR4LHQQeBR0FHhAMAg8HBwEDBxsEAwEbAQMBBAEdAhQMBAkDAg0DEggEAwMCHQMDAR0CFAMDCAIBHg0CAQMEHgEDBgUcHQENGR0DHggdAx4ODQkOAQMEGwEFAhsGAwEEAQUBHQIUDAQJAwINAxIKBAQDBxQYAgIDAx4CAwUFHB0BBBkdAh4KHQIeCA4BDQwOAQMDGwsDBxQCBAEDBwQJAwEEBRILBAIDBxQXAgUDAh4EAwMFNh0BHg0dBw4IDQMPAgcCGwwDAQQHFAEEAwMHBAQDARIDAwEEBRINBAIDAR0CFBcCDwMCBUQdDw4DDwEbAQYMAwQEAR0CFAEEBwMFBAQDARIEAwUSDwQBHQIUFgISAxQdAR4rHQIDBB0PDQ4DBQQBHQIUCQMEBAMDAhIEAwUSBgQFAwEFAwQBHQIUFAIUAz4dBgMDHQ0NDwMFBAEdAhQKAwMEAwMDEgIDBxIDBAsDAR0CFBMCFgM7HQsDAR0LDQ8DBgQBHQIUDAMCBAIDAxICAwcSAQQNAwEdAhQRAgUDARITAzgdDwMJDhADBQQBAwEdAhQNAwEEAgMDEgIDBxIEAwEGCAMBAgEdAhQTAgMDARIUAzUdFAMFDhADBQQCAwEdAhQHAwQCBQMDEgIDBxIMAwICAR0CFBUCAhIRAwERAgMzHQoDAREHAwEeBQMCDhEDAwQEAwEdAhQGAwoCAxICAwgSCgMDAgEdAhQVAgMSEAMBEQMDAR0BBS4dDAMBER8DAwQFAwEdAhQEAwsCBRIBHwgSCQMCAgIDAR0CFBACAREEAgMSAQIOAwIRBAMjHQERCR0NAwIRHwMCBAYDAR0CFAMDDAIFEgEfCBINAwEdAhQQAgERBAIDEgICDQMDEQQDIh0BEQcdDwMDEQEEHAMBBAgDAR0CFAIDDQIFEgEfCBIIAwERBAMBHQIUDwICEQQCAxIEAgsDAQYCEQQDCh0BERYdAhEFHREDAxEOAwERFgMBEQEdAhQBAw4CBRIBHwgSCAMBEQMDAQIBHQIUDwIDEQMCAxIGAgkDAxEGAwgdAREWHQMRAh0TAwMRDgMBERYDAREBHQIUDwICEgEeARICHwgSBwMCEQMDAQIBHQIUDwIDEQMCAxIIAgERBgMDEQoDAx0CERYdAxENAwECAREBBQUCAxENAwIRFgMBEQEdAhQOAgUSAh8JEgECBQMDEQEDAgIBHQIUDwIDEQICBRIHAgERAQIFAwMRDQMDERUdAxEOAgERBgIDEQUCCAMCERYDAREBHQIUDgIFEgIfCRIBAgESAQIDAwMRAQMCAgEdAhQIAgERBgIDEQICBRIGAgIRAwIDAwMRDQMDEQUdCQIBEQYCAxENAgIRBQIFEQoCAgMCERYDAREBHQIUCwIBBAICBRICHwkSAQIBEgMCAQMDEQMCAR0CFAgCAREGAgMRAgIFEgYCAhEFAgURBAMIAgMRDgIBEQYCAxEJAgEGAwICEQUCBREMAgMRAQIRAwESAQMCEQEdAhQKAgESAgIFEgMfCxIEAgMRAwIBHQIUBwICEQUCBREBAgQSAR4GAgMRBAIFEQUCAREGAgMRDQICEQUCBREMAgMRBAIFEQwCAxEHAgsDARIBAgIRAR0CFAoCARICAgUSAx8MEgICBRECAgEdAhQHAgIRBQIFEQECBRIGAgMRBAIFEQUCAREFAgURDAICEQUCBREMAgMRBAIFEQwCAxENAgEDARECAwISAQIBBAERAR0CFAICAQUCAgEFAQICFAISARABEQUSAx8MEgICBRECAgEdAhQHAgMRBAIFEQcSBQIDEQQCBREEAgIRBQIFEQwCAxEEAgURAhAKAgMRAwIHEQsCAxEOAgERAgIDEgIRAR0CFAMCAwUCBAEUAxIBEQUSAx8MEgICAQQEEQICAR0CFAcCAxEEAgQRAQQHEgUCAxEDAgcRAwICEQUCAQQEEQwCAxECAgIQBREKEAICAxEDAgEEBhEEAgERBQIFEQwCAhECAgMSAhEBHQIUAgIDBQQECBIEHwwSAgIFEQICAR0CFAERBgIDEQMCBhEBHwYSBQIDEQMCBxEDAgEEAhEEAgURDAIDEQQQBRELEAURAhABAgURBQIBEQUCBREMAgMRAQIDEgERAQYBHQIUAQIEBQQEAxIBBAQSBB8MEgICBRECAgEdAhQBEQYCAxEDAgEEBREBHwYSBAIFEQICBhEBBAMCAxEEAgURCgICEAMRAhABHgEQBREFEAERBRAFEQIQBxEBEAICAhEFAgURDAIDEQECAxICEQEdAhQEBQUECBIFHwsSAgIFEQICAR0CFAERBQIFEQMCBBECHwcSAwIFEQECCRECAgMRBAIFEQcCBBAFEQIQBxEEEAERBRABBAQRAhAHEQMQAhEEEAECBREMAgMRAQIDEgIRAR0CFAEFCAQIEgUfDBIBAgURAgIBHQIUAhEEAgURAgIFEQMfBhIDAgURAQIBBAgRAgIDEQMCBxEDAgEQAREFEAURAhAHEQMQAhEFEAURAhAHEQMQAQQCEQMQBxEBEAMCAREBAgEFAQICFAECAxEBAgMSAhEBHQIUCRUIEgUfDBIHEQECAR0CFAIRAgIBEgECBRECAgURAx8GEgICBxEBAgcRAwIDEQMCBxEEEAERBRABBAQRAhAHEQMQAQQCEQQQBREBEAkRAhADEQMQAQQGEQQQAwUCBAEUBBEFEgERAR0CFAEVAhkCFQIZARUBGQcSBh8MEgcRAQUBHQIUAhEBAgEGARIBAgURAQIGEQMfBhICAgEEDxEBAgURAgIHEQMQAQQBEQUQBREBEAcRAQQBEQIQAxEEEAURARAJEQIQAxEDEAcRAxADBQIEAR8BBAQRBRIBEQEdAhQBFQIZAhUCGQEVCBIGHwwSAQQEEQMFAR0CFAIRAQICEgECBREBAgURARIDHwcSAQIQEQECBREBAgkRAhADEQQQBREBEAERAQQGEQEEAhADEQMQDxEBBAIQAxEDEAYRAQQCEAIFAR4BBQIEAR8CBAMRBRIBEQEdAhQIFQgSBx8MEgMRAwUBBAEdAhQCEQECAhIMEQEEBB8EEgEEARIBAg8RAQQBAgURARABBAgRAhADEQMQBxEBBAkRARADEQMQEREBEAMRAhAIEQUFAgQCHwQEAREFEgERAR0CFAgVBxIBHwEQBh8MEgIRAR8DBQEEAQUCFAEEAREBAgMSBxEBBQERAhQFHwUSAQQBAhURAQQBEAkRAhADEQMQAQQFEQEEChEBEAMRAhABEQEEBREBBAERAQQNEQEQAQQGEQMFBQQDHwMEBxIBHQIUCBUHEgEQBx8MEgIFAR8CBQIEAR0CFAMEAxIFEQMFAgQBEgUfBxIGEQEEAREBBBcRAhADEQMQCBECBAYRARAFEQEQAQQBEQIEBBECBA0RARABEQIEAxEBBAIRBhUDHwIVAREHEgEdAhQHFQkSBx8MEgEFAh8EBAEdAhQDBAMSAgQCEQMFBAQFHwcSARECBAQRAgQHEQEEBxECBAEGBRECEAMRAxABEQIEBBEBBAQRARAEEQEEBBEBEAERAQQFEQEEBREBEAgRAQQBEAEEBBEBEAMRARUCGQIVARkDHwEZARUBEQcSAR0CFAcVCRIHHwoSAR4BEgERAx8DFQEdAhQCFQERAxIDEQQFBAQFHwYSBAIDEQEEBREBEAQRAQQFEQEEBBEBEAkRARABEQEEBRECBAIQAhEDEAcRARACBAEQAhEBEAIEARECEAIRBBAGEQIEAhACEQMQAREBFQIZAhUBGQMfARkBFQgSAR0CFAMQBBEIEgkfDBIDHwIVARkBHQIUARkBFQUSBQUEBAcfBhIHAgERAhACEQQQAgQCEQIQAgQCEAIRAxACEQEEBBEBEAIEARACEQIQAhECEAIRBRAFEQQQAhEGEAIRBBABBAYRAxACEQQQBhUDHwIVCBIBHQIUAxAEEQgSCR8BEgIECRIDHwIVARkBHQIUARkBFQUSAgUCBAUCBx8BAgUSCwIBEQYQAhEBBQUQAhEFEAURBBACEQYQAhEFEAURBBACEQYQAhEEEAERAQQFEQMQAhEEEAYVAx8CFQgSAR0CFAMQAQQCEQgSAR8BEAgfARICEAEECBIDHwMVAR0CFAIVAQQEEggCAQQHHwUCAhIOAgMQAhEGEAIRBRABEQEEAxEEEAIRBhACEQQQAREBBAURAxACEQYQAhEEEAIEAhECEAERAxACEQQQBRUFHwESAQQHEgEdAhQCEAIEAhEBBAcSARAJHwESARAKEgMfARUCAgEdAhQCAgUSCQIHHxoCBhACEQUQAgQBEQEQAREEEAIRBhACEQQQAgQCEQIQAREDEAIRBhACEQIQAQYDEAIRBhACEQQQBRUFHwEECBIBHQIUBBACEQkSCR8BEgEQAQQIEgEEAx8DAgEdAhQCAgUSCQIHHxECAR4MAgIQAhEGEAIRBhACEQYQAhEGEAIRBhACEQYQAhEGEAIRBhACEQQQBRUFHwEVBxIBHwEdAhQEEAIRBBIBHwMSCx8BAgkSBR8CAgEdAhQCAgUSCAIJHyECBhACEQ4QAhEGEAIRDhACEQYQAhEOEAIRARAFHwgSAR8BHQIUBQIFEgEfAxILHwESAQQIEgUfAgIBHQIUAQIHEgcCCR8lAgIQAhEWEAIRDBABBQkQAhEREAUfAQQBEgEEBRIBHwEdAhQFAgQSAh8CEgwfAQQJEgUfAgIBHQIUAQIGEgEEBwIJHwoCAQQeAj0QAwIHHwIEBRIBHwEdAhQFAgQSAx8BEgEfARALHwESAQQHEgUfAgIBHQIUARIBBAcSBgIIHwEQLgIvEAwCBx8FEgECARIBHwEdAhQFAgEEAxIDHwEGARALHwEQAgQHEgYfAQIBHQIUAQQBEgIEBRIFAgsfMQIiEBUCBx8DAgISAgIBHwEdAhQEAgEEBBIDHwEQDh8FEgECARIHHwECAR0CFAESAQQHEgEfBAIBEAofNQIUEB8CBx8DAgISAgIBHwEdAhQFAgESAQQCEgMfARICHwEQCx8DAgISAgIHHwECAR0CFAIEAQICEgICAhIBHwQCCx85AgcQJwIJHwICAhIBAgIfAR0CFAQCARIBBAEFAhIFHwEQCx8EAgISAgIHHwECAR0CFAMCAhIDAgIfBAILHz0CAQQpAgEQCB8CAgISAQICHwEdAhQEAgEEAxIFHwEQDR8DAgISAQIJHwEdAhQDAgISAwIDHwICBh8BBgYfZgIJHwICAhIBAgIfAR0CFAMCAgQDAhMfAwICEgECCR8DFAMCAhIDAgMfAgIBEAwfZgIJHwICAhIDHwMUAR8HAhQfAgICEgECCR8DFAMCAhIDAgMfAwIKHwEQAR82AgEeLgILHwECAhIBEAIfAxQBHwcCBx8BEAwfAgICEgofAxQDAgISAwIDHwICAQULHwEQZQIBEAgfARABHwECAhIDHwMUAR8GAgcfAhAKHwEQAwICEgEQCR8DFAgCBR8BEA0fZAIKHwEQAQQCAgMfAxQBHwYCARATHwEQAgICEgECCR8DFAcCBR8BEAIfAhAKHywCAQY2AgEfARALHwICAx8DFAEQBwIFHwEQDh8EAgofAxQHAgEQBB8BAgEfARALH2QCARAMHwECBB8DFAIfBQIWHwICCx8DFAcCBh8CEAwfZAIBHwEQAx8BHgUfAgIBEAEfAhADFAIfBQIVHwMCARABHwEQCB8DFAcCBR8BEAcfAQIGHyYCAQU8AgEfAhAKHwECAR8BEAIfAxQCHwQCDR8CAgcfAwIBHwIQCB8BFAEEARQGAgUfAhABHwQCAh8FAgMfYgIBEAYfAQIFHwECAhABAgEfAxQCHwQCARAGHwEQAR8GAggfAgIBEAYfAQIDHwMUBgIBEAYfBQICH2cCAQYBAgIQBAICHwUCAh8DAgEfAxQGAggfARAIAgYfAQICEAQCAh8EAgMUBgIHHwUCAh9vAgIfCgIBHwMUBQILHwsCAx8GAgIfBAIDFAYCAR8CEAQfBQICH28CAh8KAgEfAxQFAgEQAR8BEAgfFAICHwQCAxQGAgEQBx8EAgIfbwICHwoCAR8DFAUCAR8CEAgfFAICHwQCAxQFAgIQAQICHwICAh8EAgIfbwICHwoCAR8DFAUCARAFHwECBB8UAgIfDwICHwgCAh9vAgIfEgICEAMCAh8EAgIfBALABcEUAgQCFAcQARQCBAIUBxABFAIEAhQHEAEUAgQCFAcQARQCBAIUBxABFAIEAhQHEAEUAgQCFAcQARQCBAIUBxABFAIEAhQHEAEUAgQCFAcQARQCBAIUBxABFAIEAhQHEAEUAgQCFAcQARQCBAIUBxABFAIEAhQHEAEUAgQCFAcQwBT/A4EDAxQDEwkUAxMJFAMTCRQDEwkUAxMJFAMTCRQDEwkUAxMJFAMTCRQDEwkUAxMJFAMTCRQDEwkUAxMJFAMTCRQDEwgUBREHFAURBxQFEQcUBREHFAURBxQFEQcUBREHFAURBxQFEQcUBREHFAURBxQFEQcUBREHFAURBxQFEQcUBREIFAMTCRQDEwkUAxMJFAMTCRQDEwkUAxMJFAMTCRQDEwkUAxMJFAMTCRQDEwkUAxMJFAMTCRQDEwkUAxMJFAMTCRQDEwkUAxMJFAMTCRQDEwkUAxMJFAMTCRQDEwkUAxMJFAMTCRQDEwkUAxMJFAMTCRQDEwkUAxMJFAMTCRQDEwgUBQQIFAMTCRQFBAcUAxMJFAETAQQFBgUUAxMJFAITBQQFFAMTCRQDEwUEBBQDEwkUAxMBFAEEBQYCFAMTCRQDEwkUAxMJFAMTCRQDEwYUAgIGBAMCBBQDEwcUAgIFBAQCAxQDEwgUAgIFBAQCAhQDEwkUAgIFBAQCARQDEwUUBQQCAgUEBAIDEwYUBQQCAgUEBAICEwcUAQQFBggUAxMIFAUECBQDEwYUAwIFBAQCAxQDEwMUBQQKAgMUAxMEFAEEBQYJAgIUAxMFFAUECgIBFAMTAxQCAgYECgIDEwQUAgIFBAsCAhMFFAICBQQEAgUUAxMGFAICBQQEAgQUAxMCFAQEDAIHFAICBQQKAggUAgIFBAoCAxQBBAQGAgIFBAoCAxQFBAICBQQKAgMUBQQRAgMUAQQFBgkCChQFBAoCBxQCAgQEDAIDFAUEEAIEFAEEBQYPAgEUAgIGBBACARQCAgUEEQIBFAICBQQRAgEUAgIFBAoCAxQBBAQGAgIFBAoCAxQFBAICAwQ="],"preset.png":[14,1,["191932ff","383153ff","556488ff","8c9fc1ff","fff4dfff","c8ddeaff","7b233dff","b82c43ff","ee5844ff","ff9461ff","ffc86dff","904652ff","f8dba1ff","ffdf38ff"],"AQABAQECAQMBBAEFAQYBBwEIAQkBCgELAQwBDQ=="],"shift-east.png":[113,77,["19193200","191932ff","383153ff","556488ff","8c9fc1ff","fff4dfff","c8ddeaff","7b233dff","b82c43ff","ee5844ff","ff9461ff","ffc86dff","904652ff","f8dba1ff","ffdf38ff","ffdf38ff","191932ff","191932ff","383153ff","556488ff","8c9fc1ff","fff4dfff","c8ddeaff","7b233dff","b82c43ff","ee5844ff","ff9461ff","ffc86dff","904652ff","f8dba1ff","ffdf38ff","ffdf38ff"],"MRAOEWAQFBFdEBQRYBACEQETCRABEwIRYBACEQITCxACEwIRXBACEQITDxACEwIRWBACEQITExACEwIRVBACEQITFxACEwIRUBABFgERAhMbEAETAREBFk8QAhMEERYQBBECE1EQBBMEEQ4QBBEEEzoQAxEKFQIRDhAEEwQRBxADEQQTDxADEQoVAhEgEAERDRMBERIQBBMHEQMTExABEQ0TAREgEAERAhMBEQITARECEwERAhMBEQETAREMEAURERQEEQ0QARECEwERAhMBEQITARECEwERARMBERsQPhEHFRYRExADEQIWDxUDEQwWGhEXFQURBRYDEQ8QHBUdFicVAhQMEAMRAhUBFgEVARYHFQIWBBUBFAkVKRQBFgoUARYLFQEWBBUBFgEVAxEIEAERBBMBFgETARYHEwIWNxMBFgoTARYLEwEWARMDFQEWARUCEwERCBABEQQTARYBEwEWBxMBFh0TBxEBFQcRFxMBFgsTARYIEwERCBAuEQETAxIBFQESARUBEgEVAxIBEy4RCBAuEQETBBIDFQQSARMuEQgQLhEBEwISBxUCEgETLhEIEC0XAREBEwQSAxUEEgETAREtFwgQARcoGgURARMDEgEVARIBFQESARUDEgETBREoGgEXCBABFwIaJh0BEQMXAREGEwEVBhMBEQMXAREmHQIaARcHEAERARcCGiYdAREBFwIZDxECGQEXAREmHQIaARcBEQUQAhEBFwIaCxECHQsRAh0LEQEdAREBFwkZARcJGQEXAREBHQsRAh0LEQIdCxECGgEXAhEEEAIRARcCGgERCRcBEQIdAREJFwERAh0BEQkXAREBHQERARcJEQEXCREBFwERAR0BEQkXARECHQERCRcBEQIdAREJFwERAhoBFwIRBBACEQEXAhoBEQEaAxUFGgERAh0BEQEaAxUFGgERAh0BEQEaAxUFGgERAR0BEQEXAREHEgERARcBEQcSAREBFwERAR0BEQEaAxUFGgERAh0BEQEaAxUFGgERAh0BEQEaAxUFGgERAhoBFwIRBBACEQEXAhoBEQEbAxUFGwERAh0BEQEbAxUFGwERAh0BEQEbAxUFGwERAR0BEQEXAREHEgERARcBEQcSAREBFwERAR0BEQEbAxUFGwERAh0BEQEbAxUFGwERAh0BEQEbAxUFGwERAhoBFwIRBBACEQEXAhoBEQYdARsCHQERAh0BEQYdARsCHQERAh0BEQYdARsCHQERAR0BEQEXAREFEwEUARMBEQEXAREFEwEUARMBEQEXAREBHQERBh0BGwIdARECHQERBh0BGwIdARECHQERBh0BGwIdARECGgEXAhEEEAIRARcCGgERBh0BGwIdARECHQERBh0BGwIdARECHQERBh0BGwIdAREBHQERARcBEQQTARQCEwERARcBEQQTARQCEwERARcBEQEdAREGHQEbAh0BEQIdAREGHQEbAh0BEQIdAREGHQEbAh0BEQIaARcCEQQQAhEBFwIaAREFHQEbAx0BEQIdAREFHQEbAx0BEQIdAREFHQEbAx0BEQEdAREBFwERAxMBFAITARQBEQEXAREDEwEUAhMBFAERARcBEQEdAREFHQEbAx0BEQIdAREFHQEbAx0BEQIdAREFHQEbAx0BEQIaARcCEQQQAhEBFwIaAREEHQEbBB0BEQIdAREEHQEbBB0BEQIdAREEHQEbBB0BEQEdAREBFwERAhMBFAITARQBEwERARcBEQITARQCEwEUARMBEQEXAREBHQERBB0BGwQdARECHQERBB0BGwQdARECHQERBB0BGwQdARECGgEXAhEEEAIRARcCGgERCR0BEQIdAREJHQERAh0BEQkdAREBHQERARcBEQETARQCEwEUAhMBEQEXAREBEwEUAhMBFAITAREBFwERAR0BEQkdARECHQERCR0BEQIdAREJHQERAhoBFwIRBBACEQEXAhoBEQkbARECHQERAhsEHAMbARECHQERCRsBEQEdAREBFwERARQCEwEUAxMBEQEXAREBFAITARQDEwERARcBEQEdAREJGwERAh0BEQIbBBwDGwERAh0BEQkbARECGgEXAhEEEAIRARcCGgERCRoBEQIdARECGgUcAhoBEQIdAREJGgERAR0BEQEXARECEwEUBBMBEQEXARECEwEUBBMBEQEXAREBHQERCRoBEQIdARECGgUcAhoBEQIdAREJGgERAhoBFwIRBBACEQEXAhoBEQkcARECHQERCRwBEQIdAREJHAERAR0BEQEXAREBEwEUBRMBEQEXAREBEwEUBRMBEQEXAREBHQERCRwBEQIdAREJHAERAh0BEQkcARECGgEXAhEEEAIRARcCGgERCRwBEQIdAREJHAERAh0BEQkcAREBHQERARcBEQEUBhMBEQEXAREBFAYTAREBFwERAR0BEQkcARECHQERCRwBEQIdAREJHAERAhoBFwIRBBACEQEXAhoBEggTAhICHQESCBMCEgIdARIIEwISAR0BEQEXAREHEwERARcBEQcTAREBFwERAR0BEggTAhICHQESCBMCEgIdARIIEwISAhoBFwIRBBACEQEXAhoLEgIdCxICHQsSAR0BEQEXAREHEgERARcBEQcSAREBFwERAR0LEgIdCxICHQsSAhoBFwIRBBACEQEXKBsBEQEXAREHEgERARcBEQcSAREBFwERKBsBFwIRBBACEQEXKBsBEQEXCREBFwkRARcBESgbARcCEQQQLBEBFwkZARcJGQEXLBEEEAERAhgHGQERIBkBEQEXCRkBFwkZARcBESAZAREHGQIYAREEEAERAhgEGQMRARoDER0ZAREBFwYYAR0CGAEXAhgBHQYYARcBER0ZAxEBGgMRBBkCGAERBBABEQIYAxkBEQMaARwDGgERHBkBEQEXBhgBHQIYARcCGAEdBhgBFwERHBkBEQMaARwDGgERAxkCGAERBBABEQIYAhkBEQEaAhwDHwIcARoBEQQYARoSGAEaAxgBEQEXAhgEFwEdAhgBFwIYAR0EFwIYARcBEQIYARoSGAEaBRgBEQEaAhwDHgIcARoBEQIZAhgBEQQQARECGAEZAREBGgIcBR8CHAEaAREDGAEXDRgBHQUYARcCGAERARcCGAEXAxgBHQIYARcCGAEdAxgBFwIYARcBEQIYARcNGAEdBRgBFwMYAREBGgIcBR4CHAEaAREBGQIYAREEEAERAhgBGQERARoBHAIfARUEHwEcARoBEQMYARcGGAEdBRgBHQEYAR0EGAEXAhgBEQEXAhgBFwMYAR0CGAEXAhgBHQMYARcCGAEXARECGAEXBhgBHQUYAR0BGAEdBBgBFwMYAREBGgEcAh4BFQQeARwBGgERARkCGAERBBABEQIYARkBEQEaAh8CFQUfARoBEQMYARcFGAEdARgBHQIYBh0DGAEXAhgBEQEXAhgBFwMYAR0CGAEXAhgBHQMYARcCGAEXARECGAEXBRgBHQEYAR0CGAYdAxgBFwMYAREBGgIeAhUFHgEaAREBGQIYAREEEAERAhgBEQEaARwJHwEcARoBEQIYARcDGAcdBRgBHQMYARcCGAERARcCGAEXAxgBFwIYARcCGAEXAxgBFwIYARcBEQIYARcDGAcdBRgBHQMYARcCGAERARoBHAkeARwBGgERAhgBEQQQARECGAEXAREBGgkfARoBEQEXAhgBFwIYAR0GGAEdBhgBHQIYARcCGAERARcCGAEXAxgBFwIYARcCGAEXAxgBFwIYARcBEQIYARcCGAEdBhgBHQYYAR0CGAEXAhgBFwERARoJHgEaAREBFwIYAREEEAERAhgBGQERARoBHAcfARwBGgERAxgBFwEYAR0IGAEdBhgBHQEYARcCGAERARcCGAEXAxgBFwIYARcCGAEXAxgBFwIYARcBEQIYARcBGAEdCBgBHQYYAR0BGAEXAxgBEQEaARwHHgEcARoBEQEZAhgBEQQQARECGAEZAREBGgIcBR8CHAEaAREDGAEXExgBFwIYAREBFwIYARcDGAEXAhgBFwIYARcDGAEXAhgBFwERAhgBFxMYARcDGAERARoCHAUeAhwBGgERARkCGAERBBABEQIYARkBFwERARoCHAMfAhwBGgERARcDGAEXExkBFwIYAREBFwIYARcDGAEXAhgBFwIYARcDGAEXAhgBFwERAhgBFxMZARcDGAEXAREBGgIcAx4CHAEaAREBFwEZAhgBEQUQAREBFwIZARcBEQMaARwDGgERARcEGBUXAhgBEQEXAhgBFwMYARcCGAEXAhgBFwMYARcCGAEXARECGBUXBBgBFwERAxoBHAMaAREBFwIZARcBEQYQAREBFwIZARgBFwMRARoDEQEXHBgBEQEXAhgFFwIYARcCGAUXAhgBFwERHBgBFwMRARoDEQEXARgCGQEXAREGEAIRBxcBESAXAREBFwkYARcJGAEXAREgFwERBxcCEQMQBRMBFwYaARcgGgERARcJGAEXCRgBFwERIBoBFwYaARcEEwIRAhQCEQIXJhkBERUXAREmGQIXChEoFwERFRcBESgXDREkEgIRFRQCESQSCBEGEGURERACEQITBRICEwkRAhMFEgITIRECEwUSAhMJEQITBRICEwIRFhACEQETAxIBEQISDRECEgERAxIBEwYRFRQGEQETAxIBEQISDRECEgERAxIBEwIREhACEQsTDRELExkRCxMNEQsTAhEOEA4RCxIxEQsSDhEOEAIRARQHEQEUAxELEgMRARQHEQEUAhEVFAIRARQHEQEUAxELEgMRARQHEQEUAhEOEGMREhACEQITBRINEQUSAhMCER0QAhECEwUSDREFEgITAhEXEAIRAxMBEgMTAhEHEAIRAxMBEgMTAhEfEAIRAxMBEgMTAhEHEAIRAxMBEgMTAhEZEAQRARMEEQkQBBEBEwQRIRAEEQETBBEJEAQRARMEERsQBxELEAcRIxAHEQsQBxEfEAERERABESkQAREREAERghA="],"shift-west.png":[113,77,["19193200","191932ff","383153ff","556488ff","8c9fc1ff","fff4dfff","c8ddeaff","7b233dff","b82c43ff","ee5844ff","ff9461ff","ffc86dff","904652ff","f8dba1ff","ffdf38ff","ffdf38ff","191932ff","191932ff","383153ff","556488ff","8c9fc1ff","fff4dfff","c8ddeaff","7b233dff","b82c43ff","ee5844ff","ff9461ff","ffc86dff","904652ff","f8dba1ff","ffdf38ff","ffdf38ff"],"MRAOEWAQFBFdEBQRYBACEQETCRABEwIRYBACEQITCxACEwIRXBACEQITDxACEwIRWBACEQITExACEwIRVBACEQITFxACEwIRUBABFgERAhMbEAETAREBFk8QAhMEERYQBBECE1EQBBMEEQ4QBBEEEzoQAxEKFQIRDhAEEwQRBxADEQQTDxADEQoVAhEgEAERDRMBERIQBBMHEQMTExABEQ0TAREgEAERAhMBEQITARECEwERAhMBEQETAREMEAURERQEEQ0QARECEwERAhMBEQITARECEwERARMBERsQPhEHFRYRExADEQIWDxUDEQwWGhEXFQURBRYDEQ8QHBUdFicVAhQMEAMRAhUBFgEVARYHFQIWBBUBFAkVKRQBFgoUARYLFQEWBBUBFgEVAxEIEAERBBMBFgETARYHEwIWNxMBFgoTARYLEwEWARMDFQEWARUCEwERCBABEQQTARYBEwEWBxMBFh0TBxEBFQcRFxMBFgsTARYIEwERCBAuEQETAxIBFQESARUBEgEVAxIBEy4RCBAuEQETBBIDFQQSARMuEQgQLhEBEwISBxUCEgETLhEIEC0XAREBEwQSAxUEEgETAREtFwgQARcoGgURARMDEgEVARIBFQESARUDEgETBREoGgEXCBABFwIaJh0BEQMXAREGEwEVBhMBEQMXAREmHQIaARcHEAERARcCGiYdAREBFwIZDxECGQEXAREmHQIaARcBEQUQAhEBFwIaCxECHQsRAh0LEQEdAREBFwkZARcJGQEXAREBHQsRAh0LEQIdCxECGgEXAhEEEAIRARcCGgERCRcBEQIdAREJFwERAh0BEQkXAREBHQERARcJEQEXCREBFwERAR0BEQkXARECHQERCRcBEQIdAREJFwERAhoBFwIRBBACEQEXAhoBEQEaAxUFGgERAh0BEQEaAxUFGgERAh0BEQEaAxUFGgERAR0BEQEXAREHEgERARcBEQcSAREBFwERAR0BEQEaAxUFGgERAh0BEQEaAxUFGgERAh0BEQEaAxUFGgERAhoBFwIRBBACEQEXAhoBEQEbAxUFGwERAh0BEQEbAxUFGwERAh0BEQEbAxUFGwERAR0BEQEXAREHEgERARcBEQcSAREBFwERAR0BEQEbAxUFGwERAh0BEQEbAxUFGwERAh0BEQEbAxUFGwERAhoBFwIRBBACEQEXAhoBEQYdARsCHQERAh0BEQYdARsCHQERAh0BEQYdARsCHQERAR0BEQEXAREFEwEUARMBEQEXAREFEwEUARMBEQEXAREBHQERBh0BGwIdARECHQERBh0BGwIdARECHQERBh0BGwIdARECGgEXAhEEEAIRARcCGgERBh0BGwIdARECHQERBh0BGwIdARECHQERBh0BGwIdAREBHQERARcBEQQTARQCEwERARcBEQQTARQCEwERARcBEQEdAREGHQEbAh0BEQIdAREGHQEbAh0BEQIdAREGHQEbAh0BEQIaARcCEQQQAhEBFwIaAREFHQEbAx0BEQIdAREFHQEbAx0BEQIdAREFHQEbAx0BEQEdAREBFwERAxMBFAITARQBEQEXAREDEwEUAhMBFAERARcBEQEdAREFHQEbAx0BEQIdAREFHQEbAx0BEQIdAREFHQEbAx0BEQIaARcCEQQQAhEBFwIaAREEHQEbBB0BEQIdAREEHQEbBB0BEQIdAREEHQEbBB0BEQEdAREBFwERAhMBFAITARQBEwERARcBEQITARQCEwEUARMBEQEXAREBHQERBB0BGwQdARECHQERBB0BGwQdARECHQERBB0BGwQdARECGgEXAhEEEAIRARcCGgERCR0BEQIdAREJHQERAh0BEQkdAREBHQERARcBEQETARQCEwEUAhMBEQEXAREBEwEUAhMBFAITAREBFwERAR0BEQkdARECHQERCR0BEQIdAREJHQERAhoBFwIRBBACEQEXAhoBEQkbARECHQERAhsEHAMbARECHQERCRsBEQEdAREBFwERARQCEwEUAxMBEQEXAREBFAITARQDEwERARcBEQEdAREJGwERAh0BEQIbBBwDGwERAh0BEQkbARECGgEXAhEEEAIRARcCGgERCRoBEQIdARECGgUcAhoBEQIdAREJGgERAR0BEQEXARECEwEUBBMBEQEXARECEwEUBBMBEQEXAREBHQERCRoBEQIdARECGgUcAhoBEQIdAREJGgERAhoBFwIRBBACEQEXAhoBEQkcARECHQERCRwBEQIdAREJHAERAR0BEQEXAREBEwEUBRMBEQEXAREBEwEUBRMBEQEXAREBHQERCRwBEQIdAREJHAERAh0BEQkcARECGgEXAhEEEAIRARcCGgERCRwBEQIdAREJHAERAh0BEQkcAREBHQERARcBEQEUBhMBEQEXAREBFAYTAREBFwERAR0BEQkcARECHQERCRwBEQIdAREJHAERAhoBFwIRBBACEQEXAhoBEggTAhICHQESCBMCEgIdARIIEwISAR0BEQEXAREHEwERARcBEQcTAREBFwERAR0BEggTAhICHQESCBMCEgIdARIIEwISAhoBFwIRBBACEQEXAhoLEgIdCxICHQsSAR0BEQEXAREHEgERARcBEQcSAREBFwERAR0LEgIdCxICHQsSAhoBFwIRBBACEQEXKBsBEQEXAREHEgERARcBEQcSAREBFwERKBsBFwIRBBACEQEXKBsBEQEXCREBFwkRARcBESgbARcCEQQQLBEBFwkZARcJGQEXLBEEEAERAhgHGQERIBkBEQEXCRkBFwkZARcBESAZAREHGQIYAREEEAERAhgEGQMRARoDER0ZAREBFwYYAR0CGAEXAhgBHQYYARcBER0ZAxEBGgMRBBkCGAERBBABEQIYAxkBEQMaARwDGgERHBkBEQEXBhgBHQIYARcCGAEdBhgBFwERHBkBEQMaARwDGgERAxkCGAERBBABEQIYAhkBEQEaAhwDHgIcARoBEQQYARoSGAEaAxgBEQEXAhgEFwEdAhgBFwIYAR0EFwIYARcBEQIYARoSGAEaBRgBEQEaAhwDHwIcARoBEQIZAhgBEQQQARECGAEZAREBGgIcBR4CHAEaAREDGAEXDRgBHQUYARcCGAERARcCGAEXAxgBHQIYARcCGAEdAxgBFwIYARcBEQIYARcNGAEdBRgBFwMYAREBGgIcBR8CHAEaAREBGQIYAREEEAERAhgBGQERARoBHAIeARUEHgEcARoBEQMYARcGGAEdBRgBHQEYAR0EGAEXAhgBEQEXAhgBFwMYAR0CGAEXAhgBHQMYARcCGAEXARECGAEXBhgBHQUYAR0BGAEdBBgBFwMYAREBGgEcAh8BFQQfARwBGgERARkCGAERBBABEQIYARkBEQEaAh4CFQUeARoBEQMYARcFGAEdARgBHQIYBh0DGAEXAhgBEQEXAhgBFwMYAR0CGAEXAhgBHQMYARcCGAEXARECGAEXBRgBHQEYAR0CGAYdAxgBFwMYAREBGgIfAhUFHwEaAREBGQIYAREEEAERAhgBEQEaARwJHgEcARoBEQIYARcDGAcdBRgBHQMYARcCGAERARcCGAEXAxgBFwIYARcCGAEXAxgBFwIYARcBEQIYARcDGAcdBRgBHQMYARcCGAERARoBHAkfARwBGgERAhgBEQQQARECGAEXAREBGgkeARoBEQEXAhgBFwIYAR0GGAEdBhgBHQIYARcCGAERARcCGAEXAxgBFwIYARcCGAEXAxgBFwIYARcBEQIYARcCGAEdBhgBHQYYAR0CGAEXAhgBFwERARoJHwEaAREBFwIYAREEEAERAhgBGQERARoBHAceARwBGgERAxgBFwEYAR0IGAEdBhgBHQEYARcCGAERARcCGAEXAxgBFwIYARcCGAEXAxgBFwIYARcBEQIYARcBGAEdCBgBHQYYAR0BGAEXAxgBEQEaARwHHwEcARoBEQEZAhgBEQQQARECGAEZAREBGgIcBR4CHAEaAREDGAEXExgBFwIYAREBFwIYARcDGAEXAhgBFwIYARcDGAEXAhgBFwERAhgBFxMYARcDGAERARoCHAUfAhwBGgERARkCGAERBBABEQIYARkBFwERARoCHAMeAhwBGgERARcDGAEXExkBFwIYAREBFwIYARcDGAEXAhgBFwIYARcDGAEXAhgBFwERAhgBFxMZARcDGAEXAREBGgIcAx8CHAEaAREBFwEZAhgBEQUQAREBFwIZARcBEQMaARwDGgERARcEGBUXAhgBEQEXAhgBFwMYARcCGAEXAhgBFwMYARcCGAEXARECGBUXBBgBFwERAxoBHAMaAREBFwIZARcBEQYQAREBFwIZARgBFwMRARoDEQEXHBgBEQEXAhgFFwIYARcCGAUXAhgBFwERHBgBFwMRARoDEQEXARgCGQEXAREGEAIRBxcBESAXAREBFwkYARcJGAEXAREgFwERBxcCEQMQBRMBFwYaARcgGgERARcJGAEXCRgBFwERIBoBFwYaARcEEwIRAhQCEQIXJhkBERUXAREmGQIXChEoFwERFRcBESgXDREkEgIRFRQCESQSCBEGEGURERACEQITBRICEwkRAhMFEgITIRECEwUSAhMJEQITBRICEwIRFhACEQETAxIBEQISDRECEgERAxIBEwYRFRQGEQETAxIBEQISDRECEgERAxIBEwIREhACEQsTDRELExkRCxMNEQsTAhEOEA4RCxIxEQsSDhEOEAIRARQHEQEUAxELEgMRARQHEQEUAhEVFAIRARQHEQEUAxELEgMRARQHEQEUAhEOEGMREhACEQITBRINEQUSAhMCER0QAhECEwUSDREFEgITAhEXEAIRAxMBEgMTAhEHEAIRAxMBEgMTAhEfEAIRAxMBEgMTAhEHEAIRAxMBEgMTAhEZEAQRARMEEQkQBBEBEwQRIRAEEQETBBEJEAQRARMEERsQBxELEAcRIxAHEQsQBxEfEAERERABESkQAREREAERghA="],"west.png":[113,77,["19193200","191932ff","383153ff","556488ff","8c9fc1ff","fff4dfff","c8ddeaff","7b233dff","b82c43ff","ee5844ff","ff9461ff","ffc86dff","904652ff","f8dba1ff","ffdf38ff","ffdf38ff"],"MQAOAWAAFAFdABQBYAACAQEDCQABAwIBYAACAQIDCwACAwIBXAACAQIDDwACAwIBWAACAQIDEwACAwIBVAACAQIDFwACAwIBUAABBgEBAgMbAAEDAQEBBk8AAgMEARYABAECA1EABAMEAQ4ABAEEAzoAAwEKBQIBDgAEAwQBBwADAQQDDwADAQoFAgEgAAEBDQMBARIABAMHAQMDEwABAQ0DAQEgAAEBAgMBAQIDAQECAwEBAgMBAQEDAQEMAAUBEQQEAQ0AAQECAwEBAgMBAQIDAQECAwEBAQMBARsAPgEHBRYBEwADAQIGDwUDAQwGGgEXBQUBBQYDAQ8AHAUdBicFAgQMAAMBAgUBBgEFAQYHBQIGBAUBBAkFKQQBBgoEAQYLBQEGBAUBBgEFAwEIAAEBBAMBBgEDAQYHAwIGNwMBBgoDAQYLAwEGAQMDBQEGAQUCAwEBCAABAQQDAQYBAwEGBwMBBh0DBwEBBQcBFwMBBgsDAQYIAwEBCAAuAQEDAwIBBQECAQUBAgEFAwIBAy4BCAAuAQEDBAIDBQQCAQMuAQgALgEBAwICBwUCAgEDLgEIAC0HAQEBAwQCAwUEAgEDAQEtBwgAAQcoCgUBAQMDAgEFAQIBBQECAQUDAgEDBQEoCgEHCAABBwIKJg0BAQMHAQEGAwEFBgMBAQMHAQEmDQIKAQcHAAEBAQcCCiYNAQEBBwIJDwECCQEHAQEmDQIKAQcBAQUAAgEBBwIKCwECDQsBAg0LAQENAQEBBwkJAQcJCQEHAQEBDQsBAg0LAQINCwECCgEHAgEEAAIBAQcCCgEBCQcBAQINAQEJBwEBAg0BAQkHAQEBDQEBAQcJAQEHCQEBBwEBAQ0BAQkHAQECDQEBCQcBAQINAQEJBwEBAgoBBwIBBAACAQEHAgoBAQEKAwUFCgEBAg0BAQEKAwUFCgEBAg0BAQEKAwUFCgEBAQ0BAQEHAQEHAgEBAQcBAQcCAQEBBwEBAQ0BAQEKAwUFCgEBAg0BAQEKAwUFCgEBAg0BAQEKAwUFCgEBAgoBBwIBBAACAQEHAgoBAQELAwUFCwEBAg0BAQELAwUFCwEBAg0BAQELAwUFCwEBAQ0BAQEHAQEHAgEBAQcBAQcCAQEBBwEBAQ0BAQELAwUFCwEBAg0BAQELAwUFCwEBAg0BAQELAwUFCwEBAgoBBwIBBAACAQEHAgoBAQYNAQsCDQEBAg0BAQYNAQsCDQEBAg0BAQYNAQsCDQEBAQ0BAQEHAQEFAwEEAQMBAQEHAQEFAwEEAQMBAQEHAQEBDQEBBg0BCwINAQECDQEBBg0BCwINAQECDQEBBg0BCwINAQECCgEHAgEEAAIBAQcCCgEBBg0BCwINAQECDQEBBg0BCwINAQECDQEBBg0BCwINAQEBDQEBAQcBAQQDAQQCAwEBAQcBAQQDAQQCAwEBAQcBAQENAQEGDQELAg0BAQINAQEGDQELAg0BAQINAQEGDQELAg0BAQIKAQcCAQQAAgEBBwIKAQEFDQELAw0BAQINAQEFDQELAw0BAQINAQEFDQELAw0BAQENAQEBBwEBAwMBBAIDAQQBAQEHAQEDAwEEAgMBBAEBAQcBAQENAQEFDQELAw0BAQINAQEFDQELAw0BAQINAQEFDQELAw0BAQIKAQcCAQQAAgEBBwIKAQEEDQELBA0BAQINAQEEDQELBA0BAQINAQEEDQELBA0BAQENAQEBBwEBAgMBBAIDAQQBAwEBAQcBAQIDAQQCAwEEAQMBAQEHAQEBDQEBBA0BCwQNAQECDQEBBA0BCwQNAQECDQEBBA0BCwQNAQECCgEHAgEEAAIBAQcCCgEBCQ0BAQINAQEJDQEBAg0BAQkNAQEBDQEBAQcBAQEDAQQCAwEEAgMBAQEHAQEBAwEEAgMBBAIDAQEBBwEBAQ0BAQkNAQECDQEBCQ0BAQINAQEJDQEBAgoBBwIBBAACAQEHAgoBAQkLAQECDQEBAgsEDAMLAQECDQEBCQsBAQENAQEBBwEBAQQCAwEEAwMBAQEHAQEBBAIDAQQDAwEBAQcBAQENAQEJCwEBAg0BAQILBAwDCwEBAg0BAQkLAQECCgEHAgEEAAIBAQcCCgEBCQoBAQINAQECCgUMAgoBAQINAQEJCgEBAQ0BAQEHAQECAwEEBAMBAQEHAQECAwEEBAMBAQEHAQEBDQEBCQoBAQINAQECCgUMAgoBAQINAQEJCgEBAgoBBwIBBAACAQEHAgoBAQkMAQECDQEBCQwBAQINAQEJDAEBAQ0BAQEHAQEBAwEEBQMBAQEHAQEBAwEEBQMBAQEHAQEBDQEBCQwBAQINAQEJDAEBAg0BAQkMAQECCgEHAgEEAAIBAQcCCgEBCQwBAQINAQEJDAEBAg0BAQkMAQEBDQEBAQcBAQEEBgMBAQEHAQEBBAYDAQEBBwEBAQ0BAQkMAQECDQEBCQwBAQINAQEJDAEBAgoBBwIBBAACAQEHAgoBAggDAgICDQECCAMCAgINAQIIAwICAQ0BAQEHAQEHAwEBAQcBAQcDAQEBBwEBAQ0BAggDAgICDQECCAMCAgINAQIIAwICAgoBBwIBBAACAQEHAgoLAgINCwICDQsCAQ0BAQEHAQEHAgEBAQcBAQcCAQEBBwEBAQ0LAgINCwICDQsCAgoBBwIBBAACAQEHKAsBAQEHAQEHAgEBAQcBAQcCAQEBBwEBKAsBBwIBBAACAQEHKAsBAQEHCQEBBwkBAQcBASgLAQcCAQQALAEBBwkJAQcJCQEHLAEEAAEBAggHCQEBIAkBAQEHCQkBBwkJAQcBASAJAQEHCQIIAQEEAAEBAggECQMBAQoDAR0JAQEBBwYIAQ0CCAEHAggBDQYIAQcBAR0JAwEBCgMBBAkCCAEBBAABAQIIAwkBAQMKAQwDCgEBHAkBAQEHBggBDQIIAQcCCAENBggBBwEBHAkBAQMKAQwDCgEBAwkCCAEBBAABAQIIAgkBAQEKAgwDDgIMAQoBAQQIAQoSCAEKAwgBAQEHAggEBwENAggBBwIIAQ0EBwIIAQcBAQIIAQoSCAEKBQgBAQEKAgwDDwIMAQoBAQIJAggBAQQAAQECCAEJAQEBCgIMBQ4CDAEKAQEDCAEHDQgBDQUIAQcCCAEBAQcCCAEHAwgBDQIIAQcCCAENAwgBBwIIAQcBAQIIAQcNCAENBQgBBwMIAQEBCgIMBQ8CDAEKAQEBCQIIAQEEAAEBAggBCQEBAQoBDAIOAQUEDgEMAQoBAQMIAQcGCAENBQgBDQEIAQ0ECAEHAggBAQEHAggBBwMIAQ0CCAEHAggBDQMIAQcCCAEHAQECCAEHBggBDQUIAQ0BCAENBAgBBwMIAQEBCgEMAg8BBQQPAQwBCgEBAQkCCAEBBAABAQIIAQkBAQEKAg4CBQUOAQoBAQMIAQcFCAENAQgBDQIIBg0DCAEHAggBAQEHAggBBwMIAQ0CCAEHAggBDQMIAQcCCAEHAQECCAEHBQgBDQEIAQ0CCAYNAwgBBwMIAQEBCgIPAgUFDwEKAQEBCQIIAQEEAAEBAggBAQEKAQwJDgEMAQoBAQIIAQcDCAcNBQgBDQMIAQcCCAEBAQcCCAEHAwgBBwIIAQcCCAEHAwgBBwIIAQcBAQIIAQcDCAcNBQgBDQMIAQcCCAEBAQoBDAkPAQwBCgEBAggBAQQAAQECCAEHAQEBCgkOAQoBAQEHAggBBwIIAQ0GCAENBggBDQIIAQcCCAEBAQcCCAEHAwgBBwIIAQcCCAEHAwgBBwIIAQcBAQIIAQcCCAENBggBDQYIAQ0CCAEHAggBBwEBAQoJDwEKAQEBBwIIAQEEAAEBAggBCQEBAQoBDAcOAQwBCgEBAwgBBwEIAQ0ICAENBggBDQEIAQcCCAEBAQcCCAEHAwgBBwIIAQcCCAEHAwgBBwIIAQcBAQIIAQcBCAENCAgBDQYIAQ0BCAEHAwgBAQEKAQwHDwEMAQoBAQEJAggBAQQAAQECCAEJAQEBCgIMBQ4CDAEKAQEDCAEHEwgBBwIIAQEBBwIIAQcDCAEHAggBBwIIAQcDCAEHAggBBwEBAggBBxMIAQcDCAEBAQoCDAUPAgwBCgEBAQkCCAEBBAABAQIIAQkBBwEBAQoCDAMOAgwBCgEBAQcDCAEHEwkBBwIIAQEBBwIIAQcDCAEHAggBBwIIAQcDCAEHAggBBwEBAggBBxMJAQcDCAEHAQEBCgIMAw8CDAEKAQEBBwEJAggBAQUAAQEBBwIJAQcBAQMKAQwDCgEBAQcECBUHAggBAQEHAggBBwMIAQcCCAEHAggBBwMIAQcCCAEHAQECCBUHBAgBBwEBAwoBDAMKAQEBBwIJAQcBAQYAAQEBBwIJAQgBBwMBAQoDAQEHHAgBAQEHAggFBwIIAQcCCAUHAggBBwEBHAgBBwMBAQoDAQEHAQgCCQEHAQEGAAIBBwcBASAHAQEBBwkIAQcJCAEHAQEgBwEBBwcCAQMABQMBBwYKAQcgCgEBAQcJCAEHCQgBBwEBIAoBBwYKAQcEAwIBAgQCAQIHJgkBARUHAQEmCQIHCgEoBwEBFQcBASgHDQEkAgIBFQQCASQCCAEGAGUBEQACAQIDBQICAwkBAgMFAgIDIQECAwUCAgMJAQIDBQICAwIBFgACAQEDAwIBAQICDQECAgEBAwIBAwYBFQQGAQEDAwIBAQICDQECAgEBAwIBAwIBEgACAQsDDQELAxkBCwMNAQsDAgEOAA4BCwIxAQsCDgEOAAIBAQQHAQEEAwELAgMBAQQHAQEEAgEVBAIBAQQHAQEEAwELAgMBAQQHAQEEAgEOAGMBEgACAQIDBQINAQUCAgMCAR0AAgECAwUCDQEFAgIDAgEXAAIBAwMBAgMDAgEHAAIBAwMBAgMDAgEfAAIBAwMBAgMDAgEHAAIBAwMBAgMDAgEZAAQBAQMEAQkABAEBAwQBIQAEAQEDBAEJAAQBAQMEARsABwELAAcBIwAHAQsABwEfAAEBEQABASkAAQERAAEBggA="]},"labels":{"bank":"Renumbered bank","half":"Half a lens","merge":"Merged amber","original":"Original slots","shared":"Shared frame","shift":"Shifted cutout","swap":"Crossed lamps","wired":"Shared with new controls"},"mint":"48f1c8ff"}</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const deck=JSON.parse(get("fixtures").textContent);
+const files={};
+for (const [name,[w,h,palette,runs]] of Object.entries(deck.files)){
+  const bytes=atob(runs), slots=new Uint8Array(w*h);
+  let offset=0;
+  for(let i=0;i<bytes.length;i+=2){
+    const n=bytes.charCodeAt(i);
+    slots.fill(bytes.charCodeAt(i+1),offset,offset+n);offset+=n;
+  }
+  if(offset!==slots.length)throw new Error("Incomplete fixture");
+  files[name]={w,h,palette,slots};
+}
+const locales=JSON.parse(get("languages").textContent);
+let language="en";
+function text(key,values={}){
+  return locales[language][key].replace(/\{([a-z]+)\}/g,(_,name)=>{
+    const value=values[name];
+    if(value===undefined)throw Error("Missing label argument "+name);
+    return typeof value==="number"?value.toLocaleString(language):value;
+  });
+}
+function read(name){return document.querySelector('input[name="'+name+'"]:checked').value}
+function preview(row,edit) {
+  const file=files[row.source], base=Array.from(file.slots,n=>file.palette[n]), paint=file.palette.slice();
+  for(const role of ["lead","tail"])if(role===edit||edit==="both")paint[row[role]]=deck.mint;
+  const after=Array.from(file.slots,n=>paint[n]);
+  const mask=after.map((v,i)=>v!==base[i]);
+  return {file,row,base,after,mask};
+}
+const bytes=s=>s.match(/../g).map(pair=>parseInt(pair,16));
+const pass=files["pass.png"], colors=pass.palette.map(bytes);
+const scenery=new Uint8ClampedArray(pass.w*pass.h*4);
+pass.slots.forEach((n,i)=>scenery.set(colors[n],4*i));
+function picture(which,view,trace) {
+  const root=get(which), canvas=root.querySelector("canvas");
+  const ctx=canvas.getContext("2d",{alpha:false});
+  const pixels=new Uint8ClampedArray(scenery);
+  const {file,row,after,mask}=view;
+  const paint=Object.fromEntries([...new Set(after)].map(hex=>[hex,bytes(hex)]));
+  let left=0,right=0;
+  after.forEach((rgba,i)=>{
+    const x=i%file.w,y=Math.floor(i/file.w);
+    const at=4*((y+22)*pass.w+x+39);
+    if(paint[rgba][3])pixels.set(paint[rgba],at);
+    if(mask[i]) {
+      if(x<file.w/2)left++;
+      else right++;
+    }
+  });
+  if(trace){
+    for(let i=0;i<pixels.length;i+=4){
+      const value=(pixels[i]+pixels[i+1]+pixels[i+2])/14;
+      pixels[i]=12+value;pixels[i+1]=17+value;pixels[i+2]=36+value;
+    }
+    mask.forEach((on,i)=>{
+      if(on)pixels.set([255,255,255,255],4*((22+Math.floor(i/file.w))*pass.w+39+i%file.w));
+    });
+  }
+  ctx.putImageData(new ImageData(pixels,pass.w,pass.h),0,0);
+  root.querySelector(".caption span").textContent=text("slots",{a:row.lead,b:row.tail});
+  const captions=root.querySelectorAll(".slips span");
+  for(const [n,value] of [left,right].entries()){
+    captions[n].textContent=text(n===0?"left":"right",{n:value});
+    captions[n].classList.toggle("on",value>0);
+  }
+  const alt=(which==="source"?"altSource":"altDest")+(trace?"Mask":"");
+  canvas.setAttribute("aria-label",text(alt)+" "+text("altCounts",{l:left,r:right}));
+}
+function sameCounts(a,b){
+  const counts=new Map();
+  for(const key of a)counts.set(key,(counts.get(key)||0)+1);
+  for(const key of b)counts.set(key,(counts.get(key)||0)-1);
+  return [...counts.values()].every(v=>v===0);
+}
+function render(){
+  const name=get("case").value, dir=read("route"), edit=read("paint"), trace=get("mask").checked;
+  const reference=preview(deck.cases.original[dir],edit), delivery=preview(deck.cases[name][dir],edit);
+  picture("source",reference,trace);
+  picture("dest",delivery,trace);
+  const base=reference.base.reduce((n,v,i)=>n+(v!==delivery.base[i]),0);
+  const missed=reference.mask.filter((v,i)=>v&&!delivery.mask[i]).length;
+  const extra=delivery.mask.filter((v,i)=>v&&!reference.mask[i]).length;
+  get("caseLabel").textContent=locales[language].labels[name];
+  get("base").textContent=base?text("different",{n:base}):text("same");
+  get("slots").textContent=text(sameCounts(reference.file.slots,delivery.file.slots)?"same":"differ");
+  get("counts").textContent=text(sameCounts(reference.after,delivery.after)?"same":"differ");
+  const status=get("status");
+  status.toggleAttribute("data-problem",!!(missed||extra||base));
+  status.textContent=missed||extra?text("bad",{m:missed,e:extra}):
+    text(base?"cutout":edit==="none"?"plain":"match");
+  const note=name==="shared"?(dir==="west"?"sharedWest":"sharedEast"):name+"Note";
+  get("explain").textContent=text(note)+(trace?" "+text("traceLegend"):"");
+}
+function fillStrip(id,name){
+  const strip=get(id);
+  strip.replaceChildren();
+  files[name].palette.forEach((rgba,n)=>{
+    if(rgba.endsWith("00"))return;
+    const chip=document.createElement("li");
+    const label=text("swatch",{i:n,hex:rgba.slice(0,6)});
+    chip.title=label;chip.setAttribute("aria-label",label);
+    chip.style.backgroundColor="#"+rgba.slice(0,6);
+    if(rgba==="ffdf38ff")chip.className="amber";
+    strip.appendChild(chip);
+  });
+}
+function choose(code){
+  language=Object.hasOwn(locales,code)?code:"en";
+  document.documentElement.lang=language;
+  document.title="Snowline · "+text("title");
+  get("language").value=language;
+  const native=get("language").selectedOptions[0];
+  get("languageLabel").textContent=native.textContent;
+  get("languageLabel").lang=native.lang;
+  document.querySelectorAll("[data-t]").forEach(node=>node.textContent=text(node.dataset.t));
+  for(const option of get("case").options)option.textContent=locales[language].labels[option.value];
+  document.querySelector(".views").setAttribute("aria-label",text("pair"));
+  fillStrip("old","east.png");
+  fillStrip("new","preset.png");
+  render();
+}
+get("language").addEventListener("change",()=>{
+  choose(get("language").value);
+  location.hash=language;
+});
+window.addEventListener("hashchange",()=>{
+  const code=location.hash.slice(1);
+  if(language!==code)choose(code);
+});
+document.querySelectorAll("input,#case").forEach(control=>control.addEventListener("change",render));
+choose(location.hash.slice(1));
+</script>
+</body>
+</html>

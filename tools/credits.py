@@ -148,6 +148,10 @@ The [Enamel Arcade](studies/apparent-hit/), [night tram](studies/painted-shadow/
 
 [Thimble’s timing test](studies/thimble/reading/) uses the original miniature's recorded sole positions. We made the chart, calculations and summaries. The [source notes](studies/thimble/reading/sources.md) identify sixteen research papers and the limits of each reading. No stimuli, response data or illustrations from those papers are included. Code is MIT. Original text, diagrams and results are CC BY 4.0.
 
+## Moving ink, editable lamps and two boots
+
+We drew the [gauges](studies/steam-gauge/) and [mountain trams](studies/palette-roles/) in code. Each article links the accounts and technical sources that suggested the exercise. The [small drawings](studies/thimble/windows/) come from our own Cycles frames of Thimble. We made the examples, language editions and analysis with AI assistance. No external artwork or text is bundled in these tests. Original illustrations, articles and records are CC BY 4.0. Original code is MIT.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

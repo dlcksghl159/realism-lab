@@ -27,6 +27,12 @@ console.assert(Math.abs(a.offsetU - b.offsetU) < 1e-12 && a.offsetU < 0)
 
 **Changing speed.** A trail needs its source pose at each birth. Multiplying the age of an old particle by the current playback rate can move it across the map. Store actual birth positions, or keep the previous playhead segments for one maximum lifetime. Start a segment at each speed change, preserve time on pause and decide when a seek or undo should clear history. Compare these positions with the ones logged during a live rate switch. [Eight views and 281 changes](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/cycle.md)
 
+## Let the outline move
+
+On an instrument drawn by hand, name two marks that tell the player what to do. Hold the reading still and change the ink. Follow the pointer **relative to the threshold**, including which side it lands on. The same absolute gap can indicate the opposite action. Test a reading close to the line, another far away and a tie at the smallest delivered scale. Decide how to show the boundary itself.
+
+Now change the reading between two drawings. Shift a brief pulse through each possible starting tick. In [the brass gauges](https://dlcksghl159.github.io/realism-lab/steam/), holding the whole drawing for twelve ticks hid a six-tick pulse at six of twelve starts. Updating pressure each tick and moving the two marks together kept that pulse and the shifting ink. The simulation can still draw a pulse that the display skips. [Trace the drawings](https://github.com/dlcksghl159/realism-lab/tree/main/studies/steam-gauge/), then check the delivered frames on the target screen.
+
 ## When a wheel turns backwards
 
 Add one distinctive mark and log its **unwrapped** orientation at each presented frame. Trace the simulation, the last pose uploaded and the frame that reached the player. A video encoder or a frame limiter can introduce a second sampling step.
