@@ -18,6 +18,8 @@ Use the same skill in every language. The first link in each row includes instal
 
 Switch languages in the prompt browser to keep the current example. Try [26](https://dlcksghl159.github.io/realism-lab/prompts/#camera) for a camera passing through a wall or [81](https://dlcksghl159.github.io/realism-lab/prompts/#fold) for a surface that turns black as it moves. Each example links to a working scene or a study.
 
-The introductions, prompts, short film captions, 3D viewer and Godot comparison have nine editions. Share a frame in the comparison or change languages to keep the selected frame and view. The [full project index](../README.md), installed skill, research notes and game controls use English. These translations have automated checks but no independent review by native speakers. Corrections are welcome. Include the language, an example number or screen, the wording you saw and the wording you suggest.
+The introductions, prompts, short film captions, 3D viewer and Godot comparison have nine editions. Share a frame in the comparison or change languages to keep the selected frame and view. The [editor project](../studies/reed/transfer/desk/) includes a language menu with all nine choices. The silent 14-second tour is available in [English](https://dlcksghl159.github.io/realism-lab/reed/desk.mp4) and [한국어](https://dlcksghl159.github.io/realism-lab/reed/desk.ko.mp4).
+
+The [full project index](../README.md), installed skill, research notes and game controls use English. These translations have automated checks but no independent review by native speakers. Corrections are welcome. Include the language, an example number or screen, the wording you saw and the wording you suggest.
 
 [How to contribute](../CONTRIBUTING.md#language-editions) · [How the examples are built](../web/prompts/README.md)

@@ -75,7 +75,7 @@ def check_source(rev):
 
 def build(release, ref, parent):
     if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", release):
-        raise ValueError("Use a version such as v0.16.0")
+        raise ValueError("Use a version such as v0.17.0")
     rev = oid("rev-parse", "--verify", "--end-of-options", ref + "^{commit}")
     source = check_source(rev)
     archive = (ROOT / "dist/realism-lab.zip").read_bytes()

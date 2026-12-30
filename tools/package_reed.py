@@ -39,7 +39,16 @@ def captions():
 def package(dest, scene=None):
     dest.mkdir(parents=True, exist_ok=True)
     sources = {
-        name: SITE / name for name in ["reedlight.mp4", "return.mp4", "kingfisher.glb"]
+        name: SITE / name
+        for name in [
+            "reedlight.mp4",
+            "return.mp4",
+            "flight-clock.mp4",
+            "flight-light.mp4",
+            "desk.mp4",
+            "desk.ko.mp4",
+            "kingfisher.glb",
+        ]
     }
     sources["stick-check.html"] = ROOT / "docs/look/index.html"
     if scene is not None:

@@ -75,6 +75,55 @@ python "$s/film.py" "$r/frames" "$r/cinema"
 
 These silent clips use a wider and a tighter view than the article stills. The lighting clip also uses a stronger rim. Recalculate the tables from the specified original passes. The clips use 1,920 × 768, 4:2:0 and lossy compression.
 
+### Run the Godot comparison
+
+Start at the repository root. This part uses the committed GLB and still. Building the [source project](desk/) requires only Python 3.10 or newer. To run it, set `GODOT` to the path of a Godot 4.8 Standard desktop executable. Work in a new folder and keep `data/.gdignore` when extracting.
+
+```sh
+s="$PWD/studies/reed/transfer"
+r="$PWD/.local/reed/rig"
+python -S tools/package_flight.py
+mkdir -p "$r/flight"
+python -m zipfile -e dist/reedlight-godot.zip "$r/flight"
+project="$r/flight/Reedlight"
+"$GODOT" --rendering-method forward_plus --path "$project"
+```
+
+Use the [controls](desk/README.md#what-to-look-for) and close the window. The runtime check below needs graphics output. It exercises the actual extracted scene with keyboard, pointer and timeline events. Use a desktop large enough for the requested window. The test checks saved pixel dimensions too.
+
+```sh
+for size in 1360x848 920x590 1920x1080 1554x800 950x1200
+do
+  dest="$r/flight/$size"
+  mkdir -p "$dest"
+  "$GODOT" --rendering-method forward_plus --resolution "$size" --borderless \
+    --fixed-fps 60 --path "$project" --script "$PWD/tests/flight-project.gd" -- \
+    "$dest" "${size%x*}" "${size#*x}"
+done
+magick "$r/flight/1360x848/desk.png" -strip -quality 92 "$r/flight/desk.webp"
+```
+
+The [test](../../../tests/flight-project.gd) visits all 16 method pairs. It checks whether choosing the same method twice produces the same pixels and swapping the two sides reverses the pictures. It also checks the language menu, glyph coverage, control bounds and restoring the camera. The 320 × 240 downsample with a 16-level threshold is a smoke test, separate from the study measurements. A clean run cannot establish that labels are idiomatic or that a person can comfortably operate every control.
+
+### Record the desktop tour
+
+The [tour script](tour.gd) drives the running project with a fixed clock. It saves 672 PNGs at 1,920 × 1,080. Supply an empty directory. Use `lang=ko` for Korean or another tag from the [menu](../../../web/reed/words/desk.json). Pass the extra argument `proof` after the language for a quick look at every 24th picture in a separate directory. Only a full run can be encoded as shown.
+
+```sh
+lang=en
+dest="$r/flight/tour-$lang"
+mkdir "$dest"
+"$GODOT" --rendering-method forward_plus --resolution 1920x1080 --borderless \
+  --fixed-fps 48 --path "$project" --script "$s/tour.gd" -- "$dest" "$lang"
+ffmpeg -n -framerate 48 -i "$dest/tour-%03d.png" -an \
+  -vf "scale=1920:1080:out_color_matrix=bt709:out_range=tv,format=yuv420p" \
+  -c:v libx264 -profile:v high -preset slow -crf 18 -threads 6 \
+  -color_primaries bt709 -colorspace bt709 -color_trc bt709 -g 96 -bf 2 \
+  -movflags +faststart "$dest/desk.mp4"
+```
+
+The first four seconds include holds and one tenth speed playback. At four seconds the pose freezes under a light. The divider moves across the feather tips and the light turns. At 9.5 seconds a different pose stays fixed for an 83° orbit. Both [English](https://dlcksghl159.github.io/realism-lab/reed/desk.mp4) and [Korean](https://dlcksghl159.github.io/realism-lab/reed/desk.ko.mp4) are silent. Use the [separate timing pass](#godot-time-and-shading) for performance figures.
+
 ### Compare individual frames
 
 [Open the comparison](https://dlcksghl159.github.io/realism-lab/reed/transfer.html#clock/81) · [Look at the light](https://dlcksghl159.github.io/realism-lab/reed/transfer.html#light/1) · [Check the folded pose](https://dlcksghl159.github.io/realism-lab/reed/transfer.html#tuck)

@@ -33,6 +33,8 @@ For the [prompt browser](web/prompts/README.md), edit the matching [source catal
 python tools/check.py
 python tools/package_skill.py
 python tools/package_farwater.py
+python -S tools/package_reed.py
+python -S tools/package_flight.py
 ```
 
 For web edits install the locked development dependencies. In one terminal run the server, then use a second for the test. Node.js 22 and Python 3.10 were used for this release.
@@ -48,6 +50,10 @@ npm run test:front
 npm run test:look
 npm run test:reed
 npm run test:film
+npm run test:model
+npm run test:flight
+npm run test:flight-frames
+npm run test:prompt-library
 npm run test:tea
 npm run test:tables
 npm run test:house
@@ -130,7 +136,9 @@ Play [the wetland](studies/reed/) with `npm run serve` running. Run `npm run tes
 
 The English [README](README.md) and [translated introductions](i18n/) point to the same skill. Retain the native language names and keep the installation commands identical. Check long words and punctuation at narrow widths and with enlarged text. For localized film and viewer changes, edit [the source strings](web/reed/words/), then rebuild using `node web/build-reed.mjs`. [Caption checks and limitations](studies/reed/film/editions.md)
 
-Stage the two films, caption archive, GLB and Stick Check with `python -S tools/package_reed.py`. To include the editable studio, [build and reopen it](studies/reed/transfer/take.md) with auto-execution off, inspect its resources and file paths, then add `--studio path/to/Reedlight.blend`. Each staged file has a separate SHA-256 checksum.
+For the import comparison run `npm run test:flight` and `npm run test:flight-frames` with FFmpeg. For the [editor project](studies/reed/transfer/run.md#run-the-godot-comparison), run `python -S tools/package_flight.py` from the root. Exercise the extracted copy on a desktop renderer. Review both menus, the timeline and the language switch. The project shares [strings](web/reed/words/desk.json), artwork and fonts with the site.
+
+Stage the short film, Blender take, two comparison clips, two desktop tours, caption archive, GLB and Stick Check with `python -S tools/package_reed.py`. To include the editable studio, [build and reopen it](studies/reed/transfer/take.md) with auto-execution off, inspect its resources and file paths, then add `--studio path/to/Reedlight.blend`. Each staged file has a separate SHA-256 checksum.
 
 ## Prepare a small installation tree
 
@@ -140,7 +148,7 @@ From the root of a committed release checkout, fetch the existing `install` bran
 
 ```sh
 python tools/package_skill.py
-python tools/skill_tree.py v0.16.0 --parent origin/install
+python tools/skill_tree.py v0.17.0 --parent origin/install
 ```
 
 The tool writes a local Git commit object and prints its ID. It leaves refs, the index and the working tree alone. Review `git ls-tree -r <id>` and `git show <id>:README.md`. During a release, fast-forward `install` to the reviewed commit alongside the corresponding source. Compare the installed directory with the published archive. The first release of this branch has no parent.

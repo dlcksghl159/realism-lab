@@ -138,7 +138,9 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("frames", type=Path)
     cli.add_argument("out", type=Path)
-    cli.add_argument("--prints", action="store_true", help="Only write the random-access stills")
+    cli.add_argument(
+        "--prints", action="store_true", help="Only write the random-access stills"
+    )
     args = cli.parse_args()
     if args.prints:
         pack(args.frames, args.out)

@@ -26,6 +26,8 @@ The render generator runs in [Blender](https://www.blender.org/), and video enco
 
 The [kingfisher, perch, landscape and water](web/reed/) are original procedural meshes and shaders. The [film and stills](studies/reed/film/) use the same scene. Wind, calls, wingbeats, shutter and splashes use [original synthesized effects](studies/reed/film/sound.md). The three study views on the home page use a neutral bird material, the full plumage and a sampled lens. Lettering uses Fraunces, Instrument Sans and regional subsets of Noto Sans and Serif CJK. The [localized covers](web/reed/jacket.html) use local fallbacks for the rendered lettering, including Noto Sans KR, Yu Gothic, Microsoft YaHei and Microsoft JhengHei. The covers include only the rendered pixels of these faces. The [transfer study](studies/reed/transfer/) includes original animated character files, textures and a Blender stage. Code is MIT. The original character, scene, animation, imagery and effects are CC BY 4.0.
 
+The [Godot comparison](studies/reed/transfer/desk/) loads the same kingfisher, a still background and the fonts credited here. Its silent [recordings](studies/reed/transfer/run.md#record-the-desktop-tour) and screenshots are original renders. The source archive includes the MIT license and the three OFL notices. It omits the engine and the editor cache.
+
 The [reference log](studies/reed/plan.md) includes an observation of [Phonon.b’s high-speed video](https://commons.wikimedia.org/wiki/File:Alcedo_atthis_return_foothold.webm) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)) to estimate a wingbeat tempo. The poses and path were authored here. No photographs, video frames, tracked poses or recordings from those references are distributed.
 
 ## Yuja House

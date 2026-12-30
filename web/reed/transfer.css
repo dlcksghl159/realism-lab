@@ -300,6 +300,15 @@ body:not(.ready) .pair .screen,
   word-spacing: 0.13em;
   font-size: 0.95em;
 }
+[aria-busy='true'] #count strong {
+  color: var(--amber);
+}
+[aria-busy='true'] #count strong::before {
+  content: '…';
+  position: absolute;
+  transform: translateX(-120%);
+  margin-top: -1px;
+}
 #count strong {
   color: var(--paper);
   font-weight: 600;

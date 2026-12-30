@@ -47,7 +47,8 @@ def read(locale):
         return {ord(c) for c in words if ord(c) >= 0x2E80}
 
     comparison = load("transfer")[locale]
-    body = codes(json.dumps([load(locale), load("view")[locale], comparison], ensure_ascii=False))
+    fields = [load(locale), load("view")[locale], comparison, load("desk")[locale]]
+    body = codes(json.dumps(fields, ensure_ascii=False))
     # Both the subheadings of the film and the larger names in the model.
     headings = {"intro", "movie", "compare", "subject"}
     import re
@@ -56,7 +57,11 @@ def read(locale):
     for heading in re.findall(r"<h[12]\b.*?</h[12]>", html, re.S):
         headings.update(re.findall(r"\{\{:(\w+)", heading))
     title = codes("".join(all_words[k] for k in headings))
-    title |= codes("".join(comparison[k] for k in ("title", "watchClock", "watchLight", "watchTuck")))
+    title |= codes(
+        "".join(
+            comparison[k] for k in ("title", "watchClock", "watchLight", "watchTuck")
+        )
+    )
     return body, title
 
 

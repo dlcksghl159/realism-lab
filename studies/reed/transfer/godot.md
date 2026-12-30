@@ -16,6 +16,20 @@ Look at the pale stripe across these tips. This second comparison holds the cloc
 
 [Step through both imports in your browser](https://dlcksghl159.github.io/realism-lab/reed/transfer.html) · [Watch the clock change · 6 s](https://dlcksghl159.github.io/realism-lab/reed/flight-clock.mp4) · [Follow the light · 5 s](https://dlcksghl159.github.io/realism-lab/reed/flight-light.mp4) · [Render the clips](run.md#render-the-two-matched-films)
 
+## Try it in the editor
+
+[![Godot shows two kingfishers at the same frame. The right wing stands upright. Two menus below the bird select the import method.](godot/desk.webp)](https://dlcksghl159.github.io/realism-lab/reed/desk.mp4)
+
+[Watch 14 seconds in English](https://dlcksghl159.github.io/realism-lab/reed/desk.mp4) · [한국어 영상](https://dlcksghl159.github.io/realism-lab/reed/desk.ko.mp4) · [Build the Godot project](run.md#run-the-godot-comparison) · [Controls](desk/README.md)
+
+Run `python -S tools/package_flight.py` from the repository root. Extract `dist/reedlight-godot.zip`, import `Reedlight/project.godot` in Godot 4.8 Standard with Forward+ and press F5. Change the language at the upper right. The project reads local data and starts paused.
+
+1. In **Timing**, give both sides the same method. The two birds should match. Keep the camera still and change only B to direct sampling. Press X to make sure the raised wing follows the method.
+2. Press **2** for **Light**. Press V and slide the divider over the pale tips. Turn just the light with the right mouse button. Both sides now use the same clock. An improved direction can darken a feather.
+3. Press **3** to see a moment when the difference is hard to spot. With **4**, drag to orbit the bird while the timeline stays paused. The backdrop is a fixed image. Use the bird to judge depth.
+
+The [silent tour](run.md#record-the-desktop-tour) drives this same project with a script. It records the viewport, including the controls. The full project holds four versions of the bird in memory for quick switching. The performance tests below run them separately.
+
 ## Which step helped?
 
 The [download](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) is the 16,288,124-byte clip used in the [browser test](viewer.md). We ran Godot 4.8 Forward+ on one Windows machine with Vulkan and a GeForce RTX 4060. We kept the [previous observation clock](samples.py). It samples 245 distinct instants, 227 in the wing window, with 11 repeats in reverse. We compare to the original performance and independently to a [reader of the exported bytes](read_glb.py). The latter isolates the loss during playback.

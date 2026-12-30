@@ -24,6 +24,8 @@ Give the translator a stable key, full sentence, purpose, speaker, audience, scr
 
 Start with a pseudo-locale for stress, including text expansion and marked edges. Exercise actual translations in the shipped font with a fluent reader and on target devices. Expansion does not exercise word choice, natural line breaks, shaping, cultural meaning or reading speed. Avoid splitting a displayed character into code units during typewriter effects.
 
+If two views move from side by side to stacked on a phone, refer to stable labels such as A and B. Keep the comparison labels and settings unambiguous when a user swaps or isolates one side. Save a link to a nondefault moment, change language, reopen the link on another layout and check both the moment and the active side. [Try one frame of the wing study](https://dlcksghl159.github.io/realism-lab/reed/transfer.html#clock/82/b).
+
 ## Run the return trip
 
 1. Open the shop, change quantity, sort it and open the confirmation. Switch language in place if supported. Otherwise save the selection and relaunch. Record the logical item and focused control before and after.
