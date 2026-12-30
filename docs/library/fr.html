@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notes de terrain pour la création de jeux · Realism Lab</title>
+    <meta
+      name="description"
+      content="Trouvez une technique pour votre jeu. Consultez la source, repérez le passage étudié et copiez un test à essayer dans votre projet."
+    />
+    <meta name="theme-color" content="#111210" />
+    <link rel="canonical" href="https://dlcksghl159.github.io/realism-lab/library/fr.html" />
+    <meta property="og:title" content="Notes de terrain pour la création de jeux · Realism Lab" />
+    <meta
+      property="og:description"
+      content="Une parade qui échoue, un pied qui glisse… Explorez des tests pratiques pour la création de jeux."
+    />
+    <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/library/field.webp" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/barlow.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="shelf.css" />
+    <link rel="alternate" hreflang="en" href="https://dlcksghl159.github.io/realism-lab/library/" />
+    <link rel="alternate" hreflang="ko" href="https://dlcksghl159.github.io/realism-lab/library/ko.html" />
+    <link rel="alternate" hreflang="ja" href="https://dlcksghl159.github.io/realism-lab/library/ja.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://dlcksghl159.github.io/realism-lab/library/zh-Hans.html" />
+    <link rel="alternate" hreflang="es" href="https://dlcksghl159.github.io/realism-lab/library/es.html" />
+    <link rel="alternate" hreflang="fr" href="https://dlcksghl159.github.io/realism-lab/library/fr.html" />
+    <link rel="alternate" hreflang="x-default" href="https://dlcksghl159.github.io/realism-lab/library/" />
+    <style>@font-face{font-family:Labelkr;src:url(../fonts/reed-kr-labels.woff2);font-display:swap;unicode-range:U+2E80-FFFF}
+option[lang="ko"]{font-family:I,Labelkr,system-ui,sans-serif}
+@font-face{font-family:Labeljp;src:url(../fonts/reed-jp-labels.woff2);font-display:swap;unicode-range:U+2E80-FFFF}
+option[lang="ja"]{font-family:I,Labeljp,system-ui,sans-serif}
+@font-face{font-family:Labelsc;src:url(../fonts/reed-sc-labels.woff2);font-display:swap;unicode-range:U+2E80-FFFF}
+option[lang="zh-Hans"]{font-family:I,Labelsc,system-ui,sans-serif}</style>
+    <script type="application/json" id="words">{"ui":{"pageTitle":"Notes de terrain pour la création de jeux · Realism Lab","meta":"Trouvez une technique pour votre jeu. Consultez la source, repérez le passage étudié et copiez un test à essayer dans votre projet.","social":"Une parade qui échoue, un pied qui glisse… Explorez des tests pratiques pour la création de jeux.","skip":"Aller à la recherche","nav":"Navigation principale","guide":"Guide pratique","studies":"Expériences","library":"Bibliothèque","get":"Installer le skill","alt":"Un carnet ouvert sur un dessin de la lampe du garde.","eyebrow":"Bibliothèque de recherche","title":"Notes de terrain","lead":"Repérez un problème, consultez la source et faites le test dans votre jeu.","search":"Rechercher une technique ou un auteur","label":"Rechercher une note par technique, source ou identifiant","try":"À essayer","hit":"Arrêt sur impact","slide":"Pied qui glisse","pad":"Manette","pixels":"Pixel art","noJS":"La recherche nécessite JavaScript.","open":"Ouvrir l’index complet","loading":"Chargement des notes…","topic":"Thème","allTopics":"Tous les thèmes","scope":"Document consulté","allScopes":"Toutes les sources","language":"Langue de la source","allLanguages":"Toutes les langues","reset":"Réinitialiser","empty":"Aucun résultat","hint":"Essayez un seul mot ou effacez les filtres pour afficher toutes les notes.","all":"Afficher toutes les notes","pages":"Pages de résultats","prev":"Page précédente","next":"Page suivante","page":"Page","shareLabel":"Copier le lien vers cette note","share":"Copier le lien","paste":"Copier la demande","preview":"Aperçu de la demande","manual":"Sélectionner et copier","info":"Mode d’emploi","related":"Exemple associé","about":"Comment lire une note ?","aboutText":"Nous proposons les tests. La mention qui accompagne chaque source précise ce que nous avons consulté. Les liens vidéo mènent au passage sous-titré étudié. Les sous-titres automatiques peuvent contenir des erreurs. L’exemple associé traite du même sujet, parfois dans d’autres conditions.","selection":"Comment nous avons sélectionné les publications","offline":"Consultation hors ligne","offlineText":"Une fois installé, le skill contient les notes et les guides associés. Depuis son dossier, lancez une recherche avec Python 3.10 ou une version ultérieure.","download":"Télécharger l’index","contribute":"Contribuer","edition":"Langue de lecture","original":"Original en anglais","technical":"Référence technique · EN","copied":"Copié","linkCopied":"Lien copié","promptCopied":"Demande copiée","manualCopy":"Sélectionnez et copiez le texte ci-dessous.","one":"{n} note","many":"{n} notes","pagination":"Page {i} sur {n}","openSource":"Ouvrir {name} dans un nouvel onglet","unavailable":"Notes indisponibles","error":"Le chargement des notes a échoué.","retry":"Rechargez la page ou consultez l’index hors ligne du skill.","reload":"Recharger","missing":"Cette note ne figure pas dans la sélection. Voici les résultats qui correspondent aux filtres.","prompt":"Appliquez à mon jeu la note de terrain {id} ({title}). Commencez par le guide du skill installé à l’emplacement {path}. {test} Respectez le moteur et les commandes du projet. Sur le même parcours, comparez la version d’origine à une version où un seul élément change. Indiquez vos observations, ce qui reste à vérifier et la marche à suivre pour refaire le test."},"topics":{"access":"Accessibilité","motion":"Animation et mouvement","camera":"Caméra","character":"Personnages","combat":"Combat","input":"Commandes","world":"Environnement","design":"Conception du jeu","feedback":"Sensations de jeu","geometry":"Géométrie","interface":"Interface et HUD","light":"Éclairage","material":"Matériaux","runtime":"Performances"},"languages":{"zh":"Chinois","en":"Anglais","fr":"Français","de":"Allemand","ja":"Japonais","ko":"Coréen","pt":"Portugais","ru":"Russe","es":"Espagnol"},"scopes":{"abstract":"Extrait du résumé","article":"Extrait d’article","book":"Extrait d’ouvrage","captions":"Passage sous-titré","report":"Retour d’équipe ou de joueur","talk":"Présentation d’une conférence","guide":"Guide technique","paper":"Extrait d’article scientifique"},"examples":{"tea/":"Servir une tasse chez Yuja House","tea/?scan":"Jouer avec un seul contacteur","tea/?inspect":"Examiner le service à thé","court/":"Parer un coup dans The Lacquer Court","line/":"Jouer à The Orchard Line","pick/":"Sélectionner une cible mobile","pixel/":"Emprunter le chemin des toits","arc/#parry":"Décaler la fenêtre de parade","sight.html#pursuit":"Suivre une cible mobile","lab.html#motion":"Examiner les surfaces en mouvement","moonwinder.html#compare":"Comparer les objectifs","moonwinder.html#kit":"Démonter le scarabée","mesh.html":"Choisir les triangles à conserver","light.html":"Suivre la lumière dans un café","farwater.html#timing":"Régler le moment du saut dans Farwater","farwater.html#compare":"Explorer la rive du lac","ground.html":"Vérifier le contact de la roue avec le sol","flow.html":"Suivre la dernière goutte","route/":"Jouer à Last Dispatch","lens.html":"Comparer les reflets en mouvement","sight.html":"Tester le champ de vision d’un garde","echo.html":"Reconnaître la bonne porte à l’oreille","dispatch.html#camera":"Faire passer la caméra derrière un panneau","play/":"Jouer à Morning Shift","lab.html#materials":"Modifier l’éclairage d’un matériau","farwater.html":"Explorer les plateformes mobiles","arc/#film":"Voir un coup au ralenti","sight.html#timing":"Décomposer une détection pas à pas","flow.html#cost":"Mesurer le coût d’une simulation de liquide","light.html#glass":"Regarder à travers la jauge","dispatch.html#marker":"Garder un colis en vue","arc/":"Examiner un coup rapide","moon/":"Jouer à Moonwinder","arc/#evidence":"Examiner le coup manqué","moonwinder.html#bell":"Décaler un son d’un pas de simulation","timing/":"Reproduire la disparition d’une alerte"},"guides":{"access":"Guide de l’accessibilité","diagnosis":"Guide de diagnostic","economy":"Ressources et équité des choix","inventory":"Inventaire et fabrication","locale":"Localisation","morphs":"Cibles de morphing","pouring":"Mouvement des liquides","stories":"Suivi de l’état du récit","variety":"Entraînement et variété","direction":"Direction artistique","genres":"Conventions par genre","strike":"Règles de combat","actors":"Mémoire des personnages","temporal":"Stabilité du mouvement","camera":"Placement de la caméra","clearance":"Articulations en mouvement","geometry":"Budgets de géométrie","space":"Échelle et éclairage","controls":"Commandes","environment":"Eau et météo","contact":"Contacts physiques","play":"Boucles de jeu","surface":"Matériaux","detection":"Perception des gardes","hearing":"Son et sous-titres","build":"Construction d’une scène","platforms":"Plateformes mobiles","stride":"Placement des pieds","keys":"Export d’animations","path":"Recherche de chemin","evidence":"Méthodes de mesure","hud":"Lisibilité du HUD","impact":"Contacts au corps à corps","playtest":"Tests avec les joueurs","menus":"Navigation dans les menus","history":"Annulation et sauvegardes","selection":"Sélection des cibles","visible":"Sélection des objets visibles","clarity":"Lisibilité de la scène","levels":"Conception des niveaux","markers":"Événements d’animation","mirror":"Reflets","miniatures":"Miniatures et mouvements liés","teaching":"Apprentissage des mécaniques","replay":"Relecture d’une partie","pixels":"Sprites et caméras au pixel près","feedback":"Impacts et arrêts sur impact"},"checks":{"strike":"Un coup compte deux fois","actors":"L’alerte se déclenche une fois à couvert","temporal":"Les feuilles scintillent","camera":"La caméra traverse un mur","clearance":"Les pièces se traversent","geometry":"La silhouette change brusquement","space":"Les objets flottent","controls":"Un appui agit deux fois","environment":"Eau et météo","contact":"La réception manque de poids","play":"Première action jouable","surface":"Le métal ressemble à du plastique","detection":"Le garde voit à travers un mur","hearing":"Le son indique la mauvaise direction","build":"Échelle et agencement","platforms":"La plateforme se dérobe","stride":"Les pieds glissent dans les virages","keys":"Réduire les clés désaligne une articulation","path":"Un compagnon fait demi-tour","evidence":"La fréquence d’images chute","hud":"Un texte disparaît au soleil","impact":"Un coup rapide manque sa cible","playtest":"Essai avec une personne","menus":"Le focus reste bloqué","teaching":"L’indice ne reste pas en mémoire","levels":"Le virage apparaît trop tard","selection":"Un geste sélectionne l’objet voisin","history":"Un résultat annulé réapparaît","clarity":"On perd la cible de vue","visible":"Un objet caché est sélectionné","replay":"La répétition diverge","miniatures":"Les roues glissent dans un virage","mirror":"Le reflet glisse","markers":"Un bruit de pas manque","pixels":"Les sprites tremblent","feedback":"L’écran réagit tard","direction":"Deux styles fonctionnent bien","genres":"Les codes du genre","economy":"Deux offres se ressemblent","inventory":"La fabrication masque une dépense","locale":"La traduction est coupée","stories":"Un choix passé est oublié","pouring":"Le liquide tombe à côté de la tasse","variety":"Des salles différentes imposent le même choix","morphs":"Une surface s’assombrit en mouvement","access":"Une action est inaccessible","diagnosis":"Chercher la cause"},"chips":{"en":["Hitstop","Foot sliding","Gamepad","Pixel art"],"ko":["히트스톱","발 미끄러짐","게임패드","픽셀 아트"],"ja":["ヒットストップ","足滑り","ゲームパッド","ドット絵"],"zh-Hans":["卡肉","滑步","手柄","像素画"],"es":["Pausa de impacto","Deslizamiento del pie","Mando","Pixel art"],"fr":["Arrêt sur impact","Pied qui glisse","Manette","Pixel art"]}}</script>
+    <script type="module" src="shelf.js"></script>
+  </head>
+  <body>
+    <a href="#q" class="skip">Aller à la recherche</a>
+    <svg class="sr" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="magnify" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7.5" />
+        <path d="M16 16l6 6" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M16 4V3H3v13h1" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <path d="m9 15 6-6M7 11l-3 3a4.3 4.3 0 0 0 6 6l3-3m-2-10 3-3a4.3 4.3 0 0 1 6 6l-3 3" />
+      </symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6c-2-2-6-2.5-10-1v14c4-1.5 8-1 10 1 2-2 6-2.5 10-1V5c-4-1.5-8-1-10 1v14" />
+      </symbol>
+    </svg>
+    <header>
+      <nav class="wrap" aria-label="Navigation principale">
+        <a href="../index.fr.html" class="logo"><img src="../mark.svg" alt="" width="36" height="36" />Realism Lab</a>
+        <a href="../index.fr.html#guide">Guide pratique</a><a href="../index.fr.html#experiments">Expériences</a>
+        <a href="fr.html" aria-current="page">Bibliothèque</a>
+        <a href="../index.fr.html#install" class="get"
+          >Installer le skill <svg><use href="#arrow" /></svg
+        ></a>
+        <label class="languages"><span class="sr">Langue de lecture</span><select id="edition"><option lang="en" value="en">English</option><option lang="ko" value="ko">한국어</option><option lang="ja" value="ja">日本語</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option></select><svg><use href="#chevron" /></svg></label>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <img
+          src="field.webp"
+          width="2088"
+          height="929"
+          alt="Un carnet ouvert sur un dessin de la lampe du garde."
+          fetchpriority="high"
+        />
+        <div class="wrap">
+          <div class="intro">
+            <div class="eyebrow"><i></i>Bibliothèque de recherche</div>
+            <h1 id="title">Notes de terrain<span>.</span></h1>
+            <p>Repérez un problème, consultez la source et faites le test dans votre jeu.</p>
+            <div class="search">
+              <svg><use href="#magnify" /></svg
+              ><input
+                id="q"
+                type="search"
+                placeholder="Rechercher une technique ou un auteur"
+                aria-label="Rechercher une note par technique, source ou identifiant"
+                autocomplete="off"
+                maxlength="140"
+                aria-keyshortcuts="/"
+              /><kbd aria-hidden="true">/</kbd>
+            </div>
+            <div class="suggestions">
+              <span>À essayer</span><button>Arrêt sur impact</button><button>Pied qui glisse</button
+              ><button>Manette</button><button>Pixel art</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <noscript
+        >La recherche nécessite JavaScript. <a href="text/fr.tsv">Ouvrir l’index complet</a></noscript
+      >
+      <section id="results" class="wrap" aria-labelledby="count">
+        <div class="filters">
+          <h2 id="count" aria-live="polite" aria-atomic="true">Chargement des notes…</h2>
+          <label
+            ><span class="sr">Thème</span
+            ><select id="topic">
+              <option value="">Tous les thèmes</option></select
+            ><svg><use href="#chevron" /></svg
+          ></label>
+          <label
+            ><span class="sr">Document consulté</span
+            ><select id="scope">
+              <option value="">Toutes les sources</option></select
+            ><svg><use href="#chevron" /></svg
+          ></label>
+          <label
+            ><span class="sr">Langue de la source</span
+            ><select id="lang">
+              <option value="">Toutes les langues</option></select
+            ><svg><use href="#chevron" /></svg
+          ></label>
+          <button id="reset">Réinitialiser</button>
+        </div>
+        <p id="notice" role="status" hidden></p>
+        <div id="empty" hidden>
+          <h3>Aucun résultat</h3>
+          <p>Essayez un seul mot ou effacez les filtres pour afficher toutes les notes.</p>
+          <button id="all">
+            Afficher toutes les notes <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+        <div id="layout" hidden>
+          <div class="column">
+            <ul id="list" aria-label="Notes de terrain"></ul>
+            <nav class="pages" aria-label="Pages de résultats">
+              <button id="prev" aria-label="Page précédente">
+                <svg><use href="#arrow" /></svg>
+              </button>
+              <label
+                ><span class="sr">Page</span
+                ><select id="page"></select
+                ><svg><use href="#chevron" /></svg
+              ></label>
+              <button id="next" aria-label="Page suivante">
+                <svg><use href="#arrow" /></svg>
+              </button>
+            </nav>
+          </div>
+          <div id="desktop">
+            <article id="entry" aria-labelledby="name">
+              <div class="entry-top">
+                <span id="group"></span><span id="id"></span>
+                <button id="share" aria-label="Copier le lien vers cette note">
+                  <svg><use href="#link" /></svg><span>Copier le lien</span>
+                </button>
+              </div>
+              <h3 id="name" tabindex="-1"></h3>
+              <p id="idea"></p>
+              <details id="original"><summary>Original en anglais</summary><div lang="en"><strong></strong><p></p></div></details>
+              <div class="actions">
+                <button id="paste">
+                  <svg><use href="#copy" /></svg><span>Copier la demande</span>
+                </button>
+                <a id="guide" class="guide"
+                  ><svg><use href="#book" /></svg><span></span
+                ></a>
+              </div>
+              <details id="preview">
+                <summary>Aperçu de la demande</summary>
+                <p id="full"></p>
+              </details>
+              <textarea id="manual" aria-label="Sélectionner et copier" rows="5" readonly hidden></textarea>
+              <div id="source">
+                <div>
+                  <div id="scopeText"></div>
+                  <a id="citation" target="_blank" rel="noopener noreferrer"
+                    ><span></span><svg><use href="#out" /></svg
+                  ></a>
+                </div>
+                <div class="source-links"><a id="more" href="#about">Mode d’emploi</a><a id="technical" href="#">Référence technique · EN ↗</a></div>
+              </div>
+              <a id="example">
+                <img id="thumb" alt="" width="136" height="84" />
+                <div><small>Exemple associé</small><strong></strong></div>
+                <svg><use href="#arrow" /></svg>
+              </a>
+            </article>
+          </div>
+        </div>
+        <div id="feedback" class="sr" role="status"></div>
+      </section>
+      <section id="about">
+        <div class="wrap">
+          <div>
+            <h2>Comment lire une note ?</h2>
+            <p>
+              Nous proposons les tests. La mention qui accompagne chaque source précise ce que nous avons consulté. Les liens vidéo mènent au passage sous-titré étudié. Les sous-titres automatiques peuvent contenir des erreurs. L’exemple associé traite du même sujet, parfois dans d’autres conditions.
+            </p>
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/discovery/README.md"
+              >Comment nous avons sélectionné les publications <svg><use href="#out" /></svg
+            ></a>
+          </div>
+          <div>
+            <h2>Consultation hors ligne</h2>
+            <p>
+              Une fois installé, le skill contient les notes et les guides associés. Depuis son dossier, lancez une recherche avec Python 3.10 ou une version ultérieure.
+            </p>
+            <code>python scripts/notes.py hitstop</code>
+            <a href="text/fr.tsv" download="realism-lab-notes-fr.tsv"
+              >Télécharger l’index <svg><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a href="../index.fr.html">Realism Lab</a
+        ><a href="https://github.com/dlcksghl159/realism-lab/blob/main/CONTRIBUTING.md">Contribuer</a
+        ><a href="https://github.com/dlcksghl159/realism-lab">GitHub ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>

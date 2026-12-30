@@ -4,7 +4,7 @@ import { readdir } from 'node:fs/promises'
 import { openBrowser, engine } from './engines.mjs'
 import { file, read, languages, git } from '../web/prompts/guide.mjs'
 import { find, index } from '../docs/library/catalog.js'
-import { makePrompt, normalize, readEdition, search } from '../docs/library/edition.js'
+import { makePrompt, normalize, readEdition } from '../docs/library/edition.js'
 
 const root = new URL('library/', process.env.LAB_URL || 'http://127.0.0.1:4178/')
 const urlFor = (tag) => new URL(tag === 'en' ? './' : tag + '.html', root).href
@@ -211,7 +211,6 @@ async function check(tag, testFailure) {
   await input.fill('저세상개발자')
   assert.equal(await count(), 47)
   const keys = ['hit', 'slide', 'pad', 'pixels']
-  const shortcuts = new Map(keys.map((key) => [normalize(ui[key]), base.ui[key]]))
   for (const [i, key] of keys.entries()) {
     const btn = $('.suggestions button').nth(i)
     await btn.click()
@@ -223,10 +222,26 @@ async function check(tag, testFailure) {
       hits.slice(0, 8).map((r) => r.id),
     )
   }
-  for (const row of rows.filter((_, i) => i % 31 === 0)) {
-    const q = data.get(row.id).title
-    assert.equal(search(rows, { q }, data, shortcuts)[0].id, row.id, tag + '/' + q)
-  }
+  // Exercise the shipped ranking code in the active browser for every title.
+  // A localized quick filter can accidentally shadow a legitimate heading.
+  const ranking = await page.evaluate(async () => {
+    const root = document.baseURI
+    const { index } = await import(new URL('catalog.js', root).href)
+    const { normalize, readEdition, search } = await import(new URL('edition.js', root).href)
+    const lang = document.documentElement.lang
+    const { chips } = JSON.parse(document.getElementById('words').textContent)
+    const shortcuts = new Map(chips[lang].map((x, i) => [normalize(x), chips.en[i]]))
+    const rows = index(await (await fetch('../notebook.json')).json())
+    const localized = readEdition(await (await fetch('text/' + lang + '.tsv')).text(), rows)
+    const lost = []
+    for (const row of rows) {
+      const q = localized.get(row.id).title
+      const top = search(rows, { q }, localized, shortcuts)[0]?.id
+      if (row.id !== top) lost.push([row.id, q, top])
+    }
+    return { n: localized.size, lost }
+  })
+  assert.deepEqual(ranking, { n: rows.length, lost: [] }, tag + ' ' + JSON.stringify(ranking.lost))
   await input.fill(local.title)
   await $('#topic').selectOption(sample.topic)
   await $('#scope').selectOption(sample.scope)
@@ -280,7 +295,7 @@ async function check(tag, testFailure) {
     engine,
     tag,
     seen.length,
-    'translated records and prompts,',
+    'translated records, prompts and title searches,',
     widths.length * 2,
     'layouts,',
     failures.length,

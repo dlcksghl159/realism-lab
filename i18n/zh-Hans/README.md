@@ -22,7 +22,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/reed/index.zh-Hans.html"><b>试&#8288;玩&nbsp;Reedlight</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.zh-Hans.html"><b>3&#8288;D&nbsp;体&#8288;验</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html">90&nbsp;个&#8288;提&#8288;示&#8288;词&#8288;示&#8288;例</a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/library/">1,000&nbsp;篇&#8288;研&#8288;究&#8288;笔&#8288;记</a>
+  <a href="https://dlcksghl159.github.io/realism-lab/library/zh-Hans.html">1,000&nbsp;篇&#8288;研&#8288;究&#8288;笔&#8288;记</a>
 </p>
 
 [**Realism Lab**](https://dlcksghl159.github.io/realism-lab/index.zh-Hans.html) 是一项开源技能，让编程智能体在你的 2D 或 3D 游戏中打磨**画面、操控手感和界面体验**。玩法和美术风格由你决定。快速转身时看不见落脚点，或按下按钮后迟迟没有反馈？先复现那一刻，再逐项调整，边玩边比较。
@@ -116,7 +116,7 @@ $realism-lab 快速转向时，下一处屋顶会从画面里消失。请保留�
 
 ## 研究笔记与本地运行
 
-[1,000 篇研究笔记](https://dlcksghl159.github.io/realism-lab/library/) 指向九种语言的原始资料，列出查阅范围、练习和相关指南。只看过部分字幕的内容与[亲自验证的实验](../../studies/)分开标注。技能正文、详细研究和其余八款游戏的界面为英文。可以用中文向智能体提出需求。
+[1,000 篇研究笔记](https://dlcksghl159.github.io/realism-lab/library/zh-Hans.html) 指向九种语言的原始资料，列出查阅范围、练习和相关指南。可以用简体中文搜索、对照英文原文，再复制提示词，让智能体在游戏中测试。只看过部分字幕的内容与[亲自验证的实验](../../studies/)分开标注。技能正文、详细研究和其余八款游戏的界面为英文。可以用中文向智能体提出需求。
 
 在技能目录中运行 `python scripts/notes.py "foot sliding"` 可离线检索。如需运行全部示例，请下载完整仓库，在根目录下用 Python 3.10 或更高版本运行下方命令。
 

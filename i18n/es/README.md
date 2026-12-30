@@ -22,7 +22,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/reed/index.es.html"><b>Jugar&nbsp;a&nbsp;Reedlight</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.es.html"><b>Explorar&nbsp;en&nbsp;3D</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/prompts/es.html">90&nbsp;ejemplos&nbsp;de&nbsp;peticiones</a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/library/">1.000&nbsp;notas&nbsp;de&nbsp;investigación</a>
+  <a href="https://dlcksghl159.github.io/realism-lab/library/es.html">1.000&nbsp;notas&nbsp;de&nbsp;investigación</a>
 </p>
 
 [**Realism Lab**](https://dlcksghl159.github.io/realism-lab/index.es.html) ayuda a tu agente de programación a pulir **los gráficos, los controles y la experiencia de juego** en proyectos 2D y 3D. Tú decides las reglas y el estilo visual. Si al girar pierdes de vista el lugar de aterrizaje o un botón tarda en responder, reproduce ese instante y prueba un cambio cada vez.
@@ -116,7 +116,7 @@ Abre los archivos HTML de [Stick Check](../../skills/realism-lab/scripts/stick.h
 
 ## Investigación y ejecución local
 
-Las [1.000 notas](https://dlcksghl159.github.io/realism-lab/library/) enlazan a fuentes en nueve idiomas, ejercicios y guías. Indican qué parte se consultó, por ejemplo un fragmento de subtítulos. Las [pruebas que realizamos](../../studies/) se documentan por separado. Las instrucciones internas, los estudios completos y las interfaces de los otros ocho juegos están en inglés. Puedes pedirle al agente que trabaje en español.
+Las [1.000 notas](https://dlcksghl159.github.io/realism-lab/library/es.html) enlazan a fuentes en nueve idiomas, ejercicios y guías. Indican qué parte se consultó, por ejemplo un fragmento de subtítulos. Puedes buscar en español, consultar el texto en inglés y copiar una petición para probar el cambio en tu juego. Las [pruebas que realizamos](../../studies/) se documentan por separado. Las instrucciones internas, los estudios completos y las interfaces de los otros ocho juegos están en inglés. Puedes pedirle al agente que trabaje en español.
 
 Para buscar sin conexión, ejecuta `python scripts/notes.py "foot sliding"` desde la carpeta de la skill. Para probar todos los ejemplos, descarga el repositorio completo y ejecuta este comando desde la raíz con Python 3.10 o posterior.
 

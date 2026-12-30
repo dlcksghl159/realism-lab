@@ -22,7 +22,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/reed/index.fr.html"><b>Jouer&nbsp;à&nbsp;Reedlight</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.fr.html"><b>Vue&nbsp;3D</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/prompts/fr.html">90&nbsp;requêtes</a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/library/">1 000&nbsp;notes&nbsp;de&nbsp;recherche</a>
+  <a href="https://dlcksghl159.github.io/realism-lab/library/fr.html">1 000&nbsp;notes&nbsp;de&nbsp;recherche</a>
 </p>
 
 [**Realism Lab**](https://dlcksghl159.github.io/realism-lab/index.fr.html) est un skill open source qui aide votre agent de programmation à affiner **les graphismes, les commandes et l’expérience de jeu** de vos projets 2D et 3D. Vous gardez la main sur les règles et la direction artistique. Si la zone d’atterrissage disparaît dans un virage ou si un bouton tarde à réagir, rejouez cet instant et modifiez un seul détail à la fois.
@@ -116,7 +116,7 @@ Ouvrez les fichiers HTML [Stick Check](../../skills/realism-lab/scripts/stick.ht
 
 ## Recherche et exécution en local
 
-Les [1 000 notes de recherche](https://dlcksghl159.github.io/realism-lab/library/) renvoient à des sources en neuf langues, à des exercices et à des guides. Elles précisent ce qui a été consulté, par exemple un extrait de sous-titres. Les [essais menés ici](../../studies/) sont documentés à part. Les instructions internes, les études détaillées et les interfaces des huit autres jeux sont en anglais. Vous pouvez vous adresser à l’agent en français.
+Les [1 000 notes de recherche](https://dlcksghl159.github.io/realism-lab/library/fr.html) renvoient à des sources en neuf langues, à des exercices et à des guides. Elles précisent ce qui a été consulté, par exemple un extrait de sous-titres. Vous pouvez chercher en français, consulter la version anglaise et copier une consigne pour faire le test dans votre jeu. Les [essais menés ici](../../studies/) sont documentés à part. Les instructions internes, les études détaillées et les interfaces des huit autres jeux sont en anglais. Vous pouvez vous adresser à l’agent en français.
 
 Pour chercher hors ligne, lancez `python scripts/notes.py "foot sliding"` dans le dossier du skill. Pour essayer tous les exemples, téléchargez le dépôt complet et exécutez cette commande à la racine avec Python 3.10 ou une version ultérieure.
 
