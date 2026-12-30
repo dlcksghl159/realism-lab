@@ -5,6 +5,9 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
 | [How do we choose the next study?](../skills/realism-lab/references/scouting.md) | A decision, an alternative and a control to keep | Use a different search route. Check which decision changed and why. |
+| [Glasshouse](threshold/) | [Carry a crate through a gate](https://dlcksghl159.github.io/realism-lab/glass/), check a real [physics cast](threshold/engine/) and inspect [the arrowhead](threshold/ink/) | Move the turn one tick. Mirror the shoulder and leave the arrow pointing right. |
+| [Does the tread stay put?](rolling/) | A profiled wheel, a [chalk mark](rolling/ride.svg) and a rolling helper | Reverse exactly where the next lug lands. |
+| [Leave room for the fruit](citrus/) | Two [plant meshes](citrus/canopy.png) and an intersection test through 144 poses and detail settings | Switch only one of two touching surfaces to a cheaper mesh. |
 | [Can both hands keep their grip?](retarget/) | A [lamp handoff](retarget/pass.svg), 21 socket grids and 21 imported animation clips | Turn the handle into depth. Give the receiver a thumb switch to use next. |
 | [Does a highlight change the next pick?](traces/) | Twelve pairs of reports and regression scenes with [an original striped bridge](traces/picks.svg) | Keep the pointer still after the artwork changes. Replace the painted stripes with slots. |
 | [Can a label move without moving?](adaptation/) | 2,464 modeled stops, [two return trips](adaptation/return.svg) and a fixed selection | Approach the same item from the opposite direction. Check both ends of the label. |

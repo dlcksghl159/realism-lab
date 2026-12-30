@@ -10,6 +10,12 @@ If labels must stay still during an action, try [separate camera margins for the
 
 Ask what the player needs to see to act. A clear menu can still cover a landing, a hand releasing an object or the last frame of an attack. Freeze the actual presented frame. Project a few landmarks through that camera. Include their visible radius. In top-left screen coordinates, use the same units for the view, disks and control rectangles.
 
+### Keep the action and its target in one view
+
+On a scrolling surface, find a position where the player can see the evidence and operate the control **at once**. For a fixed usable height `H` and document ranges `[aᵢ,bᵢ]` that must stay visible, the top of the viewport must be at least `max(bᵢ) − H` and at most `min(aᵢ)`. Intersect that interval with the allowed scroll range. Include space for a focus outline, a finger and the on-screen keyboard where relevant. Recompute after sticky bars move or the viewport changes.
+
+Try both orientations, larger type and at least one intermediate size. Start the action and check the next label under a resting thumb. Move the command next to the evidence if the interval is empty. Keep instructions and keyboard order intelligible when reflowing the controls. Check a real device before claiming the result feels good. [Glasshouse layout test](https://github.com/dlcksghl159/realism-lab/blob/main/tests/glass-layout.mjs) · [Resize text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) · [Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
+
 ### Compare two layouts with local screenshots
 
 Open [HUD Check](../scripts/hud.html) in a browser, including offline. The language selector keeps the current measurements. Compare A and B on the landing and then on the wing. The same bar occupies both frames in each layout. The example uses the game's CSS measurements, with a diagram of the control on a clean capture.

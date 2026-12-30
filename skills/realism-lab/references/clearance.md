@@ -13,6 +13,14 @@ A glove should hold a lever and miss its guard. A visor should turn past the che
 
 For two [hands sharing a handle](animation.md#pass-a-handle-between-two-characters), include poses before and after the overlap. A feasible grip at each instant can require one hand to slide across the handle.
 
+## Turn through an opening
+
+Find one command that clips a post and another that almost does. Keep the center path and vary only the start of rotation. At each instant intersect the object's **current edges** with the opening plane. Measure only those intersections against the posts, then repeat across the wall thickness. Also track initial overlap. A wide silhouette can be outside the wall when it reaches maximum width.
+
+Try [Glasshouse offline](../scripts/glass.html) in **Clearance**. At 37 and 38 ticks of lead the full paths disagree. An outer box rejects both. The sample grid through zero accepts both. Slide the observation grid half a step without changing the motion. For a disputed tick, draw what the engine actually swept. Inspect orientation, rounding, margins and both ends of the query's safe and unsafe interval.
+
+A finite set of clear slices can miss contact. For a proof use a continuous test or bound how far any point can travel between observations. Preserve the real collision response in a separate run. [Derivation and working casts](https://github.com/dlcksghl159/realism-lab/tree/main/studies/threshold/).
+
 ## Sample surfaces in Blender
 
 Use the optional `scripts/clearance.py` from a separate **background** Blender process. Tested in Blender 4.5.11. No Python package installation. Use trusted local assets. The following commands run from the skill folder. Choose your own names and clip range. The asset path loads the importer’s active animation, with 60 frames per second unless you set `--fps`. Confirm the action before drawing conclusions. A single-clip export is convenient.

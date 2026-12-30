@@ -1,0 +1,22 @@
+# Can I see the order before I have to turn?
+
+The [parcel](sources/) clears a centered opening on a straight run. There is also a turn that finishes in time for delivery. Consider a station that needs the load in the chosen orientation **by** the crossing. The carrier travels straight at one unit per second, keeps moving and has one button to start a fixed one-second turn. A late turn after crossing is outside this brief. Use a second, more permissive rule as a control.
+
+**How we chose the question.** A Korean video lead raised the scale of a game doorway. A Japanese [production report](https://game.watch.impress.co.jp/docs/20060902/saru.htm) suggested making the camera a second object that must fit. The [Godot spring arm guide](https://docs.godotengine.org/en/4.6/tutorials/3d/spring_arm.html) distinguishes a camera pyramid from a ray. [Haigh-Hutchinson](https://media.gdcvault.com/gdc05/slides/GD_Haigh-Hutchinson_FundamentalsReal-TimeCameraDesign2.pdf) separates clipping from losing the player. [Burelli and Yannakakis](https://researcher.itu.dk/ws/files/32341278/Burelli_Yannakakis_2010_Global_Search_for_Occlusion_Minimisation_in_Virtual_Camera_Control.pdf) ask how to recover visibility of objects of interest. Keep the view of the cargo. Put the information needed for the next action in a different place.
+
+## Record before running the sweep
+
+These fixtures are constructed. We chose the opening and load using the earlier turn result. We sketched sight lines to make a centered and an offset camera disagree. This is a test of the explanation. The proportions of failures will have no population meaning.
+
+- Use game units. The load center moves in +z from −2.5 to +3.0. Its z coordinate equals time relative to crossing. The posts fill |x| ≥ 0.62 in the z = 0 plane. A lintel closes the opening above y = 2.2. Floor at y = 0. The cargo lies below y = 1.4.
+- Track from z = t − 2.6 at y = 1.4, level, looking in +z. Try x = 0, ±0.35, ±0.55. Use a 16:9 frame, horizontal fields of view 48° and 72°, near distances 0.10, 0.25 and 0.45. No pitch, look-at correction, lag or camera shake.
+- Put square signs of side 0.18 parallel to the wall at (±1.52, 1.70, 3.2). The requested operation is printed **on** the sign. A missing sign supplies no information. The left and right trials can each carry either order. Independently test a central repeater with the same dimensions and depth at x = 0.
+- First ask whether a point following the camera path clears the doorway. Then check the rectangular near plane as it crosses. This describes a particular geometric risk, without modeling an engine’s entire collision response. Record the intrusion for each edge.
+- For each sign record times when its center and when its full extent have a clear line through the opening and fit the frame. At a post boundary, touching blocks. Include tangency to the frame. Split loss to framing, blockage by the wall and overlap. Check both ends of the shot. Record the whole intervals, including those that start late or close early.
+- Require a completed turn by t = 0. The last admissible start is −1. Also score the limiting start for a turn merely **under way** by t = 0 that continues without hitting either post. Use the exact thin-wall result from the [derivation](sources/turn.md). Report remaining time to each deadline from first full visibility. Keep negative values. Do not assign a reaction time or a required number of pixels.
+- Inspect pairs with the same center clearance but different side or timing. Check whether adding field of view or reducing near distance fixes all three problems. Predict that shifting the camera can help one side at a cost to the other, that near distance can change the clearance verdict alone, and that moving just the information changes the timing.
+- Cross-check with an independent implementation. Hold the lens and the signs still while taking a second approach with a 4:3 frame at **constant vertical** field of view. Reserve that check until the main table and the proposed remedy are fixed.
+
+## What stays open
+
+A clear sign can be unrecognizable. A visible center can hide the one stroke that distinguishes commands. Check the actual drawing, scale and input handoff in a playable scene before giving implementation advice. We have no recordings of people responding to these signals. We will label any additional camera paths, task changes or candidate layouts as follow-ups.

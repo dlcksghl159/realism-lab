@@ -33,6 +33,16 @@ The module holds orientation fixed. It translates the pyramid between the eye an
 
 When `blocked` is true, even the shortest pose failed. Choose another anchor and recast. If the depth budget permits, `resolveBoom(spec, boxes, minimumNear, options)` can try a shorter near plane. Use its returned near value in the renderer that same frame. Set a precision floor, check for depth fighting and handle another failure. A previously valid pose can be inside a moving obstacle now. Supply an explicit close or alternate view when no candidate works.
 
+## Read the sign before the turn
+
+Set the last useful **start** of an action, then change the rule to require its **finish**. Mark the interval when a cue fits, clears blockers and still conveys its meaning. An earlier view can buy useful time even if the camera loses the sign by the deadline. Test someone arriving mid-sequence.
+
+1. Mirror the shoulder and the sign's position. Keep the artwork facing the same way. Isolate the part that distinguishes alternatives, such as the tip of a bent arrow. Compare the panel, all strokes and that feature against a matching unobstructed view. Keep an empty reference separate.
+2. Hold the camera still and move just the near plane. If the order appears, check whether the wall got clipped. Repeat at fixed vertical field of view and a narrower aspect, then at the lowest resolution.
+3. Try a centered copy on the same path. Ask for the intended action before the input and record uncertainty. A surviving feature is a reason to try the shot with people. It cannot establish recognition.
+
+Switch **Sightline** between its two frames in [Glasshouse](../scripts/glass.html). [Paired masks](https://github.com/dlcksghl159/realism-lab/tree/main/studies/threshold/ink/) show how a more exposed stroke can lose every pixel of the tip.
+
 ## Recover without crossing the limit
 
 1. Update the target after movement. Build the desired view including look input, offsets and shake. Remove player collisions and use the current transforms of moving blockers.

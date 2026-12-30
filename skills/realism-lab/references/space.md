@@ -18,6 +18,16 @@ If contact breaks only at distance, inspect [the actual geometry tiers](geometry
 
 [Moving cast shadows](https://kerstenlab.psych.umn.edu/demos/shadows/) can change the apparent trajectory of an object. Work on [shape, shadow and contact in XR](https://arxiv.org/abs/2201.01889) gives a reason to retest across displays. Neither supplies a universal gameplay tolerance.
 
+## Roll a tread without sliding
+
+Paint a spot on a lug. Drive slowly past a straight edge, stop at the change of support, then reverse. Track the lowest point and the **same material spot** in world space. A stationary contact can hand off to a different spot. Sum absolute horizontal travel during each contact as well as signed drift over a full revolution. On [one cart](https://github.com/dlcksghl159/realism-lab/tree/main/studies/rolling/) matching the perimeter eliminated net drift while total sliding grew.
+
+- For a smooth tire of radius `r` use angle `distance / r` with the sign of the local axis. Decide whether visible tread is detail or a load-bearing surface.
+- For a rigid polygon on a level floor, roll about one support vertex until the next edge lies flat. The center follows an arc about that fixed vertex. At horizontal offset `x` from the pivot and vertex radius `R` the height is `sqrt(R² − x²)`. Switch pivots at the flat edge. Keep translation, rotation and height on the same clock.
+- Build [`rolling(points)`](../scripts/rolling.mjs) once from local `[y, z]` pairs relative to the axle, Y up, axle strictly inside the convex hull. For travel `s` toward −Z read `const {height, rotation} = wheel.at(s)`. Use the **absolute** angle about +X in radians. Reverse by decreasing `s`. Test adjoining wheels with different phases before applying a single axle height to a chassis.
+
+Hard pivot changes can jolt a load. A soft tire, suspension, driven slip, curve or uneven road needs its own model. Check projected movement at the closest shot before adding complexity.
+
 ## Check attached detail
 
 If a printed word appears twice under side light, find out whether the second outline is geometry, an actual shadow, a stale texture or a history trail. Move the light in a stationary frame and inspect the depth and object IDs. Keep intentional relief.

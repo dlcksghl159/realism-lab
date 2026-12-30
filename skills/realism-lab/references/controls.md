@@ -56,6 +56,12 @@ Hold two directions. Trigger the label action once. An empty event log is consis
 
 If a candidate **replaces** a key, repeat the working and failing directions. If it adds a **second binding**, check what the two bindings cover together and what else the new key can trigger. Include a route without a simultaneous hold when appropriate. Test on the actual keyboard and layout. The [two switch grids](https://github.com/dlcksghl159/realism-lab/tree/main/studies/unseen/) are counterexamples, with no ranking of physical products. [Practice card](https://github.com/dlcksghl159/realism-lab/blob/main/studies/unseen/practice.md).
 
+## When a button changes jobs
+
+Hold a control through the transition from **act** to **next**. Test pointer, keyboard with and without focus on the button, a canceled pointer, and activation without a pointer. Give the current action an identity. Carry it from press through release and invalidate a pending activation if the owner or the action changed. Ignore repeat for a one-shot command. A user who returns from pause should know whether their next press resumes or commits.
+
+Write down the edge used by each route. Map the timestamp to the game clock at the last resume or speed change, before rounding for display. Keep the old segments for delayed events if that matters. Compare a press just before, on and after the threshold under different paint schedules. [Glasshouse timing tests](https://github.com/dlcksghl159/realism-lab/blob/main/studies/threshold/clock.md) separate the input edge, frame and completion deadline.
+
 ## Carry a short press to a fixed tick
 
 Queue each press edge. Maintain held state separately. Use active milliseconds on one monotonic timeline for events and advances. An edge between ticks goes to the next boundary. Its step runs when enough time has elapsed to finish that tick. Repeating a sampled state across multiple catch-up ticks can invent or lose actions.

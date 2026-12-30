@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="820" viewBox="0 0 960 820" role="img" aria-labelledby="title desc">
+  <title id="title">Two different turns through the same doorway</title>
+  <desc id="desc">Top views of a parcel moving upward. In B its left corner crosses the jamb before its center reaches the door. In C the box around the parcel reaches both jambs, but only a short part of the parcel reaches the opening. From zero to one second of turn lead, the center test reports hits up to 0.0064 seconds and the box up to 0.6618. The continuous limit is 0.3147 seconds.</desc>
+  <defs>
+    <pattern id="stripe" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#ae3d25"/>
+      <path d="M-2 2L2-2M0 9L9 0M7 11L11 7" stroke="#cb6348" stroke-width="2" fill="none"/>
+    </pattern>
+    <g id="door">
+      <path d="M-190 0H-140.12M140.12 0H190" stroke="#193749" stroke-width="7"/>
+      <path d="M-140.12 -11V11M140.12 -11V11" stroke="#193749" stroke-width="3"/>
+      <path d="M-140.12 0H140.12" stroke="#526e7b" stroke-width="1.5" stroke-dasharray="4 5"/>
+    </g>
+    <g id="forward">
+      <path d="M0 48V4M-6 11L0 3L6 11" fill="none" stroke="#365762" stroke-width="2"/>
+      <text x="0" y="69" text-anchor="middle" class="small">+z</text>
+    </g>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #193749; font-size: 18px }
+      .title { font-family: Georgia, serif; font-size: 34px; font-weight: bold }
+      .head { font-size: 23px; font-weight: bold }
+      .muted { fill: #425d69 }
+      .small { font-size: 16px; fill: #425d69 }
+      .measure { font-size: 19px; font-weight: bold }
+      .amount { font-family: Consolas, monospace; font-size: 18px }
+      .loss { fill: #a5321c }
+      .clear { fill: #00645b }
+      .badge { fill: white; text-anchor: middle; font-weight: bold }
+      .parcel { fill: #bcdde8; stroke: #325e79; stroke-width: 0.009; stroke-linejoin: round }
+      .note { font-size: 17px; font-weight: bold }
+    </style>
+  </defs>
+
+  <rect width="960" height="820" fill="#f2f1ea"/>
+  <text x="34" y="46" class="title">Which part reaches the wall?</text>
+  <text x="36" y="78" class="muted">Top view   /   The parcel moves up. The opening runs from x = −0.6200 to +0.6200.</text>
+
+  <rect x="26" y="101" width="442" height="437" rx="9" fill="#fffefa"/>
+  <rect x="492" y="101" width="442" height="437" rx="9" fill="#fffefa"/>
+  <circle cx="66" cy="136" r="16" fill="#193749"/>
+  <text x="66" y="142" class="badge">B</text>
+  <text x="94" y="143" class="head">A corner catches</text>
+  <text x="51" y="174" class="muted">Lead 0.252 s    /    Shown at −0.100 s</text>
+  <circle cx="532" cy="136" r="16" fill="#193749"/>
+  <text x="532" y="142" class="badge">C</text>
+  <text x="560" y="143" class="head">The parcel slips through</text>
+  <text x="517" y="174" class="muted">Lead 0.350 s    /    Shown at −0.350 s</text>
+
+  <g transform="translate(250 278)">
+    <g transform="scale(226 -226)">
+      <polygon id="pose-B" class="parcel" points="-0.62449980,0.00000000 0.43959984,-0.55469988 0.62449980,-0.20000000 -0.43959984,0.35469988"/>
+      <circle cx="0" cy="-0.1" r="0.019" fill="#325e79"/>
+    </g>
+    <use xlink:href="#door"/>
+    <g transform="scale(226 -226)">
+      <line id="cut-B" x1="-0.62449980" x2="0.24083300" stroke="#b43a20" stroke-width="0.022"/>
+    </g>
+    <circle cx="-141.137" cy="0" r="8" fill="#fffefa" stroke="#b43a20" stroke-width="3"/>
+    <circle cx="-141.137" cy="0" r="3" fill="#b43a20"/>
+  </g>
+  <use xlink:href="#forward" x="426" y="315"/>
+  <path d="M79 225L105 268" stroke="#a5321c" stroke-width="1.6"/>
+  <text x="51" y="216" class="note loss">−0.6245</text>
+
+  <g transform="translate(710 278)">
+    <g transform="scale(226 -226)">
+      <polygon id="pose-C" class="parcel" points="-0.63245553,-0.35000000 0.50596443,-0.72947332 0.63245553,-0.35000000 -0.50596443,0.02947332"/>
+      <circle cx="0" cy="-0.35" r="0.019" fill="#325e79"/>
+      <rect x="-0.63245553" y="-0.72947332" width="1.26491106" height="0.75894664" fill="none" stroke="#a5321c" stroke-width="0.008" stroke-dasharray=".021 .018"/>
+    </g>
+    <use xlink:href="#door"/>
+    <g transform="scale(226 -226)">
+      <line id="cut-C" x1="-0.51578887" x2="-0.41754447" stroke="#00645b" stroke-width="0.026"/>
+    </g>
+    <path d="M-105 -6L-86 -46H-65" stroke="#00645b" stroke-width="1.7" fill="none"/>
+    <text x="-57" y="-41" class="note clear">Only this tip</text>
+  </g>
+  <use xlink:href="#forward" x="892" y="315"/>
+  <text x="587" y="423" class="note loss">Outer box</text>
+
+  <path d="M50 457H444M516 457H910" stroke="#bfcece"/>
+  <text x="51" y="485" class="muted">At the wall</text>
+  <text x="444" y="485" class="amount loss" text-anchor="end">−0.6245 to +0.2408</text>
+  <text x="517" y="485" class="muted">At the wall</text>
+  <text x="910" y="485" class="amount clear" text-anchor="end">−0.5158 to −0.4175</text>
+  <text x="51" y="518" class="note">Smallest gap on trip</text>
+  <text x="444" y="518" class="amount loss" text-anchor="end">−0.00450</text>
+  <text x="517" y="518" class="note">Smallest gap on trip</text>
+  <text x="910" y="518" class="amount clear" text-anchor="end">+0.00296</text>
+
+  <text x="36" y="581" class="head">Which turns count as a hit?</text>
+  <text x="36" y="611" class="muted">The striped range ends at the last blocked lead. All times are in seconds.</text>
+  <g transform="translate(0 658)">
+    <text x="38" y="7" class="measure">Center pose only</text>
+    <rect x="262" y="-10" width="560" height="20" fill="#e1e7e5"/>
+    <rect id="bar-center" x="262" y="-10" width="3.58507" height="20" fill="url(#stripe)"/>
+    <text x="926" y="7" text-anchor="end" class="amount">0.0064</text>
+  </g>
+  <g transform="translate(0 702)">
+    <text x="38" y="7" class="measure">Continuous turn</text>
+    <rect x="262" y="-10" width="560" height="20" fill="#e1e7e5"/>
+    <rect id="bar-sweep" x="262" y="-10" width="176.24951" height="20" fill="url(#stripe)"/>
+    <text x="926" y="7" text-anchor="end" class="amount">0.3147</text>
+  </g>
+  <g transform="translate(0 746)">
+    <text x="38" y="7" class="measure">Whole outer box</text>
+    <rect x="262" y="-10" width="560" height="20" fill="#e1e7e5"/>
+    <rect id="bar-box" x="262" y="-10" width="370.58072" height="20" fill="url(#stripe)"/>
+    <text x="926" y="7" text-anchor="end" class="amount">0.6618</text>
+  </g>
+  <g fill="none" stroke="#193749" stroke-width="1.4" stroke-dasharray="4 3">
+    <path d="M402.9094 641V762M458 641V762"/>
+  </g>
+  <text x="402.9094" y="638" text-anchor="middle" font-weight="bold">B</text>
+  <text x="458" y="638" text-anchor="middle" font-weight="bold">C</text>
+  <path d="M262 770H822M262 770v6M402 770v6M542 770v6M682 770v6M822 770v6" stroke="#526e7b" fill="none"/>
+  <g text-anchor="middle">
+    <text x="262" y="799" class="small">0</text>
+    <text x="402" y="799" class="small">0.25</text>
+    <text x="542" y="799" class="small">0.50</text>
+    <text x="682" y="799" class="small">0.75</text>
+    <text x="822" y="799" class="small">1.00</text>
+  </g>
+  <text x="38" y="799" class="muted">Earlier by</text>
+</svg>

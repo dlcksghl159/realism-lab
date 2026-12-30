@@ -59,6 +59,12 @@ The [calibration and game captures](https://github.com/dlcksghl159/realism-lab/b
 
 [Production placement system](https://www.guerrilla-games.com/read/gpu-based-procedural-placement-in-horizon-zero-dawn), [TRAIL interaction research](https://link.springer.com/article/10.1007/s00371-024-03506-z) and [a Korean billboard example](https://www.youtube.com/watch?v=DXsKd52lomQ&t=40s) motivate different scales of this test. Their runtime assumptions differ.
 
+## Check neighboring levels of detail
+
+Pin one leaf to a fruit by object IDs and keep the same plant seed. Rotate the leaf through both extremes of a gust. Register the root, the tip and a midrib point before each swap. Reject pairs with disjoint boxes. For plausible crossings test the actual triangles. A chord can miss the bulge or cut through empty air. Check containment separately for closed parts. Compare pair identities as well as totals.
+
+If parts can change detail independently, try all four near and far pairings and any simultaneous fade. Check the transition both ways. In a [citrus tree test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/citrus/) three pairs cut only with a coarse blade against fine fruit. Try switching a whole cluster together. Then watch another branch in motion, at game size, before paying to keep extra triangles.
+
 ## Put a marker on a moving crest
 
 For one wave along X, let `k = 2π / wavelength`, `θ = k p − ω t + phase` and use `x = p − (s/k) sin θ`, `y = A cos θ`. A vertex tagged `p` moves sideways. A fixed post at `x` needs the inverse. Start at `p = x` and repeat `p = x + (s/k) sin θ(p)` with `|s| < 1`. For residual `r = p − (s/k) sin θ(p) − x`, a height error bound is `|A k r| / (1 − |s|)`. Stop against the required precision with an iteration cap and a bracketed fallback. Match phase time, displacement and the mesh diagonal. On a coarse mesh query the drawn triangle for visual contact. Keep the simulation’s support model explicit. [Test a post and crossing waves](https://github.com/dlcksghl159/realism-lab/tree/main/studies/ripples/).

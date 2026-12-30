@@ -70,6 +70,8 @@
     "test:actors": "node tests/exposure.mjs && node studies/watch/notice.mjs && node studies/watch/notice.mjs --edges && node tests/track.mjs && python -S studies/watch/memory.py && python -S studies/watch/ports.py",
     "build:stick": "node web/build-stick.mjs",
     "test:stick": "node web/build-stick.mjs --check && node tests/stick-data.mjs && node tests/stick.mjs",
+    "build:glass": "node web/build-glass.mjs",
+    "test:glass": "node web/build-glass.mjs --check && node tests/glass-motion.mjs && node tests/glass-session.mjs && node tests/rolling.mjs && node studies/citrus/check.mjs && node tests/glass.mjs && node tests/glass-layout.mjs",
     "build:pen": "node web/build-pen.mjs",
     "test:pen": "node web/build-pen.mjs --check && node tests/pen-math.mjs && node tests/pen.mjs",
     "build:quay": "node web/build-quay.mjs",
