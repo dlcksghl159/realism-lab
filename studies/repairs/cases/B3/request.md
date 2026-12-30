@@ -1,0 +1,7 @@
+# Keep the skiff's wake evenly spaced
+
+The skiff drops little arrow-shaped flecks on the water. Slow passes look right when each update moves exactly one gap. On a boost the flecks thin out, and after a long frame the newest part of the wake looks too bright. Replay can group several physics moves into one render update.
+
+Please fix the wake in `game.mjs`. Starting one gap from launch, drop a fleck every gap of actual travel along the supplied path. Keep the leftover distance through corners, pauses and update boundaries. A fleck points along the move that reached it, including one landing exactly at a corner. It stays at that location and starts fading at the instant of crossing. Motion along each move is uniform in time.
+
+A cut is an instant relocation. Start a fresh run from the destination, with the first new fleck one full gap away. Leave previous flecks to finish fading where they are. Preserve the straight-line fade, draw order and public API. Any internal representation and ordinary floating-point rounding are fine. Treat 50 m as exactly 500 gaps at a 0.1 m spacing, even after several return journeys. A crossing within 1e-10 gaps of an endpoint can count at that endpoint. Drop a mark at exact expiry, even if arithmetic leaves a tiny positive opacity. No observation is closer than 0.00001 ms to expiry unless it lands exactly on it. Don't change how the skiff moves or how often the renderer runs.
