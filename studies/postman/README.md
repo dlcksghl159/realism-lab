@@ -200,4 +200,12 @@ node studies/postman/browser.mjs
 
 Checked in Chromium 145 with Playwright 1.58.2. The test samples number pixels, checks all four directions, tries a held key, reset and undo, exercises 24 replay settings, and checks touch and layout at six viewport sizes with 100% and 200% root text. Among 24 within-direction pairs of isolated pose drawings, the smallest silhouette difference was 44 art pixels. This distinguishes the drawings. It says little about what a player can read in motion. The browser checks include emulated touch and one walk on browser time. Physical phones, display timing, assistive technology and player performance remain untested.
 
+### Change languages during a step
+
+Open the [Korean edition](https://dlcksghl159.github.io/realism-lab/postman/?lang=ko), take a step and switch languages. The receipt should still name the same square and amount. Change views to review the step. The controls should keep your choices and the clock should stay put while paused.
+
+The [language test](../../tests/postman-language.mjs) holds the third pose. In Chromium, Firefox and WebKit the canvas pixels matched throughout all nine language selections within each browser. The game also kept the same landing, label positions, refund and replay cursor. We checked two views, seven widths and two root text sizes in nine languages, 252 layouts per browser. This checks state and fit. Fluent readers can still find ambiguous language.
+
+Run `node tests/postman-language.mjs` with the local site on port 4178. Use `LAB_URL` to change the site and `LAB_ENGINE` to select another browser.
+
 Original code is under [MIT](../../LICENSE). Original study text, illustration and game art are by Realism Lab under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

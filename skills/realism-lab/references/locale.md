@@ -54,6 +54,8 @@ Try a photo or another action that finishes in the background. Hold its completi
 
 Keep the decision under a stable ID. Resolve it for the current language on display. For a document or image the user is already exporting, freeze the language and data together when export starts. Reopen an old record and confirm that switching languages leaves its original data intact. Test a pointer selection followed by the next keyboard shortcut as well as an all-keyboard return to the opener.
 
+Store the event and its values separately from the sentence. During [one courier step](https://github.com/dlcksghl159/realism-lab/tree/main/studies/postman/#change-languages-during-a-step), switch languages before landing, after the refund and while paused in replay. Check the exact tile and amount, how many refunds occurred, the current animation and whether arrow keys still belong to the open language selector.
+
 [Compare a moving target against the final labels](hud.md#check-the-shot-under-the-controls). The [Reedlight journal experiment](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reed/field#keep-the-photo-when-the-words-change) includes a delayed photo, switched export and older records.
 
 ### When Enter chooses a word

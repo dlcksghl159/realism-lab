@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f0dc">
 <title>Thimble Post</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle fill='%23a33622' cx='20' cy='20' r='19'/%3E%3Cpath fill='%23fff4cd' d='M7 12h26v16H7z'/%3E%3Cpath fill='none' stroke='%23a33622' stroke-width='2' d='m7 12 13 10 13-10'/%3E%3C/svg%3E">
 <!-- Thimble Post · Realism Lab. Code MIT. Original writing and artwork CC BY 4.0. -->
 <style>
 :root {
@@ -237,6 +238,11 @@ h2 { font: bold clamp(1.53rem,2.3vw,2rem)/1.16 var(--serif); letter-spacing:-.02
 @media (prefers-reduced-motion: reduce) {
   button:active:not(:disabled) { transform:none }
 }
+#language { font-size:.91rem; padding:.45rem .56rem; max-width:100%; font-weight:500; }
+.brand, h1, nav button { min-width:0; max-width:100%; }
+html:lang(ko) { word-break:keep-all; }
+@container (width < 39rem) { nav { flex:1 1 100%; } #language { margin-left:auto; } }
+@container (width < 25rem) { #language { margin-left:0; } }
 </style>
 </head>
 <body>
@@ -269,6 +275,7 @@ h2 { font: bold clamp(1.53rem,2.3vw,2rem)/1.16 var(--serif); letter-spacing:-.02
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10H13M10 7V13"/></svg>
         <span data-copy="study"></span>
       </button>
+      <select id="language" data-label="language"></select>
     </nav>
   </header>
   <div class="layout">
@@ -404,7 +411,7 @@ h2 { font: bold clamp(1.53rem,2.3vw,2rem)/1.16 var(--serif); letter-spacing:-.02
     "watch": "Play at ½ speed",
     "pause": "Pause",
     "next": "Next cue",
-    "summary": "Land {land}\u00a0ms · Refund {pay}\u00a0ms",
+    "summary": "Land {land} ms · Refund {pay} ms",
     "gapNote": "The picture holds from 117 to 433 ms. Try keeping the deadline.",
     "normalNote": "With no gap, all four poses fit. Add the gap to test the same step.",
     "elapsedNote": "The bird lands on time. The gap swallows both middle poses.",
@@ -413,7 +420,561 @@ h2 { font: bold clamp(1.53rem,2.3vw,2rem)/1.16 var(--serif); letter-spacing:-.02
     "fadeNote": "Each number starts in the right place and loses its rise.",
     "staleNote": "The refund uses the first slot again. Its old location puts it over the left bobbin.",
     "testMap": "Simulated 60 Hz. Current pose {pose}. Pose zero means standing. {totals}. Numbers now visible {labels}.",
-    "label": "{amount} at {x}, {y}"
+    "label": "{amount} at {x}, {y}",
+    "language": "Language",
+    "native": "English"
+  },
+  "ko": {
+    "title": "골무 우체국",
+    "views": "화면 선택",
+    "route": "배달하기",
+    "study": "한 걸음 분석",
+    "board": "조각보 위를 걷는 우편배달부 까치",
+    "thread": "실",
+    "letters": "편지",
+    "steps": "걸음",
+    "goal": "편지 네 통을 모두 모아 봐.",
+    "rules": "한 칸에 실 3개가 들어. 처음 편지를 주우면 5개, 빈칸에 닿으면 1개를 돌려받아.",
+    "how": "화살표나 바로 옆 칸을 눌러 봐.",
+    "waiting": "이번 걸음을 마칠 때까지 기다려 줘.",
+    "edge": "조각보 끝이야. 다른 쪽으로 가 보자.",
+    "adjacent": "한 칸만 움직일 수 있어.",
+    "arrived": "{tile} 도착 · 실 3개를 쓰고 {refund}개를 돌려받았어.",
+    "advance": "{tile} 칸으로 가는 중이야.",
+    "rewound": "{tile} 칸으로 돌아왔어.",
+    "out": "실이 부족해.",
+    "empty": "한 걸음에 실 3개가 필요해. 무르거나 처음부터 해 봐.",
+    "won": "편지 네 통을 다 모았어!",
+    "perfect": "열한 걸음. 가장 짧은 길을 찾았어.",
+    "again": "{n}걸음에 도착했어. 열한 걸음으로 줄여 볼까?",
+    "result": "{n}걸음 · 남은 실 {left}개",
+    "move": "한 칸 이동",
+    "up": "위",
+    "left": "왼쪽",
+    "down": "아래",
+    "right": "오른쪽",
+    "undo": "한 수 무르기",
+    "reset": "처음부터",
+    "still": "걷는 동작 건너뛰기",
+    "ready": "한 번 눌러 네 동작",
+    "start": "걸을 때 발을 봐.",
+    "poses": "네 동작 중 {n}개 표시",
+    "walk": "{from} → {to} · 32픽셀",
+    "skip": "걷는 동작 생략",
+    "map": "가로 A부터 E까지 다섯 칸, 위에서부터 세 줄. 까치는 {tile}에 있어. 편지 위치 {mail}. 남은 실 {stock}개.",
+    "none": "없음",
+    "test": "한 걸음씩 살펴보자.",
+    "demo": "양쪽 실패에서 동시에 실이 빠져. 까치가 돌려받은 실의 양을 표시할 때는 왼쪽 숫자가 쓰던 자리를 재사용해. 배달 경로는 그대로야.",
+    "pace": "화면이 끊긴 뒤",
+    "turn": "네 동작 모두 보여 주기",
+    "elapsed": "도착 시각 지키기",
+    "courier": "까치만 늦추기",
+    "motion": "떠오르는 숫자",
+    "local": "각자 제자리에서",
+    "shared": "한곳에서 함께",
+    "fade": "제자리에서 사라지기",
+    "stale": "이전 위치 그대로",
+    "gap": "60Hz에서 18프레임 생략",
+    "time": "재생 시각",
+    "ms": "{n}ms",
+    "watch": "절반 속도로 재생",
+    "pause": "일시 정지",
+    "next": "다음 변화",
+    "summary": "도착 {land}ms · 실 회수 {pay}ms",
+    "gapNote": "117~433ms 동안 화면이 멈춰. 도착 시각을 지키면 어떻게 되는지 봐.",
+    "normalNote": "화면이 끊기지 않으면 네 동작이 다 보여. 18프레임을 빼고 같은 걸음을 살펴봐.",
+    "elapsedNote": "까치는 제때 도착하지만 중간 두 동작이 사라져.",
+    "courierNote": "까치가 도착하기 200ms 전에 실이 돌아와. 벌써 다음 칸으로 움직일 수 있게 될지도 몰라.",
+    "sharedNote": "두 숫자가 모두 왼쪽 실패에서 떠올라 서로 겹쳐.",
+    "fadeNote": "숫자가 제자리에 뜨지만 위로 움직이지 않아.",
+    "staleNote": "돌려받은 양을 그릴 때 이전 위치까지 재사용해서 숫자가 왼쪽 실패 위에 떠.",
+    "testMap": "60Hz 모의 재생. 현재 동작은 {pose}번. 0번은 선 자세. {totals}. 보이는 숫자는 {labels}.",
+    "label": "{x}, {y} 위치에 {amount}",
+    "language": "언어",
+    "native": "한국어"
+  },
+  "ja": {
+    "title": "ゆびぬき郵便局",
+    "views": "画面を選ぶ",
+    "route": "配達する",
+    "study": "一歩を調べる",
+    "board": "パッチワークの上を歩く郵便屋のカササギ",
+    "thread": "糸",
+    "letters": "手紙",
+    "steps": "歩数",
+    "goal": "手紙を4通集めよう。",
+    "rules": "一歩に糸を3本使う。新しい手紙を拾うと5本、何もないマスなら1本戻るよ。",
+    "how": "矢印か隣のマスを押してね。",
+    "waiting": "一歩進み終わるまで待ってね。",
+    "edge": "そこは布の端だよ。向きを変えてみよう。",
+    "adjacent": "すぐ隣のマスを選んでね。",
+    "arrived": "{tile}に到着 · 糸を3本使い、{refund}本戻った。",
+    "advance": "{tile}に移動中。",
+    "rewound": "{tile}に戻った。",
+    "out": "糸が足りないよ。",
+    "empty": "一歩進むには糸が3本必要だよ。一手戻すか、最初から始めよう。",
+    "won": "4通そろったよ！",
+    "perfect": "11歩。いちばん短い道を見つけたね。",
+    "again": "{n}歩で到着。11歩で行ける道も探してみよう。",
+    "result": "{n}歩 · 残りの糸は{left}本",
+    "move": "1マス進む",
+    "up": "上",
+    "left": "左",
+    "down": "下",
+    "right": "右",
+    "undo": "一手戻す",
+    "reset": "最初から",
+    "still": "歩く動きを省く",
+    "ready": "一押しで4つのポーズ",
+    "start": "歩くときの足元を見てみよう。",
+    "poses": "4ポーズ中{n}ポーズ表示",
+    "walk": "{from}から{to}へ · 32ピクセル",
+    "skip": "歩く動きを省略",
+    "map": "横はAからEの5列、縦は上から3行。カササギの位置は{tile}。手紙の位置は{mail}。糸は残り{stock}本。",
+    "none": "なし",
+    "test": "一歩を追ってみよう。",
+    "demo": "両端の糸巻きから同時に糸が減る。戻った本数を示す数字は左の数字の表示枠を再利用するよ。配達はそのまま続けられるよ。",
+    "pace": "表示が遅れたら",
+    "turn": "全ポーズを待つ",
+    "elapsed": "到着時刻を守る",
+    "courier": "鳥だけ遅らせる",
+    "motion": "浮かぶ数字",
+    "local": "各位置から上へ",
+    "shared": "同じ位置から上へ",
+    "fade": "その場で消す",
+    "stale": "前の位置を使う",
+    "gap": "60Hzで18フレーム省く",
+    "time": "再生時刻",
+    "ms": "{n}ミリ秒",
+    "watch": "半分の速さで再生",
+    "pause": "一時停止",
+    "next": "次の変化",
+    "summary": "到着 {land}ミリ秒 · 糸が戻る {pay}ミリ秒",
+    "gapNote": "117〜433ミリ秒の間は画面が止まる。到着時刻を守る設定を試そう。",
+    "normalNote": "遅れがなければ4ポーズとも見える。フレームを省いて同じ一歩を確かめよう。",
+    "elapsedNote": "鳥は予定どおり着くけど、途中の2ポーズが抜けるよ。",
+    "courierNote": "鳥の到着より200ミリ秒早く糸が戻る。次の入力も早く通ってしまうかもしれない。",
+    "sharedNote": "どちらの数字も左の糸巻きから上がるので重なるよ。",
+    "fadeNote": "数字は正しい場所に出るけど上がらないよ。",
+    "staleNote": "糸が戻るときに最初の表示枠を再利用し、位置も残ってしまう。数字は左の糸巻きの上に出るよ。",
+    "testMap": "60Hzで再現。現在はポーズ{pose}。0は直立。{totals}。表示中の数字は{labels}。",
+    "label": "座標{x}、{y}に{amount}",
+    "language": "言語",
+    "native": "日本語"
+  },
+  "zh-Hans": {
+    "title": "顶针邮局",
+    "views": "选择视图",
+    "route": "去送信",
+    "study": "细看一步",
+    "board": "拼布上有一只送信的喜鹊",
+    "thread": "线",
+    "letters": "信件",
+    "steps": "步数",
+    "goal": "收集全部四封信。",
+    "rules": "每走一格消耗 3 根线。捡到新信会返还 5 根，走到空格则返还 1 根。",
+    "how": "点箭头或相邻的格子。",
+    "waiting": "先等喜鹊走完这一步。",
+    "edge": "已经到边了，换个方向吧。",
+    "adjacent": "请选择相邻的格子。",
+    "arrived": "到达 {tile} · 用掉 3 根线，返还 {refund} 根。",
+    "advance": "正走向 {tile}。",
+    "rewound": "回到了 {tile}。",
+    "out": "线不够了。",
+    "empty": "下一步需要 3 根线。退一步或重新开始。",
+    "won": "四封信都收齐了！",
+    "perfect": "11 步。你找到了最短路线。",
+    "again": "一共走了 {n} 步。能试着用 11 步走完吗？",
+    "result": "{n} 步 · 剩余 {left} 根线",
+    "move": "移动一格",
+    "up": "上",
+    "left": "左",
+    "down": "下",
+    "right": "右",
+    "undo": "退一步",
+    "reset": "重新开始",
+    "still": "跳过行走动画",
+    "ready": "点一次，四个姿势",
+    "start": "看看喜鹊走路时的脚。",
+    "poses": "已显示 {n} 个姿势，共 4 个",
+    "walk": "{from} 到 {to} · 32 像素",
+    "skip": "已跳过行走动画",
+    "map": "从 A 到 E 共五列，从上到下共三行。喜鹊在 {tile}。信件位置为 {mail}。剩余 {stock} 根线。",
+    "none": "无",
+    "test": "观察完整的一步。",
+    "demo": "两个线轴同时扣线。喜鹊拿回线时，返还数量会用左侧数字用过的显示位置。送信进度会保留。",
+    "pace": "画面卡顿后",
+    "turn": "等四个姿势都显示完",
+    "elapsed": "按时到达",
+    "courier": "只让喜鹊晚到",
+    "motion": "浮动数字",
+    "local": "分别从原处升起",
+    "shared": "从同一处升起",
+    "fade": "在原地淡出",
+    "stale": "沿用上次的位置",
+    "gap": "60 Hz 下跳过 18 帧",
+    "time": "回放时间",
+    "ms": "{n} 毫秒",
+    "watch": "半速播放",
+    "pause": "暂停",
+    "next": "下一个变化",
+    "summary": "到达 {land} 毫秒 · 返还 {pay} 毫秒",
+    "gapNote": "画面从第 117 到 433 毫秒保持不动。试试按时到达。",
+    "normalNote": "没有卡顿时能看到四个姿势。打开跳帧再看一次。",
+    "elapsedNote": "喜鹊按时到达，但中间两个姿势消失了。",
+    "courierNote": "喜鹊到达前 200 毫秒就已返还线，可能让玩家过早开始下一步。",
+    "sharedNote": "两个数字都从左侧线轴升起，轨迹重叠。",
+    "fadeNote": "数字都出现在正确的位置，但不会上升。",
+    "staleNote": "返还数量再次使用第一个数字的显示对象。旧坐标没变，所以出现在左侧线轴上方。",
+    "testMap": "模拟 60 Hz。当前姿势为 {pose}，0 表示站立。{totals}。可见数字为 {labels}。",
+    "label": "{x}、{y} 处显示 {amount}",
+    "language": "语言",
+    "native": "简体中文"
+  },
+  "zh-Hant": {
+    "title": "頂針郵局",
+    "views": "選擇畫面",
+    "route": "去送信",
+    "study": "細看一步",
+    "board": "拼布上有一隻送信的喜鵲",
+    "thread": "線",
+    "letters": "信件",
+    "steps": "步數",
+    "goal": "收集全部四封信。",
+    "rules": "每走一格用掉 3 條線。撿到新信會拿回 5 條，走到空格則拿回 1 條。",
+    "how": "點選箭頭或相鄰的格子。",
+    "waiting": "先等喜鵲走完這一步。",
+    "edge": "已經到邊緣了，換個方向吧。",
+    "adjacent": "請選相鄰的格子。",
+    "arrived": "抵達 {tile} · 用掉 3 條線，拿回 {refund} 條。",
+    "advance": "正走向 {tile}。",
+    "rewound": "回到了 {tile}。",
+    "out": "線不夠了。",
+    "empty": "下一步需要 3 條線。退一步或重新開始。",
+    "won": "四封信都收齊了！",
+    "perfect": "11 步。你找到了最短路線。",
+    "again": "一共走了 {n} 步。能試著用 11 步走完嗎？",
+    "result": "{n} 步 · 剩下 {left} 條線",
+    "move": "移動一格",
+    "up": "上",
+    "left": "左",
+    "down": "下",
+    "right": "右",
+    "undo": "退一步",
+    "reset": "重新開始",
+    "still": "略過走路動畫",
+    "ready": "點一次，四個姿勢",
+    "start": "看看喜鵲走路時的腳。",
+    "poses": "已顯示 {n} 個姿勢，共 4 個",
+    "walk": "{from} 到 {to} · 32 像素",
+    "skip": "已略過走路動畫",
+    "map": "橫向從 A 到 E 共五欄，從上到下共三列。喜鵲在 {tile}。信件位置為 {mail}。剩下 {stock} 條線。",
+    "none": "無",
+    "test": "看看完整的一步。",
+    "demo": "兩個線軸同時扣線。喜鵲拿回線時，數量會顯示在左側數字用過的欄位。送信進度會保留。",
+    "pace": "畫面停頓後",
+    "turn": "等四個姿勢都顯示完",
+    "elapsed": "準時抵達",
+    "courier": "只讓喜鵲晚到",
+    "motion": "浮動數字",
+    "local": "各自從原處升起",
+    "shared": "從同一處升起",
+    "fade": "在原地淡出",
+    "stale": "沿用上次的位置",
+    "gap": "60 Hz 下略過 18 格畫面",
+    "time": "重播時間",
+    "ms": "{n} 毫秒",
+    "watch": "半速播放",
+    "pause": "暫停",
+    "next": "下一個變化",
+    "summary": "抵達 {land} 毫秒 · 拿回線 {pay} 毫秒",
+    "gapNote": "畫面從第 117 到 433 毫秒保持不動。試試準時抵達。",
+    "normalNote": "沒有停頓時能看到四個姿勢。略過部分畫面再看一次。",
+    "elapsedNote": "喜鵲準時抵達，但中間兩個姿勢消失了。",
+    "courierNote": "喜鵲抵達前 200 毫秒就拿回了線，可能讓玩家太早開始下一步。",
+    "sharedNote": "兩個數字都從左側線軸升起，路徑重疊。",
+    "fadeNote": "數字都出現在正確的位置，但不再上升。",
+    "staleNote": "顯示拿回的數量時重用了第一個數字的欄位。舊座標沒變，數字就出現在左側線軸上方。",
+    "testMap": "模擬 60 Hz。當前姿勢為 {pose}，0 表示站立。{totals}。可見數字為 {labels}。",
+    "label": "{x}、{y} 處顯示 {amount}",
+    "language": "語言",
+    "native": "繁體中文"
+  },
+  "es": {
+    "title": "Correo de dedal",
+    "views": "Elegir vista",
+    "route": "Jugar",
+    "study": "Ver un paso",
+    "board": "Una urraca cartero sobre un tablero de retales",
+    "thread": "Hilo",
+    "letters": "Cartas",
+    "steps": "Pasos",
+    "goal": "Recoge las cuatro cartas.",
+    "rules": "Cada paso cuesta 3 hilos. Recuperas 5 al recoger una carta y 1 en una casilla vacía.",
+    "how": "Toca una flecha o una casilla vecina.",
+    "waiting": "Termina este paso primero.",
+    "edge": "Es el borde. Prueba otra dirección.",
+    "adjacent": "Elige una casilla a un paso.",
+    "arrived": "{tile} · Gastaste 3 y recuperaste {refund}.",
+    "advance": "De camino a {tile}.",
+    "rewound": "De vuelta en {tile}.",
+    "out": "No queda hilo suficiente.",
+    "empty": "Necesitas 3 hilos para avanzar. Deshaz un paso o vuelve a empezar.",
+    "won": "¡Las cuatro cartas!",
+    "perfect": "Once pasos. Es la ruta más corta por la tela.",
+    "again": "Lo lograste en {n} pasos. ¿Puedes hacerlo en once?",
+    "result": "{n} pasos · Te quedan {left} hilos",
+    "move": "Mover una casilla",
+    "up": "Arriba",
+    "left": "Izquierda",
+    "down": "Abajo",
+    "right": "Derecha",
+    "undo": "Deshacer",
+    "reset": "Reiniciar",
+    "still": "Omitir animación",
+    "ready": "Un toque, cuatro poses",
+    "start": "Mira las patas al caminar.",
+    "poses": "{n} de 4 poses visibles",
+    "walk": "De {from} a {to} · 32 píxeles",
+    "skip": "Sin animación",
+    "map": "Cinco columnas de A a E y tres filas desde arriba. Urraca en {tile}. Cartas en {mail}. Quedan {stock} hilos.",
+    "none": "ninguna",
+    "test": "Sigue un paso.",
+    "demo": "Los dos carretes descuentan hilo a la vez. Al devolver hilo al ave se reutiliza el espacio de la cifra izquierda. Tu partida sigue intacta.",
+    "pace": "Tras una pausa",
+    "turn": "Esperar a las cuatro poses",
+    "elapsed": "Llegar a tiempo",
+    "courier": "Retrasar solo al ave",
+    "motion": "Cifras flotantes",
+    "local": "Subir desde cada punto",
+    "shared": "Subir desde un solo punto",
+    "fade": "Desvanecerse sin subir",
+    "stale": "Usar la posición anterior",
+    "gap": "Omitir 18 fotogramas a 60 Hz",
+    "time": "Tiempo",
+    "ms": "{n} ms",
+    "watch": "Ver a media velocidad",
+    "pause": "Pausa",
+    "next": "Siguiente señal",
+    "summary": "Llegada {land} ms · Devolución {pay} ms",
+    "gapNote": "La imagen se congela de 117 a 433 ms. Prueba a llegar a tiempo.",
+    "normalNote": "Sin la pausa se ven las cuatro poses. Añade la pausa y compara el mismo paso.",
+    "elapsedNote": "El ave llega a tiempo. Se pierden las dos poses intermedias.",
+    "courierNote": "El hilo vuelve 200 ms antes de que llegue el ave. Se podría avanzar demasiado pronto.",
+    "sharedNote": "Ambas cifras salen del carrete izquierdo y se superponen.",
+    "fadeNote": "Cada cifra aparece en el lugar correcto, pero ya no sube.",
+    "staleNote": "Se reutiliza el primer espacio para la devolución. Con las coordenadas de antes, la cifra sale sobre el carrete izquierdo.",
+    "testMap": "Simulación a 60 Hz. Pose {pose}. La pose cero es de pie. {totals}. Cifras visibles {labels}.",
+    "label": "{amount} en {x}, {y}",
+    "language": "Idioma",
+    "native": "Español"
+  },
+  "pt-BR": {
+    "title": "Correio do dedal",
+    "views": "Escolher tela",
+    "route": "Jogar",
+    "study": "Ver um passo",
+    "board": "Uma pega entrega cartas num tabuleiro de retalhos",
+    "thread": "Linhas",
+    "letters": "Cartas",
+    "steps": "Passos",
+    "goal": "Pegue as quatro cartas.",
+    "rules": "Cada passo custa 3 linhas. Você recupera 5 ao pegar uma carta e 1 numa casa vazia.",
+    "how": "Toque numa seta ou numa casa vizinha.",
+    "waiting": "Espere o passo terminar.",
+    "edge": "Aí é a borda. Tente outra direção.",
+    "adjacent": "Escolha uma casa a um passo de distância.",
+    "arrived": "{tile} · Gastou 3 e recuperou {refund}.",
+    "advance": "A caminho de {tile}.",
+    "rewound": "De volta a {tile}.",
+    "out": "Faltou linha.",
+    "empty": "Você precisa de 3 linhas para avançar. Desfaça um passo ou recomece.",
+    "won": "Pegou as quatro cartas!",
+    "perfect": "Onze passos. É o caminho mais curto pelo tecido.",
+    "again": "Você conseguiu em {n} passos. Que tal tentar em onze?",
+    "result": "{n} passos · Restam {left} linhas",
+    "move": "Andar uma casa",
+    "up": "Acima",
+    "left": "Esquerda",
+    "down": "Abaixo",
+    "right": "Direita",
+    "undo": "Desfazer",
+    "reset": "Recomeçar",
+    "still": "Pular animação",
+    "ready": "Um toque, quatro poses",
+    "start": "Observe os pés da ave ao andar.",
+    "poses": "{n} de 4 poses exibidas",
+    "walk": "De {from} a {to} · 32 pixels",
+    "skip": "Animação pulada",
+    "map": "Cinco colunas de A a E e três fileiras de cima para baixo. Ave em {tile}. Cartas em {mail}. Restam {stock} linhas.",
+    "none": "nenhuma",
+    "test": "Acompanhe um passo.",
+    "demo": "Os dois carretéis descontam linha ao mesmo tempo. A devolução à ave usa o mesmo espaço do número da esquerda. Sua partida fica como estava.",
+    "pace": "Após uma pausa",
+    "turn": "Esperar as quatro poses",
+    "elapsed": "Chegar na hora",
+    "courier": "Atrasar só a ave",
+    "motion": "Números flutuantes",
+    "local": "Subir de cada ponto",
+    "shared": "Subir do mesmo ponto",
+    "fade": "Sumir sem subir",
+    "stale": "Usar a posição anterior",
+    "gap": "Pular 18 quadros a 60 Hz",
+    "time": "Tempo",
+    "ms": "{n} ms",
+    "watch": "Ver à meia velocidade",
+    "pause": "Pausar",
+    "next": "Próximo sinal",
+    "summary": "Chegada {land} ms · Devolução {pay} ms",
+    "gapNote": "A imagem congela de 117 a 433 ms. Experimente chegar na hora.",
+    "normalNote": "Sem a pausa, cabem as quatro poses. Ative a pausa e reveja o passo.",
+    "elapsedNote": "A ave chega na hora. Somem as duas poses do meio.",
+    "courierNote": "A linha volta 200 ms antes da chegada da ave. Talvez já dê para jogar antes da hora.",
+    "sharedNote": "Os dois números sobem do carretel esquerdo e ficam um sobre o outro.",
+    "fadeNote": "Os números aparecem nos lugares certos, mas não sobem.",
+    "staleNote": "A devolução usa o primeiro espaço outra vez. A posição antiga coloca o número sobre o carretel esquerdo.",
+    "testMap": "Simulação a 60 Hz. Pose {pose}. Zero indica repouso. {totals}. Números visíveis {labels}.",
+    "label": "{amount} em {x}, {y}",
+    "language": "Idioma",
+    "native": "Português (Brasil)"
+  },
+  "de": {
+    "title": "Fingerhutpost",
+    "views": "Ansicht wählen",
+    "route": "Spielen",
+    "study": "Schritt prüfen",
+    "board": "Eine Elster bringt Post über einen Flickenteppich",
+    "thread": "Fäden",
+    "letters": "Briefe",
+    "steps": "Schritte",
+    "goal": "Sammle alle vier Briefe ein.",
+    "rules": "Ein Schritt kostet 3 Fäden. Für einen neuen Brief bekommst du 5 zurück, auf einem leeren Feld 1.",
+    "how": "Tipp auf einen Pfeil oder ein Nachbarfeld.",
+    "waiting": "Warte, bis der Schritt zu Ende ist.",
+    "edge": "Hier ist der Rand. Geh in eine andere Richtung.",
+    "adjacent": "Wähle ein direkt benachbartes Feld.",
+    "arrived": "{tile} · 3 verbraucht, {refund} zurückbekommen.",
+    "advance": "Auf dem Weg nach {tile}.",
+    "rewound": "Zurück auf {tile}.",
+    "out": "Zu wenig Faden.",
+    "empty": "Du brauchst 3 Fäden für den nächsten Schritt. Geh zurück oder fang neu an.",
+    "won": "Alle vier Briefe gefunden!",
+    "perfect": "Elf Schritte. Das war der kürzeste Weg über den Stoff.",
+    "again": "Geschafft in {n} Schritten. Findest du einen Weg mit elf?",
+    "result": "{n} Schritte · Fäden übrig {left}",
+    "move": "Ein Feld gehen",
+    "up": "Nach oben",
+    "left": "Nach links",
+    "down": "Nach unten",
+    "right": "Nach rechts",
+    "undo": "Zurück",
+    "reset": "Neustart",
+    "still": "Bewegung überspringen",
+    "ready": "Ein Tipp, vier Posen",
+    "start": "Beobachte beim Gehen die Füße.",
+    "poses": "{n} von 4 Posen gezeigt",
+    "walk": "{from} nach {to} · 32 Pixel",
+    "skip": "Bewegung übersprungen",
+    "map": "Fünf Spalten von A bis E, drei Reihen von oben. Elster auf {tile}. Briefe auf {mail}. Noch {stock} Fäden.",
+    "none": "keine",
+    "test": "Schritt für Schritt",
+    "demo": "Beide Spulen ziehen gleichzeitig Fäden ab. Für die Gutschrift der Elster dient wieder der Platz der linken Zahl. Dein Weg bleibt erhalten.",
+    "pace": "Nach einer Pause",
+    "turn": "Alle vier Posen abwarten",
+    "elapsed": "Pünktlich ankommen",
+    "courier": "Nur die Elster verzögern",
+    "motion": "Schwebende Zahlen",
+    "local": "Am eigenen Ort aufsteigen",
+    "shared": "Am selben Ort aufsteigen",
+    "fade": "Vor Ort verblassen",
+    "stale": "Alten Ort beibehalten",
+    "gap": "18 Bilder bei 60 Hz auslassen",
+    "time": "Zeit",
+    "ms": "{n} ms",
+    "watch": "Halbe Geschwindigkeit",
+    "pause": "Pause",
+    "next": "Nächstes Signal",
+    "summary": "Ankunft {land} ms · Gutschrift {pay} ms",
+    "gapNote": "Das Bild steht von 117 bis 433 ms. Probier die pünktliche Ankunft aus.",
+    "normalNote": "Ohne Pause passen alle vier Posen. Lass Bilder aus und prüfe denselben Schritt.",
+    "elapsedNote": "Die Elster kommt pünktlich an. Die beiden mittleren Posen fehlen.",
+    "courierNote": "Die Fäden kommen 200 ms vor der Elster zurück. Ein weiterer Zug könnte zu früh möglich sein.",
+    "sharedNote": "Beide Zahlen steigen an der linken Spule auf und überlagern sich.",
+    "fadeNote": "Jede Zahl erscheint am richtigen Ort, steigt aber nicht auf.",
+    "staleNote": "Die Gutschrift nutzt den ersten Platz erneut. Die alte Position setzt die Zahl über die linke Spule.",
+    "testMap": "Simulation mit 60 Hz. Pose {pose}. Null bedeutet Stillstand. {totals}. Sichtbare Zahlen {labels}.",
+    "label": "{amount} bei {x}, {y}",
+    "language": "Sprache",
+    "native": "Deutsch"
+  },
+  "fr": {
+    "title": "La poste du dé à coudre",
+    "views": "Choisir une vue",
+    "route": "Jouer",
+    "study": "Observer un pas",
+    "board": "Une pie factrice sur un plateau en patchwork",
+    "thread": "Fils",
+    "letters": "Lettres",
+    "steps": "Pas",
+    "goal": "Ramassez les quatre lettres.",
+    "rules": "Un pas coûte 3 fils. Vous en récupérez 5 pour une nouvelle lettre ou 1 sur une case vide.",
+    "how": "Touchez une flèche ou une case voisine.",
+    "waiting": "Attendez la fin du pas.",
+    "edge": "C’est le bord. Essayez une autre direction.",
+    "adjacent": "Choisissez une case juste à côté.",
+    "arrived": "{tile} · 3 fils dépensés, {refund} récupérés.",
+    "advance": "En route vers {tile}.",
+    "rewound": "Retour en {tile}.",
+    "out": "Pas assez de fil.",
+    "empty": "Il faut 3 fils pour avancer. Annulez un pas ou recommencez.",
+    "won": "Les quatre lettres sont là !",
+    "perfect": "Onze pas. C’est le chemin le plus court sur le tissu.",
+    "again": "Vous avez réussi en {n} pas. Pouvez-vous le faire en onze ?",
+    "result": "{n} pas · Fils restants {left}",
+    "move": "Avancer d’une case",
+    "up": "Haut",
+    "left": "Gauche",
+    "down": "Bas",
+    "right": "Droite",
+    "undo": "Annuler",
+    "reset": "Rejouer",
+    "still": "Passer l’animation",
+    "ready": "Un geste, quatre poses",
+    "start": "Observez les pattes de la pie.",
+    "poses": "{n} poses sur 4 affichées",
+    "walk": "De {from} à {to} · 32 pixels",
+    "skip": "Animation passée",
+    "map": "Cinq colonnes de A à E et trois rangées depuis le haut. Pie en {tile}. Lettres en {mail}. Il reste {stock} fils.",
+    "none": "aucune",
+    "test": "Suivez un pas.",
+    "demo": "Les deux bobines débitent le fil en même temps. Le gain de la pie réutilise l’emplacement du nombre de gauche. Votre partie reste intacte.",
+    "pace": "Après un arrêt",
+    "turn": "Attendre les quatre poses",
+    "elapsed": "Arriver à l’heure",
+    "courier": "Retarder la pie seule",
+    "motion": "Nombres flottants",
+    "local": "Monter chacun de son côté",
+    "shared": "Monter du même endroit",
+    "fade": "S’estomper sur place",
+    "stale": "Garder l’ancienne position",
+    "gap": "Sauter 18 images à 60 Hz",
+    "time": "Temps",
+    "ms": "{n} ms",
+    "watch": "Lire à mi-vitesse",
+    "pause": "Pause",
+    "next": "Repère suivant",
+    "summary": "Arrivée {land} ms · Gain {pay} ms",
+    "gapNote": "L’image se fige de 117 à 433 ms. Essayez d’arriver à l’heure.",
+    "normalNote": "Sans arrêt, les quatre poses tiennent dans un pas. Sautez des images et comparez.",
+    "elapsedNote": "La pie arrive à l’heure. Les deux poses du milieu disparaissent.",
+    "courierNote": "Le fil revient 200 ms avant la pie. Le prochain pas risque de commencer trop tôt.",
+    "sharedNote": "Les deux nombres montent de la bobine gauche et se superposent.",
+    "fadeNote": "Chaque nombre apparaît au bon endroit, mais ne monte plus.",
+    "staleNote": "Le gain réutilise le premier emplacement. Ses anciennes coordonnées le placent au-dessus de la bobine gauche.",
+    "testMap": "Simulation à 60 Hz. Pose {pose}. Zéro indique la position debout. {totals}. Nombres visibles {labels}.",
+    "label": "{amount} en {x}, {y}",
+    "language": "Langue",
+    "native": "Français"
   }
 }
 </script>
@@ -422,14 +983,35 @@ h2 { font: bold clamp(1.53rem,2.3vw,2rem)/1.16 var(--serif); letter-spacing:-.02
 const $ = id => document.getElementById(id);
 const editions = JSON.parse($("postman-copy").textContent);
 const selected = new URLSearchParams(location.search).get("lang") || document.documentElement.lang;
-const locale = Object.hasOwn(editions,selected) ? selected : "en";
-document.documentElement.lang = locale;
-const words = {...editions.en, ...editions[locale]};
+const languages = $("language");
+for (const [tag, labels] of Object.entries(editions)) {
+  const name = new Option(labels.native, tag);
+  name.lang = tag;
+  languages.appendChild(name);
+}
+let words;
 const say = (key, vars = {}) => words[key].replace(/\{(\w+)\}/g, (_,k) => vars[k]);
+// Save the meaning. A mid-step language change must not rewind the courier or stale the receipt.
+const message = (...args) => args;
 function tell(node, value) { if (node.textContent !== value) node.textContent = value }
-for (const n of document.querySelectorAll("[data-copy]")) tell(n, say(n.dataset.copy));
-for (const n of document.querySelectorAll("[data-label]")) n.setAttribute("aria-label", say(n.dataset.label));
-document.title = say("title");
+function translate(tag) {
+  const lang = Object.hasOwn(editions,tag) ? tag : "en";
+  languages.value = lang;
+  document.documentElement.lang = lang;
+  words = editions[lang];
+  for (const n of document.querySelectorAll("[data-copy]")) tell(n, say(n.dataset.copy));
+  for (const n of document.querySelectorAll("[data-label]")) n.setAttribute("aria-label", say(n.dataset.label));
+  for (const n of [$("clock"),$("clip")]) tell(n.nextElementSibling,n.selectedOptions[0].textContent);
+  document.title = say("title");
+}
+translate(selected);
+languages.addEventListener("change",()=>{
+  translate(languages.value);
+  const next = new URL(location.href);
+  next.searchParams.set("lang",languages.value);
+  try { history.replaceState(null,"",next) } catch { /* A local file can still change on screen. */ }
+  render();
+});
 
 // All geometry is drawn in art pixels. One continuous ground plane has five by three squares.
 const board = $("board");
@@ -905,7 +1487,7 @@ class Labels {
 
 function fresh() {
   return {route:[7], claimed:[], thread:15, dir:"right", labels:new Labels(), time:0,
-          move:null, seen:[], skipped:false, past:null, message:say("how")};
+          move:null, seen:[], skipped:false, past:null, message:message("how")};
 }
 const end = g => g.claimed.length===4?"won":g.thread<3 && !g.move?"empty":"";
 const position = g => g.route[g.route.length-1];
@@ -924,20 +1506,20 @@ function arrive(g) {
   g.labels.issue(at+lengthMs,refundPoint(to),refund,slot);
   g.past={from,to,refund};
   g.move=null;
-  g.message=say("arrived",{tile:nameOf(to),refund});
-  if(end(g)) g.message=say("result",{n:g.route.length-1,left:g.thread});
+  g.message=message("arrived",{tile:nameOf(to),refund});
+  if(end(g)) g.message=message("result",{n:g.route.length-1,left:g.thread});
 }
 function start(g,dir) {
   const from=position(g), to=from+names[dir];
   if(end(g)) return false;
-  if(g.move) { g.message=say("waiting"); return false }
-  if(!onBoard(to)||!between(from,to)) { g.message=say("edge"); return false }
+  if(g.move) { g.message=message("waiting"); return false }
+  if(!onBoard(to)||!between(from,to)) { g.message=message("edge"); return false }
   g.move={from,to,slot:g.labels.cost(g.time),at:g.time};
   g.seen=[0];
   g.skipped=false;
   g.dir=dir;
   g.thread-=3;
-  g.message=say("advance",{tile:nameOf(to)});
+  g.message=message("advance",{tile:nameOf(to)});
   return true;
 }
 function advance(g,delta) {
@@ -968,7 +1550,7 @@ function rewind(g) {
     h.thread+=reward(h,to)-3;
     h.route.push(to);
   }
-  h.message=say("rewound",{tile:nameOf(position(h))});
+  h.message=message("rewound",{tile:nameOf(position(h))});
   return h;
 }
 
@@ -1017,7 +1599,7 @@ function renderRoute() {
   tell($("steps"),String(steps));
   tell($("goal"),say(outcome==="won"?"won":outcome==="empty"?"out":"goal"));
   tell($("rules"),say(outcome==="won"?(steps===11?"perfect":"again"):outcome||"rules",{n:steps}));
-  tell($("status"),g.message);
+  tell($("status"),say(...g.message));
   const last=m||g.past;
   tell($("line"),g.skipped?say("skip"):last?count(g.seen.length):say("ready"));
   tell($("details"),last?say("walk",{from:nameOf(last.from),to:nameOf(last.to)}):say("start"));
@@ -1030,7 +1612,7 @@ function renderRoute() {
     to:nameOf(to),actor:{...point,pose:pose+1,dir:g.dir},poses:keyFrames(g.seen),labels,
     letters:unclaimed,thread:g.thread,steps,skipMotion:still.checked,
     actions:outcome||m?[]:Object.keys(names).filter(n=>onBoard(post+names[n])&&between(post,post+names[n])),
-    status:g.message
+    status:say(...g.message)
   };
 }
 function renderStudy() {
@@ -1167,7 +1749,7 @@ board.addEventListener("click",e=>{
   if(inspect || end(game)) return;
   const dest=hit(e);
   if(dest===null) {
-    game.message=say(game.move?"waiting":"adjacent");
+    game.message=message(game.move?"waiting":"adjacent");
     render();
     return;
   }
@@ -1176,13 +1758,14 @@ board.addEventListener("click",e=>{
 const keys={arrowup:"up",arrowdown:"down",arrowleft:"left",arrowright:"right",w:"up",a:"left",s:"down",d:"right"};
 document.addEventListener("keydown",event=>{
   if(event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+  if(event.target.matches("select,input[type=range]")) return;
   const k=event.key.toLowerCase();
   if(k==="f" && !event.repeat && document.fullscreenEnabled) {
     if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
     else document.documentElement.requestFullscreen().catch(()=>{});
   }
   if(k==="escape" && inspect) switchView(false);
-  if(inspect || event.target.matches("select,input[type=range]")) return;
+  if(inspect) return;
   if(event.repeat && (k==="enter"||k===" ")) { event.preventDefault(); return }
   if(!Object.hasOwn(keys,k) && k!=="u" && k!=="r") return;
   event.preventDefault();

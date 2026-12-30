@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+import json
+import re
 from collections import Counter, deque
 from dataclasses import dataclass
 from itertools import product
@@ -335,6 +337,16 @@ def main():
     mode.add_argument("--rows", action="store_true", help="print grouped timing rows")
     mode.add_argument("--samples", action="store_true", help="print all per-phase results")
     args = parser.parse_args()
+    source = (HERE / "index.html").read_text(encoding="utf8")
+    catalog = json.loads(source.split('id="postman-copy">')[1].split("</script>")[0])
+    assert set(catalog) == set("en ko ja zh-Hans zh-Hant es pt-BR de fr".split())
+    assert len(catalog["en"]) == 67
+    tokens = re.compile(r"\{\w+\}")
+    for table in catalog.values():
+        assert table.keys() == catalog["en"].keys()
+        for key, label in table.items():
+            assert label.strip() and "\ufffd" not in label
+            assert sorted(tokens.findall(label)) == sorted(tokens.findall(catalog["en"][key]))
     actual = measurements(args.samples)
     if args.samples:
         return
