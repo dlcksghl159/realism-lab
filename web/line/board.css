@@ -80,6 +80,29 @@
   font-weight: 760;
   letter-spacing: 0.131em;
 }
+/* All three states occupy the same space. The accessible button name
+   keeps the job number and the live message stays independent of focus. */
+#job-state {
+  display: grid;
+  text-align: left;
+  white-space: nowrap;
+}
+#job-state > span {
+  grid-area: 1 / 1;
+}
+#job-state .writing,
+#job-state .received,
+#job-state[data-state='busy'] #job-num,
+#job-state[data-state='ok'] #job-num {
+  visibility: hidden;
+}
+#job-state[data-state='busy'] .writing,
+#job-state[data-state='ok'] .received {
+  visibility: visible;
+}
+#job-state .received {
+  color: #cdebb8;
+}
 .current b {
   display: block;
   letter-spacing: -0.015em;

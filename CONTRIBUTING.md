@@ -60,6 +60,7 @@ npm run test:house
 npm run test:frame
 npm run test:pixel
 npm run test:line
+npm run test:line-saving
 npm run test:bench
 npm run test:pick
 npm run test:turns

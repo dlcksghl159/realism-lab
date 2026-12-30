@@ -189,6 +189,12 @@ try {
   assert.match((await read()).prompt.title, /shortest/)
   await hit('Escape')
   assert.equal((await read()).hint, 0)
+  // A job switch is visible before its queued transaction can commit.
+  // Interruptions before acknowledgement are covered in line-saving.mjs.
+  assert.equal((await read()).job, 6)
+  await wait('saving', false)
+  assert.equal((await read()).lastSaved, 6)
+  assert.equal(JSON.parse(JSON.parse(await saveCell(p)).head).active, 5)
   await load('?map')
   assert.equal((await read()).job, 6)
   assert.equal((await read()).options.sound, 'off')

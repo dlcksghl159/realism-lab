@@ -46,6 +46,10 @@ export function keepOption(options, name, value, practice = false) {
   return true
 }
 export const problems = {
+  draft: [
+    'Unsaved board · Review',
+    'A save was interrupted. Choose which board to keep. Saving is paused.',
+  ],
   practice: [
     'Practice · No saving',
     'This game began from scratch, with opening tips off. Moves and settings are temporary. Open the normal game to return to your own progress.',
@@ -84,7 +88,7 @@ function setting(options, key, title) {
     .join('')
   return `<div class="setting"><b>${title}</b><div class="switch" role="group" aria-label="${title}">${list}</div></div>`
 }
-export function content(kind, { page, desk, options, issue, chapter }) {
+export function content(kind, { page, desk, options, issue, chapter, lastSaved }) {
   const { game } = desk
   const inYard = page === 'yard'
   const actionRow = (items) => `<div class="sheet-actions">${items.join('')}</div>`
@@ -165,10 +169,24 @@ export function content(kind, { page, desk, options, issue, chapter }) {
       `<p>Choose a view. Press the gold button to hold the frame and switch one treatment off and on.</p><div class="journey">${cards.join('')}</div>`,
     ]
   }
+  if (kind === 'save' && issue === 'draft') {
+    const job = headerNumber(desk.game.index + 1)
+    const turns = desk.game.state.turns
+    const prior = lastSaved ? 'the last save on job ' + headerNumber(lastSaved) : 'a fresh board'
+    return [
+      'Saving was interrupted',
+      `<p>This tab kept a draft of job ${job} with ${turns} ${turns === 1 ? 'move' : 'moves'}. Save this board to continue, or discard the draft and return to ${prior}.</p><p>If you close this panel, saving stays paused. Choose “Review” to decide later.</p>` +
+        actionRow([
+          action('resume-draft', 'Save this board', '', 'action solid'),
+          action('keep-save', 'Discard draft'),
+        ]),
+    ]
+  }
   if (kind === 'save' && issue) {
     const [title, note] = problems[issue]
     const buttons = [action('close', 'Keep playing')]
-    if (issue === 'practice') buttons.push('<a class="action solid ordinary" href="./">Normal game</a>')
+    if (issue === 'practice')
+      buttons.push('<a class="action solid ordinary" href="./">Normal game</a>')
     if (issue === 'recovered') buttons.push(action('replace', 'Replace damaged save', '', 'action'))
     if (issue === 'error') buttons.push(action('retry', 'Try again', '', 'action'))
     return [title, `<p>${note}</p>` + actionRow(buttons)]

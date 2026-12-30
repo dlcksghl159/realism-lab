@@ -76,7 +76,12 @@
             <img alt="" src="signal.svg" /><strong>The Orchard Line</strong>
           </button>
           <button class="current" data-act="jobs" title="Choose a job">
-            <span><small id="job-num"></small><b id="job-name"></b></span><i data-i="down"></i>
+            <span
+              ><small id="job-state" aria-hidden="true"
+                ><span id="job-num"></span><span class="writing">Saving…</span
+                ><span class="received">Saved</span></small
+              ><b id="job-name"></b></span
+            ><i data-i="down"></i>
           </button>
           <span class="tally"><b id="move-count">0</b><small id="move-text">Moves</small></span>
           <button
@@ -217,6 +222,7 @@
     </main>
     <div id="loading" role="status" hidden></div>
     <button id="save" class="save" data-act="save" hidden></button>
+    <div class="sr" id="write-note" role="status" aria-atomic="true"></div>
     <div class="sr" id="status" role="status" aria-atomic="true"></div>
     <dialog id="drawer" aria-labelledby="sheet-title">
       <div class="sheet">

@@ -1,4 +1,5 @@
 import { openCampaign } from './campaign.mjs'
+import { leaveBoard, interruptedBoard, clearBoard } from './draft.mjs'
 import { input } from './input.js'
 import { Dispatch } from './dispatch.mjs'
 import { jobs } from './jobs.mjs'
@@ -108,15 +109,59 @@ function setIssue(next) {
     say(problems[next][1])
   }
 }
+// The board advances on acceptance. Navigation can destroy the document
+// while the journal is still queuing that decision behind another write.
+let saving = false,
+  lastSaved = null,
+  showWrite = 0,
+  clearWrite = 0
+window.addEventListener('pagehide', (event) => {
+  if (!event.persisted && (saving || issue === 'draft')) leaveBoard(journal, desk.game.capture())
+})
+function protectWrite(event) {
+  event.preventDefault()
+  event.returnValue = true
+}
+function receipt(state, label) {
+  by('job-state').dataset.state = state
+  set('write-note', label)
+}
+function beginWrite() {
+  if (saving) return
+  saving = true
+  window.addEventListener('beforeunload', protectWrite)
+  clearTimeout(clearWrite)
+  receipt('', '')
+  // Keep the job number stable during short writes. Start this clock at
+  // the first pending write so a busy queue cannot keep hiding the wait.
+  showWrite = setTimeout(() => receipt('busy', 'Saving progress on this device.'), 180)
+}
+function finishWrite(issue) {
+  saving = false
+  clearBoard()
+  window.removeEventListener('beforeunload', protectWrite)
+  clearTimeout(showWrite)
+  if (!issue && by('job-state').dataset.state === 'busy') {
+    receipt('ok', 'Progress saved on this device.')
+    clearWrite = setTimeout(() => receipt('', ''), 1400)
+  } else receipt('', '')
+  setIssue(issue)
+}
 async function save() {
-  if (!journal || ['conflict', 'recovered', 'unreadable'].includes(issue)) return
+  if (!journal || ['conflict', 'recovered', 'unreadable', 'draft'].includes(issue)) return
   const stamp = ++saveSeq
+  beginWrite()
+  let answer
   try {
-    const answer = await journal.put(desk.game.capture())
-    if (stamp === saveSeq) setIssue(answer === 'saved' ? '' : answer)
+    const packet = desk.game.capture()
+    const operation = journal.put(packet)
+    leaveBoard(journal, packet)
+    answer = await operation
+    if (answer === 'saved') lastSaved = packet.active + 1
   } catch {
-    if (stamp === saveSeq) setIssue('error')
+    answer = 'error'
   }
+  if (stamp === saveSeq) finishWrite(answer === 'saved' ? '' : answer)
 }
 function showSheet(kind) {
   const was = panel.open
@@ -131,7 +176,7 @@ function showSheet(kind) {
       updateTour()
     }
   }
-  const [title, body] = content(kind, { page, desk, options, issue, chapter })
+  const [title, body] = content(kind, { page, desk, options, issue, chapter, lastSaved })
   dialog = kind
   invalidate()
   set('sheet-title', title)
@@ -641,6 +686,18 @@ function command(name) {
     setOption('sound', options.sound === 'on' ? 'off' : 'on')
     return
   }
+  if (issue === 'draft' && (name === 'resume-draft' || name === 'keep-save')) {
+    dismiss()
+    setIssue('')
+    if (name === 'resume-draft') save()
+    else {
+      desk = new Dispatch(journal.snapshot())
+      syncOptions()
+      homeDetails()
+      openYard(null, view)
+    }
+    return
+  }
   if (name === 'retry' || name === 'replace') {
     if (name === 'replace' && journal?.acceptPrevious()) setIssue('')
     dismiss()
@@ -889,6 +946,8 @@ function describe() {
     view,
     tier: activeTier,
     issue,
+    saving,
+    lastSaved,
     loading: !!loadPromise,
     options,
     ...desk.describe(),
@@ -920,21 +979,33 @@ async function boot() {
         new Promise((resolve) => setTimeout(() => resolve(null), 2500)),
       ])
   } catch {}
-  desk = new Dispatch(journal?.snapshot())
+  const restored = journal?.snapshot()
+  lastSaved = restored ? restored.active + 1 : null
+  const draft = interruptedBoard(
+    journal,
+    // A reload may arrive as a regular navigation. Respect direct links.
+    !['job', 'tour', 'ride'].some((name) => query.has(name)),
+  )
+  desk = new Dispatch(draft ?? restored)
   syncOptions()
   if (options.sound !== 'on') sounds.set(false)
   if (practice) {
     document.body.classList.add('practice')
     setIssue('practice')
   } else if (!journal) setIssue('storage')
-  else if (journal.status === 'unreadable' || journal.status === 'recovered') setIssue(journal.status)
+  else if (draft) setIssue('draft')
+  else if (journal.status === 'unreadable' || journal.status === 'recovered')
+    setIssue(journal.status)
   homeDetails()
   booted = true
   play.disabled = false
   ctrl('full').hidden = !document.fullscreenEnabled
   const tourKey = query.get('tour')
   const job = Number(query.get('job')) - 1
-  if (tourKey !== null || query.has('ride'))
+  if (draft) {
+    openYard(null, query.has('map') ? 'map' : query.has('3d') ? 'model' : null)
+    showSheet('save')
+  } else if (tourKey !== null || query.has('ride'))
     tour(
       Math.max(
         0,

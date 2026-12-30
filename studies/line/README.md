@@ -14,6 +14,7 @@ A miniature railway puzzle with one state machine and two ways to play. Pick a d
 | Does an opening teach the intended move? | [Level audit](puzzles.md) · [Design plan](plan.md) | [Level design](../../skills/realism-lab/references/levels.md) |
 | Why did a sound disappear at high speed? | [Skipped phases](events.md) | [Crossing markers](../../skills/realism-lab/references/markers.md) |
 | Can a transfer be undone when the coupler is already moving? | [Turn tests](../../tests/jobs.mjs) · [Storage tests](../../tests/checkpoint.mjs) | [Undo and saves](../../skills/realism-lab/references/history.md) |
+| I selected job 6. Why did I return to job 2? | [Hold a save and reload](save.md) · [Browser check](../../tests/line-saving.mjs) | [Pending saves](../../skills/realism-lab/references/history.md#reload-while-the-save-is-pending) |
 | Do both axles stay on a curve? | [Sweep and limitations](rail.md) | [Linked motion](../../skills/realism-lab/references/miniatures.md) |
 | Does a moving shadow stick to the wrong object? | [Receiver test](occlusion.md) | [Materials and visibility](../../skills/realism-lab/references/surface.md#when-contact-disappears-in-shade) |
 | Is the tractor sitting on real ground? Does the camera lose the train? | [Grounding, light and camera](earth.md) | [Miniatures](../../skills/realism-lab/references/miniatures.md#four-wheels-on-uneven-ground) |
