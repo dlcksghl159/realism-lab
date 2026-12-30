@@ -32,6 +32,18 @@ These are three ways to generate leads. They do not rank importance. The last re
 
 The outside total alone would give a single open-source engine more than half the votes. Equal representation can also mislead. Dropping CEDEC removes every 2026 heading match for co-located play. Reading the three summaries shows [strategy for multi-agent play](https://cedil.cesa.or.jp/cedil_sessions/view/3395), [cooperation with an NPC](https://cedil.cesa.or.jp/cedil_sessions/view/3281) and [animating multi-combatant action](https://cedil.cesa.or.jp/cedil_sessions/view/3359). None of those descriptions establishes how a split screen should behave. The Japanese vocabulary is deliberately broad. A [household study](https://doi.org/10.1145/3748619) and a [working viewport example](https://github.com/gdquest-demos/godot-4-split-screen-coop) offer different starting points. [See the leave-one-stream-out comparison](matrix.md#what-changes-if-one-stream-disappears).
 
+## What happened to the first three gaps?
+
+We used the last shortlist to write three experiments. The first check in each row looked reasonable until we changed the comparison. All three use synthetic inputs. They test how a measurement can mislead.
+
+| Lead | Seductive result | What to ask next |
+| --- | --- | --- |
+| [Head and hand tracking](../reacquire/) | A ring stays perfectly centered on the pen. | Does the tip still meet a fixed mark in the room? Move the eye and pen through the same bad transform. |
+| [Point scenes](../points/) | The reduced image is the closest match on average. | Can the left and right lamps still change independently? Try a feature behind a post too. |
+| [User evaluation](../choice-of-test/) | Reversing the order balances the comparison. | Did we measure the first encounter? Give both builds the same practice benefit near a deadline. |
+
+Each question adds a control that could change which fix we ship. None of these tests establishes how common the defect is.
+
 ## Which leads did the words miss?
 
 We grouped 3,592 index entries into **3,142 heading records**. Of these, 1,631 hit no rule. To see what that discarded, we examined eight hits and eight misses from each of five 2026 streams and the undated access list. We read the headings in a deterministic order unrelated to citation counts and wrote one decision per heading. [All 96 choices with reasons](audit.tsv).
@@ -72,7 +84,7 @@ The [rules](signals.tsv) use normalized English and Japanese fragments with an e
 
 ## Reproduce
 
-From the root, use Python 3.10 or newer. The first command checks [grouped IDs and labels](labels.tsv), sampling, counts, ranking and [the matrix](matrix.md) without a network. The subsequent checks replay the five studies.
+From the root, use Python 3.10 or newer. The first command checks [grouped IDs and labels](labels.tsv), sampling, counts, ranking and [the matrix](matrix.md) without a network. The subsequent checks replay the five starting studies and the three follow-ups.
 
 ```sh
 python -S studies/horizon/check.py
@@ -81,6 +93,9 @@ python -S studies/horizon/icons/check.py
 python -S studies/horizon/studios/check.py
 python -S studies/horizon/edges/check.py
 python -S studies/horizon/access/check.py
+python -S studies/reacquire/check.py
+python -S studies/points/check.py
+python -S studies/choice-of-test/check.py
 ```
 
 The audit sorts each stream by the hexadecimal SHA-256 of the UTF-8 text `lab-1|stream|year|firstID` and takes the first eight in each match group. The first ID is the lexicographically smallest string in a merged row. The undated year is zero. For the three shortlists, ties break on the signal key.

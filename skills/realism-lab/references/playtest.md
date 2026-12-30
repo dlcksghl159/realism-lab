@@ -94,3 +94,19 @@ Ask permission for any recording. Let people use their preferred equipment and s
 5. **Report who was missing.** Say which input, language, experience level and access needs the session actually covered. Simulated controls and a muted playthrough can find defects. Invite affected players to judge the result.
 
 For further contrasts, see [Juul and Begy's preliminary comparison](https://www.jesperjuul.net/text/juiciness.pdf), [Andersen and colleagues on tutorial complexity](https://grail.cs.washington.edu/wp-content/uploads/2015/08/andersen2012tio.pdf) and [a collaborative prototype evaluation with visually impaired players](https://educa.fcc.org.br/scielo.php?pid=S1413-65382021000100337&script=sci_arttext).
+
+## Is the first attempt the question?
+
+Decide in advance whether the change must help on a first encounter, a return to the same build, or a switch from one version to another. Keep each denominator. Alternating AB and BA does not give a second first encounter.
+
+- For a first look, assign different new participants to the two versions. Keep the rule, device path, layout constraints and deadline fixed. Reserve a new group or task for an unseen test.
+- Record opportunities where acting was correct and opportunities where restraint was correct. Track failures to show the cue, mistaken commands and ambiguous outcomes, including interrupted attempts. Never count repeated trials as independent participants.
+- If the question concerns a return, include same-build returns AA and BB. Keep them separate from AB and BA. A prior version may teach a habit specific to that version. Do not reconstruct the missing same-build results from switches.
+
+[Copy this tally](../scripts/first_try.tsv) to a private file. Use one panel per condition. A and B mean first encounters. Two-letter rows record only the second encounter, earlier version first. Use nonnegative whole counts. Each assigned opportunity ends as accepted, late, silent or unknown. An accepted action on an `other` row is an error.
+
+```sh
+python -S scripts/first_try.py my-panel.tsv
+```
+
+The [reader](../scripts/first_try.py) bounds the effect of unresolved outcomes. The range leaves sampling uncertainty and differences between people open. In a [scripted counterexample](https://github.com/dlcksghl159/realism-lab/tree/main/studies/choice-of-test/), getting two ticks faster on every second encounter reversed the pooled result even with equal orders. See the [worksheet](https://github.com/dlcksghl159/realism-lab/tree/main/studies/choice-of-test/worksheet.md) for design and reporting limits.

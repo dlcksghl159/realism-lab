@@ -166,3 +166,14 @@ function follow(c, a, b, dt, H) {
 Use `followLine` in [follow.mjs](../scripts/follow.mjs) for the update above. With known constant acceleration use `followArc({x, v, c}, acceleration, dt, H)`. Here `x` is the actor position, `v` its velocity and `c` the camera position. `steer(states, goalSpeeds, limit, dt, H)` accepts an array of those axis states and spends a shared acceleration budget before coasting.
 
 Feed each segment in order. A straight connection across a wall slide or turnaround cuts the corner. Reseed both samples on a cut. For a long constant run at speed `v`, expect a steady gap `v H / ln(2)` before limits. Log the actor and camera at the **same display time**. Disable lead and pixel rounding first. [Compare two rates, a hill and a reversal](https://github.com/dlcksghl159/realism-lab/tree/main/studies/tracking/).
+
+## Check an anchor outside the rig
+
+An aiming ring can sit perfectly on a tracked pen while the pen misses the desk. If the eye and tip share a bad transform, their relative projection can cancel the mistake.
+
+1. **Move the origin while holding the objects still.** Use a turn and an offset together. Starting at identity can conceal a reversed transform. Compare a point on the tip, a fixed mark reached through a separate transform, and the projected ring in each view. In 2D use the corresponding canvas, camera and board transforms.
+2. **Record identity before smoothing.** Keep the target time, space and revision of the pose, view, anchor and tracking status together. Replay a delayed correction and a newer arrival for an older target. Order by the record the draw requires. Handle the first frame on a new origin using the actual mapping in the correct direction.
+3. **Split recovery by what is known.** Position and orientation may be available separately. A valid estimate may already be predicted. When a relationship to the room is missing, retain only supported local output. Rebuild the world relationship before drawing the room mark. Blend visual offsets in one shared frame. Keep the authoritative contact independent.
+4. **Count stale labels, missing marks and invented marks separately.** A blank image can have no positional error. Check a wrong revision with identical coordinates too.
+
+In a [constructed three-camera replay](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reacquire/), moving the shared origin left the pen's ring unchanged with a 250 mm room error. [Work through the basis change](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reacquire/basis.md) and the [record selection cases](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reacquire/signals.md) before tuning a return. Test real tracking, prediction and comfort on the device.

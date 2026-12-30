@@ -5,6 +5,9 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
 | [Which question did the search miss?](horizon/) | [Six outside sources](horizon/matrix.md), 30 topic groups and [96 editorial decisions](horizon/audit.tsv) | Remove one source. Inspect a rejected heading. Find a test the shelf already covers. |
+| [Is the same ring still in the same room?](reacquire/) | 50 constructed alignments, three cameras and 768 tracking schedules | Turn an origin and add a local offset. Draw a guide outside the rig. |
+| [Can the smaller image lose a switch?](points/) | 6,176 modeled camera and board poses and a [six-capture check](../skills/realism-lab/scripts/cue_pair.py) | Spend the same number of points on two independent changes. Repeat behind a post. |
+| [Which cue worked on the first try?](choice-of-test/) | Two comparison orders, repeated builds and a [blank tally](choice-of-test/worksheet.md) | Keep the input scripts fixed and give the second attempt the same advantage in both orders. |
 | [Where did the rim come from?](horizon/icons/) | Five Godot builds, 1,728 software cases and 1,080 GPU frames | Draw white on white. Tilt the pointer before increasing the texture size. |
 | [Can one shadow pass twice?](horizon/studios/) | Korean production accounts and 510 held-out angles | Count the loss of one moving mark instead of averaging it away. |
 | [Can a distant gate still open?](horizon/edges/) | Map lettering, film and 128 alignments at each distance | Widen only the sides, then pan past it. |

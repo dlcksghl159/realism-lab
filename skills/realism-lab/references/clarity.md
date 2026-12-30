@@ -80,3 +80,25 @@ Repeat with another angle and at delivery resolution. A projected overlap can hi
 A cheap crowd pose can look convincing and miss a two-frame gesture. Mark the first valid display frame and the last. Reserve an update to **remove** it too. Compare simulation truth with the final pose the player could see on each frame. Count never-shown, late and stale cues per camera, including at a cut or re-entry. Keep gameplay timing independent of display budgets.
 
 For a small prototype [pose_budget.py](../scripts/pose_budget.py) returns the indices to refresh. Supply last-update frames, squared distances to a point of interest in comparable screen units (`None` if unknown), and a dictionary mapping pending indices to inclusive deadlines. Cancel expired starts. Retain overdue withdrawals. Use stable row order and call `refresh(slots, last, distance, pending, reserve=1)` when at least one slot exists. The reserve gives an old pose a turn if pending requests leave room. Test a missing sample and a burst bigger than the budget. A separate current cue may be necessary. Check visibility and permission per view before sharing data. [Compare the schedules](https://github.com/dlcksghl159/realism-lab/tree/main/studies/horizon/attention/).
+
+## Did the right light change?
+
+For a pair of faint indicators in a sprite atlas or point scene, record three views at high detail, then three at the shipping setting. Keep the camera, exposure, random seed, depth, crop and prior frames fixed. Record both off, A alone and B alone. Try the midpoint of a transition and a fully occluded case as well.
+
+From the skill root, run this in Python 3.10 or newer. Supply registered vectors in linear units. Keep their shape and order the same. [The small probe](../scripts/cue_pair.py) uses the standard library.
+
+```python
+from scripts.cue_pair import compare
+
+reference = [(0, 0, 0), (1, 0, 0), (0, 1, 0)]
+coarse = [(0, 0, 0), (.5, .5, 0), (.5, .5, 0)]
+leak = [(0, 0, 0), (1, 0, 1), (0, 1, 1)]
+print(compare(reference, coarse))
+print(compare(reference, leak))
+```
+
+- **Separate location and magnitude.** The first comparison gives the same weights for A and B. Both light up, yet their positions no longer distinguish the states. Preserve the split that carries the change. Also measure what had to get cheaper elsewhere.
+- **Keep a background control.** The extra third light in the second comparison cancels in A minus B. Signed gain is 1, but about 0.707 of the combined response norm remains unexplained. Compare each change to the off frame as well. Repeat identical captures to estimate noise.
+- **Stop when the reference cannot distinguish states.** A fit can be undefined or unstable at a small signal or near-identical response. Inspect the source images and output transform. For an occluded control, measure leaked energy directly. Use a real reading test for visibility.
+
+In [one point budget test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/points/), an image-wide error optimum erased 1,027 of 1,278 distinct clear perspective pairs. A different allocation kept the change at a cost elsewhere. [Check the same point and visit budgets](https://github.com/dlcksghl159/realism-lab/tree/main/studies/points/#spend-the-same-number-of-points) in your scene.

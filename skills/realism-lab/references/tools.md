@@ -11,6 +11,8 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/follow.mjs`](../scripts/follow.mjs) | [Follow resolved motion or integrate a speed ramp](camera.md#follow-a-target-between-samples) | JavaScript module |
 | [`scripts/response.mjs`](../scripts/response.mjs) | [Retarget a moving highlight without crossing its goal](menus.md#reverse-a-moving-highlight) | JavaScript module |
 | [`scripts/strand.mjs`](../scripts/strand.mjs) | [Drive a flexible 2D or 3D attachment](animation.md#pin-a-strand-to-a-moving-hand) | JavaScript module |
+| [`scripts/cue_pair.py`](../scripts/cue_pair.py) | [Check whether two small signals survive separately](clarity.md#did-the-right-light-change) | None |
+| [`scripts/first_try.py`](../scripts/first_try.py) · [blank tally](../scripts/first_try.tsv) | [Compare first attempts, repeat attempts and switches separately](playtest.md#is-the-first-attempt-the-question) | None |
 | [`scripts/pose_budget.py`](../scripts/pose_budget.py) | [Spend a limited number of pose updates on visible transitions](clarity.md#budget-the-end-of-a-warning) | None |
 | [`scripts/pour.mjs`](../scripts/pour.mjs) | [Keep emission, flight and fill in step](pouring.md) | JavaScript module |
 | [`scripts/variety.mjs`](../scripts/variety.mjs) | [Test rules of thumb, count opening patterns and build practice cycles](variety.md) | JavaScript module |
