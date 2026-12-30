@@ -284,7 +284,8 @@ class Editions(unittest.TestCase):
         index = (ROOT / "i18n/README.md").read_text(encoding="utf8")
         library = ROOT / "skills/realism-lab/references"
         refs = {path.stem for path in library.glob("*.md")}
-        self.assertEqual(len(refs), 61)
+        self.assertEqual(len(refs), 62)
+        self.assertIn("visits", refs)
         self.assertIn("scouting", refs)
         destinations = None
         for tag, page in READ.items():

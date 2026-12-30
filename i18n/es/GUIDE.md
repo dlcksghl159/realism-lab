@@ -250,6 +250,9 @@ Cada enlace en negrita abre una guía técnica en inglés. Al final de cada secc
 - <a id="check-scouting"></a>**[Qué investigar después](../../skills/realism-lab/references/scouting.md)**<br>
   Anota una decisión que el resultado podría cambiar. Busca la misma acción con otras palabras y lee un caso que no apareció en la primera búsqueda. ¿Harías otra prueba?
 
+- <a id="check-visits"></a>**[¿Qué repetición conviene ver primero?](../../skills/realism-lab/references/visits.md)**<br>
+  Compara los errores por lugar, las partidas con algún error y la tasa de error por visita. Si cambia el primer puesto, decide hasta dónde puede llegar un solo ajuste.
+
 - <a id="check-tools"></a>**[Hace falta medir](../../skills/realism-lab/references/tools.md)**<br>
   Empieza por un caso conocido y otro con un fallo intencionado. Comprueba si la herramienta detecta el fallo antes de confiar en la lectura.
 

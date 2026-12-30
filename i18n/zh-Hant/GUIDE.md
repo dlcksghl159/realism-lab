@@ -250,6 +250,9 @@
 - <a id="check-scouting"></a>**[下一步要研究什麼](../../skills/realism-lab/references/scouting.md)**<br>
   寫下一項會受研究結果影響的決定。換個說法搜尋同一個操作，讀一讀第一次漏掉的案例。接下來想做的測試會改變嗎？
 
+- <a id="check-visits"></a>**[先看哪段重播？](../../skills/realism-lab/references/visits.md)**<br>
+  依地點比較失誤次數、出現過失誤的遊戲場次和每次造訪的失誤率。如果排名第一的地點不同，先想清楚一次修改能影響哪些地方。
+
 - <a id="check-tools"></a>**[需要量測工具](../../skills/realism-lab/references/tools.md)**<br>
   先試一個答案已知的例子，再試一個刻意加入錯誤的例子。確認工具能找出這個錯誤，再採用讀數。
 

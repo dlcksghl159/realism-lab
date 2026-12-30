@@ -250,6 +250,9 @@ Die fett gesetzten Links öffnen technische Anleitungen auf Englisch. Am Ende je
 - <a id="check-scouting"></a>**[Die nächste Untersuchung wählen](../../skills/realism-lab/references/scouting.md)**<br>
   Welche Entscheidung könnte sich durch das Ergebnis ändern? Suche mit anderen Worten nach derselben Aktion. Lies einen Fall, den die erste Suche übersehen hat. Würdest du jetzt etwas anderes testen?
 
+- <a id="check-visits"></a>**[Welche Szene zuerst ansehen?](../../skills/realism-lab/references/visits.md)**<br>
+  Vergleiche je Ort die Zahl der Fehler, die Zahl der Sitzungen mit Fehlern und die Fehlerquote pro Besuch. Wechselt die Spitze, kläre zuerst, wo eine einzelne Änderung wirken kann.
+
 - <a id="check-tools"></a>**[Ein Messwerkzeug wird gebraucht](../../skills/realism-lab/references/tools.md)**<br>
   Beginne mit einem bekannten Fall und einem absichtlich eingebauten Fehler. Prüfe, ob das Werkzeug den Fehler erkennt, bevor du dich auf die Messung verlässt.
 

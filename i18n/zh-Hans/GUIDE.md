@@ -250,6 +250,9 @@
 - <a id="check-scouting"></a>**[下一步研究什么](../../skills/realism-lab/references/scouting.md)**<br>
   写下一个会因证据而改变的决定。换个说法搜索同一个操作，读一读第一次遗漏的案例。你会改做别的测试吗？
 
+- <a id="check-visits"></a>**[先看哪段回放？](../../skills/realism-lab/references/visits.md)**<br>
+  按地点比较失误次数、出现过失误的游戏局数和每次到访的失误率。如果排在首位的地点不同，先想清楚一次修改能影响哪些地方。
+
 - <a id="check-tools"></a>**[需要测量工具](../../skills/realism-lab/references/tools.md)**<br>
   先试一个答案已知的例子，再试一个故意加了错误的例子。确认工具能查出这个错误，再采用读数。
 

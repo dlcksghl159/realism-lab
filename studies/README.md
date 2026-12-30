@@ -4,6 +4,8 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [Which turn would you study first?](forks/) | [1,998 navigation observations](forks/choices.svg) · [Try your logs](../skills/realism-lab/references/visits.md) | Give a landmark two approaches. Count affected IDs. Check which rankings can change in the gaps. |
+| [Would you watch the right moment?](next-report/) | [39 play sessions](next-report/picks.svg), nine proposals and three simple baselines | Keep the score fixed. Take the last tied interval instead of the first. Separate reported confusion from frustration. |
 | [When the timer stops](linger/) | [Keep the record, finish the light](linger/after.webp) | Swap views twice. The same number of points can hide a shot four ticks away. |
 | [Which image would you ask for?](second-look/) | [Two early effects look identical](second-look/rings.webp) | Move one tick. Try a second correct drawing. Keep the screen as well as the failure flag. |
 | [Would you leave the game alone?](lookalikes/) | [54 attempts](lookalikes/results.md) on [six scenes](lookalikes/games.webp), [94 grading challenges](lookalikes/before.md) | Replace the way a correct image reaches the screen. Try an intentionally lasting effect next to a stale one. |

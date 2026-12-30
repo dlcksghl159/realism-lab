@@ -58,6 +58,8 @@ CHECKS = (
     "studies/distant/check.py",
     "studies/awning/check.py",
     "studies/lookalikes/audit.py",
+    "studies/forks/check.py",
+    "studies/next-report/check.py",
     "studies/linger/check.py",
     "studies/second-look/choices.py",
     "studies/threshold/sources/check.py",

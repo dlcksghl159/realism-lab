@@ -12,7 +12,7 @@ export const chapters = {
   transfer: ['transfer keys linear skin morphs carrier', 'fold carriers'],
   feedback: ['impact strike feedback teaching levels variety', 'swing interrupt'],
   signals: ['detection hearing actors path economy inventory history stories', 'suspicion undo'],
-  verify: ['playtest replay evidence findings scouting tools', 'cost history'],
+  verify: ['playtest replay evidence findings scouting visits tools', 'cost history'],
 }
 const sections = Object.keys(chapters)
 export const guides = Object.values(chapters).flatMap(([paths]) => paths.split(' '))

@@ -4,7 +4,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 
 | Tool | Purpose | Extras |
 | --- | --- | --- |
-| [`scripts/guide.html`](../scripts/guide.html) | Browse 61 checks, compare nine image pairs and tailor a request from 90 examples | Browser, opens offline in nine languages |
+| [`scripts/guide.html`](../scripts/guide.html) | Browse 62 checks, compare nine image pairs and tailor a request from 90 examples | Browser, opens offline in nine languages |
 | [`scripts/start.mjs`](../scripts/start.mjs) · [ranking](../scripts/find.mjs) | Try `node scripts/start.mjs "camera jumps in tunnel"` for three possible first checks. Add `--edition fr` or `--json`. Search words can match an unrelated problem. [Comparison plan](https://github.com/dlcksghl159/realism-lab/tree/main/studies/first-route/) | Node 22 |
 | [`scripts/browse.mjs`](../scripts/browse.mjs) | [Read the actual English checks around a match](playtest.md#read-the-neighboring-tests) with `node scripts/browse.mjs --guide camera`. Use `--read camera:1 --near 1` to include the next section. | Node 22 |
 | [`scripts/viewcard.mjs`](../scripts/viewcard.mjs) | Test an image on a flat card against a translated pinhole view. `limit(f, pixels, near, far)` uses a focal length in pixels and returns travel in scene units. [Use `fitPlane` for marks with different tolerances](geometry.md#fit-an-image-to-a-moving-view). Check newly visible surfaces separately. | JavaScript module |
@@ -26,6 +26,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/strand.mjs`](../scripts/strand.mjs) | [Drive a flexible 2D or 3D attachment](animation.md#pin-a-strand-to-a-moving-hand) | JavaScript module |
 | [`scripts/cue_window.py`](../scripts/cue_window.py) | [Find repeated signals that could look identical through an obstruction](clarity.md#when-the-second-glimpse-repeats-the-first) | None |
 | [`scripts/cue_pair.py`](../scripts/cue_pair.py) | [Check whether two small signals survive separately](clarity.md#did-the-right-light-change) | None |
+| [`scripts/visits.py`](../scripts/visits.py) · [sample](../scripts/visits.tsv) | [Find the most incidents, affected IDs and highest rate. Check gaps and ties](visits.md) | None |
 | [`scripts/moments.mjs`](../scripts/moments.mjs) | [Choose a minimum list of pictures that detects or distinguishes known defects](scouting.md#which-picture-would-change-your-mind) | JavaScript module |
 | [`scripts/setting-pairs.mjs`](../scripts/setting-pairs.mjs) | [List every minimum set of replays covering the legal pairs of options](scouting.md#test-two-options-together) | JavaScript module |
 | [`scripts/shortlist.py`](../scripts/shortlist.py) · [scores](../scripts/shortlist.tsv) · [outcomes](../scripts/shortlist-hits.tsv) | [Compare tied research priorities before and after opening the results](scouting.md#when-the-last-slot-is-tied) | None |

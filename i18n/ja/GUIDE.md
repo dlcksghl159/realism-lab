@@ -250,6 +250,9 @@
 - <a id="check-scouting"></a>**[次に何を調べるか](../../skills/realism-lab/references/scouting.md)**<br>
   結果によって変わる判断を一つ書き出します。同じ操作を別の言葉で検索し、最初の検索で漏れた事例を読みます。次に試すことは変わりますか。
 
+- <a id="check-visits"></a>**[どの場面から見直す？](../../skills/realism-lab/references/visits.md)**<br>
+  場所ごとにミスの数、ミスがあったセッション数、訪問あたりのミス率を比べます。順位が変わるなら、まず一度の修正でどこまで変えられるか考えます。
+
 - <a id="check-tools"></a>**[測定ツールを使う前に](../../skills/realism-lab/references/tools.md)**<br>
   答えが分かる例と、意図的に誤りを入れた例を用意します。その誤りをツールが検出できるか確認します。
 

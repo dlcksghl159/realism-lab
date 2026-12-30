@@ -124,6 +124,10 @@ The [kingfisher](studies/landfall/), [boats](studies/rowing/) and [portraits](st
 
 [The coupler](studies/distant/) is an original Godot study by Realism Lab contributors with AI assistance. Code is MIT. The report, diagram and data are CC BY 4.0. Godot is a separately installed engine. The study includes no engine binaries or external artwork.
 
+## How we chose what to watch
+
+The [indoor navigation analysis](studies/forks/) adapts [Mendeley Data v2](https://doi.org/10.17632/jk7vjgjz6y.2) by Dries De Leeuw, Laure De Cock and Philippe De Maeyer (2020), with numbers and route groupings from [Tables 1 and 11 and Appendix A of their article](https://www.mdpi.com/2220-9964/9/7/423). The [COLTAG session analysis](studies/next-report/) adapts Thomas Volden's [self-reported player experience data v1](https://doi.org/10.5281/zenodo.17723526) (2025). All are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We regrouped and summarized observations, tested selection rules and drew new figures. The repository contains no participant records from these sources. Original software is MIT. Study text, figures and tables are CC BY 4.0.
+
 ## Lookalikes
 
 [Six small games](studies/lookalikes/), their variations, artwork, test examples, [paired image observations](studies/second-look/), [submitted repairs](studies/lookalikes/results.md) and [clock and capture tests](studies/linger/) are original to this project. The writers, reviewers and repair attempts used AI assistance. Code is MIT. Original art, captures, text and research data are CC BY 4.0. The [readings](studies/lookalikes/reading.md) and [method sources](studies/lookalikes/plan.md) inspired the questions. No art or code from those games is included.

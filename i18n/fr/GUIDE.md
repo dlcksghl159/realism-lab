@@ -250,6 +250,9 @@ Les liens en gras ouvrent les guides techniques en anglais. Chaque section se te
 - <a id="check-scouting"></a>**[Que faut-il étudier ensuite ?](../../skills/realism-lab/references/scouting.md)**<br>
   Notez une décision que le résultat pourrait changer. Cherchez la même action en d’autres termes, puis lisez un cas absent des premiers résultats. Feriez-vous un autre test ?
 
+- <a id="check-visits"></a>**[Quelle séquence revoir en premier ?](../../skills/realism-lab/references/visits.md)**<br>
+  Pour chaque lieu, comparez le nombre d’erreurs, le nombre de parties avec au moins une erreur et le taux d’erreur par passage. Si le classement change, précisez ce qu’un seul réglage peut corriger.
+
 - <a id="check-tools"></a>**[Il faut un outil de mesure](../../skills/realism-lab/references/tools.md)**<br>
   Commencez par un cas connu et un autre avec un défaut volontaire. Vérifiez que l’outil le détecte avant de vous fier à ses mesures.
 

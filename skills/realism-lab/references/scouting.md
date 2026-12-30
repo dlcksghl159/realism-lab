@@ -2,6 +2,8 @@
 
 Use this when the brief leaves the topic open, several fixes compete or a familiar answer keeps failing. Start with the creator’s decision. A short pass through an existing game can be more useful than a broad survey.
 
+When play records exist, [decide what one change could reach](visits.md). Compare incidents, affected sessions and errors per opportunity before setting priorities.
+
 ## Write a question that could change the work
 
 Name a moment, a player, a constraint and a choice. Finish both sentences before collecting examples.

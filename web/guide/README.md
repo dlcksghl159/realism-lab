@@ -10,7 +10,7 @@ Open **A** and **B**, then drag the divider. Follow the edge of the shell. Try t
 
 ## Use a scene from your game
 
-1. Pick the visible problem in **Checks**. There are 61 short checks grouped into nine chapters. The two images are an example for the whole chapter. Use the game's actual pixels and controls to decide whether the advice applies.
+1. Pick the visible problem in **Checks**. There are 62 short checks grouped into nine chapters. The two images are an example for the whole chapter. Use the game's actual pixels and controls to decide whether the advice applies.
 2. Change the text under **First check**. Describe a particular place, input and device. Add the rule or visual detail that must survive the change. Copy the prompt to an agent with the skill installed. The copy includes `$realism-lab`.
 3. Try **Prompts** for 90 longer examples. Each has a stable number in every language. Change languages on [number 26](https://dlcksghl159.github.io/realism-lab/guide/#en/q-camera). The problem stays the same. Each language keeps its own edits while this tab is open.
 4. The arrow at the top of the editor can restore the original text. Press it again to recover the edit. Copy anything you need before closing or reloading. The address stores only the language and entry.
