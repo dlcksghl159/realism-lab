@@ -90,7 +90,9 @@ Mantivemos a pose, a luz e a câmera fixas. Primeiro, usamos um material neutro 
 
 **Cadê as diagonais?** Abra o [Stick Check](https://dlcksghl159.github.io/realism-lab/look/) e selecione **Compare fine aim**. Ao simular um círculo pequeno com o analógico, uma zona morta por eixo anulou 12 das 360 direções. Uma zona morta circular manteve todas as direções. Quando aplicada duas vezes, anulou todas. [Repetir o teste](../../studies/look/).
 
-Abra os arquivos HTML do [Stick Check](../../skills/realism-lab/scripts/stick.html) e do [Frame Check](../../skills/realism-lab/scripts/frame.html) incluídos na skill. Eles funcionam sem internet e processam os registros dos controles e as capturas de tela na própria aba. Os jogos, vídeos e modelos são distribuídos separadamente.
+[**Mova a barra de tempo**](https://dlcksghl159.github.io/realism-lab/hud/#pt-BR) até ver onde os pés tocam o galho. Mude de quadro. A ponta da asa também ficou visível? Você pode [comparar dois layouts nas suas capturas](../../studies/hud/) e salvar o resultado.
+
+Abra os arquivos HTML do [Stick Check](../../skills/realism-lab/scripts/stick.html), do [HUD Check](../../skills/realism-lab/scripts/hud.html) e do [Frame Check](../../skills/realism-lab/scripts/frame.html) incluídos na skill. Eles funcionam sem internet e processam os registros dos controles e as capturas de tela na própria aba. Os jogos, vídeos e modelos são distribuídos separadamente.
 
 ## Nove jogos para abrir no navegador
 

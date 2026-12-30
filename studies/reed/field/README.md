@@ -1,6 +1,6 @@
 # What did the time bar cover?
 
-[Play Reedlight](https://dlcksghl159.github.io/realism-lab/reed/) · [Choose a language](../../../i18n/) · [Try this check in another game](../../../skills/realism-lab/references/hud.md#check-the-shot-under-the-controls) · [Counts by shot](checks.csv)
+[Move the bar in HUD Check](https://dlcksghl159.github.io/realism-lab/hud/) · [Play Reedlight](https://dlcksghl159.github.io/realism-lab/reed/) · [Choose a language](../../../i18n/) · [Try this check in another game](../../../skills/realism-lab/references/hud.md#check-the-shot-under-the-controls) · [Counts by shot](checks.csv)
 
 The brief asks you to catch the instant a kingfisher lands on a branch. Pause to line up the shot and the time bar covers its feet. We kept the pose, camera and scoring rules fixed and moved the controls.
 

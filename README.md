@@ -53,7 +53,7 @@ npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/re
 
 - For Codex, extract the `realism-lab` folder into `.agents/skills/` in your project or `~/.agents/skills/` for your account. Verify that `realism-lab/SKILL.md` exists. Restart Codex if it does not appear. [Skill locations](https://learn.chatgpt.com/docs/build-skills)
 - For Claude Code or Cursor, change `--agent codex` to `--agent claude-code` or `--agent cursor`. Other [Agent Skills](https://agentskills.io/specification) clients can use the same folder. [Supported CLI targets](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
-- Choose one install method. The guides, source notes, [Stick Check](https://dlcksghl159.github.io/realism-lab/look/) and [Frame Check](https://dlcksghl159.github.io/realism-lab/frame/) work offline. The games, films, model files and development dependencies stay outside the skill. The [tool catalog](skills/realism-lab/references/tools.md) lists requirements for optional scripts.
+- Choose one install method. The guides, source notes, [Stick Check](https://dlcksghl159.github.io/realism-lab/look/), [HUD Check](skills/realism-lab/scripts/hud.html) and [Frame Check](https://dlcksghl159.github.io/realism-lab/frame/) work offline. The games, films, model files and development dependencies stay outside the skill. The [tool catalog](skills/realism-lab/references/tools.md) lists requirements for optional scripts.
 - The examples use browser APIs, Three.js, Blender and Godot. In Unity, Unreal or another engine, use the existing project’s input, physics and rendering APIs. A cross-language fixture checks the supplied functions. It cannot validate an editor, hardware driver or device we have not run.
 
 </details>
@@ -94,7 +94,9 @@ The head, light and camera stay put across these views. First give the bird a ne
 
 [Open Stick Check](https://dlcksghl159.github.io/realism-lab/look/) and choose **Compare fine aim**. One short circle lost 12 of 360 directions under a separate dead zone on each axis. A single circular mapping kept all 360. Running it twice silenced the entire circle. [Repeat the test in your engine](studies/look/) with the [JavaScript, GDScript and C# examples](skills/realism-lab/references/look.md).
 
-Both [Stick Check](skills/realism-lab/scripts/stick.html) and [Frame Check](skills/realism-lab/scripts/frame.html) come with the skill. Open either HTML file locally. Your input traces and screenshots stay in the tab.
+[**Move the time bar**](https://dlcksghl159.github.io/realism-lab/hud/) until you can see where the feet meet the branch. Switch to the wingtip. Does the same position work? [Try two placements on your own screenshots](studies/hud/) and export a comparison.
+
+[Stick Check](skills/realism-lab/scripts/stick.html), [HUD Check](skills/realism-lab/scripts/hud.html) and [Frame Check](skills/realism-lab/scripts/frame.html) come with the skill. Open any of the three HTML files locally. Your input traces and screenshots stay in the tab.
 
 ### The pour that turned inside out
 

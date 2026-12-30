@@ -64,6 +64,8 @@
     "test:stick": "node web/build-stick.mjs --check && node tests/stick-data.mjs && node tests/stick.mjs",
     "build:reed": "node web/build-reed.mjs",
     "test:reed": "node web/build-reed.mjs --check && node tests/reed.mjs && node tests/reed-input.mjs && node tests/reed-storage.mjs && node tests/reed-sound.mjs && node tests/reed-bench.mjs && node tests/reed-layout.mjs",
+    "build:hud": "node web/build-hud.mjs",
+    "test:hud": "node web/build-hud.mjs --check && node tests/hud-suggest.mjs && node studies/hud/capture.mjs && node tests/hud.mjs",
     "test:camera": "node web/build-reed.mjs --check && node tests/marker.mjs && node tests/reed-languages.mjs && node tests/reed-field-layout.mjs --full && node tests/reed-field-layout.mjs --full --extra",
     "test:film": "node web/build-reed.mjs --check && node tests/reading.mjs && node studies/reed/film/reading.mjs && node tests/reed-gallery.mjs && node tests/reed-editions.mjs",
     "test:flight-frames": "node tests/flight-frames.mjs",

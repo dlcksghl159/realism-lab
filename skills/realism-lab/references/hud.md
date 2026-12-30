@@ -10,6 +10,19 @@ If labels must stay still during an action, try [separate camera margins for the
 
 Ask what the player needs to see to act. A clear menu can still cover a landing, a hand releasing an object or the last frame of an attack. Freeze the actual presented frame. Project a few landmarks through that camera. Include their visible radius. In top-left screen coordinates, use the same units for the view, disks and control rectangles.
 
+### Compare two layouts with local screenshots
+
+Open [HUD Check](../scripts/hud.html) in a browser, including offline. The language selector keeps the current measurements. Compare A and B on the landing and then on the wing. The same bar occupies both frames in each layout. The example uses the game's CSS measurements, with a diagram of the control on a clean capture.
+
+1. Load up to eight equal-size PNG, JPEG or WebP frames. Prefer screenshots taken with the UI layer off. A control already painted into an image will stay there. For your own captures the unit is one source pixel.
+2. Put a circle over the necessary detail on each frame. Enter the actual bounds for the control. X and Y are the left and top of the rectangle or the center of the circle. Optional artwork fills that rectangle, including transparent padding. Include a safety margin and try a corner, an extended pose and a repeated approach.
+3. Compare two positions. The suggestion tries to keep the current size clear of every circle and its margin by reserving squares around the circles. It writes the proposed position to B. Check diagonal alternatives by hand when the squares leave too little space. Review other controls and the new reach distance in play.
+4. Use PNG for the current view or the A/B sheet for every loaded frame. JSON stores the geometry and results without the images or filenames. To resume, choose the JSON in the image picker with the same frames in the same order. The tool checks dimensions, units and count. It cannot detect reordered images.
+
+[See a worked example and the report format](https://github.com/dlcksghl159/realism-lab/tree/main/studies/hud).
+
+### Run a check in code
+
 ```js
 import { measureHud } from './scripts/landmarks.mjs'
 const view = [0, 0, 400, 300]

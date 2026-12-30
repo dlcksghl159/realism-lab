@@ -51,6 +51,7 @@ def package(dest, scene=None):
         ]
     }
     sources["stick-check.html"] = ROOT / "docs/look/index.html"
+    sources["hud-check.html"] = ROOT / "docs/hud/index.html"
     if scene is not None:
         if scene.name != "Reedlight.blend" or not scene.is_file():
             raise ValueError(

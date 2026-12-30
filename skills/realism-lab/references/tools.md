@@ -15,6 +15,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/morphs.mjs`](../scripts/morphs.mjs) | [Fit additive position targets and change the base shape](morphs.md) | JavaScript module |
 | [`scripts/stock.mjs`](../scripts/stock.mjs) · [`stock.gd`](../scripts/stock.gd) | [Explain a shortage when players can choose substitutes](inventory.md#show-a-shortage-a-player-can-check) | JavaScript module or Godot 4 |
 | [`scripts/stick.html`](../scripts/stick.html) | [Check a controller or an exported trace](look.md#compare-a-trace-offline) | One browser file, gamepad optional |
+| [`scripts/hud.html`](../scripts/hud.html) | [Test two control layouts on up to eight of your own frames](hud.md#compare-two-layouts-with-local-screenshots) | Browser, opens offline in nine languages |
 | [`scripts/frame.html`](../scripts/frame.html) | [Inspect two screenshots, their values and contrast](direction.md#compare-screenshots-offline) | Browser, opens offline |
 | [`scripts/pixelgrid.mjs`](../scripts/pixelgrid.mjs) | [Project a moving sprite or fit an integer frame to a display](pixels.md#a-small-calculation) | JavaScript module |
 | [`scripts/layers.mjs`](../scripts/layers.mjs) | [Separate covered detail, enclosed gaps and exterior changes between part masks](layers.md) | JavaScript module |

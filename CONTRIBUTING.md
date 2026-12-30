@@ -61,6 +61,7 @@ npm run test:tea
 npm run test:tables
 npm run test:house
 npm run test:frame
+npm run test:hud
 npm run test:pixel
 npm run test:line
 npm run test:line-saving
@@ -99,6 +100,8 @@ For [The missing turn](studies/line/transfer/), `npm run test:transfer` checks t
 For [The Orchard Line](studies/line), check the same transfer in 3D and on the map. Try undo during travel and a reload after arrival. The short Python replay in `npm run test:line` requires Node for the input table. Remove `--short` from the Python command for all twelve jobs. For a change to picking, check [empty space](studies/choice) and [a moving blocker](studies/window). The latter includes optional C++, C# and Godot runners.
 
 For [first-person input](studies/look/), run `npm run test:look`. To compare engines, supply `GODOT` or `CSC` in the environment. For [Stick Check](web/look/), run `npm run build:stick`, then `npm run test:stick` with the server running. Keep the offline and served files identical. A gamepad is optional.
+
+For [HUD Check](studies/hud/), edit the [source](web/hud/) and its [catalogs](web/hud/i18n/). Run `npm run build:hud` and `npm run test:hud` while the site is running. Try the same frame in the installed HTML file with the network disconnected. Check a bad import, both layouts, text scaling, exported PNGs and reloading the geometry. Use original or cleared frames for any public example. Keep private test images local.
 
 When editing [Rooftop Post](studies/pixel), send the same controls through all four camera modes. Check [Frame Check](studies/frame) on both the served page and a local file. The offline tool is also shipped inside the skill. Rebuild it with `npm run build:frame` and compare the exported data.
 
@@ -142,7 +145,7 @@ The English [README](README.md) and [translated introductions](i18n/) point to t
 
 For the import comparison run `npm run test:flight` and `npm run test:flight-frames` with FFmpeg. For the [editor project](studies/reed/transfer/run.md#run-the-godot-comparison), run `python -S tools/package_flight.py` from the root. Exercise the extracted copy on a desktop renderer. Review both menus, the timeline and the language switch. The project shares [strings](web/reed/words/desk.json), artwork and fonts with the site.
 
-Stage the short film, Blender take, two comparison clips, two desktop tours, caption archive, GLB and Stick Check with `python -S tools/package_reed.py`. To include the editable studio, [build and reopen it](studies/reed/transfer/take.md) with auto-execution off, inspect its resources and file paths, then add `--studio path/to/Reedlight.blend`. Each staged file has a separate SHA-256 checksum.
+Stage the short film, Blender take, two comparison clips, two desktop tours, caption archive, GLB, Stick Check and HUD Check with `python -S tools/package_reed.py`. To include the editable studio, [build and reopen it](studies/reed/transfer/take.md) with auto-execution off, inspect its resources and file paths, then add `--studio path/to/Reedlight.blend`. Each staged file has a separate SHA-256 checksum.
 
 ## Prepare a small installation tree
 

@@ -90,7 +90,9 @@ $realism-lab 快速轉向時，下一個屋頂會從畫面消失。請保留跳�
 
 **斜向輸入怎麼不見了？** 在 [Stick Check](https://dlcksghl159.github.io/realism-lab/look/) 選擇 **Compare fine aim**。模擬搖桿畫小圓時，分別設定兩軸的死區，會讓 360 個方向中有 12 個沒有反應。套用一次圓形死區，所有方向都有反應。重複套用兩次，所有方向都失效。[重現同一組輸入](../../studies/look/)
 
-直接開啟技能內附的 [Stick Check](../../skills/realism-lab/scripts/stick.html) 和 [Frame Check](../../skills/realism-lab/scripts/frame.html) 的 HTML 檔案即可離線使用。輸入紀錄和螢幕截圖只在目前的分頁中處理。遊戲、影片與模型另外提供。
+[**試著拖曳時間軸。**](https://dlcksghl159.github.io/realism-lab/hud/#zh-Hant) 看清鳥爪落在樹枝上的瞬間後，換個畫面，看看同一個位置會不會擋住翼尖。也能[用自己的遊戲截圖比較兩種配置](../../studies/hud/)，再匯出比較圖。
+
+直接開啟技能內附的 [Stick Check](../../skills/realism-lab/scripts/stick.html)、[HUD Check](../../skills/realism-lab/scripts/hud.html) 和 [Frame Check](../../skills/realism-lab/scripts/frame.html) 的 HTML 檔案即可離線使用。輸入紀錄和螢幕截圖只在目前的分頁中處理。遊戲、影片與模型另外提供。
 
 ## 九款能直接試玩的網頁遊戲
 

@@ -149,6 +149,10 @@ class Editions(unittest.TestCase):
                 self.assertIn(archive, document)
                 self.assertIn(f'href="{tour}"', document)
                 body = [href.replace("desk.ko.mp4", "desk.mp4") for href in body]
+                hud = SITE + "hud/" + ("" if tag == "en" else "#" + tag)
+                self.assertEqual(body.count(hud), 1)
+                self.assertEqual(links((ROOT / "i18n/README.md").read_text(encoding="utf8")).count(hud), 1)
+                body = [SITE + "hud/" if href == hud else href for href in body]
                 web = SITE + "prompts/" + ("" if tag == "en" else tag + ".html")
                 self.assertEqual(body.count(web), 1)
                 body = [SITE + "prompts/" if href == web else href for href in body]
@@ -307,6 +311,7 @@ class Editions(unittest.TestCase):
                     "desk.ko.mp4",
                     "reedlight-captions.zip",
                     "stick-check.html",
+                    "hud-check.html",
                 },
             )
             for name, value in digests.items():
