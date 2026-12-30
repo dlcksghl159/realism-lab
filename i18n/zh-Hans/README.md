@@ -60,6 +60,10 @@ npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/re
 
 ## 在自己的项目里试一试
 
+在 [45° 和 62° 两个俯视角度](https://dlcksghl159.github.io/realism-lab/guide/#zh-Hans/clarity)下，找找猫头鹰后面的甲虫。可以根据自己的游戏修改提示词，再复制给智能体。安装后打开技能目录中的 `scripts/guide.html` 即可离线使用。
+
+[![俯视角为 45° 时，猫头鹰挡住了甲虫的一部分。改为 62° 后，两者的轮廓分开了。](../../web/guide/previews/zh-Hans.webp)](https://dlcksghl159.github.io/realism-lab/guide/#zh-Hans/clarity)
+
 ```text
 $realism-lab 快速转向时，下一处屋顶会从画面里消失。请保留跳跃规则和现有画风。
 只改一项相机设置，开启 HUD，以两种帧率重放同一段路线。

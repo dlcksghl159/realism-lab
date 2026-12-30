@@ -60,6 +60,10 @@ npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/re
 
 ## Pruébalo en tu proyecto
 
+[Compara las cámaras a 45° y 62°](https://dlcksghl159.github.io/realism-lab/guide/#es/clarity). ¿Ves al escarabajo detrás del búho? Adapta la petición a tu juego y cópiala. Para usar la guía sin conexión, abre `scripts/guide.html` en la carpeta de la skill instalada.
+
+[![A 45° el búho tapa parte del escarabajo. Al mirar hacia abajo a 62° se separan las dos siluetas.](../../web/guide/previews/es.webp)](https://dlcksghl159.github.io/realism-lab/guide/#es/clarity)
+
 ```text
 $realism-lab Al girar rápido pierdo de vista el siguiente tejado. Conserva el salto y el estilo visual.
 Cambia un solo ajuste de la cámara. Repite el recorrido con el HUD visible a dos tasas de fotogramas.

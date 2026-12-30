@@ -1,6 +1,6 @@
 # A prompt in context
 
-[Field guide](../../i18n/en/GUIDE.md) · [증상별 점검 안내서](../../i18n/ko/GUIDE.md) · [Browse the prompts](https://dlcksghl159.github.io/realism-lab/prompts/) · [Read on GitHub](../../i18n/en/PROMPTS.md) · [한국어](../../i18n/ko/PROMPTS.md) · [All nine editions](../../i18n/README.md)
+[Illustrated reader](../guide/) · [Field guide](../../i18n/en/GUIDE.md) · [증상별 점검 안내서](../../i18n/ko/GUIDE.md) · [Browse the prompts](https://dlcksghl159.github.io/realism-lab/prompts/) · [Read on GitHub](../../i18n/en/PROMPTS.md) · [한국어](../../i18n/ko/PROMPTS.md) · [All nine editions](../../i18n/README.md)
 
 Give a coding agent one scene and a visible failure. Keep the player's goal, the game's rules and its art direction intact. The examples are written to be edited. Read the linked demo or study to see why a particular check is there.
 

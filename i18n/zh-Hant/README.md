@@ -60,6 +60,10 @@ npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/re
 
 ## 在自己的專案裡試試看
 
+從 [45° 和 62° 兩個俯視角度](https://dlcksghl159.github.io/realism-lab/guide/#zh-Hant/clarity)找找貓頭鷹後方的甲蟲。你可以依照自己的遊戲修改提示詞，再複製給 AI 代理。安裝後開啟技能資料夾中的 `scripts/guide.html` 即可離線使用。
+
+[![從 45° 俯視時，貓頭鷹遮住了甲蟲的一部分。改為 62° 後，兩者的輪廓分開了。](../../web/guide/previews/zh-Hant.webp)](https://dlcksghl159.github.io/realism-lab/guide/#zh-Hant/clarity)
+
 ```text
 $realism-lab 快速轉向時，下一個屋頂會從畫面消失。請保留跳躍規則和原本的畫風。
 只調整一項攝影機設定，開啟 HUD，以兩種影格率重播相同路線。

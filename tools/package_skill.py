@@ -108,6 +108,7 @@ CONTENTS = (
     "scripts/exposure.mjs",
     "scripts/footprint.mjs",
     "scripts/frame.html",
+    "scripts/guide.html",
     "scripts/hud.html",
     "scripts/stick.html",
     "scripts/frame.mjs",

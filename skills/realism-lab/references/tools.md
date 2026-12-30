@@ -4,6 +4,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 
 | Tool | Purpose | Extras |
 | --- | --- | --- |
+| [`scripts/guide.html`](../scripts/guide.html) | Browse 60 checks, compare nine image pairs and tailor a request from 90 examples | Browser, opens offline in nine languages |
 | [`scripts/notes.py`](../scripts/notes.py) | [Search local field notes by problem, source or ID](playtest.md#find-a-relevant-test) | None |
 | [`scripts/decisions.mjs`](../scripts/decisions.mjs) | [Find how many deals one policy can win from visible clues](economy.md#check-a-small-decision-tree) | JavaScript module |
 | [`scripts/pour.mjs`](../scripts/pour.mjs) | [Keep emission, flight and fill in step](pouring.md) | JavaScript module |

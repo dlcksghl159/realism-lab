@@ -1,12 +1,14 @@
 {
   "name": "realism-lab",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "An open agent skill for game graphics, controls and UX in 2D and 3D, with playable comparisons.",
   "private": true,
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build:prompts": "node web/build-prompts.mjs",
+    "build:prompts": "node web/build-prompts.mjs && node web/build-guide.mjs",
+    "build:guide": "node web/build-guide.mjs",
+    "test:guide": "node web/build-guide.mjs --check && node tests/guide.mjs",
     "test:prompt-library": "node web/build-prompts.mjs --check && node tests/prompts-web.mjs",
     "build:bench": "node web/build-bench.mjs",
     "test:bench": "node web/build-bench.mjs --check && node tests/bench.mjs",

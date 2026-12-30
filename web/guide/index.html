@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#f6f6f1" />
+    <meta
+      name="description"
+      content="Compare real game images, find a check for a visible problem and tailor a request to your own game. Nine languages, available offline."
+    />
+    <title>Field guide · Realism Lab</title>
+    <meta
+      property="og:image"
+      content="https://dlcksghl159.github.io/realism-lab/reed/stills/realism-lab.jpg"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect rx='5' width='32' height='32' fill='%2313302d'/%3E%3Cpath d='M5 8l11 3 11-3v16l-11 2-11-2zM16 11v15' fill='none' stroke='%23e4ffa1' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <style>
+      /* css */
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" class="library" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol viewBox="0 0 24 24" id="i-cube">
+          <path d="M2 6.5 12 1l10 5.5v11L12 23 2 17.5zM2 6.5l10 5.6 10-5.6M12 12v11M7 3.7l10 5.6" />
+        </symbol>
+        <symbol viewBox="0 0 24 24" id="i-global">
+          <circle cx="12" cy="12" r="9.8" />
+          <ellipse cx="12" cy="12" rx="4.1" ry="9.8" />
+          <path d="M2.2 12h19.6" />
+        </symbol>
+        <symbol viewBox="0 0 24 24" id="i-down"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol viewBox="0 0 24 24" id="i-split">
+          <path d="M5 4h14v16H5zM12 4v16" />
+          <path d="M12 4h7v16h-7" fill="currentColor" />
+        </symbol>
+        <symbol viewBox="0 0 24 24" id="i-help">
+          <circle cx="12" cy="12" r="9.7" />
+          <path d="M9 9a3 3 0 1 1 4.7 2.48C12.3 12.4 12 13 12 14m0 3h.01" />
+        </symbol>
+        <symbol viewBox="0 0 24 24" id="i-find">
+          <circle cx="10.6" cy="10.6" r="7.1" />
+          <path d="m16 16 5 5" />
+        </symbol>
+        <symbol viewBox="0 0 24 24" id="i-close"><path d="M5 5l14 14M5 19 19 5" /></symbol>
+        <symbol viewBox="0 0 24 24" id="i-left"><path d="m15 5-7 7 7 7" /></symbol>
+        <symbol viewBox="0 0 24 24" id="i-next"><path d="m9 5 7 7-7 7" /></symbol>
+        <symbol viewBox="0 0 24 24" id="i-link"><path d="M6 18 18 6M7 6h11v11" /></symbol>
+        <symbol viewBox="0 0 24 24" id="i-copy">
+          <rect x="8" y="8" width="13" height="13" rx="2" />
+          <path d="M4 16H3V4h13v1" />
+        </symbol>
+        <symbol viewBox="0 0 24 24" id="i-undo">
+          <path d="m8 5-5 5 5 5M3 10h12a5 5 0 0 1 0 10h-4" />
+        </symbol>
+        <symbol viewBox="0 0 24 24" id="i-ok"><path d="m4 12 5 5 11-11" /></symbol>
+        <symbol viewBox="0 0 24 24" id="i-book">
+          <path d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zM12 6v14" />
+        </symbol>
+        <symbol viewBox="0 0 24 24" id="i-rows"><path d="M3 6h18M3 12h18M3 18h18" /></symbol>
+        <symbol viewBox="0 0 24 24" id="i-drag"><path d="m7 8-4 4 4 4m10-8 4 4-4 4" /></symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="brand">
+        <i data-icon="cube"></i><b>Realism Lab</b><span aria-hidden="true">/</span
+        ><span id="book"></span>
+      </div>
+      <div class="tools">
+        <button id="info" aria-haspopup="dialog"><i data-icon="help"></i></button>
+        <label class="language"
+          ><i data-icon="global"></i><span id="native"></span><span id="short"></span
+          ><i data-icon="down"></i
+          ><select id="lang"></select
+        ></label>
+      </div>
+    </header>
+    <div class="body">
+      <div id="rail">
+        <div class="tuning">
+          <div class="tabs" role="group" id="tabs">
+            <button id="checks"><span></span><small>60</small></button>
+            <button id="prompts"><span></span><small>90</small></button>
+          </div>
+          <div class="find">
+            <i data-icon="find"></i
+            ><input
+              id="search"
+              type="text"
+              inputmode="search"
+              dir="auto"
+              spellcheck="false"
+              autocomplete="off"
+              aria-controls="index"
+              aria-keyshortcuts="/"
+            />
+            <button id="clear" hidden><i data-icon="close"></i></button><kbd>/</kbd>
+          </div>
+        </div>
+        <nav id="index"></nav>
+        <span id="count" role="status" class="sr"></span>
+      </div>
+      <main>
+        <noscript
+          >Enable JavaScript to open the local guide.
+          <a href="https://github.com/dlcksghl159/realism-lab/tree/main/i18n/"
+            >Read on GitHub</a
+          ></noscript
+        >
+        <article>
+          <div class="bar">
+            <button id="browse" aria-haspopup="dialog">
+              <i data-icon="rows"></i><span></span>
+            </button>
+            <div class="topic"><b id="number"></b><span id="category"></span></div>
+            <div class="pages">
+              <button id="prev"><i data-icon="left"></i></button
+              ><button id="next"><i data-icon="next"></i></button>
+            </div>
+          </div>
+          <h1 id="title" tabindex="-1"></h1>
+          <div class="page">
+            <figure>
+              <div id="plate">
+                <img id="second" alt="" /><img id="first" alt="" />
+                <span class="tag a" aria-hidden="true">A</span
+                ><span class="tag b" aria-hidden="true">B</span>
+                <div class="line"><i data-icon="drag"></i></div>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="50"
+                  id="slider"
+                  aria-describedby="note"
+                />
+              </div>
+              <div class="description">
+                <div id="photo"><small id="example"></small><b id="name"></b></div>
+                <div id="switch" role="group">
+                  <button id="a">A</button><button id="both"><i data-icon="split"></i></button
+                  ><button id="b">B</button>
+                </div>
+              </div>
+              <figcaption id="note"></figcaption>
+              <a id="study" target="_blank" rel="noreferrer"
+                ><span></span><i data-icon="link"></i
+              ></a>
+            </figure>
+            <section class="card">
+              <div class="editor">
+                <div class="label">
+                  <label for="phrase" id="draft"></label
+                  ><button id="reset" disabled><i data-icon="undo"></i></button>
+                </div>
+                <div class="writing">
+                  <code>$realism-lab</code>
+                  <textarea
+                    id="phrase"
+                    dir="auto"
+                    rows="6"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-describedby="tip"
+                  ></textarea>
+                </div>
+                <small id="tip"></small>
+                <button id="copy"><i data-icon="copy"></i><span></span></button>
+                <p id="status" role="status"></p>
+                <textarea id="plain" readonly hidden rows="4" aria-labelledby="status"></textarea>
+              </div>
+              <div class="refs">
+                <a id="ref" target="_blank" rel="noreferrer"
+                  ><i data-icon="book"></i><span></span><i data-icon="link"></i
+                ></a>
+                <a id="tool" target="_blank" rel="noreferrer"
+                  ><span></span><i data-icon="link"></i
+                ></a>
+              </div>
+            </section>
+          </div>
+          <footer>
+            <h2 id="suggest"></h2>
+            <div id="related"></div>
+          </footer>
+        </article>
+      </main>
+    </div>
+    <dialog id="drawer">
+      <div class="dialogtop">
+        <b></b><button id="done"><i data-icon="close"></i></button>
+      </div>
+      <div id="slot"></div>
+    </dialog>
+    <dialog id="help" aria-labelledby="how">
+      <div class="dialogtop">
+        <h2 id="how"></h2>
+        <button id="close"><i data-icon="close"></i></button>
+      </div>
+      <div class="text">
+        <p id="intro"></p>
+        <p id="lead"></p>
+        <p id="result"></p>
+        <p id="limit"></p>
+        <p id="memory"></p>
+        <a
+          href="https://github.com/dlcksghl159/realism-lab/blob/main/ATTRIBUTION.md"
+          target="_blank"
+          rel="noreferrer"
+          >Realism Lab · MIT / CC BY 4.0 <i data-icon="link"></i
+        ></a>
+      </div>
+    </dialog>
+    <script id="data" type="application/json">
+      /* data */
+    </script>
+    <script>
+      /* code */
+    </script>
+  </body>
+</html>

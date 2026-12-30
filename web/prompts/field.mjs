@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readdir } from 'node:fs/promises'
 import { file, read, site } from './guide.mjs'
 
-const chapters = {
+export const chapters = {
   start: ['polish direction genres build play diagnosis', 'prototype look'],
   space: ['space surface mirror environment pouring layers geometry temporal', 'surface water'],
   camera: ['clarity camera optics look pixels shutter', 'framing aimzoom'],
@@ -227,5 +227,5 @@ export async function fieldGuide({ tag, ui, issues, languages }) {
     )
   }
   doc.push('---', data.result, data.limit)
-  return { name: data.link, routes, content: doc.join('\n\n') + '\n' }
+  return { name: data.link, data, routes, content: doc.join('\n\n') + '\n' }
 }

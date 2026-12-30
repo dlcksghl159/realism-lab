@@ -39,6 +39,8 @@ An agent skill for game graphics, controls and player experience in 2D and 3D. T
 
 [Read the skill](skills/realism-lab/SKILL.md) · [Compare two layouts](https://dlcksghl159.github.io/realism-lab/hud/) · [Play the examples](https://dlcksghl159.github.io/realism-lab/) · [Installation and other agents]({BASE}#install) · [Full source]({BASE}/tree/{rev})
 
+Open `skills/realism-lab/scripts/guide.html` in a browser for the illustrated field guide and editable prompts in nine languages. The [web edition](https://dlcksghl159.github.io/realism-lab/guide/) uses the same file.
+
 In Codex, paste the following request.
 
 ```text
@@ -75,7 +77,7 @@ def check_source(rev):
 
 def build(release, ref, parent):
     if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", release):
-        raise ValueError("Use a version such as v0.17.0")
+        raise ValueError("Use a version such as v0.18.0")
     rev = oid("rev-parse", "--verify", "--end-of-options", ref + "^{commit}")
     source = check_source(rev)
     archive = (ROOT / "dist/realism-lab.zip").read_bytes()

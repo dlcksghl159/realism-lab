@@ -60,6 +60,10 @@ npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/re
 
 ## 自分のプロジェクトで試す
 
+[45° と 62° で見下ろした画面](https://dlcksghl159.github.io/realism-lab/guide/#ja/clarity)で、フクロウの後ろの甲虫を探してください。依頼文を自分のゲームに合わせて編集し、コピーできます。インストールしたスキルの `scripts/guide.html` を開くとオフラインでも使えます。
+
+[![45° で見下ろすとフクロウが甲虫の一部を隠します。62° にすると二つの輪郭が離れます。](../../web/guide/previews/ja.webp)](https://dlcksghl159.github.io/realism-lab/guide/#ja/clarity)
+
 ```text
 $realism-lab 急に方向を変えると、次の屋根が画面から消えます。ジャンプの仕様と絵柄は維持してください。
 カメラの設定をひとつだけ変え、HUD を表示したまま同じ経路を 2 種類のフレームレートで再生してください。

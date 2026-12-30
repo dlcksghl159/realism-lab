@@ -60,6 +60,10 @@ npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/re
 
 ## Im eigenen Projekt ausprobieren
 
+[Vergleiche die Blickwinkel 45° und 62°](https://dlcksghl159.github.io/realism-lab/guide/#de/clarity). Siehst du den Käfer hinter der Eule? Passe den Auftrag an dein Spiel an und kopiere ihn. Öffne `scripts/guide.html` im Ordner des installierten Skills, um den Leitfaden offline zu nutzen.
+
+[![Bei 45° verdeckt die Eule einen Teil des Käfers. Bei einem Blickwinkel von 62° nach unten trennen sich die Umrisse.](../../web/guide/previews/de.webp)](https://dlcksghl159.github.io/realism-lab/guide/#de/clarity)
+
 ```text
 $realism-lab Bei einer schnellen Drehung verliere ich das nächste Dach aus dem Blick. Behalte Sprungverhalten und Grafikstil bei.
 Ändere nur eine Kameraeinstellung. Spiele denselben Anlauf mit sichtbarem HUD bei zwei Bildraten ab.

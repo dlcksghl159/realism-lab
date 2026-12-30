@@ -60,6 +60,10 @@ npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/re
 
 ## Essayer dans votre projet
 
+[Comparez les vues à 45° et à 62°](https://dlcksghl159.github.io/realism-lab/guide/#fr/clarity). Distinguez-vous le scarabée derrière le hibou ? Adaptez la demande à votre jeu et copiez-la. Pour consulter le guide hors ligne, ouvrez `scripts/guide.html` dans le dossier du skill installé.
+
+[![À 45°, le hibou masque une partie du scarabée. En orientant la caméra de 62° vers le bas, on distingue les deux silhouettes.](../../web/guide/previews/fr.webp)](https://dlcksghl159.github.io/realism-lab/guide/#fr/clarity)
+
 ```text
 $realism-lab Quand je tourne vite, je perds de vue le toit suivant. Conserve le saut et le style graphique.
 Modifie un seul réglage de la caméra. Rejoue le même trajet avec le HUD à deux fréquences d’affichage.

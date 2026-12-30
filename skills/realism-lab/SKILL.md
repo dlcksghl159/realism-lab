@@ -53,6 +53,8 @@ Follow only the links needed. Match the project's units, handedness, update orde
 
 ## Use local tools when they answer the question
 
+When someone wants to browse examples or draft a request, [open the field guide](scripts/guide.html) in a browser. It works offline in nine languages. Its images illustrate a chapter. Use captures from the project for a decision.
+
 The [tool catalog](references/tools.md) lists optional scripts, dependencies and examples. Resolve paths from this skill directory, even when the game lives elsewhere. Use the project's environment and available captures. There is no setup, repository checkout or network requirement for the guides. Do not install globally, fetch assets or upload a project just to use this skill. If a tool is unavailable, use an engine view or a manual check and state its limits.
 
 ## Return a decision

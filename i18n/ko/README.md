@@ -60,6 +60,10 @@ npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/re
 
 ## 내 프로젝트에 바로 써 보기
 
+[카메라를 45°와 62°로 기울인 두 화면](https://dlcksghl159.github.io/realism-lab/guide/#ko/clarity)에서 올빼미 뒤의 풍뎅이를 찾아보세요. 요청문을 내 게임에 맞게 고쳐서 복사할 수 있어요. 설치한 스킬의 `scripts/guide.html`을 열면 오프라인에서도 쓸 수 있습니다.
+
+[![45°로 내려다보면 올빼미가 풍뎅이를 일부 가려요. 62°로 바꾸면 두 윤곽이 분리돼요.](../../web/guide/previews/ko.webp)](https://dlcksghl159.github.io/realism-lab/guide/#ko/clarity)
+
 ```text
 $realism-lab 빠르게 방향을 틀면 다음 지붕이 안 보여. 점프 규칙과 그림체는 그대로 둬.
 카메라 설정 하나만 바꿔서 HUD를 켠 채 같은 경로를 두 가지 프레임률로 재생해 줘.

@@ -60,6 +60,10 @@ npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/re
 
 ## Experimente no seu projeto
 
+[Compare os ângulos de 45° e 62°](https://dlcksghl159.github.io/realism-lab/guide/#pt-BR/clarity). Dá para ver o besouro atrás da coruja? Adapte o pedido ao seu jogo e copie o texto. Para consultar o guia offline, abra `scripts/guide.html` na pasta da skill instalada.
+
+[![A 45°, a coruja cobre parte do besouro. Ao inclinar a câmera para baixo a 62°, as silhuetas se separam.](../../web/guide/previews/pt-BR.webp)](https://dlcksghl159.github.io/realism-lab/guide/#pt-BR/clarity)
+
 ```text
 $realism-lab Quando viro rápido, perco de vista o próximo telhado. Mantenha as regras do salto e o estilo visual.
 Mude um único ajuste da câmera. Repita o percurso com o HUD visível em duas taxas de quadros.

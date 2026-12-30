@@ -101,6 +101,8 @@ For [The Orchard Line](studies/line), check the same transfer in 3D and on the m
 
 For [first-person input](studies/look/), run `npm run test:look`. To compare engines, supply `GODOT` or `CSC` in the environment. For [Stick Check](web/look/), run `npm run build:stick`, then `npm run test:stick` with the server running. Keep the offline and served files identical. A gamepad is optional.
 
+The [offline reader](web/guide/) shares the field checks and examples. Edit its [controls and captions](web/guide/words.json) in all editions. Run `npm run build:guide` and `npm run test:guide` with the site running. Open `skills/realism-lab/scripts/guide.html` directly as well. Test a long request, another language, a narrow screen and a failed copy before sharing.
+
 For [HUD Check](studies/hud/), edit the [source](web/hud/) and its [catalogs](web/hud/i18n/). Run `npm run build:hud` and `npm run test:hud` while the site is running. Try the same frame in the installed HTML file with the network disconnected. Check a bad import, both layouts, text scaling, exported PNGs and reloading the geometry. Use original or cleared frames for any public example. Keep private test images local. When the published example changes, check [the nine short tours](studies/hud/#watch-the-20-second-comparison), including the localized titles and the two recorded placements.
 
 When editing [Rooftop Post](studies/pixel), send the same controls through all four camera modes. Check [Frame Check](studies/frame) on both the served page and a local file. The offline tool is also shipped inside the skill. Rebuild it with `npm run build:frame` and compare the exported data.
@@ -155,7 +157,7 @@ From the root of a committed release checkout, fetch the existing `install` bran
 
 ```sh
 python tools/package_skill.py
-python tools/skill_tree.py v0.17.0 --parent origin/install
+python tools/skill_tree.py v0.18.0 --parent origin/install
 ```
 
 The tool writes a local Git commit object and prints its ID. It leaves refs, the index and the working tree alone. Review `git ls-tree -r <id>` and `git show <id>:README.md`. During a release, fast-forward `install` to the reviewed commit alongside the corresponding source. Compare the installed directory with the published archive. The first release of this branch has no parent.

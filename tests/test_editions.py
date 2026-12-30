@@ -149,6 +149,18 @@ class Editions(unittest.TestCase):
                 self.assertIn(archive, document)
                 self.assertIn(f'href="{tour}"', document)
                 body = [href.replace("desk.ko.mp4", "desk.mp4") for href in body]
+                guide = SITE + f"guide/#{tag}/clarity"
+                self.assertEqual(body.count(guide), 2)
+                preview = ("" if tag == "en" else "../../") + f"web/guide/previews/{tag}.webp"
+                self.assertEqual(body.count(preview), 1)
+                self.assertEqual(local(tag, preview).read_bytes()[8:12], b"WEBP")
+                self.assertIn(f"]({preview})]({guide})", page)
+                body = [href for href in body if href != preview]
+                self.assertEqual(
+                    links((ROOT / "i18n/README.md").read_text(encoding="utf8")).count(guide), 1
+                )
+                self.assertIn("`scripts/guide.html`", page)
+                body = [SITE + "guide/" if href == guide else href for href in body]
                 hud = SITE + "hud/" + ("" if tag == "en" else "#" + tag)
                 self.assertEqual(body.count(hud), 1)
                 self.assertEqual(links((ROOT / "i18n/README.md").read_text(encoding="utf8")).count(hud), 1)

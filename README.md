@@ -60,6 +60,10 @@ npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/re
 
 ## Try it in your project
 
+[Look down at 45° and 62°](https://dlcksghl159.github.io/realism-lab/guide/#en/clarity). Can you see the beetle behind the owl? Edit the prompt for your own camera and copy it into your agent. Open `scripts/guide.html` in the installed skill to do the same offline.
+
+[![At 45° the owl hides part of the beetle. Looking down at 62° separates their silhouettes.](web/guide/previews/en.webp)](https://dlcksghl159.github.io/realism-lab/guide/#en/clarity)
+
 ```text
 $realism-lab The next roof disappears on a fast turn. Keep the jump and the art style.
 Try one camera change. Replay the same approach with the HUD on at two frame rates.
