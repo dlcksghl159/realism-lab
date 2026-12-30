@@ -10,6 +10,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/decisions.mjs`](../scripts/decisions.mjs) | [Find how many deals one policy can win from visible clues](economy.md#check-a-small-decision-tree) | JavaScript module |
 | [`scripts/rowan.html`](../scripts/rowan.html) | [Compare four signs of ripe fruit](access.md#see-the-whole-row) through foreground leaves and a smaller grid. Try [both dialog actions](locale.md#a-readable-menu-opens-a-box-with-two-unreadable-choices) | Browser, offline in nine languages |
 | [`scripts/glass.html`](../scripts/glass.html) | [Turn a load through a door](clearance.md#turn-through-an-opening) and [inspect the order](camera.md#read-the-sign-before-the-turn) across 2D and 3D views | Browser, offline in nine languages |
+| [`scripts/pleat.mjs`](../scripts/pleat.mjs) | [Fit two paper spans on a taper](surface.md#fold-a-painted-strip) and [bound a beam behind a screen](space.md#when-a-screen-reveals-a-subject-too-soon) | JavaScript module |
 | [`scripts/rolling.mjs`](../scripts/rolling.mjs) | [Roll a rigid tread](space.md#roll-a-tread-without-sliding) along a flat floor, including stops and reversals | JavaScript module |
 | [`scripts/pen.html`](../scripts/pen.html) | [Time contact on a tilted board](animation.md#time-the-hand-and-draw-the-stroke) and inspect a missing stroke sample | Browser, offline in nine languages |
 | [`scripts/rays.py`](../scripts/rays.py) | [Compare beacon spacing](hud.md#move-the-viewer) from an assumed seat and look point | None |

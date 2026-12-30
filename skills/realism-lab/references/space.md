@@ -85,6 +85,20 @@ For a thin nearly parallel clear cover in Cycles, compare enabling refractive ca
 
 If a solver switch changes no pixels, verify that its path executed. Check the exact renderer revision, emitter flags, caster and receiver eligibility, surface smoothness flags and node setup. Hold the actual corner normals fixed when testing a smooth flag. Compare energy in scene-linear blocks and successive frames after display mapping. A noisy reference can flip a close ordering. Use independent seeds and report unresolved differences. [A worked example](https://github.com/dlcksghl159/realism-lab/blob/main/studies/light/dial.md).
 
+## When a screen reveals a subject too soon
+
+Lock exposure. Stop the prop. Capture the lit scrim with and without the object behind it **before** the rear cue. Repeat with front light off. Check emission, bounce and the full edge of every source. A correct blend can still show the subject because the front light passes through the cloth and strikes it.
+
+For a parallel beam tilted down, find the smallest depth gap between the lit screen and moving prop. Measure the drop from the top of the illuminated patch to the bottom of the subject in the same units. Bound the beam using the shallowest ray. Positive clearance at that depth rules out direct light in this model. A negative bound on an arbitrary shape calls for tracing actual overlaps.
+
+```js
+import { spill } from './scripts/pleat.mjs'
+const shot = spill(93, 345, 68, 10) // gap, drop, angle from horizontal, vertical margin
+console.log(shot.clearance, shot.angleAtLimit, shot.gapAtLimit)
+```
+
+Use the minimum gap over the whole motion. A 10 mm vertical guard can disappear under a much smaller change in depth. Include screen bow, extended lights and any luminous trim. In [Mulberry](https://github.com/dlcksghl159/realism-lab/tree/main/studies/shade/), the first 8,064 samples missed a patch at the bottom rim. Recheck the limiting ray. If a change of lamp angle costs too much light, try moving the set or using a backing. Check the image from the audience seat.
+
 ## Move a reflection through a room
 
 1. Put a chrome sphere and a rough sphere beside the actual prop. Lock exposure, disable screen traces and move the camera sideways without moving the prop. Mark a bright window, an opening and a near blocker. If the reflected room slides across the surface, confirm the capture center, world transforms, rotation convention and influence bounds.

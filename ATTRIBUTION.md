@@ -51,6 +51,10 @@ The [sunrise, orchard, sprites](web/rowan/), [comparison plates and measurements
 
 The shortlists, comparisons and proposed experiments in [Origins](studies/origins/) are original writing by Realism Lab contributors under CC BY 4.0. The check is MIT licensed. The linked makers, museums, artists, interviews, lectures and explanatory materials retain their own terms.
 
+## Mulberry
+
+The original [lantern sections](web/shade/), [test conditions, sampling results and observations](studies/shade/) are by Realism Lab contributors. Code is MIT licensed. Original descriptions, designs and data are CC BY 4.0. The [maker and stage accounts](studies/origins/) remain with their authors.
+
 ## Glasshouse
 
 The [trolley, citrus trees, conservatory, signs and overhead drawing](web/glass/), [captures and masks](studies/threshold/), [wheel profile](studies/rolling/) and [plant sections](studies/citrus/) are original. The code is MIT licensed. The original art, descriptions and compiled readings are CC BY 4.0. The two browser builds include Three.js and its MIT notice. The hosted edition uses project fonts credited above. The Godot checks use original test geometry. The linked references retain their own terms.

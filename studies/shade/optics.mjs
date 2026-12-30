@@ -77,7 +77,7 @@ export function trace(spans, settings = {}) {
         const p = surface(f, t, ((k + 0.5) * 360) / around)
         const towards = dot(p, eye)
         total++
-        const screen = beamPoint(p, tilt, bow)
+        const screen = beamPoint(p, tilt, bow, settings.standOff)
         if (screen.lit) aperture++
         const radiant = Math.max(0, dot(p, light))
         if (radiant > 0 && screen.lit) faces++

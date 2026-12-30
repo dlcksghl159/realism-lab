@@ -1,4 +1,5 @@
 /** Mulberry, in millimetres. Y is up. The hanging shade opens downward from its fixed top. */
+import { crease } from '../../skills/realism-lab/scripts/pleat.mjs'
 export const bands = 14,
   pitch = 20,
   top = 140
@@ -9,7 +10,7 @@ export const taper = Object.freeze({ r0: 70, r1: 112 })
 
 export function meridian(degrees, method = 'pleat', shape = cylinders) {
   if (!Number.isFinite(degrees) || degrees < 0 || degrees > 60) throw RangeError('Fold 0 to 60 degrees')
-  if (!['scale', 'pleat'].includes(method)) throw Error('Unknown profile')
+  if (!['scale', 'pleat', 'chord'].includes(method)) throw Error('Unknown profile')
   const { r0, r1 } = shape
   if (![r0, r1].every((n) => Number.isFinite(n) && n > pitch)) throw RangeError('Radius')
   const angle = rad(degrees)
@@ -21,6 +22,15 @@ export function meridian(degrees, method = 'pleat', shape = cylinders) {
     const mid = j % 2 === 1
     const r = r0 + ((r1 - r0) * v) / bands
     rings.push({ v, mid, r: r - (mid ? depth : 0), y: top - v * rise, rest: r })
+  }
+  if (method === 'chord') {
+    for (let i = 1; i < rings.length; i += 2) {
+      const a = rings[i - 1],
+        b = rings[i + 1]
+      const { r, y } = crease(a, b, Math.hypot(pitch, b.r - a.r))
+      rings[i].r = r
+      rings[i].y = y
+    }
   }
   return rings
 }
@@ -78,12 +88,12 @@ export function projected(p, view) {
   return [dot(view.right), dot(view.up)]
 }
 
-export function scrimZ(x, bow = 0) {
-  return areas.distance - bow * (1 - ((2 * x) / areas.width) ** 2)
+export function scrimZ(x, bow = 0, standOff = 0) {
+  return areas.distance + standOff - bow * (1 - ((2 * x) / areas.width) ** 2)
 }
 
-export function beamPoint(p, tilt, bow = 0) {
-  const z = scrimZ(p.x, bow)
+export function beamPoint(p, tilt, bow = 0, standOff = 0) {
+  const z = scrimZ(p.x, bow, standOff)
   const y = p.y + (z - p.z) * Math.tan(rad(tilt))
   return { x: p.x, y, z, lit: Math.abs(p.x) <= areas.width / 2 && Math.abs(y) <= areas.height / 2 }
 }

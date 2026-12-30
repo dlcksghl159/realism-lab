@@ -67,6 +67,19 @@ For a locally flat patch let `F` map small displacements in the original cloth t
 
 Check a long line between landmarks at the final zoom. The [stitched cuff](https://github.com/dlcksghl159/realism-lab/tree/main/studies/drape/) passes three positions yet slips by 2.24 pixels between them.
 
+## Fold a painted strip
+
+When a ribbed shade, bellows or sleeve compresses, track both ends **and** the two sides of a crease. A total length can hide local stretch and compression. Mark the material coordinates before deforming it. Compare a stationary texture, a painted point on a support and a second painted point midway to a fold.
+
+```js
+import { crease } from './scripts/pleat.mjs'
+// Radius and height in a meridian. Rest spacing is 20, current spacing 10.
+const p = crease({r:70,y:140}, {r:73,y:130}, Math.hypot(20,3))
+console.log(p.r, p.y, p.room)
+```
+
+Two equal straight links meet on the perpendicular bisector in that section. The inward solution changes crease height on a taper. Reject a crossed support or an impossible length. Check the circumference separately. In the [paper example](https://github.com/dlcksghl159/realism-lab/tree/main/studies/shade/) a profile kept both lengths but a crease lost over 11% of its circumference. Use the approximation only where the missing wrinkles are acceptable. Include self-cover, silhouettes and [spill from the front light](space.md#when-a-screen-reveals-a-subject-too-soon) in the moving test.
+
 ## When contact disappears in shade
 
 Move the object under a larger shadow, then lift it, turn it and move it away. Compare indirect light alone, direct alone and the final image. A sun shadow has little effect in an already sunless spot. A permanently painted patch can stay behind after a vehicle leaves.
