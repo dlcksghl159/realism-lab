@@ -105,6 +105,12 @@ For rigid props moving over mostly level surfaces, try a tiny field of indirect 
 Compare the minimum and product of the two visibilities to the combined reference. One may darken overlapping blockers twice. The other can miss different blockers in separate directions. Check the wheels, nearby steps and the ground that was just vacated separately. Move the camera to see which samples are actually visible. Include a jump or bank beyond the authored range. Fade the field, change its height model or replace it where the assumption fails.
 
 In a [model railway test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/occlusion.md), a single plane reduced mean error overall but lost to a simple ellipse on visible stone below rail level. A second height helped there. When the vehicle was lifted, using the unchanged field did more harm than omitting it. Use the failure to decide which cases to test for your own scene.
+## A special light in a dark room
+
+A character may need a reflection that the room cannot supply. Keep the exposure and the material fixed. Switch the extra light off, then back on. Follow both the chosen surface and its closest competitor through the turn. If an amber reflection identifies one object, give the other a neutral reflection of the same brightness and then the amber one. Check where the distinction disappears.
+
+Measure on the final image at play size. Keep a sample narrower than the streak alongside the original sample. A larger sample can average the streak into the background. In [a pair of floats](https://github.com/dlcksghl159/realism-lab/tree/main/studies/lamp/) a five-pixel square missed one duplicate on the smallest view. A three-pixel square caught it. A measured distinction still needs a player check.
+
 ## Does the reflection belong to the room?
 
 Use a mirror sphere, a rough floor and a small brushed metal part in the same shot. Record a neutral image, move the object toward a wall, then move the camera alone. Inspect the sign of travel, shape and contrast of a window. Lock exposure. Keep a seam, a pole, a bright light and a deep recess in the test.

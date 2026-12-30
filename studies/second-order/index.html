@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>The lantern watch · A switchboard experiment</title>
+<!-- Original illustration and writing CC BY 4.0. Code MIT. Realism Lab contributors. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#091a2b;color:#f7edd6;font:1rem/1.4 system-ui,sans-serif}
+main{max-width:1130px;margin:auto;padding:23px clamp(14px,3vw,34px)}
+header,.buttons,.head,.track,.panel,.control,.keeper{display:flex;align-items:center;gap:12px}
+header,.head,.keeper{justify-content:space-between}
+h1,h2,p{margin:0}
+h1{font:clamp(1.9rem,4vw,3.2rem)/1.1 Georgia,serif}
+header p{margin-top:6px;color:#c3d4de}
+label,small,.role{color:#8edbc5;letter-spacing:.16em;font-weight:700;font-size:.78rem;text-transform:uppercase}
+label select{display:block;min-width:210px;margin-top:4px;letter-spacing:0;text-transform:none}
+button,select{font:600 1rem/1.3 system-ui,sans-serif;cursor:pointer;border-radius:9px;color:#f7edd6;border:1px solid #4e7084;background:#122e42;min-height:42px;padding:8px 14px}
+button:disabled{opacity:.44;cursor:default}
+#next{color:#142034;background:#ffd18a;border-color:#ffd18a}
+button:enabled:hover,select:hover{border-color:#ffefc0}
+:focus-visible{outline:3px solid #ffd48d;outline-offset:3px}
+.controls{margin:20px 0 22px;padding:17px 20px;border-radius:14px;background:#10283b}
+.buttons{flex-wrap:wrap;gap:7px}
+.control{justify-content:space-between;flex-wrap:wrap}
+#clock{font:bold 1.4rem/1.1 ui-monospace,Consolas,monospace;color:#ffe3a6}
+#event{font-weight:600;font-size:1.03rem}
+.track{margin:7px 0}
+input[type=range]{width:100%;height:24px;margin:0;cursor:pointer;accent-color:#97e8ce}
+#count{font-size:.87rem;color:#bdcdda;white-space:nowrap}
+#note{color:#d3e1e6}
+section{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+article{min-width:0}
+article + article .role{color:#ffbe95}
+h2{font-size:1.13rem;font-weight:650}
+.head{margin:0 2px 8px}
+.picture{display:block;width:100%;height:auto}
+.panel{padding:12px 15px;margin-top:9px;border-radius:12px;background:#152e43}
+.badge{font:700 1rem/1 ui-monospace,Consolas,monospace;border:1px solid #7090a3;border-radius:6px;padding:9px;color:#c6e0e8}
+.shown{font:1.55rem Georgia,serif}
+.permission{font-size:.9rem;color:#c3dbdf}
+.key{margin-left:auto;letter-spacing:.13em;font-weight:700;color:#f7edd6;border:1px solid #708b98;padding:10px 14px;border-radius:8px}
+.pressed .key{background:#ffd08a;color:#142339;border-color:#ffd08a}
+.local{margin:8px 4px 0;font-weight:600;color:#ffdfa3}
+.keeper{margin:10px 4px 0;padding-top:10px;border-top:1px solid #365269;font-size:.94rem;color:#bdd5df}
+.keeper span{text-align:right}
+details{border-top:1px solid #365269;margin-top:22px;padding-top:12px;color:#c5dce2;font-size:.95rem}
+details p{margin-top:8px;max-width:80ch}
+summary{cursor:pointer;color:#f7edd6;font-weight:600}
+@media(max-width:800px){
+  .head{align-items:flex-start;flex-direction:column-reverse;gap:1px}
+  .keeper{font-size:.85rem}
+  .control{gap:10px}
+  .panel{gap:8px;padding:10px}
+  .key{padding:8px}
+}
+@media(max-width:690px){
+  header{align-items:flex-start;flex-direction:column}
+  label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  label select{margin:0}
+  .controls{padding:12px;margin:14px 0 16px}
+  section{grid-template-columns:1fr;gap:23px}
+  .buttons{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr 1fr}
+  button{font-size:.91rem;padding:7px 4px}
+  .head{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .keeper{flex-wrap:wrap;gap:4px}
+  #note{font-size:.94rem}
+  .panel{min-height:68px}
+  .track{margin:3px 0}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#0b1b3b"/><stop offset=".34" stop-color="#384778"/>
+    <stop offset=".63" stop-color="#b07789"/><stop offset=".8" stop-color="#ffaf84"/>
+  </linearGradient>
+  <linearGradient id="water" x2="0" y2="1">
+    <stop stop-color="#5581a0"/><stop offset=".45" stop-color="#255374"/>
+    <stop offset="1" stop-color="#102c48"/>
+  </linearGradient>
+  <linearGradient id="bone" x2="1" y2=".18">
+    <stop stop-color="#606696"/><stop offset=".57" stop-color="#c0b3b6"/>
+    <stop offset="1" stop-color="#ffe3bc"/>
+  </linearGradient>
+  <linearGradient id="band" x2="1" y2="0">
+    <stop stop-color="#6d2949"/><stop offset=".57" stop-color="#c14352"/>
+    <stop offset="1" stop-color="#ff835c"/>
+  </linearGradient>
+  <linearGradient id="ray" x2="1" y2="0">
+    <stop stop-color="#fff8b4"/><stop offset="1" stop-color="#ffc359" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="air">
+    <stop stop-color="#ffc78e" stop-opacity=".7"/><stop offset="1" stop-color="#f68c88" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="halo">
+    <stop stop-color="#fff4a1"/><stop offset=".36" stop-color="#ffc04d" stop-opacity=".75"/>
+    <stop offset="1" stop-color="#ff8a19" stop-opacity="0"/>
+  </radialGradient>
+  <clipPath id="window"><rect width="720" height="348" rx="14"/></clipPath>
+  <path id="star" d="M0 -8L1.3 -1.4L6 0L1.3 1.4L0 8L-1.3 1.4L-6 0L-1.3 -1.4Z"/>
+  <path id="pine" d="M0 -57L-8 -33L-4 -35L-13 -17L-8 -20L-16 -3L-2 -5V3H2V-5L16 -3L8 -20L13 -17L4 -35L8 -33Z"/>
+  <path id="gull" d="M-13 -3Q-5 -6 0 0Q5 -6 14 -5Q5 -4 0 4Q-5 -3 -13 -3"/>
+  <g id="cottage">
+    <path d="M0 0V-25L18 -41L36 -25V0Z" fill="#ffb587"/>
+    <path d="M36 0V-25L71 -26V0Z" fill="#914b5a"/>
+    <path d="M-4 -24L18 -46H55L76 -24H35L18 -39L1 -23Z" fill="#292340"/>
+    <path d="M18 -46H55L76 -24H39Z" fill="#71324d"/>
+    <path d="M44 -35V-53H53V-35Z" fill="#38223f"/>
+    <path d="M8 -19H14V-9H8ZM23 -18H30V0H23Z" fill="#763249"/>
+    <path d="M42 -19H50V-8H42ZM58 -19H66V-8H58Z" fill="#ffdc8d"/>
+  </g>
+  <g id="coast">
+    <rect width="720" height="298" fill="url(#sky)"/>
+    <g fill="#ffedb2">
+      <use href="#star" x="59" y="74"/><use href="#star" x="241" y="44"/>
+      <use href="#star" x="448" y="74"/><use href="#star" x="621" y="33"/>
+      <path stroke="#ffebcb" stroke-width="2.7" stroke-linecap="round" d="M30 45h.2M117 22h.2M191 53h.2M228 87h.2M277 23h.2M309 75h.2M399 34h.2M473 57h.2M495 19h.2M570 37h.2M681 66h.2M663 21h.2M91 108h.2M415 104h.2M307 118h.2"/>
+      <path stroke="#d8dbfa" stroke-width="1.4" stroke-linecap="round" d="M44 116h.2M94 56h.2M165 14h.2M198 77h.2M250 108h.2M212 28h.2M276 93h.2M336 49h.2M369 71h.2M442 17h.2M509 90h.2M591 62h.2M627 49h.2M660 114h.2M687 39h.2"/>
+    </g>
+    <g fill="#f9afb6">
+      <path d="M0 132H126L100 128H79L68 121H20L0 118ZM258 144H404L384 139H367L350 135H310L288 140H272ZM649 96H720V79H696L683 89H665Z" opacity=".42"/>
+      <path d="M463 134H720V113L694 117H654L640 123H538L533 128Z" opacity=".32"/>
+    </g>
+    <circle cx="363" cy="149" r="125" fill="url(#air)"/>
+    <circle cx="363" cy="149" r="44" fill="#ffda98"/>
+    <path fill="#fff2ba" d="M324 128A44 44 0 0 1 406 144Q379 103 324 128"/>
+    <path fill="#efa38c" d="M284 171H412L391 168H365L358 165H307ZM333 145H454L429 141H412L400 137H384L375 141H358Z"/>
+    <g fill="#241d40">
+      <use href="#gull" transform="translate(248 120) rotate(12) scale(.87)"/>
+      <use href="#gull" transform="translate(273 105) rotate(-14) scale(.64)"/>
+      <use href="#gull" transform="translate(441 163) rotate(-3) scale(.56)"/>
+    </g>
+    <path d="M0 173L60 148L121 179L153 165L221 195L241 183L283 211L305 201L338 214L389 206L425 175L458 192L521 167L594 194L666 142L720 157V255H0Z" fill="#6d5881"/>
+    <path d="M0 206L53 173L113 196L152 181L188 211L217 201L274 217L319 222L340 232L392 230L437 210L459 207L490 190L529 197L565 175L613 184L641 178L692 156L720 173V254H0Z" fill="#494773"/>
+    <path d="M0 192L132 189L258 222L301 226L323 235H391L425 224L481 218L524 203L596 211L669 179L720 185V249H0Z" fill="#303963"/>
+    <rect y="236" width="720" height="112" fill="url(#water)"/>
+    <path d="M288 236H437M327 240H380M344 244H404M323 249H361M336 255H385M354 262H396M305 270H371M337 275H358M369 279H408M309 284H353M369 288H380M336 300H401M321 310H372M359 319H403M322 330H348" fill="none" stroke="#ffbf94" stroke-width="2.4" opacity=".75"/>
+    <path d="M0 264H94M213 239H293M185 243H263M230 253H309M87 263H135M175 273H262M45 293H106M99 282H151M248 291H286M406 250H457M428 243H500M493 261H562M426 270H477M479 275H531M463 282H574M587 295H663M621 316H691M41 323H91M248 316H315M409 336H515" stroke="#a7e6df" stroke-width="2" opacity=".45"/>
+    <g transform="translate(396 262)">
+      <path d="M-29 0H29L20 7H-17Z" fill="#151e37"/>
+      <path d="M0 1V-50M23 0L0 -48L-23 0" stroke="#1c2436" fill="none" stroke-width="1.6"/>
+      <path d="M-2 -42V-4H-22ZM3 -34L19 -5H3Z" fill="#ffe2b2"/>
+      <path d="M0 -52L-19 -48L0 -44Z" fill="#a8394b"/>
+      <path d="M-18 11H21M-12 16H2" stroke="#172a44" stroke-width="2"/>
+    </g>
+    <g fill="#10243f">
+      <use href="#pine" transform="translate(12 216) scale(1.5)"/>
+      <use href="#pine" x="39" y="212"/><use href="#pine" x="64" y="212"/>
+      <use href="#pine" transform="translate(667 226) scale(1.35)"/>
+      <use href="#pine" transform="translate(693 220) scale(1.8)"/>
+      <use href="#pine" transform="translate(711 224) scale(1.1)"/>
+    </g>
+    <use href="#cottage" transform="translate(114 220) scale(-.85 .85)"/>
+    <use href="#cottage" transform="translate(585 236) scale(.92)"/>
+    <path d="M0 209L59 213L113 211L147 207L192 218L212 216L229 230L249 235L267 260L207 266L203 273L112 279L92 273L28 280L0 278Z" fill="#15243d"/>
+    <path d="M0 209L68 214L148 208L204 217L181 225L78 224L51 220L0 218Z" fill="#566075"/>
+    <path d="M179 226L210 218L230 231L219 239L216 254L192 248L200 235ZM234 237L247 235L266 260L244 262L247 250ZM75 232L120 230L115 236L79 249Z" fill="#3d4265"/>
+    <path d="M720 218L662 222L629 232L573 226L507 231L493 239L469 244L439 265L441 271L513 273L548 282L601 273L623 278L720 272Z" fill="#15243d"/>
+    <path d="M482 245L508 231L566 227L625 231L677 220L720 218V226L608 242L528 237Z" fill="#5b6073"/>
+    <path d="M494 242L467 247L451 263L480 261L492 251L514 248ZM532 245L588 255L579 262L546 253ZM659 238L641 254L647 265L687 243Z" fill="#3d4265"/>
+    <path d="M0 280L28 282L90 276L112 282L203 277L210 269L265 264L289 265M718 277L650 276L622 282L598 278L542 285L513 278L443 275L425 271" fill="none" stroke="#74b8bc" stroke-width="2.8"/>
+    <g transform="translate(149 104)">
+      <path d="M-18 21L-35 110Q0 119 35 110L18 21Z" fill="url(#bone)"/>
+      <path d="M-20 33L22 45L26 66L-24 52ZM-28 72L30 88L34 108L-32 92Z" fill="url(#band)"/>
+      <path d="M-7 114V99A6 6 0 0 1 5 99V114ZM0 44H5V55H0ZM0 72H5V83H0Z" fill="#192241"/>
+      <path d="M-23 -19L-5 -34V-38H5V-34L23 -19L17 -15H-18Z" fill="#361f3c"/>
+      <path d="M-2 -34L4 -34L19 -20H-8Z" fill="#e66554"/>
+      <path d="M0 -35V-54M-17 -15V16H17V-15ZM-27 17V5H27V17M-7 -15V16M7 -15V16" stroke="#17253e" stroke-width="3" fill="#5c719b"/>
+      <path d="M-26 6H26M-26 12H26" stroke="#142339" stroke-width="2"/>
+      <path d="M-30 15H30L25 23H-25Z" fill="#17253e"/>
+      <path d="M0 -54L-23 -50L0 -46Z" fill="#fc9265"/>
+    </g>
+    <g transform="translate(557 126)">
+      <path d="M-30 22H27L36 106L-39 109Z" fill="#337276"/>
+      <path d="M-30 22H-8L-11 107L-39 109Z" fill="#83c2ab"/>
+      <path d="M18 24H27L36 106L22 105Z" fill="#1a4556"/>
+      <path d="M-30 28L26 27M-31 39L27 38M-35 82H33" stroke="#164056" stroke-width="4"/>
+      <path d="M-26 56Q-26 47 -18 49V68H-26ZM-5 60Q-5 52 4 52V72H-5ZM-9 107V93Q-9 84 4 84V107Z" fill="#18233f"/>
+      <path d="M-32 -16L-25 -20Q-23 -40 0 -43Q23 -40 25 -20L32 -16Z" fill="#1a2b47"/>
+      <path d="M-24 -20Q-22 -38 0 -42Q-11 -35 -9 -20Z" fill="#72baa6"/>
+      <path d="M-7 -20Q-10 -37 0 -42Q10 -35 7 -20Z" fill="#338581"/>
+      <path d="M-24 -14H26V14H-24ZM0 -43V-60M-12 -13V15M11 -13V15M-35 15V4H35V15" stroke="#1a2542" stroke-width="3" fill="#6b81a2"/>
+      <path d="M-36 15H36L30 23H-30Z" fill="#16203a"/>
+      <path d="M-35 9H35" stroke="#16203a" stroke-width="2"/>
+      <circle cy="-60" r="3.5" fill="#ffbd70"/>
+    </g>
+    <path d="M0 348V291L47 301L71 298L120 327L163 334L198 348ZM720 348V293L692 283L625 312L608 310L564 338L514 348Z" fill="#091d32"/>
+    <path d="M0 345L53 321L73 331L100 327L118 348ZM720 311L681 323L648 348H720Z" fill="#15324b"/>
+  </g>
+  <g id="pulse">
+    <circle r="39" fill="#111b33" fill-opacity=".3" stroke="#fff7c1" stroke-width="4" stroke-dasharray="8 6"/>
+    <circle r="10" stroke="#fff5a5" stroke-width="4" fill="#472e46"/>
+  </g>
+  <g id="lamp">
+    <path d="M0 -12L427 -85V64L0 12Z" fill="url(#ray)"/>
+    <path d="M0 -2L393 -18V22L0 5Z" fill="url(#ray)"/>
+    <circle r="91" fill="url(#halo)"/>
+    <circle r="17" fill="#fffcc6"/>
+    <use href="#star" fill="#fff" transform="scale(4.3 5.5)"/>
+  </g>
+  <g id="ring-Reed" clip-path="url(#window)"><use href="#pulse" x="149" y="104"/></g>
+  <g id="ring-Bell" clip-path="url(#window)"><use href="#pulse" x="557" y="126"/></g>
+  <g id="beam-Reed" clip-path="url(#window)"><use href="#lamp" x="149" y="104"/></g>
+  <g id="beam-Bell" clip-path="url(#window)"><use href="#lamp" transform="translate(557 126) scale(-1 1)"/></g>
+  <g id="harbour" clip-path="url(#window)">
+    <use href="#coast"/>
+    <g fill="#081a2e" stroke="#6e91a1" stroke-width="1.4">
+      <rect x="85" y="286" width="128" height="43" rx="21"/>
+      <rect x="493" y="286" width="128" height="43" rx="21"/>
+    </g>
+    <g fill="#fff2cc" text-anchor="middle" font-family="Georgia, serif" font-size="29">
+      <text x="149" y="316">Reed</text><text x="557" y="316">Bell</text>
+    </g>
+  </g>
+</defs>
+</svg>
+<main>
+<header>
+  <div><h1>The lantern watch</h1><p>Switch from Reed to Bell. Follow one tap of the LIGHT key.</p></div>
+  <label>Replay<select id="case" aria-label="Replay"></select></label>
+</header>
+<div class="controls">
+  <div class="control">
+    <div><span id="clock"></span> &nbsp; <span id="event"></span></div>
+    <div class="buttons">
+      <button id="start">Start</button><button id="prev">Back</button>
+      <button id="next">Next</button><button id="end">Result</button>
+    </div>
+  </div>
+  <div class="track"><input id="step" min="0" type="range" aria-label="Event in the replay"><span id="count"></span></div>
+  <p id="note" aria-live="polite" aria-atomic="true"></p>
+</div>
+<section aria-label="Side by side histories">
+  <article id="left"></article><article id="right"></article>
+</section>
+<details>
+  <summary>How to read the two views</summary>
+  <p>The dashed ring marks a request. A beam means that the light was confirmed. The keeper decides what actually happens. The display learns the decision later. The two rows can therefore disagree for a while.</p>
+  <p>A0 is the starting visit to Reed. A1 and A2 are different attempts to take Bell. A refusal ends that attempt. It does not pass the tap to the next successful visit.</p>
+  <p>Choose a replay and step through events with Next, or use the arrow keys on the slider. Spacing counts events. Two events can share a time. These are fixed local histories. The panel in each picture shows what the simulated player pressed.</p>
+</details>
+<noscript>This local replay needs JavaScript. The still comparison is in harbour.svg.</noscript>
+</main>
+<template id="board">
+  <div class="head"><h2></h2><span class="role"></span></div>
+  <svg class="picture" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 348" aria-hidden="true">
+    <use href="#harbour"/><use class="ring"/><use class="beam"/>
+  </svg>
+  <div class="panel">
+    <span class="badge"></span>
+    <div><div class="shown"></div><div class="permission"></div></div>
+    <span class="key">LIGHT</span>
+  </div>
+  <div class="local"></div>
+  <div class="keeper"><b>Keeper</b><span></span></div>
+</template>
+<script type="application/json" id="deck">[["Lost claim","Key",[[0,"open A1",["A1",true,"","","A0","","","A0"],["A1",true,"","","A0","","","A0"]],[90,"decide A1",["A1",true,"","","A0","","","A0"],["A1",true,"","","A0","","","A0"]],[156,"tap B",["A1",true,"Bell","","A0","","waiting","A0"],["A1",true,"Bell","","A0","","waiting","A0"]],[220,"receive A1",["A1",true,"Bell","","A0","","waiting","A0"],["A1",true,"Bell","","A0","","waiting","A0"]],[236,"paint A1",["A0",false,"","","A0","","waiting","A0"],["A0",false,"","","A0","","waiting","A0"]],[246,"decide B",["A0",false,"","","A0","","waiting","A0"],["A0",false,"","","A0","Reed","waiting","A0"]],[376,"receive B",["A0",false,"","","A0","","canceled","A0"],["A0",false,"","Reed","A0","Reed","Reed","A0"]]]],["Clear channel","Key",[[0,"open A1",["A1",true,"","","A0","","","A0"],["A1",true,"","","A0","","","A0"]],[90,"decide A1",["A1",true,"","","A1","","","A0"],["A1",true,"","","A1","","","A0"]],[156,"tap B",["A1",true,"Bell","","A1","","waiting","A0"],["A1",true,"Bell","","A1","","waiting","A0"]],[220,"receive A1",["A1",true,"Bell","","A1","","waiting","A1"],["A1",true,"Bell","","A1","","waiting","A1"]],[236,"paint A1",["A1",false,"Bell","","A1","","waiting","A1"],["A1",false,"Bell","","A1","","waiting","A1"]],[246,"decide B",["A1",false,"Bell","","A1","Bell","waiting","A1"],["A1",false,"Bell","","A1","Bell","waiting","A1"]],[376,"receive B",["A1",false,"","Bell","A1","Bell","Bell","A1"],["A1",false,"","Bell","A1","Bell","Bell","A1"]]]],["Already back","Key",[[0,"open A1",["A1",true,"","","A0","","","A0"],["A1",true,"","","A0","","","A0"]],[90,"decide A1",["A1",true,"","","A0","","","A0"],["A1",true,"","","A0","","","A0"]],[220,"receive A1",["A1",true,"","","A0","","","A0"],["A1",true,"","","A0","","","A0"]],[236,"paint A1",["A0",false,"","","A0","","","A0"],["A0",false,"","","A0","","","A0"]],[236,"tap B",["A0",false,"Reed","","A0","","waiting","A0"],["A0",false,"Reed","","A0","","waiting","A0"]],[326,"decide B",["A0",false,"Reed","","A0","Reed","waiting","A0"],["A0",false,"Reed","","A0","Reed","waiting","A0"]],[456,"receive B",["A0",false,"","Reed","A0","Reed","Reed","A0"],["A0",false,"","Reed","A0","Reed","Reed","A0"]]]],["Before repaint","Latest",[[0,"open A1",["A1",true,"","","A0","","","A0"],["A1",true,"","","A0","","","A0"]],[90,"decide A1",["A1",true,"","","A0","","","A0"],["A1",true,"","","A0","","","A0"]],[220,"receive A1",["A1",true,"","","A0","","","A0"],["A1",true,"","","A0","","","A0"]],[235,"tap B",["A1",true,"Bell","","A0","","waiting","A0"],["A1",true,"Bell","","A0","","waiting","A0"]],[236,"paint A1",["A0",false,"","","A0","","waiting","A0"],["A0",false,"","","A0","","waiting","A0"]],[325,"decide B",["A0",false,"","","A0","","waiting","A0"],["A0",false,"","","A0","Reed","waiting","A0"]],[455,"receive B",["A0",false,"","","A0","","canceled","A0"],["A0",false,"","Reed","A0","Reed","Reed","A0"]]]],["Fresh visit","Tower",[[0,"open A1",["A1",true,"","","A0","","","A0"],["A1",true,"","","A0","","","A0"]],[90,"decide A1",["A1",true,"","","A0","","","A0"],["A1",true,"","","A0","","","A0"]],[156,"tap B",["A1",true,"Bell","","A0","","waiting","A0"],["A1",true,"Bell","","A0","","waiting","A0"]],[220,"receive A1",["A1",true,"Bell","","A0","","waiting","A0"],["A1",true,"Bell","","A0","","waiting","A0"]],[236,"paint A1",["A0",false,"","","A0","","waiting","A0"],["A0",false,"","","A0","","waiting","A0"]],[346,"open A2",["A2",true,"","","A0","","waiting","A0"],["A2",true,"","","A0","","waiting","A0"]],[436,"decide A2",["A2",true,"","","A2","","waiting","A0"],["A2",true,"","","A2","","waiting","A0"]],[436,"decide B",["A2",true,"","","A2","","waiting","A0"],["A2",true,"","","A2","Bell","waiting","A0"]],[566,"receive A2",["A2",true,"","","A2","","waiting","A2"],["A2",true,"","","A2","Bell","waiting","A2"]],[566,"receive B",["A2",true,"","","A2","","canceled","A2"],["A2",true,"","Bell","A2","Bell","Bell","A2"]],[582,"paint A2",["A2",false,"","","A2","","canceled","A2"],["A2",false,"","Bell","A2","Bell","Bell","A2"]]]],["Light first","Tower",[[0,"open A1",["A1",true,"","","A0","","","A0"],["A1",true,"","","A0","","","A0"]],[90,"decide A1",["A1",true,"","","A0","","","A0"],["A1",true,"","","A0","","","A0"]],[156,"tap B",["A1",true,"Bell","","A0","","waiting","A0"],["A1",true,"Bell","","A0","","waiting","A0"]],[220,"receive A1",["A1",true,"Bell","","A0","","waiting","A0"],["A1",true,"Bell","","A0","","waiting","A0"]],[236,"paint A1",["A0",false,"","","A0","","waiting","A0"],["A0",false,"","","A0","","waiting","A0"]],[346,"open A2",["A2",true,"","","A0","","waiting","A0"],["A2",true,"","","A0","","waiting","A0"]],[436,"decide B",["A2",true,"","","A0","","waiting","A0"],["A2",true,"","","A0","","waiting","A0"]],[436,"decide A2",["A2",true,"","","A2","","waiting","A0"],["A2",true,"","","A2","","waiting","A0"]],[566,"receive A2",["A2",true,"","","A2","","waiting","A2"],["A2",true,"","","A2","","waiting","A2"]],[566,"receive B",["A2",true,"","","A2","","canceled","A2"],["A2",true,"","","A2","","canceled","A2"]],[582,"paint A2",["A2",false,"","","A2","","canceled","A2"],["A2",false,"","","A2","","canceled","A2"]]]],["No second tap","Key",[[0,"open A1",["A1",true,"","","A0","","","A0"],["A1",true,"","","A0","","","A0"]],[90,"decide A1",["A1",true,"","","A0","","","A0"],["A1",true,"","","A0","","","A0"]],[220,"receive A1",["A1",true,"","","A0","","","A0"],["A1",true,"","","A0","","","A0"]],[236,"paint A1",["A0",false,"","","A0","","","A0"],["A0",false,"","","A0","","","A0"]]]]]</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const cases = JSON.parse(el("deck").textContent);
+const title = {Visit:"Keep the visit", Key:"Keep only the key", Tower:"Keep the tower name", Latest:"Use the latest state"};
+const place = {A0:"Reed", A1:"Bell", A2:"Bell"};
+const labels = {
+  "open A1":"Open Bell", "decide A1":"First decision", "tap B":"Tap LIGHT",
+  "receive A1":"Reply arrives", "paint A1":"Panel redraws",
+  "open A2":"Try Bell again", "decide A2":"Fresh visit accepted", "receive A2":"Second reply",
+  "paint A2":"Fresh visit shown", "decide B":"Keeper checks the tap", "receive B":"Light result"
+};
+const step = el("step");
+for (const [i, row] of cases.entries()) el("case").add(new Option(row[0],i));
+for (const id of ["left","right"]) el(id).append(el("board").content.cloneNode(true));
+function panel(id, rule, state, pressed) {
+  const [shown, waiting, ring, beam, desk, lit, result] = state;
+  const find = selector => el(id).querySelector(selector);
+  find("h2").textContent = title[rule];
+  find(".role").textContent = id === "left" ? "Control" : "Variation";
+  for (const [layer,tower] of [["ring",ring],["beam",beam]]) {
+    const symbol = find("." + layer);
+    if (tower) symbol.setAttribute("href", "#" + layer + "-" + tower);
+    else symbol.removeAttribute("href");
+  }
+  find(".badge").textContent = shown;
+  find(".shown").textContent = place[shown];
+  find(".permission").textContent = waiting ? "Awaiting permission" : "In control";
+  find(".panel").classList.toggle("pressed",pressed);
+  find(".local").textContent = beam ? beam + " is lit" : ring ? "Light requested at " + ring :
+    result === "canceled" ? "Tap canceled. Both dark." : result === "waiting" ? "Mark cleared. Awaiting result." : "Both lamps dark";
+  find(".keeper span").textContent = desk + " · " + place[desk] + " / " + (lit ? lit + " lit" : "Both dark");
+}
+function note(rule,event,left,right,clear) {
+  switch(event) {
+    case "open A1": return "The player controls Reed. Bell opens on screen while the keeper still has Reed.";
+    case "decide A1": return clear ? "Bell is free. The keeper accepts A1. The player has yet to hear." :
+      "Another keeper took Bell first. The request fails but the player still sees Bell.";
+    case "tap B": return left[0] === "A0" ? "The correction is already visible. This tap belongs to Reed." :
+      rule === "Latest" ? "Bell is still visible. The local state already says Reed. Which one will get the tap?" :
+      "Both pictures mark Bell. The dashed ring is a request. Neither tower has a beam yet.";
+    case "receive A1": return clear ? "Permission arrives. The panel will show it on the next frame." :
+      "The refusal arrives. The game now knows it controls Reed. The last frame still shows Bell.";
+    case "paint A1": return clear ? "The panel confirms Bell. The light request remains visible." :
+      "Both panels return to Reed. The first command looks settled. Check the light too.";
+    case "open A2": return "Bell is free again. This is a new attempt. The player has only tapped LIGHT once.";
+    case "decide A2": return "Bell belongs to A2 now. Did a tap from A1 survive?";
+    case "receive A2": return "Permission for A2 arrives. The fresh visit has no light request of its own.";
+    case "paint A2": return right[3] ? "The same tower opened twice. The variation carried a tap from refused visit A1 into visit A2." :
+      "Bell is available again. The old tap was checked first, so both lamps stay dark.";
+    case "decide B": return left[5] === right[5] ? left[5] ? "Both rules light " + left[5] + ". The views await confirmation." :
+      "The keeper refuses both taps. The new visit has yet to take control." :
+      "The keeper sees a difference before the player does. Compare the two Keeper rows.";
+    case "receive B": return left[3] !== right[3] ? right[3] === "Reed" ?
+      "A tap on Bell lit Reed in the variation. The two panels corrected in exactly the same way." :
+      "The tap from refused visit A1 lit Bell under A2. The tower name survived, but permission changed." :
+      left[3] ? "Both rules light " + left[3] + ". The tap still belongs to the visit on screen." :
+      "Both lamps stay dark. The keeper checked the old tap before taking the new visit.";
+  }
+}
+function display(index) {
+  const [,rule,frames] = cases[+el("case").value];
+  step.max = frames.length-1;
+  step.value = index;
+  const i = +step.value;
+  const [time,event,left,right] = frames[i];
+  el("clock").textContent = time + " ms";
+  el("event").textContent = labels[event];
+  el("count").textContent = (i+1) + " / " + frames.length;
+  step.setAttribute("aria-valuetext", (i+1) + " of " + frames.length + ", " + labels[event] + ", " + time + " ms");
+  el("start").disabled = el("prev").disabled = i === 0;
+  el("end").disabled = el("next").disabled = i === frames.length-1;
+  panel("left","Visit",left,event === "tap B");
+  panel("right",rule,right,event === "tap B");
+  el("note").textContent = note(rule,event,left,right,frames[1][2][4] === "A1");
+}
+el("case").onchange = () => display(0);
+step.oninput = () => display(+step.value);
+el("start").onclick = () => display(0);
+el("prev").onclick = () => display(+step.value-1);
+el("next").onclick = () => display(+step.value+1);
+el("end").onclick = () => display(+step.max);
+display(2);
+</script>
+</body>
+</html>

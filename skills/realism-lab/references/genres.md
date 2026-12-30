@@ -70,6 +70,10 @@ For an existing networked game, start from the project's authority and tick rule
 
 Try a muted callout, a late join, input reassignment and loss of the partner holding a required object. Decide how to restore progress, release the object and signal the handoff. Keep roles meaningful if an assist is enabled.
 
+**The next tap can belong to a different visit.** When a panel opens provisionally, press an action before confirmation. Refuse the opening and immediately reopen the same destination. If permission belongs to a particular visit, trace that visit from the drawing under the finger to the command and its final effect. A destination name alone may carry the old tap into the new visit. Keep the early action on an accepted opening.
+
+In [a two-tower replay](https://github.com/dlcksghl159/realism-lab/tree/main/studies/second-order/) all five rules passed the opening check. A tap between refusal and repaint could still light the wrong tower. Repeat one tick on either side of the draw, then retry the original command. Check the confirmed light, the pending cue and the shared result separately.
+
 ## Rhythm, timing and score
 
 **Decision.** Take a simple beat or commit to a longer pattern. Use the project's audio transport for the target time and map input timestamps onto the same clock. Log signed early and late errors separately. Validate visual, audible and tactile feedback against known test events. Keep judgment timing and presentation offsets distinct. See [clocks and markers](markers.md).

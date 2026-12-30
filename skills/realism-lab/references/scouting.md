@@ -55,6 +55,14 @@ Record the query, source date or version, what was accessible, and the reason fo
 
 For a substantial survey, [Wohlin’s search procedure](https://www.wohlin.eu/ease14.pdf) gives a way to follow references. [Garousi, Felderer and Mäntylä](https://arxiv.org/abs/1707.02553) discuss combining published research with practitioner material and judging source quality. Borrow the query review questions about concepts, syntax and limits from [PRESS](https://kib.ki.se/en/search-evaluate/systematic-reviews/press-2015-checklist-search-strategies). A second reader should try to find a relevant example your query excludes. If the same person made both passes, say so.
 
+### Start with a decision someone wants to keep
+
+Find a first-hand explanation of a technique that breaks the rule you are about to enforce. Cover the purpose for a first reading. Write a check and what action it would recommend. Restore the brief. Does that change what you would protect? Can your test separate a deliberate exception from a broken version that produces the same number?
+
+In [18 production and prototype accounts](https://github.com/dlcksghl159/realism-lab/tree/main/studies/liberties/), two AI readers kept every effect once the aim was visible. They both found a distinguishing check in the earlier guide on five. The checks looked stronger or weaker depending on which projects from the same publication we kept. If dropping one venue removes a whole class of examples, inspect those cases before discarding them.
+
+A rule that keeps the brass bright can still put the same reflection on the neighboring lacquer. A rule that prevents a twisted torso can lose the shot below the player. An instant menu can light up the wrong tower a moment later. In each case, ask for one more measurement on the neighboring object, the other pose or the next action.
+
 ### Look for identical evidence that calls for opposite actions
 
 Choose one task and keep its available evidence fixed. Try to build two worlds with **no common correct answer**. Hide only information that the real task withholds. Draw the expected first command in each world. If the answers disagree, a better rule based only on that evidence cannot always work. Add the smallest new observation you can use. Put it near a threshold, change the time of the action and look again.

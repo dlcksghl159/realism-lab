@@ -14,6 +14,12 @@ When the palm folds under a prop, put dots on the elbow, wrist, grip and tip. Sc
 
 One transform must own each constraint. A late aim pass moving a weapon after both hands have been solved can break both contacts. A camera shake attached to the same hierarchy can change the collision path. Log the important transforms before and after each pass. Keep decorative chains out of gameplay unless they are intentional sensors.
 
+## Aim from the final socket
+
+Before limiting an extreme turn, hold the intended mark and sweep leg direction independently. Include a target straight below, one just behind and a crossing between keys. Keep the accepted action and hit rules fixed. Trace from the **displayed tip** along its final axis to the target surface. A ray parallel to the game’s aim can still land one shoulder width away.
+
+Where the bearing is undefined, try easing the chest toward travel while the prop swivels from its evaluated socket. Check the angle it needs and where the tip ends up during interpolation. At the swivel limit a hit on the rim may still be allowed. Check the other side of the rear seam before keeping this approach. In [one rig](https://github.com/dlcksghl159/realism-lab/tree/main/studies/low-aim/) the spot stayed on the mark at both keys and moved 180 mm off center in between.
+
 ## Fit a round grip
 
 1. In a common space, solve two links toward the grip with the hand length added to the forearm. Use the previous plane or a shoulder-relative hint if the arm is straight. This gives a **guide elbow**.
