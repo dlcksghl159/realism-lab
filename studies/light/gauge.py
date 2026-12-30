@@ -6,9 +6,13 @@ import json
 import math
 from statistics import median
 import struct
+import sys
 import zlib
 
 from data import CACHE, SNAPSHOT, ROOT
+
+sys.path.insert(0, str(ROOT / "studies"))
+from packing.check import rgb_rows, scanlines
 
 MEDIA = ROOT / "docs" / "media" / "light" / "dial"
 VIEWS = ("left", "center", "right")
@@ -89,7 +93,8 @@ def pack(view, light, suffix=""):
 
 
 def save_strip(strip, dest):
-    # Single standard RGB PNG with a Sub predictor, also readable by the small replay below.
+    # Generate the original Sub rows. The separate packing study can change
+    # row filters and compression for release after checking every RGB sample.
     delta = strip.copy()
     delta[:, 1:] = strip[:, 1:] - strip[:, :-1]
     encoded = b"".join(b"\x01" + row.tobytes() for row in delta)
@@ -103,31 +108,14 @@ def save_strip(strip, dest):
 
 
 def unpack(path, width=SIZE * len(MODES), height=SIZE):
-    raw = path.read_bytes()
-    assert raw[:8] == PNG
-    start = 8
-    for tag in (b"IHDR", b"IDAT", b"IEND"):
-        n = struct.unpack_from(">I", raw, start)[0]
-        block = raw[start + 8 : start + 8 + n]
-        expected = chunk(tag, block)
-        assert raw[start : start + n + 12] == expected
-        start += n + 12
-        if tag == b"IHDR":
-            assert struct.unpack(">IIBBBBB", block) == (width, height, 8, 2, 0, 0, 0)
-        if tag == b"IDAT":
-            data = zlib.decompress(block)
-    assert start == len(raw)
-    row = width * 3
-    assert len(data) == height * (row + 1)
-    rgb = bytearray()
-    for j in range(height):
-        i = j * (row + 1)
-        assert data[i] == 1
-        v = bytearray(data[i + 1 : i + 1 + row])
-        for k in range(3, row):
-            v[k] = (v[k] + v[k - 3]) & 255
-        rgb += v
-    return bytes(rgb)
+    """Read one non-interlaced RGB8 strip with one IDAT and no ancillary chunks."""
+    if width <= 0 or height <= 0 or width * height > 4_000_000:
+        raise ValueError("Outside the comparison sheet dimensions")
+    try:
+        rows = scanlines(path.read_bytes(), width, height)
+    except (struct.error, zlib.error) as error:
+        raise ValueError(f"Invalid PNG stream in {path}") from error
+    return rgb_rows(rows, width, height)
 
 
 @lru_cache(None)

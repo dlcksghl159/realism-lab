@@ -50,6 +50,12 @@ This table has one control per action and requires unique strings. An invalid sa
 | Unity Input System | Choose the binding within its control scheme. Save and restore [binding overrides](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/ActionBindings.html). Test each composite part and the [UI input module](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/UISupport.html). |
 | Unreal | Check active [mapping contexts and modifiers](https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine). Where available, inspect [MapPlayerKey and its failure reasons](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UEnhancedInputUserSettings) per local player. Check what [CommonUI](https://dev.epicgames.com/documentation/en-us/unreal-engine/input-fundamentals-for-commonui-in-unreal-engine) restores when the menu closes. |
 
+## When no event arrives
+
+Hold two directions. Trigger the label action once. An empty event log is consistent with several stories. Write a practice sequence **outside** the log. Show one requested chord at a time, with an independent way to skip it. Record attempted, skipped and unknown trials separately. Compare a press alone, the two held keys, all three together, and releases in another order. Check focus and device identity first.
+
+If a candidate **replaces** a key, repeat the working and failing directions. If it adds a **second binding**, check what the two bindings cover together and what else the new key can trigger. Include a route without a simultaneous hold when appropriate. Test on the actual keyboard and layout. The [two switch grids](https://github.com/dlcksghl159/realism-lab/tree/main/studies/unseen/) are counterexamples, with no ranking of physical products. [Practice card](https://github.com/dlcksghl159/realism-lab/blob/main/studies/unseen/practice.md).
+
 ## Carry a short press to a fixed tick
 
 Queue each press edge. Maintain held state separately. Use active milliseconds on one monotonic timeline for events and advances. An edge between ticks goes to the next boundary. Its step runs when enough time has elapsed to finish that tick. Repeating a sampled state across multiple catch-up ticks can invent or lose actions.

@@ -120,6 +120,12 @@ Coordinates are pixels from the top left. Change `--look` to `1192 175.436`. Cen
 
 In play, ask separately whether the mark lit and which way it pointed. Include empty trials and keep steering errors. Geometry can rule out a proposed comparison. It cannot tell you where someone looked or what they recognized.
 
+## Fit the return trip
+
+Hold the selection still. Save visible rectangles on the same source grid after approaching from left, right, above and below. For a label fixed in that grid, the region common to all four has left and top equal to the largest starting coordinates and right and bottom equal to the smallest ending coordinates. A nonpositive dimension rules out any positive-area placement. Otherwise include the marker, label, safe margin and any required gap in the fit test. A sufficient area alone can hide a width failure.
+
+Repeat with the player’s magnification tool and with their selection pinned while moving the pointer elsewhere. In a [modeled 2D and 3D inventory](https://github.com/dlcksghl159/realism-lab/tree/main/studies/adaptation/) pinning reversed which view kept more labels. Check the [return trip on the display](access.md#reach-the-same-control-from-both-sides).
+
 ## Check the background under the letters
 
 For an initial spot check, [open two captures offline](direction.md#compare-screenshots-offline). Use the mask procedure below when you need to know where a whole label fails.

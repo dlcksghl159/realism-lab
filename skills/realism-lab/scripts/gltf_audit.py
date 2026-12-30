@@ -55,6 +55,7 @@ def is_jpeg(img):
 
 
 EXTENSION = "KHR_materials_anisotropy"
+IMAGE_EXTENSIONS = ("KHR_texture_basisu", "EXT_texture_webp", "MSFT_texture_dds")
 
 
 def gltf_widths(rx, ry, angle):
@@ -92,6 +93,21 @@ def uv_index(slot):
     return transform.get("texCoord", slot.get("texCoord", 0))
 
 
+def image_choices(texture, images):
+    """Yield candidate image indices by source field, without guessing importer support."""
+    if "source" in texture:
+        at(images, texture["source"])
+        yield "texture", texture["source"]
+    extensions = texture.get("extensions", {})
+    for name in IMAGE_EXTENSIONS:
+        if name not in extensions:
+            continue
+        option = extensions[name]
+        source = option.get("source") if isinstance(option, dict) else None
+        # Keep the original core checks usable even with an unresolved alternate.
+        yield name, source if type(source) is int and 0 <= source < len(images) else None
+
+
 def inspect(doc: dict) -> dict:
     """Count mesh definitions once. Do not infer frame cost from authored triangles."""
     meshes = doc.get("meshes", [])
@@ -101,6 +117,7 @@ def inspect(doc: dict) -> dict:
     accessors = doc.get("accessors", [])
     signals = []
     roles = {}
+    unresolved = set()
     total = primitives = non_triangles = 0
     alpha_materials = sum(m.get("alphaMode", "OPAQUE") != "OPAQUE" for m in materials)
 
@@ -138,20 +155,43 @@ def inspect(doc: dict) -> dict:
                         where,
                         "Direction and normal textures use different UV sets. Verify the tangent frame.",
                     )
-        for key, binding, intent in slots(m):
-            tex = at(textures, binding["index"])
-            if "source" not in tex:
-                continue
-            image_id = tex["source"]
-            at(images, image_id)
-            roles.setdefault(image_id, set()).add(intent)
-    for image_id, uses in sorted(roles.items()):
-        if len(uses) > 1:
-            note(
-                "COLOR_AND_DATA",
-                f"image {image_id}",
-                "Check separate sRGB and linear sampling views. Reuse can be intentional.",
-            )
+        for _, binding, intent in slots(m):
+            index = binding["index"]
+            texture = at(textures, index)
+            for field, image_id in image_choices(texture, images):
+                if image_id is None:
+                    unresolved.add((index, field))
+                    continue
+                # Keep one example per role. Pooling different fields could
+                # combine mutually exclusive choices into a spurious conflict.
+                pair = roles.setdefault((image_id, field), {})
+                pair.setdefault(intent, index)
+    for index, field in sorted(unresolved):
+        note(
+            "ALTERNATE_SOURCE_UNRESOLVED",
+            f"texture {index} via {field}.source",
+            "Check the alternate image index and the source chosen by the importer.",
+        )
+    for (image_id, field), pair in sorted(roles.items()):
+        if len(pair) < 2:
+            continue
+        where = f"image {image_id}"
+        check = "Check separate sRGB and linear sampling views. Reuse can be intentional."
+        if field != "texture" or any(
+            name in textures[i].get("extensions", {})
+            for i in pair.values()
+            for name in IMAGE_EXTENSIONS
+        ):
+            where += f" via {field}.source"
+            color, data = pair["color"], pair["data"]
+            if color == data:
+                check = f"Check both uses of texture {color} if it selects this image."
+            else:
+                check = f"Confirm this choice for color texture {color} and data texture {data}."
+            check += " Verify sRGB and linear sampling."
+            if field == "KHR_texture_basisu":
+                check += " Check KTX2 transfer metadata against both roles."
+        note("COLOR_AND_DATA", where, check)
 
     for i, mesh in enumerate(meshes):
         for j, p in enumerate(mesh["primitives"]):

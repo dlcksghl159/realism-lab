@@ -57,6 +57,12 @@ Hold the viewport constant and change one of font scale, line height, letter spa
 
 After reflow, directional or switch navigation can jump over the information between two buttons. Stop in the middle of the longest paragraph. Check whether a reader can remain there, advance by an amount smaller than the unobscured viewport and return to the controls without committing a choice. Subtract sticky headers and footers from the amount available to read. In [the expanded tea receipt](https://dlcksghl159.github.io/realism-lab/tea/?day=4&read&scan&still) open the book and try Read at my pace in a short window.
 
+## Reach the same control from both sides
+
+During a magnified playthrough, pause the pointer on the same object after arriving from each direction. Check both the ID and quantity, or the equivalent pair needed for the next decision. Compare the visible display with the captured frame. A device screenshot can omit the magnifier. Ask whether it follows system focus, a physical pointer, a software reticle, or none of them. Try leaving the selection in place while panning. Verify that panning cannot buy, fire or dismiss anything.
+
+If the detail falls outside the display, [compare the returned crops](hud.md#fit-the-return-trip). When a control fails to arrive at all, [schedule the intended inputs independently](controls.md#when-no-event-arrives).
+
 ## Preserve meaning across inputs
 
 Check that the visible words are present in the accessible name. Keep a speech command stable when a stock count changes. Offer a switch to disable single-character shortcuts. Never consume letters while typing. Announce the outcome once without stealing focus. Avoid reading a changing progress number every frame. Restore focus to the live invoker or the next logical control. Include a way out of full-screen tools. [Label in name](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html) · [Character shortcuts](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html) · [Game UI navigation](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/112)

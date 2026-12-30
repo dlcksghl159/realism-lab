@@ -4,10 +4,13 @@
 
 Run `python scripts/gltf_audit.py model.glb`. A signal is a question to verify in the decoded asset and target importer. This reader never opens buffers or URI dependencies. Use a format validator separately when validity matters.
 
+Follow one slot from material to texture to image. The [image check](evidence.md#which-image-did-the-importer-choose) separates core, Basis Universal, WebP and DDS sources. Confirm the selected index in the import log or frame capture. A warning can apply to the fallback alone.
+
 | Signal | What to inspect before editing |
 | --- | --- |
 | `JPEG_ALPHA_PATH` | The core base image appears to be a JPEG, and this primitive has MASK or BLEND without an obvious alternate source. Inspect actual bytes, alternate material variants, shader overrides, vertex alpha, uniform factors and any separate opacity image. Glass transmission and leaf cutout are different tasks. |
-| `COLOR_AND_DATA` | The same image index serves both color and data. A GPU can expose different views. Verify the decoded value in each sampling path. Duplicating an image may waste memory. |
+| `COLOR_AND_DATA` | The same source field points to one image for color and for data. Check the decoded value in both sampling paths. A GPU can expose different views. For Basis Universal also check the [KTX2 color metadata](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_basisu/README.md#additional-requirements) against each role. |
+| `ALTERNATE_SOURCE_UNRESOLVED` | A recognized alternate lacks a usable image index. Inspect the extension object and image table. A working fallback can hide this in a preview. |
 | `MISSING_UV` | Check decoded attributes, compression and texture transforms. Inspect the actual sampled UV set. Never guess by copying UV0 over a lightmap UV. |
 | `GENERATE_TANGENTS` | Many exporters omit tangents. Verify runtime generation against the bake, UV set and mirrored handedness. Look for seams under a moving narrow light. |
 | `ANISOTROPY_FRAME`, `TANGENT_SIGN` | Confirm a defined tangent frame on the decoded primitive. Look for NORMAL and TANGENT, or a base normal texture for derivation. Verify the VEC4 tangent sign across mirrored seams. |
@@ -22,6 +25,8 @@ Run `python scripts/gltf_audit.py model.glb`. A signal is a question to verify i
 4. Use smooth, rough and metal patches under a moving area source. Test the whole reflected environment. A bare conductor needs colored specular response. Paint, oxide and dirt on metal can be dielectric. Blend coverage at boundaries. Keep albedo free of stationary highlights. Test coating and base as different lobes when supported.
 5. A normal changes shading. At the nearest grazing angle, inspect silhouette, contact and self-shadow. Use a bevel or explicit relief where those cues matter. Evaluate parallax occlusion on suitable surfaces with steps capped by screen distance and a fallback near tangent views. Check UV boundaries, depth passes and motion vectors.
 6. Check textile sheen at grazing angles, directional brushing with rotated tangents, and transparent interfaces with an object behind them. Avoid one generic gloss fix. Low-frequency material breakup should follow handling, drainage, abrasion or manufacturing direction.
+
+If the metal looks right up close but sparkles as the camera pulls back, freeze the light. Repeat the move first without normal detail, then with normals restored and roughness held constant. [Trace the glints](temporal.md#glittering-glints) and test [a second material](findings.md#a-bright-outlier-can-pick-the-wrong-shader) before adjusting roughness across the scene.
 
 ### Separate an incorrect fit from an insufficient model
 

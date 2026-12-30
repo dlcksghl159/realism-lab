@@ -91,6 +91,10 @@ An image sidecar might contain
 
 Provide both files or neither. All top-level fields above except `seed`, `view` and `mode` are required here. Record the seed, display transform, quality settings and other relevant controls whenever possible. All supplied fields must match exactly except top-level text labels `mode` and `label`. Declare a measured intervention with `--vary lights.0.size_m` (may repeat, zero-based). Unlisted differences abort. Resolution and scene cannot vary. Each declared variation should be present on both sides. A missing record produces an explicitly unverified review. Metadata equality only compares what was recorded. Do not discard differences to pass a check.
 
+### Before reducing the download
+
+Preserve the source profile and compare decoded samples before and after packing. Read both with an independent decoder **and the actual measurement tool**. Verify channel order, alpha, orientation, color information, dimensional metadata and stored hashes. Exercise different row filters and malformed inputs. Use explicit exceptions in readers. Python optimization removes assertions. In a [render comparison](https://github.com/dlcksghl159/realism-lab/tree/main/studies/packing/), the original scoring code could run and corrupt a measurement on a perfectly valid PNG.
+
 ## Two matched pairs
 
 If a reflection, shadow or particle is near the noise floor, compare two pairs. Capture A and B with the same seed, camera, simulation time, exposure and dimensions. Change the seed and repeat the pair. Keep gameplay fixed when varying the render seed. Use the original opaque RGB8 display captures with the same encoding. Inspect overlays for motion before interpreting the comparison.
@@ -136,11 +140,39 @@ python scripts/alpha_mips.py leaves.webp --tile 1 2 4 4 --motion --candidate 0.4
 
 The optional `--lobe RX RY X_DEG` takes two positive roughnesses up to 1 and the angle of the first axis from the mesh tangent. Its output is a glTF material fragment for a constant two-width GGX test. It reads no model unless you give a path. See [direction and limitations](surface.md#when-the-reflection-stretches-along-a-surface).
 
-The glTF reader handles JSON documents or the first GLB 2.0 JSON chunk up to 48 MiB. It ignores binary dependencies, alternate material bindings, animation and full extension semantics. A malformed input returns a nonzero exit with per-file results. Descriptor signals are not format-validation failures.
+The glTF reader handles JSON documents or the first GLB 2.0 JSON chunk up to 48 MiB. It ignores binary dependencies, alternate material bindings, animation and full extension semantics. Read errors produce a nonzero exit with per-file results. Descriptor signals alone leave the exit code at zero. See [texture choices](#which-image-did-the-importer-choose).
 
 The mask tool uses NumPy and Pillow. Input is an alpha band by default, `--channel red` for a packed red mask or `gray` for 8-bit grayscale and 16-bit grayscale PNG. Supply linear masks up to 16 MP. For an evenly divided atlas, `--tile X Y COLUMNS ROWS` selects one cell with zero-based coordinates from the top left. Both sides of the selected mask must be even and at least 16 px. Exact reduction stops if either dimension becomes odd or falls below eight. It averages 2×2 recursively in float, tests `alpha >= cutoff`, and fits the achievable area closest to mip-zero coverage without admitting empty texels. Its second test fits two diagonal quadrants and inspects the other two. Read both percentage-point area error and local MAE against per-cell occupancy. With `--motion` the selected tile can be up to 4 MP. At each reduced level it compares eight half-texel shifts against an exact shifted box average of the mip-zero **binary** mask. Alpha uses bilinear sampling. A one-texel border is skipped. `change_mae` averages the absolute change in signed coverage error between the central position and each shifted one. `--candidate` adds a test cutoff for all reduced levels. Keep the base threshold fixed. A centered fit can fail on a moving branch.
 
 These are texture-space checks. Test the actual engine's filtering, atlas bleed, trilinear transitions, shader, geometry and camera before changing an import preset.
+
+### Which image did the importer choose?
+
+An exporter can supply a [core image index](https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/schema/texture.schema.json) alongside a second index for [Basis Universal](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_basisu/README.md), [WebP](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_texture_webp/README.md) or [DDS](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/MSFT_texture_dds/README.md) (vendor draft). With no core fallback, check the [required extensions](https://github.com/KhronosGroup/glTF/blob/main/extensions/README.md) and target support. The descriptor alone cannot establish which image reached the shader.
+
+Try this in Python from the installed skill directory. The color and roughness slots have separate PNGs. A packing mistake points both alternatives to image 2.
+
+```python
+from scripts.gltf_audit import inspect
+
+ext = "KHR_texture_basisu"
+textures = [{"source": i, "extensions": {ext: {"source": 2}}} for i in (0, 1)]
+pbr = {"baseColorTexture": {"index": 0}, "metallicRoughnessTexture": {"index": 1}}
+doc = {
+    "asset": {"version": "2.0"}, "extensionsUsed": [ext], "textures": textures,
+    "images": [{"uri": s} for s in ("color.png", "data.png", "color.ktx2", "data.ktx2")],
+    "materials": [{"pbrMetallicRoughness": pbr}],
+}
+assert inspect(doc)["signals"][0]["where"] == "image 2 via KHR_texture_basisu.source"
+textures[1]["extensions"][ext]["source"] = 3
+assert not inspect(doc)["signals"]
+textures[1]["source"] = 0
+assert inspect(doc)["signals"][0]["where"] == "image 0 via texture.source"
+```
+
+The last warning belongs to the core fallback. Compare the two imports with the same light and a known [mid-value patch](surface.md#channel-test). Check the actual GPU format and transfer function. The reader checks indices only, even when the extension is required. It never combines roles from different source fields.
+
+The role check covers the five core material textures and `KHR_materials_anisotropy.anisotropyTexture` across material definitions. Other material slots and image extensions are outside it. An unresolved recognized alternate gets a separate signal. The JPEG alpha check stays conservative whenever an extension supplies a `source` key. Verify alpha on each used path.
 
 ## Rigid support
 

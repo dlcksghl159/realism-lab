@@ -5,6 +5,9 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
 | [How do we choose the next study?](../skills/realism-lab/references/scouting.md) | A decision, an alternative and a control to keep | Use a different search route. Check which decision changed and why. |
+| [Can a label move without moving?](adaptation/) | 2,464 modeled stops, [two return trips](adaptation/return.svg) and a fixed selection | Approach the same item from the opposite direction. Check both ends of the label. |
+| [Did a third key arrive?](unseen/) | Two switch grids, all 352,800 labeled assignments and a [practice card](unseen/practice.md) | Change the proposed fix from replacing one key to offering a second binding. |
+| [Can a lossless image change the result?](packing/) | 70 sheets, a restricted reader, new encoders and two independent decoders | Keep the pixels. Change one predictor and repeat with Python optimization on. |
 | [Can a symptom find its test?](lookup/) | 80 terms, 80 alternative wordings and [24 independent Korean prompts](lookup/queries.tsv) | [Turn off the flashlight](https://dlcksghl159.github.io/realism-lab/library/ko.html?note=q291#results). Describe the fog without using the title. |
 | [Who gets to keep going right?](player-questions/) | Two German group reports, seven questions and [112 paired replays](player-questions/results.md) | Let a new partner move after the view turns. Judge the same stick against two promises. |
 | [How can three screens erase a moth?](print-screen/) | A print problem, [eight joint states](print-screen/method.md) and a projected cutout | Keep every pair correct. Change the distance to the third layer. |
