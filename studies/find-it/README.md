@@ -12,6 +12,8 @@ We added the missing 33 exercises to the reader, gave each a link and put matchi
 
 All **1,665 titles** across nine editions now return the intended item first in their own lists. That includes 95 checks and 90 prompts per edition. We checked the installed HTML, the site and the matching command line modes. See the [three title collisions](before.md) we cleared up in development. This test starts with the answer in hand.
 
+**Where does a failed search go now?** [Build a test from the same words](https://dlcksghl159.github.io/realism-lab/guide/#en/own). Add what works and what you want to preserve. You can return to the list without losing the draft. In a [follow-up check](../../tests/guide-own.mjs), all 36 short searches below still missed the checks list. We could carry each into a prompt and supply the request in the original search language together with an English comparison. The other tab had just one result across those queries, the off-target Q20 match. This checks that the handoff works. We have no measure of how often someone would use it or how well the resulting prompt guides a repair.
+
 ## Starting from an unfamiliar problem
 
 Three AI collectors, each working in a separate context without access to the guide, found [18 first-hand reports](sources.md) on 12 sites. They wrote **their own** short searches, requests and working comparisons. We did not collect the original authors’ search terms. Each collector also wrote six cases on topics we supplied. We kept those separate.

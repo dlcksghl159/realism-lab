@@ -235,12 +235,38 @@
         <p id="result"></p>
         <p id="limit"></p>
         <p id="memory"></p>
+        <button id="makeCase" aria-haspopup="dialog"></button>
         <a
           href="https://github.com/dlcksghl159/realism-lab/blob/main/ATTRIBUTION.md"
           target="_blank"
           rel="noreferrer"
           >Realism Lab · MIT / CC BY 4.0 <i data-icon="link"></i
         ></a>
+      </div>
+    </dialog>
+    <dialog id="own" aria-labelledby="caseTitle">
+      <div class="dialogtop">
+        <h2 id="caseTitle" tabindex="-1"></h2>
+        <button id="leaveCase"><i data-icon="close"></i></button>
+      </div>
+      <div class="testSheet">
+        <label><span id="sceneLabel"></span>
+          <textarea id="scene" rows="2" dir="auto" spellcheck="false" autocomplete="off"></textarea>
+        </label>
+        <label><span id="worksLabel"></span>
+          <textarea id="works" rows="2" dir="auto" spellcheck="false" autocomplete="off"></textarea>
+        </label>
+        <label><span id="protectLabel"></span>
+          <textarea id="protect" rows="2" dir="auto" spellcheck="false" autocomplete="off"></textarea>
+        </label>
+        <div class="examplePrompt">
+          <div><label for="sampleText" id="previewLabel"></label>
+            <button id="take"><i data-icon="copy"></i><span></span></button>
+          </div>
+          <textarea id="sampleText" dir="auto" rows="6" readonly aria-describedby="caseNote"></textarea>
+          <p role="status" id="resultCase"></p>
+        </div>
+        <small id="caseNote"></small>
       </div>
     </dialog>
     <script id="data" type="application/json">

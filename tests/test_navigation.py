@@ -59,7 +59,19 @@ class Guide(unittest.TestCase):
                         self.assertEqual(slash, "/")
                         self.assertIn(tag, book["editions"])
                         language = book["editions"][tag]
-                        if key.startswith("q-"):
+                        if key == "own":
+                            # A separate form, exercised by tests/guide-own.mjs.
+                            self.assertIn('<dialog id="own"', self.files[file])
+                            self.assertNotIn(key, book["map"])
+                            self.assertNotIn(key, book["exercises"])
+                            for words in book["editions"].values():
+                                for label in ("makeCheck", "pair", "solo", "previewLabel"):
+                                    self.assertTrue(words[label].strip())
+                                for field in ("scene", "works", "protect"):
+                                    self.assertTrue(words[field + "Label"].strip())
+                                    self.assertTrue(words[field + "Hint"].strip())
+                                    self.assertIn(f'<textarea id="{field}"', self.files[file])
+                        elif key.startswith("q-"):
                             self.assertIn(key[2:], book["routes"])
                             self.assertIn(key[2:], language["items"])
                         else:

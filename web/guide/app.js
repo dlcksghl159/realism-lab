@@ -81,6 +81,7 @@
     put('#prompts span', words.examples)
     put('#browse span', words.ui.index)
     put('#drawer b', words.ui.index)
+    text('makeCase', words.makeCheck)
     label('info', words.help)
     text('how', words.help)
     label('help', words.help)
@@ -173,6 +174,132 @@
     }
     count()
   }
+  // A request may be more useful than the results under it. Keep the original
+  // query, the two tab filters and the selected editor intact.
+  const cases = new Map()
+  const fieldsCase = ['scene', 'works', 'protect']
+  const trial = $('own')
+  let generation = 0
+  let activeCase
+  let previewWidth
+  function sizePreview() {
+    if (!trial.open) return
+    const copy = $('sampleText')
+    copy.style.height = '0px'
+    const content = copy.scrollHeight + 3
+    const line = parseFloat(getComputedStyle(copy).lineHeight)
+    copy.style.height = Math.ceil(Math.min(content, line * 20)) + 'px'
+    copy.scrollTop = 0
+  }
+  new ResizeObserver(([{ contentRect }]) => {
+    if (previewWidth === contentRect.width) return
+    previewWidth = contentRect.width
+    requestAnimationFrame(sizePreview)
+  }).observe(find('.examplePrompt'))
+  function compose() {
+    ++generation
+    const [scene, works, protect] = fieldsCase.map((k) => $(k).value)
+    cases.set(activeCase, [scene, works, protect])
+    const clean = scene.trim().replace(/^\$realism-lab(?:\s+|$)/u, '')
+    const first = prefix + clean
+    const steps = [
+      first,
+      works.trim() && words.worksLine + '\n' + works,
+      protect.trim() && words.protectLine + '\n' + protect,
+      works.trim() ? words.pair : words.solo,
+    ]
+    $('sampleText').value = clean ? steps.filter(Boolean).join('\n\n') : ''
+    $('take').disabled = !clean
+    put('#take span', words.ui.copy)
+    icon(find('#take i'), 'copy')
+    sizePreview()
+    text('resultCase', '')
+  }
+  function own(input = query) {
+    if (trial.open) return
+    activeCase = language + '\n' + input
+    const draft = cases.get(activeCase) || [input, '', '']
+    fieldsCase.forEach((k, i) => {
+      text(k + 'Label', words[k + 'Label'])
+      $(k).placeholder = words[k + 'Hint']
+      $(k).value = draft[i]
+    })
+    label('leaveCase', words.ui.close)
+    text('caseTitle', words.makeCheck)
+    text('caseNote', words.memory)
+    text('previewLabel', words.previewLabel)
+    compose()
+    trial.showModal()
+    sizePreview()
+    trial.scrollTop = 0
+    // Focus a heading so a phone user can review the whole form first.
+    $('caseTitle').focus({ preventScroll: true })
+  }
+  for (const key of fieldsCase) $(key).oninput = compose
+  $('makeCase').onclick = () => own('')
+  $('leaveCase').onclick = () => trial.close()
+  trial.addEventListener('close', () => {
+    if (trial.open) return
+    generation++
+    if (location.hash === '#' + language + '/own') {
+      try {
+        history.replaceState(null, '', '#' + token())
+      } catch {
+        location.hash = token()
+      }
+    }
+  })
+  $('take').onclick = async () => {
+    const state = ++generation
+    const textToCopy = $('sampleText').value
+    if (!textToCopy) return
+    try {
+      await navigator.clipboard.writeText(textToCopy)
+      if (state !== generation || !trial.open) return
+      text('resultCase', words.ui.copied)
+      put('#take span', words.ui.copied)
+      icon(find('#take i'), 'ok')
+    } catch {
+      if (state !== generation || !trial.open) return
+      const el = $('sampleText')
+      el.focus()
+      el.select()
+      text('resultCase', words.ui.manual)
+    }
+  }
+  function anotherWay(nodes, empty) {
+    if (!query.trim()) return
+    const section = element('div')
+    section.className = 'ways'
+    if (empty) {
+      const mode = kind === 'check' ? 'prompt' : 'check'
+      const result = prepareList(book, language, mode, book.order).search(query)
+      if (result.length) {
+        const button = element('button')
+        button.id = 'across'
+        button.append(
+          element(
+            'span',
+            (mode === 'prompt' ? words.examples : words.checksLabel) + ' · ' + result.length,
+          ),
+          icon(element('i'), 'next'),
+        )
+        button.onclick = () => {
+          switchKind(mode)
+          const first = find('.entry')
+          if (first) first.focus()
+        }
+        section.append(button)
+      }
+    }
+    const create = element('button')
+    create.id = 'startCase'
+    create.setAttribute('aria-haspopup', 'dialog')
+    create.append(icon(element('i'), 'book'), element('span', words.makeCheck))
+    create.onclick = () => own()
+    section.append(create)
+    nodes.append(section)
+  }
   function list() {
     visible = lookup(query)
     $('clear').hidden = !query
@@ -197,9 +324,10 @@
     }
     if (!visible.length) {
       const el = element('p', words.empty)
-      el.className = 'empty'
+      el.className = 'empty railEmpty'
       nodes.append(el)
     }
+    anotherWay(nodes, !visible.length)
     text('count', words.ui.results + ' · ' + visible.length)
     $('index').replaceChildren(nodes)
     cue()
@@ -231,6 +359,12 @@
   }
   $('search').onkeydown = (e) => {
     if (e.isComposing || filtering) return
+    if (!visible.length && query.trim() && ['Enter', 'ArrowDown'].includes(e.key)) {
+      e.preventDefault()
+      if (e.key === 'Enter') own()
+      else ($('across') || $('startCase'))?.focus()
+      return
+    }
     if (e.key === 'Enter' && visible.length) choose(kind, visible[0].id, true)
     if (e.key === 'ArrowDown' && visible.length) {
       e.preventDefault()
@@ -442,10 +576,12 @@
   function route() {
     clearTimeout(pending)
     const [lang, key] = location.hash.slice(1).split('/')
+    const direct = key === 'own'
+    if (trial.open) trial.close()
     const prompt = key?.startsWith('q-') && prompts.includes(key.slice(2))
     const id = prompt ? key.slice(2) : guideIds.includes(key) ? key : guideIds[0]
     const tag = Object.hasOwn(editions, lang) ? lang : 'en'
-    if (tag === language && id === selected && kind === (prompt ? 'prompt' : 'check')) return
+    if (!direct && tag === language && id === selected && kind === (prompt ? 'prompt' : 'check')) return
     localized(tag)
     kind = prompt ? 'prompt' : 'check'
     selected = id
@@ -454,6 +590,7 @@
     list()
     display()
     find('main').scrollTop = 0
+    if (direct) own('')
   }
   function choose(mode, id, focus = false, tag = language, keepQuery = false, refresh = false) {
     const reset = refresh || tag !== language || mode !== kind
@@ -511,7 +648,15 @@
   $('info').onclick = () => $('help').showModal()
   $('close').onclick = () => $('help').close()
   document.addEventListener('keydown', (e) => {
-    if (e.isComposing || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || $('help').open)
+    if (
+      e.isComposing ||
+      e.defaultPrevented ||
+      e.altKey ||
+      e.ctrlKey ||
+      e.metaKey ||
+      $('help').open ||
+      trial.open
+    )
       return
     if (e.key === '/' && !e.target.matches('input,textarea,select')) {
       e.preventDefault()
