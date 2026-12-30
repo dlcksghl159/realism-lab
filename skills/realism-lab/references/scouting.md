@@ -49,6 +49,10 @@ In [Twin lights](https://github.com/dlcksghl159/realism-lab/tree/main/studies/be
 
 Save two reproducible positions, times or inputs with every claim of ambiguity. Replay them through the project’s coordinate and timing path. One [diagnostic](https://github.com/dlcksghl159/realism-lab/blob/main/studies/bearings/replay.mjs) included all 618,496 sampled answers but returned examples that changed when reconstructed at a boundary. Prefer an example inside a stable interval. Keep the boundary itself when it is the only witness.
 
+### Try to answer the question the wrong way
+
+Keep your score and change the information available to the observer. Could a fixed reply, one still image, a count of changing pixels or a leftover sound cue predict the answer? Keep any useful game cues. To evaluate a particular one, compare matched cases or ask for the missing detail. An [ordered pair](playtest.md#can-someone-answer-without-looking-where-we-expect) can reveal a difference that a same-or-different answer hides. Record the art or timing lost in making the control.
+
 ### Which question changed the choice?
 
 Try the [berry row](../scripts/rowan.html). Start with the least paint that distinguishes ripe and unripe. Ask what can block the view, then which other message that new paint might cover. In the [recorded sequence](https://github.com/dlcksghl159/realism-lab/tree/main/studies/rowan/) a rim won on a clear still. A star survived leaf cover and a reduction to half size. Drawing it over the player's own tag cost six pixels. Moving the tag to the front preserved both signals. [A smaller view](../scripts/rowan.html#en/small) broke that answer again.

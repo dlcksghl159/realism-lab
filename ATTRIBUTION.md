@@ -73,6 +73,10 @@ The nine [hosted studies](tools/trials.py) add four [Reed Study](tools/trial_typ
 
 [Twin lights](studies/bearings/) uses original diagrams, measurements and explanations by Realism Lab contributors under CC BY 4.0. The calculator and experiments are MIT licensed. [Reading record](studies/bearings/reading.md).
 
+## Can you read both stitches?
+
+The [loom observer study](studies/eyes/) contains an original drawing, proposed tasks, calculations and evidence review. [Sources and access limits](studies/eyes/observers.md) accompany the [search and screening records](studies/eyes/opportunities.tsv). The illustration and proposed trials reuse our own Night Loom geometry. No third-party figures, participant records or recordings are included.
+
 ## Glasshouse
 
 The [trolley, citrus trees, conservatory, signs and overhead drawing](web/glass/), [captures and masks](studies/threshold/), [wheel profile](studies/rolling/) and [plant sections](studies/citrus/) are original. The code is MIT licensed. The original art, descriptions and compiled readings are CC BY 4.0. The two browser builds include Three.js and its MIT notice. The hosted edition uses project fonts credited above. The Godot checks use original test geometry. The linked references retain their own terms.

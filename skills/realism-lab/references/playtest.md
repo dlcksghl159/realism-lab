@@ -89,6 +89,17 @@ Only tick 11 has both a visible invitation and a successful new command. Tick 10
 
 In the [duel experiment](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/prompts.md), direction alone missed a back against the boundary. Predicting a short movement before showing the button helped. Reuse the movement rule if cheap. For an unpredictable opponent, express danger, range or uncertainty and keep the player in control. Do not promise a result that depends on hidden state. See [teaching and practice](teaching.md) for the first few attempts.
 
+## Can someone answer without looking where we expect?
+
+Suppose the courier passes two moving signs. The artist wants to know whether the player can read both arrows in time to turn. Ask for the arrows in order. Keep the individual answers and misses even if the game just asks whether they match.
+
+1. Draw the view at play size. Check that each arrow survives the render, the HUD and any crop. Include a still, a single arrow, the whole sequence and a new camera heading. Record input deadlines separately.
+2. Try to predict the answer using just one constant reply, the first frame, a bright area, the number of pixels changing at each cue or a vibration. For each group with identical evidence, count the most frequent correct reply. Add those counts and divide by the total trials. Keep strata the player could actually know. This is an upper bound for a lookup given that evidence and these trial frequencies.
+3. Repeat for the first arrow alone, the second alone and the ordered pair. Check which information each answer demands. A sound cue may be a useful part of the game. Vary it independently if the question concerns vision.
+4. Remove one shortcut while keeping the intended action possible. Record what else changed. Preserve the original scene and repeat on a different sign before recommending an art change.
+
+In [the loom test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/eyes/), changes alone gave the same best binary score for three printing rules. For the **two slants in order**, the same lookup could recover 8, 8 and 5 of 16 answers. A permanent white band brought all three to 4 but cost half the moving pattern. Nobody took this test. [The observer review](https://github.com/dlcksghl159/realism-lab/blob/main/studies/eyes/observers.md) explains why finding a target, recognizing a mark and correcting an alignment need different controls.
+
 ## Test with people
 
 Ask permission for any recording. Let people use their preferred equipment and settings. Start with a neutral task, such as “reach the upper gate without taking a hit.” Let the first attempt run without coaching. Ask what signaled danger and whether the result made sense. Think-aloud is useful for finding misunderstandings. Talking during a timed response changes the task.
