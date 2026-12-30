@@ -33,6 +33,24 @@ A helmet can keep its profile and lose all the trim that tells players which way
 
 [Seven reductions of a moving guard](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/lod.md) include an example where preserving every sword triangle still changed its coverage. For a luma check on a moving patch use the [sequence script](temporal.md).
 
+## Fit an image to a moving view
+
+Before replacing geometry with a flat image, keep a zoom and a turn about the same eye as controls. Both can look exact at the wrong depth. Slide the eye sideways in both directions without turning. Track a feature the artist needs to stay put, the worst moving edge and **newly revealed paint** separately. An exact depth for every visible texel still cannot supply a hidden layer.
+
+For parallel pinhole views, a point at positive forward depth `d` shifts by `f × |travel| / d` pixels. Use one length unit throughout and focal length `f` in output pixels. A single front-facing plane shifts every point by the same amount. Give each feature its own allowed drift. If their acceptable shifts have no common value, keep more geometry, split the layers or narrow the camera move. Recheck the join, shadows, alpha edges and missing patches on the target device.
+
+```js
+import { fitPlane } from './scripts/viewcard.mjs'
+const marks = [
+  { depth: 605.87, pixels: 0.5 }, // painted flower
+  { depth: 602.12, pixels: 3 },   // near paper
+  { depth: 711.15, pixels: 3 },   // far paper
+]
+const { interval, pair, factor } = fitPlane(960, 16, marks)
+```
+
+Here `interval` is null. Entries 0 and 2 conflict. Even the best depth uses about 1.07 times the allowance. A nonempty interval gives camera distances, bounded by positive depths. For one depth across an animation, pass the marks from all frames in one call. [Try a second bud or a lower eye](https://github.com/dlcksghl159/realism-lab/tree/main/studies/viewline). A pass covers these rays only. For a dolly, lens distortion or an off-axis turn, project the real camera matrices.
+
 ## A distant ridge or city skyline
 
 Protect the edge against the sky and inspect the surfaces behind it independently. For a background seen from a bounded play area, cast a fan of rays from its centre. Try a few candidate radii around each existing vertex and favour high elevation angles. Keep neighbouring intervals ordered to avoid folds. Compare against an equal-triangle regular mesh and a dense reference. Hold back corners, a high jump and a lateral pan for the check. A taller sample can hide a valley, raise the average surface or break a crossing seen from a new angle.

@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict'
-import { card, pinhole, parallax, planeDepth, limit } from '../skills/realism-lab/scripts/viewcard.mjs'
+import {
+  card,
+  pinhole,
+  parallax,
+  planeDepth,
+  limit,
+  fitPlane,
+} from '../skills/realism-lab/scripts/viewcard.mjs'
 function close(x, y) {
   assert(Math.abs(x - y) < 1e-8, [x, y].join(' '))
 }
@@ -45,3 +52,28 @@ assert.throws(() => pinhole({ x: 0, y: 1, z: 2 }, { z: 1, f: 100 }))
 assert.throws(() => card({ x: 0, y: 1, z: 2 }, eye, 16))
 assert.throws(() => limit(50, -1, 1, 3))
 console.log('Fixed eye, lateral shifts, equal-depth and degenerate cases pass.')
+const dot = (depth, pixels) => ({ depth, pixels })
+let stamps = [dot(4, 2), dot(5, 2), dot(8, 1), dot(8, 2)]
+let plan = fitPlane(24, 1, stamps)
+assert.deepEqual(plan.pair, [0, 2])
+close(plan.factor, 1)
+close(plan.depth, 6)
+assert(plan.interval)
+for (const d of plan.interval) close(d, 6)
+assert.equal(fitPlane(24, -1.000001, stamps).interval, null)
+assert.equal(fitPlane(24, 1, [dot(8, 0), dot(4, 0)]).depth, null)
+assert.equal(fitPlane(24, 1, [dot(8, 0), dot(4, 0)]).factor, Infinity)
+assert.deepEqual(fitPlane(24, 0, [dot(5, 0), dot(10, 0)]).interval, [0, Infinity])
+assert.equal(fitPlane(24, 2, [dot(10, 0), dot(10, 1)]).depth, 10)
+assert.throws(() => fitPlane(20, 1, []))
+assert.throws(() => fitPlane(20, 1, [dot(4, -0.01)]))
+for (let seed = 0; seed < 300; seed++) {
+  const cases = Array.from({ length: 12 }, (_, i) =>
+    dot(5 + (((seed + 17) * (i + 15)) % 601), 0.25 + ((i * seed) % 7)),
+  )
+  const { depth, factor, pair } = fitPlane(720, 5, cases)
+  const costs = cases.map((m) => parallax(720, 5, m.depth, depth) / m.pixels)
+  close(Math.max(...costs), factor)
+  for (const i of pair || []) close(costs[i], factor)
+}
+console.log('Unequal pixel allowances and conflict pairs pass')

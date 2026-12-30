@@ -100,6 +100,10 @@ The [study of lookup and direct reading](studies/second-route/) uses original re
 
 [The bellmaker’s almanac](studies/almanac/), [Cloud Pass](studies/caret/) and [Kiln Run](studies/treads/) contain original art, writing and measurements by Realism Lab contributors under CC BY 4.0. Code is MIT. The studies link to [mapmaking sources](studies/almanac/fieldwork.md), [text input accounts and interface contracts](studies/caret/search.md) and [tire and track references](studies/treads/evidence.md). Neither the linked games nor their assets are included.
 
+## The painted lantern
+
+The [camera study](studies/viewline/), [vector drawing](studies/viewline/allowance.svg) and measurements are original work by Realism Lab contributors. The code is MIT. The art, text and records are CC BY 4.0. The [reading notes](studies/viewline/reading.md) link to external references without bundling their examples.
+
 ## Glasshouse
 
 The [trolley, citrus trees, conservatory, signs and overhead drawing](web/glass/), [captures and masks](studies/threshold/), [wheel profile](studies/rolling/) and [plant sections](studies/citrus/) are original. The code is MIT licensed. The original art, descriptions and compiled readings are CC BY 4.0. The two browser builds include Three.js and its MIT notice. The hosted edition uses project fonts credited above. The Godot checks use original test geometry. The linked references retain their own terms.

@@ -50,3 +50,52 @@ export function limit(f, pixels, near, far, proxyDepth = planeDepth(near, far)) 
   const cost = Math.max(parallax(f, 1, near, proxyDepth), parallax(f, 1, far, proxyDepth))
   return cost === 0 ? Infinity : pixels / cost
 }
+// Each mark tolerates its own shift in pixels. Collapse equal budgets to the two
+// extreme depths, then test every potentially binding pair. The witness is a
+// pair of original indexes. The multiplier is diagnostic, not a permission to
+// change a budget. Use common scene units, axial depths and parallel cameras.
+export function fitPlane(f, travel, marks) {
+  if (!Array.isArray(marks) || !marks.length) throw new RangeError('Pass at least one mark')
+  finite(travel)
+  const weight = axial(f) * Math.abs(travel)
+  finite(weight)
+  const groups = new Map()
+  let left = 0,
+    right = Infinity
+  for (let i = 0; i < marks.length; i++) {
+    const { depth, pixels } = marks[i]
+    // Form intervals in pixel coordinates. Dividing the tolerance first can
+    // split an exact contact into two adjacent binary floating point values.
+    const point = { i, rate: weight / axial(depth), pixels }
+    if (travel && point.rate === 0) throw new RangeError('Choose a representable travel and depth')
+    finite(point.rate, pixels)
+    if (pixels < 0) throw new RangeError('Pixel budgets must be nonnegative')
+    const range = groups.get(pixels) || { min: point, max: point }
+    if (point.rate < range.min.rate) range.min = point
+    if (point.rate > range.max.rate) range.max = point
+    groups.set(pixels, range)
+    if (weight) {
+      left = Math.max(left, point.rate - pixels)
+      right = Math.min(right, point.rate + pixels)
+    }
+  }
+  let factor = 0,
+    pair = null,
+    depth = marks[0].depth
+  for (const { max: a } of groups.values())
+    for (const { min: b } of groups.values()) {
+      if (!weight || a.rate <= b.rate) continue
+      const denom = a.pixels + b.pixels
+      finite(denom)
+      const ratio = denom === 0 ? Infinity : (a.rate - b.rate) / denom
+      if (ratio > factor) {
+        factor = ratio
+        pair = [a.i, b.i]
+        depth = Number.isFinite(ratio)
+          ? weight / (a.rate * (b.pixels / denom) + b.rate * (a.pixels / denom))
+          : null
+      }
+    }
+  const interval = !weight ? [0, Infinity] : left <= right ? [weight / right, weight / left] : null
+  return { factor, depth, pair, interval }
+}
