@@ -118,6 +118,7 @@ CONTENTS = (
     "scripts/cue_window.py",
     "scripts/distinguish.py",
     "scripts/distinguish.tsv",
+    "scripts/moments.mjs",
     "scripts/setting-pairs.mjs",
     "scripts/shortlist.py",
     "scripts/shortlist.tsv",

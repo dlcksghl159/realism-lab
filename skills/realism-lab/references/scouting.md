@@ -57,6 +57,30 @@ In [Twin Lights](../scripts/twins.html) a centered rig passed 598 off-screen ste
 
 Save two reproducible positions, times or inputs with every claim of ambiguity. Replay them through the project’s coordinate and timing path. One [diagnostic](https://github.com/dlcksghl159/realism-lab/blob/main/studies/bearings/replay.mjs) included all 618,496 sampled answers but returned examples that changed when reconstructed at a boundary. Prefer an example inside a stable interval. Keep the boundary itself when it is the only witness.
 
+### Which picture would change your mind?
+
+A reproduced bug gives you a starting point. To choose a repair, look for **the first observation where two explanations predict different results**. Mark the input, camera and game tick on each capture. Compare pictures on the same clock. Then move the test by one tick to see whether its answer survives.
+
+In [a jumping game](https://github.com/dlcksghl159/realism-lab/tree/main/studies/second-look/), the ring appeared early. Both faulty versions matched pixel for pixel at tick 68. At 69 one ring had started expanding, while the other stayed still. Look at the effect's start time in the first case. In the second, check whether the renderer draws the first pose at negative ages. Keep the lamps that are meant to light before contact.
+
+When several shots compete, make a small table. Include the working scene, a **different valid drawing**, and the candidate faults. Use separate observations for shape, placement and time if the valid drawings disagree. For example, check the side of a window reflection independently of whether the artist painted a dot next to it.
+
+The optional [capture selector](../scripts/moments.mjs) accepts one to five candidate faults. One row costs one image. Give each row a distinct name and mark whether the working controls agree. Set each detection flag only when the candidate differs from every control. List the pairs that can be distinguished from each other in the captured result, using zero-based indices. Omit a row if you lack a needed comparison.
+
+```js
+import { chooseMoments } from './scripts/moments.mjs'
+
+const plan = chooseMoments(['early clock', 'early drawing'], [
+  { name: '63', controlsAgree: true, detects: [false, true], different: [[0, 1]] },
+  { name: '68', controlsAgree: true, detects: [true, true], different: [] },
+  { name: '69', controlsAgree: true, detects: [true, true], different: [[0, 1]] },
+])
+```
+
+Here `plan.detect.chosen` gives 68, `plan.flags.chosen` gives 63 and 68, and `plan.images.chosen` gives 69. The first asks for a failure on each broken build. The second also needs a unique sequence of flags. The last requires evidence to separate every pair of faulty builds directly. Ties favor the first selection in input order. `ways` is the count as a string. A null choice gives `missing` entries, one name for a missed defect or two for an unresolved pair. Check `excluded` for rejected controls.
+
+The shortest selection can be fragile. Check a nearby release, an interrupted action and a second view when the project calls for them. If the same flag applies to very different failures, keep a picture or a direct measurement with it.
+
 ### Try to answer the question the wrong way
 
 Keep your score and change the information available to the observer. Could a fixed reply, one still image, a count of changing pixels or a leftover sound cue predict the answer? Keep any useful game cues. To evaluate a particular one, compare matched cases or ask for the missing detail. An [ordered pair](playtest.md#can-someone-answer-without-looking-where-we-expect) can reveal a difference that a same-or-different answer hides. Record the art or timing lost in making the control.

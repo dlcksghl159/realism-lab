@@ -126,7 +126,7 @@ The [kingfisher](studies/landfall/), [boats](studies/rowing/) and [portraits](st
 
 ## Lookalikes
 
-[Six small games](studies/lookalikes/), all their variations, artwork and test examples were created for this comparison. Code is MIT. Original art, captures, text and research data are CC BY 4.0. The [readings](studies/lookalikes/reading.md) and [method sources](studies/lookalikes/plan.md) inspired the questions. No art or code from those games is included.
+[Six small games](studies/lookalikes/), their variations, artwork, test examples and [paired image observations](studies/second-look/) were created for this comparison. Code is MIT. Original art, captures, text and research data are CC BY 4.0. The [readings](studies/lookalikes/reading.md) and [method sources](studies/lookalikes/plan.md) inspired the questions. No art or code from those games is included.
 
 ## A roof over the kites
 

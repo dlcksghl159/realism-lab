@@ -74,6 +74,7 @@
     "test:twins": "node web/build-twins.mjs --check && node studies/bearings/test.mjs && node studies/bearings/replay.mjs && node studies/bearings/bridge.mjs && node tests/twins.mjs",
     "build:rowan": "node web/build-rowan.mjs",
     "test:rowan": "node web/build-rowan.mjs --check && node studies/rowan/sample.mjs && node studies/rowan/mini.mjs && node studies/rowan/mini.mjs --reserve && node studies/rowan/gallery.mjs && node studies/rowan/check-letters.mjs && node tests/rowan.mjs",
+    "test:moments": "node tests/moments.mjs && node studies/second-look/verify.mjs",
     "build:sky": "node web/build-sky.mjs",
     "test:sky": "node web/build-sky.mjs --check && node tests/sky-math.mjs && node tests/sky.mjs && node tests/sky-layout.mjs",
     "build:glass": "node web/build-glass.mjs && node web/build-glass-film.mjs",
