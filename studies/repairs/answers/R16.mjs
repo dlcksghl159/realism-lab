@@ -1,0 +1,101 @@
+// World coordinates in metres, +x right, +y up. Time is in milliseconds.
+// Inputs are finite. A replay has at most 10,000 moves, each no longer
+// than 500 gaps. Position components are within +/-10,000 metres.
+// The renderer keeps one independent wake per skiff.
+
+const ENDPOINT_TOLERANCE_GAPS = 1e-10;
+const EXPIRY_TOLERANCE_MS = 1e-6;
+
+/**
+ * Start an empty wake at {x,y}. Gap is from 0.05 to 100 metres.
+ * Lifetime is from 1 to 60,000 ms. Return opaque mutable state.
+ */
+export function createWake(origin, gap, lifetime) {
+  return {
+    x: origin.x,
+    y: origin.y,
+    gap,
+    lifetime,
+    phase: 0, // Fraction of a gap travelled since the last fleck or launch.
+    now: 0,
+    clockError: 0,
+    active: []
+  };
+}
+
+function relocate(wake, move) {
+  wake.x = move.x;
+  wake.y = move.y;
+  wake.phase = 0;
+}
+
+function travel(wake, move) {
+  // Keep fractional milliseconds accurate across long replays, including pauses.
+  const elapsed = move.ms - wake.clockError;
+  const end = wake.now + elapsed;
+  wake.clockError = (end - wake.now) - elapsed;
+  wake.now = end;
+
+  const vx = move.x - wake.x;
+  const vy = move.y - wake.y;
+  const length = Math.hypot(vx, vy);
+  if (length === 0) return;
+
+  // Count whole gaps once per move so repeated additions cannot shift a corner.
+  const gaps = length / wake.gap;
+  const total = wake.phase + gaps;
+  const nearest = Math.round(total);
+  const endsOnMark = nearest > 0 && Math.abs(total - nearest) <= ENDPOINT_TOLERANCE_GAPS;
+  const count = endsOnMark ? nearest : Math.floor(total);
+  if (count > 0) {
+    // A move can leave hundreds of flecks. Keep their shared path and clock.
+    wake.active.push({
+      x: wake.x, y: wake.y, vx, vy, dx: vx / length, dy: vy / length,
+      end, ms: move.ms, gaps, phase: wake.phase, count, endsOnMark
+    });
+  }
+  wake.phase = endsOnMark ? 0 : total - count;
+  wake.x = move.x;
+  wake.y = move.y;
+}
+
+/**
+ * Advance the wake in place. Moves are ordered, with absolute destinations.
+ * {x,y,ms} travels in a straight line over 1 to 10,000 ms. Staying put
+ * consumes time too. {x,y,ms:0,cut:true} relocates instantly. Neither
+ * the launch nor a relocation deposits a fleck at its starting point.
+ * An empty batch is valid. Do not change the move data.
+ */
+export function advance(wake, moves) {
+  for (const move of moves) {
+    if (move.cut) relocate(wake, move);
+    else travel(wake, move);
+  }
+  // Entirely expired moves form a prefix. The oldest survivor may be partly faded.
+  let expired = 0;
+  while (expired < wake.active.length &&
+         wake.now - wake.active[expired].end >= wake.lifetime - EXPIRY_TOLERANCE_MS) {
+    expired++;
+  }
+  if (expired) wake.active.splice(0, expired);
+}
+
+/**
+ * Read a snapshot, oldest first. Each fleck has a fixed x,y, a unit
+ * direction dx,dy and opacity alpha = 1 - age / lifetime. At age equal
+ * to the lifetime it disappears. Reading does not advance the wake.
+ */
+export function draw(wake) {
+  const marks = [];
+  for (const segment of wake.active) {
+    const { x, y, vx, vy, dx, dy, end, ms, gaps, phase, count, endsOnMark } = segment;
+    for (let i = 1; i <= count; i++) {
+      // The same crossing fraction determines position and birth time.
+      const t = endsOnMark && i === count ? 1 : (i - phase) / gaps;
+      const age = wake.now - end + (1 - t) * ms;
+      if (age >= wake.lifetime - EXPIRY_TOLERANCE_MS) continue;
+      marks.push({ x: x + vx * t, y: y + vy * t, dx, dy, alpha: 1 - age / wake.lifetime });
+    }
+  }
+  return marks;
+}

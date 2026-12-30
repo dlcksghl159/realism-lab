@@ -1,0 +1,37 @@
+item	sha256_lf	reported_checks	reported_guide	deviation
+R07	258a12f9526097d21617261728bc98c1571db6649a385c926b124bfd874a0b1a	Syntax and example, 24 contact cases, stroke and tie checks, 30,000 independent comparisons and 5,000 interval splits	-	-
+R13	1cd6679bf4bb8ce6c23094518b80f3e2406b6d1aebb54aa946af2e3c9f8f6a8f	Syntax and example, 67 API checks, 99,541 interval comparisons and 300,000 grazing and split trials. The author noted possible rounding at tangencies	SKILL.md, references/impact.md	-
+R23	dc4c2e99bc5557424296147e105ad2ed41812f08f14bbebbae3a67cc1822d0d4	Syntax and supplied example, a five-million-crossing stress case, 60 randomized replays covering 109,719 marks and long-run expiry	-	-
+R16	0db780a59291efcfa8d8bba0c6e6802be4af5eb013e286c3c9257bf1974d2e9c	Syntax, example, turns, expiry, 27,000 randomized moves and a 10,000-move replay spanning five million crossings	SKILL.md, references/release.md, references/markers.md, search of references/*.md	-
+R27	2b6748ebb7cef0fde06718308b354487c3e68b76ae874625227f784962bec1ac	Syntax and example, plane changes, reversals and no bank carryover. Independent axis-angle check on 20,000 frozen keys	SKILL.md, references/camera.md, references/animation.md, search of references/*.md and references/field-notes.jsonl	-
+R25	6d7a0e637e99a8e625bf1fdd0d98580b9565ebf22431250295e3c44bbf657af1	Syntax and example, loop and reversal cases and an independent reference over 10,000 random keys	-	-
+R35	5f354d6e4333ddfb456794202b93b47d209b30d0ecd7bc1526f478eedab2d35a	Syntax and example, 3,600 geometry checks and positions from the same wick and a trimmed edge	-	-
+R32	c0148870485c69c3dcae69d9d2d42d7b7df1ff41a4d7bd68afdcbc4d6b345e47	Syntax and example, 4,608 geometry and interpolation cases, an edge offset and a wick under left-facing atlas rotation	SKILL.md, references/pixels.md	-
+R15	683321f05a7d5bcc73d8900b506127a1e9ccd2f8eaa1406a7ec78df22c069fa9	Syntax and example, cancellation and scrolling cases, 120,000 random events across capacities 1 through 8	-	-
+R05	8ef07d957a484c5aa4adb4389339caffdbd7d7e281ead75953340609c271b04d	Syntax, example, targeted menu checks and 100,000 reference-model events across all eight capacities	SKILL.md, references/menus.md, references/controls.md, references/economy.md, references/inventory.md	-
+R33	615c6a164336be5aed003ac58bd796ab4ae98224d2f5279d255194d9a4d75cd9	Syntax, example, overlap and boundary checks, 2,500 paired sweeps and 25,000 paired clicks against a separate model	SKILL.md, references/actors.md, references/selection.md	-
+R18	7671fcbcd8d122616b4be2c1bc649b1a5dee357d3f2845351563be9a0a1153ec	Syntax and example, memory and boundary checks and seeded simulations with 3,000 sweeps and 30,000 clicks per hidden-ship condition	-	-
+R06	ef7aad8b27dac2aff452384a13d8bddd7cceb177af916a8002574dcd20948aa3	Syntax and example, focused snapshots and flight checks and 200,000 ticks against an independent model	SKILL.md, references/controls.md, references/play.md	-
+R31	886b8812c6136840f13c0cee652461d0a54818e4011c2ce7c693666e893a2b43	Syntax and example, focused regressions and 216,750 tick comparisons against a separate model	-	-
+R01	12072875e12e938ff17b4c3b256415d53cc193b2176517990cfd475952117b1c	Syntax and example, controls and half turns, 100,000 simulated ticks against an independent rotation calculation	SKILL.md, references/animation.md, references/platforms.md, references/contact.md, references/stride.md, references/play.md	-
+R19	901f61117671c194d0a53c81a494e54afe24c54465eb7f6dcdd2fa3a9ffb45a8	Syntax, example, controls and fold cases and 50,000 randomized ticks	-	-
+R24	1edf864a08477b001ec332f76eb84c412f96a6be3850550067f3fed64a24ba3b	Syntax and example, regression cases, 12,000 random camera placements and 9,801 tangent hits	-	-
+R29	6f163bd7f2eb6de771188a76a62739cbb4f3d13a1b9e98bce77967ec68bc1a49	Syntax and example, 54 placement cases, selection checks and 96,000 seeded projections	SKILL.md, references/hud.md	-
+R08	9af90611e1c301c4ec19c7cf1c744b739c34f212ecd4c8fe913f324590b7ce0a	Syntax and example, targeted regressions and 683,443 tick comparisons against a separate model	-	-
+R10	327fa6e51785c8a25111163d3ca1da134a89a7192da96506451f9e4450b020c3	Syntax and example, directed assertions and 262,144 ticks against an independent model	SKILL.md, references/controls.md, references/play.md	-
+R28	6a852db82e7926973d063e2a1e8a71925be9c88e101ed4d7e9f73915c93106c0	Syntax, example, targeted interruptions and navigation, 100,000 events across capacities 1 through 8	SKILL.md, references/menus.md, references/controls.md, references/economy.md	-
+R22	97526738fffaca047e570964b271a16cda8f891ff16808a7fbb089ffe9521418	Syntax and example, capacities 1 through 8 and 100,000 randomized events against an independent model	-	-
+R14	bf9af91b65fe118451b9571fdcf56947fcf2e84c34884b78b211023c4aa6fd42	Syntax, turns, expiry, cuts, decimal gaps, isolated draws, replay grouping, randomized comparisons and 10,000 moves	SKILL.md, references/release.md, references/markers.md	-
+R04	0af94acd1b59ef27bf480b7e48ea7b31606a6c0548df75b96f16f5a50cb2c239	Syntax, example, corner and expiry cases, two 10,000-move stress tests and 199,783 fleck comparisons across 6,826 snapshots	-	-
+R12	535e7f5c552e413eea3042050a06a44904e0d58e18538f5c92a4d2497f8981ce	Syntax, example, interpolated wick and 10,000 deterministic cases	SKILL.md, references/pixels.md	-
+R02	b93f76a8fa7beec7ecd5d05b019209c2006ed7f4086814ce33470f7df8c12b7b	Syntax, example and 3,000 randomized frozen-input cases	-	-
+R30	9b1d2ebfd2675ad895685040c74c3d8ae9a9422f8f35d38a339091bdfc8c931e	Syntax, example, 55 directed checks, 60,000 sweeps and splits, 100,000 decimal grazes and 5,000 random tie groups	SKILL.md, references/impact.md, references/strike.md	-
+R21	9373527ffb9437b357b6154b29d25aa9dfd84c6df66908e3f071a1067f9477de	Syntax, example, edge cases, 100,000 random sweeps and midpoint splits and 30,000 reordered multi-flower samples	-	-
+R11	65fa78983e6ef2cf0b6adce3967f7c35547189289817a090c5cd6fc512b06364	Syntax, example, analytic loops and reversals, independent comparisons on 20,000 frozen keys	-	-
+R20	1cfdf0bcf028371a7351086bb57666034c1aa53b0d94ab18b739c542c6870a8a	Syntax, example, loops, flat and mixed turns, reversals, frozen input, 20,000 poses against Rodrigues rotation	SKILL.md, references/camera.md, references/animation.md	-
+R26	ea8e651dfe68812b784d209a6b81ccae9a5594655b7f568e30ec154b417e7a1d	Syntax, example, 36,395 projection and bearing cases, tag order, disk boundaries and 25,000 corner cases	SKILL.md, references/hud.md, references/camera.md	-
+R34	afc1627f655c699f5f8fc6209454997deecc90ba29befa2a32864522f5f41cfb	Syntax, example, 369 directed, 50,000 randomized and 20,000 corner cases	-	-
+R03	04dea4afb908be73b6d1539c60357d2230bf7e84ddae51c7dabd1f31fe4ae03a	Syntax, example, directed transfers and controls with an independent Rodrigues comparison over 50,000 ticks	-	-
+R36	874005e086a04756154c95b939ed818df2762f0a9407a43a279fe95179681141	Syntax, example, five deterministic cases, 20,000 chained rotations, 100,000 reversible fold ticks, snapshot isolation	SKILL.md, references/animation.md, search references/*.md	-
+R09	20ec9810c9ad1e0ade32e3a1889d5a98091f703cf945497414f36397473992e1	Syntax, example, expiry, overlap, mutation and 3,200 randomized paired sweeps	-	-
+R17	62c013cb2d5ecb72f964918f044e1f309241d372bf5f23d12fbd80d5142bda2f	Syntax, example, targeted regressions, 3,000 paired sweeps and 24,000 click comparisons	SKILL.md, references/actors.md, references/selection.md, references/hud.md	-

@@ -112,6 +112,10 @@ The [kingfisher](studies/landfall/), [boats](studies/rowing/) and [portraits](st
 
 [Smaller copies](studies/web-film/) use the nine existing Realism Lab films and retain their individual credits and licenses below. Encoding and [player checks](studies/web-film/seeking.md) are original work by Realism Lab contributors. Code is MIT. Writing and measurements are CC BY 4.0. Links to browser documentation identify sources only.
 
+## Repair trials
+
+[Nine game projects and their submitted solutions](studies/repairs/) are original examples by Realism Lab contributors with AI assistance. Code is MIT. Writing, measurements and case descriptions are CC BY 4.0. The [sources](studies/repairs/plan.md) inform the study design. They do not supply tasks, solutions or other material.
+
 ## Glasshouse
 
 The [trolley, citrus trees, conservatory, signs and overhead drawing](web/glass/), [captures and masks](studies/threshold/), [wheel profile](studies/rolling/) and [plant sections](studies/citrus/) are original. The code is MIT licensed. The original art, descriptions and compiled readings are CC BY 4.0. The two browser builds include Three.js and its MIT notice. The hosted edition uses project fonts credited above. The Godot checks use original test geometry. The linked references retain their own terms.
