@@ -177,3 +177,43 @@ In ten new views of the same counter, local fill, reflection placement and occlu
 A seven-venue, four-period comparison of citation-ranked and seeded OpenAlex samples produced 3,735 distinct DOI records. The two routes shared 947. Only 20 of 28 matched strata had different sets. English title and abstract patterns surfaced 285 candidates unique to the sampled route and 271 unique to the ranked route. Neither list is a quality score. [Method and limitations](https://github.com/dlcksghl159/realism-lab/tree/main/studies/discovery).
 
 For a new technique, trace a paper or standard to an implementation, a production constraint and a failure report. Record what each source actually supports, language, version and shared lineage. Translations and retellings of one algorithm are one line of evidence. Try one counterexample. Keep pilot fitting separate from evaluation. A stronger recommendation needs a new material or scene and a target-device run.
+
+## Choose what to test
+
+When the request leaves the direction open, start with a question a player can answer. *Which opening can I use while the camera pans?* Separate that from the creator’s decision about where to put the opening.
+
+1. **Survey three routes independently.** Find a production constraint or bug report, a first-hand account from a player or operator, and a field that solves an analogous problem. Try a different language or platform. Mapmakers preserve gaps between strokes. Film crews expose a moving edge over time. Both change what to measure in a distant gate.
+2. **Check what the search excluded.** Write selection criteria first. Record source, period, language, sampling rule, versions and whether you read an index, an abstract, an account or an implementation. Group repeats. Read some unselected entries by fixed stride or seeded sample as well as hits. Drop the biggest source and check which leads disappear. A high count can mean easy indexing. A low count can mean unfamiliar vocabulary.
+3. **Look for an existing answer.** Search local notes by symptom and mechanism separately. Compare the affected player, failure, control and boundary. Reuse the exercise when these match. A new example earns a new test if it changes the decision under another condition. Preserve contradictory evidence.
+4. **Pick a change you could reject.** Prefer a consequential breakdown the player can encounter, a plausible blind spot and a reversible test. Record an alternative and why you deferred it. Change one cause, keep the same view and input, and repeat on a condition you did not tune with. Measure the local loss, the overall result and the added cost. Identify which conclusions need player feedback.
+5. **Return a small decision record.** State the question, outside lead, missing case, competing explanation, test, result, counterexample and what would reopen it. Label suggestions, simulations, captures and human judgments separately. Leave untested platform behavior open.
+
+Before adding an exercise, ask **what would still look right if the answer were wrong?** Try a control outside the measurement. A [shared camera error](camera.md#check-an-anchor-outside-the-rig) can cancel in a projection. An [accurate average](clarity.md#did-the-right-light-change) can hide two switches that now look identical. A [balanced comparison](playtest.md#is-the-first-attempt-the-question) can reward practice when the first attempt is the one that matters.
+
+[Our six-source comparison](https://github.com/dlcksghl159/realism-lab/tree/main/studies/horizon/) found an icon problem outside every search group. [Korean art accounts](https://github.com/dlcksghl159/realism-lab/tree/main/studies/horizon/studios/) led to a shadow test the archive sample had missed. [Player reports](https://github.com/dlcksghl159/realism-lab/tree/main/studies/horizon/access/) changed the question from whether a label existed to which word a person could hear before an interruption. These examples show how to change the next test. They provide no estimate of the prevalence of any defect.
+
+## Pick the next measurement
+
+When several causes could explain one bad frame, list a clean replay and the alternatives before changing the game. Capture at the same moment, then deliberately change one input. A useful check can stay silent on most faults yet tell apart the last two explanations.
+
+1. **Write what you can observe.** A screen coordinate, event ID or whether two lights still change separately will do. Define observations, resolution, cost and uncertainty before scoring. Reserve another device, camera path or recording for later.
+2. **Try a control outside the failure.** Look through a fixed camera when testing a camera and target that can both be late. Park an object if either place or time could be wrong. Keep the direction of a miss when a leading and a trailing response are both plausible.
+3. **Start from the [small example](../scripts/distinguish.tsv).** Save a private copy as UTF-8 tab-separated text. Keep `test`, `family` and `clean` as the first three column names. Give each alternative a column. One row is a check. Use short, discrete readings like `ahead`, `same` or `behind`. Use `?` when the observation is missing or unresolved. Group checks that could disappear together, for instance two readings from one camera.
+4. **Choose the goal before the result.** Run the [panel comparison](../scripts/distinguish.py) from the skill folder with Python 3.10 or newer. Only compare similarly costly rows. The command enumerates all subsets of the requested size. Try `--count` first on large inputs, or narrow the active question. The output supports `--json`.
+
+```sh
+python -S scripts/distinguish.py scripts/distinguish.tsv --budget 4
+```
+
+| Goal | What the count means |
+| --- | --- |
+| `sum` | Total alarms across checks, counting repeated alarms on the same alternative |
+| `alarms` | Distinct alternatives that differ from clean somewhere |
+| `pairs` | Distinct pairs with a witnessed difference, including clean against each alternative |
+| `surviving` | Fewest pairs still separated when one family of readings disappears |
+
+Each comparison needs two known, different readings. Missing data can leave an alternative unresolved. The comparison uses exact text, so `0` and `0.0` differ. A family groups a shared failure route. It makes no claim of statistical independence. The tool shows each score’s range among ties and the first example in file order.
+
+After choosing, **look for a reason to reject it**. Change the rate, input, scale and threshold independently. Recompute the clean replay. Try a plausible combination you left out. The same pattern can describe different problems across devices. Report ties and contradictions. If every row leaves two alternatives tied, add a different observation or say what is missing.
+
+In [our buoy experiment](https://github.com/dlcksghl159/realism-lab/tree/main/studies/panels/), four broad checks detected all ten listed changes. They separated 44 of 55 pairs. Another four separated 53. A later set of five separated every listed pair on the first shot, then gave a wrong unique answer for an unlisted combination. Six other choices with the same initial score flagged the combination as unseen. A table can suggest an experiment. Verify the cause by changing it and checking the predicted result.

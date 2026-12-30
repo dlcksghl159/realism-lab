@@ -150,3 +150,54 @@ For fast action, solve once with the body alone and again with the tips. As a st
 A useful test for a dash or lunge is to compare three passes. Hold the pivot still for an animation forecast, include the already committed root displacement, then add a little extra room at rest. Compare at a low rate, a high rate and an uneven rate. The difference can change sign when a sample crosses the end of the move. Keep the projected destination optional near a wall. Avoid reading future player input from a recorded run.
 
 Use a few groups. The script checks pairs of group constraints. A solution covers the supplied points or spheres at one instant. It cannot guarantee visibility through a wall, avoid self-occlusion, or measure comfort.
+
+## Follow a target between samples
+
+If a stationary step matches at two frame rates but a running actor does not, inspect which point the filter chased for the whole interval. In a fixed basis, follow the segment joining two **resolved** poses `a` and `b`. For each axis subtract any constant framing offset first. For a positive half-life `H` and duration `dt` in seconds, the first-order filter `c′ = ln(2) (target − c) / H` gives
+
+```js
+function follow(c, a, b, dt, H) {
+  if (dt === 0) return c
+  const z = Math.LN2 * dt / H
+  return b - Math.exp(-z) * (a - c) + Math.expm1(-z) / z * (b - a)
+}
+```
+
+Use `followLine` in [follow.mjs](../scripts/follow.mjs) for the update above. With known constant acceleration use `followArc({x, v, c}, acceleration, dt, H)`. Here `x` is the actor position, `v` its velocity and `c` the camera position. `steer(states, goalSpeeds, limit, dt, H)` accepts an array of those axis states and spends a shared acceleration budget before coasting.
+
+Feed each segment in order. A straight connection across a wall slide or turnaround cuts the corner. Reseed both samples on a cut. For a long constant run at speed `v`, expect a steady gap `v H / ln(2)` before limits. Log the actor and camera at the **same display time**. Disable lead and pixel rounding first. [Compare two rates, a hill and a reversal](https://github.com/dlcksghl159/realism-lab/tree/main/studies/tracking/).
+
+Choose the measure before picking a follow method. At 2 s and 24 Hz in [Wake](../scripts/wake.html), following the segment reproduces the authored delay more closely. The endpoint method puts the buoy nearer the horizontal middle in the side view. Switch to the perspective view and [the framing choice reverses](https://github.com/dlcksghl159/realism-lab/tree/main/studies/wake/follow/). Keep three readings separate. Record the error against the desired camera path, the subject-to-camera distance and the projected margins for the subject and next hazard. Check a turn within one update as well as an uninterrupted straight run.
+
+## Check an anchor outside the rig
+
+An aiming ring can sit perfectly on a tracked pen while the pen misses the desk. If the eye and tip share a bad transform, their relative projection can cancel the mistake.
+
+1. **Move the origin while holding the objects still.** Use a turn and an offset together. Starting at identity can conceal a reversed transform. Compare a point on the tip, a fixed mark reached through a separate transform, and the projected ring in each view. In 2D use the corresponding canvas, camera and board transforms.
+2. **Record identity before smoothing.** Keep the target time, space and revision of the pose, view, anchor and tracking status together. Replay a delayed correction and a newer arrival for an older target. Order by the record the draw requires. Handle the first frame on a new origin using the actual mapping in the correct direction.
+3. **Split recovery by what is known.** Position and orientation may be available separately. A valid estimate may already be predicted. When a relationship to the room is missing, retain only supported local output. Rebuild the world relationship before drawing the room mark. Blend visual offsets in one shared frame. Keep the authoritative contact independent.
+4. **Count stale labels, missing marks and invented marks separately.** A blank image can have no positional error. Check a wrong revision with identical coordinates too.
+
+In a [constructed three-camera replay](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reacquire/), moving the shared origin left the pen's ring unchanged with a 250 mm room error. [Work through the basis change](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reacquire/basis.md) and the [record selection cases](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reacquire/signals.md) before tuning a return. Test real tracking, prediction and comfort on the device.
+
+## When two views meet
+
+First decide which marks belong to each player. Two independent views may both need a marker. A temporary single picture during a split may need it exactly once. A tiled render of one shared camera has a simpler test. Reassemble its tiles and compare with the uncropped reference.
+
+For one continuous picture, freeze both uncropped projections, the split and the final display at the same time. Carry a marker across the join on a near, middle and far layer. In 2D change the scroll factor. In 3D move the point off the plane where the cameras agree. Count lost centers, repeated centers, missing pixels and HUD placement errors separately.
+
+- **Inspect the backward map.** For symmetric layer shifts, let `d` be half the difference of the two projections along the split normal. Let `h` be the half-width of the join. If display position `x` reads map position `q = x + d S(x/h)`, the slope is `1 + d S′(x/h)/h`. A positive lower bound prevents folding. Check the largest slope change. A cubic smoothstep with range −1 to 1 over −1 to 1 has a peak derivative of 1.5, versus 1 for linear.
+- **Place a pin on the displayed feature.** For a monotone map, solve for `x` at the desired `q`, for example by bisection. A single blend using the original position can move the pin away from the mark. For real cameras, verify the symmetry and constant-shift assumption on several points first.
+- **Check sampling independently.** Move a thin stripe a fraction of a pixel. Compare coverage at several phases and extend the scan beyond both sides of the join. A missing center and a missed sample need different remedies.
+
+In our [matched 2D and 3D example](https://github.com/dlcksghl159/realism-lab/tree/main/studies/shared-view/), a hard cut lost 48 of 161 near centers and repeated 48 far centers. A wider continuous camera avoided the gaps and still missed some thin stripes. See [a fixed-width solution and its limit](https://github.com/dlcksghl159/realism-lab/tree/main/studies/shared-view/edges.md) before increasing the blend width.
+
+## One camera, two commands
+
+A player holds right as the shared view turns. Their partner presses right after the turn. Draw both expected paths before changing the controls. A trail may ask the first player to keep the old direction. A cursor may need to keep crossing the screen to the right. These give different targets.
+
+1. Record the input owner, command start, current stick, camera basis and resolved direction for each person. On a rotating map use the map axes. On a floor project the chosen basis onto the surface. Handle a nearly vertical view explicitly.
+2. With both starts marked, try each player alone. Then replay both, swap who starts and repeat without a camera turn. Measure arrivals per player and per pair. Project the actual steps through the final lens too. Perspective can reverse a small horizontal motion near an edge.
+3. For a held trail command, try keeping a basis per player until release. Define what counts as a new command after stick drift, a cut or a large deliberate turn. For screen-relative motion, test live updates instead. Offer a controllable alternative when automatic turns interfere.
+
+In a [two-courier model](https://github.com/dlcksghl159/realism-lab/tree/main/studies/player-questions/), averaging two directions improved joint arrivals from 8 to 24 of 112 while losing 72 individual arrivals. Retaining each starting direction worked for both trail gates every time and only eight times for the new screen directions. Verify the intended reading with both players.

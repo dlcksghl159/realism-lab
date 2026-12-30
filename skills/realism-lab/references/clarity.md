@@ -74,3 +74,49 @@ console.assert(maskGap(5, 1, hand, ledge, 32).overlap === 1)
 Use one byte per pixel, row by row from the top left. The inclusive cutoff defaults to 1 for binary masks. Report both areas (`countA` and `countB`), shared samples (`overlap`), and the shortest Euclidean distance between occupied **centres** in pixels (`gap`). Adjacent cells can share an edge at a distance of one. Points `a` and `b` mark one closest pair. They and the distance are null if either mask is empty. Ties can move the points. Do not steer an object by tracking that pair.
 
 Repeat with another angle and at delivery resolution. A projected overlap can hide a real gap. Check [the same missed hit from 25 angles](https://dlcksghl159.github.io/realism-lab/duel/) and [a two-pixel waypoint edge](https://dlcksghl159.github.io/realism-lab/dispatch.html?mark=130#loupe). Log the result with [camera margins](camera.md) or [marker placement](hud.md) and keep world contact, projected coverage and playtest judgments distinct. The helper uses a [separable distance transform](https://theoryofcomputing.org/articles/v008a019/) and allocates per image. Use it on captures first.
+
+## Budget the end of a warning
+
+A cheap crowd pose can look convincing and miss a two-frame gesture. Mark the first valid display frame and the last. Reserve an update to **remove** it too. Compare simulation truth with the final pose the player could see on each frame. Count never-shown, late and stale cues per camera, including at a cut or re-entry. Keep gameplay timing independent of display budgets.
+
+For a small prototype [pose_budget.py](../scripts/pose_budget.py) returns the indices to refresh. Supply last-update frames, squared distances to a point of interest in comparable screen units (`None` if unknown), and a dictionary mapping pending indices to inclusive deadlines. Cancel expired starts. Retain overdue withdrawals. Use stable row order and call `refresh(slots, last, distance, pending, reserve=1)` when at least one slot exists. The reserve gives an old pose a turn if pending requests leave room. Test a missing sample and a burst bigger than the budget. A separate current cue may be necessary. Check visibility and permission per view before sharing data. [Compare the schedules](https://github.com/dlcksghl159/realism-lab/tree/main/studies/horizon/attention/).
+
+## Did the right light change?
+
+For a pair of faint indicators in a sprite atlas or point scene, record three views at high detail, then three at the shipping setting. Keep the camera, exposure, random seed, depth, crop and prior frames fixed. Record both off, A alone and B alone. Try the midpoint of a transition and a fully occluded case as well.
+
+From the skill root, run this in Python 3.10 or newer. Supply registered vectors in linear units. Keep their shape and order the same. [The small probe](../scripts/cue_pair.py) uses the standard library.
+
+```python
+from scripts.cue_pair import compare
+
+reference = [(0, 0, 0), (1, 0, 0), (0, 1, 0)]
+coarse = [(0, 0, 0), (.5, .5, 0), (.5, .5, 0)]
+leak = [(0, 0, 0), (1, 0, 1), (0, 1, 1)]
+print(compare(reference, coarse))
+print(compare(reference, leak))
+```
+
+- **Separate location and magnitude.** The first comparison gives the same weights for A and B. Both light up, yet their positions no longer distinguish the states. Preserve the split that carries the change. Also measure what had to get cheaper elsewhere.
+- **Keep a background control.** The extra third light in the second comparison cancels in A minus B. Signed gain is 1, but about 0.707 of the combined response norm remains unexplained. Compare each change to the off frame as well. Repeat identical captures to estimate noise.
+- **Stop when the reference cannot distinguish states.** A fit can be undefined or unstable at a small signal or near-identical response. Inspect the source images and output transform. For an occluded control, measure leaked energy directly. Use a real reading test for visibility.
+
+In [one point budget test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/points/), an image-wide error optimum erased 1,027 of 1,278 distinct clear perspective pairs. A different allocation kept the change at a cost elsewhere. [Check the same point and visit budgets](https://github.com/dlcksghl159/realism-lab/tree/main/studies/points/#spend-the-same-number-of-points) in your scene.
+
+## When the second glimpse repeats the first
+
+Two signals can differ in a full animation and give exactly the same evidence before a player acts. Use this when a pillar, HUD panel or camera cut hides part of a repeated cue.
+
+1. Capture both whole loops. Represent two distinct states as `0` and `1`. Use `?` for an unknown reading. Record exposed frame ranges from a separate pass. Let both clocks run through the gaps. If the loop restarts on entry, the occlusion depends on the pose, or an input changes the timing, replay those actual histories separately.
+2. Run the [window comparison](../scripts/cue_window.py) from the skill folder. The synthetic cart in this example raises a tab twice. Each digit lasts six frames. Each range includes its start and excludes its end. Without `--hold` each digit is one frame. Use `--json` for the exact counts and example starts.
+
+```sh
+python -S scripts/cue_window.py 1100001100000000 1100000110000000 0:72 96:168 --hold 6
+python -S scripts/cue_window.py 1100001100000000 1100000110000000 0:36 43:79 --hold 6
+```
+
+3. **Read the clock before trusting a match.** The first pair has 14 unresolved starting frames on each loop. Seven matches remain when both loops advance from a common zero and the entry time is unknown. The first count allows the loops to be at unrelated phases. Only opposite, known states distinguish the two. An unknown can leave a pair unresolved.
+4. **Lose one observation.** The second pair has no unresolved starts. Omitting frame 0, 24, 54 or 78 can create one or more matches. The tool removes each observed frame separately from both histories. A held image or delayed update needs its own replay. Use short loops because every pair of starts is compared.
+5. **Try changing the pass.** Alter speed, depth, spacing and reduced-motion settings. Keep a persistent shape, label or separate channel when identity matters. Compare wrong decisions with omissions at play speed. A mathematical distinction alone cannot establish that a player saw it.
+
+In [the window study](https://github.com/dlcksghl159/realism-lab/tree/main/studies/dissent/), moving closer flipped which spacing distinguished all the histories. Two openings can reveal exactly the same phase of a moving cue.

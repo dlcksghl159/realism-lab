@@ -94,3 +94,9 @@ Try ordinary diffuse and specular shading as a control. A highlight will travel 
 3. Count values near the output ceiling. Identify the earliest clipping point, including intermediate 8-bit targets. Try rolling off the peak before quantization while scaling all three channels together. Then compare dim areas, the brightest glint and the same surface in a different lighting setup. A lower count can also mean an image went dull.
 
 In [Reedlight](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/light.md) an ordinary highlight moved about 176 pixels over a close view. We kept a separate blue-minus-green measurement for the angular response. A subsequent adjustment cut the number of wing pixels near the output ceiling at one angle from 1,842 to 63 out of 80,874. These values describe that model and grade. [Compare the two passes](https://dlcksghl159.github.io/realism-lab/reed/bench.html#shine).
+
+## Keep an authored shadow as the face turns
+
+Hold one mark in face UV space. Sweep the light parameter monotonically and write down lit and dark states at that texel. A single advancing threshold can represent one change. A passing lock of hair followed by a cheek shadow may need **lit → dark → lit → dark**. More pixels alone will not add those transitions.
+
+Ask the artist which marks must survive. Compare separate masks or ordered entry, exit and return thresholds. Check byte precision, interpolation across a seam and left/right mirroring on unseen directions. Measure feature misses and false marks separately from overall patch accuracy. Watch a real turn at play size. [Inspect a drawing that lost 78.57% of a passing detail](https://github.com/dlcksghl159/realism-lab/tree/main/studies/horizon/studios/).

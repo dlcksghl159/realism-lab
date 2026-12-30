@@ -26,6 +26,15 @@ Start with a pseudo-locale for stress, including text expansion and marked edges
 
 If two views move from side by side to stacked on a phone, refer to stable labels such as A and B. Keep the comparison labels and settings unambiguous when a user swaps or isolates one side. Save a link to a nondefault moment, change language, reopen the link on another layout and check both the moment and the active side. [Try one frame of the wing study](https://dlcksghl159.github.io/realism-lab/reed/transfer.html#clock/82/b).
 
+## Give two choices opposite meanings
+
+Find two actions a player must tell apart. In [Signal Quay](https://dlcksghl159.github.io/realism-lab/quay/compare.html#en/24), the docks have two physical plates. A number on the left means a different destination from the same number on the right. Hold the caller, clock and camera still and swap only the requested dock. Capture the actual rendered calls.
+
+- If the two images are identical, the call alone cannot disambiguate the actions. If they differ, **match both to their signs**. In [54 cases](https://github.com/dlcksghl159/realism-lab/tree/main/studies/bidi-hud/) automatic direction on a whole ID kept every pair distinct but exchanged both meanings in 36 cases.
+- Keep stable IDs for commands. Set the message direction for its language. For fixed physical slots, isolate each slot’s contents, then group the slots in their specified order. In HTML use nested `<bdi>` elements. Leave prose order to translators.
+- [Move the camera](https://dlcksghl159.github.io/realism-lab/quay/#en/2/map/sign). Recheck the requested ID against both controls when their projected order reverses. Test focus order and the spoken prompt with a fluent reviewer.
+- [Cross a minute](https://dlcksghl159.github.io/realism-lab/quay/clock.html#en/61/1/ar). With Arabic-Indic digits, spaces around a separator can move minutes into the seconds slot. Exercise 61, 60, 59 and 58 with asymmetric values. Try padding for visual space.
+
 ## Run the return trip
 
 1. Open the shop, change quantity, sort it and open the confirmation. Switch language in place if supported. Otherwise save the selection and relaunch. Record the logical item and focused control before and after.
@@ -71,6 +80,12 @@ console.assert(result.overlaps[0].slackMs === -200)
 The tool subtracts an assumed reading time from the available interval. Negative slack flags a case to review. In each group of overlapping messages it also looks for a window with insufficient shared time for at least two cues **wholly inside it**. It reports the largest shortfall per group. The reader in this model can switch instantly. A comfortable experience might need much more space. Scan a representative passage at a time. Work grows quadratically with the largest connected group. Test stricter assumptions, an interrupted line, a second caption channel and faster playback. Reserve a critical cue, abbreviate without dropping its meaning, move a secondary message to the journal or allow a player-controlled pause. Keep the original timing when stretching one line would tell the player about a sound too early.
 
 When switching languages in place, preserve focus, the current object, media time, caption visibility and the chosen example. Test rapid consecutive requests and a switch while paused. Check the **active cue and its language** after the last request completes. A visible checkmark and a successful file fetch do not tell you what the player can read.
+
+## A title fits but the end breaks off
+
+Put the longest compound in a real control with its icon. Look for a lone letter, an isolated unit, an unexpected word break or punctuation on the next line. Count visible characters on the last line and inspect the actual breaks. Use shaped clusters and layout fragments. A rectangle enclosing all fragments can span two lines. Compare the shipped font and its fallback. Verify the image at play size.
+
+Try a shorter phrase and a discretionary break approved for that language. Test the two changes separately, including speech, copy and search. In [our German example](https://github.com/dlcksghl159/realism-lab/tree/main/studies/hud/headings/) the shorter title and the same title with a soft hyphen both wrapped in 39 of 156 layouts. Only the second kept the compound together at its intended boundary in every wrapped case. These counts apply to one fixture.
 
 ## Engine leads
 

@@ -95,6 +95,18 @@ Draw only a finite centre. Use `cue.zw` as the outward direction on an edge. Tes
 
 The [Farwater sweep](https://github.com/dlcksghl159/realism-lab/blob/main/studies/docks/guide.md) checked projection against a second calculation at 77,760 new orientations and layouts. All 306 direction errors disappeared. Some legal placements still moved abruptly around buttons.
 
+## Move the viewer
+
+A row of icons and a stack with the same pixel gaps can put different angles between neighboring centers near an edge. For a HUD or a projected tag, mark the target, one neighbor and a plausible look point in the final capture. Measure the displayed image width and viewing distance in millimeters. From the skill directory run this [calculator](../scripts/rays.py) for a flat, square-pixel image and an eye opposite the center.
+
+```sh
+python scripts/rays.py --panel 1280 720 640 --distance 480 --target 1192 360 --neighbor 1236 360 --look 997.719 360
+```
+
+Coordinates are pixels from the top left. Change `--look` to `1192 175.436`. Center spacing stays at 1.934°. The angle between the two directions from the target, one toward the chosen point and one toward the neighbor, goes from 180° to 90°. The calculator reports the acute angle to that axis, so it changes from 0° to 90°. Both look points are assumptions. Hold the production layout fixed first. To isolate spacing, check that one substitute spacing works for the entire shot after snapping. [All 61 frames](https://github.com/dlcksghl159/realism-lab/tree/main/studies/outside-view/) could be matched separately in one approach. Their allowed ranges had no common angle.
+
+In play, ask separately whether the mark lit and which way it pointed. Include empty trials and keep steering errors. Geometry can rule out a proposed comparison. It cannot tell you where someone looked or what they recognized.
+
 ## Check the background under the letters
 
 For an initial spot check, [open two captures offline](direction.md#compare-screenshots-offline). Use the mask procedure below when you need to know where a whole label fails.

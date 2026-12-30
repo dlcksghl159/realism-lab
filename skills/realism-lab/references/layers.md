@@ -77,3 +77,13 @@ raised, direction = pin.sample(positions, normals)
 - Use close-ups, a held-out camera angle and a tiny rendering. Show one comparison where the detail is hidden. Try baking the color of overlapping pieces into a texture and measure size, light, shadow, silhouette and the actual transition on screen. A visible brightness jump can survive downsampling. Record the geometry and overdraw actually removed. A texture in unused space can still add download bytes and filtering artifacts.
 
 In the [Reedlight study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/transfer/coverts.md), height changes judged on stored poses still allowed three reversals of the lifted faces between keys. An interval check and additional samples helped locate and bound the motion. The [original wing fit](carrier.md) has separate position and direction errors.
+
+## When the third layer disappears
+
+Try three dithered half-opacity sheets and a solid background. A passing sample wins over every surface behind it. Compare against ordinary source-over blending in depth order. On a fully overlapping flat patch the expected area shares are 1/2, 1/4, 1/8 and 1/8 from front to back.
+
+Record the three binary masks at the **same samples before depth rejection**. Count all eight combinations. With the nearest mask first, `001` is the only way to see the third layer. For a minimal failure, alternate columns on the first sheet and rows on the second. Keep a rear pixel whenever exactly one of those masks passes. Every pair has 1/4 overlap. The rear never shows.
+
+Pan by fractions of a pixel. Step through distance and tilt in 3D. Track coverage in the silhouette, a critical detail and a patch fixed to the art. A pattern fixed to the screen can improve the first measure and slide over the painting. Include multiple crop origins and inspect the final resolved picture after temporal filtering. For two models handing off the same solid surface, try complementary masks and require the backing to stay hidden.
+
+In the [paper moth](https://github.com/dlcksghl159/realism-lab/tree/main/studies/print-screen/) a three-texel checker preserved the rear close up. Moving back until its squares spanned two display pixels erased it. [Count a captured stack](https://github.com/dlcksghl159/realism-lab/tree/main/studies/print-screen/method.md#check-a-capture) before tuning the pattern at a single scale.

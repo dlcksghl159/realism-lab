@@ -65,3 +65,11 @@ Do not apply the linear result to quaternions, eased segments, blends, compresse
 In a test with an imported lift, two seven-key clips came from the same 61-key source. One missed the intended corner by 3.214 mm. The other kept the two turns at ticks 10 and 40 and missed by less than 0.000005 mm in our sweep. Check the time of each kept key. If a trigger needs its own key, pin that time explicitly. Use the [marker comparison](transfer.md) for the final playback.
 
 [Reproduce the miniature engine and path studies](https://github.com/dlcksghl159/realism-lab/tree/main/studies/line/transfer)
+
+## Check the nose halfway through a turn
+
+Place a visible arrow on the child. Start the parent and child at 0°. Turn each 170° in its own plane. The final heading is 340°, equivalent to −20°. At half time the parent and child add to **170°**. A short turn between the same world endpoints puts the nose at **−10°**. Both endpoint tests pass. The arrow faces the opposite way.
+
+Choose the intended path first. For the short world turn keep the mount and key the child to −95° halfway. For a winding motion protect the extra revolution with intermediate poses. In 3D use `inverse(parent) × desiredWorld` at each added key, with your engine’s conventions. Check both a nose and an up marker after interpolation and import. Include the first rendered frame after a sprite or clip change. Two endpoint orientations cannot encode a chosen spin on their own.
+
+A [release-note search](https://github.com/dlcksghl159/realism-lab/blob/main/studies/forecast/joint.md) missed an orientation problem. Its follow-up tests this different mechanism on sprites and banked rigs.

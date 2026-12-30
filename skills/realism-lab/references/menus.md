@@ -61,3 +61,13 @@ console.assert(stick.step(0, -1, 50) === 'up')
 | [Web dialog](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog) | Use native controls, label the modal, check Tab and Escape, then test controller polling separately. [Gamepad API](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API) |
 
 Use [Xbox UI navigation](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/112) and [Android controller design](https://developer.android.com/games/sdk/game-controller/essential-design-considerations) to plan the route. A graph cannot tell whether the player can read a label, predict a move or recognize focus. Test those with people using their preferred devices.
+
+## Reverse a moving highlight
+
+Switch selection, accessible state, activation target and a steady focus outline together. Give only an extra accent a spring. At each new input advance to its timestamp with the **old** target. From [response.mjs](../scripts/response.mjs) use `critical(state, goal, omega, seconds)`, where `state` has position `x` and speed `v`. Use the same positive angular frequency `omega` in inverse seconds on each axis.
+
+Critical damping can still let a moving accent retreat or cross a new goal. For a monotone response to a fixed goal, call `approach(state, newGoal, omega)` once at interruption. It limits velocity to the interval between zero and `omega * (newGoal − x)`. For a straight path in 2D or 3D use `alongSegment(position, velocity, goal, omega)` to get the new **velocity** vector. Compare the speed cut with retaining momentum. An axis-by-axis clamp can miss the line. Remove the accent under reduced motion. [Test rapid reversals and oblique views](https://github.com/dlcksghl159/realism-lab/tree/main/studies/handoff/).
+
+For rapid input keep the timestamp of every command, including repeated destinations. A ring can leave and return to its permitted segment between two perfect frames. For a fixed goal and frequency, call `segmentTimes(position, velocity, goal, omega, seconds)` on the 2D or 3D state at each command. Evaluate `critical` on each axis at those candidate times. Project onto the **finite** segment, clamping the fraction to [0, 1]. If start and goal coincide use distance to that point. Check both sides of every switch and the end of the recording. Compare the largest excursion with the same path under reduced motion.
+
+Try two quick reversals in [Wake](../scripts/wake.html). The [missed turn](https://github.com/dlcksghl159/realism-lab/blob/main/studies/wake/turns.md) fits inside one 60 Hz interval. For a perspective HUD or moving parent, check the visible path separately. A local maximum need not be a maximum on screen.

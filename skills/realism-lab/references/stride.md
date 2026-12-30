@@ -103,3 +103,9 @@ console.assert(x === 0.31 && v === 0)
 A cubic that inherits velocity can overshoot. Check the intermediate path, speed, acceleration and the separation from the other shoe. If the input or target can teleport, add an explicit reset. When turning between two locked frames, interpolate the contact in the support frame, then invert the interpolated body transform. Blending two points measured in different body orientations can create a small arc.
 
 In [the duel test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/planted.md), fewer slides came with more time in the air. Check the trade on the next playable input. A locked visual target can be unreachable. Releasing every lock can also produce a misleadingly clean drift score.
+
+## Stop inside the tick
+
+For current velocity `v`, requested vector `u`, positive acceleration limit `A` and elapsed seconds `h`, spend a **single** vector budget. Take `r = length(u − v) / A` and `t = min(r, h)`. If `r` is zero, move by `u h`. Otherwise finish with `w = v + (u − v) t / r` and use free displacement `(v + w) t / 2 + u (h − t)`. Split again at each input change and collision. Recompute from the resolved state.
+
+At 6 m/s, braking at 40 m/s² over 0.2 s travels 0.45 m. An instantaneous stop and a full-tick average both miss that distance. Reverse all the way for 0.3 s and the net displacement can be zero while the character crosses a post. Test the outbound motion and curved sweep before accepting the move. [Replay the path](https://github.com/dlcksghl159/realism-lab/tree/main/studies/tracking/#stop-at-the-right-position).

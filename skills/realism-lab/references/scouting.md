@@ -1,0 +1,97 @@
+# Choose the next game study
+
+Use this when the brief leaves the topic open, several fixes compete or a familiar answer keeps failing. Start with the creator’s decision. A short pass through an existing game can be more useful than a broad survey.
+
+## Write a question that could change the work
+
+Name a moment, a player, a constraint and a choice. Finish both sentences before collecting examples.
+
+> I would keep ___ if the player could still ___ while ___.
+>
+> I would change ___ first if ___, even if the average result improved.
+
+**Example.** I would keep the current touch targets if a player could still release a latch through a transparent overlay. I would change the hit query first if tapping a visible lock could take the item behind it, even if more taps succeeded overall. That leaves at least two explanations to separate. The image may imply the wrong depth, or a query may omit the blocker. Check the rendered layers and the full hit order at the same address.
+
+For open exploration, pick a short sequence with a transition. Record the first frame before the action, the action itself and what persists afterward. Try a different arrival history. A menu reached by Back and one opened from the title can look identical and respond to different devices.
+
+## Get outside the first search
+
+Use a route that can reveal something your first route could not. Record which source can support which claim. A link is a lead until you inspect it.
+
+| If the current evidence is mostly… | Change the way you look | Keep this control |
+| --- | --- | --- |
+| Tutorials explaining a technique | Follow the original implementation, the current version’s contract and a report describing when it breaks. Look for a shipped fix and a later correction. | Keep one report with the same symptom and a different cause. |
+| Familiar technical words | Search for the player’s verb and the operation in the code. Try an independent description in another language. Look for native wording in a local manual or production account. | Read some misses. Treat translations of the same underlying example as one source. |
+| A literature search | Follow references backward to assumptions and later work forward to corrections. Also try a different starting source outside the citation neighborhood. | Keep evidence from a different team, engine or publication route. |
+| An impressive still | Reproduce one change in motion. Watch a small feature through a change of distance, exposure or resolution. Record what it cost. | Keep the matching still and a step where nothing should change. |
+| Fixes already in this game | Find another occupation that has to preserve the same information under a similar restriction. Borrow the task and restate it in a game. | Write down which assumptions break. A broadcaster, cartographer or instrument designer faces different consequences. |
+| Observations of one kind of player | Look for someone whose access, motion tolerance, language, input or display changes the available evidence. | Separate a reported barrier from a counterexample you constructed. A successful model cannot establish human comfort. |
+
+Record the query, source date or version, what was accessible, and the reason for a rejection. Keep headings, full readings, observed footage, executed code and player observations in separate counts. Link to the relevant passage or timestamp. A title cannot establish what a video demonstrates. Use local notes when offline and identify which leads still need a source check.
+
+For a substantial survey, [Wohlin’s search procedure](https://www.wohlin.eu/ease14.pdf) gives a way to follow references. [Garousi, Felderer and Mäntylä](https://arxiv.org/abs/1707.02553) discuss combining published research with practitioner material and judging source quality. Borrow the query review questions about concepts, syntax and limits from [PRESS](https://kib.ki.se/en/search-evaluate/systematic-reviews/press-2015-checklist-search-strategies). A second reader should try to find a relevant example your query excludes. If the same person made both passes, say so.
+
+## Decide whether a lead earns a test
+
+- **Find an existing exercise.** Search by the symptom and mechanism independently. Would it change the same decision for the same player, device and moment? If so, reuse it. A new language, title, engine or citation alone need not mean a new experiment.
+- **Change the counting unit.** Group reposts, translations and reports of the same fix. Count again by independent projects or releases. Inspect disagreements. A common topic can have many duplicate reports. A rare but irreversible wrong action can justify immediate attention.
+- **Check the shortlist under another rule.** Remove the largest source. Include borderline records once, then leave them out. Trade one familiar result for a rejected record or a neighboring example. Distinguish a change of reading list from a change of decision.
+- **Give priority to a consequential uncertainty.** Prefer a question that changes what a player can perceive or do, has competing explanations and admits a discriminating check. Write down the strongest alternative and its cost. If priority changes with a defensible assumption, keep both choices visible.
+- **Protect a second attempt.** Before tuning, reserve a device, scene, language, trajectory or source period. Keep both the successful and unsuccessful results. If a new case suggests a repair, label the next run as a follow-up. A sweep over one constructed scene is still one kind of evidence.
+
+The editorial rubric above is a starting point. Compare its choices with what a small review of the actual build would have suggested. If a distant source has no bearing on a design or diagnostic choice, set it aside.
+
+**Look where the rule changes.** Write down the sizes, times or distances at which the program changes behavior. Try just below the cut, exactly on it and just above it. Shift the phase of the input across a tick. Keep a second set scattered away from those cuts. In a [waterline study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/wake/strip.md), 1,024 scattered conditions missed a failure found among 23 targeted widths. Count cases for each search separately. The targeted set can expose a defect without telling you how common it is.
+
+**Put the same decision through two tests.** Recreate the approved camera lag, then ask which shot keeps the subject nearer the middle in [two projections](https://github.com/dlcksghl159/realism-lab/tree/main/studies/wake/follow/). A different winner can be a reason to ask which result the player depends on. A second implementation of the same metric can catch a calculation error but cannot choose your goal.
+
+## When the last slot is tied
+
+A team has time for three checks. One list favors what needed repairs in earlier builds. A second list favors features that just changed. Before opening the next build, write the **actual action** for each check and name what would count as a hit. Reserve any routine checks, agree on the budget and retain candidates with no evidence. Mark time and risk separately if checks cost very different amounts.
+
+From the skill folder, compare two rankings with [shortlist.py](../scripts/shortlist.py). It uses only the standard library. The first command needs just the [early scores](../scripts/shortlist.tsv). The second opens the [later outcomes](../scripts/shortlist-hits.tsv).
+
+```sh
+python scripts/shortlist.py scripts/shortlist.tsv
+python scripts/shortlist.py scripts/shortlist.tsv --hits scripts/shortlist-hits.tsv --shared
+```
+
+- Use UTF-8 tables separated by tabs. List one candidate per `pool` and `probe` pair. A pool can be a game, a device or a protected group of checks. Give all rows in that pool the same `slots` count. Remove reserved checks from both files.
+- Fill `a` and `b` with integers or comma-separated integer priorities. Higher comes first, comparing left to right. Keep the number of priorities consistent within each column of each pool. In the sample `2,3,2` represents two releases, three items and a last mention in release two. It beats `1,5,3`. A covers earlier fixes and B covers changes.
+- Inspect the guaranteed checks and those competing for the remaining slots. Record the order you will use **before** judging new evidence. Save each action, expected signal and failure with that plan. Keep the original priorities.
+- Later fill `hit` with 1 or 0 for **every** candidate. Unknown is missing evidence. Wait for it or show both possibilities. The baseline draws without replacement within each pool. The difference table counts B minus A, so a negative row favors A. `--shared` also tries the same ordering for both methods within each pool. Tied subsets are equally weighted for the independent column. Shared orders can rule out apparent leads. Add `--json` for exact fractions.
+
+In a [two-game replay](https://github.com/dlcksghl159/realism-lab/tree/main/studies/forecast/), the locked choice won 3–1 for changes. Among all 3,640 allowed pairs, 1,950 tied. With two slots the [mean lead changed sides](https://github.com/dlcksghl159/realism-lab/blob/main/studies/forecast/budget.md). Both rules scored zero for repeating the exact old action. An issue open before the cutoff is a reason to investigate now, even if a later fix would give a forecasting rule a point.
+
+Use this comparison for a small, defined menu. It cannot invent missing candidates or establish how much each failure matters. If you already have a failing moment, [pick measurements that separate its causes](findings.md#pick-the-next-measurement) instead.
+
+## How the search changed the test
+
+| Search failure | New experiment | What could still go wrong |
+| --- | --- | --- |
+| Adding a term in a translated edition often [changed the reading list](https://github.com/dlcksghl159/realism-lab/tree/main/studies/parallax-search/), rarely the leading topic. | One disagreement led to a [truncated list of hits](selection.md#when-a-hit-list-fills-up). | Translators may make implicit information explicit. Try an independent description before crediting the language. |
+| A topic label found little about two people sharing the screen. Searching [how two views join](https://github.com/dlcksghl159/realism-lab/tree/main/studies/shared-view/selection.md) found a camera technique. | [Check three depths across the seam](camera.md#when-two-views-meet). | One source supplied the method. A different game can want two copies of the same marker. |
+| A game tag assigned every usable item in a [signal table](https://github.com/dlcksghl159/realism-lab/tree/main/studies/dissent/) to lighting. The table placed alternatives side by side. | [Find the frame that distinguishes two loops](clarity.md#when-the-second-glimpse-repeats-the-first). | Alphabetical order may have no such meaning. One differing frame is weak evidence about a player. |
+| A [release note](https://github.com/dlcksghl159/realism-lab/tree/main/studies/patch-notes/) matched “reflection”. Two bullets later a fix about targeting escaped every topic rule. | [Trace the next two presses](selection.md#cycle-through-every-choice), including tied positions. | One discussion can cover five controls. Count distinct tests as well as reports. |
+| [A player group](https://github.com/dlcksghl159/realism-lab/tree/main/studies/player-questions/) valued a feature for one role and described confusion about it elsewhere. | [Replay a held direction with a new partner command](camera.md#one-camera-two-commands). | Summaries sometimes keep both clues. Check across sections before collecting a longer review. |
+| [Printing research](https://github.com/dlcksghl159/realism-lab/tree/main/studies/print-screen/route.md) shifted the question from a single mask to where several masks overlap. | [Check the third layer](layers.md#when-the-third-layer-disappears) at the next viewing distance. | Ink and depth rejection combine differently. Predict the expected contribution of each surface in the game first. |
+
+## Leave a decision another person can challenge
+
+Use ordinary prose or keep a small project note. Keep unpublished material and personal details out of a public example.
+
+```text
+Moment and intended effect
+Decision this could change
+Current best explanation and strongest rival
+Evidence inspected, access limits and duplicate sources
+A missed result or excluded player
+Proposed change and unchanged control
+Observation that would reverse the choice
+Fresh condition reserved before tuning
+Outcome, cost, unresolved cases and next decision
+```
+
+Separate what a person did or said from your interpretation. [This field guide to analyzing sessions](https://www.gov.uk/service-manual/user-research/analyse-a-research-session) is useful when observations are available. When the choice is between artistic readings, keep comparable images or clips and ask which supports the intended moment. A numerical improvement cannot decide the direction of the art.
+
+Stop when additional leads repeat the same decision and boundary at the agreed scope, or when the next useful evidence requires an unavailable build, device or participant. State what would reopen the question. [Prior findings](findings.md#choose-what-to-test) · [Player tests](playtest.md) · [Measurement](evidence.md)
