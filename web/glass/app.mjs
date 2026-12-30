@@ -194,9 +194,16 @@ function sightPanel() {
   $('second').checked = s.repeat
   write('sightIntro', s.trial + 'Intro')
 }
+let painted, marked, priorNarrow
 function optics() {
   const shot = stage.image
-  const marked = inspectSign($('glass'), stage.canvas, s, shot.view === 'lens')
+  // A replay preset and the manual control can name the same picture.
+  // Retain its crop. The plan keeps its size when the lens is cropped.
+  if (painted !== shot || priorNarrow !== s.narrow) {
+    marked = inspectSign($('glass'), stage.canvas, s, shot.view === 'lens')
+    painted = shot
+    priorNarrow = s.narrow
+  }
   const current = Math.abs(s.t - peek().t) < 1e-7 && calibration
   const window = entry(s, s.side)
   if (marked.outside) {

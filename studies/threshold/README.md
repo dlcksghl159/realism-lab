@@ -25,6 +25,12 @@ The two shortcuts on the right each give the same answer for both orders. Move t
 - [Compare a cast with the commanded rotation](engine/). Look at a rounded box, finite posts, two tick phases and recorded Godot queries. A fixed orientation changes the motion even over one degree. Preserve engine tolerances and a real disagreement when checking the result.
 - [Check which input belongs to this order](clock.md). Pause, change speed and hold the action across the finish. Try both deadlines. Discrete test starts at 60 Hz are examples. A live press goes on the presentation clock.
 
+### Check which corner the drawing shows
+
+Set [the start to zero ticks](https://dlcksghl159.github.io/realism-lab/glass/#en&mode=timing&press=0&t=0.12195363494833172). The closest instant is **after** the center crossing, at +121.954 ms. The **left** side overlaps by 0.586 mm. The right has 30.733 mm to spare. Our first close-up used the sign of the time to choose the post. The number was right while the marker could point into empty space.
+
+Now we intersect both sides with the line at the chosen time. The larger outward reach picks the post. A tie can use either. [Direct edge checks](../../tests/glass-motion.mjs) verify the endpoint beside the number. The [browser test](../../tests/glass.mjs) moves the slider to zero and checks the painted area as well.
+
 ## Which part of a sign do you need?
 
 [![Enlarged masks for the two orders. The right sign exposes more of the stroke and loses all eight pixels of the outer tip.](ink/mirror.svg)](ink/)

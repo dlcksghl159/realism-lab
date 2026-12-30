@@ -19,6 +19,8 @@ Find one command that clips a post and another that almost does. Keep the center
 
 Try [Glasshouse offline](../scripts/glass.html) in **Clearance**. At 37 and 38 ticks of lead the full paths disagree. An outer box rejects both. The sample grid through zero accepts both. Slide the observation grid half a step without changing the motion. For a disputed tick, draw what the engine actually swept. Inspect orientation, rounding, margins and both ends of the query's safe and unsafe interval.
 
+Save which feature produced the minimum and draw it. Check a control on the other side of the opening and a turn that reaches its minimum **after** crossing the center. A correct scalar gap can still put the marker on the wrong post.
+
 A finite set of clear slices can miss contact. For a proof use a continuous test or bound how far any point can travel between observations. Preserve the real collision response in a separate run. [Derivation and working casts](https://github.com/dlcksghl159/realism-lab/tree/main/studies/threshold/).
 
 ## Sample surfaces in Blender

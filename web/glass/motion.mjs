@@ -53,7 +53,7 @@ export function cut(at, press) {
 export function nearest(press) {
   if (press === null) return { at: 0, gap: GATE - A, hit: false, side: 0 }
   const lead = -press - TO_WIDE
-  const side = -signOf(lead)
+  const timeSign = -signOf(lead)
   const end = lead >= 0 ? OMEGA - ALPHA : ALPHA
   let lo = 0,
     hi = R * Math.sin(end)
@@ -64,8 +64,12 @@ export function nearest(press) {
     else hi = d
   }
   const d = (lo + hi) / 2,
-    at = side * d
+    at = timeSign * d
   const gap = GATE - Math.sqrt((R - d) * (R + d))
+  // A late turn can still meet the left jamb first. Select the witness
+  // from the physical cross-section, independent of the sign of time.
+  const { l, r } = cut(at, press)
+  const side = Math.abs(l + r) <= EPS ? 0 : signOf(l + r)
   return { at, gap, hit: gap <= EPS, side }
 }
 

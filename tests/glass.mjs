@@ -163,6 +163,20 @@ try {
   assert((await stats(p)).t < second.t)
   await go(p, '#jump')
   assert(!(await stats(p)).playing)
+  // Reach a late command from the actual slider. Its time is positive,
+  // yet the close-up must magnify the left post.
+  await p.locator('#ticks').press('Home')
+  const late = await stats(p)
+  assert(late.closest.time > 0 && late.closest.side === -1 && late.closest.gapMm < -0.58)
+  // Check the actual drawing too. The crate fills the area just to the
+  // left of the marker, leaving the other side empty.
+  assert(
+    await p.locator('#detail').evaluate((el) => {
+      const g = el.getContext('2d')
+      const row = g.getImageData(0, 65, el.width, 1).data
+      return row[4 * 435 + 1] > row[4 * 495 + 1] + 20
+    }),
+  )
   await go(p, '[data-mode=sight]')
   await change(p, '#speed', '0.1')
   const left = await stats(p)
@@ -183,12 +197,16 @@ try {
   assert.equal(manual.speed, 0.1)
   const manualLabel = await p.locator('#glass').getAttribute('aria-label')
   assert(manualLabel.includes('1,406'))
+  const crop = () => p.locator('#glass').evaluate((el) => el.toDataURL())
+  const still = await crop()
   const chosen = await p.locator('#glass').screenshot()
   await go(p, '[data-b="1"]')
   assert.equal((await stats(p)).sign.message, manual.sign.message)
-  assert.deepEqual(await p.locator('#glass').screenshot(), chosen)
+  assert(still === (await crop()), 'manual and preset canvas must agree')
+  assert(chosen.equals(await p.locator('#glass').screenshot()), 'manual and preset display must agree')
   await go(p, '[data-b="0"]')
-  assert.notDeepEqual(await p.locator('#glass').screenshot(), chosen)
+  assert(still !== (await crop()), 'the near wall changes the canvas')
+  assert(!chosen.equals(await p.locator('#glass').screenshot()), 'the near wall changes the display')
   await go(p, '[data-test=crop]')
   await go(p, '#narrow')
   const reduced = await stats(p)
