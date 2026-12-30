@@ -59,6 +59,16 @@ Mark the islands meant to share paint. On a body face and a wing face compare th
 
 Count each stacked face with its own area. Review the camera projection at two angles. The [painted bird and OBJ probe](https://github.com/dlcksghl159/realism-lab/tree/main/studies/paint-scale/) put 5 × 20 mm on the wing and 10 × 10 mm on the back. Both report 100 texels per metre by area. Foreshortening can make the wing look square in one view. Preserve deliberate stacking and adjust shared bounds together if the style calls for it.
 
+## What detail survives a smaller drawing?
+
+Choose one material to change and one to protect. Match the light, pose, size and background. Compare the color, a small contrast feature and the silhouette separately. Look for the smallest named part **in the comparison mask**. A clean interior score can leave out every button on a coat.
+
+- Keep a plain render, a full render and a cheap version. If a color adjustment helps the wool, try it on the wool alone. Recheck the glass eye beside it at a different angle and on a different pose. Count mixed pixels separately from those entirely on the eye.
+- Change the sample seed at fixed geometry before blaming the material. If a tiny glint moves just as much under a seed change, increase samples or separate the denoiser. Test the outline over two backgrounds in motion. For baked sprites check the actual atlas, mip, compression and platform filter.
+- For a size sweep, compare a common area on the toy too. A one-pixel border excludes a larger fraction at the smaller size. Keep a real-size view beside a nearest-neighbor enlargement. Inspect the transition between levels at speed.
+
+In [one felt toy](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/cloth/) a tint improved average color error in twelve small running poses. Of the 47 pixels at least half on the eye, it made 37 worse. Applying the same adjustment only to the felt pieces brought that count down to three. Recheck the other parts at each size. At twice the width the masked tint still left the boots slightly farther from the full render than plain shading did.
+
 ## A thread and a rib on moving cloth
 
 Draw two marks on one thread and pull the top of a patch sideways. A separate embroidered line should follow those moving marks. Leave a line already painted into the warped image alone. In 3D, add raised ribs across the patch and shine a low light along a crest. Then turn both light and ribs by a quarter turn. Track a slope in material coordinates.

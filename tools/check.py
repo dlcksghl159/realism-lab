@@ -68,6 +68,8 @@ CHECKS = (
     "studies/inspect/check.py",
     "studies/slope-tap/check.py",
     "studies/tile-swap/check.py",
+    "studies/thimble/cloth/check.py",
+    "studies/thimble/studio/reach.py",
     "studies/forks/check.py",
     "studies/next-report/check.py",
     "studies/linger/check.py",

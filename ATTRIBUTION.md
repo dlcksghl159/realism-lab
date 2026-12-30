@@ -125,6 +125,10 @@ The original diagrams, writing and synthetic traces in [Key Up](studies/key-up/)
 
 The [inventory routes](studies/inspect/), [jump comparisons](studies/slope-tap/) and [harbor drawings](studies/tile-swap/) use original scenes, geometry, tests and results. Code is MIT. The writing, art and comparisons are CC BY 4.0. The cited reports and documentation belong to their respective authors.
 
+## Thimble
+
+The [miniature](studies/thimble/), its artwork, rig, renders and measurements are original to Realism Lab. Code is MIT. The writing, art and data are CC BY 4.0. The [studio guide](studies/thimble/studio/) links the animal, craft and shading references. No external models, photographs or animation clips are included. The study plates use Fraunces and Instrument Sans. Blender and ImageMagick are separate tools.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.
