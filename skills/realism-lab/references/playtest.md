@@ -24,6 +24,21 @@ Carry the working case into the search. For a tire that stops printing after lea
 
 A note is our test proposal. Cite the linked source and the scope actually reviewed if you use its ideas. An abstract supplies a lead. A selected caption segment can be mistranscribed. Treat a studio report as a description of that production. Read the relevant material before extending a claim. Keep notes, published observations and measurements in this project separate.
 
+### Read the neighboring tests
+
+The [guide reader](../scripts/browse.mjs) works offline with Node 22. From the installed skill directory, try
+
+```sh
+node scripts/browse.mjs
+node scripts/browse.mjs --guide camera
+node scripts/browse.mjs "contact" "shadow"
+node scripts/browse.mjs --read camera:1 --near 1
+```
+
+The first two commands show guides and headings. The third finds English sections containing both fragments, ignoring case and normalizing spaces. Quote a phrase to keep it together. The tool lists matches in file order. Words in a link or two different rows of one table can count. Check whether the action and observation go together.
+
+For the last command use a guide and line number from your current installation. `--near 1` includes one neighboring section on either side where available. Use zero through three. `--json` returns line ranges. Installing an update can move those lines. Cite a heading when sharing the check.
+
 ## Locate the first disagreement
 
 For a guard, draw these rows on one time axis. For a puzzle substitute the prompt and its action, for a vehicle use a turn indication and the steering decision.

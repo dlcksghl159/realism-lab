@@ -11,7 +11,7 @@
     "test:home": "node web/build-home.mjs --check && node web/build-cover.mjs --check && node tests/home.mjs && node tests/home-pair.mjs && node tests/home-cover.mjs",
     "test:home:wide": "node tests/home-cover.mjs --extra",
     "build:guide": "node web/build-guide.mjs",
-    "test:guide": "node tests/find-test.mjs && node web/build-guide.mjs --check && node tests/guide.mjs",
+    "test:guide": "node tests/browse.mjs && node tests/find-test.mjs && node web/build-guide.mjs --check && node tests/guide.mjs",
     "test:prompt-library": "node web/build-prompts.mjs --check && node tests/prompts-web.mjs",
     "build:bench": "node web/build-bench.mjs",
     "test:bench": "node web/build-bench.mjs --check && node tests/bench.mjs",

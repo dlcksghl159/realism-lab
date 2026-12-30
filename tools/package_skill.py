@@ -101,6 +101,7 @@ CONTENTS = (
     "scripts/bearing.gd",
     "scripts/bindings.mjs",
     "scripts/boom.mjs",
+    "scripts/browse.mjs",
     "scripts/cadence.mjs",
     "scripts/carriage.mjs",
     "scripts/carrier.py",
