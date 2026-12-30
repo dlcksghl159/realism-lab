@@ -1,0 +1,323 @@
+item	grade	reason
+U310	X	GPU frame budgets cannot isolate simulated walking or turning speeds.
+U311	P	Step turns and reduced motion are relevant, but the checks target input and display timing.
+U312	X	Foot slip measures contact quality rather than simulated travel speed.
+U313	X	Swing corrections explicitly leave the body path unchanged.
+U314	P	The turn and movement measurements concern mode switches, leaving travel rate changes untested.
+U315	X	The paired captures diagnose leg motion and corner handling.
+U316	P	Exposing travel and camera motion helps, but the test checks reward continuity.
+U317	X	A fixed inventory hit area does not address headset locomotion.
+U318	D	Comparing response curves over a small correction and a full turn tests turn sensitivity at fixed maximum speed.
+U319	X	Binocular seams say nothing about locomotion speed.
+U320	X	The trajectory and velocity checks concern a shoe moving between contacts.
+U321	P	Speed assists are pertinent, but there is no separate walking or turning trial.
+U322	D	Repeating a turn adjustment while moving and recording camera pose and input can reveal interference between controls.
+U297	P	Inspecting normals, UVs and joint data is relevant, but the comparison targets buffer packing.
+U298	X	A path shortcut would not explain a dark animated mesh.
+U299	X	Trapped air and emission timing are unrelated to exported shading.
+U300	D	Unlit base color and a neutral material isolate missing texture inputs from lighting despite format-specific details.
+U301	D	Showing imported channel values before restoring light separates missing material data from shading failure.
+U302	X	Menu focus does not diagnose the character export.
+U303	P	Splitting lighting components could help, but the observations diagnose contact shadows and occlusion.
+U304	X	Inventory motion has no bearing on skinning or materials.
+U305	X	Staging a miniature tests composition rather than mesh rendering.
+U306	D	Matched source and engine poses expose damaged normals or positions during deformation.
+U307	X	Sound cleanup between dialogue lines bypasses the mesh problem.
+U308	X	Replacing leaf normals with a radial field does not test a skinned character export.
+U309	X	Probe blending and off-screen reflections miss the texture and joint comparison.
+U284	P	Comparing entry poses after interrupted clips is useful, but it tests residual transforms.
+U285	P	Distinguishing input repeats from one-shot presses helps only before deciding which shots restart a clip.
+U286	P	A raw walking cycle provides a baseline but the measurements concern stride mismatch.
+U287	D	Logging clip instances, playback positions and delivered cues can expose restarts and missed shot markers.
+U288	X	Thumb conflicts would explain missed commands, not a clip repeatedly returning to its start.
+U289	P	Separating movement and animation ownership helps preserve gait but gives no shot transition check.
+U290	X	Undo history and invalidated callbacks address a different kind of restart.
+U291	X	A stale viewport image is separate from repeated playback resets.
+U292	X	HUD attention does not reveal combined clip playback.
+U293	D	Tracking the active clip and unwrapped loop count through transitions can reveal each return to the opening pose.
+U294	X	Profiling a first-use frame delay does not test repeated action transitions.
+U295	X	Tutorial progression has no bearing on shot animation timing.
+U296	X	The delayed startup and shader preparation checks address initial stalls.
+U272	X	Remembering narrative branches does not test controller feedback.
+U273	X	Foot anchoring on a prop has no bearing on vibration delivery.
+U274	X	Controller navigation and focus can succeed while all vibration fails.
+U275	P	Varying vibration intensity tests perception but leaves event submission and device delivery conflated.
+U276	X	Disabling a maneuver tests a training route, not a controller.
+U277	X	Mapping recovery tests saved inputs rather than feedback output.
+U278	X	Reconnect and rebinding checks concern control input with no rumble observation.
+U279	P	Removing rumble can expose a perceived difference but cannot locate a missing pulse.
+U280	X	Replay navigation supplies no controller feedback comparison.
+U281	D	Comparing submitted requests, driver writes and measured pulses isolates where vibration stops.
+U282	D	A confirmed impact with separate submission, physical onset and missing-channel records reveals absent or late pulses.
+U283	X	Scanning delays test access to actions rather than haptic response.
+U260	X	Narrative route coverage does not localize a graphics failure.
+U261	D	Varying a filter at a fixed instant and checking arena and health separately can expose scene-only darkening.
+U262	X	Accessible names and focus management do not test picture processing.
+U263	X	A material control naming test misses intermittent loss of the scene.
+U264	X	Asking what a transition communicates does not trace the black region.
+U265	X	Foot transforms on moving supports do not affect scene processing diagnosis.
+U266	D	Hiding a suspect layer and checking the same pixel locations can identify what obscures the scene.
+U267	D	Repeating a frozen view and finding the first varying pass can localize intermittent corruption.
+U268	X	A waypoint overlap count tests a known marker rather than the widespread dark area.
+U269	X	Waiting on paused clocks tests lost prompts and timeouts.
+U270	X	Text contrast plate estimates address legibility of the surviving labels.
+U271	X	Repeated dialogue choices have no connection to the missing scene.
+U249	X	HUD-free photo capture does not alter tile ordering.
+U250	X	Counting constrained inventory assignments does not address region rendering.
+U251	X	Following a painted point through deformation misses tile occlusion.
+U252	X	A shoe intersecting physical cover is separate from sprite ordering.
+U253	P	Isolating visible feedback from an already correct collision is transferable, but lacks a tile order check.
+U254	D	Swapping layers and checking visible and hidden pixels on return identifies where local masking is needed.
+U255	X	Vertex correspondence between mesh frames does not govern tile priority.
+U256	X	Interface comprehension questions cannot establish region-dependent occlusion.
+U257	D	Testing passage independently from drawing in both directions checks whether a visual change alters traversal.
+U258	X	Interpreting illustrated actions does not test tile coverage.
+U259	X	GPU attachment lifetime does not determine which region draws above a sprite.
+U238	D	Switching from color to marks and numbered controls tests whether players can identify and verify selections.
+U239	X	Relighting a cheek tests baked highlights rather than a player's palette choice.
+U240	X	Accessory scale tracks do not distinguish skin and hair swatches.
+U241	X	Contact timestamps do not verify a color selection.
+U242	P	Labels and distinct selection cues help, but the checks target text legibility rather than identifying a color.
+U243	X	Angular color measurements on a wing do not help players specify a palette entry.
+U244	X	Waypoint overlap during movement is unrelated to choosing a swatch.
+U245	X	Specular tuning does not identify the intended skin option.
+U246	X	Hair compositing and sample IDs do not supply player-facing color identifiers.
+U247	D	Moving focus and asking which item remains selected without color tests independent confirmation of a choice.
+U248	X	Matching costume silhouettes tests recognition rather than color specification.
+U228	X	Decorative rail placement does not control track deposition.
+U229	X	Optical focus and halos do not determine tire trail length.
+U230	P	Measuring wheel travel across a support boundary could inform placement but the observations measure sliding.
+U231	X	Mesh face and seam validation cannot tell when new tire imprints stop.
+U232	P	Contact records and footprint lifetime are relevant, but the test never separates carry distance from fading.
+U233	X	Route readability and streaming demand do not govern tire marks.
+U234	X	Scalar texture transport gives no tire contact or trail cutoff test.
+U235	X	Blade lighting at distance does not control imprints on a road.
+U236	X	Testing material control names does not measure the end of a trail.
+U237	X	Vegetation buffer memory does not explain deposition after leaving a field.
+U216	D	Measuring input against the outer clamp reveals when full command is reached before physical travel ends.
+U217	X	Room lighting render costs are unrelated to steering travel.
+U218	X	Paddle wheel rotation direction does not diagnose steering saturation.
+U219	X	Hand regripping assumes a fixed steering angle and never checks its input range.
+U220	P	Comparing a steering command to another angle suggests a range check but omits physical wheel travel.
+U221	X	Foot reach during a reversal does not reveal axis saturation.
+U222	D	Comparing raw input, processed action and final response can isolate the first stage that stops changing.
+U223	X	Finding control options does not identify where steering clips.
+U224	X	Forecasting foot reach has no connection to the wheel axis.
+U225	X	A profile location comparison does not measure steering at any input stage.
+U226	X	Airborne stick ownership does not explain early steering lock.
+U227	X	Keyboard navigation of range widgets does not inspect wheel signals.
+U204	X	Lost focus after clicking says nothing about identifying rank before a click.
+U205	X	Tutorial sequencing does not test health bar distinctions.
+U206	P	Crowded health warnings are relevant, but checking cue placement omits rank identification.
+U207	P	Redundant shape and label cues help, but the checks concern control states and text.
+U208	D	Matching three identities by shape without hue and verifying the compact HUD tests distinguishing marks.
+U209	P	Silhouette confusion offers an analogy but the route test lacks a bar or preselection comparison.
+U210	D	Changing only the requested identity and matching the rendered signs detects both identical and swapped meanings.
+U211	D	Flipping a state and measuring covered pixels and reader interpretation tests competing cues on one bar.
+U212	D	Eliciting first interpretations and grouping competing meanings can expose elite and rare icon confusion.
+U213	X	Dialogue callback priority cannot distinguish enemy icons.
+U214	D	Testing multiple objects before pointing with separate state cues directly checks preselection recognition.
+U215	P	A controlled replay suggests how to compare images but leaves the rank and visibility checks unspecified.
+U192	D	Comparing a one-pixel edge before and after reduction reveals whether the contrast survives map scaling.
+U193	X	Delayed localized messages do not test map boundaries.
+U194	P	Restricting a rim to visible content suggests guarding against leaks but ignores frontier readability.
+U195	X	Card offer and win rates do not measure unexplored areas.
+U196	P	Sampling backgrounds can guide contrast choice, but the proposed intervention targets backing plates for text.
+U197	P	Measuring changed perimeter suggests a coverage check but leaves map opening recognition untested.
+U198	D	A no-border comparison with two widths over bright backgrounds tests whether a small outline stays distinct.
+U199	X	Flow distortion timing does not diagnose a disappearing map frontier.
+U200	X	Reflector sampling boundaries do not concern visited areas.
+U201	P	Trying one clue could help a guessing player but lacks a visual boundary comparison.
+U202	X	Fitting a label inside overlapping views tests space rather than outline visibility.
+U203	D	Matched screenshots and stroke versus background samples directly test frontier contrast.
+U179	D	Following geometry through successive imports and playback can locate where the moving foot first diverges.
+U180	X	Positional sound separation does not test the leg rig.
+U181	D	Checking the solved ankle and raw stride across rigs can reveal a retargeting problem before correction.
+U182	D	Inspecting bind poses and imported tracks against evaluated geometry across motions can expose binding defects.
+U183	X	Physical switch spacing does not control imported foot motion.
+U184	P	Importing constant channels and changing clip history suggests a check, but the result is accessory visibility.
+U185	X	Sprite marker alignment does not measure skeletal deformation.
+U186	X	Edge wear masking does not address animation binding.
+U187	X	Wing approximation errors do not test a separately imported skeletal clip.
+U188	X	Rebasing morph weights is inapplicable to checking a running clip's joint mapping.
+U189	X	Unity screen conversion does not inspect ankle transforms.
+U190	X	Viewer angles and pixel spacing do not test rig or clip differences.
+U191	X	Guard response to silenced footsteps measures detection rather than foot placement.
+U166	X	Facial expression channels do not diagnose clipped label glyphs.
+U167	P	Reflowing for larger text addresses layout pressure but never isolates missing upper strokes.
+U168	D	Checking inner clipping separately from outer fit in logged screenshots distinguishes a cut line within an intact canvas.
+U169	X	Controller adapter conversion does not test text rendering.
+U170	P	Matched lossless close-ups can preserve stroke differences but supply no label boundary check.
+U171	P	Previewing target glyphs in their allotted space helps, but the check concerns translation context.
+U172	D	Tall accents and adjacent rows expose clipped marks, line box errors and fallback font differences.
+U173	P	Clipping masks are relevant, but ordinary DOM runs exclude canvas labels and require a separate test.
+U174	X	Identifying an off-screen speaker does not isolate glyph clipping.
+U175	D	Checking crop and baseline under font and scale changes separates positioning from raster problems.
+U176	X	Fence picking errors do not diagnose lost text strokes.
+U177	X	Rig grouping and flipped normals do not address converted labels.
+U178	X	Accessible names and focus restoration do not reveal a clipped glyph.
+U154	X	Pointer readback coordinates do not locate composition text at the caret.
+U155	D	Reading the field after different candidate selections and counting sends tests whether only the chosen text commits.
+U156	X	Camera depth and viewport fitting do not position an input method window.
+U157	X	Corner picking IDs test pointer mapping rather than composition placement.
+U158	X	Interior parallax does not concern a text entry window.
+U159	X	Stage screen shadows cannot diagnose missing character choices.
+U160	X	Scene cue visibility under smoke does not test input method placement.
+U161	X	A combo acceptance window is unrelated to candidate composition.
+U162	D	Choosing a candidate and inspecting the next typed letter and sends checks conversion without accidental submission.
+U163	X	Localized message parsing and number formatting do not manage unconfirmed text.
+U164	X	Raising display contrast does not check whether the candidate panel appears.
+U165	X	Tap target ambiguity is separate from input method selection.
+U142	D	Summing each drag delta once in declared units gives an expected turn angle to compare against delivered motion.
+U143	X	Cup silhouettes have no bearing on touch gain.
+U144	X	Companion path reversals do not measure view rotation.
+U145	X	Vector precision for collision distances does not test pointer mode changes.
+U146	X	Matching releases to actions tests ownership rather than movement amplification.
+U147	X	Changing vertical field coverage does not trace touch-to-mouse gain.
+U148	D	Checking locked mouse units, duplicated deltas and stretched finger readings exposes unintended movement scaling.
+U149	X	Cursor occlusion during a shoulder switch does not measure swipe gain.
+U150	P	Equal-length drags are relevant, but this list lacks a measured angle or pointer delivery comparison.
+U151	P	Zoom-dependent screen displacement suggests a scale check but leaves the hidden pointer path unmeasured.
+U152	D	Logging deltas, total angle and the first returning turn can separate a gain shift from an initial jump.
+U153	P	Applying different gains to touch events offers an analogy, but the test needs a two-finger zoom.
+U132	X	Sequencing puzzle lessons does not explain how to locate a numeric map clue.
+U133	P	Inverting display transforms could align map inputs but does not test whether players can use coordinates.
+U134	X	Tracing a press or asset does not address missing location references.
+U135	X	Finding puzzle paths does not test coordinate lookup.
+U136	X	Weapon sweeps do not relate to placing a map pin.
+U137	X	Remapping a trigger does not expose map coordinates.
+U138	X	Numeric precision in released particle motion does not explain an absent coordinate display.
+U139	P	Projecting known grid markers could verify alignment but leaves clue usability untested.
+U140	X	Combining puzzle rules does not measure a player's ability to place a clue.
+U141	P	Timing object discovery suggests a legibility measure but omits coordinate correspondence and placement accuracy.
+U120	P	Separating detection from interpretation suggests a player check but leaves screen coverage untested.
+U121	P	Preserving signs at smaller sizes addresses a fit tradeoff but does not check battlefield reach.
+U122	X	Interrupting a phone story does not test horizontal framing.
+U123	D	Measuring marker clipping and projected character height under competing fits addresses both range and scale.
+U124	X	An observer's sight cone and wall occlusion do not diagnose aspect ratio cropping.
+U125	P	Reviewing a phone at display size helps assess readability but lacks lateral range targets.
+U126	X	A room's resource payout does not control the camera span.
+U127	D	Enforcing minimum world width by aspect ratio and rechecking the smaller subject directly tests a fitted view.
+U128	X	Language switching and caption timing do not determine the retained battlefield width.
+U129	X	Co-op item ownership does not test targets at the limits of attack range.
+U130	D	Projecting attack reach and checking covered objectives and actor size tests effective visibility on the device.
+U131	P	Actual crop and fixed player comparisons are useful but the observations concern composition and tangencies.
+U107	X	Remapping gesture demands does not test an inset-induced displacement.
+U108	P	Holding a tap fixed while changing blockers suggests a picking check but targets query order.
+U109	P	Repeated position and target ID checks help diagnose picking but vary highlight transparency instead of layout.
+U110	D	Mapping visible bounds and taps into one viewport space can expose an offset at clipped control edges.
+U111	X	Crafting consequences do not explain missing experience text.
+U112	X	Truncation of an unordered hit buffer is separate from inset geometry.
+U113	X	Counting required inputs does not test control position or text visibility.
+U114	X	Event timing around a closing deadline does not diagnose spatial tap errors.
+U115	X	Focus after removing a dialog control does not reveal an inset mismatch.
+U116	D	Checking required elements and their final boxes against the safe area can identify clipped values and controls.
+U117	D	Testing digits, safe insets and adjacent thumb targets checks both value visibility and accidental actions.
+U118	X	Transition comprehension does not identify hidden values or misaligned button regions.
+U119	X	Background contrast in moving scenery misses clipping caused by a shifted top edge.
+U095	X	Isolating a wing highlight does not address light leaking through a door.
+U096	P	Comparing static and dynamic reflection costs is transferable but does not check door-dependent illumination.
+U097	D	Checking dark receivers, stale light after door movement and switching cost tests both leakage and performance.
+U098	P	A door can invalidate a probe, but the proposed checks address reflection availability rather than room lighting.
+U099	D	Separating bounce from live shadows and looking for double edges tests a hybrid lighting strategy.
+U100	X	Improving instruction contrast on a dim display does not test room illumination.
+U101	X	Correcting reflected prop depth does not measure light through a moving door.
+U102	P	A second viewpoint and changed lighting are relevant but lack a door state or update comparison.
+U103	X	Moving past a captured background tests view coverage rather than changing occlusion of lights.
+U104	D	Isolating a light and rotating a hinged blocker at fixed exposure tests visible shadow changes and their cost.
+U105	P	Looking for light seams on both sides of a door helps but leaves moving and baked states untested.
+U106	X	Focus and selection marks do not concern doorway lighting.
+U083	D	Increasing type size and checking ink against clipping edges tests the usable upper size limit.
+U084	X	Syncing profiles does not address chat readability.
+U085	P	Checking size settings at long distance tests discovery but leaves reading and typing at that size unmeasured.
+U086	P	Small split-screen captions share a space constraint but the tests focus on co-op roles and alerts.
+U087	X	Replay equality and data minimization do not test chat text size.
+U088	X	Crafting feedback does not address reading or composing chat.
+U089	D	Checking apparent size, line length and time to read at viewing distance directly addresses a fast chat stream.
+U090	D	Trying scaled and reflowed text at another distance with long strings checks whether enlarged lines remain readable.
+U091	D	Varying font scale in a fixed viewport and checking every visible line exposes loss of message space.
+U092	P	Enlarged text under simultaneous alerts suggests a stress case but does not measure chat reading or editing.
+U093	P	Finding a menu wrap threshold suggests a size limit but lacks chat history and composition checks.
+U094	X	Dialogue sound interruption does not affect chat typography.
+U069	X	Focus navigation and escaping sliders do not stage a sprite attack.
+U070	D	Testing anticipation and contact cues against a missed action and reduced effects checks what still signals impact.
+U071	X	Adjusting a static highlight does not distinguish a lunge from a walking cycle.
+U072	D	Varying anticipation, speed, recoil and pauses individually tests what makes a short movement feel forceful.
+U073	D	Isolating contact and return and comparing the visual accent with other cues tests attack timing.
+U074	X	Texture crawling on a bend does not diagnose attack recognition.
+U075	X	Changing a route at a fork does not control sprite motion.
+U076	X	Pixel rounding under a moving camera leaves lunge timing untested.
+U077	X	Ground tangents on banked surfaces do not address a cardinal tile attack.
+U078	P	Apparent overlap and distance can inform reach, but the comparison concerns aim forgiveness.
+U079	X	Angular spacing of neighboring targets does not test contact timing.
+U080	X	Articulated armor clearance is inapplicable to reusing a flat walking sprite.
+U081	X	Dither grid alignment under scrolling does not establish an attack or its return tile.
+U082	X	Wing UV distortion does not concern walking sprite displacement.
+U055	X	Bubble emission on entry does not address overlapping party effects.
+U056	X	Disabling shadow components diagnoses dark edges rather than crowded combat cues.
+U057	X	A landmark's approach window does not reveal which ally effects obscure combat.
+U058	D	Disabling optional particles separately and recording the first identifiable pose under occlusion tests lost cues.
+U059	X	Identifying alternating speakers does not test visibility in a mob pull.
+U060	X	Dialogue knowledge and skip behavior do not concern effect filtering.
+U061	P	Measuring blocked intervals is useful, but the fixture tests camera picking through a cover.
+U062	X	Sorting foliage by blur depth does not prioritize party effects.
+U063	X	Consumable usage in a final encounter does not test boss visibility.
+U064	D	Firing simultaneous effects and reducing particles while checking surviving cues tests information loss in a crowd.
+U065	X	Comparing attack policies tests boss difficulty rather than visual clutter.
+U066	D	Toggling effects alone while tracking the target against competing edges isolates a source of visual loss.
+U067	P	Replaying with history disabled suggests a visibility comparison but tests ghosting rather than party filters.
+U068	P	Removing secondary motion and checking warnings is transferable but targets clothing and hair.
+U043	P	Handling held state around transitions is relevant but the test depends on menu or device changes.
+U044	D	Tracing acceptance, rejection and release through visible response can show where a failed action interrupts control.
+U045	D	Holding movement during another press and checking for a dropped direction directly tests command continuity.
+U046	P	Separating receipt from success helps with feedback but the example starts with an accepted input.
+U047	X	Preventing repeated hit damage after a dodge does not test a rejected dash.
+U048	D	Replaying timed presses over held motion and comparing commands and position can expose lost travel or stale presses.
+U049	P	Showing cooldown eligibility helps explain rejection but does not test continuing movement.
+U050	P	Sustained control recovery is relevant, but changing to a toggle leaves the rejected interaction untested.
+U051	X	Player assignment across two reconnected pads does not test a cooldown conflict on one pad.
+U052	P	Varying an acceptance window suggests a timing check but does not inspect concurrent movement or release.
+U053	D	Following one press through expiry or later acceptance detects a queued action masquerading as rejection.
+U054	X	Jump reach from different starting speeds does not diagnose a rejected dash.
+U030	P	Switching pose databases during a turn tests delays but measures departure and foot drift rather than landing facing.
+U031	P	A moving character facing test is relevant, but the card gives no teleport comparison or concrete observation.
+U032	X	Sprite attachment separation does not measure the body's facing direction.
+U033	X	Motion blur direction does not identify pose search behavior.
+U034	D	Clearing teleport history and comparing simulated and rendered transforms can expose a delayed visible turn.
+U035	P	Checking a planted foot through rotation could guard ordinary turns but omits landing orientation.
+U036	X	Tap expectations do not diagnose a teleport pose.
+U037	X	Requiring neutral controller input after device changes does not reset animation orientation.
+U038	P	Comparing first poses with and without prior clip state suggests a check but targets omitted rigid tracks.
+U039	P	Removing turn examples probes database coverage but does not distinguish an instantaneous facing reset.
+U040	P	Rebasing after teleport is transferable, but the check concerns secondary accessories and impact cues.
+U041	P	Resetting prediction at teleport is pertinent but no observation tests the pose search's initial facing.
+U042	X	Hair card anchoring and lighting do not concern whole-body orientation.
+U019	D	Direction in a non-audio log tested under mono, muting and overlapping alerts checks access without stereo.
+U020	D	Comparing apparent direction across a door closure and a muted run tests whether cues respect sound paths.
+U021	D	Testing visible direction with mono listeners and matched front and rear offsets checks ambiguity without stereo.
+U022	P	Holding source position and judging audibility helps control level but does not communicate direction.
+U023	X	Splitting vehicle roles does not test one-ear localization.
+U024	X	Playback stalls affect event delivery but do not offer directional information.
+U025	D	Pairing an event with coarse apparent direction and testing turns and overlaps without sound addresses the request.
+U026	D	Comparing the caption and cue with sound routes through open and closed doors tests false direction disclosures.
+U027	P	A muted directional windup offers an analogy but tests action prediction rather than source localization.
+U028	P	Recommending an alternative cue is relevant, but the direction test is deferred to a guide.
+U029	X	Panning a mono source still relies on stereo separation to convey direction.
+U009	P	Tracking a lit patch during deformation could help but the observations concern slipping embroidery and highlights.
+U010	P	Checking an edge and second receiver helps, but the proposed variation tests room lighting transitions.
+U011	P	Separating a moving contact from fixed ambient darkness suggests a diagnostic but omits deforming fabric.
+U012	P	Isolating lighting contributions offers a baseline, but the test measures room exposure rather than the patch.
+U013	D	Comparing cloth normals with oriented faces and inspecting both sides can expose a deformation or winding defect.
+U014	D	Isolating a caster and varying shadow bias independently tests whether dark self-shadow artifacts respond.
+U015	X	Authored facial shadow thresholds do not test a simulated tent surface.
+U016	P	Separating sheen and diffuse response is relevant to fabric but the test targets excess brightness.
+U017	P	Shadow bias and filtering are pertinent topics, but the only actual check concerns software versions.
+U018	D	A simple shading control and inspection of both fold sides can isolate an invalid deformed shading frame.
+U001	D	Tracing the first gap through draw, atlas and zoom stages separates sampling from placement errors.
+U002	D	Rounding before scaling and watching for different snap frames tests a cause of relative edge jumps.
+U003	X	Stair entry and passage checks leave shared pixel edges unexamined.
+U004	D	Isolating coverage and testing filtered transparent texels and atlas neighbors can distinguish dark fringes from gaps.
+U005	D	Tinting the neighbor and finding its first visible mip identifies sampling leakage during zoom.
+U006	X	A mesh highlight and normal map test does not diagnose tile separation at zoom steps.
+U007	D	Contrasting atlas neighbors and checking mips, padding and alpha directly tests sampled edge contamination.
+U008	D	Measuring fractional pixel widths and projecting a shared edge once tests whether rounding opens a strip.
