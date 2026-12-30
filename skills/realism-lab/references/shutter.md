@@ -53,6 +53,16 @@ Use one timebase for scrubbing, labels and scoring. On a timeline marked in mill
 
 In Reedlight, `9.69` plus five additions of `0.01` gave `9.739999999999998` seconds. The display rounded it to 9.740 s, but the feet had yet to land at that instant. Setting the cursor to 9,740 ms directly produced a different verdict. A single conversion from integer ticks made the two paths agree. Extending the hit window would have changed the rule for every other approach.
 
+### When the player rewinds a clip
+
+A game can show a replay, cutscene gallery or photo editor inside the same view as a live animation. Identify the source frame, requested time, decoded presentation timestamp, last submitted picture and visible frame number separately. Define whether the first UI number is 0 or 1. For variable frame durations, keep the timestamp table. Multiplying seconds by an average frame rate can pick a neighbor.
+
+- For browser playback, log [presented frame times](https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement/requestVideoFrameCallback) alongside the playhead across two loops. Check the picture the player sees after [a seek](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/seeked_event). The event alone cannot prove which pixels arrived on a second canvas.
+- Step one frame forward and backward. Then jump across keyframes. For a constant-rate clip, a stride coprime to the frame count visits every address once before repeating. Try both a fast change and a hold where several frames look alike. Verify the requested address and the pixels separately.
+- If a replay needs exact cuts, use a deterministic engine sample or small groups of indexed stills for paused inspection. Keep playback synchronized by reading both halves of a comparison from one decoded picture. On a slow connection skip superseded requests and keep the last good image. Mark a pending change. Attach a shared link or export to a definite exposure. Time and budget the extra images on the target device.
+
+The [wing and lighting test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/transfer/run.md#compare-individual-frames) includes a 144-frame motion pass and a 120-frame lamp swing with only 61 distinct source images. See [controls that change range](menus.md#changing-the-range-while-a-control-has-focus).
+
 ## Locate the wait
 
 Measure submission, GPU completion, CPU transfer, processing, encoding, storage and feedback separately. Time the first request as well as a warm burst. In a browser, [canvas PNG encoding](https://html.spec.whatwg.org/multipage/canvas.html#dom-canvas-toblob-dev) can complete later even when the initial copy is costly. Test a [bitmap](https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap) handed to a worker with [OffscreenCanvas](https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas/convertToBlob). A following synchronous ID read can still stall that same thread. Try [a deferred read](https://threejs.org/docs/pages/WebGLRenderer.html#readRenderTargetPixelsAsync) or a staging buffer and a completion fence. Include the cost of retrieving its bytes later.

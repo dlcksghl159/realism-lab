@@ -30,7 +30,7 @@ Follow only the links needed. Match the project's units, handedness, update orde
 | A player cannot reach an action or loses context | Trace the whole trip with their input, including failure, recovery and changing settings. | [Accessible play and switch input](references/access.md) |
 | Aiming drifts or zoom changes the turn | Trace a diagonal through each input layer and take a snapshot between two turns. | [First-person controls and zoom](references/look.md) · [Stick Check](scripts/stick.html) |
 | The action feels late or repeats | Follow one press across a tick, pause and retry. | [Input and remapping](references/controls.md) · [Movement](references/play.md#movement-and-collision) |
-| A photo or scan disagrees with the view | Pair the stored image with the correct pose and surface coverage, then reverse completion order. | [Photo mode and scoring](references/shutter.md) |
+| A photo, scan or replay disagrees with the view | Pair the stored image with the correct pose and surface coverage, then reverse completion order. | [Photo mode and scoring](references/shutter.md) · [Video seeks](references/shutter.md#when-the-player-rewinds-a-clip) |
 | A character slides or loses footing | Track a planted point in its support's local coordinates. | [Contact](references/contact.md) · [Stride and wall response](references/stride.md) · [Platforms](references/platforms.md) |
 | A wrist folds or a hand drifts | Check the elbow, socket and prop on a quick reversal. | [Grip and secondary motion](references/animation.md) |
 | A model looks weightless or its wheels slide | Fit the supports, inspect the tightest bend and check the actual contact geometry. | [Miniatures and linked motion](references/miniatures.md) |

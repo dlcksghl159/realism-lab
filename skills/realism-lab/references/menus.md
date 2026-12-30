@@ -14,6 +14,14 @@ Use the smallest problematic input route. For instance, start on Help, press Up 
 - **Reveal focus in motion.** Inspect the full focused rectangle plus indicator after scrolling, and during easing. Account for sticky headings, overscan, the virtual keyboard and partially clipped lists. A hover highlight alone disappears when the mouse stops moving. Do not let a parked cursor steal selection.
 - **Keep a sequential route.** Check every essential action without a pointer or analog precision. Include a long list, the last row, an empty state, a disabled item, disconnected pad and a closed dialog reopened at increased text size. Test the actual controls through resume and retry.
 
+## Changing the range while a control has focus
+
+Test the longest replay, inventory stack or zoom range first. Move past the end of a shorter range. Switch to that shorter item. Then come back. Log the model value and every UI callback in order. In one replay viewer, switching from frame 915 of 1,345 to a 144-frame shot should have selected frame 81. The widget clamped the former value to 144 and sent an edit back into the new shot.
+
+1. Decide which value belongs to the new item. Keep that stable while installing limits, step, units, focus and label.
+2. Suppress your own edit handler during the complete UI update. In Godot, [changing the maximum](https://github.com/godotengine/godot/blob/4.8-stable/scene/gui/range.cpp) can change the value before you assign the new selection. [A silent assignment](https://docs.godotengine.org/en/stable/classes/class_range.html#class-range-method-set-value-no-signal) covers that assignment alone. Prefer a local guard for shared widgets. On a private widget, if you [block signals](https://docs.godotengine.org/en/stable/classes/class_object.html#class-object-method-set-block-signals), restore its previous state.
+3. Read the result back. Trigger one genuine user adjustment and verify one response. Include a single-value item, a held direction, a language switch and a full round trip. Check the [picture](shutter.md#when-the-player-rewinds-a-clip) and the receipt or saved state as well as the thumb.
+
 ## Check the graph
 
 On a layout change, give [focus.mjs](../scripts/focus.mjs) the enabled items of one finite scope in reading order. Use consistent top-left rectangles in content space, including offscreen scroll targets. For virtual lists, model logical neighbors first, then materialize and reveal the chosen row. Recompute geometry after text or resolution changes. Keep each player's state separate.
