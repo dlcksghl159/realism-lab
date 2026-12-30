@@ -25,6 +25,10 @@ See the approach comparison in [What just happened?](https://www.gamedeveloper.c
 
 When the last hit ends play, let a player retry from the preceding choice. Offer the stored windup, last corner entry, or the turn before placing the losing piece. If that is earlier than the ring, identify the available start. Resolve the destination first. A cancellation must leave both timeline and live state where they were. The first command after accepting must be fresh. Test with the confirm button held and the device disconnected.
 
+### What the tick replay skips
+
+Repeat the live path with controlled frame timestamps and a neutral pair of inputs between frames. For example, flip the camera twice and take a photo at the original time. Check the exposure marker **and** the score. An early and a late shot can score the same. Preserve elapsed time on an ordinary view change. Decide explicitly whether a shot takes the last presented pose or a newer simulation tick. Try an exact step boundary without any switches to isolate rounding in the accumulator. [Two view changes, four ticks apart](https://github.com/dlcksghl159/realism-lab/tree/main/studies/linger/#a-camera-button-changes-the-score)
+
 ## Verify before showing a comparison
 
 - Record build, input mapping, scene version, options, random streams, tick rate and frame intervals. Avoid exporting unrelated personal or chat data. Keep a local review in memory if no file is needed.

@@ -4,8 +4,9 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [When the timer stops](linger/) | [Keep the record, finish the light](linger/after.webp) | Swap views twice. The same number of points can hide a shot four ticks away. |
 | [Which image would you ask for?](second-look/) | [Two early effects look identical](second-look/rings.webp) | Move one tick. Try a second correct drawing. Keep the screen as well as the failure flag. |
-| [Would you leave the game alone?](lookalikes/) | Try [six scenes](lookalikes/games.webp) and [94 challenges to the grading](lookalikes/before.md) | Replace the way a correct image reaches the screen. Try an intentionally lasting effect next to a stale one. |
+| [Would you leave the game alone?](lookalikes/) | [54 attempts](lookalikes/results.md) on [six scenes](lookalikes/games.webp), [94 grading challenges](lookalikes/before.md) | Replace the way a correct image reaches the screen. Try an intentionally lasting effect next to a stale one. |
 | [How do we choose the next study?](../skills/realism-lab/references/scouting.md) | A decision, an alternative and a control to keep | Use a different search route. Check which decision changed and why. |
 | [What if the photo test is already there?](doors/) | Try twelve invented requests in five languages | Switch from the notebook to the guide. Compare [the next test plan](first-route/plan.md). |
 | [Is the splash under cover wrong?](weather/) | Move a ferry under vertical rain, then stop | Compare with a parked ferry at the same mark. Change the drop speed. |
@@ -190,4 +191,4 @@ The three commands preview sizes. Pass `--download` only to the relevant command
 - A numerical reference answers a specified mathematical question. A smaller error can still look worse in a different light. A single fitted coefficient rarely transfers unchanged.
 - A processed measurement is tied to the sensor, sampling, color representation and interpolation. The material and the lighting model can each explain a mismatch.
 - A browser timer measures one workload on one device. Never turn that value into an entire game's FPS.
-- The [field notes](../docs/notebook.json) turn reviewed passages into original test ideas. Their 400 entries include 110 timestamped caption segments, 69 article excerpts, 17 talk overviews, 61 abstract excerpts, 8 book excerpts, 30 paper selections, 26 project or player reports and 79 technical guides. The separate literature screen has overlapping sources. Do not add the totals together as independent experiments.
+- The [field notes](../docs/notebook.json) turn reviewed passages into original test ideas. Their 1,000 entries include 110 clip segments, 270 articles, 87 reports, 77 abstracts, 70 paper selections, 50 talk overviews, 14 book excerpts and 322 technical guides. One source can supply several entries. The separate literature screen overlaps with these sources.

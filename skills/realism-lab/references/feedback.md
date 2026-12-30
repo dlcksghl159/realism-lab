@@ -67,6 +67,10 @@ Deliver input at the first allowed simulation boundary in timestamp order, inclu
 
 For shared online play, preserve the project's authority and rollback rules. Record a stable effect identity across resimulation. Check for duplicate sounds, repeated camera motion and a predicted success left on screen after correction. This local clock has no networking or reconciliation logic.
 
+## When the score freezes
+
+Take the last legal action. Which results should stay, fade, rise or pause? Try the action exactly one effect lifetime before the stop and again one tick later. If a frozen timer supplies the effect age, the second action can leave a flash forever. Capture the score once and keep the effect clock advancing through its final draw. Check the reset, restart and an explicit pause. A held replay should still hold. [Lamp and shutter comparison](https://github.com/dlcksghl159/realism-lab/tree/main/studies/linger/)
+
 ## One event, several clocks
 
 Issue a durable event once the game accepts the change. Include the run, sequence number, event tick, actor, cause and a **copy** of the point or local anchor. Separate the reaction from the command. Footsteps can come from the same plant as a print in mud. A purchase sound can follow the same inventory change as the updated total. Listen to the settled result even when two requests arrive together.

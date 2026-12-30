@@ -1,0 +1,625 @@
+{
+  "V09": {
+    "sha256": "f0fdde6bc1730eecfe5e3b4ecca52e0025b8168cbad7e59aacd0cdc3c72a7c82",
+    "changes": [
+      [
+        471,
+        472,
+        [
+          "    if (landed) g.beds.push(spot);"
+        ]
+      ]
+    ]
+  },
+  "V13": {
+    "sha256": "f0fdde6bc1730eecfe5e3b4ecca52e0025b8168cbad7e59aacd0cdc3c72a7c82",
+    "changes": [
+      [
+        471,
+        472,
+        [
+          "    if (landed) g.beds.push(spot);"
+        ]
+      ]
+    ]
+  },
+  "V37": {
+    "sha256": "f0fdde6bc1730eecfe5e3b4ecca52e0025b8168cbad7e59aacd0cdc3c72a7c82",
+    "changes": [
+      [
+        471,
+        472,
+        [
+          "    if (landed) g.beds.push(spot);"
+        ]
+      ]
+    ]
+  },
+  "V50": {
+    "sha256": "7f92bb67194e8a745a11388e2b4f191ea90c178149fdb9bf6af4b9f6bb7644d5",
+    "changes": [
+      [
+        47,
+        48,
+        [
+          "    const heading = [direction, 0, 0];"
+        ]
+      ]
+    ]
+  },
+  "V21": {
+    "sha256": "7f92bb67194e8a745a11388e2b4f191ea90c178149fdb9bf6af4b9f6bb7644d5",
+    "changes": [
+      [
+        47,
+        48,
+        [
+          "    const heading = [direction, 0, 0];"
+        ]
+      ]
+    ]
+  },
+  "V08": {
+    "sha256": "7f92bb67194e8a745a11388e2b4f191ea90c178149fdb9bf6af4b9f6bb7644d5",
+    "changes": [
+      [
+        47,
+        48,
+        [
+          "    const heading = [direction, 0, 0];"
+        ]
+      ]
+    ]
+  },
+  "V30": {
+    "sha256": "f0fdde6bc1730eecfe5e3b4ecca52e0025b8168cbad7e59aacd0cdc3c72a7c82",
+    "changes": []
+  },
+  "V05": {
+    "sha256": "f0fdde6bc1730eecfe5e3b4ecca52e0025b8168cbad7e59aacd0cdc3c72a7c82",
+    "changes": []
+  },
+  "V42": {
+    "sha256": "f0fdde6bc1730eecfe5e3b4ecca52e0025b8168cbad7e59aacd0cdc3c72a7c82",
+    "changes": []
+  },
+  "V47": {
+    "sha256": "33ad7919eb7cb07ddabc3349c31c84bcd4d87680c2dd124da26b9ffcb83f5136",
+    "changes": []
+  },
+  "V01": {
+    "sha256": "33ad7919eb7cb07ddabc3349c31c84bcd4d87680c2dd124da26b9ffcb83f5136",
+    "changes": []
+  },
+  "V15": {
+    "sha256": "33ad7919eb7cb07ddabc3349c31c84bcd4d87680c2dd124da26b9ffcb83f5136",
+    "changes": []
+  },
+  "V49": {
+    "sha256": "f0fdde6bc1730eecfe5e3b4ecca52e0025b8168cbad7e59aacd0cdc3c72a7c82",
+    "changes": [
+      [
+        518,
+        518,
+        [
+          "    if (!g.bottom) g.bottom = ctx.getImageData(0, 0, width, height);"
+        ]
+      ],
+      [
+        519,
+        520,
+        []
+      ]
+    ]
+  },
+  "V25": {
+    "sha256": "f0fdde6bc1730eecfe5e3b4ecca52e0025b8168cbad7e59aacd0cdc3c72a7c82",
+    "changes": [
+      [
+        518,
+        518,
+        [
+          "    if (!g.bottom) g.bottom = ctx.getImageData(0, 0, width, height);"
+        ]
+      ],
+      [
+        519,
+        520,
+        []
+      ]
+    ]
+  },
+  "V51": {
+    "sha256": "f0fdde6bc1730eecfe5e3b4ecca52e0025b8168cbad7e59aacd0cdc3c72a7c82",
+    "changes": [
+      [
+        518,
+        518,
+        [
+          "    if (!g.bottom) g.bottom = ctx.getImageData(0, 0, width, height);"
+        ]
+      ],
+      [
+        519,
+        520,
+        []
+      ]
+    ]
+  },
+  "V54": {
+    "sha256": "62239065df35a937dd135dbabaa61be434bc77484280cca985a8a5cf59e9f5f4",
+    "changes": [
+      [
+        308,
+        310,
+        [
+          "    const phase = age / 24;",
+          "    if (phase < 0 || phase >= 1) return;"
+        ]
+      ]
+    ]
+  },
+  "V44": {
+    "sha256": "3ef15305b53b3386dcdfadce9fb4d1ed3e3acde9964245e13188edec5fbd783d",
+    "changes": [
+      [
+        326,
+        329,
+        [
+          "    const receipt = f && f.receipt;",
+          "    if (receipt && f.age >= receipt.stamp) stamp(post, f.age - receipt.stamp);",
+          "    const lit = receipt && f.age >= receipt.lights && f.age < f.duration + 8;"
+        ]
+      ]
+    ]
+  },
+  "V03": {
+    "sha256": "3ef15305b53b3386dcdfadce9fb4d1ed3e3acde9964245e13188edec5fbd783d",
+    "changes": [
+      [
+        326,
+        329,
+        [
+          "    const receipt = f && f.receipt;",
+          "    if (receipt && f.age >= receipt.stamp) stamp(post, f.age - receipt.stamp);",
+          "    const lit = receipt && f.age >= receipt.lights && f.age < f.duration + 8;"
+        ]
+      ]
+    ]
+  },
+  "V11": {
+    "sha256": "7f92bb67194e8a745a11388e2b4f191ea90c178149fdb9bf6af4b9f6bb7644d5",
+    "changes": []
+  },
+  "V32": {
+    "sha256": "7f92bb67194e8a745a11388e2b4f191ea90c178149fdb9bf6af4b9f6bb7644d5",
+    "changes": []
+  },
+  "V19": {
+    "sha256": "7f92bb67194e8a745a11388e2b4f191ea90c178149fdb9bf6af4b9f6bb7644d5",
+    "changes": []
+  },
+  "V48": {
+    "sha256": "62239065df35a937dd135dbabaa61be434bc77484280cca985a8a5cf59e9f5f4",
+    "changes": []
+  },
+  "V43": {
+    "sha256": "62239065df35a937dd135dbabaa61be434bc77484280cca985a8a5cf59e9f5f4",
+    "changes": []
+  },
+  "V23": {
+    "sha256": "62239065df35a937dd135dbabaa61be434bc77484280cca985a8a5cf59e9f5f4",
+    "changes": []
+  },
+  "V33": {
+    "sha256": "1eb53602238d6c8584e91eba52449242e749bd065f6c7a0da415ed93b29e42df",
+    "changes": [
+      [
+        61,
+        62,
+        [
+          "    return { reading: (tenths / 10).toFixed(1), connected: span === 0 };"
+        ]
+      ]
+    ]
+  },
+  "V18": {
+    "sha256": "1eb53602238d6c8584e91eba52449242e749bd065f6c7a0da415ed93b29e42df",
+    "changes": [
+      [
+        61,
+        62,
+        [
+          "    return { reading: (tenths / 10).toFixed(1), connected: span === 0 };"
+        ]
+      ]
+    ]
+  },
+  "V34": {
+    "sha256": "1eb53602238d6c8584e91eba52449242e749bd065f6c7a0da415ed93b29e42df",
+    "changes": [
+      [
+        61,
+        62,
+        [
+          "    return { reading: (tenths / 10).toFixed(1), connected: span === 0 };"
+        ]
+      ]
+    ]
+  },
+  "V04": {
+    "sha256": "2e92e579ee1657e20184529806976644bd1c936a8c04efc6030b5fc0e4009ffb",
+    "changes": [
+      [
+        62,
+        63,
+        [
+          "    flight.receipt = { tower, plane, tick: flight.tick, points, offset };"
+        ]
+      ],
+      [
+        403,
+        407,
+        [
+          "    if (receipt?.points) medal(receipt.plane);"
+        ]
+      ]
+    ]
+  },
+  "V38": {
+    "sha256": "0ff920fcbe61a41db589a05440a864f52c45740e83b441f2cc3a0feebf5bc4f7",
+    "changes": [
+      [
+        62,
+        63,
+        [
+          "    flight.receipt = { plane, tower, tick: flight.tick, points, offset };"
+        ]
+      ],
+      [
+        403,
+        407,
+        [
+          "    if (receipt?.points) medal(receipt.plane);"
+        ]
+      ]
+    ]
+  },
+  "V10": {
+    "sha256": "2e92e579ee1657e20184529806976644bd1c936a8c04efc6030b5fc0e4009ffb",
+    "changes": [
+      [
+        62,
+        63,
+        [
+          "    flight.receipt = { tower, plane, tick: flight.tick, points, offset };"
+        ]
+      ],
+      [
+        403,
+        407,
+        [
+          "    if (receipt?.points) medal(receipt.plane);"
+        ]
+      ]
+    ]
+  },
+  "V26": {
+    "sha256": "2e92e579ee1657e20184529806976644bd1c936a8c04efc6030b5fc0e4009ffb",
+    "changes": [
+      [
+        62,
+        63,
+        [
+          "    flight.receipt = { tower, plane, tick: flight.tick, points, offset };"
+        ]
+      ],
+      [
+        403,
+        407,
+        [
+          "    if (receipt?.points) medal(receipt.plane);"
+        ]
+      ]
+    ]
+  },
+  "V17": {
+    "sha256": "2e92e579ee1657e20184529806976644bd1c936a8c04efc6030b5fc0e4009ffb",
+    "changes": [
+      [
+        62,
+        63,
+        [
+          "    flight.receipt = { tower, plane, tick: flight.tick, points, offset };"
+        ]
+      ],
+      [
+        403,
+        407,
+        [
+          "    if (receipt?.points) medal(receipt.plane);"
+        ]
+      ]
+    ]
+  },
+  "V27": {
+    "sha256": "2e92e579ee1657e20184529806976644bd1c936a8c04efc6030b5fc0e4009ffb",
+    "changes": [
+      [
+        62,
+        63,
+        [
+          "    flight.receipt = { tower, plane, tick: flight.tick, points, offset };"
+        ]
+      ],
+      [
+        403,
+        407,
+        [
+          "    if (receipt?.points) medal(receipt.plane);"
+        ]
+      ]
+    ]
+  },
+  "V31": {
+    "sha256": "b727739458121207e2ff799d5b16a26ec5e120fb7c23cbb4504ceef0bb0b1c77",
+    "changes": [
+      [
+        44,
+        45,
+        [
+          "      stamp: duration"
+        ]
+      ]
+    ]
+  },
+  "V24": {
+    "sha256": "b727739458121207e2ff799d5b16a26ec5e120fb7c23cbb4504ceef0bb0b1c77",
+    "changes": [
+      [
+        44,
+        45,
+        [
+          "      stamp: duration"
+        ]
+      ]
+    ]
+  },
+  "V40": {
+    "sha256": "b727739458121207e2ff799d5b16a26ec5e120fb7c23cbb4504ceef0bb0b1c77",
+    "changes": [
+      [
+        44,
+        45,
+        [
+          "      stamp: duration"
+        ]
+      ]
+    ]
+  },
+  "V39": {
+    "sha256": "8d138d50cb471a65089318e9cfe0e666456ac26099e69b53078c562c26368a8a",
+    "changes": [
+      [
+        50,
+        51,
+        [
+          "    return { center, burner, aim, pivot, bank, direction, tick };"
+        ]
+      ],
+      [
+        325,
+        327,
+        [
+          "  function hull(project, { center, direction }) {",
+          "    const heading = [direction, 0, 0];"
+        ]
+      ]
+    ]
+  },
+  "V29": {
+    "sha256": "38c11f3bc553e432365d680f35482ea5d0424b3abc345aba3e854d3345576cc6",
+    "changes": [
+      [
+        50,
+        51,
+        [
+          "    return { center, burner, aim, pivot, direction, bank, tick };"
+        ]
+      ],
+      [
+        325,
+        327,
+        [
+          "  function hull(project, { center, direction }) {",
+          "    const heading = [direction, 0, 0];"
+        ]
+      ]
+    ]
+  },
+  "V20": {
+    "sha256": "8d138d50cb471a65089318e9cfe0e666456ac26099e69b53078c562c26368a8a",
+    "changes": [
+      [
+        50,
+        51,
+        [
+          "    return { center, burner, aim, pivot, bank, direction, tick };"
+        ]
+      ],
+      [
+        325,
+        327,
+        [
+          "  function hull(project, { center, direction }) {",
+          "    const heading = [direction, 0, 0];"
+        ]
+      ]
+    ]
+  },
+  "V35": {
+    "sha256": "bc615c6740d4466bf1fef2dc3b1f04eeba0c5bae49b75e5d1abc36a3fe5daec6",
+    "changes": []
+  },
+  "V14": {
+    "sha256": "bc615c6740d4466bf1fef2dc3b1f04eeba0c5bae49b75e5d1abc36a3fe5daec6",
+    "changes": []
+  },
+  "V28": {
+    "sha256": "bc615c6740d4466bf1fef2dc3b1f04eeba0c5bae49b75e5d1abc36a3fe5daec6",
+    "changes": []
+  },
+  "V16": {
+    "sha256": "51d9b503a16b4bf4fd57df8ad23ba9b5226e07ee97b1430cb13aded12af16e5b",
+    "changes": [
+      [
+        58,
+        60,
+        []
+      ],
+      [
+        61,
+        63,
+        []
+      ],
+      [
+        65,
+        66,
+        [
+          "    return { reading, connected: span === 0 };"
+        ]
+      ]
+    ]
+  },
+  "V46": {
+    "sha256": "7db2833624f1b37a3dd38b3b34907095fe95d73a2d180c8e7dfea2f7155bf793",
+    "changes": [
+      [
+        58,
+        60,
+        []
+      ],
+      [
+        61,
+        63,
+        [
+          "    // Test contact in whole detents before rounding the display."
+        ]
+      ],
+      [
+        65,
+        66,
+        [
+          "    return { reading, connected: span === 0 };"
+        ]
+      ]
+    ]
+  },
+  "V36": {
+    "sha256": "51d9b503a16b4bf4fd57df8ad23ba9b5226e07ee97b1430cb13aded12af16e5b",
+    "changes": [
+      [
+        58,
+        60,
+        []
+      ],
+      [
+        61,
+        63,
+        []
+      ],
+      [
+        65,
+        66,
+        [
+          "    return { reading, connected: span === 0 };"
+        ]
+      ]
+    ]
+  },
+  "V45": {
+    "sha256": "ee671fe37d3d098b790117fb56030fb40211538014cea1f11814fad24db6f283",
+    "changes": [
+      [
+        378,
+        379,
+        [
+          "    // Convert the sun direction to the mirrored hull's coordinates.",
+          "    drawGlass(sun * koi.face);"
+        ]
+      ]
+    ]
+  },
+  "V22": {
+    "sha256": "d2957b4c67d7f29db781e80ef150d8a75b4bcfe7143c08ef824157736ff00a30",
+    "changes": [
+      [
+        378,
+        379,
+        [
+          "    drawGlass(sun * koi.face); // Convert the sun direction to mirrored hull coordinates."
+        ]
+      ]
+    ]
+  },
+  "V52": {
+    "sha256": "5c96a51cc1ba77b1bf7fa0b636de7cfaa9f5f39b0573b17e72492324812d6bca",
+    "changes": [
+      [
+        378,
+        379,
+        [
+          "    drawGlass(sun * koi.face); // Express the sun direction in the mirrored hull coordinates."
+        ]
+      ]
+    ]
+  },
+  "V02": {
+    "sha256": "bc615c6740d4466bf1fef2dc3b1f04eeba0c5bae49b75e5d1abc36a3fe5daec6",
+    "changes": [
+      [
+        379,
+        380,
+        [
+          "    drawGlass(sun);"
+        ]
+      ]
+    ]
+  },
+  "V07": {
+    "sha256": "bc615c6740d4466bf1fef2dc3b1f04eeba0c5bae49b75e5d1abc36a3fe5daec6",
+    "changes": [
+      [
+        379,
+        380,
+        [
+          "    drawGlass(sun);"
+        ]
+      ]
+    ]
+  },
+  "V12": {
+    "sha256": "bc615c6740d4466bf1fef2dc3b1f04eeba0c5bae49b75e5d1abc36a3fe5daec6",
+    "changes": [
+      [
+        379,
+        380,
+        [
+          "    drawGlass(sun);"
+        ]
+      ]
+    ]
+  },
+  "V41": {
+    "sha256": "ceac5687e479247ad7d4d7456abcd3ac68e275fed9d448b189709d00cfe5bbbf",
+    "changes": []
+  },
+  "V06": {
+    "sha256": "ceac5687e479247ad7d4d7456abcd3ac68e275fed9d448b189709d00cfe5bbbf",
+    "changes": []
+  },
+  "V53": {
+    "sha256": "ceac5687e479247ad7d4d7456abcd3ac68e275fed9d448b189709d00cfe5bbbf",
+    "changes": []
+  }
+}

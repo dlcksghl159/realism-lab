@@ -95,6 +95,10 @@ Provide both files or neither. All top-level fields above except `seed`, `view` 
 
 Preserve the source profile and compare decoded samples before and after packing. Read both with an independent decoder **and the actual measurement tool**. Verify channel order, alpha, orientation, color information, dimensional metadata and stored hashes. Exercise different row filters and malformed inputs. Use explicit exceptions in readers. Python optimization removes assertions. In a [render comparison](https://github.com/dlcksghl159/realism-lab/tree/main/studies/packing/), the original scoring code could run and corrupt a measurement on a perfectly valid PNG.
 
+### Can taking a sample affect the next picture?
+
+First compare the **same build** with the same input, camera and time. Check a second read of the same bitmap, then a redraw. In Canvas 2D, read from a separate copy. Repeat with a discarded direct `getImageData` on the game surface between captures. Keep the copy schedule identical. In the eventual comparison of builds, match all read counts and timing. If the images diverge only after that extra read, investigate the capture path before editing the art. Also compare endpoints without reading every frame. [One browser changed on the third drawing](https://github.com/dlcksghl159/realism-lab/tree/main/studies/linger/#can-the-test-change-the-next-drawing). Copying helped in that build and missed five differences in another schedule.
+
 ## Two matched pairs
 
 If a reflection, shadow or particle is near the noise floor, compare two pairs. Capture A and B with the same seed, camera, simulation time, exposure and dimensions. Change the seed and repeat the pair. Keep gameplay fixed when varying the render seed. Use the original opaque RGB8 display captures with the same encoding. Inspect overlays for motion before interpreting the comparison.

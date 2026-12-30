@@ -12,6 +12,10 @@ Open the game's `index.html` locally. Play the scene before reading the develope
 | [B · Gullwing Post](B/request.md) · Which mark belongs to the plane? | [E · Moonpost](E/request.md) · Which light should precede a landing? |
 | [C · Calico Shoal](C/request.md) · What stays in the sand? | [F · Lantern Run](F/request.md) · Did the launch turn or did our view change? |
 
+## What changed after 54 attempts?
+
+**All three conditions tied.** Each repaired 12 faulty builds and left six working ones untouched. [Read the results](results.md) or [check every assignment](results.tsv). A second review caught a camera button that changes the score, even in a build that passed every check. [Try the two swaps](../linger/#a-camera-button-changes-the-score). To investigate two faulty builds with identical pictures, [ask for one more instant](../second-look/).
+
 ## The experiment
 
 Each folder contains a working game. Two generated variations give the same report a different cause. We want to know whether a guide helps a second assistant fix the broken versions **and leave the working version alone**.
