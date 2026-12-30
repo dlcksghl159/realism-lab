@@ -10,6 +10,8 @@ CHECKS = (
     "tools/credits.py",
     "tools/readings.py",
     "studies/lookup/check.py",
+    "studies/traces/check.py",
+    "studies/retarget/check.py",
     "studies/adaptation/check.py",
     "studies/unseen/check.py",
     "studies/packing/check.py",

@@ -24,6 +24,17 @@ One transform must own each constraint. A late aim pass moving a weapon after bo
 
 A rectangular grip may allow only a few degrees. A specialist pose can be cheaper and more convincing than giving every actor the same flexible wrist. Measure the permitted range on the actual costume.
 
+## Pass a handle between two characters
+
+Put a stripe on the handle. Ask what the receiving hand must do next. A carry may leave the entire middle clear. A switch may reserve a short region for the thumb. Include the solo approach and departure in each hand’s hold time.
+
+1. At each pose mark every handle position where the palm center can sit, respecting arm reach, joint limits, palm width and the switch. Work in prop space. For a grip that must stay fixed, intersect those sets over the hand’s entire hold. Keep disconnected intervals separate.
+2. While both hands are on the prop, allow at least the two half widths plus the intended gap between centers. For a giver on the left, try the leftmost remaining giver position and rightmost receiver position first. If even those are too close, adjust a shoulder path, change the hold window or animate a deliberate slide.
+3. On a cutout sprite, test positions on the actual socket grid **before** choosing the nearest. Rounding can take a legal center past a reach limit. In 3D, turn the handle into depth. A front view can hide the extra reach.
+4. Import and sample between keys. Track both the stripe under each palm and the gap between glove edges. Repeat with the thickest equipment. Use the [surface check](clearance.md#check-the-actual-movement) when hand shape or other props matter.
+
+In a [signal lamp handoff](https://github.com/dlcksghl159/realism-lab/tree/main/studies/retarget/), 769 poses each admitted two hands. The intervals for fixed grips left them 14.044 mm too close. The reserve, timesteps and glove shapes belong to that fixture. Use your own measurements.
+
 ## Anticipate a turn
 
 [twist.mjs](../scripts/twist.mjs) plans **one** extra spin around socket-local +Z. It has no skeleton, future player inputs or anatomy model. Feed it this sample and a short look ahead in the current clip. It prefers the closest feasible roll to the current goal. It relaxes the turn limit if needed to fit all intervals. Apply only the first result and replan on the next step.

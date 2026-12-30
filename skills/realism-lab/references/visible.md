@@ -11,6 +11,12 @@ A player clicks through a fence. The triangle hits the frame even though the tex
 
 With a ray, compare the intersection against the visible surface. With an ID pass, use integer IDs or exact byte encoding. Avoid blending, colour transforms, antialiasing filters and display postprocessing on IDs. A scaled buffer can lose narrow features. Draw at the required sampling density, or test the cheaper one against a full pass.
 
+## Repeat a pick after its own highlight
+
+Park the pointer over a stripe in a map bridge, a floating card or a cutout button. Capture the target ID and highlight state before and after each redraw. Query the **same position** at least three times. Start both from idle and already highlighted. A shader that replaces an opaque patch with a transparent stripe can make an alpha-based pick alternate indefinitely.
+
+Decide whether the gap belongs to the artwork or to the interaction surface. For paint on a continuous deck, a stable interaction mask can outlive the highlight. For a real opening with a selectable object behind it, keep the hole in the interaction mask. [These two maps](https://github.com/dlcksghl159/realism-lab/tree/main/studies/traces/) look identical when highlighted. Check the parked pointer again with a tilted camera, another control underneath and a changed draw order.
+
 ## Check the mapping with four corners
 
 Put a different known ID in each corner and another behind a cutout at the centre. Record the displayed frame, viewport, input position and returned ID. For a top-left input `p`, a display rectangle starting at `origin` and a buffer of size `N`, use this rule per axis after inverting any presentation transform.

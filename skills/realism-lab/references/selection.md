@@ -95,6 +95,8 @@ A button behind glass is visible. Decoration lets a tap continue. A metal band m
 
 In a [synthetic cabinet](https://github.com/dlcksghl159/realism-lab/tree/main/studies/parallax-search/cabinet.md), saving two records raised correct results from 55.79% to 69.52% and raised activations through a blocker from 17.39% to 27.39% of blocked taps. The calculation gives every delivery order the same weight. Check the actual engine, version and overflow contract before using this diagnosis.
 
+If focus changes the material, [repeat a stationary pick through the redraw](visible.md#repeat-a-pick-after-its-own-highlight). An accurate initial ID can still oscillate on the next two frames.
+
 ## Cycle through every choice
 
 Try this for a targeting reticle, stacked map pins or overlapping text labels. Write down what the player may learn before an inspection. Hold the public scene still and vary one hidden trait. Keep default selection, order of traversal and details after inspection as separate decisions.

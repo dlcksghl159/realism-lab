@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1200 726" width="1200" height="726" role="img" aria-labelledby="title desc">
+  <title id="title">The lamp fits at each instant, but the hands slide</title>
+  <desc id="desc">Three views follow the same moving lamp. The teal giver starts at minus 38 millimetres and moves to minus 68. The rust receiver starts at plus 68 and moves to plus 38. If the gloves stay planted the centers can be at most 75.956 millimetres apart. Their bands would overlap by 8.044 millimetres. The design also calls for 6 millimetres of clear space.</desc>
+  <defs>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <rect width="10" height="10" fill="#ffdb87"/>
+      <path d="M2 0V10" stroke="#492d24" stroke-width="3"/>
+    </pattern>
+    <g id="lamp" stroke="#1c343b" stroke-width="2" stroke-linejoin="round">
+      <rect x="-130" y="-12" width="260" height="24" rx="4" fill="#d8bc81"/>
+      <path d="M-128-7H128" stroke="#ffebbe" stroke-width="4"/>
+      <path d="M-128 8H128" stroke="#ae8050" stroke-width="4"/>
+      <rect x="-142" y="-16" width="12" height="32" rx="3" fill="#53737b"/>
+      <rect x="130" y="-16" width="14" height="32" rx="3" fill="#53737b"/>
+      <path d="M144-15L155-22H161V22H155L144 15Z" fill="#253f46"/>
+      <path d="M161-19Q170 0 161 19Z" fill="#ffcf5a" stroke-width="1"/>
+      <path d="M169-13L175-17M171 0H179M169 13L175 17" stroke="#b76e1f" stroke-width="3"/>
+      <path d="M0-11V12M-70-12V12M70-12V12" stroke="#69553b" stroke-width="2"/>
+    </g>
+    <g id="glove" stroke="#1c343b" stroke-linejoin="round" stroke-width="2">
+      <path d="M-32-68H23L33-40L42-25V17Q40 29 25 29H-29Q-42 29-42 16V-11Q-42-23-33-34Z" fill="currentColor"/>
+      <path d="M-42-9H42M-22-9V26M0-9V26M22-9V26" stroke="#173b42" opacity=".75" fill="none"/>
+      <path d="M30-37Q14-29 5-14Q2-8 10-5Q18-3 32-14L41-20" fill="currentColor"/>
+      <path d="M-33-68H23L27-54H-34Z" fill="#f6edcb"/>
+      <path d="M-28-62H18" stroke="#776a4c" stroke-dasharray="3 4"/>
+    </g>
+    <g id="give" color="#207771">
+      <use xlink:href="#glove"/>
+      <circle cy="-27" r="7" fill="#ffffff"/>
+    </g>
+    <g id="take" color="#b14d2b">
+      <use xlink:href="#glove" transform="scale(-1 1)"/>
+      <path d="M0-36L9-27L0-18L-9-27Z" fill="#ffffff"/>
+    </g>
+  </defs>
+  <rect width="1200" height="726" fill="#fbf7ee"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#173740">
+    <text x="46" y="54" font-size="34" font-weight="700">Follow the lamp through a one-second pass</text>
+    <path d="M46 76H1154" stroke="#c5c8ba" stroke-width="2"/>
+    <g text-anchor="middle" font-size="21" font-weight="600">
+      <text x="210" y="113">Start</text>
+      <text x="600" y="113">Shared hold</text>
+      <text x="990" y="113">Finish</text>
+    </g>
+    <path d="M405 107V288M795 107V288" stroke="#d2d1c5" stroke-width="2"/>
+    <g transform="translate(210 206)">
+      <use xlink:href="#lamp"/>
+      <use xlink:href="#give" x="-37.978"/>
+    </g>
+    <g transform="translate(600 206)">
+      <use xlink:href="#lamp"/>
+      <use xlink:href="#give" x="-68"/>
+      <use xlink:href="#take" x="68"/>
+    </g>
+    <g transform="translate(990 206)">
+      <use xlink:href="#lamp"/>
+      <use xlink:href="#take" x="37.978"/>
+    </g>
+    <g text-anchor="middle" font-size="21" font-weight="600">
+      <text x="210" y="278" fill="#116962">Giver −38 mm</text>
+      <text x="532" y="278" fill="#116962">−68 mm</text>
+      <text x="668" y="278" fill="#a43d20">+68 mm</text>
+      <text x="990" y="278" fill="#a43d20">Receiver +38 mm</text>
+    </g>
+    <rect x="24" y="311" width="1152" height="390" rx="16" fill="#e8ede8"/>
+    <text x="53" y="356" font-size="28" font-weight="700">How far apart could two fixed grips be?</text>
+    <text x="53" y="391" font-size="21">The short bars show where each center can stay for the entire hold.</text>
+    <g stroke-linecap="round" stroke-width="13">
+      <path d="M448.09 442H571.91" stroke="#207771"/>
+      <path d="M628.09 442H751.91" stroke="#b14d2b"/>
+    </g>
+    <g font-size="20" font-weight="600">
+      <text x="422" y="449" text-anchor="end" fill="#116962">Giver</text>
+      <text x="778" y="449" fill="#a43d20">Receiver</text>
+    </g>
+    <path d="M600 414V474" stroke="#8d988e" stroke-dasharray="5 5" stroke-width="2"/>
+    <path d="M80 515H1120" stroke="#cbb383" stroke-width="24"/>
+    <path d="M80 499V531M1120 499V531" stroke="#354c51" stroke-width="5"/>
+    <rect x="280.09" y="479" width="336" height="72" rx="5" fill="#207771"/>
+    <rect x="583.91" y="479" width="336" height="72" rx="5" fill="#b14d2b"/>
+    <rect x="583.91" y="479" width="32.18" height="72" fill="url(#hatch)"/>
+    <path d="M448.09 440V600M751.91 440V600" stroke="#173740" stroke-dasharray="4 5" stroke-width="2"/>
+    <circle cx="448.09" cy="515" r="10" fill="#fff"/>
+    <path d="M751.91 502L764.91 515L751.91 528L738.91 515Z" fill="#fff"/>
+    <g text-anchor="middle" font-size="20" fill="#fff" font-weight="600">
+      <text x="360" y="522">84 mm</text>
+      <text x="839" y="522">84 mm</text>
+    </g>
+    <path d="M448.09 587H522M678 587H751.91M459 581L448.09 587L459 593M741 581L751.91 587L741 593" stroke="#173740" stroke-width="2.5" fill="none"/>
+    <text x="600" y="595" text-anchor="middle" font-size="24" font-weight="700">75.956 mm</text>
+    <rect x="53" y="633" width="24" height="24" rx="2" fill="url(#hatch)"/>
+    <text x="91" y="654" font-size="21">8.044 mm overlap</text>
+    <text x="304" y="654" font-size="21">+</text>
+    <text x="342" y="654" font-size="21">6 mm required gap</text>
+    <text x="570" y="654" font-size="21">=</text>
+    <text x="612" y="655" font-size="24" font-weight="700" fill="#963719">14.044 mm short of a fixed pair</text>
+  </g>
+</svg>

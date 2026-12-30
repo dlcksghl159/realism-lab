@@ -5,6 +5,8 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
 | [How do we choose the next study?](../skills/realism-lab/references/scouting.md) | A decision, an alternative and a control to keep | Use a different search route. Check which decision changed and why. |
+| [Can both hands keep their grip?](retarget/) | A [lamp handoff](retarget/pass.svg), 21 socket grids and 21 imported animation clips | Turn the handle into depth. Give the receiver a thumb switch to use next. |
+| [Does a highlight change the next pick?](traces/) | Twelve pairs of reports and regression scenes with [an original striped bridge](traces/picks.svg) | Keep the pointer still after the artwork changes. Replace the painted stripes with slots. |
 | [Can a label move without moving?](adaptation/) | 2,464 modeled stops, [two return trips](adaptation/return.svg) and a fixed selection | Approach the same item from the opposite direction. Check both ends of the label. |
 | [Did a third key arrive?](unseen/) | Two switch grids, all 352,800 labeled assignments and a [practice card](unseen/practice.md) | Change the proposed fix from replacing one key to offering a second binding. |
 | [Can a lossless image change the result?](packing/) | 70 sheets, a restricted reader, new encoders and two independent decoders | Keep the pixels. Change one predictor and repeat with Python optimization on. |

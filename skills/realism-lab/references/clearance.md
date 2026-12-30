@@ -11,6 +11,8 @@ A glove should hold a lever and miss its guard. A visor should turn past the che
 5. Scrub the first failing interval and refine around it. Try pivot placement, trim, reach, or sequencing one at a time. Rotating a lid after it rises can cost time and headroom. Move the hand or release the grip with the new path. Retest the attachment and the closest alternative obstacle.
 6. Check the exported result after reimport and inside the game. Keep the visual and gameplay clocks consistent. Verify the time the opening becomes traversable, the sound, and any change to cover or visibility.
 
+For two [hands sharing a handle](animation.md#pass-a-handle-between-two-characters), include poses before and after the overlap. A feasible grip at each instant can require one hand to slide across the handle.
+
 ## Sample surfaces in Blender
 
 Use the optional `scripts/clearance.py` from a separate **background** Blender process. Tested in Blender 4.5.11. No Python package installation. Use trusted local assets. The following commands run from the skill folder. Choose your own names and clip range. The asset path loads the importer’s active animation, with 60 frames per second unless you set `--fps`. Confirm the action before drawing conclusions. A single-clip export is convenient.
