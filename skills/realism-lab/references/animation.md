@@ -58,6 +58,12 @@ console.assert(pick.limit === 1)
 - For an exact flip of the shaft the closest spin is ambiguous. The second argument to `closestRoll` supplies a fallback angle. Test sign changes of the quaternion and wrapping near ±π.
 - `twist` is the added turn from the carried orientation, `angle` the local result. Set the per-step limit from the intended rate and simulation interval. The moving shaft can turn the whole hand faster. Record when the returned `limit` increases and inspect the offending transition. A symmetric interval cannot describe two separate comfortable holds. Split those into separate poses.
 
+### The actor arrives before the pose
+
+Request the same turn on the spot, on an accepted teleport and on a refused one. At the first draw between updates and again a few frames later, separate the actor heading, root offset, evaluated chest axis, displayed chest axis and the last writer of the aim target. A correct first frame can hide an old command that steers the next turn.
+
+On an accepted jump, settle the desired aim, place the actor, evaluate the landing pose, then reseed interpolation for the moved hierarchy. Keep unrelated animation state. Retest the remaining turn and the refused jump. In [one Godot 4.8 rig](https://github.com/dlcksghl159/realism-lab/tree/main/studies/landfall/), resetting the parent **before** evaluating the child left the interpolated chest at +72° one quarter of a tick later. Both current transforms read +60°. Evaluating first kept that sample at +60°. Check the order in your engine with [a delayed turn](https://dlcksghl159.github.io/realism-lab/landfall/#source) as a separate control.
+
 ## When the elbow flips
 
 Line up the shoulder, wrist and elbow guide in a debug view. A conventional solve projects the guide into a plane perpendicular to the shoulder–wrist direction. As the guide approaches that line, its projection can change sides in a tiny interval. The wrist can still look correct.

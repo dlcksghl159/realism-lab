@@ -1,0 +1,1982 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf5e7">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+  <link rel="icon" href="data:,">
+  <title>Landfall · Realism Lab</title>
+  <style>
+:root {
+  --paper:#faf6eb;--navy:#103d4e;--faint:#516867;--line:#b8bca9;
+  --blue:#126678;--red:#ac361d;--peach:#ffeecc;
+  color:var(--navy);background:var(--paper);font:100%/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-variant-numeric:tabular-nums
+}
+*{box-sizing:border-box;min-width:0}
+body,figure,h1,h2,p,dl,dd{margin:0}
+body{overflow-wrap:anywhere;background:linear-gradient(#f5ecd6,transparent 32rem)}
+:lang(ko){word-break:keep-all}
+main{width:min(94%,1280px,max(1088px,145svh));margin:auto;container-type:inline-size;padding:.72rem 0 2.6rem}
+header,.mast,.hero,.select,.controls,.compare,.range,.line,.brand,.numbers>div,.reading,.actions,.buttons{
+  display:flex;align-items:center;gap:.65rem;flex-wrap:wrap
+}
+header{justify-content:space-between;border-bottom:1px solid var(--navy);padding:0 0 .47rem}
+.brand{text-transform:uppercase;color:var(--red);font-size:.76rem;font-weight:810;letter-spacing:.195em}
+.brand svg{width:2.45rem}
+button,input,select,summary{font:inherit;cursor:pointer;color:inherit}
+button,select{white-space:normal;overflow-wrap:anywhere}
+button,input,select{margin:0}
+button{border:1px solid var(--navy);border-radius:.24rem;background:transparent;min-height:2.75rem;font-weight:670;padding:.48rem .75rem;line-height:1.2}
+button:hover{background:#e6e9dc}
+button:active{filter:brightness(.91)}
+button:focus-visible,summary:focus-visible,.select:focus-within,input:focus-visible,canvas:focus-visible{
+  outline:3px solid #ba421d;outline-offset:3px
+}
+.select{position:relative;flex-wrap:nowrap;gap:.68rem;line-height:1.22;justify-content:space-between;
+  border:1px solid #7b8a81;border-radius:.23rem;background:var(--paper);
+  min-height:2.75rem;padding:.47rem .72rem;font-weight:590;cursor:pointer
+}
+.select:after{content:'';display:block;border:solid currentColor;border-width:0 2px 2px 0;width:.43rem;height:.43rem;transform:translateY(-.1rem) rotate(45deg);flex:none}
+.select:hover{border-color:var(--blue)}
+.select select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.locale{font-size:.87rem;min-height:2.22rem;background:transparent}
+.hero{margin:.73rem 0 .87rem;gap:.3rem 1.52rem;align-items:center}
+h1{font:normal clamp(2.65rem,5.1cqw,4.38rem)/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
+#subtitle{font-size:1.05rem;max-width:61ch;flex:1 1 21rem;color:#344f5a}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) 19rem;gap:1.3rem}
+.pickers{display:grid;grid-template-columns:1.45fr 1fr .78fr;align-items:end;gap:.5rem .85rem;margin-bottom:.8rem}
+.key,.notes h2{display:block;font-size:.8rem;line-height:1.35;letter-spacing:.014em;font-weight:670;color:var(--faint);margin-bottom:.25rem}
+.compare{align-items:stretch;gap:0}
+.compare button,.actions button{display:flex;align-items:center;justify-content:center;gap:.5rem}
+.compare button{flex:1 1 34%;border-radius:0;border-bottom:0;justify-content:flex-start;text-align:left;gap:.63rem}
+.compare button+button{border-left:0}
+.compare b{border-radius:50%;min-width:1.66rem;min-height:1.66rem;
+  display:grid;place-items:center;font-size:.91rem;align-self:center;flex:none
+}
+button#a b{background:var(--red);color:white}
+button#b b{background:var(--blue);color:white}
+button#a[aria-pressed=true]{background:var(--red);border-color:var(--red);color:white}
+button#b[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+button#a[aria-pressed=true] b{background:var(--paper);color:var(--red)}
+button#b[aria-pressed=true] b{background:var(--paper);color:var(--blue)}
+#art{display:block;width:100%;height:auto;outline-offset:0}
+.controls{justify-content:space-between;margin-top:.72rem}
+.actions,.buttons,.range{gap:.41rem}
+.actions button{min-width:2.75rem;padding:.43rem .53rem}
+.actions svg{width:1.19rem;stroke:currentColor;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:2.1;flex:none}
+#play{background:var(--navy);color:white;padding-inline:.97rem}
+#play svg{fill:currentColor;stroke:none}
+#play:hover{background:var(--blue)}
+.buttons button{font-size:.88rem}
+.range{flex:1 1 13rem}
+#progress{accent-color:var(--red);flex:1 1 5rem;min-height:2.68rem;width:100%}
+#tick{font-weight:740;white-space:nowrap;text-align:right;min-width:4.4rem;font-size:.93rem}
+aside{padding:1rem 0 0 1.18rem;border-left:1px solid var(--line);background:transparent}
+aside h2{font-size:.94rem;line-height:1.2;font-weight:690}
+.reading{gap:.24rem .83rem;justify-content:space-between;align-items:baseline;margin:.2rem 0}
+#yaw{font:normal 2.9rem/1.2 Georgia,serif;letter-spacing:-.04em}
+#yaw[data-side="0"]{color:var(--red)}
+#yaw[data-side="1"]{color:var(--blue)}
+#chart{display:block;width:100%;height:auto;color:var(--navy)}
+.grid{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}
+.graph{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.4}
+#curveA{stroke:var(--red);stroke-dasharray:4 5}
+#curveB{stroke:var(--blue)}
+#cross{stroke:var(--navy);stroke-width:1.15}
+.line{justify-content:space-between;color:var(--faint);font-size:.76rem;font-weight:630}
+.line span:first-child{color:var(--red)}
+.line span:last-child{color:var(--blue)}
+.numbers{margin-top:.66rem;font-size:.91rem}
+.numbers>div{align-items:baseline;justify-content:space-between;gap:.15rem .75rem;border-bottom:1px solid #d6d6c9;padding:.26rem 0}
+.numbers dt{color:#476069}
+.numbers dd{font-weight:710}
+.numbers>div:first-child,.numbers>div:nth-child(5){border-bottom:1px solid var(--navy)}
+.numbers>div:first-child dt,.numbers>div:nth-child(5) dt{color:var(--navy);font-weight:690}
+.notes{display:grid;grid-template-columns:minmax(0,1fr) 19rem;gap:.82rem 1.3rem;
+  border-top:2px solid var(--navy);margin-top:1rem;padding:1rem 0
+}
+.notes p{max-width:80ch}
+.notes h2{color:var(--red)}
+#story{font-size:1.06rem}
+summary{width:fit-content;font-size:.98rem;font-weight:710;color:var(--blue)}
+details p{margin-top:.68rem;color:var(--faint);font-size:.94rem}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@container (max-width:67rem) {
+  .scene,.notes{grid-template-columns:minmax(0,1fr) 16rem;gap:.85rem}
+  .controls{display:grid;grid-template-columns:1fr auto}
+  .range{grid-row:1;grid-column:1/-1}
+  aside{padding:.5rem 0 0 .8rem}
+  .numbers>div{padding:.2rem 0}
+}
+@container (max-width:54rem) {
+  .scene,.notes{display:block}
+  aside{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.25rem;margin-top:1rem;border-left:0;border-top:1px solid var(--navy);padding:.68rem 0 0}
+  .numbers{margin-top:0}
+  details{margin-top:.85rem}
+}
+@container (max-width:39rem) {
+  .pickers{grid-template-columns:1.1fr 1fr;gap:.45rem .6rem}
+  .pickers label:first-child{grid-column:1/-1}
+  .controls{display:flex;gap:.41rem}
+  .range{order:-1;flex-basis:100%}
+  .actions,.buttons{justify-content:space-between;flex:1 1 auto}
+  #play,.buttons button{flex:1}
+  .hero{margin:.64rem 0 .68rem}
+  h1{font-size:2.33rem}
+  #subtitle{font-size:.94rem}
+  .compare button{padding:.38rem .5rem;gap:.37rem;font-size:.92rem}
+  aside{display:block}
+  .numbers{margin:.65rem 0 0}
+  #chart{max-height:9rem}
+  .notes{margin-top:.81rem}
+}
+@container (max-width:24rem) {
+  .buttons{flex-basis:100%}
+  .select{padding:.49rem}
+  .compare button{align-items:flex-start;flex-direction:column}
+  .compare button b{align-self:flex-start}
+}
+@container (max-width:16rem) {
+  .pickers{grid-template-columns:1fr}
+  .compare button{flex-basis:100%;flex-direction:row;align-items:center}
+  .compare button b{align-self:center}
+  .compare button+button{border-left:1px solid var(--navy)}
+  .actions,.buttons{display:grid;width:100%;grid-template-columns:1fr 1fr}
+  .buttons button,#play,#tick,#progress{grid-column:1/-1}
+  #play{grid-row:1}
+  .range{display:grid}
+  #tick{text-align:left}
+}
+@media(forced-colors:active){
+  .compare button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-4px}
+}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><svg viewBox="0 0 55 30" aria-hidden="true">
+      <path fill="currentColor" d="M1 15l16-2L11 1l15 8 9-7 5 6 14 2-14 2-8 12-14 5 5-8L7 23l9-5Z"/>
+      <circle cx="35.5" cy="8" r="1.7" fill="#ffedcc"/>
+    </svg>Realism Lab</div>
+    <label class="select locale">
+      <span id="languageText" aria-hidden="true"></span>
+      <select id="language" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+        <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+        <option value="es" lang="es">Español</option>
+        <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </header>
+  <div class="hero">
+    <h1 id="title">Landfall</h1>
+    <p id="subtitle"></p>
+  </div>
+  <noscript>This offline study needs JavaScript.</noscript>
+  <div class="pickers">
+    <label><span class="key" id="sceneKey"></span>
+      <span class="select"><span id="sceneText" aria-hidden="true"></span><select id="scene" aria-labelledby="sceneKey"></select></span>
+    </label>
+    <label><span class="key" id="cameraKey"></span>
+      <span class="select"><span id="cameraText" aria-hidden="true"></span><select id="camera" aria-labelledby="cameraKey"></select></span>
+    </label>
+    <label><span class="key" id="fractionKey"></span>
+      <span class="select"><span id="fractionText" aria-hidden="true"></span><select id="fraction" aria-labelledby="fractionKey"></select></span>
+    </label>
+  </div>
+  <div class="scene">
+    <figure>
+      <div class="compare" role="group" id="pick">
+        <button id="a" type="button" aria-pressed="true"><b>A</b><span id="one"></span></button>
+        <button id="b" type="button" aria-pressed="false"><b>B</b><span id="two"></span></button>
+      </div>
+      <canvas id="art" role="img" width="1664" height="908" tabindex="0" aria-describedby="description"></canvas>
+      <figcaption>
+        <div class="controls">
+          <div class="actions">
+            <button id="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14m14-14-9 7 9 7Z"/></svg></button>
+            <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="symbol" d="M5 4l14 8-14 8Z"/></svg><span id="playText"></span></button>
+            <button id="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l9 7-9 7Z"/></svg></button>
+          </div>
+          <div class="range"><input type="range" id="progress" min="-1" max="24" value="0" step="1"><span id="tick"></span></div>
+          <div class="buttons">
+            <button type="button" id="before"></button>
+            <button type="button" id="zero"></button>
+          </div>
+        </div>
+        <span id="description" class="sr"></span>
+      </figcaption>
+    </figure>
+    <aside>
+      <div>
+        <h2 id="chartKey"></h2>
+        <div class="reading"><span id="yaw" data-side="0"></span><span id="selected"></span></div>
+        <div class="line" aria-hidden="true"><span>A ···</span><span>180°</span><span>B ━</span></div>
+        <svg id="chart" viewBox="0 0 282 119" aria-hidden="true">
+          <path class="grid" d="M5 5H277M5 51H277M5 97H277M73 5V97M141 5V97M209 5V97"/>
+          <path class="graph" id="curveB"/>
+          <path class="graph" id="curveA"/>
+          <path id="cross"/>
+          <circle id="spot" r="4.8" stroke="#fff6e1" stroke-width="1.6"/>
+          <g font-size="11" fill="currentColor"><text x="3" y="114">0</text>
+            <text x="141" y="114" text-anchor="middle">12</text>
+            <text x="279" y="114" text-anchor="end">24</text>
+          </g>
+        </svg>
+      </div>
+      <dl class="numbers" id="facts"></dl>
+    </aside>
+  </div>
+  <section class="notes">
+    <div><h2 id="storyKey"></h2><p id="story"></p></div>
+    <details><summary id="how"></summary><p id="read"></p><p id="keys"></p></details>
+  </section>
+  <div class="sr" role="status" id="announce"></div>
+</main>
+
+<script type="application/json" id="words">
+{
+  "en": {
+    "head": [
+      "Landfall",
+      "A clockwork kingfisher jumps between two piers. Does it face the signal on the first frame?",
+      "Language",
+      "Shot",
+      "Camera",
+      "Between updates",
+      "Facing error",
+      "What to watch",
+      "Reading the shot"
+    ],
+    "scenes": [
+      "The first frame",
+      "The old turn comes back",
+      "Between two piers",
+      "Bypass the matcher",
+      "Let the offset fade",
+      "A normal pivot",
+      "A refused jump",
+      "Crossing 180°",
+      "An old aim command",
+      "Leaving mid-turn",
+      "Keep the letter raised",
+      "Two layers of history"
+    ],
+    "views": [
+      "Quay",
+      "Overhead",
+      "Reverse"
+    ],
+    "modes": [
+      "Keep the offset",
+      "Reset on arrival",
+      "Use the prior heading",
+      "Keep the last frame",
+      "Bypass search",
+      "Bypass and cut",
+      "Gradual release",
+      "Reset too early",
+      "Subtract angles",
+      "Update aim too",
+      "Carry the old pose",
+      "Clear everything",
+      "Keep all history"
+    ],
+    "buttons": [
+      "Choose a version",
+      "Previous frame",
+      "Play",
+      "Pause",
+      "Next frame",
+      "Before",
+      "Frame 0",
+      "Frame",
+      "None"
+    ],
+    "data": [
+      "Target",
+      "Actor",
+      "Root with offset",
+      "Animated body",
+      "Displayed body",
+      "Distance to pier",
+      "Wing angle",
+      "Stable from frame"
+    ],
+    "art": "A blue and orange mechanical kingfisher with a letter on its left wing, two brass piers and a signal lamp.",
+    "status": "Frame {t}. {m}. Target {g}. Shown {b}. Error {e}. Distance {p}. Wing {w}.",
+    "notes": [
+      "The actor faces the signal. In A, the root offset turns the body back the other way. Switch to B at frame 0. The bird turns with the actor.",
+      "Both land facing the signal. Advance to frame 13. In A, the pose search read the old direction and chose a turn. The breast twists after arrival.",
+      "In A, the new pose is correct but the picture still mixes in the last frame. Try 100% between updates. The difference disappears at that instant.",
+      "Both skip the search and the offset. A still draws part of the last frame. B also starts a new pair of display samples at the destination.",
+      "In A, the angle left in the mount halves every six updates. B clears it immediately. Check the last frame as well as the first.",
+      "Stay on the first pier. The actor turns at once. A treats a large change as a jump. B lets the bird finish its ordinary pivot.",
+      "The jump is refused on frame 8. Compare frames 7 and 8. In A, the request alone interrupts the pivot. B waits for confirmation.",
+      "The command changes from +170° to −170°. A travels 340° the long way. B takes the 20° turn. Watch from overhead.",
+      "Both land correctly. On the next update, an old aim command turns A away. B also updates the owner of that command.",
+      "The bird leaves during a pivot. A carries the unfinished turn to the new pier. B starts facing out to sea and keeps the wing raised.",
+      "Both face out to sea. A also clears the raised wing pose. In B the rolled letter stays up. Try the reverse view.",
+      "Both keep the old root offset. Only A mixes in the old position. Compare the distance to the pier and the facing error separately."
+    ],
+    "help": [
+      "The red stud on the active pier marks the target. Angles are world headings. The graph shows the bird’s facing error on screen from frame 0 to 24. Stable means within 1° and 1 cm through the last frame. This is a drawing rule.",
+      "Each step is 1/60 s. Playback is slowed. The percentage blends the previous and current poses for display. Focus the picture and use A, B or the left and right arrows."
+    ]
+  },
+  "ko": {
+    "head": [
+      "첫 착지",
+      "태엽 물총새가 두 부두 사이를 순간이동합니다. 도착한 첫 프레임부터 신호등을 바라볼까요?",
+      "언어",
+      "장면",
+      "시점",
+      "두 갱신 사이의 시점",
+      "방향 오차",
+      "살펴볼 점",
+      "보는 법"
+    ],
+    "scenes": [
+      "도착한 첫 프레임",
+      "뒤늦게 시작되는 회전",
+      "두 부두 사이",
+      "모션 매칭 끄기",
+      "오프셋을 서서히 없애기",
+      "평소처럼 제자리 돌기",
+      "거절된 순간이동",
+      "180°를 넘을 때",
+      "이전 조준 방향",
+      "회전 도중 출발",
+      "편지를 들어 올린 채로",
+      "과거 정보 두 가지"
+    ],
+    "views": [
+      "부두에서",
+      "위에서",
+      "뒤에서"
+    ],
+    "modes": [
+      "오프셋 유지",
+      "도착할 때 초기화",
+      "이전 방향으로 검색",
+      "이전 프레임 유지",
+      "검색 끄기",
+      "첫 보간도 끊기",
+      "서서히 해제",
+      "너무 이른 초기화",
+      "각도를 그대로 빼기",
+      "조준 방향도 갱신",
+      "이전 자세 옮기기",
+      "모두 초기화",
+      "모든 기록 유지"
+    ],
+    "buttons": [
+      "비교할 방식 선택",
+      "이전 프레임",
+      "재생",
+      "일시 정지",
+      "다음 프레임",
+      "출발 전",
+      "0 프레임",
+      "프레임",
+      "없음"
+    ],
+    "data": [
+      "목표 방향",
+      "액터",
+      "오프셋을 적용한 루트",
+      "애니메이션 속 몸통",
+      "화면 속 몸통",
+      "부두까지 거리",
+      "날개 각도",
+      "안정되는 프레임"
+    ],
+    "art": "주황빛 배와 푸른 등을 지닌 기계 물총새가 왼쪽 날개에 편지를 달고 있습니다. 바다에 황동 부두 두 곳과 신호등이 보입니다.",
+    "status": "{t} 프레임. {m}. 목표 {g}. 화면 속 방향 {b}. 오차 {e}. 거리 {p}. 날개 각도 {w}.",
+    "notes": [
+      "액터는 신호등 쪽을 봅니다. A에서는 루트 오프셋이 몸통을 반대로 돌립니다. 0 프레임에서 B로 바꾸면 액터와 몸통이 함께 돕니다.",
+      "둘 다 신호등을 바라보며 도착합니다. 13 프레임으로 가 보세요. A에서는 이전 방향을 바탕으로 회전 동작을 골라서 도착한 뒤에 몸통이 돌아갑니다.",
+      "A의 새 자세는 맞지만 화면에는 이전 프레임이 섞입니다. 두 갱신 사이의 시점을 100%로 바꾸면 그 순간에는 차이가 사라집니다.",
+      "둘 다 검색과 오프셋을 건너뜁니다. A에서는 이전 프레임이 섞입니다. B는 보간할 두 자세도 도착 지점에서 새로 시작합니다.",
+      "A에서는 루트에 남은 각도가 갱신할 때마다 줄어 여섯 번에 절반이 됩니다. B는 즉시 없앱니다. 마지막 프레임도 살펴보세요.",
+      "첫 부두에 그대로 있습니다. 액터는 바로 돕니다. A는 큰 방향 변화를 순간이동으로 처리합니다. B는 평소처럼 제자리 돌기를 마칩니다.",
+      "8 프레임에서 순간이동이 거절됩니다. 7과 8 프레임을 비교하세요. A는 요청만으로 회전 동작을 끊습니다. B는 승인을 기다립니다.",
+      "목표가 +170°에서 −170°로 바뀝니다. A는 먼 쪽으로 340°를 돌고 B는 가까운 쪽으로 20°를 돕니다. 위에서 살펴보세요.",
+      "둘 다 올바른 방향으로 도착합니다. 다음 갱신 때 이전 조준 명령이 A를 다시 돌립니다. B는 그 명령을 내리는 쪽의 방향도 바꿉니다.",
+      "회전 도중에 출발합니다. A는 남은 회전까지 새 부두로 옮깁니다. B는 날개를 든 채 처음부터 바다를 향합니다.",
+      "둘 다 바다를 봅니다. A는 날개를 든 자세까지 초기화합니다. B에서는 편지를 올린 채로 있습니다. 뒤에서 살펴보세요.",
+      "둘 다 이전 루트 오프셋을 유지합니다. A만 이전 위치까지 섞습니다. 부두까지 거리와 방향 오차를 따로 비교하세요."
+    ],
+    "help": [
+      "부두의 빨간 장식이 목표 방향을 표시합니다. 각도는 월드 좌표계 기준입니다. 그래프는 0에서 24 프레임까지 화면에 보이는 몸통의 방향 오차를 나타냅니다. 마지막까지 오차가 1°와 1 cm 이내일 때 안정된 것으로 정했습니다.",
+      "한 칸은 1/60초입니다. 재생 속도를 늦췄습니다. 백분율은 이전 자세와 현재 자세를 섞는 비율입니다. 그림에 초점을 두고 A, B 또는 좌우 방향키를 누르세요."
+    ]
+  },
+  "ja": {
+    "head": [
+      "岸辺の使者",
+      "ぜんまい仕掛けのカワセミが桟橋の間を瞬間移動します。到着した瞬間から灯りを向いているでしょうか。",
+      "言語",
+      "場面",
+      "視点",
+      "更新間の割合",
+      "向きの誤差",
+      "見どころ",
+      "読み方"
+    ],
+    "scenes": [
+      "到着の最初のフレーム",
+      "遅れて回り始める",
+      "二つの桟橋の間",
+      "モーションマッチングを切る",
+      "オフセットを徐々に解く",
+      "普通の方向転換",
+      "拒否された瞬間移動",
+      "180°をまたぐ",
+      "前の照準指示",
+      "旋回の途中で出発",
+      "手紙を持ち上げたまま",
+      "二種類の履歴"
+    ],
+    "views": [
+      "岸から",
+      "真上から",
+      "背後から"
+    ],
+    "modes": [
+      "オフセットを残す",
+      "到着時にリセット",
+      "前の向きで検索",
+      "前のフレームを残す",
+      "検索を切る",
+      "初回の補間も切る",
+      "徐々に解除",
+      "早すぎるリセット",
+      "角度をそのまま引く",
+      "照準も更新",
+      "前の姿勢を移す",
+      "すべてリセット",
+      "履歴をすべて残す"
+    ],
+    "buttons": [
+      "表示する方式を選択",
+      "前のフレーム",
+      "再生",
+      "一時停止",
+      "次のフレーム",
+      "出発前",
+      "フレーム0",
+      "フレーム",
+      "なし"
+    ],
+    "data": [
+      "目標",
+      "アクター",
+      "補正後のルート",
+      "動作中の胴体",
+      "画面上の胴体",
+      "桟橋までの距離",
+      "翼の角度",
+      "安定するフレーム"
+    ],
+    "art": "左の翼に手紙を付けた青とオレンジの機械仕掛けのカワセミ。真鍮の桟橋が二つあり、合図の灯りがともっています。",
+    "status": "フレーム{t}。{m}。目標{g}。画面上の向き{b}。誤差{e}。距離{p}。翼の角度{w}。",
+    "notes": [
+      "アクターは灯りを向いています。Aではルートのオフセットが胴体を反対に回します。フレーム0でBに替えると、鳥がアクターと一緒に回ります。",
+      "どちらも灯りを向いて到着します。フレーム13まで進めてください。Aは前の向きから旋回動作を選ぶため、到着後に胴体が回ります。",
+      "Aの新しい姿勢は正しくても、画面には前のフレームが混ざります。更新間の割合を100%にすると、その瞬間の差がなくなります。",
+      "両方とも検索とオフセットを省きます。Aの画面には前のフレームが混ざります。Bは補間に使う二つの姿勢も到着地点から始めます。",
+      "Aではルートに残った角度が更新6回ごとに半分になります。Bはすぐに消します。最終フレームも確認してください。",
+      "最初の桟橋にとどまります。アクターはすぐに回ります。Aは大きな角度変化を瞬間移動と扱い、Bは普通の旋回を最後まで続けます。",
+      "フレーム8で瞬間移動を拒否します。7と8を比べてください。Aは要求だけで旋回を中断します。Bは確定を待ちます。",
+      "目標が+170°から−170°に変わります。Aは遠回りして340°、Bは近い向きに20°回ります。上から見てください。",
+      "両方とも正しく到着します。次の更新で以前の照準指示がAの向きを戻します。Bは指示を出す側の向きも更新します。",
+      "旋回中に出発します。Aは残った旋回も次の桟橋に移します。Bは翼を上げたまま最初から海を向きます。",
+      "両方とも海を向きます。Aは上げた翼の姿勢も戻します。Bでは手紙を上げたままです。背後から見てください。",
+      "両方とも前のルートのオフセットを残します。Aだけが前の位置も混ぜます。桟橋までの距離と向きの誤差を別々に比べてください。"
+    ],
+    "help": [
+      "桟橋の赤い鋲が目標の向きを示します。角度はワールド座標基準です。グラフはフレーム0から24までの画面上の胴体の向きの誤差です。最後まで誤差が1°と1 cm以内なら安定とする作画上の基準です。",
+      "1ステップは1/60秒です。再生はスローです。割合は前と現在の姿勢を混ぜる比率です。絵にフォーカスしてA、B、左右の矢印キーを使えます。"
+    ]
+  },
+  "zh-Hans": {
+    "head": [
+      "信使靠岸",
+      "发条翠鸟在两座码头间瞬移。落地第一帧，它就朝向信号灯吗？",
+      "语言",
+      "场景",
+      "视角",
+      "两次更新之间",
+      "朝向误差",
+      "观察要点",
+      "读图方法"
+    ],
+    "scenes": [
+      "到达的第一帧",
+      "迟来的转身",
+      "两座码头之间",
+      "绕过动作匹配",
+      "逐渐消除偏移",
+      "普通的原地转身",
+      "被拒绝的瞬移",
+      "越过 180°",
+      "旧的瞄准指令",
+      "转身途中出发",
+      "保持信件抬起",
+      "两层历史记录"
+    ],
+    "views": [
+      "岸边",
+      "俯视",
+      "背面"
+    ],
+    "modes": [
+      "保留偏移",
+      "到达时重置",
+      "按先前朝向搜索",
+      "保留上一帧",
+      "绕过搜索",
+      "同时切断首帧插值",
+      "逐渐消除",
+      "过早重置",
+      "角度直接相减",
+      "同时更新瞄准方向",
+      "搬移原来的姿势",
+      "全部清除",
+      "保留全部记录"
+    ],
+    "buttons": [
+      "选择显示方式",
+      "上一帧",
+      "播放",
+      "暂停",
+      "下一帧",
+      "出发前",
+      "第 0 帧",
+      "帧",
+      "无"
+    ],
+    "data": [
+      "目标方向",
+      "角色对象",
+      "偏移后的根骨骼",
+      "动画中的躯干",
+      "画面中的躯干",
+      "距码头中心",
+      "翅膀角度",
+      "开始稳定的帧"
+    ],
+    "art": "一只蓝背橙腹的机械翠鸟，左翼带着一封信。海上有两座黄铜码头和一盏信号灯。",
+    "status": "第 {t} 帧。{m}。目标 {g}。画面朝向 {b}。误差 {e}。距离 {p}。翅膀角度 {w}。",
+    "notes": [
+      "角色对象朝向信号灯。A 的根骨骼偏移把身体转回原来的方向。在第 0 帧切换到 B，鸟就随角色对象一起转身了。",
+      "两者到达时都朝向信号灯。前进到第 13 帧。A 按旧朝向搜到了转身动作，因此到达后身体又转动了。",
+      "A 的新姿势正确，但画面仍混有上一帧。把两次更新之间的比例调到 100%，这一刻的差别就消失了。",
+      "两者都绕过了搜索和偏移。A 画面仍混入上一帧。B 用于插值的两个姿势都从目的地开始。",
+      "A 的根骨骼每更新六次，残留角度减半。B 立即清除。看完第一帧，也看看最后一帧。",
+      "翠鸟留在第一个码头。角色对象立即转身。A 把大幅转向当成瞬移。B 让鸟正常完成转身。",
+      "瞬移请求在第 8 帧被拒绝。比较第 7、8 帧。A 在请求时就打断转身，B 等待确认。",
+      "目标从 +170° 变为 −170°。A 绕远路转 340°，B 走近路转 20°。换成俯视看看。",
+      "两者都正确到达。下一次更新时，旧的瞄准指令又让 A 转了回去。B 还更新了发出指令的一方。",
+      "翠鸟在转身途中出发。A 把未完成的转身也搬到新码头。B 从一开始就面朝大海，翅膀仍然抬起。",
+      "两者都朝向大海。A 还清除了抬起翅膀的姿势。B 的信件仍举着。试试背面视角。",
+      "两者都保留旧的根骨骼偏移。只有 A 还混入了旧位置。分别比较到码头的距离和朝向误差。"
+    ],
+    "help": [
+      "码头上的红钉标出目标朝向。角度以世界坐标为准。图表显示第 0 到 24 帧屏幕中躯干的朝向误差。本例规定，误差保持在 1° 和 1 cm 内直到最后一帧才算稳定。",
+      "每步为 1/60 秒，播放时放慢。百分比表示前后两个姿势的混合比例。让画面获得焦点后，可按 A、B 或左右方向键。"
+    ]
+  },
+  "zh-Hant": {
+    "head": [
+      "信使靠岸",
+      "發條翠鳥在兩座碼頭間瞬間移動。剛抵達的第一格，牠就朝向信號燈嗎？",
+      "語言",
+      "場景",
+      "視角",
+      "兩次更新之間",
+      "朝向誤差",
+      "觀察重點",
+      "讀圖方式"
+    ],
+    "scenes": [
+      "抵達的第一格",
+      "遲來的轉身",
+      "兩座碼頭之間",
+      "略過動作比對",
+      "逐漸消除偏移",
+      "一般的原地轉身",
+      "遭拒的瞬間移動",
+      "跨過 180°",
+      "舊的瞄準指令",
+      "轉身途中出發",
+      "保持信件舉起",
+      "兩層歷史紀錄"
+    ],
+    "views": [
+      "岸邊",
+      "俯視",
+      "背面"
+    ],
+    "modes": [
+      "保留偏移",
+      "抵達時重設",
+      "按先前朝向搜尋",
+      "保留上一格",
+      "略過搜尋",
+      "一併切斷首格插值",
+      "逐漸消除",
+      "過早重設",
+      "角度直接相減",
+      "也更新瞄準方向",
+      "搬移原來的姿勢",
+      "全部清除",
+      "保留全部紀錄"
+    ],
+    "buttons": [
+      "選擇顯示方式",
+      "上一格",
+      "播放",
+      "暫停",
+      "下一格",
+      "出發前",
+      "第 0 格",
+      "影格",
+      "無"
+    ],
+    "data": [
+      "目標方向",
+      "角色物件",
+      "偏移後的根骨骼",
+      "動畫中的軀幹",
+      "畫面中的軀幹",
+      "距碼頭中心",
+      "翅膀角度",
+      "開始穩定的影格"
+    ],
+    "art": "一隻藍背橙腹的機械翠鳥，左翼帶著一封信。海上有兩座黃銅碼頭和一盞信號燈。",
+    "status": "第 {t} 格。{m}。目標 {g}。畫面朝向 {b}。誤差 {e}。距離 {p}。翅膀角度 {w}。",
+    "notes": [
+      "角色物件朝向信號燈。A 的根骨骼偏移把身體轉回原本的方向。在第 0 格切換到 B，鳥就隨著角色物件一起轉身。",
+      "兩者抵達時都朝向信號燈。前進到第 13 格。A 按舊朝向搜尋到轉身動作，因此抵達後身體又轉動了。",
+      "A 的新姿勢正確，但畫面仍混有上一格。把兩次更新之間的比例調到 100%，這一刻的差別就消失了。",
+      "兩者都略過搜尋和偏移。A 的畫面仍混入上一格。B 用於插值的兩個姿勢都從目的地開始。",
+      "A 的根骨骼每更新六次，殘留角度減半。B 立即清除。看完第一格，也看看最後一格。",
+      "翠鳥留在第一座碼頭。角色物件立即轉身。A 把大幅轉向當成瞬間移動。B 讓鳥正常完成轉身。",
+      "移動請求在第 8 格遭拒。比較第 7、8 格。A 在請求時就打斷轉身，B 等待確認。",
+      "目標從 +170° 改為 −170°。A 繞遠路轉 340°，B 走近路轉 20°。改用俯視看看。",
+      "兩者都正確抵達。下一次更新時，舊的瞄準指令又讓 A 轉了回去。B 還更新了發出指令的一方。",
+      "翠鳥在轉身途中出發。A 把尚未完成的轉身也搬到新碼頭。B 從一開始就面朝大海，翅膀依然抬起。",
+      "兩者都朝向大海。A 還清除了抬起翅膀的姿勢。B 的信件仍舉著。試試背面視角。",
+      "兩者都保留舊的根骨骼偏移。只有 A 還混入了舊位置。分別比較到碼頭的距離和朝向誤差。"
+    ],
+    "help": [
+      "碼頭上的紅釘標出目標朝向。角度以世界座標為準。圖表顯示第 0 到 24 格畫面中軀幹的朝向誤差。本例規定，誤差保持在 1° 和 1 cm 內直到最後一格才算穩定。",
+      "每步為 1/60 秒，播放時放慢。百分比表示前後兩個姿勢的混合比例。讓畫面取得焦點後，可按 A、B 或左右方向鍵。"
+    ]
+  },
+  "es": {
+    "head": [
+      "Al llegar",
+      "Un martín pescador de cuerda salta de un muelle a otro. ¿Mira hacia la señal desde el primer fotograma?",
+      "Idioma",
+      "Escena",
+      "Cámara",
+      "Entre actualizaciones",
+      "Error de orientación",
+      "En qué fijarse",
+      "Cómo leer la escena"
+    ],
+    "scenes": [
+      "El primer fotograma",
+      "El giro vuelve más tarde",
+      "Entre dos muelles",
+      "Sin búsqueda de poses",
+      "Reducir el desfase poco a poco",
+      "Giro normal",
+      "Salto rechazado",
+      "Al cruzar los 180°",
+      "Una orden de apuntado anterior",
+      "Partir en pleno giro",
+      "Mantener la carta en alto",
+      "Dos capas de historial"
+    ],
+    "views": [
+      "Desde el muelle",
+      "Desde arriba",
+      "Desde atrás"
+    ],
+    "modes": [
+      "Conservar el desfase",
+      "Reiniciar al llegar",
+      "Usar la orientación anterior",
+      "Conservar la imagen anterior",
+      "Omitir la búsqueda",
+      "Omitirla y cortar",
+      "Liberar poco a poco",
+      "Reiniciar antes de tiempo",
+      "Restar ángulos",
+      "Ajustar también la mira",
+      "Trasladar la pose",
+      "Borrar todo",
+      "Conservar el historial"
+    ],
+    "buttons": [
+      "Elegir versión",
+      "Fotograma anterior",
+      "Reproducir",
+      "Pausar",
+      "Fotograma siguiente",
+      "Antes",
+      "Fotograma 0",
+      "Fotograma",
+      "Ninguno"
+    ],
+    "data": [
+      "Objetivo",
+      "Actor",
+      "Raíz con desfase",
+      "Cuerpo animado",
+      "Cuerpo en pantalla",
+      "Distancia al muelle",
+      "Ángulo del ala",
+      "Estable desde el fotograma"
+    ],
+    "art": "Un martín pescador mecánico azul y naranja lleva una carta en el ala izquierda. Hay dos muelles de latón y una luz de señalización.",
+    "status": "Fotograma {t}. {m}. Objetivo {g}. En pantalla {b}. Error {e}. Distancia {p}. Ala {w}.",
+    "notes": [
+      "El actor mira hacia la señal. En A, el desfase de la raíz gira el cuerpo en sentido contrario. Cambia a B en el fotograma 0. El ave gira con el actor.",
+      "Ambos llegan mirando hacia la señal. Avanza al fotograma 13. En A, la búsqueda usó la orientación anterior y eligió un giro. El cuerpo gira tras llegar.",
+      "La nueva pose de A es correcta, pero la imagen aún incorpora parte del fotograma anterior. Prueba el 100 % entre actualizaciones. La diferencia desaparece en ese instante.",
+      "Ambos omiten la búsqueda y el desfase. A aún muestra parte de la imagen anterior. En B, las dos poses que se interpolan ya están en el destino.",
+      "En A, el ángulo residual de la raíz se reduce a la mitad cada seis actualizaciones. B lo elimina al instante. Mira también el último fotograma.",
+      "El ave sigue en el primer muelle. El actor gira al instante. A interpreta un cambio grande como un salto. B deja que el ave termine su giro normal.",
+      "El salto se rechaza en el fotograma 8. Compara el 7 y el 8. En A basta la solicitud para interrumpir el giro. B espera la confirmación.",
+      "La orden pasa de +170° a −170°. A da un rodeo de 340°. B gira solo 20°. Mira desde arriba.",
+      "Ambos llegan bien. En la siguiente actualización, una orden anterior de apuntado vuelve a girar a A. B también ajusta el origen de esa orden.",
+      "El ave parte en pleno giro. A traslada el giro inacabado al nuevo muelle. B mira hacia el mar desde el primer instante y mantiene el ala levantada.",
+      "Ambos miran al mar. A también borra la pose del ala levantada. En B la carta sigue en alto. Prueba la vista trasera.",
+      "Ambos conservan el desfase anterior de la raíz. Solo A mezcla también la posición anterior. Compara por separado la distancia al muelle y el error de orientación."
+    ],
+    "help": [
+      "El remache rojo del muelle activo marca la dirección deseada. Los ángulos usan coordenadas del mundo. El gráfico muestra el error del cuerpo en pantalla del fotograma 0 al 24. Consideramos estable el resultado si el error se mantiene dentro de 1° y 1 cm hasta el final.",
+      "Cada paso dura 1/60 s. La reproducción es lenta. El porcentaje mezcla la pose anterior y la actual. Con el foco en la imagen, usa A, B o las flechas izquierda y derecha."
+    ]
+  },
+  "pt-BR": {
+    "head": [
+      "Ao chegar",
+      "Um martim-pescador de corda salta de um píer para o outro. Ele olha para o sinal desde o primeiro quadro?",
+      "Idioma",
+      "Cena",
+      "Câmera",
+      "Entre atualizações",
+      "Erro de direção",
+      "O que observar",
+      "Como ler a cena"
+    ],
+    "scenes": [
+      "O primeiro quadro",
+      "O giro volta mais tarde",
+      "Entre dois píeres",
+      "Sem busca de poses",
+      "Reduzir o desvio aos poucos",
+      "Giro normal",
+      "Salto recusado",
+      "Ao cruzar 180°",
+      "Um comando antigo de mira",
+      "Partir no meio do giro",
+      "Manter a carta no alto",
+      "Duas camadas de histórico"
+    ],
+    "views": [
+      "Do cais",
+      "De cima",
+      "Por trás"
+    ],
+    "modes": [
+      "Manter o desvio",
+      "Reiniciar na chegada",
+      "Usar a direção anterior",
+      "Manter o quadro anterior",
+      "Pular a busca",
+      "Pular a busca e cortar",
+      "Soltar aos poucos",
+      "Reiniciar cedo demais",
+      "Subtrair ângulos",
+      "Ajustar a mira também",
+      "Transportar a pose",
+      "Limpar tudo",
+      "Manter o histórico"
+    ],
+    "buttons": [
+      "Escolher versão",
+      "Quadro anterior",
+      "Reproduzir",
+      "Pausar",
+      "Próximo quadro",
+      "Antes",
+      "Quadro 0",
+      "Quadro",
+      "Nenhum"
+    ],
+    "data": [
+      "Alvo",
+      "Ator",
+      "Raiz com desvio",
+      "Corpo animado",
+      "Corpo na tela",
+      "Distância até o píer",
+      "Ângulo da asa",
+      "Estável desde o quadro"
+    ],
+    "art": "Um martim-pescador mecânico azul e laranja leva uma carta na asa esquerda. Há dois píeres de latão e uma luz de sinalização.",
+    "status": "Quadro {t}. {m}. Alvo {g}. Na tela {b}. Erro {e}. Distância {p}. Asa {w}.",
+    "notes": [
+      "O ator olha para o sinal. Em A, o desvio da raiz vira o corpo para o outro lado. Mude para B no quadro 0. A ave gira junto com o ator.",
+      "Ambos chegam olhando para o sinal. Avance até o quadro 13. Em A, a busca usou a direção anterior e escolheu um giro. O corpo gira após a chegada.",
+      "A nova pose de A está correta, mas a imagem ainda inclui parte do quadro anterior. Experimente 100% entre atualizações. A diferença some nesse instante.",
+      "Ambos pulam a busca e o desvio. A ainda mostra parte do quadro anterior. Em B, as duas poses usadas na interpolação já estão no destino.",
+      "Em A, o ângulo restante na raiz cai pela metade a cada seis atualizações. B o elimina de imediato. Confira o último quadro também.",
+      "A ave continua no primeiro píer. O ator gira de imediato. A trata uma grande mudança como um salto. B deixa a ave terminar o giro normal.",
+      "O salto é recusado no quadro 8. Compare os quadros 7 e 8. Em A, só o pedido já interrompe o giro. B espera a confirmação.",
+      "A direção pedida muda de +170° para −170°. A dá uma volta de 340°. B gira só 20°. Observe de cima.",
+      "Ambos chegam na direção certa. Na atualização seguinte, um comando antigo de mira vira A outra vez. B também ajusta a origem desse comando.",
+      "A ave parte no meio do giro. A leva o giro inacabado até o novo píer. B já começa olhando para o mar e mantém a asa levantada.",
+      "Ambos olham para o mar. A também apaga a pose da asa levantada. Em B a carta continua no alto. Experimente a vista por trás.",
+      "Ambos mantêm o desvio anterior da raiz. Só A mistura também a posição anterior. Compare a distância ao píer e o erro de direção separadamente."
+    ],
+    "help": [
+      "O rebite vermelho no píer ativo marca a direção desejada. Os ângulos usam as coordenadas do mundo. O gráfico mostra o erro do corpo na tela do quadro 0 ao 24. Consideramos estável o resultado se o erro se mantém dentro de 1° e 1 cm até o fim.",
+      "Cada passo dura 1/60 s. A reprodução é lenta. A porcentagem mistura a pose anterior com a atual. Com o foco na imagem, use A, B ou as setas para a esquerda e para a direita."
+    ]
+  },
+  "de": {
+    "head": [
+      "Landung",
+      "Ein mechanischer Eisvogel springt von Steg zu Steg. Blickt er schon im ersten Bild zum Signal?",
+      "Sprache",
+      "Szene",
+      "Kamera",
+      "Zwischen Updates",
+      "Winkelfehler",
+      "Worauf es ankommt",
+      "So liest man die Szene"
+    ],
+    "scenes": [
+      "Das erste Bild",
+      "Die Drehung kommt später",
+      "Zwischen zwei Stegen",
+      "Ohne Posensuche",
+      "Versatz langsam abbauen",
+      "Normale Drehung",
+      "Abgelehnter Sprung",
+      "Über die 180°-Grenze",
+      "Ein alter Zielbefehl",
+      "Absprung in der Drehung",
+      "Den Brief hochhalten",
+      "Zwei Arten von Verlauf"
+    ],
+    "views": [
+      "Vom Kai",
+      "Von oben",
+      "Von hinten"
+    ],
+    "modes": [
+      "Versatz behalten",
+      "Bei Ankunft zurücksetzen",
+      "Alte Richtung verwenden",
+      "Letztes Bild behalten",
+      "Suche umgehen",
+      "Auch den Übergang kappen",
+      "Langsam lösen",
+      "Zu früh zurücksetzen",
+      "Winkel subtrahieren",
+      "Auch das Ziel anpassen",
+      "Alte Pose mitnehmen",
+      "Alles zurücksetzen",
+      "Verlauf behalten"
+    ],
+    "buttons": [
+      "Variante wählen",
+      "Ein Bild zurück",
+      "Start",
+      "Pause",
+      "Ein Bild vor",
+      "Davor",
+      "Bild 0",
+      "Bild",
+      "Keinem"
+    ],
+    "data": [
+      "Zielrichtung",
+      "Actor",
+      "Wurzel mit Versatz",
+      "Animierter Körper",
+      "Körper im Bild",
+      "Abstand zum Steg",
+      "Flügelwinkel",
+      "Stabil ab Bild"
+    ],
+    "art": "Ein mechanischer Eisvogel in Blau und Orange trägt einen Brief am linken Flügel. Im Wasser stehen zwei Messingstege und eine Signalleuchte.",
+    "status": "Bild {t}. {m}. Ziel {g}. Im Bild {b}. Fehler {e}. Abstand {p}. Flügel {w}.",
+    "notes": [
+      "Der Actor zeigt zum Signal. In A dreht der Versatz am Wurzelknochen den Körper in die Gegenrichtung. Wechseln Sie in Bild 0 zu B. Der Vogel dreht sich mit dem Actor.",
+      "Beide landen mit Blick zum Signal. Gehen Sie zu Bild 13. In A hat die Posensuche anhand der alten Richtung eine Drehung gewählt. Der Körper dreht sich nach der Landung.",
+      "Die neue Pose von A stimmt, doch das letzte Bild fließt noch in die Darstellung ein. Wählen Sie 100 % zwischen den Updates. In diesem Moment verschwindet der Unterschied.",
+      "Beide lassen Suche und Versatz aus. A zeigt noch einen Anteil des alten Bildes. Bei B liegen beide Posen für die Interpolation bereits am Ziel.",
+      "Bei A halbiert sich der Restwinkel an der Wurzel alle sechs Updates. B löscht ihn sofort. Prüfen Sie auch das letzte Bild.",
+      "Der Vogel bleibt auf dem ersten Steg. Der Actor dreht sich sofort. A wertet eine große Änderung als Sprung. B lässt den Vogel seine normale Drehung abschließen.",
+      "In Bild 8 wird der Sprung abgelehnt. Vergleichen Sie Bild 7 und 8. In A unterbricht schon die Anfrage die Drehung. B wartet auf Bestätigung.",
+      "Die Zielrichtung wechselt von +170° auf −170°. A dreht sich 340° auf dem langen Weg. B nimmt den kurzen Weg über 20°. Schauen Sie von oben zu.",
+      "Beide landen richtig. Beim nächsten Update dreht ein alter Zielbefehl A zurück. B passt auch die Stelle an, die den Befehl gibt.",
+      "Der Vogel springt mitten in einer Drehung ab. A nimmt die laufende Drehung mit auf den neuen Steg. B schaut sofort aufs Meer und hält den Flügel oben.",
+      "Beide blicken aufs Meer. A setzt auch den angehobenen Flügel zurück. In B bleibt der Brief oben. Probieren Sie die Rückansicht.",
+      "Beide behalten den alten Versatz an der Wurzel. Nur A mischt auch die alte Position ein. Vergleichen Sie Abstand zum Steg und Winkelfehler getrennt."
+    ],
+    "help": [
+      "Der rote Niet am aktiven Steg zeigt die Zielrichtung. Die Winkel beziehen sich auf die Weltachsen. Das Diagramm zeigt den Winkelfehler des sichtbaren Körpers von Bild 0 bis 24. Stabil bedeutet hier, dass die Fehler bis zum Ende innerhalb von 1° und 1 cm bleiben.",
+      "Jeder Schritt dauert 1/60 s. Die Wiedergabe läuft in Zeitlupe. Die Prozentzahl bestimmt die Mischung aus der letzten und der aktuellen Pose. Mit Fokus auf dem Bild können Sie A, B oder die linke und rechte Pfeiltaste nutzen."
+    ]
+  },
+  "fr": {
+    "head": [
+      "À l’arrivée",
+      "Un martin-pêcheur mécanique saute d’un ponton à l’autre. Regarde-t-il le signal dès la première image ?",
+      "Langue",
+      "Scène",
+      "Caméra",
+      "Entre deux mises à jour",
+      "Erreur d’orientation",
+      "À observer",
+      "Lire la scène"
+    ],
+    "scenes": [
+      "La première image",
+      "Le retour du virage",
+      "Entre deux pontons",
+      "Sans recherche de pose",
+      "Réduire le décalage en douceur",
+      "Pivot ordinaire",
+      "Saut refusé",
+      "Au-delà de 180°",
+      "Un ancien ordre de visée",
+      "Départ en plein pivot",
+      "Garder la lettre en l’air",
+      "Deux historiques"
+    ],
+    "views": [
+      "Du quai",
+      "Du dessus",
+      "De dos"
+    ],
+    "modes": [
+      "Garder le décalage",
+      "Réinitialiser à l’arrivée",
+      "Ancienne orientation",
+      "Garder l’image précédente",
+      "Ignorer la recherche",
+      "Couper aussi la transition",
+      "Relâcher en douceur",
+      "Réinitialiser trop tôt",
+      "Soustraire les angles",
+      "Ajuster aussi la visée",
+      "Transporter la pose",
+      "Tout effacer",
+      "Garder tout l’historique"
+    ],
+    "buttons": [
+      "Choisir une version",
+      "Image précédente",
+      "Lecture",
+      "Pause",
+      "Image suivante",
+      "Avant",
+      "Image 0",
+      "Image",
+      "Aucune"
+    ],
+    "data": [
+      "Cible",
+      "Acteur",
+      "Racine décalée",
+      "Corps animé",
+      "Corps affiché",
+      "Distance au ponton",
+      "Angle de l’aile",
+      "Stable à partir de l’image"
+    ],
+    "art": "Un martin-pêcheur mécanique bleu et orange porte une lettre sur l’aile gauche. Deux pontons en laiton et une lanterne émergent de l’eau.",
+    "status": "Image {t}. {m}. Cible {g}. À l’écran {b}. Erreur {e}. Distance {p}. Aile {w}.",
+    "notes": [
+      "L’acteur regarde le signal. En A, le décalage à la racine tourne le corps dans l’autre sens. Passez à B sur l’image 0. L’oiseau tourne avec l’acteur.",
+      "Les deux arrivent face au signal. Avancez à l’image 13. En A, la recherche a choisi un pivot à partir de l’ancienne orientation. Le corps tourne après l’arrivée.",
+      "La nouvelle pose de A est correcte, mais l’affichage conserve une part de l’image précédente. Essayez 100 % entre deux mises à jour. La différence disparaît à cet instant.",
+      "Les deux ignorent la recherche et le décalage. A garde une part de l’image précédente. En B, les deux poses utilisées pour l’interpolation se trouvent déjà à destination.",
+      "En A, l’angle restant à la racine diminue de moitié toutes les six mises à jour. B l’efface immédiatement. Vérifiez aussi la dernière image.",
+      "L’oiseau reste sur le premier ponton. L’acteur tourne aussitôt. A interprète un grand changement comme un saut. B laisse l’oiseau finir son pivot normal.",
+      "Le saut est refusé à l’image 8. Comparez les images 7 et 8. En A, la demande suffit pour interrompre le pivot. B attend la confirmation.",
+      "La consigne passe de +170° à −170°. A fait un détour de 340°. B emprunte le chemin court de 20°. Regardez du dessus.",
+      "Les deux arrivent dans la bonne direction. À la mise à jour suivante, un ancien ordre de visée fait tourner A. B met aussi à jour la source de cet ordre.",
+      "L’oiseau part en plein pivot. A poursuit la rotation sur le nouveau ponton. B regarde la mer dès le départ et garde l’aile levée.",
+      "Les deux regardent la mer. A réinitialise aussi la pose de l’aile levée. En B la lettre reste en l’air. Essayez la vue de dos.",
+      "Les deux gardent l’ancien décalage de la racine. Seul A intègre aussi l’ancienne position. Comparez séparément la distance au ponton et l’erreur d’orientation."
+    ],
+    "help": [
+      "Le rivet rouge du ponton actif marque la direction visée. Les angles sont exprimés dans le repère du monde. Le graphique suit l’erreur du corps affiché de l’image 0 à l’image 24. Ici, la stabilité exige que les écarts restent dans les limites de 1° et 1 cm jusqu’à la fin.",
+      "Chaque pas vaut 1/60 s. La lecture est ralentie. Le pourcentage règle le mélange entre la pose précédente et la pose actuelle. Placez le focus sur l’image et utilisez A, B ou les flèches gauche et droite."
+    ]
+  }
+}
+</script>
+<script>
+// Heading, search and presentation are independent. All angles are degrees.
+const Flight = (() => {
+  const ns = 24, rad = Math.PI/180
+  const pier = [[-2.4,0,-.8],[.2,0,.5]]
+  const wrap = x => x - 360*Math.floor((x+180)/360)
+  const delta = (a,b) => Math.abs(wrap(a-b))
+  const cuts = {
+    jump:['hold','bare','bareCut','query','offset','release','blend','carry','clear','guard','guess'],
+    turn:['hold','guess','guard','bareCut'], refuse:['hold','guess','guard'],
+    wrap:['hold','long','guess','guard'], aim:['guard','sync'], loaded:['carry','clear','guard']
+  }
+  function pick(arc, wing) {
+    let best = Infinity, match
+    for (const a of [-120,0,120]) for (const w of [12,54]) {
+      const cost = 2*(1-Math.cos(rad*(a-arc))) + ((wing-w)*rad)**2
+      if (cost < best) { best = cost; match = [a,w] }
+    }
+    return match
+  }
+  function pose(pos, actor, offset, turn, wing, phase) {
+    const t = Math.min(phase,ns)/ns
+    const root = wrap(actor + offset)
+    const lead = 16*(turn/120)*(4*t*(1-t))**2
+    return {pos,actor,root,offset,turn,wing,lead,breast:wrap(root+lead),phase:Math.min(phase,ns)}
+  }
+  const ease = t => {
+    const v = 1 - Math.min(ns,t)/ns
+    return v*v*(3-2*v)
+  }
+  const mix = (a,b,f) => a+f*(b-a)
+  const lerp = (a,b,f) => wrap(a+f*wrap(b-a))
+  function clip(scene, mode, f=.25) {
+    const transfer = ['jump','aim','loaded'].includes(scene)
+    const load = scene==='loaded'
+    const dock = pier[+transfer], facing = load || scene==='wrap' ? -170 : 60
+    const start = load ? pose(pier[0],170,-120*ease(8),120,54,8) :
+      pose(pier[0],scene==='wrap'?170:-60,0,0,12,0)
+    const ticks = []
+    let prev = start
+    for (let i=0; i<=ns; ++i) {
+      const guess = mode==='guess' && (scene==='refuse' ? i>=8 : Math.abs(facing-start.actor)>90)
+      const guard = guess || transfer && ['guard','clear','sync','blend'].includes(mode)
+      const bare = mode==='bare' || mode==='bareCut'
+      const keep = transfer && mode==='carry'
+      const align = guard || transfer && (mode==='release' || mode==='offset')
+      const arc = align ? 0 : wrap(facing-start.actor)
+      const actor = scene==='aim' && mode!=='sync' && i>0 ? start.actor : facing
+      let [turn,wing] = pick(arc,mode==='clear'?12:start.wing)
+      let t = i, gap = start.root - facing
+      let offset = (mode==='long' ? gap : wrap(gap))*ease(t)
+      if (guard || mode==='query' || bare) offset = 0
+      if (bare) { turn=0; t=0 }
+      if (mode==='release') offset = wrap(gap)*(.5**((t+1)/6))
+      if (keep) {
+        turn = start.turn
+        t = turn===0 ? 0 : start.phase+i
+        offset = turn===0 ? start.offset : start.offset*ease(t)/ease(start.phase)
+      }
+      const now = pose(dock,actor,offset,turn,wing,t)
+      const snap = guess || mode==='bareCut' || transfer && !['hold','bare','blend'].includes(mode)
+      if (snap && i===(scene==='refuse' ? 8 : 0)) prev = now
+      const pos = now.pos.map((v,j)=>mix(prev.pos[j],v,f))
+      const body = lerp(prev.breast,now.breast,f), mount = lerp(prev.root,now.root,f)
+      const spread = mix(prev.wing,now.wing,f)
+      const miss = Math.hypot(pos[0]-dock[0],pos[2]-dock[2])
+      const error = delta(body,facing)
+      ticks.push({i,now,pos,body,mount,spread,dock,facing,miss,error,ok:miss<=.010000001 && error<=1.000000001})
+      prev = now
+    }
+    const intro = {i:-1,now:start,pos:start.pos,body:start.breast,mount:start.root,
+      spread:start.wing,dock,facing,miss:Math.hypot(dock[0]-pier[0][0],dock[2]-pier[0][2]),
+      error:delta(start.breast,facing),ok:false}
+    const hold = ticks.findIndex((v,i)=>ticks.slice(i).every(row=>row.ok))
+    return {intro,ticks,hold}
+  }
+  return {clip,cuts,ns,pier}
+})()
+
+// Hand-built indexed triangle meshes. A local frame contains an origin and X, Y, Z basis.
+const Island = (() => {
+  const X=[1,0,0], Y=[0,1,0], Z=[0,0,1], O=[0,0,0], I=[O,X,Y,Z]
+  const tau = Math.PI*2, rad=tau/360
+  const {sin,cos,min,max,sqrt,abs,pow,floor,ceil} = Math
+  const mul=(a,s)=>[s*a[0],s*a[1],s*a[2]]
+  const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]]
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]]
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+  const unit=a=>mul(a,1/(sqrt(dot(a,a))||1))
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+  const sum=(a,b,c)=>add(add(a,b),c)
+  const blend=(a,b,t)=>add(a,mul(sub(b,a),t))
+  const clamp=x=>min(1,max(0,x))
+  function yaw(o,angle) {
+    const t=angle*rad
+    return [o,[cos(t),0,-sin(t)],Y,[sin(t),0,cos(t)]]
+  }
+  function wing(parent,sign,a) {
+    const t=sign*a*rad
+    return [point(parent,[.354*sign,.94,.02]),dir(parent,[cos(t),sin(t),0]),
+      dir(parent,[-sin(t),cos(t),0]),parent[3]]
+  }
+  const dir=(m,v)=>sum(mul(m[1],v[0]),mul(m[2],v[1]),mul(m[3],v[2]))
+  const point=(m,v)=>add(m[0],dir(m,v))
+  function pair(normal) {
+    const u=unit(cross(normal,abs(normal[2])>.91?X:Z))
+    return [u,unit(cross(normal,u))]
+  }
+
+  const copper=0xc3713a, gold=0xffcc6e, bronze=0x895037, rim=0xf8e8b1
+  const blue=0x174c66, sea=0x218690, mint=0x72ddd6, navy=0x112f47, ink=0x102435
+  const scarlet=0xc93622, orange=0xf87e26, silk=0xfff4d3
+  let geo, group, seed
+  const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+  const between=(a,b)=>a+(b-a)*rand()
+  function build(fn,id) {
+    geo = {p:[],e:[]}
+    group = id
+    fn()
+    return geo
+  }
+  function vertex(p,n,c,shine) {
+    return geo.p.push([p[0],p[1],p[2],n[0],n[1],n[2],c>>16,c>>8&255,c&255,shine,group])-1
+  }
+  function face(a,b,c,d,color,shine=0) {
+    let n=unit(cross(sub(b,a),sub(c,a)))
+    if (n[1]<-.95) n=mul(n,-1)
+    const j=vertex(a,n,color,shine)
+    vertex(b,n,color,shine)
+    vertex(c,n,color,shine)
+    geo.e.push(j,j+1,j+2)
+    if (d) { vertex(d,n,color,shine); geo.e.push(j,j+2,j+3) }
+  }
+  function grid(n,m,fn) {
+    const base=geo.p.length
+    for(let k=0;k<=m;k++) for(let j=0;j<=n;j++) {
+      fn(tau*(j/n),k/m)
+      if(k && j) {
+        const i=base+k*(n+1)+j
+        geo.e.push(i-n-2,i-n-1,i-1, i-1,i-n-1,i)
+      }
+    }
+  }
+  function egg(o,r,c,s=0,n=16) {
+    grid(n,max(5,n>>1),(a,v)=>{
+      const b=Math.PI*(v-.5)
+      const x=cos(b)*sin(a),y=sin(b),z=cos(b)*cos(a)
+      vertex([o[0]+x*r[0],o[1]+y*r[1],o[2]+z*r[2]],unit([x/r[0],y/r[1],z/r[2]]),c,s)
+    })
+  }
+  const bead=(o,r,c,s=.4,n=8)=>egg(o,[r,r,r],c,s,n)
+  function tube(a,b,r,c,s=.3,n=12,tip=r) {
+    const d=sub(b,a),axis=unit(d),[x,y]=pair(axis)
+    const slope=(r-tip)/(sqrt(dot(d,d))||1)
+    const base=vertex(a,mul(axis,-1),c,s), cap=vertex(b,axis,c,s)
+    for(let j=0;j<=n;j++) {
+      const e=tau*j/n
+      const u=add(mul(x,sin(e)),mul(y,cos(e)))
+      const p=add(a,mul(u,r)),q=add(b,mul(u,tip)),normal=unit(add(u,mul(axis,slope)))
+      const i=vertex(p,normal,c,s)
+      vertex(q,normal,c,s)
+      vertex(p,mul(axis,-1),c,s)
+      vertex(q,axis,c,s)
+      if(j) geo.e.push(i-4,i-3,i,i,i-3,i+1, base,i-2,i+2,cap,i-1,i+3)
+    }
+  }
+  function ring(o,axis,r,t,c,s=.5,n=32) {
+    const [x,y]=pair(axis)
+    grid(n,6,(a,v)=>{
+      const u=add(mul(x,sin(a)),mul(y,cos(a)))
+      const h=add(mul(u,cos(tau*v)),mul(axis,sin(tau*v)))
+      vertex(sum(o,mul(u,r),mul(h,t)),h,c,s)
+    })
+  }
+  function cord(list,r,c,s=.3,n=6) {
+    for(let i=1;i<list.length;i++) tube(list[i-1],list[i],r,c,s,n)
+  }
+  function vane(a,b,normal,w,d,c,s=.35,n=10) {
+    const axis=unit(sub(b,a)),wide=unit(cross(axis,normal)),out=cross(wide,axis)
+    grid(n,n,(q,t)=>{
+      const u=sin(Math.PI*t),f=pow(max(.00001,u),.72)*(1.23-.58*t)
+      const rim=add(mul(out,d*cos(q)),mul(wide,w*sin(q)))
+      const norm=sum(mul(out,cos(q)/d),mul(wide,sin(q)/w),mul(axis,4*(2*t-1)))
+      vertex(add(blend(a,b,t),mul(rim,f)),unit(norm),c,s)
+    })
+  }
+  const pole=(x,z,a,b,r,c,s=.3,n=28,bottom=r)=>tube([x,a,z],[x,b,z],bottom,c,s,n,r)
+  function plank(p,size,color,yawAngle=0) {
+    const basis=yaw(p,yawAngle), [x,y,z]=size.map(a=>a*.5)
+    const v=[]
+    for(const h of [-y,y]) for(const [i,j] of [[x,z],[x,-z],[-x,-z],[-x,z]]) v.push(point(basis,[i,h,j]))
+    for(const [a,b,c,d] of [[4,5,6,7],[1,0,3,2],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]) {
+      face(v[a],v[b],v[c],v[d],color,.1)
+    }
+  }
+
+  // The inverse camera-space depth wins at each pixel. The ID layer records the same fragments.
+  let width,height,eye,forward,right,up,focal,cache,faceBuffer,zBuffer,pixels,shade,light
+  let scratch=new Float64Array(0)
+  function camera(view) {
+    const [e,focus,fov]=[
+      [[.15,1.67,7.3],[-.18,.78,0],30.2],
+      [[-.5,8.8,1.1],[-.2,.2,0],29],
+      [[-4.3,2.65,-5.8],[-.92,.7,-.1],34]
+    ][view]
+    eye=e
+    forward=unit(sub(focus,eye))
+    right=unit(cross(forward,Y))
+    up=cross(right,forward)
+    focal=.5*height/Math.tan(.5*fov*rad)
+    light=unit([-.72,.85,.45])
+  }
+  function project(p) {
+    const d=sub(p,eye)
+    return [width*.5+focal*dot(right,d)/dot(d,forward),height*.5-focal*dot(up,d)/dot(d,forward)]
+  }
+  const pack=(r,g,b)=>(255<<24)|(min(255,max(0,b))<<16)|(min(255,max(0,g))<<8)|min(255,max(0,r))
+  function triangle(buf,a,b,c,tag,shadow) {
+    const xa=buf[a],ya=buf[a+1],za=buf[a+2]
+    const x1=buf[b],y1=buf[b+1],zb=buf[b+2],x2=buf[c],y2=buf[c+1],zc=buf[c+2]
+    if(za<=0||zb<=0||zc<=0) return
+    const x0=max(0,ceil(min(xa,x1,x2)-.5)), x3=min(width-1,floor(max(xa,x1,x2)-.5))
+    const y0=max(0,ceil(min(ya,y1,y2)-.5)), y3=min(height-1,floor(max(ya,y1,y2)-.5))
+    if(x0>x3||y0>y3) return
+    const dx1=x1-xa, dy1=y1-ya, dx2=x2-xa, dy2=y2-ya
+    const area=dx1*dy2-dx2*dy1
+    if(abs(area)<.0001) return
+    const du=dy2/area,dv=-dy1/area,eu=-dx2/area,ev=dx1/area
+    const ra=buf[a+3],ga=buf[a+4],ba=buf[a+5]
+    const dr=buf[b+3]-ra, dg=buf[b+4]-ga, db=buf[b+5]-ba
+    const er=buf[c+3]-ra, eg=buf[c+4]-ga, eb=buf[c+5]-ba
+    for(let y=y0;y<=y3;y++) {
+      let u=(x0+.5-xa)*du+(y+.5-ya)*eu
+      let v=(x0+.5-xa)*dv+(y+.5-ya)*ev
+      let j=y*width+x0
+      for(let x=x0;x<=x3;x++,u+=du,v+=dv,j++) {
+        if(u<-.000001||v<-.000001||u+v>1.000001) continue
+        if(shadow) {
+          if(faceBuffer[j]===1 && shade[j]===0) {
+            const color=pixels[j]
+            pixels[j]=pack((color&255)*.56,((color>>8)&255)*.62,((color>>16)&255)*.76+4)
+            shade[j]=1
+          }
+          continue
+        }
+        const z = za+u*(zb-za)+v*(zc-za)
+        if(z<=zBuffer[j]) continue
+        zBuffer[j]=z
+        pixels[j]=pack(ra+u*dr+v*er,ga+u*dg+v*eg,ba+u*db+v*eb)
+        faceBuffer[j]=tag
+      }
+    }
+  }
+  function render(model,orient,shadow=false) {
+    const [o,U,V,W]=orient
+    const count=model.p.length, [lx,ly,lz]=light
+    if (scratch.length<count*6) scratch=new Float64Array(count*6)
+    const buf=scratch, cx=width*.5,cy=height*.5
+    for(let i=0,k=0;i<count;i++,k+=6) {
+      const p=model.p[i]
+      let x=o[0]+U[0]*p[0]+V[0]*p[1]+W[0]*p[2]
+      let y=o[1]+U[1]*p[0]+V[1]*p[1]+W[1]*p[2]
+      let z=o[2]+U[2]*p[0]+V[2]*p[1]+W[2]*p[2]
+      if(shadow) {x-=y*lx/ly;z-=y*lz/ly;y=.002}
+      x-=eye[0]; y-=eye[1]; z-=eye[2]
+      const depth=x*forward[0]+y*forward[1]+z*forward[2]
+      buf[k+2]=depth>.15 ? 1/depth : -1
+      if(depth<.15)continue
+      buf[k]=cx+focal*(x*right[0]+y*right[1]+z*right[2])/depth
+      buf[k+1]=cy-focal*(x*up[0]+y*up[1]+z*up[2])/depth
+      if(shadow)continue
+      const nx=U[0]*p[3]+V[0]*p[4]+W[0]*p[5]
+      const ny=U[1]*p[3]+V[1]*p[4]+W[1]*p[5]
+      const nz=U[2]*p[3]+V[2]*p[4]+W[2]*p[5]
+      const inv=-1/sqrt(x*x+y*y+z*z)
+      const lit=nx*lx+ny*ly+nz*lz, view=(nx*x+ny*y+nz*z)*inv
+      const h=(lit+view)/sqrt(max(.0001,2+2*inv*(lx*x+ly*y+lz*z)))
+      const edge=pow(clamp(1-abs(view)),3)
+      const warm=clamp(.18+lit*.8), skylight=.52+.17*ny
+      const glow=max(0,-p[9])
+      const shine=max(0,p[9])*(pow(clamp(h),36)*127+19*pow(clamp(h),7))
+      const gloss=shine+edge*(15+max(0,p[9])*22)
+      const fog=.76*clamp((depth-9)/24)
+      const r=p[6]*(skylight+.68*warm+glow)+gloss
+      const g=p[7]*(skylight+.59*warm+glow)+gloss*.91
+      const b=p[8]*(skylight+.49*warm+glow+.12)+gloss*.87+(1-warm)*6
+      buf[k+3]=r+(248-r)*fog
+      buf[k+4]=g+(194-g)*fog
+      buf[k+5]=b+(163-b)*fog
+    }
+    const faces=model.e
+    for(let j=0;j<faces.length;j+=3) {
+      triangle(buf,faces[j]*6,faces[j+1]*6,faces[j+2]*6,model.p[faces[j]][10],shadow)
+    }
+  }
+
+  // Stationary sky, islands and ripples. Rays intersect the sea at y = -0.88.
+  function horizon() {
+    seed=7202
+    for(let j=0,index=0;j<height;j++) {
+      const b=(height*.5-j-.5)/focal
+      const ux=forward[0]+up[0]*b,uy=forward[1]+up[1]*b,uz=forward[2]+up[2]*b
+      for(let i=0;i<width;i++,index++) {
+        const a=(i+.5-width*.5)/focal
+        const dx=ux+right[0]*a,dy=uy+right[1]*a,dz=uz+right[2]*a
+        const noise=rand()-.5
+        const lateral=dx+.263
+        const band=lateral*lateral+(dy-.051)**2
+        let r,g,b
+        if(dy>-.019) {
+          const day=clamp(.38+dy*4.4)
+          const haze=clamp(1-27*band)
+          const cloud=clamp(.3+sin(dy*240+sin(dx*14))*sin(dx*17)+.4*cos(dy*320))
+          const filament=cloud*pow(clamp(1-abs(dy-.062)*12),2)*22
+          const glint=dz<0 ? 32*haze+45*pow(haze,12)+145*clamp((.00123-band)*14000) : 0
+          r=255-72*day+filament+glint
+          g=146+43*day+filament+glint*.9
+          b=84+121*day+filament*.86+glint*.7
+          const coast=dx*23+dz*5
+          const ridge=.38*sin(coast*2.5)+.48*sin(coast*1.1)+.1*sin(coast*6.2)+.05*sin(coast*18)
+          const high=.019+ridge*.032+noise*.001
+          const low=.003+.011*sin(coast*1.8+1.5)+ridge*.012+abs(noise)*.008
+          if(dy<high){ r=211+glint*.5;g=131+glint*.66; b=117+glint*.55 }
+          if(dy<low){ r=126+glint*.5;g=100+glint*.62;b=112+glint*.48 }
+          if(dy<-.016){r=249;g=175;b=122}
+        } else {
+          const d=(-.88-eye[1])/dy
+          const x=eye[0]+d*dx, z=eye[2]+d*dz
+          zBuffer[index]=1/d
+          const swells=sin(.72*x+1.2*z)+.63*sin(z*1.8-2*x)
+          const crest=sin(6.2*z+swells)+.47*sin(11*z+3*x+swells*1.3)
+          const ripples=sin(21*z+2*x+3*crest)+.36*sin(z*36+x*8+swells*7)
+          const foam=clamp((crest+swells*.46+ripples*.29-1.31)*1.54)
+          const speck=clamp(2*(ripples+.28*swells-.7))
+          const depth=clamp((-dy-.05)*3.3)
+          const light=clamp(1.19-.64*depth+.14*swells+.14*crest+.073*ripples+.04*sin(79*z+14*swells+3*crest))
+          const pier=clamp(1.93-min((x-.75)**2+(z-.1)**2,(x+1.87)**2+(z+1.2)**2)*.6)
+          const shimmer=dz<0 ? clamp(1-abs(lateral+swells*.024+crest*.018)*6) : 0
+          const glint=pow(shimmer,2)*(43+119*speck+48*foam)+14*speck
+          const warmth=clamp(1+dy*9)**2
+          r=18+19*light+116*warmth+188*glint/100+foam*20
+          g=50+105*light+12*warmth+glint*.67+foam*44
+          b=76+92*light+6*warmth+glint*.31+foam*37
+          r*=1-pier*.6;g*=1-pier*.52;b*=1-pier*.5
+          const shore=min(abs(sqrt((x-.2)**2+(z-.5)**2)-.86),abs(sqrt((x+2.4)**2+(z+.8)**2)-.86))
+          const wash=clamp(1.07-shore*4)*clamp(.32+ripples*.58+crest*.19)
+          r+=78*wash;g+=133*wash;b+=131*wash
+        }
+        pixels[index]=pack(r+noise*6,g+noise*6,b+noise*6)
+      }
+    }
+  }
+  function island(x,z,scale) {
+    for(let i=0;i<24;i++) {
+      const a=i*2.4,d=scale*sqrt(i/23)*1.38,r=scale*between(.2,.62)
+      const cx=x+d*cos(a), cz=z+d*.72*sin(a),h=-.78+scale*.38-d*.37
+      const toe=[],brow=[],cap=[]
+      const count=6
+      for(let j=0;j<count;j++) {
+        const t=j*tau/count, u=r*between(.73,1.16)
+        toe.push([cx+cos(t)*u,-.95,cz+sin(t)*u])
+        brow.push([cx+cos(t)*u*.83,h+r*between(-.28,.07),cz+sin(t)*u*.85])
+        cap.push([cx+cos(t)*u*.55,h+r*between(.06,.21),cz+sin(t)*u*.49])
+      }
+      for(let j=0;j<count;j++){
+        const k=(j+1)%count
+        face(toe[k],toe[j],brow[j],brow[k],i%2?0x334858:0x345768,.19)
+        face(brow[k],brow[j],cap[j],cap[k],[0x406777,0x476174,0x6a6c6f][j%3],.17)
+        face(cap[k],cap[j],[cx,h+.16*r,cz],null,h>-.64?0x658269:0x527579,.16)
+      }
+      if (i%2 && h>-.6) for(let k=0;k<4;k++){
+        const t=a+k*1.6
+        const y=h+between(.09,.33)*r
+        pole(cx+r*.22*cos(t),cz+r*.22*sin(t),h,y+between(.08,.36),.005,0x295c58,.1,5,.078)
+      }
+    }
+  }
+  function tower(x,z) {
+    island(x,z,1.75)
+    pole(x,z,-.73,.2,.64,0x58586a,.1,12,.83)
+    pole(x,z,.2,1.1,.45,0xe4cda4,.1,16,.53)
+    pole(x,z,1.1,1.55,.404,scarlet,.23,16,.45)
+    pole(x,z,1.55,2.04,.36,silk,.1,16,.404)
+    pole(x,z,2.04,2.16,.57,navy,.5,16,.39)
+    pole(x,z,2.16,2.67,.29,0xffc469,-1.1,8)
+    pole(x,z,2.67,2.94,.03,scarlet,.35,16,.42)
+    pole(x,z,2.94,3.12,.023,bronze)
+    bead([x,3.13,z],.055,gold)
+    for(let j=0;j<8;j++) {
+      const a=tau*j/8
+      pole(x+.296*cos(a),z+.296*sin(a),2.17,2.68,.023,navy,.1,5)
+      pole(x+.51*cos(a),z+.51*sin(a),2.12,2.35,.012,navy,.1,5)
+    }
+    ring([x,2.33,z],Y,.51,.016,navy,.5,16)
+    for(let j=0;j<3;j++) plank([x,.48+.59*j,z+.53-.059*j],[.124,.23,.044],navy)
+  }
+  function sail(x,z,s,cloth) {
+    egg([x,-.79,z],[.77*s,.156*s,.23*s],0x153549,.25,16)
+    tube([x-.65*s,-.73,z+.1],[x+.65*s,-.73,z+.1],.028,copper,.26,8)
+    pole(x,z,-.81,-.81+1.4*s,.023,bronze)
+    face([x,-.56,z],[x+.63*s,-.56,z-.1],[x,-.81+1.32*s,z],null,cloth,.16)
+    face([x-.6*s,-.56,z],[x-.042,-.56,z],[x-.042,-.81+1.26*s,z],null,silk,.13)
+  }
+  function distant() {
+    group=2
+    seed=871
+    tower(7.03,-17.86)
+    island(-7.38,-7.32,2.22)
+    island(-2.65,-4.7,.48)
+    island(6.08,-3.1,1.21)
+    for(let j=0;j<21;j++) {
+      const x=between(-7.4,-5.1),z=between(-8,-6.1)
+      const h=between(.55,1.28)
+      pole(x,z,-.88,h-.17,.018,0x244d53,.3,6,between(.23,.36))
+      pole(x,z,.14,h,.005,0x38645c,.12,6,between(.113,.23))
+    }
+    sail(-4.34,-10.68,.99,0xe86a38)
+    sail(-6.28,-14.63,.68,0xe39356)
+    for(let j=0;j<10;j++) {
+      const x=between(-2.2,3.6),z=between(-14,-9),y=between(1.97,3.35)
+      if(abs(x)<.72) continue
+      for(const sign of [-1,1]) {
+        face([x,y,z],[x+.12*sign,y+.057,z],[x+.17*sign,y+.047,z],null,0x55526e)
+        face([x+.1*sign,y+.054,z],[x+.2*sign,y+.048,z],[x+.28*sign,y+.021,z],null,0x55526e)
+      }
+    }
+  }
+
+  function berth(x,z,first) {
+    group=2
+    const tint=first ? blue : 0x196767
+    const acc=first ? mint : gold
+    const radial=(a,r,y)=>[x+r*sin(a),y,z+r*cos(a)]
+    pole(x,z,-1.1,-.42,.82,ink,.32,32,.68)
+    pole(x,z,-.62,-.355,.88,tint,.28,36,.79)
+    pole(x,z,-.42,-.37,.9,copper,.45,48)
+    pole(x,z,-.37,-.235,.95,navy,.1,48,.86)
+    pole(x,z,-.265,-.194,1.04,gold,.62,48,.95)
+    pole(x,z,-.19,-.066,1.04,tint,.62,64)
+    pole(x,z,-.066,-.031,1.079,bronze,.49,64)
+    for(let i=0;i<24;i++) {
+      const a=tau*i/24
+      const peg=radial(a,.879,-.336)
+      plank(peg,[.113,.131,.131],i%3 ? copper:gold,a/rad)
+      const p=radial(a,1.043,-.126)
+      if(i%2) bead(p,.027,gold,.75,7)
+      else plank(p,[.193,.04,.015],acc,a/rad)
+      const stay=radial(a,.72,-.71)
+      if(i%2) {
+        plank(stay,[.097,.44,.17],tint,a/rad)
+        const p=radial(a,.813,-.662)
+        bead(p,.02,copper,.48,6)
+      }
+    }
+    ring([x,-.23,z],Y,1.022,.023,bronze,.5,56)
+    ring([x,-.062,z],Y,1.064,.028,gold,.65,64)
+    group=1
+    pole(x,z,-.034,-.009,1.052,0x63433c,.12,64)
+    for(let j=0;j<32;j++) {
+      const a=tau*(j+.045)/32,b=tau*(j+.955)/32
+      const q=(r,t)=>radial(t,r,-.006)
+      face(q(.48,a),q(.98,a),q(.98,b),q(.48,b),
+        [0x995836,0xb86d39,0xca8049,0xbe7441,0x9f5730][j%5],.08)
+      const c=a+.06
+      face(q(.986,a),q(1.04,a),q(1.04,b),q(.986,b),j%4?navy:acc,.32)
+      const p=radial(c,.871,-.001)
+      pole(p[0],p[2],-.005,.004,.023,bronze,.12,8)
+      pole(p[0],p[2],.004,.009,.011,gold,.5,8)
+    }
+    ring([x,-.008,z],Y,.52,.015,bronze,.55,48)
+    ring([x,-.006,z],Y,.93,.012,gold,.4,64)
+    pole(x,z,-.021,-.003,.51,tint,.25,48)
+    pole(x,z,-.009,.003,.404,0x325161,.28,40)
+    ring([x,.002,z],Y,.37,.012,gold,.72,36)
+    ring([x,.001,z],Y,.47,.009,acc,.62,36)
+    for(let j=0;j<16;j++) {
+      const a=j*tau/16
+      const p=radial(a,.438,.006)
+      plank(p,[j%2?.02:.04,.009,.044],j%2?rim:gold,a/rad)
+    }
+    group=2
+    for(let j=0;j<35;j++) {
+      const a=tau*j/35
+      const p=radial(a,.79+rand()*.11,-.873+sin(a*3)*.003)
+      egg(p,[.074,.005,.023],j%3?0x83c9ca:rim,.35,6)
+    }
+  }
+  function marker() {
+    // The fixed stud marks the requested heading, independent of the bird.
+    face([0,.012,.56],[-.122,.012,.85],[0,.012,1.032],[.122,.012,.85],silk,-.28)
+    face([0,.014,.66],[-.08,.014,.85],[0,.014,.987],[.08,.014,.85],scarlet,.23)
+    pole(0,.845,.018,.048,.073,bronze,.44,12)
+    ring([0,.845*.056,.845],Y,.065,.012,gold,.64,14)
+    bead([0,.049,.845],.061,0xf83015,.54,14)
+  }
+  function signal() {
+    group=3
+    const x=.2+2.27*sin(Math.PI/3),z=.5+2.27*cos(Math.PI/3)
+    pole(x,z,-1,.49,.119,0x784134,.1,14,.138)
+    for(let i=0;i<6;i++) {
+      const t=-.53+.056*i
+      ring([x,t,z],Y,.147,.028,i%3?0xb37b45:rim,.12,18)
+    }
+    pole(x,z,-.14,.638,.15,0xba3422,.23,12)
+    pole(x,z,.173,.375,.152,rim,.12,12)
+    pole(x,z,-.093,.06,.152,rim,.12,12)
+    const top=geo.p.length
+    pole(x,z,.35,.476,.204,bronze,.28,16,.141)
+    pole(x,z,.476,.542,.207,ink,.16,16)
+    pole(x,z,.54,.624,.142,gold,.62,18,.196)
+    pole(x,z,.614,1.024,.149,0xffb328,-.7,12)
+    pole(x,z,1.02,1.08,.223,ink,.63,16,.203)
+    for(let j=0;j<6;j++) {
+      const t=j*tau/6
+      pole(x+.151*sin(t),z+.151*cos(t),.59,1.048,.012,copper,.34,6)
+    }
+    for(const y of [.607,.699,.976,1.019]) ring([x,y,z],Y,.155,.012,gold,.6,18)
+    pole(x,z,1.08,1.24,.043,0x338783,.5,16,.225)
+    bead([x,1.251,z],.05,gold,.5)
+    ring([x,1.343,z],Z,.076,.013,copper,.43,18)
+    for(let i=top;i<geo.p.length;i++)geo.p[i][1]+=.259
+  }
+  function harbor() {
+    distant()
+    berth(-2.4,-.8,true)
+    berth(.2,.5,false)
+    signal()
+  }
+
+  function feet() {
+    group=10
+    pole(0,0,.010,.058,.299,bronze,.45,30)
+    pole(0,0,.057,.066,.272,0x244454,.43,32)
+    ring([0,.067,0],Y,.232,.009,gold,.75,32)
+    for(const s of [-1,1]) {
+      const x=.148*s
+      tube([x,.124,.026],[x,.468,-.094],.066,copper,.55,10,.049)
+      tube([x,.176,.008],[x,.284,-.031],.071,scarlet,.17,10,.062)
+      bead([x,.14,.025],.078,gold,.62,12)
+      for(const d of [-1,0,1]) {
+        const p=[x+d*.062,.116,.184]
+        tube([x,.144,.036],p,.037,copper,.55,7,.027)
+        bead(p,.031,gold,.6,7)
+        tube(p,[x+d*.07,.057,.22],.031,bronze,.52,7,.008)
+      }
+      tube([x,.18,.023],[x,.075,-.135],.037,bronze,.41,8,.021)
+    }
+  }
+  function plumage() {
+    // Tiered tail, curved shell, winding collar and flame-coloured underpart.
+    group=11
+    for(let j=-2;j<=2;j++) {
+      const t=j*.107
+      vane([t,.742,-.193],[t*1.56,.356-abs(t)*.3,-1.403+abs(t)*1.28],
+        Y,.108,.043,j%2?0x17506c:0x106582,.41)
+      tube([t,.66,-.49],[t*1.43,.447-abs(t)*.38,-1.256+abs(t)*1.2],.013,mint,.31,6,.003)
+    }
+    egg([0,.732,-.083],[.416,.523,.576],0x125573,.33,28)
+    egg([0,.688,.087],[.391,.475,.485],0xf36a20,.22,26)
+    egg([0,.966,.269],[.307,.284,.353],0xf7dda4,.12,23)
+    egg([0,.43,-.065],[.305,.209,.348],0xd05c25,.28,18)
+    for(const s of [-1,1]) {
+      for(let j=0;j<3;j++) {
+        const t=j*.071
+        vane([s*(.1+t),1.037,-.242],[s*(.094+t),.637,-.805+1.1*t],Y,.066,.046,
+          [0x39afa7,0x2596a4,0x1c8096][j],.31)
+      }
+      const harness=Array.from({length:14},(_,j)=>{
+        const t=j*Math.PI/13
+        return [s*.378*sin(t),.806+.16*sin(t)+.06*(1-cos(t)),-.016+.598*cos(t)]
+      })
+      cord(harness,.034,0x693136,.12,8)
+      cord(harness.map(p=>[p[0]*1.089,p[1]+.018,p[2]*1.049]),.007,gold,.6,5)
+    }
+    // Breast pin. Its world-space normal is the direction measured by the study.
+    group=12
+    tube([0,.793,.537],[0,.793,.609],.127,bronze,.55,20,.105)
+    ring([0,.793,.607],Z,.101,.015,gold,.65,22)
+    tube([0,.793,.608],[0,.793,.615],.091,blue,.35,20)
+    for(let k=0;k<4;k++){
+      const t=tau*k/4
+      face([0,.793,.621],[sin(t+.4)*.036,.793+cos(t+.4)*.036,.621],
+        [sin(t)*.083,.793+cos(t)*.083,.621],[sin(t-.4)*.036,.793+cos(t-.4)*.036,.621],rim,-.28)
+    }
+    bead([0,.793,.627],.027,gold,.66,8)
+    head()
+  }
+  function head() {
+    group=13
+    egg([0,1.306,.177],[.438,.397,.468],0x104567,.4,32)
+    egg([0,1.12,.245],[.384,.171,.392],0x154362,.35,26)
+    egg([0,1.09,.349],[.289,.174,.336],silk,.2,20)
+    for(let j=-3;j<=3;j++) {
+      const a=j*.079
+      function crown(t,dx) {
+        const x=a+dx*.026*sin(t*Math.PI),b=.65-t*1.95, h=sqrt(1-(x/.438)**2)
+        return [x,1.306+.401*h*cos(b),.177+.473*h*sin(b)]
+      }
+      for(let i=0;i<13;i++){
+        const t=i/13,u=(i+1)/13
+        face(crown(t,-1),crown(t,1),crown(u,1),crown(u,-1),j%2?0x188893:0x34b8b6,.34)
+      }
+      vane(crown(.82,0),[a*1.18,1.43-a*a,-.378+.47*abs(a)],Y,
+        .046,.039,j%2?0x178a94:0x36b5b1,.32,8)
+    }
+    for(const s of [-1,1]) {
+      vane([s*.396,1.209,.306],[s*.334,1.298,-.273],[s,0,0],.085,.051,0xe36c21,.19)
+      vane([s*.401,1.159,.207],[s*.283,1.247,-.316],[s,0,0],.056,.04,silk,.18)
+      for(let j=0;j<4;j++) {
+        const t=j*.077
+        vane([s*.416,1.455-t*.23,.213-t*.86],[s*(.353-t*.18),1.468-t*.24,-.11-t],
+          [s,0,0],.028,.019,j%2 ? 0x25adae:0x56c8bd,.39,6)
+      }
+      const axis=unit([s,.063,.36]), center=[s*.366,1.36,.37]
+      const at=q=>add(center,mul(axis,q))
+      tube(at(-.069),at(.032),.158,navy,.24,26,.149)
+      ring(at(.032),axis,.124,.019,gold,.7,26)
+      tube(at(.029),at(.048),.113,0x135773,.41,24)
+      bead(at(.049),.097,0x08182a,.95,19)
+      bead(sum(at(.129),[0,.037,.008],mul(Z,.012)),.025,0xfff9dc,-.64,10)
+      bead(sum(at(.127),[0,-.032,0],mul(Z,.019)),.012,mint,-.33,8)
+      vane([s*.39,1.52,.348],[s*.301,1.536,-.075],[s,0,0],.048,.036,0x1ba09e,.47)
+    }
+    group=14
+    const tip=[0,1.239,1.49],top=[0,1.422,.552],base=[0,1.182,.58]
+    for(const s of [-1,1]) {
+      const jaw=[s*.157,1.293,.545]
+      const mid=[s*.081,1.3,1.075]
+      function shell(a,b,c,d,paint){
+        if(s<0) face(a,b,c,d,paint,.41)
+        else face(c,b,a,d,paint,.41)
+      }
+      shell(top,jaw,mid,[0,1.332,1.05],0xf5952e)
+      shell(jaw,base,[0,1.209,1.05],mid,0xec6424)
+      shell(mid,[0,1.209,1.05],tip,null,0xcc5d24)
+      shell([0,1.332,1.05],mid,tip,null,gold)
+      cord([jaw,[s*.083,1.273,1.075],tip],.007,bronze,.18,5)
+      tube([s*.12,1.335,.602],[s*.05,1.309,1.187],.013,gold,.39,5,.004)
+      egg([s*.13,1.329,.683],[.007,.012,.047],0x813914,.3,7)
+    }
+    tube([0,1.253,1.386],tip,.029,bronze,.6,8,.003)
+  }
+  function feathers(s) {
+    group=15
+    const out=[s,0,0]
+    for(let j=0;j<7;j++){
+      const t=j/6
+      const a=[s*.005,.021-.1*t,.128-t*.33]
+      const b=[s*(-.072+.056*t),-.511+t*.436,-.436-.524*t]
+      vane(a,b,out,.104,.063,[0x144763,0x155771,0x0e7382,0x1b6284][j%4],.36)
+      const x=blend(a,b,.56)
+      const y=blend(a,b,.91)
+      tube(add(x,mul(out,.062)),add(y,mul(out,.036)),.011,0x74cebd,.2,5,.004)
+    }
+    vane([0,.123,.22],[s*.075,-.33,-.552],out,.219,.109,0x176f83,.39,14)
+    for(let j=0;j<5;j++) {
+      const a=j*.082
+      vane([s*.083,.094-a,.062],[s*.128,-.041-a,-.354+.48*a],out,
+        .062,.037,[0x38b7b4,0x2c9ea9,0x195e7c][j%3],.29,8)
+      bead([s*.154,-.022-a,-.224+.44*a],.02,rim,.19,7)
+    }
+    const boss=[s*.125,-.084,.061]
+    tube(add(boss,mul(out,-.087)),add(boss,mul(out,.027)),.154,bronze,.47,19,.132)
+    ring(add(boss,mul(out,.03)),out,.111,.018,gold,.62,18)
+    tube(add(boss,mul(out,.03)),add(boss,mul(out,.04)),.093,0x185c6d,.56,18)
+    bead(add(boss,mul(out,.047)),.053,gold,.76,12)
+    if(s===-1) {
+      // A rolled dispatch clipped to the left wing moves with the load.
+      group=16
+      const a=[-.116,-.346,-.031], b=[-.123,-.128,-.503]
+      tube(a,b,.072,0xf0ce90,.14,18)
+      tube(a,blend(a,b,-.015),.039,bronze,.2,12)
+      ring(a,unit(sub(a,b)),.048,.01,rim,.3,15)
+      for(const k of [.22,.81]){
+        tube(blend(a,b,k-.048),blend(a,b,k+.048),.084,0x91442d,.26,12)
+        tube(blend(a,b,k-.019),blend(a,b,k+.019),.086,gold,.57,12)
+      }
+      const wax=add(blend(a,b,.49),[-.059,0,0])
+      tube(wax,add(wax,[-.035,0,0]),.068,scarlet,.35,12)
+      bead(add(wax,[-.04,0,0]),.024,gold,.59,8)
+    }
+  }
+
+  const piers=build(harbor,2)
+  const stud=build(marker,4)
+  const fisher=build(plumage,11), claws=build(feet,10)
+  const port=build(()=>feathers(-1),15),starboard=build(()=>feathers(1),15)
+  function finish() {
+    const [lx,ly]=project([.2+2.27*sin(Math.PI/3),1.07,1.635])
+    let n=31
+    for(let j=0,i=0;j<height;j++) {
+      const dy=(j-ly)/height,w=(j/height-.43)**2
+      for(let k=0;k<width;k++,i++){
+        const a=pixels[i],x=k/width-.5,dx=(k-lx)/height
+        n=(Math.imul(n,1664525)+1013904223)|0
+        const l=max(0,1-(dx*dx+dy*dy)*58)
+        const glow=l*l*60
+        const g=.981-.44*(x*x+w)**2
+        const grain=n*1.77e-9
+        pixels[i]=pack((a&255)*(g+.021)+grain+glow+1,
+          ((a>>8)&255)*(g+.016)+grain+glow*.55,
+          ((a>>16)&255)*(g+.035)+grain+glow*.16+2)
+      }
+    }
+  }
+  function draw(canvas,frame,view=0) {
+    const c=canvas.getContext('2d',{alpha:false,willReadFrequently:true})
+    width=canvas.width; height=canvas.height
+    const key=view+'-'+width+'-'+height
+    if(!cache||cache.key!==key) {
+      camera(view)
+      const image=c.createImageData(width,height)
+      pixels=new Uint32Array(image.data.buffer)
+      faceBuffer=new Uint8Array(width*height)
+      shade=new Uint8Array(width*height)
+      zBuffer=new Float32Array(width*height)
+      horizon()
+      render(piers,I)
+      cache={key,image,color:pixels.slice(),depth:zBuffer.slice(),mask:faceBuffer.slice()}
+    }
+    pixels.set(cache.color); faceBuffer.set(cache.mask); zBuffer.set(cache.depth)
+    render(stud,yaw(frame.dock,frame.facing))
+    shade.fill(0)
+    const body=yaw(frame.pos,frame.body), base=yaw(frame.pos,frame.mount)
+    const left=wing(body,-1,frame.spread), rightWing=wing(body,1,frame.spread)
+    for(const shadow of [true,false]){
+      render(claws,base,shadow)
+      render(fisher,body,shadow)
+      render(port,left,shadow)
+      render(starboard,rightWing,shadow)
+    }
+    finish()
+    c.putImageData(cache.image,0,0)
+    return {id:faceBuffer,origin:point(body,[0,.793,.537]),pin:point(body,[0,.793,.609]),
+      tip:point(body,[0,1.239,1.49]),project}
+  }
+  return {draw}
+})()
+
+const Landing = (() => {
+  const el = id => document.getElementById(id)
+  const language=el('language'), progress=el('progress'), art=el('art')
+  const text=JSON.parse(el('words').textContent)
+  const choices={
+    land:   ['jump','offset','guard',0,0],
+    source: ['jump','query','guard',0,1],
+    frame:  ['jump','blend','guard',0,0],
+    off:    ['jump','bare','bareCut',0,0],
+    ease:   ['jump','release','guard',0,0],
+    turn:   ['turn','guess','guard',0,0],
+    denied: ['refuse','guess','guard',8,0],
+    wrap:   ['wrap','long','guard',12,1],
+    aim:    ['aim','guard','sync',1,0],
+    carry:  ['loaded','carry','guard',0,1],
+    wing:   ['loaded','clear','guard',0,2],
+    layers: ['jump','hold','offset',0,0]
+  }
+  const scenes=Object.keys(choices)
+  const names=['offset','guard','query','blend','bare','bareCut','release','guess','long','sync','carry','clear','hold']
+  const addr = new URL(location.href)
+  const direct=addr.searchParams.get('lang')
+  const motion=matchMedia('(prefers-reduced-motion: reduce)')
+  let lang=Object.keys(text).includes(direct)?direct:'en'
+  let scene=scenes.includes(addr.hash.slice(1))?addr.hash.slice(1):'land'
+  let side=0, camera=choices[scene][4], tick=choices[scene][3], fraction=.25, clips, s, num
+  let previousKey='', timer=0
+  const rows=Array.from({length:8},()=>{
+    const row=document.createElement('div')
+    const caption=document.createElement('dt'), value=document.createElement('dd')
+    row.append(caption,value)
+    el('facts').append(row)
+    return {caption,value}
+  })
+
+  function link() {
+    addr.hash=scene
+    addr.searchParams.set('lang',lang)
+    try {history.replaceState(null,'',addr)} catch {}
+  }
+  function list(field,keys,labels,current) {
+    const input=el(field)
+    input.replaceChildren(...keys.map((key,i)=>new Option(labels[i],key)))
+    input.value=String(current)
+    el(field+'Text').textContent=input.selectedOptions[0].text
+  }
+  const name = i => s.modes[names.indexOf(choices[scene][i+1])]
+  const angle = a => num.format(Math.abs(a)<.05?0:a)+'°'
+  const xp = i => 5+272*(i/24)
+  const yp = a => 97-92*(a/180)
+  function describe() {
+    s=text[lang]
+    document.documentElement.lang=lang
+    document.title=s.head[0]+' · Realism Lab'
+    num=new Intl.NumberFormat(lang,{maximumFractionDigits:1})
+    language.value=lang
+    language.setAttribute('aria-label',s.head[2])
+    el('languageText').textContent=language.selectedOptions[0].text
+    const intro=['title','subtitle',null,'sceneKey','cameraKey','fractionKey','chartKey','storyKey','how']
+    intro.forEach((id,i)=>{if(id) el(id).textContent=s.head[i]})
+    list('scene',scenes,s.scenes,scene)
+    list('camera',[0,1,2],s.views,camera)
+    const fractions=[0,.25,.5,1]
+    list('fraction',fractions,fractions.map(f=>new Intl.NumberFormat(lang,{style:'percent'}).format(f)),fraction)
+    el('pick').setAttribute('aria-label',s.buttons[0])
+    for(const [i,key] of ['back','next'].entries()) {
+      el(key).title=s.buttons[i?4:1]
+      el(key).setAttribute('aria-label',el(key).title)
+    }
+    el('one').textContent=name(0)
+    el('two').textContent=name(1)
+    el('before').textContent=s.buttons[5]
+    el('zero').textContent=s.buttons[6]
+    progress.setAttribute('aria-label',s.buttons[7])
+    el('story').textContent=s.notes[scenes.indexOf(scene)]
+    el('read').textContent=s.help[0]
+    el('keys').textContent=s.help[1]
+    rows.forEach(({caption},i)=>{caption.textContent=s.data[i]})
+    art.setAttribute('aria-label',s.art+' '+s.views[camera])
+    playLabel()
+    draw()
+  }
+  function playLabel() {
+    el('playText').textContent=s.buttons[timer?3:2]
+    el('symbol').setAttribute('d',timer?'M4 4H10V20H4ZM14 4H20V20H14Z':'M5 4l14 8-14 8Z')
+  }
+  function draw() {
+    const active=clips[side]
+    const f=tick<0 ? active.intro : active.ticks[tick]
+    const key=[scene,side,tick,camera,fraction].join('.')
+    if(previousKey!==key) {
+      Island.draw(art,f,camera)
+      previousKey=key
+    }
+    el('a').setAttribute('aria-pressed',side===0)
+    el('b').setAttribute('aria-pressed',side===1)
+    progress.value=tick
+    progress.setAttribute('aria-valuetext',tick<0?s.buttons[5]:s.buttons[7]+' '+tick)
+    el('tick').textContent=(tick<0?'−1':tick)+' / 24'
+    el('yaw').dataset.side=side
+    el('yaw').textContent=angle(f.error)
+    el('selected').textContent=side?'B':'A'
+    const distance=new Intl.NumberFormat(lang,{minimumFractionDigits:2,maximumFractionDigits:2}).format(f.miss)+' m'
+    const values=[angle(f.facing),angle(f.now.actor),angle(f.now.root),angle(f.now.breast),
+      angle(f.body),distance,angle(f.spread),active.hold<0?s.buttons[8]:String(active.hold)]
+    rows.forEach(({value},i)=>{value.textContent=values[i]})
+    if(tick<0) {
+      el('spot').setAttribute('visibility','hidden')
+      el('cross').setAttribute('d','')
+    } else {
+      const x=xp(tick)
+      el('spot').setAttribute('visibility','visible')
+      el('spot').setAttribute('cx',x)
+      el('spot').setAttribute('cy',yp(f.error))
+      el('spot').setAttribute('fill',side?'var(--blue)':'var(--red)')
+      el('cross').setAttribute('d','M'+x+' 4V98')
+    }
+    const data={t:tick,m:(side?'B':'A')+' · '+name(side),g:values[0],b:values[4],e:angle(f.error),p:distance,w:values[6]}
+    const status=s.status.replace(/\{([tmgbepw])\}/g,(_,key)=>data[key])
+    el('description').textContent=status
+    if(!timer) el('announce').textContent=status
+  }
+  function pause() {
+    clearTimeout(timer)
+    timer=0
+    if(s)playLabel()
+  }
+  function prepare() {
+    pause()
+    const [route,a,b]=choices[scene]
+    clips=[a,b].map(mode=>Flight.clip(route,mode,fraction))
+    clips.forEach((clip,j)=>{
+      const points=clip.ticks.map(row=>xp(row.i)+','+yp(row.error))
+      el(j?'curveB':'curveA').setAttribute('d','M'+points.join('L'))
+    })
+    describe()
+  }
+  function seek(n) {
+    pause()
+    tick=Math.max(-1,Math.min(24,n))
+    draw()
+  }
+  function select(i) {
+    side=i
+    draw()
+  }
+  function play() {
+    if(timer) return seek(tick)
+    if(tick===24)tick=-1
+    function advance() {
+      if(tick===24) return seek(24)
+      timer=setTimeout(()=>{tick++; advance()},tick<=0?550:motion.matches?260:125)
+      draw()
+    }
+    advance()
+    playLabel()
+  }
+  language.onchange=()=>{
+    lang=language.value
+    describe()
+    link()
+  }
+  el('scene').onchange=e=>{
+    scene=e.target.value
+    tick=choices[scene][3]
+    camera=choices[scene][4]
+    side=0
+    prepare()
+    link()
+  }
+  el('camera').onchange=e=>{
+    camera=Number(e.target.value)
+    describe()
+  }
+  el('fraction').onchange=e=>{
+    fraction=Number(e.target.value)
+    prepare()
+  }
+  el('a').onclick=()=>select(0)
+  el('b').onclick=()=>select(1)
+  el('play').onclick=play
+  el('back').onclick=()=>seek(tick-1)
+  el('next').onclick=()=>seek(tick+1)
+  el('before').onclick=()=>seek(-1)
+  el('zero').onclick=()=>seek(0)
+  progress.oninput=()=>seek(Number(progress.value))
+  art.onkeydown=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return
+    const actions={a:()=>select(0),b:()=>select(1),arrowleft:()=>seek(tick-1),
+      arrowright:()=>seek(tick+1),home:()=>seek(-1),end:()=>seek(24),' ':play}
+    const act=actions[e.key.toLowerCase()]
+    if(typeof act==='function'){e.preventDefault();act()}
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden && timer) seek(tick)
+  })
+  prepare()
+  return {choices,names}
+})()
+
+</script>
+</body>
+</html>

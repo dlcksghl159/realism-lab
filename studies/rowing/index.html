@@ -1,0 +1,1857 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6ecd3">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'">
+<title>Lantern Regatta</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23103448' d='M0 0h40v40H0z'/%3E%3Ccircle cx='20' cy='18' r='13' fill='%23ff6845'/%3E%3Cpath d='M8 17h24M10 11h20M10 24h20M20 4V36' stroke='%23ffde72' stroke-width='2'/%3E%3C/svg%3E">
+<!-- Realism Lab. Original software MIT. Art, data and writing CC BY 4.0. -->
+<style>
+:root {
+  color-scheme: light;
+  --ink:#102f41; --quiet:#3f585f; --sea:#00645e; --brick:#a23425;
+  --paper:#faf1d8; --line:#bdb299; --red:#ff6847; --sun:#ffcf66;
+  font: 1rem/1.38 "Candara", "Trebuchet MS", "Malgun Gothic", sans-serif;
+  color:var(--ink); background:var(--paper);
+  font-variant-numeric:tabular-nums;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body,p,h1,h2,figure,figcaption,fieldset { margin:0 }
+body { padding:0 clamp(.75rem,3vw,3rem) 1.15rem; overflow-wrap:anywhere;
+  background:repeating-linear-gradient(0deg,#69533304 0 1px,transparent 1px 4px) }
+:lang(ko) { word-break:keep-all }
+:fullscreen { overflow:auto }
+main { max-width:78rem; margin:auto; min-width:0; container-type:inline-size }
+.brand > div { min-width:0 }
+header,footer,.brand,.edition,.caption,.transport,.pads,.key,.head,.status,.wide {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.65rem
+}
+header,footer,.caption,.head,.status { justify-content:space-between }
+header { padding:clamp(.75rem,2.2vw,1.65rem) 0 1rem; gap:.9rem; align-items:center }
+.brand { flex-wrap:nowrap; min-width:0; gap:1rem }
+.brand svg { flex:none; width:clamp(2.7rem,5.6vw,5rem) }
+h1 { font:bold clamp(2rem,4.5vw,4rem)/1 "Cambria","Georgia","Yu Mincho",serif; letter-spacing:-.035em }
+h2 { font:bold 1.28rem/1.18 Cambria,Georgia,serif }
+#lead { color:var(--quiet); margin-top:.4rem; font-size:1.08rem; max-width:44em }
+.edition,footer { color:var(--quiet); font-size:.95rem }
+button,select,input { font:inherit; color:inherit; max-width:100%; cursor:pointer }
+select { padding:.48rem .6rem; border:1px solid var(--line); background:#fff9e8; border-radius:.15rem }
+button { padding:.55rem .85rem; min-height:2.55rem; line-height:1.2; font-weight:700;
+  background:transparent; border:1px solid var(--line); border-radius:.18rem }
+button:hover { background:#e9dfc4 }
+button:focus-visible,select:focus-visible,canvas:focus-visible,input:focus-visible,summary:focus-visible,
+input[type="radio"]:focus-visible + span { outline:3px solid #d44820; outline-offset:3px }
+button:disabled { opacity:.53; cursor:default }
+.module { display:grid; grid-template-columns:minmax(0,2.46fr) minmax(0,1fr); align-items:start;
+  gap:clamp(1rem,2.5vw,2.5rem); padding:.95rem 0 1.05rem; border-block:3px double var(--ink) }
+.stage,aside,section { min-width:0 }
+#river { display:block; width:100%; height:auto; aspect-ratio:832/436;
+  background:#143147; border-radius:.15rem .15rem 0 0 }
+.caption { padding:.55rem .85rem; min-height:2.8rem; color:#fff4d1; background:#0b2839; gap:.4rem 1.1rem }
+.key { gap:.45rem }
+.key::before { content:""; width:1rem; height:.6rem; flex:none; border-radius:0 0 1rem 1rem; background:#fff0be; border-bottom:2px solid #769998 }
+.key + .key::before { background:var(--red); border-bottom-color:#d3382d }
+#cue { font-weight:bold; color:var(--sun) }
+.transport { margin:.65rem 0; gap:.35rem }
+.transport button,#full { padding:.42rem .6rem }
+#play,#reset { background:var(--ink); color:var(--paper); border-color:var(--ink) }
+#play:hover,#reset:hover { background:#215467 }
+#play { min-width:5.8rem }
+#step { min-width:4.3rem; width:6rem; flex:1; accent-color:var(--brick); height:2rem; margin:0 .35rem }
+#clock { font:700 1rem Cambria,Georgia,serif; min-width:4rem; text-align:center }
+.pads { padding-top:.7rem; border-top:1px solid var(--line); gap:.45rem }
+.pads button { flex:1 1 4.6rem; touch-action:none; user-select:none; -webkit-user-select:none }
+.pads button[data-held] { background:var(--sun); color:var(--ink) }
+.pads button[data-key="B"] { border-color:var(--brick); color:var(--brick) }
+#guide { font-size:.97rem; color:var(--quiet); margin-top:.6rem }
+#draws { margin-top:.5rem; gap:.4rem .7rem }
+.pick { display:block; position:relative; min-width:0; max-width:100% }
+/* Let the visible sibling wrap. Keep the transparent native label inside that same hit area. */
+.pick select { position:absolute; inset:0; width:100%; height:100%; opacity:0; contain:strict }
+.pick span { pointer-events:none; display:flex; align-items:center; justify-content:space-between;
+  gap:.5rem; border:1px solid var(--line); border-radius:.15rem; padding:.33rem .55rem }
+.pick span::after { content:""; flex:none; border:solid currentColor; border-width:0 2px 2px 0;
+  width:.42em; height:.42em; transform:translateY(-.14em) rotate(45deg); margin-right:.15em }
+.pick select:focus-visible + span { outline:3px solid #d44820; outline-offset:3px }
+#exampleLabel { background:#fff9e8; font-weight:bold; margin:.42rem 0 1rem; padding:.5rem .6rem }
+#caseName,.minor,#ruleName { font-size:.95rem; color:var(--quiet); font-weight:bold }
+#rules { margin-top:.44rem }
+#rules label { position:relative; display:block; cursor:pointer; border-top:1px solid var(--line) }
+#rules input { position:absolute; inset:0; margin:0; width:100%; height:100%; opacity:0 }
+#rules span { display:flex; gap:.65rem; align-items:center; padding:.62rem .5rem; font-weight:bold; line-height:1.2 }
+#rules span::before { content:""; width:.68rem; height:.68rem; flex:none; border:1px solid currentColor; border-radius:50% }
+#rules label:hover span { background:#eae1c8 }
+#rules input:checked + span { color:var(--paper); background:var(--ink) }
+#rules input:checked + span::before { background:var(--sun); border-color:var(--sun) }
+#why { margin:.7rem 0 1rem; color:var(--quiet); min-height:2.75em }
+.results { position:relative; padding:.8rem 0 0; border-top:3px solid var(--brick) }
+.head { gap:.2rem 1rem; align-items:baseline; margin:0 0 .6rem }
+#loss { color:var(--brick); font:normal clamp(2.05rem,3.7vw,3.45rem)/1 Cambria,Georgia,serif; letter-spacing:-.035em }
+#loss[data-zero] { color:var(--sea) }
+.status { border-top:1px solid var(--line); padding:.4rem 0; align-items:baseline; gap:.2rem .6rem }
+.status span { color:var(--quiet) }
+.status strong { text-align:right }
+#gate[data-pass] { color:var(--sea) }
+#gate[data-miss],#processed[data-different] { color:var(--brick) }
+#screenText { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+details { margin:1rem 0; border-left:3px solid var(--sea); padding-left:.8rem }
+summary { cursor:pointer; font-weight:bold }
+details p { margin-top:.65rem; max-width:78ch }
+footer { padding-top:.2rem }
+footer b { font-family:Georgia,serif; letter-spacing:.05em }
+@media (max-width:58rem) {
+  .module { grid-template-columns:minmax(0,1fr) }
+  aside { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:1rem }
+  #why { min-height:0; margin-bottom:0 }
+  #guide { margin-top:.45rem }
+  #clock { min-width:3.5rem }
+  .brand { gap:.65rem }
+}
+@media (max-width:38rem) {
+  aside { grid-template-columns:minmax(0,1fr) }
+  .results { order:-1 }
+  #step { order:2; flex-basis:65%; margin:0 }
+  .transport { justify-content:space-between; gap:.2rem }
+  #play { min-width:0; flex:1 1 4rem }
+  #clock { order:3; margin-inline:auto }
+  .key { flex-wrap:nowrap }
+  .transport button,#full { padding:.38rem .53rem }
+  .caption { padding:.45rem .55rem; gap:.25rem .8rem; font-size:.92rem }
+  .pads { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .pads button { padding:.5rem }
+  .edition { max-width:100% }
+  #lead { font-size:1rem }
+  #loss { font-size:2.3rem }
+}
+@container (max-width:16em) {
+  .brand { display:block }
+  .brand svg { width:1.55rem; margin-bottom:.2rem }
+  h1 { font-size:1.55rem }
+  .transport { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) }
+  #play,#step,#clock { grid-column:1/-1; width:100% }
+  .transport button,#full { padding-inline:.1rem }
+  .pads { grid-template-columns:1fr }
+  #rules span { gap:.35rem; padding-inline:.25rem }
+}
+@media (forced-colors:active) {
+  #rules input:checked + span { outline:2px solid Highlight }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="38" fill="#103147"/>
+      <circle cx="40" cy="40" r="34" stroke="#edc279" stroke-width="1" fill="none"/>
+      <path d="M23 19L57 61M57 19L23 61M19 24L29 34M61 24L51 34" stroke="#f5da98" stroke-width="2.3" stroke-linecap="round"/>
+      <circle cx="40" cy="33" r="15" fill="#ff7042"/>
+      <path d="M36 19Q28 33 36 46M44 19Q52 33 44 46M25 33H55M28 26H52M28 40H52" fill="none" stroke="#ffd166" stroke-width="1.8"/>
+      <path d="M32 18H48M32 48H48M40 48V61" stroke="#fff1bf" stroke-width="3"/>
+      <path d="M17 50Q20 56 40 56T63 50L55 61H25Z" fill="#e35334" stroke="#103147" stroke-width="2"/>
+    </svg>
+    <div><h1 id="title">Lantern Regatta</h1><p id="lead"></p></div>
+  </div>
+  <label class="edition"><span id="languageName">Language</span>
+    <select id="language">
+      <option value="en" lang="en">English</option>
+      <option value="ko" lang="ko">한국어</option>
+      <option value="ja" lang="ja">日本語</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+      <option value="es" lang="es">Español</option>
+      <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="fr" lang="fr">Français</option>
+    </select>
+  </label>
+</header>
+<noscript>Enable JavaScript for the regatta. Compare the same steering with no burst, an unavailable burst and a ready burst. Check for motion before release.</noscript>
+<div class="module">
+<section class="stage">
+  <figure>
+    <canvas id="river" width="1664" height="872" tabindex="0" aria-describedby="guide screenText"></canvas>
+    <figcaption class="caption">
+      <span class="key" id="white"></span><span class="key" id="red"></span><span id="cue"></span>
+    </figcaption>
+  </figure>
+  <div class="transport">
+    <button id="play"></button>
+    <button id="start">↺</button><button id="back">−1</button><button id="next">+1</button>
+    <input id="step" type="range" min="0" max="56" value="15">
+    <span id="clock" dir="ltr">15 / 56</span>
+    <button id="full">⛶</button>
+  </div>
+  <div class="pads">
+    <button id="reset"></button>
+    <button data-key="L" id="left"></button>
+    <button data-key="R" id="right"></button>
+    <button data-key="B" id="burst"></button>
+  </div>
+  <p id="guide"></p>
+  <div class="edition" id="draws"><label for="schedule" id="drawTitle"></label>
+    <div class="pick"><select id="schedule"><option value="all"></option><option value="timer"></option><option value="keep"></option></select>
+      <span aria-hidden="true" id="scheduleLabel"></span></div>
+    <span id="lastPaint"></span>
+  </div>
+  <div id="screenText" role="status" aria-live="polite" aria-atomic="true"></div>
+</section>
+<aside>
+  <section>
+    <label id="caseName" for="example"></label>
+    <div class="pick"><select id="example"></select><span id="exampleLabel" aria-hidden="true"></span></div>
+    <div id="ruleName"></div><div role="radiogroup" aria-labelledby="ruleName" id="rules"></div>
+    <p id="why"></p>
+  </section>
+  <section class="results">
+    <div class="head"><h2 id="lossName"></h2><b id="loss"></b></div>
+    <div class="status"><span id="gateName"></span><strong id="gate"></strong></div>
+    <div class="status"><span id="actionName"></span><strong id="action"></strong></div>
+    <div class="status"><span id="eventName"></span><strong id="event"></strong></div>
+    <div class="status"><span id="sampleName"></span><strong id="processed"></strong></div>
+    <div class="status"><span id="positions"></span><strong id="boats" dir="ltr"></strong></div>
+  </section>
+</aside>
+</div>
+<details>
+  <summary id="more"></summary>
+  <p id="reading"></p><p id="limits"></p>
+</details>
+<footer><span id="foot"></span><b>REALISM LAB</b></footer>
+</main>
+<script type="application/json" id="words">
+{
+  "en": {
+    "title": "Lantern Regatta",
+    "lead": "Reach the bell by step 40. Does a denied burst stop your boat?",
+    "languageName": "Language",
+    "white": "White · steering only",
+    "red": "Red · your skiff",
+    "reset": "New race",
+    "left": "← Left",
+    "right": "Right →",
+    "burst": "Burst",
+    "guide": "Start with a direction. Hold ← or → and press Space for a burst. Try the same input under another rule.",
+    "caseName": "Input for both boats",
+    "ruleName": "When the burst is unavailable",
+    "cases": {
+      "long": "Hold for 24 steps",
+      "between": "Release + press at step 32",
+      "reverse": "Reverse while holding",
+      "neutral": "Release the oar",
+      "half": "Half speed",
+      "tap": "Tap for one step",
+      "four": "Hold for four steps",
+      "five": "Hold for five steps",
+      "release": "Release as it becomes ready",
+      "ready": "Ready on the first press",
+      "repeat": "Repeated key events",
+      "again": "Release and press later",
+      "free": "Steer only",
+      "own": "Your race"
+    },
+    "rules": [
+      "Stop until release",
+      "Keep the old direction",
+      "Require a fresh press",
+      "Fire if still held",
+      "Remember even a tap",
+      "Check once per step"
+    ],
+    "whyList": [
+      "A refused burst blocks steering until release. Try holding for four steps, then five.",
+      "The boat keeps its old speed and direction. Reverse the input while holding.",
+      "Keep steering live. Nothing fires until a new press arrives when ready.",
+      "Keep steering live. Hold until ready for one burst. Release early to cancel.",
+      "Keep steering live, but a tap can fire long after release. Try the shortest tap.",
+      "Require a new press, but check only once per step. An intervening release and press can disappear."
+    ],
+    "lossName": "Distance lost to steering",
+    "gateName": "Bell at 40",
+    "actionName": "Burst",
+    "eventName": "Burst button",
+    "positions": "White / red",
+    "more": "How to read this race",
+    "reading": "The gold dot on the red bow must reach x 464 by step 40. The white boat gets the same steering and no burst. Each step lasts 50 ms. Lost distance excludes the burst. A negative value means extra forward motion. Skip drawings 10–17 to compare a flag lasting six simulation steps with one kept for six drawings.",
+    "limits": "A red flag marks a press that could not fire immediately. A burst adds 12 units per step for six steps, once per race. This is an invented course. It cannot identify the cause of a controller problem.",
+    "foot": "Local simulation · No physical controller required",
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Replay",
+    "start": "Return to start",
+    "back": "One step back",
+    "next": "One step forward",
+    "step": "Race step",
+    "full": "Toggle fullscreen",
+    "armed": "Choose a direction",
+    "gone": "Refused",
+    "waiting": "Waiting",
+    "row": "Rowing",
+    "rest": "At rest",
+    "firing": "Burst!",
+    "readyText": "Ready",
+    "count": "Ready in {n}",
+    "used": "Fired at {n}",
+    "late": "After release · {n}",
+    "won": "Passed",
+    "lost": "Missed",
+    "leftTime": "{n} steps left",
+    "events": [
+      "Not held",
+      "Pressed",
+      "Held",
+      "Released",
+      "Repeat",
+      "Released and pressed",
+      "Pressed and released"
+    ],
+    "screen": "Step {n}",
+    "scene": "Two racing skiffs, with the white control boat above the red boat.",
+    "drawTitle": "Draw the scene",
+    "schedule": [
+      "Every step",
+      "Skip 10–17 · timer",
+      "Skip 10–17 · keep flag"
+    ],
+    "painted": "Last drawn step {n}",
+    "sampleName": "Game reads"
+  },
+  "ko": {
+    "title": "등불 경주",
+    "lead": "40단계까지 종이 걸린 선에 도달하세요. 가속이 거부되면 배도 멈출까요?",
+    "languageName": "언어",
+    "white": "흰 배 · 방향만 조작",
+    "red": "빨간 배 · 내 배",
+    "reset": "새 경주",
+    "left": "← 왼쪽",
+    "right": "오른쪽 →",
+    "burst": "가속",
+    "guide": "방향을 정하면 출발합니다. ← 또는 →를 누른 채 스페이스바로 가속하세요. 같은 입력을 다른 방식으로도 비교해 보세요.",
+    "caseName": "두 배에 줄 입력",
+    "ruleName": "가속할 수 없을 때",
+    "cases": {
+      "long": "24단계 동안 누르기",
+      "between": "32단계에 뗐다 다시 누르기",
+      "reverse": "누른 채 방향 바꾸기",
+      "neutral": "방향 입력 놓기",
+      "half": "절반 속도",
+      "tap": "한 단계만 누르기",
+      "four": "4단계 동안 누르기",
+      "five": "5단계 동안 누르기",
+      "release": "준비되는 순간 떼기",
+      "ready": "처음부터 가속 가능",
+      "repeat": "키 입력 반복",
+      "again": "뗀 뒤 나중에 다시 누르기",
+      "free": "방향만 조작",
+      "own": "내 경주"
+    },
+    "rules": [
+      "버튼을 뗄 때까지 정지",
+      "이전 방향 유지",
+      "새로 눌러야 가속",
+      "계속 누르면 준비 즉시 가속",
+      "짧게 눌러도 예약",
+      "단계마다 한 번만 확인"
+    ],
+    "whyList": [
+      "가속이 거부되면 버튼을 뗄 때까지 움직일 수 없습니다. 4단계와 5단계를 비교해 보세요.",
+      "이전 속도와 방향을 유지합니다. 버튼을 누른 채 반대 방향을 입력해 보세요.",
+      "방향 조작은 계속됩니다. 준비된 뒤 다시 눌러야 가속합니다.",
+      "계속 방향을 바꿀 수 있습니다. 누르고 있으면 준비될 때 한 번 가속하고 미리 떼면 취소됩니다.",
+      "방향 조작은 계속되지만 버튼을 뗀 지 한참 뒤에 가속할 수 있습니다. 한 단계만 눌러 보세요.",
+      "새로 눌러야 하지만 단계마다 한 번만 확인합니다. 그 사이에 뗐다 누른 동작을 놓칠 수 있습니다."
+    ],
+    "lossName": "방향 조작으로 잃은 거리",
+    "gateName": "40단계 판정",
+    "actionName": "가속",
+    "eventName": "가속 버튼",
+    "positions": "흰 배 / 빨간 배",
+    "more": "경주를 읽는 법",
+    "reading": "40단계까지 빨간 배 앞의 금색 점이 x 464에 도달해야 합니다. 흰 배는 같은 방향 입력을 받고 가속은 하지 않습니다. 한 단계는 50ms입니다. 잃은 거리는 가속분을 빼고 계산하며 음수면 더 나아간 것입니다. 10~17단계 화면을 건너뛰면 6단계 동안 유지하는 깃발과 6번 그릴 때까지 유지하는 깃발을 비교할 수 있습니다.",
+    "limits": "빨간 깃발은 버튼을 누른 순간 가속하지 못했다는 뜻입니다. 경주마다 한 번, 6단계에 걸쳐 단계마다 12만큼 더 전진합니다. 가상의 코스이므로 실제 컨트롤러 문제의 원인은 알 수 없습니다.",
+    "foot": "로컬 시뮬레이션 · 실제 게임패드 없이 사용 가능",
+    "play": "재생",
+    "pause": "일시정지",
+    "replay": "다시 보기",
+    "start": "처음으로",
+    "back": "한 단계 뒤로",
+    "next": "한 단계 앞으로",
+    "step": "경주 단계",
+    "full": "전체 화면 전환",
+    "armed": "방향을 고르세요",
+    "gone": "가속 거부됨",
+    "waiting": "대기 중",
+    "row": "노 젓는 중",
+    "rest": "정지",
+    "firing": "가속 중!",
+    "readyText": "준비됨",
+    "count": "{n}단계 뒤 준비",
+    "used": "{n}단계에 가속",
+    "late": "버튼을 뗀 뒤 가속 · {n}",
+    "won": "통과",
+    "lost": "실패",
+    "leftTime": "{n}단계 남음",
+    "events": [
+      "누르지 않음",
+      "누름",
+      "누르는 중",
+      "뗌",
+      "반복",
+      "뗐다 다시 누름",
+      "눌렀다 뗌"
+    ],
+    "screen": "{n}단계",
+    "scene": "위쪽 흰 배와 아래쪽 빨간 배의 경주입니다.",
+    "drawTitle": "화면 표시",
+    "schedule": [
+      "매 단계",
+      "10~17 생략 · 시간제한",
+      "10~17 생략 · 깃발 유지"
+    ],
+    "painted": "마지막 표시 · {n}단계",
+    "sampleName": "게임이 읽은 상태"
+  },
+  "ja": {
+    "title": "灯籠レガッタ",
+    "lead": "40ステップ目までに鐘の線へ。加速できないと船も止まる？",
+    "languageName": "言語",
+    "white": "白い船 · 方向のみ",
+    "red": "赤い船 · あなた",
+    "reset": "新しいレース",
+    "left": "← 左",
+    "right": "右 →",
+    "burst": "加速",
+    "guide": "方向を決めると出発します。← か → を押しながらスペースキーで加速します。同じ入力で別の処理も試しましょう。",
+    "caseName": "両方の船に送る入力",
+    "ruleName": "加速できないとき",
+    "cases": {
+      "long": "24ステップ長押し",
+      "between": "32で離してすぐ押す",
+      "reverse": "押したまま逆方向へ",
+      "neutral": "方向キーを離す",
+      "half": "半分の速さ",
+      "tap": "1ステップだけ押す",
+      "four": "4ステップ長押し",
+      "five": "5ステップ長押し",
+      "release": "加速可能になる瞬間に離す",
+      "ready": "最初の操作で加速可能",
+      "repeat": "キーリピート",
+      "again": "離して後で押し直す",
+      "free": "方向だけ指定",
+      "own": "自分のレース"
+    },
+    "rules": [
+      "離すまで止まる",
+      "直前の方向を保つ",
+      "押し直すと加速",
+      "押したままなら加速",
+      "短く押しても予約",
+      "毎ステップ1回だけ確認"
+    ],
+    "whyList": [
+      "加速できないとボタンを離すまで止まります。4ステップと5ステップの長押しを比べましょう。",
+      "直前の速さと方向を保ちます。ボタンを押したまま逆方向を入力してみましょう。",
+      "方向はいつでも変えられます。加速可能になってから押し直すと加速します。",
+      "方向は自由です。押したままなら準備が整い次第一度だけ加速します。早く離すと取り消せます。",
+      "方向は自由ですが、離してからしばらく後に加速することがあります。短く押してみましょう。",
+      "押し直しが必要ですが、毎ステップ1回しか確認しないため、合間の押し直しを見逃します。"
+    ],
+    "lossName": "方向操作で失った距離",
+    "gateName": "40での判定",
+    "actionName": "加速",
+    "eventName": "加速ボタン",
+    "positions": "白 / 赤",
+    "more": "レースの見方",
+    "reading": "40ステップ目までに赤い船首の金色の点が x 464 に達すれば成功です。白い船は同じ方向入力を受けますが、加速しません。1ステップは50ミリ秒です。失った距離に加速分は含みません。負の値は余分に進んだ距離です。10〜17の描画を省いて、6ステップで消える旗と6回描くまで残る旗を比べられます。",
+    "limits": "赤い旗は押した瞬間に加速できなかった印です。加速は1レースに1回、6ステップの間、毎回12ずつ余分に進みます。架空のコースであり、実機の不具合の原因は特定できません。",
+    "foot": "ローカルで動作 · 実際のゲームパッドは不要",
+    "play": "再生",
+    "pause": "一時停止",
+    "replay": "もう一度",
+    "start": "最初に戻る",
+    "back": "1ステップ戻る",
+    "next": "1ステップ進む",
+    "step": "レースのステップ",
+    "full": "全画面切り替え",
+    "armed": "方向を選択",
+    "gone": "加速できず",
+    "waiting": "待機中",
+    "row": "漕いでいます",
+    "rest": "停止中",
+    "firing": "加速！",
+    "readyText": "準備完了",
+    "count": "あと{n}で準備完了",
+    "used": "{n}で加速",
+    "late": "離した後に加速 · {n}",
+    "won": "通過",
+    "lost": "間に合わず",
+    "leftTime": "残り{n}ステップ",
+    "events": [
+      "押していない",
+      "押した",
+      "長押し中",
+      "離した",
+      "リピート",
+      "押し直した",
+      "押して離した"
+    ],
+    "screen": "ステップ {n}",
+    "scene": "白い比較用の船が上、赤い船が下を走ります。",
+    "drawTitle": "描画",
+    "schedule": [
+      "毎ステップ",
+      "10〜17省略 · 時間で消す",
+      "10〜17省略 · 旗を残す"
+    ],
+    "painted": "最後の描画 · {n}",
+    "sampleName": "ゲームの判定"
+  },
+  "zh-Hans": {
+    "title": "灯火竞渡",
+    "lead": "第 40 步时要到达钟下的线，压线也算。加速失败会让船停下吗？",
+    "languageName": "语言",
+    "white": "白船 · 只控制方向",
+    "red": "红船 · 你的船",
+    "reset": "新比赛",
+    "left": "← 向左",
+    "right": "向右 →",
+    "burst": "加速",
+    "guide": "选择方向就会出发。按住 ← 或 →，用空格键加速。试试同样的输入在不同规则下有何变化。",
+    "caseName": "两艘船的输入",
+    "ruleName": "暂时无法加速时",
+    "cases": {
+      "long": "按住 24 步",
+      "between": "第 32 步松开并再按",
+      "reverse": "按住时反向",
+      "neutral": "松开方向键",
+      "half": "半速",
+      "tap": "点按一步",
+      "four": "按住 4 步",
+      "five": "按住 5 步",
+      "release": "刚可用时松开",
+      "ready": "第一次按就能加速",
+      "repeat": "按键重复事件",
+      "again": "松开后稍晚再按",
+      "free": "只控制方向",
+      "own": "我的比赛"
+    },
+    "rules": [
+      "松开前一直停船",
+      "保持原方向",
+      "重新按下才加速",
+      "按住等冷却结束",
+      "点按也会预约",
+      "每步只检查一次"
+    ],
+    "whyList": [
+      "加速失败后要松开按钮才能继续划。试试按住 4 步和 5 步的区别。",
+      "保持上一次的速度和方向。按住按钮时，试着向反方向划。",
+      "仍可改变方向。加速可用后，需要重新按下按钮。",
+      "仍可改变方向。按住会在冷却结束时加速一次，提前松开就取消。",
+      "仍可改变方向，但松开很久后也可能加速。试着点按一下。",
+      "需要重新按下，但每步只检查一次，可能漏掉两次检查之间的松开和再按。"
+    ],
+    "lossName": "方向控制损失的距离",
+    "gateName": "第 40 步判定",
+    "actionName": "加速",
+    "eventName": "加速按钮",
+    "positions": "白船 / 红船",
+    "more": "如何看比赛",
+    "reading": "到第 40 步时，红色船头的金点必须到达 x 464。白船接收相同的方向输入，但不加速。每步 50 毫秒。损失距离不计加速，负数表示多走了。跳过第 10 至 17 步的绘制，对比持续 6 步的旗子和画够 6 次才消失的旗子。",
+    "limits": "红旗表示当时按下按钮没能立刻加速。每次比赛只能加速一次，连续 6 步，每步多走 12 个单位。这是虚构的赛道，无法确定真实手柄问题的原因。",
+    "foot": "本地模拟 · 无需手柄",
+    "play": "播放",
+    "pause": "暂停",
+    "replay": "重播",
+    "start": "回到起点",
+    "back": "后退一步",
+    "next": "前进一步",
+    "step": "比赛步数",
+    "full": "切换全屏",
+    "armed": "请选择方向",
+    "gone": "未能加速",
+    "waiting": "等待中",
+    "row": "划船中",
+    "rest": "停止",
+    "firing": "加速！",
+    "readyText": "可用",
+    "count": "再过 {n} 步可用",
+    "used": "第 {n} 步加速",
+    "late": "松开后加速 · {n}",
+    "won": "通过",
+    "lost": "未通过",
+    "leftTime": "还剩 {n} 步",
+    "events": [
+      "未按住",
+      "按下",
+      "按住",
+      "松开",
+      "重复",
+      "松开并再按",
+      "按下并松开"
+    ],
+    "screen": "第 {n} 步",
+    "scene": "对照用的白船在上方，红船在下方。",
+    "drawTitle": "绘制画面",
+    "schedule": [
+      "每步绘制",
+      "跳过 10–17 · 定时消失",
+      "跳过 10–17 · 保留红旗"
+    ],
+    "painted": "最后绘制于第 {n} 步",
+    "sampleName": "游戏读取结果"
+  },
+  "zh-Hant": {
+    "title": "燈火競渡",
+    "lead": "第 40 步時要抵達鐘下的線，壓線也算。加速失敗會讓船停下來嗎？",
+    "languageName": "語言",
+    "white": "白船 · 只控制方向",
+    "red": "紅船 · 你的船",
+    "reset": "新比賽",
+    "left": "← 向左",
+    "right": "向右 →",
+    "burst": "加速",
+    "guide": "選擇方向就會出發。按住 ← 或 →，用空白鍵加速。換個規則，看看相同的輸入會有什麼結果。",
+    "caseName": "兩艘船的輸入",
+    "ruleName": "暫時無法加速時",
+    "cases": {
+      "long": "按住 24 步",
+      "between": "第 32 步放開再按",
+      "reverse": "按住時反向",
+      "neutral": "放開方向鍵",
+      "half": "半速",
+      "tap": "輕按一步",
+      "four": "按住 4 步",
+      "five": "按住 5 步",
+      "release": "剛能加速時放開",
+      "ready": "第一次按就能加速",
+      "repeat": "重複按鍵事件",
+      "again": "放開後稍晚再按",
+      "free": "只控制方向",
+      "own": "我的比賽"
+    },
+    "rules": [
+      "放開前一直停船",
+      "維持原方向",
+      "重新按下才加速",
+      "按住等冷卻結束",
+      "輕按也能預約",
+      "每步只檢查一次"
+    ],
+    "whyList": [
+      "加速失敗後必須放開按鈕才能繼續划。試試按住 4 步和 5 步的差別。",
+      "維持上一次的速度和方向。按住按鈕時，試著往反方向划。",
+      "仍能改變方向。可以加速後，必須重新按下按鈕。",
+      "仍能改變方向。按住會在冷卻結束時加速一次，提早放開就取消。",
+      "仍能改變方向，但放開很久後也可能加速。試著輕按一下。",
+      "需要重新按下，但每步只檢查一次，可能漏掉兩次檢查之間的放開和再按。"
+    ],
+    "lossName": "方向控制損失的距離",
+    "gateName": "第 40 步判定",
+    "actionName": "加速",
+    "eventName": "加速按鈕",
+    "positions": "白船 / 紅船",
+    "more": "怎麼看比賽",
+    "reading": "到第 40 步時，紅色船頭的金點必須抵達 x 464。白船收到相同的方向輸入，但不加速。每步 50 毫秒。損失的距離不計加速，負數表示多走了。略過第 10 到 17 步的繪製，比較持續 6 步的旗子和畫滿 6 次才消失的旗子。",
+    "limits": "紅旗表示按下按鈕時無法立即加速。每場比賽只能加速一次，連續 6 步，每步多走 12 個單位。這是虛構的賽道，無法確認實際控制器問題的原因。",
+    "foot": "本機模擬 · 不需要實體控制器",
+    "play": "播放",
+    "pause": "暫停",
+    "replay": "重播",
+    "start": "回到起點",
+    "back": "後退一步",
+    "next": "前進一步",
+    "step": "比賽步數",
+    "full": "切換全螢幕",
+    "armed": "請選擇方向",
+    "gone": "未能加速",
+    "waiting": "等待中",
+    "row": "划船中",
+    "rest": "停止",
+    "firing": "加速！",
+    "readyText": "可用",
+    "count": "再過 {n} 步可用",
+    "used": "第 {n} 步加速",
+    "late": "放開後加速 · {n}",
+    "won": "通過",
+    "lost": "未通過",
+    "leftTime": "還剩 {n} 步",
+    "events": [
+      "未按住",
+      "按下",
+      "按住",
+      "放開",
+      "重複",
+      "放開再按",
+      "按下再放開"
+    ],
+    "screen": "第 {n} 步",
+    "scene": "作為對照的白船在上方，紅船在下方。",
+    "drawTitle": "繪製畫面",
+    "schedule": [
+      "每步繪製",
+      "略過 10–17 · 定時消失",
+      "略過 10–17 · 保留紅旗"
+    ],
+    "painted": "最後繪製於第 {n} 步",
+    "sampleName": "遊戲讀取結果"
+  },
+  "es": {
+    "title": "Regata de faroles",
+    "lead": "Llega a la campana en 40 pasos. ¿Se detiene la barca si falla el impulso?",
+    "languageName": "Idioma",
+    "white": "Blanca · solo dirección",
+    "red": "Roja · tu barca",
+    "reset": "Nueva carrera",
+    "left": "← Izquierda",
+    "right": "Derecha →",
+    "burst": "Impulso",
+    "guide": "Elige un sentido para salir. Mantén ← o → y pulsa Espacio para tomar impulso. Prueba la misma secuencia con otra regla.",
+    "caseName": "Órdenes para ambas barcas",
+    "ruleName": "Si el impulso no está disponible",
+    "cases": {
+      "long": "Mantener 24 pasos",
+      "between": "Soltar y pulsar en el paso 32",
+      "reverse": "Invertir el sentido sin soltar",
+      "neutral": "Soltar la dirección",
+      "half": "A media velocidad",
+      "tap": "Pulsar un paso",
+      "four": "Mantener 4 pasos",
+      "five": "Mantener 5 pasos",
+      "release": "Soltar justo al estar listo",
+      "ready": "Listo al primer intento",
+      "repeat": "Repetición de tecla",
+      "again": "Soltar y volver a pulsar después",
+      "free": "Solo dirección",
+      "own": "Tu carrera"
+    },
+    "rules": [
+      "Parar hasta que se suelte",
+      "Mantener el rumbo anterior",
+      "Exigir otra pulsación",
+      "Activar si sigue pulsado",
+      "Guardar incluso un toque",
+      "Comprobar una vez por paso"
+    ],
+    "whyList": [
+      "El impulso rechazado bloquea el movimiento hasta que sueltes el botón. Compara cuatro y cinco pasos.",
+      "La barca mantiene velocidad y rumbo. Prueba a invertir el sentido sin soltar el botón.",
+      "Puedes seguir cambiando de rumbo. Vuelve a pulsar cuando el impulso esté listo.",
+      "Puedes cambiar de rumbo. Mantén pulsado hasta que esté listo. Suelta antes para cancelar.",
+      "Puedes cambiar de rumbo, pero el impulso puede llegar mucho después de soltar. Prueba un toque breve.",
+      "Se exige otra pulsación, pero solo se comprueba una vez por paso. Si sueltas y pulsas entre dos controles, se pierde."
+    ],
+    "lossName": "Distancia perdida al dirigir",
+    "gateName": "Campana en el paso 40",
+    "actionName": "Impulso",
+    "eventName": "Botón de impulso",
+    "positions": "Blanca / roja",
+    "more": "Cómo leer la carrera",
+    "reading": "El punto dorado de la proa roja debe alcanzar x 464 en el paso 40 o antes. La barca blanca recibe las mismas órdenes de dirección sin impulso. Cada paso dura 50 ms. La pérdida excluye el impulso. Un valor negativo indica avance extra. Omite los dibujos 10 a 17 para comparar una bandera que dura seis pasos con otra que se dibuja seis veces.",
+    "limits": "La bandera roja marca un intento que no pudo activarse al instante. Hay un impulso por carrera y añade 12 unidades por paso durante seis pasos. Este circuito ficticio no permite diagnosticar un problema del mando.",
+    "foot": "Simulación local · No hace falta mando",
+    "play": "Iniciar",
+    "pause": "Pausa",
+    "replay": "Repetir",
+    "start": "Volver al inicio",
+    "back": "Retroceder un paso",
+    "next": "Avanzar un paso",
+    "step": "Paso de carrera",
+    "full": "Alternar pantalla completa",
+    "armed": "Elige un sentido",
+    "gone": "Rechazado",
+    "waiting": "En espera",
+    "row": "Remando",
+    "rest": "En reposo",
+    "firing": "¡Impulso!",
+    "readyText": "Listo",
+    "count": "Listo en {n}",
+    "used": "Activo en el paso {n}",
+    "late": "Tras soltar · {n}",
+    "won": "A tiempo",
+    "lost": "Tarde",
+    "leftTime": "Quedan {n} pasos",
+    "events": [
+      "Sin pulsar",
+      "Pulsado",
+      "Mantenido",
+      "Soltado",
+      "Repetición",
+      "Soltado y pulsado",
+      "Pulsado y soltado"
+    ],
+    "screen": "Paso {n}",
+    "scene": "La barca blanca de referencia va por la calle de arriba y la roja por la de abajo.",
+    "drawTitle": "Dibujo",
+    "schedule": [
+      "Cada paso",
+      "Omitir 10–17 · temporizador",
+      "Omitir 10–17 · guardar bandera"
+    ],
+    "painted": "Último dibujo · paso {n}",
+    "sampleName": "El juego detecta"
+  },
+  "pt-BR": {
+    "title": "Regata das lanternas",
+    "lead": "Alcance o sino até o passo 40. Se o impulso falhar, o barco para?",
+    "languageName": "Idioma",
+    "white": "Branco · só direção",
+    "red": "Vermelho · seu barco",
+    "reset": "Nova corrida",
+    "left": "← Esquerda",
+    "right": "Direita →",
+    "burst": "Impulso",
+    "guide": "Escolha uma direção para sair. Segure ← ou → e pressione Espaço para ganhar impulso. Repita a mesma sequência com outra regra.",
+    "caseName": "Comandos para os dois barcos",
+    "ruleName": "Se o impulso não estiver pronto",
+    "cases": {
+      "long": "Segurar por 24 passos",
+      "between": "Soltar e apertar no passo 32",
+      "reverse": "Inverter sem soltar",
+      "neutral": "Soltar a direção",
+      "half": "Metade da velocidade",
+      "tap": "Tocar por um passo",
+      "four": "Segurar por 4 passos",
+      "five": "Segurar por 5 passos",
+      "release": "Soltar assim que estiver pronto",
+      "ready": "Pronto ao primeiro toque",
+      "repeat": "Repetição de tecla",
+      "again": "Soltar e apertar mais tarde",
+      "free": "Só direção",
+      "own": "Sua corrida"
+    },
+    "rules": [
+      "Parar até soltar",
+      "Manter a direção anterior",
+      "Exigir um novo toque",
+      "Ativar se ainda estiver apertado",
+      "Guardar até um toque breve",
+      "Verificar uma vez por passo"
+    ],
+    "whyList": [
+      "Se o impulso falhar, o barco para até você soltar o botão. Compare quatro e cinco passos.",
+      "O barco mantém a velocidade e a direção anteriores. Tente inverter o rumo sem soltar o botão.",
+      "Você pode mudar de rumo. Aperte de novo quando o impulso estiver pronto.",
+      "Você pode mudar de rumo. Segure até o impulso ficar pronto ou solte antes para cancelar.",
+      "Você pode mudar de rumo, mas o impulso pode sair muito depois de soltar o botão. Experimente um toque curto.",
+      "É preciso apertar de novo, mas só há uma verificação por passo. Se você soltar e apertar nesse intervalo, o toque se perde."
+    ],
+    "lossName": "Distância perdida ao remar",
+    "gateName": "Sino no passo 40",
+    "actionName": "Impulso",
+    "eventName": "Botão de impulso",
+    "positions": "Branco / vermelho",
+    "more": "Como ler a corrida",
+    "reading": "O ponto dourado na proa vermelha deve chegar a x 464 até o passo 40. O barco branco recebe os mesmos comandos de direção sem impulso. Cada passo dura 50 ms. A perda exclui o impulso. Um valor negativo indica avanço extra. Pule os desenhos de 10 a 17 para comparar uma bandeira que dura seis passos com outra que aparece em seis desenhos.",
+    "limits": "A bandeira vermelha indica uma tentativa que não pôde ser atendida na hora. Há um impulso por corrida, que soma 12 unidades por passo durante seis passos. A pista fictícia não permite diagnosticar um problema no controle.",
+    "foot": "Simulação local · Não precisa de controle físico",
+    "play": "Iniciar",
+    "pause": "Pausar",
+    "replay": "Repetir",
+    "start": "Voltar ao início",
+    "back": "Voltar um passo",
+    "next": "Avançar um passo",
+    "step": "Passo da corrida",
+    "full": "Alternar tela cheia",
+    "armed": "Escolha a direção",
+    "gone": "Recusado",
+    "waiting": "Na fila",
+    "row": "Remando",
+    "rest": "Parado",
+    "firing": "Impulso!",
+    "readyText": "Pronto",
+    "count": "Pronto em {n}",
+    "used": "Disparou no passo {n}",
+    "late": "Após soltar · {n}",
+    "won": "Passou",
+    "lost": "Atrasou",
+    "leftTime": "Restam {n} passos",
+    "events": [
+      "Solto",
+      "Apertou",
+      "Segurando",
+      "Soltou",
+      "Repetição",
+      "Soltou e apertou",
+      "Apertou e soltou"
+    ],
+    "screen": "Passo {n}",
+    "scene": "O barco branco de referência está na raia acima do barco vermelho.",
+    "drawTitle": "Desenho",
+    "schedule": [
+      "Todo passo",
+      "Pular 10–17 · cronômetro",
+      "Pular 10–17 · manter bandeira"
+    ],
+    "painted": "Último desenho · passo {n}",
+    "sampleName": "O jogo detecta"
+  },
+  "de": {
+    "title": "Laternenregatta",
+    "lead": "Erreiche die Glocke bis Schritt 40. Stoppt dein Boot bei einem abgewiesenen Schub?",
+    "languageName": "Sprache",
+    "white": "Weiß · nur Steuerung",
+    "red": "Rot · dein Boot",
+    "reset": "Neues Rennen",
+    "left": "← Links",
+    "right": "Rechts →",
+    "burst": "Schub",
+    "guide": "Wähle zum Starten eine Richtung. Halte ← oder → und drücke die Leertaste für Schub. Teste dieselbe Eingabe mit einer anderen Regel.",
+    "caseName": "Eingabe für beide Boote",
+    "ruleName": "Wenn noch kein Schub möglich ist",
+    "cases": {
+      "long": "24 Schritte halten",
+      "between": "Bei 32 loslassen und drücken",
+      "reverse": "Beim Halten umkehren",
+      "neutral": "Richtung loslassen",
+      "half": "Halbe Fahrt",
+      "tap": "Einen Schritt antippen",
+      "four": "4 Schritte halten",
+      "five": "5 Schritte halten",
+      "release": "Bei Bereitschaft loslassen",
+      "ready": "Beim ersten Druck bereit",
+      "repeat": "Tastenwiederholung",
+      "again": "Loslassen und später drücken",
+      "free": "Nur steuern",
+      "own": "Dein Rennen"
+    },
+    "rules": [
+      "Bis zum Loslassen anhalten",
+      "Bisherigen Kurs halten",
+      "Erneutes Drücken verlangen",
+      "Bei gehaltener Taste auslösen",
+      "Schon kurzes Tippen vormerken",
+      "Einmal pro Schritt prüfen"
+    ],
+    "whyList": [
+      "Bei abgewiesenem Schub hält das Boot an, bis du loslässt. Vergleiche vier und fünf Schritte.",
+      "Das Boot behält Geschwindigkeit und Richtung bei. Versuche bei gehaltener Taste umzukehren.",
+      "Du kannst weiter steuern. Drücke erneut, wenn der Schub bereit ist.",
+      "Du kannst weiter steuern. Halte bis zur Bereitschaft für einen Schub. Lass vorher los, um abzubrechen.",
+      "Du kannst weiter steuern, doch der Schub kann lange nach dem Loslassen einsetzen. Tippe kurz.",
+      "Ein neuer Druck ist nötig. Bei nur einer Prüfung pro Schritt kann ein Loslassen und Drücken dazwischen unbemerkt bleiben."
+    ],
+    "lossName": "Verlorene Strecke",
+    "gateName": "Glocke bei 40",
+    "actionName": "Schub",
+    "eventName": "Schubtaste",
+    "positions": "Weiß / Rot",
+    "more": "So liest du das Rennen",
+    "reading": "Der goldene Punkt am roten Bug muss bis Schritt 40 die Marke x 464 erreichen. Das weiße Boot erhält dieselbe Richtung ohne Schub. Jeder Schritt dauert 50 ms. Der Streckenverlust zählt ohne Schub. Ein negativer Wert steht für zusätzliche Vorwärtsbewegung. Lass die Bilder 10–17 aus. Vergleiche eine Fahne für sechs Schritte mit einer Fahne für sechs gezeichnete Bilder.",
+    "limits": "Eine rote Fahne zeigt einen Versuch, der nicht sofort ausgeführt werden konnte. Pro Rennen gibt es einen Schub, der sechs Schritte lang jeweils 12 Einheiten bringt. Die fiktive Strecke erlaubt keine Diagnose eines Controllerproblems.",
+    "foot": "Lokale Simulation · Kein Gamepad nötig",
+    "play": "Abspielen",
+    "pause": "Pause",
+    "replay": "Wiederholen",
+    "start": "Zurück zum Start",
+    "back": "Einen Schritt zurück",
+    "next": "Einen Schritt vor",
+    "step": "Schritt im Rennen",
+    "full": "Vollbild umschalten",
+    "armed": "Richtung wählen",
+    "gone": "Abgewiesen",
+    "waiting": "Wartet",
+    "row": "Rudert",
+    "rest": "Steht",
+    "firing": "Schub!",
+    "readyText": "Bereit",
+    "count": "Bereit in {n}",
+    "used": "Schub bei {n}",
+    "late": "Nach Loslassen · {n}",
+    "won": "Geschafft",
+    "lost": "Zu spät",
+    "leftTime": "Noch {n} Schritte",
+    "events": [
+      "Frei",
+      "Gedrückt",
+      "Gehalten",
+      "Losgelassen",
+      "Wiederholung",
+      "Erneut gedrückt",
+      "Gedrückt und losgelassen"
+    ],
+    "screen": "Schritt {n}",
+    "scene": "Das weiße Vergleichsboot fährt auf der oberen Bahn, das rote auf der unteren.",
+    "drawTitle": "Bilder",
+    "schedule": [
+      "Bei jedem Schritt",
+      "10–17 auslassen · Zeitlimit",
+      "10–17 auslassen · Fahne halten"
+    ],
+    "painted": "Letztes Bild bei Schritt {n}",
+    "sampleName": "Spiel erkennt"
+  },
+  "fr": {
+    "title": "Régate aux lanternes",
+    "lead": "Atteignez la cloche au pas 40 au plus tard. Un refus d’accélérer arrête-t-il le bateau ?",
+    "languageName": "Langue",
+    "white": "Blanc · direction seule",
+    "red": "Rouge · votre bateau",
+    "reset": "Nouvelle course",
+    "left": "← Gauche",
+    "right": "Droite →",
+    "burst": "Accélérer",
+    "guide": "Choisissez une direction pour partir. Maintenez ← ou → et appuyez sur Espace pour accélérer. Essayez la même séquence avec une autre règle.",
+    "caseName": "Commandes des deux bateaux",
+    "ruleName": "Si l’accélération est indisponible",
+    "cases": {
+      "long": "Maintenir pendant 24 pas",
+      "between": "Relâcher et appuyer au pas 32",
+      "reverse": "Inverser sans relâcher",
+      "neutral": "Relâcher la direction",
+      "half": "Demi-vitesse",
+      "tap": "Appuyer un seul pas",
+      "four": "Maintenir pendant 4 pas",
+      "five": "Maintenir pendant 5 pas",
+      "release": "Relâcher à la fin du délai",
+      "ready": "Disponible dès le premier appui",
+      "repeat": "Répétition de touche",
+      "again": "Relâcher et appuyer plus tard",
+      "free": "Direction seule",
+      "own": "Votre course"
+    },
+    "rules": [
+      "Arrêter jusqu’au relâchement",
+      "Garder le cap précédent",
+      "Exiger un nouvel appui",
+      "Activer si la touche reste enfoncée",
+      "Mémoriser même un appui bref",
+      "Vérifier une fois par pas"
+    ],
+    "whyList": [
+      "Si l’accélération est refusée, le bateau s’arrête jusqu’au relâchement. Comparez quatre et cinq pas.",
+      "Le bateau garde sa vitesse et son cap. Essayez d’inverser la direction sans relâcher la touche.",
+      "Vous pouvez changer de cap. Appuyez à nouveau quand l’accélération est prête.",
+      "Vous pouvez changer de cap. Maintenez la touche jusqu’à ce que l’accélération soit prête ou relâchez avant pour annuler.",
+      "Vous pouvez changer de cap, mais l’accélération peut survenir longtemps après le relâchement. Faites un appui bref.",
+      "Il faut appuyer à nouveau. Une seule vérification par pas peut manquer le relâchement suivi d’un nouvel appui."
+    ],
+    "lossName": "Distance perdue",
+    "gateName": "Cloche au pas 40",
+    "actionName": "Accélération",
+    "eventName": "Touche d’accélération",
+    "positions": "Blanc / rouge",
+    "more": "Comment lire la course",
+    "reading": "Le point doré sur la proue rouge doit atteindre x 464 au plus tard au pas 40. Le bateau blanc reçoit les mêmes directions sans accélérer. Un pas dure 50 ms. La perte exclut l’accélération. Une valeur négative indique une avance supplémentaire. Sautez les images 10 à 17 pour comparer un drapeau qui dure six pas à un drapeau dessiné six fois.",
+    "limits": "Le drapeau rouge indique un appui sans effet immédiat. Une accélération ajoute 12 unités par pas pendant six pas, une seule fois par course. Ce parcours fictif ne permet pas de diagnostiquer un problème de manette.",
+    "foot": "Simulation locale · Pas besoin de manette",
+    "play": "Lecture",
+    "pause": "Pause",
+    "replay": "Rejouer",
+    "start": "Retour au départ",
+    "back": "Reculer d’un pas",
+    "next": "Avancer d’un pas",
+    "step": "Pas de course",
+    "full": "Activer ou quitter le plein écran",
+    "armed": "Choisissez une direction",
+    "gone": "Refusée",
+    "waiting": "En attente",
+    "row": "En marche",
+    "rest": "À l’arrêt",
+    "firing": "Accélération !",
+    "readyText": "Prête",
+    "count": "Prête dans {n}",
+    "used": "Au pas {n}",
+    "late": "Après relâchement · {n}",
+    "won": "À temps",
+    "lost": "Trop tard",
+    "leftTime": "Encore {n} pas",
+    "events": [
+      "Libre",
+      "Appui",
+      "Maintenue",
+      "Relâchée",
+      "Répétition",
+      "Nouvel appui",
+      "Appui puis relâchement"
+    ],
+    "screen": "Pas {n}",
+    "scene": "Le bateau blanc de référence occupe la ligne du haut, le rouge celle du bas.",
+    "drawTitle": "Affichage",
+    "schedule": [
+      "À chaque pas",
+      "Sauter 10–17 · durée fixe",
+      "Sauter 10–17 · garder le drapeau"
+    ],
+    "painted": "Dernière image au pas {n}",
+    "sampleName": "Détection du jeu"
+  }
+}
+</script>
+<script>
+"use strict"
+const by = id => document.getElementById(id)
+const opt = new URLSearchParams(location.search)
+const words = JSON.parse(by("words").textContent)
+const lang = by("language")
+lang.value = Object.hasOwn(words, opt.get("lang")) ? opt.get("lang") : "en"
+const text = () => words[lang.value]
+const fmt = (str, value) => str.replace("{n}", value)
+const manualClock = opt.has("manual")
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)")
+const canvas = by("river")
+const context = canvas.getContext("2d", {alpha:false})
+const W = 832, H = 436, start = 176, gateX = 464, deadline = 40, finish = 56
+const modes = ["block", "coast", "fresh", "hold", "queue", "level"]
+
+// Input delivery, one decision per physical press, then the steering and burst components.
+function sample(name) {
+  const keys = [[1, "R+"]]
+  const changes = { neutral: ["R-", "R+"], reverse: ["R-L+", "L-R+"], half: ["H+", "H-"] }
+  const stem = name.replace("-free", "")
+  if (changes[stem]) keys.push([14, changes[stem][0]], [18, changes[stem][1]])
+  const up = {tap:11, four:14, five:15, release:32, again:15}
+  if (name !== "free" && !name.endsWith("-free")) {
+    keys.push([10, "B+"], [up[name] || 34, "B-"])
+    if (name === "repeat") keys.push([15, "B*"], [32, "B*"])
+    if (name === "again") keys.push([37, "B+"], [39, "B-"])
+    if (name === "between") keys.push([32, "B-B+"])
+  }
+  return {ready: name === "ready" ? 10 : 32, keys: keys.sort((a,b) => a[0]-b[0])}
+}
+
+function run(spec, rule, omit = false, expire = false) {
+  let controls = new Set()
+  let x = start, white = start, debt = 0, used = 0, held = 0, serial = 0
+  let active = 0, pending = 0, locked = false, previous = 0
+  let accepted = 0, owner = 0, atHand = false, deniedAt = 0
+  let since = 0, draws = 0, drawn = 0, passed = null, whitePassed = null
+  const frames = []
+  for (let t = 0; t <= finish; t++) {
+    const events = spec.keys.filter(e => e[0] === t).map(e => e[1]).join("")
+    let input = events.match(/../g) || []
+    // A rival sees only the final button level at the end of each sample.
+    if (rule === "level") {
+      let last = Boolean(held)
+      for (const [key, edge] of input) if (key === "B" && edge !== "*") last = edge === "+"
+      input = input.filter(code => !code.startsWith("B"))
+      if (last !== Boolean(held)) input.push(last ? "B+" : "B-")
+    }
+    let press = 0, release = 0, denied = 0, consumed = 0
+    let axis = 0
+    const fire = id => {
+      used = 1
+      accepted = t
+      owner = id
+      atHand = held === id
+      consumed = id
+      active = 6
+      pending = 0
+    }
+    for (const [key, edge] of input) {
+      if (edge === "*") continue
+      if (key !== "B") {
+        if (edge === "+") controls.add(key)
+        else controls.delete(key)
+        continue
+      }
+      if (edge === "-" && held) {
+        release = held
+        held = 0
+        locked = false
+        if (rule !== "queue") pending = 0
+      } else if (edge === "+" && !held) {
+        held = ++serial
+        press = held
+        if (!used && t >= spec.ready) fire(held)
+        else {
+          denied = held
+          deniedAt = t
+          draws = 6
+          since = previous
+          locked = true
+          if (!used && (rule === "hold" || rule === "queue")) pending = held
+        }
+      }
+    }
+    if (pending && !used && t >= spec.ready) fire(pending)
+    axis = (Number(controls.has("R")) - Number(controls.has("L"))) * (controls.has("H") ? .5 : 1)
+    const applied = locked && rule === "block" ? 0 : locked && rule === "coast" ? since : axis
+    const move = applied * 8
+    const bonus = active ? 12 : 0
+    if (active) active--
+    previous = axis
+    x = Math.max(148, x + move + bonus)
+    white = Math.max(148, white + axis * 8)
+    debt += axis * 8 - move
+    if (t === deadline) {
+      passed = x >= gateX
+      whitePassed = white >= gateX
+    }
+    const show = !omit || t < 10 || t > 17
+    const signal = !!deniedAt && (expire ? t - deniedAt < 6 : draws > 0)
+    if (show) {
+      drawn = t
+      if (signal && draws) draws--
+    }
+    frames.push({t, events, press, release, held, denied, consumed, axis, move, bonus,
+      x, white, debt, used, pending, accepted, owner, atHand, deniedAt, passed, whitePassed,
+      show, drawn, signal: show && signal})
+  }
+  return frames
+}
+// All scenery is constructed here. Store the still print off screen between draws.
+let g = context
+const ink = "#092636", night = "#11324b", gold = "#ffca67", paper = "#fff2bf"
+const sea = "#086779", fire = "#f05138", red = "#bb342c"
+const art = document.createElement("canvas")
+art.width = W * 2
+art.height = H * 2
+let seed = 4109
+function rnd() {
+  seed = (Math.imul(1664525, seed) + 1013904223) >>> 0
+  return seed / 4294967296
+}
+function box(x,y,w,h,fill) {
+  g.fillStyle = fill
+  g.fillRect(x,y,w,h)
+}
+function fade(y,h,colors) {
+  const gradient = g.createLinearGradient(0,y,0,y+h)
+  colors.forEach((color,i) => gradient.addColorStop(i/(colors.length-1),color))
+  box(0,y,W,h,gradient)
+}
+function shape(d,fill,stroke,width=1) {
+  const path = new Path2D(d)
+  if (fill) {
+    g.fillStyle = fill
+    g.fill(path)
+  }
+  if (stroke) {
+    g.strokeStyle = stroke
+    g.lineWidth = width
+    g.stroke(path)
+  }
+}
+function line(x,y,u,v,col,w=1) {
+  g.strokeStyle = col
+  g.lineWidth = w
+  g.beginPath()
+  g.moveTo(x,y)
+  g.lineTo(u,v)
+  g.stroke()
+}
+function oval(x,y,w,h,fill) {
+  g.beginPath()
+  g.ellipse(x,y,w,h,0,0,Math.PI*2)
+  g.fillStyle = fill
+  g.fill()
+}
+function halo(x,y,w,color) {
+  const glow = g.createRadialGradient(x,y,0,x,y,w)
+  glow.addColorStop(0,color)
+  glow.addColorStop(1,"#ff9b2c00")
+  box(x-w,y-w,w*2,w*2,glow)
+}
+function lamp(x,y,size,cool=false) {
+  g.save()
+  g.translate(x,y)
+  g.scale(size,size)
+  halo(0,1,31,cool ? "#54fff250" : "#ff822781")
+  line(0,9,0,20,fire,2)
+  line(-1,12,-2,21,gold,1)
+  line(1,12,2,21,gold,1)
+  oval(0,0,9.6,11.7,cool ? "#76e3d1" : "#f9623e")
+  oval(1,-.8,7.4,10.4,cool ? "#beffdd" : gold)
+  oval(2,-1,4.4,8.6,paper)
+  for (const i of [-6,-2,2,6]) line(-8,i,8,i,cool ? "#007c7e88" : "#e25c2799",.7)
+  box(-5,-13,10,3,ink)
+  box(-5,10,10,3,ink)
+  box(-4,-13,8,1,gold)
+  g.restore()
+}
+function roof(x,y,width,facing) {
+  g.save()
+  g.translate(x,y)
+  g.scale(width/80,width/80)
+  shape("M-44 -9Q-34 -3 -8 -17L0 -24L9 -17Q36 -3 44 -9L36 -1H-36Z",facing)
+  shape("M-44 -9Q-32 0 -7 -14L0 -20L7 -14Q32 0 44 -9",null,"#497181",1.3)
+  line(-36,-1,36,-1,"#dd9964",1)
+  line(-30,-5,-16,-10,"#669099",.9)
+  g.restore()
+}
+function tower(x,y,s) {
+  g.save()
+  g.translate(x,y)
+  g.scale(s,s)
+  for(let n=0;n<3;n++){
+    const w = 74-n*12
+    const h = -n*22
+    box(-w*.34,h-22,w*.68,24,"#14354c")
+    box(-w*.27,h-14,w*.54,8,"#f29154")
+    for(let j=-w*.26;j<w*.28;j+=6) box(j,h-16,3,13,ink)
+    box(-w*.38,h-5,w*.76,3,ink)
+    roof(0,h-19,w,"#17374c")
+  }
+  box(-1,-99,2,31,ink)
+  oval(0,-96,2,2,gold)
+  g.restore()
+}
+function festival() {
+  g = art.getContext("2d",{alpha:false})
+  g.scale(2,2)
+  fade(0,180,["#122440","#38406c","#976179","#ffb069"])
+  for(let j=0;j<170;j++){
+    const x=rnd()*W, y=rnd()*120
+    oval(x,y,.3+rnd()*.6,.45+rnd()*.45,"#ffefbdb5")
+  }
+  halo(612,81,119,"#ffe29faa")
+  oval(612,81,43,43,"#ffd383")
+  oval(612,81,40,40,paper)
+  shape("M488 59h38l22-4h46l-6 2h-22l-4 3h-39l17-4ZM621 99l20-4h57l37-4h23l-42 8h-58l-9 3h-44ZM190 85l50-9h78l-27 4h-36l-6 4h-28Z","#f5be91ac")
+  shape("M0 90L66 49 132 87 158 74 188 97 254 69 296 96 358 47 386 66 402 58 464 103 513 66 577 116 609 108 644 117 707 61 754 89 805 36 832 58V179H0Z","#5c4b69")
+  shape("M177 137L248 89 301 115 349 82 392 110 441 80 498 121 528 101 567 123 616 111 693 89 726 65 752 77 798 54 832 43V183H0V98L90 58Z","#374362")
+  shape("M0 96L127 137 162 118 250 122 353 143 420 117 464 134 530 122 614 138 688 111 754 103 832 114V178H0Z","#234153")
+  for(let x=-12;x<W;x+=30+rnd()*20) {
+    const w = 36+rnd()*16, h = 11+rnd()*25
+    const top = 163-h
+    box(x,top,w,h,"#17384a")
+    roof(x+w*.5,top,w*1.36,"#18384b")
+    for(let i=x+2;i<x+w-4;i+=6) {
+      if (rnd()>.17) box(i,top+4,3,5,rnd()>.48 ? gold : "#cc7158")
+    }
+    if(h>20) box(x+3,top+14,w-5,2,"#824442")
+  }
+  tower(226,149,.85)
+  tower(730,148,1.08)
+  tower(672,153,.55)
+  tower(55,143,1.25)
+  // A curved footbridge, with lamps at its crown and watchers along the quay.
+  shape("M251 167Q362 87 494 167V178H462Q370 115 280 178H251Z",ink)
+  shape("M251 157Q362 77 494 157M251 164Q362 84 494 164",null,"#d05b41",2.6)
+  for(let i=0;i<26;i++){
+    const t=i/25, x=251+222*t+21*t*t, y=157-160*t*(1-t)
+    line(x,y-3,x,y+10,ink,2)
+    if(i%5===2) lamp(x,y-6,.35)
+  }
+  box(0,165,W,13,ink)
+  for(let i=0;i<W;i+=11+rnd()*16){
+    const tall=rnd()*8+5
+    box(i-1,166-tall,5,tall,rnd()>.4 ? "#163745" : red)
+    oval(i+1,164-tall,2.4,2.8,ink)
+    if (rnd()>.58) line(i-2,164-tall,i+5,164-tall,gold,1.4)
+  }
+  for(let x=-6;x<W;x+=59) {
+    box(x,149,3,28,ink)
+    lamp(x+2,149,.46,x%3===0)
+  }
+  line(0,163,W,163,"#8d5045",2)
+  line(0,171,W,171,"#f6ae66",1.2)
+  for(let i=0;i<2;i++){
+    const b=i*411
+    shape("M"+b+" -27q209 145 421 0",null,ink,2)
+    for(let j=0;j<13;j++){
+      const t=(j+1)/14
+      const x=b+418*t+3*t*t, y=-27+290*t*(1-t)
+      if(j%3===1) {
+        line(x,y,x,y+15,ink,1.5)
+        lamp(x,y+19,.86+(j%2)*.13,i===0 && j===7)
+      } else {
+        const d=j%2?1:-1
+        shape("M"+(x-7)+" "+(y-1)+"l14 "+(d*1.5)+" -7 13Z",j%3===0?"#e65838":"#ffd68b")
+      }
+    }
+  }
+  for (const [x,y,s] of [[15,54,2.35],[791,30,1.68],[829,67,2.22]]) {
+    line(x,0,x,y,ink,2)
+    lamp(x,y,s)
+  }
+  fade(178,H-178,["#144c62","#086778","#075062","#063a52","#04293d"])
+  for(let j=0;j<1500;j++){
+    const x=rnd()*W, y=178+rnd()*258
+    const len = rnd()*24+2
+    line(x,y,x+len,y,rnd()>.4?"#39999655":"#112f4b66",rnd()*1.6+.3)
+  }
+  for(let j=0;j<16;j++){
+    const x=j*57-6
+    const depth=rnd()*68+12
+    for(let i=0;i<20;i++){
+      const y=179+rnd()*depth, u=x+(rnd()-.5)*21
+      line(u,y,u+2+rnd()*8,y,rnd()>.5?"#ff996066":"#ffa85350",1.3)
+    }
+  }
+  for(let i=0;i<128;i++){
+    const y=180+rnd()*100
+    const x=613+(rnd()-.5)*(60+(y-180)*.4)
+    line(x,y,x+2+rnd()*28,y,rnd()>.55?"#f7b66eaa":"#ffe99699",.3+rnd()*2.4)
+  }
+  for(const y of [193,293,397]){
+    line(0,y,W,y,"#07384b",1.4)
+    for(let x=7;x<W;x+=34) {
+      oval(x+2,y+2,5,2,"#002d40")
+      oval(x,y,4,2.6,x%3===0?fire:"#fabe69")
+      line(x-1,y-1,x+2,y-1,paper,1)
+    }
+  }
+  line(0,421,W,421,"#5b9395",1)
+  for(let x=start;x<800;x+=16){
+    line(x,421,x,x%64===48?410:416,x===gateX?gold:"#7cb3ac",1.4)
+  }
+  g = context
+}
+function bell(frame) {
+  const x = gateX, y = 119
+  const left = Math.max(0, 1 - frame.t / deadline)
+  g.save()
+  g.translate(x,y)
+  const tint = left ? gold : frame.passed ? "#89ebaa" : "#ff7444"
+  box(-4,20,8,51,ink)
+  line(-1,23,-1,63,gold,1.4)
+  halo(0,0,49,"#ffb127a0")
+  oval(0,0,28,28,ink)
+  g.lineWidth = 3
+  g.strokeStyle = tint
+  g.beginPath()
+  g.arc(0,0,24,-Math.PI/2,2*Math.PI*left-Math.PI/2)
+  g.stroke()
+  for(let i=0;i<20;i++){
+    const a = i*Math.PI/10
+    const r = i%5 ? 28 : 31
+    line(Math.cos(a)*27,Math.sin(a)*27,Math.cos(a)*r,Math.sin(a)*r,"#fff1bb",1.4)
+  }
+  shape("M-14 8L-11 5L-9 -4Q-8 -11 0 -12Q8 -11 9 -4L11 5L14 8V10H-14Z",tint)
+  line(-11,5,11,5,red,1.5)
+  oval(0,13,3,3,gold)
+  oval(0,-13,2.5,2.5,tint)
+  line(-5,-5,-6,1,paper,2)
+  g.restore()
+  for(const [yy,pass] of [[244,frame.whitePassed],[346,frame.passed]]){
+    const col=pass===null?paper:pass?"#a2ffc0":"#ff9375"
+    for(let i=-45;i<=45;i+=10) {
+      box(x-3,yy+i,6,5,ink)
+      box(x-1,yy+i,2,5,col)
+    }
+    box(x-9,yy-51,18,6,ink)
+    box(x-7,yy-50,14,4,col)
+    if (pass !== null) {
+      oval(x,yy-38,9,9,ink)
+      g.save()
+      g.translate(x,yy-38)
+      shape(pass?"M-5 0l3 4 7 -8":"M-4 -4l8 8M-4 4l8 -8",null,col,2.7)
+      g.restore()
+    }
+  }
+}
+function athlete(seat, sweep, white) {
+  g.save()
+  g.translate(seat,-4)
+  const reach = -sweep*4
+  const cloth = white ? "#65989d" : red
+  const sleeve = white ? paper : "#ff9253"
+  // Legs, rowing seat, leaning torso, skin and a tied headband.
+  line(-13,0,-8,-8,"#112d3c",5)
+  line(-8,-8,3,-1,ink,6)
+  line(-1,-2,reach,-16,ink,12)
+  line(-1,-3,reach,-16,cloth,9.5)
+  line(-3,-4,reach-2,-16,sleeve,2)
+  oval(reach-1,-24,5.2,6.5,"#d98947")
+  oval(reach-1,-25,5.2,4.8,"#0b2034")
+  line(reach-6,-25,reach+4,-26,white?paper:gold,2.5)
+  line(reach+3,-26,reach+11,-23,white?paper:fire,2)
+  line(reach-6,-21,reach-5,-21,paper,1.1)
+  line(reach,-15,-7-6*sweep,-9,sleeve,5)
+  line(-7-6*sweep,-9,-10-8*sweep,-7,"#e5a067",3)
+  oval(reach,-16,3.2,3,sleeve)
+  g.restore()
+}
+function skiff(x,y,white,frame) {
+  g.save()
+  g.translate(x,y)
+  const tint = white ? "#f9edc5" : "#ff623b"
+  const dark = white ? "#678c91" : "#b22a2b"
+  const signed = white ? frame.axis*8 : frame.move+frame.bonus
+  const wake = Math.abs(signed)
+  const a = (lessMotion.matches ? .7 : (x-start)*Math.PI/54)
+  const sweep = Math.sin(a)
+  oval(-68,15,70,5,"#072b3e99")
+  if (wake) {
+    const u = signed < 0 ? -6 : -128
+    const d = signed < 0 ? 1 : -1
+    for(let i=0;i<18;i++){
+      const offset = ((frame.t*3 + i*11)%52)
+      const xx=u+d*offset, yy=(i%2?1:-1)*(5+offset*.24+i%5)
+      line(xx,yy,xx+d*(4+i%6),yy-1,i%3?"#a4ede6a8":"#faf9dc",i%4===1?1.8:1)
+    }
+    if(!white && frame.bonus) {
+      shape("M-101 -6l-45 -4 24 5-56 4 47 3-15 5 41 -5Z","#fff6b7")
+      halo(-125,0,37,"#ffdc4cbb")
+    }
+  }
+  for(const seat of [-88,-48]) {
+    line(seat-4,-7,seat+23*sweep,-27,ink,2.8)
+    line(seat-3,-9,seat+23*sweep,-27,gold,1)
+    athlete(seat,sweep,white)
+  }
+  shape("M-140 -15Q-123 -7 -106 -6L-34 -6Q-9 -7 -3 -20L0 -12Q-5 10 -24 14Q-73 22 -118 12Q-135 1 -140 -15Z",ink,ink,2)
+  shape("M-139 -15Q-129 -3 -102 -4H-34Q-9 -4 -3 -18L-1 -12Q-12 12 -27 12Q-73 18 -118 9Q-131 2 -139 -15Z",dark)
+  shape("M-138 -13Q-128 -6 -105 -6H-30Q-11 -7 -4 -17L-8 -3Q-14 5 -34 7H-114Q-130 5 -138 -13Z",tint)
+  shape("M-136 -12Q-122 -4 -103 -5H-34Q-11 -5 -5 -16M-126 0Q-72 22 -12 1",null,gold,1.7)
+  for(const j of [-116,-106,-76,-66,-36,-26]) {
+    shape("M"+j+" -1l3 3-3 3-3-3Z",white?sea:paper)
+  }
+  // Oar shafts pivot at the gunwale. Lift the blades on recovery.
+  for(const seat of [-88,-48]){
+    const by = 28+Math.min(0,Math.cos(a))*8
+    const pivot = seat-10
+    const bx = pivot + (by-1)*8*sweep/12
+    const endX = pivot - 8*sweep
+    line(endX,-11,bx,by,ink,4)
+    line(endX,-11,bx,by,gold,2)
+    oval(endX,-11,2.7,2.7,"#ffbe71")
+    oval(pivot,1,3,3,ink)
+    line(pivot + (bx-pivot)*.69,by*.68,bx,by,ink,7)
+    line(pivot + (bx-pivot)*.69,by*.68,bx,by,tint,5)
+    if(wake && Math.cos(a)>0) {
+      line(bx-9,by+2,bx+6,by+2,"#e2f5df",1.6)
+      line(bx-5,by+5,bx+2,by+5,"#9fcfce",1)
+    }
+  }
+  shape("M-25 -8L-28 -16L-21 -13L-17 -21L-13 -15L-6 -21L-7 -10L-1 -9L0 0L-8 6L-17 -6Z",tint,ink,1.6)
+  oval(-10,-11,3.4,3.4,paper)
+  oval(-9,-11,1.8,1.8,ink)
+  // The center of the colored prow bead is the finish marker.
+  oval(0,0,6,6,ink)
+  oval(0,0,4,4,white?"#a2fff3":"#ffde28")
+  if(!white && frame.signal){
+    g.save()
+    g.translate(-102,-47)
+    line(0,4,0,34,ink,3)
+    line(1,5,1,34,gold,1)
+    shape("M0 -16L17 0 0 16-17 0Z","#ff6458",ink,2)
+    shape("M-5 -5L5 5M5 -5L-5 5",null,"#fff7d5",3.5)
+    g.restore()
+  }
+  g.restore()
+}
+function paint(frame) {
+  g = context
+  g.setTransform(2,0,0,2,0,0)
+  g.lineCap = "round"
+  g.lineJoin = "round"
+  g.drawImage(art,0,0,W,H)
+  bell(frame)
+  skiff(frame.white,244,true,frame)
+  skiff(frame.x,346,false,frame)
+}
+const api = {
+  rule: "block", test: "long", phase: "sample", t: 15,
+  spec: sample("long"), frames: [], custom: null, omit: false, expire: false
+}
+let tickTime = 0, raf = 0, stamp = 0
+const heldKeys = new Set()
+const keyboardKeys = new Set()
+const pointers = new Map()
+
+function rebuild() {
+  api.frames = run(api.spec, api.rule, api.omit, api.expire)
+}
+function inspect() {
+  const row = api.frames[api.t]
+  const seen = api.frames[row.drawn]
+  return {
+    phase: api.phase, example: api.test, rule: api.rule, readyStep: api.spec.ready,
+    coordinates: "Upper left origin. Right increases x. Gate x 464 after step 40. One step is 50 ms.",
+    deadline, finish, gateX, step: api.t, inputs: Array.from(heldKeys),
+    row, screen: {step: seen.t, x: seen.x, white: seen.white, signal: seen.signal, gate: seen.passed}
+  }
+}
+window.render_game_to_text = () => JSON.stringify(inspect())
+if (opt.has("manual")) window.studyRun = (name, rule, gap, timer) => run(sample(name), rule, gap, timer)
+
+function update() {
+  const frame = api.frames[api.t]
+  if (frame.show) paint(frame)
+  else paint(api.frames[frame.drawn])
+  present(api.frames[frame.drawn])
+}
+function clearInputs() {
+  heldKeys.clear()
+  keyboardKeys.clear()
+  pointers.clear()
+  for (const control of document.querySelectorAll("[data-key]")) {
+    control.removeAttribute("data-held")
+  }
+}
+function pause() {
+  cancelAnimationFrame(raf)
+  tickTime = 0
+  stamp = 0
+  if (api.phase === "replay") api.phase = "sample"
+}
+function moveClock(ms) {
+  if (!["live","replay"].includes(api.phase)) return
+  tickTime += ms
+  while (tickTime + 1e-7 >= 50 && api.t < finish) {
+    tickTime -= 50
+    api.t++
+    const f = api.frames[api.t]
+    if (f.show) paint(f)
+    present(api.frames[f.drawn])
+  }
+  if (api.t === finish) {
+    pause()
+    clearInputs()
+    api.phase = "sample"
+    present(api.frames[finish])
+  }
+}
+function playFrame(now) {
+  if (!["live","replay"].includes(api.phase)) return
+  if (!stamp) stamp = now
+  moveClock(Math.min(50, Math.max(0, now - stamp)))
+  stamp = now
+  if (["live","replay"].includes(api.phase)) raf = requestAnimationFrame(playFrame)
+}
+function wake() {
+  if (!manualClock) raf = requestAnimationFrame(playFrame)
+}
+window.advanceTime = ms => {
+  if (Number.isFinite(ms) && ms > 0) moveClock(ms)
+}
+
+function reset() {
+  pause()
+  clearInputs()
+  api.phase = "armed"
+  api.test = "own"
+  api.t = 0
+  api.spec = {ready:32, keys:[]}
+  api.custom = api.spec
+  syncSchedule()
+  by("example").querySelector('[value="own"]').disabled = false
+  by("example").value = "own"
+  rebuild()
+  update()
+  canvas.focus({preventScroll:true})
+}
+function stopLive() {
+  if (api.phase === "live") {
+    for (const key of heldKeys) api.spec.keys.push([api.t + 1, key + "-"])
+    rebuild()
+    api.phase = "sample"
+  }
+  clearInputs()
+}
+function eventKey(key, edge) {
+  if (api.phase !== "live" && api.phase !== "armed") {
+    if (edge !== "+") return
+    reset()
+  }
+  if (api.phase === "armed" && edge !== "+") return
+  if (edge === "-") {
+    if (!heldKeys.has(key)) return
+    heldKeys.delete(key)
+  } else if (edge === "+") {
+    if (heldKeys.has(key)) edge = "*"
+    heldKeys.add(key)
+  }
+  const button = document.querySelector('[data-key="' + key + '"]')
+  if (button) button.toggleAttribute("data-held", heldKeys.has(key))
+  api.spec.keys.push([api.t + 1, key + edge])
+  rebuild()
+  if (api.phase === "armed") {
+    api.phase = "live"
+    present(api.frames[0])
+    wake()
+  }
+}
+function chooseExample() {
+  pause()
+  stopLive()
+  api.test = by("example").value
+  api.phase = "sample"
+  api.spec = api.test === "own" ? api.custom : sample(api.test)
+  const keySteps = {four:40, five:40, between:32, release:32, repeat:32, ready:10, again:37}
+  api.t = keySteps[api.test] || 15
+  syncSchedule()
+  rebuild()
+  update()
+}
+function seek(t) {
+  pause()
+  stopLive()
+  api.phase = "sample"
+  api.t = Math.min(finish, Math.max(0, t))
+  update()
+}
+function togglePlay() {
+  if (["replay","live"].includes(api.phase)) {
+    seek(api.t)
+    return
+  }
+  if (api.t === finish) api.t = 0
+  api.phase = "replay"
+  stamp = 0
+  update()
+  wake()
+}
+function toggleFull() {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
+  else document.documentElement.requestFullscreen?.().catch(() => {})
+}
+
+function syncSchedule() {
+  const mode = by("schedule").value
+  api.omit = mode !== "all"
+  api.expire = mode === "timer"
+}
+function connect() {
+  by("schedule").addEventListener("change", () => {
+    syncSchedule()
+    rebuild()
+    update()
+  })
+  by("reset").addEventListener("click", reset)
+  by("example").addEventListener("change", chooseExample)
+  by("play").addEventListener("click", togglePlay)
+  by("step").addEventListener("input", e => seek(Number(e.target.value)))
+  by("start").addEventListener("click", () => seek(0))
+  by("back").addEventListener("click", () => seek(api.t - 1))
+  by("next").addEventListener("click", () => seek(api.t + 1))
+  by("full").addEventListener("click", toggleFull)
+  for (const input of document.querySelectorAll('input[name="policy"]')) input.addEventListener("change", () => {
+    api.rule = input.value
+    rebuild()
+    update()
+  })
+  lang.addEventListener("change", () => {
+    const next = new URL(location.href)
+    next.searchParams.set("lang", lang.value)
+    try { history.replaceState(null, "", next) } catch {}
+    translate()
+    update()
+  })
+  const codes = {ArrowRight:"R", ArrowLeft:"L", Space:"B"}
+  window.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return
+    if (e.target !== canvas && e.target !== document.body) return
+    if (e.code === "KeyF" && !e.repeat) toggleFull()
+    if (e.code === "KeyR" && !e.repeat) reset()
+    if (!(e.code in codes)) return
+    e.preventDefault()
+    const key = codes[e.code]
+    if (e.repeat && !keyboardKeys.has(key)) return
+    if (!e.repeat && heldKeys.has(key)) {
+      keyboardKeys.add(key)
+      return
+    }
+    eventKey(key, e.repeat ? "*" : "+")
+    keyboardKeys.add(key)
+  })
+  window.addEventListener("keyup", e => {
+    const key = codes[e.code]
+    if (key && keyboardKeys.delete(key)) {
+      e.preventDefault()
+      if (![...pointers.values()].includes(key)) eventKey(key,"-")
+    }
+  })
+  const abort = () => {
+    if (api.phase === "live" || api.phase === "replay") seek(api.t)
+  }
+  window.addEventListener("blur", abort)
+  document.addEventListener("visibilitychange", () => { if (document.hidden) abort() })
+  for (const pad of document.querySelectorAll("[data-key]")) {
+    const key = pad.dataset.key
+    pad.addEventListener("pointerdown", e => {
+      if (e.button !== 0) return
+      e.preventDefault()
+      pad.setPointerCapture(e.pointerId)
+      if (api.phase !== "armed" && api.phase !== "live") reset()
+      pointers.set(e.pointerId, key)
+      if (!heldKeys.has(key)) eventKey(key, "+")
+    })
+    const up = e => {
+      if (!pointers.has(e.pointerId)) return
+      pointers.delete(e.pointerId)
+      if (!keyboardKeys.has(key) && ![...pointers.values()].includes(key)) eventKey(key, "-")
+    }
+    for (const type of ["pointerup","pointercancel","lostpointercapture"]) pad.addEventListener(type, up)
+    pad.addEventListener("click", e => {
+      if (e.detail || heldKeys.has(key)) return
+      eventKey(key, "+")
+      api.spec.keys.push([api.t + 2, key + "-"])
+      heldKeys.delete(key)
+      pad.removeAttribute("data-held")
+      rebuild()
+    })
+  }
+}
+function present(f) {
+  const w=text()
+  const playing = api.phase === "replay" || api.phase === "live"
+  by("exampleLabel").textContent = w.cases[api.test]
+  by("scheduleLabel").textContent = w.schedule[by("schedule").selectedIndex]
+  by("play").textContent = playing ? w.pause : api.t === finish ? w.replay : w.play
+  by("step").value = api.t
+  by("clock").textContent = api.t + " / " + finish
+  by("lastPaint").textContent = api.omit ? fmt(w.painted, f.t) : ""
+  by("gate").textContent = f.passed === null ? fmt(w.leftTime,deadline-f.t) : f.passed ? w.won : w.lost
+  by("gate").toggleAttribute("data-pass", f.passed === true)
+  by("gate").toggleAttribute("data-miss", f.passed === false)
+  by("loss").textContent = f.debt
+  by("loss").toggleAttribute("data-zero", f.debt === 0)
+  by("boats").textContent = f.white + " / " + f.x
+  by("action").textContent = f.used ? fmt(f.atHand ? w.used : w.late,f.accepted) :
+    f.t >= api.spec.ready ? w.readyText : fmt(w.count,api.spec.ready-f.t)
+  const button = (f.events.match(/B./g) || []).join("")
+  const received = button.includes("B-B+") ? 5 : button.includes("B+B-") ? 6 :
+    button.includes("B+") ? 1 : button.includes("B-") ? 3 : button ? 4 : f.held ? 2 : 0
+  const processed = f.press && f.release ? (f.held ? 5 : 6) : f.press ? 1 : f.release ? 3 : f.held ? 2 : 0
+  by("event").textContent = w.events[received]
+  by("processed").textContent = w.events[processed]
+  by("processed").toggleAttribute("data-different", received !== processed)
+  by("cue").textContent = api.phase==="armed" ? w.armed : f.bonus ? w.firing :
+    f.signal ? (f.pending ? w.waiting : w.gone) : f.move ? w.row : w.rest
+  by("why").textContent = w.whyList[modes.indexOf(api.rule)]
+  if (!playing || button || f.consumed || f.t===deadline || f.t===0) {
+    by("screenText").textContent = [fmt(w.screen,f.t),by("cue").textContent,w.positions,
+      by("boats").textContent,w.lossName,f.debt,w.eventName,w.events[received],w.sampleName,w.events[processed],
+      w.actionName,by("action").textContent,
+      w.gateName,by("gate").textContent].join(" · ")
+  }
+}
+function translate() {
+  const w = text()
+  document.documentElement.lang = lang.value
+  document.title = w.title
+  for(const key of ["drawTitle","title","lead","languageName","white","red","reset","left","right","burst","guide",
+    "caseName","ruleName","lossName","gateName","actionName","eventName","sampleName","positions","more","reading","limits","foot"]) {
+    by(key).textContent = w[key]
+  }
+  for(const key of ["start","back","next","step","full"]) {
+    by(key).setAttribute("aria-label", w[key])
+    by(key).title = w[key]
+  }
+  canvas.setAttribute("aria-label", w.scene)
+  for (const option of by("example").options) option.textContent = w.cases[option.value]
+  Array.from(by("schedule").options).forEach((el,i) => { el.textContent = w.schedule[i] })
+  by("rules").querySelectorAll("span").forEach((el,i) => { el.textContent = w.rules[i] })
+}
+for (const name of Object.keys(words.en.cases)) {
+  const option = document.createElement("option")
+  option.value = name
+  option.disabled = name === "own"
+  by("example").append(option)
+}
+for (const mode of modes) {
+  const label = document.createElement("label")
+  const input = document.createElement("input")
+  input.type = "radio"
+  input.name = "policy"
+  input.value = mode
+  input.checked = mode === api.rule
+  label.append(input,document.createElement("span"))
+  by("rules").append(label)
+}
+festival()
+connect()
+translate()
+rebuild()
+update()
+</script>
+</body>
+</html>

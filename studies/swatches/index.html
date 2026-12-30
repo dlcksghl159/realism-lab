@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>The moth keeper’s palette</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23174b4a'/%3E%3Cpath fill='%23ffdc82' d='M16 13Q4 2 3 8Q4 16 10 18Q4 28 16 22Q28 28 22 18Q28 16 29 8Q28 2 16 13'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f6edd9;--ink:#203332;--slate:#475450;--teal:#174b4a;--deep:#103c3d;--ochre:#a75a31;--rule:#c7af82;--red:#8d3527;--cream:#fff7de;--ring:#7b311d}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 18% 15%,#fff9e9 0,#fff3d933 45%,transparent 65%),linear-gradient(100deg,#efe2c8,var(--paper) 22%,#f9f1df 73%,#eee0c7);font:1rem/1.43 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+h1,legend,.lead,.receipt strong{font-family:Georgia,"Times New Roman",serif}
+h1,figure,p,fieldset{margin:0}
+input,select,button,summary{font:inherit;color:inherit;cursor:pointer}
+button,select{border:1px solid #836944;background:#fff9e8a6;border-radius:5px;padding:.56em .92em;min-height:46px;min-width:0;max-width:100%;font-weight:650;overflow-wrap:anywhere}
+button:disabled{color:#746b5e;border-color:#a99777;background:transparent;cursor:default}
+select{padding-right:.42em;text-overflow:clip}
+a{color:var(--teal);font-weight:600;text-decoration-thickness:.09em;text-underline-offset:.19em}
+button:hover:not(:disabled),select:hover,summary:hover,.choice:not(.off):hover,.lamps label:hover{background:#fff9e4}
+:focus-visible,.choice:has(:focus-visible),.lamps label:has(:focus-visible){outline:3px solid var(--ring);outline-offset:3px}
+.hide{position:absolute;clip-path:inset(50%);width:1px;height:1px;margin:0;border:0;overflow:hidden;white-space:nowrap}
+.wrap{max-width:75rem;margin:auto;padding:1.15rem clamp(12px,3.25vw,2.8rem) .75rem}
+header,footer,.main{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{border-bottom:3px double var(--rule);padding:.25rem 0 1rem}
+.brand{width:4.6rem;min-width:3.8rem;color:var(--teal)}
+h1{flex:1;font-size:clamp(2rem,3.4vw,3.2rem);font-weight:500;line-height:1.08;letter-spacing:-.032em;text-wrap:balance}
+h1:lang(ko),h1:lang(ja),h1:lang(zh){font-weight:700;letter-spacing:.01em}
+.lang{display:flex;align-items:center;gap:.5rem;min-width:0}
+.lang svg{width:1.37rem;flex:none}
+.main{align-items:start;gap:clamp(1rem,3.7vw,3.6rem);padding:1.4rem 0 1.25rem}
+figure{flex:1 1 48%;min-width:0;max-width:34rem;position:sticky;top:.8rem}
+figure>svg{display:block;max-height:100%;filter:drop-shadow(0 .3rem .45rem #61421825)}
+.book{flex:1 1 51%;min-width:0}
+.lead{font-size:1.24rem;color:#583927;line-height:1.37;text-wrap:pretty;margin:.2rem 0 1.2rem}
+fieldset{border:0;min-width:0;padding:0;margin:0}
+legend{padding:0;font-size:1.65rem;line-height:1.22;font-weight:700;color:var(--teal)}
+.parts legend{display:flex;width:100%;gap:.75rem;align-items:center}
+.parts legend:after{content:"";height:.26rem;flex:auto;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.parts{margin:0 0 1.2rem}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.58rem;margin-top:.55rem}
+.choice{position:relative;min-width:0;display:flex;align-items:stretch;flex-direction:column;gap:.23rem;border-radius:5px;border:1px solid #bbaa88;padding:.29rem .31rem .3rem;cursor:pointer;line-height:1.25;background:#fff8e667;min-height:68px}
+.choice:has(:checked){box-shadow:0 0 0 2px var(--teal);border-color:var(--teal);background:#fffbef}
+.choice input,.lamps input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:inherit;margin:0;z-index:2}
+.paint{display:block;flex:none;position:relative;background:var(--pigment);height:2.35rem;clip-path:polygon(0 8%,4% 10%,5% 6%,8% 6%,15% 3%,31% 5%,41% 0,62% 3%,77% 0,87% 5%,99% 4%,98% 13%,100% 32%,98% 60%,100% 89%,97% 94%,79% 96%,67% 93%,54% 97%,35% 92%,19% 98%,4% 95%,1% 99%,2% 88%,0 78%,1% 40%,0 33%)}
+.choice:nth-child(even) .paint{transform:scaleY(-1)}
+.paint:after{content:"";position:absolute;top:83%;height:2px;width:66%;left:4%;background:linear-gradient(90deg,transparent,#ffffff46,transparent)}
+.check{display:none;position:absolute;top:.7rem;right:.72rem;width:1.46rem;height:1.46rem;align-items:center;justify-content:center;background:var(--cream);color:var(--deep);border-radius:50%;border:1.5px solid var(--teal)}
+.check svg{width:85%;height:85%}
+.choice:has(:checked) .check{display:flex}
+.tag{display:flex;gap:.26rem .46rem;align-items:baseline;justify-content:center;flex-wrap:wrap;text-align:center;line-height:1.2;font-size:.94rem;padding:.09rem;min-height:1.43em;font-weight:550}
+.code{color:var(--red);font-weight:750;font-variant-numeric:tabular-nums;font-size:.9em;letter-spacing:.02em}
+[data-labels="names"] .code,[data-labels="plain"] .tag>*{visibility:hidden}
+.off,.off:hover{background:#ddd4c1;cursor:default}
+.off .paint{background:repeating-linear-gradient(135deg,transparent 0 6px,#fff5db55 6px 9px),var(--pigment)}
+.stock{display:block;text-align:center;font-size:.86rem;font-weight:700;color:#6d241d}
+[hidden]{display:none!important}
+.lamps{margin:.55rem auto 0;display:flex;gap:.42rem;width:fit-content;max-width:100%;border-radius:8px;border:1px solid var(--rule);padding:.2rem}
+.lamps label{display:flex;gap:.44rem;align-items:center;justify-content:center;position:relative;padding:.54rem .86rem;min-height:44px;border-radius:5px;cursor:pointer;line-height:1.22;font-weight:620}
+.lamps svg{width:1.42rem;height:1.42rem;flex-shrink:0}
+.lamps label:has(:checked),button#save:not(:disabled){background:var(--teal);color:var(--cream);border-color:var(--teal)}
+button#save:hover:not(:disabled),.lamps label:has(:checked):hover{background:#093636}
+figcaption{color:var(--slate);font-size:.91rem;text-align:center;margin-top:.4rem}
+.actions{display:flex;gap:.65rem;flex-wrap:wrap}
+.actions button{display:flex;align-items:center;justify-content:center;gap:.48rem;flex:1 1 9rem;font-size:1rem}
+.actions svg{width:1.27rem;flex-shrink:0}
+.receipt{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;margin:.7rem 0 .2rem;line-height:1.3}
+.receipt strong{font-size:1.15rem;color:var(--teal)}
+#colors{font-size:.96rem;font-weight:600}
+#colors span{display:inline-flex;align-items:center;margin-right:.75rem;gap:.34rem}
+#colors i{display:inline-block;width:.97em;height:.97em;border-radius:50%;border:1px solid #0002;flex:none}
+#status,#shortage,.tools p,.footer{font-size:.93rem;color:var(--slate)}
+#shortage{color:#7b301e;border-left:3px solid #b55736;padding:.3rem 0 .3rem .65rem;margin:.4rem 0 1rem;font-weight:570}
+#status{min-height:1.5em}
+details{margin-top:.65rem;border-top:1px solid var(--rule)}
+summary{font-weight:680;padding:.68rem .1rem;min-height:45px;color:var(--teal)}
+.tools{display:flex;flex-wrap:wrap;gap:.55rem 1.3rem;padding:.35rem .35rem .95rem}
+.tools label{display:flex;gap:.64rem;align-items:center;min-width:0;min-height:44px;cursor:pointer}
+.modes{display:flex;flex-wrap:wrap;gap:.1rem 1.5rem}
+.tools fieldset{width:100%;border-bottom:1px solid var(--rule);padding-bottom:.46rem}
+.tools legend{font:inherit;font-weight:680}
+#shortage:empty{display:none}
+.visit{display:none;border:none;margin:auto;color:var(--red);background:none}
+#view{margin-bottom:.7rem}
+@container narrow (max-width:50rem){
+ .main{display:block}
+ figure{position:static;margin:0 auto .45rem}
+ .visit{display:flex;gap:.5rem;align-items:center;font-size:.95rem}
+ .lang{max-width:100%}
+}
+.tools input{width:1.34rem;height:1.34rem;margin:0;accent-color:var(--teal);flex:none}
+footer{border-top:3px double var(--rule);padding:.5rem 0;flex-wrap:wrap}
+footer a{min-height:44px;display:flex;align-items:center;gap:.5rem}
+footer p{max-width:76%}
+footer svg{width:1rem;flex-shrink:0}
+@media(min-width:860px) and (max-width:1070px){
+  .main{gap:1.65rem}.tag{gap:.17rem .32rem;font-size:.9rem}
+}
+@media(max-width:859px){
+  .visit{display:flex;gap:.5rem;align-items:center;font-size:.95rem}
+  .wrap{max-width:39rem}
+  .main{display:block;padding-top:1rem}
+  figure{margin:0 auto 1.25rem;position:static;max-width:29rem}
+  .book{margin:auto}
+  .brand{width:3.5rem;min-width:2.7rem}
+  header{display:grid;grid-template-columns:1fr auto;gap:.6rem;padding:0 0 .7rem}
+  h1{grid-row:2;grid-column:1/-1;text-align:center;justify-self:center}
+  .lang{justify-self:end}
+  .lead{font-size:1.11rem}
+  footer p{max-width:none}
+}
+@media(max-width:530px){
+  .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .choice{min-height:58px}
+  .lamps{width:100%;gap:.15rem}
+  .lamps label{flex:1;flex-direction:column;gap:.22rem;text-align:center;padding:.39rem}
+}
+@container narrow (max-width:22rem){
+  .chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+  .check{right:.5rem}
+  .paint{height:2rem}
+  .choice{padding:.22rem}
+  .tag{font-size:.9rem}
+}
+@container narrow (max-width:16rem){
+  .chips{grid-template-columns:minmax(0,1fr)}
+  .paint{height:1.85rem}
+  .lamps{flex-direction:column;gap:.2rem}
+  .lamps label{flex-direction:row;flex-wrap:wrap}
+  header{display:flex;flex-wrap:wrap;justify-content:center}
+  .lang{max-width:100%}
+  .brand{width:2.7rem}
+  .lang svg{display:none}
+  h1{flex:1 1 100%;font-size:1.45rem}
+}
+.wrap{container:narrow / inline-size}
+@media(max-height:730px){figure{position:static}}
+@media(forced-colors:active){
+  .paint,#colors i{forced-color-adjust:none}
+  .choice:has(:checked),.lamps label:has(:checked){outline:2px solid Highlight}
+  .choice:has(:focus-visible),.lamps label:has(:focus-visible){outline:4px double Highlight}
+  .off{border:2px dashed GrayText}
+}
+#portrait{display:block;width:100%;height:auto;overflow:visible;
+  --ink:#2a182b;--sky:#164547;--haze:#54827b;--horizon:#caa168;
+  --moon:#ffedb6;--moon2:#f5bd74;--rim:#f1c778;--ridge:#9a805f;
+  --lodge:#6b715e;--pine:#193c41;--leaf:#467864;--bloom:#ffa969;
+  --felt-hi:#54988e;--felt:#286968;--felt-lo:#18444b;
+  --rose:#ea675a;--fluff:#ffe3a3;--shade:#c48360;--white:#ffeed1;--fleck:#ffe4bc
+}
+#portrait.night{
+  --ink:#150f26;--sky:#0f1428;--haze:#252d57;--horizon:#605878;
+  --moon:#d5edff;--moon2:#749bd8;--rim:#84b4d2;--ridge:#414974;
+  --lodge:#2c325c;--pine:#131d38;--leaf:#345272;--bloom:#ffc688;
+  --felt-hi:#396979;--felt:#173755;--felt-lo:#131f3b;
+  --rose:#ac4d64;--fluff:#c8cecf;--shade:#585783;--white:#c8d7e6;--fleck:#d4dbfe
+}
+#portrait:not(.night) .shine{opacity:.52}
+#portrait.night #keeper{filter:none}
+#portrait.night #flame stop:nth-child(1){stop-color:#cc8d58}
+#portrait.night #flame stop:nth-child(2){stop-color:#9e4541}
+#portrait.night #flame stop:nth-child(3){stop-color:#632645}
+#portrait.night #flame stop:nth-child(4){stop-color:#32172c}
+#portrait.night #wing stop:nth-child(2){stop-color:#8b4b51}
+#portrait.night #wing stop:nth-child(3){stop-color:#55314d}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <svg class="brand" aria-hidden="true" viewBox="0 0 87 52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9">
+    <path d="M41 26C19 3 4 5 4 9Q9 37 41 32M46 26C68 3 83 5 83 9Q78 37 46 32M38 32C5 27 21 59 39 40M49 32C82 27 66 59 48 40" fill="currentColor"/>
+    <path d="M42 20Q40 14 32 10M45 20Q47 14 55 10M44 19V45" stroke-width="3"/>
+    <path d="M9 12Q19 30 34 27Q24 15 9 12M78 12Q68 30 53 27Q63 15 78 12" fill="#eda554" stroke="none"/>
+    <path d="M40 29L10 14M47 29L77 14"/>
+    <path d="M43 1L46 6L43 11L40 6ZM22 35L29 32L27 40ZM65 35L58 32L60 40Z" stroke="none" fill="#c26934"/>
+  </svg>
+  <h1 data-t="title"></h1>
+  <label class="lang">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.2" ry="10"/><path d="M2 12H22M4 6Q12 8 20 6M4 18Q12 16 20 18"/>
+    </svg>
+    <span class="hide" data-t="language"></span>
+    <select id="language">
+      <option value="en" lang="en">English</option>
+      <option value="ko" lang="ko">한국어</option>
+      <option value="ja" lang="ja">日本語</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+      <option value="es" lang="es">Español</option>
+      <option value="pt-BR" lang="pt-BR">Português</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="fr" lang="fr">Français</option>
+    </select>
+  </label>
+</header>
+<main class="main">
+  <figure>
+    <svg id="portrait" viewBox="0 0 720 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="painting">
+<title id="painting"></title>
+<defs>
+  <clipPath id="panel"><path d="M18 797V330C18 126 181 19 360 19S702 126 702 330V797Z"/></clipPath>
+  <linearGradient id="sky" x2=".24" y2="1">
+    <stop stop-color="var(--sky)"/><stop offset=".65" stop-color="var(--haze)"/><stop offset="1" stop-color="var(--horizon)"/>
+  </linearGradient>
+  <linearGradient id="halo" x2=".15" y2="1">
+    <stop stop-color="var(--moon)"/><stop offset="1" stop-color="var(--moon2)"/>
+  </linearGradient>
+  <linearGradient id="mantle" x2=".15" y2=".9">
+    <stop stop-color="var(--felt-hi)"/><stop offset=".43" stop-color="var(--felt)"/><stop offset=".83" stop-color="var(--felt-lo)"/>
+  </linearGradient>
+  <linearGradient id="flame" x1=".2" x2=".7" y2=".85">
+    <stop stop-color="#f7c56e"/><stop offset=".4" stop-color="#d76337"/><stop offset=".8" stop-color="#a5342b"/><stop offset="1" stop-color="#541f30"/>
+  </linearGradient>
+  <linearGradient id="bronze" x2=".45" y2="1">
+    <stop stop-color="#fef2b2"/><stop offset=".28" stop-color="#faba64"/><stop offset=".5" stop-color="#d27836"/>
+    <stop offset=".72" stop-color="#ffc772"/><stop offset="1" stop-color="#934123"/>
+  </linearGradient>
+  <linearGradient id="feather" x2=".3" y2="1">
+    <stop stop-color="#ffed9a"/><stop offset=".45" stop-color="#f6b34b"/><stop offset="1" stop-color="#be4433"/>
+  </linearGradient>
+  <linearGradient id="base" x1=".2" x2=".8" y2=".85">
+    <stop stop-color="var(--s-hi)"/><stop offset=".34" stop-color="var(--s)"/><stop offset=".71" stop-color="var(--s)"/><stop offset="1" stop-color="var(--s-md)"/>
+  </linearGradient>
+  <linearGradient id="locks" x1=".12" x2=".84" y2=".84">
+    <stop stop-color="var(--h-hi)"/><stop offset=".29" stop-color="var(--h)"/><stop offset=".62" stop-color="var(--h)"/><stop offset="1" stop-color="var(--h-md)"/>
+  </linearGradient>
+  <radialGradient id="rose">
+    <stop stop-color="var(--rose)" stop-opacity=".7"/><stop offset="1" stop-color="var(--rose)" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="ripple">
+    <stop stop-color="#fffcc7" stop-opacity=".6"/><stop offset=".44" stop-color="#ffd77b" stop-opacity=".27"/><stop offset="1" stop-color="#ffb659" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="iris" cx=".55" cy=".88" r=".84">
+    <stop stop-color="#fed66b"/><stop offset=".42" stop-color="#d18530"/><stop offset=".74" stop-color="#733626"/><stop offset="1" stop-color="#331e2c"/>
+  </radialGradient>
+  <linearGradient id="down" x2=".5" y2="1">
+    <stop stop-color="var(--fluff)"/><stop offset=".48" stop-color="var(--fluff)"/><stop offset="1" stop-color="var(--shade)"/>
+  </linearGradient>
+  <linearGradient id="wing" x1="0" x2=".9" y2=".75">
+    <stop stop-color="#ffe59e"/><stop offset=".46" stop-color="#ef994a"/><stop offset=".87" stop-color="#af4e3c"/><stop offset="1" stop-color="#543041"/>
+  </linearGradient>
+  <pattern id="weave" width="13" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <path d="M1 0V11M4 0V11M9 0V11M0 5H13" fill="none" stroke="#facf8a" stroke-width=".6" opacity=".38"/>
+  </pattern>
+  <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+    <circle cx="1.2" cy="1.2" r=".83" fill="#572437" opacity=".36"/>
+  </pattern>
+  <path id="star" d="M0-12Q1-2 8 0Q1 1 0 12Q-1 1-8 0Q-1-2 0-12Z"/>
+  <g id="blossom">
+    <path d="M0 0Q-25-2-23-21Q-7-20 0-6Q-4-28 5-36Q17-23 7-5Q16-20 27-17Q23-2 0 0Z" fill="var(--bloom)"/>
+    <path d="M1 1Q-18 1-22-9Q-13-3-5-5Q-6-13-1-17Q6-13 6-5L18-9Q15 0 1 1" fill="var(--moon2)"/>
+    <path d="M0 0Q1-8 0-22M1-3L-12-12M5-4L17-13" stroke="#efbe77" stroke-width="1.4" fill="none"/>
+    <circle cy="-18" cx="-2" r="2.2" fill="#fff2a9"/>
+  </g>
+  <g id="frond">
+    <path d="M0 0Q-23-68 4-138" fill="none" stroke="currentColor" stroke-width="2.1"/>
+    <path fill="currentColor" d="M1-13Q-24-31-30-13Q-21-8 1-13M-6-35Q-14-57-38-59Q-38-42-6-35M-8-56Q-20-87-32-85Q-32-67-8-56M-6-78Q-31-99-20-115Q-9-107-6-78M-1-104Q-13-129 3-147Q9-132-1-104M-7-84Q-2-113 19-112Q16-96-7-84M-8-62Q1-88 21-80Q17-66-8-62M-7-36Q-6-60 17-60Q16-46-7-36M-2-18Q16-41 25-31Q23-20-2-18Z"/>
+  </g>
+  <g id="flyaway">
+    <path fill="currentColor" d="M0 0Q-28-13-20-27Q-7-30 0-5Q3-28 20-28Q27-14 7-5Q22-4 12 3Q3 7 0 0Q-19 10-16-2Z"/>
+    <path d="M-1-4Q-3-15-10-17M1-5Q4-15 10-14M0-6V6" fill="none" stroke="#a96943" stroke-width="1.4"/>
+  </g>
+</defs>
+<g clip-path="url(#panel)" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M0 0H720V812H0Z" fill="url(#sky)"/>
+  <g id="constellation" fill="var(--moon)"></g>
+  <circle cx="352" cy="356" r="290" fill="none" stroke="var(--rim)" stroke-width="1.5"/>
+  <circle cx="352" cy="356" r="276" fill="url(#halo)"/>
+  <path d="M107 224A276 276 0 0 1 553 164M106 481A276 276 0 0 1 87 274" fill="none" stroke="var(--moon)" stroke-width="6"/>
+  <path d="M32 247Q92 244 123 221Q144 212 197 227Q147 223 126 248Q95 266 32 247M494 159Q561 108 637 174Q571 164 550 178Q499 197 476 174Q522 182 544 157Z" fill="var(--haze)" opacity=".48"/>
+  <path d="M16 426Q117 311 226 432T496 412T723 367V790H0ZM0 399L69 358L92 371L135 320L171 374L194 390L232 484Z" fill="var(--ridge)" opacity=".62"/>
+  <g stroke="var(--ridge)" fill="none" stroke-width="2">
+    <path d="M59 382V294M59 287V284M69 312Q98 356 151 340M53 316Q36 327 11 327M651 388V315M657 328Q677 335 708 318"/>
+    <path d="M28 403H76L89 376L119 376L147 409M569 407L600 394V358L616 351V393L644 379H666L677 414L725 388"/>
+  </g>
+  <path d="M0 457L26 434L26 394L48 373V317L59 298L72 317V380L118 395L148 432L173 415L174 814H0ZM548 468L579 419L612 403V368L625 355L632 364L635 404L647 396V354L660 329L673 354V388L709 373V814H548Z" fill="var(--lodge)"/>
+  <path d="M55 346V318H65V346ZM55 372V356H65V372ZM654 371V354H665V371ZM619 389V372H627V389Z" fill="var(--bloom)"/>
+  <path d="M15 513Q108 410 203 497L220 820H0ZM505 526Q645 390 720 469V820H490Z" fill="var(--pine)"/>
+  <g color="var(--pine)">
+    <use href="#frond" transform="translate(61 480) rotate(-14) scale(1.2)"/>
+    <use href="#frond" transform="translate(80 485) rotate(21) scale(.85)"/>
+    <use href="#frond" transform="translate(692 446) rotate(-16)"/>
+    <use href="#frond" transform="translate(632 470) rotate(22)"/>
+  </g>
+  <g color="var(--leaf)">
+    <use href="#frond" transform="translate(61 586) rotate(7)"/>
+    <use href="#frond" transform="translate(649 546) rotate(-10)"/>
+    <use href="#frond" transform="translate(665 603) rotate(13)"/>
+  </g>
+  <g fill="var(--moon)">
+    <use href="#star" transform="translate(151 137) scale(.86)"/>
+    <use href="#star" transform="translate(631 252)"/>
+    <use href="#star" transform="translate(101 200) scale(.67)"/>
+    <use href="#star" transform="translate(409 62) scale(.65)"/>
+    <use href="#star" transform="translate(513 96) scale(.52)"/>
+  </g>
+  <g color="var(--bloom)">
+    <use href="#flyaway" transform="translate(101 336) rotate(-37) scale(.67)"/>
+    <use href="#flyaway" transform="translate(627 239) rotate(32) scale(.65)"/>
+    <use href="#flyaway" transform="translate(597 297) rotate(-46) scale(.45)"/>
+  </g>
+  <path d="M47 584Q71 525 48 426M79 573Q70 528 107 472M659 540Q650 510 671 416M663 670Q696 627 688 522" stroke="var(--leaf)" stroke-width="3" fill="none"/>
+  <use href="#blossom" transform="translate(49 429) rotate(-13) scale(.68)"/>
+  <use href="#blossom" transform="translate(109 474) rotate(26) scale(.65)"/>
+  <use href="#blossom" transform="translate(669 422) rotate(19) scale(.9)"/>
+  <use href="#blossom" transform="translate(687 524) rotate(4) scale(.73)"/>
+  <g id="keeper" stroke="var(--ink)" stroke-width="4">
+    <path d="M125 656Q65 593 84 498C88 482 146 470 211 569C229 526 255 559 295 620L249 787L118 796Z" fill="url(#wing)"/>
+    <path d="M485 555C544 478 607 444 635 467Q688 542 615 690L492 744Z" fill="url(#wing)"/>
+    <g stroke="#792936" stroke-width="2" fill="none">
+      <path d="M93 498Q98 532 183 594Q147 514 93 498Q110 549 117 588M94 544L128 552M110 588Q122 593 137 595M146 544Q161 553 172 541"/>
+      <path d="M628 473Q607 558 519 595Q527 529 628 473Q594 487 579 501M641 521Q633 561 598 578M603 534L627 543L645 509M572 582L603 531L558 522M619 542Q608 574 590 582"/>
+    </g>
+    <path d="M83 496Q75 516 100 572Q111 535 134 523Q129 498 83 496M630 469Q663 511 638 572Q630 532 579 501Q585 486 630 469" fill="var(--ink)"/>
+    <g stroke="none" fill="var(--moon)">
+      <ellipse cx="99" cy="518" rx="8" ry="13" transform="rotate(-16 99 518)"/>
+      <ellipse cx="619" cy="495" rx="15" ry="8" transform="rotate(-29 619 495)"/>
+      <circle cx="116" cy="515" r="4"/><circle cx="633" cy="515" r="4"/>
+    </g>
+    <path d="M144 516C105 488 114 428 140 402C98 392 82 331 134 285C104 282 97 252 100 241Q109 255 134 246C102 184 196 128 275 163C312 109 430 120 469 168C550 162 596 247 567 287Q592 285 602 260C624 311 587 333 572 338C594 359 584 406 556 413C593 433 608 493 560 519C569 502 559 477 548 475C571 529 512 554 484 568L220 554C195 555 157 544 146 516C157 520 170 512 170 491Z" fill="url(#locks)"/>
+    <path d="M131 365C129 403 176 410 145 452Q149 429 130 431C93 502 194 497 172 441Q212 468 189 506C214 512 234 495 252 474L298 517L222 560L156 535L142 513C115 484 124 454 140 408Q124 387 131 365M556 290C612 278 592 315 556 317Q587 348 563 380Q579 347 535 334L506 409Q579 418 569 474C562 444 548 451 548 474Q542 536 483 532L459 451Z" fill="var(--h-md)" stroke="none"/>
+    <path d="M146 407Q107 394 111 351M131 290Q90 276 89 247M556 422Q586 430 597 454Q608 489 586 509M544 462Q575 511 530 553M169 442C210 484 147 515 139 483M126 344Q134 380 171 375" fill="none" stroke-width="2.5"/>
+    <path d="M262 469L432 466L461 602L238 592Z" fill="var(--s-md)"/>
+    <path d="M233 523C155 540 97 559 65 651Q50 701 35 813L683 814Q693 706 650 615C616 548 548 542 468 526L383 553Z" fill="url(#mantle)"/>
+    <path d="M216 542Q109 554 77 659L45 813H294L226 623ZM524 555Q622 579 640 642L662 813H391Z" fill="url(#weave)" stroke="none"/>
+    <path d="M157 559C60 609 78 701 54 771Q88 749 103 686Q137 613 157 559M139 813Q159 740 155 689Q173 715 181 774Q194 730 206 725L182 814M622 591Q657 635 676 756L651 789L626 664Z" fill="var(--felt-lo)" stroke="none"/>
+    <path d="M192 549C133 583 127 619 93 629Q69 635 66 656C103 661 113 640 151 617Q112 671 109 735M589 564Q624 609 644 680M478 565L401 807" fill="none" stroke-width="3"/>
+    <path d="M138 573Q214 636 239 715Q271 749 327 771L371 817H240L179 762L196 716L132 647L103 638Z" fill="var(--felt)" stroke-width="3.6"/>
+    <path d="M110 634Q160 678 206 710L190 752Q242 801 291 813M180 616Q199 686 287 738L343 815M500 640Q439 698 416 752L391 813" fill="none" stroke="#cea05c" stroke-width="3"/>
+    <path d="M115 629Q179 682 214 706L199 747Q244 788 307 811M175 617Q196 681 281 743L335 816" fill="none" stroke="#d79b57" stroke-width="2" stroke-dasharray="4 6"/>
+    <g fill="#edbb76" stroke="none">
+      <use href="#star" transform="translate(196 665)"/>
+      <use href="#star" transform="translate(232 740) scale(.65)"/>
+      <use href="#star" transform="translate(92 717)"/>
+      <use href="#star" transform="translate(533 630) scale(.7)"/>
+    </g>
+    <g color="#ce9250" stroke="none">
+      <use href="#frond" transform="translate(141 753) rotate(-12) scale(.57)"/>
+      <use href="#frond" transform="translate(305 779) rotate(-41) scale(.48)"/>
+    </g>
+    <path d="M199 582Q259 638 323 692L475 608L422 750L365 819L281 817Q246 768 220 678Z" fill="var(--ink)"/>
+    <path d="M159 540Q147 516 161 486Q192 482 207 510C185 472 232 462 262 485L420 489C473 456 532 482 531 514Q555 514 567 548Q574 587 524 609C474 637 397 646 360 688C322 676 271 671 244 658C154 617 145 575 159 540Z" fill="url(#flame)"/>
+    <path d="M207 510Q289 578 363 564Q281 562 241 523Q298 557 366 544L446 510Q443 529 423 549Q486 535 531 514Q483 583 395 589Q279 606 207 510M165 562Q223 632 348 630L370 668Q191 642 165 562M461 611Q516 562 550 558Q566 581 495 608L453 626Z" fill="#872f2a" stroke="none"/>
+    <path d="M161 541C218 613 298 606 358 586Q483 539 540 535M160 560C213 626 292 629 354 614Q483 563 528 603M369 679Q445 628 502 617" fill="none" stroke="#f6bc72" stroke-width="4"/>
+    <path d="M162 550C229 624 295 612 357 602Q493 550 547 573M185 503Q226 558 280 564M420 529Q455 492 486 501" fill="none" stroke="#fed483" stroke-dasharray="4 8" stroke-width="2.5"/>
+    <path d="M169 569C216 644 333 661 371 639M165 529Q230 602 287 591M210 510Q259 563 315 562M446 511Q485 512 509 495M513 551Q530 550 543 556" fill="none" stroke-width="2.5" stroke="#682538"/>
+    <path d="M319 619Q295 703 357 820H445Q410 760 452 654L393 608Z" fill="url(#flame)"/>
+    <path d="M342 678Q342 737 389 795L422 788M359 669Q380 701 397 767M419 666Q390 711 421 777" stroke="#8f302b" stroke-width="5" fill="none"/>
+    <path d="M335 742L357 767L384 743L413 762L432 748M347 766L363 783L386 760L416 778L433 764" stroke="#ffc062" stroke-width="3" fill="none"/>
+    <g transform="translate(383 617)">
+      <path d="M0-47L39-14L42 23L0 52L-40 24L-41-14Z" fill="#763325"/>
+      <circle r="42" fill="url(#bronze)"/>
+      <circle r="34" fill="#183e42"/>
+      <circle r="29" stroke="#f4aa50" stroke-dasharray="1 5" stroke-width="1.5" fill="none"/>
+      <path d="M11-22A23 23 0 1 0 22 9Q-14 28 11-22Z" fill="url(#bronze)" stroke-width="1.5"/>
+      <use href="#star" transform="translate(9 -5) scale(.74)" fill="#fff8b8" stroke="none"/>
+      <path d="M-28-24Q-39-14-38-6M4 39Q18 38 30 24" stroke="#fff2b1" stroke-width="3" fill="none"/>
+      <circle cy="47" r="5" fill="#e09b44" stroke-width="2"/>
+      <path d="M0 48Q-12 70 0 72Q12 70 0 48Z" fill="url(#bronze)" stroke-width="3"/>
+    </g>
+    <path d="M190 479Q167 449 183 433Q217 435 254 465Q260 458 261 450Q289 483 324 490Q359 512 403 482C452 454 493 431 523 457Q527 483 500 508Q487 528 470 534Q454 558 413 543Q392 565 346 544Q340 554 321 558Q316 545 299 541C250 565 223 539 212 522L185 512Q204 500 190 479Z" fill="url(#down)"/>
+    <path d="M213 482Q229 517 265 515L256 506Q290 536 330 519Q373 539 401 515L427 530L452 513L445 533Q483 513 495 485" fill="none" stroke="#b67859" stroke-width="3"/>
+    <g id="ears">
+      <path d="M211 339C186 296 156 294 110 282C103 317 125 379 160 398Q146 395 145 398Q182 436 224 395Z" fill="url(#base)"/>
+      <path d="M188 351Q167 320 129 305Q142 369 191 381Z" fill="var(--s-md)" stroke-width="2.5"/>
+      <path d="M489 325C511 293 559 296 593 268Q607 318 560 379L580 370Q565 410 513 408Z" fill="url(#base)"/>
+      <path d="M524 328Q555 303 580 297Q579 329 535 379Z" fill="var(--s-md)" stroke-width="2.4"/>
+      <path d="M151 336L164 357L169 345Q179 370 187 363L190 387Q147 391 151 336M553 341L542 361L539 342L522 361L527 385Q563 378 553 341" fill="url(#down)" stroke="none"/>
+      <path d="M141 371C124 386 138 420 161 415Q182 413 174 397" stroke="#682831" stroke-width="10" fill="none"/>
+      <path d="M141 371C124 386 138 420 161 415Q182 413 174 397" stroke="url(#bronze)" stroke-width="6" fill="none"/>
+      <path d="M151 416L144 440L154 455L163 437Z" fill="url(#bronze)" stroke-width="2.6"/>
+      <circle cx="563" cy="391" r="8" fill="url(#bronze)" stroke-width="3"/>
+    </g>
+    <path d="M187 332Q177 242 281 214C398 166 540 237 528 353C541 398 523 451 470 479Q405 516 349 507C307 510 241 493 216 456C181 432 166 380 187 332Z" fill="url(#base)"/>
+    <path d="M186 330C179 249 275 203 320 214L487 231Q534 268 527 354L515 330Q476 308 455 283Q456 307 462 318C420 315 376 279 376 279L316 298L330 289Q268 308 234 345L236 318Q186 356 209 418C178 394 185 359 186 330Z" fill="var(--s-md)" stroke="none"/>
+    <path d="M209 440Q236 462 275 467Q296 496 363 492C448 508 513 440 524 422C505 470 437 511 355 506Q254 508 209 440Z" fill="var(--s-md)" stroke="none"/>
+    <path d="M261 468Q320 505 393 491Q440 485 472 466Q452 492 377 501Q306 504 261 468M479 324Q496 327 509 357Q534 405 488 454Q543 402 515 336Z" fill="url(#dots)" stroke="none"/>
+    <path d="M198 383Q183 440 266 479M231 342Q230 327 240 322M477 265Q513 278 520 331" fill="none" stroke="var(--s-hi)" stroke-width="5"/>
+    <ellipse cx="246" cy="416" rx="69" ry="40" fill="url(#rose)" stroke="none"/>
+    <ellipse cx="475" cy="411" rx="54" ry="33" fill="url(#rose)" stroke="none"/>
+    <g id="eyes">
+      <path d="M243 344Q269 318 302 327Q340 339 341 373C342 420 268 426 243 392Q230 372 243 344Z" fill="var(--white)" stroke-width="3"/>
+      <path d="M413 355C424 320 475 307 494 348C518 389 459 419 427 395Q407 381 413 355Z" fill="var(--white)" stroke-width="3"/>
+      <ellipse cx="300" cy="368" rx="32.5" ry="39" fill="url(#iris)"/>
+      <ellipse cx="462" cy="361" rx="29.5" ry="38" fill="url(#iris)"/>
+      <ellipse cx="301" cy="359" rx="21" ry="31" fill="#20192b" stroke="none"/>
+      <ellipse cx="464" cy="353" rx="19" ry="30" fill="#20192b" stroke="none"/>
+      <g stroke="none" fill="var(--ink)">
+        <path d="M237 372Q216 362 216 348Q225 352 233 352Q216 339 221 326Q234 341 242 335C266 306 330 314 339 361Q318 321 272 331Q248 333 237 372Z"/>
+        <path d="M414 358Q413 321 450 315Q475 309 491 328Q500 330 507 314Q513 327 501 338Q509 338 517 331Q517 347 499 356Q483 317 450 325Q425 328 414 358Z"/>
+        <path d="M231 312Q254 281 305 302Q268 297 246 314Q230 327 231 312M420 294Q464 276 483 304Q485 312 470 304Q448 290 420 294Z" fill="var(--h-md)"/>
+      </g>
+      <g stroke="none" fill="#fff5c8">
+        <ellipse cx="289" cy="349" rx="10" ry="12" transform="rotate(25 289 349)"/>
+        <ellipse cx="453" cy="344" rx="9" ry="11" transform="rotate(25 453 344)"/>
+        <circle cx="315" cy="377" r="4.3"/><circle cx="477" cy="370" r="4"/>
+        <circle cx="301" cy="341" r="3.3"/><circle cx="465" cy="337" r="2.5"/>
+      </g>
+      <path d="M287 396Q298 402 311 396M451 389Q460 394 470 388" fill="none" stroke="#ffd572" stroke-width="3.5"/>
+      <path d="M243 404Q260 420 283 419M443 409Q461 413 478 404" stroke="var(--s-md)" stroke-width="2" fill="none"/>
+    </g>
+    <g fill="var(--fleck)" stroke="none">
+      <circle cx="247" cy="423" r="3.4"/><circle cx="232" cy="423" r="2"/><circle cx="239" cy="434" r="2.6"/>
+      <circle cx="259" cy="431" r="1.7"/><circle cx="290" cy="426" r="3.2"/><circle cx="300" cy="421" r="2.2"/>
+      <circle cx="461" cy="420" r="2.7"/><circle cx="474" cy="416" r="2.3"/><circle cx="480" cy="410" r="3.1"/>
+      <circle cx="485" cy="425" r="2.1"/><circle cx="458" cy="431" r="2"/><circle cx="447" cy="417" r="1.7"/>
+      <path d="M371 300L378 315L370 328L363 315Z"/>
+      <circle cx="347" cy="307" r="3.3"/><circle cx="392" cy="306" r="3.3"/>
+    </g>
+    <path d="M381 387Q395 408 384 415Q372 419 368 410Q386 408 381 387Z" fill="var(--s-md)" stroke="none"/>
+    <path d="M371 412Q374 415 377 414M384 412L387 410" stroke-width="3" fill="none"/>
+    <path d="M335 435Q372 451 406 430Q385 464 369 459Q350 457 335 435Z" fill="#551f33" stroke-width="3.3"/>
+    <path d="M357 450Q370 445 383 452Q371 463 357 450Z" fill="#ff9874" stroke="none"/>
+    <path d="M344 441L350 449L354 443M388 442L395 446L396 437" fill="var(--white)" stroke="none"/>
+    <path d="M328 438Q330 433 336 432M407 428Q413 427 414 432" stroke-width="2.6" fill="none"/>
+    <path d="M362 468Q373 470 381 467" fill="none" stroke="var(--s-md)" stroke-width="3"/>
+    <g id="mane">
+      <path d="M196 430C158 398 152 352 181 312C135 315 102 259 156 206Q162 147 233 154C256 100 348 90 392 130Q392 111 369 98Q421 85 442 144C480 120 558 167 547 213C591 234 575 302 533 309Q568 342 516 402C540 333 498 317 488 282Q481 306 495 324C450 309 416 265 418 222C397 267 344 285 293 278Q317 270 328 252C292 282 251 276 219 312Q207 334 225 366Q203 360 193 332Q177 354 196 430Z" fill="url(#locks)"/>
+      <path d="M198 427Q150 386 177 320C141 300 126 284 138 247C146 277 169 282 196 278C168 269 165 242 178 226Q178 252 211 258Q282 269 329 249Q301 269 249 285Q197 313 224 363Q202 359 193 335Q175 363 198 427M323 271Q391 237 405 185Q431 209 420 226Q383 280 304 277ZM426 185Q467 240 486 259Q471 299 491 321Q454 304 430 255Q450 272 459 270Q445 258 426 185M494 255Q532 291 570 250Q575 292 532 306Q573 343 518 398Q546 350 512 305Z" stroke="none" fill="var(--h-md)"/>
+      <path d="M134 269Q117 204 211 200Q175 213 178 248Q155 241 165 222Q144 233 134 269M172 198Q168 164 235 165Q250 134 291 122Q235 154 234 192Q212 176 186 195Q192 183 202 181Q186 181 172 198M241 198C273 135 343 124 375 144Q318 137 271 182Q286 161 301 155Q277 161 241 198M464 149Q530 157 532 207Q520 180 490 170L509 191Q478 181 464 149Z" fill="var(--h-hi)" stroke="none"/>
+      <path d="M260 213Q219 240 198 229Q184 220 187 210Q206 221 225 214M252 221Q277 204 286 191Q277 208 266 222L274 222Q249 245 222 244Q242 236 252 221M310 151Q339 123 388 153Q348 142 328 155Q330 148 343 144Q327 144 310 151M463 190Q488 242 548 227Q537 237 520 240L529 244Q492 245 470 212L472 223Q466 208 463 190Z" fill="var(--h-glint)" stroke="none" opacity=".88"/>
+      <g fill="none" stroke-width="2.5">
+        <path d="M164 214Q149 170 210 150M140 277C108 242 158 203 205 199M173 306Q214 282 274 273Q312 266 344 231M198 317C200 301 217 291 237 284M162 380Q162 344 189 324M222 349Q225 318 262 295M198 424C173 410 151 404 158 365M319 275Q376 272 407 235M400 131Q429 163 417 217M455 157Q490 149 521 184M446 174C454 220 489 243 523 252M515 299Q550 323 531 376M474 311Q491 330 500 331M541 250Q568 216 539 190"/>
+        <path d="M151 268Q162 290 188 290M224 180Q272 95 361 123M235 212Q296 141 371 156M185 261C246 270 291 242 298 234M399 116Q426 133 424 165M451 181Q459 243 477 253M506 263Q547 292 562 252M180 340Q166 370 178 398M550 319C561 342 552 356 539 370" stroke="var(--h-hi)"/>
+      </g>
+      <g fill="#fde0a1" opacity=".77" stroke="none">
+        <path d="M191 212Q205 219 233 206Q209 225 191 212M179 209L185 220L173 218M240 208L256 193L247 206Z"/>
+        <circle cx="196" cy="205" r="2.4"/><circle cx="247" cy="212" r="2.2"/><circle cx="260" cy="200" r="2.3"/>
+        <path d="M268 185Q276 165 308 154Q283 167 268 185M488 218Q498 229 509 227Q498 233 488 218M516 228L529 224L523 230Z"/>
+        <circle cx="536" cy="220" r="2.5"/><circle cx="501" cy="219" r="2.2"/>
+      </g>
+      <g stroke="#5d2630" stroke-width="2.2" transform="translate(461 231) rotate(28)">
+        <path d="M-21 30L-8-42L5-39L-12 30Z" fill="url(#bronze)"/>
+        <path d="M4 32L11-39L22-37L12 31Z" fill="url(#bronze)"/>
+        <circle cy="-15" r="9" fill="#605038"/>
+        <use href="#star" transform="translate(0 -15) scale(1.45)" stroke="none" fill="#fff1a4"/>
+      </g>
+    </g>
+    <g id="feelers">
+      <path d="M262 179Q165 135 173 84M461 185Q529 175 558 100" fill="none" stroke-width="10"/>
+      <path d="M262 178Q169 132 173 85M461 184Q526 175 558 100" fill="none" stroke="#ffc464" stroke-width="3.5"/>
+      <path d="M238 165C179 156 134 120 173 72Q197 45 208 80Q212 103 194 108Q194 123 238 165ZM489 174Q540 146 518 94Q505 73 531 73C575 74 589 152 489 174Z" fill="url(#feather)"/>
+      <path d="M259 183Q160 140 185 84M463 185Q573 155 534 89" fill="none"/>
+      <path d="M206 153L175 143M196 141L161 130M186 129L160 112M181 116L160 98M180 102L167 86M195 142L195 115M205 152L203 126M501 170L532 167M515 159L551 154M530 145L563 137M540 131L562 120M541 117L554 103M514 156L509 133M526 145L519 122" fill="none" stroke="#703634" stroke-width="3"/>
+      <path d="M205 80Q196 53 178 73M526 80Q546 75 555 98" stroke="#fff4a6" stroke-width="3" fill="none"/>
+    </g>
+    <path d="M512 655C517 624 487 620 487 594C485 577 502 568 511 585L521 603L533 581Q555 549 566 564Q581 558 584 571Q601 571 599 586Q622 587 606 614Q593 644 568 662L564 692L510 679Z" fill="url(#base)"/>
+    <path d="M514 618Q528 606 527 593Q542 564 566 563M546 602Q558 577 580 570M564 609Q583 583 597 584M581 619Q598 601 605 606M507 592Q517 612 513 622Q533 613 547 636" fill="none" stroke-width="3.5"/>
+    <path d="M515 627Q526 639 538 644Q569 663 604 612Q598 640 568 662L563 684L509 679Z" fill="var(--s-md)" stroke="none"/>
+    <path d="M496 649Q509 640 524 649C536 660 582 658 591 668L594 697Q669 728 632 813L440 816Q427 767 480 691Z" fill="url(#mantle)"/>
+    <path d="M487 691Q539 691 599 720L614 701C589 692 588 671 580 665Q537 665 511 645Q473 635 487 691Z" fill="url(#down)"/>
+    <path d="M499 665Q498 671 520 677Q526 675 519 667Q535 681 546 675L559 689L561 681L579 697M499 701Q532 703 588 735M480 706Q541 711 584 745" stroke="#c09462" stroke-width="3" fill="none"/>
+    <path d="M476 692Q457 766 522 813Q463 801 465 767Q460 800 476 813L448 817Q427 771 476 692M556 753C621 756 610 803 651 780L639 815H551Q598 789 556 753" fill="var(--felt-lo)" stroke="none"/>
+    <path d="M466 730Q492 761 532 774Q549 797 550 813M599 733Q629 755 628 781M506 711Q554 717 603 759" fill="none" stroke-width="3"/>
+    <path d="M468 713Q524 731 600 768L602 788L561 804M467 722Q526 735 591 772L588 785L539 807" stroke="#e9b764" stroke-width="2.7" fill="none"/>
+    <circle cx="579" cy="778" r="7" fill="url(#bronze)" stroke-width="2.5"/>
+  </g>
+  <g transform="translate(555 529) rotate(-12)">
+    <circle class="shine" r="153" fill="url(#ripple)"/>
+    <path d="M-7 4L-48-11Q-70-31-63-50C-29-60-9-33-6-5M5 2L47-14Q70-33 62-56C25-57 7-33 4-5Z" stroke="#7e3d28" stroke-width="3.5" fill="url(#feather)"/>
+    <path d="M-8 1Q-55-26-45 12Q-30 32-6 7M5 1Q48-30 43 7Q32 29 5 7Z" fill="#ffdd77" stroke="#7e3d28" stroke-width="3.3"/>
+    <path d="M-7 1Q-51-46-62-49M-3-3L-47-20L-57-41L-29-34ZM4 1Q53-52 62-54M8-1L51-24L56-47L29-36ZM-3 0L-29 12M5 0L31 10" fill="none" stroke="#fff7b4" stroke-width="2"/>
+    <path d="M-43-21Q-36-38-22-16Q-25-7-43-21M38-25Q33-43 21-21Q24-10 38-25Z" fill="#b75e30"/>
+    <path d="M-3-12Q-4-31-14-31M1-11Q7-32 14-28" stroke="#a56729" stroke-width="2.3" fill="none"/>
+    <ellipse rx="7" ry="18" fill="#914526" stroke="#ffdc83" stroke-width="2.3"/>
+    <path d="M-6-2H6M-4 5H5" stroke="#fff5a2" stroke-width="2.8"/>
+    <g fill="#fffcc4">
+      <circle cx="-34" cy="-22" r="3.5"/><circle cx="30" cy="-27" r="3.5"/>
+      <use href="#star" transform="translate(-71 -14) scale(.6)"/>
+      <use href="#star" transform="translate(-26 -78) scale(.88)"/>
+      <use href="#star" transform="translate(68 -78) scale(.93)"/>
+      <use href="#star" transform="translate(77 16) scale(.64)"/>
+      <circle cx="-49" cy="-65" r="2.5"/><circle cx="5" cy="-59" r="3"/>
+      <circle cx="84" cy="-31" r="2.8"/><circle cx="-69" cy="5" r="2.5"/>
+    </g>
+  </g>
+  <g color="var(--pine)">
+    <use href="#frond" transform="translate(46 811) rotate(15) scale(1.32)"/>
+    <use href="#frond" transform="translate(652 830) rotate(22) scale(1.38)"/>
+    <use href="#frond" transform="translate(689 793) rotate(-14) scale(.88)"/>
+  </g>
+  <g color="var(--leaf)">
+    <use href="#frond" transform="translate(68 840) rotate(40) scale(1.2)"/>
+    <use href="#frond" transform="translate(670 825) rotate(-34) scale(1.02)"/>
+  </g>
+  <path d="M31 812Q31 667 48 640M66 808Q69 760 124 738M611 816Q650 791 656 700" stroke="var(--leaf)" fill="none" stroke-width="3"/>
+  <use href="#blossom" transform="translate(47 641) rotate(23) scale(.87)"/>
+  <use href="#blossom" transform="translate(125 739) rotate(43) scale(.84)"/>
+  <use href="#blossom" transform="translate(658 704) rotate(-4) scale(.84)"/>
+  <g id="dust"></g>
+</g>
+<g fill="none" stroke-linecap="round">
+  <path d="M18 797V330C18 126 181 19 360 19S702 126 702 330V797Z" stroke="#1b2528" stroke-width="18"/>
+  <path d="M18 797V330C18 126 181 19 360 19S702 126 702 330V797Z" stroke="#b5733d" stroke-width="8"/>
+  <path d="M18 797V330C18 126 181 19 360 19S702 126 702 330V797Z" stroke="#ffdd8d" stroke-width="4.5"/>
+  <path d="M32 784V330C32 135 186 34 360 34S688 135 688 330V784Z" stroke="#e8b66c" stroke-width="2.2"/>
+  <path d="M7 773V329C7 120 177 8 360 8S713 120 713 329V773" stroke-linecap="butt" stroke="#99603a" stroke-width="2"/>
+  <path d="M44 382V304M676 382V304M49 769H172M546 769H671" stroke="#f3c478" stroke-width="2.5"/>
+</g>
+<g fill="url(#bronze)" stroke="#6e3525" stroke-width="1.8">
+ <path d="M361 47Q359 24 308 20Q346 18 360 1Q370 18 412 20Q369 24 361 47Z"/>
+ <path d="M17 321L29 343L17 366L7 343ZM703 321L713 343L703 366L691 343Z"/>
+ <path d="M12 806L14 751L30 771L45 759L41 780L81 792L53 805ZM708 806L706 751L690 771L675 759L679 780L639 792L667 805Z"/>
+</g>
+<g fill="#205151">
+ <circle cx="360" cy="20" r="7"/><circle cx="17" cy="343" r="4"/><circle cx="703" cy="343" r="4"/>
+ <circle cx="32" cy="787" r="6"/><circle cx="688" cy="787" r="6"/>
+</g>
+</svg>
+    <fieldset>
+      <legend class="hide" data-t="lighting"></legend>
+      <div class="lamps">
+        <label><input id="neutral" name="light" type="radio" value="neutral" checked>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1V3M12 21V23M1 12H3M21 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4"/></svg>
+        <span data-t="neutral"></span></label>
+        <label><input id="night" name="light" type="radio" value="night">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M13 2A10 10 0 1 0 22 16Q8 20 13 2Z"/><path d="M19 3Q19 7 23 8Q19 8 19 13Q19 8 15 8Q19 7 19 3Z" stroke="none" fill="currentColor"/></svg>
+        <span data-t="night"></span></label>
+      </div>
+    </fieldset>
+    <figcaption data-t="fixed"></figcaption>
+    <button id="backTo" class="visit" type="button"><span data-t="backTo"></span><span aria-hidden="true">↓</span></button>
+  </figure>
+  <section class="book">
+    <p class="lead" data-t="intro"></p>
+    <div id="choices" data-labels="both">
+      <fieldset class="parts"><legend data-t="skin"></legend><div id="skin" class="chips"></div></fieldset>
+      <fieldset class="parts"><legend data-t="hair"></legend><div id="hair" class="chips"></div></fieldset>
+    </div>
+    <p id="shortage" role="status" aria-atomic="true"></p>
+    <button id="view" class="visit" type="button"><span aria-hidden="true">↑</span><span data-t="view"></span></button>
+    <div class="actions">
+      <button id="save" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 2H19V22L12 17L5 22Z"/><path d="M8 9L11 12L16 6"/></svg><span data-t="save"></span></button>
+      <button id="restore" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11A9 9 0 1 1 6 19M3 5L4 11L10 10"/></svg><span data-t="restore"></span></button>
+    </div>
+    <p class="receipt"><strong id="stamp"></strong><span id="colors"></span></p>
+    <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <details>
+      <summary data-t="compare"></summary>
+      <div class="tools">
+        <fieldset id="captions"><legend data-t="captions"></legend>
+          <div class="modes">
+            <label><input type="radio" name="labels" value="both" checked><span data-t="both"></span></label>
+            <label><input type="radio" name="labels" value="names"><span data-t="names"></span></label>
+            <label><input type="radio" name="labels" value="plain"><span data-t="plain"></span></label>
+          </div>
+        </fieldset>
+        <label><input type="checkbox" id="sort"><span data-t="sort"></span></label>
+        <label><input type="checkbox" id="limit"><span data-t="limit"></span></label>
+        <p data-t="note"></p>
+      </div>
+    </details>
+  </section>
+</main>
+<footer class="footer">
+  <p data-t="keyboard"></p>
+  <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/swatches/"><span data-t="study"></span><svg aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15L15 3M4 3H15V14"/></svg></a>
+</footer>
+</div>
+<script id="words" type="application/json">
+{
+ "en": {
+  "title": "The moth keeper’s palette",
+  "language": "Language",
+  "intro": "Try purple skin and black hair. Save a pair, test another in moonlight, then bring the first one back.",
+  "art": "A young moth keeper with feathered antennae and an embroidered coat holds a golden moth. {light}. Skin {skin}. Hair {hair}.",
+  "lighting": "Portrait lighting",
+  "neutral": "Neutral light",
+  "night": "Moonlight",
+  "fixed": "The light changes only the portrait.",
+  "skin": "Skin",
+  "hair": "Hair",
+  "label": "{id} · {name}",
+  "save": "Save pair",
+  "restore": "Restore pair",
+  "kept": "Saved",
+  "none": "No saved pair",
+  "guide": "Saving keeps these two colors in the page address.",
+  "saved": "Pair saved in this address.",
+  "restored": "Saved colors restored.",
+  "edit": "Previewing changes. Your saved pair is unchanged.",
+  "opened": "Your saved pair is back.",
+  "noLook": "This address has an unknown pair. Showing the starting colors.",
+  "local": "This browser could not update the address. Your pair is kept only until you leave.",
+  "blocked": "H08 black is unavailable. You can still preview it. Choose another hair color to save a new pair.",
+  "unavailable": "Unavailable",
+  "absent": "There is no black hair available in this set.",
+  "back": "All hair colors are available again.",
+  "compare": "Compare the controls",
+  "captions": "Visible captions",
+  "both": "Codes and names",
+  "names": "Names",
+  "plain": "Chips only",
+  "sort": "Sort by code",
+  "limit": "Make black hair unavailable",
+  "note": "Two purples share a name. Their codes stay with them when the order changes.",
+  "keyboard": "Use Tab between groups and the arrow keys to change colors.",
+  "study": "Read the study",
+  "S26": "Purple",
+  "S14": "Blue",
+  "S37": "Light purple",
+  "S08": "Rose",
+  "S51": "Purple",
+  "S45": "Light blue",
+  "H45": "Dark green",
+  "H08": "Black",
+  "H37": "Brown",
+  "H26": "Dark blue",
+  "H51": "Silver",
+  "H14": "Gold",
+  "view": "View portrait",
+  "backTo": "Back to colors"
+ },
+ "ko": {
+  "title": "나방지기의 색상표",
+  "language": "언어",
+  "intro": "보라색 피부와 검은 머리카락을 골라 보세요. 조합을 저장한 뒤 달빛 아래에서 다른 색을 입혀 보고 처음 조합으로 되돌려 보세요.",
+  "art": "깃털 모양 더듬이가 달린 어린 나방지기가 수놓은 외투를 입고 황금빛 나방을 손에 올려놓고 있어요. 조명은 {light}. 피부는 {skin}. 머리카락은 {hair}.",
+  "lighting": "초상화 조명",
+  "neutral": "중성광",
+  "night": "달빛",
+  "fixed": "조명은 초상화에만 적용돼요.",
+  "skin": "피부",
+  "hair": "머리카락",
+  "label": "{id} · {name}",
+  "save": "조합 저장",
+  "restore": "불러오기",
+  "kept": "저장한 조합",
+  "none": "아직 저장한 조합이 없어요",
+  "guide": "저장하면 두 색상이 페이지 주소에 담겨요.",
+  "saved": "이 주소에 조합을 저장했어요.",
+  "restored": "저장한 색으로 되돌렸어요.",
+  "edit": "바뀐 색을 미리 보고 있어요. 저장한 조합은 그대로예요.",
+  "opened": "저장한 조합을 불러왔어요.",
+  "noLook": "주소에 알 수 없는 조합이 있어요. 처음 색상을 표시할게요.",
+  "local": "브라우저에서 주소를 바꾸지 못했어요. 페이지를 나가면 조합이 사라져요.",
+  "blocked": "H08 검은색은 미리 볼 수만 있어요. 다른 머리 색을 골라야 새 조합을 저장할 수 있어요.",
+  "unavailable": "선택 불가",
+  "absent": "이 색상표에서는 검은 머리카락을 고를 수 없어요.",
+  "back": "모든 머리 색을 다시 고를 수 있어요.",
+  "compare": "선택 방식 비교",
+  "captions": "색상 표시",
+  "both": "번호와 이름",
+  "names": "이름",
+  "plain": "색상만",
+  "sort": "번호순 정렬",
+  "limit": "검은 머리 선택 막기",
+  "note": "이름이 같은 보라색이 두 가지예요. 순서가 바뀌어도 각 색의 번호는 그대로예요.",
+  "keyboard": "Tab으로 항목을 옮기고 방향키로 색을 바꾸세요.",
+  "study": "연구 읽기",
+  "S26": "보라색",
+  "S14": "파란색",
+  "S37": "연보라색",
+  "S08": "장밋빛",
+  "S51": "보라색",
+  "S45": "하늘색",
+  "H45": "짙은 녹색",
+  "H08": "검은색",
+  "H37": "갈색",
+  "H26": "짙은 파란색",
+  "H51": "은색",
+  "H14": "금색",
+  "view": "초상화 보기",
+  "backTo": "색상으로 돌아가기"
+ },
+ "ja": {
+  "title": "蛾の番人のパレット",
+  "language": "言語",
+  "intro": "紫色の肌と黒い髪を選んでみましょう。組み合わせを保存したら、月明かりで別の色を試し、最初の色に戻してみてください。",
+  "art": "羽毛のような触角のある若い番人が刺繍入りの上着を着て、金色の蛾を手に乗せています。照明は{light}。肌は{skin}。髪は{hair}。",
+  "lighting": "肖像画の照明",
+  "neutral": "自然な光",
+  "night": "月明かり",
+  "fixed": "照明で変わるのは肖像画だけです。",
+  "skin": "肌",
+  "hair": "髪",
+  "label": "{id} · {name}",
+  "save": "色を保存",
+  "restore": "元に戻す",
+  "kept": "保存した色",
+  "none": "まだ保存していません",
+  "guide": "保存すると、このページのアドレスに2色が記録されます。",
+  "saved": "このアドレスに2色を保存しました。",
+  "restored": "保存した色に戻しました。",
+  "edit": "変更をプレビュー中です。保存した組み合わせは変わりません。",
+  "opened": "保存した色を読み込みました。",
+  "noLook": "このアドレスの組み合わせは不明です。最初の色を表示します。",
+  "local": "ブラウザーがアドレスを変更できませんでした。ページを離れると保存した色が失われます。",
+  "blocked": "H08の黒はプレビュー専用です。新たに保存するには別の髪色を選んでください。",
+  "unavailable": "選択不可",
+  "absent": "このパレットでは黒い髪を選べません。",
+  "back": "すべての髪色を選べるようになりました。",
+  "compare": "選び方を比較",
+  "captions": "色の表示",
+  "both": "番号と名前",
+  "names": "名前",
+  "plain": "色だけ",
+  "sort": "番号順に並べる",
+  "limit": "黒い髪を選択不可にする",
+  "note": "同じ名前の紫が2色あります。並び順が変わっても各色の番号は同じです。",
+  "keyboard": "Tabキーでグループを移動し、矢印キーで色を変えます。",
+  "study": "研究を読む",
+  "S26": "紫",
+  "S14": "青",
+  "S37": "薄紫",
+  "S08": "ローズ",
+  "S51": "紫",
+  "S45": "水色",
+  "H45": "深緑",
+  "H08": "黒",
+  "H37": "茶色",
+  "H26": "濃い青",
+  "H51": "銀色",
+  "H14": "金色",
+  "view": "肖像画を見る",
+  "backTo": "色選びに戻る"
+ },
+ "zh-Hans": {
+  "title": "守蛾人的调色板",
+  "language": "语言",
+  "intro": "试试紫色皮肤和黑色头发。保存这组颜色，再在月光下试试另一组，然后恢复原来的配色。",
+  "art": "年轻的守蛾人长着羽毛状的触角，身穿刺绣外套，手上托着一只金色的飞蛾。光照为{light}。皮肤为{skin}。头发为{hair}。",
+  "lighting": "肖像光照",
+  "neutral": "中性光",
+  "night": "月光",
+  "fixed": "光照只会改变肖像的外观。",
+  "skin": "皮肤",
+  "hair": "头发",
+  "label": "{id} · {name}",
+  "save": "保存配色",
+  "restore": "恢复配色",
+  "kept": "已保存",
+  "none": "尚未保存配色",
+  "guide": "保存后，页面地址会记录这两种颜色。",
+  "saved": "配色已保存到此地址。",
+  "restored": "已恢复保存的配色。",
+  "edit": "正在预览更改。已保存的配色不变。",
+  "opened": "已载入保存的配色。",
+  "noLook": "地址中的配色无法识别。当前显示初始配色。",
+  "local": "浏览器无法更新地址。离开页面后，此配色将丢失。",
+  "blocked": "黑色 H08 只能预览。请选择其他发色后再保存新配色。",
+  "unavailable": "不可选",
+  "absent": "这组发色中没有可选的黑色。",
+  "back": "所有发色均可重新选择。",
+  "compare": "比较操作方式",
+  "captions": "色块标签",
+  "both": "编号和名称",
+  "names": "名称",
+  "plain": "仅色块",
+  "sort": "按编号排序",
+  "limit": "禁用黑色头发",
+  "note": "有两种紫色的名称相同。即使顺序改变，编号也会跟着原来的颜色。",
+  "keyboard": "用 Tab 键切换分组，用方向键更换颜色。",
+  "study": "阅读研究",
+  "S26": "紫色",
+  "S14": "蓝色",
+  "S37": "浅紫色",
+  "S08": "玫瑰粉",
+  "S51": "紫色",
+  "S45": "浅蓝色",
+  "H45": "深绿色",
+  "H08": "黑色",
+  "H37": "棕色",
+  "H26": "深蓝色",
+  "H51": "银色",
+  "H14": "金色",
+  "view": "查看肖像",
+  "backTo": "返回选色区"
+ },
+ "zh-Hant": {
+  "title": "守蛾人的調色盤",
+  "language": "語言",
+  "intro": "試試紫色皮膚和黑色頭髮。儲存這組配色後，在月光下試試另一組，再切回原本的配色。",
+  "art": "年輕的守蛾人長著羽毛狀的觸角，身穿刺繡外套，手上托著一隻金色的飛蛾。光線為{light}。皮膚為{skin}。頭髮為{hair}。",
+  "lighting": "肖像光線",
+  "neutral": "中性光",
+  "night": "月光",
+  "fixed": "光線只會改變肖像的外觀。",
+  "skin": "皮膚",
+  "hair": "頭髮",
+  "label": "{id} · {name}",
+  "save": "儲存配色",
+  "restore": "還原配色",
+  "kept": "已儲存",
+  "none": "尚未儲存配色",
+  "guide": "儲存後，這兩種顏色會記錄在網頁網址中。",
+  "saved": "配色已儲存至此網址。",
+  "restored": "已還原儲存的配色。",
+  "edit": "正在預覽變更。已儲存的配色維持不變。",
+  "opened": "已載入儲存的配色。",
+  "noLook": "無法辨識網址中的配色。目前顯示初始配色。",
+  "local": "瀏覽器無法更新網址。離開頁面後，此配色就會消失。",
+  "blocked": "黑色 H08 僅供預覽。請選擇其他髮色後再儲存新配色。",
+  "unavailable": "無法選擇",
+  "absent": "這組髮色中沒有可選的黑色。",
+  "back": "所有髮色都可以重新選擇了。",
+  "compare": "比較操作方式",
+  "captions": "色塊標籤",
+  "both": "編號和名稱",
+  "names": "名稱",
+  "plain": "只顯示色塊",
+  "sort": "依編號排序",
+  "limit": "停用黑色頭髮",
+  "note": "有兩種紫色的名稱相同。即使順序改變，編號也會跟著原本的顏色。",
+  "keyboard": "用 Tab 鍵切換群組，用方向鍵更換顏色。",
+  "study": "閱讀研究",
+  "S26": "紫色",
+  "S14": "藍色",
+  "S37": "淺紫色",
+  "S08": "玫瑰粉",
+  "S51": "紫色",
+  "S45": "淺藍色",
+  "H45": "深綠色",
+  "H08": "黑色",
+  "H37": "棕色",
+  "H26": "深藍色",
+  "H51": "銀色",
+  "H14": "金色",
+  "view": "查看肖像",
+  "backTo": "回到選色區"
+ },
+ "es": {
+  "title": "La paleta de la guardiana de polillas",
+  "language": "Idioma",
+  "intro": "Prueba con piel morada y pelo negro. Guarda la pareja de colores, prueba otra a la luz de la luna y recupera la primera.",
+  "art": "Una joven guardiana con antenas plumosas y abrigo bordado sostiene una polilla dorada. {light}. Piel {skin}. Pelo {hair}.",
+  "lighting": "Iluminación del retrato",
+  "neutral": "Luz neutra",
+  "night": "Luz de luna",
+  "fixed": "La luz solo cambia el retrato.",
+  "skin": "Piel",
+  "hair": "Pelo",
+  "label": "{id} · {name}",
+  "save": "Guardar pareja",
+  "restore": "Restaurar",
+  "kept": "Pareja guardada",
+  "none": "Ninguna pareja guardada",
+  "guide": "Los dos colores se guardarán en la dirección de la página.",
+  "saved": "Pareja guardada en esta dirección.",
+  "restored": "Se han restaurado los colores guardados.",
+  "edit": "Vista previa de los cambios. La pareja guardada sigue igual.",
+  "opened": "Has recuperado la pareja guardada.",
+  "noLook": "La dirección contiene una pareja desconocida. Se muestran los colores iniciales.",
+  "local": "El navegador no pudo actualizar la dirección. Perderás la pareja al salir.",
+  "blocked": "El negro H08 solo está disponible en la vista previa. Elige otro color de pelo para guardar una pareja nueva.",
+  "unavailable": "No disponible",
+  "absent": "Este conjunto no ofrece pelo negro.",
+  "back": "Vuelven a estar disponibles todos los colores de pelo.",
+  "compare": "Comparar controles",
+  "captions": "Etiquetas visibles",
+  "both": "Códigos y nombres",
+  "names": "Nombres",
+  "plain": "Solo colores",
+  "sort": "Ordenar por código",
+  "limit": "Desactivar el pelo negro",
+  "note": "Dos tonos de morado se llaman igual. Sus códigos se conservan al cambiar el orden.",
+  "keyboard": "Usa Tab para cambiar de grupo y las flechas para cambiar de color.",
+  "study": "Leer el estudio",
+  "S26": "Morado",
+  "S14": "Azul",
+  "S37": "Morado claro",
+  "S08": "Rosa",
+  "S51": "Morado",
+  "S45": "Azul claro",
+  "H45": "Verde oscuro",
+  "H08": "Negro",
+  "H37": "Castaño",
+  "H26": "Azul oscuro",
+  "H51": "Plata",
+  "H14": "Dorado",
+  "view": "Ver retrato",
+  "backTo": "Volver a los colores"
+ },
+ "pt-BR": {
+  "title": "A paleta da guardiã das mariposas",
+  "language": "Idioma",
+  "intro": "Experimente pele roxa e cabelo preto. Salve a dupla, teste outra ao luar e recupere a primeira.",
+  "art": "Uma jovem guardiã de antenas plumosas e casaco bordado segura uma mariposa dourada. {light}. Pele {skin}. Cabelo {hair}.",
+  "lighting": "Luz do retrato",
+  "neutral": "Luz neutra",
+  "night": "Luar",
+  "fixed": "A luz muda apenas o retrato.",
+  "skin": "Pele",
+  "hair": "Cabelo",
+  "label": "{id} · {name}",
+  "save": "Salvar dupla",
+  "restore": "Restaurar",
+  "kept": "Dupla salva",
+  "none": "Nenhuma dupla salva",
+  "guide": "As duas cores serão salvas no endereço da página.",
+  "saved": "Dupla salva neste endereço.",
+  "restored": "Cores salvas restauradas.",
+  "edit": "Prévia das mudanças. A dupla salva continua igual.",
+  "opened": "Sua dupla salva está de volta.",
+  "noLook": "Dupla desconhecida neste endereço. As cores iniciais estão em exibição.",
+  "local": "O navegador não conseguiu atualizar o endereço. Sua dupla se perderá ao sair.",
+  "blocked": "O preto H08 está disponível só para prévia. Escolha outra cor de cabelo para salvar uma nova dupla.",
+  "unavailable": "Indisponível",
+  "absent": "Não há cabelo preto disponível neste conjunto.",
+  "back": "Todas as cores de cabelo estão disponíveis de novo.",
+  "compare": "Comparar os controles",
+  "captions": "Legendas visíveis",
+  "both": "Códigos e nomes",
+  "names": "Nomes",
+  "plain": "Só cores",
+  "sort": "Ordenar por código",
+  "limit": "Indisponibilizar o cabelo preto",
+  "note": "Dois tons de roxo têm o mesmo nome. Cada um mantém seu código ao mudar de posição.",
+  "keyboard": "Use Tab para mudar de grupo e as setas para trocar de cor.",
+  "study": "Ler o estudo",
+  "S26": "Roxo",
+  "S14": "Azul",
+  "S37": "Roxo claro",
+  "S08": "Rosa",
+  "S51": "Roxo",
+  "S45": "Azul claro",
+  "H45": "Verde escuro",
+  "H08": "Preto",
+  "H37": "Castanho",
+  "H26": "Azul escuro",
+  "H51": "Prata",
+  "H14": "Dourado",
+  "view": "Ver retrato",
+  "backTo": "Voltar às cores"
+ },
+ "de": {
+  "title": "Farben der Falterhüterin",
+  "language": "Sprache",
+  "intro": "Probiere lila Haut und schwarzes Haar aus. Speichere das Paar, teste ein anderes im Mondlicht und rufe das erste wieder auf.",
+  "art": "Eine junge Falterhüterin mit gefiederten Fühlern und besticktem Mantel hält einen goldenen Nachtfalter. {light}. Haut {skin}. Haar {hair}.",
+  "lighting": "Licht im Porträt",
+  "neutral": "Neutrales Licht",
+  "night": "Mondlicht",
+  "fixed": "Das Licht verändert nur das Porträt.",
+  "skin": "Haut",
+  "hair": "Haar",
+  "label": "{id} · {name}",
+  "save": "Paar speichern",
+  "restore": "Zurückholen",
+  "kept": "Gespeichert",
+  "none": "Kein Paar gespeichert",
+  "guide": "Beide Farben werden in der Seitenadresse gespeichert.",
+  "saved": "Paar in dieser Adresse gespeichert.",
+  "restored": "Gespeicherte Farben wiederhergestellt.",
+  "edit": "Vorschau der Änderungen. Das gespeicherte Paar bleibt erhalten.",
+  "opened": "Dein gespeichertes Paar ist wieder da.",
+  "noLook": "Unbekanntes Paar in der Adresse. Die Startfarben werden angezeigt.",
+  "local": "Der Browser konnte die Adresse nicht ändern. Dein Paar bleibt nur bis zum Verlassen der Seite erhalten.",
+  "blocked": "H08 Schwarz ist nur zur Vorschau verfügbar. Wähle eine andere Haarfarbe, um ein neues Paar zu speichern.",
+  "unavailable": "Nicht verfügbar",
+  "absent": "Schwarzes Haar ist in dieser Auswahl nicht verfügbar.",
+  "back": "Alle Haarfarben sind wieder verfügbar.",
+  "compare": "Bedienung vergleichen",
+  "captions": "Beschriftung",
+  "both": "Codes und Namen",
+  "names": "Namen",
+  "plain": "Nur Farben",
+  "sort": "Nach Code sortieren",
+  "limit": "Schwarzes Haar sperren",
+  "note": "Zwei Lilatöne heißen gleich. Ihre Codes bleiben beim Sortieren erhalten.",
+  "keyboard": "Mit Tab wechselst du die Gruppe und mit den Pfeiltasten die Farbe.",
+  "study": "Zur Studie",
+  "S26": "Lila",
+  "S14": "Blau",
+  "S37": "Helllila",
+  "S08": "Rosa",
+  "S51": "Lila",
+  "S45": "Hellblau",
+  "H45": "Dunkelgrün",
+  "H08": "Schwarz",
+  "H37": "Braun",
+  "H26": "Dunkelblau",
+  "H51": "Silber",
+  "H14": "Gold",
+  "view": "Porträt ansehen",
+  "backTo": "Zurück zu den Farben"
+ },
+ "fr": {
+  "title": "La palette de la gardienne des papillons",
+  "language": "Langue",
+  "intro": "Essayez une peau violette et des cheveux noirs. Enregistrez le duo, testez-en un autre au clair de lune puis reprenez le premier.",
+  "art": "Une jeune gardienne aux antennes plumeuses et au manteau brodé tient un papillon de nuit doré. {light}. Peau {skin}. Cheveux {hair}.",
+  "lighting": "Éclairage du portrait",
+  "neutral": "Lumière neutre",
+  "night": "Clair de lune",
+  "fixed": "Seul le portrait change avec la lumière.",
+  "skin": "Peau",
+  "hair": "Cheveux",
+  "label": "{id} · {name}",
+  "save": "Enregistrer",
+  "restore": "Rétablir",
+  "kept": "Duo enregistré",
+  "none": "Aucun duo enregistré",
+  "guide": "Les deux couleurs seront enregistrées dans l’adresse de la page.",
+  "saved": "Duo enregistré dans cette adresse.",
+  "restored": "Couleurs enregistrées rétablies.",
+  "edit": "Aperçu des modifications. Votre duo enregistré est intact.",
+  "opened": "Votre duo enregistré est de retour.",
+  "noLook": "Duo inconnu dans cette adresse. Les couleurs de départ sont affichées.",
+  "local": "Le navigateur n’a pas pu modifier l’adresse. Votre duo sera perdu en quittant la page.",
+  "blocked": "Le noir H08 reste visible en aperçu. Choisissez une autre couleur de cheveux pour enregistrer un nouveau duo.",
+  "unavailable": "Indisponible",
+  "absent": "Les cheveux noirs ne sont pas disponibles dans cette sélection.",
+  "back": "Toutes les couleurs de cheveux sont de nouveau disponibles.",
+  "compare": "Comparer les commandes",
+  "captions": "Légendes visibles",
+  "both": "Codes et noms",
+  "names": "Noms",
+  "plain": "Couleurs seules",
+  "sort": "Trier par code",
+  "limit": "Rendre les cheveux noirs indisponibles",
+  "note": "Deux violets portent le même nom. Leurs codes restent les mêmes après le tri.",
+  "keyboard": "Utilisez Tab pour changer de groupe et les flèches pour changer de couleur.",
+  "study": "Lire l’étude",
+  "S26": "Violet",
+  "S14": "Bleu",
+  "S37": "Violet clair",
+  "S08": "Rose",
+  "S51": "Violet",
+  "S45": "Bleu clair",
+  "H45": "Vert foncé",
+  "H08": "Noir",
+  "H37": "Brun",
+  "H26": "Bleu foncé",
+  "H51": "Argent",
+  "H14": "Or",
+  "view": "Voir le portrait",
+  "backTo": "Revenir aux couleurs"
+ }
+}
+</script>
+<script>
+'use strict';
+// Original illustration and interaction. MIT code. Artwork and text CC BY 4.0.
+const entries=[
+  ["S26","A676C6"],["S14","6689CA"],["S37","D4A9DE"],["S08","DD8979"],["S51","9651AF"],["S45","85BFD9"],
+  ["H45","1F342E"],["H08","232230"],["H37","794437"],["H26","2D3355"],["H51","B4C4CD"],["H14","DF9A4C"]
+];
+// The art book can be repacked independently of the interface.
+const paints=[
+  ["S26","A676C6"],["S14","6689CA"],["S37","D4A9DE"],["S08","DD8979"],["S51","9651AF"],["S45","85BFD9"],
+  ["H45","1F342E"],["H08","232230"],["H37","794437"],["H26","2D3355"],["H51","B4C4CD"],["H14","DF9A4C"]
+];
+function keyed(code){return paints.find(row=>row[0]===code)}
+let material=keyed;
+const $=id=>document.getElementById(id);
+const picture=$('portrait');
+const rgb=hex=>hex.match(/../g).map(val=>Number.parseInt(val,16));
+const mix=(a,b,t)=>a.map((c,i)=>Math.round(c*(1-t)+b[i]*t));
+const shade=(channel,i)=>Math.floor(([36,46,64][i]*channel)/100)+[10,17,34][i];
+function coat(slot,base,moon){
+  const pigment=rgb(base);
+  const mid=moon?pigment.map(shade):pigment;
+  const dark=moon?[10,8,29]:[34,14,36],light=moon?[169,201,255]:[255,225,176];
+  const token=(suffix,color)=>picture.style.setProperty('--'+slot+suffix,'rgb('+color.join(',')+')');
+  token('',mid);
+  token('-hi',mix(mid,light,slot==='s'?.38:.21));
+  token('-glint',mix(mid,light,.51));
+  token('-md',mix(mid,dark,slot==='s'?.29:.51));
+}
+function paint(s,h,moon){
+  picture.classList.toggle('night',moon);
+  const skin=material(s), hair=material(h);
+  if(!skin||!hair)return false;
+  coat('s',skin[1],moon);coat('h',hair[1],moon);
+  return true
+}
+function atmosphere(){
+  // Reuse stamped stars and gold dust, always in the same positions.
+  let n=4732;
+  const rand=()=>{n=n*16807%2147483647;return n/2147483647};
+  const sprinkle=(id,m,skip)=>{
+    const layer=$(id);
+    for(let j=0;j<m;j++){
+      const x=Math.round(rand()*720),y=Math.round(rand()*800);
+      if(skip(x,y))continue;
+      const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+      dot.setAttribute('r',(rand()*1.5+.5).toFixed(2));
+      dot.setAttribute('opacity',(rand()*.55+.25).toFixed(2));
+      if(id==='dust')dot.setAttribute('fill',j%3?'#ffde89':'#fff8cf');
+      layer.append(dot)
+    }
+  };
+  sprinkle('constellation',680,(_,y)=>y>425);
+  sprinkle('dust',460,(x,y)=>y<110||y>740||(x>120&&x<545))
+}
+atmosphere();
+const messages=JSON.parse($('words').textContent);
+const query=new URL(location.href).searchParams;
+const setting=query.get('lang');
+let lang=Object.hasOwn(messages,setting)?setting:'en';
+const t=(key,vars={})=>messages[lang][key].replace(/\{(\w+)\}/g,(_,id)=>vars[id]);
+const names=new Map(entries);
+const readPair=text=>{
+  const parts=String(text).split('-');
+  if(parts.length!==2||!parts.every((value,k)=>names.has(value)&&value[0]==='SH'[k]))return null;
+  return parts
+};
+let saved=readPair(query.get('look'));
+let draft=saved?saved.slice():['S37','H26'];
+let message=saved?'opened':query.has('look')?'noLook':'guide';
+let localOnly=false,lastPart=0;
+const pairLabel=code=>t('label',{id:code,name:t(code)});
+const blocked=()=>$('limit').checked&&draft[1]==='H08';
+const unavailable=code=>$('limit').checked&&code==='H08';
+const item=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;return e};
+const write=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value};
+function address(key,value){
+  try{
+    const url=new URL(location.href);
+    url.searchParams.set(key,value);
+    history.replaceState(null,'',url);
+    return true
+  }catch{return false}
+}
+function addSwatch(code,hex){
+  const name=code[0]==='S'?'skin':'hair';
+  const box=item('label','choice');
+  box.htmlFor=code;
+  const input=item('input');input.type='radio';input.name=name;
+  input.id=input.value=code;
+  const dab=item('span','paint');dab.style.setProperty('--pigment','#'+hex);
+  const tick=item('span','check');
+  tick.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L10 18L21 5"/></svg>';
+  const tag=item('span','tag'),id=item('span','code');
+  id.textContent=code;
+  tag.append(id,item('span','shade'));
+  const stock=item('span','stock');stock.hidden=true;
+  box.append(input,dab,tick,tag,stock);
+  $(name).append(box);
+  input.addEventListener('change',()=>{
+    if(!input.checked||unavailable(code))return;
+    lastPart=name==='skin'?0:1;draft[lastPart]=code;
+    message=saved?(saved.join()===draft.join()?'restored':'edit'):'guide';
+    refresh()
+  })
+}
+function layout(){
+  const current=document.activeElement;
+  const codes=entries.map(([code])=>code);
+  if($('sort').checked)codes.sort();
+  for(const code of codes){
+    const control=$(code);
+    $(control.name).append(control.parentElement)
+  }
+  if(current&&current.closest('.choice'))current.focus()
+}
+function refresh(){
+  const focused=document.activeElement;
+  for(const [code] of entries){
+    const control=$(code),box=control.parentElement;
+    control.checked=draft.includes(code)&&!unavailable(code);
+    control.disabled=unavailable(code);
+    control.setAttribute('aria-label',code+' '+t(code));
+    box.classList.toggle('off',control.disabled);
+    box.querySelector('.shade').textContent=t(code);
+    const stock=box.querySelector('.stock');stock.hidden=!control.disabled;
+    stock.textContent=t('unavailable')
+  }
+  if(focused===$('H08')&&unavailable('H08')){
+    const options=[...$('hair').querySelectorAll('input')];
+    options[(options.indexOf(focused)+1)%options.length].focus()
+  }
+  const moon=$('night').checked;
+  paint(draft[0],draft[1],moon);
+  write('painting',t('art',{light:t(moon?'night':'neutral'),skin:pairLabel(draft[0]),hair:pairLabel(draft[1])}));
+  $('save').disabled=blocked();
+  $('restore').disabled=!saved;
+  write('shortage',$('limit').checked?t(blocked()?'blocked':'absent'):'');
+  write('stamp',t(saved?'kept':'none'));
+  $('colors').replaceChildren();
+  if(saved)for(const code of saved){
+    const span=item('span'),dot=item('i');
+    dot.style.backgroundColor='#'+names.get(code);
+    span.append(dot,pairLabel(code));$('colors').append(span)
+  }
+  write('status',t(localOnly?'local':message))
+}
+function translate(){
+  document.documentElement.lang=lang;
+  document.title=t('title');
+  $('language').value=lang;
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);
+  refresh()
+}
+for(const [code,hex] of entries)addSwatch(code,hex);
+$('language').addEventListener('change',e=>{
+  lang=e.target.value;address('lang',lang);translate()
+});
+for(const id of ['neutral','night'])$(id).addEventListener('change',refresh);
+$('captions').addEventListener('change',e=>{$('choices').dataset.labels=e.target.value});
+$('sort').addEventListener('change',layout);
+$('limit').addEventListener('change',()=>{
+  message=!$('limit').checked?'back':saved?(saved.join()===draft.join()?'opened':'edit'):'guide';
+  address('short',$('limit').checked?'1':'0');
+  refresh()
+});
+$('save').addEventListener('click',()=>{
+  if(blocked())return;
+  saved=draft.slice();
+  localOnly=!address('look',saved.join('-'));
+  message='saved';refresh()
+});
+$('restore').addEventListener('click',()=>{
+  if(!saved)return;
+  draft=saved.slice();
+  message='restored';refresh()
+});
+$('view').addEventListener('click',()=>{
+  const button=$( $('night').checked?'night':'neutral' );
+  button.focus({preventScroll:true});
+  document.querySelector('figure').scrollIntoView({block:'center'})
+});
+$('backTo').addEventListener('click',()=>{
+  const target=$(draft[lastPart]);
+  const next=target.disabled?$('hair').querySelector('input:not(:disabled)'):target;
+  next.focus({preventScroll:true});next.scrollIntoView({block:'center'})
+});
+$('limit').checked=query.get('short')==='1';
+translate();
+</script>
+</body>
+</html>

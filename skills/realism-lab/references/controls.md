@@ -136,6 +136,12 @@ use.interrupt(72)
 - The last allowed age is inclusive. Age 2 checks ticks 70–72 and rejects on 73. A new press replaces a waiting one. A rejected old press and a fresh acceptance can share a tick. Keep separate IDs and give the current result priority on screen. Drive each local effect once from acceptance. Networked authority and rollback need their own confirmation rules.
 - Interrupt pending commands in their owners as well as clearing device state. Resume at a new tick. Repeat just before landing, on a lost controller and after a warp. Verify that a fresh press still works. Timeouts can prevent false success messages while making genuine misses feel late. Test both.
 
+### Steering stops while an action is unavailable
+
+Hold the direction. Repeat with the unavailable action held too. Before releasing it, reverse, ease off or return to neutral. Compare the **signed displacement at each tick**, the first drawn refusal, the speed at release and any launch afterward. In [Lantern Regatta](https://dlcksghl159.github.io/realism-lab/rowing/) the boat that ignored four reverse steps gained 64 units and won. It traveled the right distance in the wrong direction.
+
+Check the creator’s rule for readiness. Requiring a new press and firing if still held can both preserve steering. Put a release and a new press between updates. A single held flag can lose both events. [Skip eight draws](https://github.com/dlcksghl159/realism-lab/tree/main/studies/rowing/) and check what the cue now means. A delayed refusal can arrive after release or after the player's next success.
+
 ## Stop at the surface
 
 Test a thin post at top speed and a glancing corner. With an XZ disk on a flat surface, a sweep along the displacement catches thin barriers. Expanding a box by the radius on both axes creates square corners that steal space around a post.

@@ -12,6 +12,9 @@ const faults = []
 let ponds = 0
 try {
   const p = await browser.newPage({ reducedMotion: 'reduce' })
+  p.on('console', (m) => {
+    if (m.type() === 'error' && /<path>|Error:/.test(m.text())) faults.push([p.url(), m.text()])
+  })
   p.on('pageerror', (e) => faults.push([p.url(), e.message]))
   p.on('response', (r) => {
     if (!r.ok() && r.status() !== 304) faults.push([r.status(), r.url()])
@@ -63,6 +66,52 @@ try {
   }
 
   const exhibits = {
+    async landfall(swap) {
+      assert.equal(await value('scene'), 'source')
+      const frame = () => id('art').evaluate((canvas) => canvas.toDataURL())
+      const first = await frame()
+      await click('b')
+      assert((await frame()) === first)
+      await id('art').press('ArrowRight')
+      await id('camera').selectOption('2')
+      await id('fraction').selectOption('0.5')
+      await swap()
+      assert.equal(await value('camera'), '2')
+      assert.equal(await value('fraction'), '0.5')
+      assert.equal(await value('progress'), '1')
+      assert.equal(await pressed('b'), 'true')
+      await id('progress').press('End')
+      await click('back')
+      assert.equal(await value('progress'), '23')
+    },
+    async swatches(swap) {
+      await click('S51')
+      await click('H08')
+      await click('save')
+      await id('H08').press('ArrowRight')
+      assert(await id('H37').isChecked())
+      if (await id('view').isVisible()) await click('view')
+      else await id('neutral').focus()
+      await p.keyboard.press('ArrowRight')
+      await swap()
+      assert(await id('H37').isChecked())
+      assert(await id('night').isChecked())
+      await click('restore')
+      assert(await id('H08').isChecked())
+      assert(await id('S51').isChecked())
+    },
+    async rowing(swap) {
+      const read = () => p.evaluate(() => JSON.parse(window.render_game_to_text()))
+      await id('example').selectOption('between')
+      await click('start')
+      await click('next')
+      assert.equal((await read()).step, 1)
+      await swap()
+      assert.equal(await value('example'), 'between')
+      assert.equal((await read()).step, 1)
+      await click('back')
+      assert.equal((await read()).step, 0)
+    },
     async caret(swap) {
       const decimal = async (x) =>
         new Intl.NumberFormat(await picker.inputValue(), {
@@ -279,7 +328,7 @@ try {
     for (const [i, tag] of tags.entries()) {
       // Keep the next direct URL distinct. Changing only #cab preserves the last journey.
       const next = tags[(i + 2) % tags.length]
-      const hash = { pivots: '#cab', treads: '#narrow' }[name] || ''
+      const hash = { pivots: '#cab', treads: '#narrow', landfall: '#source' }[name] || ''
       await p.setViewportSize({ width: [1152, 390, 768][i % 3], height: 812 })
       await p.goto(new URL(name + '/?lang=' + tag + hash, home).href)
       await language(tag)

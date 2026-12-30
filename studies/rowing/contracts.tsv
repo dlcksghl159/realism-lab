@@ -1,0 +1,17 @@
+batch	rule	contract	n	exact	unexpected	missing	steering_fail	no_flag
+course	block	fresh	15	15	0	0	10	0
+course	block	hold	15	10	0	5	10	0
+course	coast	fresh	15	15	0	0	3	0
+course	coast	hold	15	10	0	5	3	0
+course	fresh	fresh	15	15	0	0	0	0
+course	fresh	hold	15	10	0	5	0	0
+course	hold	fresh	15	10	5	0	0	0
+course	hold	hold	15	15	0	0	0	0
+course	queue	fresh	15	5	10	1	0	0
+course	queue	hold	15	10	5	1	0	0
+transfer	fresh	fresh	8	8	0	0	0	2
+transfer	fresh	hold	8	6	0	2	0	2
+transfer	level	fresh	8	5	0	3	0	2
+transfer	level	hold	8	3	0	5	0	2
+transfer	hold	fresh	8	6	2	0	0	2
+transfer	hold	hold	8	8	0	0	0	2

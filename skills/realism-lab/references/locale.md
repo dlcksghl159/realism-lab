@@ -48,6 +48,12 @@ In [Berry Hill](../scripts/rowan.html#zh-Hant/fixed) select 換一排. Keep the 
 3. Take a screenshot at each extreme. Inspect both outer overflow and inner clipping. A canvas can fit perfectly while its last line is clipped. Check world-space labels at the furthest playable camera. Include the frame while the controller hint or error banner is changing.
 4. Log the build, locale, fallback, font, display, safe area, UI scale, input and tested string keys. List actual locale reviews separately from simulated inputs.
 
+### When two shades have the same name
+
+Give each shade a local name and a stable public code. Include two shades that share a name. Save one, change the lamp, reorder the swatches, switch languages and return. Leave unavailable choices identifiable and ask the player to choose any replacement.
+
+Reorder the **renderer’s** paint rows separately. Check the restored portrait against an independent paint sample under the same light. In [the moth keeper’s palette](https://dlcksghl159.github.io/realism-lab/swatches/) the selected codes and chips could all be correct while [24 of 72 portraits](https://github.com/dlcksghl159/realism-lab/tree/main/studies/swatches/) used the wrong hair paint. Resolve the public code against the current paint list at the last handoff.
+
 ### Change the language while waiting for a result
 
 Try a photo or another action that finishes in the background. Hold its completion, open the language menu over the guide, complete the action, wait longer than the message lifetime and return. The result should appear once, in the active language, for its full visible duration. If the player already read part of it, preserve the remaining time. Check a second result replacing the first while the menu is open.

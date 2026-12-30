@@ -104,6 +104,10 @@ The [study of lookup and direct reading](studies/second-route/) uses original re
 
 The [camera study](studies/viewline/), [vector drawing](studies/viewline/allowance.svg) and measurements are original work by Realism Lab contributors. The code is MIT. The art, text and records are CC BY 4.0. The [reading notes](studies/viewline/reading.md) link to external references without bundling their examples.
 
+## Landfall, Lantern Regatta and the moth keeper
+
+The [kingfisher](studies/landfall/), [boats](studies/rowing/) and [portraits](studies/swatches/) are original work by Realism Lab contributors. Code is MIT. Artwork, writing and measurements are CC BY 4.0. [Animation reports](studies/landfall/evidence.md), [accounts of input during a cooldown](studies/rowing/search.md) and [questions about color names](studies/swatches/fieldwork.md) inspired the tests. Links point to their authors. External game assets are not included.
+
 ## Glasshouse
 
 The [trolley, citrus trees, conservatory, signs and overhead drawing](web/glass/), [captures and masks](studies/threshold/), [wheel profile](studies/rolling/) and [plant sections](studies/citrus/) are original. The code is MIT licensed. The original art, descriptions and compiled readings are CC BY 4.0. The two browser builds include Three.js and its MIT notice. The hosted edition uses project fonts credited above. The Godot checks use original test geometry. The linked references retain their own terms.

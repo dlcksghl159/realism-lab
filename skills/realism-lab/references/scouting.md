@@ -30,6 +30,8 @@ In [27 further requests](https://github.com/dlcksghl159/realism-lab/tree/main/st
 
 **Make the easy explanation fail in a different way.** A map pin and its label can be perfectly consistent with each other and wrong together. Find a landmark whose location comes from a different path. A tire animation can leave its last imprint at the right place while skipping 21 of 30 places. Change which part of one tire picks up mud. A label can follow each end of a line while missing its middle. Tilt the line and move the cursor. These three [follow-up tests](https://github.com/dlcksghl159/realism-lab/tree/main/studies/second-route/#ask-what-could-still-go-wrong) use an independent reference, the history between endpoints and an interior point. Try the least expensive one that could change your decision.
 
+**Follow the result one step further.** Ask what consumes a value after the last successful check. A correct heading can still yield [an old interpolated pose](animation.md#the-actor-arrives-before-the-pose). A winning boat can [ignore the reversal](controls.md#steering-stops-while-an-action-is-unavailable). A receipt and a menu can agree while [the portrait wears another shade](locale.md#when-two-shades-have-the-same-name). Perturb only that last handoff. If the test still passes, name which output it actually verified.
+
 ## Get outside the first search
 
 Use a route that can reveal something your first route could not. Record which source can support which claim. A link is a lead until you inspect it.
