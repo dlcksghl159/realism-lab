@@ -62,6 +62,14 @@ For repeated hints use `distances(goals, predecessors, maxStates)`. Supply the s
 
 In [The Orchard Line](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/puzzles.md), the last job takes twelve turns and accepts five of six opening actions on some optimal route. A two-turn job has only one optimal opening in ten. One move that gets the last wagon into place first is also a turn slower than using the empty siding for storage. Use a solver for possibilities. Ask players what made the choice hard.
 
+## When a coordinate looks right in the wrong place
+
+Before adjusting a map pin, ask which survey the clue used. Record map ID, floor, origin, axes, units, zoom, rounding and the independent world position. Select a point away from the player. Repeat on a second axis and near an edge. Compare actual locations in world units as well as the printed digits. Pin once and turn or pan the map without moving that point. A round trip through one mistaken pair of transforms can look perfect.
+
+Leave the discovery to the player. One option is a movable ruler, labelled with the same reference as the clue. Put a keyboard or controller nudge beside coarse taps. For a relative clue, expose enough landmarks to reconstruct the reference without drawing the destination.
+
+[The bellmaker’s almanac](https://dlcksghl159.github.io/realism-lab/almanac/) gives two points 150.90 m apart the same numbers. At the player position both maps agree. In a [scripted comparison](https://github.com/dlcksghl159/realism-lab/tree/main/studies/almanac/) a cursor with the wrong survey shows the requested digits on 27 harbor trials while 24 pins miss the two-meter tolerance. The result depends on the reader’s strategy.
+
 ## Give a hint without taking the turn
 
 Show the goal and current obstacle. On request, draw attention to a useful relationship. Only after another request show one legal action from **this** state. Leave the final input to the player. Cancel the hint when the position changes. Test after a wrong turn, undo and resume. A hint should never consume a resource behind the player's back.

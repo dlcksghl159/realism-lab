@@ -59,7 +59,7 @@ The original [lantern sections](web/shade/), [test conditions, sampling results 
 
 [Beacon Run](studies/arcade-keys/), [Orchard shift](studies/pivots/) and [The night bell](studies/line-audio/) include original interactive illustrations, generated nonmusical effects, observations, localized copy and scripts. The code is MIT licensed. Art, effects, writing and measurements are CC BY 4.0, Realism Lab contributors. Each study links to the external accounts behind its questions. No recordings, game files or art from those sources are included.
 
-The ten [hosted studies](tools/trials.py) add four [Reed Study](tools/trial_type.py) subsets of Noto Sans CJK. [Pinned original](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c) · [SIL OFL and notices](docs/fonts/reed-license.txt). Offline copies use local fonts.
+The [hosted studies](tools/trials.py) add four [Reed Study](tools/trial_type.py) subsets of Noto Sans CJK. [Pinned original](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c) · [SIL OFL and notices](docs/fonts/reed-license.txt). Offline copies use local fonts.
 
 ## The Last Tooth and A Fleck of Gold
 
@@ -88,6 +88,10 @@ The [ferry depot](studies/sound-path/) uses original geometry, command traces, d
 ## A second way in
 
 The [study of lookup and direct reading](studies/second-route/) uses original requests, procedures, evaluations, tables and artwork by Realism Lab contributors under CC BY 4.0. Code is MIT. The [accounts that motivated the requests](studies/second-route/sealed/reading.md) belong to their authors. AI readers graded excerpts. No participant responses are included.
+
+## Three questions the search left open
+
+[The bellmaker’s almanac](studies/almanac/), [Cloud Pass](studies/caret/) and [Kiln Run](studies/treads/) contain original art, writing and measurements by Realism Lab contributors under CC BY 4.0. Code is MIT. The studies link to [mapmaking sources](studies/almanac/fieldwork.md), [text input accounts and interface contracts](studies/caret/search.md) and [tire and track references](studies/treads/evidence.md). Neither the linked games nor their assets are included.
 
 ## Glasshouse
 

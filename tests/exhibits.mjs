@@ -63,6 +63,55 @@ try {
   }
 
   const exhibits = {
+    async caret(swap) {
+      const decimal = async (x) =>
+        new Intl.NumberFormat(await picker.inputValue(), {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }).format(x)
+      const radio = (group, i) => p.locator('#' + group + ' input').nth(i)
+      await radio('views', 1).check()
+      await radio('steps', 3).check()
+      await radio('rules', 2).check()
+      assert.equal(await text('value'), await decimal(11.15))
+      await swap()
+      assert.equal(await text('value'), await decimal(11.15))
+      assert(await radio('steps', 3).isChecked())
+      await radio('rules', 3).check()
+      assert.equal(await text('value'), await decimal(0))
+      await radio('views', 2).check()
+    },
+    async almanac(swap) {
+      const state = () => p.evaluate(() => [point.x, point.y, point.d, angle, selected, pin])
+      await click('ruler')
+      await id('survey').selectOption('H')
+      await id('aim').press('Shift+ArrowDown')
+      await id('aim').press('Enter')
+      await click('cw')
+      const prior = await state()
+      assert.equal(prior[3], 135)
+      assert(prior[5])
+      await swap()
+      assert.equal(await value('survey'), 'H')
+      assert.deepEqual(await state(), prior)
+      await click('next')
+      assert.equal((await state())[4], 1)
+    },
+    async treads(swap) {
+      assert.equal(await value('lesson'), 'narrow')
+      await click('zoomA')
+      await click('prev')
+      assert.equal(await value('time'), '69')
+      await swap()
+      assert.equal(await value('lesson'), 'narrow')
+      assert.equal(await pressed('zoomA'), 'true')
+      assert.equal(await value('time'), '69')
+      await id('lesson').selectOption('slots')
+      await id('time').press('End')
+      await click('cut')
+      assert.equal(await p.locator('#a .value').last().textContent(), '30')
+      assert.equal(await p.locator('#b .value').last().textContent(), '40')
+    },
     async glaze(swap) {
       await id('section').selectOption('inlay')
       await id('method').selectOption('borrowed')
@@ -230,7 +279,7 @@ try {
     for (const [i, tag] of tags.entries()) {
       // Keep the next direct URL distinct. Changing only #cab preserves the last journey.
       const next = tags[(i + 2) % tags.length]
-      const hash = name === 'pivots' ? '#cab' : ''
+      const hash = { pivots: '#cab', treads: '#narrow' }[name] || ''
       await p.setViewportSize({ width: [1152, 390, 768][i % 3], height: 812 })
       await p.goto(new URL(name + '/?lang=' + tag + hash, home).href)
       await language(tag)

@@ -42,9 +42,9 @@ After seeing N14 we froze a [stricter question](scrutiny-plan.md). A fresh AI cr
 | --- | --- |
 | N04 · A turn plays after a teleport | Compare body facing at the first presented frame with the requested rotation. Keep the later pose as a separate check. |
 | N05 · A rejected press interrupts walking | Hold an unavailable action while changing travel direction. Look for new movement before release. |
-| N12 · The clue gives coordinates the map omits | Compare the pin with an independent location. Change which survey supplied the numbers. [Plan](../almanac/plan.md) |
-| N14 · Composition appears in a corner | Keep the words. Move the insertion point, scroll the field and check the choice panel separately. [Plan](../caret/plan.md) |
-| N20 · Tires stop leaving marks on the road | Compare the distance of the last **new** imprint with the lifetime of existing imprints. [Plan](../treads/plan.md) |
+| N12 · The clue gives coordinates the map omits | Compare the pin with an independent location. Change which survey supplied the numbers. [Try both maps](../almanac/) |
+| N14 · Composition appears in a corner | Keep the words. Move the insertion point, scroll the field and check the choice panel separately. [Move the sign](../caret/) |
+| N20 · Tires stop leaving marks on the road | Compare the distance of the last **new** imprint with the lifetime of existing imprints. [Compare tire marks](../treads/) |
 | N21 · The player asks for a color by name | Give the same palette a stable name or number. Match the intended shade and confirm it after moving focus. |
 
 [Secondary counts](secondary.tsv) · [The critic's item decisions](scrutiny.tsv) · [Original hits lost and possible rescues](disagreements.md) · [A closer look at the tires](outside.md)

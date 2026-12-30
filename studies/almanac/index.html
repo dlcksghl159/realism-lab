@@ -1,0 +1,1716 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The bellmaker’s almanac</title>
+<!-- Realism Lab. Original code MIT. Text, data and artwork CC BY 4.0. -->
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light;--paper:#f8f3e4;--blue:#123e4c;--ink:#192f33;--clay:#a4351a;--muted:#4b625f;--line:#b9b9a0;--gold:#efc477;--serif:Georgia,"Times New Roman",serif}
+body{margin:auto;max-width:1270px;color:var(--ink);background:var(--paper);font:1rem/1.43 system-ui,sans-serif;padding:0 clamp(12px,3vw,40px);overflow-wrap:anywhere}
+:lang(ko){word-break:keep-all}
+[hidden]{display:none!important}
+header,.utility,.lang,button,.letterHeading,.values,.numbers,.tools,#open,.heading,.panel,.turns,.pad,.legend,.legend li,.options,footer{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+svg,canvas{display:block;max-width:100%}
+svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;width:1.14rem;height:auto;flex:none}
+h1,h2,p,ul{margin:0}
+h1,h2{font:normal clamp(1.91rem,4vw,3.45rem)/1.08 var(--serif);letter-spacing:-.035em;color:var(--blue);text-wrap:balance}
+h2{font-size:clamp(1.52rem,2.65vw,2rem);line-height:1.17;letter-spacing:-.02em}
+header{padding:clamp(18px,2.4vw,32px) 0 clamp(16px,2vw,24px);gap:.68rem .94rem}
+header .bell{width:clamp(42px,4.5vw,60px);stroke:none}
+header h1{flex:auto}
+header p{flex-basis:100%;color:#344e4f;font-size:1.05rem}
+button,select,summary{max-width:100%;min-height:44px;background:#fffef65c;color:var(--blue);border:1px solid #8a9b93;border-radius:4px;cursor:pointer;line-height:1.28;font:600 .95rem/1.28 system-ui,sans-serif;padding:.55rem .78rem}
+button{flex-wrap:nowrap;justify-content:center}
+select{padding-right:.25rem}
+button:hover:not(:disabled),summary:hover,select:hover:not(:disabled){background:#ece9d2;border-color:var(--blue)}
+button:disabled,select:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #b03710;outline-offset:3px}
+.utility{gap:.25rem 1.05rem}
+.utility button,.lang select,.bare{padding:.25rem;background:transparent;border:0}
+.lang{gap:.16rem}
+.utility button,.lang select{font-size:.89rem}
+.pair{display:grid;grid-template-columns:3fr 4fr;gap:clamp(18px,2.3vw,32px)}
+.letter,.instrument{padding:.62rem 1.15rem 1rem;border-radius:5px;display:flex;flex-direction:column;justify-content:space-between;gap:.32rem}
+.letter{background:#164457;color:#fff6d4;border:1px solid #123845;outline:1px solid #e2bd7457;outline-offset:-5px}
+.letterHeading{justify-content:space-between;flex-wrap:nowrap;gap:.2rem}
+.letterHeading h2{font:600 .92rem/1.3 system-ui,sans-serif;letter-spacing:.01em;color:inherit;text-align:center}
+#serial{font-variant-numeric:tabular-nums;font-weight:400;margin-left:.4rem;color:#ffe3a4}
+.letterHeading button{color:var(--gold);width:44px;flex:none}
+.letterHeading button:not(:disabled):hover{background:#245c6e}
+.letter button:focus-visible{outline-color:var(--gold)}
+#next svg{transform:rotate(180deg)}
+.values{gap:.43rem .83rem;justify-content:space-between}
+.numbers{gap:.32rem 1.18rem;line-height:1.17}
+.numbers b{font:600 .88rem system-ui,sans-serif;color:var(--gold)}
+.numbers strong{font:normal clamp(1.6rem,3vw,2.6rem)/1.13 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+#stamp{color:var(--gold);font-size:.87rem;font-weight:630;letter-spacing:.01em;padding:.26rem .54rem;border:1px solid #efc477a3;outline:1px solid #efc47769;outline-offset:-4px;border-radius:3px}
+.instrument{border:1px solid #b7af91;background:#eee7cf}
+.tools{justify-content:space-between;min-height:44px}
+#open{font-weight:600;cursor:pointer;min-height:44px}
+#ruler{flex:none;accent-color:var(--blue);width:1.2rem;height:1.2rem;margin:0}
+#survey{padding:.38rem .44rem}
+.instrument .numbers b{color:var(--clay)}
+#readout,.heading>span,.legend,.options label>span{font-size:.89rem;color:var(--muted);font-weight:550}
+#fallback{padding:1rem 0;color:var(--clay)}
+.boards{margin-top:1rem}
+.heading{justify-content:space-between;min-height:46px;margin-bottom:.58rem}
+.turns{gap:.18rem}
+.turns button{min-width:44px}
+.turns svg{width:1.35rem}
+#cw svg{transform:scaleX(-1)}
+#aim,.miniature{position:relative;display:block;width:100%;margin:auto;padding:0;border:0;line-height:0;border-radius:2px;overflow:hidden;box-shadow:0 1px 5px #241c1224}
+#aim{aspect-ratio:1;cursor:crosshair;touch-action:manipulation;background:#336978}
+#aim:hover:not(:disabled){background:#336978}
+.miniature{aspect-ratio:4/3;background:#efe7cd}
+#aim canvas,.miniature canvas{display:block;width:100%;height:100%;pointer-events:none}
+.marks{position:absolute;inset:0;pointer-events:none}
+.marks>*{position:absolute}
+.flag{width:33px;height:46px;transform-origin:5px 44px;transform:translate(-5px,-44px) scale(var(--fx,1),var(--fy,1));filter:drop-shadow(1px 2px 1px #0006)}
+.sight{width:36px;height:36px;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 1px #45241086)}
+.home,.keyHome{display:block;border:2px solid #fff7d9;border-radius:50%;background:#133f59;width:14px;height:14px;box-shadow:0 0 0 1px #15343f}
+.home{transform:translate(-50%,-50%)}
+.panel{justify-content:space-between;margin-top:.86rem;min-height:46px;gap:.6rem}
+.pad{gap:6px}
+.pad button{width:44px;padding:.35rem}
+.pad button[data-step=W] svg{transform:rotate(-90deg)}
+.pad button[data-step=E] svg{transform:rotate(90deg)}
+.pad button[data-step=S] svg{transform:rotate(180deg)}
+#pin{background:#a13720;color:white;border-color:#a13720;min-height:46px;padding:.54rem 1.27rem;flex:1 1 auto}
+#pin:not(:disabled):hover{background:#802b16}
+.legend{list-style:none;gap:.6rem 1.25rem;padding:0 .18rem}
+.legend li{gap:.5rem}
+.keyHome,.keyAim{flex:none}
+.keyAim{width:16px;height:16px;border:2px solid var(--blue);border-radius:50%;position:relative}
+.keyAim:after,.keyAim:before{position:absolute;content:"";background:var(--clay);top:5px;left:-5px;width:22px;height:2px}
+.keyAim:after{transform:rotate(90deg)}
+.legend svg{color:var(--clay);fill:#cc3d24}
+.boards p,.experiments p{color:var(--muted);margin-top:.76rem;font-size:.96rem}
+#report{color:var(--blue)}
+.experiments{border-top:1px solid var(--line);margin-block:2rem 1.4rem;padding-top:1.5rem}
+.experiments h2{font-size:1.68rem;margin-bottom:1rem}
+.options{align-items:end;gap:.83rem}
+.options label{display:flex;flex-direction:column;gap:.3rem}
+summary{padding:.6rem .74rem;list-style-position:inside}
+details[open]{flex-basis:100%}
+details[open] summary{border:0;padding-left:0;background:transparent}
+#timer{padding-inline:1.3rem}
+footer{padding:1.24rem 0 2.12rem;border-top:1px solid var(--line);justify-content:space-between;font-size:.89rem;color:var(--muted)}
+a{color:var(--blue);text-underline-offset:.2em}
+@media(max-width:950px){
+ body{max-width:690px}
+ .pair{grid-template-columns:1fr;gap:1.5rem}
+ .pair:first-child{gap:.65rem}
+ .instrument,.letter{padding:.5rem .92rem .8rem}
+ .numbers strong{font-size:1.92rem}
+ .miniature{margin-inline:auto}
+}
+@media(max-width:520px){
+ header{gap:.58rem .62rem}
+ header p{font-size:1rem}
+ header h1{flex:1 1 64%;letter-spacing:-.025em}
+ .utility{flex-basis:100%;justify-content:space-between}
+ .numbers{gap:.24rem .85rem}
+ .numbers strong{font-size:1.62rem}
+ .letter,.instrument{padding:.28rem .8rem .7rem}
+ .letterHeading h2,#stamp{font-size:.86rem}
+ #serial{margin-left:.12rem}
+ .boards{margin-top:.62rem}
+ .panel{gap:.65rem}
+ #pin{padding:.54rem .72rem}
+}
+@media(forced-colors:active){
+ .letter,.letterHeading h2,.letterHeading button,.numbers b,#stamp,#serial,#pin{color:CanvasText}
+ .home,.marks,.keyHome,.keyAim{forced-color-adjust:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <svg class="bell" aria-hidden="true" viewBox="0 0 72 72">
+ <path d="M36 2 60 12 70 36 60 60 36 70 12 60 2 36 12 12Z" fill="#164457" stroke="#164457" stroke-width="3"/>
+ <path d="M36 6 57 15 66 36 57 57 36 66 15 57 6 36 15 15Z" fill="none" stroke="#e8bd72" stroke-width="1.5"/>
+ <g fill="none" stroke="#f4d28a" stroke-width="1.7" stroke-linecap="round"><circle cx="36" cy="19" r="2.7"/><path d="M21 42Q25 39 25 34C25 17 47 17 47 34Q47 39 51 42ZM24 38H48M32 45Q36 51 40 45M15 50Q20 46 25 50T35 50 45 50 55 50M24 55Q30 52 36 55T48 55M16 29 21 31M21 22 24 26M56 29 51 31M51 22 48 26"/></g></svg>
+ <h1 data-t="title"></h1>
+ <div class="utility">
+  <label class="lang">
+   <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22M4 6H20M4 18H20"/></svg>
+   <select id="language" data-label="language">
+    <option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option>
+    <option value="ja" lang="ja">日本語</option><option value="zh-Hans" lang="zh-Hans">简体中文</option>
+    <option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="fr" lang="fr">Français</option>
+    <option value="de" lang="de">Deutsch</option><option value="pt-BR" lang="pt-BR">Português (BR)</option>
+    <option value="es" lang="es">Español</option>
+   </select>
+  </label>
+  <button id="reset"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg><span data-t="reset"></span></button>
+ </div>
+ <p data-t="intro"></p>
+</header>
+<main>
+ <div class="pair">
+  <section class="letter" aria-labelledby="noteTitle">
+   <div class="letterHeading">
+    <button id="prev" class="bare" data-label="previous"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5 8 12 15 19"/></svg></button>
+    <h2 id="noteTitle"><span data-t="note"></span> <span id="serial"></span></h2>
+    <button id="next" class="bare" data-label="next"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5 8 12 15 19"/></svg></button>
+   </div>
+   <div class="values">
+    <div id="note" class="numbers" aria-live="polite">
+     <span><b data-label="east">E</b> <strong id="clueE"></strong></span>
+     <span><b data-label="north">N</b> <strong id="clueN"></strong></span>
+    </div>
+    <span id="stamp"></span>
+   </div>
+  </section>
+  <section class="instrument">
+   <div class="tools">
+    <label id="open">
+     <input type="checkbox" id="ruler"><span id="toolLabel"></span>
+    </label>
+    <select id="survey" data-label="survey"><option value="I" data-t="island"></option><option value="H" data-t="harbor"></option></select>
+   </div>
+   <div class="values">
+    <div id="digits" class="numbers" aria-live="polite" aria-atomic="true">
+     <span><b data-label="east">E</b> <strong id="east"></strong></span>
+     <span><b data-label="north">N</b> <strong id="north"></strong></span>
+    </div>
+    <span id="readout"></span>
+   </div>
+  </section>
+ </div>
+ <p id="fallback" role="status" hidden data-t="fallback"></p>
+ <div class="pair boards">
+  <section aria-labelledby="paperTitle">
+   <div class="heading"><h2 id="paperTitle" data-t="chart"></h2><span data-t="northUp"></span></div>
+   <button id="aim" data-label="chartAlt" aria-describedby="guide" aria-keyshortcuts="ArrowUp ArrowLeft ArrowDown ArrowRight Enter">
+    <canvas id="chart" width="1200" height="1200" aria-hidden="true"></canvas>
+    <span class="marks" id="paperMarks" aria-hidden="true"><i class="home"></i><svg class="flag" viewBox="0 0 33 46"><path d="M5 44V6" stroke="#fffdeb" stroke-width="5"/><path d="M5 44V6" stroke="#422d1c" stroke-width="2.5"/><path d="M5 5Q11 0 18 4T31 4V21Q25 25 18 21T5 21Z" stroke="#fff5d2" fill="#cd4328" stroke-width="2.2"/><circle cx="5" cy="44" r="3" fill="#d8411d" stroke="white"/></svg>
+ <svg class="sight" viewBox="-20 -20 40 40"><g fill="none"><circle r="10.5" stroke="#fff7e0" stroke-width="4.5"/><circle r="10.5" stroke="#182f3f" stroke-width="2"/><path d="M-19 0h12M7 0H19M0 -19v12M0 7V19" stroke="#fffaf0" stroke-width="5"/><path d="M-19 0h12M7 0H19M0 -19v12M0 7V19" stroke="#be3115" stroke-width="2.65"/></g></svg></span>
+   </button>
+   <div class="panel">
+    <div class="pad" role="group" data-label="nudge">
+     <button data-step="W" data-label="westKey"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18M5 10l7-7 7 7"/></svg></button>
+     <button data-step="N" data-label="northKey"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18M5 10l7-7 7 7"/></svg></button>
+     <button data-step="S" data-label="southKey"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18M5 10l7-7 7 7"/></svg></button>
+     <button data-step="E" data-label="eastKey"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18M5 10l7-7 7 7"/></svg></button>
+    </div>
+    <button id="pin"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 22V3m0 1q3-3 7-1t7 0v11q-3 2-7 0t-7 0"/></svg><span data-t="place"></span></button>
+   </div>
+   <p id="guide"><span data-t="guide"></span> <span data-t="axes"></span></p>
+  </section>
+  <section aria-labelledby="modelTitle">
+   <div class="heading"><h2 id="modelTitle" data-t="model"></h2>
+    <div class="turns" role="group" data-label="turn">
+     <button id="ccw" class="bare" data-label="turnLeft"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+     <button id="cw" class="bare" data-label="turnRight"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+    </div>
+   </div>
+   <div class="miniature">
+    <canvas id="relief" role="img" data-label="modelAlt" width="1344" height="1008"></canvas>
+    <span class="marks" id="modelMarks" aria-hidden="true"><i class="home"></i><svg class="flag" viewBox="0 0 33 46"><path d="M5 44V6" stroke="#fffdeb" stroke-width="5"/><path d="M5 44V6" stroke="#422d1c" stroke-width="2.5"/><path d="M5 5Q11 0 18 4T31 4V21Q25 25 18 21T5 21Z" stroke="#fff5d2" fill="#cd4328" stroke-width="2.2"/><circle cx="5" cy="44" r="3" fill="#d8411d" stroke="white"/></svg>
+ <svg class="sight" viewBox="-20 -20 40 40"><g fill="none"><circle r="10.5" stroke="#fff7e0" stroke-width="4.5"/><circle r="10.5" stroke="#182f3f" stroke-width="2"/><path d="M-19 0h12M7 0H19M0 -19v12M0 7V19" stroke="#fffaf0" stroke-width="5"/><path d="M-19 0h12M7 0H19M0 -19v12M0 7V19" stroke="#be3115" stroke-width="2.65"/></g></svg></span>
+   </div>
+   <div class="panel">
+    <ul class="legend">
+     <li><span class="keyHome"></span><span data-t="playerLabel"></span></li>
+     <li><span class="keyAim"></span><span data-t="previewLabel"></span></li>
+     <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 22V3m0 1q3-3 7-1t7 0v11q-3 2-7 0t-7 0"/></svg><span data-t="pinLabel"></span></li>
+    </ul>
+    <button id="clear" data-t="clear" disabled></button>
+   </div>
+   <p><strong id="report" role="status"></strong> <span data-t="modelTip"></span></p>
+  </section>
+ </div>
+ <div class="pair experiments">
+  <section>
+   <h2 data-t="bench"></h2>
+   <div class="options">
+    <label><span data-t="variant"></span><select id="mode">
+     <option value="plain" data-t="plain"></option><option value="player" data-t="player"></option>
+     <option value="ruler" data-t="moving"></option><option value="stamped" selected data-t="stamped"></option>
+    </select></label>
+    <details id="editor"><summary data-t="source"></summary>
+     <select id="source" data-label="source"><option value="I" data-t="island"></option><option value="H" data-t="harbor" selected></option></select>
+     <p data-t="compare"></p>
+    </details>
+   </div>
+   <p id="hint"></p>
+  </section>
+  <section>
+   <h2 data-t="timer"></h2>
+   <button id="timer"></button>
+   <p id="elapsed" role="status"></p>
+  </section>
+ </div>
+</main>
+<footer>
+ <div><span data-t="preserve"></span> <span data-t="foot"></span></div>
+ <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/almanac" data-t="study"></a>
+</footer>
+<script id="words" type="application/json">
+{
+ "en": {
+  "title": "The bellmaker’s almanac",
+  "language": "Language",
+  "reset": "Reset",
+  "intro": "For the harbor festival, the bellmaker left a note. Set a pin on the chart using the two numbers.",
+  "note": "Festival note",
+  "previous": "Previous note",
+  "next": "Next note",
+  "which": "Note {item} of {count}",
+  "east": "East",
+  "north": "North",
+  "axes": "E runs east. N runs north.",
+  "island": "I · Island",
+  "harbor": "H · Harbor",
+  "unstamped": "No stamp",
+  "survey": "Survey on the ruler",
+  "ruler": "Open ruler",
+  "rulerOn": "Ruler open",
+  "cursor": "Crosshair",
+  "here": "Player",
+  "sealed": "Ruler closed",
+  "plainStatus": "No readout",
+  "digits": "{east} east, {north} north",
+  "chart": "Paper chart",
+  "model": "Harbor model",
+  "northUp": "North up",
+  "chartAlt": "Festival map. Aim on the chart or use the arrow keys. Enter sets the pin.",
+  "modelAlt": "A raised model of the chart with a clock tower, snow peak, windmills and a bridge over the bay.",
+  "fallback": "The artwork could not load. The chart controls and ruler still work.",
+  "nudge": "Move the crosshair one meter",
+  "westKey": "One meter west",
+  "eastKey": "One meter east",
+  "northKey": "One meter north",
+  "southKey": "One meter south",
+  "place": "Place pin",
+  "replace": "Move pin",
+  "clear": "Clear pin",
+  "turnLeft": "Turn the model left",
+  "turnRight": "Turn the model right",
+  "turn": "Turn model",
+  "pinLabel": "Your pin",
+  "playerLabel": "You",
+  "previewLabel": "Crosshair",
+  "pinEmpty": "No pin yet.",
+  "placed": "Pin placed.",
+  "moved": "Your pin stays put.",
+  "atPin": "Crosshair on pin.",
+  "modelTip": "The model follows your crosshair. Turn it to see the terrain from another side.",
+  "guide": "Tap the chart to aim. The arrows move one meter. Hold Shift with an arrow key to move 50 meters.",
+  "preserve": "Only you place a pin. The chart never marks the answer.",
+  "bench": "Compare map tools",
+  "variant": "Coordinates shown",
+  "plain": "None",
+  "player": "Player only",
+  "moving": "Crosshair",
+  "stamped": "With stamps",
+  "source": "Note’s survey",
+  "compare": "Try a different survey with the same numbers. The two surveys agree at the center and differ elsewhere.",
+  "plainHint": "The chart gives a compass and a player marker. You have to assume a scale.",
+  "playerHint": "This number belongs to the player. Moving the crosshair leaves it unchanged.",
+  "movingHint": "The ruler uses the island survey. A note without a stamp could belong to another survey.",
+  "stampedHint": "Compare the stamp on the note with the ruler. Change the ruler without moving the pin.",
+  "timer": "Time an attempt",
+  "start": "Start",
+  "cancel": "Cancel",
+  "ready": "Starting centers the crosshair, closes the ruler and clears your pin. Time stops when you place a pin. Nothing is stored.",
+  "running": "Timing this attempt. Changing the note or the type of aid cancels it.",
+  "elapsed": "Pin placed in {time} s. This is your elapsed time.",
+  "study": "Read the study",
+  "foot": "Original chart and terrain. The two surveys are fictional."
+ },
+ "ko": {
+  "title": "종 장인의 연감",
+  "language": "언어",
+  "reset": "처음으로",
+  "intro": "종을 만드는 장인이 항구 축제를 맞아 쪽지를 남겼습니다. 두 숫자를 보고 지도에 깃발을 꽂아 보세요.",
+  "note": "축제 쪽지",
+  "previous": "이전 쪽지",
+  "next": "다음 쪽지",
+  "which": "쪽지 {count}장 중 {item}번째",
+  "east": "동쪽",
+  "north": "북쪽",
+  "axes": "E는 동쪽으로, N은 북쪽으로 갈수록 커집니다.",
+  "island": "I · 섬",
+  "harbor": "H · 항구",
+  "unstamped": "도장 없음",
+  "survey": "현재 측량 기준",
+  "ruler": "좌표 보기",
+  "rulerOn": "좌표 표시 중",
+  "cursor": "십자선",
+  "here": "내 위치",
+  "sealed": "좌표 숨김",
+  "plainStatus": "표시 없음",
+  "digits": "동쪽 {east}, 북쪽 {north}",
+  "chart": "종이 지도",
+  "model": "항구 모형",
+  "northUp": "위쪽이 북쪽",
+  "chartAlt": "축제 지도. 지도를 누르거나 방향키로 십자선을 옮기세요. Enter 키로 깃발을 꽂습니다.",
+  "modelAlt": "시계탑과 눈 덮인 봉우리, 풍차, 만을 가로지르는 다리가 있는 입체 모형.",
+  "fallback": "그림을 불러올 수 없습니다. 지도를 조작하고 좌표를 읽을 수 있습니다.",
+  "nudge": "십자선을 1미터 이동",
+  "westKey": "서쪽으로 1미터",
+  "eastKey": "동쪽으로 1미터",
+  "northKey": "북쪽으로 1미터",
+  "southKey": "남쪽으로 1미터",
+  "place": "깃발 꽂기",
+  "replace": "깃발 옮기기",
+  "clear": "깃발 빼기",
+  "turnLeft": "모형을 왼쪽으로 돌리기",
+  "turnRight": "모형을 오른쪽으로 돌리기",
+  "turn": "모형 돌리기",
+  "pinLabel": "내 깃발",
+  "playerLabel": "내 위치",
+  "previewLabel": "십자선",
+  "pinEmpty": "아직 깃발이 없습니다.",
+  "placed": "깃발을 꽂았습니다.",
+  "moved": "깃발은 제자리에 있습니다.",
+  "atPin": "십자선과 깃발이 겹칩니다.",
+  "modelTip": "십자선을 옮기면 모형에도 표시됩니다. 모형을 돌려 다른 쪽에서 지형을 살펴보세요.",
+  "guide": "지도를 눌러 십자선을 옮기세요. 화살표로 1미터씩, Shift 키를 누른 채 방향키를 누르면 50미터씩 움직입니다.",
+  "preserve": "깃발은 직접 꽂아야 합니다. 지도에 정답이 표시되지는 않습니다.",
+  "bench": "지도 도구 비교",
+  "variant": "좌표 표시 방식",
+  "plain": "없음",
+  "player": "내 위치만",
+  "moving": "십자선",
+  "stamped": "도장 포함",
+  "source": "쪽지의 측량 기준",
+  "compare": "숫자는 그대로 두고 측량 기준을 바꿔 보세요. 두 기준은 중앙에서만 일치합니다.",
+  "plainHint": "지도에 나침반과 내 위치만 있습니다. 눈금 간격은 추정해야 합니다.",
+  "playerHint": "내 위치의 좌표입니다. 십자선을 옮겨도 값은 그대로입니다.",
+  "movingHint": "화면에는 섬을 기준으로 측정한 좌표가 표시됩니다. 도장이 없는 쪽지는 다른 기준을 썼을 수 있습니다.",
+  "stampedHint": "쪽지의 도장과 지도에 표시된 기준을 비교하세요. 깃발은 그대로 두고 기준만 바꿔 보세요.",
+  "timer": "시간 재기",
+  "start": "시작",
+  "cancel": "취소",
+  "ready": "시작하면 십자선이 중앙으로 오고 좌표가 숨겨지며 깃발이 사라집니다. 깃발을 꽂으면 측정이 끝납니다. 기록은 저장되지 않습니다.",
+  "running": "시간을 재고 있습니다. 쪽지나 좌표 표시 방식을 바꾸면 취소됩니다.",
+  "elapsed": "깃발을 꽂기까지 {time}초가 걸렸습니다.",
+  "study": "연구 읽기",
+  "foot": "지도와 지형은 직접 만들었습니다. 두 측량 기준은 가상입니다."
+ },
+ "ja": {
+  "title": "鐘職人の暦",
+  "language": "言語",
+  "reset": "リセット",
+  "intro": "港祭りに向けて鐘職人が手紙を残しました。二つの数字を頼りに、地図に旗を立ててください。",
+  "note": "祭りの手紙",
+  "previous": "前の手紙",
+  "next": "次の手紙",
+  "which": "全{count}通のうち{item}通目",
+  "east": "東",
+  "north": "北",
+  "axes": "Eは東へ、Nは北へ進むほど大きくなります。",
+  "island": "I · 島",
+  "harbor": "H · 港",
+  "unstamped": "印なし",
+  "survey": "物差しの測量基準",
+  "ruler": "物差しを開く",
+  "rulerOn": "物差しを表示中",
+  "cursor": "十字線",
+  "here": "現在地",
+  "sealed": "物差しは閉じています",
+  "plainStatus": "表示なし",
+  "digits": "東へ{east}、北へ{north}",
+  "chart": "紙の地図",
+  "model": "港の模型",
+  "northUp": "上が北",
+  "chartAlt": "祭りの地図。地図を押すか方向キーで十字線を動かし、Enterキーで旗を立てます。",
+  "modelAlt": "時計塔、雪山、風車、湾を渡る橋のある立体模型。",
+  "fallback": "絵を読み込めません。地図の操作と物差しは引き続き使えます。",
+  "nudge": "十字線を1メートル動かす",
+  "westKey": "西へ1メートル",
+  "eastKey": "東へ1メートル",
+  "northKey": "北へ1メートル",
+  "southKey": "南へ1メートル",
+  "place": "旗を立てる",
+  "replace": "旗を移す",
+  "clear": "旗を外す",
+  "turnLeft": "模型を左に回す",
+  "turnRight": "模型を右に回す",
+  "turn": "模型を回す",
+  "pinLabel": "自分の旗",
+  "playerLabel": "現在地",
+  "previewLabel": "十字線",
+  "pinEmpty": "旗はまだありません。",
+  "placed": "旗を立てました。",
+  "moved": "旗はそのままです。",
+  "atPin": "十字線と旗が重なっています。",
+  "modelTip": "十字線の位置は模型にも映ります。模型を回して別の角度から地形を見てください。",
+  "guide": "地図を押して十字線を動かします。矢印で1メートル、Shiftキーを押しながら方向キーで50メートル動きます。",
+  "preserve": "旗は自分で立てます。正解の位置は地図に表示されません。",
+  "bench": "地図の道具を比較",
+  "variant": "座標の表示",
+  "plain": "なし",
+  "player": "現在地のみ",
+  "moving": "十字線",
+  "stamped": "印つき",
+  "source": "手紙の測量基準",
+  "compare": "数字はそのままで測量基準を変えてみましょう。二つの基準が一致するのは中央だけです。",
+  "plainHint": "地図には方位と現在地の印があります。目盛りの間隔は推測する必要があります。",
+  "playerHint": "これは現在地の座標です。十字線を動かしても変わりません。",
+  "movingHint": "物差しは島の測量基準を使います。印がない手紙は別の基準で書かれた可能性があります。",
+  "stampedHint": "手紙の印と物差しの基準を比べましょう。旗を動かさずに物差しの基準を変えられます。",
+  "timer": "時間を計る",
+  "start": "開始",
+  "cancel": "中止",
+  "ready": "開始すると十字線が中央に戻り、物差しが閉じて旗が消えます。旗を立てると計測が終わります。記録は保存されません。",
+  "running": "計測中です。手紙や座標の表示方式を変えると中止します。",
+  "elapsed": "旗を立てるまでに{time}秒かかりました。",
+  "study": "研究を読む",
+  "foot": "地図と地形は独自に制作しました。二つの測量基準は架空です。"
+ },
+ "zh-Hant": {
+  "title": "鑄鐘師的年曆",
+  "language": "語言",
+  "reset": "重設",
+  "intro": "鑄鐘師為港口慶典留下了一張字條。請依照兩個數字，在地圖上插一面旗。",
+  "note": "慶典字條",
+  "previous": "上一張字條",
+  "next": "下一張字條",
+  "which": "第 {item} 張，共 {count} 張",
+  "east": "東",
+  "north": "北",
+  "axes": "往東走，E 值增加。往北走，N 值增加。",
+  "island": "I · 全島",
+  "harbor": "H · 港口",
+  "unstamped": "未蓋章",
+  "survey": "座標尺的測量基準",
+  "ruler": "開啟座標尺",
+  "rulerOn": "座標尺已開啟",
+  "cursor": "十字線",
+  "here": "玩家位置",
+  "sealed": "座標尺已關閉",
+  "plainStatus": "未顯示座標",
+  "digits": "向東 {east}，向北 {north}",
+  "chart": "紙本地圖",
+  "model": "港口模型",
+  "northUp": "上方為北",
+  "chartAlt": "慶典地圖。點選地圖或用方向鍵移動十字線，按 Enter 鍵插旗。",
+  "modelAlt": "立體地形模型，有鐘塔、雪峰、風車和跨越海灣的橋梁。",
+  "fallback": "無法載入圖像。仍可操作地圖並使用座標尺。",
+  "nudge": "移動十字線一公尺",
+  "westKey": "向西一公尺",
+  "eastKey": "向東一公尺",
+  "northKey": "向北一公尺",
+  "southKey": "向南一公尺",
+  "place": "插旗",
+  "replace": "移動旗子",
+  "clear": "移除旗子",
+  "turnLeft": "向左旋轉模型",
+  "turnRight": "向右旋轉模型",
+  "turn": "旋轉模型",
+  "pinLabel": "你的旗子",
+  "playerLabel": "你的位置",
+  "previewLabel": "十字線",
+  "pinEmpty": "尚未插旗。",
+  "placed": "已插旗。",
+  "moved": "旗子留在原地。",
+  "atPin": "十字線與旗子重疊。",
+  "modelTip": "模型會同步顯示十字線的位置。旋轉模型，從不同角度觀察地形。",
+  "guide": "點選地圖來移動十字線。按箭頭可移動一公尺。按住 Shift 鍵再按方向鍵可移動 50 公尺。",
+  "preserve": "旗子由你放置。地圖不會標示答案。",
+  "bench": "比較地圖工具",
+  "variant": "座標顯示方式",
+  "plain": "無",
+  "player": "僅玩家位置",
+  "moving": "十字線",
+  "stamped": "附印章",
+  "source": "字條的測量基準",
+  "compare": "保留同一組數字，改用另一套測量基準。兩套基準只有在中心點才會吻合。",
+  "plainHint": "地圖只提供方位與玩家位置。你得自行推估刻度間距。",
+  "playerHint": "這是玩家位置的座標。移動十字線時，數字不會改變。",
+  "movingHint": "座標尺採用全島的測量基準。沒蓋章的字條可能用了另一套基準。",
+  "stampedHint": "比較字條上的印章與座標尺的基準。不必移動旗子就能切換座標尺。",
+  "timer": "試著計時",
+  "start": "開始",
+  "cancel": "取消",
+  "ready": "開始時，十字線會回到中央、座標尺會關閉，旗子也會移除。插旗後停止計時，不會儲存紀錄。",
+  "running": "計時中。更換字條或座標顯示方式會取消計時。",
+  "elapsed": "從開始到插旗共用了 {time} 秒。",
+  "study": "閱讀研究",
+  "foot": "地圖與地形均為原創，兩套測量基準皆為虛構。"
+ },
+ "zh-Hans": {
+  "title": "铸钟师的年历",
+  "language": "语言",
+  "reset": "重置",
+  "intro": "铸钟师为港口庆典留下了一张纸条。请根据两个数字，在地图上插一面旗。",
+  "note": "庆典纸条",
+  "previous": "上一张纸条",
+  "next": "下一张纸条",
+  "which": "第 {item} 张，共 {count} 张",
+  "east": "东",
+  "north": "北",
+  "axes": "向东走，E 值增大。向北走，N 值增大。",
+  "island": "I · 全岛",
+  "harbor": "H · 港口",
+  "unstamped": "未盖章",
+  "survey": "坐标尺的测量基准",
+  "ruler": "打开坐标尺",
+  "rulerOn": "坐标尺已打开",
+  "cursor": "十字线",
+  "here": "玩家位置",
+  "sealed": "坐标尺已关闭",
+  "plainStatus": "不显示坐标",
+  "digits": "向东 {east}，向北 {north}",
+  "chart": "纸质地图",
+  "model": "港口模型",
+  "northUp": "上方为北",
+  "chartAlt": "庆典地图。点击地图或用方向键移动十字线，按 Enter 键插旗。",
+  "modelAlt": "立体地形模型，有钟塔、雪峰、风车和跨越海湾的桥梁。",
+  "fallback": "无法加载图像。仍可操作地图并使用坐标尺。",
+  "nudge": "将十字线移动一米",
+  "westKey": "向西一米",
+  "eastKey": "向东一米",
+  "northKey": "向北一米",
+  "southKey": "向南一米",
+  "place": "插旗",
+  "replace": "移动旗子",
+  "clear": "移除旗子",
+  "turnLeft": "向左旋转模型",
+  "turnRight": "向右旋转模型",
+  "turn": "旋转模型",
+  "pinLabel": "你的旗子",
+  "playerLabel": "你的位置",
+  "previewLabel": "十字线",
+  "pinEmpty": "尚未插旗。",
+  "placed": "已插旗。",
+  "moved": "旗子留在原地。",
+  "atPin": "十字线与旗子重叠。",
+  "modelTip": "模型会同步显示十字线的位置。旋转模型，从不同角度观察地形。",
+  "guide": "点击地图移动十字线。按箭头可移动一米。按住 Shift 键再按方向键可移动 50 米。",
+  "preserve": "旗子由你放置。地图不会标出答案。",
+  "bench": "比较地图工具",
+  "variant": "坐标显示方式",
+  "plain": "无",
+  "player": "仅玩家位置",
+  "moving": "十字线",
+  "stamped": "带印章",
+  "source": "纸条的测量基准",
+  "compare": "保留同一组数字，改用另一套测量基准。两套基准只有在中心点才会吻合。",
+  "plainHint": "地图只提供方位和玩家位置。你得自行推测刻度间距。",
+  "playerHint": "这是玩家位置的坐标。移动十字线时，数字不会改变。",
+  "movingHint": "坐标尺采用全岛的测量基准。没盖章的纸条可能用了另一套基准。",
+  "stampedHint": "比较纸条上的印章和坐标尺的基准。不必移动旗子就能切换坐标尺。",
+  "timer": "试着计时",
+  "start": "开始",
+  "cancel": "取消",
+  "ready": "开始时，十字线会回到中央，坐标尺会关闭，旗子也会移除。插旗后停止计时，不会保存记录。",
+  "running": "正在计时。更换纸条或坐标显示方式会取消计时。",
+  "elapsed": "从开始到插旗共用了 {time} 秒。",
+  "study": "阅读研究",
+  "foot": "地图和地形均为原创，两套测量基准均为虚构。"
+ },
+ "fr": {
+  "title": "L’almanach du fondeur de cloches",
+  "language": "Langue",
+  "reset": "Réinitialiser",
+  "intro": "Pour la fête du port, le fondeur de cloches a laissé un billet. Plantez un fanion sur la carte à l’aide des deux nombres.",
+  "note": "Billet de fête",
+  "previous": "Billet précédent",
+  "next": "Billet suivant",
+  "which": "Billet {item} sur {count}",
+  "east": "Est",
+  "north": "Nord",
+  "axes": "E augmente vers l’est et N vers le nord.",
+  "island": "I · Île",
+  "harbor": "H · Port",
+  "unstamped": "Sans sceau",
+  "survey": "Relevé de la règle",
+  "ruler": "Ouvrir la règle",
+  "rulerOn": "Règle ouverte",
+  "cursor": "Réticule",
+  "here": "Votre position",
+  "sealed": "Règle fermée",
+  "plainStatus": "Aucune valeur",
+  "digits": "{east} vers l’est, {north} vers le nord",
+  "chart": "Carte papier",
+  "model": "Maquette du port",
+  "northUp": "Nord en haut",
+  "chartAlt": "Carte de la fête. Cliquez ou utilisez les flèches pour viser. La touche Entrée pose un fanion.",
+  "modelAlt": "Maquette en relief avec clocher, sommet enneigé, moulins et pont sur la baie.",
+  "fallback": "L’image est indisponible. Les commandes de la carte et la règle restent utilisables.",
+  "nudge": "Déplacer le réticule d’un mètre",
+  "westKey": "Un mètre à l’ouest",
+  "eastKey": "Un mètre à l’est",
+  "northKey": "Un mètre au nord",
+  "southKey": "Un mètre au sud",
+  "place": "Poser le fanion",
+  "replace": "Déplacer le fanion",
+  "clear": "Retirer le fanion",
+  "turnLeft": "Tourner la maquette vers la gauche",
+  "turnRight": "Tourner la maquette vers la droite",
+  "turn": "Tourner la maquette",
+  "pinLabel": "Votre fanion",
+  "playerLabel": "Vous",
+  "previewLabel": "Réticule",
+  "pinEmpty": "Aucun fanion.",
+  "placed": "Fanion posé.",
+  "moved": "Le fanion reste en place.",
+  "atPin": "Réticule sur le fanion.",
+  "modelTip": "La maquette suit le réticule. Tournez-la pour voir le relief sous un autre angle.",
+  "guide": "Touchez la carte pour viser. Les flèches déplacent le réticule d’un mètre. Appuyez sur Maj et une flèche du clavier pour avancer de 50 mètres.",
+  "preserve": "Vous seul posez le fanion. La carte ne montre jamais la solution.",
+  "bench": "Comparer les outils",
+  "variant": "Coordonnées affichées",
+  "plain": "Aucune",
+  "player": "Votre position",
+  "moving": "Réticule",
+  "stamped": "Avec sceaux",
+  "source": "Relevé du billet",
+  "compare": "Gardez les mêmes nombres et changez de relevé. Les deux relevés coïncident au centre et diffèrent partout ailleurs.",
+  "plainHint": "La carte indique le nord et votre position. Il faut supposer une échelle.",
+  "playerHint": "Ces coordonnées indiquent votre position. Elles restent fixes quand le réticule se déplace.",
+  "movingHint": "La règle utilise le relevé de l’île. Un billet sans sceau peut dépendre d’un autre relevé.",
+  "stampedHint": "Comparez le sceau du billet au relevé de la règle. Changez de règle en laissant le fanion en place.",
+  "timer": "Chronométrer un essai",
+  "start": "Démarrer",
+  "cancel": "Annuler",
+  "ready": "Au départ, le réticule revient au centre, la règle se ferme et le fanion disparaît. Posez un fanion pour arrêter le chrono. Rien n’est enregistré.",
+  "running": "Chrono en cours. Changer de billet ou de type d’aide annule l’essai.",
+  "elapsed": "Fanion posé en {time} s. C’est votre temps écoulé.",
+  "study": "Lire l’étude",
+  "foot": "Carte et relief originaux. Les deux relevés sont fictifs."
+ },
+ "de": {
+  "title": "Der Almanach des Glockengießers",
+  "language": "Sprache",
+  "reset": "Zurücksetzen",
+  "intro": "Zum Hafenfest hat der Glockengießer einen Zettel hinterlassen. Setzen Sie mithilfe der beiden Zahlen eine Fahne auf die Karte.",
+  "note": "Festnotiz",
+  "previous": "Vorige Notiz",
+  "next": "Nächste Notiz",
+  "which": "Notiz {item} von {count}",
+  "east": "Ost",
+  "north": "Nord",
+  "axes": "E nimmt nach Osten zu, N nach Norden.",
+  "island": "I · Insel",
+  "harbor": "H · Hafen",
+  "unstamped": "Ohne Stempel",
+  "survey": "Bezugssystem des Maßstabs",
+  "ruler": "Maßstab öffnen",
+  "rulerOn": "Maßstab offen",
+  "cursor": "Fadenkreuz",
+  "here": "Standort",
+  "sealed": "Maßstab geschlossen",
+  "plainStatus": "Keine Anzeige",
+  "digits": "{east} nach Osten, {north} nach Norden",
+  "chart": "Papierkarte",
+  "model": "Hafenmodell",
+  "northUp": "Norden oben",
+  "chartAlt": "Festkarte. Mit einem Klick oder den Pfeiltasten zielen. Mit der Eingabetaste setzen Sie die Fahne.",
+  "modelAlt": "Geländemodell mit Uhrturm, Schneegipfel, Windmühlen und einer Brücke über die Bucht.",
+  "fallback": "Das Bild konnte nicht geladen werden. Die Kartensteuerung und der Maßstab funktionieren weiterhin.",
+  "nudge": "Fadenkreuz um einen Meter versetzen",
+  "westKey": "Einen Meter nach Westen",
+  "eastKey": "Einen Meter nach Osten",
+  "northKey": "Einen Meter nach Norden",
+  "southKey": "Einen Meter nach Süden",
+  "place": "Fahne setzen",
+  "replace": "Fahne versetzen",
+  "clear": "Fahne entfernen",
+  "turnLeft": "Modell nach links drehen",
+  "turnRight": "Modell nach rechts drehen",
+  "turn": "Modell drehen",
+  "pinLabel": "Ihre Fahne",
+  "playerLabel": "Sie",
+  "previewLabel": "Fadenkreuz",
+  "pinEmpty": "Noch keine Fahne.",
+  "placed": "Fahne gesetzt.",
+  "moved": "Die Fahne bleibt stehen.",
+  "atPin": "Fadenkreuz auf der Fahne.",
+  "modelTip": "Das Modell folgt Ihrem Fadenkreuz. Drehen Sie es, um das Gelände von einer anderen Seite zu sehen.",
+  "guide": "Tippen Sie zum Zielen auf die Karte. Die Pfeile bewegen das Fadenkreuz um einen Meter. Mit Umschalttaste und Pfeiltaste geht es 50 Meter weiter.",
+  "preserve": "Nur Sie setzen die Fahne. Die Karte zeigt nie die Lösung.",
+  "bench": "Kartenhilfen vergleichen",
+  "variant": "Koordinatenanzeige",
+  "plain": "Keine",
+  "player": "Nur Standort",
+  "moving": "Fadenkreuz",
+  "stamped": "Mit Stempeln",
+  "source": "Bezug der Notiz",
+  "compare": "Probieren Sie dieselben Zahlen in einem anderen Bezugssystem aus. Nur in der Mitte stimmen beide überein.",
+  "plainHint": "Die Karte zeigt einen Kompass und Ihren Standort. Den Maßstab müssen Sie schätzen.",
+  "playerHint": "Diese Zahlen geben Ihren Standort an. Sie bleiben gleich, wenn Sie das Fadenkreuz bewegen.",
+  "movingHint": "Der Maßstab nutzt das Inselsystem. Eine Notiz ohne Stempel kann sich auf ein anderes System beziehen.",
+  "stampedHint": "Vergleichen Sie den Stempel auf der Notiz mit dem Maßstab. Wechseln Sie den Maßstab, ohne die Fahne zu versetzen.",
+  "timer": "Zeit messen",
+  "start": "Start",
+  "cancel": "Abbrechen",
+  "ready": "Beim Start erscheint das Fadenkreuz in der Mitte, der Maßstab schließt sich und die Fahne verschwindet. Beim Setzen der Fahne stoppt die Zeit. Es wird nichts gespeichert.",
+  "running": "Die Zeit läuft. Ein Wechsel der Notiz oder der Anzeigeart beendet den Versuch.",
+  "elapsed": "Sie haben die Fahne nach {time} s gesetzt.",
+  "study": "Studie lesen",
+  "foot": "Karte und Gelände sind eigene Entwürfe. Beide Bezugssysteme sind frei erfunden."
+ },
+ "pt-BR": {
+  "title": "O almanaque do fundidor de sinos",
+  "language": "Idioma",
+  "reset": "Reiniciar",
+  "intro": "O artesão que faz os sinos deixou um bilhete para a festa do porto. Use os dois números para colocar uma bandeira no mapa.",
+  "note": "Bilhete da festa",
+  "previous": "Bilhete anterior",
+  "next": "Próximo bilhete",
+  "which": "Bilhete {item} de {count}",
+  "east": "Leste",
+  "north": "Norte",
+  "axes": "E aumenta para leste e N para o norte.",
+  "island": "I · Ilha",
+  "harbor": "H · Porto",
+  "unstamped": "Sem selo",
+  "survey": "Referência da régua",
+  "ruler": "Abrir régua",
+  "rulerOn": "Régua aberta",
+  "cursor": "Mira",
+  "here": "Sua posição",
+  "sealed": "Régua fechada",
+  "plainStatus": "Sem leitura",
+  "digits": "{east} para leste, {north} para o norte",
+  "chart": "Mapa de papel",
+  "model": "Maquete do porto",
+  "northUp": "Norte para cima",
+  "chartAlt": "Mapa da festa. Toque na carta ou use as teclas de seta para mirar. Pressione Enter para colocar a bandeira.",
+  "modelAlt": "Maquete com torre do relógio, pico nevado, moinhos de vento e uma ponte sobre a baía.",
+  "fallback": "A imagem não foi carregada. Os controles do mapa e a régua continuam disponíveis.",
+  "nudge": "Mover a mira um metro",
+  "westKey": "Um metro a oeste",
+  "eastKey": "Um metro a leste",
+  "northKey": "Um metro ao norte",
+  "southKey": "Um metro ao sul",
+  "place": "Pôr bandeira",
+  "replace": "Mover bandeira",
+  "clear": "Tirar bandeira",
+  "turnLeft": "Girar a maquete para a esquerda",
+  "turnRight": "Girar a maquete para a direita",
+  "turn": "Girar maquete",
+  "pinLabel": "Sua bandeira",
+  "playerLabel": "Você",
+  "previewLabel": "Mira",
+  "pinEmpty": "Ainda sem bandeira.",
+  "placed": "Bandeira colocada.",
+  "moved": "A bandeira continua no lugar.",
+  "atPin": "A mira está sobre a bandeira.",
+  "modelTip": "A maquete acompanha a mira. Gire a maquete para ver o terreno de outro ângulo.",
+  "guide": "Toque no mapa para mirar. As setas movem a mira um metro. Segure Shift e pressione uma tecla de seta para mover 50 metros.",
+  "preserve": "Só você coloca a bandeira. O mapa nunca mostra a resposta.",
+  "bench": "Comparar ferramentas",
+  "variant": "Coordenadas exibidas",
+  "plain": "Nenhuma",
+  "player": "Sua posição",
+  "moving": "Mira",
+  "stamped": "Com selos",
+  "source": "Referência do bilhete",
+  "compare": "Experimente outra referência com os mesmos números. As duas referências só coincidem no centro.",
+  "plainHint": "O mapa indica o norte e sua posição. Você precisa estimar a escala.",
+  "playerHint": "Estas coordenadas indicam sua posição e continuam iguais quando você move a mira.",
+  "movingHint": "A régua usa a referência da ilha. Um bilhete sem selo pode seguir outra referência.",
+  "stampedHint": "Compare o selo do bilhete com a régua. Troque a referência da régua sem mover a bandeira.",
+  "timer": "Cronometrar tentativa",
+  "start": "Iniciar",
+  "cancel": "Cancelar",
+  "ready": "Ao iniciar, a mira volta ao centro, a régua fecha e a bandeira desaparece. A contagem termina ao pôr a bandeira. Nada é salvo.",
+  "running": "Cronômetro em andamento. Trocar de bilhete ou de tipo de ajuda cancela a tentativa.",
+  "elapsed": "Você levou {time} s para colocar a bandeira.",
+  "study": "Ler o estudo",
+  "foot": "Mapa e terreno originais. As duas referências são fictícias."
+ },
+ "es": {
+  "title": "El almanaque del fundidor de campanas",
+  "language": "Idioma",
+  "reset": "Reiniciar",
+  "intro": "El artesano que fabrica las campanas dejó una nota para la fiesta del puerto. Usa los dos números para colocar una bandera en el mapa.",
+  "note": "Nota de la fiesta",
+  "previous": "Nota anterior",
+  "next": "Nota siguiente",
+  "which": "Nota {item} de {count}",
+  "east": "Este",
+  "north": "Norte",
+  "axes": "E aumenta hacia el este y N hacia el norte.",
+  "island": "I · Isla",
+  "harbor": "H · Puerto",
+  "unstamped": "Sin sello",
+  "survey": "Referencia de la regla",
+  "ruler": "Abrir regla",
+  "rulerOn": "Regla abierta",
+  "cursor": "Mira",
+  "here": "Tu posición",
+  "sealed": "Regla cerrada",
+  "plainStatus": "Sin lectura",
+  "digits": "{east} hacia el este, {north} hacia el norte",
+  "chart": "Mapa de papel",
+  "model": "Maqueta del puerto",
+  "northUp": "Norte arriba",
+  "chartAlt": "Mapa de la fiesta. Pulsa el mapa o usa las teclas de flecha para apuntar. Pulsa Intro para colocar la bandera.",
+  "modelAlt": "Maqueta con una torre del reloj, un pico nevado, molinos de viento y un puente sobre la bahía.",
+  "fallback": "No se pudo cargar la imagen. Los controles del mapa y la regla siguen disponibles.",
+  "nudge": "Mover la mira un metro",
+  "westKey": "Un metro al oeste",
+  "eastKey": "Un metro al este",
+  "northKey": "Un metro al norte",
+  "southKey": "Un metro al sur",
+  "place": "Poner bandera",
+  "replace": "Mover bandera",
+  "clear": "Retirar bandera",
+  "turnLeft": "Girar la maqueta a la izquierda",
+  "turnRight": "Girar la maqueta a la derecha",
+  "turn": "Girar maqueta",
+  "pinLabel": "Tu bandera",
+  "playerLabel": "Tú",
+  "previewLabel": "Mira",
+  "pinEmpty": "Aún no hay bandera.",
+  "placed": "Bandera colocada.",
+  "moved": "La bandera sigue en su sitio.",
+  "atPin": "La mira está sobre la bandera.",
+  "modelTip": "La maqueta sigue tu mira. Gírala para ver el terreno desde otro ángulo.",
+  "guide": "Pulsa el mapa para apuntar. Las flechas desplazan la mira un metro. Mantén pulsada la tecla Mayús y usa una tecla de flecha para moverla 50 metros.",
+  "preserve": "Solo tú colocas la bandera. El mapa nunca señala la respuesta.",
+  "bench": "Comparar herramientas",
+  "variant": "Coordenadas visibles",
+  "plain": "Ninguna",
+  "player": "Tu posición",
+  "moving": "Mira",
+  "stamped": "Con sellos",
+  "source": "Referencia de la nota",
+  "compare": "Prueba otra referencia con los mismos números. Las dos referencias solo coinciden en el centro.",
+  "plainHint": "El mapa indica el norte y tu posición. Tendrás que estimar la escala.",
+  "playerHint": "Estas coordenadas indican tu posición y no cambian al mover la mira.",
+  "movingHint": "La regla usa la referencia de la isla. Una nota sin sello podría usar otra referencia.",
+  "stampedHint": "Compara el sello de la nota con la regla. Cambia la referencia de la regla sin mover la bandera.",
+  "timer": "Cronometrar un intento",
+  "start": "Iniciar",
+  "cancel": "Cancelar",
+  "ready": "Al iniciar, la mira vuelve al centro, la regla se cierra y la bandera desaparece. El tiempo se detiene al colocar la bandera. No se guarda nada.",
+  "running": "Cronómetro en marcha. Cambiar de nota o tipo de ayuda cancela el intento.",
+  "elapsed": "Has tardado {time} s en colocar la bandera.",
+  "study": "Leer el estudio",
+  "foot": "Mapa y terreno originales. Ambas referencias son ficticias."
+ }
+}
+</script>
+<script>
+"use strict";
+// Terrain in meters. Both pictures sample the same mesh. Every 10 m square
+// is split from its southeast corner to its northwest corner.
+const tau=2*Math.PI, limit=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), sq=x=>x*x;
+const smooth=x=>{x=limit(x);return x*x*(3-2*x)};
+const seed=(i,j)=>{const n=((i*2713+j*5087+6463)%65521+65521)%65521;return ((n*n*253+97*n+8879)%65521)/65521};
+function noise(x,y){
+ const i=Math.floor(x),j=Math.floor(y),a=smooth(x-i),b=smooth(y-j);
+ return ((1-a)*seed(i,j)+a*seed(i+1,j))*(1-b)+((1-a)*seed(i,j+1)+a*seed(i+1,j+1))*b
+}
+function height(i,j){
+ const x=i*10,y=j*10;
+ const a=x+58*(noise(x/143+1,y/143)-.5)+20*(noise(x/47,y/47+5)-.5);
+ const b=y+56*(noise(x/143,y/143+16)-.5)+17*(noise(x/47+37,y/47)-.5);
+ const hill=(cx,cy,rx,ry,m)=>m*Math.exp(-sq((a-cx)/rx)-sq((b-cy)/ry));
+ let z=-50+hill(550,635,406,368,130);
+ z+=hill(240,480,157,130,69)+hill(740,748,360,246,64);
+ z+=hill(422,782,138,156,141)+hill(569,880,138,115,92);
+ z+=hill(310,665,135,126,62)+hill(466,318,130,209,71);
+ z-=hill(635,501,151,159,67)+hill(804,370,130,207,61);
+ z-=hill(190,854,228,68,41)+hill(998,618,157,63,47);
+ z+=hill(938,285,173,127,126)+hill(1031,196,73,99,47);
+ z+=hill(170,208,92,79,102)+hill(1028,982,114,103,99);
+ z+=hill(772,634,69,49,16);
+ z-=hill(825,569,104,63,93)+hill(876,930,56,155,74);
+ z-=hill(281,242,45,88,63)+hill(210,428,86,37,31);
+ z+=hill(153,935,55,49,78)+hill(742,168,28,36,74);
+ z+=hill(88,787,29,21,61)+hill(1009,581,55,41,75);
+ const rough=(noise(x/61,y/61)-.5)*7+(noise(x/19,y/19)-.5)*4;
+ return Math.floor((z+rough*limit((z-35)/48,1,3))*10+.5)/10
+}
+const field=Float64Array.from({length:121*121},(_,i)=>height(i%121,Math.floor(i/121)));
+const land=field.map(h=>Math.max(0,h));
+function sample(x,y,grid=field){
+ const u=limit(x*.1,0,120),v=limit(y*.1,0,120),i=Math.min(119,Math.floor(u)),j=Math.min(119,Math.floor(v));
+ const a=u-i,b=v-j,t=j*121+i;
+ if(a+b<=1)return grid[t]*(1-a-b)+grid[t+1]*a+grid[t+121]*b;
+ return grid[t+122]*(a+b-1)+grid[t+1]*(1-b)+grid[t+121]*(1-a)
+}
+const ground=(x,y)=>sample(x,y,land);
+function camera(angle){
+ const phi=angle*tau/360,pitch=31*tau/360,c=Math.cos(phi),s=Math.sin(phi),v=Math.sin(pitch),h=Math.cos(pitch);
+ const scale=.9/(1200*Math.SQRT2);
+ return (x,y,z)=>{
+   x-=600;y-=600;
+   const d=s*x+c*y;
+   return [.5+(c*x-s*y)*scale,.505-(v*d+h*z)*scale*4/3,h*d-v*z]
+ }
+}
+function layer(width,height){
+ const c=document.createElement('canvas');c.width=width;c.height=height;
+ return c.getContext('2d',{willReadFrequently:true})
+}
+const paths=[
+ [[185,223],[200,270],[188,357],[201,387],[256,396],[281,427],[329,478],[396,470],[439,484],[490,523],[544,533],[616,529],[678,509]],
+ [[408,171],[434,228],[466,244],[472,285],[511,312],[499,349],[539,385],[513,434],[541,468],[589,471],[585,533],[653,579],[721,593],[780,659],[878,688],[915,725],[964,730],[1009,799],[1049,880],[1023,954],[1030,1024]],
+ [[190,364],[239,351],[304,374],[350,406],[420,389],[446,338],[511,312]],
+ [[278,426],[252,488],[228,553],[247,602],[218,649],[259,686],[329,669],[374,708],[417,721],[446,772]],
+ [[585,533],[608,624],[691,677],[706,728],[740,821],[714,890],[688,956],[573,988],[494,967],[431,1009]],
+ [[915,725],[844,748],[826,807],[741,821]],
+ [[858,302],[903,283],[955,306],[1015,284],[1063,296],[1111,235]],
+ [[904,283],[890,342],[947,378],[963,426],[968,468]]
+];
+const rivers=[
+ [[494,806],[527,786],[513,751],[546,712],[602,703],[648,659],[676,666],[699,649],[681,630],[717,597],[704,570],[738,532]],
+ [[335,741],[311,701],[288,704],[262,647],[235,630],[217,589],[165,560],[162,509],[132,487],[87,498],[54,489]]
+];
+const bridge=[[506,312],[862,302]];
+const landing=[[[664,509],[745,490]],[[637,479],[690,449]],[[890,429],[842,463]],[[939,674],[977,642]]];
+const launches=[[718,378,1,.95],[800,449,-1,.68],[480,100,-1,.64],[879,1055,1,.72],[103,828,1,.71],[370,1106,-1,.61],[1078,455,-1,.78]];
+const monuments=[[540,526,'bell',1],[443,774,'peak',.8],[1008,561,'watch',.66],[172,208,'beacon',.8],[1040,1001,'beacon',.79],[932,280,'mill',1],[288,477,'mill',.76],[564,882,'lookout',.77],[716,708,'chapel',.87],[151,918,'beacon',.48]];
+const crops=[[383,383,113,65,.36],[456,270,91,53,-.55],[937,337,95,62,.35],
+ [294,527,118,74,-.2],[743,796,128,78,.37],[807,713,96,53,-.41],[991,952,91,51,.37],[542,954,131,44,-.32]];
+function chaikin(points){
+ for(let i=0;i<3;i++){
+   const out=[points[0]];
+   for(let j=1;j<points.length;j++){
+     const [a,b]=points[j-1],[c,d]=points[j];
+     out.push([a*.75+c*.25,b*.75+d*.25],[a*.25+c*.75,b*.25+d*.75])
+   }
+   points=[...out,points[points.length-1]]
+ }
+ return points
+}
+const tracks=paths.map(chaikin),streams=rivers.map(chaikin);
+function distance2(x,y,p){
+ let best=Infinity;
+ for(let i=1;i<p.length;i++){
+   const [a,b]=p[i-1],dx=p[i][0]-a,dy=p[i][1]-b;
+   const t=limit(((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy));
+   best=Math.min(best,sq(x-a-t*dx)+sq(y-b-t*dy))
+ }
+ return best
+}
+function settlement(){
+ let state=15841;
+ const rand=()=> (state=state*16807%2147483647)/2147483647;
+ const homes=[],pines=[],rocks=[];
+ const near=(places,x,y,r)=>places.some(p=>sq(p[0]-x)+sq(p[1]-y)<r*r);
+ const road=(x,y,r)=>[...paths,...rivers,bridge].some(p=>distance2(x,y,p)<r*r);
+ const patch=(x,y)=>crops.some(([e,n,w,h,a])=>{
+   const u=x-e,v=y-n,c=Math.cos(a),s=Math.sin(a);
+   return Math.abs(u*c+v*s)<w*.55&&Math.abs(v*c-u*s)<h*.6
+ });
+ for(const [e,n,w,h,N] of [[581,526,179,128,24],[229,371,89,95,7],[424,458,123,86,10],[463,330,102,102,8],[846,738,122,85,9],[946,336,120,113,12],[999,912,76,82,5],[663,711,84,77,5]]){
+   let found=0;
+   for(let i=0;i<130&&found<N;i++){
+     const x=e+w*(rand()-.5),y=n+h*(rand()-.5);
+     if(sample(x,y)<5||near(monuments,x,y,36)||near(homes,x,y,27)||road(x,y,10))continue;
+     const size=9+rand()*4;
+     homes.push([x,y,size,rand()<.5?0:1,rand()]);
+     found++
+   }
+ }
+ for(let i=0;i<4400;i++){
+   const x=rand()*1200,y=rand()*1200,z=sample(x,y);
+   if(z<5||z>189||near(monuments,x,y,39)||near(homes,x,y,18)||road(x,y,13)||patch(x,y))continue;
+   if(noise(x*.009+17,y*.009)<.42&&rand()>.15)continue;
+   if(near(pines,x,y,13))continue;
+   pines.push([x,y,14+rand()*22,rand()])
+ }
+ for(let i=0;i<2300;i++){
+  const x=rand()*1200,y=rand()*1200,z=sample(x,y);
+  if((z>0||z< -7)&&z<155)continue;
+  if(near(monuments,x,y,26)||road(x,y,14))continue;
+  rocks.push([x,y,4+rand()*(z>120?16:7),rand()])
+ }
+ return {homes,pines,rocks}
+}
+const {homes,pines,rocks}=settlement();
+
+// Two inks, one coastline. The relief also receives terrain shading.
+const shelf=[[-90,19,64,89],[-51,20,82,102],[-26,32,116,123],[-12,57,151,138],[-4,117,186,155],[0,186,207,176],
+ [0,232,202,133],[7,229,199,134],[13,185,185,102],[60,139,166,85],[90,105,145,79],
+ [142,101,134,90],[167,139,139,105],[185,152,139,115],[205,189,177,150],[217,240,231,205],[285,255,250,232]];
+function wash(map,texture){
+ const W=1200,p=map.createImageData(W,W),m=texture.createImageData(W,W);
+ const shadow=new Float32Array(field.length);
+ for(let j=0;j<=120;j++)for(let i=0;i<=120;i++){
+   const h=land[j*121+i];
+   let amount=0;
+   for(let d=10;d<185;d+=13){
+     const obstacle=ground(i*10-.86*d,j*10+.52*d);
+     amount=Math.max(amount,smooth((obstacle-h-.73*d)/(12+.17*d)))
+   }
+   shadow[j*121+i]=amount
+ }
+ for(let j=0,index=0;j<W;j++)for(let i=0;i<W;i++,index+=4){
+   const x=i+.5,y=W-j-.5,z=sample(x,y),water=z<0;
+   const dust=seed(i,j)-.5, speck=noise(x*.22,y*.21)-.5;
+   const pigment=noise(x*.031,y*.032)-.5;
+   const phase=water?z+6*pigment+1.3*speck:z+12*pigment+2.2*speck;
+   let t=water?1:7;
+   while(t<(water?5:shelf.length-1)&&shelf[t][0]<phase)t++;
+   const a=shelf[t-1],b=shelf[t],blend=limit((phase-a[0])/(b[0]-a[0]));
+   const r=(a[1]+(b[1]-a[1])*blend),g=(a[2]+(b[2]-a[2])*blend),blue=(a[3]+(b[3]-a[3])*blend);
+   let light=1,grain=13*dust+10*speck;
+   if(!water){
+     const dx=(sample(x+7,y)-sample(x-7,y))/14,dy=(sample(x,y+7)-sample(x,y-7))/14;
+     const nl=(.65*dx-.43*dy+.632)/Math.sqrt(1+dx*dx+dy*dy);
+     light=.71+.52*nl-.22*sample(x,y,shadow);
+     grain+=9*pigment
+   }else{
+     const w=noise(x*.031,y*.4)-.5;
+     grain+=16*w+22*sq(Math.max(0,pigment));
+     light-=.22*sample(x,y,shadow)
+   }
+   const print=.69+light*.29;
+   p.data[index]=r*print*.76+54+grain;
+   p.data[index+1]=g*print*.76+51+grain;
+   p.data[index+2]=blue*print*.69+50+grain;
+   m.data[index]=r*light+grain*.72;
+   m.data[index+1]=g*light+grain*.69;
+   m.data[index+2]=blue*(light*.7+.31)+grain*.62;
+   p.data[index+3]=m.data[index+3]=255
+ }
+ map.putImageData(p,0,0);texture.putImageData(m,0,0)
+}
+function stroke(c,points,w,color,dash=[]){
+ c.beginPath();c.moveTo(...points[0]);
+ for(let i=1;i<points.length;i++)c.lineTo(...points[i]);
+ c.strokeStyle=color;c.lineWidth=w;c.setLineDash(dash);c.stroke();c.setLineDash([])
+}
+function poly(c,points,color,border='',w=1){
+ c.beginPath();c.moveTo(...points[0]);
+ for(let i=1;i<points.length;i++)c.lineTo(...points[i]);
+ c.closePath();c.fillStyle=color;c.fill();
+ if(border){c.strokeStyle=border;c.lineWidth=w;c.stroke()}
+}
+function oval(c,x,y,a,b,color,line='',w=1){
+ c.beginPath();c.ellipse(x,y,a,b,0,0,tau);c.fillStyle=color;c.fill();
+ if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke()}
+}
+function contour(c,height,w,color){
+ c.beginPath();c.strokeStyle=color;c.lineWidth=w;
+ function segment(a,b,d){
+   const coords=[];
+   function hit(i,j){
+     if((field[i]<height)===(field[j]<height))return;
+     const k=(height-field[i])/(field[j]-field[i]);
+     coords.push(10*((i%121)*(1-k)+(j%121)*k),10*(Math.floor(i/121)*(1-k)+Math.floor(j/121)*k))
+   }
+   hit(a,b);hit(b,d);hit(d,a);
+   if(coords.length===4){c.moveTo(coords[0],coords[1]);c.lineTo(coords[2],coords[3])}
+ }
+ for(let j=0;j<120;j++)for(let i=0;i<120;i++){
+   const a=j*121+i;
+   segment(a,a+1,a+121);segment(a+1,a+122,a+121)
+ }
+ c.stroke()
+}
+function country(c,printed){
+ c.save();c.translate(0,1200);c.scale(1,-1);c.lineCap=c.lineJoin='round';
+ if(printed){
+   for(const z of [-42,-31,-18,-9,-5])contour(c,z,1.12,'#f4e5be67');
+   for(let z=14;z<270;z+=16)contour(c,z,z%64===14?1.45:.94,'#79592f63');
+   contour(c,0,10,'#fff0bdc9');contour(c,0,3.1,'#173f44')
+ }else{
+   contour(c,-6,1.65,'#e0f5e1b3');contour(c,-2,2.6,'#f5f5d8c9');contour(c,0,2,'#6b856cb5')
+ }
+ for(let i=0;i<1250;i++){
+   const x=1200*seed(i,1),y=1200*seed(i,89),D=sample(x,y);
+   if(D>-7)continue;
+   const length=4+13*seed(i,33);
+   if(printed&&i%4===1){
+     c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+length*.25,y-3,x+length*.5,y);
+     c.quadraticCurveTo(x+length*.75,y-3,x+length,y);c.strokeStyle='#fbe9ba82';c.lineWidth=1.32;c.stroke()
+   }else stroke(c,[[x,y],[x+length,y+1]],.75+seed(i,29)*1.4,printed?'#f8eabd6f':'#bde4ce70')
+ }
+ for(const [index,[x,y,width,depth,angle]] of crops.entries()){
+   c.save();c.translate(x,y);c.rotate(angle);
+   const a=width*.5,b=depth*.5,polygon=[[-a,-b],[a*.93,-b*.87],[a,b*.76],[-a*.92,b]];
+   poly(c,polygon,index%3===0?'#d7aa59cf':index%3===1?'#bcc05ae6':'#e5bf65cb','#716d36b3',printed?2.1:1.22);
+   c.clip();
+   for(let j=-a-b;j<a+b;j+=printed?7:5)stroke(c,[[j,-b],[j-13,b]],printed?2:2.8,'#fdf0a58b');
+   stroke(c,[[-a,-b],[a*.93,-b*.87],[a,b*.76]],3,'#736b2d73');
+   c.restore()
+ }
+ for(const river of streams){
+   stroke(c,river,printed?10:8,printed?'#f4dda5':'#547853');
+   stroke(c,river,printed?6:5.4,printed?'#427e83':'#489b94');
+   stroke(c,river,1.5,'#c9ece0a6')
+ }
+ for(const [x,y,k] of [[494,806,1],[335,741,.79]]){
+   oval(c,x,y,18*k,11*k,'#548f93','#d1daaa',2);
+   oval(c,x-6,y,11*k,7*k,'#71a6a3')
+ }
+ for(const route of tracks){
+   stroke(c,route,printed?11:10,printed?'#8f683f':'#7f6f47ac');
+   stroke(c,route,printed?7:6.8,printed?'#fff3c9':'#dfb979');
+   if(printed)stroke(c,route,1.55,'#a85934',[6,8])
+ }
+ if(printed){
+   for(const [x,y,z,t] of rocks){
+     if(sample(x,y)>0)continue;
+     oval(c,x,y,z*.7,z*.48,'#9ea780','#385e5a',1.2)
+   }
+   for(const [x,y,h,t] of pines){
+     const w=h*.245;
+     if(t<.4)oval(c,x,y,w*1.07,w*.81,'#718a4b','#405f39',1.1);
+     else{
+       poly(c,[[x-w,y-4],[x,y+w*1.26],[x+w,y-4]],'#547447','#304f35',1.1);
+       stroke(c,[[x,y-7],[x,y+4]],1.17,'#284633')
+     }
+   }
+ }else{
+   // A painted occlusion pass anchors every tree and building to the ground.
+   c.save();c.rotate(0);
+   // Warm piers and a cool reflection break up the bay beneath the arches.
+   for(let i=0;i<7;i++){
+     const u=i/7,v=(i+1)/7;
+     const a=[506+356*u,312-10*u],b=[506+356*v,312-10*v];
+     if(i>0&&i<6){
+       poly(c,[[a[0]+19,a[1]-10],[b[0]+19,b[1]-10],[b[0]+57,b[1]-46],[a[0]+57,a[1]-46]],'#1337436b');
+       stroke(c,[[a[0]+12,a[1]+1],[b[0]+13,b[1]-3]],10,'#a66b3777')
+     }
+     oval(c,a[0],a[1],14,10,'#3353465d','#f6eeab77',2);
+     stroke(c,[a,[a[0]+46,a[1]-29]],12,'#182a4260')
+   }
+   for(const [a,b] of landing)stroke(c,[[a[0]+4,a[1]-5],[b[0]+6,b[1]-6]],12,'#172f354f');
+   for(const [x,y,d,s] of launches){
+     oval(c,x+3,y-2,32*s,9*s,'#0e3a4488');
+     poly(c,[[x,y],[x-20*s,y],[x+22*s,y-18*s]],'#e5eac255')
+   }
+   for(const [x,y,h] of pines){
+     c.save();c.translate(x,y);c.rotate(-.54);
+     oval(c,h*.48,0,h*.77,h*.27,'#1738314d');
+     oval(c,h*.1,0,h*.45,h*.3,'#15362d4d');c.restore()
+   }
+   for(const [x,y,h] of homes){
+     poly(c,[[x-h,y-h],[x+2*h,y-2*h],[x+2.6*h,y+.5*h],[x,y+h]],'#30362459')
+   }
+   for(const [x,y,t,k] of monuments){
+     c.save();c.translate(x,y);c.rotate(-.54);
+     oval(c,34*k,0,61*k,17*k,'#39352265');c.restore()
+   }
+   c.restore()
+ }
+ c.restore()
+}
+
+function engrave(c){
+ const ink='#413c29',white='#fff2cd',shadow='#cdb77d',red='#b74524',indigo='#225761';
+ const line=(points,w=1.8,color=ink)=>stroke(c,points,w,color);
+ const paint=(points,color,w=1.9)=>poly(c,points,color,ink,w);
+ const box=(x,y,w,h,color,border=ink,lineWidth=1.6)=>{
+   c.fillStyle=color;c.fillRect(x,y,w,h);
+   if(border){c.strokeStyle=border;c.lineWidth=lineWidth;c.strokeRect(x,y,w,h)}
+ };
+ c.save();c.translate(0,1200);c.scale(1,-1);c.lineCap=c.lineJoin='round';
+ line(bridge,16,'#293a32');line(bridge,11,'#dec799');stroke(c,bridge,8,'#fbe9b7',[2,10]);
+ for(let i=0;i<=6;i++){const u=i/6;oval(c,506+u*356,312-u*10,6,11,'#c78846',ink,1.55)}
+ for(const dock of landing){line(dock,12,ink);line(dock,8,'#b4864c');stroke(c,dock,7,white,[.8,9]);for(const p of dock)oval(c,p[0],p[1],5,7,shadow,ink,2)}
+ for(const [x,y,k,turn,choice] of homes){
+   c.save();c.translate(x,y);c.rotate(turn*tau*.25+.15);
+   box(-k,-.72*k,2*k,1.44*k,choice>.7?indigo:red);
+   line([[-k,0],[k,0]],1.7,white);
+   c.restore()
+ }
+ for(const [x,y,s,k] of launches){
+   c.save();c.translate(x,y);c.scale(s*k,k);
+   line([[-32,-8],[20,-8]],2.65,'#e9deacb0');
+   paint([[-27,2],[26,2],[18,-5],[-16,-5]],'#975136');
+   line([[0,0],[0,41]]);
+   paint([[0,39],[-20,9],[0,6]],white,1.5);paint([[4,33],[21,7],[4,7]],'#de9636',1.5);
+   line([[0,41],[12,39]],3,red);
+   c.restore()
+ }
+ for(const [x,y,kind,s] of monuments){
+   c.save();c.translate(x,y);c.scale(s*1.15,s*1.15);
+   oval(c,1,-3,30,9,'#795b344f');
+   if(kind==='peak'){
+     line([[0,0],[0,44]],3);paint([[0,43],[28,36],[0,28]],red,1.6);
+     paint([[-25,0],[-11,18],[1,6],[11,15],[26,0]],shadow)
+   }else if(kind==='watch'){
+     box(-20,0,40,40,shadow);
+     box(-23,35,46,15,white);
+     for(const a of [-18,-4,10])box(a,50,8,8,shadow);
+     box(-5,0,10,18,indigo);box(-4,26,8,9,ink)
+   }else if(kind==='bell'||kind==='chapel'){
+     box(-26,0,53,22,white);paint([[-31,20],[-15,33],[14,33],[32,20]],red);
+     box(-12,0,24,55,white);box(-15,54,30,5,shadow);
+     paint([[-15,59],[0,85],[15,59]],indigo);line([[0,84],[0,96]]);
+     paint([[0,95],[17,91],[0,86]],red,1.1);
+     if(kind==='bell'){oval(c,0,43,8,8,'#ecbe4e',ink,2);line([[0,47],[0,43],[4,41]],1.5)}
+     else{box(-4,34,8,14,indigo);oval(c,0,48,4,4,indigo)}
+     for(const u of [-21,21])box(u-2,6,4,9,indigo);
+     box(-4,0,8,16,indigo);line([[-17,27],[-13,30]],.96,white)
+   }else if(kind==='beacon'){
+     paint([[-19,0],[-10,56],[10,56],[19,0]],white);
+     paint([[-16,14],[-14,27],[14,27],[16,14]],red,1);
+     box(-16,53,32,6,indigo);box(-10,59,20,13,'#edbd51');
+     for(const u of [-6,0,6])line([[u,60],[u,71]],1.23);
+     paint([[-15,72],[0,83],[15,72]],red);box(-5,0,10,11,indigo);
+     for(const s of [-1,1])line([[s*16,65],[s*30,67]],1.8,white)
+   }else if(kind==='mill'){
+     paint([[-21,0],[-14,39],[14,39],[21,0]],white);
+     paint([[-19,39],[0,52],[19,39]],red);box(-6,0,11,13,ink);
+     c.translate(0,42);c.rotate(.52);
+     for(let i=0;i<4;i++){
+       c.rotate(tau/4);line([[0,0],[37,0]],3);paint([[13,0],[38,0],[36,8],[13,4]],shadow,1.45)
+     }
+     oval(c,0,0,5,5,red,ink,2)
+   }else{
+     box(-11,0,22,30,shadow);box(-14,30,28,13,white);
+     paint([[-21,43],[0,61],[21,43]],indigo);
+     for(const u of [-8,0,8])box(u-2,33,4,6,indigo);
+     line([[0,60],[0,74]]);paint([[0,74],[17,70],[0,65]],red)
+   }
+   c.restore()
+ }
+ c.restore();
+ // A compass and engraved border, with no coordinate ticks.
+ c.save();c.translate(126,141);
+ for(let i=0;i<16;i++){
+   c.rotate(tau/16);const large=i%4===3;
+   line([[0,-53],[0,large?-81:-63]],large?2.8:1.4,white)
+ }
+ oval(c,0,0,49,49,'#e7ca8399',white,2.3);
+ for(let i=0;i<8;i++){
+   c.rotate(tau/8);const r=i%2===1?71:40;
+   paint([[0,-r],[0,0],[-10,-10]],i%2?white:'#f1c271',1.1);
+   paint([[0,-r],[10,-10],[0,0]],i===7?red:indigo,1.1)
+ }
+ oval(c,0,0,8,8,'#e8b54d',ink,1.8);
+ c.font='bold 31px Georgia,serif';c.fillStyle=white;c.textAlign='center';c.fillText('N',0,-89);
+ c.restore();
+ c.strokeStyle='#fff5ceba';c.lineWidth=2;c.strokeRect(10,10,1180,1180);
+ c.strokeStyle='#26463b8a';c.strokeRect(15,15,1170,1170)
+}
+function cartography(){
+ const map=layer(1200,1200),tex=layer(1200,1200);
+ wash(map,tex);country(map,true);country(tex,false);engrave(map);
+ return {chart:map.canvas,skin:tex.getImageData(0,0,1200,1200).data}
+}
+
+// A small CPU triangle rasterizer. Smoothly painted ground, faceted paper
+// models and a cut edge share a depth buffer. Nothing changes until a turn.
+function relief(skin,angle,W=1344){
+ const H=W*.75, image=new ImageData(W,H),out=image.data;
+ const depth=new Float32Array(W*H);depth.fill(Infinity);
+ const view=camera(angle);
+ function vertex(x,y,z){
+   const [u,v,w]=view(x,y,z);
+   return [u*W,v*H,w,x,y]
+ }
+ const pigments=new Map();
+ function dye(hex,amount=1){
+   if(!pigments.has(hex)){
+     const rgb=parseInt(hex.replace('#',''),16);
+     pigments.set(hex,[rgb>>16,(rgb>>8)&255,rgb&255])
+   }
+   const [a,b,c]=pigments.get(hex);return [a*amount,b*amount,c*(.24+.76*amount)]
+ }
+ const ivory='f2dca3',brick='bb4624',dark='283b34',metal='1d555b',gold='e9a236';
+ function triangle(a,b,c,color){
+   const minX=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),maxX=Math.min(W,Math.ceil(Math.max(a[0],b[0],c[0])));
+   const minY=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),maxY=Math.min(H,Math.ceil(Math.max(a[1],b[1],c[1])));
+   const bx=b[0]-a[0],by=b[1]-a[1],cx=c[0]-a[0],cy=c[1]-a[1],area=bx*cy-by*cx;
+   if(Math.abs(area)<.00001)return;
+   const ux=cy/area,uy=-cx/area,vx=-by/area,vy=bx/area;
+   for(let y=minY;y<maxY;y++){
+     let u=(minX+.5-a[0])*ux+(y+.5-a[1])*uy;
+     let v=(minX+.5-a[0])*vx+(y+.5-a[1])*vy;
+     for(let x=minX;x<maxX;x++,u+=ux,v+=vx){
+       const r=1-u-v;
+       if(r< -1e-7||u< -1e-7||v< -1e-7)continue;
+       const d=a[2]*r+b[2]*u+c[2]*v,i=y*W+x;
+       if(depth[i]<d)continue;
+       depth[i]=d;
+       if(color){
+         out[4*i]=color[0];out[4*i+1]=color[1];out[4*i+2]=color[2]
+       }else{
+         const px=limit(Math.floor(a[3]*r+b[3]*u+c[3]*v),0,1199);
+         const py=limit(Math.floor(1200-a[4]*r-b[4]*u-c[4]*v),0,1199);
+         const q=(py*1200+px)*4;
+         out[4*i]=skin[q];out[4*i+1]=skin[q+1];out[4*i+2]=skin[q+2]
+       }
+     }
+   }
+ }
+ const quad=(a,b,c,d,paint)=>{triangle(a,b,c,paint);triangle(a,c,d,paint)};
+ function face(points,color,amount=1){
+   const p=points.map(v=>vertex(...v));
+   const f=dye(color,amount);
+   for(let i=2;i<p.length;i++)triangle(p[0],p[i-1],p[i],f)
+ }
+ function string(a,b,w,hex){
+   const p=vertex(...a),q=vertex(...b),x=p[0]-q[0],y=p[1]-q[1];
+   const t=W/1344*w*.5/(Math.hypot(x,y)||1),dx=t*y,dy=-t*x;
+   const end=(v,s)=>[v[0]+dx*s,v[1]+dy*s,v[2]-.34];
+   quad(end(p,-1),end(p,1),end(q,1),end(q,-1),dye(hex))
+ }
+ function block(x,y,z,w,l,h,hex){
+   const points=[[-w,-l],[w,-l],[w,l],[-w,l]];
+   const base=points.map(([a,b])=>vertex(x+a*.5,y+b*.5,z));
+   const top=points.map(([a,b])=>vertex(x+a*.5,y+b*.5,z+h));
+   for(let i=0;i<4;i++){
+     const j=(i+1)%4;
+     quad(base[i],base[j],top[j],top[i],dye(hex,[.78,.60,.93,1.06][i]))
+   }
+   quad(...top,dye(hex,1.14))
+ }
+ function cone(x,y,z,r,q,h,hex,n=8,offset=0){
+   const bottom=[],top=[];
+   for(let i=0;i<n;i++){
+     const a=offset+i*tau/n,u=Math.cos(a),v=Math.sin(a);
+     bottom.push(vertex(x+u*r,y+v*r,z));top.push(vertex(x+u*q,y+v*q,z+h))
+   }
+   const tilt=Math.atan2(r-q,h);
+   for(let i=0;i<n;i++){
+     const j=(i+1)%n,t=offset+(i+.5)*tau/n;
+     const sun=(.5*Math.sin(t)-.78*Math.cos(t))*Math.cos(tilt)+.7*Math.sin(tilt);
+     quad(bottom[i],bottom[j],top[j],top[i],dye(hex,.82+.37*sun))
+   }
+   if(q>0)for(let i=2;i<n;i++)triangle(top[0],top[i-1],top[i],dye(hex,1.11))
+ }
+ // Soft cast shadow on the backing paper.
+ for(let y=0,k=0;y<H;y++)for(let x=0;x<W;x++,k+=4){
+   const u=x/W-.52,v=y/H-.597;
+   const d=Math.abs(u)/.45+Math.abs(v)/.309;
+   const a=.24*Math.exp(-sq(Math.max(0,d-.97)*5.3))+.11*Math.exp(-sq(Math.max(0,d-.95)*14));
+   const g=6*(seed(x,y)-.5);
+   out[k]=239-a*177+g;out[k+1]=231-a*179+g;out[k+2]=205-a*147+g;out[k+3]=255
+ }
+ // The box rim and the cut water column.
+ for(const [bottom,h,width,hex] of [[-113,7,1206,'6a331f'],[-106,12,1211,'874629'],[-94,5,1215,'cf9144'],[-89,4,1208,'e6b975'],[-85,12,1201,'583e2d'],[-73,24,1200,'174455'],[-49,28,1200,'1a5b69'],[-21,15,1200,'236d76'],[-6,5,1200,'438682'],[-1,.75,1200,'76aaa0']]){
+   block(600,600,bottom,width,width,h,hex)
+ }
+ for(let k=1;k<55;k++){
+   const x=1200*k/55;
+   const low=-103+2*seed(k,73);
+   for(const edge of [[x,-5.6],[-5.6,x],[1205.6,x],[x,1205.6]]){
+     string([...edge,low],[...edge,-95],.86,'cd9053')
+   }
+ }
+ const grid=Array.from(land,(h,i)=>vertex(10*(i%121),10*Math.floor(i/121),h));
+ for(let j=0;j<120;j++)for(let i=0;i<120;i++){
+   const k=j*121+i;
+   triangle(grid[k],grid[k+1],grid[k+121]);
+   triangle(grid[k+122],grid[k+121],grid[k+1])
+ }
+ for(const [x,y,r,t] of rocks){
+   const z=ground(x,y);
+   cone(x,y,z-r*.76,r,r*.45,r*1.35,z>155?(t>.56?'c6b89d':'8f8571'):'bd9f76',5,t*3)
+ }
+ for(const [x,y,h,r] of pines){
+   const z=ground(x,y);
+   cone(x,y,z-4,2,1.3,h*.53,'7b512c',4);
+   if(r<.37){
+     const col=r<.062?'e18c31':r<.15?'bcbd60':'7a9d47';
+     cone(x,y,z+h*.18,h*.14,h*.35,h*.38,col,6,r*5);
+     cone(x,y,z+h*.56,h*.35,h*.13,h*.32,col,6,r*5)
+   }else{
+     cone(x,y,z+h*.13,h*.32,0,h*.72,r<.69?'376d4d':'225d4a',5,r*7);
+     cone(x,y,z+h*.44,h*.239,0,h*.62,r<.69?'4b8250':'2e7555',5,r*7)
+   }
+ }
+ for(const [a,b] of landing){
+   const z=Math.max(5,ground(...a)+1);
+   const x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y);
+   const pt=(u,t,k)=>[a[0]+u*x-y*t/l,a[1]+u*y+x*t/l,k];
+   for(let j=0;j<12;j++){
+     const u=j/12,v=(j+.96)/12;
+     face([pt(u,-6,z),pt(v,-6,z),pt(v,6,z),pt(u,6,z)],j%2?'bd8a46':'d7984b');
+     if(j%4===0||j===11)for(const side of [-5,5]){
+       const [e,n]=pt(u,side,0);
+       cone(e,n,-2,1.7,1.7,z+5,'623d29',5)
+     }
+   }
+   for(const side of [-5,5])string(pt(0,side,z-2),pt(1,side,z-2),2,'875528')
+ }
+
+ // A seven-span promenade over the bay.
+ const wa=ground(...bridge[0]),wb=ground(...bridge[1]);
+ const span=(t,offset,rise)=>[506+356*t,312-10*t+offset,wa*(1-t)+wb*t+16*Math.sin(t*Math.PI)+rise];
+ for(let i=0;i<7;i++){
+   const u=i/7,v=(i+1)/7;
+   face([span(u,-10,1),span(u,10,1),span(v,10,1),span(v,-10,1)],'d3ac69');
+   for(const s of [-9,9]){
+     for(let j=0;j<10;j++){
+       const a=j*Math.PI/10,b=(j+1)*Math.PI/10;
+       const t=u+(1-Math.cos(a))/14,q=u+(1-Math.cos(b))/14;
+       const ka=-31+21*Math.sin(a),kb=-31+21*Math.sin(b);
+       face([span(t,s,ka),span(q,s,kb),span(q,s,2),span(t,s,2)],s<0?'b2683a':'d89146');
+       face([span(t,s,ka),span(q,s,kb),span(q,s,kb+3),span(t,s,ka+3)],'f4d497');
+       if(s<0)face([span(t,-9,ka),span(t,9,ka),span(q,9,kb),span(q,-9,kb)],'613e2a')
+     }
+     string(span(u,s,5),span(v,s,5),2,'734025');
+     string(span(u,s,6.2),span(v,s,6.2),1.6,'fdc75e')
+   }
+ }
+ for(let i=0;i<=7;i++){
+   const [x,y,z]=span(i/7,0,0);
+   block(x,y,-2,12,21,z-11,'ad814b');block(x,y,z-18,15,25,5,'dbb377');
+   block(x,y,-2,17,24,7,'9e6943');
+   for(let j=9;j<z-23;j+=9)block(x,y,j,12.5,21.4,1.2,'7c5f40')
+   for(const side of [-10,10])block(x,y+side,z-3,5,5,12,ivory)
+ }
+ function flag(x,y,z,s,color=brick){
+   string([x,y,z],[x,y,z+22*s],1.4*s,dark);
+   face([[x,y,z+22*s],[x+22*s,y-5*s,z+17*s],[x,y,z+12*s]],color);
+   cone(x,y,z+21*s,s,0,4*s,gold,6)
+ }
+ function cabin(x,y,z,w,d,h,turn,roof){
+   const point=(a,b,j)=>[x+(turn?b:a),y+(turn?a:b),z+j];
+   const base=[-1,1];
+   block(x,y,z-h,turn?d:w,turn?w:d,h*2,ivory);
+   for(const side of base){
+     const b=d*.5*side;
+     face([point(-w*.58,b*1.22,h-.5),point(-w*.58,0,h+d*.58),point(w*.58,0,h+d*.58),point(w*.58,b*1.22,h-.5)],roof,side>0?.86:1.19);
+     face([point(side*w*.5,-d*.5,h),point(side*w*.5,d*.5,h),point(side*w*.5,0,h+d*.59)],ivory,side>0?.65:.96);
+     for(let j=0;j<3;j++){
+       const a=(j-1)*w*.29;
+       face([point(a-w*.06,b*1.03,h*(j===1?0:.44)),point(a+w*.06,b*1.03,h*(j===1?0:.44)),
+             point(a+w*.06,b*1.03,h*.79),point(a-w*.06,b*1.03,h*.79)],j===1?'67402b':metal)
+     }
+     const a=w*.508*side;
+     face([point(a,-d*.09,h*.5),point(a,d*.09,h*.5),point(a,d*.09,h*.8),point(a,-d*.09,h*.8)],metal)
+   }
+   string(point(-w*.58,0,h+d*.59),point(w*.58,0,h+d*.59),1.34,'e8b65b');
+   const chimney=point(w*.28,d*.19,h+.09*d);
+   block(...chimney,3.8,3.8,d*.59,'b48963')
+ }
+ for(const [x,y,r,turn,t] of homes)cabin(x,y,ground(x,y)+1,r*2.1,r*1.52,r*1.48,turn,t<.3?'344f5a':t>.72?'d86a2b':brick);
+ function clock(x,y,z,s){
+   for(let k=0;k<4;k++){
+     const t=k*tau/4,c=Math.cos(t),a=Math.sin(t);
+     const point=(u,v,w)=>[x+s*(c*w-a*u),y+s*(a*w+c*u),z+s*v];
+     for(let j=0;j<16;j++){
+       const aa=j*tau/16,bb=(j+1)*tau/16;
+       const dial=(q,r,d)=>point(r*Math.cos(q),r*Math.sin(q),d);
+       face([point(0,0,14.15),dial(aa,10.45,14.15),dial(bb,10.45,14.15)],metal);
+       face([point(0,0,14.6),dial(aa,8.9,14.6),dial(bb,8.9,14.6)],'ffc74d')
+     }
+     string(point(0,0,15.2),point(0,6.2,15.2),1.5,dark);
+     string(point(0,0,15.2),point(4,-2,15.2),1.7,dark)
+   }
+ }
+ for(const [x,y,t,s] of monuments){
+   const z=ground(x,y);
+   const tower=(h,r,q,l,color,n=10,turn=0)=>cone(x,y,z+h*s,r*s,q*s,l*s,color,n,turn);
+   if(t==='peak'){
+     tower(-4,12,6,17,'95856f',6);
+     flag(x,y,z+10,1.8)
+   }else if(t==='watch'){
+     tower(-13,30,22,73,'ce9f64',8);
+     tower(54,30,30,11,'edd598',8);
+     for(let k=0;k<8;k++){
+       const a=k*tau/8;
+       block(x+21*s*Math.cos(a),y+21*s*Math.sin(a),z+65*s,8*s,8*s,10*s,ivory)
+     }
+   }else if(t==='bell'||t==='chapel'){
+     cabin(x+12*s,y+14*s,z,66*s,38*s,29*s,0,brick);
+     block(x,y,z-11,28*s,28*s,11+75*s,'f3dca1');
+     for(const [base,side,hex] of [[3,34,'9e794e'],[34,30,'ca9b5a'],[71,31,'a6744d'],[75,36,ivory]]){
+       block(x,y,z+s*base,s*side,s*side,4*s,hex)
+     }
+     if(t==='bell')clock(x,y,z+56*s,s);
+     tower(79,25,14,12,metal,4,Math.PI/4);
+     tower(91,14,8,11,'337470',8);
+     tower(102,8,1,27,metal,8);
+     tower(127,3,0,6,gold,6);
+     flag(x,y,z+129*s,s*1.18)
+   }else if(t==='beacon'){
+     tower(-9,22,20,17,'987854');
+     for(let k=0;k<5;k++)tower(8+k*13,19-1.7*k,17.3-1.7*k,13,k%2?brick:'fff2c6');
+     tower(73,15,16,6,metal);tower(79,10,10,13,'ffe38e');
+     for(let k=0;k<8;k++){
+       const a=k*tau/8,p=x+10*s*Math.cos(a),q=y+10*s*Math.sin(a);
+       string([p,q,z+79*s],[p,q,z+92*s],1.25,metal)
+     }
+     tower(92,16,1,11,brick);tower(102,3,1,7,metal)
+   }else if(t==='mill'){
+     tower(-8,24,16,50,'ecd196');tower(42,21,3,18,brick);
+     const xform=(u,v)=>[x+s*u*.86,y-s*(23+u*.41),z+49*s+s*v];
+     for(let j=0;j<4;j++){
+       const a=.58+j*tau/4;
+       const end=(r,h)=>xform(r*Math.cos(a)+h*Math.sin(a),r*Math.sin(a)-h*Math.cos(a));
+       face([end(15,0),end(50,0),end(50,9),end(15,5)],'f9e3b2');
+       string(end(0,0),end(52,0),2,'633928');
+       string(end(50,9),end(15,5),1.4,'a57736');
+       for(let k=18;k<=48;k+=6)string(end(k,0),end(k,5+(k-15)*.12),1,'ae7e49')
+     }
+   }else{
+     tower(-12,21,15,65,'d49c5f',6);tower(53,22,22,14,ivory,6);
+     tower(67,26,1,26,metal,6);flag(x,y,z+92*s,s)
+   }
+ }
+ for(const [x,y,d,s] of launches){
+   const p=(u,v,z)=>[x+u*s*d,y+v*s,z*s];
+   for(const side of [-1,1]){
+     face([p(-24,side*4,0),p(20,side*4,0),p(30,0,8),p(-29,side*7,7)],'763721');
+     string(p(-29,side*7,7),p(30,0,8),1.6,'ffd163');
+     string(p(-19,side*4,.5),p(-45,side*11,.5),1.7,'cbe5c5')
+   }
+   face([p(0,0,54),p(-25,-2,14),p(0,-3,11)],'fff1bf');
+   face([p(3,0,45),p(25,1,14),p(3,0,11)],'e79836');
+   string(p(0,0,3),p(0,0,56),1.8,dark);flag(...p(0,0,47),.59*s)
+ }
+ return image
+}
+
+// The note is a card only. Survey functions take a position and a sheet.
+// Neither renderer receives a clue or computes a target.
+const $=id=>document.getElementById(id),messages=JSON.parse($('words').textContent);
+const url=new URL(location.href),requested=(url.searchParams.get('lang')||'en').toLowerCase();
+let lang=Object.keys(messages).find(k=>k.toLowerCase()===requested)||'en';
+const text=(key,args={})=>messages[lang][key].replace(/\{(\w+)\}/g,(_,k)=>args[k]);
+const number=(x,n=1)=>x.toLocaleString(lang,{minimumFractionDigits:n,maximumFractionDigits:n,useGrouping:false});
+function write(id,v){const el=$(id);if(el.textContent!==v)el.textContent=v}
+const noteDeck=[[643,377],[292,681],[734,548],[456,233],[325,415],[551,726],[610,460],[388,599],[500,500]];
+let selected=0,angle=45,modelAngle=0,atlas;
+const center=()=>({x:600,y:600,d:1});
+let point=center(),pin=null,started=null,elapsed=null;
+function printNote(){
+ const [e,n]=noteDeck[selected];
+ const blank=$('mode').value!=='stamped';
+ write('serial',String(selected+1).padStart(2,'0')+' / '+String(noteDeck.length).padStart(2,'0'));
+ $('serial').setAttribute('aria-label',text('which',{item:selected+1,count:noteDeck.length}));
+ write('clueE',number(e/10));write('clueN',number(n/10));
+ write('stamp',blank?text('unstamped'):text($('source').value==='I'?'island':'harbor'));
+ $('note').setAttribute('aria-label',text('digits',{east:number(e/10),north:number(n/10)}))
+}
+function reading(sheet,p){
+ // Integers all the way to the displayed tenth, with positive ties rounded up.
+ const tenth=m=>sheet==='I'?Math.floor((401*p.d+m)/(2*p.d)):Math.floor((5*m+3*p.d)/(6*p.d));
+ return [tenth(p.x),tenth(p.y)]
+}
+function readout(){
+ const mode=$('mode').value;
+ if(mode==='player')return reading('I',center());
+ if((mode==='ruler'||mode==='stamped')&&$('ruler').checked)return reading($('survey').value,point);
+ return null
+}
+function instrument(){
+ const mode=$('mode').value,available=mode==='stamped'||mode==='ruler';
+ const active=available&&$('ruler').checked;
+ $('open').hidden=!available;$('survey').hidden=mode!=='stamped';
+ $('survey').disabled=!active;
+ write('toolLabel',text(active?'rulerOn':'ruler'));
+ write('readout',text(mode==='plain'?'plainStatus':mode==='player'?'here':active?'cursor':'sealed'));
+ const observation=readout(),e=observation?number(observation[0]/10):'—',n=observation?number(observation[1]/10):'—';
+ write('east',e);write('north',n);
+ $('digits').setAttribute('aria-label',observation?text('digits',{east:e,north:n}):$('readout').textContent);
+ write('hint',text(mode==='ruler'?'movingHint':mode+'Hint'))
+}
+function placeOverlay(el,u,v,flag=false){
+ el.style.left=u*100+'%';el.style.top=v*100+'%';
+ if(flag){
+   el.style.setProperty('--fx',u>.82?-1:1);el.style.setProperty('--fy',v<.22?-1:1)
+ }
+}
+function position(p,model){
+ const e=p.x/p.d,n=p.y/p.d;
+ if(model)return camera(angle)(e,n,ground(e,n)).slice(0,2);
+ return [e/1200,1-n/1200]
+}
+function overlays(){
+ for(const model of [false,true]){
+   const [home,flag,reticle]=$(model?'modelMarks':'paperMarks').children;
+   placeOverlay(home,...position(center(),model));
+   flag.style.display=pin?'block':'none';
+   if(pin)placeOverlay(flag,...position(pin,model),true);
+   placeOverlay(reticle,...position(point,model))
+ }
+ const same=pin&&point.x*pin.d===pin.x*point.d&&point.y*pin.d===pin.y*point.d;
+ write('report',text(!pin?'pinEmpty':same?'atPin':'moved'));
+ $('pin').querySelector('span').textContent=text(pin?'replace':'place');
+ $('clear').disabled=!pin
+}
+function paint(){
+ if(atlas&&modelAngle!==angle){
+   $('relief').getContext('2d').putImageData(relief(atlas.skin,angle),0,0);modelAngle=angle
+ }
+ overlays();instrument()
+}
+function pointAt(x,y,box){
+ if(!(box.width>0&&box.height>0)||x<box.left||y<box.top||x>box.right||y>box.bottom)return null;
+ const W=Math.round(box.width);
+ if(!W)return null;
+ const px=Math.floor(W*(x-box.left)/box.width+.5),py=Math.floor(W*(box.bottom-y)/box.height+.5);
+ return {x:px*1200,y:py*1200,d:W}
+}
+function nudge(key,step=1){
+ const dx=key==='E'?step:key==='W'?-step:0;
+ const dy=key==='N'?step:key==='S'?-step:0;
+ point={x:limit(point.x+dx*point.d,0,1200*point.d),y:limit(point.y+dy*point.d,0,1200*point.d),d:point.d};
+ overlays();instrument()
+}
+function timerLabel(){
+ write('timer',text(started===null?'start':'cancel'));
+ write('elapsed',text(started!==null?'running':elapsed===null?'ready':'elapsed',{time:number(elapsed/1000,2)}))
+}
+function stopClock(){started=elapsed=null;timerLabel()}
+function record(){
+ pin={...point};
+ if(started!==null){elapsed=performance.now()-started;started=null;timerLabel()}
+ overlays();write('report',text('placed'))
+}
+function localize(){
+ document.documentElement.lang=lang;document.title=text('title');$('language').value=lang;
+ for(const e of document.querySelectorAll('[data-t]'))e.textContent=text(e.dataset.t);
+ for(const e of document.querySelectorAll('[data-label]')){
+   e.setAttribute('aria-label',text(e.dataset.label));
+   if(e.matches('button'))e.title=text(e.dataset.label)
+ }
+ printNote();timerLabel();paint()
+}
+function begin(){
+ point=center();pin=null;
+ $('ruler').checked=false;$('survey').value='I';
+ paint()
+}
+function reset(){
+ stopClock();angle=45;selected=0;
+ $('mode').value='stamped';$('source').value='H';$('editor').open=false;
+ begin();printNote()
+}
+function turn(degrees){angle=(angle+degrees+360)%360;paint()}
+$('ccw').onclick=()=>turn(-90);$('cw').onclick=()=>turn(90);
+$('aim').addEventListener('click',event=>{
+ if(event.detail===0){record();return}
+ const next=pointAt(event.clientX,event.clientY,$('aim').getBoundingClientRect());
+ if(next){point=next;overlays();instrument()}
+});
+$('aim').addEventListener('keydown',event=>{
+ const key=({ArrowLeft:'W',ArrowDown:'S',ArrowUp:'N',ArrowRight:'E'})[event.key];
+ if(!key||event.altKey||event.ctrlKey||event.metaKey)return;
+ event.preventDefault();nudge(key,event.shiftKey?50:1)
+});
+for(const step of document.querySelectorAll('[data-step]'))step.onclick=()=>nudge(step.dataset.step);
+$('pin').onclick=record;$('clear').onclick=()=>{pin=null;overlays()};
+$('timer').onclick=()=>{
+ if(started!==null){stopClock();return}
+ begin();started=performance.now();elapsed=null;timerLabel()
+};
+$('mode').onchange=()=>{
+ $('ruler').checked=false;$('survey').value='I';
+ stopClock();instrument();printNote()
+};
+$('source').onchange=()=>{stopClock();printNote()};
+$('ruler').onchange=instrument;$('survey').onchange=instrument;
+function nextNote(offset){stopClock();selected=(selected+noteDeck.length+offset)%noteDeck.length;printNote()}
+$('prev').onclick=()=>nextNote(-1);$('next').onclick=()=>nextNote(1);
+$('language').onchange=()=>{
+ lang=$('language').value;localize();
+ try{url.searchParams.set('lang',lang);history.replaceState(history.state,'',url)}catch{}
+};
+$('reset').onclick=reset;
+try{
+ atlas=cartography();$('chart').getContext('2d').drawImage(atlas.chart,0,0);
+ paint()
+}catch{
+ atlas=null;$('fallback').hidden=false
+}
+localize();reset();
+
+</script>
+</body>
+</html>

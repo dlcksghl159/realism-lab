@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11272b">
+  <link rel="icon" href="data:,">
+  <title>Kiln Run · Realism Lab</title>
+  <link rel="stylesheet" href="kiln.css">
+<style data-study>
+@font-face { font-family: "Reed Study KR"; src: url(../fonts/reed-kr-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(ko) { font-family: "Reed Study KR", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(ko) { font-family: "Reed Study KR", Georgia, serif !important }
+@font-face { font-family: "Reed Study JP"; src: url(../fonts/reed-jp-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(ja) { font-family: "Reed Study JP", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(ja) { font-family: "Reed Study JP", Georgia, serif !important }
+@font-face { font-family: "Reed Study SC"; src: url(../fonts/reed-sc-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(zh-Hans) { font-family: "Reed Study SC", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(zh-Hans) { font-family: "Reed Study SC", Georgia, serif !important }
+@font-face { font-family: "Reed Study TC"; src: url(../fonts/reed-tc-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(zh-Hant) { font-family: "Reed Study TC", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(zh-Hant) { font-family: "Reed Study TC", Georgia, serif !important }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 44 22" aria-hidden="true">
+        <path d="M1 1h7l6 9-6 10H1l6-10ZM15 1h7l6 9-6 10h-7l6-10ZM29 1h7l6 9-6 10h-7l6-10Z"/>
+      </svg>
+      Realism Lab
+    </div>
+    <label class="picker locale">
+      <span id="localeValue" aria-hidden="true">English</span>
+      <select id="locale" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+        <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+        <option value="es" lang="es">Español</option>
+      </select>
+    </label>
+  </header>
+  <noscript>This offline comparison requires JavaScript.</noscript>
+  <section class="intro">
+    <h1 id="title">Kiln Run</h1>
+    <p id="subtitle"></p>
+  </section>
+  <div class="settings">
+    <label class="pick">
+      <span class="key" id="caseLabel"></span>
+      <span class="picker"><span id="caseValue" aria-hidden="true"></span><select id="lesson" aria-labelledby="caseLabel"></select></span>
+    </label>
+    <label class="pick">
+      <span class="key" id="driveLabel"></span>
+      <span class="picker"><span id="driveValue" aria-hidden="true"></span><select id="drive" aria-labelledby="driveLabel"></select></span>
+    </label>
+    <div class="pick">
+      <span class="key" id="factorLabel"></span>
+      <div class="doses" role="group" aria-labelledby="factorLabel">
+        <button type="button" data-dose="1">×1</button>
+        <button type="button" data-dose="2">×2</button>
+        <button type="button" data-dose="3">×3</button>
+      </div>
+    </div>
+  </div>
+
+  <figure>
+    <div class="view">
+      <div id="badge" role="group">
+        <button type="button" id="zoomA" aria-pressed="false">A</button>
+        <button type="button" id="zoomB" aria-pressed="true">B</button>
+      </div>
+      <canvas id="lane" width="1664" height="688" role="img" aria-describedby="result"></canvas>
+    </div>
+    <div class="ruler" aria-hidden="true"></div>
+    <figcaption class="transport">
+      <div class="actions">
+        <button type="button" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M19 5l-10 7 10 7Z"/></svg></button>
+        <button type="button" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l-8 7 8 7"/></svg></button>
+        <button type="button" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M6 4l14 8-14 8Z"/></svg><span id="playText"></span></button>
+        <button type="button" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg></button>
+      </div>
+      <div class="timeline">
+        <input id="time" type="range" min="0" max="70" step="1" value="70">
+        <span id="timer"></span>
+      </div>
+      <div class="jumps">
+        <button type="button" id="cut"></button>
+        <button type="button" id="age"></button>
+      </div>
+    </figcaption>
+  </figure>
+
+  <div id="choices" role="group">
+    <button type="button" class="variant" id="a" aria-pressed="false">
+      <span class="variantHead"><b>A</b><strong></strong><span class="lifetime"></span></span>
+      <canvas class="band" width="348" height="18" aria-hidden="true"></canvas>
+      <span class="metrics"></span>
+    </button>
+    <button type="button" class="variant" id="b" aria-pressed="true">
+      <span class="variantHead"><b>B</b><strong></strong><span class="lifetime"></span></span>
+      <canvas class="band" width="348" height="18" aria-hidden="true"></canvas>
+      <span class="metrics"></span>
+    </button>
+  </div>
+  <section class="explain">
+    <p id="why"></p>
+    <p id="result"></p>
+    <details>
+      <summary id="how"></summary>
+      <p id="read"></p>
+      <p id="keys"></p>
+    </details>
+  </section>
+  <div id="announce" class="sr" role="status"></div>
+</main>
+<script src="track.js"></script>
+<script src="art.js"></script>
+<script src="words.js"></script>
+<script src="view.js"></script>
+</body>
+</html>

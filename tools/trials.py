@@ -11,6 +11,9 @@ PAGES = {
     "fireflies": "index.html style.css scene.js pond.js ui.js meter.js poster.webp",
     "tray": "index.html",
     "glaze": "index.html",
+    "treads": "index.html kiln.css words.js view.js track.js art.js",
+    "caret": "index.html",
+    "almanac": "index.html",
     "shuttle": "index.html loom.css print.js loom.js meter.js words.js view.js",
     "portraits": "index.html studio.css poses.js construction.js portrait.js viewer.js pilot.webp",
     "line-audio": "index.html",
@@ -28,10 +31,10 @@ def text(name, *args):
 def inventory():
     entries = {k: [v] for k, v in NATIVE.items()}
     for name in PAGES:
-        if name in ("pivots", "shuttle"):
+        if name in ("pivots", "shuttle", "treads"):
             # A flat, quoted object per locale. Fail if the source changes its shape.
             data = dict(re.findall(
-                r"^  '?([\w-]+)'?: \{\n(.*?)^  \},", text(name, "words.js"), re.S | re.M
+                r"^  '?([\w-]+)'?: \{\n(.*?)^  \},?", text(name, "words.js"), re.S | re.M
             ))
             assert len(data) == 9
         else:

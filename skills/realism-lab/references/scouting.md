@@ -28,6 +28,8 @@ When judging the collection itself, hide which method suggested an exercise and 
 
 In [27 further requests](https://github.com/dlcksghl159/realism-lab/tree/main/studies/second-route/), changing the query language won four matches and lost four others. Keep the original description and a working comparison alongside the translation. The AI reader that followed several paths through the guides found tests for 23 requests by the first measure and 20 when a third reader had to agree about the main failure. We did not compare effort or measure a player's outcome.
 
+**Make the easy explanation fail in a different way.** A map pin and its label can be perfectly consistent with each other and wrong together. Find a landmark whose location comes from a different path. A tire animation can leave its last imprint at the right place while skipping 21 of 30 places. Change which part of one tire picks up mud. A label can follow each end of a line while missing its middle. Tilt the line and move the cursor. These three [follow-up tests](https://github.com/dlcksghl159/realism-lab/tree/main/studies/second-route/#ask-what-could-still-go-wrong) use an independent reference, the history between endpoints and an interior point. Try the least expensive one that could change your decision.
+
 ## Get outside the first search
 
 Use a route that can reveal something your first route could not. Record which source can support which claim. A link is a lead until you inspect it.

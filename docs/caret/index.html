@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'">
+<title>Cloud Pass</title>
+<!-- Realism Lab. Original code MIT. Original art and text CC BY 4.0. -->
+<style>
+:root {
+  --paper: #f7f0dc; --ink: #172e33; --muted: #3f5759; --rule: #b9b8a3;
+  --red: #a73422; --gold: #ffcf41; --aqua: #62fff4;
+  font-family: "Candara", "Trebuchet MS", "Malgun Gothic", sans-serif;
+  color: var(--ink); background: var(--paper);
+  background-image: repeating-linear-gradient(0deg,#643b1e04 0 1px,transparent 1px 4px);
+  font-variant-numeric: tabular-nums; line-height: 1.35;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, p, figure, form { margin: 0 }
+body { padding: clamp(min(4vw,.9rem),3vw,3rem); overflow-wrap: anywhere }
+:lang(ko) { word-break: keep-all }
+main { width: min(74rem,100%); margin: auto }
+header, .rim, footer { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between }
+.brand { display: flex; align-items: center; gap: .85rem }
+h1 { font: bold clamp(2.25rem,4.7vw,4.7rem)/1.07 "Cambria", "Georgia", "Yu Mincho", serif; letter-spacing: -.04em }
+.brand svg { flex: none; width: clamp(2.3rem,4.5vw,4.7rem) }
+.select { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; color: var(--muted) }
+select { min-width: 0; font: inherit; background: transparent; padding: .4rem; max-width: 100%;
+  border: 1px solid var(--rule); color: var(--ink); border-radius: .2rem }
+select:focus-visible, input:focus-visible + span { outline: 3px solid #a3311d; outline-offset: 3px }
+.rim { margin: 1.15rem 0; padding-top: .85rem; border-top: 2px solid var(--ink) }
+#lead { font-size: clamp(1.07rem,1.65vw,1.36rem); flex: 1 1 15em; max-width: 36em }
+.slot { display: flex; gap: .2rem; flex-wrap: wrap }
+.slot label { position: relative; cursor: pointer; min-width: 0 }
+input { cursor: pointer; opacity: 0; width: 100%; height: 100%; margin: 0; position: absolute; inset: 0 }
+input + span { display: flex; align-items: center; gap: .6rem; padding: .65rem .95rem;
+  height: 100%; font-weight: bold; border-radius: .15rem }
+label:hover > span { background: #e7dfc6 }
+input:checked + span { background: var(--ink); color: var(--paper) }
+.grid { display: grid; gap: clamp(1.2rem,2.5vw,2.2rem); grid-template-columns: 2.25fr 1fr }
+figure, aside { min-width: 0 }
+.stage { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 696 / 380; background: #d68464 }
+#play { width: 696px; height: 380px; position: absolute; transform-origin: top left; overflow: hidden }
+.print, #overlay { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+#sign {
+  position: absolute; width: 412px; height: 124px; transform-origin: left top;
+  background: repeating-linear-gradient(3deg,#ffffff04 0 1px,transparent 1px 5px), #123b41;
+  border-radius: 9px; box-shadow: inset 0 0 0 4px #102931,inset 0 0 0 7px #deb987,
+    inset 0 0 0 11px #16484a, inset 0 0 0 12px #c59a6e, 0 7px #132a32, 0 13px 4px #10283752;
+}
+#sign::before, #sign::after { content: ""; position: absolute; top: 15px; width: 7px; height: 7px;
+  border-radius: 50%; background: #c59063; box-shadow: inset 1px 1px #ffe6b6,0 1px 1px #090f16 }
+#sign::before { left: 18px } #sign::after { right: 18px }
+#mask { width: 100%; height: 100%; overflow: hidden }
+#mask.cut { width: 184px; border-right: 1px dashed #ffd188 }
+#line { display: flex; width: max-content; position: relative; top: 32px;
+  font: bold 52px/58px Georgia, "Times New Roman", serif; text-align: center; color: #fff4ce }
+#line span { flex: 0 0 76px; height: 58px; width: 76px; box-shadow: inset 0 -2px #fbf0ceaa }
+#cursor { position: relative; flex: 0 0 0; height: 58px }
+#cursor::before { content: ""; position: absolute; top: 0; left: 0; width: 5px; height: 58px;
+  background: var(--gold); box-shadow: 0 0 3px #ffce27 }
+#list { position: absolute; width: 164px; height: 44px; text-align: center; white-space: nowrap;
+  color: var(--ink); font: bold 24px/44px "Yu Mincho","SimSun",serif;
+  box-shadow: inset 0 0 0 2px var(--ink),0 4px 0 #111e2855; border-radius: 4px; background: #fffae7 }
+#list b { background: #fcd359; padding: 0 5px }
+#list small { color: #3a5351; font: 700 13px Georgia; margin-right: 2px }
+#list > span { display: inline-block; width: 48px }
+#steps { padding-top: .6rem; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)) }
+#steps span { padding: .7rem .6rem; line-height: 1.23 }
+#steps span::before { content: attr(data-order); color: var(--red); font: bold 1.15rem Georgia }
+#steps input:checked + span::before { color: var(--gold) }
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; align-items: center; color: var(--muted); margin-top: .85rem }
+.legend span { display: flex; gap: .4rem; align-items: center }
+.legend span::before { content: ""; width: .3rem; height: 1.1rem; margin: .25rem;
+  background: var(--gold); outline: .2rem solid var(--ink) }
+.legend span + span::before { background: repeating-linear-gradient(var(--aqua) 0 4px,var(--ink) 4px 7px) }
+aside { border-top: 3px solid var(--red); padding-top: .85rem }
+#stat, #methodLabel { font-weight: bold; color: var(--muted) }
+#metric { font: normal clamp(3.4rem,6.3vw,5.5rem)/1.06 Cambria,Georgia,serif; letter-spacing: -.045em;
+  color: var(--red); display: flex; align-items: baseline; gap: .5rem; white-space: nowrap }
+#metric small { font-size: .42em; letter-spacing: 0 }
+#metric[data-fit="true"] { color: #205749 }
+#note { margin: .6rem 0 1.3rem; min-height: 2.7em; font-size: 1.1rem }
+#methodLabel { margin-bottom: .55rem }
+#rules { display: grid; gap: 0; grid-template-columns: 1fr }
+#rules label { border-top: 1px solid var(--rule) }
+#rules span { padding: .7rem .55rem; line-height: 1.25 }
+#rules span::before { content: ""; width: .65rem; height: .65rem; border-radius: 50%; flex: none; border: 1px solid currentColor }
+#rules input:checked + span::before { background: var(--gold); border-color: var(--gold) }
+#rules small { font: normal 1rem Cambria, Georgia, serif; white-space: nowrap; margin-left: auto }
+footer { margin-top: 1.35rem; padding-top: .75rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .95rem }
+footer b { font: bold 1.1rem Georgia,serif; letter-spacing: .035em }
+@media(max-width: 54rem) {
+  .grid { grid-template-columns: minmax(0,1fr) }
+  .rim { margin: .8rem 0 }
+  #views { width: 100% }
+  #views label { flex: 1 1 5rem }
+  #views span { justify-content: center; text-align: center; padding-inline: .4rem }
+  #note { min-height: 0; margin: .3rem 0 1rem }
+  #steps { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  #steps span { padding: .5rem }
+  .legend { margin-top: .5rem }
+  #metric { font-size: min(3.25rem,16vw) }
+}
+@media(forced-colors:active) {
+  input:checked + span { border: 2px solid Highlight }
+  #play,.legend span::before { forced-color-adjust: none }
+}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23153239'/%3E%3Cpath d='M16 3L20 12L29 16L20 20L16 29L12 20L3 16L12 12Z' fill='%23ffc569'/%3E%3C/svg%3E">
+<style data-study>
+@font-face { font-family: "Reed Study KR"; src: url(../fonts/reed-kr-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(ko) { font-family: "Reed Study KR", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(ko) { font-family: "Reed Study KR", Georgia, serif !important }
+@font-face { font-family: "Reed Study JP"; src: url(../fonts/reed-jp-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(ja) { font-family: "Reed Study JP", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(ja) { font-family: "Reed Study JP", Georgia, serif !important }
+@font-face { font-family: "Reed Study SC"; src: url(../fonts/reed-sc-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(zh-Hans) { font-family: "Reed Study SC", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(zh-Hans) { font-family: "Reed Study SC", Georgia, serif !important }
+@font-face { font-family: "Reed Study TC"; src: url(../fonts/reed-tc-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(zh-Hant) { font-family: "Reed Study TC", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(zh-Hant) { font-family: "Reed Study TC", Georgia, serif !important }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <path fill="#af3e28" d="M2 3 60 1 63 61 4 63Z"/>
+      <circle cx="40" cy="21" r="10" fill="#ffda7c"/>
+      <path d="M8 46 28 14 52 49M9 51H56M21 40l8-12 7 12" fill="#af3e28" stroke="#fff0ce" stroke-width="3.5"/>
+    </svg>
+    <h1 id="title">Cloud Pass</h1>
+  </div>
+  <label class="select"><span id="languageName">Language</span>
+    <select id="language">
+      <option value="en" lang="en">English</option>
+      <option value="ko" lang="ko">한국어</option>
+      <option value="ja" lang="ja">日本語</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+      <option value="es" lang="es">Español</option>
+      <option value="pt-BR" lang="pt-BR">Português</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="fr" lang="fr">Français</option>
+    </select>
+  </label>
+</header>
+<noscript>At 55°, splitting the projected line evenly misses the cursor inside “shan” by 9.62 CSS px. Project both ends of the insertion cursor after layout. The choice list can still be missing.</noscript>
+<div class="rim"><p id="lead"></p><div class="slot" id="views" role="radiogroup"></div></div>
+<div class="grid">
+<figure>
+  <div class="stage" id="stage" role="img">
+  <div id="play" aria-hidden="true">
+    <svg class="print" viewBox="0 0 696 380" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="dawn" x2="0" y2="1">
+          <stop stop-color="#d66855"/><stop offset=".45" stop-color="#f9b576"/><stop offset="1" stop-color="#ffdea4"/>
+        </linearGradient>
+        <linearGradient id="snow" x2="0" y2="1">
+          <stop stop-color="#fff5d3"/><stop offset="1" stop-color="#efad83"/>
+        </linearGradient>
+        <pattern id="wood" width="5" height="8" patternUnits="userSpaceOnUse">
+          <path d="m0 1 5-1m-4 5 3-1" stroke="#ffe7ae" stroke-width=".65" opacity=".18"/>
+        </pattern>
+        <pattern id="water" width="81" height="12" patternUnits="userSpaceOnUse">
+          <path d="M0 1h18m4 0h2m12 5h41M9 9h34m8 0h1" stroke="#faad76" opacity=".42"/>
+        </pattern>
+        <g id="fir"><path d="M0 0-5 14-2 13-10 23-4 22-14 34-6 33-18 48-7 46-20 59-2 56-3 71H3L2 56 20 59 7 46 18 48 6 33 14 34 4 22 10 23 2 13 5 14Z"/></g>
+        <g id="ridge">
+          <use href="#fir" transform="translate(0 22) scale(.6)"/><use href="#fir" x="18" y="3"/>
+          <use href="#fir" transform="translate(37 14) scale(.82)"/><use href="#fir" transform="translate(52 26) scale(.6)"/>
+          <use href="#fir" transform="translate(67 9) scale(.85)"/><use href="#fir" x="86"/>
+        </g>
+        <g id="village">
+          <path fill="#345254" d="M0 0 6-8H27L32 0V9H0ZM32 2 40-12H62L72 2V11H32Z"/>
+          <path fill="#142f3a" d="M-3 1 5-10H27L35 1H27L24-5H8L5 1ZM29 2 39-14H63L74 2H65L59-8H43L37 2Z"/>
+          <path stroke="#ffce72" stroke-width="3" d="M8 2h5m4 0h4m22 0h5m6 0h3"/>
+        </g>
+      </defs>
+      <path fill="url(#dawn)" d="M0 0H696V380H0Z"/>
+      <circle cx="545" cy="94" r="53" fill="#ffdb8e" opacity=".4"/>
+      <circle cx="545" cy="94" r="47" fill="#fff3bd"/>
+      <g fill="#ffe3ad">
+        <path d="M5 60h47l18-6h21l23-4h43l-8 4h-29l-6 3h38l-8 3-96 3Zm416 16h67l8-4h61l-15 4h-39l7 2h-83Zm150-14 47-3 7-4h71v8Z"/>
+        <path d="M462 112h86l-14 3h-77Zm-408-3h110l-46 5H34Z"/>
+      </g>
+      <g fill="none" stroke="#623c44" stroke-width="1.7" stroke-linecap="round">
+        <path d="M109 80q8 0 10 5 1-6 10-8m7 12q5 0 8 4 1-5 8-6m-57 9q5-1 7 3 1-3 6-4"/>
+      </g>
+      <path fill="#cb7664" d="M0 141 52 93 68 114 78 102 104 128 168 75 215 116 268 92 362 141 424 100 473 141 516 109 563 134 621 100 649 123 696 96V270H0Z"/>
+      <path fill="#a25e60" d="M0 191 110 153 153 114 223 147 295 82 315 88 371 30 395 65 404 60 457 113 464 106 505 148 554 168 619 132 637 142 696 102V267H0Z"/>
+      <path fill="#724d5d" d="M125 168 235 152 316 88 371 30 365 74 348 98 353 114 328 151 397 93 393 126 414 107 451 143 468 126 576 200 696 123V287H0V155Z"/>
+      <path fill="url(#snow)" d="m268 107 27-25 20 6 56-58 24 35 9-5 53 53-44-32-4 9-22-19-7 14-3-24-10 17 1-20-24 34 2-14-37 40 10-24-16 5-5-8Zm326 42 25-17 18 10 59-40-16 24 1-9-33 31-13 2-15-10Z"/>
+      <path fill="#e6a179" d="m370 34 5 26 5 25 8-13 20 18-15-24-1 8Zm-79 53-39 34 37-22 10-10 17 5Z"/>
+      <path fill="#4a5661" d="M0 93 57 135 71 127 136 175 167 163 251 211 290 193 335 205 383 156 441 176 457 165 515 190 580 169 615 181 696 128V268H0Z"/>
+      <path fill="#f7ba84" d="m0 183 178 12-76 3 62 5H0Zm352-1 190 13 106-4-54 6 39 2-160 7-111-11 88-4Zm-22 37 139-6 167 3-125 14Z" opacity=".76"/>
+      <path fill="#345662" d="M0 137 121 200 213 217 341 225 467 209 502 218 563 211 576 202 696 171V265H0Z"/>
+      <path fill="#eeb17b" d="M0 244H696V380H0Z"/>
+      <path fill="#69868a" d="M0 250Q163 267 359 245L696 249V380H0Z"/>
+      <path fill="#ffc477" d="m524 249 50 1-12 3 31 2-36 3 62 5-91 4 40 2-9 3 29 2-110 3 42-6-34-3 45-4-31-2 34-4-20-2 31-5Z"/>
+      <path fill="url(#water)" d="M0 251H696V380H0Z"/>
+      <g fill="#254855">
+        <use href="#ridge" transform="translate(24 164) scale(.83)"/>
+        <use href="#ridge" transform="translate(267 222) scale(.35)"/>
+        <use href="#ridge" transform="translate(615 185) scale(.83)"/>
+        <path d="M0 197 97 223 240 232 370 243 360 248H0ZM449 244 600 232 630 225 696 208V247H478Z"/>
+      </g>
+      <use href="#village" transform="translate(573 230) scale(.75)"/>
+      <use href="#village" transform="translate(89 231) scale(.6)"/>
+      <g stroke="#15393f" fill="none">
+        <path d="M429 302Q567 318 696 229" stroke-width="5"/>
+        <path d="M429 297Q567 313 696 224"/>
+        <path d="M478 305v34m42-37v27m42-36v25m44-44v34m39-57v22" stroke-width="4"/>
+      </g>
+      <path fill="#1a3f49" d="M0 205 95 238 176 268 254 266 326 288 468 315 571 300 696 245V380H0Z"/>
+      <path fill="url(#wood)" d="M0 205 95 238 176 268 254 266 326 288 468 315 571 300 696 245V380H0Z"/>
+      <g fill="#173844">
+        <use href="#ridge" transform="translate(70 210) scale(.92)"/>
+        <use href="#ridge" transform="translate(196 243) scale(.67)"/>
+        <use href="#ridge" transform="translate(611 207) scale(.97)"/>
+      </g>
+      <path fill="#112d37" d="M0 244Q138 275 236 326L340 317 475 350 696 272V380H0Z"/>
+      <g fill="#0d2930">
+        <use href="#ridge" transform="translate(0 189) scale(2.1)"/>
+        <use href="#fir" transform="translate(54 88) scale(3.15)"/>
+        <use href="#fir" transform="translate(15 65) scale(3)"/>
+        <use href="#ridge" transform="translate(207 307) scale(1.2)"/>
+        <use href="#ridge" transform="translate(527 282) scale(1.48)"/>
+        <use href="#fir" transform="translate(681 134) scale(2.95)"/>
+        <path d="M0 279 215 348 418 377 579 341 696 291V380H0Z"/>
+      </g>
+      <g id="cords"></g>
+      <path fill="url(#wood)" d="M0 0H696V380H0Z"/>
+    </svg>
+    <div id="sign"><div id="mask"><div id="line"><span>s</span><span>h</span><i id="cursor"></i><span>a</span><span>n</span></div></div></div>
+    <svg id="overlay" viewBox="0 0 696 380">
+      <path id="under" stroke="#143338" stroke-width="6" fill="none"/>
+      <path id="anchor" stroke="#62fff4" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+      <path id="arrow" fill="#62fff4" stroke="#143338" stroke-width="2"/>
+    </svg>
+    <div id="list" lang="zh-Hans"><span><small>1</small><b>山</b></span><span><small>2</small>杉</span><span><small>3</small>善</span></div>
+  </div>
+  </div>
+  <figcaption>
+    <div id="steps" role="radiogroup" class="slot"></div>
+    <div class="legend"><span id="cursorName"></span><span id="anchorName"></span></div>
+  </figcaption>
+</figure>
+<aside>
+  <div aria-live="polite" aria-atomic="true">
+    <div id="stat"></div><div id="metric"><span id="value"></span><small>px</small></div>
+    <p id="note"></p>
+  </div>
+  <div id="methodLabel"></div><div class="slot" role="radiogroup" id="rules"></div>
+</aside>
+</div>
+<footer><span id="scope"></span><b>REALISM LAB</b></footer>
+</main>
+<script id="words" type="application/json">
+{
+  "en": {
+    "languageName": "Language",
+    "title": "Cloud Pass",
+    "lead": "Keep “shan” unchanged. Do the choices follow the cursor?",
+    "viewTitle": "View",
+    "views": [
+      "Face on",
+      "Turn 55°",
+      "Lower edge"
+    ],
+    "stepTitle": "Moment",
+    "steps": [
+      "Start",
+      "Move sign",
+      "Move cursor",
+      "Scroll text"
+    ],
+    "stat": "Largest coordinate error",
+    "cursorName": "Text cursor",
+    "anchorName": "Proposed position",
+    "ruleTitle": "Place the list",
+    "rules": [
+      "Keep the first position",
+      "Use the end of the text",
+      "Divide the line evenly",
+      "Project the cursor"
+    ],
+    "hints": [
+      "Move the sign. The text stays the same, so the stored position never updates.",
+      "Move the cursor between h and a. The last letter stays put.",
+      "Try 55° and move the cursor. The far letters take up less space.",
+      "Locate both ends of the cursor after scrolling, then project them into the view."
+    ],
+    "edgeTitle": "Try the same position",
+    "edgeNames": [
+      "List below",
+      "List above",
+      "No list",
+      "Clipped field"
+    ],
+    "edgeNotes": [
+      "The list extends 21 px past the bottom of the view.",
+      "All three choices fit above the line.",
+      "No list was drawn. Check which layer is supposed to show it.",
+      "The list fits, but the field clips the cursor."
+    ],
+    "scope": "A simulation in CSS pixels. No real typing or input method is involved.",
+    "description": "A mountain sign with the unfinished spelling “shan”."
+  },
+  "ko": {
+    "languageName": "언어",
+    "title": "구름 고개",
+    "lead": "‘shan’은 그대로 둡니다. 후보 목록이 커서를 따라오나요?",
+    "viewTitle": "시점",
+    "views": [
+      "정면",
+      "55° 회전",
+      "화면 아래쪽"
+    ],
+    "stepTitle": "단계",
+    "steps": [
+      "시작",
+      "표지판 이동",
+      "커서 이동",
+      "글자 스크롤"
+    ],
+    "stat": "가장 큰 좌표 오차",
+    "cursorName": "입력 커서",
+    "anchorName": "전달할 위치",
+    "ruleTitle": "후보 목록 위치 정하기",
+    "rules": [
+      "처음 위치 유지",
+      "문자열 끝 사용",
+      "줄을 같은 폭으로 나누기",
+      "커서 직접 투영"
+    ],
+    "hints": [
+      "표지판을 옮겨 보세요. 글자는 그대로라 저장한 위치가 바뀌지 않습니다.",
+      "커서를 h와 a 사이로 옮겨도 마지막 글자는 제자리에 남습니다.",
+      "55°로 돌린 뒤 커서를 옮겨 보세요. 멀리 있는 글자일수록 폭이 좁아집니다.",
+      "스크롤 후 커서의 위아래 끝점을 구해 화면에 투영합니다."
+    ],
+    "edgeTitle": "같은 위치에서 비교",
+    "edgeNames": [
+      "목록을 아래에 표시",
+      "목록을 위에 표시",
+      "목록 생략",
+      "입력란 잘림"
+    ],
+    "edgeNotes": [
+      "목록이 화면 아래로 21픽셀 벗어납니다.",
+      "줄 위에 후보 세 개가 모두 보입니다.",
+      "목록을 그리지 않았습니다. 어느 쪽이 표시를 담당하는지 확인하세요.",
+      "목록은 보이지만 입력란이 잘려 커서가 가려집니다."
+    ],
+    "scope": "CSS 픽셀로 계산한 모의 화면입니다. 실제 키보드와 입력기는 사용하지 않습니다.",
+    "description": "산길 표지판에 조합 중인 ‘shan’이 보입니다."
+  },
+  "ja": {
+    "languageName": "言語",
+    "title": "雲の峠",
+    "lead": "「shan」はそのまま。候補はカーソルについてくる？",
+    "viewTitle": "視点",
+    "views": [
+      "正面",
+      "55° 回転",
+      "画面下端"
+    ],
+    "stepTitle": "場面",
+    "steps": [
+      "開始",
+      "看板を移動",
+      "カーソルを移動",
+      "文字をスクロール"
+    ],
+    "stat": "座標の最大誤差",
+    "cursorName": "入力カーソル",
+    "anchorName": "渡す位置",
+    "ruleTitle": "候補の位置を決める",
+    "rules": [
+      "最初の位置を保つ",
+      "文字列の末尾を使う",
+      "行を等分する",
+      "カーソルを投影する"
+    ],
+    "hints": [
+      "看板を動かしてみましょう。文字列は同じなので、記録した位置が更新されません。",
+      "カーソルを h と a の間に移しても、最後の文字は動きません。",
+      "55° 回してカーソルを移動しましょう。奥の文字ほど幅が狭く見えます。",
+      "スクロール後のカーソルの上端と下端を求め、画面に投影します。"
+    ],
+    "edgeTitle": "同じ位置で比較",
+    "edgeNames": [
+      "候補を下に表示",
+      "候補を上に表示",
+      "候補なし",
+      "入力欄が見切れる"
+    ],
+    "edgeNotes": [
+      "候補一覧が画面下にはみ出し、21 px 見えません。",
+      "行の上なら候補が三つとも収まります。",
+      "候補を描画していません。表示を担当する側を確認しましょう。",
+      "候補は収まりますが、入力欄の外にあるカーソルは見えません。"
+    ],
+    "scope": "CSS ピクセル単位の模擬表示です。実際のキーボードや IME は使いません。",
+    "description": "峠の看板に変換中の「shan」が表示されています。"
+  },
+  "zh-Hans": {
+    "languageName": "语言",
+    "title": "云岭关",
+    "lead": "拼音还是“shan”，候选框会跟着光标走吗？",
+    "viewTitle": "视角",
+    "views": [
+      "正面",
+      "旋转 55°",
+      "画面底部"
+    ],
+    "stepTitle": "步骤",
+    "steps": [
+      "开始",
+      "移动路牌",
+      "移动光标",
+      "滚动文字"
+    ],
+    "stat": "最大坐标误差",
+    "cursorName": "输入光标",
+    "anchorName": "拟传入的位置",
+    "ruleTitle": "确定候选框的位置",
+    "rules": [
+      "保留初始位置",
+      "取字符串末尾",
+      "等分整行",
+      "直接投影光标"
+    ],
+    "hints": [
+      "移动路牌试试。文字没变，记录的位置也就没有更新。",
+      "把光标移到 h 和 a 之间。最后一个字母仍在原处。",
+      "旋转 55° 后再移动光标。越远的字母看起来越窄。",
+      "先算出滚动后光标的上下端点，再把它们投影到画面中。"
+    ],
+    "edgeTitle": "在同一位置对比",
+    "edgeNames": [
+      "候选框在下方",
+      "候选框在上方",
+      "不显示候选框",
+      "输入框被裁切"
+    ],
+    "edgeNotes": [
+      "候选框超出画面下沿 21 像素。",
+      "放在上方，三个候选字都能完整显示。",
+      "候选框没有画出来。请检查由哪一方负责显示。",
+      "候选框完整可见，但输入框裁掉了光标。"
+    ],
+    "scope": "本页使用 CSS 像素模拟布局，不调用真实键盘或输入法。",
+    "description": "山路上的路牌显示正在拼写的“shan”。"
+  },
+  "zh-Hant": {
+    "languageName": "語言",
+    "title": "雲嶺關",
+    "lead": "拼音還是「shan」，選字窗會跟著游標移動嗎？",
+    "viewTitle": "視角",
+    "views": [
+      "正面",
+      "旋轉 55°",
+      "畫面下緣"
+    ],
+    "stepTitle": "步驟",
+    "steps": [
+      "開始",
+      "移動路牌",
+      "移動游標",
+      "捲動文字"
+    ],
+    "stat": "最大座標誤差",
+    "cursorName": "輸入游標",
+    "anchorName": "預計傳入的位置",
+    "ruleTitle": "決定選字窗的位置",
+    "rules": [
+      "保留起始位置",
+      "使用字串末端",
+      "等分整行",
+      "直接投影游標"
+    ],
+    "hints": [
+      "移動路牌試試。文字沒變，記錄的位置也就沒更新。",
+      "將游標移到 h 和 a 之間。最後一個字母仍在原處。",
+      "旋轉 55° 後再移動游標。越遠的字母看起來越窄。",
+      "先算出捲動後游標的上下端點，再將它們投影到畫面上。"
+    ],
+    "edgeTitle": "在同一位置比較",
+    "edgeNames": [
+      "選字窗在下方",
+      "選字窗在上方",
+      "不顯示選字窗",
+      "輸入框遭裁切"
+    ],
+    "edgeNotes": [
+      "選字窗超出畫面下緣 21 像素。",
+      "放在上方，三個候選字都能完整顯示。",
+      "畫面上沒有繪出選字窗。請確認由哪一方負責顯示。",
+      "選字窗完整可見，但輸入框裁掉了游標。"
+    ],
+    "scope": "本頁以 CSS 像素模擬版面，不會呼叫實際的鍵盤或輸入法。",
+    "description": "山路上的路牌顯示正在拼寫的「shan」。"
+  },
+  "es": {
+    "languageName": "Idioma",
+    "title": "Paso de las Nubes",
+    "lead": "Deja «shan» tal cual. ¿Las opciones siguen al cursor?",
+    "viewTitle": "Vista",
+    "views": [
+      "De frente",
+      "Giro de 55°",
+      "Borde inferior"
+    ],
+    "stepTitle": "Paso",
+    "steps": [
+      "Inicio",
+      "Mover el cartel",
+      "Mover el cursor",
+      "Desplazar el texto"
+    ],
+    "stat": "Error máximo de coordenadas",
+    "cursorName": "Cursor de texto",
+    "anchorName": "Posición propuesta",
+    "ruleTitle": "Posición de la lista",
+    "rules": [
+      "Conservar la posición inicial",
+      "Usar el final del texto",
+      "Dividir la línea en partes iguales",
+      "Proyectar el cursor"
+    ],
+    "hints": [
+      "Mueve el cartel. Como el texto sigue igual, la posición guardada no se actualiza.",
+      "Pon el cursor entre la h y la a. La última letra sigue en su sitio.",
+      "Gira el cartel 55° y mueve el cursor. Las letras más lejanas ocupan menos espacio.",
+      "Tras desplazar el texto, localiza ambos extremos del cursor y proyéctalos en pantalla."
+    ],
+    "edgeTitle": "Compara en la misma posición",
+    "edgeNames": [
+      "Lista debajo",
+      "Lista encima",
+      "Sin lista",
+      "Campo recortado"
+    ],
+    "edgeNotes": [
+      "La lista sobresale 21 px por debajo de la vista.",
+      "Las tres opciones caben encima de la línea.",
+      "La lista no se dibujó. Comprueba qué capa debe mostrarla.",
+      "La lista cabe, pero el campo recorta el cursor."
+    ],
+    "scope": "Simulación en píxeles CSS. No utiliza un teclado ni un método de entrada real.",
+    "description": "Un cartel de montaña con «shan» aún sin confirmar."
+  },
+  "pt-BR": {
+    "languageName": "Idioma",
+    "title": "Passo das Nuvens",
+    "lead": "Mantenha “shan” como está. As opções acompanham o cursor?",
+    "viewTitle": "Vista",
+    "views": [
+      "De frente",
+      "Giro de 55°",
+      "Borda inferior"
+    ],
+    "stepTitle": "Etapa",
+    "steps": [
+      "Início",
+      "Mover a placa",
+      "Mover o cursor",
+      "Rolar o texto"
+    ],
+    "stat": "Maior erro de coordenada",
+    "cursorName": "Cursor de texto",
+    "anchorName": "Posição proposta",
+    "ruleTitle": "Posição da lista",
+    "rules": [
+      "Manter a posição inicial",
+      "Usar o fim do texto",
+      "Dividir a linha em partes iguais",
+      "Projetar o cursor"
+    ],
+    "hints": [
+      "Mova a placa. Como o texto continua igual, a posição salva não é atualizada.",
+      "Coloque o cursor entre o h e o a. A última letra não sai do lugar.",
+      "Gire a placa 55° e mova o cursor. As letras mais distantes ocupam menos espaço.",
+      "Após rolar o texto, localize as duas pontas do cursor e projete-as na tela."
+    ],
+    "edgeTitle": "Compare na mesma posição",
+    "edgeNames": [
+      "Lista abaixo",
+      "Lista acima",
+      "Sem lista",
+      "Campo cortado"
+    ],
+    "edgeNotes": [
+      "A lista ultrapassa a borda inferior em 21 px.",
+      "As três opções cabem acima da linha.",
+      "A lista não foi desenhada. Verifique qual camada deve exibi-la.",
+      "A lista cabe, mas o campo corta o cursor."
+    ],
+    "scope": "Simulação em pixels CSS. Não usa teclado nem método de entrada real.",
+    "description": "Uma placa na montanha com “shan” ainda sem confirmação."
+  },
+  "de": {
+    "languageName": "Sprache",
+    "title": "Wolkenpass",
+    "lead": "„shan“ bleibt stehen. Folgen die Vorschläge der Schreibmarke?",
+    "viewTitle": "Ansicht",
+    "views": [
+      "Von vorn",
+      "Um 55° gedreht",
+      "Unterer Rand"
+    ],
+    "stepTitle": "Schritt",
+    "steps": [
+      "Start",
+      "Schild bewegen",
+      "Marke versetzen",
+      "Text scrollen"
+    ],
+    "stat": "Größte Koordinatenabweichung",
+    "cursorName": "Schreibmarke",
+    "anchorName": "Vorgeschlagene Position",
+    "ruleTitle": "Liste platzieren",
+    "rules": [
+      "Anfangsposition behalten",
+      "Textende verwenden",
+      "Zeile gleichmäßig aufteilen",
+      "Schreibmarke projizieren"
+    ],
+    "hints": [
+      "Verschiebe das Schild. Der Text bleibt gleich, daher wird die gespeicherte Position nie aktualisiert.",
+      "Setze die Schreibmarke zwischen h und a. Der letzte Buchstabe bleibt an seinem Platz.",
+      "Drehe das Schild um 55° und versetze die Schreibmarke. Entferntere Buchstaben wirken schmaler.",
+      "Bestimme nach dem Scrollen beide Enden der Schreibmarke und projiziere sie auf den Bildschirm."
+    ],
+    "edgeTitle": "An derselben Position vergleichen",
+    "edgeNames": [
+      "Liste darunter",
+      "Liste darüber",
+      "Keine Liste",
+      "Beschnittenes Feld"
+    ],
+    "edgeNotes": [
+      "Die Liste ragt 21 px über den unteren Bildrand hinaus.",
+      "Über der Zeile sind alle drei Vorschläge sichtbar.",
+      "Die Liste wurde nicht gezeichnet. Prüfe, wer für die Anzeige zuständig ist.",
+      "Die Liste ist sichtbar, aber das Feld schneidet die Schreibmarke ab."
+    ],
+    "scope": "Simulation in CSS-Pixeln. Hier kommen weder eine echte Tastatur noch eine Eingabemethode zum Einsatz.",
+    "description": "Ein Schild am Bergpass mit der unbestätigten Eingabe „shan“."
+  },
+  "fr": {
+    "languageName": "Langue",
+    "title": "Col des Nuages",
+    "lead": "Gardez « shan » tel quel. Les choix suivent-ils le curseur ?",
+    "viewTitle": "Vue",
+    "views": [
+      "De face",
+      "Rotation de 55°",
+      "Bord inférieur"
+    ],
+    "stepTitle": "Étape",
+    "steps": [
+      "Départ",
+      "Déplacer le panneau",
+      "Déplacer le curseur",
+      "Faire défiler le texte"
+    ],
+    "stat": "Écart maximal de coordonnées",
+    "cursorName": "Curseur de texte",
+    "anchorName": "Position proposée",
+    "ruleTitle": "Placer la liste",
+    "rules": [
+      "Garder la position initiale",
+      "Utiliser la fin du texte",
+      "Diviser la ligne à parts égales",
+      "Projeter le curseur"
+    ],
+    "hints": [
+      "Déplacez le panneau. Le texte reste identique, donc la position mémorisée ne change pas.",
+      "Placez le curseur entre le h et le a. La dernière lettre reste en place.",
+      "Tournez le panneau de 55° et déplacez le curseur. Les lettres éloignées paraissent plus étroites.",
+      "Après le défilement, repérez les deux extrémités du curseur et projetez-les à l’écran."
+    ],
+    "edgeTitle": "Comparer à la même position",
+    "edgeNames": [
+      "Liste en dessous",
+      "Liste au-dessus",
+      "Sans liste",
+      "Champ rogné"
+    ],
+    "edgeNotes": [
+      "La liste dépasse de 21 px sous le bord de l’image.",
+      "Les trois choix tiennent au-dessus de la ligne.",
+      "La liste n’a pas été dessinée. Vérifiez qui doit l’afficher.",
+      "La liste tient, mais le champ masque le curseur."
+    ],
+    "scope": "Simulation en pixels CSS. Aucun clavier ni aucune méthode de saisie réelle n’est utilisé.",
+    "description": "Un panneau de montagne avec la saisie « shan » en cours."
+  }
+}
+</script>
+<script id="reference" type="application/json">
+[
+ [[560,224,560,282],[648,188,648,246],[496,188,496,246],[458,188,458,246]],
+ [[336.0529479980469,212.2957763671875,336.0529479980469,249.0818634033203],
+  [424.0529479980469,176.2957763671875,424.0529479980469,213.0818634033203],
+  [382.404052734375,180.1025390625,382.404052734375,223.78839111328125],
+  [369.4305419921875,181.28834533691406,369.4305419921875,227.1234588623047]],
+ [[496,342,496,400],[496,342,496,400],[496,342,496,400],[496,342,496,400]]
+]
+</script>
+<script>
+"use strict"
+const el = name => document.getElementById(name)
+const words = JSON.parse(el("words").textContent)
+const reference = JSON.parse(el("reference").textContent)
+const picker = el("language")
+const edition = new URLSearchParams(location.search).get("lang")
+picker.value = Object.hasOwn(words, edition) ? edition : "en"
+const state = { views: 1, steps: 2, rules: 2, edge: 0 }
+const ns = "http://www.w3.org/2000/svg"
+
+function makeGroup(id, count) {
+  const box = el(id)
+  for (let i = 0; i < count; i++) {
+    const label = document.createElement("label")
+    const radio = document.createElement("input")
+    radio.type = "radio"
+    radio.name = id
+    radio.value = String(i)
+    const body = document.createElement("span")
+    body.dataset.order = i + 1
+    body.append(document.createTextNode(""), document.createElement("small"))
+    radio.addEventListener("change", () => {
+      const key = id === "rules" && state.views === 2 ? "edge" : id
+      state[key] = i
+      render()
+    })
+    label.append(radio, body)
+    box.append(label)
+  }
+}
+function labelGroup(id, name, labels, index, values = []) {
+  const group = el(id)
+  group.setAttribute("aria-label", name)
+  Array.from(group.children).forEach((label, i) => {
+    const [radio, body] = label.children
+    radio.checked = i === index
+    body.firstChild.data = labels[i]
+    body.lastChild.hidden = !values.length
+    body.lastChild.textContent = values[i] || ""
+  })
+}
+function move(item, x, y) {
+  item.style.left = x + "px"
+  item.style.top = y + "px"
+}
+function draw() {
+  const edge = state.views === 2
+  const turn = state.views === 1
+  const stage = edge ? 2 : state.steps
+  const x = stage ? 200 : 112
+  const y = edge ? 258 : stage ? 104 : 140
+  const scroll = stage === 3 ? 38 : 0
+  const slot = stage < 2 ? 4 : 2
+  const angle = turn ? 55 : 0
+  const cosine = Math.cos(angle * Math.PI / 180)
+  const sine = Math.sin(angle * Math.PI / 180)
+  function point(u, v) {
+    const w = 1 + u * sine / 500
+    return [x + u * cosine / w, y + v / w]
+  }
+  function boundary(i) {
+    const u = 48 + i * 76 - scroll
+    return [...point(u, 32), ...point(u, 90)]
+  }
+  const viewPoint = (n, i) => n - (i % 2 === 0 ? 96 : 52)
+  const measured = reference[state.views][edge ? state.edge : stage].map(viewPoint)
+  const first = [...point(352, 32), ...point(352, 90)].map((n, i) => n + (i % 2 ? 140 - y : 112 - x))
+  const right = boundary(4)
+  const linear = boundary(0).map((n, i) => n + (right[i] - n) * slot / 4)
+  const paths = [first, right, linear, boundary(slot)]
+  const errors = paths.map(path => Math.max(...path.map((n, i) => Math.abs(n - measured[i]))))
+  const choice = edge ? 3 : state.rules
+  const [cx, cy, , foot] = paths[choice]
+  const distance = errors[choice]
+
+  move(el("sign"), x, y)
+  el("sign").style.transform = "perspective(500px) rotateY(" + angle + "deg)"
+  el("cords").replaceChildren()
+  for (const u of [21.5, 390.5]) {
+    const [sx, sy] = point(u, 19)
+    for (const [color, width] of [["#342e32", 5], ["#b58456", 2.2]]) {
+      const cord = document.createElementNS(ns, "path")
+      cord.setAttribute("d", "M" + sx + " -2V" + sy)
+      cord.setAttribute("stroke", color)
+      cord.setAttribute("stroke-width", width)
+      el("cords").append(cord)
+    }
+  }
+  const line = el("line")
+  line.style.left = 48 - scroll + "px"
+  line.insertBefore(el("cursor"), line.querySelectorAll("span")[slot] || null)
+  el("mask").classList.toggle("cut", edge && state.edge === 3)
+
+  const above = edge && state.edge !== 0
+  move(el("list"), cx - 82, above ? cy - 53 : foot + 9)
+  el("list").hidden = edge && state.edge === 2
+  const guide = "M" + cx + " " + (cy - 20) + "V" + (distance <= .5 ? cy - 2 : foot + 1)
+  for (const id of ["anchor", "under"]) el(id).setAttribute("d", guide)
+  const pointer = above ? "m-7 -9h14l-7 8z" : "m-7 9h14l-7 -8z"
+  el("arrow").setAttribute("d", "M" + cx + " " + (above ? cy : foot) + pointer)
+  el("arrow").style.display = el("list").hidden ? "none" : ""
+  el("metric").dataset.fit = String(distance <= .5)
+  el("metric").dataset.error = distance
+  return { distance, errors, edge }
+}
+function render() {
+  const lang = picker.value
+  const w = words[lang]
+  const { distance, errors, edge } = draw()
+  const format = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  document.documentElement.lang = lang
+  document.title = w.title
+  for (const key of ["languageName","title","lead","stat","cursorName","anchorName","scope"]) {
+    el(key).textContent = w[key]
+  }
+  el("value").textContent = format.format(distance)
+  el("methodLabel").textContent = edge ? w.edgeTitle : w.ruleTitle
+  const current = edge ? state.edge : state.rules
+  el("note").textContent = edge ? w.edgeNotes[current] : w.hints[current]
+  el("steps").hidden = edge
+  labelGroup("views", w.viewTitle, w.views, state.views)
+  labelGroup("steps", w.stepTitle, w.steps, state.steps)
+  labelGroup("rules", el("methodLabel").textContent, edge ? w.edgeNames : w.rules, current,
+    edge ? [] : errors.map(n => format.format(n)))
+  el("stage").setAttribute("aria-label", [w.description, w.views[state.views],
+    edge ? w.edgeNames[current] : w.steps[state.steps], edge ? "" : w.rules[current]].filter(Boolean).join(" · "))
+}
+function fit() {
+  el("play").style.transform = "scale(" + el("stage").getBoundingClientRect().width / 696 + ")"
+}
+makeGroup("views", 3)
+makeGroup("steps", 4)
+makeGroup("rules", 4)
+picker.addEventListener("change", () => {
+  render()
+  if (/^https?:$/.test(location.protocol)) {
+    const url = new URL(location.href)
+    url.searchParams.set("lang", picker.value)
+    history.replaceState(history.state, "", url)
+  }
+})
+new ResizeObserver(fit).observe(el("stage"))
+fit()
+render()
+</script>
+</body>
+</html>

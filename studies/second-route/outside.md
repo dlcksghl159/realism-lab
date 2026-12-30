@@ -26,4 +26,4 @@ muddy|stamps?|impression|wheel marks?|tire tracks?|tyre tracks?|paint trails?|sk
 
 Mark the field boundary. Drive the same path twice at different speeds. Stop on the road before repeating. Log an ID and distance at every new imprint, then the first frame it becomes invisible. If extending the lifetime changes the last new ID, check storage or allocation coupling. Try a clean approach. Apply material to a short part of one tire and inspect the gaps as well as the last mark.
 
-This is a proposed test for an original game. [The next study](../treads/plan.md) fixes its own vehicle and transfer rules. The historical report cannot establish their implementation in the original game. A later addition to the skill cannot earn credit in this frozen comparison.
+This is a proposed test for an original game. [Kiln Run](../treads/) uses an original vehicle and transfer rules. Its [plan](../treads/plan.md) preceded the trials. The historical report cannot establish their implementation in the original game. A later addition to the skill cannot earn credit in this frozen comparison.

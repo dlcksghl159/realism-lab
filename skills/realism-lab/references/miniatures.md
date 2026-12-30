@@ -58,6 +58,16 @@ For a workshop or a vehicle service point, draw the flow of material or energy. 
 A powered wheel has two separate checks. Confirm a blade at the driven part of the rim moves with the fluid. In a right-handed Y-up world with a horizontal X axle, a blade directly below the axle and flow along +Z, the angular velocity points along −X. Test the cross product of angular velocity with the radius. Then test the actual swept geometry against the channel, bearing blocks and building. Try a deliberately shifted mounting. Sample for both contact and interference. The discrete sweep cannot guarantee continuous clearance.
 
 The [mill study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/reflection.md) grew out of a [Korean distinction between drive arrangements](https://encykorea.aks.ac.kr/Article/E0019840), a [mill built into a bank in Kawasaki](https://www.city.kawasaki.jp/880/page/0000000296.html) and the [water tower in Mie](https://www.bunka.pref.mie.lg.jp/Miebunka/detail?cls=cult_col01&pkey=0000001408). They informed different decisions in an original miniature.
+## Where should a tire stop leaving marks?
+
+Save a clean pass at the same speed. Record each new print’s wheel, tread block, contact location and creation time. At the camera cut count distinct positions still visible. The newest surviving print need not be the last created. Check storage and replacement if changing life also changes where new prints appear.
+
+- Double speed, then stop before crossing the boundary. A transfer budget spent per second can expire at rest. Integrate absolute rolling distance if the amount spent depends on travel. For a painted zone, use contact position in that zone.
+- Keep the path fixed. Vary print lifetime on its own. For a linear fade over the final `f` seconds, keeping opacity at least `a` (between zero and one) at age `t` requires life at least `t + a f`, assuming no eviction and life ≥ `f`.
+- Reverse over the same cells. Renew an earlier layer only when the newer one can replace all its detail. Wet a small part of one tire and inspect the dry side. For repeating holes, track each block’s last pickup and turns since contact.
+
+In [Kiln Run](https://dlcksghl159.github.io/realism-lab/treads/#narrow) both approaches put the last mark at 5.9 m. One leaves 30 upper marks and the other leaves nine. [Change speed, then storage](https://github.com/dlcksghl159/realism-lab/tree/main/studies/treads/) to separate production from retention.
+
 ## Four wheels on uneven ground
 
 For a **parked** vehicle, stool or machine, mark the true support patches. Transform the lowest vertices of each patch, including the thickness of tread blocks or rubber feet. In a height field, sample the triangle under each vertex using its real diagonal. Keep the minimum signed gap on each support. For a sharp ridge, clip the support triangles to each overlapping ground triangle in plan view and check the polygon corners too. At an overhang choose the intended surface first.

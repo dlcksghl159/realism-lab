@@ -66,6 +66,16 @@ Keep draft changes separate from commands. Log the field session, order within t
 
 Try [Mountain post](https://dlcksghl159.github.io/realism-lab/ime/) with a sample word. Count requests at the game command, including any default button click or form submit before key release. Check focus and the draft after every step. In [a scripted form](https://github.com/dlcksghl159/realism-lab/tree/main/studies/ime-field/) the final word was correct even when the browser had attempted to submit a preview. Supplying a carriage return in the input driver changed three counts from zero to one. Retest on the intended keyboard.
 
+### If the candidate list is missing or far away
+
+Establish that this input method offers choices for a harmless sample in a plain field. Keep focus, window mode and the same unfinished word. Test the **draft, caret, candidate panel and final edit** separately. A clean commit can coexist with a missing panel.
+
+1. Move the whole field. If the caret moves but the submitted anchor holds still, invalidate it after layout, scroll, viewport and camera changes. Test the first frame after refocus.
+2. Move the caret **inside** the unfinished word. Use the current insertion boundary from text layout. Project both ends of the caret through the final transform and convert once into the host’s origin and units. Try a different display scale. With no composition cursor, use the platform’s native field or document the fallback.
+3. If the submitted location is right, check which layer has responsibility for drawing the choices. Keep the entire list visible. A host may flip it above the field. Verify one committed insertion and a separate cancellation with no edit.
+
+In [Cloud Pass](https://dlcksghl159.github.io/realism-lab/caret/) dividing the projected spelling equally works face on. At 55° it misses the interior cursor by 9.62 CSS pixels even with correct line endpoints. [48 geometry probes and platform contracts](https://github.com/dlcksghl159/realism-lab/tree/main/studies/caret/) cover a simulated list. A real input method still needs its own run.
+
 ## Check space and time separately
 
 A control can fit its box while its last letter drops onto another line. A caption can fit one line and still leave too little time to read. A third failure appears when two individually reasonable messages compete for the same second.
