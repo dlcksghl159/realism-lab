@@ -54,6 +54,7 @@ CHECKS = (
     "studies/swatches/check.py",
     "studies/web-film/check.py",
     "studies/repairs/check.py",
+    "studies/presets/check.py",
     "studies/threshold/sources/check.py",
     "studies/threshold/verify_camera.py",
     "studies/threshold/engine/check.py",

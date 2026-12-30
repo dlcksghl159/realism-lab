@@ -93,6 +93,28 @@ The editorial rubric above is a starting point. Compare its choices with what a 
 
 **Put the same decision through two tests.** Recreate the approved camera lag, then ask which shot keeps the subject nearer the middle in [two projections](https://github.com/dlcksghl159/realism-lab/tree/main/studies/wake/follow/). A different winner can be a reason to ask which result the player depends on. A second implementation of the same metric can catch a calculation error but cannot choose your goal.
 
+## Test two options together
+
+A setting list tells you what combinations a game offers. A report from someone using the game can add **what happened immediately before the failure**. Check that the reported options can coexist. Keep an unconfirmed observation and a test you invented separate.
+
+Consider a camera. A follow aid points at a group. A second aid aims toward one subject, possibly outside the screen. Change each option on its own. Then ask both aids to turn at once. Move the press across the moment of manual release, keep the route fixed and record both the subject and the group. Look at the exposure and the return to play. An unchanged target ID can hide a different picture.
+
+For a small replay grid, [setting-pairs.mjs](../scripts/setting-pairs.mjs) lists every smallest set that covers all combinations of levels for each **pair** of columns. Pass the complete list of legal rows. If two choices cannot coexist, omit those rows and note why. The script cannot distinguish an illegal combination from one you forgot.
+
+```js
+import { settingPairs } from './scripts/setting-pairs.mjs'
+const rows = Array.from({ length: 16 }, (_, n) => [...n.toString(2).padStart(4, '0')])
+// Follow, off-screen choice, travel mode, event order
+const all = settingPairs(rows)
+const withDefault = settingPairs(rows, [0])
+console.log(all.pairs, all.size, all.sets.length) // 24, 5, 16
+console.log(withDefault.sets.length) // 5
+```
+
+Use 1–16 distinct rows, 2–8 columns and nonempty strings. The optional second argument pins required row indices. Output sets are zero-based indices into the supplied rows. Choose before opening the outcomes. Consider test cost, missing transitions and the risk of an irreversible action. A small grid can be cheaper to replay in full than to defend the choice of rows.
+
+In the [kite test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/presets/), the default and four single changes missed a difference that every minimum set exposed. With an earlier shutter, three minimum sets missed **every** improved shot. Keep an extra replay for the particular interaction you suspect.
+
 ## When the last slot is tied
 
 A team has time for three checks. One list favors what needed repairs in earlier builds. A second list favors features that just changed. Before opening the next build, write the **actual action** for each check and name what would count as a hit. Reserve any routine checks, agree on the budget and retain candidates with no evidence. Mark time and risk separately if checks cost very different amounts.

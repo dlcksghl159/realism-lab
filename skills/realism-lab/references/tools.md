@@ -25,6 +25,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/strand.mjs`](../scripts/strand.mjs) | [Drive a flexible 2D or 3D attachment](animation.md#pin-a-strand-to-a-moving-hand) | JavaScript module |
 | [`scripts/cue_window.py`](../scripts/cue_window.py) | [Find repeated signals that could look identical through an obstruction](clarity.md#when-the-second-glimpse-repeats-the-first) | None |
 | [`scripts/cue_pair.py`](../scripts/cue_pair.py) | [Check whether two small signals survive separately](clarity.md#did-the-right-light-change) | None |
+| [`scripts/setting-pairs.mjs`](../scripts/setting-pairs.mjs) | [List every minimum set of replays covering the legal pairs of options](scouting.md#test-two-options-together) | JavaScript module |
 | [`scripts/shortlist.py`](../scripts/shortlist.py) · [scores](../scripts/shortlist.tsv) · [outcomes](../scripts/shortlist-hits.tsv) | [Compare tied research priorities before and after opening the results](scouting.md#when-the-last-slot-is-tied) | None |
 | [`scripts/distinguish.py`](../scripts/distinguish.py) · [example readings](../scripts/distinguish.tsv) | [Choose checks that distinguish possible causes](findings.md#pick-the-next-measurement) | None |
 | [`scripts/first_try.py`](../scripts/first_try.py) · [blank tally](../scripts/first_try.tsv) | [Compare first attempts, repeat attempts and switches separately](playtest.md#is-the-first-attempt-the-question) | None |
