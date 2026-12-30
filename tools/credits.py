@@ -66,7 +66,19 @@ The original [lantern sections](web/shade/), [test conditions, sampling results 
 
 [Beacon Run](studies/arcade-keys/), [Orchard shift](studies/pivots/) and [The night bell](studies/line-audio/) include original interactive illustrations, generated nonmusical effects, observations, localized copy and scripts. The code is MIT licensed. Art, effects, writing and measurements are CC BY 4.0, Realism Lab contributors. Each study links to the external accounts behind its questions. No recordings, game files or art from those sources are included.
 
-The six [hosted studies](tools/trials.py) add four [Reed Study](tools/trial_type.py) subsets of Noto Sans CJK. [Pinned original](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c) · [SIL OFL and notices](docs/fonts/reed-license.txt). Offline copies use local fonts.
+The nine [hosted studies](tools/trials.py) add four [Reed Study](tools/trial_type.py) subsets of Noto Sans CJK. [Pinned original](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c) · [SIL OFL and notices](docs/fonts/reed-license.txt). Offline copies use local fonts.
+
+## The Last Tooth and A Fleck of Gold
+
+[The Last Tooth](studies/tray/) and [A Fleck of Gold](studies/portraits/) include original interactive art, constructed measurements and multilingual copy. Code is MIT licensed. Writing, figures, art and measurements are CC BY 4.0, Realism Lab contributors. See the [support and cut method](studies/tray/method.md) and [portrait sources](studies/portraits/sources.md). No reference artwork is distributed.
+
+## The night loom
+
+[The night loom](studies/shuttle/) is an original interactive illustration, a two-ink sampling experiment and a separate wheel test. The software follows MIT, while the art, observations, translations and writing are CC BY 4.0, Realism Lab contributors. See the [design influences](studies/shuttle/method.md).
+
+## Twin lights
+
+[Twin lights](studies/bearings/) uses original diagrams, measurements and explanations by Realism Lab contributors under CC BY 4.0. The calculator and experiments are MIT licensed. [Reading record](studies/bearings/reading.md).
 
 ## Glasshouse
 

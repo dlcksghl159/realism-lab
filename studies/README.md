@@ -28,6 +28,10 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 | [Beacon Run](arcade-keys/) | Change Launch inside a cabinet, then test focus in the port | Swap two keys and check the result after each press. Click the gap between rows. |
 | [Orchard shift](pivots/) | Strafe on a bank or take a bump while looking sideways | Keep the length of a movement and check which way it went. |
 | [The night bell](line-audio/) | Cut a dialogue effect on a silent line while preserving the rain | Return during a load. Reuse the slot before the outgoing cleanup arrives. |
+| [The Last Tooth](tray/) | Break a patterned rail over a lake as cups leave their supports | Extend one catch. Check the second break against the uncut master at equal flight time. |
+| [A Fleck of Gold](portraits/) | Turn a portrait and follow the paint and eyelids | Add a dimple between all the tested skin points. Compare visible iris area with equal corner spacing. |
+| [The night loom](shuttle/) | Pin a two-ink pattern to the camera or the moving shuttle | Change the speed by one pixel. Then take the grid to a spinning wheel. |
+| [Twin lights](bearings/) | Separate a view direction from a steering command | Keep the ray, move the camera and change only the distance. Try a delayed turn. |
 | [Glasshouse](threshold/) | [Carry a crate through a gate](https://dlcksghl159.github.io/realism-lab/glass/), check a real [physics cast](threshold/engine/) and inspect [the arrowhead](threshold/ink/) | Move the turn one tick. Mirror the shoulder and leave the arrow pointing right. |
 | [Which turn did you pause on?](threshold/film/) | [Pause inside a 3D shot or a 2D diagram](https://dlcksghl159.github.io/realism-lab/glass/film.html#en/452) and follow its clock into the game | Compare the image and the time separately at both sides of a cut. |
 | [Where is the gap in the brass?](threshold/metal/) | Slice the actual load at the front, middle and back of the opening | Move the start half a millisecond earlier. Compare the score with the solid strip. |

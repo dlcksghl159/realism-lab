@@ -78,6 +78,14 @@ When a checker crawls past a crisp HUD, watch a painted point through the turn a
 
 On the [32-color bend](https://github.com/dlcksghl159/realism-lab/tree/main/studies/palette-motion/) two ink choices switched equally often but the second cut the RMS code change from 30.24 to 10.95. For an authored half-tone checker one phase bit per frame can restore the pattern after a skip. For low-poly paint, check [texel shape](surface.md#when-only-one-wing-looks-blocky) before changing the sampler.
 
+### Which layer owns the dots?
+
+Decide which surface each two-ink pattern should follow. Stop the camera and move a bright inlay. Pan, then change the inlay speed by a single pixel. Compare dots at matching points on the moving object **and** the background. Also count the change in a fixed screen crop. Line up each detail by the same material point before judging either crop.
+
+With a grid repeating every four pixels, a one-pixel pan to the left and five pixels of object travel to the right leave the object exactly one tile ahead on screen. A stationary grid can hold its paint. Move the grid with the camera and that paint now travels five pixels across the grid. Change the speed to four and the preference can reverse. [Step through The night loom](https://dlcksghl159.github.io/realism-lab/shuttle/).
+
+Inspect several intervals and more than one tile origin. Try a turn, independent object rotation and a wider field of view. Rounding each plate’s center can still make its edge jump. Check local brightness separately from stability. The [loom and mill](https://github.com/dlcksghl159/realism-lab/tree/main/studies/shuttle/) measure dot changes. Whether people can follow the tip is a different question.
+
 ## Sources and reproduction
 
 - [Moonflower Games](https://apples.moonflowergames.com/articles/pixel-art-smooth-camera-anti-aliasing/) explores the fractional viewport. [Saint11](https://saint11.art/blog/consistency/) discusses when interface elements belong on a second grid.

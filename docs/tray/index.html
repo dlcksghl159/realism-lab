@@ -1,0 +1,1741 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111f29">
+<title>The Last Tooth · Realism Lab</title>
+<style>
+:root {
+  color-scheme: dark;
+  --gold:#ffd087; --mint:#97dec5; --ink:#12232e; --cream:#fff1d5;
+  --line:#36515a; --quiet:#b4c9cd; --warning:#ffa389;
+  background:#101e28;
+  color:#f3eddd;
+  font:16px/1.44 system-ui,-apple-system,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0; overflow-wrap:anywhere; background:radial-gradient(ellipse at 8% 24%,#183446,transparent 47%)}
+body:lang(ko) {word-break:keep-all}
+main {container-type:inline-size; width:min(93%,1192px); padding:1.1rem 0 2rem; margin:auto}
+button,input,label,select,summary {cursor:pointer}
+button,input,select {accent-color:var(--gold); color:inherit; font:inherit; margin:0; min-width:0}
+button,select {background:#142a35; border:1px solid var(--line); min-height:42px; border-radius:5px; padding:.4rem .75rem}
+:focus-visible {outline:3px solid var(--gold); outline-offset:3px}
+a {color:var(--quiet); text-underline-offset:.29em; font-size:.85rem}
+a:hover,summary:hover {color:var(--gold)}
+button:hover,select:hover {background:#223f49; border-color:#79a399}
+svg {flex:none; fill:none; stroke:currentColor; stroke-width:1.7}
+header,.brand,.language,.intro,.views,.track,.bookmarks,.flag,h2,.pairs,.read,.score,#play,.status [role="rowheader"] {
+  display:flex; align-items:center; gap:.6rem; min-width:0
+}
+header,.intro,.bookmarks,.read,.pairs {flex-wrap:wrap}
+header {padding-bottom:.88rem; border-bottom:1px solid var(--line); column-gap:1.5rem}
+.brand {margin-right:auto; color:var(--gold); text-transform:uppercase; font-size:.81rem; font-weight:680; letter-spacing:.18em}
+.language {font-size:.85rem; color:var(--quiet)}
+#locale {padding:.3rem .5rem; color:var(--cream)}
+h1,h2,p,figure {margin:0}
+h1,h2 {font-weight:400; font-family:Georgia,"Times New Roman",serif; color:var(--cream)}
+h1 {font-size:clamp(2.62rem,4.2vw,3.95rem); letter-spacing:-.035em; line-height:1.2; text-wrap:balance}
+h1:is(:lang(zh),:lang(ja),:lang(ko)) {letter-spacing:0; line-height:1.32}
+.intro {justify-content:space-between; padding:1.15rem 0 1.45rem; gap:.46rem 1.3rem; align-items:baseline}
+.intro p {color:#d0dfe2; font-size:1rem}
+#show {display:grid; grid-template-columns:minmax(0,1fr) minmax(22rem,34%); gap:1.55rem; align-items:start}
+.stage,aside,.panel,fieldset,legend,.status>span,.pills label {min-width:0}
+.stage {border:1px solid #47616b; border-radius:8px; background:#0d1b26; align-self:start; container-type:inline-size}
+.views {display:grid; grid-template-columns:minmax(0,1.45fr) repeat(4,minmax(0,1fr)); padding:.4rem; gap:.24rem}
+.views button {background:transparent; border-color:transparent; color:var(--quiet); font-size:.895rem; padding:.35rem .5rem}
+.views button[aria-pressed="true"] {color:var(--gold); background:#382f28; border-color:#906d4a; font-weight:620}
+.views button:hover {color:var(--cream); border-color:var(--line)}
+.views #play {font-size:.86rem; padding-inline:.4rem}
+canvas {display:block; width:100%; height:auto; aspect-ratio:4/3; background:#0f2231}
+figure {background:#132936}
+figcaption {font-size:.862rem; color:#d0e1e3; padding:.8rem 1rem; border-block:1px solid var(--line)}
+.clock {padding:.85rem 1rem 1rem}
+.track {gap:.9rem}
+#play {justify-content:center; background:var(--gold); color:#382617; font-size:.9rem; font-weight:640; border-color:transparent}
+#play:hover {background:#ffe0a5}
+#time {width:100%; flex:1; height:44px}
+#tick {white-space:nowrap; min-width:4.2rem; font-weight:660; color:var(--gold); text-align:right}
+.bookmarks {margin-top:.7rem}
+.bookmarks button {font-size:.84rem}
+.flag {font-size:.88rem; min-height:42px; color:#d8e4e4}
+.flag input {width:1.07rem; height:1.07rem; flex:none}
+.bookmarks .flag {margin-left:auto}
+aside,.panel {display:grid; align-content:start; gap:.94rem}
+.panel {background:#152934; border:1px solid var(--line); border-radius:8px; padding:1rem 1.12rem; gap:.74rem; container-type:inline-size}
+h2 {font-size:1.62rem; line-height:1.2}
+.num {color:var(--gold); font:600 .76rem/1.15 system-ui,sans-serif; padding:.25rem .45rem; border:1px solid #8d714c; border-radius:4px}
+legend,.heads,.sum,.read {font-size:.79rem; color:var(--quiet); letter-spacing:.02em}
+fieldset,legend {padding:0; margin:0; border:none}
+legend {margin-bottom:.35rem}
+.pills {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.28rem}
+#rule .pills,#build .pills {grid-template-columns:repeat(2,minmax(0,1fr))}
+.pills label {position:relative; font-size:.812rem; display:grid; line-height:1.27; color:#d7e5e6}
+.pills input {position:absolute; inset:0; opacity:0; width:100%; height:100%}
+.pills span {display:flex; align-items:center; justify-content:center; min-height:42px;
+  border:1px solid #40606a; border-radius:4px; background:#0e1f2a; padding:.34rem; text-align:center; hyphens:auto}
+.pills input:checked + span {background:#214742; color:#c4f4e2; border-color:#7cc7aa; font-weight:625; box-shadow:inset 0 -2px var(--mint)}
+.pills label:hover span {border-color:var(--mint)}
+.pills input:focus-visible + span {outline:3px solid var(--gold); outline-offset:2px}
+.cups {margin-top:.1rem}
+.status {display:grid; grid-template-columns:1.3fr .85fr .85fr 1fr; gap:.42rem; align-items:center; border-bottom:1px solid var(--line); padding:.38rem 0; font-size:.845rem}
+.status.heads {padding-top:0; font-size:.755rem; color:var(--quiet)}
+.status small {display:none}
+.status svg {width:1rem; height:1rem}
+.status [role=rowheader] {gap:.35rem}
+#sun svg {color:#ffb76b}
+#flower svg {color:#88dfbf}
+#moon svg {color:#b2c5ff}
+[data-value=fire],[data-value=clear] {white-space:nowrap}
+[data-value=state],[role=columnheader]:last-child {text-align:right}
+.status [role=cell]:last-child {text-align:right}
+.status [data-state=cross],.status [data-state=float],.warn {color:var(--warning)}
+.status [data-state=free],.good {color:var(--mint)}
+.pairs {justify-content:space-between; font-size:.86rem; margin-top:-.48rem}
+.pairs strong {margin-left:.25rem; white-space:nowrap}
+.read {justify-content:space-between; border-top:1px solid var(--line); padding-top:.7rem}
+.read strong {color:var(--gold); font-weight:550}
+.score {justify-content:space-between; font-size:.89rem; padding:.22rem 0}
+.score strong {text-align:right; white-space:nowrap}
+details {border-block:1px solid var(--line); margin-top:1.4rem; padding:.45rem 0; color:var(--quiet); font-size:.9rem}
+summary {color:var(--cream); width:fit-content; padding:.65rem 0; min-height:44px}
+.help {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.3rem; padding:.8rem 0}
+footer {margin-top:1rem; font-size:.75rem; color:var(--quiet)}
+@media(min-height:950px) { .stage {position:sticky; top:1rem} }
+@container(max-width:60rem) {
+  #show {grid-template-columns:minmax(0,1fr); gap:1rem}
+  aside {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage {position:static}
+  .intro {display:block}
+  .intro p {margin-top:.4rem}
+}
+@container(max-width:45rem) {
+  aside,.help {grid-template-columns:minmax(0,1fr)}
+  .bookmarks .flag {margin-left:0}
+  .bookmarks {gap:.42rem}
+  header {column-gap:.9rem}
+}
+@container(max-width:31rem) {
+  .views {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #play {grid-column:1/-1}
+  .track {gap:.5rem}
+  .clock {padding:.68rem}
+  .intro {padding:.82rem 0 1.15rem}
+  h1 {font-size:2.15rem}
+  .views button {font-size:.8rem; padding:.25rem}
+  .panel {padding:.76rem}
+  .language {margin-left:auto}
+  figcaption {font-size:.81rem; padding:.56rem .75rem}
+}
+@container(max-width:22rem) {
+  .views {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #method .pills {grid-template-columns:minmax(0,1fr)}
+  .status {font-size:.78rem; gap:.25rem}
+  .pills label {font-size:.79rem}
+  .status [role=rowheader] {gap:.25rem}
+}
+@container(max-width:18rem) {
+  .pills,#build .pills,#rule .pills,.track,.bookmarks {display:grid; grid-template-columns:minmax(0,1fr)}
+  #time {display:block}
+  #tick {text-align:center; min-width:0}
+  .status {display:block; padding:.5rem 0}
+  .status.heads {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  .status [role=cell],.score {display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem}
+  .status small {display:inline; color:var(--quiet); font-size:inherit}
+  .status [role=rowheader] {margin-bottom:.26rem; font-weight:650}
+  .brand {letter-spacing:.09em; gap:.36rem}
+  .panel,.clock,.views {padding:.47rem}
+  h1 {font-size:1.65rem}
+  h2 {font-size:1.3rem}
+  .language {margin-left:0}
+  .flag {font-size:.785rem}
+}
+@container(max-width:12rem) {
+  .views {grid-template-columns:minmax(0,1fr)}
+  h1 {font-size:1.46rem}
+  .num {padding:.2rem}
+  .language {font-size:.8rem}
+  .brand {font-size:.73rem}
+}
+@media(max-width:465px) and (min-height:715px) {
+  html {scroll-padding-top:min(55vh,98vw)}
+  @container(max-width:29rem) and (min-width:18.5rem) {
+    .stage {display:contents}
+    figure {position:sticky; top:0; z-index:3}
+    .clock,.views {background:#0e202b; border-radius:7px}
+    #show {gap:0}
+    aside {margin-top:1rem}
+  }
+}
+
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23153239'/%3E%3Cpath d='M16 3L20 12L29 16L20 20L16 29L12 20L3 16L12 12Z' fill='%23ffc569'/%3E%3C/svg%3E">
+<style data-study>
+@font-face { font-family: "Reed Study KR"; src: url(../fonts/reed-kr-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(ko) { font-family: "Reed Study KR", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(ko) { font-family: "Reed Study KR", Georgia, serif !important }
+@font-face { font-family: "Reed Study JP"; src: url(../fonts/reed-jp-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(ja) { font-family: "Reed Study JP", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(ja) { font-family: "Reed Study JP", Georgia, serif !important }
+@font-face { font-family: "Reed Study SC"; src: url(../fonts/reed-sc-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(zh-Hans) { font-family: "Reed Study SC", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(zh-Hans) { font-family: "Reed Study SC", Georgia, serif !important }
+@font-face { font-family: "Reed Study TC"; src: url(../fonts/reed-tc-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(zh-Hant) { font-family: "Reed Study TC", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(zh-Hant) { font-family: "Reed Study TC", Georgia, serif !important }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" stroke-width="1.25"/>
+        <path d="M8 29 24 21 40 29M13 35 24 29 35 35M21 39 24 37 27 39" stroke-width="2.8"/>
+        <path d="M23 8a7 7 0 1 0 8 8 7 7 0 0 1-8-8Z" fill="currentColor"/>
+        <path d="M31 8v6m-3-3h6"/>
+      </svg>
+      Realism Lab
+    </div>
+    <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/tray"><span data-text="notes">Field notes</span> <span aria-hidden="true">↗</span></a>
+    <label class="language">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/>
+      </svg>
+      <select id="locale" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+        <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="pt-BR" lang="pt-BR">Português</option>
+        <option value="es" lang="es">Español</option>
+      </select>
+    </label>
+  </header>
+  <div class="intro">
+    <h1 data-text="title">The Last Tooth</h1>
+    <p data-text="subtitle">Three cups, two breaks. What still holds when the tray opens?</p>
+  </div>
+  <noscript><style>#show,.language {display:none}</style><p>Enable JavaScript for the interactive tea tray.</p></noscript>
+  <section id="show">
+    <div class="stage">
+      <div class="views" role="group" data-label="view">
+        <button id="play" type="button">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path id="playIcon" d="M4 2 18 10 4 18Z" fill="currentColor"/></svg>
+            <span id="playText">Slow replay</span>
+          </button>
+        <button type="button" id="front" data-view="front" aria-pressed="true"><span data-text="front">Front</span></button>
+        <button type="button" id="rear" data-view="rear" aria-pressed="false"><span data-text="rear">Rear</span></button>
+        <button type="button" id="teeth" data-view="teeth" aria-pressed="false"><span data-text="teeth">Teeth</span></button>
+        <button type="button" id="cut" data-view="cut" aria-pressed="false"><span data-text="cut">Cut faces</span></button>
+      </div>
+      <figure>
+        <canvas id="art" role="img" width="960" height="720" aria-describedby="caption"></canvas>
+        <figcaption id="caption" aria-live="polite"></figcaption>
+      </figure>
+      <div class="clock">
+        <div class="track">
+          <input type="range" min="0" max="210" step="1" value="65" id="time" data-label="time">
+          <output id="tick" for="time" aria-live="off">65 ms</output>
+        </div>
+        <div class="bookmarks">
+          <button type="button" id="start"><span data-text="before">Start</span></button><button type="button" id="hold"><span data-text="contact">Teeth at 65 ms</span></button><button type="button" id="inspect"><span data-text="open">Inspect cut</span></button>
+          <label class="flag"><input id="flat" type="checkbox"><span data-text="flat">Flat colors</span></label>
+        </div>
+      </div>
+    </div>
+    <aside>
+      <section class="panel">
+        <h2><span class="num">01</span><span data-text="release">Release</span></h2>
+        <fieldset id="tray"><legend><span data-text="tray">Tray</span></legend><div class="pills"><label><input type="radio" name="tray" value="parallel"><span data-text="parallel">Parallel teeth</span></label><label><input type="radio" name="tray" value="catch" checked><span data-text="catch">Long catch</span></label><label><input type="radio" name="tray" value="bar"><span data-text="bar">Single bar</span></label></div></fieldset>
+        <fieldset id="rule"><legend><span data-text="cue">Release cue</span></legend><div class="pills"><label><input type="radio" name="rule" value="stage"><span data-text="stage">Left to right</span></label><label><input type="radio" name="rule" value="all"><span data-text="all">Together</span></label><label><input type="radio" name="rule" value="first" checked><span data-text="first">First gap</span></label><label><input type="radio" name="rule" value="last"><span data-text="last">Last gap</span></label></div></fieldset>
+        <div class="cups" role="table" data-label="release">
+          <div class="status heads" role="row"><span role="columnheader"><span data-text="cup">Cup</span></span><span role="columnheader"><span data-text="fire">Cue</span></span><span role="columnheader"><span data-text="clear">Clear</span></span><span role="columnheader"><span data-text="state">Now</span></span></div>
+          <div class="status" role="row" id="sun"><span role="rowheader"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg><span data-text="sun">Sun</span></span><span role="cell"><small aria-hidden="true"><span data-text="fire">Cue</span></small><span data-value="fire"></span></span><span role="cell"><small aria-hidden="true"><span data-text="clear">Clear</span></small><span data-value="clear"></span></span><span role="cell"><small aria-hidden="true"><span data-text="state">Now</span></small><span data-value="state"></span></span></div>
+          <div class="status" role="row" id="flower"><span role="rowheader"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8C6 -2 0 10 8 12C-2 18 10 24 12 16C18 26 24 14 16 12C26 6 14 0 12 8Z" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="#13252c"/></svg><span data-text="flower">Flower</span></span><span role="cell"><small aria-hidden="true"><span data-text="fire">Cue</span></small><span data-value="fire"></span></span><span role="cell"><small aria-hidden="true"><span data-text="clear">Clear</span></small><span data-value="clear"></span></span><span role="cell"><small aria-hidden="true"><span data-text="state">Now</span></small><span data-value="state"></span></span></div>
+          <div class="status" role="row" id="moon"><span role="rowheader"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2a10 10 0 1 0 7 15A10 10 0 0 1 15 2Z" fill="currentColor"/><path d="M18 5v7M15 8.5h6"/></svg><span data-text="moon">Moon</span></span><span role="cell"><small aria-hidden="true"><span data-text="fire">Cue</span></small><span data-value="fire"></span></span><span role="cell"><small aria-hidden="true"><span data-text="clear">Clear</span></small><span data-value="clear"></span></span><span role="cell"><small aria-hidden="true"><span data-text="state">Now</span></small><span data-value="state"></span></span></div>
+        </div>
+        <p class="sum"><span data-text="full">Whole take · summed across cups</span></p>
+        <div class="pairs"><span><span data-text="through">Passing through</span> <strong id="early"></strong></span><span><span data-text="hover">Floating</span> <strong id="late"></strong></span></div>
+      </section>
+      <section class="panel">
+        <h2><span class="num">02</span><span data-text="grain">Pattern</span></h2>
+        <fieldset id="method"><legend><span data-text="coords">Where to sample</span></legend><div class="pills"><label><input type="radio" name="method" value="room"><span data-text="room">Fixed in the room</span></label><label><input type="radio" name="method" value="birth" checked><span data-text="birth">Stored at each cut</span></label><label><input type="radio" name="method" value="stock"><span data-text="stock">Original wood</span></label></div></fieldset>
+        <fieldset id="build"><legend><span data-text="build">Rail construction</span></legend><div class="pills"><label><input type="radio" name="build" value="solid" checked><span data-text="solid">Solid</span></label><label><input type="radio" name="build" value="veneer"><span data-text="veneer">Veneer</span></label></div></fieldset>
+        <label class="flag"><input id="carry" type="checkbox" checked><span data-text="carry">Extend the stripes into the cut</span></label>
+        <div class="read">
+          <span id="age"></span>
+          <strong id="next"></strong>
+        </div>
+        <div id="results" hidden>
+          <div class="score"><span data-text="matches">Matching pairs</span><strong id="matches"></strong></div>
+          <div class="score"><span data-text="bad">Pairs matching the wrong color</span><strong id="bad"></strong></div>
+          <div class="score"><span data-text="errors">Wrong samples</span><strong id="errors"></strong></div>
+        </div>
+      </section>
+    </aside>
+  </section>
+  <details>
+    <summary><span data-text="intro">How to read the shot</span></summary>
+    <div class="help">
+      <p><span data-text="test1">Choose Long catch and First gap. Stop at 65 ms and look at Teeth. The Moon cup still overlaps the copper teeth. Switch to Last gap.</span></p>
+      <p><span data-text="test2">Choose Solid and extend the stripes. Inspect the cut. Compare Stored at each cut with Original wood. Then try Veneer with the stripes turned off.</span></p>
+      <p><span data-text="test3">Each cup has a square foot. A bank of four teeth can hold it on its own. The patterned rail falls on the Moon cue. It carries no cups.</span> <span data-text="reduced">The replay only moves when you start it. You can use the slider one millisecond at a time.</span></p>
+    </div>
+  </details>
+  <footer>Realism Lab · 2026 · MIT / CC BY 4.0</footer>
+</main>
+<script id="words" type="application/json">
+{
+  "en": {
+    "title": "The Last Tooth",
+    "notes": "Field notes",
+    "language": "Language",
+    "subtitle": "Three cups, two breaks. What still holds when the tray opens?",
+    "view": "View",
+    "front": "Front",
+    "rear": "Rear",
+    "teeth": "Teeth",
+    "cut": "Cut faces",
+    "time": "Time",
+    "play": "Slow replay",
+    "pause": "Pause",
+    "before": "Start",
+    "contact": "Teeth at 65 ms",
+    "open": "Inspect cut",
+    "flat": "Flat colors",
+    "release": "Release",
+    "tray": "Tray",
+    "parallel": "Parallel teeth",
+    "catch": "Long catch",
+    "bar": "Single bar",
+    "cue": "Release cue",
+    "stage": "Left to right",
+    "all": "Together",
+    "first": "First gap",
+    "last": "Last gap",
+    "cup": "Cup",
+    "fire": "Cue",
+    "clear": "Clear",
+    "state": "Now",
+    "sun": "Sun",
+    "flower": "Flower",
+    "moon": "Moon",
+    "held": "Held",
+    "free": "Falling",
+    "cross": "Inside",
+    "float": "Floating",
+    "full": "Whole take · summed across cups",
+    "through": "Passing through",
+    "hover": "Floating",
+    "grain": "Pattern",
+    "coords": "Where to sample",
+    "room": "Fixed in the room",
+    "birth": "Stored at each cut",
+    "stock": "Original wood",
+    "build": "Rail construction",
+    "solid": "Solid",
+    "veneer": "Veneer",
+    "carry": "Extend the stripes into the cut",
+    "next": "Second break at {at} ms.",
+    "matches": "Matching pairs",
+    "bad": "Pairs matching the wrong color",
+    "errors": "Wrong samples",
+    "intro": "How to read the shot",
+    "test1": "Choose Long catch and First gap. Stop at 65 ms and look at Teeth. The Moon cup still overlaps the copper teeth. Switch to Last gap.",
+    "test2": "Choose Solid and extend the stripes. Inspect the cut. Compare Stored at each cut with Original wood. Then try Veneer with the stripes turned off.",
+    "test3": "Each cup has a square foot. A bank of four teeth can hold it on its own. The patterned rail falls on the Moon cue. It carries no cups.",
+    "caption": "The Moon cup and the rail share a cue. The wooden rail rolls as it falls.",
+    "planCaption": "Red stripes mark teeth inside falling bases. Gold dots show the cues. Green ticks mark clearance.",
+    "cutCaption": "Original section on the left. Both cut faces are aligned with it. Dots mark wrong colors.",
+    "pending": "The rail is still attached.",
+    "age": "Rail age {age} ms",
+    "picture": "A suspended tea tray over a mountain lake. Cup order from the left is {a}, {b}, {c}.",
+    "under": "Sun, Flower and Moon from below. Each outline marks a square foot.",
+    "sample": "Three sections of the same cut. {n} of 256 samples have the wrong color.",
+    "description": "{cup} is {drop} mm below its starting height.",
+    "progress": "{time} ms of 210 ms",
+    "reduced": "The replay only moves when you start it. You can use the slider one millisecond at a time."
+  },
+  "ko": {
+    "title": "마지막 받침",
+    "notes": "실험 기록",
+    "language": "언어",
+    "subtitle": "찻잔 세 개, 두 번의 파손. 쟁반이 열려도 잔을 받치는 건 무엇일까요?",
+    "view": "시점",
+    "front": "앞",
+    "rear": "뒤",
+    "teeth": "받침살",
+    "cut": "절단면",
+    "time": "시간",
+    "play": "느린 재생",
+    "pause": "일시 정지",
+    "before": "처음",
+    "contact": "65 ms의 받침살",
+    "open": "절단면 보기",
+    "flat": "단색 표시",
+    "release": "낙하",
+    "tray": "쟁반",
+    "parallel": "나란한 살",
+    "catch": "긴 걸쇠",
+    "bar": "한 막대",
+    "cue": "낙하 신호",
+    "stage": "왼쪽부터",
+    "all": "동시에",
+    "first": "첫 틈",
+    "last": "마지막 틈",
+    "cup": "찻잔",
+    "fire": "신호",
+    "clear": "이탈",
+    "state": "현재",
+    "sun": "해",
+    "flower": "꽃",
+    "moon": "달",
+    "held": "받침 위",
+    "free": "낙하 중",
+    "cross": "관통",
+    "float": "공중 정지",
+    "full": "전체 구간 · 세 잔의 시간 합계",
+    "through": "받침 관통",
+    "hover": "공중 정지",
+    "grain": "무늬",
+    "coords": "색을 읽는 기준",
+    "room": "공간에 고정",
+    "birth": "자를 때마다 저장",
+    "stock": "처음 목재",
+    "build": "앞판 구조",
+    "solid": "통무늬",
+    "veneer": "무늬목",
+    "carry": "절단면까지 줄무늬 잇기",
+    "next": "{at} ms에 두 번째로 갈라집니다.",
+    "matches": "색이 같은 쌍",
+    "bad": "둘 다 같은 색으로 틀린 쌍",
+    "errors": "색이 틀린 표본",
+    "intro": "장면을 읽는 법",
+    "test1": "긴 걸쇠와 첫 틈을 고르세요. 65 ms에서 멈춰 받침살을 보면 달 잔이 아직 구리 받침살과 겹칩니다. 마지막 틈으로 바꿔 보세요.",
+    "test2": "통무늬를 고르고 절단면까지 줄무늬를 이으세요. 절단면 보기에서 ‘자를 때마다 저장’과 ‘처음 목재’를 비교하세요. 다음에는 무늬목을 고르고 절단면의 줄무늬를 꺼 보세요.",
+    "test3": "잔마다 네모난 굽이 있습니다. 받침살 네 개가 한 조를 이뤄 잔 하나를 지탱할 수 있습니다. 무늬가 있는 앞판은 달 잔과 같은 신호에 떨어집니다. 잔의 무게는 받치지 않습니다.",
+    "caption": "달 잔과 앞판은 같은 신호에 떨어집니다. 나무 앞판은 떨어지면서 회전합니다.",
+    "planCaption": "빨간 줄은 떨어지는 굽을 파고든 받침살입니다. 금색 점은 낙하 신호, 초록색 눈금은 받침이 다 빠진 시각입니다.",
+    "cutCaption": "왼쪽이 원래 단면입니다. 두 절단면을 같은 방향으로 맞췄습니다. 점은 색이 틀린 곳입니다.",
+    "pending": "앞판이 아직 붙어 있습니다.",
+    "age": "앞판 낙하 후 {age} ms",
+    "picture": "산속 호수 위에 매달린 찻잔 쟁반입니다. 왼쪽부터 {a}, {b}, {c} 잔입니다.",
+    "under": "아래에서 본 해, 꽃, 달 잔입니다. 네모난 테두리가 각 굽의 자리입니다.",
+    "sample": "같은 부위를 자른 단면 세 개입니다. 표본 256개 중 {n}개의 색이 틀렸습니다.",
+    "description": "{cup} 잔이 처음보다 {drop} mm 내려와 있습니다.",
+    "progress": "210 ms 중 {time} ms",
+    "reduced": "재생을 눌러야 움직입니다. 슬라이더로 1밀리초씩 옮길 수 있습니다."
+  },
+  "ja": {
+    "title": "最後の支え",
+    "notes": "実験ノート",
+    "language": "言語",
+    "subtitle": "三つの茶碗、二度の割れ。盆が開いても茶碗を支えているのは？",
+    "view": "視点",
+    "front": "正面",
+    "rear": "背面",
+    "teeth": "支え",
+    "cut": "切り口",
+    "time": "時間",
+    "play": "スロー再生",
+    "pause": "一時停止",
+    "before": "最初へ",
+    "contact": "65 ms の支え",
+    "open": "切り口を見る",
+    "flat": "単色表示",
+    "release": "落下",
+    "tray": "盆",
+    "parallel": "平行な爪",
+    "catch": "長い爪",
+    "bar": "一本の棒",
+    "cue": "落とす合図",
+    "stage": "左から順に",
+    "all": "同時",
+    "first": "最初の隙間",
+    "last": "最後の隙間",
+    "cup": "茶碗",
+    "fire": "合図",
+    "clear": "離脱",
+    "state": "現在",
+    "sun": "太陽",
+    "flower": "花",
+    "moon": "月",
+    "held": "支持中",
+    "free": "落下中",
+    "cross": "めり込み",
+    "float": "宙に浮く",
+    "full": "全区間 · 三つの茶碗の合計",
+    "through": "めり込み",
+    "hover": "宙に浮く",
+    "grain": "模様",
+    "coords": "色を拾う基準",
+    "room": "空間に固定",
+    "birth": "切るたびに記録",
+    "stock": "元の木材",
+    "build": "前板の作り",
+    "solid": "ムク",
+    "veneer": "ヅク貼り",
+    "carry": "切り口にも縞を通す",
+    "next": "{at} ms で二度目の割れ",
+    "matches": "色が一致した組",
+    "bad": "両方とも同じ色に誤った組",
+    "errors": "色が違う標本",
+    "intro": "見比べ方",
+    "test1": "「長い爪」と「最初の隙間」を選びます。65 ms で止めて「支え」を見ると、月の茶碗にはまだ銅の爪が重なっています。「最後の隙間」に変えましょう。",
+    "test2": "「ムク」を選んで切り口にも縞を通します。「切り口を見る」で「切るたびに記録」と「元の木材」を比較します。次は「ヅク貼り」にして切り口の縞を消しましょう。",
+    "test3": "茶碗の台は正方形です。四つの爪が一組あれば支えられます。模様の入った前板は月の茶碗と同じ合図で落ちます。茶碗の重さはかかりません。",
+    "caption": "月の茶碗と前板は同じ合図で落ちます。木の前板は落ちながら回転します。",
+    "planCaption": "赤い縞は落ちる台にめり込んだ爪です。金の点は合図、緑の目盛りはすべての爪が離れた時刻です。",
+    "cutCaption": "左が元の断面です。二つの切り口を同じ向きに並べました。色が違う場所に点が付きます。",
+    "pending": "前板はまだ付いています。",
+    "age": "前板が外れてから {age} ms",
+    "picture": "山あいの湖の上に盆がつり下げられています。茶碗は左から{a}、{b}、{c}です。",
+    "under": "太陽、花、月を下から見た図です。正方形の枠が各台の位置です。",
+    "sample": "同じ位置の三つの断面です。標本 256 点のうち {n} 点は色が違います。",
+    "description": "{cup}の茶碗は初期位置から {drop} mm 下です。",
+    "progress": "210 ms 中 {time} ms",
+    "reduced": "再生を押すと動きます。スライダーで 1 ミリ秒ずつ動かせます。"
+  },
+  "zh-Hant": {
+    "title": "最後的支點",
+    "notes": "實驗筆記",
+    "language": "語言",
+    "subtitle": "三只茶杯，兩次斷裂。托盤打開時，還有什麼撐著杯子？",
+    "view": "視角",
+    "front": "正面",
+    "rear": "背面",
+    "teeth": "托齒",
+    "cut": "切面",
+    "time": "時間",
+    "play": "慢速重播",
+    "pause": "暫停",
+    "before": "起點",
+    "contact": "65 ms 的托齒",
+    "open": "檢查切面",
+    "flat": "純色顯示",
+    "release": "落下",
+    "tray": "托盤",
+    "parallel": "平行托齒",
+    "catch": "長卡榫",
+    "bar": "單根橫桿",
+    "cue": "落下訊號",
+    "stage": "由左至右",
+    "all": "同時",
+    "first": "第一道空隙",
+    "last": "最後一道空隙",
+    "cup": "茶杯",
+    "fire": "訊號",
+    "clear": "脫離",
+    "state": "目前",
+    "sun": "太陽",
+    "flower": "花朵",
+    "moon": "月亮",
+    "held": "有支撐",
+    "free": "下落",
+    "cross": "穿入",
+    "float": "懸空",
+    "full": "整段 · 三只杯子的合計時間",
+    "through": "穿入托齒",
+    "hover": "懸空",
+    "grain": "花紋",
+    "coords": "取色依據",
+    "room": "固定於空間",
+    "birth": "每次切開時記錄",
+    "stock": "原始木料",
+    "build": "前板構造",
+    "solid": "實心拼木",
+    "veneer": "貼木皮",
+    "carry": "讓條紋延伸至切面",
+    "next": "{at} ms 時第二次斷裂",
+    "matches": "顏色相同的配對",
+    "bad": "兩側顏色相同卻都錯的配對",
+    "errors": "顏色錯誤的樣本",
+    "intro": "如何觀察",
+    "test1": "選「長卡榫」和「第一道空隙」。停在 65 ms 看「托齒」，月亮杯仍與銅色托齒重疊。改用「最後一道空隙」看看。",
+    "test2": "選「實心拼木」並讓條紋延伸至切面。按「檢查切面」，比較「每次切開時記錄」和「原始木料」。再改為「貼木皮」，關閉切面條紋。",
+    "test3": "每只茶杯都有方形底座。四個托齒組成一組，只要一組就能支撐茶杯。帶花紋的前板和月亮杯共用落下訊號。前板不承受茶杯的重量。",
+    "caption": "月亮杯和前板同時落下。木製前板一邊下落一邊翻轉。",
+    "planCaption": "紅色斜紋表示托齒穿入下落的底座。金點是落下訊號，綠線是托齒完全退出的時刻。",
+    "cutCaption": "左圖是原來的剖面。兩個切面都朝向相同方向。圓點標出顏色錯誤的位置。",
+    "pending": "前板仍然連著。",
+    "age": "前板脫離後 {age} ms",
+    "picture": "山中湖面上懸著茶盤。茶杯由左至右是{a}、{b}、{c}。",
+    "under": "從下方看太陽杯、花朵杯和月亮杯。方框標出各底座的位置。",
+    "sample": "同一位置的三個剖面。256 個樣本中有 {n} 個顏色錯誤。",
+    "description": "{cup}杯比起點低 {drop} mm。",
+    "progress": "共 210 ms，目前 {time} ms",
+    "reduced": "按下重播才會開始。可將滑桿每次移動 1 毫秒。"
+  },
+  "zh-Hans": {
+    "title": "最后的支点",
+    "notes": "实验笔记",
+    "language": "语言",
+    "subtitle": "三只茶杯，两次断裂。托盘打开时，还有什么支撑着杯子？",
+    "view": "视角",
+    "front": "正面",
+    "rear": "背面",
+    "teeth": "托齿",
+    "cut": "切面",
+    "time": "时间",
+    "play": "慢速回放",
+    "pause": "暂停",
+    "before": "起点",
+    "contact": "65 ms 的托齿",
+    "open": "查看切面",
+    "flat": "纯色显示",
+    "release": "下落",
+    "tray": "托盘",
+    "parallel": "平行托齿",
+    "catch": "长卡扣",
+    "bar": "单根横杆",
+    "cue": "下落信号",
+    "stage": "从左到右",
+    "all": "同时",
+    "first": "第一道空隙",
+    "last": "最后一道空隙",
+    "cup": "茶杯",
+    "fire": "信号",
+    "clear": "脱离",
+    "state": "当前",
+    "sun": "太阳",
+    "flower": "花朵",
+    "moon": "月亮",
+    "held": "有支撑",
+    "free": "下落",
+    "cross": "穿入",
+    "float": "悬空",
+    "full": "整段 · 三只茶杯的合计时间",
+    "through": "穿入托齿",
+    "hover": "悬空",
+    "grain": "花纹",
+    "coords": "取色依据",
+    "room": "固定在空间中",
+    "birth": "每次切开时记录",
+    "stock": "原始木料",
+    "build": "前板结构",
+    "solid": "实心拼木",
+    "veneer": "贴木皮",
+    "carry": "让条纹延伸到切面",
+    "next": "{at} ms 时第二次断裂",
+    "matches": "颜色相同的配对",
+    "bad": "两侧颜色相同却都错的配对",
+    "errors": "颜色错误的样本",
+    "intro": "如何观察",
+    "test1": "选择“长卡扣”和“第一道空隙”。停在 65 ms 看“托齿”，月亮杯仍然和铜色托齿重叠。换成“最后一道空隙”看看。",
+    "test2": "选择“实心拼木”并让条纹延伸到切面。点击“查看切面”，比较“每次切开时记录”和“原始木料”。再换成“贴木皮”，关闭切面条纹。",
+    "test3": "每只茶杯都有方形底座。四个托齿为一组，只要一组就能支撑茶杯。带花纹的前板和月亮杯共用下落信号。前板不承受茶杯的重量。",
+    "caption": "月亮杯和前板同时落下。木制前板边落边翻转。",
+    "planCaption": "红色斜纹表示托齿穿入下落的底座。金点是下落信号，绿线是托齿完全退出的时刻。",
+    "cutCaption": "左图是原来的截面。两个切面都按同一方向对齐。圆点标出颜色错误的位置。",
+    "pending": "前板仍然连着。",
+    "age": "前板脱离后 {age} ms",
+    "picture": "山间的湖面上悬着茶盘。茶杯从左到右是{a}、{b}、{c}。",
+    "under": "从下方看太阳杯、花朵杯和月亮杯。方框标出各个底座的位置。",
+    "sample": "同一位置的三个截面。256 个样本中有 {n} 个颜色错误。",
+    "description": "{cup}杯比起点低 {drop} mm。",
+    "progress": "共 210 ms，当前 {time} ms",
+    "reduced": "点击回放才会开始。可以用滑块每次移动 1 毫秒。"
+  },
+  "fr": {
+    "title": "La dernière dent",
+    "notes": "Carnet d’étude",
+    "language": "Langue",
+    "subtitle": "Trois tasses, deux cassures. Quand le plateau s’ouvre, qu’est-ce qui tient encore ?",
+    "view": "Vue",
+    "front": "Avant",
+    "rear": "Arrière",
+    "teeth": "Dents",
+    "cut": "Coupes",
+    "time": "Temps",
+    "play": "Revoir au ralenti",
+    "pause": "Pause",
+    "before": "Début",
+    "contact": "Dents à 65 ms",
+    "open": "Voir la coupe",
+    "flat": "Couleurs unies",
+    "release": "Chute",
+    "tray": "Plateau",
+    "parallel": "Dents parallèles",
+    "catch": "Loquet long",
+    "bar": "Barre unique",
+    "cue": "Signal de chute",
+    "stage": "De gauche à droite",
+    "all": "Ensemble",
+    "first": "Premier vide",
+    "last": "Dernier vide",
+    "cup": "Tasse",
+    "fire": "Signal",
+    "clear": "Libre",
+    "state": "État",
+    "sun": "Soleil",
+    "flower": "Fleur",
+    "moon": "Lune",
+    "held": "En appui",
+    "free": "En chute",
+    "cross": "Traverse",
+    "float": "En suspens",
+    "full": "Plan entier · cumul des trois tasses",
+    "through": "Traversée",
+    "hover": "En suspens",
+    "grain": "Motif",
+    "coords": "Repère du motif",
+    "room": "Fixe dans la pièce",
+    "birth": "À chaque coupe",
+    "stock": "Bois d’origine",
+    "build": "Traverse en bois",
+    "solid": "Massif",
+    "veneer": "Placage",
+    "carry": "Prolonger les rayures dans la coupe",
+    "next": "Deuxième cassure à {at} ms.",
+    "matches": "Paires de même couleur",
+    "bad": "Même erreur des deux côtés",
+    "errors": "Échantillons de couleur erronée",
+    "intro": "Comment lire la scène",
+    "test1": "Choisissez « Loquet long » et « Premier vide ». Arrêtez-vous à 65 ms et regardez les dents. Le pied de Lune chevauche encore les dents en cuivre. Passez à « Dernier vide ».",
+    "test2": "Choisissez « Massif » et prolongez les rayures. Cliquez sur « Voir la coupe ». Comparez « À chaque coupe » et « Bois d’origine ». Essayez ensuite « Placage » sans prolonger les rayures.",
+    "test3": "Chaque tasse a un pied carré. Un seul groupe de quatre dents suffit à le porter. La traverse décorée tombe au signal de Lune. Elle ne porte aucune tasse.",
+    "caption": "La tasse Lune et la traverse tombent au même signal. Le bois tourne pendant sa chute.",
+    "planCaption": "Les hachures rouges signalent les dents qui pénètrent dans les pieds. Les points dorés marquent le signal et les traits verts la perte du dernier appui.",
+    "cutCaption": "À gauche, la section d’origine. Les deux faces coupées sont orientées comme elle. Les points marquent les couleurs erronées.",
+    "pending": "La traverse est encore fixée.",
+    "age": "Traverse en chute depuis {age} ms",
+    "picture": "Un plateau à thé suspendu au-dessus d’un lac de montagne. Les tasses sont, de gauche à droite, {a}, {b} et {c}.",
+    "under": "Soleil, Fleur et Lune vues de dessous. Les carrés délimitent les pieds.",
+    "sample": "Trois sections de la même coupe. La couleur est erronée pour {n} des 256 échantillons.",
+    "description": "La tasse {cup} est à {drop} mm sous sa hauteur de départ.",
+    "progress": "{time} ms sur 210 ms",
+    "reduced": "Le ralenti démarre à votre demande. Le curseur avance par pas d’une milliseconde."
+  },
+  "de": {
+    "title": "Der letzte Zinken",
+    "notes": "Versuchsnotizen",
+    "language": "Sprache",
+    "subtitle": "Drei Tassen, zwei Brüche. Was trägt die Tassen noch, wenn sich das Tablett öffnet?",
+    "view": "Ansicht",
+    "front": "Vorn",
+    "rear": "Hinten",
+    "teeth": "Zinken",
+    "cut": "Schnittflächen",
+    "time": "Zeit",
+    "play": "Zeitlupe",
+    "pause": "Pause",
+    "before": "Anfang",
+    "contact": "Zinken bei 65 ms",
+    "open": "Schnitt ansehen",
+    "flat": "Farbflächen",
+    "release": "Loslassen",
+    "tray": "Tablett",
+    "parallel": "Parallele Zinken",
+    "catch": "Langer Riegel",
+    "bar": "Eine Stange",
+    "cue": "Fallsignal",
+    "stage": "Von links nach rechts",
+    "all": "Gleichzeitig",
+    "first": "Erste Lücke",
+    "last": "Letzte Lücke",
+    "cup": "Tasse",
+    "fire": "Signal",
+    "clear": "Frei",
+    "state": "Status",
+    "sun": "Sonne",
+    "flower": "Blume",
+    "moon": "Mond",
+    "held": "Gestützt",
+    "free": "Fällt",
+    "cross": "Überlappt",
+    "float": "Schwebt",
+    "full": "Ganze Szene · Summe aller Tassen",
+    "through": "Überlappung",
+    "hover": "Schwebezeit",
+    "grain": "Muster",
+    "coords": "Bezug für die Farbe",
+    "room": "Raumfest",
+    "birth": "Bei jedem Schnitt",
+    "stock": "Ausgangsholz",
+    "build": "Zierleiste",
+    "solid": "Massiv",
+    "veneer": "Furnier",
+    "carry": "Streifen im Schnitt fortsetzen",
+    "next": "Zweiter Bruch bei {at} ms.",
+    "matches": "Gleichfarbige Paare",
+    "bad": "Paare mit derselben falschen Farbe",
+    "errors": "Falsche Farbpunkte",
+    "intro": "So liest du die Szene",
+    "test1": "Wähle „Langer Riegel“ und „Erste Lücke“. Prüfe die Zinken bei 65 ms. Der Fuß der Mondtasse überlappt noch die Kupferzinken. Wechsle zu „Letzte Lücke“.",
+    "test2": "Wähle „Massiv“ und setze die Streifen im Schnitt fort. Öffne „Schnitt ansehen“. Vergleiche „Bei jedem Schnitt“ mit „Ausgangsholz“. Probiere dann „Furnier“ ohne Streifen im Schnitt.",
+    "test3": "Jede Tasse hat einen quadratischen Fuß. Eine Gruppe aus vier Zinken kann ihn allein tragen. Die gemusterte Leiste fällt beim Signal der Mondtasse. Sie trägt keine Tassen.",
+    "caption": "Die Mondtasse und die Leiste fallen auf dasselbe Signal. Die Holzleiste dreht sich beim Fallen.",
+    "planCaption": "Rot schraffierte Zinken dringen in die Tassenfüße ein. Goldene Punkte markieren das Fallsignal. Grüne Striche zeigen an, wann die letzte Stütze frei ist.",
+    "cutCaption": "Links siehst du den ursprünglichen Querschnitt. Beide Schnittflächen sind gleich ausgerichtet. Punkte markieren falsche Farben.",
+    "pending": "Die Leiste ist noch befestigt.",
+    "age": "Leiste seit {age} ms im Fall",
+    "picture": "Ein Teetablett hängt über einem Bergsee. Von links nach rechts stehen die Tassen {a}, {b} und {c}.",
+    "under": "Sonne, Blume und Mond von unten. Die Quadrate zeigen die Tassenfüße.",
+    "sample": "Drei Ansichten desselben Schnitts. Bei {n} von 256 Punkten stimmt die Farbe nicht.",
+    "description": "Die Tasse {cup} steht {drop} mm unter der Ausgangshöhe.",
+    "progress": "{time} von 210 ms",
+    "reduced": "Die Zeitlupe startet erst auf Knopfdruck. Der Regler lässt sich in Schritten von einer Millisekunde bewegen."
+  },
+  "pt-BR": {
+    "title": "O último dente",
+    "notes": "Notas do estudo",
+    "language": "Idioma",
+    "subtitle": "Três xícaras, duas quebras. O que ainda sustenta as xícaras quando a bandeja se abre?",
+    "view": "Vista",
+    "front": "Frente",
+    "rear": "Verso",
+    "teeth": "Dentes",
+    "cut": "Cortes",
+    "time": "Tempo",
+    "play": "Câmera lenta",
+    "pause": "Pausar",
+    "before": "Início",
+    "contact": "Dentes aos 65 ms",
+    "open": "Ver corte",
+    "flat": "Cores chapadas",
+    "release": "Queda",
+    "tray": "Bandeja",
+    "parallel": "Dentes paralelos",
+    "catch": "Trava longa",
+    "bar": "Barra única",
+    "cue": "Sinal de queda",
+    "stage": "Da esquerda à direita",
+    "all": "Juntas",
+    "first": "Primeira abertura",
+    "last": "Última abertura",
+    "cup": "Xícara",
+    "fire": "Sinal",
+    "clear": "Livre",
+    "state": "Estado",
+    "sun": "Sol",
+    "flower": "Flor",
+    "moon": "Lua",
+    "held": "Apoiada",
+    "free": "Caindo",
+    "cross": "Sobreposta",
+    "float": "Suspensa",
+    "full": "Cena inteira · soma das três xícaras",
+    "through": "Sobreposição",
+    "hover": "Suspensão",
+    "grain": "Desenho",
+    "coords": "Referência da cor",
+    "room": "Fixa no espaço",
+    "birth": "A cada corte",
+    "stock": "Madeira original",
+    "build": "Ripa de madeira",
+    "solid": "Maciça",
+    "veneer": "Folheada",
+    "carry": "Estender as listras até o corte",
+    "next": "Segunda quebra aos {at} ms.",
+    "matches": "Pares da mesma cor",
+    "bad": "Pares com a mesma cor errada",
+    "errors": "Amostras com a cor errada",
+    "intro": "Como observar a cena",
+    "test1": "Escolha “Trava longa” e “Primeira abertura”. Pare aos 65 ms e veja os dentes. A base da Lua ainda se sobrepõe aos dentes de cobre. Mude para “Última abertura”.",
+    "test2": "Escolha “Maciça” e estenda as listras até o corte. Em “Ver corte”, compare “A cada corte” e “Madeira original”. Depois experimente “Folheada” sem as listras no corte.",
+    "test3": "Cada xícara tem uma base quadrada. Um conjunto de quatro dentes consegue sustentá-la sozinho. A ripa decorada cai com o sinal da Lua. Ela não sustenta as xícaras.",
+    "caption": "A xícara Lua e a ripa caem ao mesmo sinal. A ripa gira durante a queda.",
+    "planCaption": "As hachuras vermelhas indicam dentes que penetram nas bases. Os pontos dourados marcam o sinal. Os traços verdes indicam a saída do último apoio.",
+    "cutCaption": "À esquerda está a seção original. As duas faces do corte têm a mesma orientação. Os pontos marcam as cores erradas.",
+    "pending": "A ripa ainda está presa.",
+    "age": "Ripa em queda há {age} ms",
+    "picture": "Uma bandeja de chá suspensa sobre um lago nas montanhas. Da esquerda para a direita, as xícaras são {a}, {b} e {c}.",
+    "under": "Sol, Flor e Lua vistas por baixo. Os quadrados marcam as bases.",
+    "sample": "Três seções do mesmo corte. Das 256 amostras, {n} têm a cor errada.",
+    "description": "A xícara {cup} está {drop} mm abaixo da posição inicial.",
+    "progress": "{time} ms de 210 ms",
+    "reduced": "A câmera lenta só começa quando você quiser. O controle deslizante avança um milissegundo por vez."
+  },
+  "es": {
+    "title": "El último diente",
+    "notes": "Notas del estudio",
+    "language": "Idioma",
+    "subtitle": "Tres tazas, dos roturas. ¿Qué sostiene aún las tazas cuando se abre la bandeja?",
+    "view": "Vista",
+    "front": "Frente",
+    "rear": "Reverso",
+    "teeth": "Dientes",
+    "cut": "Cortes",
+    "time": "Tiempo",
+    "play": "Cámara lenta",
+    "pause": "Pausa",
+    "before": "Inicio",
+    "contact": "Dientes a los 65 ms",
+    "open": "Ver corte",
+    "flat": "Colores planos",
+    "release": "Caída",
+    "tray": "Bandeja",
+    "parallel": "Dientes paralelos",
+    "catch": "Pestillo largo",
+    "bar": "Una barra",
+    "cue": "Señal de caída",
+    "stage": "De izquierda a derecha",
+    "all": "A la vez",
+    "first": "Primer hueco",
+    "last": "Último hueco",
+    "cup": "Taza",
+    "fire": "Señal",
+    "clear": "Libre",
+    "state": "Estado",
+    "sun": "Sol",
+    "flower": "Flor",
+    "moon": "Luna",
+    "held": "Apoyada",
+    "free": "Cayendo",
+    "cross": "Solapada",
+    "float": "Suspendida",
+    "full": "Escena completa · suma de las tres tazas",
+    "through": "Solapamiento",
+    "hover": "Suspensión",
+    "grain": "Dibujo",
+    "coords": "Referencia del color",
+    "room": "Fija en el espacio",
+    "birth": "En cada corte",
+    "stock": "Madera original",
+    "build": "Listón de madera",
+    "solid": "Macizo",
+    "veneer": "Chapado",
+    "carry": "Prolongar las franjas en el corte",
+    "next": "Segunda rotura a los {at} ms.",
+    "matches": "Pares del mismo color",
+    "bad": "Pares con el mismo color erróneo",
+    "errors": "Muestras de color erróneo",
+    "intro": "Cómo observar la escena",
+    "test1": "Elige «Pestillo largo» y «Primer hueco». Detén la escena a los 65 ms y mira los dientes. El pie de Luna aún se superpone a los dientes de cobre. Cambia a «Último hueco».",
+    "test2": "Elige «Macizo» y prolonga las franjas en el corte. Pulsa «Ver corte» y compara «En cada corte» con «Madera original». Prueba ahora «Chapado» sin franjas en el corte.",
+    "test3": "Cada taza tiene un pie cuadrado. Un grupo de cuatro dientes basta para sostenerlo. El listón decorado cae con la señal de Luna. No sostiene las tazas.",
+    "caption": "La taza Luna y el listón caen con la misma señal. El listón gira mientras cae.",
+    "planCaption": "Las rayas rojas indican qué dientes penetran en los pies. Los puntos dorados marcan la señal y las líneas verdes indican cuándo se retira el último apoyo.",
+    "cutCaption": "A la izquierda se ve la sección original. Las dos caras del corte se muestran con la misma orientación. Los puntos marcan los colores erróneos.",
+    "pending": "El listón sigue unido.",
+    "age": "El listón lleva {age} ms cayendo",
+    "picture": "Una bandeja de té suspendida sobre un lago de montaña. De izquierda a derecha se ven las tazas {a}, {b} y {c}.",
+    "under": "Sol, Flor y Luna vistas desde abajo. Los cuadrados delimitan los pies de las tazas.",
+    "sample": "Tres secciones del mismo corte. De las 256 muestras, {n} tienen un color erróneo.",
+    "description": "La taza {cup} está {drop} mm por debajo de su posición inicial.",
+    "progress": "{time} ms de 210 ms",
+    "reduced": "La cámara lenta solo se inicia cuando tú quieras. Puedes mover el deslizador de milisegundo en milisegundo."
+  }
+}
+</script>
+<script id="scene">
+// MIT · Realism Lab contributors. Coordinates are millimetres. The clock is in ms.
+const Tray = (() => {
+  const Q = {parallel:[[6,11,16],[6,11,16]], catch:[[6,11,16],[6,11,3.5]], bar:[[11,11,11],[11,11,11]]}
+  const bodies = ['sun','flower','moon']
+  const colors = [0x12686c,0xf5d58a,0xce552e,0xffdea7,0x502736,0x973e2a,0xc9915e]
+  const glazes = [0xae4425,0x117975,0x39538b]
+  const {min,max,abs,sin,cos,PI,sqrt,floor,ceil,pow} = Math
+  const clamp = v => max(0,min(1,v))
+  const fall = s => 0.0049*max(0,s)**2
+  const pos = (i,t) => i + min(t,100)/4
+  const rot = s => [(6400-s*s)/(6400+s*s),160*s/(6400+s*s)]
+  const shift = (s,child) => .15*s + (child ? .1 : -.1)*max(0,s-80)
+  const mod = (x,m) => x-m*floor(x/m)
+  function supports(tray,rule,t) {
+    return bodies.map((name,i) => {
+      const banks=Q[tray].map(row=>row[i])
+      const edges=banks.map(q=>pos(q,t))
+      const times=banks.map(q=>4*(26-q))
+      const first=min(...times), clear=max(...times)
+      const cue={stage:40+i*20,all:60,first,last:clear}[rule]
+      const drop=fall(t-cue)
+      const thick=max(0,min(5,drop)-max(0,drop-14))
+      const volume=28*thick*(max(0,26-edges[0])+max(0,26-edges[1]))
+      return {name,edges,first,clear,cue,drop,volume,early:max(0,clear-cue),late:max(0,cue-clear)}
+    })
+  }
+  function band(x,y,z) {
+    const p=mod(4*y + 2*abs(mod(x,48)-24) + z + 1/3,64)
+    return p<17 ? 0 : p<20 ? 1 : p<30 ? 2 : p<40 ? 3 : p<44 ? 4 : 5
+  }
+  function blank(x,y,z,child,age,face) {
+    const ref=band(x,y,z)
+    const [c,s]=rot(age)
+    const room=child<0 ? ref : band(x+shift(age,child), c*y-s*z+fall(age), s*y+c*z)
+    const birth=face===4 ? band(x+12,31.36-z,y) : ref
+    return {room,birth,stock:ref}
+  }
+  function scan(age,method,part) {
+    const points=[], xs=part===1 ? [-144,0] : [0,144]
+    const sample=(x,y,z,h)=>blank(x,y,z,h,age,part)[method]
+    let wrong=0, disagreement=0, both=0
+    for(let y=-15;y<16;y+=2) {
+      if(part<3) {
+        for(let x=xs[0]+1;x<xs[1];x+=2) for(const z of [-8,8]) {
+          wrong+=+(band(x,y,z)!==sample(x,y,z,x<0 ? -1 : +(x>72)))
+        }
+      } else for(let z=-7;z<8;z+=2) {
+        const x=part===3?0:72, h=part===3?-1:0
+        const ref=band(x,y,z), left=sample(x,y,z,h), right=sample(x,y,z,h+1)
+        wrong+=+(ref!==left)+ +(ref!==right)
+        disagreement+=+(left!==right)
+        both+=+(left===right && ref!==left)
+        points.push([ref,left,right])
+      }
+    }
+    return {wrong,disagreement,both,points}
+  }
+  const tint = (rgb,k) => (min(255,(rgb>>16)*k)<<16) | (min(255,((rgb>>8)&255)*k)<<8) | min(255,(rgb&255)*k)
+  const blend = (a,b,f) => {
+    const v=clamp(f), u=1-v
+    return ((u*(a>>16)+v*(b>>16))<<16) | ((u*((a>>8)&255)+v*((b>>8)&255))<<8) | (u*(a&255)+v*(b&255))
+  }
+  const hex = color => '#'+color.toString(16).padStart(6,'0')
+  // Every visible surface uses the same pixel center, interpolation and depth test.
+  function frame(width,view) {
+    const height=width*3/4
+    const yaw=27*PI/180 + (view==='rear' ? PI : 0), pitch=21*PI/180
+    const cr=cos(yaw), sr=sin(yaw), cp=cos(pitch), sp=sin(pitch)
+    const magnify=width/444
+    const zbuf=new Float64Array(width*height)
+    const mask=new Uint8Array(width*height)
+    const image=new Uint8ClampedArray(width*height*4)
+    function project(x,y,z,a=0,b=0,c=0) {
+      const d=sr*x+cr*z
+      return [width/2+magnify*(cr*x-sr*z),height/2+magnify*(cp*(y-54)+sp*d),cp*d-sp*(y-54),a,b,c]
+    }
+    function tri(a,b,c,shade) {
+      const u=b[0]-a[0], v=b[1]-a[1], r=c[0]-a[0], s=c[1]-a[1]
+      const area=u*s-v*r
+      if(abs(area)<1e-9) return
+      const x0=max(0,ceil(min(a[0],b[0],c[0])-.5)), x1=min(width-1,floor(max(a[0],b[0],c[0])-.5))
+      const y0=max(0,ceil(min(a[1],b[1],c[1])-.5)), y1=min(height-1,floor(max(a[1],b[1],c[1])-.5))
+      const dz=b[2]-a[2],ez=c[2]-a[2]
+      const da=b[3]-a[3],ea=c[3]-a[3],db=b[4]-a[4],eb=c[4]-a[4],dc=b[5]-a[5],ec=c[5]-a[5]
+      const fx=s/area, gx=-v/area
+      for(let y=y0;y<=y1;y++) {
+        const py=y+.5-a[1], px=x0+.5-a[0]
+        let f=(px*s-py*r)/area, g=(py*u-px*v)/area, i=y*width+x0
+        for(let x=x0;x<=x1;x++,i++,f+=fx,g+=gx) {
+          if(f< -1e-9||g< -1e-9||f+g>1+1e-9) continue
+          const z=a[2]+dz*f+ez*g
+          if(z<zbuf[i]-1e-8) continue
+          zbuf[i]=z
+          mask[i]=0
+          if(shade!==null) {
+            const rgb=typeof shade==='number' ? shade : shade(a[3]+da*f+ea*g,a[4]+db*f+eb*g,a[5]+dc*f+ec*g,i)
+            const j=4*i
+            image[j]=rgb>>16
+            image[j+1]=rgb>>8&255
+            image[j+2]=rgb&255
+            image[j+3]=255
+          }
+        }
+      }
+    }
+    function quad(a,b,c,d,shade) {
+      tri(a,b,c,shade)
+      tri(a,c,d,shade)
+    }
+    function box(x,y,z,X,Y,Z,col) {
+      const l=sr>0?X:x, t=cr>0?Z:z
+      const p=project
+      quad(p(x,y,z),p(X,y,z),p(X,y,Z),p(x,y,Z),art?tint(col,1.2):null)
+      quad(p(x,y,t),p(X,y,t),p(X,Y,t),p(x,Y,t),art?tint(col,cr>0?.86:.77):null)
+      quad(p(l,y,z),p(l,y,Z),p(l,Y,Z),p(l,Y,z),art?tint(col,sr>0?.62:1.1):null)
+    }
+    let art=true
+    function shell(index,x,Y) {
+      // Colored foot and gilt collar. Its physical outside is exactly 52 by 52 by 14.
+      const base=glazes[index], p=project
+      box(x-26,Y-14,-26,x+26,Y,26,0x3e2931)
+      box(x-26,Y-13.3,-26,x+26,Y-11.7,26,0xe7ae53)
+      box(x-26,Y-11.5,-26,x+26,Y-3.1,26,tint(base,1.08))
+      box(x-26,Y-3.1,-26,x+26,Y-2.1,26,0xdba151)
+      for(const sign of [-1,1]) for(const n of [-21,21]) {
+        const z=26.02*sign, y=Y-7
+        const a=p(x+n,y-2,z), b=p(x+n+2,y,z), c=p(x+n,y+2,z), d=p(x+n-2,y,z)
+        quad(a,b,c,d,art?0xeab558:null)
+      }
+      const profile=[
+        [17.5,-14.02],[14,-14.04],[13.5,-16.5],[12,-19],[12,-21.5],
+        [16,-23],[19,-25.5],[21,-29],[22.5,-34],[23,-42],[23.2,-52],
+        [24,-56],[25,-58.5],[25,-60.2],[24.5,-61.2],[23.6,-61.6],
+        [22.8,-61.3],[22.15,-60.1],[21.2,-55],[20.4,-41],[19,-33],[16,-28],
+        [12,-25.5],[6,-25.2],[0,-25.2]
+      ]
+      function decorate(angle,y,k) {
+        const h=-y, light=cos(angle+.55), facing=abs(cos(angle-yaw))
+        const edge=1-facing
+        const stripe=cos(angle*26)
+        const px=sin(angle)*22, py=y+43, rr=px*px+py*py
+        let col=0xffebca
+        if(h<14.05) col=0x40232a
+        else if(h>15.8 && h<20.5) col=tint(base,.7)
+        else if(h<18 || h>58.6 || abs(h-53.9)<.6 || abs(h-31.7)<.65 || abs(h-25.4)<.6) {
+          col=0xf7c86d
+        } else if(h<22 || (h>26.4 && h<29.4) || (h>55 && h<56.9)) {
+          col=blend(base,0x241828,.2)
+        } else if(h>32.6 && h<53.1) {
+          col=tint(base,.93+.13*cos(.31*py))
+          const a=Math.atan2(py,px)
+          let glyph=false
+          if(index===0) {
+            glyph=rr<20 || (rr>27&&rr<82&&cos(12*a)>.49)
+          } else if(index===1) {
+            glyph=rr<3 || (rr>5 && rr<(5.7+2.65*cos(5*a+1.55))**2)
+          } else {
+            glyph=(rr<61 && (px-3.9)**2+(py+2.4)**2>44) ||
+              abs(px-5)*.95+abs(py+2)*.56<2.15
+          }
+          if(glyph) col=rr>26 && index===0 ? 0xf7b94e : 0xffdfa0
+          else if(abs(px)>11) {
+            const d=mod(angle*16,2*PI)-PI
+            if(abs(py)<1.5 && abs(d)<.78 || abs(abs(py)-6.6)<.8 && abs(d)>.93) col=0xf5b058
+          }
+        } else if(h<32 && sin(angle*23)>.5) col=0xefcd91
+        const u=mod(angle-yaw+PI,2*PI)-PI
+        const sheen=pow(max(0,1-abs(u+.69-.006*py)*7),4)*.38+
+          pow(max(0,1-abs(u-.91)*22),2)*.31
+        const color=tint(col,k*(.86+.15*light+.035*stripe-.13*edge))
+        return blend(color,0xfffae6,clamp(sheen+.12*edge**3))
+      }
+      function dish(angle,y,r) {
+        const glint=.5+.5*cos(angle-.38)
+        let col=blend(0x634238,0xf9daaa,clamp(.37+.58*glint+.013*(-y-55)))
+        if(-y<34) col=blend(col,0x3a222d,clamp((34+y)/18))
+        if(-y>59.4) col=blend(0xffda94,0xfff4da,glint)
+        if(abs(y+56)<.65) col=blend(col,base,.8)
+        if(abs(y+53)<.4) col=0xf7c577
+        if(abs(y+25.2)<.12 && r<9) col=0x846449
+        return col
+      }
+      let previous
+      for(let i=0;i<profile.length;i++) {
+        const [r,y]=profile[i]
+        const ring=[]
+        for(let n=0;n<=56;n++) {
+          const angle=2*PI*n/56
+          const k=clamp(.72+(-y-14)/105)+.05
+          ring.push(p(x+sin(angle)*r,Y+y,cos(angle)*r,angle,y,i>15?r:k))
+        }
+        if(i) for(let n=0;n<56;n++) {
+          const shader=art ? i===16?0xffe0a0:i<16?decorate:dish : null
+          quad(previous[n],previous[n+1],ring[n+1],ring[n],shader)
+        }
+        previous=ring
+      }
+    }
+    function hardware(cups) {
+      // Front and rear beams. The decorative rail clears the front beam during its roll.
+      for (const side of [-1,1]) {
+        const z=54*side
+        box(-154,-4,z-5,154,11,z+5,0x482c32)
+        box(-154,-4.5,z-5.25,154,-2.6,z+5.25,0xdda953)
+        box(-154,-1,z-5.2,154,7,z+5.2,0x106260)
+        box(-154,7,z-5.25,154,8,z+5.25,0xeca947)
+        box(-142,-4.8,z-1,142,-4.7,z+1,0x834229)
+        for(let a=-144;a<=144;a+=24) {
+          box(a-2,-5.2,z-5.4,a+2,9,z+5.4,0xbc8145)
+          box(a-.55,-5.4,z-5.5,a+.55,7,z+5.5,0xffd281)
+        }
+        const h=side*150, grip=side*171
+        box(h-5,-6,-59,h+5,12,59,0x5e3532)
+        for(const d of [-46,-32,32,46]) {
+          box(h-5.4,-6.5,d-2,h+5.4,11,d+2,0xe1a044)
+        }
+        for(const end of [-1,1]) {
+          const a=32*end
+          box(min(h,grip),-10,a-4,max(h,grip),-4,a+4,0x9a6039)
+          box(grip-4.6,-14,a-6,grip+4.6,-5,a+6,0xe7a850)
+          box(grip-.55,-270,a-.55,grip+.55,-14,a+.55,0xcf9658)
+          for(const y of [-18,-26,-72,-119]) {
+            box(grip-1.7,y-3,a-1.7,grip+1.7,y+1,a+1.7,0xf7bc69)
+            box(grip-1.9,y-.7,a-1.9,grip+1.9,y+.1,a+1.9,0x944025)
+          }
+        }
+        box(grip-4,-13.5,-35,grip+4,-6.5,35,0x1b4d4d)
+        for(let i=-24;i<=24;i+=4) {
+          box(grip-4.1,-13.6,i-.5,grip+4.1,-6.4,i+.5,0xb17040)
+        }
+      }
+      for(const h of [-48,48]) {
+        box(h-3.5,-2,-49,h+3.5,7,49,0x653734)
+        box(h-1,-2.1,-49,h+1,0,49,0xe5ac58)
+      }
+      for(const h of [-132,-12]) box(h-5,1,59,h+5,12,72,0xb0723b)
+      cups.forEach((cup,i) => {
+        const x=(i-1)*96
+        for(const sign of [-1,1]) for(const side of [-1,1]) for(let bank=0;bank<2;bank++) {
+          const a=x+side*(bank?7.5:18.5), b=sign*cup.edges[bank], end=sign*50
+          const col=bank?0xec8a51:0xffca6b
+          const lo=min(b,end), hi=max(b,end)
+          box(a-3.5,0,lo,a+3.5,5,hi,col)
+          box(a-1,0,lo+1,a+1,0,hi-1,bank?0x8c412f:0x8c643c)
+        }
+        shell(i,x,cup.drop)
+      })
+    }
+    function timber(age,method,plain,flat) {
+      const a=max(0,age), moved=age>0, recut=age>80
+      function section(lo,hi,child) {
+        const fixed=child<0
+        const [c,s]=rot(fixed?0:a)
+        const t=fixed?0:shift(a,child), d=fixed?0:fall(a)
+        const place=(x,y,z)=>project(x+t,12+d+c*y-s*z,80+s*y+c*z,x,y,z)
+        function ink(face,k) {
+          return (x,y,z,i) => {
+            const ref=band(x,y,z)
+            const room=fixed?ref:band(x+t,c*y-s*z+d,s*y+c*z)
+            const birth=face===4 ? band(x+12,31.36-z,y) : ref
+            mask[i]=face | (room!==ref ? 8 : 0) | (birth!==ref ? 16 : 0)
+            if(!art) return 0
+            const id=face>2 && plain ? 6 : method==='room' ? room : method==='birth' ? birth : ref
+            const pigment=colors[id]
+            if(flat) return pigment
+            const fiber=sin(6.8*y+1.2*z+sin(.062*x)+.22*sin(x*.29))
+            const ring=sin(sqrt((z+11)**2+(y+8)**2)*2.5+.13*sin(z*3))
+            const grain=face>2?.06*ring:.044*fiber
+            const edge=abs(abs(y)-16)<.7 || face>2 && abs(z)>7.35
+            const finish=tint(pigment,k+grain-.047*cos(1.9*y+.04*x))
+            return edge ? blend(finish,0xffda8c,.44) : finish
+          }
+        }
+        for(const side of [-1,1]) {
+          const z=8*side, h=16*side
+          const shine=side*(.5*c+.76*s)
+          quad(place(lo,-16,z),place(hi,-16,z),place(hi,16,z),place(lo,16,z),
+            ink(fixed?1:2,.84+.28*shine))
+          const col=art ? tint(0x7d402c,.83+side*(.34*s-.55*c)) : null
+          quad(place(lo,h,-8),place(hi,h,-8),place(hi,h,8),place(lo,h,8),col)
+          for(const edge of [-7,-2,2,7]) {
+            const r=abs(edge)===7?.85:.34
+            const gold=art ? tint(0xeab167,.94+side*.29*(s-c)) : null
+            quad(place(lo,h,edge-r),place(hi,h,edge-r),place(hi,h,edge+r),place(lo,h,edge+r),gold)
+          }
+          const x=side===1?hi:lo
+          if(x===0 && !moved || x===72 && !recut) continue
+          const fill=abs(x)===144?(art?0xbc824a:null):ink(x===0?3:4,side===1?.94:1.1)
+          quad(place(x,-16,-8),place(x,16,-8),place(x,16,8),place(x,-16,8),fill)
+        }
+      }
+      section(-144,0,-1)
+      if(recut) { section(0,72,0); section(72,144,1) }
+      else section(0,144,0)
+    }
+    function finish() {
+      const v=max(1,Math.round(magnify*.52)), h=v*width
+      const step=max(2,Math.round(magnify*2)), row=step*width
+      for(let i=row+step;i<mask.length-row-step;i++) {
+        const z=zbuf[i]
+        if(z===-Infinity) continue
+        const j=i*4, extra=6+z
+        const ao=+(zbuf[i-row]>extra)+ +(zbuf[i+row]>extra)+ +(zbuf[i+step]>extra)+ +(zbuf[i-step]>extra)
+        const light=zbuf[i-h]<z-4 || zbuf[i-v]<z-4
+        const shade=zbuf[i+h]<z-6 || zbuf[i+v]<z-6
+        const gain=1-ao*.083-(shade?.14:0)
+        image[j]=image[j]*gain+(light?32:0)
+        image[j+1]=image[j+1]*gain+(light?21:0)
+        image[j+2]=image[j+2]*gain+(light?14:0)
+      }
+    }
+    function render(state,paint=true) {
+      art=paint
+      zbuf.fill(-Infinity)
+      mask.fill(0)
+      if(art) image.fill(0)
+      const {tray,rule,time,method,plain,flat}=state
+      const cups=supports(tray,rule,time)
+      hardware(cups)
+      timber(time-cups[2].cue,method,plain,flat)
+      if(art && !flat) finish()
+      return image
+    }
+    function coverage(state) {
+      render(state,false)
+      const counts=[0,0,0,0,0,0,0,0]
+      for(let i=0;i<mask.length;i++) {
+        const m=mask[i]
+        if(!m) continue
+        const face=m&7
+        counts[face-1]++
+        if(face===1 && m&8) throw Error('Fixed rail moved')
+        if(m&8) counts[face+2]++
+        if(m&16) counts[7]++
+      }
+      return counts
+    }
+    return {width,height,render,coverage,project}
+  }
+  return {Q,bodies,colors,glazes,fall,pos,supports,band,blank,scan,frame,hex}
+})()
+
+</script>
+<script>
+// Original miniature stage. All distant lights and waves stay still.
+function evening(g,rear=false) {
+  const {PI,sin,cos,pow}=Math, tau=2*PI
+  g.save()
+  g.scale(g.canvas.width/960,g.canvas.height/720)
+  let seed=rear?9634:8383
+  function rand() {
+    seed=(1664525*seed+1013904223)>>>0
+    return seed/4294967296
+  }
+  const gradient=(from,to,stops)=>{
+    const brush=g.createLinearGradient(0,from,0,to)
+    stops.forEach(([p,c])=>brush.addColorStop(p,c))
+    return brush
+  }
+  function rect(x,y,w,h,col) {
+    g.fillStyle=col; g.fillRect(x,y,w,h)
+  }
+  function line(x,y,u,v,col,w=1) {
+    g.strokeStyle=col;g.lineWidth=w
+    g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()
+  }
+  function oval(x,y,a,b,col) {
+    g.fillStyle=col;g.beginPath();g.ellipse(x,y,a,b,0,0,tau);g.fill()
+  }
+  function glow(x,y,r,color) {
+    const p=g.createRadialGradient(x,y,0,x,y,r)
+    p.addColorStop(0,color);p.addColorStop(1,'rgba(255,158,75,0)')
+    rect(x-r,y-r,r*2,r*2,p)
+  }
+  function shape(list,col) {
+    g.fillStyle=col;g.beginPath()
+    list.forEach(([x,y],i)=>i===0?g.moveTo(x,y):g.lineTo(x,y))
+    g.closePath();g.fill()
+  }
+  const sun=rear?149:681
+  rect(0,0,960,436,gradient(0,435,[[0,'#101c3c'],[.42,'#385773'],[.75,'#936a76'],[1,'#f0a169']]))
+  for(let i=0;i<235;i++) {
+    const x=rand()*960,y=rand()*306,r=rand()**4*1.25+.22
+    oval(x,y,r,r,'rgba(255,234,181,'+(.23+rand()*.55)+')')
+    if(r>1.35) {line(x-4,y,x+4,y,'#fff6d378');line(x,y-4,x,y+4,'#fff6d378')}
+  }
+  const sy=88
+  if(!rear){
+  glow(sun,sy,182,'#ffc7887a')
+  for(const r of [59,63,77]) {
+    g.strokeStyle=r===59?'#ebc481a6':'#e9cdac43';g.lineWidth=1
+    g.beginPath();g.arc(sun,sy,r,0,tau);g.stroke()
+  }
+  oval(sun,sy,51,51,gradient(sy-50,sy+51,[[0,'#fff3cb'],[.72,'#ffdb89'],[1,'#f6965a']]))
+  for(let i=0;i<115;i++) {
+    const a=rand()*tau, d=rand()*48
+    oval(sun+d*cos(a),sy+d*sin(a),1+rand()*4,rand()*2,'#ea895824')
+  }
+  }
+  for(let i=0;i<12;i++) {
+    const x=i===0?sun:rand()*1080-60
+    const y=i===0?sy+26:22+rand()*235
+    for(let j=0;j<9;j++) {
+      oval(x+rand()*147-73,y+rand()*13,10+rand()*68,rand()*3+.4,j<3?'#ffb0771c':'#ffce990f')
+    }
+    line(x-94,y+14,x+74,y+14,'#ffe0a542')
+  }
+  // Distant ridge, mist and the strip of last light between the banks.
+  for(let k=0;k<4;k++) {
+    const top=[]
+    for(let x=0;x<980;x+=4) {
+      const up=(k===0?95:49)*Math.abs(x-484)/484
+      const y=318+k*29-up+26*sin(.014*x+2*k)+14*sin(.022*x-k)+6*sin(.073*x+2*k)+rand()*7
+      top.push([x,y])
+    }
+    shape([...top,[980,442],[0,442]],['#534a65','#393e5a','#273754','#1b3045'][k])
+    if(k>1) for(const [x,y] of top) {
+      const h=rand()*24
+      shape([[x-5,y+6],[x,y-h],[x+5,y+6]],k===2?'#273754':'#1b3045')
+    }
+  }
+  rect(0,327,960,109,gradient(327,436,[[0,'#ff965400'],[.76,'#ffba8449'],[1,'#f8946173']]))
+  function pavilion(x,y,size,levels=2) {
+    g.save();g.translate(x,y);g.scale(size,size)
+    rect(-26,-16,52,18,'#252436')
+    for(let q=0;q<levels;q++) {
+      const Y=-16-25*q, w=38-3*q
+      rect(-w*.56,Y-17,w*1.12,19,'#1e253a')
+      for(let u=-w*.5;u<w*.46;u+=7) rect(u,Y-14,4,9,rand()>.42?'#f7a250':'#8d5750')
+      const t=Y-17
+      shape([[-w-6,t-6],[-w*.72,t-5],[0,t-17],[w*.72,t-5],[w+6,t-6],[w*.81,t],[-w*.81,t]],'#19233a')
+      line(-w*.8,t,w*.8,t,'#ca815d',1.2)
+    }
+    const top=-25*levels-25
+    line(0,top,0,top-23,'#202538',2)
+    oval(0,top-18,2.4,2.4,'#ef9964')
+    g.restore()
+  }
+  for(let i=0;i<42;i++) {
+    const x=rand()*960,s=rand()*.55+.25
+    pavilion(x,435-rand()*17,s,1)
+  }
+  pavilion(rear?809:136,414,1,4)
+  rect(0,430,960,290,gradient(430,720,[[0,'#ce785b'],[.055,'#684d59'],[.19,'#2a455e'],[.55,'#14374a'],[1,'#0c202d']]))
+  for(let i=0;i<1580;i++) {
+    const p=rand(), y=431+p*292, x=rand()*960
+    const len=rand()**2*(13+69*p)
+    rect(x,y,len,.32+rand()*1.3,rand()>.55?'#65a6bd30':'#061b3544')
+  }
+  if(!rear) for(let i=0;i<240;i++) {
+    const j=rand(), y=433+276*j
+    const x=sun+(rand()+rand()-1)*(58+143*j)
+    g.globalAlpha=(1-j*.88)*(.2+.76*rand())
+    rect(x,y,5+rand()*(11+69*j),.45+rand()*2,rand()>.5?'#ffbd74':'#f8e0a1')
+  }
+  g.globalAlpha=1
+  // A curved footbridge in the distance.
+  const arc=x=>486-67*sin(PI*x/375)
+  for(let x=-15;x<=342;x+=3) {
+    const y=arc(x)
+    rect(x,y,3.1,13,'#172433')
+    rect(x,y+1,3.1,2,'#a45a42')
+    line(x,y-13,x+3,arc(x+3)-13,'#241d2b',2)
+    if(x%24===0) {
+      rect(x-1,y-15,3,19,'#1f1c2d')
+      oval(x+.5,y-16,2,1.6,'#d18b59')
+    }
+    if(x%72===0) rect(x,y+12,5,60,'#172433')
+  }
+  for(let i=0;i<17;i++) {
+    const x=rand()*1040-40,y=465+rand()**1.8*212,s=.52+(y-460)/230
+    if(x>320 && x<660 && y>508)continue
+    glow(x,y,26*s,'#ff914a8b')
+    oval(x,y+3*s,15*s,2.6*s,'#122033')
+    rect(x-5*s,y-10*s,10*s,11*s,'#eb7c46')
+    rect(x-3*s,y-9*s,6*s,9*s,'#ffe3a2')
+    rect(x-5.5*s,y-11*s,11*s,s,'#6d4333')
+    for(let j=0;j<10;j++)rect(x+s*(rand()*7-6),y+6*s+j*3*s,rand()*10*s,1,'#ffb25b84')
+  }
+  const fog=g.createRadialGradient(480,307,30,480,307,435)
+  fog.addColorStop(0,'#101c32a4');fog.addColorStop(1,'#101c3200')
+  rect(0,0,960,720,fog)
+  // Reeds, rocks and two sprays of young leaves around the aperture.
+  for(const s of [1,-1]) {
+    g.save()
+    if(s<0){g.translate(960,0);g.scale(-1,1)}
+    for(let j=0;j<30;j++) {
+      const x=rand()*281,y=647+x*.29+rand()*20
+      oval(x,y,rand()*61,19+rand()*31,'#0b1a2b')
+      if(j%3===0)oval(x,y-26,rand()*23,1,'#4b7472')
+    }
+    for(let i=0;i<88;i++) {
+      const x=rand()*148, y=668+x*.34, dx=rand()*124-47,h=rand()*148+25
+      const tip=[x+dx,y-h]
+      shape([[x,y],[x+.33*dx,y-.63*h],tip,[x+.41*dx+2,y-.62*h],[x+5,y]],i%4===0?'#183546':'#0c202e')
+      if(i%7===0)line(tip[0],tip[1],x+.41*dx+2,y-.62*h,'#ad956255')
+    }
+    for(let i=0;i<14;i++) {
+      const x=rand()*218-18,y=rand()*175-51-x*.36
+      line(-5,50,x,y,'#0f192b',1+rand()*2)
+      for(let b=0;b<20;b++) {
+        const u=x+rand()*60-30,v=y+rand()*37-18
+        shape([[u,v],[u+12,v+5],[u+17,v+15],[u+6,v+10]],rand()<.12?'#305063':'#112538')
+      }
+    }
+    g.restore()
+  }
+  for(let i=0;i<3400;i++) {
+    const x=rand()*960,y=rand()*720
+    rect(x,y,rand()*1.9,rand()*1.6,rand()>.5?'#e7b78613':'#121b3517')
+  }
+  g.restore()
+}
+
+function diagram(g,state,cups,record) {
+  const {height,width}=g.canvas
+  g.save()
+  g.scale(width/960,height/720)
+  const bg=g.createLinearGradient(0,0,0,720)
+  bg.addColorStop(0,'#152839');bg.addColorStop(1,'#0a1a24')
+  function rect(x,y,w,h,color) {g.fillStyle=color;g.fillRect(x,y,w,h)}
+  function frame(x,y,w,h,color,l=1) {g.strokeStyle=color;g.lineWidth=l;g.strokeRect(x,y,w,h)}
+  function path(points,col,l=2) {
+    g.strokeStyle=col;g.lineWidth=l;g.beginPath()
+    points.forEach(([x,y],i)=>i===0?g.moveTo(x,y):g.lineTo(x,y));g.stroke()
+  }
+  function point(x,y,r,col) {g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=col;g.fill()}
+  function number(x,y,value,col) {
+    g.font='bold 29px system-ui, sans-serif';g.fillStyle=col;g.textAlign='center';g.textBaseline='middle'
+    g.fillText(String(value),x,y)
+  }
+  rect(0,0,960,720,bg)
+  for(let i=0;i<960;i+=24)rect(i,0,.8,720,'#7ea7ab19')
+  for(let i=0;i<720;i+=24)rect(0,i,960,.8,'#7ea7ab19')
+  frame(20,20,920,680,'#68858d86',2)
+  const paper='#ffedc5', gold='#f4c376', mint='#a4ecd0', coral='#ff9a79'
+  if(state.view==='teeth') {
+    const unit=4.87
+    for(const sign of [-1,1]) {
+      const top=360+sign*255
+      rect(42,top-13,876,26,'#734533');rect(42,top-13,876,3,gold)
+      rect(42,top-8,876,16,'#1c5054');rect(42,top+12,876,2,'#c5854d')
+      for(let j=0;j<13;j++) {
+        point(62+69.5*j,top,6,'#0e2230')
+        point(62+69.5*j,top,4.5,'#d99857')
+      }
+    }
+    cups.forEach((cup,i)=>{
+      const x=174+306*i,y=360,h=unit*26
+      const col=cup.volume>0?coral:state.time>cup.clear && state.time<cup.cue?gold:mint
+      rect(x-h,y-h,2*h,2*h,'#10222e')
+      for(let b=0;b<2;b++) for(const sign of [-1,1]) for(const side of [-1,1]) {
+        const edge=cup.edges[b]*unit, a=x+(b?7.5:18.5)*side*unit-3.5*unit, bar=unit*7
+        const len=244-edge, t=sign>0?y+edge:y-244
+        rect(a-2,t,bar+4,len,'#06121f')
+        rect(a,t,bar,len,b?'#ae5236':'#c38d53')
+        rect(a,t,4,len,b?'#ffac64':'#ffdf96')
+        rect(a+bar-4,t,4,len,b?'#773531':'#815738')
+        for(let j=0;j<4;j++)rect(a+7,t+10+j*11,bar-14,3,'#542d2980')
+        if(edge<h) {
+          const start=sign>0?y+edge:y-h
+          rect(a,start,bar,h-edge,cup.volume>0?'#d94639':'#319779')
+          g.save();g.beginPath();g.rect(a,start,bar,h-edge);g.clip()
+          for(let j=-bar;j<h;j+=12) {
+            path([[a,start+j],[a+bar,start+j+bar]],cup.volume>0?'#ffbe9b':'#b1f6cc',4)
+            if(cup.volume>0) path([[a+bar,start+j],[a,start+j+bar]],'#ffcea4',2.4)
+          }
+          g.restore()
+        }
+      }
+      frame(x-h,y-h,2*h,2*h,col,3)
+      for(const sign of [-1,1])for(const side of [-1,1]){
+        const x0=x+h*side,y0=y+h*sign
+        path([[x0-13*side,y0],[x0,y0],[x0,y0-13*sign]],paper,4)
+      }
+      point(x,y,28,'#081926')
+      point(x,y,24,Tray.hex(Tray.glazes[i]))
+      if(i===0) {
+        point(x,y,10,paper)
+        for(let j=0;j<12;j++) {
+          const a=j*Math.PI/6
+          path([[x+14*Math.cos(a),y+14*Math.sin(a)],[x+19*Math.cos(a),y+19*Math.sin(a)]],paper,2)
+        }
+      } else if(i===1) {
+        for(let j=0;j<5;j++)point(x+10*Math.sin(j*1.2566),y-10*Math.cos(j*1.2566),7,paper)
+        point(x,y,4,'#238c81')
+      } else {
+        point(x-1,y,16,paper);point(x+6,y-5,14,Tray.hex(Tray.glazes[i]))
+      }
+      number(x,55,i+1,paper)
+      const start=x-109
+      rect(start,651,218,6,'#304553')
+      rect(start,651,218*Math.min(1,state.time/100),6,'#638298')
+      const m=start+cup.cue*2.18,n=start+cup.clear*2.18
+      path([[n,634],[n,674]],mint,5)
+      point(m,654,10,'#0e202f'); point(m,654,7,gold)
+    })
+  } else {
+    const size=31
+    const ready=!!record
+    const guide=record?record.points:Tray.scan(80,"stock",4).points
+    for(let panel=0;panel<3;panel++) {
+      const x=164+panel*316,y=111
+      number(x,65,panel+1,panel?paper:gold)
+      frame(x-131,y-7,262,510,panel?'#7aa4a7':'#edb969',2)
+      for(let i=0;i<128;i++) {
+        const a=x+(i%8-4)*size,b=y+Math.floor(i/8)*size
+        if(!ready && panel) {
+          rect(a,b,size-1,size-1,'#243b4b')
+          continue
+        }
+        const row=guide[i], ink=panel===0 && state.build==='veneer'?6:row[panel]
+        rect(a,b,size,size,Tray.hex(Tray.colors[ink]))
+        frame(a,b,size,size,'#38293421',1)
+        if(ready && ink!==row[0]) {
+          point(a+size/2,b+size/2,5.2,'#201529')
+          point(a+size/2,b+size/2,3.1,'#ffefd0')
+        }
+      }
+      if(ready) {
+        const bad=record.points.filter(p=>p[0]!==p[panel]).length
+        if(!bad) path([[x-18,652],[x-6,664],[x+16,640]],mint,5)
+        else number(x,655,bad+' / 128',coral)
+      } else if(panel) {
+        point(x,359,54,'#122333')
+        point(x,359,44,gold)
+        point(x,359,41,'#163141')
+        path([[x,330],[x,359],[x+17,373]],paper,5)
+        point(x,359,4,gold)
+        number(x,655,cups[2].cue+80+' ms',gold)
+      } else path([[x-18,652],[x-6,664],[x+16,640]],mint,5)
+    }
+  }
+  g.restore()
+}
+const el=id=>document.getElementById(id)
+const words=JSON.parse(el('words').textContent)
+const scene=el('art')
+const g=scene.getContext('2d',{alpha:false})
+const layer=document.createElement('canvas')
+const backdrop=document.createElement('canvas')
+const figure=layer.getContext('2d')
+const state={view:'front',time:65}
+let lang='en',copy=words.en,numeric,ctx,ctxKey='',sky='',startAt=0,paused=false,animation=0
+const val=name=>document.querySelector('input[name="'+name+'"]:checked').value
+const fill=(key,args)=>copy[key].replace(/\{(\w+)\}/g,(_,token)=>args[token])
+const ms=n=>numeric.format(n)+' ms'
+function display(id,text) {
+  if(el(id).textContent!==text) el(id).textContent=text
+}
+function score(id,value,max,failed) {
+  display(id,value+' / '+max)
+  el(id).className=failed?'warn':'good'
+}
+function material(age) {
+  if(age<80) return null
+  const pairs=Tray.scan(age,state.method,4)
+  let wrong=0,disagreement=0,both=0
+  for(const p of pairs.points) {
+    if(state.build==='veneer') p[0]=6
+    if(state.plain) p[1]=p[2]=6
+    wrong+=+(p[1]!==p[0])+ +(p[2]!==p[0])
+    disagreement+=+(p[1]!==p[2])
+    both+=+(p[1]===p[2] && p[0]!==p[1])
+  }
+  return {points:pairs.points,wrong,disagreement,both}
+}
+function paint(cups,record) {
+  if(state.view==='teeth'||state.view==='cut') {
+    diagram(g,state,cups,record)
+    return
+  }
+  const w=animation?Math.min(scene.width,640):scene.width
+  const key=state.view+w
+  if(key!==ctxKey) {
+    ctx=Tray.frame(w,state.view)
+    layer.width=w; layer.height=ctx.height
+    ctxKey=key
+  }
+  if(sky!==state.view) {
+    evening(backdrop.getContext('2d'),state.view==='rear')
+    sky=state.view
+  }
+  if(state.flat) {
+    g.fillStyle='#142b37';g.fillRect(0,0,scene.width,scene.height)
+  } else g.drawImage(backdrop,0,0)
+  const pixels=ctx.render(state)
+  figure.putImageData(new ImageData(pixels,w,ctx.height),0,0)
+  g.drawImage(layer,0,0,scene.width,scene.height)
+}
+function render() {
+  Object.assign(state,{tray:val('tray'),rule:val('rule'),method:val('method'),build:val('build'),
+    plain:!el('carry').checked,flat:el('flat').checked})
+  const cups=Tray.supports(state.tray,state.rule,state.time)
+  const t=state.time,age=t-cups[2].cue, record=material(age)
+  for(const key of ['front','rear','teeth','cut']) {
+    el(key).setAttribute('aria-pressed',String(state.view===key))
+  }
+  const names=[]
+  let early=0,late=0
+  for(const cup of cups) {
+    const name=cup.name
+    const status=cup.volume>0?'cross':t>=cup.cue && t>=cup.clear?'free':t>=cup.clear?'float':'held'
+    early+=cup.early;late+=cup.late
+    const cells=el(name).querySelectorAll('[data-value]')
+    cells[0].textContent=ms(cup.cue)
+    cells[1].textContent=ms(cup.clear)
+    cells[2].textContent=copy[status]
+    cells[2].dataset.state=status
+    names.push(copy[name])
+  }
+  for(const [id,duration] of [['early',early],['late',late]]) {
+    display(id,ms(duration));el(id).className=duration?'warn':'good'
+  }
+  el('time').value=t
+  el('time').setAttribute('aria-valuetext',fill('progress',{time:t}))
+  el('tick').value=ms(t)
+  display('age',age<0?copy.pending:fill('age',{age}))
+  display('next',fill('next',{at:cups[2].cue+80}))
+  el('results').hidden=!record
+  if(record) {
+    score('matches',128-record.disagreement,128,record.disagreement>0)
+    score('bad',record.both,128,record.both>0)
+    score('errors',record.wrong,256,record.wrong>0)
+  }
+  let caption=copy.caption, alt
+  if(state.view==='teeth') {
+    caption=copy.planCaption
+    alt=copy.under
+  } else if(state.view==='cut') {
+    caption=record?copy.cutCaption:el('next').textContent
+    alt=record?fill('sample',{n:record.wrong}):el('age').textContent
+  } else {
+    if(state.view==='rear') names.reverse()
+    alt=fill('picture',{a:names[0],b:names[1],c:names[2]})
+  }
+  if(state.view!=='cut') alt+=' '+cups.map(c=>fill('description',{cup:copy[c.name],drop:numeric.format(c.drop)})).join(' ')
+  scene.setAttribute('aria-label',alt)
+  display('caption',caption)
+  display('playText',animation?copy.pause:copy.play)
+  el('playIcon').setAttribute('d',animation?'M5 3h3v14H5z M12 3h3v14h-3z':'M4 2 18 10 4 18Z')
+  paint(cups,record)
+}
+function localize(tag) {
+  lang=Object.keys(words).find(code=>code.toLowerCase()===tag.toLowerCase())||'en'
+  copy=words[lang]
+  numeric=new Intl.NumberFormat(lang,{maximumFractionDigits:3})
+  document.documentElement.lang=lang
+  document.title=copy.title+' · Realism Lab'
+  el('locale').value=lang
+  el('locale').setAttribute('aria-label',copy.language)
+  el('locale').title=copy.language
+  for(const item of document.querySelectorAll('[data-text]')) item.textContent=copy[item.dataset.text]
+  for(const item of document.querySelectorAll('[data-label]')) item.setAttribute('aria-label',copy[item.dataset.label])
+  render()
+}
+function stop() {
+  if(animation) cancelAnimationFrame(animation)
+  animation=0
+}
+function seek(t,view=state.view) {
+  stop()
+  paused=false
+  state.time=Math.max(0,Math.min(210,Math.round(t)))
+  state.view=view
+  render()
+}
+function nextFrame(now) {
+  const t=Math.floor((now-startAt)/24)
+  if(t>=210) {seek(210);return}
+  animation=requestAnimationFrame(nextFrame)
+  if(t!==state.time) {state.time=Math.max(0,t);render()}
+}
+el('play').addEventListener('click',()=>{
+  if(animation) {
+    stop();paused=true
+  } else {
+    if(!paused || state.time>=210) state.time=0
+    startAt=performance.now()-24*state.time
+    animation=requestAnimationFrame(nextFrame)
+    paused=false
+  }
+  render()
+})
+el('locale').addEventListener('change',()=>{
+  localize(el('locale').value)
+  const url=new URL(location.href)
+  url.searchParams.set('lang',lang)
+  try {history.replaceState(history.state,'',url)} catch { /* The current page remains usable in a restricted viewer. */ }
+})
+for(const button of document.querySelectorAll('[data-view]')) {
+  button.addEventListener('click',()=>seek(state.time,button.dataset.view))
+}
+for(const item of document.querySelectorAll('input:not([type=range])')) {
+  item.addEventListener('change',()=>seek(state.time))
+}
+el('time').addEventListener('input',()=>seek(+el('time').value))
+el('start').addEventListener('click',()=>seek(0,'front'))
+el('hold').addEventListener('click',()=>seek(65,'teeth'))
+el('inspect').addEventListener('click',()=>seek(Tray.supports(state.tray,state.rule,0)[2].cue+120,'cut'))
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden && animation) {stop();paused=true;render()}
+})
+window.render_game_to_text=()=>JSON.stringify({...state,lang,playing:!!animation,
+  units:'mm, ms, y positive down',cups:Tray.supports(state.tray,state.rule,state.time)})
+window.advanceTime=delta=>seek(state.time+delta)
+scene.width=backdrop.width=innerWidth<600?800:1280
+scene.height=backdrop.height=scene.width*.75
+localize(new URL(location.href).searchParams.get('lang')||'en')
+
+</script>
+</body>
+</html>

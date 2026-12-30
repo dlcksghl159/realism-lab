@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>A Fleck of Gold</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="poses.js"></script>
+<script defer src="construction.js"></script>
+<script defer src="portrait.js"></script>
+<script defer src="viewer.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23153239'/%3E%3Cpath d='M16 3L20 12L29 16L20 20L16 29L12 20L3 16L12 12Z' fill='%23ffc569'/%3E%3C/svg%3E">
+<style data-study>
+@font-face { font-family: "Reed Study KR"; src: url(../fonts/reed-kr-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(ko) { font-family: "Reed Study KR", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(ko) { font-family: "Reed Study KR", Georgia, serif !important }
+@font-face { font-family: "Reed Study JP"; src: url(../fonts/reed-jp-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(ja) { font-family: "Reed Study JP", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(ja) { font-family: "Reed Study JP", Georgia, serif !important }
+@font-face { font-family: "Reed Study SC"; src: url(../fonts/reed-sc-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(zh-Hans) { font-family: "Reed Study SC", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(zh-Hans) { font-family: "Reed Study SC", Georgia, serif !important }
+@font-face { font-family: "Reed Study TC"; src: url(../fonts/reed-tc-study.woff2) format('woff2'); font-display: swap; unicode-range: U+2E80-FFFF }
+:where(body, body *):lang(zh-Hant) { font-family: "Reed Study TC", system-ui, sans-serif !important }
+body :is(h1,h2,h3):lang(zh-Hant) { font-family: "Reed Study TC", Georgia, serif !important }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg aria-hidden="true" width="41" height="52" viewBox="0 0 41 52" fill="none" stroke="currentColor">
+      <path d="M20.5 4Q25 17 37.5 25Q25 35 20.5 47Q16 35 3.5 25Q15 17 20.5 4Z" stroke-width="1.5"/>
+      <path d="M20.5 13L30 25L20.5 38L11 25Z" fill="#418e8b"/>
+      <path d="M20.5 15Q21 25 28 25Q21 25 20.5 35Q20 25 13 25Q20 25 20.5 15Z" fill="currentColor"/>
+      <circle cx="20.5" cy="3" r="2.3" fill="currentColor"/><circle cx="20.5" cy="48" r="2" fill="currentColor"/>
+    </svg>
+    <h1 data-copy="title">A Fleck of Gold</h1>
+    <select id="language" aria-label="Language">
+      <option value="en" lang="en">English</option>
+      <option value="ko" lang="ko">한국어</option>
+      <option value="ja" lang="ja">日本語</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+      <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="pt-BR" lang="pt-BR">Português</option>
+      <option value="es" lang="es">Español</option>
+    </select>
+  </header>
+  <p class="intro" data-copy="intro">Mara guides ships into port. As she turns toward a light, follow the gold spot on the cheek to your right.</p>
+  <noscript><img width="1152" height="1056" src="pilot.webp" alt="A harbor pilot smiles at sunset, a spot of gold on her cheek."></noscript>
+  <div class="desk" hidden>
+    <section class="easel" aria-labelledby="title-frame">
+      <canvas width="1152" height="1056" id="portrait" role="img"></canvas>
+      <div class="transport">
+        <div class="counter"><strong id="title-frame"></strong><span data-copy="timing"></span></div>
+        <input type="range" id="frame" min="0" max="42" value="20">
+        <div class="controls">
+          <button id="play" type="button"></button>
+          <span class="step">
+            <button id="prev" type="button">−1</button>
+            <button id="next" type="button">+1</button>
+          </span>
+          <div id="stops" role="group">
+            <button data-at="0" data-copy="front" type="button"></button>
+            <button data-at="14" data-copy="turn" type="button"></button>
+            <button data-at="20" data-copy="smile" type="button"></button>
+            <button data-at="25" data-copy="lift" type="button"></button>
+            <button data-at="30" data-copy="puff" type="button"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="insets">
+      <section aria-labelledby="cheek">
+        <div class="section-title">
+          <h2 id="cheek" data-copy="cheek"></h2>
+          <label class="choose">
+            <span class="choice" aria-hidden="true"></span>
+            <select id="method">
+              <option value="original"></option>
+              <option value="pivot"></option>
+              <option value="skull"></option>
+              <option value="keys"></option>
+              <option value="pins" selected></option>
+              <option value="crease"></option>
+              <option value="inset"></option>
+            </select>
+          </label>
+        </div>
+        <div class="pair">
+          <figure>
+            <canvas id="before" width="384" height="160" aria-hidden="true"></canvas>
+            <figcaption data-copy="original"></figcaption>
+          </figure>
+          <figure>
+            <canvas id="after" width="384" height="160" aria-hidden="true"></canvas>
+            <figcaption data-copy="trial"></figcaption>
+          </figure>
+        </div>
+        <dl>
+          <div><dt data-copy="spotError"></dt><dd id="miss"></dd></div>
+          <div><dt data-copy="checkError"></dt><dd id="test"></dd></div>
+        </dl>
+        <div class="switches">
+          <label><input type="checkbox" id="dent"><span data-copy="dent"></span></label>
+          <label><input type="checkbox" id="guide"><span data-copy="guide"></span></label>
+        </div>
+        <p data-copy="guideKey" id="guideKey" hidden></p>
+      </section>
+      <section aria-labelledby="eye">
+        <div class="section-title">
+          <h2 id="eye" data-copy="eye"></h2>
+          <label class="choose">
+            <span class="choice" aria-hidden="true"></span>
+            <select id="aim">
+              <option value="upper"></option>
+              <option value="lower"></option>
+              <option value="high"></option>
+            </select>
+          </label>
+        </div>
+        <div id="visible" data-copy="visible"></div>
+        <div class="pair" role="group" aria-labelledby="visible">
+          <button type="button" id="plane" aria-pressed="true">
+            <canvas width="384" height="160" aria-hidden="true"></canvas>
+            <span data-copy="plane"></span><strong></strong>
+          </button>
+          <button type="button" id="curve" aria-pressed="false">
+            <canvas width="384" height="160" aria-hidden="true"></canvas>
+            <span data-copy="curve"></span><strong></strong>
+          </button>
+        </div>
+        <dl>
+          <div><dt data-copy="ratio"></dt><dd id="ratio"></dd></div>
+          <div><dt data-copy="white"></dt><dd id="white"></dd></div>
+        </dl>
+        <div class="switches"><label><input type="checkbox" id="glint" checked><span data-copy="glint"></span></label></div>
+      </section>
+    </div>
+  </div>
+  <details hidden>
+    <summary data-copy="more"></summary>
+    <div class="reading">
+      <div><h3 data-copy="learnMark"></h3><p data-copy="tryMark"></p><p data-copy="markLimit"></p></div>
+      <div><h3 data-copy="learnEye"></h3><p data-copy="tryEye"></p><p data-copy="eyeLimit"></p></div>
+      <div><h3 data-copy="learnStep"></h3><p data-copy="tryStep"></p><p data-copy="credit"></p></div>
+    </div>
+  </details>
+</main>
+<script type="application/json" id="portraits-copy">
+{
+  "en": {
+    "title": "A Fleck of Gold",
+    "language": "Language",
+    "intro": "Mara guides ships into port. As she turns toward a light, follow the gold spot on the cheek to your right.",
+    "portrait": "Mara in a red headband and blue pilot’s coat above a harbor at sunset.",
+    "drawing": "Drawing",
+    "frame": "Drawing {n} · 0–{total}",
+    "timing": "12 drawings per second",
+    "play": "Play all",
+    "pause": "Pause",
+    "resume": "Resume",
+    "prev": "Previous drawing",
+    "next": "Next drawing",
+    "stops": "Choose a pose",
+    "front": "Front",
+    "turn": "Turn",
+    "smile": "Smile",
+    "lift": "Chin up",
+    "puff": "Puff",
+    "cheek": "Cheek",
+    "placement": "Placement",
+    "original": "As drawn",
+    "pivot": "Fixed offset",
+    "skull": "Rigid skull",
+    "keys": "Five drawings",
+    "pins": "Three pins",
+    "crease": "Slipping pin",
+    "inset": "Closer pins",
+    "trial": "Trial",
+    "spotError": "Spot error",
+    "checkError": "Check error",
+    "dent": "Dimple",
+    "guide": "Show guides",
+    "eye": "Eye opening",
+    "aim": "Aim",
+    "upper": "Up 6°",
+    "lower": "Down 8°",
+    "high": "Up 21°",
+    "plane": "Straight",
+    "curve": "Curved",
+    "visible": "Iris visible on the right",
+    "ratio": "Right / left width",
+    "white": "Inner white",
+    "glint": "Eye glints",
+    "guideKey": "The ring shows the original spot. The diamond marks a separate check point. The dark dot is its predicted position.",
+    "more": "How to read these drawings",
+    "learnMark": "Which marks travel together?",
+    "tryMark": "Choose Smile and Three pins. Switch on Dimple. The check point stays put while the gold spot shifts. Choose Puff, then compare Three pins with Closer pins.",
+    "markLimit": "Errors are distances in the 384 × 352 drawing. Three pins follow skin. Closer pins halve the span. Slipping pin follows a smile crease. The separate check point never sets the fit.",
+    "learnEye": "Which eye tells the story?",
+    "tryEye": "Choose Chin up and Up 6°. Switch between the two eye crops. The lid corners and pupil rays stay fixed. Only the depth between the corners changes.",
+    "eyeLimit": "The percentages measure visible iris area before lashes and glints. Inner white is the area on the nose side of the iris center. Neither number tells us where a viewer thinks Mara is looking.",
+    "learnStep": "Inspect a drawing",
+    "tryStep": "Use the slider or the left and right arrow keys. Play all runs once from the start. Escape pauses. Changing the language preserves the pose and all your choices.",
+    "credit": "Original artwork and text © Realism Lab contributors · CC BY 4.0 · Code MIT"
+  },
+  "ko": {
+    "title": "금빛 한 점",
+    "language": "언어",
+    "intro": "도선사 마라는 배를 항구로 안내합니다. 마라가 불빛을 향해 고개를 돌릴 때 화면 오른쪽 뺨의 금빛 점을 따라가 보세요.",
+    "portrait": "노을 지는 항구를 배경으로 붉은 머리띠를 두르고 푸른 도선사 외투를 입은 마라.",
+    "drawing": "그림",
+    "frame": "그림 {n} · 0–{total}",
+    "timing": "초당 12장",
+    "play": "처음부터 재생",
+    "pause": "일시 정지",
+    "resume": "이어서 재생",
+    "prev": "이전 그림",
+    "next": "다음 그림",
+    "stops": "자세 선택",
+    "front": "정면",
+    "turn": "고개 돌리기",
+    "smile": "미소",
+    "lift": "턱 들기",
+    "puff": "볼 부풀리기",
+    "cheek": "뺨",
+    "placement": "점 위치 잡기",
+    "original": "원화",
+    "pivot": "화면 간격 고정",
+    "skull": "머리뼈에 고정",
+    "keys": "그림 다섯 장",
+    "pins": "기준점 세 개",
+    "crease": "미끄러지는 기준점",
+    "inset": "가까운 기준점",
+    "trial": "비교안",
+    "spotError": "금빛 점 오차",
+    "checkError": "검증점 오차",
+    "dent": "보조개",
+    "guide": "안내선 표시",
+    "eye": "눈매",
+    "aim": "시선 방향",
+    "upper": "위로 6°",
+    "lower": "아래로 8°",
+    "high": "위로 21°",
+    "plane": "직선",
+    "curve": "곡선",
+    "visible": "화면 오른쪽 눈에서 보이는 홍채 비율",
+    "ratio": "오른쪽 / 왼쪽 눈 너비",
+    "white": "코 쪽 흰자위",
+    "glint": "눈의 반사광",
+    "guideKey": "고리는 원화의 금빛 점 위치입니다. 마름모는 별도의 검증점이고, 어두운 점은 검증점의 예상 위치입니다.",
+    "more": "그림 비교 방법",
+    "learnMark": "어떤 점들이 함께 움직일까요?",
+    "tryMark": "‘미소’와 ‘기준점 세 개’를 선택한 뒤 ‘보조개’를 켜세요. 검증점은 그대로인데 원화의 금빛 점이 움직입니다. ‘볼 부풀리기’에서 ‘기준점 세 개’와 ‘가까운 기준점’을 비교하세요.",
+    "markLimit": "오차는 384 × 352 그림에서 잰 거리입니다. 기준점 세 개는 피부를 따라갑니다. 가까운 기준점은 간격을 절반으로 줄이고, 미끄러지는 기준점은 웃을 때 생기는 주름을 따라갑니다. 검증점은 위치 계산에 쓰지 않습니다.",
+    "learnEye": "시선은 어디를 향할까요?",
+    "tryEye": "‘턱 들기’와 ‘위로 6°’를 선택한 뒤 두 눈 그림을 번갈아 눌러 보세요. 눈 양 끝과 동공이 향하는 방향은 그대로입니다. 양 끝 사이의 깊이만 달라집니다.",
+    "eyeLimit": "백분율은 속눈썹과 반사광을 그리기 전에 보이는 홍채의 면적 비율입니다. 코 쪽 흰자위는 홍채 중심에서 코 쪽으로 보이는 흰 부분의 면적입니다. 두 수치만으로는 보는 사람이 마라의 시선을 어떻게 해석할지 알 수 없습니다.",
+    "learnStep": "한 장씩 살펴보기",
+    "tryStep": "슬라이더나 좌우 방향키로 이동하세요. ‘처음부터 재생’은 전체를 한 번 재생합니다. Esc 키로 일시 정지합니다. 언어를 바꿔도 자세와 선택은 그대로입니다.",
+    "credit": "원화와 글 © Realism Lab 기여자 · CC BY 4.0 · 코드 MIT"
+  },
+  "ja": {
+    "title": "頬にひと粒の金",
+    "language": "言語",
+    "intro": "水先人のマラは船を港へ案内します。明かりに顔を向けたとき、画面右の頬にある金色の点を追ってみてください。",
+    "portrait": "夕暮れの港を背に、赤い髪ひもと青い上着を身に着けた水先人のマラ。",
+    "drawing": "コマ",
+    "frame": "コマ {n} · 0–{total}",
+    "timing": "毎秒12枚",
+    "play": "最初から再生",
+    "pause": "一時停止",
+    "resume": "再開",
+    "prev": "前のコマ",
+    "next": "次のコマ",
+    "stops": "ポーズを選ぶ",
+    "front": "正面",
+    "turn": "振り向き",
+    "smile": "ほほ笑み",
+    "lift": "顎を上げる",
+    "puff": "頬を膨らます",
+    "cheek": "頬",
+    "placement": "点の置き方",
+    "original": "元の絵",
+    "pivot": "画面上のずれを固定",
+    "skull": "頭蓋骨に固定",
+    "keys": "5枚の絵",
+    "pins": "3つの基準点",
+    "crease": "滑る基準点",
+    "inset": "近い基準点",
+    "trial": "比較用の絵",
+    "spotError": "金色の点の誤差",
+    "checkError": "検証点の誤差",
+    "dent": "えくぼ",
+    "guide": "ガイドを表示",
+    "eye": "目の開き",
+    "aim": "視線の向き",
+    "upper": "上に6°",
+    "lower": "下に8°",
+    "high": "上に21°",
+    "plane": "直線",
+    "curve": "曲線",
+    "visible": "画面右の目で見える虹彩の割合",
+    "ratio": "目の幅の比（右 / 左）",
+    "white": "鼻側の白目",
+    "glint": "瞳の光",
+    "guideKey": "輪は元の絵の金色の点、ひし形は別に設けた検証点を示します。暗い点は検証点の予測位置です。",
+    "more": "絵の比べ方",
+    "learnMark": "一緒に動くのはどの点？",
+    "tryMark": "「ほほ笑み」と「3つの基準点」を選び、「えくぼ」をオンにします。検証点は動かず、元の絵の金色の点が移ります。「頬を膨らます」で「3つの基準点」と「近い基準点」を比べてみましょう。",
+    "markLimit": "誤差は384 × 352の絵で測った距離です。3つの基準点は皮膚に沿って動きます。近い基準点は間隔を半分にし、滑る基準点は笑いじわを追います。検証点は位置合わせに使いません。",
+    "learnEye": "どこを見ているように感じますか？",
+    "tryEye": "「顎を上げる」と「上に6°」を選び、目の絵を交互に押してください。目頭と目尻、瞳が向く方向は固定したまま、両端の間の奥行きだけが変わります。",
+    "eyeLimit": "百分率はまつげや光を描く前に見える虹彩の面積の割合です。鼻側の白目は虹彩の中心より鼻側にある白い部分の面積です。どちらの値からも、見た人がマラの視線をどう読み取るかはわかりません。",
+    "learnStep": "1枚ずつ見る",
+    "tryStep": "スライダーか左右の矢印キーで移動します。「最初から再生」で全体を1回再生し、Escキーで一時停止します。言語を切り替えてもポーズや選択内容は変わりません。",
+    "credit": "絵と文 © Realism Lab 制作メンバー · CC BY 4.0 · コード MIT"
+  },
+  "zh-Hant": {
+    "title": "臉頰上的一點金",
+    "language": "語言",
+    "intro": "領港員瑪拉引導船隻進港。她轉頭望向燈光時，請留意畫面右側臉頰上的金色小點。",
+    "portrait": "夕陽下的港口，領港員瑪拉戴著紅色髮帶，身穿藍色外套。",
+    "drawing": "畫格",
+    "frame": "畫格 {n} · 0–{total}",
+    "timing": "每秒 12 張",
+    "play": "從頭播放",
+    "pause": "暫停",
+    "resume": "繼續播放",
+    "prev": "上一格",
+    "next": "下一格",
+    "stops": "選擇姿勢",
+    "front": "正面",
+    "turn": "轉頭",
+    "smile": "微笑",
+    "lift": "抬下巴",
+    "puff": "鼓起臉頰",
+    "cheek": "臉頰",
+    "placement": "定位方式",
+    "original": "原畫",
+    "pivot": "固定畫面偏移量",
+    "skull": "固定在頭骨上",
+    "keys": "五張畫",
+    "pins": "三個定位點",
+    "crease": "滑動的定位點",
+    "inset": "較近的定位點",
+    "trial": "試畫",
+    "spotError": "金點誤差",
+    "checkError": "驗證點誤差",
+    "dent": "酒窩",
+    "guide": "顯示輔助線",
+    "eye": "眼睛的開口",
+    "aim": "視線方向",
+    "upper": "上方 6°",
+    "lower": "下方 8°",
+    "high": "上方 21°",
+    "plane": "直線",
+    "curve": "曲線",
+    "visible": "畫面右側眼睛可見的虹膜比例",
+    "ratio": "眼寬比（右 / 左）",
+    "white": "靠鼻側的眼白",
+    "glint": "眼中反光",
+    "guideKey": "圓環標出原畫的金點。菱形是獨立的驗證點，深色小點是預測的驗證點位置。",
+    "more": "如何比較這些畫格",
+    "learnMark": "哪些點一起移動？",
+    "tryMark": "選「微笑」和「三個定位點」，再勾選「酒窩」。驗證點保持不動，原畫的金點卻移動了。選「鼓起臉頰」，比較「三個定位點」和「較近的定位點」。",
+    "markLimit": "誤差是在 384 × 352 的畫格中測得的距離。三個定位點隨皮膚移動。較近的定位點將間距減半，滑動的定位點跟著笑紋移動。驗證點不參與定位。",
+    "learnEye": "她在看哪裡？",
+    "tryEye": "選「抬下巴」和「上方 6°」，再交替點選兩張眼睛特寫。眼角和瞳孔朝向固定，只有兩個眼角之間的深度發生變化。",
+    "eyeLimit": "百分比是在畫上睫毛和反光之前可見的虹膜面積比例。靠鼻側的眼白是從虹膜中心往鼻子方向可見的眼白面積。這兩個數字無法告訴我們觀眾認為瑪拉在看哪裡。",
+    "learnStep": "逐格查看",
+    "tryStep": "使用滑桿或鍵盤的左右方向鍵。「從頭播放」會完整播放一次。按 Esc 暫停。切換語言會保留姿勢和所有選項。",
+    "credit": "原創圖文 © Realism Lab 貢獻者 · CC BY 4.0 · 程式碼 MIT"
+  },
+  "zh-Hans": {
+    "title": "脸颊上的一点金",
+    "language": "语言",
+    "intro": "引航员玛拉引导船只进港。她转头望向灯光时，请留意画面右侧脸颊上的金色小点。",
+    "portrait": "夕阳下的港口，引航员玛拉戴着红色发带，身穿蓝色外套。",
+    "drawing": "画面",
+    "frame": "画面 {n} · 0–{total}",
+    "timing": "每秒 12 张",
+    "play": "从头播放",
+    "pause": "暂停",
+    "resume": "继续播放",
+    "prev": "上一帧",
+    "next": "下一帧",
+    "stops": "选择姿势",
+    "front": "正面",
+    "turn": "转头",
+    "smile": "微笑",
+    "lift": "抬下巴",
+    "puff": "鼓起脸颊",
+    "cheek": "脸颊",
+    "placement": "定位方式",
+    "original": "原画",
+    "pivot": "固定画面偏移量",
+    "skull": "固定在头骨上",
+    "keys": "五张画",
+    "pins": "三个定位点",
+    "crease": "滑动的定位点",
+    "inset": "较近的定位点",
+    "trial": "试画",
+    "spotError": "金点误差",
+    "checkError": "验证点误差",
+    "dent": "酒窝",
+    "guide": "显示辅助线",
+    "eye": "眼睛的开口",
+    "aim": "视线方向",
+    "upper": "上方 6°",
+    "lower": "下方 8°",
+    "high": "上方 21°",
+    "plane": "直线",
+    "curve": "曲线",
+    "visible": "画面右侧眼睛可见的虹膜比例",
+    "ratio": "眼宽比（右 / 左）",
+    "white": "靠鼻侧的眼白",
+    "glint": "眼中反光",
+    "guideKey": "圆环标出原画的金点。菱形是独立的验证点，深色小点是预测的验证点位置。",
+    "more": "如何比较这些画面",
+    "learnMark": "哪些点一起移动？",
+    "tryMark": "选“微笑”和“三个定位点”，再勾选“酒窝”。验证点保持不动，原画的金点却移动了。选“鼓起脸颊”，比较“三个定位点”和“较近的定位点”。",
+    "markLimit": "误差是在 384 × 352 的画面中测得的距离。三个定位点随皮肤移动。较近的定位点将间距减半，滑动的定位点跟着笑纹移动。验证点不参与定位。",
+    "learnEye": "她在看哪里？",
+    "tryEye": "选“抬下巴”和“上方 6°”，再交替点选两张眼睛特写。眼角和瞳孔朝向固定，只有两个眼角之间的深度发生变化。",
+    "eyeLimit": "百分比是在画上睫毛和反光之前可见的虹膜面积比例。靠鼻侧的眼白是从虹膜中心往鼻子方向可见的眼白面积。这两个数字无法告诉我们观众认为玛拉在看哪里。",
+    "learnStep": "逐帧查看",
+    "tryStep": "使用滑块或键盘的左右方向键。“从头播放”会完整播放一次。按 Esc 暂停。切换语言会保留姿势和所有选项。",
+    "credit": "原创图文 © Realism Lab 贡献者 · CC BY 4.0 · 代码 MIT"
+  },
+  "fr": {
+    "title": "Un éclat d’or",
+    "language": "Langue",
+    "intro": "Mara guide les navires jusqu’au port. Quand elle tourne la tête vers une lumière, suivez le point doré sur la joue à votre droite.",
+    "portrait": "Au soleil couchant, Mara surplombe le port, un bandeau rouge dans les cheveux et un manteau bleu de pilote.",
+    "drawing": "Dessin",
+    "frame": "Dessin {n} · 0–{total}",
+    "timing": "12 dessins par seconde",
+    "play": "Lire en entier",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "prev": "Dessin précédent",
+    "next": "Dessin suivant",
+    "stops": "Choisir une pose",
+    "front": "Face",
+    "turn": "Rotation",
+    "smile": "Sourire",
+    "lift": "Menton levé",
+    "puff": "Joue gonflée",
+    "cheek": "Joue",
+    "placement": "Placement du point",
+    "original": "Original",
+    "pivot": "Décalage fixe",
+    "skull": "Ancré au crâne",
+    "keys": "Cinq dessins",
+    "pins": "Trois repères",
+    "crease": "Repère glissant",
+    "inset": "Repères rapprochés",
+    "trial": "Essai",
+    "spotError": "Écart du point doré",
+    "checkError": "Écart du témoin",
+    "dent": "Fossette",
+    "guide": "Voir les repères",
+    "eye": "Ouverture de l’œil",
+    "aim": "Direction du regard",
+    "upper": "6° vers le haut",
+    "lower": "8° vers le bas",
+    "high": "21° vers le haut",
+    "plane": "Droite",
+    "curve": "Courbe",
+    "visible": "Part visible de l’iris à droite",
+    "ratio": "Largeurs droite / gauche",
+    "white": "Blanc côté nez",
+    "glint": "Reflets dans les yeux",
+    "guideKey": "Le cercle indique le point doré d’origine. Le losange est un témoin indépendant. Le point sombre indique sa position prévue.",
+    "more": "Comment lire les dessins",
+    "learnMark": "Quels points se déplacent ensemble ?",
+    "tryMark": "Choisissez « Sourire » et « Trois repères ». Cochez « Fossette ». Le témoin reste en place tandis que le point doré de l’original se déplace. Avec « Joue gonflée », comparez « Trois repères » et « Repères rapprochés ».",
+    "markLimit": "Les écarts sont des distances sur un dessin de 384 × 352. Trois repères suivent la peau. Les repères rapprochés réduisent les intervalles de moitié. Le repère glissant suit un pli du sourire. Le témoin reste en dehors du calcul.",
+    "learnEye": "Où porte le regard ?",
+    "tryEye": "Choisissez « Menton levé » et « 6° vers le haut ». Alternez entre les deux gros plans. Les coins de l’œil et la direction du regard restent fixes. Seule change la profondeur entre les deux coins.",
+    "eyeLimit": "Le pourcentage indique la surface visible de l’iris avant le dessin des cils et des reflets. Le blanc côté nez se mesure à partir du centre de l’iris. Ces valeurs ne disent pas où le public pense que Mara regarde.",
+    "learnStep": "Examiner un dessin",
+    "tryStep": "Utilisez le curseur ou les flèches gauche et droite. « Lire en entier » joue la séquence une fois depuis le début. Échap met la lecture en pause. La pose et vos choix restent les mêmes quand vous changez de langue.",
+    "credit": "Dessins et textes originaux © Équipe Realism Lab · CC BY 4.0 · Code MIT"
+  },
+  "de": {
+    "title": "Ein Tupfer Gold",
+    "language": "Sprache",
+    "intro": "Mara lotst Schiffe in den Hafen. Wenn sie sich zum Licht dreht, folge dem Goldpunkt auf der Wange rechts im Bild.",
+    "portrait": "Mara mit rotem Haarband und blauem Lotsenmantel über dem Hafen bei Sonnenuntergang.",
+    "drawing": "Zeichnung",
+    "frame": "Zeichnung {n} · 0–{total}",
+    "timing": "12 Zeichnungen pro Sekunde",
+    "play": "Alles abspielen",
+    "pause": "Pause",
+    "resume": "Weiter",
+    "prev": "Vorige Zeichnung",
+    "next": "Nächste Zeichnung",
+    "stops": "Pose wählen",
+    "front": "Von vorn",
+    "turn": "Drehung",
+    "smile": "Lächeln",
+    "lift": "Kinn hoch",
+    "puff": "Dicke Backe",
+    "cheek": "Wange",
+    "placement": "Platzierung",
+    "original": "Original",
+    "pivot": "Fester Abstand",
+    "skull": "Am Schädel fixiert",
+    "keys": "Fünf Zeichnungen",
+    "pins": "Drei Punkte",
+    "crease": "Rutschender Punkt",
+    "inset": "Engere Punkte",
+    "trial": "Versuch",
+    "spotError": "Fehler am Goldpunkt",
+    "checkError": "Fehler am Prüfpunkt",
+    "dent": "Grübchen",
+    "guide": "Hilfslinien",
+    "eye": "Augenöffnung",
+    "aim": "Blickrichtung",
+    "upper": "6° nach oben",
+    "lower": "8° nach unten",
+    "high": "21° nach oben",
+    "plane": "Gerade",
+    "curve": "Kurve",
+    "visible": "Sichtbarer Irisanteil rechts im Bild",
+    "ratio": "Breite rechts / links",
+    "white": "Augenweiß zur Nase",
+    "glint": "Lichtreflexe",
+    "guideKey": "Der Ring zeigt den ursprünglichen Goldpunkt. Die Raute ist ein eigener Prüfpunkt. Der dunkle Punkt zeigt seine vorhergesagte Position.",
+    "more": "So liest du die Zeichnungen",
+    "learnMark": "Welche Punkte wandern zusammen?",
+    "tryMark": "Wähle „Lächeln“ und „Drei Punkte“. Aktiviere „Grübchen“. Der Prüfpunkt bleibt stehen, während der Goldpunkt im Original wandert. Vergleiche bei „Dicke Backe“ die Optionen „Drei Punkte“ und „Engere Punkte“.",
+    "markLimit": "Die Abstände beziehen sich auf eine Zeichnung mit 384 × 352 Pixeln. Drei Punkte folgen der Haut. Die engeren Punkte halbieren den Abstand. Der rutschende Punkt folgt einer Lachfalte. Der Prüfpunkt bleibt bei der Berechnung außen vor.",
+    "learnEye": "Wohin geht der Blick?",
+    "tryEye": "Wähle „Kinn hoch“ und „6° nach oben“. Wechsle zwischen den beiden Ausschnitten. Die Augenwinkel und die Blickrichtung sind fest. Nur die Tiefe zwischen den Augenwinkeln ändert sich.",
+    "eyeLimit": "Der Prozentwert gibt die sichtbare Irisfläche vor dem Zeichnen von Wimpern und Lichtreflexen an. Das Augenweiß wird von der Irismitte zur Nase hin gemessen. Beide Werte lassen offen, wohin Mara für Betrachter zu schauen scheint.",
+    "learnStep": "Eine Zeichnung prüfen",
+    "tryStep": "Nutze den Regler oder die Pfeiltasten nach links und rechts. „Alles abspielen“ zeigt die Folge einmal von Anfang an. Esc pausiert die Wiedergabe. Beim Sprachwechsel bleiben Pose und Auswahl erhalten.",
+    "credit": "Originalzeichnungen und Text © Realism Lab Team · CC BY 4.0 · Code MIT"
+  },
+  "pt-BR": {
+    "title": "Um ponto de ouro",
+    "language": "Idioma",
+    "intro": "Mara guia navios até o porto. Quando ela se vira para a luz, acompanhe o ponto dourado na bochecha à direita da tela.",
+    "portrait": "Mara, com uma faixa vermelha no cabelo e um casaco azul de prático, diante do porto ao pôr do sol.",
+    "drawing": "Desenho",
+    "frame": "Desenho {n} · 0–{total}",
+    "timing": "12 desenhos por segundo",
+    "play": "Reproduzir tudo",
+    "pause": "Pausar",
+    "resume": "Continuar",
+    "prev": "Desenho anterior",
+    "next": "Próximo desenho",
+    "stops": "Escolher uma pose",
+    "front": "De frente",
+    "turn": "Giro",
+    "smile": "Sorriso",
+    "lift": "Queixo erguido",
+    "puff": "Bochecha cheia",
+    "cheek": "Bochecha",
+    "placement": "Posição do ponto",
+    "original": "Original",
+    "pivot": "Distância fixa",
+    "skull": "Fixo no crânio",
+    "keys": "Cinco desenhos",
+    "pins": "Três referências",
+    "crease": "Referência móvel",
+    "inset": "Referências próximas",
+    "trial": "Teste",
+    "spotError": "Erro no ponto dourado",
+    "checkError": "Erro no ponto de controle",
+    "dent": "Covinha",
+    "guide": "Mostrar guias",
+    "eye": "Abertura do olho",
+    "aim": "Direção do olhar",
+    "upper": "6° acima",
+    "lower": "8° abaixo",
+    "high": "21° acima",
+    "plane": "Reta",
+    "curve": "Curva",
+    "visible": "Porcentagem visível da íris à direita",
+    "ratio": "Largura direita / esquerda",
+    "white": "Branco junto ao nariz",
+    "glint": "Reflexos nos olhos",
+    "guideKey": "O anel indica o ponto dourado original. O losango marca um ponto de controle independente. O ponto escuro indica a posição prevista para ele.",
+    "more": "Como ler os desenhos",
+    "learnMark": "Quais pontos se movem juntos?",
+    "tryMark": "Selecione “Sorriso” e “Três referências”. Ative “Covinha”. O ponto de controle fica parado enquanto o ponto dourado do original muda de posição. Em “Bochecha cheia”, compare “Três referências” e “Referências próximas”.",
+    "markLimit": "Os erros são distâncias no desenho de 384 × 352. Três referências acompanham a pele. As referências próximas reduzem o intervalo pela metade. A referência móvel segue a dobra do sorriso. O ponto de controle fica fora do cálculo.",
+    "learnEye": "Para onde vai o olhar?",
+    "tryEye": "Selecione “Queixo erguido” e “6° acima”. Alterne entre os dois detalhes do olho. Os cantos do olho e a direção das pupilas ficam fixos. Só a profundidade entre os cantos muda.",
+    "eyeLimit": "A porcentagem mede a área visível da íris antes de desenhar cílios e reflexos. O branco junto ao nariz é medido a partir do centro da íris. Esses valores não revelam para onde o público acha que Mara está olhando.",
+    "learnStep": "Examine um desenho",
+    "tryStep": "Use o controle deslizante ou as setas para a esquerda e para a direita. “Reproduzir tudo” exibe a sequência uma vez desde o início. Esc pausa a reprodução. Mudar o idioma preserva a pose e suas escolhas.",
+    "credit": "Arte e texto originais © Colaboradores do Realism Lab · CC BY 4.0 · Código MIT"
+  },
+  "es": {
+    "title": "Un punto de oro",
+    "language": "Idioma",
+    "intro": "Mara guía barcos hasta el puerto. Cuando se vuelva hacia la luz, sigue el punto dorado en la mejilla a la derecha de la pantalla.",
+    "portrait": "Mara con una cinta roja en el pelo y un abrigo azul de práctico, frente al puerto al atardecer.",
+    "drawing": "Dibujo",
+    "frame": "Dibujo {n} · 0–{total}",
+    "timing": "12 dibujos por segundo",
+    "play": "Reproducir todo",
+    "pause": "Pausa",
+    "resume": "Continuar",
+    "prev": "Dibujo anterior",
+    "next": "Dibujo siguiente",
+    "stops": "Elegir una pose",
+    "front": "De frente",
+    "turn": "Giro",
+    "smile": "Sonrisa",
+    "lift": "Mentón alto",
+    "puff": "Mejilla hinchada",
+    "cheek": "Mejilla",
+    "placement": "Posición del punto",
+    "original": "Original",
+    "pivot": "Distancia fija",
+    "skull": "Fijo al cráneo",
+    "keys": "Cinco dibujos",
+    "pins": "Tres referencias",
+    "crease": "Referencia móvil",
+    "inset": "Referencias cercanas",
+    "trial": "Prueba",
+    "spotError": "Error del punto dorado",
+    "checkError": "Error del punto de control",
+    "dent": "Hoyuelo",
+    "guide": "Mostrar guías",
+    "eye": "Abertura del ojo",
+    "aim": "Dirección de la mirada",
+    "upper": "6° hacia arriba",
+    "lower": "8° hacia abajo",
+    "high": "21° hacia arriba",
+    "plane": "Recta",
+    "curve": "Curva",
+    "visible": "Porcentaje visible del iris a la derecha",
+    "ratio": "Ancho derecho / izquierdo",
+    "white": "Blanco junto a la nariz",
+    "glint": "Reflejos en los ojos",
+    "guideKey": "El anillo indica el punto dorado original. El rombo marca un punto de control independiente. El punto oscuro indica la posición prevista para él.",
+    "more": "Cómo leer los dibujos",
+    "learnMark": "¿Qué puntos se mueven juntos?",
+    "tryMark": "Elige «Sonrisa» y «Tres referencias». Activa «Hoyuelo». El punto de control queda fijo mientras se mueve el punto dorado del original. En «Mejilla hinchada», compara «Tres referencias» con «Referencias cercanas».",
+    "markLimit": "Los errores son distancias en el dibujo de 384 × 352. Tres referencias siguen la piel. Las referencias cercanas reducen el intervalo a la mitad. La referencia móvil sigue el pliegue de la sonrisa. El punto de control se excluye del cálculo.",
+    "learnEye": "¿Adónde dirige la mirada?",
+    "tryEye": "Elige «Mentón alto» y «6° hacia arriba». Alterna entre los dos detalles del ojo. Las comisuras del ojo y la dirección de las pupilas quedan fijas. Solo cambia la profundidad entre las comisuras.",
+    "eyeLimit": "El porcentaje mide la superficie visible del iris antes de dibujar las pestañas y los reflejos. El blanco junto a la nariz se mide desde el centro del iris. Estas cifras no indican hacia dónde cree el público que mira Mara.",
+    "learnStep": "Inspecciona un dibujo",
+    "tryStep": "Usa el control deslizante o las flechas izquierda y derecha. «Reproducir todo» muestra la secuencia una vez desde el inicio. Esc pausa la reproducción. Al cambiar de idioma se conservan la pose y las opciones.",
+    "credit": "Arte y texto originales © Colaboradores de Realism Lab · CC BY 4.0 · Código MIT"
+  }
+}
+</script>
+</body>
+</html>

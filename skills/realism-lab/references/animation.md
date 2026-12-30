@@ -80,6 +80,14 @@ Use directions in one right-handed frame. Supply the returned **direction** to t
 - The shortest rotation is ambiguous on the opposite side of the reference. The helper returns `null` when `1 + dot(rest, reach)` for normalized directions is at or below the margin (default 0.05). Check actual angles between samples. If an overhead reach fails, reauthor the path or transition through an overlapping reference with a matched bend. A stateless fallback to a different axis can create a new flip.
 - Stress interruptions as well as clean clips. Compare the visible palm, the clearance of the elbow from the torso and how far the plate turns in a frame. Recheck scoring shapes parented to that plate. Keep the same input sweep and include the outcomes that stayed the same. See [the shoulder test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/elbow.md).
 
+## A painted mark through a smile
+
+Draw the spot on several key poses and hold some drawings back. Track a small triangle of stable skin points around it. Use barycentric weights for a first estimate in drawing space. Check a separate point on the patch and the mark itself. Watch the distance to the original address **and** the extra movement over one frame. Repeat after the final pixel rounding.
+
+A local crease can change the surface between every chosen point. In [A Fleck of Gold](https://dlcksghl159.github.io/realism-lab/portraits/) choose Smile and three pins, then add the dimple. The checked point stays put while the gold moves. Try closer landmarks. If the local deformation is invisible to all of them, track the patch directly or author the exception. In a mesh use an address on the deforming surface and check how projection changes it.
+
+Match the eye corners, then compare the upper and lower lid curves over the visible iris. Keep gaze, catchlight and expression separately switchable. Equal width can hide different openings. [Measured area](https://github.com/dlcksghl159/realism-lab/tree/main/studies/portraits/) can reveal the difference. Ask observers where the character is looking before attributing a perceived change in gaze to one curve.
+
 ## Finish the silhouette
 
 Freeze the scoring body. Hide the gauntlet, show the sleeve and add the plates back one by one. Compare intersections by region and by pixels visible outside the armour. An internal seam can intersect every frame. An exposed hole for one frame can matter more. Check both sides, a low camera, self-shadow and reflections.

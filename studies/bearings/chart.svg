@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 920 425" role="img" aria-labelledby="title desc">
+<title id="title">One direction from the camera calls for two steering directions</title>
+<desc id="desc">Two lights lie 2 and 8 metres from a camera on the right. The nearer one lies to the right of the vessel’s axis. The other is on its left.</desc>
+<defs>
+  <pattern id="water" width="90" height="32" patternUnits="userSpaceOnUse">
+    <path d="M-11 11Q6 23 24 11T60 11T96 11 M2 27h17m9 0h5" stroke="#4d8583" stroke-width="1.1" fill="none" opacity=".29"/>
+  </pattern>
+  <g id="lamp">
+    <circle r="21" fill="#edbf59" fill-opacity=".135"/><circle r="11" fill="#ffc763" stroke="#112e35" stroke-width="3"/>
+    <circle r="4" fill="#fffcec"/>
+  </g>
+  <path id="boat" d="M0 -55Q36 -25 24 41Q0 56 -24 41Q-36 -25 0 -55Z"/>
+</defs>
+<rect width="920" height="425" fill="#102d36"/><path fill="url(#water)" d="M0 0h550v425H0Z"/>
+<path d="M243 32V385" stroke="#9ad2c3" stroke-dasharray="6 4" stroke-width="1.8"/>
+<path d="M243 334L162 46M243 334L324 262" stroke="#6bcabc" stroke-width="2" fill="none"/>
+<path d="M162 46L378 334" stroke="#ffcd74" stroke-width="2.5" fill="none"/>
+<path d="M243 334H378" stroke="#fbf0d1" stroke-width="6"/>
+<use href="#boat" xlink:href="#boat" transform="translate(243 334)" fill="#efefe0" stroke="#081f29" stroke-width="4"/>
+<use href="#boat" xlink:href="#boat" transform="translate(243 334) scale(.73 .78)" fill="#b9543b"/>
+<circle cx="243" cy="334" r="7" fill="#172733" stroke="#ffeaa7" stroke-width="3"/>
+<g transform="translate(378 334)"><path d="M-16 -13h32v26h-32Z" fill="#f6e5c0"/><circle r="9" fill="#35585d"/><circle r="4" fill="#b9efdf"/></g>
+<use href="#lamp" xlink:href="#lamp" x="162" y="46"/><use href="#lamp" xlink:href="#lamp" x="324" y="262"/>
+<circle cx="243" cy="154" r="5" fill="#12343d" stroke="#ffe097" stroke-width="2"/>
+<path d="M258 154h40m-69 180h-94" stroke="#9bcbc1" stroke-width="1.6"/>
+<g font-family="Arial, sans-serif" font-size="17" fill="#cef2de">
+  <text x="94" y="52" fill="#ffe4a1">8 m</text><text x="351" y="268" fill="#ffe4a1">2 m</text>
+  <text x="308" y="160">Crossing at 5 m</text><text x="79" y="340">Mast</text><text x="406" y="341">Camera</text>
+  <text x="311" y="371" text-anchor="middle" fill="#fff6dc">3 m</text>
+</g>
+<path d="M550 0h370v425H550Z" fill="#f3e6c6"/>
+<g font-family="Arial, sans-serif" fill="#132f35">
+  <text x="590" y="67" font-size="14" font-weight="700" letter-spacing="2.3">THE CAMERA</text>
+  <text x="590" y="117" font-family="Georgia, serif" font-size="39">Both on the left.</text>
+  <path d="M590 165h287" stroke="#b4a78d"/>
+  <text x="590" y="219" font-size="14" font-weight="700" letter-spacing="2.3">THE WHEEL</text>
+  <g font-family="Georgia, serif" font-size="32">
+    <text x="590" y="278">2 m</text><text x="690" y="278" fill="#9d351e">Steer right.</text>
+    <text x="590" y="332">8 m</text><text x="690" y="332" fill="#9d351e">Steer left.</text>
+  </g>
+</g>
+</svg>

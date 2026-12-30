@@ -36,6 +36,12 @@ console.assert(a.z > 0.89 && a.z < 0.90)
 - **Wheel spin.** Integrate signed travel over the wheel radius. Carry unwrapped phase across ownership changes and reversal. Rolling a rigid axle by centre distance approximates travel on a curve. Inside and outside wheels have different paths. For large visible mismatches decide which side rolls freely or whether to model slip.
 - **Cranks.** A point rotating at radius `d` has offset `[d cos(t), d sin(t)]`. Two equal throws at the same phase drive a rigid side rod. For a horizontal slider on the left of pin `[x,y]` use `x - sqrt(L² - y²)`, where `L` is connecting-rod length. Check the square root, the piston travel, the quarter-turn on the opposite side if used, the depth of each stacked rod and bolt heads through a full revolution.
 
+### At the last support
+
+Give a falling item two independent supports. Mark the light cue, each contact patch, the first unsupported instant and the first visible separation separately. Repeat with one support extended. On a level tray with balanced teeth either bank may still carry the load after the other clears. On a tipping tray check the support region, center of mass, lateral forces and torque. Waiting for zero overlap can be too late.
+
+Keep a separate record per item. In [The Last Tooth](https://dlcksghl159.github.io/realism-lab/tray/) three different releases each produce 50 ms of total penetration on the long catch. Only some sink the Moon cup. Stop at 65 ms in the teeth view. [Compare the traces](https://github.com/dlcksghl159/realism-lab/tree/main/studies/tray/). Also replay from a second side. A release under cover may become obvious when the camera moves.
+
 ## Try to break it
 
 Play straight, curved and reversed cases with an empty vehicle, the longest legal train and a deliberately tight turn. Compare centre tangent, chord and fixed link using identical times. Measure each tread against its own rail. Also inspect tyre faceting, the rail mesh under switches, the inside corners of adjacent vehicles, outside overhang at posts and the gap under the load. A positive projected gap proves separation along that axis. A negative result needs a full overlap test. Sampled gaps cannot establish safety between poses.

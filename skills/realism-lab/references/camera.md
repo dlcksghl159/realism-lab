@@ -216,6 +216,29 @@ For one continuous picture, freeze both uncropped projections, the split and the
 
 In our [matched 2D and 3D example](https://github.com/dlcksghl159/realism-lab/tree/main/studies/shared-view/), a hard cut lost 48 of 161 near centers and repeated 48 far centers. A wider continuous camera avoided the gaps and still missed some thin stripes. See [a fixed-width solution and its limit](https://github.com/dlcksghl159/realism-lab/tree/main/studies/shared-view/edges.md) before increasing the blend width.
 
+## Which way should the arrow point?
+
+Ask what the next input will turn. An arrow at the left edge can be correct for the camera and wrong for the wheel. Save the **two pivots**, their headings and target position at the time the command takes effect. A signed perspective division can put a point behind the eye on the wrong side. Clamping that pixel to an edge will keep the error.
+
+1. Hold the vessel still. Turn the camera 90°. Express the displacement in the active control’s axes. Check the first command, a target just behind the player and a target directly aft.
+2. Reset the heading and slide only the camera to the right. Place a near light along a left-facing camera ray. Now move it farther away on the very same ray. At some distances the wheel should turn right. Transforming a direction without its origin loses this distinction.
+3. In a flat map, move the avatar away from the center before clamping a marker. Distinguish the bearing from the avatar, the nearest point of the map border and the actual world location. Repeat at a corner with two markers, checking the entire icons and hit order after scaling.
+
+```js
+import { firstTurn, turnRange } from './scripts/bearing.mjs'
+
+const target = [1.8, 1.6] // horizontal world [right, forward]
+const eye = [3, 0], mast = [0, 0]
+firstTurn({ pivot: eye, target }).command  // 'L'
+firstTurn({ pivot: mast, target }).command // 'R'
+const span = turnRange({ eye, pivot: mast, ray: [-3, 4], distances: [2, 8] })
+// Replay span.examples using their world targets. The choices include straight ahead.
+```
+
+Use consistent units and headings in radians, positive toward the right. Set `radius` for the distance considered coincident and `align` for angular alignment. Directly aft gives `either`. At the pivot look for `here`. For a stationary observer with a target moving at constant velocity, pass `velocity` and a delay `after` in matching units to `firstTurn`. Free spherical turns, obstructions, acceleration and a moving vehicle need their own control model.
+
+[Copy the helper](../scripts/bearing.mjs) · [See the pairs and a tolerance failure](https://github.com/dlcksghl159/realism-lab/tree/main/studies/bearings/). The range probe checks boundaries and interior samples in floating point. Test the supplied targets in the engine. If the estimated outcomes disagree, request better evidence or keep the marker explicit about its frame of reference.
+
 ## One camera, two commands
 
 A player holds right as the shared view turns. Their partner presses right after the turn. Draw both expected paths before changing the controls. A trail may ask the first player to keep the old direction. A cursor may need to keep crossing the screen to the right. These give different targets.

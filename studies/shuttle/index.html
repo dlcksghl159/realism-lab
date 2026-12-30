@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efdf">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./loom.css">
+  <title>The night loom</title>
+  <script defer src="./print.js"></script>
+  <script defer src="./loom.js"></script>
+  <script defer src="./meter.js"></script>
+  <script defer src="./words.js"></script>
+  <script defer src="./view.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 74 80" aria-hidden="true">
+          <path fill="#a13825" d="M1 0H73V80L37 72L1 80Z"/>
+          <g fill="#f5efdf">
+            <path d="M10 8H64V11H10ZM10 61H64V64H10Z"/>
+            <path fill-rule="evenodd" d="M37 14L43 24L53 20L50 31L62 36L50 41L53 52L43 48L37 58L31 48L21 52L24 41L12 36L24 31L21 20L31 24ZM37 23L23 36L37 49L51 36Z"/>
+            <path d="M37 29L45 36L37 43L29 36Z"/>
+          </g>
+        </svg>
+        <div>
+          <h1 data-label="title"></h1>
+          <p data-label="question"></p>
+        </div>
+      </div>
+      <label class="language">
+        <span data-label="language"></span>
+        <select id="language">
+          <option value="en" lang="en">English</option>
+          <option value="ko" lang="ko">한국어</option>
+          <option value="ja" lang="ja">日本語</option>
+          <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+          <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="de" lang="de">Deutsch</option>
+          <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+          <option value="es" lang="es">Español</option>
+        </select>
+      </label>
+    </header>
+    <noscript><p>This interactive print needs JavaScript. The study folder includes the still image and measurements.</p></noscript>
+    <div class="spread">
+      <canvas id="loom" width="416" height="240" tabindex="0" role="img" aria-describedby="keys"></canvas>
+      <section class="transport">
+        <div class="buttons">
+          <button id="play">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path class="start" d="M4 1L18 10L4 19Z"/><path class="pause" d="M3 2H8V18H3ZM12 2H17V18H12Z"/>
+            </svg>
+            <span id="action"></span>
+          </button>
+          <button id="home" data-hint="home">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2H5V18H2ZM17 2L7 10L17 18Z"/></svg>
+          </button>
+          <button id="back" data-hint="back">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 2L3 10L11 18L13 16L7 10L13 4Z"/></svg>
+          </button>
+          <button id="next" data-hint="next">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9 2L17 10L9 18L7 16L13 10L7 4Z"/></svg>
+          </button>
+        </div>
+        <label class="time">
+          <span data-label="frame"></span>
+          <input type="range" id="time" min="0" max="40" step="1" value="5">
+          <span id="counter" aria-hidden="true"></span>
+        </label>
+      </section>
+      <aside aria-labelledby="comparison">
+        <h2 id="comparison" data-label="comparison"></h2>
+        <p data-label="explain"></p>
+        <div id="samples" aria-live="polite" aria-atomic="true">
+          <section>
+            <h3><span data-label="rail"></span><span id="rail-rate"></span></h3>
+            <div class="crops" aria-hidden="true">
+              <canvas id="rail-before" width="16" height="8"></canvas>
+              <svg viewBox="0 0 24 16"><path d="M0 7H19L14 2L16 0L24 8L16 16L14 14L19 9H0Z"/></svg>
+              <canvas id="rail-now" width="16" height="8"></canvas>
+            </div>
+            <p><span data-label="fixed"></span> <strong id="rail-fixed"></strong></p>
+          </section>
+          <section>
+            <h3><span data-label="tip"></span><span id="tip-rate"></span></h3>
+            <div class="crops" aria-hidden="true">
+              <canvas id="tip-before" width="16" height="8"></canvas>
+              <svg viewBox="0 0 24 16"><path d="M0 7H19L14 2L16 0L24 8L16 16L14 14L19 9H0Z"/></svg>
+              <canvas id="tip-now" width="16" height="8"></canvas>
+            </div>
+            <p><span data-label="fixed"></span> <strong id="tip-fixed"></strong></p>
+          </section>
+        </div>
+        <label class="diff"><input type="checkbox" id="diff"><span data-label="diff"></span></label>
+      </aside>
+      <section id="settings"></section>
+      <section class="caption">
+        <p id="hint"></p>
+        <p id="keys" data-label="keys"></p>
+      </section>
+    </div>
+    <details>
+      <summary data-label="reveal"></summary>
+      <p id="answer"></p>
+      <p data-label="method"></p>
+    </details>
+    <footer>
+      <p data-label="pace"></p>
+      <p data-label="credits"></p>
+    </footer>
+  </main>
+</body>
+</html>

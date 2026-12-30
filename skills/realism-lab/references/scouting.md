@@ -41,6 +41,14 @@ Record the query, source date or version, what was accessible, and the reason fo
 
 For a substantial survey, [Wohlin’s search procedure](https://www.wohlin.eu/ease14.pdf) gives a way to follow references. [Garousi, Felderer and Mäntylä](https://arxiv.org/abs/1707.02553) discuss combining published research with practitioner material and judging source quality. Borrow the query review questions about concepts, syntax and limits from [PRESS](https://kib.ki.se/en/search-evaluate/systematic-reviews/press-2015-checklist-search-strategies). A second reader should try to find a relevant example your query excludes. If the same person made both passes, say so.
 
+### Look for identical evidence that calls for opposite actions
+
+Choose one task and keep its available evidence fixed. Try to build two worlds with **no common correct answer**. Hide only information that the real task withholds. Draw the expected first command in each world. If the answers disagree, a better rule based only on that evidence cannot always work. Add the smallest new observation you can use. Put it near a threshold, change the time of the action and look again.
+
+In [Twin lights](https://github.com/dlcksghl159/realism-lab/tree/main/studies/bearings/) a centered rig passed 598 off-screen steering cases. Moving the camera three metres right yielded five pairs needing opposite turns from the exact same camera direction. More angles at the center would never expose the missing pivot. The [source review](https://github.com/dlcksghl159/realism-lab/blob/main/studies/bearings/reading.md) separately supplied a reason to check crowded corners and distinguish acquisition from recognition. Run the [sideways test](camera.md#which-way-should-the-arrow-point) when the choice is geometric. Test recognition with people if that is the actual question.
+
+Save two reproducible positions, times or inputs with every claim of ambiguity. Replay them through the project’s coordinate and timing path. One [diagnostic](https://github.com/dlcksghl159/realism-lab/blob/main/studies/bearings/replay.mjs) included all 618,496 sampled answers but returned examples that changed when reconstructed at a boundary. Prefer an example inside a stable interval. Keep the boundary itself when it is the only witness.
+
 ### Which question changed the choice?
 
 Try the [berry row](../scripts/rowan.html). Start with the least paint that distinguishes ripe and unripe. Ask what can block the view, then which other message that new paint might cover. In the [recorded sequence](https://github.com/dlcksghl159/realism-lab/tree/main/studies/rowan/) a rim won on a clear still. A star survived leaf cover and a reduction to half size. Drawing it over the player's own tag cost six pixels. Moving the tag to the front preserved both signals. [A smaller view](../scripts/rowan.html#en/small) broke that answer again.

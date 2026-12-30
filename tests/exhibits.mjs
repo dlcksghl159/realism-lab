@@ -63,6 +63,50 @@ try {
   }
 
   const exhibits = {
+    async tray(swap) {
+      await click('cut')
+      await id('time').press('End')
+      await id('flat').check()
+      await swap()
+      assert.equal(await pressed('cut'), 'true')
+      assert.equal(await value('time'), '210')
+      assert(await id('flat').isChecked())
+      await click('rear')
+      await click('start')
+      assert.equal(await value('time'), '0')
+    },
+    async shuttle(swap) {
+      await click('grid-split')
+      await click('speed-4')
+      await click('tile-twill')
+      await click('next')
+      await id('diff').check()
+      const drawing = () => id('loom').evaluate((c) => c.toDataURL())
+      const before = await drawing()
+      await swap()
+      assert.equal(await value('time'), '6')
+      assert(await id('diff').isChecked())
+      assert.equal(await pressed('tile-twill'), 'true')
+      assert.equal(await pressed('grid-split'), 'true')
+      assert.equal(await pressed('speed-4'), 'true')
+      assert((await drawing()) === before)
+      await id('loom').press('ArrowLeft')
+      assert.equal(await value('time'), '5')
+    },
+    async portraits(swap) {
+      await click('next')
+      await id('method').selectOption('pins')
+      await id('dent').check()
+      await click('curve')
+      const before = await value('frame')
+      await swap()
+      assert.equal(await value('frame'), before)
+      assert.equal(await value('method'), 'pins')
+      assert.equal(await pressed('curve'), 'true')
+      assert(await id('dent').isChecked())
+      await click('prev')
+      assert.equal(Number(await value('frame')), Number(before) - 1)
+    },
     async postman(swap) {
       await p.keyboard.press('ArrowLeft')
       await p.waitForFunction(() => document.getElementById('steps').textContent === '1')

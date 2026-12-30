@@ -9,6 +9,9 @@ PAGES = {
     "crowns": "index.html pass.css pass.js landscape.js grove-data.js summary.tsv trace.tsv",
     "postman": "index.html",
     "fireflies": "index.html style.css scene.js pond.js ui.js meter.js poster.webp",
+    "tray": "index.html",
+    "shuttle": "index.html loom.css print.js loom.js meter.js words.js view.js",
+    "portraits": "index.html studio.css poses.js construction.js portrait.js viewer.js pilot.webp",
     "line-audio": "index.html",
     "arcade-keys": "index.html",
     "pivots": "index.html paper.css trace.js motion.js orchard.js lens.js cab-art.js words.js viewer.js",
@@ -24,7 +27,7 @@ def text(name, *args):
 def inventory():
     entries = {k: [v] for k, v in NATIVE.items()}
     for name in PAGES:
-        if name == "pivots":
+        if name in ("pivots", "shuttle"):
             # A flat, quoted object per locale. Fail if the source changes its shape.
             data = dict(re.findall(
                 r"^  '?([\w-]+)'?: \{\n(.*?)^  \},", text(name, "words.js"), re.S | re.M
@@ -62,6 +65,13 @@ def hosted(src):
         rule = "default-src 'none';"
         assert src.count(rule) == 1
         src = src.replace(rule, rule + " font-src 'self';")
+    if 'rel="icon"' not in src:
+        src = src.replace("</head>", (
+            '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' '
+            'viewBox=\'0 0 32 32\'%3E%3Crect width=\'32\' height=\'32\' rx=\'6\' fill=\'%23153239\'/%3E'
+            '%3Cpath d=\'M16 3L20 12L29 16L20 20L16 29L12 20L3 16L12 12Z\' fill=\'%23ffc569\'/'
+            '%3E%3C/svg%3E">\n</head>'
+        ))
     assert src.count("</head>") == 1
     return src.replace("</head>", style() + "</head>")
 

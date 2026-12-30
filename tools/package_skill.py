@@ -148,6 +148,7 @@ CONTENTS = (
     "scripts/glass.html",
     "scripts/rowan.html",
     "scripts/rolling.mjs",
+    "scripts/bearing.mjs",
     "scripts/pleat.mjs",
     "scripts/pen.html",
     "scripts/rays.py",

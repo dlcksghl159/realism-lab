@@ -80,6 +80,12 @@ console.log(p.r, p.y, p.room)
 
 Two equal straight links meet on the perpendicular bisector in that section. The inward solution changes crease height on a taper. Reject a crossed support or an impossible length. Check the circumference separately. In the [paper example](https://github.com/dlcksghl159/realism-lab/tree/main/studies/shade/) a profile kept both lengths but a crease lost over 11% of its circumference. Use the approximation only where the missing wrinkles are acceptable. Include self-cover, silhouettes and [spill from the front light](space.md#when-a-screen-reveals-a-subject-too-soon) in the moving test.
 
+## A second cut in a moving piece
+
+Paint a rail across its future break. Save its intact material coordinates. Break it, let one part turn, then cut **that** part again. Newly created points need a position in the original stock. Track the chain of transforms or carry material coordinates through the split. Compare both cut faces against the same section of the master. Merely comparing them to each other can accept a shared mistake.
+
+Use [the tray](https://dlcksghl159.github.io/realism-lab/tray/) to compare a solid pattern and thin veneer. Copying a decorative facing through the interior misstates the material. Keep the wood, facing, edges and damaged finish separate when they differ. After a timing change compare at the same time on the shot clock **and** the same age since release. Moving a failure outside one frame can make a broken mapping look fixed. [Production checks](https://github.com/dlcksghl159/realism-lab/blob/main/studies/tray/production.md).
+
 ## When contact disappears in shade
 
 Move the object under a larger shadow, then lift it, turn it and move it away. Compare indirect light alone, direct alone and the final image. A sun shadow has little effect in an already sunless spot. A permanently painted patch can stay behind after a vehicle leaves.
