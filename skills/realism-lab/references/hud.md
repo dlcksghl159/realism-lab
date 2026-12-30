@@ -23,6 +23,19 @@ Open [HUD Check](../scripts/hud.html) in a browser, including offline. The langu
 
 ### Run a check in code
 
+**Check the rectangle format first.** In `measureHud` the view and every control are `[left, top, right, bottom]`. HUD Check exports named fields `x, y, width, height`. The Python contrast tool `hud.py` takes `[x, y, width, height]` in image pixels. Convert sizes into edges once. For measured browser elements use `getBoundingClientRect()` and put all coordinates in the same viewport. For a canvas drawing buffer apply its scale and offset to both the controls and the targets.
+
+```js
+import { hudEdges, measureHud } from './scripts/landmarks.mjs'
+const layout = { x: 40, y: 20, width: 120, height: 32 } // a HUD Check report's layouts[0]
+const rect = hudEdges(layout) // [40, 20, 160, 52]
+const badge = [{ id: 'badge', x: 140, y: 35, radius: 5 }]
+const gap = measureHud([0, 0, 400, 300], badge, [{ id: 'bar', rect }], 2)
+console.assert(gap.blocked.length === 1 && gap.closest.gap === -20)
+```
+
+Passing the sizes straight through as edges would report **15.22 px clear** in that example. Both arrays pass the edge checks. Keep a known overlap as a test. When a line moves, inspect the closest corner too.
+
 ```js
 import { measureHud } from './scripts/landmarks.mjs'
 const view = [0, 0, 400, 300]

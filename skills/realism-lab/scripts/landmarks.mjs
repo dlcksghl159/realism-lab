@@ -1,7 +1,28 @@
+/** Convert a named layout from HUD Check or a DOMRect into edge coordinates. */
+export function hudEdges(box) {
+  if (!box || typeof box !== 'object' || Array.isArray(box))
+    throw new TypeError('Give x, y, width and height as named fields')
+  const { x, y, width, height } = box
+  if (![x, y, width, height].every(Number.isFinite) || width < 0 || height < 0)
+    throw new RangeError('Expected finite coordinates and nonnegative dimensions')
+  const right = x + width,
+    bottom = y + height
+  if (
+    !Number.isFinite(right) ||
+    !Number.isFinite(bottom) ||
+    (width > 0 && right === x) ||
+    (height > 0 && bottom === y)
+  )
+    throw new RangeError('Layout exceeds available coordinate precision')
+  return [x, y, right, bottom]
+}
+
 /**
  * Check a composed HUD against projected landmarks. Coordinates share the
  * view's top-left axes and units. Use one box per painted text run. Repeating
  * an overlay id reports just its tightest gap for each landmark.
+ * The view and every rect are [left, top, right, bottom]. Use hudEdges
+ * for a named box with x, y, width and height from a HUD Check report.
  *
  * A positive gap leaves space. Zero touches. A negative gap measures how far
  * the disk would have to move to clear that one box. Clipping to the screen
@@ -58,8 +79,7 @@ export function measureHud(view, landmarks, overlays, padding = 0) {
     for (const { id, l, t, r, f } of boxes) {
       const dx = Math.max(l - x, x - r),
         dy = Math.max(t - y, y - f)
-      const gap =
-        Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) + Math.min(Math.max(dx, dy), 0) - radius
+      const gap = Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) + Math.min(Math.max(dx, dy), 0) - radius
       if (!Number.isFinite(gap)) throw new RangeError('Gap exceeds finite screen units')
       if (!gaps.has(id) || gap < gaps.get(id)) gaps.set(id, gap)
     }

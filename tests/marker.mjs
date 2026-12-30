@@ -1,7 +1,7 @@
 /** Compare a constrained HUD placement with enumeration of every possible center. */
 import assert from 'node:assert/strict'
 import { slot } from '../skills/realism-lab/scripts/marker.mjs'
-import { measureHud } from '../skills/realism-lab/scripts/landmarks.mjs'
+import { hudEdges, measureHud } from '../skills/realism-lab/scripts/landmarks.mjs'
 
 const s = [0, 0, 8, 8]
 assert.deepEqual(slot(s, [7, 0], [4, 4]), [4, 4])
@@ -90,6 +90,20 @@ console.log(
 )
 const pane = [20, 5, 100, 90]
 const eye = { id: 'eye', x: 40, y: 50, radius: 5 }
+// The same four numbers can be valid in both conventions yet disagree on a hit.
+const demoView = [0, 0, 400, 300]
+const badge = [{ id: 'badge', x: 140, y: 35, radius: 5 }]
+const clearance = (rect) => measureHud(demoView, badge, [{ id: 'bar', rect }], 2)
+const layout = { x: 40, y: 20, width: 120, height: 32 }
+assert.deepEqual(hudEdges(layout), [40, 20, 160, 52])
+assert.equal(clearance(hudEdges(layout)).closest.gap, -20)
+assert.equal(clearance(hudEdges(layout)).blocked.length, 1)
+assert.equal(clearance([40, 20, 120, 32]).blocked.length, 0)
+assert.throws(() => hudEdges([40, 20, 120, 32]), TypeError)
+assert.throws(() => hudEdges({ ...layout, width: -1 }), RangeError)
+assert.throws(() => hudEdges({ ...layout, y: Infinity }), RangeError)
+assert.throws(() => hudEdges({ ...layout, x: 1e25 }), RangeError)
+assert.equal(clearance(hudEdges({ ...layout, height: 0 })).closest, null)
 const line = (rect, id = 'title') => ({ id, rect })
 const test = (boxes, margin = 0, points = [eye]) => measureHud(pane, points, boxes, margin)
 assert.deepEqual(test([]), { blocked: [], clipped: [], closest: null })
@@ -116,10 +130,7 @@ assert.deepEqual(test([line([0, 5, 21, 60])], 0, [partial]).closest, {
   gap: -1,
 })
 assert.deepEqual(test([], 0, [partial, { ...eye, x: 25 }]).clipped, ['bill'])
-assert.equal(
-  test([line([30, 42, 60, 70], '__proto__')], 0, [{ ...eye, radius: 0 }]).closest.gap,
-  -8,
-)
+assert.equal(test([line([30, 42, 60, 70], '__proto__')], 0, [{ ...eye, radius: 0 }]).closest.gap, -8)
 for (const invalid of [
   () => test(Array(2)),
   () => test([], 0, Array(1)),

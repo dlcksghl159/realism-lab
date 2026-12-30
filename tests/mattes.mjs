@@ -34,6 +34,25 @@ try {
       },
     }
     await assert.rejects(() => captureLabels(moving), { code: 'FRAME_MOVED' })
+    // A real Range spreads one node over three lines. In either order only
+    // the clipped line should be lost. Every line needs its own identifier.
+    for (const [top, skipped] of [
+      [-10, 1],
+      [186, 3],
+    ]) {
+      await p.setContent(`<!doctype html><style>
+        html,body{margin:0;overflow:hidden;background:#f8f8eb}
+        main{position:absolute;left:12px;top:${top}px;white-space:pre;font:20px/24px Arial;color:#121732}
+        </style><main id="notice">Nearest\nMove now\nReturn</main>`)
+      const lines = await captureLabels(p, { scope: 'main', name: 'wrap-' + scale })
+      assert.equal(lines.issues.length, 1)
+      assert.deepEqual(lines.issues[0][1], ['clipped'])
+      assert.equal(lines.frame.labels.length, 2)
+      assert.equal(+lines.issues[0][0].split(' ')[1], skipped)
+      const ids = lines.frame.labels.map((l) => l.name).concat(lines.issues[0][0])
+      assert.equal(new Set(ids).size, 3)
+      assert(lines.frame.labels.every((l) => l.rect[1] >= 0 && l.rect[1] + l.rect[3] <= 244 * scale))
+    }
     await p.close()
   }
   console.log(engine, 'captured separate fills at two scales and detected a moving background.')

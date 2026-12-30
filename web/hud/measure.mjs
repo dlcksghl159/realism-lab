@@ -1,11 +1,11 @@
 /** One disk per pose, two editable placements shared by all frames.
  * All measurements stay in source coordinates, independent of the preview. */
-import { measureHud } from '../../skills/realism-lab/scripts/landmarks.mjs'
+import { hudEdges, measureHud } from '../../skills/realism-lab/scripts/landmarks.mjs'
 import { slot } from '../../skills/realism-lab/scripts/marker.mjs'
 
 export const clamp = (value, lo, hi) => Math.max(lo, Math.min(value, hi))
 export const clone = (value) => JSON.parse(JSON.stringify(value))
-export const bounds = ({ x, y, width, height }) => [x, y, x + width, y + height]
+export const bounds = hudEdges
 const view = ({ width, height }) => [0, 0, width, height]
 const size = ({ width, height }) => Math.min(width, height)
 const center = ({ x, y, width, height }) => [x + width / 2, y + height / 2]

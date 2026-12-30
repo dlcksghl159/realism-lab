@@ -11,10 +11,11 @@ Ask what should stay aligned. Is the character attached to a grid, is the camera
 
 | Want | Start with | Watch out for |
 | --- | --- | --- |
-| A shared low-resolution grid | Project the difference `world − camera` onto the art grid, then scale. | Distant scenery hops an entire art pixel per step. |
-| An actor held steady with smoother panning | Multiply the difference by the integer zoom, then round once per group in display pixels. | Different groups can land on different sub-grids. Check feet, decals and resting contacts. |
-| A fractional viewport over one large tile image | Draw beyond both sides, place the image using the display-scale camera remainder and crop. | A moving actor snapped into that image can now wobble even more. |
-| Smooth vector UI over a pixel world | Lay out and hit-test in UI space. Project the world attachment once. | The eye may expect a marker attached to a hat to share its movement. Test both zooms. |
+| A shared low-resolution grid · `view` | Project the difference `world − camera` onto the art grid, then scale. | Distant scenery hops an entire art pixel per step. |
+| An actor held steady with smoother panning · `output` | Multiply the difference by the integer zoom, then round once per group in display pixels. | Different groups can land on different sub-grids. Check feet, decals and resting contacts. |
+| A snapped actor and a separately snapped camera · `world` | Round each in art pixels before scaling. | Two objects moving together can round on different frames. |
+| A fractional viewport over one large tile image · `remainder` | Draw beyond both sides, place the image using the display-scale camera remainder and crop. | A moving actor snapped into that image can now wobble even more. |
+| [Smooth vector UI](hud.md#check-the-glyphs-at-display-size) over a pixel world | Lay out and hit-test in UI space. Project the world attachment once. | The eye may expect a marker attached to a hat to share its movement. Test both zooms. |
 
 ### A small calculation
 
@@ -39,6 +40,17 @@ if (fit) {
 ```
 
 `pixelFit` returns `null` when the requested frame does not fit at 1×. Recompose for a smaller field, adjust the camera or choose a resampling method. Do not crop away the next platform. The returned cell is on the **fixed frame**. For a moving sprite on another grid, hit-test the actual drawn rectangle and [visible pixels](visible.md). Coordinates within one billionth of a half step are treated as ties toward the positive side. Rebase large coordinates before precision is lost.
+
+Try a belt that stays 107.375 art pixels from the left of the camera. Move the camera from 53.25 to 54.25 in eighths and scale by four. Here are all four results in display pixels.
+
+| Rule | Lowest x | Highest x |
+| --- | ---: | ---: |
+| `world` | 428 | 432 |
+| `view` | 428 | 428 |
+| `remainder` | 428 | 431 |
+| `output` | 430 | 430 |
+
+A second test catches a broken contact. Put a foot and a ledge at the same world x of 160. At camera 53.375, `output` gives 427 and `remainder` gives 426. At 53.5 both give 426. Check the frame between two matching poses. Use the same projection, origin and tie rule for parts that must touch.
 
 ## Why do the tiles shimmer?
 

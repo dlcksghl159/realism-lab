@@ -51,6 +51,7 @@ let v,
   last,
   io,
   dirty = true,
+  redraw = true,
   serial = 0,
   result = null,
   metrics = null
@@ -71,6 +72,7 @@ let still = steady,
   away = false
 let displayedW = 0,
   displayedH = 0,
+  displayedDpr = 0,
   manualClock = 0,
   previous = null,
   until = 0,
@@ -346,6 +348,7 @@ function connect() {
   }
   window.addEventListener('blur', () => {
     away = true
+    redraw = true
     cover()
     neutral()
   })
@@ -355,6 +358,7 @@ function connect() {
     neutral()
   })
   document.addEventListener('visibilitychange', () => {
+    redraw = true
     if (!document.hidden) away = false
     if (document.hidden) cover()
     else uncover()
@@ -373,8 +377,9 @@ function size() {
     h = Math.max(1, scene.clientHeight)
   displayedW = w
   displayedH = h
+  displayedDpr = devicePixelRatio
   const scale = Math.min(
-    lite ? 1 : Math.min(1.6, devicePixelRatio),
+    lite ? 1 : Math.min(1.6, displayedDpr),
     Math.sqrt((lite ? 510000 : 2360000) / (w * h)),
     4096 / w,
     4096 / h,
@@ -382,6 +387,7 @@ function size() {
   const a = Math.max(1, Math.round(w * scale)),
     b = Math.max(1, Math.round(h * scale))
   if (scene.width !== a || scene.height !== b || !last || drawnLite !== lite) {
+    redraw = true
     drawnLite = lite
     v.size(a, b, undefined, lite ? 'center' : 'border')
     c.set(clock(), c.lens, a / b)
@@ -390,8 +396,13 @@ function size() {
 function draw() {
   size()
   const pose = c.apply(v.camera, clock())
-  const { mark, state } = v.draw(seconds)
-  last = { time: state.clock, pose, state, mark, id: ++serial }
+  // UI updates also mark the view dirty. Preserve the color buffer and its
+  // matching shutter frame when time, camera and render targets are unchanged.
+  if (redraw || last.time !== seconds || Object.keys(pose).some((k) => pose[k] !== last.pose[k])) {
+    const { mark, state } = v.draw(seconds)
+    last = { time: state.clock, pose, state, mark, id: ++serial }
+    redraw = false
+  }
   dirty = false
   instruments(last)
 }
@@ -428,7 +439,13 @@ function update(delta) {
     sound.motion(seconds, end)
     seek(end)
   }
-  if (dirty || io.moving() || scene.clientWidth !== displayedW || scene.clientHeight !== displayedH)
+  if (
+    dirty ||
+    io.moving() ||
+    scene.clientWidth !== displayedW ||
+    scene.clientHeight !== displayedH ||
+    devicePixelRatio !== displayedDpr
+  )
     draw()
 }
 function loop() {

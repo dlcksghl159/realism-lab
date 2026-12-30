@@ -1,6 +1,25 @@
 import assert from 'node:assert/strict'
 import { pixelGrid, pixelFit, grids } from '../skills/realism-lab/scripts/pixelgrid.mjs'
 import { advance, newRun, roofs, firstDraft, hz } from '../web/pixel/route.mjs'
+for (const [mode, minimum, maximum] of [
+  ['world', 428, 432],
+  ['view', 428, 428],
+  ['remainder', 428, 431],
+  ['output', 430, 430],
+]) {
+  const x = Array.from({ length: 9 }, (_, i) => {
+    const c = 53.25 + i / 8
+    return pixelGrid(c, 4, mode).project(c + 107.375)
+  })
+  assert.deepEqual([Math.min(...x), Math.max(...x)], [minimum, maximum])
+}
+for (const [camera, expected] of [
+  [53.375, [427, 426]],
+  [53.5, [426, 426]],
+]) {
+  const above = ['output', 'remainder'].map((mode) => pixelGrid(camera, 4, mode).project(160))
+  assert.deepEqual(above, expected)
+}
 let origins = 0
 for (const mode of grids)
   for (let zoom = 1; zoom <= 6; zoom++)

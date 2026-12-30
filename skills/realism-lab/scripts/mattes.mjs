@@ -73,10 +73,12 @@ export async function captureLabels(
               t = Math.ceil(d * r.bottom)
             if (t <= 0 || b <= 0 || x >= w || y >= h) continue
             const title =
-              key + ' ' + (labels.length + 1) + ' ' + node.data.trim().replace(/\s+/g, ' ').slice(0, 38)
-            if (x < 0 || y < 0 || b > w || t > h) reason.push('clipped')
-            if (reason.length) {
-              issues.push([title, [...new Set(reason)]])
+              key + ' ' + (labels.length + issues.length + 1) + ' ' + node.data.trim().replace(/\s+/g, ' ').slice(0, 38)
+            // Ink and opacity apply to the node. Clipping applies to one line.
+            const run = new Set(reason)
+            if (x < 0 || y < 0 || b > w || t > h) run.add('clipped')
+            if (run.size) {
+              issues.push([title, [...run]])
               continue
             }
             labels.push({ name: title, rect: [x, y, b - x, t - y], ink: '#' + hex(parts) })

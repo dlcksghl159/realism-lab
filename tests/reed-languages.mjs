@@ -54,6 +54,7 @@ const step = (p, t = 0) => p.evaluate((t) => advanceTime(t), t)
 const text = (p, selector) => p.locator(selector).textContent()
 const href = (p, selector) => p.locator(selector).evaluate((a) => a.href)
 const menu = (p, tag) => click(p, '#languages a[lang="' + tag + '"]')
+const fingerprint = (p) => p.evaluate(() => document.getElementById('scene').toDataURL())
 async function snapAt(p, time) {
   await p.evaluate((time) => {
     const e = document.getElementById('position')
@@ -189,10 +190,10 @@ async function during() {
   assert.equal(first.count, 1)
   assert.equal(first.goal, 'flight')
   assert.equal(first.language, 'ko')
-  const fingerprint = async () => p.evaluate(() => document.getElementById('scene').toDataURL())
-  const pinned = await fingerprint()
+  assert.equal(first.result.id, first.frame)
+  const pinned = await fingerprint(p)
   const pageCount = await p.evaluate(() => history.length)
-  for (const tag of [...tags, 'en']) {
+  for (const [index, tag] of [...tags, 'en'].entries()) {
     const words = copy[tag]
     await key(p, 'l')
     await step(p, 2600)
@@ -204,11 +205,12 @@ async function during() {
     assert.equal(s.dialog, null)
     assert.equal(p.url(), route(tag) + '?test&direct#start')
     assert.equal(await p.evaluate(() => history.length), pageCount)
+    assert.equal(s.frame, first.frame, tag + ' redraw on switch ' + (index + 1))
     assert.equal(s.time, first.time)
     assert.deepEqual(s.pose, first.pose)
     assert.deepEqual(s.found, first.found)
     assert.deepEqual(s.result, first.result)
-    assert.equal((await fingerprint()) === pinned, true, tag + ' render')
+    assert.equal((await fingerprint(p)) === pinned, true, tag + ' render on switch ' + (index + 1))
     for (const name of ['still', 'grid', 'slow']) assert.ok(s[name], name)
     const values = await p.evaluate(() => {
       const id = (k) => document.getElementById(k)
@@ -226,6 +228,11 @@ async function during() {
         action: id('album').getAttribute('aria-label'),
         mark: document.querySelector('#languages [aria-current]').lang,
         seconds: id('position').getAttribute('aria-valuetext'),
+        moment: id('moment').textContent,
+        lens: id('lens').getAttribute('aria-valuetext'),
+        focal: id('focal').textContent,
+        now: id('now').textContent,
+        prompt: id('hint').textContent,
         help: document.querySelector('[data-keys=shootHelp] kbd').textContent,
         langs: [...document.querySelectorAll('#languages a')].map((a) => a.lang),
       }
@@ -243,7 +250,13 @@ async function during() {
     assert.equal(values.note, words.note.replace('{n}', '02'))
     assert.equal(values.action, words.albumCount.replace('{count}', '1 / 3'))
     const n = Intl.NumberFormat(tag, { minimumFractionDigits: 3 }).format(0.1)
+    const mm = String(Math.round(first.pose.lens))
     assert.equal(values.seconds, words.seconds.replace('{n}', n))
+    assert.equal(values.moment, words.unitTime.replace('{n}', n))
+    assert.equal(values.lens, words.millimeters.replace('{n}', mm))
+    assert.equal(values.focal, words.unitLens.replace('{n}', mm))
+    assert.equal(values.now, words.paused)
+    assert.equal(values.prompt, words.wider)
     assert.equal(values.help, words.space)
     assert.deepEqual(values.langs, tags)
   }
@@ -253,7 +266,9 @@ async function during() {
   await key(p, 'Escape')
   await key(p, 'Space')
   await idle(p)
-  assert.equal((await state(p)).storage.serial, 2)
+  const second = await state(p)
+  assert.equal(second.storage.serial, 2)
+  assert.equal(second.result.id, first.frame)
   await step(p, 2351)
   assert.equal(await text(p, '#feedback'), '')
   await key(p, 'p')
@@ -272,6 +287,67 @@ async function during() {
     engine,
     'frame, pose, verdict, grid, speed, input, time, URL and status stay in sync across ten switches',
   )
+}
+async function frames() {
+  // Time and camera stay fixed through UI changes. A new frame is necessary
+  // even at the same aspect or resolution when the underlying targets change.
+  const p = await open({ viewport: { width: 640, height: 400 } })
+  await go(p, 'en')
+  await ready(p)
+  const first = await state(p)
+  const pinned = await fingerprint(p)
+  let frame = first.frame
+  async function check(reason, draws = 1) {
+    await step(p)
+    const s = await state(p)
+    frame += draws
+    assert.equal(s.frame, frame, reason)
+    return s
+  }
+  await key(p, 's')
+  await check('speed indicator', 0)
+  assert.equal(await text(p, '#now'), copy.en.quarter)
+  await key(p, 'g')
+  await key(p, 'p')
+  assert.ok((await check('guides and freeze', 0)).grid)
+  assert.equal(await text(p, '#now'), copy.en.paused)
+  assert.ok((await fingerprint(p)) === pinned)
+
+  await key(p, '.')
+  const moved = await check('timeline')
+  assert.notEqual(moved.time, first.time)
+  assert.deepEqual(moved.pose, first.pose)
+  assert.ok((await fingerprint(p)) !== pinned)
+  await key(p, 'f')
+  const aimed = await check('aim')
+  assert.notEqual(aimed.pose.yaw, moved.pose.yaw)
+  await key(p, '=')
+  const zoomed = await check('lens')
+  assert.notEqual(zoomed.pose.lens, aimed.pose.lens)
+  for (const lite of [true, false]) {
+    await key(p, '/')
+    await click(p, '#lite')
+    await key(p, 'Escape')
+    const quality = await check('quality at constant resolution')
+    assert.equal(quality.lite, lite)
+    assert.deepEqual(quality.buffer, first.buffer)
+  }
+  await p.setViewportSize({ width: 704, height: 440 })
+  const resized = await check('same aspect, different size')
+  assert.deepEqual(resized.buffer, [704, 440])
+  assert.equal(resized.pose.aspect, first.pose.aspect)
+  // Simulate moving a paused window between displays without a resize event.
+  await p.evaluate(() => {
+    Object.defineProperty(window, 'devicePixelRatio', { value: 1.25, configurable: true })
+  })
+  assert.deepEqual((await check('density only')).buffer, [880, 550])
+  await p.evaluate(() => window.dispatchEvent(new Event('blur')))
+  await check('away', 0)
+  await p.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await check('return to camera')
+  await check('idle after focus', 0)
+  await p.close()
+  console.log(engine, 'preserved UI frame, time, aim, lens, quality, size, density and focus')
 }
 function storage(prepare) {
   return new Promise((resolve, reject) => {
@@ -832,7 +908,19 @@ async function pairs() {
   }
 }
 try {
-  const tests = [bare, fallback, positions, during, legacy, print, delay, controls, panels, pairs]
+  const tests = [
+    bare,
+    fallback,
+    positions,
+    during,
+    frames,
+    legacy,
+    print,
+    delay,
+    controls,
+    panels,
+    pairs,
+  ]
   const choose = process.argv.slice(2)
   for (const run of tests) if (!choose.length || choose.includes(run.name)) await run()
   assert.deepEqual(problems, [])
