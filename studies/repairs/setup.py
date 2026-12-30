@@ -14,7 +14,8 @@ PROJECT = ("request.md", "game.mjs", "example.mjs")
 
 
 def git(*args):
-    return subprocess.check_output(["git", *args], cwd=HERE)
+    # Git can narrow the archive to the working subdirectory.
+    return subprocess.check_output(["git", *args], cwd=HERE.parents[1])
 
 
 def install(folder):
@@ -23,6 +24,8 @@ def install(folder):
     archive = git("archive", "--format=zip", SNAPSHOT)
     with zipfile.ZipFile(io.BytesIO(archive)) as z:
         contents = {n: z.read(n) for n in z.namelist() if not n.endswith("/")}
+    if len(contents) != 228 or 'SKILL.md' not in contents:
+        raise ValueError('Incomplete skill archive')
     if folder.exists():
         names = {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()}
         if names != set(contents) or any((folder / f).read_bytes() != b for f, b in contents.items()):
