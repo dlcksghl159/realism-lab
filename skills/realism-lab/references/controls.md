@@ -99,6 +99,12 @@ Give a short successful crossing one held movement, a reversal and a press just 
 
 Check which tick the gameplay clock names. If it names the **next** step, interrupt a pending action at the last resolved step. Skip that call before tick zero. Pause twice without advancing and then resume. Confirm that the very next step can still resolve and the old action cannot fire. On touch, log both pointer and synthetic click events. One tap that toggles a setting twice looks like a dropped press.
 
+### Finish a tile on one tap
+
+Release in the first pose. Record the accepted destination, each distinct pose submitted and the tile at rest. Drive the committed step from elapsed time once. A held key can request the next tile separately. A single late frame can skip poses while the destination stays exact.
+
+Try [Study a step](https://dlcksghl159.github.io/realism-lab/postman/) at 483 ms. Holding the bird back alone lets its refund appear early. Delaying the whole turn preserves the sequence and costs 200 ms here. Check the next legal tap under [both schedules](https://github.com/dlcksghl159/realism-lab/tree/main/studies/postman/). If play has an external deadline, preserve it and try a lasting arrival cue.
+
 ## When a press is still pending
 
 Trace one attempt by ID. A press near a door might arrive before the post-move reach test succeeds. If it is allowed to wait, a “too far” prompt on that same tick can contradict a later success. Show neutral feedback while it waits. On expiry, explain the actual reason. Compare both the accepted actions and the time to a definite rejection.

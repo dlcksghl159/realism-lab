@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1b25">
+  <title>Firefly crossing · Realism Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="scene.js" defer></script>
+  <script src="meter.js" defer></script>
+  <script src="pond.js" defer></script>
+  <script src="ui.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 1a19 19 0 1 0 19 19M20 7a13 13 0 1 0 13 13M29 4v11M23.5 9.5h11"/>
+          <circle cx="20" cy="20" r="3" fill="currentColor"/>
+        </svg>
+        Realism Lab
+      </div>
+      <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/fireflies">Study F15 <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="intro">
+      <h1>Firefly crossing</h1>
+      <p>Bring back the distant swarm. Keep the stone solid.</p>
+    </div>
+    <form id="controls" hidden>
+      <figure>
+        <canvas width="960" height="540" role="img" aria-label="Two amber swarms above a glass path through a lily pond" aria-describedby="note"></canvas>
+        <figcaption>
+          <div class="numbers" role="status" aria-atomic="true">
+            <span class="metric"><strong id="errors"></strong> <span>wrong</span></span>
+            <span class="metric"><strong id="covered"></strong> <span>behind stone</span></span>
+            <span class="metric"><strong id="samples"></strong> <span>samples</span></span>
+          </div>
+          <div class="scale">Ray model · 320 × 180</div>
+        </figcaption>
+      </figure>
+
+      <aside>
+        <fieldset id="methods">
+          <legend>Draw order</legend>
+          <label><input type="radio" name="mode" value="range" checked><span>Sort by distance</span></label>
+          <label><input type="radio" name="mode" value="late"><span>Glass first</span></label>
+          <label><input type="radio" name="mode" value="overlay"><span>Ignore the stone</span></label>
+          <label><input type="radio" name="mode" value="write"><span>Glass writes depth</span></label>
+          <label><input type="radio" name="mode" value="center"><span>Use each light’s center</span></label>
+          <label><input type="radio" name="mode" value="clip"><span>Split at the glass</span></label>
+        </fieldset>
+        <div class="reading">
+          <p aria-live="polite" id="note"></p>
+          <button type="button" id="compare">See the split</button>
+        </div>
+      </aside>
+
+      <div class="position">
+        <div class="slider">
+          <label for="angle">Camera <output id="degrees" for="angle"></output></label>
+          <input type="range" id="angle" min="30" max="210" step="15" value="30">
+        </div>
+        <div class="slider">
+          <label for="post">Stone <output id="metres" for="post"></output></label>
+          <input type="range" id="post" min="-1.6" max="1.6" step="0.8" value="0">
+        </div>
+        <label class="lower"><input type="checkbox" id="lower"><span>Lower both swarms <b>49 cm</b></span></label>
+        <button type="button" id="restore">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>
+          Reset
+        </button>
+      </div>
+    </form>
+    <section id="still">
+      <img src="poster.webp" width="1280" height="720" alt="Two glowing swarms and an engraved post over a paneled jade bridge surrounded by koi and lotus flowers.">
+      <p id="fallback">This still shows both swarms with the glass drawn first. The controls use JavaScript and WebGL 2.</p>
+    </section>
+    <details>
+      <summary>How to read the crossing</summary>
+      <div class="explain">
+        <p>Switch from distance sorting to <b>Glass first</b>. Slide the stone to +1.6 m. Try <b>Ignore the stone</b> to see what slips through. Move the camera to 210° and the stone to −1.6 m to check the return view.</p>
+        <p>Lower both swarms. Each light is a glowing disc. Some discs now pass through the glass. Compare <b>Use each light’s center</b> with <b>Split at the glass</b>. Look for a light cut by a straight line.</p>
+        <p>The numbers come from a separate 320 × 180 ray model. It counts each light at each covered pixel, including overlaps and faint edges. A sample is wrong when its light is too dim, too bright or visible through solid stone.</p>
+      </div>
+    </details>
+  </main>
+</body>
+</html>

@@ -99,6 +99,12 @@ The result starts at tick 22. Normally it ends before tick 46. The first draw at
 
 `lost` counts evictions, `expired` counts old entries still in the log. The reader consumes a batch on return. Handle delivery failures separately. Use committed state and your engine's recovery protocol for transactions, rollback and remote work.
 
+### All damage numbers start in one place
+
+Trigger two distant labels together. Reuse a slot at a third origin while the camera moves. Compare each label to its own projected hit point at the same age. A clip that keys the root can overwrite every new spawn. Place the root at the saved hit, animate the child's local rise and opacity, and clear both before reuse. If the rise is in screen pixels, project the saved hit with the current camera, then add the offset in display units.
+
+In [Thimble Post](https://dlcksghl159.github.io/realism-lab/postman/), pause halfway through a label. Look for 15 art pixels of rise and 75% opacity. A fade in place fails. Deliver an old completion after reuse and check the new number survives. See the [LÖVE and Unity sketches](https://github.com/dlcksghl159/realism-lab/tree/main/studies/postman/).
+
 ## Check the pose that owns the effect
 
 If a body stops halfway through a tick, a foot scheduled to land at its end can still be above the floor. Sample heel and ball from the **solved skeleton**, in the support's space, at the event and through the hold. Check the next release too. If a new step starts immediately, one pose at the previous plant can keep the effect attached. Compare knee travel, joint limits and the next stride before adopting it. A moving deck needs a deck-relative anchor. A landing on deforming ground needs a surface query at release.

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Copper Pass · A tree detail study</title>
+<link rel="stylesheet" href="pass.css">
+<script defer src="grove-data.js"></script>
+<script defer src="landscape.js"></script>
+<script defer src="pass.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Copper Pass</h1>
+      <p>Watch the first copper tree to the right of the rails. Step once across the switch.</p>
+    </div>
+    <div class="setup">
+      <label>Stand
+        <select id="stand">
+          <option value="47">47 · Narrow</option>
+          <option value="918">918 · Wide</option>
+          <option value="319">319 · Narrow</option>
+          <option value="802">802 · Wide</option>
+        </select>
+      </label>
+      <label>Speed
+        <select id="speed">
+          <option value="24">24 m/s</option>
+          <option value="3">3 m/s</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <noscript>This comparison needs JavaScript. The study includes stills and the measured widths.</noscript>
+  <p id="warning" hidden role="status"></p>
+  <div class="views">
+    <section aria-label="View A">
+      <label class="view-title"><b>A</b><select id="left" aria-label="Method A"></select></label>
+      <div class="window">
+        <canvas width="768" height="432" id="a" aria-label="Rail view A"></canvas>
+        <span class="marker" hidden></span>
+      </div>
+      <div class="meter" id="data-a"></div>
+    </section>
+    <section aria-label="View B">
+      <label class="view-title"><b>B</b><select id="right" aria-label="Method B"></select></label>
+      <div class="window">
+        <canvas width="768" height="432" id="b" aria-label="Rail view B"></canvas>
+        <span class="marker" hidden></span>
+      </div>
+      <div class="meter" id="data-b"></div>
+    </section>
+  </div>
+  <div class="transport">
+    <div class="position"><span id="leg"></span><span id="frame"></span></div>
+    <input type="range" min="0" max="120" value="19" id="rail" aria-label="Ride position">
+    <div class="buttons">
+      <button id="play" type="button">Play</button>
+      <button id="prev" type="button" aria-label="Previous sample">−1</button>
+      <button id="next" type="button" aria-label="Next sample">+1</button>
+      <button id="switch" type="button">First switch</button>
+      <button id="turn" type="button">Retreat</button>
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="track"> Mark the tree</label>
+      <label><input type="checkbox" id="mask"> Crowns only</label>
+    </div>
+  </div>
+  <p class="how">Width follows one tree in a 384 × 216 view. The row value adds the four front trees’ absolute width changes after subtracting the change from perspective. Triangles count all twelve crowns.</p>
+  <details>
+    <summary>How to read the ride</summary>
+    <div class="guide">
+      <div>
+        <h2>Try one step</h2>
+        <p>First switch goes to the last instant before the front row changes. Compare the next sample with +1. Drag anywhere to stop. The two panels share the same eye, lighting and sample.</p>
+        <p>Play travels from the current position to the end of the return. Retreat shows the same position on the way back. The counter keeps the history of the selected leg even if you scrub backwards.</p>
+      </div>
+      <div>
+        <h2>Try another tree shape</h2>
+        <p>47 and 319 start with narrow crowns. 918 and 802 start wide. 319 and 802 were held back for a second test. They include just the three methods measured there.</p>
+        <p>Compare Fit + morph + hold with Raised shoulders. They agree on width at every step. Turn on Crowns only and check the gaps around the upper branches.</p>
+      </div>
+      <div>
+        <h2>Check the limits</h2>
+        <p>Thirty samples model one second. Slow devices can skip displayed samples during playback. Pause and use the slider’s arrow keys to inspect each one. Camera turns, wind and changing cast shadows are outside this test.</p>
+        <p>Read the <a href="summary.tsv" download>results</a> or the <a href="trace.tsv" download>width trace</a>. The figures come from projected vertices and separate coverage tests before scenery or colour.</p>
+      </div>
+    </div>
+  </details>
+</main>
+</body>
+</html>

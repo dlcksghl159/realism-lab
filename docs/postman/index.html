@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f0dc">
+<title>Thimble Post</title>
+<!-- Thimble Post · Realism Lab. Code MIT. Original writing and artwork CC BY 4.0. -->
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f9f3df;
+  --ink: #183439;
+  --quiet: #4c625b;
+  --brick: #a33622;
+  --rim: #c7b998;
+  --gold: #f2b335;
+  --thread: #21544f;
+  --needle: #0e3c3b;
+  --serif: "Georgia", "Cambria", "Yu Mincho", serif;
+  font-family: "Trebuchet MS", "Candara", "Malgun Gothic", sans-serif;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(0deg, #86592204, #86592204 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(90deg, #86592204, #86592204 1px, transparent 1px, transparent 3px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+*, *::before, *::after { box-sizing: border-box }
+[hidden] { display: none !important }
+body,h1,h2,p,figure { margin: 0 }
+body { min-height: 100svh; padding: clamp(.75rem, 4vh, 3rem) clamp(.75rem, 3.7vw, 4rem) 1.5rem }
+body:fullscreen { overflow: auto }
+button,select,input { color: inherit; font: inherit; accent-color: var(--brick); cursor: pointer }
+button,select {
+  background: #fffcf0; border: 1px solid var(--rim); border-radius: .45rem;
+  min-height: 44px; padding: .56em .9em; font-weight: 700; touch-action: manipulation;
+}
+button { display: inline-flex; align-items: center; justify-content: center; gap: .45rem }
+button:disabled { opacity: .53; cursor: default }
+@media (hover:hover) {
+  button:not(:disabled):hover,select:hover { border-color: var(--ink); background-color: #fff }
+  button.filled:not(:disabled):hover, .arrows button:not(:disabled):hover { background-color: #296b5d }
+}
+button:active:not(:disabled) { transform: translateY(2px); box-shadow: none }
+button.filled { color: white; border-color: var(--needle); background-color: var(--thread) }
+:is(input,button,select):focus-visible { outline: 3px solid #983022; outline-offset: 3px }
+svg { width: 1.18em; height: 1.18em; flex: 0 0 auto; display: block; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round }
+main { max-width: 70rem; margin: auto; container-type:inline-size }
+header {
+  display:flex; align-items:center; justify-content:space-between; gap: .6rem;
+  flex-wrap: wrap; margin-bottom: clamp(.8rem, 3vh, 1.65rem)
+}
+.brand { display:flex; align-items:center; gap: clamp(.4rem,1vw,.9rem) }
+.brand svg { width: clamp(34px,5vw,63px); height:auto; color: var(--brick) }
+h1 {
+  font: bold clamp(1.8rem,4.6vw,3.65rem)/1.1 var(--serif);
+  letter-spacing:-.045em; text-wrap:balance
+}
+nav { display: flex; flex-wrap:wrap; align-items:center; gap: clamp(.55rem,1.5vw,1.55rem) }
+nav button {
+  background: transparent; border: 0; border-bottom: 3px solid transparent; border-radius: 0;
+  padding: .5rem .2rem; color: var(--quiet);
+}
+nav button[aria-pressed="true"] { color:var(--brick); border-bottom-color: currentColor }
+main, section, aside, figure, nav, .line, .line>div, header { min-width: 0; overflow-wrap: anywhere }
+.layout { display:grid; grid-template-columns: minmax(0, 2.22fr) minmax(16.6rem, 1fr); gap: clamp(1.25rem,3.2vw,2.7rem); align-items:start }
+.art { width: 100%; background: #17414a; border-radius:.36rem; overflow:hidden; box-shadow: 0 4px 0 #193c37, 0 10px 18px #76511a26 }
+canvas { display:block; width:100%; height:auto; image-rendering:pixelated; touch-action: manipulation }
+.reel {
+  display:flex; align-items:center; gap:.75rem; margin-top:1.1rem;
+  padding:.32rem 0 .35rem; border-top:1px dashed var(--rim); border-bottom:1px dashed var(--rim)
+}
+.poses { display:flex; gap: clamp(.25rem,.7vw,.55rem); flex:0 0 auto; min-height: 48px }
+.poses img {
+  width: clamp(42px,4.6vw,61px); height: auto; image-rendering: pixelated;
+  opacity:.52; border-bottom: 4px solid transparent
+}
+.poses img.seen { border-bottom-color: var(--thread); opacity:1 }
+.poses img.now { border-color: var(--brick); background-color:#ffe3a6; opacity:1 }
+.line { flex:1; padding-left: .85rem; border-left:1px solid var(--rim); font-size: .925rem }
+.line strong { display:block; font-size: 1rem }
+.line span { color: var(--quiet) }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:.4rem; padding: .05rem 0 1rem; border-bottom:1px dashed var(--rim) }
+.stat { text-align:center; font-size:.96rem; color: var(--quiet) }
+.stat strong { display:block; font: bold clamp(1.55rem,2.7vw,2.32rem)/1.3 var(--serif); color:var(--ink) }
+.stat:first-child strong { color:var(--brick) }
+h2 { font: bold clamp(1.53rem,2.3vw,2rem)/1.16 var(--serif); letter-spacing:-.025em; text-wrap:balance; margin-bottom: .65rem }
+.aim { margin: 1.22rem 0 .7rem }
+.aim p { max-width: 38ch; color:var(--quiet) }
+#status { font-weight:700; color: var(--brick); min-height:1.4em; margin-top:.55rem }
+.arrows {
+  display:grid; grid-template-columns:repeat(3,minmax(45px,4.1rem));
+  justify-content:center; gap:.42rem; margin: .15rem 0 1.3rem;
+}
+.arrows button,button.filled {
+  background:var(--thread); color:white; border-color:var(--needle);
+  box-shadow:0 3px 0 var(--needle)
+}
+.arrows button { min-width:0; padding:.62rem; min-height:49px }
+.arrows svg { height:1.62rem; width:1.62rem; max-width:100%; stroke-width:2.6 }
+.arrows button:first-child { grid-column:2 }
+.arrows button:nth-child(2) { grid-column:1 }
+[data-dir="left"] svg { transform:rotate(-90deg) }
+[data-dir="down"] svg { transform:rotate(180deg) }
+[data-dir="right"] svg { transform:rotate(90deg) }
+.tools { display:flex; flex-wrap:wrap; gap:.55rem; margin:.6rem 0 }
+.tools button { flex:1 1 6.2rem; min-width:0; padding-inline:.4rem }
+.toggle { display: flex; align-items:center; gap:.55rem; min-height:44px; cursor:pointer }
+.toggle input { width:1.2rem; height:1.2rem; flex:none; margin:0 }
+#still-label { justify-content:center; font-size:.94rem; color:var(--quiet) }
+#inspect h2 { margin:0 0 .3rem }
+#inspect p { color:var(--quiet); font-size:.97rem }
+.pick { display:grid; grid-template-columns:minmax(0,1fr); margin-top:.78rem; font-weight:700; font-size:.92rem }
+.choice { display:block; position:relative; margin-top:.19rem; font-size:1rem; font-weight:400 }
+.choice select {
+  position:absolute; inset:0; min-width:0; width:100%; height:100%; font-weight:400;
+  appearance:none; color:transparent; overflow:hidden
+}
+.choice option { color:var(--ink); background:#fffcf0 }
+.current-choice {
+  display:flex; position:relative; align-items:center; justify-content:space-between;
+  padding:.56em .9em; gap:.6em; min-height:44px; pointer-events:none
+}
+.current-choice::after {
+  content:""; width:.48em; height:.48em; flex:none; border:solid currentColor;
+  border-width:0 2px 2px 0; transform:translateY(-.12em) rotate(45deg)
+}
+@media (forced-colors:active) {
+  .choice select { position:static; color:ButtonText; appearance:auto }
+  .current-choice { display:none }
+}
+.clock { margin-top:.62rem; padding-top:.72rem; border-top:1px dashed var(--rim) }
+.clock label { display:flex; gap:.5rem; align-items:center; justify-content:space-between; font-weight:bold }
+.clock output { flex:none; color:var(--brick) }
+.clock input { width:100%; display:block; height:32px; margin:0 }
+#remark { padding-top:.48rem }
+#details { display:block }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; white-space:nowrap; clip-path:inset(50%); margin:-1px }
+@media (min-width: 851px) and (max-height: 760px) {
+  body { padding-top:.78rem }
+  main { max-width:65rem }
+  h1 { font-size:2.6rem }
+  .brand svg { width: 46px }
+  header { margin-bottom:.86rem }
+  .aim { margin: .9rem 0 .45rem }
+  .reel { margin-top: .88rem }
+}
+@media (max-width: 850px) {
+  main { max-width: 41rem }
+  .layout { grid-template-columns: minmax(0,1fr); gap: .78rem }
+  body { padding-top: .72rem }
+  header { margin-bottom:.8rem }
+  .reel { margin-top:.7rem; padding:.1rem 0; gap:.48rem; min-height:60px }
+  .line { font-size:.86rem; padding-left: .5rem }
+  .line strong { font-size:.91rem }
+  .poses img { width:clamp(32px,9vw,50px) }
+  .poses { min-height: 36px }
+  .stats { padding:0 0 .56rem; gap:.22rem }
+  .stat { display:flex; justify-content:center; align-items:baseline; flex-wrap:wrap; gap:0 .35rem; font-size: .91rem }
+  .stat strong { font-size: 1.36rem }
+  .aim { margin: .72rem 0 .5rem }
+  .aim h2 { font-size:1.35rem; margin-bottom:.2rem }
+  .aim p { max-width:none; font-size:.96rem }
+  #status { margin-top:.28rem; font-size:.95rem }
+  .arrows { grid-template-columns:repeat(4,minmax(0,1fr)); margin:.25rem 0 .86rem; gap:min(.55rem,2.4vw) }
+  .arrows button:first-child { grid-column:auto; order:1 }
+  .arrows button:nth-child(2) { grid-column:auto; order:0 }
+  .arrows button:nth-child(3), .arrows button:nth-child(4) { order:2 }
+  .arrows button { min-height:46px; padding:.4rem }
+  #inspect h2 { font-size:1.35rem }
+  .tools { margin:.4rem 0 }
+  .pick { margin-top:.48rem }
+  .clock { margin-top:.12rem }
+  #inspect:not([hidden]) { display:flex; flex-direction:column }
+  #inspect .clock { order:-1; border-top:0; padding-top:0; margin-bottom:.65rem }
+}
+@media (max-width: 480px) {
+  body { padding-inline: .75rem }
+  nav button { padding:.42rem .08rem; font-size:.95rem }
+  h1 { font-size:clamp(1.34rem,6.2vw,1.8rem) }
+  .brand svg { width:30px }
+  nav button svg { display:none }
+  header { gap:.3rem; margin-bottom:.5rem }
+}
+@media (max-width: 360px) {
+  .poses { gap:0 }
+  .poses img { width:30px }
+  .brand svg { display:none }
+  .line { font-size:.8rem }
+  nav { gap:.35rem }
+  .stat { font-size:.81rem }
+}
+@media (min-width: 620px) and (max-height: 480px) and (orientation: landscape) {
+  body { padding:.35rem .75rem .75rem }
+  header { margin-bottom:.35rem }
+  .brand svg { width:30px }
+  h1 { font-size:1.65rem }
+  main { max-width: 56rem }
+  .layout { grid-template-columns:minmax(0,1.45fr) minmax(15rem,1fr); gap:1.1rem }
+  .stats { display:flex; align-items:baseline; justify-content:space-around; padding-bottom:.3rem }
+  .stat { display:block; font-size:.84rem }
+  .stat strong { font-size:1.2rem; display:inline; margin-right:.35rem }
+  .aim { margin:.5rem 0 }
+  .aim h2 { font-size:1.25rem; margin-bottom:.17rem }
+  .aim p,#status { font-size:.91rem }
+  .arrows { grid-template-columns:repeat(4,minmax(0,1fr)); margin: .5rem 0 .8rem }
+  .arrows button:first-child { grid-column:auto; order:1 }
+  .arrows button:nth-child(2) { grid-column:auto; order:0 }
+  .arrows button:nth-child(3),.arrows button:nth-child(4) { order:2 }
+  .arrows button { padding:.4rem; min-height:44px }
+  .tools { margin:.25rem 0 }
+  .reel { padding:0; min-height:46px; margin-top:.56rem }
+  .poses img { width:34px }
+  .poses { min-height:34px }
+  #inspect:not([hidden]) { display:flex; flex-direction:column }
+  #inspect .clock { order:-2; border:0; padding:0; margin:0 }
+  #inspect .pick,#inspect .toggle { order:-1 }
+  #inspect h2 { margin-top:.35rem; font-size:1.25rem }
+}
+@media (max-width: 290px) {
+  .reel { flex-wrap:wrap }
+  .line { flex-basis:100%; padding-left:0; border:0 }
+}
+@container (max-width: 30rem) {
+  .layout { grid-template-columns:minmax(0,1fr) }
+  .arrows button { padding-inline:4px }
+}
+@container (max-width: 15rem) {
+  .reel { flex-wrap:wrap; gap:.15rem; justify-content:center }
+  .line { flex-basis:100%; padding-left:0; border:0; text-align:center }
+  .stats { grid-template-columns:minmax(0,1fr); gap:.1rem; display:grid }
+  .stat { display:flex; justify-content:space-between; align-items:baseline; flex-direction:row-reverse }
+  .stat strong { font-size:1rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active:not(:disabled) { transform:none }
+}
+</style>
+</head>
+<body>
+<noscript>Thimble Post needs JavaScript to draw the board.</noscript>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+  <defs>
+    <path id="up" d="M4 11 12 3 20 11M12 3V21"/>
+    <path id="envelope" d="M2 5H22V19H2ZM2 5 12 13 22 5"/>
+  </defs>
+</svg>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22"/>
+        <circle cx="24" cy="24" r="18.6" stroke-dasharray=".9 3.38"/>
+        <g transform="rotate(-12 24 24)"><rect x="12" y="15" width="24" height="18" rx="1.5"/>
+          <path d="M12 16 24 26 36 16M12 32 20 23M36 32 28 23"/>
+          <circle fill="currentColor" r="2.4" cx="24" cy="25"/>
+        </g>
+      </svg>
+      <h1 data-copy="title"></h1>
+    </div>
+    <nav data-label="views">
+      <button id="route" aria-pressed="true" aria-controls="play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#envelope"/></svg>
+        <span data-copy="route"></span>
+      </button>
+      <button id="study" aria-pressed="false" aria-controls="inspect">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10H13M10 7V13"/></svg>
+        <span data-copy="study"></span>
+      </button>
+    </nav>
+  </header>
+  <div class="layout">
+    <figure>
+      <div class="art">
+        <canvas id="board" width="288" height="192" role="img" data-label="board" aria-describedby="map"></canvas>
+      </div>
+      <figcaption class="reel">
+        <div class="poses" aria-hidden="true"><img alt=""><img alt=""><img alt=""><img alt=""></div>
+        <div class="line"><strong id="line"></strong><span id="details"></span></div>
+      </figcaption>
+      <p class="sr" id="map"></p>
+    </figure>
+    <aside id="play">
+      <div class="stats">
+        <div class="stat"><strong id="thread"></strong><span data-copy="thread"></span></div>
+        <div class="stat"><strong id="letters"></strong><span data-copy="letters"></span></div>
+        <div class="stat"><strong id="steps"></strong><span data-copy="steps"></span></div>
+      </div>
+      <div class="aim">
+        <h2 id="goal"></h2>
+        <p id="rules"></p>
+        <p id="status" role="status" aria-atomic="true"></p>
+      </div>
+      <div class="arrows" role="group" data-label="move">
+        <button data-dir="up" data-label="up" aria-keyshortcuts="ArrowUp W"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#up"/></svg></button>
+        <button data-dir="left" data-label="left" aria-keyshortcuts="ArrowLeft A"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#up"/></svg></button>
+        <button data-dir="down" data-label="down" aria-keyshortcuts="ArrowDown S"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#up"/></svg></button>
+        <button data-dir="right" data-label="right" aria-keyshortcuts="ArrowRight D"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#up"/></svg></button>
+      </div>
+      <div class="tools">
+        <button id="undo" aria-keyshortcuts="U">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 9 8 14M3 9H14C23 9 23 20 14 20H10"/></svg><span data-copy="undo"></span>
+        </button>
+        <button id="reset" aria-keyshortcuts="R">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4V10H9M3 10A9 9 0 1 1 4 17"/></svg><span data-copy="reset"></span>
+        </button>
+      </div>
+      <label class="toggle" id="still-label"><input type="checkbox" id="still"><span data-copy="still"></span></label>
+    </aside>
+    <aside id="inspect" hidden>
+      <h2 data-copy="test"></h2>
+      <p data-copy="demo"></p>
+      <label class="pick"><span data-copy="pace"></span>
+        <span class="choice">
+          <select id="clock">
+            <option value="turn" data-copy="turn"></option>
+            <option value="elapsed" data-copy="elapsed"></option>
+            <option value="courier" data-copy="courier"></option>
+          </select>
+          <span aria-hidden="true" class="current-choice"></span>
+        </span>
+      </label>
+      <label class="pick"><span data-copy="motion"></span>
+        <span class="choice">
+          <select id="clip">
+            <option value="local" data-copy="local"></option>
+            <option value="shared" data-copy="shared"></option>
+            <option value="fade" data-copy="fade"></option>
+            <option value="stale" data-copy="stale"></option>
+          </select>
+          <span aria-hidden="true" class="current-choice"></span>
+        </span>
+      </label>
+      <label class="toggle"><input type="checkbox" id="gap" checked><span data-copy="gap"></span></label>
+      <div class="clock">
+        <label for="time"><span data-copy="time"></span><output id="wall" for="time"></output></label>
+        <input type="range" id="time" min="0" max="72" step="1" value="0">
+        <div class="tools">
+          <button id="watch" class="filled"></button>
+          <button id="next" data-copy="next"></button>
+        </div>
+      </div>
+      <p id="remark" role="status"></p>
+    </aside>
+  </div>
+</main>
+<script type="application/json" id="postman-copy">
+{
+  "en": {
+    "title": "Thimble Post",
+    "views": "Choose a view",
+    "route": "Play",
+    "study": "Study a step",
+    "board": "A magpie courier on a patchwork board",
+    "thread": "Thread",
+    "letters": "Letters",
+    "steps": "Steps",
+    "goal": "Collect all four letters.",
+    "rules": "Each step costs 3 thread. Get 5 back on a new letter or 1 on plain cloth.",
+    "how": "Tap an arrow or an adjacent tile.",
+    "waiting": "Finish this step first.",
+    "edge": "That’s the edge. Try another way.",
+    "adjacent": "Choose a square one step away.",
+    "arrived": "{tile} · Spent 3, got {refund} back.",
+    "advance": "Walking to {tile}.",
+    "rewound": "Back at {tile}.",
+    "out": "Out of thread.",
+    "empty": "You need 3 thread for another step. Undo a turn or start over.",
+    "won": "All four letters!",
+    "perfect": "Eleven steps. That’s the shortest route across the cloth.",
+    "again": "You made it in {n} steps. Can you find a route in eleven?",
+    "result": "{n} steps · {left} thread left",
+    "move": "Move one square",
+    "up": "Up",
+    "left": "Left",
+    "down": "Down",
+    "right": "Right",
+    "undo": "Undo",
+    "reset": "Restart",
+    "still": "Skip movement",
+    "ready": "One tap, four poses",
+    "start": "Watch the feet as you walk.",
+    "poses": "{n} of 4 poses drawn",
+    "walk": "{from} to {to} · 32 pixels",
+    "skip": "Movement skipped",
+    "map": "Five columns A to E, three rows from the top. Courier at {tile}. Letters at {mail}. Thread left {stock}.",
+    "none": "none",
+    "test": "Follow one step.",
+    "demo": "Both spools charge at once. The bird’s refund reuses the left number’s slot. Your route stays put.",
+    "pace": "After a delay",
+    "turn": "Wait for all four poses",
+    "elapsed": "Keep the deadline",
+    "courier": "Delay only the bird",
+    "motion": "Floating numbers",
+    "local": "Rise from each spot",
+    "shared": "Rise from one spot",
+    "fade": "Fade in place",
+    "stale": "Reuse the old position",
+    "gap": "Drop 18 frames at 60 Hz",
+    "time": "Replay time",
+    "ms": "{n} ms",
+    "watch": "Play at ½ speed",
+    "pause": "Pause",
+    "next": "Next cue",
+    "summary": "Land {land}\u00a0ms · Refund {pay}\u00a0ms",
+    "gapNote": "The picture holds from 117 to 433 ms. Try keeping the deadline.",
+    "normalNote": "With no gap, all four poses fit. Add the gap to test the same step.",
+    "elapsedNote": "The bird lands on time. The gap swallows both middle poses.",
+    "courierNote": "The refund arrives 200 ms before the bird. The player could move again too soon.",
+    "sharedNote": "Both numbers use the left bobbin’s position. Their paths overlap.",
+    "fadeNote": "Each number starts in the right place and loses its rise.",
+    "staleNote": "The refund uses the first slot again. Its old location puts it over the left bobbin.",
+    "testMap": "Simulated 60 Hz. Current pose {pose}. Pose zero means standing. {totals}. Numbers now visible {labels}.",
+    "label": "{amount} at {x}, {y}"
+  }
+}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const editions = JSON.parse($("postman-copy").textContent);
+const selected = new URLSearchParams(location.search).get("lang") || document.documentElement.lang;
+const locale = Object.hasOwn(editions,selected) ? selected : "en";
+document.documentElement.lang = locale;
+const words = {...editions.en, ...editions[locale]};
+const say = (key, vars = {}) => words[key].replace(/\{(\w+)\}/g, (_,k) => vars[k]);
+function tell(node, value) { if (node.textContent !== value) node.textContent = value }
+for (const n of document.querySelectorAll("[data-copy]")) tell(n, say(n.dataset.copy));
+for (const n of document.querySelectorAll("[data-label]")) n.setAttribute("aria-label", say(n.dataset.label));
+document.title = say("title");
+
+// All geometry is drawn in art pixels. One continuous ground plane has five by three squares.
+const board = $("board");
+const view = board.getContext("2d", {alpha:false});
+let pen = view;
+const W = board.width, H = board.height;
+const tile = 32, x0 = 64, y0 = 76;
+const X = i => x0 + 16 + i%5*tile;
+const Y = i => y0 + 16 + Math.floor(i/5)*tile;
+const corners = [0,4,10,14];
+const spools = [[32,94],[256,94]];
+const names = {up:-5,down:5,left:-1,right:1};
+const nameOf = i => "ABCDE"[i%5] + (1 + Math.floor(i/5));
+const between = (a,b) => Math.abs(X(a)-X(b)) + Math.abs(Y(a)-Y(b)) === tile;
+const onBoard = id => id >= 0 && id < 15;
+const refundPoint = id => [X(id),Y(id)-30];
+const clamp = (n,a,b) => Math.max(a,Math.min(n,b));
+const round = Math.round, floor = Math.floor;
+const ink="#152c3e", navy="#22435b", dark="#143d44", pine="#10504c", fern="#24806b",
+      aqua="#62b492", mint="#a6d69e", rust="#8c3531", red="#d94136", flame="#ff7548",
+      honey="#f7ad38", gold="#ffda6c", ivory="#fff5d5", shadow="#b77a51";
+function box(x,y,w,h,color) {
+  pen.fillStyle=color;
+  pen.fillRect(round(x),round(y),w,h);
+}
+function dot(x,y,color) { box(x,y,1,1,color) }
+function oval(x,y,rx,ry,color) {
+  for (let i=-ry; i<=ry; i++) {
+    const span=round(rx*Math.sqrt(1-(i/(ry+.15))**2));
+    box(x-span,y+i,span*2+1,1,color);
+  }
+}
+function line(x,y,X,Y,c,period=0) {
+  const steps=Math.max(1,Math.abs(X-x),Math.abs(Y-y));
+  for(let i=0;i<=steps;i++) {
+    if (period && i%period>=period*.5) continue;
+    dot(x+(X-x)*i/steps,y+(Y-y)*i/steps,c);
+  }
+}
+function sew(points,c,period=0) {
+  for(let i=2;i<points.length;i+=2)
+    line(points[i-2],points[i-1],points[i],points[i+1],c,period);
+}
+function cloth(x,y,w,h,c) {
+  box(x,y,w,h,c);
+  box(x,y,w,1,"#0e364735"); box(x,y,1,h,"#0e364735");
+  box(x+w-1,y,1,h,"#ffedba25"); box(x,y+h-1,w,1,"#ffedba25");
+}
+let seed=2097;
+function roll(max) {
+  seed = (seed*1664525 + 1013904223) >>> 0;
+  return floor(seed*max/4294967296);
+}
+function glint(x,y,c,k=2) {
+  box(x-k,y,2*k+1,1,c); box(x,y-k,1,2*k+1,c);
+  dot(x,y,ivory);
+}
+function flower(x,y,c=flame,a=red) {
+  for (const [dx,dy] of [[-3,-1],[-2,3],[2,3],[3,-1],[0,-3]]) {
+    oval(x+dx,y+dy,2,2,a);
+    box(x+dx-1,y+dy-1,2,2,c);
+  }
+  oval(x,y,2,2,honey); box(x-1,y-1,2,2,gold);
+}
+function branch(x,y,s,h) {
+  const xx=x+s*round(h*.3);
+  line(x,y,xx,y-h,aqua);
+  for (let t=3;t<h;t+=6) {
+    const sign=t%12===3?-1:1, xx=x+s*round(t*.3);
+    for (let r=0;r<6;r++) {
+      box(xx+sign*r,y-t-r,2,[1,2,4,4,2,1][r],r<3?fern:aqua);
+    }
+    line(xx,y-t,xx+sign*4,y-t-4,mint);
+  }
+  flower(xx,y-h, s>0?gold:flame, s>0?honey:red);
+}
+function ridge(points,base,c,edge,thread) {
+  for(let i=2;i<points.length;i+=2) {
+    const x=points[i-2], y=points[i-1], dx=points[i]-x, dy=points[i+1]-y;
+    for(let d=0;d<dx;d++) {
+      const h=round(y+d*dy/dx);
+      box(x+d,h,1,base-h,c);
+      if (edge) dot(x+d,h,edge);
+      if (thread && d%4<2) dot(x+d,h+3,thread);
+    }
+  }
+}
+function spool(x,y,s) {
+  oval(x,y+22,20,3,"#1126388c");
+  for (const d of [0,18]) {
+    oval(x,y+d,14,4,ink); oval(x,y+d-1,13,3,shadow); oval(x,y+d-2,12,2,gold);
+  }
+  box(x-11,y-1,23,19,ink);
+  box(x-10,y-2,21,19,rust);
+  const thread = s<0 ? [honey,gold,"#fff6aa"] : [red,flame,"#ffc175"];
+  for (let i=0;i<18;i++) {
+    box(x-9,y-2+i,19,1,thread[i%3===0?0:1]);
+    box(x-6,y-2+i,4,1,thread[i%3===0?1:2]);
+    box(x+6,y-2+i,4,1,"#8b333545");
+  }
+  line(x-10,y+13,x+10,y+5,thread[0]); line(x-10,y+12,x+10,y+4,thread[2]);
+  oval(x,y-3,14,4,ink); oval(x,y-4,13,3,shadow); oval(x,y-5,12,2,"#ffda8f");
+  oval(x,y-5,5,1,rust);
+  box(x-3,y-8,7,4,shadow); oval(x,y-8,3,1,ivory); box(x-1,y-8,3,1,dark);
+}
+function sky() {
+  const tones=["#2c4b70","#376385","#5387a0","#80aeae","#e5b48b","#ffbd7c"];
+  for (let i=0;i<6;i++) box(0,i*10,W,10,tones[i]);
+  // Cross seams cut through adjacent fabrics. Narrow rectangles sit among broad scraps.
+  const panels=[
+    [0,0,43,31],[43,0,15,31],[0,31,58,21],[58,0,73,19],[58,19,38,34],
+    [96,19,35,20],[96,39,35,20],[131,0,35,48],[166,0,68,23],[166,23,68,37],
+    [234,0,54,45],[234,45,54,14]
+  ];
+  panels.forEach(([x,y,w,h],i)=>cloth(x,y,w,h,i%2?"#fff2c214":"#001e3622"));
+  for(let i=0;i<35;i++) {
+    const x=roll(W), y=roll(25);
+    if(i%6===0) glint(x,y,gold,1); else dot(x,y,ivory);
+  }
+  const cloud=(x,y,n)=>{
+    for (let i=0;i<n;i++) {
+      const r=3+roll(4);
+      oval(x+7*i,y-r+1,r+2,r,"#ffdfac");
+    }
+    box(x-9,y-2,n*7+9,4,"#ffdfac");
+    box(x-5,y+2,n*7+11,1,"#efac7a");
+    box(x-15,y+4,19,1,"#ffdfac"); box(x+n*7,y-2,9,1,"#ffdfac");
+  };
+  cloud(33,24,5); cloud(102,36,3); cloud(251,19,4);
+  oval(200,37,18,18,"#ffe79543"); oval(200,37,15,15,gold); oval(200,37,13,13,"#fff0ac");
+  for(let i=0;i<6;i++) box(185+roll(25),37+roll(13),5+roll(12),1,"#ffd181");
+  box(208,31,24,2,"#ffe6af"); box(216,33,9,2,"#ffe6af");
+  for(const [x,y] of [[139,23],[151,17],[127,14]]) {
+    sew([x-5,y-2,x-2,y-1,x,y+1,x+3,y-2,x+5,y-2],ink);
+    box(x-1,y,3,2,ink);
+  }
+  ridge([0,40,18,32,34,42,67,28,83,37,94,31,134,53,161,31,191,53,207,45,241,35,275,50,288,46],78,"#659799","#afd0b3");
+  ridge([0,50,30,40,56,51,83,49,111,37,144,56,165,49,180,55,211,51,255,28,288,39],84,"#307978","#7bb696","#9ac4a0");
+  ridge([0,40,24,50,51,43,80,58,112,52,147,62,179,56,206,59,233,46,271,54,288,44],92,"#235c60","#3d8b77");
+  for(let i=0;i<36;i++) {
+    const x=roll(W),base=67+roll(10),h=3+roll(9);
+    for (let k=0;k<h;k++) {
+      const span=floor(k*.31);
+      box(x-span,base-h+k,1+2*span,1,"#1d5155");
+    }
+  }
+}
+function hem() {
+  box(0,68,W,H-68,dark);
+  const pieces=[
+    [0,68,44,62,"#115653"],[44,68,43,27,"#277065"],[44,95,43,41,pine],
+    [0,130,87,24,"#257464"],[0,154,30,25,pine],[30,154,57,25,"#186257"],
+    [206,68,41,63,pine],[247,68,42,29,"#1a6158"],[247,97,42,34,pine],
+    [206,131,82,21,"#1e685d"],[206,152,50,27,pine],[256,152,32,27,"#267061"]
+  ];
+  for(const p of pieces) cloth(...p);
+  for(let i=0;i<350;i++) {
+    const x=roll(W), y=68+roll(119);
+    line(x,y,x+1,y-1,roll(2)?"#77c79f3d":"#08253938");
+  }
+  // The two thread runs meet the bound edge of the game board.
+  for(const s of [-1,1]) {
+    const x=s<0?0:287;
+    const m=(n)=>x-s*n;
+    const a=s<0?gold:"#ff9f74";
+    const points=[m(30),120,m(38),134,m(30),142,m(21),141,m(19),137,m(22),134,m(30),134,m(43),143,m(56),143,m(67),125];
+    sew(points.map((n,i)=>n+(i%2)),rust);
+    sew(points,a);
+    for(const [u,v,h] of [[8,104,24],[16,108,17],[48,105,16],[9,157,22],[47,162,17],[21,178,21]])
+      branch(m(u),v,s*(u%2===0?-1:1),h);
+    spool(m(32)+(s>0?1:0),113,s);
+  }
+  for (let i=0;i<31;i++) {
+    const x=roll(288);
+    branch(x,197+roll(6),roll(2)?1:-1,9+roll(13));
+  }
+  for(const s of [-1,1]) {
+    const f=n=>s<0?n:W-1-n;
+    const b=[f(0),106,f(8),77,f(7),51,f(25),43,f(47),44,f(61),41];
+    for(let i=0;i<3;i++) sew(b.map((n,k)=>n+(k%2?i:0)),ink);
+    sew([f(10),52,f(16),38,f(24),33,f(31),32],ink);
+    for (const [u,v] of [[2,51],[8,59],[20,43],[23,31],[39,45],[54,42],[2,69],[14,63]]) {
+      oval(f(u),v,7,4,pine);
+      line(f(u-5),v+2,f(u+5),v-2,fern);
+    }
+    for (const [u,v] of [[4,43],[15,54],[34,38],[49,46],[5,66]]) flower(f(u),v);
+    glint(f(49),70,gold);
+  }
+}
+function mat() {
+  box(56,69,176,113,ink);
+  box(57,68,174,111,"#763638");
+  box(58,69,172,109,red);
+  box(59,70,170,107,"#e67e45");
+  box(60,71,168,105,"#a34838");
+  box(62,74,164,100,ink);
+  for(let i=62;i<229;i+=4) {
+    box(i,71,2,1,gold); box(i,176,2,1,gold);
+  }
+  for(let i=75;i<176;i+=4) {
+    box(60,i,1,2,gold); box(227,i,1,2,gold);
+  }
+  for(let i=0;i<15;i++) {
+    const x=X(i)-16,y=Y(i)-16;
+    const c=["#efc68c","#e4b67d","#f7d79c","#eac188","#f3c995"][i%5];
+    cloth(x,y,32,32,c);
+    if (i%2===0) box(x+1,y+1,30,30,"#ffefba41");
+    for(let d=0;d<24;d++) {
+      const a=x+roll(27)+2, b=y+roll(26)+2;
+      line(a,b,a+1,b-1,d%2?"#c3824f35":"#fffde94f");
+    }
+    for(let d=3;d<31;d+=4) {
+      box(x+d,y+1,2,1,"#ffecb9"); box(x+d,y+30,2,1,"#b87851");
+      box(x+1,y+d,1,2,"#ffecb9"); box(x+30,y+d,1,2,"#b87851");
+    }
+    if (corners.includes(i)) {
+      oval(x+16,y+16,13,13,"#d67a4b99");
+      oval(x+16,y+16,11,11,"#ffc351");
+    } else {
+      box(x+14,y+16,5,1,"#bc7d55");
+      box(x+16,y+14,1,5,"#bc7d55");
+    }
+  }
+  for(const x of [60,227]) for(const y of [71,176]) {
+    oval(x,y,2,2,honey); glint(x,y,ivory,1);
+  }
+}
+function makeLayer(w,h,paint) {
+  const c=document.createElement("canvas");
+  c.width=w; c.height=h;
+  const saved=pen;
+  pen=c.getContext("2d");
+  paint();
+  pen=saved;
+  return c;
+}
+const scenery = makeLayer(W,H,()=>{
+  sky(); hem(); mat();
+  for(let i=0;i<W;i+=5) {
+    box(i,3,3,1,"#ffedb999"); box(i,H-4,3,1,"#ffedb999");
+  }
+  for(let i=0;i<H;i+=5) {
+    box(3,i,1,3,"#ffedb999"); box(W-4,i,1,3,"#ffedb999");
+  }
+});
+function letter(x,y) {
+  oval(x,y+7,11,2,"#a45439");
+  box(x-10,y-6,21,14,ink); box(x-9,y-7,19,15,ink);
+  box(x-9,y-5,19,11,"#f4c985"); box(x-8,y-6,17,13,ivory);
+  sew([x-8,y+5,x-2,y,x+2,y,x+8,y+5],shadow);
+  sew([x-9,y-5,x,y+2,x+9,y-5],ink);
+  oval(x,y+1,3,3,rust); oval(x,y,2,2,red); box(x-1,y-1,2,1,"#fff29e");
+  glint(x+9,y-8,ivory);
+}
+function rope(a,b,travel=tile) {
+  const x=X(a),y=Y(a)+6;
+  const dx=Math.sign(X(b)-x)*travel,dy=Math.sign(Y(b)+6-y)*travel;
+  line(x,y+1,x+dx,y+dy+1,rust);
+  line(x,y,x+dx,y+dy,red);
+  line(x,y,x+dx,y+dy,ivory,6);
+  oval(x,y,2,2,rust); box(x-1,y-1,3,2,red); dot(x-1,y-1,ivory);
+}
+// A foot stays at a world contact between two exchanges. The torso has four drawn keys.
+function courier(x,y,facing,pose,travel) {
+  const side=facing==="right"||facing==="left";
+  const back=facing==="up";
+  const sign=facing==="left"?-1:1;
+  const pace=pose>=0?travel:0;
+  const lift=[0,1,-1,2,0][pose+1];
+  const tilt=[0,-2,1,3,-1][pose+1];
+  const d=y-12-lift;
+  pen.save();
+  pen.translate(x,0);
+  pen.scale(sign,1);
+  oval(0,y+1,10,2,"#452d3966");
+  const a=pace<8 ? 4 : pace<=24 ? 4+round((pace-8)*1.5) : 28;
+  const b=pace<8 ? -4+round(pace*2.5) : pace<=24 ? 16 : 16+round((pace-24)*2.5);
+  function shoe(along,leg,up) {
+    const px=side?along:leg*4;
+    const py=side || pose<0 ? y-up : y+(back?-along:along)-up;
+    line(leg*3,d+5,px-1,py-1,ink);
+    line(leg*3+1,d+5,px,py-1,rust);
+    box(px-2,py-2,6,4,ink);
+    box(px-1,py-2,4,2,honey);
+    box(px-1,py-1,4,1,flame);
+    dot(px+2,py-2,gold);
+  }
+  shoe(a-pace,-1,pace>8&&pace<24?3:0);
+  shoe(b-pace,1,pace>0&&pace<8||pace>24&&pace<32?3:0);
+  if(side) {
+    for (let i=0;i<5;i++) line(-5,d+2+i,-15,d+3+i+tilt,ink);
+    line(-6,d+4,-14,d+5+tilt,fern);
+    line(-5,d+2,-14,d+3+tilt,navy);
+  }
+  oval(0,d+2,8,8,ink);
+  oval(0,d+2,7,7,navy);
+  if(!back) oval(side?3:0,d+3,5,5,ivory);
+  // Wing and satchel move in opposition to the stance foot.
+  if (side) {
+    oval(-4,d+1,5,5,ink);
+    oval(-4,d+1,4,4,fern);
+    box(-8,d+tilt,7,2,ivory);
+    box(-8,d+tilt+2,5,1,aqua);
+  } else {
+    oval(-7,d+tilt+1,2,4,ink); oval(7,d-tilt+1,2,4,ink);
+    box(-8,d+tilt,3,2,aqua); box(6,d-tilt,3,2,aqua);
+  }
+  const bag=back?0:side?-3+tilt:4+tilt;
+  line(side?5:-5,d-3,bag,d+5,rust);
+  line(side?5:-5,d-2,bag,d+6,honey);
+  box(bag-5,d+1,11,8,ink); box(bag-4,d+1,9,7,rust);
+  box(bag-4,d+1,9,4,red); box(bag-4,d+1,9,1,flame);
+  box(bag-1,d+4,3,2,gold);
+  if (back) sew([-3,d+2,0,d+4,3,d+2],ivory);
+  const h=d-7, aX=side?2:0;
+  oval(aX,h,9,8,ink);
+  oval(aX,h-2,8,5,navy);
+  if (!back) {
+    if(side) {
+      oval(5,h+2,5,4,ivory);
+      box(5,h-2,4,5,ink); dot(6,h-1,ivory);
+      box(10,h+1,5,3,ink); box(10,h,4,3,honey); box(10,h,3,1,gold);
+      box(3,h+4,3,1,"#ffac77");
+    } else {
+      oval(-4,h+2,3,4,ivory); oval(4,h+2,3,4,ivory);
+      box(-5,h-1,3,4,ink); box(3,h-1,3,4,ink);
+      dot(-4,h,ivory); dot(4,h,ivory);
+      box(-2,h+2,5,3,ink); box(-2,h+2,5,2,honey); dot(0,h+4,flame);
+    }
+  } else {
+    box(-3,h+4,7,1,aqua);
+    box(-2,h+5,4,2,ivory);
+  }
+  // Scarlet mail cap with a brass clasp.
+  oval(aX-1,h-6,9,4,ink); oval(aX-1,h-6,8,3,red);
+  box(aX-6,h-8,8,1,flame);
+  box(aX-8,h-5,16,3,ink);
+  box(aX-7,h-5,14,1,rust);
+  if(!back) {
+    const bx=side?3:-7;
+    box(bx,h-4,side?12:15,2,ink); box(bx+1,h-4,side?10:13,1,flame);
+    box(side?5:-1,h-7,3,3,honey); dot(side?6:0,h-6,ivory);
+  }
+  pen.restore();
+}
+const poseImgs = [...document.querySelectorAll(".poses img")];
+let lastFacing="";
+function contactSheet(facing,seen,active) {
+  for(let i=0;i<4;i++) {
+    const im=poseImgs[i];
+    if(facing!==lastFacing)
+      im.src=makeLayer(34,40,()=>courier(16,31,facing,i,[1,9,22,30][i])).toDataURL();
+    im.classList.toggle("seen",seen.includes(i));
+    im.classList.toggle("now",i===active);
+  }
+  lastFacing=facing;
+}
+const numerals = {
+  "+":["00000","00100","00100","11111","00100","00100","00000"],
+  "-":["00000","00000","00000","11111","00000","00000","00000"],
+  "1":["00100","01100","00100","00100","00100","00100","01110"],
+  "2":["01110","10001","00001","00010","00100","01000","11111"],
+  "5":["11111","10000","10000","11110","00001","10001","01110"]
+};
+function labelArt(amount) {
+  const x=15,y=9;
+  box(x-14,y-9,29,19,ink); box(x-15,y-8,31,17,ink);
+  box(x-12,y+9,25,2,"#16282db0");
+  const color=amount>0?"#94ffbd":gold;
+  [amount>0?"+":"-",String(Math.abs(amount))].forEach((key,k)=>{
+    numerals[key].forEach((row,j)=>{
+      for(let i=0;i<row.length;i++) if(row[i]==="1")
+        box(x-11+12*k+2*i,y-7+2*j,2,2,color);
+    });
+  });
+}
+// Blend each finished label once. Fading the overlapping glyph and plaque fills
+// individually would make a translucent pixel depend on the number of fills.
+const artByAmount = new Map([-1,-2,1,5].map(amount=>
+  [amount,makeLayer(31,20,()=>labelArt(amount))]));
+function priceTag({x,y,amount,alpha}) {
+  pen.save();
+  pen.globalAlpha=alpha;
+  pen.drawImage(artByAmount.get(amount),round(x)-15,round(y)-9);
+  pen.restore();
+}
+function draw({route,post,to,claimed,dir,age,pose,seen,labels,interactive,hover,move}) {
+  view.drawImage(scenery,0,0);
+  for(let i=1;i<route.length;i++) rope(route[i-1],route[i]);
+  const travel=round(tile*clamp(age/480,0,1));
+  if(pose>=0) rope(post,to,travel);
+  for(const id of corners) {
+    if(!claimed.includes(id)) letter(X(id),Y(id));
+    else {
+      oval(X(id),Y(id),7,7,pine);
+      sew([X(id)-4,Y(id),X(id)-1,Y(id)+3,X(id)+4,Y(id)-3],ivory);
+    }
+  }
+  if(interactive) {
+    for(const [name,delta] of Object.entries(names)) {
+      const id=post+delta;
+      if(!onBoard(id)||!between(post,id)) continue;
+      const x=X(id),y=Y(id), target=hover===id;
+      if (target) {
+        view.strokeStyle=rust; view.lineWidth=2; view.strokeRect(x-14,y-14,28,28);
+      }
+      if(corners.includes(id)) continue;
+      view.save(); view.translate(x+.5,y+.5);
+      view.rotate(["up","right","down","left"].indexOf(name)*Math.PI/2);
+      view.translate(-.5,-.5);
+      for(let i=0;i<3;i++) sew([-4,1+i,0,-3+i,4,1+i],target?rust:"#986343");
+      view.restore();
+    }
+  }
+  const x=X(post)+Math.sign(X(to)-X(post))*travel, y=Y(post)+Math.sign(Y(to)-Y(post))*travel;
+  if(claimed.length===4) {
+    for(const id of corners) {
+      glint(X(id)-11,Y(id)-9,ivory,3);
+      glint(X(id)+11,Y(id)+7,ivory);
+    }
+  }
+  // A fresh walk can pass in front of the previous turn's fading refund.
+  for(const tag of labels) if(move && tag.amount>0) priceTag(tag);
+  courier(x,y+10,dir,pose,travel);
+  for(const tag of labels) if(!move || tag.amount<0) priceTag(tag);
+  contactSheet(dir,seen,pose);
+  return {x,y};
+}
+</script>
+<script>
+"use strict";
+const lengthMs=480, poseMs=120;
+const atPose = age => age>=lengthMs ? -1 : floor(age/poseMs);
+// Quantize browser timestamps on a binary grid so crossing a cap cannot jump a boundary by an ulp.
+const quantize = time => round(time*1024)/1024;
+const capAge = (age,elapsed) => age+quantize(clamp(elapsed,0,poseMs));
+const keyFrames = seen => seen.map(n=>n+1);
+const count = n => say("poses",{n});
+const ms = n => say("ms",{n:round(n)});
+const numbers = n => n<0?"−"+(-n):"+"+n;
+class Labels {
+  constructor() {
+    this.slots=[null,null,null];
+    this.serial=0;
+  }
+  issue(at,point,amount,slot=this.slots.indexOf(null)) {
+    if(slot<0 || this.slots[slot]!==null) throw Error("Active label slot");
+    const item = Object.freeze({slot, id:++this.serial, origin:Object.freeze([...point]), at, amount});
+    this.slots[slot]=item;
+    return item;
+  }
+  retire(item) {
+    if(this.slots[item.slot]===item) this.slots[item.slot]=null;
+  }
+  expire(now) {
+    for(const item of this.slots) if(item && now>=item.at+lengthMs) this.retire(item);
+  }
+  samples(now,clip="local") {
+    return this.slots.filter(item=>item && item.at<=now && now<item.at+lengthMs).map(item=>{
+      const age=now-item.at, u=age/lengthMs;
+      const wrong=clip==="shared" || (clip==="stale" && item.amount>0);
+      const [x,y]=wrong?spools[0]:item.origin;
+      const rise=clip==="fade"?0:20*u*(2-u);
+      return {...item,x,y:y-rise,alpha:1-u*u};
+    });
+  }
+  cost(at) {
+    const first=this.issue(at,spools[0],-1);
+    this.issue(at,spools[1],-2);
+    return first.slot;
+  }
+}
+
+function fresh() {
+  return {route:[7], claimed:[], thread:15, dir:"right", labels:new Labels(), time:0,
+          move:null, seen:[], skipped:false, past:null, message:say("how")};
+}
+const end = g => g.claimed.length===4?"won":g.thread<3 && !g.move?"empty":"";
+const position = g => g.route[g.route.length-1];
+function reward(g,to) {
+  if(corners.includes(to) && !g.claimed.includes(to)) {
+    g.claimed.push(to);
+    return 5;
+  }
+  return 1;
+}
+function arrive(g) {
+  const {from,to,slot,at}=g.move;
+  const refund=reward(g,to);
+  g.thread+=refund;
+  g.route.push(to);
+  g.labels.issue(at+lengthMs,refundPoint(to),refund,slot);
+  g.past={from,to,refund};
+  g.move=null;
+  g.message=say("arrived",{tile:nameOf(to),refund});
+  if(end(g)) g.message=say("result",{n:g.route.length-1,left:g.thread});
+}
+function start(g,dir) {
+  const from=position(g), to=from+names[dir];
+  if(end(g)) return false;
+  if(g.move) { g.message=say("waiting"); return false }
+  if(!onBoard(to)||!between(from,to)) { g.message=say("edge"); return false }
+  g.move={from,to,slot:g.labels.cost(g.time),at:g.time};
+  g.seen=[0];
+  g.skipped=false;
+  g.dir=dir;
+  g.thread-=3;
+  g.message=say("advance",{tile:nameOf(to)});
+  return true;
+}
+function advance(g,delta) {
+  g.time=capAge(g.time,delta);
+  g.labels.expire(g.time);
+  if(!g.move) return;
+  const age=g.time-g.move.at;
+  if(age>=lengthMs) arrive(g);
+  else if(!g.seen.includes(atPose(age))) g.seen.push(atPose(age));
+}
+function skip(g) {
+  if(g.move) {
+    g.time=g.move.at+lengthMs;
+    g.labels.expire(g.time);
+    arrive(g);
+    g.skipped=true;
+    g.seen=[];
+  }
+  g.labels.slots.fill(null);
+}
+function rewind(g) {
+  // Rebuild a bounded route prefix and discard all in-flight label handles.
+  const h=fresh();
+  const keep=g.route.length-(g.move?0:1);
+  for(let i=1;i<keep;i++) {
+    const to=g.route[i],delta=to-g.route[i-1];
+    h.dir=Object.keys(names).find(n=>names[n]===delta);
+    h.thread+=reward(h,to)-3;
+    h.route.push(to);
+  }
+  h.message=say("rewound",{tile:nameOf(position(h))});
+  return h;
+}
+
+// The replay has its own closed ledger. Slot indices, drawing calls and state are shared with play.
+function sampleStep(clock,clip,gap) {
+  const frames=[], labels=new Labels(), seen=[];
+  const slot=labels.cost(0);
+  let age=0,previous=0,land=null,pay=null;
+  for(let i=0;i<=72;i++) {
+    if(gap && i>=8 && i<26) {
+      frames.push(frames[i-1]);
+      continue;
+    }
+    // Keep exact thirds of a millisecond in the 60 Hz trace.
+    const wall=i*50;
+    age=clock==="elapsed" ? wall : age+Math.min(wall-previous,3*poseMs);
+    previous=wall;
+    const receiptTime=(clock==="courier"?wall:age)/3;
+    const pose=atPose(age/3);
+    if(pose>=0 && !seen.includes(pose)) seen.push(pose);
+    if(land===null && pose<0) land=wall/3;
+    labels.expire(receiptTime);
+    if(pay===null && receiptTime>=lengthMs) {
+      labels.issue(lengthMs,refundPoint(8),1,slot);
+      pay=wall/3;
+    }
+    frames.push({route:[7], post:7,to:8,dir:"right",claimed:[],age:age/3,pose,seen:[...seen],
+                 labels:labels.samples(receiptTime,clip),sample:wall/3,receiptTime});
+  }
+  return {frames,land,pay};
+}
+let game=fresh(), inspect=false, playing=false, cursor=0, trace;
+let hover=null, snapshot=null, raf=null, lastTime=null, manual=false;
+const still=$("still");
+still.checked=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const buttons=[...document.querySelectorAll(".arrows button")];
+function renderRoute() {
+  const g=game, post=position(g), m=g.move, to=m?.to??post;
+  const age=m?g.time-m.at:0, pose=m?atPose(age):-1;
+  const outcome=end(g), steps=g.route.length-1;
+  const unclaimed=corners.filter(i=>!g.claimed.includes(i)).map(nameOf);
+  const labels=g.labels.samples(g.time);
+  const point=draw({...g,post,to,age,pose,labels,interactive:!m && !outcome,hover});
+  tell($("thread"),String(g.thread));
+  tell($("letters"),g.claimed.length+" / 4");
+  tell($("steps"),String(steps));
+  tell($("goal"),say(outcome==="won"?"won":outcome==="empty"?"out":"goal"));
+  tell($("rules"),say(outcome==="won"?(steps===11?"perfect":"again"):outcome||"rules",{n:steps}));
+  tell($("status"),g.message);
+  const last=m||g.past;
+  tell($("line"),g.skipped?say("skip"):last?count(g.seen.length):say("ready"));
+  tell($("details"),last?say("walk",{from:nameOf(last.from),to:nameOf(last.to)}):say("start"));
+  tell($("map"),say("map",{tile:nameOf(post),mail:unclaimed.join(", ")||say("none"),stock:g.thread}));
+  $("undo").disabled=!steps&&!m;
+  for (const button of buttons) button.disabled=!!outcome;
+  board.style.cursor=hover!==null && !m && !outcome?"pointer":"default";
+  snapshot={
+    mode:"play", state:outcome||(m?"moving":"idle"),time:g.time,tile:nameOf(post),
+    to:nameOf(to),actor:{...point,pose:pose+1,dir:g.dir},poses:keyFrames(g.seen),labels,
+    letters:unclaimed,thread:g.thread,steps,skipMotion:still.checked,
+    actions:outcome||m?[]:Object.keys(names).filter(n=>onBoard(post+names[n])&&between(post,post+names[n])),
+    status:g.message
+  };
+}
+function renderStudy() {
+  const n=clamp(floor(cursor+1e-7),0,72);
+  const frame=trace.frames[n],point=draw(frame);
+  board.style.cursor="default";
+  const total=say("summary",{land:round(trace.land),pay:round(trace.pay)});
+  const wall=ms(n*1000/60);
+  $("time").value=n;
+  $("time").setAttribute("aria-valuetext",wall);
+  tell($("wall"),wall);
+  tell($("line"),count(frame.seen.length));
+  tell($("details"),total);
+  tell($("watch"),say(playing?"pause":"watch"));
+  const clock=$("clock").value,clip=$("clip").value,gap=$("gap").checked;
+  const note=clip!=="local"?clip+"Note":!gap?"normalNote":clock==="turn"?"gapNote":clock+"Note";
+  tell($("remark"),say(note));
+  const labels=frame.labels.map(l=>say("label",{amount:numbers(l.amount), x:round(l.x), y:round(l.y)}));
+  tell($("map"),say("testMap",{pose:frame.pose+1,totals:total,labels:labels.join(" / ")||say("none")}));
+  snapshot={
+    mode:"study",state:playing?"running":"held",clock,clip,gap,wall:n*1000/60,sample:frame.sample,
+    age:frame.age, receiptTime:frame.receiptTime,land:trace.land,pay:trace.pay,
+    actor:{...point,dir:frame.dir,pose:frame.pose+1},poses:keyFrames(frame.seen),labels:frame.labels
+  };
+}
+function active() { return inspect?playing:!!game.move||game.labels.slots.some(Boolean) }
+function schedule() {
+  if(!manual && !document.hidden && active() && raf===null) raf=requestAnimationFrame(tick);
+}
+function render() {
+  if(inspect) renderStudy(); else renderRoute();
+  schedule();
+}
+function cancel() {
+  if(raf!==null) cancelAnimationFrame(raf);
+  raf=null; lastTime=null;
+}
+function step(delta) {
+  if(inspect) {
+    if(playing) cursor=Math.min(72,cursor+delta*0.03);
+    if(cursor>=72) playing=false;
+  } else advance(game,delta);
+  render();
+}
+function tick(now) {
+  raf=null;
+  if(document.hidden) { lastTime=null; return }
+  now=quantize(now);
+  const delta=lastTime===null?0:Math.max(0,now-lastTime);
+  lastTime=now;
+  step(delta);
+}
+function move(dir) {
+  if(inspect) return;
+  if(start(game,dir)) {
+    lastTime=null;
+    hover=null;
+    if(still.checked) skip(game);
+  }
+  render();
+}
+function restart(undo) {
+  if(inspect) return;
+  cancel();
+  game=undo?rewind(game):fresh();
+  hover=null;
+  render();
+}
+function compare() {
+  cancel();
+  playing=false;
+  // Native select popups stay available while long, enlarged choices can wrap in the page.
+  for(const select of [$("clock"),$("clip")]) {
+    tell(select.nextElementSibling,select.selectedOptions[0].textContent);
+  }
+  trace=sampleStep($("clock").value,$("clip").value,$("gap").checked);
+  render();
+}
+function switchView(want) {
+  if(inspect===want) return;
+  cancel();
+  inspect=want;
+  hover=null;
+  playing=false;
+  $("study").setAttribute("aria-pressed",String(inspect));
+  $("route").setAttribute("aria-pressed",String(!inspect));
+  $("play").hidden=inspect;
+  $("inspect").hidden=!inspect;
+  if(inspect) compare(); else render();
+}
+function seek(next) {
+  cancel(); playing=false; cursor=next;
+  render();
+}
+$("study").onclick=()=>switchView(true);
+$("route").onclick=()=>switchView(false);
+$("undo").onclick=()=>restart(true);
+$("reset").onclick=()=>restart(false);
+still.onchange=()=>{ if(still.checked) { cancel(); skip(game) } render() };
+for(const btn of buttons) btn.onclick=()=>move(btn.dataset.dir);
+for(const id of ["clock","clip","gap"]) $(id).onchange=compare;
+$("time").oninput=e=>seek(Number(e.target.value));
+$("watch").onclick=()=>{
+  cancel();
+  if(cursor>=72 || (!playing && !trace.frames[floor(cursor)].labels.length)) cursor=0;
+  playing=!playing;
+  render();
+};
+$("next").onclick=()=>{
+  const marks=[0];
+  for(let n=1;n<trace.frames.length;n++) {
+    const a=trace.frames[n-1],b=trace.frames[n];
+    if(a.pose!==b.pose || a.labels.length!==b.labels.length) marks.push(n);
+  }
+  const refund=marks.find(n=>trace.frames[n].labels.some(l=>l.amount>0));
+  if(refund!==undefined) marks.push(refund+14);
+  seek(marks.sort((a,b)=>a-b).find(i=>i>cursor)??0);
+};
+function hit(event) {
+  const rect=board.getBoundingClientRect();
+  const col=floor(((event.clientX-rect.left)*W/rect.width-x0)/tile);
+  const row=floor(((event.clientY-rect.top)*H/rect.height-y0)/tile);
+  if(col<0||col>4||row<0||row>2) return null;
+  const id=row*5+col;
+  return between(position(game),id)?id:null;
+}
+board.addEventListener("pointermove",e=>{
+  if(inspect || e.pointerType==="touch") return;
+  const next=hit(e);
+  if(next!==hover) { hover=next; render() }
+});
+board.addEventListener("pointerleave",()=>{ if(hover!==null) { hover=null; render() } });
+board.addEventListener("click",e=>{
+  if(inspect || end(game)) return;
+  const dest=hit(e);
+  if(dest===null) {
+    game.message=say(game.move?"waiting":"adjacent");
+    render();
+    return;
+  }
+  move(Object.keys(names).find(n=>position(game)+names[n]===dest));
+});
+const keys={arrowup:"up",arrowdown:"down",arrowleft:"left",arrowright:"right",w:"up",a:"left",s:"down",d:"right"};
+document.addEventListener("keydown",event=>{
+  if(event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+  const k=event.key.toLowerCase();
+  if(k==="f" && !event.repeat && document.fullscreenEnabled) {
+    if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+    else document.documentElement.requestFullscreen().catch(()=>{});
+  }
+  if(k==="escape" && inspect) switchView(false);
+  if(inspect || event.target.matches("select,input[type=range]")) return;
+  if(event.repeat && (k==="enter"||k===" ")) { event.preventDefault(); return }
+  if(!Object.hasOwn(keys,k) && k!=="u" && k!=="r") return;
+  event.preventDefault();
+  if(event.repeat) return;
+  if(k==="r" || k==="u") restart(k==="u");
+  else move(keys[k]);
+});
+document.addEventListener("visibilitychange",()=>{ cancel(); if(!document.hidden) schedule() });
+window.render_game_to_text=()=>JSON.stringify({
+  units:"Art pixels from top left, x right, y down. A1 at (80,92). 32 px per cell. Pose 0 stands. Time in ms.",
+  ...snapshot
+});
+// A test supplies one callback interval at a time. Pass null to return to browser time.
+window.advanceTime=delta=>{
+  cancel();
+  if(delta===null) { manual=false; schedule(); return }
+  manual=true;
+  if(!Number.isFinite(delta)||delta<0) throw RangeError("Use a non-negative interval");
+  if(active()) step(delta);
+};
+render();
+</script>
+</body>
+</html>

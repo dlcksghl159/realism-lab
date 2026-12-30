@@ -57,6 +57,12 @@ Decide which layers should contribute. For a single shiny exterior over an opaqu
 
 For smoke, hair or several surfaces of clear glass, hiding all deeper layers can destroy the intended effect. Compare sorted components or an order-independent approximation with a small sorted or peeled reference. Check color, coverage and cost over a contrasting moving background. [Reedlight's test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/film/order.md) distinguishes draw history from nearest-surface visibility and keeps both separate from appearance.
 
+### A glow below the wrong pane
+
+Orbit from one end of a long translucent span to the other. Put two lights above it and move a stone across each. Keep the stone in opaque depth. For a camera and lights above a flat sheet, try glass first and then lights, both testing opaque depth with transparent depth writes off. Compare each glow to a view without glass. Only the covered portion should disappear.
+
+Lower a single light through the sheet. In [Firefly crossing](https://dlcksghl159.github.io/realism-lab/fireflies/) one disc has 26 samples above and 20 below. A single draw order must get at least 20 wrong. [Clip contributions](https://github.com/dlcksghl159/realism-lab/tree/main/studies/fireflies/) behind and in front of the glass at each sample. Test a camera that leaves the span and check both missing and excess light.
+
 ## Fine detail slips over the surface
 
 A tuft on a shoulder, a loose thread on a cuff or a fleck of paint on a moving panel needs a stable address. Pick a known triangle on the rest mesh and keep the same three vertex IDs and barycentric weights. Repeating a nearest-point search can switch to a different face, UV island or sleeve during a fold.
