@@ -105,14 +105,34 @@ def summarize(results):
     return '\n'.join(rows) + '\n'
 
 
+def extra(tasks):
+    expected = {
+        c: {'starter', 'reference'} | {r['item'] for r in tasks if r['case'] == c}
+        for c in CASES
+    }
+    covered = defaultdict(set)
+    seen = defaultdict(set)
+    for r in data('extra/replay'):
+        c, k, i = r['case'], r['check'], r['source']
+        assert c in CASES and i in expected[c] and i not in seen[c, k]
+        assert r['pass'] == str(int(i != 'starter'))
+        covered[c].add(k)
+        seen[c, k].add(i)
+    for c in CASES:
+        assert len(covered[c]) == 2
+        assert all(seen[c, k] == expected[c] for k in covered[c])
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--run', action='store_true', help='Re-evaluate the reviewed modules on Node 22')
     p.add_argument('--write', action='store_true', help='Create pairs.tsv if absent')
     args = p.parse_args()
     tasks = recorded()
+    extra(tasks)
     if args.run:
         subprocess.run(['node', 'evaluate.mjs', '--solutions'], cwd=DIR, check=True)
+        subprocess.run(['node', 'extra/replay.mjs'], cwd=DIR, check=True)
     rows = summarize(grade(tasks))
     path = DIR / 'pairs.tsv'
     if args.write:

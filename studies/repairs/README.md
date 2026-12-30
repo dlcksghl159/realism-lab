@@ -58,4 +58,6 @@ A `1` is a pass. A group passes only if every named check in that group passes. 
 
 ## What changes now?
 
-By the [decision rule](plan.md#decision), keep these small programs as regression cases. First, search for [a counterexample](challenge.md) to the claim that all solutions satisfy their projects. Separately, build harder original tasks. Preserve the developer’s design but remove the answer from the ticket. Show the failure in a working scene. Include a similar-looking scene where changing the code would be a mistake.
+The [new checks](extra/) also failed on every starter and passed on all 36 submissions. That gives us a useful boundary. A second author can choose harder inputs and still test the same well-specified operations. After seeing those results and the code, we also proposed an explicitly exploratory [near-contact test](extra/contact-plan.md). It cannot change the comparison above.
+
+By the [decision rule](plan.md#decision), keep these small programs as regression cases. The [counterexample search](challenge.md) is separate. Build harder original tasks. Preserve the developer’s design but remove the answer from the ticket. Show the failure in a working scene. Include a similar-looking scene where changing the code would be a mistake.
