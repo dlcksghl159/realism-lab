@@ -77,7 +77,7 @@
 ## 镜头与构图
 
 - <a id="check-clarity"></a>**[目标从视野中消失](../../skills/realism-lab/references/clarity.md)**<br>
-  打开 HUD 接近目标。找出前景物体刚开始遮住目标的那一帧。
+  打开 HUD 接近目标。找出前景物体刚开始遮住目标的那一帧。在最窄的屏幕上，做决定前必须看到什么？扩大视野后，哪个小细节仍须清晰可辨？
 
 - <a id="check-camera"></a>**[相机穿墙](../../skills/realism-lab/references/camera.md)**<br>
   从两个方向通过狭窄转角。检查近裁剪面，以及遮挡解除后相机回到原位的路径。

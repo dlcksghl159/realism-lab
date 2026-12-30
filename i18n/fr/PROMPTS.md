@@ -566,7 +566,7 @@ Compte les virages manqués et montre où une
 diagonale volontaire est déformée pour la première fois.
 ```
 
-[Voir la démo](https://dlcksghl159.github.io/realism-lab/look/) · [Guide de diagnostic](GUIDE.md#guide-interface) · [Parcourir en ligne](https://dlcksghl159.github.io/realism-lab/prompts/fr.html#deadzone)
+[Voir la démo](https://dlcksghl159.github.io/realism-lab/look/#fine/42) · [Guide de diagnostic](GUIDE.md#check-look) · [Parcourir en ligne](https://dlcksghl159.github.io/realism-lab/prompts/fr.html#deadzone)
 
 <a id="q-aimzoom"></a>
 

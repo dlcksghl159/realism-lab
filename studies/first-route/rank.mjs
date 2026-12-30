@@ -1,9 +1,9 @@
 /** Input is a JSON array on stdin. Print neutral titles and tests as well as the keys. */
-import { data } from '../../skills/realism-lab/scripts/start.mjs'
+import { historical as data } from './snapshot.mjs'
 import { index, catalogue } from '../../skills/realism-lab/scripts/find.mjs'
 import { readFileSync } from 'node:fs'
 const input = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, ''))
-// Match the deployed prompt index in web/guide/app.js.
+// Match the prompt index at the original freeze, before the reader changed.
 const fold = (s) =>
   s
     .normalize('NFKD')

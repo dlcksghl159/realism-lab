@@ -1986,7 +1986,7 @@ x,y
     stop();
     rebuild();
   }
-  function sample(key) {
+  function sample(key, at) {
     const val = example(key);
     zoom = key === "circle" || key === "drift" ? 3 : 1;
     $("loupe").setAttribute("aria-pressed", String(zoom === 3));
@@ -1995,7 +1995,7 @@ x,y
       val,
       "Sample · " + $("sample").selectedOptions[0].textContent,
       key,
-      Math.floor((val.length - 1) * (key === "spiral" ? 0.926 : key === "circle" ? 0.119 : 0.5))
+      at ?? Math.floor((val.length - 1) * (key === "spiral" ? 0.926 : key === "circle" ? 0.119 : 0.5))
     );
   }
   function playback(now) {
@@ -2284,7 +2284,15 @@ x,y
     a.remove();
     setTimeout(() => URL.revokeObjectURL(file), 5e3);
   });
-  sample("spiral");
+  var requested = /^#fine\/(0|[1-9]\d{0,2})$/.exec(location.hash);
+  if (requested && Number(requested[1]) < 360) {
+    $("power").value = 100;
+    prefs.power = 1;
+    method = "axes";
+    sample("circle", Number(requested[1]));
+  } else {
+    sample("spiral");
+  }
   update();
   var observer = new ResizeObserver(() => {
     curve($("curve"), prefs, method);

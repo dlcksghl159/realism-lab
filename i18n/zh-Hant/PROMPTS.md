@@ -499,7 +499,7 @@ $realism-lab 測量搖桿靜止時的飄移。
 統計漏掉的轉向，標記刻意斜推時方向最先偏離的位置。
 ```
 
-[開啟示範](https://dlcksghl159.github.io/realism-lab/look/) · [依現象排查](GUIDE.md#guide-interface) · [在網頁中瀏覽](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hant.html#deadzone)
+[開啟示範](https://dlcksghl159.github.io/realism-lab/look/#fine/42) · [依現象排查](GUIDE.md#check-look) · [在網頁中瀏覽](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hant.html#deadzone)
 
 <a id="q-aimzoom"></a>
 

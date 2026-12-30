@@ -552,7 +552,7 @@ Cuenta los giros perdidos y muestra dónde
 cambia por primera vez una diagonal intencionada.
 ```
 
-[Abrir demo](https://dlcksghl159.github.io/realism-lab/look/) · [Guía de diagnóstico](GUIDE.md#guide-interface) · [Explorar en la web](https://dlcksghl159.github.io/realism-lab/prompts/es.html#deadzone)
+[Abrir demo](https://dlcksghl159.github.io/realism-lab/look/#fine/42) · [Guía de diagnóstico](GUIDE.md#check-look) · [Explorar en la web](https://dlcksghl159.github.io/realism-lab/prompts/es.html#deadzone)
 
 <a id="q-aimzoom"></a>
 

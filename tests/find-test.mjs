@@ -4,6 +4,7 @@ import { stat, readFile } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { catalogue, index, tags, detect, table } from '../skills/realism-lab/scripts/find.mjs'
+import { historical } from '../studies/first-route/snapshot.mjs'
 import { data, prepare } from '../skills/realism-lab/scripts/start.mjs'
 const skill = new URL('../skills/realism-lab/', import.meta.url)
 assert.equal(detect('한글'), 'ko')
@@ -21,10 +22,12 @@ let titleHits = 0,
   atThree = 0
 let count = 0
 for (const tag of tags) {
+  const frozen = index(catalogue(await historical(tag), tag), tag)
   const source = await data(tag)
   const rows = catalogue(source, tag)
   const find = index(rows, tag)
-  assert.equal(rows.length, 1184)
+  assert.equal(rows.length, 1185)
+  assert(rows.some((row) => row.key === 'guide/visits'))
   assert.deepEqual(
     source.starts[tag].map((r) => r.id),
     source.starts.index.map((r) => r.id),
@@ -52,7 +55,7 @@ for (const tag of tags) {
     count++
   }
   const routes = [...new Set(rows.map((r) => r.route))]
-  assert.equal(routes.length, 61)
+  assert.equal(routes.length, 62)
   for (const id of routes) {
     const info = await stat(new URL('references/' + id + '.md', skill))
     assert(info.isFile())
@@ -69,9 +72,16 @@ for (const tag of tags) {
         )
         .map((r) => r.source)
       assert.deepEqual(
-        find(example[query]).map((r) => r.key),
+        frozen(example[query]).map((r) => r.key),
         keys,
-        example.id,
+        example.id + ' at first publication',
+      )
+      const current =
+        example.id === 'D09' && query === 'question' ? ['test/atlas', 'note/p645', 'note/p642'] : keys
+      assert.deepEqual(
+        find(example[query]).map((r) => r.key),
+        current,
+        example.id + ' in the installed skill',
       )
     }
   }

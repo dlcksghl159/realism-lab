@@ -77,7 +77,7 @@ Cada enlace en negrita abre una guía técnica en inglés. Al final de cada secc
 ## Cámara y encuadre
 
 - <a id="check-clarity"></a>**[Se pierde de vista el objetivo](../../skills/realism-lab/references/clarity.md)**<br>
-  Acércate con el HUD visible. Marca el primer fotograma en que un elemento del primer plano tapa el objetivo.
+  Acércate con el HUD visible. Marca el primer fotograma en que un elemento del primer plano tapa el objetivo. En la pantalla más estrecha, ¿qué se debe ver antes de actuar? ¿Qué detalle pequeño debe seguir siendo legible al ampliar el campo de visión?
 
 - <a id="check-camera"></a>**[La cámara atraviesa una pared](../../skills/realism-lab/references/camera.md)**<br>
   Gira en una esquina estrecha en ambos sentidos. Examina el plano de recorte cercano y el regreso de la cámara al desaparecer el obstáculo.

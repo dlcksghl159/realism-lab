@@ -561,7 +561,7 @@ Zähle verpasste Richtungswechsel und zeige,
 wo eine gewollte Diagonale erstmals abweicht.
 ```
 
-[Demo öffnen](https://dlcksghl159.github.io/realism-lab/look/) · [Probleme gezielt prüfen](GUIDE.md#guide-interface) · [Im Web ansehen](https://dlcksghl159.github.io/realism-lab/prompts/de.html#deadzone)
+[Demo öffnen](https://dlcksghl159.github.io/realism-lab/look/#fine/42) · [Probleme gezielt prüfen](GUIDE.md#check-look) · [Im Web ansehen](https://dlcksghl159.github.io/realism-lab/prompts/de.html#deadzone)
 
 <a id="q-aimzoom"></a>
 

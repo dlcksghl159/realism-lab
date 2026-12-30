@@ -198,6 +198,7 @@ CONTENTS = (
     "scripts/normal_field.py",
     "scripts/find.mjs",
     "scripts/start.mjs",
+    "scripts/reader.mjs",
     "scripts/notes.py",
     "scripts/pan.mjs",
     "scripts/planes.mjs",

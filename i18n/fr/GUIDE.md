@@ -77,7 +77,7 @@ Les liens en gras ouvrent les guides techniques en anglais. Chaque section se te
 ## Caméra et cadrage
 
 - <a id="check-clarity"></a>**[On perd la cible de vue](../../skills/realism-lab/references/clarity.md)**<br>
-  Approchez avec le HUD affiché. Notez la première image où un élément au premier plan masque la cible.
+  Approchez avec le HUD affiché. Notez la première image où un élément au premier plan masque la cible. Sur l’écran le plus étroit, que doit-on voir avant de s’engager ? Quel petit détail doit rester lisible si on élargit le champ de vision ?
 
 - <a id="check-camera"></a>**[La caméra traverse un mur](../../skills/realism-lab/references/camera.md)**<br>
   Prenez un virage serré dans les deux sens. Inspectez le plan de coupe proche et le retour de la caméra quand la vue se dégage.

@@ -551,7 +551,7 @@ Conte as curvas perdidas e mostre onde
 uma diagonal intencional começa a mudar.
 ```
 
-[Ver demo](https://dlcksghl159.github.io/realism-lab/look/) · [Guia de diagnóstico](GUIDE.md#guide-interface) · [Explorar na web](https://dlcksghl159.github.io/realism-lab/prompts/pt-BR.html#deadzone)
+[Ver demo](https://dlcksghl159.github.io/realism-lab/look/#fine/42) · [Guia de diagnóstico](GUIDE.md#check-look) · [Explorar na web](https://dlcksghl159.github.io/realism-lab/prompts/pt-BR.html#deadzone)
 
 <a id="q-aimzoom"></a>
 

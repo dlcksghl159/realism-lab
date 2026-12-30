@@ -531,7 +531,7 @@ $realism-lab 스틱을 놓았을 때 얼마나 쏠리는지 재 줘.
 놓친 방향 전환 횟수와 의도한 대각선이 처음 틀어지는 지점을 보여 줘.
 ```
 
-[데모 열기](https://dlcksghl159.github.io/realism-lab/look/) · [증상별 점검 안내서](GUIDE.md#guide-interface) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#deadzone)
+[데모 열기](https://dlcksghl159.github.io/realism-lab/look/#fine/42) · [증상별 점검 안내서](GUIDE.md#check-look) · [웹에서 찾아보기](https://dlcksghl159.github.io/realism-lab/prompts/ko.html#deadzone)
 
 <a id="q-aimzoom"></a>
 

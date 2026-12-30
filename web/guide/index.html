@@ -129,6 +129,28 @@
           <h1 id="title" tabindex="-1"></h1>
           <div class="page">
             <figure>
+              <section id="fine" aria-labelledby="reach" hidden>
+                <div class="fineHead"><b id="reach"></b><output id="bearing" for="direction"></output></div>
+                <div class="dials">
+                  <div>
+                    <canvas id="roundWheel" aria-hidden="true" width="512" height="512"></canvas>
+                    <b id="radial"></b>
+                    <output id="firstReading" for="direction"></output>
+                  </div>
+                  <div>
+                    <canvas id="splitWheel" aria-hidden="true" width="512" height="512"></canvas>
+                    <b id="axes"></b>
+                    <output id="secondReading" for="direction"></output>
+                  </div>
+                </div>
+                <input id="direction" type="range" min="0" max="359" value="42" step="1" aria-describedby="note" />
+                <div class="steps">
+                  <button data-turn="0">0°</button>
+                  <button data-turn="42">42°</button>
+                  <button data-turn="45">45°</button>
+                  <button data-turn="90">90°</button>
+                </div>
+              </section>
               <div id="plate">
                 <img id="second" alt="" /><img id="first" alt="" />
                 <span class="tag a" aria-hidden="true">A</span
@@ -143,7 +165,7 @@
                   aria-describedby="note"
                 />
               </div>
-              <div class="description">
+              <div class="description" id="exampleBar">
                 <div id="photo"><small id="example"></small><b id="name"></b></div>
                 <div id="switch" role="group">
                   <button id="a">A</button><button id="both"><i data-icon="split"></i></button
@@ -190,6 +212,8 @@
           <footer>
             <h2 id="suggest"></h2>
             <div id="related"></div>
+            <h2 id="also" hidden></h2>
+            <div id="moreTests" hidden></div>
           </footer>
         </article>
       </main>

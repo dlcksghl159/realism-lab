@@ -493,7 +493,7 @@ $realism-lab 测量摇杆静止时的漂移。
 统计漏掉的转向，标出有意斜推时方向最先偏离的位置。
 ```
 
-[打开演示](https://dlcksghl159.github.io/realism-lab/look/) · [按现象排查](GUIDE.md#guide-interface) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#deadzone)
+[打开演示](https://dlcksghl159.github.io/realism-lab/look/#fine/42) · [按现象排查](GUIDE.md#check-look) · [在网页中浏览](https://dlcksghl159.github.io/realism-lab/prompts/zh-Hans.html#deadzone)
 
 <a id="q-aimzoom"></a>
 

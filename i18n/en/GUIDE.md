@@ -22,7 +22,7 @@ Each bold link opens an English technical guide. The examples after each group a
 
 ## Choose a moment
 
-- <a id="check-polish"></a>**[The scene feels unfinished](../../skills/realism-lab/references/polish.md)**<br>
+- <a id="check-polish"></a>**[Where players lose track of the action](../../skills/realism-lab/references/polish.md)**<br>
   Follow one action from the first cue to the result. Mark the first point where the player could lose track.
 
 - <a id="check-direction"></a>**[Two styles both look good](../../skills/realism-lab/references/direction.md)**<br>
@@ -77,7 +77,7 @@ Each bold link opens an English technical guide. The examples after each group a
 ## Camera and framing
 
 - <a id="check-clarity"></a>**[The target disappears](../../skills/realism-lab/references/clarity.md)**<br>
-  View the approach with the HUD on. Mark the first frame a foreground shape covers the target.
+  View the approach with the HUD on. Mark the first frame a foreground shape covers the target. On the narrowest display, what must be visible before committing and which small detail must survive a wider view?
 
 - <a id="check-camera"></a>**[The camera goes through a wall](../../skills/realism-lab/references/camera.md)**<br>
   Follow a tight corner in both directions. Inspect the near plane and the camera’s return after the obstruction clears.

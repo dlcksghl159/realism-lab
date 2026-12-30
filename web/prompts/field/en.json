@@ -21,7 +21,7 @@
     "verify": "Decide whether to keep the change"
   },
   "checks": {
-    "polish": ["The scene feels unfinished", "Follow one action from the first cue to the result. Mark the first point where the player could lose track."],
+    "polish": ["Where players lose track of the action", "Follow one action from the first cue to the result. Mark the first point where the player could lose track."],
     "direction": ["Two styles both look good", "Keep the same shot and HUD. Move at play speed and compare which detail draws the eye first."],
     "genres": ["Genre conventions", "List the information needed before the next decision. Hide one familiar indicator and see which clue disappears."],
     "build": ["Scale and layout", "Block in a door, a step and the character at game scale. Walk the route before finishing the surfaces."],
@@ -35,7 +35,7 @@
     "layers": ["Feathers or hair vanish", "Hide the backing surface for one shot. Check whether it covers the tips or fills a real hole."],
     "geometry": ["The silhouette pops", "Match two detail levels at their switch distance. Compare outer edges and one contact point in screen pixels."],
     "temporal": ["Foliage sparkles", "Pan slowly and stop. Replay without frame history to separate a moving shimmer from a trail that lingers."],
-    "clarity": ["The target disappears", "View the approach with the HUD on. Mark the first frame a foreground shape covers the target."],
+    "clarity": ["The target disappears", "View the approach with the HUD on. Mark the first frame a foreground shape covers the target. On the narrowest display, what must be visible before committing and which small detail must survive a wider view?"],
     "camera": ["The camera goes through a wall", "Follow a tight corner in both directions. Inspect the near plane and the camera’s return after the obstruction clears."],
     "optics": ["Focus falls behind the subject", "Freeze the subject and compare sharpness at the nearer eye and the background before changing blur strength."],
     "look": ["Zoom changes aim", "Replay the same stick motion at two fields of view. Compare both the turn angle and the distance across the display."],

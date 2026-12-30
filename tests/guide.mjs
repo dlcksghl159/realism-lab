@@ -3,8 +3,10 @@ import assert from 'node:assert/strict'
 import { readFile, stat } from 'node:fs/promises'
 import { engine, openBrowser } from './engines.mjs'
 import { file, edition, languages } from '../web/prompts/guide.mjs'
+import { actions, exercises } from '../web/guide/exercises.mjs'
 import { fieldGuide, guides } from '../web/prompts/field.mjs'
 
+const checkCount = guides.length + Object.keys(exercises).length
 const origin = process.env.LAB_URL || 'http://127.0.0.1:4178/'
 const web = new URL('guide/', origin).href
 const local = file('skills/realism-lab/scripts/guide.html').href
@@ -56,6 +58,8 @@ async function entries() {
       '$realism-lab ' + step,
       id,
     ])
+    for (const [id, [s, step]] of Object.entries(await actions(lang)))
+      expected.push([id, s, '$realism-lab ' + step, exercises[id]])
     for (const { id, label, command } of source.issues)
       expected.push([id, label, command, routes[id].startsWith('check-') ? routes[id].slice(6) : null])
     await tag(p, lang)
@@ -81,14 +85,14 @@ async function entries() {
       }
       return info
     }, lang)
-    assert.equal(out.length, guides.length + source.issues.length)
+    assert.equal(out.length, checkCount + source.issues.length)
     for (let i = 0; i < out.length; i++) assert.deepEqual(out[i], expected[i], lang + '/' + i)
   }
   await p.waitForFunction(() => location.hash === '#fr/q-parry')
   await p.close()
   console.log(
     engine,
-    guides.length * tags.length,
+    checkCount * tags.length,
     'first checks and 810 prompts match the sources, copy payloads and technical routes',
   )
 }
@@ -225,7 +229,7 @@ async function editing() {
 async function keyboard() {
   const p = await open(local, 'ko/camera')
   const search = p.locator('#search')
-  assert.equal(await p.locator('#checks small').textContent(), String(guides.length))
+  assert.equal(await p.locator('#checks small').textContent(), String(checkCount))
   assert.equal(await p.locator('.entry[data-id=scouting]').count(), 1)
   await p.keyboard.press('/')
   assert.ok(await search.evaluate((el) => el === document.activeElement))
@@ -234,13 +238,13 @@ async function keyboard() {
     el.value = '카메라'
     el.dispatchEvent(new InputEvent('input', { bubbles: true, isComposing: true }))
   })
-  assert.equal(await p.locator('.entry').count(), guides.length)
+  assert.equal(await p.locator('.entry').count(), checkCount)
   await search.evaluate((el) =>
     el.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true })),
   )
   const matches = () => p.locator('.entry[data-id=camera]').count()
   assert.equal(await matches(), 1)
-  assert.ok((await p.locator('.entry').count()) < guides.length)
+  assert.ok((await p.locator('.entry').count()) < checkCount)
   for (const term of ['ㅋㅁㄹ', 'camera wall', '16']) {
     await search.fill(term)
     assert.equal(await matches(), 1)
@@ -255,7 +259,7 @@ async function keyboard() {
   assert.equal(await p.locator('.entry').count(), 0)
   assert.ok(await p.locator('#prev').isDisabled())
   await search.press('Escape')
-  assert.equal(await p.locator('.entry').count(), guides.length)
+  assert.equal(await p.locator('.entry').count(), checkCount)
   await search.fill('metal plastic')
   await search.press('ArrowDown')
   await p.keyboard.press('Enter')

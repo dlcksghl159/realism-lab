@@ -656,13 +656,13 @@ h2 {
   font-size: 1.03rem;
   letter-spacing: -0.015em;
 }
-#related {
+:is(#related, #moreTests) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 clamp(14px, 3vw, 55px);
   margin-top: 7px;
 }
-#related button {
+:is(#related, #moreTests) button {
   border-bottom: 1px solid var(--line);
   border-radius: 0;
   padding: 13px 0;
@@ -846,7 +846,7 @@ dialog::backdrop {
   .editor {
     padding: 10px 18px 18px;
   }
-  #related {
+  :is(#related, #moreTests) {
     grid-template-columns: 1fr;
   }
   article {
@@ -1004,6 +1004,139 @@ dialog {
 }
 .dialogtop {
   line-height: 1.25;
+}
+
+#fine {
+  min-width: 0;
+  padding: clamp(12px, 1.4vw, 22px);
+  color: #f5f8eb;
+  background: radial-gradient(ellipse at 28% -35%, #365a4e 0, transparent 75%), #102f2a;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.fineHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid #d4fadb42;
+  padding: 0 3px 12px;
+}
+#bearing {
+  min-width: 4.5ch;
+  text-align: right;
+  font: 650 1.28rem var(--mono);
+  color: #fff2c9;
+}
+.dials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 10px 0 0;
+  text-align: center;
+  line-height: 1.3;
+}
+.dials canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 7px;
+  max-width: 260px;
+}
+.dials > div {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  gap: 0;
+}
+.dials b {
+  font-weight: 500;
+  color: #d0ded5;
+}
+.dials output {
+  font-size: 1.27rem;
+  font-weight: 660;
+  display: block;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.dials output {
+  display: grid;
+  align-items: start;
+}
+.dials output:after {
+  content: attr(data-longest);
+  visibility: hidden;
+  grid-area: 1/1;
+}
+.dials output span {
+  grid-area: 1/1;
+}
+#firstReading {
+  color: #a8edca;
+}
+#secondReading {
+  color: #ffc18b;
+}
+#direction {
+  margin: 1px 0 0;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  accent-color: #bcf1ce;
+  cursor: ew-resize;
+}
+#direction:focus-visible,
+#fine button:focus-visible {
+  outline-color: #fff9db;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 0;
+}
+.steps button {
+  border: 1px solid #a8cbba77;
+  min-width: 0;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.steps button[aria-pressed='true'] {
+  background: #e3f3cb;
+  color: #152f2b;
+}
+@media (hover: hover) {
+  .steps button[aria-pressed='false']:hover {
+    background: #ffffff21;
+  }
+}
+@container (max-width:18rem) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dials output {
+    font-size: 1rem;
+  }
+  .dials {
+    gap: 6px;
+  }
+  .dials b {
+    font-size: 0.94rem;
+  }
+}
+@container (max-width:10.5rem) {
+  .dials {
+    grid-template-columns: 1fr;
+  }
+  .dials canvas {
+    max-width: 130px;
+  }
+}
+#also {
+  margin-top: 26px;
 }
 
 @media (forced-colors: active) {

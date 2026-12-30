@@ -4,6 +4,9 @@ import assert from 'node:assert/strict'
 import { readFile, writeFile, stat, mkdir } from 'node:fs/promises'
 import { file, read, edition, languages } from './prompts/guide.mjs'
 import { fieldGuide, chapters, guides } from './prompts/field.mjs'
+import { actions, exercises } from './guide/exercises.mjs'
+import { prepareList } from '../skills/realism-lab/scripts/reader.mjs'
+import { fineData } from './guide/fine.mjs'
 const check = process.argv.includes('--check')
 const get = async (p) => (await read(p)).replaceAll('\r\n', '\n')
 const json = async (k) => JSON.parse(await get('web/guide/' + k + '.json'))
@@ -75,15 +78,30 @@ for (const [tag, { name, short }] of Object.entries(languages)) {
     sections,
     checks,
     items,
+    exercises: await actions(tag),
     ui,
     checksLabel,
     ...details,
   }
 }
-const payload = JSON.stringify({ groups, map, routes, editions })
+for (const dest of Object.values(exercises)) assert(Object.hasOwn(map, dest))
+const data = { groups, map, routes, exercises, editions, order: 'stable', fine: fineData() }
+for (const lang of Object.keys(editions)) {
+  for (const kind of ['prompt', 'check']) {
+    const { rows, search } = prepareList(data, lang, kind, data.order)
+    assert.equal(rows.length, kind === 'prompt' ? 90 : 95)
+    assert.equal(new Set(rows.map((r) => r.title)).size, rows.length)
+    for (const r of rows) assert.equal(search(r.title)[0]?.id, r.id, lang + ' ' + r.title)
+  }
+}
+const payload = JSON.stringify(data)
 assert.doesNotMatch(payload, /<\/script/i)
 const template = await get('web/guide/index.html')
-const app = await get('web/guide/app.js')
+const fineScript = await get('web/guide/dial.js')
+const app = (await get('web/guide/app.js'))
+  .replace('/* search */', () => String(prepareList))
+  .replace('/* fine */', () => fineScript)
+
 const css = await get('web/guide/app.css')
 const ids = [...template.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])
 assert.equal(new Set(ids).size, ids.length)
@@ -94,7 +112,7 @@ const license =
   'Built by web/build-guide.mjs. Text, prompts and images © Realism Lab contributors, CC BY 4.0.\nhttps://creativecommons.org/licenses/by/4.0/\nhttps://github.com/dlcksghl159/realism-lab/blob/main/ATTRIBUTION.md\n' +
   (await get('LICENSE')).trim()
 const html = template
-  .replace('<!-- checks -->', String(guides.length))
+  .replace('<!-- checks -->', String(guides.length + Object.keys(exercises).length))
   .replace('<html lang="en">', (s) => s + '\n<!-- ' + license + '\n-->')
   .replace('/* css */', () => css)
   .replace('/* code */', () => app)

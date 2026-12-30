@@ -22,7 +22,7 @@ Cada link em negrito leva a um guia técnico em inglês. No fim de cada seção 
 
 ## Escolha do momento
 
-- <a id="check-polish"></a>**[A cena parece inacabada](../../skills/realism-lab/references/polish.md)**<br>
+- <a id="check-polish"></a>**[Quando fica difícil acompanhar a ação](../../skills/realism-lab/references/polish.md)**<br>
   Acompanhe uma ação desde o primeiro sinal até o resultado. Marque o primeiro instante em que alguém poderia perder o fio da ação.
 
 - <a id="check-direction"></a>**[Dois estilos funcionam bem](../../skills/realism-lab/references/direction.md)**<br>
@@ -77,7 +77,7 @@ Cada link em negrito leva a um guia técnico em inglês. No fim de cada seção 
 ## Câmera e enquadramento
 
 - <a id="check-clarity"></a>**[O alvo some de vista](../../skills/realism-lab/references/clarity.md)**<br>
-  Aproxime-se com o HUD visível. Marque o primeiro quadro em que algo no primeiro plano encobre o alvo.
+  Aproxime-se com o HUD visível. Marque o primeiro quadro em que algo no primeiro plano encobre o alvo. Na tela mais estreita, o que precisa aparecer antes da decisão? Que detalhe pequeno deve continuar legível ao ampliar o campo de visão?
 
 - <a id="check-camera"></a>**[A câmera atravessa a parede](../../skills/realism-lab/references/camera.md)**<br>
   Vire uma esquina apertada nos dois sentidos. Verifique o plano de corte próximo e a volta da câmera depois de passar pelo obstáculo.

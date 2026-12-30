@@ -531,7 +531,7 @@ zone using the same trace in my game.
 Count missed turns and show where an intentional diagonal first changes.
 ```
 
-[Open demo](https://dlcksghl159.github.io/realism-lab/look/) · [Field guide](GUIDE.md#guide-interface) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#deadzone)
+[Open demo](https://dlcksghl159.github.io/realism-lab/look/#fine/42) · [Field guide](GUIDE.md#check-look) · [Browse on the web](https://dlcksghl159.github.io/realism-lab/prompts/#deadzone)
 
 <a id="q-aimzoom"></a>
 

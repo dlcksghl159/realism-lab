@@ -77,7 +77,7 @@
 ## 鏡頭與構圖
 
 - <a id="check-clarity"></a>**[目標從視野中消失](../../skills/realism-lab/references/clarity.md)**<br>
-  開著 HUD 接近目標。找出前景物件剛開始遮住目標的影格。
+  開著 HUD 接近目標。找出前景物件剛開始遮住目標的影格。在最窄的螢幕上，做決定前必須看見什麼？擴大視野後，哪個小細節仍要清晰可辨？
 
 - <a id="check-camera"></a>**[攝影機穿牆](../../skills/realism-lab/references/camera.md)**<br>
   從兩個方向通過狹窄的轉角。檢查近裁切面，以及障礙物不再遮擋後攝影機回到原位的路徑。

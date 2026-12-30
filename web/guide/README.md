@@ -10,12 +10,20 @@ Open **A** and **B**, then drag the divider. Follow the edge of the shell. Try t
 
 ## Use a scene from your game
 
-1. Pick the visible problem in **Checks**. There are 62 short checks grouped into nine chapters. The two images are an example for the whole chapter. Use the game's actual pixels and controls to decide whether the advice applies.
+1. Pick the visible problem in **Checks**. The first 62 entries lead into nine chapters. The next 33 offer short tests you can run, such as [switching between movement and aim on one stick](https://dlcksghl159.github.io/realism-lab/guide/#en/t-stick). The two images are an example for the whole chapter. Use the game's actual pixels and controls to decide whether the advice applies.
 2. Change the text under **First check**. Describe a particular place, input and device. Add the rule or visual detail that must survive the change. Copy the prompt to an agent with the skill installed. The copy includes `$realism-lab`.
 3. Try **Prompts** for 90 longer examples. Each has a stable number in every language. Change languages on [number 26](https://dlcksghl159.github.io/realism-lab/guide/#en/q-camera). The problem stays the same. Each language keeps its own edits while this tab is open.
 4. The arrow at the top of the editor can restore the original text. Press it again to recover the edit. Copy anything you need before closing or reloading. The address stores only the language and entry.
 
 Use `/` to search the open list. Type a number, an English term or words in the current language. In Korean try `ㅋㅁㄹ`. Press ↓ to reach a result, Enter to open it, or Escape to clear. On a narrow screen the menu at the top opens the contents. Tab to the divider and use the arrow keys for fine adjustments.
+
+From the skill directory, `node scripts/start.mjs --guide --edition en "two controllers"` prints up to three results with the same local links. For the other tab use `--prompts`. The broader index is available by leaving both switches out. The [comparison plan](../../studies/find-it/plan.md) separates finding known titles from investigating a new symptom.
+
+## Try the same stick at two angles
+
+Open [Small diagonals vanish](https://dlcksghl159.github.io/realism-lab/guide/#en/q-deadzone). Use the angle slider or the arrow keys. At **42°** the per-axis result points horizontally. At **45°** it vanishes. At **0°** both methods agree. The triangle marks the input. The bright dot is the output and the faint trail traces the entire turn. Both plots enlarge the same output range. The sample uses screen coordinates with positive Y down.
+
+**Compare fine aim** opens the same sample and bearing in [Stick Check](https://dlcksghl159.github.io/realism-lab/look/#fine/42). At 45°, each component of a quarter push is about 0.177. Each falls inside the 0.18 threshold. The length of the whole vector still exceeds 0.18. Try a real trace before deciding which treatment belongs in your game. [Data and assumptions](../../studies/look/README.md#where-the-diagonal-went)
 
 ## What each comparison shows
 
@@ -43,6 +51,6 @@ The website uses the same HTML bytes. On the site, the technical links go to the
 - The [image list](plates.json) names both original pictures and the study for each chapter. To change an image, review the source license and run `node web/guide/plates.mjs` with FFmpeg and FFprobe. The published images are 800 px wide and use the full composition. Avoid UI screenshots that contain private data.
 - With the locked Node dependencies, run `npm run build:prompts` to refresh the web, GitHub and installed copies. Start `npm run serve` and run `npm run test:guide` in another terminal. The [checks](../../tests/guide.mjs) exercise the browser and the local file. Repeat with `LAB_ENGINE=firefox` and `LAB_ENGINE=webkit`.
 - After changing the interface, run `node web/guide/previews.mjs` to record the linked page in each language. The screenshots use the installed file, Chromium and FFmpeg. Check each caption against the two views.
-- The automated runs compare 549 short instructions and 810 prompt payloads with the source catalogs. Each desktop engine checks 405 combinations of viewport, language and text scale, plus keyboard and emulated touch. The clipboard is simulated. The tests cannot establish comfort on a physical device or quality of translation.
+- The automated runs compare 855 short instructions and 810 prompt payloads with the source catalogs. Each desktop engine checks 405 combinations of viewport, language and text scale, plus keyboard and emulated touch. The [search checks](../../tests/guide-search.mjs) cover titles, linked angles and 108 additional layouts per engine. The clipboard is simulated. The tests cannot establish comfort on a physical device or quality of translation.
 
 [Realism Lab contributors](../../ATTRIBUTION.md) · [MIT code](../../LICENSE) · [CC BY 4.0 text and images](https://creativecommons.org/licenses/by/4.0/)

@@ -525,7 +525,7 @@ $realism-lab スティックを離したときのドリフトを測ってくだ�
 取りこぼした旋回を数え、狙った斜め方向が最初に変わる点を示してください。
 ```
 
-[デモを開く](https://dlcksghl159.github.io/realism-lab/look/) · [症状別チェックガイド](GUIDE.md#guide-interface) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#deadzone)
+[デモを開く](https://dlcksghl159.github.io/realism-lab/look/#fine/42) · [症状別チェックガイド](GUIDE.md#check-look) · [ウェブで探す](https://dlcksghl159.github.io/realism-lab/prompts/ja.html#deadzone)
 
 <a id="q-aimzoom"></a>
 

@@ -300,7 +300,7 @@ export const lessons = {
     'Does a full circle survive?',
     'Move the right stick just outside its idle range. Compare the direction at the device, the binding and the camera. A dead zone applied twice can silence a whole circle.',
     'Measure drift with the stick at rest. Compare a circular and a per-axis dead zone using the same trace in my game. Count missed turns and show where an intentional diagonal first changes.',
-    'look/',
+    'look/#fine/42',
     'Open Stick Check',
   ],
   aimzoom: [

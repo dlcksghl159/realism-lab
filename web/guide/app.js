@@ -1,8 +1,10 @@
 'use strict'
 ;(() => {
-  const { groups, map, routes, editions } = JSON.parse(document.getElementById('data').textContent)
+  /* search */
+  const book = JSON.parse(document.getElementById('data').textContent)
+  const { groups, map, routes, editions, exercises, fine } = book
   const chapters = Object.keys(groups),
-    guideIds = Object.keys(map),
+    guideIds = [...Object.keys(map), ...Object.keys(exercises)],
     prompts = Object.keys(routes)
   const $ = (id) => document.getElementById(id),
     find = (s) => document.querySelector(s)
@@ -54,13 +56,14 @@
     activeChapter,
     query = '',
     filtering = false,
+    lookup,
     items = [],
     visible = [],
     epoch = 0,
     notice = 0
   const token = () => language + '/' + (kind === 'prompt' ? 'q-' : '') + selected
-  const fields = (k) => (kind === 'prompt' ? words.items[k] : words.checks[k])
-  const section = (id, mode = kind) => (mode === 'prompt' ? routes[id][0] : map[id])
+  const fields = (k) => (kind === 'prompt' ? words.items[k] : words.checks[k] || words.exercises[k])
+  const section = (id, mode = kind) => (mode === 'prompt' ? routes[id][0] : map[exercises[id] || id])
   const edits = () => memory.get(token())
   const base = () => fields(selected)[1]
   const value = () => edits()?.text ?? base()
@@ -127,33 +130,12 @@
     $(id).onclick = () => compare(n)
   $('slider').oninput = () => compare(+$('slider').value)
 
-  const fold = (s) =>
-    s
-      .normalize('NFKD')
-      .replace(/\p{M}/gu, '')
-      .toLowerCase()
-      .replaceAll('ß', 'ss')
-      .replace(/[\s\-·.,_()/]+/g, '')
-  const consonants = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'
-  const first = (s) =>
-    Array.from(s)
-      .map((c) => {
-        const i = c.charCodeAt(0) - 0xac00
-        return i >= 0 && i < 11172 ? consonants[Math.floor(i / 588)] : c
-      })
-      .join('')
+  /* fine */
   function rebuild() {
     const prompt = kind === 'prompt'
-    const keys = prompt ? prompts : guideIds
-    items = keys.map((id, i) => {
-      const ch = section(id)
-      const terms = [id, ...fields(id), words.sections[ch], pad(i + 1)]
-      if (language !== 'en')
-        terms.push(...(prompt ? editions.en.items[id] : editions.en.checks[id]))
-      if (language === 'ko') terms.push(first(terms.join(' ')))
-      const hay = terms.map(fold)
-      return { id, ch, n: pad(i + 1), hay, title: fields(id)[0] }
-    })
+    const { rows, search } = prepareList(book, language, kind, book.order)
+    items = rows
+    lookup = search
     press('checks', !prompt)
     press('prompts', prompt)
   }
@@ -192,18 +174,17 @@
     count()
   }
   function list() {
-    const lookup = query.trim().split(/\s+/).filter(Boolean).map(fold)
-    visible = items.filter((row) => lookup.every((term) => row.hay.some((v) => v.includes(term))))
+    visible = lookup(query)
     $('clear').hidden = !query
     const nodes = document.createDocumentFragment()
     let old = null
     for (const row of visible) {
-      const tag = kind === 'prompt' ? words.items[row.id][3] : words.sections[row.ch]
+      const tag = row.extra ? words.actionGroup : row.topic
       if (old !== tag) {
         const title = element('h2')
         title.className = 'group'
         const idx = kind === 'prompt' ? Math.ceil(Number(row.n) / 6) : chapters.indexOf(row.ch) + 1
-        title.append(element('b', pad(idx)), element('span', tag))
+        title.append(element('b', row.extra ? '+' : pad(idx)), element('span', tag))
         nodes.append(title)
         old = tag
       }
@@ -265,11 +246,7 @@
     if (i < 0 || !['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return
     e.preventDefault()
     const t =
-      e.key === 'Home'
-        ? 0
-        : e.key === 'End'
-          ? visible.length - 1
-          : i + (e.key === 'ArrowUp' ? -1 : 1)
+      e.key === 'Home' ? 0 : e.key === 'End' ? visible.length - 1 : i + (e.key === 'ArrowUp' ? -1 : 1)
     if (t < 0) $('search').focus()
     else $('index').querySelectorAll('.entry')[t]?.focus()
   }
@@ -356,7 +333,7 @@
     const ch = section(selected)
     const onCheck = kind === 'check'
     const exactIds = onCheck
-      ? prompts.filter((id) => routes[id][1] === selected)
+      ? prompts.filter((id) => routes[id][1] === (exercises[selected] || selected))
       : routes[selected][1]
         ? [routes[selected][1]]
         : []
@@ -367,6 +344,28 @@
     const labels = onCheck ? words.items : words.checks
     text('suggest', exactIds.length ? (onCheck ? words.related : words.checksLabel) : words.chapter)
     const ids = exactIds.length ? exactIds : more
+    const baseId = onCheck ? exercises[selected] || selected : routes[selected][1]
+    const nextExercises = Object.keys(exercises).filter(
+      (k) => k !== selected && exercises[k] === baseId,
+    )
+    if (onCheck && exercises[selected]) nextExercises.unshift(baseId)
+    $('also').hidden = $('moreTests').hidden = !nextExercises.length
+    text('also', words.actionGroup)
+    $('moreTests').replaceChildren(
+      ...nextExercises.map((id) => {
+        const button = element('button')
+        button.dataset.id = id
+        button.append(
+          element('span', (words.exercises[id] || words.checks[id])[0]),
+          icon(element('i'), 'next'),
+        )
+        button.onclick = () => {
+          clear()
+          choose('check', id, true, language, false, true)
+        }
+        return button
+      }),
+    )
     $('related').replaceChildren(
       ...ids.map((id) => {
         const button = element('button')
@@ -401,7 +400,7 @@
     $('plate').setAttribute('role', 'group')
     $('plate').setAttribute('aria-label', words.preview + ' · ' + words.sections[ch])
     $('study').href = repo + group.note
-    const direct = kind === 'check' ? selected : routes[selected][1]
+    const direct = row.ref
     $('ref').hidden = !direct
     if (direct) $('ref').href = reader + direct + '.md'
     else $('ref').removeAttribute('href')
@@ -413,6 +412,7 @@
       const hash = file === 'hud' ? '#' + language : ''
       $('tool').href = (local ? file + '.html' : '../' + web + '/') + hash
     } else $('tool').removeAttribute('href')
+    fineView(kind === 'prompt' && selected === 'deadzone')
     editor()
     relatives()
     cue()
@@ -455,8 +455,8 @@
     display()
     find('main').scrollTop = 0
   }
-  function choose(mode, id, focus = false, tag = language, keepQuery = false) {
-    const reset = tag !== language || mode !== kind
+  function choose(mode, id, focus = false, tag = language, keepQuery = false, refresh = false) {
+    const reset = refresh || tag !== language || mode !== kind
     if (tag !== language) localized(tag)
     kind = mode
     selected = id

@@ -22,7 +22,7 @@ Die fett gesetzten Links öffnen technische Anleitungen auf Englisch. Am Ende je
 
 ## Einen Moment auswählen
 
-- <a id="check-polish"></a>**[Die Szene wirkt unfertig](../../skills/realism-lab/references/polish.md)**<br>
+- <a id="check-polish"></a>**[Wo der Überblick verloren geht](../../skills/realism-lab/references/polish.md)**<br>
   Verfolge eine Handlung vom ersten Hinweis bis zum Ergebnis. Markiere die erste Stelle, an der man den Überblick verlieren könnte.
 
 - <a id="check-direction"></a>**[Beide Stile überzeugen](../../skills/realism-lab/references/direction.md)**<br>
@@ -77,7 +77,7 @@ Die fett gesetzten Links öffnen technische Anleitungen auf Englisch. Am Ende je
 ## Kamera und Bildausschnitt
 
 - <a id="check-clarity"></a>**[Das Ziel verschwindet](../../skills/realism-lab/references/clarity.md)**<br>
-  Nähere dich mit sichtbarem HUD. Markiere das erste Bild, in dem ein Objekt im Vordergrund das Ziel verdeckt.
+  Nähere dich mit sichtbarem HUD. Markiere das erste Bild, in dem ein Objekt im Vordergrund das Ziel verdeckt. Was muss vor der Entscheidung auf dem schmalsten Bildschirm zu sehen sein? Welches kleine Detail muss auch bei größerem Sichtfeld erkennbar bleiben?
 
 - <a id="check-camera"></a>**[Die Kamera fährt durch die Wand](../../skills/realism-lab/references/camera.md)**<br>
   Gehe in beide Richtungen um eine enge Ecke. Prüfe die vordere Schnittebene und den Rückweg der Kamera, sobald die Sicht frei ist.

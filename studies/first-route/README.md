@@ -61,7 +61,7 @@ Check the action against the problem. The tool searches wording. It can match a 
 
 ## What changed
 
-The [reader](../../skills/realism-lab/scripts/start.mjs) uses the same local files as the skill. It reads 90 prompts, 61 guide summaries, 1,000 exercises and [33 additional tests](../../skills/realism-lab/references/starts/en.tsv) in each of nine editions. The new tests include a moving stair crossing, two players swapping pads, the width of a painted cell and a delayed tap. Some were written in direct response to the development set.
+At the [original freeze](https://github.com/dlcksghl159/realism-lab/tree/0306c39bf116f034b830458e8cd3d6217ce814c9) the reader used 90 prompts, 61 guide summaries, 1,000 exercises and [33 additional tests](../../skills/realism-lab/references/starts/en.tsv) in each of nine editions. The new tests include a moving stair crossing, two players swapping pads, the width of a painted cell and a delayed tap. Some were written in direct response to the development set.
 
 We added words a creator might use, a long-standing [approach to vocabulary mismatch](https://zhang.ist.psu.edu/teaching/504/readings/Furnas.pdf). We also limited it. An English *stick* can mean a branch and a *controller* can mean software. We no longer use either bare term to translate a Korean device name.
 
@@ -74,6 +74,8 @@ The [ranking code](../../skills/realism-lab/scripts/find.mjs) uses the following
 ## How much confidence to place in a result
 
 The [first plan](plan.md) and [judging rules](judging.md) separate development queries from new requests. In the [development runs](practice/runs.tsv), a new test took the first spot in 11 of 12 short searches. All nine editions found all 33 new titles at rank one when given the title itself. Neither result answers how often an unfamiliar request leads to a useful test.
+
+The [historical reader](snapshot.mjs) restores the [changed fields](baseline.json) and checks the original guide and all search records against their fingerprints. The current skill has since added a guide on play logs. When we reran the same 24 development searches, only D09's full sentence changed. The third result went from the pixel guide to p642. The original comparison tables remain unchanged.
 
 Run these checks from the repository root. The [items](practice/items.tsv) show the actual instructions. No network calls are needed.
 

@@ -198,7 +198,7 @@ function replace(points, name, kind = 'trace', index = 0) {
   stop()
   rebuild()
 }
-function sample(key) {
+function sample(key, at) {
   const val = example(key)
   zoom = key === 'circle' || key === 'drift' ? 3 : 1
   $('loupe').setAttribute('aria-pressed', String(zoom === 3))
@@ -207,7 +207,7 @@ function sample(key) {
     val,
     'Sample · ' + $('sample').selectedOptions[0].textContent,
     key,
-    Math.floor((val.length - 1) * (key === 'spiral' ? 0.926 : key === 'circle' ? 0.119 : 0.5)),
+    at ?? Math.floor((val.length - 1) * (key === 'spiral' ? 0.926 : key === 'circle' ? 0.119 : 0.5)),
   )
 }
 function playback(now) {
@@ -507,7 +507,17 @@ $('download').addEventListener('click', () => {
   a.remove()
   setTimeout(() => URL.revokeObjectURL(file), 5000)
 })
-sample('spiral')
+// A link from the small comparison opens just this sample and bearing.
+// Read it once so a hash change cannot replace a user's live trace.
+const requested = /^#fine\/(0|[1-9]\d{0,2})$/.exec(location.hash)
+if (requested && Number(requested[1]) < 360) {
+  $('power').value = 100
+  prefs.power = 1
+  method = 'axes'
+  sample('circle', Number(requested[1]))
+} else {
+  sample('spiral')
+}
 update()
 const observer = new ResizeObserver(() => {
   curve($('curve'), prefs, method)

@@ -55,7 +55,7 @@ const landing = {
   surface: 'surface',
   budget: 'geometry',
   skyline: 'geometry',
-  deadzone: 'guide-interface',
+  deadzone: 'look',
   aimzoom: 'look',
   delta: 'guide-camera',
   pinch: 'guide-camera',
