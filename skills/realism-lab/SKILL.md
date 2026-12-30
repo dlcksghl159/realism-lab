@@ -15,7 +15,7 @@ Inspect the project, version, target displays and devices, build instructions an
 - **Art direction or a new scene.** Define the mood, first read and next shift of attention. Try two [visual directions](references/direction.md) when the choice is open. Carry one through a moving view with the HUD on. Build from [scale, materials and light](references/build.md). For a new interaction make the creator's action [playable](references/play.md) with a way to retry. Use [genre conventions](references/genres.md) as context.
 - **A specific defect.** Reproduce it. Follow a command from device to visible, audible or tactile response. For an image defect, follow the asset through import, shading, lighting and display. Start with the [symptom index](references/diagnosis.md) if the cause is unclear.
 - **A reference or review.** Explain what gives one detail its effect, when it fails, what it costs and how to try it in this engine. Leave files alone for analysis-only requests. Use [prior findings](references/findings.md) as leads. Search [offline notes](references/field-notes.jsonl) with `python scripts/notes.py "hitstop"` from the skill directory. Read only relevant matches. Distinguish what was reviewed, what was tried and what remains a hypothesis.
-- **An open research question.** [Choose the next study](references/scouting.md). Compare unfamiliar leads with [existing tests](references/findings.md#choose-what-to-test). Seek a lead the first pass missed, a player or device it excluded and a case that could reverse the advice. Reuse existing work when it already answers the question.
+- **An open research question.** [Choose the next study](references/scouting.md). Compare unfamiliar leads with [existing tests](references/findings.md#choose-what-to-test). Seek a lead the first pass missed, a player or device it excluded and a case that could reverse the advice. Reuse existing work when it already answers the question. When several causes fit, [choose measurements that separate them](references/findings.md#pick-the-next-measurement).
 
 ## Pick the relevant guide
 
@@ -54,7 +54,7 @@ Follow only the links needed. Match the project's units, handedness, update orde
 
 ## Use local tools when they answer the question
 
-When someone wants to browse examples or draft a request, [open the field guide](scripts/guide.html) in a browser. It works offline in nine languages. Its images illustrate a chapter. Use captures from the project for a decision.
+When someone wants to browse examples or draft a request, [open the field guide](scripts/guide.html) in a browser. It works offline in nine languages. Its images illustrate a chapter. For motion, try [Wake](scripts/wake.html). Pause on a crest, turn the view and compare contact, cloth, tracking or a focus change in 2D and 3D. Use captures from the project for a decision.
 
 The [tool catalog](references/tools.md) lists optional scripts, dependencies and examples. Resolve paths from this skill directory, even when the game lives elsewhere. Use the project's environment and available captures. There is no setup, repository checkout or network requirement for the guides. Do not install globally, fetch assets or upload a project just to use this skill. If a tool is unavailable, use an engine view or a manual check and state its limits.
 

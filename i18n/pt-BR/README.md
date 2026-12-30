@@ -72,6 +72,14 @@ Mostre quando consigo ver o ponto de aterrissagem antes e depois. Teste também 
 
 [Controlar o entregador](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [Comparar quatro câmeras](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [Mais prompts](PROMPTS.md) · [Revisar uma cena](../../skills/realism-lab/references/polish.md)
 
+## Onde fica a linha d’água?
+
+[![Uma boia vermelha com uma flâmula listrada sobe na onda diante do farol.](../../docs/media/wake/dusk.webp)](https://dlcksghl159.github.io/realism-lab/wake/watch.html#pt-BR)
+
+[**Girar a câmera em 3D**](https://dlcksghl159.github.io/realism-lab/wake/#pt-BR&take=a&s=90&cross=60&t=3.335125&ink=1) · [Assistir ao vídeo de 32 s](https://dlcksghl159.github.io/realism-lab/wake/watch.html#pt-BR) · [Ver as medições](../../studies/wake/)
+
+Neste quadro, a boia desce 17,5 cm quando o cálculo inclui o deslocamento lateral da onda. O mar continua parado. Experimente os dois métodos no corte em 2D.
+
 ## A mesma ave em três etapas
 
 | [![Contorno do bico e das penas com material neutro](../../docs/media/reed/clay.webp)](../../docs/media/reed/clay.webp) | [![Penas coloridas e juncos em foco](../../docs/media/reed/color.webp)](../../docs/media/reed/color.webp) | [![Foco no olho mais próximo e fundo desfocado](../../docs/media/reed/lens.webp)](../../docs/media/reed/lens.webp) |

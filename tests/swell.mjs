@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { swell } from '../skills/realism-lab/scripts/swell.mjs'
+import { swell, chordBound, slopeEstimate } from '../skills/realism-lab/scripts/swell.mjs'
 import { followLine, followArc, steer } from '../skills/realism-lab/scripts/follow.mjs'
 
 function near(a, b, tol = 1e-10) {
@@ -137,3 +137,89 @@ for (const fail of [
 ])
   assert.throws(fail, RangeError)
 console.log('Steady runs at nine rates, diagonal acceleration, coasting, stop and reversal passed.')
+
+// Verify arbitrary oblique chords with a forward construction. Pick the
+// interior height first. Only the two endpoints require numerical inversion.
+let seed = 1138114
+const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32
+let tight = 0,
+  elevated = 0,
+  misses = 0
+const rows = 8192
+for (let r = 0; r < rows; r++) {
+  const count = 1 + (r % 5),
+    waves = []
+  const S = r % 7 === 0 ? 0.975 : random() * 0.93
+  const t = 10 * random(),
+    u = (random() - 0.5) * 4,
+    v = (random() - 0.5) * 4
+  let x = u,
+    z = v,
+    y = 0,
+    G = 0,
+    H = 0,
+    F = 0
+  for (let j = 0; j < count; j++) {
+    const angle = random() * tau,
+      dx = Math.cos(angle),
+      dz = Math.sin(angle)
+    const length = 0.32 + 4.5 * random(),
+      k = tau / length,
+      A = length * 0.051 * random()
+    const omega = 5 - 11 * random(),
+      phase = tau * random(),
+      s = ((random() < 0.5 ? 1 : -1) * S) / count
+    waves.push({ direction: [dx, dz], length, amplitude: A, steepness: s, omega, phase })
+    const q = k * (dx * u + dz * v) - omega * t + phase
+    x -= (s * dx * Math.sin(q)) / k
+    z -= (s * dz * Math.sin(q)) / k
+    y += A * Math.cos(q)
+    G += A * k
+    H += A * k * k
+    F += Math.abs(s) * k
+  }
+  const h = 10 ** (-4 + random() * 4.22)
+  const w = random() * tau,
+    dx = Math.cos(w),
+    dz = Math.sin(w)
+  const ratio = [0, 1, 0.5, random(), random()][r % 5]
+  const sea = swell(waves)
+  const opts = { tolerance: r % 2 ? 1e-4 : 1e-11, steps: 48 }
+  const sample = (f) => sea.at(x + f * h * dx, z + f * h * dz, t, opts)
+  const a = sample(-ratio),
+    b = sample(1 - ratio)
+  assert.ok(a.ok && b.ok, 'unsettled case ' + r)
+  const error = Math.abs(a.y * (1 - ratio) + b.y * ratio - y)
+  const bound = chordBound(sea, t, h, a, b)
+  assert.equal(bound, chordBound(sea, t, h, b, a))
+  const cost = Math.max(a.heightBound, b.heightBound)
+  const L = 1 / (1 - S)
+  const global = ((H + G * F * L) * L * L * h * h) / 8 + cost
+  const rough = slopeEstimate(a, b, h, dx, dz)
+  assert.equal(rough, slopeEstimate(b, a, h, -dx, -dz))
+  assert.ok(
+    bound >= cost && error <= bound + 3e-13 && bound <= global * (1 + 1e-10) + 1e-15,
+    JSON.stringify({ r, error, bound, global }),
+  )
+  if (rough + cost < error - 3e-13) misses++
+  if (error > bound - cost + 3e-13) elevated++
+  if (bound) tight = Math.max(tight, error / bound)
+}
+assert.ok(elevated > 0 && misses > 0 && tight > 0.9)
+const hump = swell([{ length: 0.02, amplitude: 0.02, steepness: 0 }])
+const left = hump.at(0, 0, 0),
+  right = hump.at(0.02, 0, 0)
+near(slopeEstimate(left, right, 0.02), 0)
+near(left.y - hump.at(0.01, 0, 0).y, 0.04)
+assert.ok(chordBound(hump, 0, 0.02, left, right) >= 0.04)
+assert.equal(chordBound(swell([]), 0, 1, fixed, fixed), 0)
+for (const fail of [
+  () => chordBound(hump, 0, 0, left, right),
+  () => chordBound(hump, NaN, 0.02, left, right),
+  () => chordBound(hump, 0, 0.02, { ...left, ok: false }, right),
+  () => slopeEstimate(left, right, 0.02, NaN, 1),
+  () => slopeEstimate(left, right, 0.02, 0.2, 0.2),
+  () => slopeEstimate(left, right, -1),
+])
+  assert.throws(fail, RangeError)
+console.log({ chords: rows, tight, elevated, misses })

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1f25">
+<title>Wake · Four small motion tests · Realism Lab</title>
+<meta name="description" content="Move one buoy through four motion tests. Switch between a 3D sea and a 2D section, compare two methods on the same frame and try the math in your own game.">
+<meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/media/wake/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f222a'/%3E%3Cpath d='M6 26L15 4l11 13-12-4L6 26ZM4 27q7-9 13-5t12-1q-3 8-10 5T4 27' fill='%23ffb458'/%3E%3C/svg%3E">
+<style>/* layout */</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="glyphs" aria-hidden="true"><defs>
+<symbol id="i-water" viewBox="0 0 24 24"><path d="M2 9q2 2.5 5 0t5 0 5 0 5 0M2 14q2 2.5 5 0t5 0 5 0 5 0M2 19q2 2.5 5 0t5 0 5 0 5 0"/></symbol>
+<symbol id="i-cloth" viewBox="0 0 24 24"><path d="M5 21V4m0 1c4-6 10 4 16-1l-4 5 4 4c-5 5-11-5-16 1"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><rect x="2" y="6.5" width="14" height="12" rx="2.2"/><path d="m16 10 6-3v11l-6-3z"/></symbol>
+<symbol id="i-marker" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3.2"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M9 9a3.2 2.9 0 1 1 5.4 2.1c-1.1.8-2.4 1.2-2.4 2.9m0 2.6v.2"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+<symbol id="i-guide" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5m-9-9v5m0 8v5"/><circle cx="12" cy="12" r="6.8"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h6m4 0h8"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="18" r="2"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M5 5v5h5M5 10a7.6 7.6 0 1 1 .4 6"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M16 8c3.5.6 6 2 6 4s-3.1 4-10 4-10-1.9-10-4c0-2 2.3-3.4 6-4M13 13l-3 3 3 3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5L19 12 7 19.5Z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14" stroke-width="4"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14m13 0L8 12l10-7Z" fill="currentColor"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M6 5l10 7-10 7Z" fill="currentColor"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-2-4 1.4-1.4a4.6 4.6 0 0 1 6.5 6.5L17 14a4.6 4.6 0 0 1-5.7.65M12 18l-1.4 1.4a4.6 4.6 0 0 1-6.5-6.5L7 10a4.6 4.6 0 0 1 5.7-.65"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><path d="M9 4h6l1.5 3H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.5Z"/><circle cx="12" cy="13" r="3.75"/></symbol>
+<symbol id="i-peak" viewBox="0 0 24 24"><path d="m2 18 6-9 3 4 5-9 6 14z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="m6 18 12-12M7 6h11v11"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="m2 12 4-1 2-5 4 12 4-8 2 2h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+</defs></svg>
+<header>
+<a id="home" class="brand" href="https://dlcksghl159.github.io/realism-lab/" target="_blank" rel="noopener" data-label="homepage">
+<svg aria-hidden="true" viewBox="0 0 44 44" fill="currentColor"><path d="M7 32L19 3l17 19-17-6Zm-4 4q9-12 20-7 10 5 18-3-4 13-18 9Q12 31 3 36Z"/></svg>
+<span>Wake</span>
+<span class="publisher" data-t="lab"></span>
+</a>
+<nav data-label="choose"><button type="button" data-mode="water" aria-pressed="true"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-water"/></svg><span data-t="water"></span></button>
+<button type="button" data-mode="cloth" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-cloth"/></svg><span data-t="cloth"></span></button>
+<button type="button" data-mode="camera" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-camera"/></svg><span data-t="camera"></span></button>
+<button type="button" data-mode="marker" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-marker"/></svg><span data-t="marker"></span></button></nav>
+<div class="utility">
+<div class="selection"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg><span id="lang-title" aria-hidden="true"></span><span id="short-lang" aria-hidden="true"></span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg><select id="lang" data-label="language"></select></div>
+<button id="help" type="button" data-label="tips"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-help"/></svg></button>
+</div>
+</header>
+<main>
+<section id="movie" data-label="surface">
+<div id="stage" tabindex="0" data-label="surface" aria-describedby="operate">
+<canvas id="scene" aria-hidden="true"></canvas><canvas id="plane" aria-hidden="true" hidden></canvas><canvas id="ink" aria-hidden="true"></canvas>
+<div id="top">
+<div class="split"><button id="v3" data-label="three">3D</button><button id="v2" data-label="two">2D</button></div>
+<div class="right">
+<button id="guide" class="tool" data-label="guide"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-guide"/></svg><span data-t="guide"></span></button>
+<button id="settings" type="button" data-label="adjust"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-settings"/></svg></button>
+<button id="expand" type="button" data-label="expand"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-expand"/></svg></button>
+</div>
+</div>
+<div id="toolbox">
+<div id="flip" class="split" role="group" data-label="take"><button id="short-a">A</button><button id="short-b">B</button></div>
+<div id="hint"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-move"/></svg><span id="drag-tip"></span></div>
+<button id="recenter" type="button" data-label="resetView"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-rotate"/></svg></button>
+</div>
+</div>
+<div id="transport">
+<button id="play" data-label="play"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+<button id="prev" type="button" data-label="back"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-prev"/></svg></button><button id="next" type="button" data-label="ahead"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
+<span class="time"><span id="second">0.28</span><span class="end"> / 8 s</span></span>
+<input id="seek" type="range" min="0" max="8" step="0.001" value="0.28" data-label="scrub">
+<div class="selection rate"><span id="multiplier" aria-hidden="true">1×</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg><select id="speed" data-label="speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></div>
+<button id="save" type="button" data-label="download"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-photo"/></svg></button><button id="share" type="button" data-label="copy"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-link"/></svg></button>
+</div>
+</section>
+<aside>
+<div class="log">
+<div class="copy">
+<div id="index"><span id="number">01</span><span class="bar"></span><span id="category"></span>
+<button id="clear" data-label="reset"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-rotate"/></svg></button>
+</div>
+<h1 id="heading"></h1>
+<p id="intro"></p>
+</div>
+<div class="experiment">
+<div class="line"><strong id="error-name"></strong>
+<div class="period" role="group" data-label="readout"><button id="now" data-t="now"></button><button id="rms" data-t="rms"></button></div></div>
+<div id="takes" role="group" data-label="take">
+<button id="use-a" class="compare a" type="button" aria-pressed="false"><span class="letter">A</span><strong id="a-label"></strong><span class="measure" id="a-score"></span><span class="picked"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></button>
+<button id="use-b" class="compare b" type="button" aria-pressed="true"><span class="letter">B</span><strong id="b-label"></strong><span class="measure" id="b-score"></span><span class="picked"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></button>
+</div>
+<div class="trace" role="img" aria-describedby="graph-summary" data-label="plot">
+<svg viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 7H360M0 32H360M0 57H360M90 0V60M180 0V60M270 0V60" class="lines"></path>
+<path id="trace-a"></path><path id="trace-b"></path><circle id="summit" fill="var(--rust)" r="0"></circle>
+</svg>
+<div id="hairline"></div>
+<span class="sr" id="graph-summary"></span>
+</div>
+<div class="axis"><span data-t="loop"></span><button id="peak"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-peak"/></svg><span data-t="jump"></span><b id="max"></b></button></div>
+</div>
+<div class="parameters">
+<label id="slider-label" for="variable"><span id="parameter"></span><output id="value" for="variable"></output></label>
+<input id="variable" type="range" min="0" max="90" step="1" value="65">
+<label id="toggle"><input type="checkbox" id="cross"><span data-t="cross"></span></label>
+<div id="targets" hidden>
+<div><button data-pick="0"><b>1</b><span data-t="left"></span></button><button data-pick="1"><b>2</b><span data-t="lamp"></span></button><button data-pick="2"><b>3</b><span data-t="right"></span></button></div>
+<button id="replay" data-t="restorePath"></button>
+</div>
+</div>
+<div class="links">
+<button id="method"><span data-t="more"></span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
+<button id="project"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-link"/></svg><span data-t="project"></span></button>
+</div>
+</div>
+</aside>
+</main>
+<div id="notice" role="status" aria-live="polite"></div>
+<dialog id="detail" aria-labelledby="detail-title">
+<div class="paper">
+<div class="line"><h2 id="detail-title"></h2><button id="dismiss" type="button" data-label="close" autofocus><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+<div id="directions" hidden>
+<p id="summary"></p>
+<h3 data-t="look"></h3><p id="legend"></p>
+<h3 data-t="keys"></h3><p data-t="actions"></p><p id="operate" data-t="inputs"></p>
+<p id="ease" data-t="reduced"></p>
+<a id="watch" href="https://dlcksghl159.github.io/realism-lab/wake/watch.html" target="_blank" rel="noopener"><span data-t="movie"></span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+<a href="https://github.com/dlcksghl159/realism-lab/tree/main/web/wake" target="_blank" rel="noopener"><span data-t="source"></span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+</div>
+<div id="how" hidden>
+<h3 data-t="theory"></h3><p id="explain"></p>
+<h3 data-t="math"></h3><p id="calculation"></p><p id="sample-note"></p>
+<h3 data-t="caveat"></h3><p id="boundary"></p><p id="record" data-t="pathInfo"></p>
+<a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/wake" target="_blank" rel="noopener"><span data-t="evidence"></span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+</div>
+<div id="performance" hidden>
+<div id="zoom"><button id="out" type="button" data-label="zoomOut"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-minus"/></svg></button><button id="in" type="button" data-label="zoomIn"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg></button><button id="reset-camera" data-t="resetView"></button></div>
+<fieldset><legend data-t="detail"></legend>
+<label><input type="radio" name="quality" value="auto" checked><span data-t="auto"></span></label><label><input type="radio" name="quality" value="full"><span data-t="full"></span></label><label><input type="radio" name="quality" value="lite"><span data-t="lite"></span></label><label><input type="radio" name="quality" value="minimal"><span data-t="minimal"></span></label>
+</fieldset>
+<label id="export"><input type="checkbox" id="save-lines"><span data-t="saveLines"></span></label>
+<p id="fail" data-t="missing"></p>
+<p id="automatic" data-t="low"></p>
+<button id="retry" data-t="retry"></button>
+</div>
+<div id="manual" hidden><textarea id="result" data-label="fallback" readonly rows="7"></textarea></div>
+</div>
+</dialog>
+<script>/* program */</script>
+</body>
+</html>

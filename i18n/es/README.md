@@ -72,6 +72,14 @@ Muéstrame cuándo se ve el aterrizaje antes y después. Prueba también un camb
 
 [Controlar al mensajero](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [Comparar cuatro cámaras](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [Más peticiones](PROMPTS.md) · [Revisar una escena](../../skills/realism-lab/references/polish.md)
 
+## ¿Dónde está la línea de flotación?
+
+[![Una boya roja con un banderín de rayas se eleva sobre una ola frente al faro.](../../docs/media/wake/dusk.webp)](https://dlcksghl159.github.io/realism-lab/wake/watch.html#es)
+
+[**Gira la cámara en 3D**](https://dlcksghl159.github.io/realism-lab/wake/#es&take=a&s=90&cross=60&t=3.335125&ink=1) · [Ver el vídeo de 32 s](https://dlcksghl159.github.io/realism-lab/wake/watch.html#es) · [Ver las mediciones](../../studies/wake/)
+
+En este fotograma, la boya baja 17,5 cm al tener en cuenta el desplazamiento lateral de la ola. El mar sigue en pausa. Prueba los dos métodos en el corte en 2D.
+
 ## Una misma ave en tres etapas
 
 | [![Silueta del pico y las plumas con material neutro](../../docs/media/reed/clay.webp)](../../docs/media/reed/clay.webp) | [![Plumas a color y juncos enfocados](../../docs/media/reed/color.webp)](../../docs/media/reed/color.webp) | [![Ojo cercano nítido sobre un fondo desenfocado](../../docs/media/reed/lens.webp)](../../docs/media/reed/lens.webp) |

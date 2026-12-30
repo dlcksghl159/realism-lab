@@ -72,6 +72,14 @@ Show me the landing before and after, then test a sudden reversal.
 
 Take over [the courier’s run](https://dlcksghl159.github.io/realism-lab/pixel/?watch), compare [four camera rules](https://dlcksghl159.github.io/realism-lab/pixel/#study) or pick one of [90 starting prompts](i18n/en/PROMPTS.md). For an existing game, describe the failure in your own words and include the shortest way to reproduce it.
 
+## Where is the waterline?
+
+[![A red buoy and its striped pennant rise on a wave beneath a lighthouse.](docs/media/wake/dusk.webp)](https://dlcksghl159.github.io/realism-lab/wake/watch.html#en)
+
+[**Orbit in 3D**](https://dlcksghl159.github.io/realism-lab/wake/#en&take=a&s=90&cross=60&t=3.335125&ink=1) · [Watch 32 seconds](https://dlcksghl159.github.io/realism-lab/wake/watch.html#en) · [See the measurements](studies/wake/)
+
+At the marked instant the buoy drops 17.5 cm when we account for the sideways motion of the wave. The sea stays still. Switch to the 2D section and try both methods.
+
 ## One bird, three passes
 
 | [![Clay study of the bird and individual feather shapes](docs/media/reed/clay.webp)](docs/media/reed/clay.webp) | [![Colored feathers and sharp reeds](docs/media/reed/color.webp)](docs/media/reed/color.webp) | [![Crisp eye with a softly defocused background](docs/media/reed/lens.webp)](docs/media/reed/lens.webp) |

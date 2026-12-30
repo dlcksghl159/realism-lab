@@ -1,0 +1,9 @@
+series	start	end	smaller	same	larger	max_increase_mm	s	angle	sample	offset_cm
+shared	pilot15	pilot64	1819	0	485	1.18593060	72	37	26	34
+shared	strip15	strip64	2219	0	85	0.03125057	0	60	75	0
+shared	pilot15	strip15	1394	864	46	0.45402644	90	60	94	-34
+shared	pilot64	strip64	1438	864	2	0.01904179	90	60	0	-34
+swift	pilot15	pilot64	1829	0	475	1.17721030	72	37	26	34
+swift	strip15	strip64	2204	0	100	0.05916266	90	82	92	34
+swift	pilot15	strip15	1390	864	50	0.45422359	90	60	94	-34
+swift	pilot64	strip64	1436	864	4	0.02820484	65	60	80	-34

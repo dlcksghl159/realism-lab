@@ -150,3 +150,79 @@ export function swell(rows, gravity = 9.81) {
   }
   return Object.freeze({ waves, compression, slope, label, at })
 }
+
+// Upper bound in exact arithmetic for the height missed by linear
+// interpolation on one horizontal chord of a swell() surface. Inputs are
+// solutions sea.at(...), queried at the same time and on the same line.
+// h is the distance in the XZ plane between the requested points, in metres.
+export function chordBound(sea, time, h, a, b) {
+  if (!a?.ok || !b?.ok || !(h > 0 && Number.isFinite(h) && Number.isFinite(time)))
+    throw new RangeError('Use two converged samples, one time and a positive span')
+  // The norm of the inverse horizontal Jacobian is globally at most L.
+  const S = sea.compression,
+    L = 1 / (1 - S)
+  let inv = L,
+    curvature = 0
+  const phases = sea.waves.map(({ dx, dz, k, omega, amplitude, steepness, phase }) => {
+    const at = (q) => k * (dx * q.u + dz * q.v) - omega * time + phase
+    const x = at(a),
+      y = at(b),
+      c = Math.cos(x),
+      d = Math.cos(y)
+    return {
+      dx,
+      dz,
+      k,
+      amplitude,
+      r: Math.abs(steepness),
+      high: steepness >= 0 ? Math.max(c, d) : Math.max(-c, -d),
+      absCos: Math.max(Math.abs(c), Math.abs(d)),
+      absSin: Math.max(Math.abs(Math.sin(x)), Math.abs(Math.sin(y))),
+    }
+  })
+  // From the nearer endpoint, bound horizontal travel in label space.
+  // Bound sine and cosine on that interval by their 1-Lipschitz property.
+  // The next round uses the improved bound on the inverse Jacobian.
+  for (let step = 0; step < 3; step++) {
+    const distance = (inv * h) / 2 + L * Math.max(a.residual, b.residual)
+    let xx = 1,
+      xz = 0,
+      zz = 1,
+      G = 0,
+      H = 0,
+      F = 0
+    for (const { dx, dz, k, r, amplitude, high, absCos, absSin } of phases) {
+      const drift = k * distance
+      const contraction = r * Math.min(1, high + drift)
+      xx -= contraction * dx * dx
+      xz -= contraction * dx * dz
+      zz -= contraction * dz * dz
+      const sn = Math.min(1, absSin + drift)
+      G += amplitude * k * sn
+      H += amplitude * k * k * Math.min(1, absCos + drift)
+      F += r * k * sn
+    }
+    const floor = (xx + zz - Math.hypot(xx - zz, 2 * xz)) / 2
+    inv = Math.min(inv, 1 / Math.max(1 - S, floor))
+    curvature = (H + G * F * inv) * inv * inv
+  }
+  const bound = (curvature * h * h) / 8 + Math.max(a.heightBound, b.heightBound)
+  if (!Number.isFinite(bound)) throw new RangeError('Rescale the scene or reduce steepness')
+  return bound
+}
+
+// Endpoint estimate only. A crest can fit entirely between the two samples.
+// Use for display decisions, with a separate measurement on your scene.
+export function slopeEstimate(a, b, h, dx = 1, dz = 0) {
+  if (
+    !a?.ok ||
+    !b?.ok ||
+    !(h > 0 && Number.isFinite(h)) ||
+    Math.abs(Math.hypot(dx, dz) - 1) > 1e-8 ||
+    ![dx, dz].every(Number.isFinite)
+  )
+    throw new RangeError('Use two converged samples, a positive span and a unit direction')
+  const slope = (q) => q.gradient[0] * dx + q.gradient[1] * dz
+  const chord = (b.y - a.y) / h
+  return (Math.max(Math.abs(slope(a) - chord), Math.abs(slope(b) - chord)) * h) / 4
+}

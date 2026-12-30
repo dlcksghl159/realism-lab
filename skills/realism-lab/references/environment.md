@@ -77,3 +77,14 @@ if (water.ok) {
 Reject a failed inverse or keep a verified fallback. Use local coordinates, one shared time and a sum of absolute steepnesses below one. Validate against the rendered triangles too. If the solver slows down far from the origin, translate the same test into a local frame and preserve the wave phase. [Compare four runtimes](https://github.com/dlcksghl159/realism-lab/blob/main/studies/ripples/inverse.md#translate-the-same-test).
 
 For small grid ripples, a centered wave step with two neighbors in each axis needs margin below `Σ (c dt / dxᵢ)² = 1`, with speed `c` and spacings `dxᵢ`. Hold the step fixed and alternate complete buffers. A stable ratio on a side-view line can explode on a sheet. Check a checkerboard, the speed of a short crest and the mean level after a splash beside a wall. [Recurrence and boundaries](https://github.com/dlcksghl159/realism-lab/blob/main/studies/ripples/tank.md).
+
+## Read the line that was drawn
+
+Freeze a crest in [Wake](../scripts/wake.html). Compare the two height queries. Then keep the better query and rotate the view. A change in the gap at a **fixed world point** can come from a distance filter on the water mesh. Inspect the three vertices under that point and interpolate their actual displaced heights. In a side view inspect the two ends of the visible line. Sample both sides of the hull as well as its center. A [denser mesh](https://github.com/dlcksghl159/realism-lab/tree/main/studies/wake/contact/) can preserve a camera-dependent error.
+
+For a straight span in the XZ plane take the two converged results `a` and `b` from `sea.at` at one time. Use horizontal distance `h` in meters and a unit direction `dx, dz` from the first request to the second. The [same module](../scripts/swell.mjs) offers two different checks.
+
+- `slopeEstimate(a, b, h, dx, dz)` is a cheap signal to bisect a line for display. Equal endpoint heights and slopes can hide an entire wave. Inspect extra points inside the spans you keep.
+- `chordBound(sea, time, h, a, b)` bounds height error along this segment for this wave model in exact arithmetic. Include endpoint uncertainty. Subdivide until below your budget or report the unresolved span at the depth limit. Check finite precision and the interior of 3D triangles separately.
+
+Split first where the player can see contact. Keep the same independent test points as density changes. In a [width sweep](https://github.com/dlcksghl159/realism-lab/blob/main/studies/wake/strip.md), 302 px passed and 303 px failed when the allowed number of splits changed. Include the sizes around each transition. Weigh remaining error in world units and in final pixels against the cost of the extra vertices.

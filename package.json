@@ -69,6 +69,8 @@
     "test:actors": "node tests/exposure.mjs && node studies/watch/notice.mjs && node studies/watch/notice.mjs --edges && node tests/track.mjs && python -S studies/watch/memory.py && python -S studies/watch/ports.py",
     "build:stick": "node web/build-stick.mjs",
     "test:stick": "node web/build-stick.mjs --check && node tests/stick-data.mjs && node tests/stick.mjs",
+    "build:wake": "node web/build-wake.mjs",
+    "test:wake": "node web/build-wake.mjs --check && node tests/swell.mjs && node tests/segment.mjs && node tests/wake.mjs && node tests/wake-watch.mjs",
     "build:reed": "node web/build-reed.mjs",
     "test:reed": "node web/build-reed.mjs --check && node tests/reed.mjs && node tests/reed-input.mjs && node tests/reed-storage.mjs && node tests/reed-sound.mjs && node tests/reed-bench.mjs && node tests/reed-layout.mjs",
     "build:hud": "node web/build-hud.mjs",

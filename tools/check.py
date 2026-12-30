@@ -23,6 +23,8 @@ CHECKS = (
     "studies/horizon/edges/check.py",
     "studies/horizon/attention/check.py",
     "studies/horizon/icons/check.py",
+    "studies/panels/check.py",
+    "studies/wake/check.py",
     "studies/points/check.py",
     "studies/reacquire/check.py",
     "studies/choice-of-test/check.py",

@@ -171,6 +171,15 @@ async function checkBook(p, tag) {
   const q = (s) => p.locator(s)
   const play = local ? 'reed/index' + end + '.html' : 'reed/'
   assert.equal(await q('html').getAttribute('lang'), tag)
+  assert.deepEqual(
+    await q('.wake-callout a').evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
+    [
+      'wake/watch.html#' + tag,
+      'wake/#' + tag + '&take=a&s=90&cross=60&t=3.335125&ink=1',
+      'wake/watch.html#' + tag,
+    ],
+  )
+  assert.equal(await q('.wake-callout img').getAttribute('src'), 'media/wake/dusk.webp')
   assert.equal(
     await q('.reed-callout a[href^="cover/"]').getAttribute('href'),
     'cover/#' + tag + '/200/eye',

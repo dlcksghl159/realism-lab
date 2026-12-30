@@ -167,6 +167,8 @@ Use `followLine` in [follow.mjs](../scripts/follow.mjs) for the update above. Wi
 
 Feed each segment in order. A straight connection across a wall slide or turnaround cuts the corner. Reseed both samples on a cut. For a long constant run at speed `v`, expect a steady gap `v H / ln(2)` before limits. Log the actor and camera at the **same display time**. Disable lead and pixel rounding first. [Compare two rates, a hill and a reversal](https://github.com/dlcksghl159/realism-lab/tree/main/studies/tracking/).
 
+Choose the measure before picking a follow method. At 2 s and 24 Hz in [Wake](../scripts/wake.html), following the segment reproduces the authored delay more closely. The endpoint method puts the buoy nearer the horizontal middle in the side view. Switch to the perspective view and [the framing choice reverses](https://github.com/dlcksghl159/realism-lab/tree/main/studies/wake/follow/). Keep three readings separate. Record the error against the desired camera path, the subject-to-camera distance and the projected margins for the subject and next hazard. Check a turn within one update as well as an uninterrupted straight run.
+
 ## Check an anchor outside the rig
 
 An aiming ring can sit perfectly on a tracked pen while the pen misses the desk. If the eye and tip share a bad transform, their relative projection can cancel the mistake.

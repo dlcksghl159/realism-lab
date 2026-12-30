@@ -72,6 +72,14 @@ Zeig mir, wann der Landeplatz vorher und nachher sichtbar ist. Prüfe auch einen
 
 [Die Zustellung übernehmen](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [Vier Kameraregeln vergleichen](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [Weitere Prompts](PROMPTS.md) · [Eine Szene prüfen](../../skills/realism-lab/references/polish.md)
 
+## Wo liegt die Wasserlinie?
+
+[![Vor dem Leuchtturm hebt eine Welle eine rote Boje mit gestreiftem Wimpel an.](../../docs/media/wake/dusk.webp)](https://dlcksghl159.github.io/realism-lab/wake/watch.html#de)
+
+[**Kamera in 3D drehen**](https://dlcksghl159.github.io/realism-lab/wake/#de&take=a&s=90&cross=60&t=3.335125&ink=1) · [32 Sekunden ansehen](https://dlcksghl159.github.io/realism-lab/wake/watch.html#de) · [Messungen ansehen](../../studies/wake/)
+
+Berücksichtigt man die seitliche Bewegung der Welle, sinkt die Boje in diesem Bild um 17,5 cm. Das Meer bleibt dabei stehen. Vergleiche beide Verfahren im 2D-Querschnitt.
+
 ## Ein Eisvogel in drei Schritten
 
 | [![Schnabel und Federn in neutralem Material](../../docs/media/reed/clay.webp)](../../docs/media/reed/clay.webp) | [![Farbige Federn und scharfes Schilf](../../docs/media/reed/color.webp)](../../docs/media/reed/color.webp) | [![Scharfes Auge vor unscharfem Hintergrund](../../docs/media/reed/lens.webp)](../../docs/media/reed/lens.webp) |

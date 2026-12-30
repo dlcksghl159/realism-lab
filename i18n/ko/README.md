@@ -72,6 +72,14 @@ $realism-lab 빠르게 방향을 틀면 다음 지붕이 안 보여. 점프 규�
 
 [직접 달려 보기](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [카메라 4종 비교](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [다른 예시 고르기](PROMPTS.md) · [한 장면을 검토하는 법](../../skills/realism-lab/references/polish.md)
 
+## 부표가 허공에 뜨는 이유
+
+[![등대 앞 파도 위에 줄무늬 깃발을 단 빨간 부표가 떠 있어요.](../../docs/media/wake/dusk.webp)](https://dlcksghl159.github.io/realism-lab/wake/watch.html#ko)
+
+[**3D로 둘러보기**](https://dlcksghl159.github.io/realism-lab/wake/#ko&take=a&s=90&cross=60&t=3.335125&ink=1) · [32초 영상 보기](https://dlcksghl159.github.io/realism-lab/wake/watch.html#ko) · [측정 과정 보기](../../studies/wake/)
+
+파도가 옆으로 움직인 거리까지 계산하면 이 장면에서 부표가 17.5cm 내려갑니다. 파도는 멈춘 그대로예요. 2D 단면을 열어 두 방법을 비교해 보세요.
+
 ## 물총새 한 마리, 세 가지 렌더링
 
 | [![색을 빼고 본 부리와 깃털의 윤곽](../../docs/media/reed/clay.webp)](../../docs/media/reed/clay.webp) | [![색과 빛이 들어간 깃털과 뒤쪽 갈대](../../docs/media/reed/color.webp)](../../docs/media/reed/color.webp) | [![가까운 쪽 눈에 초점을 맞추고 흐려진 배경](../../docs/media/reed/lens.webp)](../../docs/media/reed/lens.webp) |

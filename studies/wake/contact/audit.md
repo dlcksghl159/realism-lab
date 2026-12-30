@@ -1,0 +1,12 @@
+# What can the captured errors tell us?
+
+The [contact plan](../contact.md) predates collection. This audit follows collection. We have already seen the maxima, the change at the smaller 2D buffer and the numerical agreement of three browser records. We will use the original cuts. We will keep the per-probe readings, including zeros and results outside the player controls.
+
+## Questions fixed for the audit
+
+1. **Did we measure the same geometry?** Use the current renderer arrays, the probe’s actual selection function and the instrumented shader source. Check every queried triangle against the indexed grid and the bounds of the near strip. Record all array dimensions, indexing and maximum label extents. Compare the center separately from ±34 cm. Keep the two crossing directions absent from the UI visible in the results.
+2. **Did the negative control change anything?** At a fixed time and world point compare the two captured heights. Report the absolute camera-induced change directly. Do not subtract absolute errors. The cameras also differ in direction. Model distance and orbit separately with projection parameters fixed. Identify which input waves reach the fade interval. Include a single-wave control.
+3. **Can we reproduce the geometry independently?** Reconstruct the wave in double precision. Use a contracting inverse and slice the triangular surface at world Z = 0. Test the original diagonal, both densities and the two recorded camera poses. Separate geometric approximation from the effect of changing a wave. Compare with the stored readings, keeping any disagreement. A model of the formulas cannot reproduce a driver’s arithmetic exactly.
+4. **What would we change first?** Count points above the planned targets under either camera. Also compare the two grids against the same 1 mm cut. Look for a point where the denser grid moves farther from the desired answer or the repair makes a single miss worse. Keep the direction of such comparisons clear. Check the old two-pixel cutaway only at the original buffer size.
+
+The runtime records contain absolute distances and extrema at sampled landmarks. They do not preserve per-vertex positions, triangle IDs, signed displacements, vendor strings or final images. Any reconstructed signed quantity or separate camera intervention belongs to the mathematical check. The recorded GPU and CPU rows alone decide the original targets.

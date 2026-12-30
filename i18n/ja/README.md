@@ -72,6 +72,14 @@ $realism-lab 急に方向を変えると、次の屋根が画面から消えま�
 
 [配達員を操作する](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [カメラ 4 種を比較](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [ほかの依頼例](PROMPTS.md) · [ひとつの場面を見直す手順](../../skills/realism-lab/references/polish.md)
 
+## 水面はどこにある？
+
+[![灯台の手前で、縞模様の旗をつけた赤いブイが波に乗っている。](../../docs/media/wake/dusk.webp)](https://dlcksghl159.github.io/realism-lab/wake/watch.html#ja)
+
+[**3D で回り込む**](https://dlcksghl159.github.io/realism-lab/wake/#ja&take=a&s=90&cross=60&t=3.335125&ink=1) · [32 秒の映像を見る](https://dlcksghl159.github.io/realism-lab/wake/watch.html#ja) · [測定結果を見る](../../studies/wake/)
+
+波が横に動く分も計算に入れると、この場面ではブイが 17.5 cm 下がります。波を止めたまま、2D の断面で両方の方法を試してみてください。
+
 ## 同じカワセミを 3 段階で描く
 
 | [![単色でくちばしと羽の輪郭を確認](../../docs/media/reed/clay.webp)](../../docs/media/reed/clay.webp) | [![色と光を戻した羽と背景の葦](../../docs/media/reed/color.webp)](../../docs/media/reed/color.webp) | [![手前の目にピントを合わせ、背景をぼかした画面](../../docs/media/reed/lens.webp)](../../docs/media/reed/lens.webp) |

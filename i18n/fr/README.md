@@ -72,6 +72,14 @@ Montre à quel moment je vois la zone d’atterrissage avant et après. Vérifie
 
 [Prendre le relais du coursier](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [Comparer quatre caméras](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [Autres requêtes](PROMPTS.md) · [Examiner une scène](../../skills/realism-lab/references/polish.md)
 
+## Où passe la ligne de flottaison ?
+
+[![Devant le phare, une vague soulève une bouée rouge surmontée d’un fanion rayé.](../../docs/media/wake/dusk.webp)](https://dlcksghl159.github.io/realism-lab/wake/watch.html#fr)
+
+[**Tourner autour de la bouée**](https://dlcksghl159.github.io/realism-lab/wake/#fr&take=a&s=90&cross=60&t=3.335125&ink=1) · [Voir le film de 32 s](https://dlcksghl159.github.io/realism-lab/wake/watch.html#fr) · [Voir les mesures](../../studies/wake/)
+
+Sur cette image, la bouée descend de 17,5 cm quand on tient compte du déplacement latéral de la vague. La mer reste immobile. Comparez les deux méthodes sur la coupe en 2D.
+
 ## Un même oiseau en trois étapes
 
 | [![Contours du bec et des plumes avec un matériau neutre](../../docs/media/reed/clay.webp)](../../docs/media/reed/clay.webp) | [![Plumes colorées et roseaux nets](../../docs/media/reed/color.webp)](../../docs/media/reed/color.webp) | [![Œil le plus proche net sur fond flou](../../docs/media/reed/lens.webp)](../../docs/media/reed/lens.webp) |

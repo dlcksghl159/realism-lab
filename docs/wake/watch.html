@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by web/build-wake.mjs. Original Wake illustrations CC BY 4.0 by Realism Lab contributors.
+https://creativecommons.org/licenses/by/4.0/
+https://github.com/dlcksghl159/realism-lab
+MIT License
+
+Copyright (c) 2026 dlcksghl159 and Realism Lab contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09191f">
+<title>Wake · Realism Lab</title>
+<meta name="description" content="Play a 32-second film about motion in games. Open a matched pair of tests in 2D or 3D and change the result yourself.">
+<meta property="og:title" content="Wake · A film in four experiments">
+<meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/media/wake/cover.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f222a'/%3E%3Cpath d='M6 26L15 4l11 13-12-4L6 26ZM4 27q7-9 13-5t12-1q-3 8-10 5T4 27' fill='%23ffb458'/%3E%3C/svg%3E">
+<style>@font-face {
+  font-family: Fraunces;
+  src: url('../fonts/fraunces.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Ink;
+  src: url('../fonts/instrument.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Han;
+  src: url('../fonts/pretendard.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3;
+}
+:root {
+  color-scheme: dark;
+  background: #09191f;
+  --paper: #fff5db;
+  --dim: #b2c9cc;
+  --line: #284049;
+  --yellow: #ffb557;
+  --cyan: #8eedcf;
+  --ink: #09191f;
+  color: var(--paper);
+  font:
+    500 16px/1.55 Ink,
+    Han,
+    system-ui,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  max-width: 1824px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 110px);
+}
+svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+.marks,
+[hidden] {
+  display: none !important;
+}
+a,
+button,
+select,
+summary {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  border: none;
+  background: none;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+header,
+footer,
+#lab,
+label,
+.heading,
+#mp4,
+.tag-line,
+.choice,
+nav button {
+  display: flex;
+  align-items: center;
+}
+header {
+  min-height: clamp(60px, 6vw, 87px);
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+#lab {
+  gap: 10px;
+  font-size: 1.22rem;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+#lab svg {
+  color: var(--yellow);
+  width: 34px;
+  height: 34px;
+}
+label {
+  gap: 7px;
+  font-size: 0.984rem;
+}
+select {
+  padding: 10px 1px;
+}
+option {
+  background: #10262c;
+  color: var(--paper);
+}
+.heading {
+  padding: clamp(18px, 2.6vw, 48px) 0;
+  gap: clamp(16px, 2vw, 36px);
+}
+h1 {
+  font:
+    650 clamp(3rem, 5.1vw, 6rem)/0.99 Fraunces,
+    Georgia,
+    serif;
+  letter-spacing: -0.06em;
+}
+.heading p {
+  font-size: clamp(1.025rem, 1.45vw, 1.625rem);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  border-left: 1px solid #638587;
+  padding-left: clamp(15px, 2vw, 36px);
+  color: #e1e9dc;
+}
+#mp4 {
+  margin-left: auto;
+  gap: 8px;
+  color: var(--yellow);
+  font-weight: 620;
+  white-space: nowrap;
+  min-height: 44px;
+}
+#mp4 span {
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(268px, 22.5vw, 412px);
+  gap: clamp(25px, 3.1vw, 60px);
+  align-items: start;
+}
+.screen {
+  position: relative;
+  isolation: isolate;
+  background: #051117;
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+}
+video,
+#still {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+video.fitted {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  max-width: none;
+  max-height: none;
+  transform: translate(-50%, -50%) scale(var(--fit));
+}
+video:focus-visible {
+  outline-offset: -4px;
+}
+#start {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid #fef4d6a3;
+  background: #09202ada;
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  width: clamp(54px, 6.2vw, 120px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  backdrop-filter: blur(6px);
+}
+#start svg {
+  width: 34%;
+  height: 34%;
+}
+.chapter h2,
+.tag-line,
+.legend {
+  font-size: clamp(0.78rem, 1vw, 1rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  font-weight: 630;
+  line-height: 1.35;
+}
+nav {
+  margin-top: clamp(10px, 1.4vw, 24px);
+  border-bottom: 1px solid var(--line);
+}
+nav button {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1.09rem, 1.45vw, 1.75rem);
+  font-weight: 590;
+  letter-spacing: -0.025em;
+  gap: clamp(11px, 1.25vw, 26px);
+  text-align: left;
+  min-height: 54px;
+  padding: clamp(10px, 1.15vw, 24px) 0;
+  line-height: 1.2;
+}
+nav button b,
+nav button time {
+  font-size: clamp(0.8rem, 0.92vw, 1.15rem);
+  font-weight: 630;
+  letter-spacing: 0.025em;
+  font-variant-numeric: tabular-nums;
+}
+nav button time {
+  margin-left: auto;
+  color: #a6bfc4;
+}
+nav button b {
+  color: #88a5a9;
+}
+nav button[aria-pressed='true'],
+nav button[aria-pressed='true'] b,
+nav button[aria-pressed='true'] time {
+  color: var(--yellow);
+}
+nav button[aria-pressed='true'] {
+  border-top-color: var(--yellow);
+}
+#silent,
+#error,
+#matched,
+details p {
+  font-size: clamp(0.91rem, 1.03vw, 1.15rem);
+  color: var(--dim);
+  margin-top: 1em;
+  text-wrap: pretty;
+}
+#error {
+  color: var(--yellow);
+}
+.experiment {
+  margin: clamp(25px, 3vw, 50px) 0;
+  display: grid;
+  grid-template-columns: 1fr minmax(330px, 43%);
+  gap: 3vw;
+}
+#moment {
+  font-size: clamp(1.55rem, 2.25vw, 2.75rem);
+  font-weight: 625;
+  line-height: 1.2;
+  letter-spacing: -0.037em;
+  text-wrap: balance;
+}
+#caption {
+  margin: 0.7em 0;
+  color: #e2e9dc;
+  font-size: clamp(1rem, 1.19vw, 1.36rem);
+  max-width: 54ch;
+  text-wrap: pretty;
+}
+#matched {
+  max-width: 61ch;
+}
+.tag-line {
+  justify-content: space-between;
+  gap: 12px;
+}
+#at {
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  text-transform: none;
+}
+.takes {
+  display: grid;
+  gap: 7px;
+  margin-top: 16px;
+}
+.choice {
+  padding: clamp(12px, 1.13vw, 21px) clamp(13px, 1.37vw, 23px);
+  gap: 15px;
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--yellow);
+  font-weight: 665;
+  line-height: 1.25;
+  font-size: clamp(0.99rem, 1.17vw, 1.34rem);
+}
+.choice b {
+  font-weight: 700;
+  text-align: center;
+  width: 30px;
+  line-height: 30px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--yellow);
+  flex: none;
+}
+#b {
+  background: var(--cyan);
+}
+#b b {
+  border-radius: 50%;
+  color: var(--cyan);
+}
+.choice svg {
+  margin-left: auto;
+  stroke-width: 2.25;
+}
+details {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+summary {
+  padding: 13px 0;
+  color: var(--yellow);
+  font-weight: 620;
+}
+details > p {
+  max-width: 72ch;
+  margin-top: 0;
+}
+#script {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px 6%;
+  margin: 28px 0;
+}
+#script article {
+  border-top: 1px solid var(--line);
+  padding-top: 1em;
+}
+#script p {
+  max-width: 62ch;
+}
+#script strong {
+  color: var(--paper);
+}
+#script a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--cyan);
+  margin-right: 24px;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+footer {
+  gap: 14px 36px;
+  flex-wrap: wrap;
+  padding: 18px 0 38px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 0.93rem;
+}
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+footer a:last-child {
+  margin-left: auto;
+}
+:lang(ko) {
+  word-break: keep-all;
+}
+:lang(ko),
+:lang(zh),
+:lang(ja) {
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) {
+  footer a:hover,
+  #lab:hover,
+  #mp4:hover,
+  nav button:hover {
+    color: #fff;
+  }
+  #start:hover {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+  .choice:hover {
+    filter: brightness(1.09);
+  }
+}
+@media (max-width: 920px) {
+  .spread {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .chapter h2 {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  nav {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 13px;
+  }
+  nav button {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 5px 9px;
+    padding: 9px 0;
+    font-size: 1rem;
+  }
+  nav button span {
+    width: 100%;
+    order: 2;
+  }
+  nav button time {
+    margin-left: 0;
+  }
+  .experiment {
+    margin: 28px 0;
+  }
+  #matched {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 720px) {
+  body {
+    padding: 0 21px;
+  }
+  .heading {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 9px;
+    margin: 0;
+  }
+  .heading p {
+    padding: 0;
+    border: 0;
+    width: 100%;
+    order: 3;
+  }
+  .experiment,
+  #script {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  #lab {
+    font-size: 1.075rem;
+  }
+  #lab svg {
+    width: 29px;
+  }
+  #mp4 {
+    font-size: 0.94rem;
+  }
+  #silent {
+    font-size: 0.875rem;
+  }
+  #caption {
+    margin-bottom: 0;
+  }
+  nav {
+    gap: 0 9px;
+  }
+  nav button {
+    font-size: 0.95rem;
+  }
+  nav button b {
+    display: none;
+  }
+  .takes {
+    margin-top: 10px;
+  }
+  footer {
+    gap: 6px 14px;
+  }
+  footer a:last-child {
+    margin: 0;
+  }
+}
+@media (max-width: 465px) {
+  .screen {
+    margin: 0 -21px;
+    border-radius: 0;
+  }
+  nav {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 18px;
+  }
+  nav button {
+    flex-wrap: nowrap;
+    min-height: 46px;
+  }
+  nav button span {
+    width: auto;
+    order: 0;
+    overflow-wrap: anywhere;
+  }
+  nav button time {
+    margin-left: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}
+#viewer {
+  min-width: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+  overflow: hidden;
+}
+#viewer:fullscreen {
+  background: #020c12;
+  align-self: stretch;
+}
+#viewer:fullscreen .screen {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+#transport {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 51px;
+  background: #142a31;
+  color: var(--paper);
+  padding: 0 7px;
+  font-variant-numeric: tabular-nums;
+}
+#transport button {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  width: 44px;
+  flex: none;
+  outline-offset: -4px;
+}
+#transport button svg {
+  width: 21px;
+  height: 21px;
+}
+#transport button:hover,
+#toggle {
+  color: var(--yellow);
+}
+#transport output {
+  font-size: 0.93rem;
+  text-align: center;
+  min-width: 42px;
+  color: var(--paper);
+}
+#position {
+  width: 100%;
+  min-width: 48px;
+  flex: 1;
+  height: 44px;
+  accent-color: var(--yellow);
+  cursor: pointer;
+  margin: 0 10px;
+  outline-offset: 0;
+}
+#film {
+  cursor: pointer;
+}
+.screen {
+  border-radius: 0;
+}
+#viewer.fallback .screen {
+  aspect-ratio: 1920/820;
+}
+.screen noscript {
+  position: absolute;
+  inset: 30% 16%;
+  text-align: center;
+}
+@media (max-width: 465px) {
+  #viewer {
+    margin: 0 -21px;
+    border-radius: 0;
+  }
+  .screen {
+    margin: 0;
+  }
+  #position {
+    margin: 0 4px;
+  }
+  #transport {
+    gap: 0;
+  }
+}
+@media (max-width: 350px) {
+  #transport button {
+    width: 38px;
+  }
+}
+</style>
+</head>
+<body>
+<svg class="marks" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="flag" viewBox="0 0 44 44"><path stroke="none" fill="currentColor" d="M7 32L19 3l17 19-17-6Zm-4 4q9-12 20-7 10 5 18-3-4 13-18 9Q12 31 3 36Z"/></symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path d="M4 20 20 4m-14 0h14v14"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.2" ry="10"/><path d="M2 12h20"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M3 16v5h18v-5M12 3v13m-5-5 5 5 5-5"/></symbol>
+</defs></svg>
+<header>
+ <a id="lab" href="../" data-label="homepage"><svg aria-hidden="true"><use href="#flag"/></svg>Realism Lab</a>
+ <label><svg aria-hidden="true"><use href="#globe"/></svg><select id="language" data-label="language"></select></label>
+</header>
+<main>
+<div class="heading">
+ <h1>Wake</h1>
+ <p data-copy="film">Four tests for motion in games</p>
+ <a id="mp4" href="../media/wake/wake.mp4" download><svg aria-hidden="true"><use href="#download"/></svg> MP4 <span>· 0:32</span></a>
+</div>
+<div class="spread">
+ <div id="viewer"><div class="screen">
+  <video id="film" controls playsinline preload="metadata" poster="../media/wake/poster.webp" aria-describedby="silent"></video>
+  <button id="start" hidden data-label="play"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M4 3v24l22-12Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></svg></button>
+  <img id="still" hidden width="1920" height="1080" alt=""/>
+  <noscript><a href="../media/wake/wake.mp4">MP4</a> · <a href="./">Open Wake</a></noscript>
+ </div>
+ <div id="transport" hidden>
+  <button id="toggle" data-label="play" type="button">
+   <svg id="triangle" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z" fill="currentColor"/></svg>
+   <svg id="pause-icon" viewBox="0 0 24 24" hidden aria-hidden="true"><path d="M8 4v16M16 4v16" stroke-width="5"/></svg>
+  </button>
+  <button type="button" id="previous" data-label="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16m13-15v14L8 12Z"/></svg></button>
+  <button type="button" id="forward" data-label="ahead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4v16M5 5v14l11-7Z"/></svg></button>
+  <input id="position" data-label="scrub" type="range" min="0" max="1919" step="1" value="0" />
+  <output id="elapsed" aria-live="off">0:00</output>
+  <button type="button" id="expand" data-label="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+ </div></div>
+ <div class="chapter">
+  <h2 id="cut-title" data-copy="chapters">Chapters</h2>
+  <nav id="cuts" aria-labelledby="cut-title"></nav>
+  <p id="silent" data-copy="silent"></p>
+  <p hidden role="status" id="error" data-copy="offline"></p>
+ </div>
+</div>
+<div class="experiment">
+ <div class="explain">
+  <h2 id="moment"></h2>
+  <p id="caption"></p>
+  <p id="matched" data-copy="same"></p>
+ </div>
+ <div class="actions">
+  <div class="tag-line"><span id="cuts-label" data-copy="open"></span><output id="at" aria-live="off"></output></div>
+  <div class="takes">
+   <a href="./" id="a" class="choice"><b>A</b><span id="choice-a"></span><svg aria-hidden="true"><use href="#jump"/></svg></a>
+   <a href="./" id="b" class="choice"><b>B</b><span id="choice-b"></span><svg aria-hidden="true"><use href="#jump"/></svg></a>
+  </div>
+ </div>
+</div>
+<details>
+ <summary data-copy="transcript">Film notes</summary>
+ <p data-copy="meaning"></p>
+ <div id="script"></div>
+</details>
+</main>
+<footer>
+ <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/wake" data-copy="evidence">Read the experiment</a>
+ <a href="https://github.com/dlcksghl159/realism-lab/tree/main/web/wake" data-copy="source">View the code</a>
+ <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+</footer>
+<script>(() => {
+  // <define:__WAKE_WATCH__>
+  var define_WAKE_WATCH_default = { locales: { en: { name: "English", homepage: "Open Realism Lab", language: "Language", film: "Four tests for motion in games", play: "Play", back: "Previous sample", ahead: "Next sample", scrub: "Time in seconds", expand: "Expand view", chapters: "Chapters", silent: "Silent · 32 seconds. Choose a chapter to jump to its first frame.", offline: "Video unavailable. Each chapter opens a still of the comparison.", same: "Open A or B at the same simulation time. The film uses a closer lens and separate guides.", open: "Try this moment", transcript: "Film notes and results", meaning: "A sunset at sea frames four comparisons. The white cross marks a reference. Each chapter holds the frame with the largest A error we found. The film shows the current distances there and the eight-second root mean square (RMS) distances below. All distances are in millimeters. The last chapter mutes the scene colors to separate the moving pointer from the hull. Wake keeps the full palette.", evidence: "Read the experiment", source: "View the code", water: "Waterline", waterTitle: "Ride the crest", waterA: "Read a vertex", waterB: "Find the surface", waterMethod: "A reads the height of the sheet at its original coordinate. B searches for the bit that moved under the marker. Both keep the same tilt. We measure vertical distance to a tighter solution at the center.", waterCost: "This tests placement. A boat also needs forces, volume and time. Fine ripples and the triangles on screen have their own error. The readout measures the smooth wave before drawing.", cloth: "Pennant", clothTitle: "Catch the breeze", clothA: "One step, six passes", clothB: "Six smaller steps", clothMethod: "A advances once and corrects the six lengths six times. B uses six short steps and one correction per step. The pin moves between the same endpoints. We measure 3D tip distance to a run with 36 short steps and two passes each.", clothCost: "The 36 × 2 run is an estimate. A different reference can change which result is closer in a single pose. More steps apply forces more often and may cost more. Changing Hz also changes when we sample the wind and pin. We interpolate for display.", camera: "Camera", cameraTitle: "Follow the turn", cameraA: "Hold the latest point", cameraB: "Trace the segment", cameraMethod: "A treats the newest position as if it held for the last interval. B follows a straight path between the last two positions. The reference follows the known acceleration and braking curves. We measure the camera’s horizontal miss.", cameraCost: "Lag is intentional in all three paths. A lower value means a closer match to that lag. The rate changes target samples and the displayed steps together. It does not set the speed of your monitor.", marker: "Focus", markerTitle: "Change focus", markerA: "Keep the velocity", markerB: "Limit the velocity", markerMethod: "A keeps the incoming velocity. B removes sideways speed and limits the remaining speed to stop at the new target. Both use a critically damped spring. We measure distance to each move’s line segment in the buoy’s local 3D space.", markerCost: "A sudden change in speed can be visible too. A straight path does not guarantee a comfortable one. Give the actual selection its own feedback and allow the decorative motion to be disabled.", pause: "Pause", restore: "Exit expanded view", descriptions: ["The buoy on the left rises above the water. Look at the gap between the orange square and the white cross at the center of the hull.", "The left pennant stretches past the cross as it falls. Both methods make six length corrections per link at 30 Hz. Their timing changes.", "The two cameras follow the same turn at 12 Hz. The dashed line shows the reference. Both cameras are meant to trail the buoy.", "The ring changes immediately. Watch the animated corners take a detour on the left when the target changes again."] }, ko: { name: "한국어", homepage: "Realism Lab 열기", language: "언어", film: "게임 속 움직임을 보는 네 가지 실험", play: "재생", back: "이전 시점", ahead: "다음 시점", scrub: "재생 시간(초)", expand: "화면 크게 보기", chapters: "장면 선택", silent: "32초 무음 영상이에요. 장면을 고르면 해당 실험이 시작되는 곳으로 이동해요.", offline: "영상을 재생할 수 없어 각 장면의 비교 사진을 보여 드려요.", same: "A와 B를 누르면 각각 같은 시점의 실험이 열려요. 영상은 일부 장면을 확대하고 별도의 안내선을 넣었어요.", open: "이 순간 직접 비교하기", transcript: "장면 설명과 측정 결과", meaning: "해 질 무렵의 바다를 배경으로 네 가지 실험을 진행해요. 흰 십자가가 기준점이에요. 각 장면은 A의 오차가 가장 컸던 순간에 멈춰요. 화면 안에는 그 순간의 거리, 아래에는 8초 동안의 제곱평균제곱근(RMS) 거리를 mm로 표시했어요. 마지막 장면에서는 움직이는 표시가 잘 보이도록 배경의 채도를 낮췄어요. 체험판에서는 원래 색을 볼 수 있어요.", evidence: "실험 기록 읽기", source: "코드 보기", water: "수면", waterTitle: "파도를 타는 부표", waterA: "처음 좌표로 찾기", waterB: "지금 좌표로 찾기", waterMethod: "A는 물결이 옆으로 움직이기 전의 좌표에서 높이를 읽어요. B는 옆으로 움직인 뒤 부표 아래에 온 지점을 역으로 찾아요. 기울기는 같게 두고, 더 정밀하게 구한 중심 수면과의 높이 차이를 잽니다.", waterCost: "여기서는 위치만 비교해요. 실제 선박의 거동은 힘과 부피, 시간에 따라서도 달라져요. 숫자는 그리기 전의 매끈한 수면을 기준으로 해요. 화면에 그려진 삼각형과 잔물결에는 별도의 오차가 있어요.", cloth: "깃발", clothTitle: "바람에 나부끼는 깃발", clothA: "한 단계에 여섯 번", clothB: "여섯 단계로 나누기", clothMethod: "A는 한 번 움직인 뒤 여섯 마디의 길이를 여섯 번 보정해요. B는 한 틱을 여섯 단계로 쪼개 매번 한 번씩 보정해요. 두 깃발의 고정점은 같은 경로를 따라가요. 기준이 되는 깃발은 36단계로 나눠 매번 두 번씩 보정해요. 각 방식의 끝점과 기준 끝점 사이의 3차원 거리를 재요.", clothCost: "36 × 2로 구한 기준값도 근삿값이에요. 같은 장면도 기준을 바꾸면 더 가까운 쪽이 바뀔 수 있어요. 단계를 나누면 힘을 더 자주 반영해 계산량이 늘 수 있어요. Hz를 바꾸면 바람과 고정점의 위치를 읽는 시점도 달라져요. 화면에는 틱 사이의 움직임을 보간해 그려요.", camera: "카메라", cameraTitle: "방향을 바꿀 때", cameraA: "최신 위치 유지", cameraB: "두 점 사이 추적", cameraMethod: "A는 직전 구간 내내 대상이 마지막 위치에 있었다고 보고, B는 앞뒤 두 위치를 직선으로 이어요. 기준 카메라는 미리 아는 가속과 제동 곡선을 따라가요. 기준과 실제 카메라의 가로 위치 차이를 잽니다.", cameraCost: "세 방식 모두 일부러 약간 늦게 따라가요. 수치가 작을수록 의도한 지연과 가까워요. 추적 빈도를 바꾸면 대상 위치를 읽는 주기와 화면 속 동작 간격이 함께 바뀌고 모니터 주사율은 그대로예요.", marker: "초점", markerTitle: "초점을 옮길 때", markerA: "이전 속도 유지", markerB: "속도 방향과 크기 제한", markerMethod: "A는 기존 속도를 유지해요. B는 옆으로 새는 속도를 없애고 목표를 넘지 않게 속력을 제한해요. 둘 다 임계 감쇠 스프링을 써요. 부표에 고정된 3차원 좌표계에서 각 이동 구간의 선분까지 거리를 잽니다.", markerCost: "속도가 갑자기 달라져도 어색할 수 있어요. 경로가 곧다는 사실만으로 편안함을 보장할 수는 없어요. 실제 선택은 따로 표시하고 장식 움직임은 끌 수 있게 해 주세요.", pause: "일시 정지", restore: "큰 화면 닫기", descriptions: ["왼쪽 부표는 수면보다 높이 떠요. 부표 중심의 주황색 네모와 흰 십자가 사이가 얼마나 벌어지는지 보세요.", "왼쪽 깃발은 내려올 때 십자가를 지나 길게 늘어나요. 두 방식 모두 초당 30번, 한 틱에 여섯 번씩 각 마디를 보정해요. 보정하는 시점이 달라요.", "두 카메라가 초당 12번씩 부표를 따라가요. 점선이 기준 위치예요. 부표보다 약간 늦게 움직이는 건 의도한 효과예요.", "흰 고리는 선택한 곳으로 바로 옮겨 가요. 빠르게 대상을 바꾸면 왼쪽 네 모서리가 어디로 돌아가는지 보세요."] }, ja: { name: "日本語", homepage: "Realism Labを開く", language: "言語", film: "ゲームの動きを見る4つの実験", play: "再生", back: "前のサンプルへ", ahead: "次のサンプルへ", scrub: "再生位置（秒）", expand: "表示を広げる", chapters: "チャプター", silent: "32秒の無音映像です。項目を選ぶと、その実験の冒頭に移ります。", offline: "映像を再生できないため、比較用の静止画を表示します。", same: "AとBは同じシミュレーション時刻で開きます。映像では一部を拡大し、専用のガイドを重ねています。", open: "この瞬間を試す", transcript: "映像の解説と結果", meaning: "夕暮れの海を舞台に、4つの動きを比べます。白い十字は基準点です。各場面は、Aの誤差が最も大きかった時点で静止します。画面内はその瞬間の距離、下段は8秒間の距離の二乗平均平方根（RMS）で、単位はmmです。最後の場面はマーカーを見分けやすくするために背景の彩度を下げました。実験画面は元の色のままです。", evidence: "実験記録を読む", source: "コードを見る", water: "喫水線", waterTitle: "波に乗るブイ", waterA: "頂点の高さを読む", waterB: "真下の水面を探す", waterMethod: "Aは横に動く前の座標を使って水面の高さを読みます。Bは動いた後にブイの真下に来た点を逆に求めます。ブイの傾きは共通です。中心の水位をさらに高い精度で求め、そこからの上下のずれを測ります。", waterCost: "ここで比べるのは位置だけです。船の動きには力や体積、時間の経過も関わります。数値の基準は描画前の滑らかな水面です。細かなさざ波や描画に使う三角形には別の誤差があります。", cloth: "小旗", clothTitle: "風になびく小旗", clothA: "1ステップで6回補正", clothB: "6ステップに分割", clothMethod: "Aは1ステップ進めて、6本の線分の長さを6回補正します。Bは6つの短いステップに分け、各ステップで1回補正します。旗の固定点はどちらも同じ始点と終点の間を動きます。基準は36分割し、各ステップで2回補正したときの先端です。そこからの距離を3D空間で測ります。", clothCost: "36 × 2の基準も近似です。ある瞬間にどちらが近いかは基準によって変わることがあります。細かく分けると力を反映する回数が増え、計算時間が延びることもあります。周波数を変えると風と固定点を読み取る時刻も変わります。表示時にはティック間の動きを補間します。", camera: "カメラ", cameraTitle: "折り返しを追う", cameraA: "最新位置を保持", cameraB: "2点間を直線で追う", cameraMethod: "Aでは直前の区間を通して対象が最新の位置にいたとみなします。Bでは直近の2点を結ぶ直線上を対象が動いたとみなします。加速と制動の曲線が分かっているので、それに沿って追従するカメラを基準に、水平方向のずれを測ります。", cameraCost: "3通りとも意図的に遅れて追従します。数値が小さいほど、狙った遅れに近い動きです。頻度を変えると、対象の位置を読む間隔と画面に示す動きの刻みが一緒に変わります。モニターのリフレッシュレートは変わりません。", marker: "選択枠", markerTitle: "選択枠の行き先", markerA: "速度を引き継ぐ", markerB: "速度に制限をかける", markerMethod: "Aは切り替え前の速度を引き継ぎます。Bは横向きの速度成分を除き、新しい目標を通り過ぎずに止まれるよう残りの速度を制限します。どちらも臨界減衰のばねを使います。ブイの3Dローカル座標で、枠の中心から今回の移動区間を表す線分までの距離を測ります。", markerCost: "速度が急に変わると、それも目につきます。直線上の動きでも見やすいとは限りません。実際の選択は別に示し、枠のアニメーションはオフにできるようにしましょう。", pause: "一時停止", restore: "拡大表示を終了", descriptions: ["左のブイは水面より上に浮いています。ブイの中心にあるオレンジの四角と白い十字の間隔を見てください。", "左の小旗は下がるときに十字を越えて伸びます。どちらも30 Hzで、各区間の長さを毎回6回補正します。補正のタイミングが異なります。", "2台のカメラが12 Hzで同じ折り返しを追います。破線は基準位置で、どちらも意図的にブイより少し遅れて動きます。", "選択の輪はすぐに移ります。続けて目標を変えたときに、左の四隅のマーカーが遠回りする様子を見てください。"] }, "zh-Hans": { name: "简体中文", homepage: "打开 Realism Lab", language: "语言", film: "观察游戏动态的四个实验", play: "播放", back: "上一个采样点", ahead: "下一个采样点", scrub: "播放时间（秒）", expand: "展开视图", chapters: "选择片段", silent: "32 秒无声短片。选择片段即可跳转至该实验的开头。", offline: "视频无法播放。请选择片段查看对比图。", same: "A 和 B 会在同一模拟时刻打开。影片对部分画面做了放大，并加上专用辅助线。", open: "亲手比较这一刻", transcript: "画面解说与测量结果", meaning: "黄昏的海面上有四组对比。白色十字标出参考点。每段停在测得的 A 误差最大的一刻。图内标注此刻的距离，下方显示 8 秒内距离的均方根（RMS），单位均为毫米。最后一段降低了场景饱和度，方便看清移动的标记。交互实验保留原色。", evidence: "阅读实验记录", source: "查看代码", water: "水线", waterTitle: "随波起伏", waterA: "读取顶点高度", waterB: "反求水面高度", waterMethod: "A 直接按原始坐标读取水面顶点的高度。B 反求哪个点横移后到了浮标正下方。两种方法都让浮标保持相同的倾角。我们用更高精度算出中心处的水面高度，作为测量垂直偏差的基准。", waterCost: "这里只检验浮标放得准不准。要模拟船的运动，还得考虑受力、体积和时间变化。读数来自渲染前的平滑波面。细小的涟漪和渲染用的三角网格各自还会引入误差。", cloth: "燕尾旗", clothTitle: "小旗迎风", clothA: "一步校正六轮", clothB: "拆成六个子步", clothMethod: "A 推进一步，再反复校正六段长度，共六轮。B 分六个子步推进，每个子步校正一轮。旗子的固定点在相同的起点和终点之间移动。参考模拟分 36 个子步，每个子步校正两轮。我们测量旗尾与参考位置在 3D 空间中的距离。", clothCost: "36 × 2 的参考模拟也是近似解。更换参考后，同一帧中更接近参考的一方可能改变。子步越多，外力积分越频繁，计算成本可能越高。调整模拟频率还会改变风力和固定点的采样时刻。显示时会在相邻两次模拟结果之间插值。", camera: "镜头", cameraTitle: "跟上折返的浮标", cameraA: "保持最新位置", cameraB: "沿线段跟随", cameraMethod: "A 假设目标在上一个采样间隔内始终处于最新位置。B 假设目标在最近两次采样的位置之间沿直线移动。参考镜头按已知的加速和制动曲线跟随目标。我们测量镜头相对参考位置的水平偏差。", cameraCost: "三种跟随方式都刻意保留了滞后。误差越小，越接近预期的滞后效果。调整采样率会同时改变目标位置的采样间隔和画面中运动的时间步长。显示器的刷新率不受影响。", marker: "选框", markerTitle: "选框换向", markerA: "保留原速度", markerB: "限制速度", markerMethod: "A 保留切换前的速度。B 去掉横向速度分量，再限制剩余的速度，让选框停在新目标处。两种方法都使用临界阻尼弹簧。每次移动都有一条连接起点和目标的线段。我们在浮标的 3D 局部坐标系中测量选框中心到该线段的距离。", markerCost: "速度突变也可能很显眼。沿直线移动未必看着舒服。请单独标明实际选中的目标，并允许用户关闭装饰动画。", pause: "暂停", restore: "退出展开视图", descriptions: ["左边的浮标高出了水面。看浮标中心的橙色方块与白色十字之间的空隙。", "左边的小旗下落时会拉长，越过十字。两边都以 30 Hz 模拟，每个时间步将各段长度校正六次。区别在于校正发生的时刻。", "两个镜头都以 12 Hz 跟随浮标转向。虚线是参考位置。两个镜头都刻意稍稍滞后。", "圆环立即跳到新选项。连续切换目标时，请留意左边的四个角标如何绕路。"] }, "zh-Hant": { name: "繁體中文", homepage: "開啟 Realism Lab", language: "語言", film: "觀察遊戲動態的四個實驗", play: "播放", back: "上一個取樣點", ahead: "下一個取樣點", scrub: "播放位置（秒）", expand: "展開檢視", chapters: "選擇片段", silent: "32 秒無聲短片。選擇片段即可跳到該實驗的開頭。", offline: "無法播放影片。請選擇片段查看比較圖。", same: "A 和 B 會在相同模擬時刻開啟。影片放大了部分畫面，並加上專用輔助線。", open: "動手比較這一刻", transcript: "畫面解說與量測結果", meaning: "在黃昏的海面上進行四組比較。白色十字標示參考點。每段停在量到的 A 誤差最大的一刻。圖內標註此刻的距離，下方顯示 8 秒內距離的均方根（RMS），單位均為毫米。最後一段降低了場景的飽和度，方便看清移動的標記。互動實驗保留原色。", evidence: "閱讀實驗紀錄", source: "檢視程式碼", water: "吃水線", waterTitle: "浮標乘浪", waterA: "讀取頂點高度", waterB: "反求水面高度", waterMethod: "A 用原始座標讀取水面頂點的高度。B 則反推哪個點橫移後剛好來到浮標正下方。兩種算法採用相同的傾角。我們再以更高的精度算出中心處的水位，據此量測垂直方向的偏差。", waterCost: "這裡只測試浮標擺放的位置。模擬船隻運動還要考慮受力、體積和時間變化。讀值取自算圖前的平滑波面。細微漣漪和畫面上的三角網格各有額外的誤差。", cloth: "燕尾旗", clothTitle: "迎風的燕尾旗", clothA: "走一步，校正六輪", clothB: "分成六個小步", clothMethod: "A 往前推進一步，再針對六條線段的長度做六輪校正。B 分成六個小步，每小步校正一輪。兩者的繫旗點都在相同的起點和終點之間移動。參考模擬分成 36 個小步，每小步校正兩輪。我們量測旗尾到參考位置的 3D 距離。", clothCost: "36 × 2 的參考模擬也是近似解。換一個參考，同一幀裡更接近參考的可能是另一方。小步越多，外力積分越頻繁，計算成本可能越高。調整模擬頻率也會改變風力與繫旗點的取樣時刻。顯示時會在相鄰兩次模擬結果之間做內插。", camera: "攝影機", cameraTitle: "跟著浮標折返", cameraA: "維持最新位置", cameraB: "沿線段跟隨", cameraMethod: "A 假設目標在上一段取樣時間內一直停在最新的位置。B 假設目標沿著最近兩個取樣點之間的直線移動。參考攝影機依照已知的加速和煞車曲線跟隨目標。我們量測攝影機相對於參考位置的水平偏差。", cameraCost: "三種路徑都刻意讓攝影機慢一點跟上。數值越小，延遲的程度越接近原先的設計。調整取樣率會一併改變目標位置的取樣間隔和畫面上每一步的時間長度。螢幕更新率不受影響。", marker: "選取框", markerTitle: "選取框轉向", markerA: "保留原本的速度", markerB: "限制速度", markerMethod: "A 沿用切換前的速度。B 先去除側向的速度分量，再限制剩下的速度，讓選取框剛好停在新目標上。兩者都採用臨界阻尼彈簧。每次移動的起點和目標連成一條線段。我們在浮標的 3D 局部座標系中量測選取框中心到這條線段的距離。", markerCost: "速度突然改變也可能很顯眼。直線移動未必看得舒服。請另外標示實際選取的目標，並讓使用者可以關閉裝飾動畫。", pause: "暫停", restore: "結束展開檢視", descriptions: ["左邊的浮標高出水面。看浮標中心的橘色方塊與白色十字之間的空隙。", "左邊的小旗往下移時會拉長，越過十字。兩邊都以 30 Hz 模擬，每個時間步將各段長度校正六次。差別在於校正發生的時刻。", "兩個鏡頭都以 12 Hz 跟著浮標轉向。虛線是參考位置。兩個鏡頭都刻意慢一點跟上。", "圓環立刻移到新選項。連續切換目標時，請留意左邊的四個角標如何繞路。"] }, es: { name: "Español", homepage: "Abrir Realism Lab", language: "Idioma", film: "Cuatro pruebas de movimiento en juegos", play: "Reproducir", back: "Muestra anterior", ahead: "Muestra siguiente", scrub: "Tiempo en segundos", expand: "Ampliar vista", chapters: "Capítulos", silent: "Vídeo sin sonido de 32 s. Elige un capítulo para ir al principio de la prueba.", offline: "El vídeo no está disponible. Cada capítulo muestra una imagen de la comparación.", same: "Abre A o B en el mismo instante de la simulación. El vídeo amplía algunos planos y añade guías propias.", open: "Prueba este instante", transcript: "Descripción y resultados", meaning: "Con el mar al atardecer como fondo, comparamos cuatro movimientos. La cruz blanca marca la referencia. Cada capítulo se detiene donde medimos el mayor error de A. La imagen muestra las distancias de ese instante. Debajo figura la media cuadrática (RMS) de las distancias durante ocho segundos. La unidad es el milímetro. En el último capítulo atenuamos los colores para destacar el indicador. La prueba interactiva conserva el color original.", evidence: "Leer el experimento", source: "Ver el código", water: "Línea de agua", waterTitle: "Sobre la cresta", waterA: "Leer un vértice", waterB: "Buscar la superficie", waterMethod: "A lee la altura del vértice que estaba bajo el marcador antes de desplazar la superficie. B busca el punto que ahora está bajo el marcador. La inclinación de la boya es la misma en ambos casos. Medimos la distancia vertical a la altura central calculada con una tolerancia más estricta.", waterCost: "Aquí probamos la colocación de la boya. Para simular un barco también hay que considerar las fuerzas, el volumen y el tiempo. Las ondulaciones finas y los triángulos en pantalla introducen sus propios errores. Medimos la superficie continua de la ola antes de dibujarla.", cloth: "Banderín", clothTitle: "Al viento", clothA: "Un paso, seis pasadas", clothB: "Seis subpasos", clothMethod: "A avanza un paso y corrige seis veces la longitud de los seis segmentos. B usa seis subpasos con una pasada de ajuste en cada uno. El anclaje se mueve entre los mismos extremos. Medimos la distancia en 3D entre la punta y su posición en una simulación de referencia con 36 subpasos y dos pasadas por subpaso.", clothCost: "La referencia de 36 × 2 también es aproximada. Al cambiarla, puede variar qué método se acerca más en un fotograma. Con más subpasos integramos las fuerzas más veces y el cálculo puede tardar más. La frecuencia también cambia cuándo muestreamos el viento y el anclaje. Interpolamos el movimiento para mostrarlo.", camera: "Cámara", cameraTitle: "Cambio de rumbo", cameraA: "Mantener el último punto", cameraB: "Seguir el segmento", cameraMethod: "A supone que la boya ocupó la posición más reciente durante todo el intervalo anterior. B sigue la recta entre las dos últimas posiciones. La referencia sigue las curvas conocidas de aceleración y frenado. Medimos la desviación horizontal de la cámara respecto a esa referencia.", cameraCost: "El retraso es intencional en las tres trayectorias. Cuanto menor sea el error, mejor se reproduce ese retraso. La frecuencia cambia a la vez el muestreo del objetivo y los pasos que se muestran. Este ajuste no controla la frecuencia de refresco del monitor.", marker: "Foco", markerTitle: "Cambia el foco", markerA: "Conservar la velocidad", markerB: "Limitar la velocidad", markerMethod: "A conserva la velocidad que llevaba el marco. B elimina la componente lateral y limita la velocidad restante para detenerse en el nuevo objetivo. Ambos usan un resorte con amortiguamiento crítico. En cada movimiento, medimos la distancia del centro del marco al segmento en las coordenadas 3D locales de la boya.", markerCost: "Un cambio brusco de velocidad también puede notarse. Una trayectoria recta no garantiza un movimiento cómodo. Señala la selección real por separado y permite desactivar el movimiento decorativo.", pause: "Pausar", restore: "Salir de la vista ampliada", descriptions: ["La boya de la izquierda sube por encima del agua. Observa la separación entre el cuadrado naranja y la cruz blanca en el centro del casco.", "Al bajar, el banderín izquierdo se estira más allá de la cruz. En ambos casos se corrige seis veces la longitud de cada segmento por ciclo a 30 Hz. Cambia el momento de la corrección.", "Las cámaras siguen el mismo giro a 12 Hz. La línea discontinua señala la referencia. Ambas cámaras siguen la boya con un ligero retraso intencionado.", "El círculo cambia de inmediato. Mira el rodeo que dan las cuatro esquinas de la izquierda al volver a cambiar de objetivo."] }, "pt-BR": { name: "Português (Brasil)", homepage: "Abrir o Realism Lab", language: "Idioma", film: "Quatro testes de movimento em jogos", play: "Reproduzir", back: "Amostra anterior", ahead: "Próxima amostra", scrub: "Tempo em segundos", expand: "Ampliar visualização", chapters: "Capítulos", silent: "Vídeo de 32 s sem som. Escolha um capítulo para ir ao início do teste.", offline: "Vídeo indisponível. Cada capítulo mostra uma imagem da comparação.", same: "Abra A ou B no mesmo instante da simulação. O vídeo amplia algumas cenas e usa guias próprias.", open: "Experimente este instante", transcript: "Descrição e resultados", meaning: "Quatro comparações no mar ao pôr do sol. A cruz branca marca a referência. Cada capítulo para no instante em que medimos o maior erro de A. Na imagem aparecem as distâncias daquele instante. Abaixo, a média quadrática (RMS) das distâncias em oito segundos. As medidas estão em milímetros. O último capítulo suaviza as cores para destacar o indicador. O teste interativo mantém a cor original.", evidence: "Ler o experimento", source: "Ver o código", water: "Linha d’água", waterTitle: "Na crista da onda", waterA: "Ler um vértice", waterB: "Localizar a superfície", waterMethod: "A lê a altura do vértice que ficava sob o marcador antes do deslocamento da superfície. B procura o ponto que está sob o marcador agora. A inclinação da boia é a mesma nos dois casos. Medimos a distância vertical até a altura central calculada com uma tolerância mais rigorosa.", waterCost: "Aqui testamos o posicionamento da boia. Simular um barco também exige considerar forças, volume e tempo. As pequenas ondulações e os triângulos na tela introduzem erros próprios. A medição usa a superfície contínua da onda antes da renderização.", cloth: "Flâmula", clothTitle: "Ao vento", clothA: "Um passo, seis iterações", clothB: "Seis subpassos", clothMethod: "A avança um passo e corrige seis vezes o comprimento dos seis segmentos. B usa seis subpassos com uma correção em cada um. O ponto de fixação se move entre os mesmos extremos. Medimos a distância em 3D entre a ponta e sua posição em uma simulação de referência com 36 subpassos e duas iterações por subpasso.", clothCost: "A referência de 36 × 2 também é uma aproximação. Em um quadro específico, trocar a referência pode mudar qual método chega mais perto. Mais subpassos exigem mais integrações das forças e podem levar mais tempo. A frequência também muda quando amostramos o vento e o ponto de fixação. Interpolamos o movimento para exibi-lo.", camera: "Câmera", cameraTitle: "Mudança de rumo", cameraA: "Manter o último ponto", cameraB: "Seguir o segmento", cameraMethod: "A considera que a boia ficou na posição mais recente durante todo o intervalo anterior. B segue a reta entre as duas últimas posições. A referência segue as curvas conhecidas de aceleração e frenagem. Medimos o desvio horizontal da câmera em relação a essa referência.", cameraCost: "O atraso é intencional nas três trajetórias. Quanto menor o erro, melhor o método reproduz esse atraso. A taxa muda ao mesmo tempo a amostragem do alvo e os passos exibidos. Esse ajuste não controla a taxa de atualização do monitor.", marker: "Foco", markerTitle: "Mude o foco", markerA: "Manter a velocidade", markerB: "Limitar a velocidade", markerMethod: "A mantém a velocidade que a moldura já tinha. B elimina a componente lateral e limita a velocidade restante para parar no novo alvo. Ambos usam uma mola com amortecimento crítico. A cada movimento, medimos a distância do centro da moldura ao segmento nas coordenadas 3D locais da boia.", markerCost: "Uma mudança brusca de velocidade também pode chamar a atenção. Uma trajetória reta não garante um movimento confortável. Sinalize a seleção real separadamente e permita desativar o movimento decorativo.", pause: "Pausar", restore: "Sair da visualização ampliada", descriptions: ["A boia da esquerda sobe acima da água. Veja a distância entre o quadrado laranja e a cruz branca no centro do casco.", "Ao descer, a flâmula da esquerda se estica além da cruz. Os dois métodos corrigem seis vezes o comprimento de cada segmento por ciclo a 30 Hz. Muda o momento da correção.", "As câmeras acompanham a mesma curva a 12 Hz. A linha tracejada marca a referência. As duas seguem a boia com um pequeno atraso intencional.", "O círculo muda de imediato. Observe o desvio dos quatro cantos à esquerda quando o alvo muda de novo."] }, de: { name: "Deutsch", homepage: "Realism Lab öffnen", language: "Sprache", film: "Vier Bewegungstests für Spiele", play: "Abspielen", back: "Vorheriger Messpunkt", ahead: "Nächster Messpunkt", scrub: "Zeit in Sekunden", expand: "Ansicht vergrößern", chapters: "Kapitel", silent: "32 Sekunden ohne Ton. Wähle ein Kapitel, um zum Anfang des Tests zu springen.", offline: "Das Video ist nicht verfügbar. Jedes Kapitel zeigt ein Standbild des Vergleichs.", same: "Öffne A oder B zur gleichen Simulationszeit. Der Film vergrößert einige Ausschnitte und nutzt eigene Hilfslinien.", open: "Diesen Moment ausprobieren", transcript: "Bildbeschreibung und Ergebnisse", meaning: "Vier Vergleiche auf See bei Sonnenuntergang. Das weiße Kreuz markiert die Referenz. Jedes Kapitel hält dort an, wo wir den größten Fehler von A gemessen haben. Im Bild stehen die momentanen Abstände, darunter das quadratische Mittel (RMS) über acht Sekunden. Alle Angaben in Millimetern. Im letzten Kapitel treten die Farben zugunsten der Markierung zurück. Der interaktive Versuch behält die Originalfarben.", evidence: "Versuchsbericht lesen", source: "Code ansehen", water: "Wasserlinie", waterTitle: "Auf dem Wellenkamm", waterA: "Gitterpunkt ablesen", waterB: "Oberfläche suchen", waterMethod: "A liest die aktuelle Höhe des Gitterpunkts ab, der vor der Verformung unter der Markierung lag. B sucht den Punkt, der jetzt darunter liegt. Die Neigung der Boje ist in beiden Fällen gleich. Wir messen die vertikale Abweichung von einer genaueren Lösung in der Mitte.", waterCost: "Hier testen wir die Platzierung. Für ein Boot spielen auch Kräfte, Volumen und Zeit eine Rolle. Kleine Wellen und die Dreiecke auf dem Bildschirm können zusätzliche Fehler verursachen. Gemessen wird an der glatten Welle vor dem Zeichnen.", cloth: "Wimpel", clothTitle: "Im Wind", clothA: "Ein Schritt, sechs Durchläufe", clothB: "Sechs Teilschritte", clothMethod: "A macht einen Schritt und korrigiert die sechs Längen sechsmal. B macht sechs kurze Schritte mit je einer Korrektur. In beiden Fällen bewegt sich der Aufhängepunkt zwischen denselben Endpunkten. Wir messen den 3D-Abstand der Spitze zu ihrer Position in einer Referenzsimulation mit 36 Teilschritten und je zwei Durchläufen.", clothCost: "Auch 36 × 2 ist eine Näherung. Bei einem einzelnen Bild kann eine andere Referenz ändern, welche Variante näher liegt. Mehr Schritte bedeuten mehr Kraftberechnungen und können länger dauern. Die Frequenz verändert auch die Abtastzeiten für Wind und Aufhängepunkt. Für die Anzeige interpolieren wir zwischen den Zeitschritten.", camera: "Kamera", cameraTitle: "Die Wende im Blick", cameraA: "Letzten Punkt halten", cameraB: "Der Strecke folgen", cameraMethod: "A setzt für das ganze letzte Zeitintervall die neueste Position an. B folgt der Strecke zwischen den letzten beiden Positionen. Die Referenz folgt den bekannten Beschleunigungs- und Bremskurven. Wir messen die horizontale Abweichung der Kamera.", cameraCost: "Bei allen drei Verläufen ist die Verzögerung gewollt. Je kleiner der Wert, desto genauer entspricht sie der Referenz. Die Abtastrate bestimmt, wie oft das Ziel erfasst und ein neuer Schritt angezeigt wird. Die Bildwiederholrate des Monitors bleibt unverändert.", marker: "Fokus", markerTitle: "Fokus wechseln", markerA: "Geschwindigkeit halten", markerB: "Geschwindigkeit begrenzen", markerMethod: "A übernimmt beim Zielwechsel die bisherige Geschwindigkeit samt Richtung. B entfernt die seitliche Komponente und begrenzt die verbleibende Geschwindigkeit, damit der Rahmen am neuen Ziel zum Stehen kommt. Beide arbeiten mit einer kritisch gedämpften Feder. Wir messen für jede Bewegung den Abstand zur Verbindungsstrecke im lokalen 3D-Raum der Boje.", markerCost: "Auch ein abrupter Tempowechsel kann auffallen. Eine geradlinige Bewegung ist nicht immer angenehm. Zeige die Auswahl unabhängig von der Animation an und biete die Möglichkeit, die Animation abzuschalten.", pause: "Pause", restore: "Großansicht verlassen", descriptions: ["Die linke Boje steigt über die Wasserlinie. Achte auf den Abstand zwischen dem orangefarbenen Quadrat und dem weißen Kreuz in der Mitte des Rumpfs.", "Beim Absinken dehnt sich der linke Wimpel über das Kreuz hinaus. Beide Verfahren korrigieren die Gliedlängen bei 30 Hz sechsmal pro Zeitschritt. Der Zeitpunkt der Korrekturen ändert sich.", "Die Kameras folgen derselben Wende mit 12 Hz. Die gestrichelte Linie zeigt die Referenz. Beide Kameras folgen der Boje bewusst mit etwas Verzögerung.", "Der Ring wechselt sofort. Achte auf den Umweg der vier Ecken links, wenn das Ziel erneut wechselt."] }, fr: { name: "Français", homepage: "Ouvrir Realism Lab", language: "Langue", film: "Quatre essais de mouvement dans le jeu", play: "Lecture", back: "Échantillon précédent", ahead: "Échantillon suivant", scrub: "Temps en secondes", expand: "Agrandir la vue", chapters: "Chapitres", silent: "Film muet de 32 s. Choisissez un chapitre pour rejoindre le début de l’essai.", offline: "Vidéo indisponible. Chaque chapitre montre une image de la comparaison.", same: "Ouvrez A ou B au même instant de la simulation. Le film agrandit certains plans et ajoute ses propres repères.", open: "Essayez cet instant", transcript: "Description et résultats", meaning: "Quatre comparaisons en mer au soleil couchant. La croix blanche marque la référence. Chaque chapitre s’arrête sur la plus grande erreur mesurée pour A. L’image indique les distances à cet instant. En bas figure la moyenne quadratique (RMS) des distances sur huit secondes. Toutes les mesures sont en millimètres. Le dernier chapitre atténue les couleurs pour détacher le pointeur. L’essai interactif garde les couleurs originales.", evidence: "Consulter l’expérience", source: "Voir le code", water: "Ligne d’eau", waterTitle: "Sur la crête", waterA: "Sommet du maillage", waterB: "Surface sous la bouée", waterMethod: "A prend la hauteur actuelle du sommet qui était sous le repère dans le maillage au repos. B cherche le point de la surface qui s’y trouve à présent. L’inclinaison reste la même. Nous mesurons l’écart vertical par rapport à une solution plus précise au centre.", waterCost: "Ce test porte sur le placement. Pour un bateau, il faut aussi tenir compte des forces, du volume et du temps. Les rides de l’eau et les triangles à l’écran peuvent introduire d’autres erreurs. La mesure porte sur la vague lisse avant le rendu.", cloth: "Fanion", clothTitle: "Au gré du vent", clothA: "Un pas, six passes", clothB: "Six petits pas", clothMethod: "A avance d’un pas et corrige six fois les six longueurs. B fait six petits pas avec une correction par pas. L’attache se déplace entre les mêmes points dans les deux cas. Nous mesurons en 3D l’écart entre la pointe et sa position de référence, calculée en 36 petits pas avec deux passes à chaque pas.", clothCost: "La référence à 36 × 2 reste une approximation. Sur une image donnée, celle des deux méthodes qui s’en approche le plus peut changer avec la référence. Chaque pas ajoute une intégration des forces, ce qui peut coûter plus cher. La fréquence change aussi les instants où l’on relève le vent et la position de l’attache. On interpole les positions pour l’affichage.", camera: "Caméra", cameraTitle: "Suivre le demi-tour", cameraA: "Garder le dernier point", cameraB: "Suivre le segment", cameraMethod: "A suppose que la cible a occupé sa dernière position pendant tout l’intervalle écoulé. B suit le segment entre les deux dernières positions. La référence suit les courbes connues d’accélération et de freinage. Nous mesurons l’écart horizontal de la caméra.", cameraCost: "Le retard est voulu dans les trois cas. Plus la valeur est faible, plus la caméra reproduit fidèlement ce retard. La fréquence règle à la fois l’échantillonnage de la cible et la cadence des pas affichés. Elle ne modifie pas la fréquence de rafraîchissement de l’écran.", marker: "Sélection", markerTitle: "Changer de cible", markerA: "Garder la vitesse", markerB: "Limiter la vitesse", markerMethod: "A conserve la vitesse et la direction lors du changement de cible. B élimine la composante latérale et limite la vitesse restante pour s’arrêter sur la nouvelle cible. Les deux méthodes utilisent un ressort à amortissement critique. À chaque déplacement, nous mesurons la distance au segment dans le repère 3D de la bouée.", markerCost: "Une variation brusque de vitesse peut aussi se voir. Une trajectoire droite n’est pas forcément agréable à suivre. Donnez à la sélection son propre indicateur et proposez de désactiver l’animation du cadre.", pause: "Pause", restore: "Quitter la vue agrandie", descriptions: ["La bouée de gauche monte au-dessus de l’eau. Observez l’écart entre le carré orange et la croix blanche au centre de la coque.", "En descendant, le fanion de gauche s’étire au-delà de la croix. Les deux méthodes corrigent six fois la longueur de chaque segment par cycle à 30 Hz. Le moment de ces corrections change.", "Les caméras suivent le même virage à 12 Hz. Les pointillés indiquent la référence. Les deux caméras suivent volontairement la bouée avec un léger retard.", "L’anneau change aussitôt de place. Regardez le détour des quatre coins à gauche quand la cible change de nouveau."] } }, shots: [{ key: "water", cut: 4, view: "2d", speed: 0.5, rate: 0, peak: 3.479377390905105, rms: [78.44636301359603, 29798962538082764e-22] }, { key: "cloth", cut: 10, view: "3d", speed: 0.5, rate: 0, peak: 4.766666666666667, rms: [81.98978869303104, 16.176908130533878] }, { key: "camera", cut: 16, view: "3d", speed: 1, rate: 12, peak: 5.75, rms: [66.53322775693229, 1.8930216142238494] }, { key: "marker", cut: 22, view: "2d", speed: 0.3333333333333333, rate: 0, peak: 2.6425, rms: [23.724352822954906, 6540342704617468e-29] }] };
+
+  // web/wake/watch-time.mjs
+  function index(time) {
+    return time < 10 || time >= 28 ? 0 : time < 16 ? 1 : time < 22 ? 2 : 3;
+  }
+  function timeAt(shot, time, broken2 = false) {
+    if (broken2) return shot.peak;
+    const stamp2 = Math.min(1919, Math.floor((time + 1e-7) * 60)) / 60;
+    if (time < 4) return stamp2 + 4;
+    if (time >= 28) return stamp2 - 28;
+    const exact = shot.peak + Math.min(0, stamp2 - shot.cut - 4.5) * shot.speed;
+    return shot.rate ? Math.round(exact * shot.rate) / shot.rate : exact;
+  }
+
+  // web/wake/ink.mjs
+  var left = 1754;
+  var top = 864;
+  var w = 76;
+  var h = 26;
+  var start = 240;
+  var end = 1680;
+  var bytes = Math.ceil(w * h / 32);
+  function stencil(bright) {
+    const code = new Uint8Array(bytes);
+    for (let y = 0, j = 0; y < h; y += 2)
+      for (let x = 0; x < w; x += 2, j++) if (bright(x, y) > 128) code[j >> 3] |= 1 << (j & 7);
+    return code;
+  }
+  var ones = Uint8Array.from({ length: 256 }, (_, k) => k.toString(2).replaceAll("0", "").length);
+  function recognizer(reference, minimum = 8) {
+    const data = Uint8Array.from(atob(reference), (c) => c.charCodeAt(0));
+    const rows = [];
+    for (let offset = 0; offset < data.length; offset += 1 + bytes) {
+      const row = { id: rows.length, code: data.subarray(offset + 1, offset + 1 + bytes) };
+      for (let n = 0; n < data[offset]; n++) rows.push(row);
+    }
+    if (rows.length !== end - start) throw Error("Unexpected print length");
+    function closest(sample, guess) {
+      let found = null, best = Infinity, next = Infinity, previous;
+      for (let i = Math.max(guess - 12, start); i < Math.min(guess + 13, end); i++) {
+        const row = rows[i - start];
+        if (row === previous) {
+          if (found?.id === row.id && Math.abs(i - guess) < Math.abs(found.n - guess)) found.n = i;
+          continue;
+        }
+        previous = row;
+        let d = 0;
+        for (let j = 0; j < bytes; j++) d += ones[sample[j] ^ row.code[j]];
+        if (d < best) {
+          next = best;
+          best = d;
+          found = { id: row.id, n: i };
+        } else if (d < next) next = d;
+      }
+      return {
+        match: best <= 24 && next - best >= minimum ? found.n : null,
+        distance: best,
+        margin: next - best
+      };
+    }
+    return closest;
+  }
+  function inkReader(ref) {
+    const closest = recognizer(ref);
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    return (movie2, n) => {
+      if (n < start - 12 || n >= end + 12 || movie2.readyState < 2 || !movie2.videoWidth || !movie2.videoHeight || !g)
+        return null;
+      try {
+        g.clearRect(0, 0, w, h);
+        g.drawImage(movie2, -left, -top, 1920, 1080);
+        const a = g.getImageData(0, 0, w, h).data;
+        if (!a[3] || !a[a.length - 1]) return null;
+        const bits = stencil((x, y) => {
+          const k = 4 * (x + w * y);
+          return 0.2126 * a[k] + 0.7152 * a[k + 1] + 0.0722 * a[k + 2];
+        });
+        return closest(bits, n).match;
+      } catch {
+        return null;
+      }
+    };
+  }
+
+  // web/wake/watch.mjs
+  var readNumber = inkReader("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");
+  var { locales, shots } = define_WAKE_WATCH_default;
+  var $ = (key) => document.getElementById(key);
+  var movie = $("film");
+  var select = $("language");
+  var start2 = $("start");
+  var bar = $("position");
+  var viewer = $("viewer");
+  var presented = false;
+  var request = null;
+  var clampFrame = (n) => Math.max(0, Math.min(1919, n));
+  function transport() {
+    const playing = !movie.paused && !movie.ended;
+    $("toggle").setAttribute("aria-label", playing ? words.pause : words.play);
+    $("triangle").toggleAttribute("hidden", playing);
+    $("pause-icon").toggleAttribute("hidden", !playing);
+    $("expand").hidden = !viewer.requestFullscreen && !movie.webkitEnterFullscreen;
+    $("expand").setAttribute("aria-label", document.fullscreenElement ? words.restore : words.expand);
+  }
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (width && height) {
+        movie.style.setProperty("--fit", Math.min(width / 1920, height / 1080));
+        movie.classList.add("fitted");
+      }
+    }).observe(movie.parentElement);
+  }
+  var marks = shots.map((v) => v.cut);
+  var media = "../media/wake/";
+  var buttons = [];
+  var language = "";
+  var words;
+  var active = -1;
+  var latest = 0;
+  var broken = false;
+  var chosen = "";
+  var pending = 0;
+  var tag = (name, txt) => {
+    const el = document.createElement(name);
+    el.textContent = txt;
+    return el;
+  };
+  for (const [id, copy] of Object.entries(locales)) {
+    const item = tag("option", copy.name);
+    item.value = id;
+    item.lang = id;
+    select.append(item);
+  }
+  for (let k = 0; k < shots.length; k++) {
+    const button = tag("button", "");
+    button.type = "button";
+    const seconds = marks[k];
+    const at = tag("time", stamp(seconds));
+    at.dateTime = "PT" + seconds + "S";
+    button.append(tag("b", "0" + (k + 1)), tag("span", ""), at);
+    button.addEventListener("click", () => jump(k));
+    buttons.push(button);
+    $("cuts").append(button);
+  }
+  function stamp(seconds) {
+    return "0:" + String(seconds).padStart(2, "0");
+  }
+  function target(s, t, fixed, title = false) {
+    const params = [language];
+    if (s.key !== "water") params.push("test=" + s.key);
+    if (!fixed) params.push("take=a");
+    if (s.view === "2d" && !title) params.push("view=2d");
+    if (title) {
+      const a = t * Math.PI / 4;
+      params.push(
+        "azimuth=" + (0.205 + 0.042 * Math.sin(a - 0.74)),
+        "elevation=" + (0.077 - 0.014 * Math.cos(a)),
+        "distance=" + (5.39 - 0.44 * Math.sin(a + 0.71))
+      );
+    }
+    if (s.rate) params.push("rate=" + s.rate);
+    params.push("ink=1", "speed=0.5", "t=" + t);
+    return "./#" + params.join("&");
+  }
+  function sync(time) {
+    if (!words || !Number.isFinite(time)) return;
+    latest = time;
+    const n = clampFrame(Math.round(time * 60));
+    bar.value = String(n);
+    bar.setAttribute("aria-valuetext", time.toFixed(3) + " s");
+    $("elapsed").textContent = stamp(movie.ended ? 32 : Math.floor(time));
+    const k = index(time), q = shots[k];
+    if (active !== k) {
+      active = k;
+      for (const [n2, button] of buttons.entries()) button.setAttribute("aria-pressed", String(k === n2));
+      $("moment").textContent = words[q.key + "Title"];
+      $("caption").textContent = words.descriptions[k];
+      for (const key of ["a", "b"]) $("choice-" + key).textContent = words[q.key + key.toUpperCase()];
+      if (broken) {
+        $("still").src = media + q.key + ".webp";
+        $("still").alt = words.descriptions[k];
+      }
+    }
+    const t = timeAt(q, time, broken);
+    $("at").textContent = Number(t.toFixed(3)).toLocaleString(language, {
+      minimumFractionDigits: 3,
+      maximumFractionDigits: 3
+    }) + " s";
+    const full = !broken && (time < 4 || time >= 28);
+    $("a").href = target(q, t, false, full);
+    $("b").href = target(q, t, true, full);
+  }
+  function refreshLink() {
+    const playing = movie.paused === false;
+    if (playing) movie.pause();
+    freeze();
+  }
+  for (const id of ["a", "b"]) {
+    $(id).addEventListener("pointerdown", refreshLink);
+    $(id).addEventListener("click", refreshLink);
+  }
+  function seek(time, attempt = 0, phase = 0.5) {
+    const frame = clampFrame(Math.round(time * 60));
+    pending = time;
+    presented = false;
+    request = null;
+    if (broken) {
+      sync(time);
+      return;
+    }
+    start2.hidden = time > 0 || !movie.paused;
+    sync(frame / 60);
+    if (movie.readyState < 1) return;
+    pending = null;
+    if (!frame && !movie.currentTime && !movie.seeking) {
+      movie.removeAttribute("aria-busy");
+      return;
+    }
+    movie.setAttribute("aria-busy", "true");
+    request = { frame, attempt };
+    movie.currentTime = (frame + phase) / 60;
+  }
+  function landed() {
+    const token = request;
+    if (broken || pending !== null || movie.seeking) return;
+    if (!token) {
+      freeze();
+      return;
+    }
+    function confirmPicture() {
+      if (broken || request !== token || movie.seeking) return;
+      const { frame, attempt } = token;
+      const clock = Math.floor(movie.currentTime * 60);
+      const picture = readNumber(movie, frame);
+      if (attempt < 4 && movie.paused) {
+        if (picture === null && (frame === 240 || frame === 1679) && attempt === 0) {
+          seek(frame / 60, 1, frame === 240 ? 0.79 : 0.21);
+          return;
+        }
+        if (Math.abs(clock - frame) > 12 && picture === null) {
+          seek(frame / 60, attempt + 1);
+          return;
+        }
+        if (picture !== null && picture !== frame) {
+          seek(frame / 60, attempt + 1, picture < frame ? 0.63 + attempt * 0.08 : 0.37 - attempt * 0.08);
+          return;
+        }
+      }
+      request = null;
+      movie.removeAttribute("aria-busy");
+      sync((picture ?? (Math.abs(clock - frame) > 12 ? clampFrame(clock) : frame)) / 60);
+    }
+    if (movie.requestVideoFrameCallback) requestAnimationFrame(confirmPicture);
+    else requestAnimationFrame(() => requestAnimationFrame(confirmPicture));
+  }
+  function jump(k) {
+    const time = marks[k];
+    seek(time);
+    history.replaceState(null, "", "#" + language + "/" + shots[k].key);
+  }
+  function notes() {
+    const page = $("script");
+    page.replaceChildren();
+    for (const [j, q] of shots.entries()) {
+      const item = tag("article", "");
+      item.append(tag("h3", stamp(q.cut) + " · " + words[q.key]));
+      item.append(tag("p", words.descriptions[j]));
+      item.append(tag("p", words[q.key + "Method"]));
+      const result = tag("p", "");
+      for (const [k, value] of q.rms.entries()) {
+        const letter = "AB"[k], text = words[q.key + letter];
+        const number = value.toLocaleString(language, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+        const label = value < 0.01 ? "< " + 0.01.toLocaleString(language) : number;
+        if (k) result.append(tag("br", ""));
+        result.append(tag("strong", letter + " · " + text + "   " + label + " mm"));
+      }
+      item.append(result);
+      item.append(tag("p", words[q.key + "Cost"]));
+      const open = tag("a", words.open);
+      open.href = target(q, q.peak, true);
+      item.append(open);
+      page.append(item);
+    }
+  }
+  function unavailable() {
+    broken = true;
+    request = null;
+    movie.removeAttribute("aria-busy");
+    active = -1;
+    movie.hidden = true;
+    $("transport").hidden = true;
+    viewer.classList.add("fallback");
+    start2.hidden = true;
+    $("error").hidden = false;
+    $("still").hidden = false;
+    sync(pending ?? latest);
+  }
+  function edition(key, time) {
+    language = Object.hasOwn(locales, key) ? key : "en";
+    words = locales[language];
+    active = -1;
+    document.documentElement.lang = language;
+    document.title = "Wake · " + words.film + " · Realism Lab";
+    select.value = language;
+    $("lab").href = language === "en" ? "../" : "../index." + language + ".html";
+    for (const el of document.querySelectorAll("[data-copy]")) el.textContent = words[el.dataset.copy];
+    for (const el of document.querySelectorAll("[data-label]"))
+      el.setAttribute("aria-label", words[el.dataset.label]);
+    movie.setAttribute("aria-label", words.film);
+    for (const [k, button] of buttons.entries())
+      button.querySelector("span").textContent = words[shots[k].key];
+    notes();
+    transport();
+    const file = media + "wake" + (language === "ko" ? ".ko" : "") + ".mp4";
+    if (file !== chosen) {
+      chosen = file;
+      pending = time;
+      $("mp4").href = file;
+      broken = false;
+      $("error").hidden = true;
+      $("still").hidden = true;
+      movie.hidden = false;
+      movie.controls = false;
+      movie.tabIndex = -1;
+      viewer.classList.remove("fallback");
+      $("transport").hidden = false;
+      movie.src = file;
+    }
+    seek(time);
+  }
+  function route() {
+    const [lang, key] = location.hash.slice(1).split("/");
+    const mark = shots.find((q) => q.key === key);
+    edition(lang, mark?.cut ?? 0);
+  }
+  select.addEventListener("change", () => {
+    const t = latest;
+    movie.pause();
+    edition(select.value, t);
+    history.replaceState(null, "", "#" + language + (t >= 4 && t < 28 ? "/" + shots[index(t)].key : ""));
+  });
+  movie.addEventListener("error", () => {
+    if (movie.error) unavailable();
+  });
+  movie.addEventListener("loadedmetadata", () => {
+    if (pending !== null) seek(pending);
+  });
+  function freeze() {
+    if (broken || movie.seeking || request || pending !== null) return;
+    const n = clampFrame(Math.round(latest * 60));
+    const guess = Math.abs(n - movie.currentTime * 60) < 12 ? n : clampFrame(Math.floor(movie.currentTime * 60));
+    sync((readNumber(movie, guess) ?? guess) / 60);
+  }
+  movie.addEventListener("play", () => {
+    start2.hidden = true;
+    transport();
+  });
+  movie.addEventListener("pause", () => {
+    transport();
+    freeze();
+  });
+  movie.addEventListener("ended", () => {
+    transport();
+    sync(1919 / 60);
+  });
+  function timerFallback() {
+    if (broken || pending !== null || request || movie.paused || movie.seeking || presented) return;
+    sync(clampFrame(Math.floor(movie.currentTime * 60 + 1e-4)) / 60);
+  }
+  movie.addEventListener("seeked", landed);
+  movie.addEventListener("timeupdate", timerFallback);
+  if (movie.requestVideoFrameCallback) {
+    let visible = function(_, frame) {
+      if (!broken && !movie.paused && !request && pending === null && !movie.seeking && Math.abs(movie.currentTime - frame.mediaTime) < 0.12) {
+        presented = true;
+        sync(clampFrame(Math.round(frame.mediaTime * 60)) / 60);
+      }
+      movie.requestVideoFrameCallback(visible);
+    };
+    movie.requestVideoFrameCallback(visible);
+  }
+  function toggle() {
+    if (broken) return;
+    if (movie.paused) {
+      if (movie.ended) seek(0);
+      movie.play().catch((e) => {
+        if (e.name !== "AbortError" && movie.error) unavailable();
+      });
+    } else movie.pause();
+  }
+  function step(delta) {
+    movie.pause();
+    seek(clampFrame(Math.round(latest * 60) + delta) / 60);
+  }
+  bar.addEventListener("input", () => {
+    movie.pause();
+    seek(Number(bar.value) / 60);
+  });
+  $("previous").addEventListener("click", () => step(-1));
+  $("forward").addEventListener("click", () => step(1));
+  for (const el of [start2, movie, $("toggle")]) el.addEventListener("click", toggle);
+  $("expand").addEventListener("click", async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (viewer.requestFullscreen) await viewer.requestFullscreen();
+      else movie.webkitEnterFullscreen();
+    } catch {
+      if (movie.webkitSupportsFullscreen) movie.webkitEnterFullscreen();
+    }
+  });
+  document.addEventListener("fullscreenchange", transport);
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>

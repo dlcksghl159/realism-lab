@@ -72,6 +72,14 @@ $realism-lab 快速转向时，下一处屋顶会从画面里消失。请保留�
 
 [接手操控快递员](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [对比四种相机规则](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [更多提示词](PROMPTS.md) · [逐项检查一个场景](../../skills/realism-lab/references/polish.md)
 
+## 水面究竟在哪里？
+
+[![灯塔前，一只挂着条纹旗的红色浮标随浪升起。](../../docs/media/wake/dusk.webp)](https://dlcksghl159.github.io/realism-lab/wake/watch.html#zh-Hans)
+
+[**从各个角度看浮标**](https://dlcksghl159.github.io/realism-lab/wake/#zh-Hans&take=a&s=90&cross=60&t=3.335125&ink=1) · [观看 32 秒短片](https://dlcksghl159.github.io/realism-lab/wake/watch.html#zh-Hans) · [查看测量结果](../../studies/wake/)
+
+把波浪的横向位移也算进去，这一帧里的浮标就会下降 17.5 厘米。让波浪保持静止，切换到 2D 剖面，试试两种算法。
+
 ## 同一只翠鸟，三个渲染阶段
 
 | [![单色材质下的鸟喙和羽毛轮廓](../../docs/media/reed/clay.webp)](../../docs/media/reed/clay.webp) | [![恢复颜色后，羽毛和芦苇都很清晰](../../docs/media/reed/color.webp)](../../docs/media/reed/color.webp) | [![焦点落在靠近镜头的眼睛上，背景虚化](../../docs/media/reed/lens.webp)](../../docs/media/reed/lens.webp) |

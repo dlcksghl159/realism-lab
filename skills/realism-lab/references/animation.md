@@ -87,3 +87,13 @@ const tip = cord.pos.at(-1).slice()
 ```
 
 Here `f` goes from zero to one within **this** interval. On the next tick start at the previous end. Supply the actual pin path if it turns within the frame. For a teleport translate the stored pose with `relocate`. Test time, worst link extension, tip phase and clipping through the body separately. The solver handles distance constraints, leaving bending, collision and twist to the caller. [Compare equal solve counts and measured CPU time](https://github.com/dlcksghl159/realism-lab/tree/main/studies/strand/).
+
+## Give the pin its own clock
+
+When a scarf twitches as the camera slows down, log **where the socket was sampled** for each simulated step. An anchor that holds for several steps and jumps on the last can whip a strand even if its two rendered endpoints are correct.
+
+1. Hold the same parent path, wind and solver settings. Change only the camera sample rate. Compare the tip at shared times, the seam after a loop and the nearest edge of the actual mesh to the frame.
+2. Evaluate the parent at the attachment times if its path is known. Otherwise compare a buffered interpolation with holding the last pose. Charge the buffer delay. Handle cuts, teleports and parent changes explicitly.
+3. Revisit the same shot after editing a setting that should now be inactive. Compare world positions **and** the projected image. Try a narrow layout with the controls visible.
+
+In [Wake](../scripts/wake.html), set cloth to 90 Hz, switch to camera at 12 Hz and return via cloth at 15 Hz. Both trips should now give the same shot. [The first repair](https://github.com/dlcksghl159/realism-lab/blob/main/studies/wake/history.md) fixed the crop while a camera setting could still move the tip by 139 mm. When judging a cloth solver itself, repeat with a [second reference](https://github.com/dlcksghl159/realism-lab/tree/main/studies/wake/limit/). Two references can favor the same solver and disagree on whether it meets the art budget.

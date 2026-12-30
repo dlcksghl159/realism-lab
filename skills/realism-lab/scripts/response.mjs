@@ -68,3 +68,97 @@ export function alongSegment(position, velocity, target, omega) {
   const scale = Math.min(omega, product / r2)
   return ray.map((d) => d * scale)
 }
+
+// Candidate times for the greatest distance of a critically damped point
+// from the straight segment [position, target]. Hold target and omega fixed.
+// Also evaluate the cut times themselves on each side when changing goals.
+// The same omega must apply to every component. Ordinary game-scale values.
+export function segmentTimes(position, velocity, target, omega, seconds) {
+  const n = position?.length
+  if (![2, 3].includes(n) || velocity?.length !== n || target?.length !== n)
+    throw new RangeError('Use matching 2D or 3D vectors')
+  if (!(Number.isFinite(omega) && omega > 0 && Number.isFinite(seconds) && seconds >= 0))
+    throw new RangeError('Use a positive angular frequency and a nonnegative span')
+  // u = omega t, D = start - target, V = incoming velocity / omega.
+  // The point relative to the target is (D + u (D + V)) exp(-u).
+  let A = 0,
+    B = 0,
+    C = 0,
+    K = 0
+  for (let j = 0; j < n; j++) {
+    const d = position[j] - target[j],
+      v = velocity[j] / omega
+    if (![position[j], velocity[j], target[j]].every(Number.isFinite))
+      throw new RangeError('Use finite coordinates')
+    A += d * d
+    B += d * v
+    C += v * v
+    K += (d + v) ** 2
+  }
+  const end = seconds * omega
+  if (![A, B, C, K, end].every(Number.isFinite)) throw new RangeError('Rescale the motion')
+  const times = new Set([0, seconds])
+  function keep(u) {
+    if (u > 0 && u < end) times.add(u / omega)
+  }
+  // Over the interior of the segment, only the normal component matters.
+  // Its magnitude is proportional to u exp(-u). This also covers D=0.
+  keep(1)
+
+  // For either clamped end the squared distance derivative is continuous
+  // at the join with the interior. It suffices to include all the stationary
+  // times from the three expressions. Extraneous interior times are harmless.
+  function roots(fn, cuts) {
+    const result = []
+    for (let j = 1; j < cuts.length; j++) {
+      let a = cuts[j - 1],
+        b = cuts[j]
+      const left = fn(a),
+        right = fn(b)
+      if (left === 0) result.push(a)
+      if (right === 0) result.push(b)
+      if (!((left < 0 && right > 0) || (left > 0 && right < 0))) continue
+      for (let i = 0; i < 60; i++) {
+        const mid = (a + b) * 0.5
+        if (mid === a || mid === b) break
+        const f = fn(mid)
+        if (f === 0) {
+          a = b = mid
+          break
+        }
+        if (f > 0 === left > 0) a = mid
+        else b = mid
+      }
+      result.push((a + b) * 0.5)
+    }
+    return result
+  }
+  // Beyond the target, the stationary equation is quadratic. Solve using
+  // the large root and the product of roots to avoid subtractive loss.
+  const M = A + B
+  if (M < 0 && K > 0) {
+    const linear = C - A
+    const scale = Math.max(Math.abs(linear), K, Math.abs(B))
+    const b = linear / scale,
+      k = K / scale,
+      c = B / scale
+    const disc = b * b + 4 * k * c
+    if (disc >= 0) {
+      const q = 0.5 * (b + (b < 0 ? -1 : 1) * Math.sqrt(disc))
+      keep(q / k)
+      if (q !== 0) keep(-c / q)
+    }
+  }
+  if (B > 0 && end > 0) {
+    // Before the start, both components shrink for u greater than 1.
+    // Solve F(u)=0 on monotone pieces. F'''=(A+2M+Mu)exp(u)>0.
+    const bound = Math.min(end, 1)
+    const f = (u) => u * (C + B - K * u) + (M * u - B) * Math.expm1(u)
+    const d = (u) => C + u * (M - 2 * K) + (A + M * u) * Math.expm1(u)
+    const dd = (u) => (A + M + M * u) * Math.exp(u) - 2 * K
+    const cuts = roots(dd, [0, bound])
+    const turns = roots(d, [0, ...cuts, bound])
+    for (const u of roots(f, [0, ...turns, bound])) keep(u)
+  }
+  return [...times].sort((x, y) => x - y)
+}

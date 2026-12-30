@@ -72,6 +72,14 @@ $realism-lab 快速轉向時，下一個屋頂會從畫面消失。請保留跳�
 
 [接手操控快遞員](https://dlcksghl159.github.io/realism-lab/pixel/?watch) · [比較四種攝影機規則](https://dlcksghl159.github.io/realism-lab/pixel/#study) · [更多提示詞](PROMPTS.md) · [仔細檢視一個場景](../../skills/realism-lab/references/polish.md)
 
+## 水面究竟在哪裡？
+
+[![燈塔前，一個掛著條紋旗的紅色浮標隨浪升起。](../../docs/media/wake/dusk.webp)](https://dlcksghl159.github.io/realism-lab/wake/watch.html#zh-Hant)
+
+[**從不同角度看浮標**](https://dlcksghl159.github.io/realism-lab/wake/#zh-Hant&take=a&s=90&cross=60&t=3.335125&ink=1) · [觀看 32 秒短片](https://dlcksghl159.github.io/realism-lab/wake/watch.html#zh-Hant) · [查看量測結果](../../studies/wake/)
+
+把波浪的水平位移也算進去，這一格裡的浮標就會下降 17.5 公分。讓波浪保持靜止，切換到 2D 剖面，試試兩種算法。
+
 ## 同一隻翠鳥，三個算圖階段
 
 | [![使用單色材質查看鳥喙和羽毛輪廓](../../docs/media/reed/clay.webp)](../../docs/media/reed/clay.webp) | [![恢復顏色後，羽毛和蘆葦都很清晰](../../docs/media/reed/color.webp)](../../docs/media/reed/color.webp) | [![焦點落在靠近鏡頭的眼睛上，背景柔化](../../docs/media/reed/lens.webp)](../../docs/media/reed/lens.webp) |

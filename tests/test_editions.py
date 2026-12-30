@@ -181,6 +181,18 @@ class Editions(unittest.TestCase):
                 )
                 self.assertIn("`scripts/guide.html`", page)
                 body = [SITE + "guide/" if href == guide else href for href in body]
+                wake = SITE + "wake/"
+                trial = wake + f"#{tag}&take=a&s=90&cross=60&t=3.335125&ink=1"
+                film = wake + "watch.html#" + tag
+                self.assertEqual(body.count(trial), 1)
+                self.assertEqual(body.count(film), 2)
+                prefix = "" if tag == "en" else "../../"
+                self.assertEqual(body.count(prefix + "docs/media/wake/dusk.webp"), 1)
+                self.assertEqual(body.count(prefix + "studies/wake/"), 1)
+                body = [
+                    wake if href == trial else wake + "watch.html" if href == film else href
+                    for href in body
+                ]
                 hud = SITE + "hud/" + ("" if tag == "en" else "#" + tag)
                 self.assertEqual(body.count(hud), 1)
                 self.assertEqual(links((ROOT / "i18n/README.md").read_text(encoding="utf8")).count(hud), 1)

@@ -41,6 +41,10 @@ For a substantial survey, [Wohlin’s search procedure](https://www.wohlin.eu/ea
 
 The editorial rubric above is a starting point. Compare its choices with what a small review of the actual build would have suggested. If a distant source has no bearing on a design or diagnostic choice, set it aside.
 
+**Look where the rule changes.** Write down the sizes, times or distances at which the program changes behavior. Try just below the cut, exactly on it and just above it. Shift the phase of the input across a tick. Keep a second set scattered away from those cuts. In a [waterline study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/wake/strip.md), 1,024 scattered conditions missed a failure found among 23 targeted widths. Count cases for each search separately. The targeted set can expose a defect without telling you how common it is.
+
+**Put the same decision through two tests.** Recreate the approved camera lag, then ask which shot keeps the subject nearer the middle in [two projections](https://github.com/dlcksghl159/realism-lab/tree/main/studies/wake/follow/). A different winner can be a reason to ask which result the player depends on. A second implementation of the same metric can catch a calculation error but cannot choose your goal.
+
 ## How the search changed the test
 
 | Search failure | New experiment | What could still go wrong |

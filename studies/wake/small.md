@@ -1,0 +1,19 @@
+# How narrow can the 2D section get?
+
+The [first four refinement sizes](refine.md) passed at the tested points. The smallest gave the drawing just under 100 pixels per metre. At fewer pixels per metre the two-level limit can stop before a crest is resolved. The [8,192 oblique test chords](../../tests/swell.mjs) also show why a slope estimate alone is insufficient. They test many surfaces outside the application. Can the shipped waves cause trouble?
+
+## Before looking
+
+Move the buoy through the strongest setting, 90%, both with and without crossing waves. Use an eight-second Water pass at 360 evenly spaced times per second, with an offset of 0.37 of a tick to avoid reiterating the normal clock. At each pose examine every **midpoint of the final segments** whose center lies within 36 cm of the support. Use a separate, tighter world query at each one. Record misses above 1 mm and the worst height error. Include its position in drawing pixels and the cause for stopping. The old criterion asks for half-pixel intervals at the finest level. Check whether a failure came from the depth limit, from the estimate or from inaccurate endpoints.
+
+Try widths 320, 271 and 216 at height 300 and a shallow 602 × 154 landscape strip. These are drawing buffer sizes. The extra-small examples stress resizing and embedded use. Do not call them tests of the UI at that size. Include the coarse line, the fixed two-level slope policy and an optional change which limits the shortest **required** subdivisions in metres. Allow another level for each factor of two below 99 pixels per metre. Keep the same slope threshold, cap depth at eight, and do not force a split just because the step is long. Also try the conservative bound over a smaller audit at every 24th pose.
+
+Set aside four more sizes at 307 × 245, 391 × 193, 511 × 133 and 568 × 107 for a separate comparison. Use the same number of observations, a different 0.73 offset and 89% steepness. If a repair is needed, prefer it only if it removes the measured misses in both sets, leaves the original study results intact and adds under 15% to the coarse vertex count. Otherwise report the boundary and preserve an opt-in alternative. A smaller physical error in a small display can be entirely subpixel. Measure the final image separately before claiming a visible benefit.
+
+## At the threshold
+
+The first attempt with two levels missed 818 and 1,554 midpoints. All of them hit the subdivision limit. The scaled depth missed none in those sets. The 320 × 300 run still came as close as 0.941 mm to the 1 mm limit. Its density was about 104.58 pixels per metre. A density of 99 would keep the same depth and make the physical step larger.
+
+Before using the result, test widths **302, 303, 304, 305, 306, 307, 310, 315, 318, 319, 320 and 321**, all with height 300. Test the second threshold at widths **150 through 155**, the third at **74 through 78**. These tiny buffers are stress cases, beyond the intended interface width. Use the 90% crossing sea. Change the phase to 0.29 of a tick. Use 720 Hz and 1.2 s around the region with the two worst compact readings, 2.75 to 3.95 s. Compare the scaled depth, a uniform cap of eight with the same threshold and the conservative bound. Also repeat without targeted timing on 1,024 combinations chosen independently of width and time. Vary resolution, time, steepness and wave count.
+
+Judge the alternatives on all leaf midpoints and both quarter points. Also test a **common set** of positions independent of any subdivision, 43 offsets in the same strip per pose. Preserve the old observations as their own controls if a change should affect the original line. Require the same 1 mm sample criterion and 15% total extra vertex limit against the two-pixel grid. Keep the lowest-cost passing estimate for this drawing. If the estimates fail, inspect the affected cells and report them separately from the bound.
