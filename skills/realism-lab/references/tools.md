@@ -7,6 +7,9 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/guide.html`](../scripts/guide.html) | Browse 60 checks, compare nine image pairs and tailor a request from 90 examples | Browser, opens offline in nine languages |
 | [`scripts/notes.py`](../scripts/notes.py) | [Search local field notes by problem, source or ID](playtest.md#find-a-relevant-test) | None |
 | [`scripts/decisions.mjs`](../scripts/decisions.mjs) | [Find how many deals one policy can win from visible clues](economy.md#check-a-small-decision-tree) | JavaScript module |
+| [`scripts/response.mjs`](../scripts/response.mjs) | [Retarget a moving highlight without crossing its goal](menus.md#reverse-a-moving-highlight) | JavaScript module |
+| [`scripts/strand.mjs`](../scripts/strand.mjs) | [Drive a flexible 2D or 3D attachment](animation.md#pin-a-strand-to-a-moving-hand) | JavaScript module |
+| [`scripts/pose_budget.py`](../scripts/pose_budget.py) | [Spend a limited number of pose updates on visible transitions](clarity.md#budget-the-end-of-a-warning) | None |
 | [`scripts/pour.mjs`](../scripts/pour.mjs) | [Keep emission, flight and fill in step](pouring.md) | JavaScript module |
 | [`scripts/variety.mjs`](../scripts/variety.mjs) | [Test rules of thumb, count opening patterns and build practice cycles](variety.md) | JavaScript module |
 | [`scripts/carrier.py`](../scripts/carrier.py) | [Fit rotating parts and shared shape changes, then test fresh poses](carrier.md) | NumPy |

@@ -1,0 +1,31 @@
+signal	English search label	pattern
+sequence	Waiting and transitions	\bwait(?:s|ing)?\b|\bload(?:er|ing|ed|s)?\b|\bscene (?:change|transition)|\btransition(?:s|ing)?\b|\bprogress (?:bar|indicator)|待ち時間|待機|読み込み|ローディング|場面転換
+ownership	Input identity and handoff	gamepad|joypad|joystick|keyboard|controller(?:s)?\b|remap|rebinding|input (?:device|method)|\bmultiplayer\b|コントローラ|デバイス|パッド|キーボード|マルチプレイ
+focus	Focus and cursor travel	\bfocus(?:ing|ed|able)?\b|\bhover(?:ing|ed)?\b|cursor|\bshortcuts?\b|フォーカス|カーソル|ショートカット
+text	Type and text composition	\bfonts?\b|typograph|text (?:size|edit|entry|field|shape|input|render|box|label|layout|wrap)|\bglyph|ligature|\bime\b|kerning|bidirectional|right.to.left|文字|フォント|タイポ|縦書
+locale	Localization and writing systems	locali[sz]ation|\blocali[sz]e(?:d)?\b|translat(?:ion|ed|ing)|i18n|multiling|language (?:switch|setting|change)|\brtl\b|\bbidi\b|ローカライズ|翻訳|多言語
+reach	Touch and physical access	touch|swip|gestur|mobile|accessib|dexter|one.hand|assistive|motor (?:impair|skill)|障害|障がい|アクセシビリティ|タッチ|モバイル|スマートフォン
+audio	Sound and spatial cues	audio|\bsounds?\b|foley|spatiali[sz]|acoustic|reverb|stereo|\bmono\b|headphone|サウンド|音響|効果音|フォーリー|オーディオ
+voice	Voices and captions	\bvoice(?:s|d)?\b|speech|subtitle|caption|\bdialog(?:ue)?s?\b|lip.?sync|\bspeaker change|音声|ボイス|セリフ|字幕|口パク
+periphery	Gaze and peripheral vision	fovea|peripheral vision|\bgaze\b|eye.track|visual attention|視線|注視|周辺視
+immersion	Head and hand tracking	openxr|\bxr\b|\bvr\b|virtual reality|augmented reality|mixed reality|motion sickness|head.?track|hand.?track|\bheadset|没入|立体視|酔い|トラッキング
+contact	Collision and surface contact	colli(?:sion|der|de)|friction|rigid.?bod|\bjolt\b|\bcontact|foot.?slid|grounding|grounded|接触|衝突|当たり判定|物理演算
+soft	Flexible objects and deformation	soft.?bod|cloth|\bhair\b|deform|fracture|rope|\bstrand|elastic|rubber|squash|stretching|揺れもの|揺れ物|クロスシミュレーション|変形|破壊|毛髪|髪の
+pose	Character pose and blending	skeleton|skinning|\bskin mesh|\bbones?\b|rigging|animation blend|blend (?:tree|shape|space)|root motion|motion match|kinematic|リグ|モーション|骨格|アニメーション|アニメータ
+timing	Animation, interruptions and playback	animat(?:ion|or|ing)|tween|playback|key.?frame|time.?scale|retarget|interrupt|アニメ|再生|中断
+hands	Hands and grasping	\bhands?\b|grip|grasp|bimanual|wrist|\bfingers?\b|手指|両手|片手|指先|手首
+camera	Camera movement and projection	\bviewports?\b|camera|perspective|orthographic|field.of.view|\bfov\b|projection|カメラ|視野角|視点
+motion	Motion and response	interpolat|accelerat|steering|locomotion|movement|velocity|\bjump(?:s|ing)?\b|damp(?:er|ing)|smoothing|移動|歩行|走行|挙動|加速|操作感
+depth	Draw order and transparency	transparen|alpha |blend mode|z.?fight|occlu|depth (?:buffer|test|pre|sort)|draw order|sorting|\bz.index|透過|半透明|奥行|深度
+sprites	Tiles and sprites	tile.?map|tile.?set|\btiles?\b|atlas|sprite|pixel art|parallax|flipbook|タイル|ドット絵|スプライト|ピクセルアート
+filter	Sampling and image reconstruction	filtering|anti.?alias|jitter|shimmer|flicker|sub.?pixel|mipmap|texture (?:filter|blend)|denois|upscal|\btaa\b|\bmsaa\b|アップスケー|チラつ|ちらつ|補間
+lighting	Illumination and reflectance	lighting|\blights?\b|shadow|ray.?trac|illumination|radiance|reflect(?:ion|ance)|\bbrdf\b|roughness|shading|ライティング|レイトレ|シェーディング|陰影|反射|光源
+field	Fluids and weather	\bwater\b|\bwave(?:s)?\b|ocean|fluid|smoke|\bfog\b|\bclouds?\b(?! (?:computing|gaming|service|platform))|\brain\b|\bwind\b|weather|流体|水面|波の|天候|大気|海洋
+effects	Particles and effects	particle|\bvfx\b|visual effects|screen shake|\btrails?\b|explosion|spark|decal|エフェクト|パーティクル|演出
+form	Crowds and level of detail	\bcrowd(?:s)?\b|instanc(?:ing|ed)\b|\blod(?:s)?\b|level.of.detail|impostor|culling|群衆|群集|描画負荷|カリング
+point	Point and volumetric scenes	splatting|gaussian (?:splat|point)|\bvoxel|radiance field|point cloud|volumetric|ボクセル|点群|ボリューム
+budget	Timing and graphics budget	frame (?:time|rate|pacing)|latency|performance|hitch|stutter|optimis|optimiz|thermal|profiler|frame drop|パフォーマンス|軽量化|最適化|計測|処理負荷
+contrast	Contrast and visibility	contrast|color.?blind|readab|legib|visual clarity|background (?:image|detail|colou?r)|tone.?map|exposure|\bhdr\b|見やす|視認|色覚|可読性|背景色
+cue	Contact and tactile feedback	haptic|rumble|vibrat|tactile|hit.?stop|impact (?:cue|sound|effect)|hit (?:cue|effect|reaction)|force feedback|触覚|振動|ヒットストップ|手応え
+group	Co-located players	\bsplit.?screen|\bco.?present|\bco.?presence|\bco.?located|\bhousehold|local multiplayer|\bco.?op\b|couch|shared screen|協力プレイ|画面分割|多人数
+check	User evaluation and adaptation	playtest|user research|user stud|usability|participants?|playtesting|evaluation|evaluat(?:ed|ing)|accessibility testing|ユーザー調査|評価|テストプレイ|ユーザーテスト

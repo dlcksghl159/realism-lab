@@ -61,3 +61,9 @@ console.assert(stick.step(0, -1, 50) === 'up')
 | [Web dialog](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog) | Use native controls, label the modal, check Tab and Escape, then test controller polling separately. [Gamepad API](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API) |
 
 Use [Xbox UI navigation](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/112) and [Android controller design](https://developer.android.com/games/sdk/game-controller/essential-design-considerations) to plan the route. A graph cannot tell whether the player can read a label, predict a move or recognize focus. Test those with people using their preferred devices.
+
+## Reverse a moving highlight
+
+Switch selection, accessible state, activation target and a steady focus outline together. Give only an extra accent a spring. At each new input advance to its timestamp with the **old** target. From [response.mjs](../scripts/response.mjs) use `critical(state, goal, omega, seconds)`, where `state` has position `x` and speed `v`. Use the same positive angular frequency `omega` in inverse seconds on each axis.
+
+Critical damping can still let a moving accent retreat or cross a new goal. For a monotone response to a fixed goal, call `approach(state, newGoal, omega)` once at interruption. It limits velocity to the interval between zero and `omega * (newGoal − x)`. For a straight path in 2D or 3D use `alongSegment(position, velocity, goal, omega)` to get the new **velocity** vector. Compare the speed cut with retaining momentum. An axis-by-axis clamp can miss the line. Remove the accent under reduced motion. [Test rapid reversals and oblique views](https://github.com/dlcksghl159/realism-lab/tree/main/studies/handoff/).

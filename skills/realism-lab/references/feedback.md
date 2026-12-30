@@ -104,3 +104,9 @@ The result starts at tick 22. Normally it ends before tick 46. The first draw at
 If a body stops halfway through a tick, a foot scheduled to land at its end can still be above the floor. Sample heel and ball from the **solved skeleton**, in the support's space, at the event and through the hold. Check the next release too. If a new step starts immediately, one pose at the previous plant can keep the effect attached. Compare knee travel, joint limits and the next stride before adopting it. A moving deck needs a deck-relative anchor. A landing on deforming ground needs a surface query at release.
 
 Our [footstep study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/foot-cues.md) found a tradeoff. Snapping a foot down during a hit worked for a small set of exchanges but moved a knee by 33 mm on a new route. Finishing the step on release preserved the blade contact and passed this rig's checks.
+
+## Split alignment from waiting
+
+On one confirmed impact, log the first displayed change `V`, audible onset `A` after leading silence and physical vibration `H` if observable. Use one calibrated timeline. Label queue submissions, forecasts and device observations separately. Compare `A − V`, `H − V`, the spread across channels and the wait from input to the first response. Count missing channels independently. A vanishing spark and a lasting dent have different first visible frames after a drop.
+
+Test the same timing with a shorter display queue, a missed present, muted sound and vibration off. In [one synthetic schedule](https://github.com/dlcksghl159/realism-lab/tree/main/studies/cues/), closer alignment delayed the first sound or vibration by 27.54 ms on average. Removing a queued frame reversed the spread benefit in 872 of 1,024 cases. Keep the earliest reliable confirmation useful. Check weight, readability and comfort in play before adding delay.

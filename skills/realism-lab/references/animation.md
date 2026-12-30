@@ -74,3 +74,16 @@ Use directions in one right-handed frame. Supply the returned **direction** to t
 Freeze the scoring body. Hide the gauntlet, show the sleeve and add the plates back one by one. Compare intersections by region and by pixels visible outside the armour. An internal seam can intersect every frame. An exposed hole for one frame can matter more. Check both sides, a low camera, self-shadow and reflections.
 
 Give straps, hair and tassels an anchor that follows the final pose. Run secondary motion on a stable time step. On hitstop choose which parts coast, settle or freeze. Rebase stored positions on a cut, teleport, reparent or resume. Reconstruct or restore their state during [review](replay.md). Turn the secondary pass off and confirm the warning and contact still read. See [contact](contact.md) for moving supports and [impact](impact.md) for the path used to score a swing.
+
+## Pin a strand to a moving hand
+
+For a loose strap, use [strand.mjs](../scripts/strand.mjs) to separate the effect of small time steps from repeated solves at a single time. Match the pin to the final pose in one coordinate system. The free points take one positive mass each. Positions are in metres. Acceleration below uses Y up.
+
+```js
+const cord = strand([[0, 0], [0, -0.12], [0, -0.24]], [0.02, 0.02], 0.0001)
+cord.step(1 / 60, f => [0.025 * f, 0], [0, -9.81],
+          { substeps: 3, passes: 2, drag: 1 })
+const tip = cord.pos.at(-1).slice()
+```
+
+Here `f` goes from zero to one within **this** interval. On the next tick start at the previous end. Supply the actual pin path if it turns within the frame. For a teleport translate the stored pose with `relocate`. Test time, worst link extension, tip phase and clipping through the body separately. The solver handles distance constraints, leaving bending, collision and twist to the caller. [Compare equal solve counts and measured CPU time](https://github.com/dlcksghl159/realism-lab/tree/main/studies/strand/).

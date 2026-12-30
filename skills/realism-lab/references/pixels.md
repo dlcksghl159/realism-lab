@@ -54,3 +54,11 @@ if (fit) {
 - [Tiled layers](https://docs.mapeditor.org/en/latest/manual/layers/) and [2D lighting in Godot](https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html) give engine checks. Match the installed version.
 - [0 FPS on wrapping and mipmaps](https://0fps.net/2013/07/09/texture-atlases-wrapping-and-mip-mapping/) and [Kyle Halladay on atlas padding](https://kylehalladay.com/blog/tutorial/2016/11/04/Texture-Atlassing-With-Mips.html) address two distinct failure modes.
 - [Step through Rooftop Post](https://dlcksghl159.github.io/realism-lab/pixel/#study) or [read the measurements and counterexample](https://github.com/dlcksghl159/realism-lab/tree/main/studies/pixel). Use the [controls guide](controls.md) and [level tests](levels.md) for missed jumps.
+
+## Separate an edge from its color
+
+Draw a white pointer over white, then inspect coverage on its own. With ordinary source-over blending in the same working space, any darker rim needs an explanation. Follow transparent texels through filtering, mip generation, alpha representation and the blend factors. For premultiplied input, weight RGB by alpha **before** filtering and use source factor one and destination factor one minus source alpha. Exclude double multiplication. Check contrasting neighbors in the atlas too.
+
+Repeat at several fractional-pixel positions, on the actual high-density display and on an oblique sign. A larger source can improve the front view while undersampling remains in the tilted direction. [Inspect raster and WebGL samples](https://github.com/dlcksghl159/realism-lab/tree/main/studies/horizon/icons/).
+
+For a thin path, compare an open and a closed gap, including the fastest pan. Try widening only across the stroke while keeping the two facing ends fixed. Measure the **difference between states** after filtering and exposure. Thicker ends can erase that difference completely. [Test the gate](https://github.com/dlcksghl159/realism-lab/tree/main/studies/horizon/edges/).

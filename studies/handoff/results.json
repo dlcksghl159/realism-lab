@@ -1,0 +1,111 @@
+{
+  "totals": {
+    "carry": {
+      "count": 1440,
+      "outsideBand": 796,
+      "cut": 0,
+      "meanOutsidePx": 4.354541,
+      "maxOutsidePx": 31.793663,
+      "meanCutPxPerSecond": 0,
+      "maxCutPxPerSecond": 0
+    },
+    "reset": {
+      "count": 1440,
+      "outsideBand": 0,
+      "cut": 1440,
+      "meanOutsidePx": 0,
+      "maxOutsidePx": 0,
+      "meanCutPxPerSecond": 951.855856,
+      "maxCutPxPerSecond": 2824.51332
+    },
+    "limit": {
+      "count": 1440,
+      "outsideBand": 0,
+      "cut": 802,
+      "meanOutsidePx": 0,
+      "maxOutsidePx": 0,
+      "meanCutPxPerSecond": 456.252081,
+      "maxCutPxPerSecond": 2824.51332
+    }
+  },
+  "comparisons": 1105920,
+  "splits": 30240,
+  "examples": [
+    {
+      "goal": 0,
+      "x": 87.857989,
+      "speed": 1366.608939,
+      "turnMs": 30.809049,
+      "turnX": 105.838287,
+      "boundedSpeed": 0
+    },
+    {
+      "goal": 96,
+      "x": 87.857989,
+      "speed": 1366.608939,
+      "turnMs": 69.085593,
+      "turnX": 121.583557,
+      "boundedSpeed": 130.272173
+    },
+    {
+      "goal": 144,
+      "x": 87.857989,
+      "speed": 1366.608939,
+      "turnMs": 182.375301,
+      "turnX": 145.581848,
+      "boundedSpeed": 898.272173
+    },
+    {
+      "goal": 320,
+      "x": 87.857989,
+      "speed": 1366.608939,
+      "turnMs": null,
+      "turnX": null,
+      "boundedSpeed": 1366.608939
+    }
+  ],
+  "delays": [
+    {
+      "hz": 24,
+      "count": 1200,
+      "meanPx": 14.831807,
+      "peakPx": 43.785088
+    },
+    {
+      "hz": 30,
+      "count": 1200,
+      "meanPx": 12.126609,
+      "peakPx": 38.468756
+    },
+    {
+      "hz": 50,
+      "count": 1200,
+      "meanPx": 7.345992,
+      "peakPx": 24.531475
+    },
+    {
+      "hz": 60,
+      "count": 1200,
+      "meanPx": 6.367913,
+      "peakPx": 21.374283
+    },
+    {
+      "hz": 90,
+      "count": 1200,
+      "meanPx": 4.344812,
+      "peakPx": 14.72211
+    },
+    {
+      "hz": 120,
+      "count": 1200,
+      "meanPx": 3.178508,
+      "peakPx": 10.818039
+    },
+    {
+      "hz": 144,
+      "count": 1200,
+      "meanPx": 2.791078,
+      "peakPx": 9.347598
+    }
+  ]
+}

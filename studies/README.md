@@ -4,6 +4,17 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [Which question did the search miss?](horizon/) | [Six outside sources](horizon/matrix.md), 30 topic groups and [96 editorial decisions](horizon/audit.tsv) | Remove one source. Inspect a rejected heading. Find a test the shelf already covers. |
+| [Where did the rim come from?](horizon/icons/) | Five Godot builds, 1,728 software cases and 1,080 GPU frames | Draw white on white. Tilt the pointer before increasing the texture size. |
+| [Can one shadow pass twice?](horizon/studios/) | Korean production accounts and 510 held-out angles | Count the loss of one moving mark instead of averaging it away. |
+| [Can a distant gate still open?](horizon/edges/) | Map lettering, film and 128 alignments at each distance | Widen only the sides, then pan past it. |
+| [When does the crowd lower its signs?](horizon/attention/) | One or two views, limited pose updates and a missing attention sample | Remove the priority for ending an expired cue. |
+| [Did the right gauge speak?](horizon/access/) | Accounts in several languages, interrupted labels and 1,296 return visits with changed readings | Move away and back, then replay the value on purpose. |
+| [Why does the camera follow closer at 24 Hz?](tracking/) | [Acceleration, follow lag and pose times](tracking/results.md) | Turn on a slope or repeat far from the origin. |
+| [Why does focus keep moving right?](handoff/) | 1,440 interruptions and [a reusable spring](../skills/realism-lab/scripts/response.mjs) | Reverse a second time or change direction off axis. |
+| [Why does the buoy miss the water?](ripples/) | [Displaced crests](ripples/crest.md), [ripple boundaries](ripples/tank.md) and [sampling](ripples/sampling.md) | Change the diagonal under a floating prop. |
+| [Why does the tassel stretch?](strand/) | [A 2D and 3D solver](../skills/realism-lab/scripts/strand.mjs), position error and measured CPU time | Hold the solve count fixed and change the number of time steps. |
+| [Why did the clang sound early?](cues/) | Synthetic display, audio and vibration clocks | Remove a frame from the queue and leave the compensation unchanged. |
 | [Which frame did I photograph?](reed/) | [108 captures in each of three browsers](reed/shutter.md), a journal and [six camera moves](reed/film/) | [Catch the landing](https://dlcksghl159.github.io/realism-lab/reed/) or [step through the edits](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts). |
 | [Where did the diagonal go?](look/) | 10,812 turns, 120 zoom cases, [three implementations](../skills/realism-lab/references/look.md) and an input test in five Godot versions | Try to turn a diagonal into a straight run without changing aim. |
 | [Can you solve a puzzle from what you see?](tea/) | 24 combinations of stock and visible information, an independent count and [a rule that breaks](tea/variety.md) | [Turn over the last order](https://dlcksghl159.github.io/realism-lab/teahouse/#order) |
@@ -65,6 +76,8 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 | [What does a citation ranking miss?](discovery) | 3,735 distinct DOI records across 28 strata | Try other venues, languages or manually labeled abstracts |
 
 ## Run only what you need
+
+Run `npm run test:motion-math` to replay the [spring](handoff/) and [strand](strand/) comparisons in JavaScript, including 120 poses shared between a plane and an oblique 3D view. The [research map](horizon/#reproduce) and its five follow-ups also run independently.
 
 From the repository root, `python tools/check.py` runs the offline suite. The initial replay reads saved CSV files. It does not redownload the reference inputs, run a GPU, visit linked articles, render 3D or make a new preference measurement. The light placement check refits its models. The direction check rescores the saved fits. Its optional NumPy search repeats the fit. Each study has a separate opt-in route for collecting or regenerating data.
 

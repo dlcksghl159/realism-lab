@@ -1,0 +1,9 @@
+# A small icon fails in two different ways
+
+An unmatched [HiDPI report](https://github.com/godotengine/godot/issues/117988) mentions a blurry small SVG and a dark rim on a light surface. We have a different OS and builds. Isolate whether increasing sample density and changing the treatment of transparent texels affect the same quantity. Keep the drawing, continuous coordinates and visible scale fixed within each comparison. No project files from the report enter the test.
+
+- Draw a solid white heading marker over white. In linear source-over the result should be constant regardless of geometric coverage. Record the **darkest pixel** and sum the deviations from white. Include transparent black, color repair, premultiplication, and applying the wrong blend to premultiplied data as a fault.
+- Separately compare opacity with the exact area of a projected polygon in each pixel. Draw a second marker in two colors to challenge the white control. A white-on-white test cannot tell whether the icon is the right shape. Choose a black backing to check color.
+- Make scaled rasterizations in multiple Godot releases. Keep only original artwork, raster measurements and build IDs. Sample with analytic bilinear weights and compare with a real browser WebGL2 path. A browser draw with Godot source pixels measures a transfer. A report on a Mac and a Godot viewport would require separate reproduction.
+- Try fixed 2D scale and two receding 3D planes. Vary grid phase and scale. Look for a case where increasing resolution does not improve projected shape. No mipmaps, display transform, depth buffer, occluders or anisotropic filtering in the baseline.
+- Use linear numerical channels for the controlled transfer. Treating an sRGB UI asset this way would require proper transfer handling. Check the actual import and render target in a game.

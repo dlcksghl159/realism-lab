@@ -150,3 +150,17 @@ For fast action, solve once with the body alone and again with the tips. As a st
 A useful test for a dash or lunge is to compare three passes. Hold the pivot still for an animation forecast, include the already committed root displacement, then add a little extra room at rest. Compare at a low rate, a high rate and an uneven rate. The difference can change sign when a sample crosses the end of the move. Keep the projected destination optional near a wall. Avoid reading future player input from a recorded run.
 
 Use a few groups. The script checks pairs of group constraints. A solution covers the supplied points or spheres at one instant. It cannot guarantee visibility through a wall, avoid self-occlusion, or measure comfort.
+
+## Follow a target between samples
+
+If a stationary step matches at two frame rates but a running actor does not, inspect which point the filter chased for the whole interval. In a fixed basis, follow the segment joining two **resolved** poses `a` and `b`. For each axis subtract any constant framing offset first. For a positive half-life `H` and duration `dt` in seconds, the first-order filter `c′ = ln(2) (target − c) / H` gives
+
+```js
+function follow(c, a, b, dt, H) {
+  if (dt === 0) return c
+  const z = Math.LN2 * dt / H
+  return b - Math.exp(-z) * (a - c) + Math.expm1(-z) / z * (b - a)
+}
+```
+
+Feed each segment in order. A straight connection across a wall slide or turnaround cuts the corner. Reseed both samples on a cut. For a long constant run at speed `v`, expect a steady gap `v H / ln(2)` before limits. Log the actor and camera at the **same display time**. Disable lead and pixel rounding first. [Compare two rates, a hill and a reversal](https://github.com/dlcksghl159/realism-lab/tree/main/studies/tracking/).

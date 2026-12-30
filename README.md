@@ -169,6 +169,12 @@ We kept the whole track for this puzzle. Undo is cheap. If one wrong move costs 
 
 Each note links a source to an exercise, a guide and an example. The review label tells you whether we used a caption segment, an abstract, a technical guide or another kind of material. See [what we tested directly](studies/) for measurements, limits and counterexamples.
 
+### What did our search miss?
+
+We sorted [3,142 headings from six sources](studies/horizon/) and read a sample on **both sides** of the filter. One of the misses sent us into five Godot versions and [1,080 WebGL views of a single icon](studies/horizon/icons/). The larger texture looked better on a flat HUD. Tilt the sign and the result can reverse.
+
+A separate search through [Korean production notes](studies/horizon/studios/) led to a shader that matched over 98% of a drawing and lost 78.57% of a moving shadow. [See the four angles](studies/horizon/studios/sweep.svg) or [try the research method](skills/realism-lab/references/findings.md#choose-what-to-test).
+
 <details>
 <summary>Find an experiment by symptom</summary>
 
