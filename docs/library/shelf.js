@@ -1,18 +1,33 @@
-import {
-  index,
-  find,
+import { index, exampleArt, examples as art } from './catalog.js'
+import { normalize, readEdition, search, makePrompt, line } from './edition.js'
+
+const $ = (id) => document.getElementById(id)
+const tag = document.documentElement.lang
+const {
+  ui,
   topics,
   languages,
   scopes,
+  checks,
   guides,
   examples,
-  exampleArt,
-  prompt,
-} from './catalog.js'
-
-const $ = (id) => document.getElementById(id)
+  chips: terms,
+} = JSON.parse($('words').textContent)
+const featuredSearch = Object.fromEntries(
+  Object.entries(terms).map(([key, list]) => [key, new Map(list.map((v, i) => [normalize(v), terms.en[i]]))]),
+)
+const localized = new Map()
+const notes = () => localized.get(tag)
+const translated = (r) => notes()?.get(r.id)
+const prompt = (r) => makePrompt(ui, r, translated(r))
+const displayName = (r) => translated(r)?.title ?? r.tag
+let searchTag = tag,
+  writing = false,
+  copyID = 0
+const here = (key = tag) => new URL(key === 'en' ? './' : key + '.html', location.href)
 const repo = 'https://github.com/dlcksghl159/realism-lab/blob/main/skills/realism-lab/references/'
 const perPage = 8
+const formatCount = (n) => (tag === 'en' ? n : n.toLocaleString(tag))
 const narrow = matchMedia('(max-width: 815px)')
 const fields = ['q', 'topic', 'scope', 'lang']
 const filters = { topic: topics, scope: scopes, lang: languages }
@@ -33,18 +48,23 @@ let linkTimer, feedbackTimer
 const read = () => Object.fromEntries(fields.map((k) => [k, $(k).value]))
 const nameFor = (r) => r.source + ' · ' + r.lang.toUpperCase()
 
-function setURL(action) {
-  clearTimeout(linkTimer)
+function stateURL(target = tag) {
   const query = new URLSearchParams()
   for (const [key, value] of Object.entries(read())) if (value) query.set(key, value)
   if (page > 1) query.set('page', page)
   if (current) query.set('note', current.id)
-  const url = new URL('./', location.href)
+  if ($('q').value && searchTag !== target) query.set('in', searchTag)
+  const url = here(target)
   url.search = query.toString()
+  return url
+}
+function setURL(action) {
+  clearTimeout(linkTimer)
+  const url = stateURL()
   if (url.href !== location.href) history[action + 'State'](null, '', url.href)
 }
 function locate(r) {
-  const url = new URL('./', location.href)
+  const url = here()
   url.searchParams.set('note', r.id)
   url.hash = 'results'
   return url.href
@@ -66,7 +86,7 @@ function option(id, r) {
   button.dataset.id = r.id
   const ordinal = build('span', 'num', String(id + 1).padStart(2, '0'))
   ordinal.setAttribute('aria-hidden', 'true')
-  left.append(build('strong', '', r.tag), build('small', '', nameFor(r)))
+  left.append(build('strong', '', displayName(r)), build('small', '', nameFor(r)))
   const caret = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
   caret.setAttribute('aria-hidden', 'true')
   const use = document.createElementNS(caret.namespaceURI, 'use')
@@ -110,12 +130,13 @@ function relocate() {
   else $('desktop').append(entry)
 }
 function resetFeedback() {
+  copyID++
   clearTimeout(feedbackTimer)
   $('feedback').textContent = ''
   $('manual').hidden = true
   for (const [id, label, icon] of [
-    ['share', 'Copy link', 'link'],
-    ['paste', 'Copy prompt', 'copy'],
+    ['share', ui.share, 'link'],
+    ['paste', ui.paste, 'copy'],
   ]) {
     $(id).querySelector('span').textContent = label
     $(id)
@@ -135,10 +156,18 @@ function choose(r) {
   }
   $('group').textContent = topics[r.topic]
   $('id').textContent = r.id
-  $('name').textContent = r.tag
-  $('idea').textContent = r.en
-  $('guide').href = repo + r.guide + '.md'
-  $('guide').querySelector('span').textContent = guides[r.guide] + ' guide'
+  $('name').textContent = displayName(r)
+  $('idea').textContent = translated(r)?.test ?? r.en
+  const reference = repo + r.guide + '.md'
+  $('guide').href = tag === 'en' ? reference : '../guide/#' + tag + '/' + r.guide
+  $('guide').querySelector('span').textContent = guides[r.guide]
+  if (tag !== 'en') $('guide').title = checks[r.guide]
+  if ($('original')) {
+    $('original').open = false
+    $('original').querySelector('strong').textContent = r.tag
+    $('original').querySelector('p').textContent = r.en
+    $('technical').href = reference
+  }
   $('scopeText').textContent = scopes[r.kind] + ' · ' + languages[r.lang]
   const clip = r.kind === 'captions'
   let extra = ''
@@ -148,8 +177,9 @@ function choose(r) {
   }
   $('citation').querySelector('span').textContent = r.source + extra
   $('citation').href = r.href
-  $('citation').setAttribute('aria-label', 'Open ' + r.source + extra + ' in a new tab')
-  const [label, image] = examples[r.related]
+  $('citation').setAttribute('aria-label', line(ui.openSource, { name: r.source + extra }))
+  const label = examples[r.related],
+    image = art[r.related][1]
   $('example').href = '../' + r.related
   $('example').querySelector('strong').textContent = label
   $('thumb').hidden = false
@@ -158,20 +188,20 @@ function choose(r) {
 }
 function draw(pick = '') {
   $('notice').hidden = true
-  matches = find(rows, read())
+  matches = search(rows, read(), localized.get(searchTag), featuredSearch[searchTag])
   const selected = matches.findIndex((r) => r.id === pick)
   const total = Math.ceil(matches.length / perPage)
   if (selected !== -1) page = Math.floor(selected / perPage) + 1
   page = Math.min(Math.max(page, 1), total || 1)
   const at = (page - 1) * perPage
-  $('count').textContent = matches.length + (matches.length === 1 ? ' note' : ' notes')
+  $('count').textContent = line(matches.length === 1 ? ui.one : ui.many, { n: formatCount(matches.length) })
   $('empty').hidden = matches.length !== 0
   $('layout').hidden = !matches.length
   $('prev').disabled = page === 1
   $('next').disabled = page >= total
   const pages = Array.from(
     { length: total },
-    (_, i) => new Option('Page ' + (i + 1) + ' of ' + total, i + 1),
+    (_, i) => new Option(line(ui.pagination, { i: i + 1, n: total }), i + 1),
   )
   $('page').replaceChildren(...pages)
   $('page').value = page
@@ -182,14 +212,18 @@ function draw(pick = '') {
   else {
     current = null
     displayed++
+    resetFeedback()
   }
   chips()
 }
 function restore() {
   clearTimeout(linkTimer)
   const query = new URLSearchParams(location.search)
+  writing = false
   const q = (query.get('q') || '').slice(0, 140)
   $('q').value = q
+  const requested = query.get('in')
+  searchTag = q && (requested === 'en' || localized.has(requested)) ? requested : tag
   for (const k of Object.keys(filters)) {
     const val = query.get(k)
     $(k).value = Object.hasOwn(filters[k], val) ? val : ''
@@ -199,7 +233,7 @@ function restore() {
   draw(note)
   if (note && current?.id !== note) {
     $('notice').hidden = false
-    $('notice').textContent = 'That note is unavailable in this selection. Showing the matching results.'
+    $('notice').textContent = ui.missing
   }
 }
 function navigate(p) {
@@ -218,6 +252,7 @@ function replace(writeNow = false) {
 }
 function reset() {
   for (const key of fields) $(key).value = ''
+  searchTag = tag
   $('q').focus({ preventScroll: true })
   replace(true)
   if ($('q').getBoundingClientRect().top < 3) $('q').scrollIntoView({ block: 'center' })
@@ -226,21 +261,22 @@ async function copy(id) {
   const turn = displayed
   const value = id === 'share' ? locate(current) : prompt(current)
   resetFeedback()
+  const task = copyID
   try {
     await navigator.clipboard.writeText(value)
-    if (displayed !== turn) return
-    $(id).querySelector('span').textContent = 'Copied'
+    if (displayed !== turn || copyID !== task) return
+    $(id).querySelector('span').textContent = ui.copied
     $(id).querySelector('use').setAttribute('href', '#check')
-    $('feedback').textContent = id === 'share' ? 'Link copied' : 'Prompt copied'
+    $('feedback').textContent = id === 'share' ? ui.linkCopied : ui.promptCopied
     feedbackTimer = setTimeout(resetFeedback, 1900)
   } catch {
-    if (displayed !== turn) return
+    if (displayed !== turn || copyID !== task) return
     const manual = $('manual')
     manual.hidden = false
     manual.value = value
     manual.focus()
     manual.select()
-    $('feedback').textContent = 'Select and copy the text below.'
+    $('feedback').textContent = ui.manualCopy
   }
 }
 function bind() {
@@ -248,9 +284,30 @@ function bind() {
   $('share').onclick = () => copy('share')
   $('reset').onclick = reset
   $('all').onclick = reset
-  $('q').oninput = () => replace()
+  $('edition').onchange = () => {
+    const next = $('edition').value
+    if (next === tag || !Object.hasOwn(terms, next)) return
+    const destination = stateURL(next)
+    if (location.hash === '#results' || $('results').getBoundingClientRect().top <= 0)
+      destination.hash = 'results'
+    location.assign(destination.href)
+  }
+  $('q').addEventListener('compositionstart', () => {
+    writing = true
+    clearTimeout(linkTimer)
+  })
+  $('q').addEventListener('compositionend', () => {
+    writing = false
+    searchTag = tag
+    replace()
+  })
+  $('q').oninput = (e) => {
+    if (writing || e.isComposing) return
+    searchTag = tag
+    replace()
+  }
   $('q').onkeydown = (e) => {
-    if (e.key === 'Enter' && !e.isComposing) {
+    if (e.key === 'Enter' && !writing && !e.isComposing) {
       e.preventDefault()
       $('results').scrollIntoView({ block: 'start' })
       items.querySelector('button.note')?.focus({ preventScroll: true })
@@ -262,6 +319,7 @@ function bind() {
   for (const b of document.querySelectorAll('.suggestions button')) {
     b.onclick = () => {
       for (const k of Object.keys(filters)) $(k).value = ''
+      searchTag = tag
       $('q').value = b.textContent
       replace(true)
       if (narrow.matches) $('results').scrollIntoView({ block: 'start' })
@@ -294,12 +352,28 @@ function bind() {
   })
   narrow.addEventListener('change', relocate)
   window.addEventListener('popstate', restore)
+  window.addEventListener('pageshow', () => {
+    $('edition').value = tag
+  })
 }
 async function boot() {
   try {
-    const res = await fetch('../notebook.json')
-    if (!res.ok) throw Error('No notebook')
-    rows = index(await res.json())
+    const fetchText = async (path) => {
+      const res = await fetch(path)
+      if (!res.ok) throw Error('Notebook unavailable')
+      return res.text()
+    }
+    const from = new URLSearchParams(location.search).get('in')
+    const wanted = new Set([tag])
+    if (from && Object.hasOwn(terms, from)) wanted.add(from)
+    wanted.delete('en')
+    const [source, ...tables] = await Promise.all([
+      fetchText('../notebook.json'),
+      ...Array.from(wanted, (key) => fetchText('text/' + key + '.tsv')),
+    ])
+    rows = index(JSON.parse(source))
+    Array.from(wanted).forEach((key, i) => localized.set(key, readEdition(tables[i], rows)))
+    $('edition').value = tag
     for (const [id, options] of Object.entries(filters)) {
       $(id).replaceChildren(
         $(id).options[0],
@@ -319,11 +393,11 @@ async function boot() {
     }
   } catch {
     $('layout').hidden = true
-    $('count').textContent = 'Notes unavailable'
+    $('count').textContent = ui.unavailable
     $('empty').hidden = false
-    $('empty').querySelector('h3').textContent = 'The notebook could not load.'
-    $('empty').querySelector('p').textContent = 'Reload the page or use the offline index in the skill.'
-    $('all').textContent = 'Reload'
+    $('empty').querySelector('h3').textContent = ui.error
+    $('empty').querySelector('p').textContent = ui.retry
+    $('all').textContent = ui.reload
     $('all').onclick = () => location.reload()
   }
 }

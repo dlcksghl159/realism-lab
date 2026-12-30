@@ -23,6 +23,8 @@ node web/reed/jacket.mjs print .local/ko .local/ko-frames --lang=ko
 python -m unittest discover -s tests -p "test_editions.py"
 ```
 
+For the [research notes](web/library/), translate each title and proposed test as a pair. Retain all experimental conditions and IDs. Leave names, source links and review scopes in the shared catalog. Run `npm run build:library` and `npm run test:library`. Try a native query and a switch of reading language with the same source filter.
+
 For the [homepage and the live cover comparison](web/home/), add short button labels, a first check for each example and the comparison copy. Keep the 90 IDs unchanged. Run `npm run build:home` before `npm run test:home` against the local server. Test the longest label at 200% text size.
 
 Review both `realism-lab.jpg` and `cover.webp` at narrow width. Keep a static fallback. Publish the two files alongside the translation. Technical links and the installed skill stay shared across editions. For the localized film, supply the same keys as the [English catalog](web/reed/words/en.json) and ten short sound descriptions under `sounds`. The [Korean catalog](web/reed/words/ko.json) shows the structure. Run `node web/build-reed.mjs` and open the new page with scripts both enabled and disabled. Check fast switches, text zoom and the original cue timing.

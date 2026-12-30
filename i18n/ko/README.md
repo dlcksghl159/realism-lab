@@ -22,7 +22,7 @@
   <a href="https://dlcksghl159.github.io/realism-lab/reed/index.ko.html"><b>Reedlight&nbsp;플&#8288;레&#8288;이</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/reed/model.ko.html"><b>3&#8288;D&nbsp;체&#8288;험</b></a> &ensp;
   <a href="https://dlcksghl159.github.io/realism-lab/prompts/ko.html">요&#8288;청&nbsp;예&#8288;시&nbsp;90&#8288;개</a> &ensp;
-  <a href="https://dlcksghl159.github.io/realism-lab/library/">연&#8288;구&nbsp;노&#8288;트&nbsp;1,000&#8288;개</a>
+  <a href="https://dlcksghl159.github.io/realism-lab/library/ko.html">연&#8288;구&nbsp;노&#8288;트&nbsp;1,000&#8288;개</a>
 </p>
 
 [**Realism Lab**](https://dlcksghl159.github.io/realism-lab/index.ko.html) 스킬은 코딩 에이전트가 2D·3D 게임의 **그래픽과 조작감, UI와 UX**를 다듬도록 돕습니다. 어떤 재미를 줄지는 만드는 사람이 정합니다. 달리다가 착지할 곳이 시야에서 사라지거나 버튼을 눌러도 반응이 늦다면, 그 순간을 똑같이 재현하고 한 가지씩 바꿔 봅니다.
@@ -116,7 +116,7 @@ $realism-lab 빠르게 방향을 틀면 다음 지붕이 안 보여. 점프 규�
 
 ## 연구 노트와 로컬 실행
 
-[연구 노트 1,000개](https://dlcksghl159.github.io/realism-lab/library/)에는 9개 언어로 발표된 자료의 원문 링크, 확인한 범위, 실습과 관련 가이드가 있습니다. 영상의 자막 일부를 읽은 경우와 [직접 실험한 경우](../../studies/)를 구분합니다. 요청 예시, 영상 자막과 3D 뷰어는 한국어로 볼 수 있습니다. 스킬 본문과 상세 연구, 나머지 게임 8개의 조작 안내는 영어입니다. 에이전트에는 한국어로 요청하세요.
+[연구 노트 1,000개](https://dlcksghl159.github.io/realism-lab/library/ko.html)에는 9개 언어로 발표된 자료의 원문 링크, 확인한 범위, 실습과 관련 가이드가 있습니다. 한국어로 검색해 실험 절차와 영어 원문을 함께 확인하고 한국어 요청문을 복사할 수 있어요. 영상의 자막 일부를 읽은 경우와 [직접 실험한 경우](../../studies/)를 구분합니다. 요청 예시, 영상 자막과 3D 뷰어는 한국어로 볼 수 있습니다. 스킬 본문과 상세 연구, 나머지 게임 8개의 조작 안내는 영어입니다. 에이전트에는 한국어로 요청하세요.
 
 설치한 스킬 폴더에서 `python scripts/notes.py "foot sliding"`으로 오프라인 검색이 가능합니다. 예제 전체를 실행하려면 메인 저장소를 내려받고 루트에서 Python 3.10 이상으로 아래 명령을 실행하세요.
 

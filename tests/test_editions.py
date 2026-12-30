@@ -125,6 +125,15 @@ class Editions(unittest.TestCase):
                 self.assertIn(f'href="cover/#{tag}/200/eye"', start)
                 body = [SITE if href == landing else href for href in body]
                 body = [SITE + "cover/" if href == preview else href for href in body]
+                translated = tag != "en" and (ROOT / f"web/library/words/{tag}.json").is_file()
+                target = "library/" + (tag + ".html" if translated else "")
+                notebook = SITE + target
+                self.assertEqual(body.count(notebook), 2)
+                if translated or tag == "en":
+                    self.assertEqual(index.count(notebook), 1)
+                self.assertEqual(start.count(f'href="{target}"'), 2)
+                self.assertIn(f'action="{target}"', start)
+                body = [SITE + "library/" if href == notebook else href for href in body]
                 folder = SITE + "reed/"
                 filename = f"index{suffix}.html"
                 game = folder + (filename if suffix else "")

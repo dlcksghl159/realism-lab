@@ -1,6 +1,6 @@
 /** Build the homepage in each edition from one inventory, nine catalogs and the shared prompts. */
 import assert from 'node:assert/strict'
-import { writeFile } from 'node:fs/promises'
+import { writeFile, readdir } from 'node:fs/promises'
 import { edition, file, git, htmlName, languages, read, site } from './prompts/guide.mjs'
 import { lessons } from '../docs/lessons.js'
 
@@ -34,6 +34,7 @@ const localFaces = (tag) => {
 }
 const check = process.argv.includes('--check')
 const tags = Object.keys(languages)
+const library = await readdir(file('web/library/words/'))
 const tagsToBuild = process.argv.slice(2).filter((arg) => arg !== '--check')
 const template = (await read('web/home/index.html')).replaceAll('\r\n', '\n')
 const directory = JSON.parse(await read('web/prompts/directory.json'))
@@ -184,7 +185,7 @@ async function render(tag) {
     url: absolute(tag),
     languages: chooser(book),
     repo: book.install.split('#')[0],
-    library: 'library/',
+    library: !defaults && library.includes(tag + '.json') ? 'library/' + tag + '.html' : 'library/',
     written: defaults ? references : git + '/blob/main/i18n/' + tag + '/GUIDE.md',
     play: defaults ? 'reed/' : 'reed/index' + ending + '.html',
     film: 'reed/film' + ending + '.html',

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{pageTitle}}</title>
+    <meta
+      name="description"
+      content="{{meta}}"
+    />
+    <meta name="theme-color" content="#111210" />
+    <link rel="canonical" href="{{canonical}}" />
+    <meta property="og:title" content="{{pageTitle}}" />
+    <meta
+      property="og:description"
+      content="{{social}}"
+    />
+    <meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/library/field.webp" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/barlow.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="shelf.css" />
+    {{alternate}}
+    <style>{{fonts}}</style>
+    <script type="application/json" id="words">{{data}}</script>
+    <script type="module" src="shelf.js"></script>
+  </head>
+  <body>
+    <a href="#q" class="skip">{{skip}}</a>
+    <svg class="sr" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="magnify" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7.5" />
+        <path d="M16 16l6 6" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M16 4V3H3v13h1" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <path d="m9 15 6-6M7 11l-3 3a4.3 4.3 0 0 0 6 6l3-3m-2-10 3-3a4.3 4.3 0 0 1 6 6l-3 3" />
+      </symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6c-2-2-6-2.5-10-1v14c4-1.5 8-1 10 1 2-2 6-2.5 10-1V5c-4-1.5-8-1-10 1v14" />
+      </symbol>
+    </svg>
+    <header>
+      <nav class="wrap" aria-label="{{nav}}">
+        <a href="{{home}}" class="logo"><img src="../mark.svg" alt="" width="36" height="36" />Realism Lab</a>
+        <a href="{{home}}#guide">{{guide}}</a><a href="{{home}}#experiments">{{studies}}</a>
+        <a href="{{self}}" aria-current="page">{{library}}</a>
+        <a href="{{home}}#install" class="get"
+          >{{get}} <svg><use href="#arrow" /></svg
+        ></a>
+        <label class="languages"><span class="sr">{{edition}}</span><select id="edition">{{options}}</select><svg><use href="#chevron" /></svg></label>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <img
+          src="field.webp"
+          width="2088"
+          height="929"
+          alt="{{alt}}"
+          fetchpriority="high"
+        />
+        <div class="wrap">
+          <div class="intro">
+            <div class="eyebrow"><i></i>{{eyebrow}}</div>
+            <h1 id="title">{{title}}<span>.</span></h1>
+            <p>{{lead}}</p>
+            <div class="search">
+              <svg><use href="#magnify" /></svg
+              ><input
+                id="q"
+                type="search"
+                placeholder="{{search}}"
+                aria-label="{{label}}"
+                autocomplete="off"
+                maxlength="140"
+                aria-keyshortcuts="/"
+              /><kbd aria-hidden="true">/</kbd>
+            </div>
+            <div class="suggestions">
+              <span>{{try}}</span><button>{{hit}}</button><button>{{slide}}</button
+              ><button>{{pad}}</button><button>{{pixels}}</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <noscript
+        >{{noJS}} <a href="{{downloadFile}}">{{open}}</a></noscript
+      >
+      <section id="results" class="wrap" aria-labelledby="count">
+        <div class="filters">
+          <h2 id="count" aria-live="polite" aria-atomic="true">{{loading}}</h2>
+          <label
+            ><span class="sr">{{topic}}</span
+            ><select id="topic">
+              <option value="">{{allTopics}}</option></select
+            ><svg><use href="#chevron" /></svg
+          ></label>
+          <label
+            ><span class="sr">{{scope}}</span
+            ><select id="scope">
+              <option value="">{{allScopes}}</option></select
+            ><svg><use href="#chevron" /></svg
+          ></label>
+          <label
+            ><span class="sr">{{language}}</span
+            ><select id="lang">
+              <option value="">{{allLanguages}}</option></select
+            ><svg><use href="#chevron" /></svg
+          ></label>
+          <button id="reset">{{reset}}</button>
+        </div>
+        <p id="notice" role="status" hidden></p>
+        <div id="empty" hidden>
+          <h3>{{empty}}</h3>
+          <p>{{hint}}</p>
+          <button id="all">
+            {{all}} <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+        <div id="layout" hidden>
+          <div class="column">
+            <ul id="list" aria-label="{{title}}"></ul>
+            <nav class="pages" aria-label="{{pages}}">
+              <button id="prev" aria-label="{{prev}}">
+                <svg><use href="#arrow" /></svg>
+              </button>
+              <label
+                ><span class="sr">{{page}}</span
+                ><select id="page"></select
+                ><svg><use href="#chevron" /></svg
+              ></label>
+              <button id="next" aria-label="{{next}}">
+                <svg><use href="#arrow" /></svg>
+              </button>
+            </nav>
+          </div>
+          <div id="desktop">
+            <article id="entry" aria-labelledby="name">
+              <div class="entry-top">
+                <span id="group"></span><span id="id"></span>
+                <button id="share" aria-label="{{shareLabel}}">
+                  <svg><use href="#link" /></svg><span>{{share}}</span>
+                </button>
+              </div>
+              <h3 id="name" tabindex="-1"></h3>
+              <p id="idea"></p>
+              {{original}}
+              <div class="actions">
+                <button id="paste">
+                  <svg><use href="#copy" /></svg><span>{{paste}}</span>
+                </button>
+                <a id="guide" class="guide"
+                  ><svg><use href="#book" /></svg><span></span
+                ></a>
+              </div>
+              <details id="preview">
+                <summary>{{preview}}</summary>
+                <p id="full"></p>
+              </details>
+              <textarea id="manual" aria-label="{{manual}}" rows="5" readonly hidden></textarea>
+              <div id="source">
+                <div>
+                  <div id="scopeText"></div>
+                  <a id="citation" target="_blank" rel="noopener noreferrer"
+                    ><span></span><svg><use href="#out" /></svg
+                  ></a>
+                </div>
+                <div class="source-links"><a id="more" href="#about">{{info}}</a>{{technical}}</div>
+              </div>
+              <a id="example">
+                <img id="thumb" alt="" width="136" height="84" />
+                <div><small>{{related}}</small><strong></strong></div>
+                <svg><use href="#arrow" /></svg>
+              </a>
+            </article>
+          </div>
+        </div>
+        <div id="feedback" class="sr" role="status"></div>
+      </section>
+      <section id="about">
+        <div class="wrap">
+          <div>
+            <h2>{{about}}</h2>
+            <p>
+              {{aboutText}}
+            </p>
+            <a href="https://github.com/dlcksghl159/realism-lab/blob/main/studies/discovery/README.md"
+              >{{selection}} <svg><use href="#out" /></svg
+            ></a>
+          </div>
+          <div>
+            <h2>{{offline}}</h2>
+            <p>
+              {{offlineText}}
+            </p>
+            <code>python scripts/notes.py hitstop</code>
+            <a href="{{downloadFile}}" download="{{downloadName}}"
+              >{{download}} <svg><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a href="{{home}}">Realism Lab</a
+        ><a href="https://github.com/dlcksghl159/realism-lab/blob/main/CONTRIBUTING.md">{{contribute}}</a
+        ><a href="https://github.com/dlcksghl159/realism-lab">GitHub ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>
