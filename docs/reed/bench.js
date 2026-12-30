@@ -4491,17 +4491,23 @@ vec4 covered(sampler2D image,vec2 q,float r,float scale,vec2 fit){
  q=.5+(q-.5)*fit;
  float pixels=frame.y*r*scale;
  vec2 span=vec2(1./aspect,1.)*r*fit;
- if(pixels<(scale==1.?.1:.91))return energyOf(textureLod(image,q,0.));
- float lod=max(0.,log2(pixels*.34));
- vec4 total=vec4(0.);
- vec2 axis=vec2(1.,0.);
- for(int i=0;i<26;i++){
-   float d=sqrt((float(i)+.48)/26.);
-   vec4 c=textureLod(image,q+axis*span*d,lod);
-   total+=energyOf(c);
-   axis=mat2(-.73737,.67549,-.67549,-.73737)*axis;
+ // Keep one explicit result across the direct and filtered paths on D3D11.
+ vec4 result=vec4(0.);
+ if(pixels<(scale==1.?.1:.91)){
+   result=energyOf(textureLod(image,q,0.));
+ }else{
+   float lod=max(0.,log2(pixels*.34));
+   vec4 total=vec4(0.);
+   vec2 axis=vec2(1.,0.);
+   for(int i=0;i<26;i++){
+     float d=sqrt((float(i)+.48)/26.);
+     vec4 c=textureLod(image,q+axis*span*d,lod);
+     total+=energyOf(c);
+     axis=mat2(-.73737,.67549,-.67549,-.73737)*axis;
+   }
+   result=total/26.;
  }
- return total/26.;
+ return result;
 }
 vec4 screenReeds(){
  vec2 q=gl_FragCoord.xy/frame;
