@@ -1,0 +1,1639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Enamel Arcade · Realism Lab</title>
+<!-- Illustration, study and writing CC BY 4.0. Code MIT. Realism Lab contributors. -->
+<style>
+* {
+  box-sizing: border-box;
+}
+:lang(ko) {
+  word-break: keep-all;
+}
+body {
+  margin: 0;
+  background: #27181e;
+  color: #fff0d4;
+  font:
+    1rem/1.45 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+main,
+nav {
+  width: min(1120px, 94%);
+  margin: auto;
+}
+main {
+  padding: clamp(18px, 3.1vw, 36px) 0;
+}
+nav,
+.book,
+.top,
+header,
+.presets,
+.switches,
+.end,
+.edge,
+.line,
+.points,
+.legend,
+.deck {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+nav,
+.top,
+header,
+.end,
+.edge,
+.line,
+.deck {
+  justify-content: space-between;
+}
+nav {
+  min-height: 60px;
+  border-bottom: 1px solid #845552;
+  padding: 7px 0;
+}
+a {
+  color: #ffda98;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+a:hover {
+  color: #fff;
+}
+.book {
+  text-decoration: none;
+  font-weight: 735;
+  letter-spacing: -0.04em;
+  color: #fff0d4;
+}
+.book svg {
+  width: 26px;
+  height: 26px;
+}
+nav a {
+  font-size: 0.95rem;
+}
+nav .top {
+  gap: 26px;
+  min-width: 0;
+  max-width: 100%;
+}
+.top a {
+  min-width: 0;
+}
+nav {
+  flex-wrap: wrap;
+}
+select#lang {
+  max-width: min(94vw, 14rem);
+}
+nav select {
+  font-size: 0.87rem;
+  max-width: 100%;
+}
+h1,
+h2,
+p,
+figure,
+dl,
+dd,
+dt {
+  margin: 0;
+}
+h1 {
+  font:
+    500 clamp(2rem, 5vw, 3.35rem)/1.05 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+h1::before {
+  display: inline-block;
+  content: '';
+  width: 0.58em;
+  height: 0.58em;
+  margin-right: 0.34em;
+  border: 2px solid #ffc66e;
+  background: radial-gradient(circle at 44% 41%, #ffe890, #f46533 36%, #9e1015 63%, #530c16);
+  box-shadow:
+    0 0 0 2px #3c2327,
+    0 0 0 3px #df913f;
+  border-radius: 50%;
+  vertical-align: 9%;
+}
+header {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+header p {
+  color: #f2c990;
+  margin-top: 8px;
+  max-width: 64ch;
+}
+button,
+select {
+  font: inherit;
+  line-height: 1.3;
+  font-weight: 600;
+  color: #fff0d4;
+  cursor: pointer;
+  padding: 9px 14px;
+  border-radius: 7px;
+  border: 1px solid #ad765f;
+  background: #46232b;
+  min-height: 44px;
+  max-width: 100%;
+  min-width: 0;
+}
+button:hover,
+select:hover {
+  border-color: #ffe3a3;
+}
+button[aria-pressed='true'] {
+  background: #ffcf89;
+  border-color: #ffcf89;
+  color: #351821;
+}
+:focus-visible {
+  outline: 3px solid #75e9d4;
+  outline-offset: 3px;
+}
+.presets,
+.switches,
+.legend,
+.edge,
+.line,
+.deck,
+.end {
+  flex-wrap: wrap;
+}
+.switches {
+  gap: 10px 28px;
+  margin-top: 5px;
+}
+.switches label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 0;
+}
+.switches label:first-child {
+  flex-wrap: wrap;
+}
+.switches input {
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  accent-color: #2c876b;
+  flex-shrink: 0;
+}
+section,
+.sliders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 25px);
+}
+section {
+  margin: 24px 0 15px;
+}
+article {
+  background: #1c1419;
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 0 0 1px #8c5145;
+}
+h2 {
+  font-size: 1.05rem;
+  font-weight: 640;
+}
+.end span,
+.edge span,
+.line output,
+.points,
+.legend {
+  font-variant-numeric: tabular-nums;
+}
+.end span,
+.deck span {
+  color: #edc89e;
+}
+.board {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.zoomed .board {
+  margin-block: 9px;
+  border: 1px solid #70484c;
+}
+#zoom {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 44px;
+  justify-content: center;
+}
+#zoom svg {
+  width: 17px;
+  height: 17px;
+}
+.edge {
+  gap: 5px;
+}
+.edge b {
+  font-size: 1.15rem;
+}
+.edge span {
+  color: #fff2da;
+}
+[data-result] {
+  color: #ffa684;
+}
+[data-result='point'] {
+  color: #a3ead0;
+}
+#lineup {
+  margin: 0 0 0.8em;
+  font-size: 1.05rem;
+  min-height: 1.55em;
+}
+.controls {
+  background: #45252d;
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+.line {
+  font-weight: 600;
+  gap: 6px;
+}
+.line output {
+  color: #ffda9c;
+}
+input[type='range'] {
+  margin: 4px 0;
+  width: 100%;
+  height: 34px;
+  cursor: pointer;
+  accent-color: #f7c884;
+  display: block;
+}
+figure {
+  margin-top: 26px;
+}
+.legend > span > span,
+.points dt {
+  min-width: 0;
+}
+.points div + div {
+  padding-left: 10px;
+  border-left: 1px solid #794642;
+}
+.points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+.points div {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  justify-content: space-between;
+  border-top: 1px solid #794642;
+  padding-top: 8px;
+  flex-wrap: wrap;
+}
+.points dd {
+  font:
+    500 2rem/1.05 Georgia,
+    serif;
+}
+.points div:last-child {
+  color: #ffcd82;
+}
+.deck {
+  margin-bottom: 14px;
+  gap: 4px;
+}
+.deck b {
+  font-size: 1.2rem;
+}
+.legend {
+  gap: 6px 16px;
+  margin-top: 9px;
+  font-size: 0.92rem;
+}
+.legend > span:before {
+  content: '';
+  width: 0.82em;
+  height: 0.82em;
+  margin-right: 0.52em;
+  display: inline-block;
+  vertical-align: -0.03em;
+  border: 1px solid #ffffff45;
+  background: var(--chip);
+  border-radius: 3px;
+}
+.legend b {
+  margin-left: 0.45em;
+}
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.strip svg {
+  min-width: 0;
+  display: block;
+  width: 100%;
+  height: 20px;
+  overflow: visible;
+}
+.strip span {
+  width: 1.2em;
+  color: #f4c48e;
+  line-height: 1.1;
+  font-size: 1.2rem;
+  text-align: center;
+}
+#stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin-top: 12px;
+}
+#stats > .strip {
+  opacity: 0.72;
+}
+#stats > .strip.current {
+  opacity: 1;
+}
+.strip .pin {
+  stroke: #fff;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 1px #16060a);
+}
+details {
+  border-top: 1px solid #874740;
+  margin-top: 21px;
+  padding: 14px 0;
+  color: #edcfbb;
+}
+summary {
+  cursor: pointer;
+  font-weight: 630;
+  color: #fff0d4;
+}
+details p {
+  max-width: 80ch;
+  margin-top: 8px;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 0.88rem;
+}
+@media (max-width: 53rem) {
+  nav .top {
+    gap: 10px;
+  }
+  .end,
+  .edge {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .switches {
+    gap: 10px 16px;
+  }
+  article {
+    padding: 10px 13px;
+  }
+  section {
+    margin: 18px 0 15px;
+  }
+  .points div {
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 5px;
+  }
+}
+@media (max-width: 44rem) {
+  main {
+    padding: 16px 0;
+  }
+  .sliders {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .presets {
+    gap: 6px;
+  }
+  #zoom {
+    padding-inline: 6px;
+  }
+  button,
+  select {
+    font-size: 0.94rem;
+    padding: 7px 10px;
+  }
+  nav .top a {
+    display: none;
+  }
+  nav {
+    min-height: 55px;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  nav select {
+    padding: 5px 4px;
+  }
+  .book {
+    gap: 4px;
+  }
+  .book svg {
+    width: 20px;
+    height: 20px;
+  }
+  header {
+    gap: 11px;
+  }
+  h1 {
+    font-size: 1.95rem;
+  }
+  header p {
+    margin-top: 6px;
+  }
+  h2 {
+    font-size: 1rem;
+  }
+  .edge b {
+    font-size: 1.05rem;
+  }
+  .edge span,
+  .end span {
+    font-size: 0.86rem;
+  }
+  .edge span {
+    min-height: 1.45em;
+  }
+  #lineup {
+    font-size: 0.98rem;
+    min-height: 2.86em;
+  }
+  .controls {
+    padding: 13px;
+  }
+  .switches {
+    gap: 5px 14px;
+    font-size: 0.94rem;
+  }
+  .switches label:first-child {
+    width: 100%;
+  }
+  article {
+    padding: 7px 6px;
+  }
+  section {
+    gap: 8px;
+    margin: 13px 0;
+  }
+  .points div + div {
+    padding-left: 6px;
+  }
+  .points {
+    gap: 6px;
+  }
+  .points dd {
+    font-size: 1.65rem;
+  }
+  .points dt {
+    font-size: 0.89rem;
+  }
+  .deck {
+    align-items: baseline;
+  }
+}
+@media (max-width: 22rem) {
+  .presets > * {
+    flex: auto;
+  }
+  nav .top {
+    max-width: 100%;
+  }
+  #lang {
+    max-width: 94vw;
+  }
+}
+main {
+  container-type: inline-size;
+}
+@container (max-width:19rem) {
+  section,
+  .points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .points div,
+  .points div + div {
+    border-left: 0;
+    padding-left: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: baseline;
+  }
+  .points dd {
+    white-space: nowrap;
+    font-size: 1.3rem;
+  }
+  .presets {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr));
+  }
+  #lineup {
+    min-height: 0;
+  }
+}
+@media (forced-colors: active) {
+  article,
+  .controls {
+    border: 1px solid ButtonText;
+  }
+  [aria-pressed='true'] {
+    outline: 3px double Highlight;
+    outline-offset: -6px;
+  }
+  .board,
+  #stats,
+  .legend > span:before {
+    forced-color-adjust: none;
+  }
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+  <radialGradient id="cloth" cx=".46" cy=".42" r=".75">
+    <stop stop-color="#21756a"/><stop offset=".59" stop-color="#14524c"/><stop offset="1" stop-color="#082f31"/>
+  </radialGradient>
+  <linearGradient id="brass" x2=".35" y2="1">
+    <stop stop-color="#fff0af"/><stop offset=".18" stop-color="#e8b855"/>
+    <stop offset=".34" stop-color="#ffe395"/><stop offset=".64" stop-color="#b97125"/>
+    <stop offset=".82" stop-color="#ffcf69"/><stop offset="1" stop-color="#cf802f"/>
+  </linearGradient>
+  <linearGradient id="sea" x2=".25" y2="1">
+    <stop stop-color="#327ca0"/><stop offset=".28" stop-color="#194461"/>
+    <stop offset=".72" stop-color="#0f2536"/><stop offset="1" stop-color="#1a6481"/>
+  </linearGradient>
+  <linearGradient id="wood" x2=".25" y2="1">
+    <stop stop-color="#351b24"/><stop offset=".5" stop-color="#521f26"/><stop offset="1" stop-color="#321821"/>
+  </linearGradient>
+  <radialGradient id="lacquer" cx=".29" cy=".26" r=".8">
+    <stop stop-color="#ffcc68"/><stop offset=".27" stop-color="#ff7731"/>
+    <stop offset=".66" stop-color="#e33422"/><stop offset="1" stop-color="#770f29"/>
+  </radialGradient>
+  <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse">
+    <path d="M0 1L1 0M0 4L4 0M2 5L5 2" stroke="#7cd6ae" stroke-width=".45" fill="none"/>
+    <path d="M0 2L3 5M1 0L5 4" stroke="#071f2a" stroke-width=".45" fill="none"/>
+  </pattern>
+  <g id="scroll">
+    <path d="M0 -65L2 -61Q9 -58 10 -54Q6 -56 3 -54L0 -45L-3 -54Q-6 -56 -10 -54Q-9 -58 -2 -61Z" fill="url(#brass)"/>
+    <path d="M0 -62L3 -57L0 -50L-3 -57Z" fill="#096177"/>
+    <path d="M0 -60L1.3 -57L0 -54L-1.3 -57Z" fill="#91e3de"/>
+    <path d="M-10 -54Q-12 -48 -4 -48M10 -54Q12 -48 4 -48" stroke="#efb961" fill="none" stroke-width=".8"/>
+    <circle cx="-5" cy="-48" r="1.7" fill="#f5dfa1"/><circle cx="5" cy="-48" r="1.7" fill="#f5dfa1"/>
+  </g>
+  <g id="quarter">
+    <use href="#scroll"/><use href="#scroll" transform="rotate(30)"/><use href="#scroll" transform="rotate(60)"/>
+    <g fill="#fad27b">
+      <path id="stud" d="M-2 -54L0 -60L2 -54L0 -48Z" transform="rotate(15)"/>
+      <use href="#stud" transform="rotate(30)"/><use href="#stud" transform="rotate(60)"/>
+    </g>
+  </g>
+  <g id="rim">
+    <path fill="url(#brass)" fill-rule="evenodd" d="M-70 0A70 70 0 1 0 70 0A70 70 0 1 0 -70 0Z M-40 0A40 40 0 1 1 40 0A40 40 0 1 1 -40 0Z"/>
+    <circle r="68.6" stroke="#ffe8a3" stroke-width=".9" fill="none"/>
+    <circle r="55" stroke="url(#sea)" stroke-width="23" fill="none"/>
+    <circle r="55" stroke="#211f28" stroke-width="22.4" stroke-dasharray=".45 2.42" fill="none" opacity=".46"/>
+    <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+    <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+    <circle r="65.6" stroke="#efba69" stroke-width=".6" fill="none"/>
+    <circle r="44.3" stroke="#efba69" stroke-width=".55" fill="none"/>
+    <circle r="41.2" stroke="#ffe7a8" stroke-width=".85" fill="none"/>
+  </g>
+  <g id="token">
+    <circle r="10" fill="#fff4b1"/>
+    <circle r="9.2" fill="url(#lacquer)"/>
+    <path d="M-7 -3Q-5 -8 0 -8L-1 -6Q-4 -6 -5 -3Z" fill="#fff0c7"/>
+    <path d="M0 7Q6 6 7 0Q9 7 0 7" fill="#ff8a38"/>
+    <path d="M0 -3L.9 -.8L3 0L.9 .8L0 3L-.9 .8L-3 0L-.9 -.8Z" fill="#fff4a2"/>
+  </g>
+  <g id="corner" fill="none" stroke="#abd398" stroke-width=".75">
+    <path d="M0 27V0H33M0 8L8 0M3 24V12L12 3H24"/>
+    <path d="M8 16Q13 7 22 8Q17 13 8 16Z" fill="#abd398"/>
+    <circle cx="26" cy="8" r="1.5"/><circle cx="8" cy="21" r="1.5"/>
+  </g>
+  <g id="board">
+    <rect x="-152" y="-80" width="304" height="160" rx="6" fill="url(#cloth)"/>
+    <rect x="-152" y="-80" width="304" height="160" rx="6" fill="url(#weave)" opacity=".24"/>
+    <g opacity=".63">
+      <rect x="-149" y="-77" width="298" height="154" rx="4" fill="none" stroke="#94c89b" stroke-width=".5"/>
+      <use href="#corner" transform="translate(-144 -72)"/>
+      <use href="#corner" transform="translate(144 -72) scale(-1 1)"/>
+      <use href="#corner" transform="translate(-144 72) scale(1 -1)"/>
+      <use href="#corner" transform="translate(144 72) scale(-1 -1)"/>
+    </g>
+    <g stroke="#c4e1b9" opacity=".5" stroke-width=".7" fill="none">
+      <circle r="4"/><path d="M0 -7V7M-7 0H7"/>
+    </g>
+    <use href="#rim"/>
+  </g>
+</defs>
+</svg>
+<nav>
+  <a class="book" href="https://dlcksghl159.github.io/realism-lab/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M2 6.5 12 1l10 5.5v11L12 23 2 17.5ZM2 6.5 12 12l10-5.5M12 12v11M7 3.75l10 5.5"/></svg>
+    Realism Lab
+  </a>
+  <div class="top">
+    <a class="study" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/apparent-hit/">Study</a>
+    <select id="lang" aria-label="Language"></select>
+  </div>
+</nav>
+<main>
+<header>
+  <div><h1>Enamel Arcade</h1><p id="lead"></p></div>
+  <div class="presets">
+    <button id="a" aria-pressed="true">Shot A</button>
+    <button id="b" aria-pressed="false">Shot B</button>
+    <button id="tie" aria-pressed="false">Just touching</button>
+    <button id="zoom" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 22 22" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+      3×
+    </button>
+  </div>
+</header>
+<section id="pair" aria-label="One shot from two views">
+  <article id="test"></article>
+  <article id="release"></article>
+</section>
+<p id="lineup" aria-live="polite"></p>
+<div class="controls">
+  <div class="sliders">
+    <label>
+      <span class="line"><span id="timeLabel"></span><output id="when" for="ms"></output></span>
+      <input type="range" id="ms" min="-80" max="80" value="-80" step="1" aria-label="Sample time in milliseconds">
+    </label>
+    <label>
+      <span class="line"><span id="shotLabel"></span><output id="where" for="x"></output></span>
+      <input type="range" id="x" min="-96" max="96" value="24" step="1" aria-label="Shot position in millimeters">
+    </label>
+  </div>
+  <div class="switches">
+    <label>
+      <span id="distance"></span>
+      <select id="depth">
+        <option value="80">80 mm</option><option value="40">40 mm</option>
+        <option id="flush" value="0"></option><option id="limit" value="81"></option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="reverse"><span id="revLabel"></span></label>
+    <label><input type="checkbox" id="lock"><span id="lockLabel"></span></label>
+  </div>
+</div>
+<figure>
+  <figcaption class="deck"><b></b><span></span></figcaption>
+  <dl class="points">
+    <div><dt></dt><dd id="sampleTotal"></dd></div>
+    <div><dt></dt><dd id="releaseTotal"></dd></div>
+    <div><dt></dt><dd id="changes"></dd></div>
+  </dl>
+  <div id="stats" aria-hidden="true"></div>
+  <div class="legend"></div>
+</figure>
+<details>
+  <summary></summary>
+  <p></p><p></p><p></p>
+</details>
+<noscript>This experiment needs JavaScript. <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/apparent-hit/">See the illustrated study</a>.</noscript>
+<footer>
+  <a class="study" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/apparent-hit/">Study</a>
+  <a href="https://github.com/dlcksghl159/realism-lab/blob/main/ATTRIBUTION.md">Realism Lab · MIT / CC BY 4.0</a>
+</footer>
+</main>
+<template id="field">
+  <div class="end"><h2></h2><span class="eye"></span></div>
+  <svg class="board" xmlns="http://www.w3.org/2000/svg" viewBox="-160 -85 320 170" aria-hidden="true">
+    <use href="#board"/>
+    <use href="#token" class="disc"/>
+    <g class="lock" transform="translate(-120 -43)">
+      <circle r="16" fill="#251523" stroke="#ffa580"/>
+      <path d="M-5 -1V-5A5 5 0 1 1 5 -5V-1" fill="none" stroke="#ffdd99" stroke-width="2.6"/>
+      <rect x="-8" y="-2" width="16" height="11" rx="2" fill="#ffdd99"/>
+    </g>
+  </svg>
+  <div class="edge"><b data-result></b><span></span></div>
+</template>
+<script id="words" type="application/json">
+{
+  "en": {
+    "name": "English",
+    "language": "Language",
+    "subtitle": "Which shot scores?",
+    "lead": "Touch the gold ring at release. A shot through the hole misses.",
+    "study": "Read the study",
+    "shots": [
+      "Shot A",
+      "Shot B",
+      "Just touching"
+    ],
+    "pair": "One shot from two camera positions",
+    "positions": [
+      "Sample",
+      "Release",
+      "Eye"
+    ],
+    "states": [
+      "Point",
+      "Miss",
+      "Too far",
+      "Locked"
+    ],
+    "units": [
+      "gap",
+      "overlap",
+      "Edges touch"
+    ],
+    "entry": [
+      "Sample time",
+      "Shot position"
+    ],
+    "display": [
+      "Sample time in milliseconds",
+      "Shot position in millimeters"
+    ],
+    "picker": [
+      "In front of ring",
+      "Flush",
+      "Too far"
+    ],
+    "extras": [
+      "Reverse slide",
+      "Lock ring"
+    ],
+    "per": [
+      "386 shots",
+      "193 positions in each direction"
+    ],
+    "totals": [
+      "Sample",
+      "Release",
+      "Changed"
+    ],
+    "marks": [
+      "Lost",
+      "Added",
+      "Both score",
+      "Both miss"
+    ],
+    "lock": "The ring is locked. Neither picture can earn a point.",
+    "far": "The token is more than 80 mm in front of the ring. Both views must refuse the shot.",
+    "same": "The token sits flush with the ring. Moving the camera keeps the same result.",
+    "time": "Both views use the release camera. Move the sample time to compare.",
+    "agree": "The views agree here. Move the token or change the sample time.",
+    "lose": "The sample loses a point. The token touches the ring at release.",
+    "gain": "The sample adds a point. At release the token misses the ring.",
+    "experiment": "How can the totals match?",
+    "explain": "Choose Shot A, then Shot B. The early camera trades one point for another. The picture at release decides who actually scored.",
+    "example": "Pick Just touching. Move the sample time 1 ms with an arrow key. Then put the token flush with the ring and compare again.",
+    "limit": "The two rows count the same 193 positions with opposite camera moves. A narrow line marks your position. Measurements use pixels in the original view before enlargement.",
+    "zoom": "Inspect the edge at 3×"
+  },
+  "ko": {
+    "name": "한국어",
+    "language": "언어",
+    "subtitle": "어느 쪽이 득점일까?",
+    "lead": "발사 순간에 공이 금빛 고리에 닿으면 득점이에요. 가운데 구멍은 비어 있어요.",
+    "study": "실험 기록 · 영어",
+    "shots": [
+      "발사 A",
+      "발사 B",
+      "딱 맞닿게"
+    ],
+    "pair": "같은 공을 두 카메라 위치에서 본 모습",
+    "positions": [
+      "비교 시점",
+      "발사 순간",
+      "카메라"
+    ],
+    "states": [
+      "득점",
+      "빗나감",
+      "너무 멂",
+      "잠김"
+    ],
+    "units": [
+      "간격",
+      "겹침",
+      "가장자리가 맞닿음"
+    ],
+    "entry": [
+      "비교 시점",
+      "공의 위치"
+    ],
+    "display": [
+      "비교 시점, 밀리초",
+      "공의 위치, 밀리미터"
+    ],
+    "picker": [
+      "고리보다 앞에",
+      "같은 평면",
+      "너무 멂"
+    ],
+    "extras": [
+      "카메라 방향 반전",
+      "고리 잠그기"
+    ],
+    "per": [
+      "발사 386회",
+      "방향마다 193곳에서 발사"
+    ],
+    "totals": [
+      "비교 시점",
+      "발사 순간",
+      "달라진 판정"
+    ],
+    "marks": [
+      "사라진 득점",
+      "추가된 득점",
+      "둘 다 득점",
+      "둘 다 빗나감"
+    ],
+    "lock": "고리가 잠겼어요. 어느 쪽에서 봐도 득점할 수 없어요.",
+    "far": "공이 고리보다 80mm 넘게 앞에 있어요. 겹쳐 보여도 득점할 수 없어요.",
+    "same": "공과 고리가 같은 평면에 있어요. 카메라를 옮겨도 판정이 같아요.",
+    "time": "두 화면 모두 발사 순간이에요. 비교 시점을 앞뒤로 옮겨 보세요.",
+    "agree": "지금은 두 판정이 같아요. 공의 위치나 비교 시점을 바꿔 보세요.",
+    "lose": "득점 하나가 사라졌어요. 발사 순간에는 공이 고리에 닿아요.",
+    "gain": "득점 하나가 더 생겼어요. 발사 순간에는 공이 고리를 비껴가요.",
+    "experiment": "어떻게 총점이 같을까?",
+    "explain": "발사 A와 B를 번갈아 눌러 보세요. 카메라를 일찍 잡으면 한쪽이 얻은 점수를 다른 쪽이 잃어요. 실제 득점은 발사 순간의 화면으로 정해요.",
+    "example": "‘딱 맞닿게’를 선택하고 방향키로 비교 시점을 1ms 옮겨 보세요. 그런 다음 공을 고리와 같은 평면에 놓고 다시 비교해 보세요.",
+    "limit": "두 줄은 똑같은 193곳에서 카메라 이동 방향만 바꿔 얻은 결과예요. 가는 선은 현재 위치예요. 거리는 확대 전 화면의 픽셀로 쟀어요.",
+    "zoom": "가장자리 3배 확대"
+  },
+  "ja": {
+    "name": "日本語",
+    "language": "言語",
+    "subtitle": "どちらが得点？",
+    "lead": "発射した瞬間に球が金色の輪に触れれば得点。中央の穴を抜けたら外れです。",
+    "study": "実験記録 · 英語",
+    "shots": [
+      "ショット A",
+      "ショット B",
+      "ちょうど接触"
+    ],
+    "pair": "同じ球を二つのカメラ位置から見る",
+    "positions": [
+      "比較時点",
+      "発射時点",
+      "カメラ"
+    ],
+    "states": [
+      "得点",
+      "外れ",
+      "遠すぎる",
+      "ロック中"
+    ],
+    "units": [
+      "間隔",
+      "重なり",
+      "縁が接触"
+    ],
+    "entry": [
+      "比較時点",
+      "球の位置"
+    ],
+    "display": [
+      "比較時点、ミリ秒",
+      "球の位置、ミリメートル"
+    ],
+    "picker": [
+      "輪より手前",
+      "同じ面",
+      "遠すぎる"
+    ],
+    "extras": [
+      "カメラの動きを反転",
+      "輪をロック"
+    ],
+    "per": [
+      "386 回の発射",
+      "各方向で 193 か所"
+    ],
+    "totals": [
+      "比較時点",
+      "発射時点",
+      "判定の変化"
+    ],
+    "marks": [
+      "失った得点",
+      "増えた得点",
+      "両方で得点",
+      "両方で外れ"
+    ],
+    "lock": "輪をロック中です。どちらの画面でも得点できません。",
+    "far": "球が輪より 80 mm を超えて手前にあります。重なって見えても得点できません。",
+    "same": "球と輪は同じ面にあります。カメラを動かしても結果は同じです。",
+    "time": "どちらも発射時の映像です。比較時点をずらしてみてください。",
+    "agree": "この位置では同じ判定です。球の位置か比較時点を変えてください。",
+    "lose": "比較画面では 1 点失います。発射時には輪に触れています。",
+    "gain": "比較画面では 1 点増えます。発射時には輪から外れています。",
+    "experiment": "合計が同じになるのはなぜ？",
+    "explain": "ショット A と B を交互に選んでください。早い時点のカメラでは片方の得点がもう片方に移ります。得点は発射時の画面で決まります。",
+    "example": "「ちょうど接触」を選び、矢印キーで比較時点を 1 ms ずらします。次に球と輪を同じ面に置いて比べてください。",
+    "limit": "上下の列では同じ 193 か所を使い、カメラの移動方向だけを変えています。細い線が現在位置です。距離は拡大前の画面のピクセルで示します。",
+    "zoom": "縁を3倍に拡大"
+  },
+  "zh-Hans": {
+    "name": "简体中文",
+    "language": "语言",
+    "subtitle": "哪一球得分？",
+    "lead": "发射瞬间，球碰到金环就得分。穿过中间的空洞不算。",
+    "study": "实验记录 · 英文",
+    "shots": [
+      "发射 A",
+      "发射 B",
+      "恰好相切"
+    ],
+    "pair": "从两个相机位置看同一球",
+    "positions": [
+      "对照时刻",
+      "发射瞬间",
+      "相机"
+    ],
+    "states": [
+      "得分",
+      "未中",
+      "太远",
+      "已锁定"
+    ],
+    "units": [
+      "间距",
+      "重叠",
+      "边缘相切"
+    ],
+    "entry": [
+      "对照时刻",
+      "球的位置"
+    ],
+    "display": [
+      "对照时刻，毫秒",
+      "球的位置，毫米"
+    ],
+    "picker": [
+      "距环前方",
+      "与环同平面",
+      "太远"
+    ],
+    "extras": [
+      "反转相机移动方向",
+      "锁定金环"
+    ],
+    "per": [
+      "发射 386 次",
+      "每个方向各测 193 个位置"
+    ],
+    "totals": [
+      "对照时刻",
+      "发射瞬间",
+      "判定改变"
+    ],
+    "marks": [
+      "少计",
+      "多计",
+      "都得分",
+      "都未中"
+    ],
+    "lock": "金环已锁定。两幅画面都不能得分。",
+    "far": "球在金环前方超过 80 毫米。看起来重叠也不能得分。",
+    "same": "球和金环在同一平面。移动相机也不会影响判定。",
+    "time": "两边都是发射瞬间。调整对照时刻，看看前后有什么变化。",
+    "agree": "这个位置的判定相同。试着移动球或调整对照时刻。",
+    "lose": "对照画面少算一分。发射时球碰到了金环。",
+    "gain": "对照画面多算一分。发射时球没有碰到金环。",
+    "experiment": "为什么总分能相同？",
+    "explain": "在发射 A 和 B 之间切换。提前取样会把一球的得分换给另一球。实际判定以发射瞬间的画面为准。",
+    "example": "选「恰好相切」，用方向键将对照时刻调整 1 毫秒。再把球移到金环所在的平面上，重新比较。",
+    "limit": "两行使用相同的 193 个位置，相机移动方向相反。细线标出当前位置。距离用放大前画面中的像素表示。",
+    "zoom": "放大 3 倍查看边缘"
+  },
+  "zh-Hant": {
+    "name": "繁體中文",
+    "language": "語言",
+    "subtitle": "哪一球得分？",
+    "lead": "發射瞬間，球碰到金環就得分。穿過中間的空洞不算。",
+    "study": "實驗紀錄 · 英文",
+    "shots": [
+      "發射 A",
+      "發射 B",
+      "剛好相切"
+    ],
+    "pair": "從兩個鏡頭位置看同一球",
+    "positions": [
+      "對照時間",
+      "發射瞬間",
+      "鏡頭"
+    ],
+    "states": [
+      "得分",
+      "未中",
+      "太遠",
+      "已鎖定"
+    ],
+    "units": [
+      "間距",
+      "重疊",
+      "邊緣相切"
+    ],
+    "entry": [
+      "對照時間",
+      "球的位置"
+    ],
+    "display": [
+      "對照時間，毫秒",
+      "球的位置，毫米"
+    ],
+    "picker": [
+      "在金環前方",
+      "與環同平面",
+      "太遠"
+    ],
+    "extras": [
+      "反轉鏡頭移動方向",
+      "鎖定金環"
+    ],
+    "per": [
+      "發射 386 次",
+      "每個方向各測 193 個位置"
+    ],
+    "totals": [
+      "對照時間",
+      "發射瞬間",
+      "判定改變"
+    ],
+    "marks": [
+      "少計",
+      "多計",
+      "兩邊得分",
+      "兩邊未中"
+    ],
+    "lock": "金環已鎖定。兩個畫面都不能得分。",
+    "far": "球在金環前方超過 80 毫米。看起來重疊也不能得分。",
+    "same": "球和金環在同一個平面。移動鏡頭也不會影響判定。",
+    "time": "兩邊都是發射瞬間。調整對照時間，看看前後有什麼變化。",
+    "agree": "這個位置的判定相同。試著移動球或調整對照時間。",
+    "lose": "對照畫面少算一分。發射時球碰到了金環。",
+    "gain": "對照畫面多算一分。發射時球沒有碰到金環。",
+    "experiment": "為什麼總分能相同？",
+    "explain": "切換發射 A 和 B。提早取樣會把一球的分數算給另一球。實際判定以發射瞬間的畫面為準。",
+    "example": "選「剛好相切」，用方向鍵將對照時間調整 1 毫秒。接著把球移到金環所在的平面上再比較一次。",
+    "limit": "兩列使用相同的 193 個位置，鏡頭移動方向相反。細線標出目前位置。距離以放大前畫面的像素表示。",
+    "zoom": "放大 3 倍查看邊緣"
+  },
+  "es": {
+    "name": "Español",
+    "language": "Idioma",
+    "subtitle": "¿Qué tiro puntúa?",
+    "lead": "La bola debe tocar el aro dorado al salir. Si pasa por el hueco, falla.",
+    "study": "Leer el estudio · inglés",
+    "shots": [
+      "Tiro A",
+      "Tiro B",
+      "Al ras del borde"
+    ],
+    "pair": "Un tiro desde dos posiciones de cámara",
+    "positions": [
+      "Muestra",
+      "Lanzamiento",
+      "Cámara"
+    ],
+    "states": [
+      "Punto",
+      "Fallo",
+      "Muy lejos",
+      "Bloqueado"
+    ],
+    "units": [
+      "de distancia",
+      "de solape",
+      "Bordes en contacto"
+    ],
+    "entry": [
+      "Instante de la muestra",
+      "Posición de la bola"
+    ],
+    "display": [
+      "Instante de la muestra en milisegundos",
+      "Posición de la bola en milímetros"
+    ],
+    "picker": [
+      "Delante del aro",
+      "Mismo plano",
+      "Muy lejos"
+    ],
+    "extras": [
+      "Invertir el movimiento",
+      "Bloquear el aro"
+    ],
+    "per": [
+      "386 tiros",
+      "193 posiciones por sentido"
+    ],
+    "totals": [
+      "Muestra",
+      "Lanzamiento",
+      "Cambios"
+    ],
+    "marks": [
+      "Puntos perdidos",
+      "Puntos extra",
+      "Dos aciertos",
+      "Dos fallos"
+    ],
+    "lock": "El aro está bloqueado. Ninguna vista concede un punto.",
+    "far": "La bola está a más de 80 mm por delante del aro. El tiro queda fuera en ambas vistas.",
+    "same": "La bola y el aro están en el mismo plano. Mover la cámara mantiene el resultado.",
+    "time": "Ambas vistas muestran el lanzamiento. Cambia el instante de la muestra.",
+    "agree": "Las vistas coinciden. Prueba otra posición o cambia el instante de la muestra.",
+    "lose": "La muestra quita un punto. La bola toca el aro al salir.",
+    "gain": "La muestra suma un punto. La bola no toca el aro al salir.",
+    "experiment": "¿Cómo puede coincidir el total?",
+    "explain": "Alterna entre los tiros A y B. Adelantar la cámara le da a un tiro el punto del otro. Decide la imagen del lanzamiento.",
+    "example": "Elige «Al ras del borde». Mueve la muestra 1 ms con una flecha. Luego pon la bola en el mismo plano que el aro y vuelve a comparar.",
+    "limit": "Cada fila mide las mismas 193 posiciones con la cámara en sentidos opuestos. La línea fina indica tu posición. Las distancias se expresan en píxeles de la vista sin ampliar.",
+    "zoom": "Ampliar el borde 3 veces"
+  },
+  "pt-BR": {
+    "name": "Português (Brasil)",
+    "language": "Idioma",
+    "subtitle": "Qual arremesso vale ponto?",
+    "lead": "A bola precisa tocar o aro dourado no lançamento. Passar pelo furo não vale.",
+    "study": "Ver o estudo · inglês",
+    "shots": [
+      "Bola A",
+      "Bola B",
+      "Só encostar"
+    ],
+    "pair": "O mesmo arremesso de duas posições de câmera",
+    "positions": [
+      "Amostra",
+      "Lançamento",
+      "Câmera"
+    ],
+    "states": [
+      "Ponto",
+      "Errou",
+      "Longe demais",
+      "Travado"
+    ],
+    "units": [
+      "de folga",
+      "de sobreposição",
+      "Bordas em contato"
+    ],
+    "entry": [
+      "Instante da amostra",
+      "Posição da bola"
+    ],
+    "display": [
+      "Instante da amostra em milissegundos",
+      "Posição da bola em milímetros"
+    ],
+    "picker": [
+      "À frente do aro",
+      "Mesmo plano",
+      "Longe demais"
+    ],
+    "extras": [
+      "Inverter o movimento",
+      "Travar o aro"
+    ],
+    "per": [
+      "386 arremessos",
+      "193 posições por sentido"
+    ],
+    "totals": [
+      "Amostra",
+      "Lançamento",
+      "Decisões diferentes"
+    ],
+    "marks": [
+      "Pontos perdidos",
+      "Pontos extras",
+      "Dois acertos",
+      "Dois erros"
+    ],
+    "lock": "O aro está travado. Nenhuma das imagens pode dar ponto.",
+    "far": "A bola está mais de 80 mm à frente do aro. Nenhuma das imagens vale ponto.",
+    "same": "A bola e o aro estão no mesmo plano. Mover a câmera mantém o resultado.",
+    "time": "As duas imagens mostram o lançamento. Mude o instante da amostra.",
+    "agree": "As duas imagens concordam. Mova a bola ou mude o instante da amostra.",
+    "lose": "A amostra tira um ponto. A bola toca o aro no lançamento.",
+    "gain": "A amostra dá um ponto extra. No lançamento a bola passa longe do aro.",
+    "experiment": "Como os totais podem ser iguais?",
+    "explain": "Alterne entre Bola A e Bola B. Adiantar a câmera dá a um arremesso o ponto do outro. Quem decide é a imagem do lançamento.",
+    "example": "Escolha “Só encostar”. Use uma seta para mover a amostra em 1 ms. Depois coloque a bola no mesmo plano do aro e compare de novo.",
+    "limit": "As linhas medem as mesmas 193 posições em sentidos opostos de câmera. O traço fino marca a sua posição. As distâncias usam pixels da imagem antes da ampliação.",
+    "zoom": "Ampliar a borda em 3 vezes"
+  },
+  "de": {
+    "name": "Deutsch",
+    "language": "Sprache",
+    "subtitle": "Welcher Wurf zählt?",
+    "lead": "Beim Abwurf muss die Kugel den goldenen Ring berühren. Ein Wurf durch die Öffnung zählt nicht.",
+    "study": "Zur Studie · Englisch",
+    "shots": [
+      "Wurf A",
+      "Wurf B",
+      "Kante an Kante"
+    ],
+    "pair": "Derselbe Wurf von zwei Kamerapositionen",
+    "positions": [
+      "Vergleich",
+      "Abwurf",
+      "Kamera"
+    ],
+    "states": [
+      "Treffer",
+      "Daneben",
+      "Zu weit",
+      "Gesperrt"
+    ],
+    "units": [
+      "Abstand",
+      "Überlappung",
+      "Kanten berühren sich"
+    ],
+    "entry": [
+      "Vergleichszeit",
+      "Kugelposition"
+    ],
+    "display": [
+      "Vergleichszeit in Millisekunden",
+      "Kugelposition in Millimetern"
+    ],
+    "picker": [
+      "Vor dem Ring",
+      "Gleiche Ebene",
+      "Zu weit"
+    ],
+    "extras": [
+      "Fahrt umkehren",
+      "Ring sperren"
+    ],
+    "per": [
+      "386 Würfe",
+      "193 Positionen pro Richtung"
+    ],
+    "totals": [
+      "Vergleich",
+      "Abwurf",
+      "Andere Wertung"
+    ],
+    "marks": [
+      "Verloren",
+      "Dazugekommen",
+      "Beide treffen",
+      "Beide verfehlen"
+    ],
+    "lock": "Der Ring ist gesperrt. In keiner Ansicht gibt es einen Punkt.",
+    "far": "Die Kugel ist mehr als 80 mm vor dem Ring. Der Wurf zählt in keiner Ansicht.",
+    "same": "Kugel und Ring liegen in derselben Ebene. Die Kamerafahrt ändert das Ergebnis nicht.",
+    "time": "Beide Ansichten zeigen den Abwurf. Verschiebe die Vergleichszeit.",
+    "agree": "Beide Ansichten stimmen überein. Verschiebe die Kugel oder die Vergleichszeit.",
+    "lose": "Im Vergleich fehlt ein Punkt. Beim Abwurf berührt die Kugel den Ring.",
+    "gain": "Der Vergleich gibt einen Punkt zu viel. Beim Abwurf verfehlt die Kugel den Ring.",
+    "experiment": "Warum ist die Summe gleich?",
+    "explain": "Wechsle zwischen Wurf A und B. Die frühe Kamera gibt den Punkt dem jeweils anderen Wurf. Es gilt das Bild beim Abwurf.",
+    "example": "Wähle „Kante an Kante“. Verschiebe die Vergleichszeit mit einer Pfeiltaste um 1 ms. Stelle dann Kugel und Ring auf die gleiche Ebene und vergleiche erneut.",
+    "limit": "Die Zeilen zeigen dieselben 193 Positionen bei entgegengesetzten Kamerafahrten. Der feine Strich markiert deine Position. Die Pixelwerte beziehen sich auf die Ansicht vor der Vergrößerung.",
+    "zoom": "Rand dreifach vergrößern"
+  },
+  "fr": {
+    "name": "Français",
+    "language": "Langue",
+    "subtitle": "Quel tir marque un point ?",
+    "lead": "Au lancer, la bille doit toucher l’anneau doré. Si elle passe dans le trou, le tir est manqué.",
+    "study": "Lire l’étude · anglais",
+    "shots": [
+      "Tir A",
+      "Tir B",
+      "Bord à bord"
+    ],
+    "pair": "Un même tir depuis deux positions de caméra",
+    "positions": [
+      "Comparaison",
+      "Lancer",
+      "Caméra"
+    ],
+    "states": [
+      "Point",
+      "Manqué",
+      "Trop loin",
+      "Bloqué"
+    ],
+    "units": [
+      "d’écart",
+      "de chevauchement",
+      "Bords en contact"
+    ],
+    "entry": [
+      "Instant de comparaison",
+      "Position de la bille"
+    ],
+    "display": [
+      "Instant de comparaison en millisecondes",
+      "Position de la bille en millimètres"
+    ],
+    "picker": [
+      "Devant l’anneau",
+      "Même plan",
+      "Trop loin"
+    ],
+    "extras": [
+      "Inverser le mouvement",
+      "Bloquer l’anneau"
+    ],
+    "per": [
+      "386 tirs",
+      "193 positions dans chaque sens"
+    ],
+    "totals": [
+      "Comparaison",
+      "Lancer",
+      "Verdicts différents"
+    ],
+    "marks": [
+      "Points perdus",
+      "Points en plus",
+      "Deux réussites",
+      "Deux échecs"
+    ],
+    "lock": "L’anneau est bloqué. Aucune vue ne donne de point.",
+    "far": "La bille est à plus de 80 mm devant l’anneau. Le tir ne compte dans aucune des deux vues.",
+    "same": "La bille et l’anneau sont dans le même plan. Le mouvement de la caméra ne change rien.",
+    "time": "Les deux vues montrent le lancer. Décalez l’instant de comparaison.",
+    "agree": "Les deux vues concordent. Déplacez la bille ou changez l’instant de comparaison.",
+    "lose": "La comparaison enlève un point. La bille touche l’anneau au lancer.",
+    "gain": "La comparaison donne un point en trop. La bille manque l’anneau au lancer.",
+    "experiment": "Pourquoi les totaux sont-ils identiques ?",
+    "explain": "Alternez entre les tirs A et B. La caméra en avance attribue à l’un le point de l’autre. Seule la vue au lancer fait foi.",
+    "example": "Choisissez « Bord à bord ». Décalez la comparaison de 1 ms avec une flèche. Placez ensuite la bille dans le même plan que l’anneau et comparez à nouveau.",
+    "limit": "Les deux lignes testent les mêmes 193 positions avec une caméra qui se déplace en sens inverse. Le trait fin marque votre position. Les mesures sont en pixels avant agrandissement.",
+    "zoom": "Grossir le bord trois fois"
+  }
+}
+</script>
+<script>
+'use strict'
+const el = (id) => document.getElementById(id)
+const all = (sel) => Array.from(document.querySelectorAll(sel))
+const set = (id, label) => (el(id).textContent = label)
+const many = (sel, strings) => all(sel).forEach((node, i) => (node.textContent = strings[i]))
+const colors = ['#ff9167', '#e6c7ff', '#73d2ac', '#673f4a']
+const svg = (tag, attrs = {}) => {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag)
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value)
+  return node
+}
+const labels = JSON.parse(el('words').textContent)
+const states = ['a', 'b', 'tie']
+let t, formatter
+for (const id of ['test', 'release']) el(id).append(el('field').content.cloneNode(true))
+for (const [tag, copy] of Object.entries(labels)) {
+  const entry = new Option(copy.name, tag)
+  entry.lang = tag
+  el('lang').append(entry)
+}
+for (const color of colors) {
+  const entry = document.createElement('span')
+  entry.style.setProperty('--chip', color)
+  entry.append(document.createElement('span'), document.createElement('b'))
+  document.querySelector('.legend').append(entry)
+}
+const rows = []
+for (const arrow of ['←', '→']) {
+  const row = document.createElement('div')
+  const heading = document.createElement('span')
+  heading.textContent = arrow
+  const board = svg('svg', { viewBox: '0 0 193 10', preserveAspectRatio: 'none' })
+  const shade = svg('g')
+  const pin = svg('path', { class: 'pin' })
+  board.append(shade, pin)
+  row.className = 'strip'
+  row.append(heading, board)
+  el('stats').append(row)
+  rows.push({ row, shade, pin })
+}
+const units = (n) => formatter.format(n)
+function localize(tag) {
+  if (!Object.hasOwn(labels, tag)) tag = 'en'
+  t = labels[tag]
+  formatter = new Intl.NumberFormat(tag, { maximumFractionDigits: 2, useGrouping: false })
+  el('lang').value = tag
+  document.documentElement.lang = tag
+  document.title = t.subtitle + ' · Enamel Arcade · Realism Lab'
+  el('lang').setAttribute('aria-label', t.language)
+  for (const link of all('.study')) link.textContent = t.study + ' ↗'
+  el('zoom').setAttribute('aria-label', t.zoom)
+  el('zoom').title = t.zoom
+  set('lead', t.lead)
+  states.forEach((id, i) => set(id, t.shots[i]))
+  el('pair').setAttribute('aria-label', t.pair)
+  set('timeLabel', t.entry[0])
+  set('shotLabel', t.entry[1])
+  el('ms').setAttribute('aria-label', t.display[0])
+  el('x').setAttribute('aria-label', t.display[1])
+  set('distance', t.picker[0])
+  set('flush', '0 mm · ' + t.picker[1])
+  set('limit', '81 mm · ' + t.picker[2])
+  set('revLabel', t.extras[0])
+  set('lockLabel', t.extras[1])
+  many('.deck > *', t.per)
+  many('.points dt', t.totals)
+  many('.legend > span > span', t.marks)
+  many('summary', [t.experiment])
+  many('details p', [t.explain, t.example, t.limit])
+  render()
+}
+// Multiply each projected length by 5*(400-depth). Integer steps then agree exactly at a tangent.
+function project(ms, x, d, side, locked) {
+  const eye5 = side * (160 + 4 * ms)
+  const q = 5 * (400 - d)
+  const u = 2000 * x - eye5 * d
+  const radius = 16000
+  const edge = Math.min(Math.abs(u) + radius - 40 * q, 70 * q - Math.abs(u) + radius)
+  return { eye5, q, u, radius, edge, point: !locked && d <= 80 && d >= 0 && edge >= 0 }
+}
+function draw(id, ms, x, d, side, locked) {
+  const at = (sel) => el(id).querySelector(sel)
+  const { eye5, q, u, radius, edge, point } = project(ms, x, d, side, locked)
+  at('h2').textContent = id === 'test' ? t.positions[0] : t.positions[1]
+  at('.eye').textContent = t.positions[2] + ' ' + units(eye5 / 5) + ' mm'
+  at('.disc').setAttribute('transform', 'translate(' + u / q + ' 0) scale(' + radius / (q * 10) + ')')
+  at('.lock').setAttribute('visibility', locked ? 'visible' : 'hidden')
+  at('b').textContent = t.states[locked ? 3 : d > 80 ? 2 : point ? 0 : 1]
+  at('b').dataset.result = point ? 'point' : 'miss'
+  at('.edge span').textContent =
+    edge === 0
+      ? t.units[2]
+      : units(Math.abs(Math.min(edge, 2 * radius)) / q) + ' px ' + t.units[edge < 0 ? 0 : 1]
+  return point
+}
+// Use identical world positions for both camera sweeps. A strip paints runs of equal decisions.
+let lastGrid
+function count(ms, x, d, side, locked) {
+  const grid = [ms, d, locked].join('/')
+  const tally = [0, 0, 0, 0]
+  rows.forEach(({ row, shade, pin }, i) => {
+    const s = i ? 1 : -1
+    row.classList.toggle('current', s === side)
+    pin.setAttribute('d', 'M' + (x + 96.5) + ' -0.5v11')
+    if (grid === lastGrid) return
+    const bars = document.createDocumentFragment()
+    let last = -1,
+      start = 0
+    for (let j = 0; j <= 193; j++) {
+      const here = project(ms, j - 96, d, s, locked).point
+      const right = project(0, j - 96, d, s, locked).point
+      const k = j === 193 ? -1 : right ? (here ? 2 : 0) : here ? 1 : 3
+      if (j < 193) tally[k]++
+      if (k === last) continue
+      if (j > start)
+        bars.append(
+          svg('rect', {
+            x: start,
+            y: 0,
+            width: j - start,
+            height: 10,
+            fill: colors[last],
+            'data-kind': last,
+          }),
+        )
+      last = k
+      start = j
+    }
+    shade.replaceChildren(bars)
+  })
+  if (grid === lastGrid) return
+  lastGrid = grid
+  const [lost, added, both] = tally
+  set('sampleTotal', added + both)
+  set('releaseTotal', lost + both)
+  set('changes', lost + added)
+  many('.legend b', tally)
+}
+let zoom = false
+function render() {
+  const ms = +el('ms').value,
+    x = +el('x').value,
+    d = +el('depth').value
+  const side = el('reverse').checked ? 1 : -1,
+    locked = el('lock').checked
+  // Keep the same crop in both views even when the sample time changes.
+  const aim = project(0, x, d, side, locked)
+  const half = 160 / (zoom ? 3 : 1)
+  const center = zoom ? Math.max(-105, Math.min(105, aim.u / aim.q)) : 0
+  for (const board of all('.board')) {
+    board.setAttribute(
+      'viewBox',
+      [center - half, (-half * 85) / 160, half * 2, (half * 170) / 160].join(' '),
+    )
+    board
+      .querySelector('.lock')
+      .setAttribute(
+        'transform',
+        zoom ? 'translate(' + (center - 44) + ' -19) scale(.4)' : 'translate(-120 -43)',
+      )
+  }
+  const sample = draw('test', ms, x, d, side, locked)
+  const release = draw('release', 0, x, d, side, locked)
+  set('when', units(ms) + ' ms')
+  set('where', units(x) + ' mm')
+  const note = locked
+    ? t.lock
+    : d > 80
+      ? t.far
+      : d === 0
+        ? t.same
+        : ms === 0
+          ? t.time
+          : sample === release
+            ? t.agree
+            : release
+              ? t.lose
+              : t.gain
+  if (el('lineup').textContent !== note) set('lineup', note)
+  count(ms, x, d, side, locked)
+  for (const [id, x0, t0] of [
+    ['a', 24, -80],
+    ['b', 64, -80],
+    ['tie', 24, -40],
+  ]) {
+    el(id).setAttribute(
+      'aria-pressed',
+      String(x === x0 && ms === t0 && d === 80 && side === -1 && !locked),
+    )
+  }
+}
+function preset(x, ms) {
+  el('x').value = x
+  el('ms').value = ms
+  el('depth').value = '80'
+  el('lock').checked = el('reverse').checked = false
+  render()
+}
+el('zoom').onclick = () => {
+  zoom = !zoom
+  el('pair').classList.toggle('zoomed', zoom)
+  el('zoom').setAttribute('aria-pressed', String(zoom))
+  render()
+}
+el('a').onclick = () => preset(24, -80)
+el('b').onclick = () => preset(64, -80)
+el('tie').onclick = () => preset(24, -40)
+for (const item of all('.controls input,.controls select')) item.addEventListener('input', render)
+el('lang').onchange = () => {
+  const tag = el('lang').value
+  localize(tag)
+  try {
+    history.replaceState(null, '', '#' + tag)
+  } catch {
+    location.hash = tag
+  }
+}
+window.addEventListener('hashchange', () => localize(location.hash.slice(1)))
+localize(location.hash.slice(1))
+</script>
+</body>
+</html>

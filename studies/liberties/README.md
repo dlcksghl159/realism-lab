@@ -41,6 +41,16 @@ For C01 the guide already tests the last tick of jump grace and the next. For C1
 
 [![A tap to light one tower can light its neighbor after an earlier request was refused.](../second-order/harbour.svg)](../second-order/)
 
+## Three follow-ups
+
+After reading all the cards, we picked three ways an apparently good result can hide a change in intent. These are later questions. They leave the selections and votes above intact.
+
+- [Turn the chest while a rear mark is close](../behind/) · A03. Each endpoint works. Which path between them will keep the spot on target? Rotate the whole export and check again.
+- [Keep one violet shadow](../painted-shadow/) · B07. Ordinary lighting matches almost the whole picture. Is the one color the artist asked for still there? Slide the shadows through the same pixel.
+- [Change just the scoring camera](../apparent-hit/) · C17. Counting all the points gives an exact match. Did the right shot earn each one? Try the two controls in reverse order.
+
+[![Two versions of a courier. Only the one on the right keeps violet under two shadows.](../painted-shadow/crossing.png)](../painted-shadow/)
+
 ## Would we learn the same lesson from a smaller set?
 
 One venue accounted for eight projects. A single reader flagged six effect descriptions as offering clues. The other flagged none. We removed all six together. We also grouped publishing venues, treating itch.io as one venue even when the authors were independent. There were no repeated projects or credited teams among the 18 to remove.

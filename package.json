@@ -95,6 +95,7 @@
     "test:flight-frames": "node tests/flight-frames.mjs",
     "test:flight": "node web/build-reed.mjs --check && node tests/flight.mjs",
     "test:model": "node web/build-reed.mjs --check && node tests/reed-model.mjs",
+    "test:arcade": "node tests/arcade.mjs",
     "test:look": "node tests/look.mjs && node studies/look/score.mjs && python -S studies/look/verify.py",
     "test:controls": "node tests/track.mjs && node tests/intent.mjs && node tests/waypoint.mjs && node tests/recipes.mjs && node tests/bindings.mjs && node tests/handling.mjs && node studies/route/camera_cost.mjs --check && node tests/cover.mjs && node tests/marker.mjs",
     "test:route": "node web/build-route.mjs --check && node tests/route.mjs && node tests/remap.mjs && node tests/dispatch.mjs",

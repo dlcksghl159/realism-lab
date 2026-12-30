@@ -140,6 +140,10 @@ The [miniature](studies/thimble/), its artwork, rig, renders and measurements ar
 
 [The first readings](studies/liberties/) link the interviews, reports and development logs. The summaries, selection, judgments, diagrams and scripts were made for this project with AI assistance. The [runner’s lamp](studies/low-aim/), [two floats](studies/lamp/) and [tower replays](studies/second-order/) are original scenes and tests. Code is MIT. Original writing, data and artwork are CC BY 4.0. Source games, photographs and other external assets remain with their creators.
 
+## The point, the shadow and the turn
+
+The [Enamel Arcade](studies/apparent-hit/), [night tram](studies/painted-shadow/) and [runner turning](studies/behind/) follow three questions from the [creator interviews](studies/liberties/). The rules, illustrations, rig tests and measurements are our own. Study pages link each interview. Original text, images and results are CC BY 4.0. Original code is MIT. The interviews and games remain with their creators.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

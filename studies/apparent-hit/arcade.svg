@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="966" viewBox="0 0 1180 966" role="img" aria-labelledby="title desc">
+<title id="title">One point. Which shot?</title>
+<desc id="desc">Two separate shots at a hollow enamel ring. In the earlier view A lies in the hole and B clips the outside. On release A overlaps the inner rim while B has moved clear of the outer rim. Only the camera moved.</desc>
+<!-- Illustration CC BY 4.0, Realism Lab contributors. -->
+<defs>
+  <radialGradient id="cloth" cx=".46" cy=".42" r=".75">
+    <stop stop-color="#21756a"/><stop offset=".59" stop-color="#14524c"/><stop offset="1" stop-color="#082f31"/>
+  </radialGradient>
+  <linearGradient id="brass" x2=".35" y2="1">
+    <stop stop-color="#fff0af"/><stop offset=".18" stop-color="#e8b855"/>
+    <stop offset=".34" stop-color="#ffe395"/><stop offset=".64" stop-color="#b97125"/>
+    <stop offset=".82" stop-color="#ffcf69"/><stop offset="1" stop-color="#cf802f"/>
+  </linearGradient>
+  <linearGradient id="sea" x2=".25" y2="1">
+    <stop stop-color="#327ca0"/><stop offset=".28" stop-color="#194461"/>
+    <stop offset=".72" stop-color="#0f2536"/><stop offset="1" stop-color="#1a6481"/>
+  </linearGradient>
+  <linearGradient id="wood" x2=".25" y2="1">
+    <stop stop-color="#351b24"/><stop offset=".5" stop-color="#521f26"/><stop offset="1" stop-color="#321821"/>
+  </linearGradient>
+  <radialGradient id="lacquer" cx=".29" cy=".26" r=".8">
+    <stop stop-color="#ffcc68"/><stop offset=".27" stop-color="#ff7731"/>
+    <stop offset=".66" stop-color="#e33422"/><stop offset="1" stop-color="#770f29"/>
+  </radialGradient>
+  <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse">
+    <path d="M0 1L1 0M0 4L4 0M2 5L5 2" stroke="#7cd6ae" stroke-width=".45" fill="none"/>
+    <path d="M0 2L3 5M1 0L5 4" stroke="#071f2a" stroke-width=".45" fill="none"/>
+  </pattern>
+  <g id="scroll">
+    <path d="M0 -65L2 -61Q9 -58 10 -54Q6 -56 3 -54L0 -45L-3 -54Q-6 -56 -10 -54Q-9 -58 -2 -61Z" fill="url(#brass)"/>
+    <path d="M0 -62L3 -57L0 -50L-3 -57Z" fill="#096177"/>
+    <path d="M0 -60L1.3 -57L0 -54L-1.3 -57Z" fill="#91e3de"/>
+    <path d="M-10 -54Q-12 -48 -4 -48M10 -54Q12 -48 4 -48" stroke="#efb961" fill="none" stroke-width=".8"/>
+    <circle cx="-5" cy="-48" r="1.7" fill="#f5dfa1"/><circle cx="5" cy="-48" r="1.7" fill="#f5dfa1"/>
+  </g>
+  <g id="quarter">
+    <use href="#scroll"/><use href="#scroll" transform="rotate(30)"/><use href="#scroll" transform="rotate(60)"/>
+    <g fill="#fad27b">
+      <path id="stud" d="M-2 -54L0 -60L2 -54L0 -48Z" transform="rotate(15)"/>
+      <use href="#stud" transform="rotate(30)"/><use href="#stud" transform="rotate(60)"/>
+    </g>
+  </g>
+  <g id="rim">
+    <path fill="url(#brass)" fill-rule="evenodd" d="M-70 0A70 70 0 1 0 70 0A70 70 0 1 0 -70 0Z M-40 0A40 40 0 1 1 40 0A40 40 0 1 1 -40 0Z"/>
+    <circle r="68.6" stroke="#ffe8a3" stroke-width=".9" fill="none"/>
+    <circle r="55" stroke="url(#sea)" stroke-width="23" fill="none"/>
+    <circle r="55" stroke="#211f28" stroke-width="22.4" stroke-dasharray=".45 2.42" fill="none" opacity=".46"/>
+    <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+    <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+    <circle r="65.6" stroke="#efba69" stroke-width=".6" fill="none"/>
+    <circle r="44.3" stroke="#efba69" stroke-width=".55" fill="none"/>
+    <circle r="41.2" stroke="#ffe7a8" stroke-width=".85" fill="none"/>
+  </g>
+  <g id="token">
+    <circle r="10" fill="#fff4b1"/>
+    <circle r="9.2" fill="url(#lacquer)"/>
+    <path d="M-7 -3Q-5 -8 0 -8L-1 -6Q-4 -6 -5 -3Z" fill="#fff0c7"/>
+    <path d="M0 7Q6 6 7 0Q9 7 0 7" fill="#ff8a38"/>
+    <path d="M0 -3L.9 -.8L3 0L.9 .8L0 3L-.9 .8L-3 0L-.9 -.8Z" fill="#fff4a2"/>
+  </g>
+  <g id="corner" fill="none" stroke="#abd398" stroke-width=".75">
+    <path d="M0 27V0H33M0 8L8 0M3 24V12L12 3H24"/>
+    <path d="M8 16Q13 7 22 8Q17 13 8 16Z" fill="#abd398"/>
+    <circle cx="26" cy="8" r="1.5"/><circle cx="8" cy="21" r="1.5"/>
+  </g>
+  <g id="board">
+    <rect x="-152" y="-80" width="304" height="160" rx="6" fill="url(#cloth)"/>
+    <rect x="-152" y="-80" width="304" height="160" rx="6" fill="url(#weave)" opacity=".24"/>
+    <g opacity=".63">
+      <rect x="-149" y="-77" width="298" height="154" rx="4" fill="none" stroke="#94c89b" stroke-width=".5"/>
+      <use href="#corner" transform="translate(-144 -72)"/>
+      <use href="#corner" transform="translate(144 -72) scale(-1 1)"/>
+      <use href="#corner" transform="translate(-144 72) scale(1 -1)"/>
+      <use href="#corner" transform="translate(144 72) scale(-1 -1)"/>
+    </g>
+    <g stroke="#c4e1b9" opacity=".5" stroke-width=".7" fill="none">
+      <circle r="4"/><path d="M0 -7V7M-7 0H7"/>
+    </g>
+    <use href="#rim"/>
+  </g>
+</defs>
+<defs>
+  <g id="frame">
+    <rect width="540" height="348" rx="15" fill="#26161e" stroke="#a15c49" stroke-width="1.4"/>
+    <rect x="8" y="8" width="524" height="278" rx="12" fill="#e3a955"/>
+  </g>
+</defs>
+<rect width="1180" height="966" fill="url(#wood)"/>
+<g font-family="Arial, sans-serif" fill="#fff0cf">
+  <text x="40" y="69" font-family="Georgia, serif" font-size="53">One point. Which shot?</text>
+  <text x="1140" y="60" font-size="20" font-weight="bold" text-anchor="end" letter-spacing="3" fill="#edb981">ENAMEL ARCADE</text>
+  <path d="M40 96H1140" stroke="#ae6e53" stroke-width="1.3"/>
+  <g font-size="27" font-weight="bold" text-anchor="middle">
+    <text x="310" y="143">80 ms early</text><text x="870" y="143">At release</text>
+  </g>
+  <g transform="translate(40 167)" id="a-early">
+    <use href="#frame"/>
+    <g transform="translate(270 147) scale(1.7)">
+      <use href="#board"/><use href="#token" x="22"/>
+    </g>
+    <text x="18" y="326" font-size="23" font-weight="bold" fill="#ffdc9a">A   ·   24 mm</text>
+    <text x="520" y="326" font-size="24" text-anchor="end" fill="#ffb797">Miss   ·   8 px gap</text>
+  </g>
+  <g transform="translate(600 167)" id="a-now">
+    <use href="#frame"/>
+    <g transform="translate(270 147) scale(1.7)">
+      <use href="#board"/><use href="#token" x="38"/>
+    </g>
+    <text x="18" y="326" font-size="23" font-weight="bold" fill="#ffdc9a">A   ·   24 mm</text>
+    <text x="520" y="326" font-size="24" text-anchor="end" fill="#b4edc7">Point   ·   8 px overlap</text>
+  </g>
+  <g transform="translate(40 535)" id="b-early">
+    <use href="#frame"/>
+    <g transform="translate(270 147) scale(1.7)">
+      <use href="#board"/><use href="#token" x="72"/>
+    </g>
+    <text x="18" y="326" font-size="23" font-weight="bold" fill="#ffdc9a">B   ·   64 mm</text>
+    <text x="520" y="326" font-size="24" text-anchor="end" fill="#b4edc7">Point   ·   8 px overlap</text>
+  </g>
+  <g transform="translate(600 535)" id="b-now">
+    <use href="#frame"/>
+    <g transform="translate(270 147) scale(1.7)">
+      <use href="#board"/><use href="#token" x="88"/>
+    </g>
+    <text x="18" y="326" font-size="23" font-weight="bold" fill="#ffdc9a">B   ·   64 mm</text>
+    <text x="520" y="326" font-size="24" text-anchor="end" fill="#ffb797">Miss   ·   8 px gap</text>
+  </g>
+  <text x="590" y="933" text-anchor="middle" font-size="25" fill="#f9ddb0">The token and ring stay put in each row. Only the camera slides.</text>
+</g>
+</svg>

@@ -44,6 +44,12 @@ Draw the contact pose from two angles with the hit shape hidden. Then display th
 
 In our [armour study](https://github.com/dlcksghl159/realism-lab/blob/main/studies/court/armour.md), one root capsule scored a thrust with more than 11 cm of air left. Fitting the outer edge of a hanging shoulder guard helped keep the empty space below it safe. In a game with deliberately generous attacks, keep that decision explicit and make the visible reach agree.
 
+### When the viewing angle earns the point
+
+If the rules deliberately count attacks which **appear** to connect, save the pose, both projected contours and the exact view used at the scoring instant. Include a hollow shape. Record depth limits, locks and intervening surfaces separately. Move only the camera. Try an earlier view that creates one hit and loses another. Repeat flush to the target. Compare each shot ID and each boundary on both sides of the rule.
+
+In an [enamel ring test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/apparent-hit/) a camera 80 ms early awarded 160 points, exactly the release total. It swapped 104 of 386 decisions. At 81 mm separation, 160 visual alignments still occurred and none were allowed. The rule and measurements belong to that example. [Try both shots](https://dlcksghl159.github.io/realism-lab/arcade/).
+
 ## Trace the active span
 
 Use [swing.mjs](../scripts/swing.mjs) for a capsule turning about a fixed axis at constant angular speed. The pivot and target translate linearly. The target capsule keeps its orientation unless you supply a second rotation in JavaScript. These are narrow-phase queries for a single pair of shapes. Animation data rarely obeys this model for an entire attack. Refit shorter intervals from actual joint poses. Check points between keys and bound the error, including root motion. For curved joint paths or deforming geometry, use an appropriate continuous query or document approximation and remaining uncertainty.

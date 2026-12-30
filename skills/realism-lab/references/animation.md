@@ -20,6 +20,8 @@ Before limiting an extreme turn, hold the intended mark and sweep leg direction 
 
 Where the bearing is undefined, try easing the chest toward travel while the prop swivels from its evaluated socket. Check the angle it needs and where the tip ends up during interpolation. At the swivel limit a hit on the rim may still be allowed. Check the other side of the rear seam before keeping this approach. In [one rig](https://github.com/dlcksghl159/realism-lab/tree/main/studies/low-aim/) the spot stayed on the mark at both keys and moved 180 mm off center in between.
 
+If the next action needs a change of side, **find the time window that connects the poses**. Draw the path through straight ahead. Repeat it at a greater range, then move the turn earlier. In a [rear crossing](https://github.com/dlcksghl159/realism-lab/tree/main/studies/behind/) a 35° swivel could light the mark at either end. The straight pose needed at least 40.23° until the mark came closer. All 88 exported keys still passed on the early take. Rotating the entire take by 15° sent an ordinary yaw blend 1.52 m off center between keys. Try a short arc, keep intentional spins and recheck the ray after all parent transforms.
+
 ## Fit a round grip
 
 1. In a common space, solve two links toward the grip with the hand length added to the forearm. Use the previous plane or a shoulder-relative hint if the arm is straight. This gives a **guide elbow**.
