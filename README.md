@@ -76,7 +76,7 @@ The head, light and camera stay put across these views. First give the bird a ne
 
 [**Turn the bird in 3D**](https://dlcksghl159.github.io/realism-lab/reed/model.html) · Compare how the light falls on the tips of the lower wing. [Download the GLB · 16.3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [Watch the 9 s take](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Download the Blender scene · 23.9 MB](https://github.com/dlcksghl159/realism-lab/releases/download/v0.16.0/Reedlight.blend) · [Open the Blender study](studies/reed/transfer/take.md)
 
-[**Compare two imports in Godot**](https://dlcksghl159.github.io/realism-lab/reed/transfer.html) · At frame 81 the same wing is above the head in one view and flat against the back in the other. [Read the measurements](studies/reed/transfer/godot.md)
+[**Compare two imports in Godot**](https://dlcksghl159.github.io/realism-lab/reed/transfer.html) · At frame 81 the same wing is above the head in one view and flat against the back in the other. [Read the measurements](studies/reed/transfer/godot.md) · [Download the Godot project · 12.3 MB](https://github.com/dlcksghl159/realism-lab/releases/download/v0.17.0/reedlight-godot.zip) · [Project tour · 14 s](https://dlcksghl159.github.io/realism-lab/reed/desk.mp4)
 
 [**Watch 24 seconds**](https://dlcksghl159.github.io/realism-lab/reed/film.html) · [Compare three cuts](https://dlcksghl159.github.io/realism-lab/reed/film.html#cuts) · [Inspect the splash](https://dlcksghl159.github.io/realism-lab/reed/film.html#spray) · [Study the game](studies/reed/) · [Test the captions in nine languages](studies/reed/film/editions.md)
 

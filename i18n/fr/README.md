@@ -76,7 +76,7 @@ La pose, la lumière et la caméra restent fixes. Un matériau neutre permet d�
 
 [**Faites pivoter l’oiseau en 3D**](https://dlcksghl159.github.io/realism-lab/reed/model.fr.html) · Observez la lumière au bout de l’aile du bas. [Télécharger le GLB · 16,3 Mo](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [Prise de 9 s](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Télécharger la scène Blender · 23,9 Mo](https://github.com/dlcksghl159/realism-lab/releases/download/v0.16.0/Reedlight.blend) · [Étude sous Blender](../../studies/reed/transfer/take.md)
 
-[**Comparer deux imports dans Godot**](https://dlcksghl159.github.io/realism-lab/reed/transfer.fr.html) · À l’image 81, la même aile frôle le dos sur une vue et dépasse la tête sur l’autre. [Consulter les mesures](../../studies/reed/transfer/godot.md)
+[**Comparer deux imports dans Godot**](https://dlcksghl159.github.io/realism-lab/reed/transfer.fr.html) · À l’image 81, la même aile frôle le dos sur une vue et dépasse la tête sur l’autre. [Consulter les mesures](../../studies/reed/transfer/godot.md) · [Télécharger le projet Godot · 12,3 Mo](https://github.com/dlcksghl159/realism-lab/releases/download/v0.17.0/reedlight-godot.zip) · [Démonstration · 14 s en anglais](https://dlcksghl159.github.io/realism-lab/reed/desk.mp4)
 
 [Voir le film de 24 s](https://dlcksghl159.github.io/realism-lab/reed/film.fr.html) · [Comparer trois montages](https://dlcksghl159.github.io/realism-lab/reed/film.fr.html#cuts) · [Agrandir les éclaboussures](https://dlcksghl159.github.io/realism-lab/reed/film.fr.html#spray) · [Coulisses du jeu](../../studies/reed/)
 

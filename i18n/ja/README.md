@@ -76,7 +76,7 @@ $realism-lab 急に方向を変えると、次の屋根が画面から消えま�
 
 [**カワセミを 3D で回転**](https://dlcksghl159.github.io/realism-lab/reed/model.ja.html) · 下側の翼の先で光がどう変わるか見比べてください。 [GLB をダウンロード · 16.3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [9 秒の映像](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Blender シーンをダウンロード · 23.9 MB](https://github.com/dlcksghl159/realism-lab/releases/download/v0.16.0/Reedlight.blend) · [Blender での実験](../../studies/reed/transfer/take.md)
 
-[**Godot での読み込み結果を比較**](https://dlcksghl159.github.io/realism-lab/reed/transfer.ja.html) · 81 コマ目の翼に注目してください。A では背中に沿い、B では頭より高く上がっています。 [測定結果を読む](../../studies/reed/transfer/godot.md)
+[**Godot での読み込み結果を比較**](https://dlcksghl159.github.io/realism-lab/reed/transfer.ja.html) · 81 コマ目の翼に注目してください。A では背中に沿い、B では頭より高く上がっています。 [測定結果を読む](../../studies/reed/transfer/godot.md) · [Godot プロジェクトを入手 · 12.3 MB](https://github.com/dlcksghl159/realism-lab/releases/download/v0.17.0/reedlight-godot.zip) · [操作動画 · 14 秒・英語](https://dlcksghl159.github.io/realism-lab/reed/desk.mp4)
 
 [24 秒の映像](https://dlcksghl159.github.io/realism-lab/reed/film.ja.html) · [3 通りの編集を比較](https://dlcksghl159.github.io/realism-lab/reed/film.ja.html#cuts) · [水しぶきを拡大](https://dlcksghl159.github.io/realism-lab/reed/film.ja.html#spray) · [制作と検証](../../studies/reed/)
 

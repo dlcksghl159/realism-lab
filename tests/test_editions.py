@@ -127,6 +127,13 @@ class Editions(unittest.TestCase):
                     document = (ROOT / "docs" / path).read_text(encoding="utf8")
                     self.assertIn(f'<html lang="{tag}">', document)
                     body = [href.replace(url, SITE + stem + ".html") for href in body]
+                tour = "desk.ko.mp4" if tag == "ko" else "desk.mp4"
+                archive = GITHUB + "/releases/download/v0.17.0/reedlight-godot.zip"
+                self.assertEqual(body.count(SITE + "reed/" + tour), 1)
+                self.assertEqual(body.count(archive), 1)
+                self.assertIn(archive, document)
+                self.assertIn(f'href="{tour}"', document)
+                body = [href.replace("desk.ko.mp4", "desk.mp4") for href in body]
                 web = SITE + "prompts/" + ("" if tag == "en" else tag + ".html")
                 self.assertEqual(body.count(web), 1)
                 body = [SITE + "prompts/" if href == web else href for href in body]

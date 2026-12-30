@@ -76,7 +76,7 @@ $realism-lab 빠르게 방향을 틀면 다음 지붕이 안 보여. 점프 규�
 
 [**물총새를 3D로 돌려 보기**](https://dlcksghl159.github.io/realism-lab/reed/model.ko.html) · 아래쪽 날개 끝의 빛이 어떻게 달라지는지 비교해 보세요. [GLB 받기 · 16.3MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [9초 영상](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Blender 원본 받기 · 23.9MB](https://github.com/dlcksghl159/realism-lab/releases/download/v0.16.0/Reedlight.blend) · [Blender 실험 보기](../../studies/reed/transfer/take.md)
 
-[**Godot에서 달라진 날갯짓 보기**](https://dlcksghl159.github.io/realism-lab/reed/transfer.ko.html) · 81번째 프레임에서 같은 날개가 A에서는 등에 거의 붙어 있고 B에서는 머리 위로 솟아 있습니다. [측정 결과 보기](../../studies/reed/transfer/godot.md)
+[**Godot에서 달라진 날갯짓 보기**](https://dlcksghl159.github.io/realism-lab/reed/transfer.ko.html) · 81번째 프레임에서 같은 날개가 A에서는 등에 거의 붙어 있고 B에서는 머리 위로 솟아 있습니다. [측정 결과 보기](../../studies/reed/transfer/godot.md) · [Godot 프로젝트 받기 · 12.3MB](https://github.com/dlcksghl159/realism-lab/releases/download/v0.17.0/reedlight-godot.zip) · [조작 영상 · 14초](https://dlcksghl159.github.io/realism-lab/reed/desk.ko.mp4)
 
 [24초 영상 보기](https://dlcksghl159.github.io/realism-lab/reed/film.ko.html) · [편집본 3개 비교](https://dlcksghl159.github.io/realism-lab/reed/film.ko.html#cuts) · [물보라 확대](https://dlcksghl159.github.io/realism-lab/reed/film.ko.html#spray) · [제작 과정](../../studies/reed/)
 

@@ -165,6 +165,8 @@ export async function printTransfer(output, words, view) {
   const data = await takes()
   assert.deepEqual(Object.keys(data), Object.keys(words))
   const source = await read('transfer.html')
+  const desk = JSON.parse(await read('words/desk.json'))
+  assert.deepEqual(Object.keys(desk), Object.keys(words))
   const choices = {}
   for (const [lang, v] of Object.entries(data)) {
     assert.deepEqual(Object.keys(v).sort(), Object.keys(data.en).sort(), lang)
@@ -173,7 +175,25 @@ export async function printTransfer(output, words, view) {
       assert.ok(source.includes(k) || k === 'link', lang + '/' + k)
     }
     const { run, pause } = view[lang]
-    choices[lang] = { ...words[lang], run, pause, ...v, watch: page(lang) }
+    const { zip } = desk[lang]
+    const track = lang === 'ko' ? 'ko' : 'en'
+    const duration = Intl.NumberFormat(lang, {
+      style: 'unit',
+      unit: 'second',
+      unitDisplay: 'short',
+    }).format(14)
+    choices[lang] = {
+      ...words[lang],
+      run,
+      pause,
+      ...v,
+      watch: page(lang),
+      zip,
+      size: Intl.NumberFormat(lang).format(12.3) + (lang === 'fr' ? ' Mo' : ' MB'),
+      tour: track === 'ko' ? 'desk.ko.mp4' : 'desk.mp4',
+      track,
+      length: duration + (track === lang ? '' : ' · EN'),
+    }
   }
   for (const lang of Object.keys(words))
     await output(transfer(lang), render(source, choices, lang, transfer))

@@ -20,9 +20,9 @@ Look at the pale stripe across these tips. This second comparison holds the cloc
 
 [![Godot shows two kingfishers at the same frame. The right wing stands upright. Two menus below the bird select the import method.](godot/desk.webp)](https://dlcksghl159.github.io/realism-lab/reed/desk.mp4)
 
-[Watch 14 seconds in English](https://dlcksghl159.github.io/realism-lab/reed/desk.mp4) · [한국어 영상](https://dlcksghl159.github.io/realism-lab/reed/desk.ko.mp4) · [Build the Godot project](run.md#run-the-godot-comparison) · [Controls](desk/README.md)
+[**Download the Godot project · 12.3 MB**](https://github.com/dlcksghl159/realism-lab/releases/download/v0.17.0/reedlight-godot.zip) · [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/download/v0.17.0/reedlight-godot.zip.sha256) · [Watch 14 seconds in English](https://dlcksghl159.github.io/realism-lab/reed/desk.mp4) · [한국어 영상](https://dlcksghl159.github.io/realism-lab/reed/desk.ko.mp4) · [Build the Godot project](run.md#run-the-godot-comparison) · [Controls](desk/README.md)
 
-Run `python -S tools/package_flight.py` from the repository root. Extract `dist/reedlight-godot.zip`, import `Reedlight/project.godot` in Godot 4.8 Standard with Forward+ and press F5. Change the language at the upper right. The project reads local data and starts paused.
+Download the ZIP or build it with `python -S tools/package_flight.py` from the repository root. Extract `reedlight-godot.zip`, import `Reedlight/project.godot` in Godot 4.8 Standard with Forward+ and press F5. Change the language at the upper right. The project reads local data and starts paused.
 
 1. In **Timing**, give both sides the same method. The two birds should match. Keep the camera still and change only B to direct sampling. Press X to make sure the raised wing follows the method.
 2. Press **2** for **Light**. Press V and slide the divider over the pale tips. Turn just the light with the right mouse button. Both sides now use the same clock. An improved direction can darken a feather.

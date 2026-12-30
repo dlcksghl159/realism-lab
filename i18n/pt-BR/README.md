@@ -76,7 +76,7 @@ Mantivemos a pose, a luz e a câmera fixas. Primeiro, usamos um material neutro 
 
 [**Gire a ave em 3D**](https://dlcksghl159.github.io/realism-lab/reed/model.pt-BR.html) · Observe como a luz muda na ponta da asa de baixo. [Baixar o GLB · 16,3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [Cena de 9 s](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Baixar a cena do Blender · 23,9 MB](https://github.com/dlcksghl159/realism-lab/releases/download/v0.16.0/Reedlight.blend) · [Estudo no Blender](../../studies/reed/transfer/take.md)
 
-[**Comparar duas importações no Godot**](https://dlcksghl159.github.io/realism-lab/reed/transfer.pt-BR.html) · No quadro 81, a mesma asa quase encosta nas costas de um lado e passa da altura da cabeça do outro. [Ver as medições](../../studies/reed/transfer/godot.md)
+[**Comparar duas importações no Godot**](https://dlcksghl159.github.io/realism-lab/reed/transfer.pt-BR.html) · No quadro 81, a mesma asa quase encosta nas costas de um lado e passa da altura da cabeça do outro. [Ver as medições](../../studies/reed/transfer/godot.md) · [Baixar o projeto do Godot · 12,3 MB](https://github.com/dlcksghl159/realism-lab/releases/download/v0.17.0/reedlight-godot.zip) · [Demonstração · 14 s em inglês](https://dlcksghl159.github.io/realism-lab/reed/desk.mp4)
 
 [Assistir ao curta de 24 s](https://dlcksghl159.github.io/realism-lab/reed/film.pt-BR.html) · [Comparar três montagens](https://dlcksghl159.github.io/realism-lab/reed/film.pt-BR.html#cuts) · [Ampliar os respingos](https://dlcksghl159.github.io/realism-lab/reed/film.pt-BR.html#spray) · [Ver os bastidores](../../studies/reed/)
 

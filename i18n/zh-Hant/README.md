@@ -76,7 +76,7 @@ $realism-lab 快速轉向時，下一個屋頂會從畫面消失。請保留跳�
 
 [**在 3D 中旋轉翠鳥**](https://dlcksghl159.github.io/realism-lab/reed/model.zh-Hant.html) · 觀察下方翅膀末端的光影變化。 [下載 GLB · 16.3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [9 秒影片](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [下載 Blender 場景 · 23.9 MB](https://github.com/dlcksghl159/realism-lab/releases/download/v0.16.0/Reedlight.blend) · [Blender 實驗](../../studies/reed/transfer/take.md)
 
-[**逐格比較 Godot 的匯入結果**](https://dlcksghl159.github.io/realism-lab/reed/transfer.zh-Hant.html) · 第 81 格裡，同一隻鳥的翅膀在 A 中貼著背，在 B 中卻舉過了頭頂。 [查看量測結果](../../studies/reed/transfer/godot.md)
+[**逐格比較 Godot 的匯入結果**](https://dlcksghl159.github.io/realism-lab/reed/transfer.zh-Hant.html) · 第 81 格裡，同一隻鳥的翅膀在 A 中貼著背，在 B 中卻舉過了頭頂。 [查看量測結果](../../studies/reed/transfer/godot.md) · [下載 Godot 專案 · 12.3 MB](https://github.com/dlcksghl159/realism-lab/releases/download/v0.17.0/reedlight-godot.zip) · [操作示範 · 14 秒，英語](https://dlcksghl159.github.io/realism-lab/reed/desk.mp4)
 
 [觀看 24 秒短片](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hant.html) · [比較三種剪輯](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hant.html#cuts) · [放大水花](https://dlcksghl159.github.io/realism-lab/reed/film.zh-Hant.html#spray) · [製作與驗證](../../studies/reed/)
 

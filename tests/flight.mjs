@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
 const words = JSON.parse(readFileSync(new URL('../web/reed/words/transfer.json', import.meta.url)))
+const desk = JSON.parse(readFileSync(new URL('../web/reed/words/desk.json', import.meta.url)))
 const tags = Object.keys(words)
 const base = new URL('reed/', process.env.LAB_URL || 'http://127.0.0.1:4178/')
 const link = (tag, hash = '', page = 'transfer') =>
@@ -51,6 +52,11 @@ async function inspect(p, tag) {
       editions: all('link[rel=alternate]').map((a) => a.href),
       names: all('#languages a').map((a) => a.lang),
       media: all('.save').map((a) => a.href),
+      demo: document.querySelector('#tour').href,
+      uiLanguage: document.querySelector('#tour').hreflang,
+      project: document.querySelector('#godot').href,
+      label: document.querySelector('#godot [data-word]').textContent,
+      source: document.querySelector('#project').href,
       model: document.querySelector('header nav a:last-child').href,
       texts: all('[data-word]').map((s) => [s.dataset.word, s.textContent]),
       missing: all('img')
@@ -60,6 +66,15 @@ async function inspect(p, tag) {
     }
   })
   assert.equal(data.lang, tag)
+  const tour = tag === 'ko' ? 'desk.ko.mp4' : 'desk.mp4'
+  assert.equal(data.demo, new URL(tour, base).href)
+  assert.equal(data.uiLanguage, tag === 'ko' ? 'ko' : 'en')
+  assert.equal(
+    data.project,
+    'https://github.com/dlcksghl159/realism-lab/releases/download/v0.17.0/reedlight-godot.zip',
+  )
+  assert.equal(data.label, desk[tag].zip)
+  assert.ok(data.source.endsWith('/studies/reed/transfer/desk'))
   assert.equal(data.head, words[tag].title)
   assert.equal(data.current, tag)
   assert.equal(data.model, link(tag, '', 'model'))
