@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { readFile, writeFile, stat, mkdir } from 'node:fs/promises'
 import { file, read, edition, languages } from './prompts/guide.mjs'
-import { fieldGuide, chapters } from './prompts/field.mjs'
+import { fieldGuide, chapters, guides } from './prompts/field.mjs'
 const check = process.argv.includes('--check')
 const get = async (p) => (await read(p)).replaceAll('\r\n', '\n')
 const json = async (k) => JSON.parse(await get('web/guide/' + k + '.json'))
@@ -25,7 +25,7 @@ for (const [key, [paths]] of Object.entries(chapters)) {
   groups[key] = { scene, note, pair: [await preview(key, 'a'), await preview(key, 'b')] }
   assert.notEqual(groups[key].pair[0], groups[key].pair[1])
 }
-assert.equal(Object.keys(map).length, 60)
+assert.deepEqual(Object.keys(map), guides)
 const editions = {}
 let routes
 for (const [tag, { name, short }] of Object.entries(languages)) {
@@ -94,6 +94,7 @@ const license =
   'Built by web/build-guide.mjs. Text, prompts and images © Realism Lab contributors, CC BY 4.0.\nhttps://creativecommons.org/licenses/by/4.0/\nhttps://github.com/dlcksghl159/realism-lab/blob/main/ATTRIBUTION.md\n' +
   (await get('LICENSE')).trim()
 const html = template
+  .replace('<!-- checks -->', String(guides.length))
   .replace('<html lang="en">', (s) => s + '\n<!-- ' + license + '\n-->')
   .replace('/* css */', () => css)
   .replace('/* code */', () => app)

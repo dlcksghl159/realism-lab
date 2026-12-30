@@ -247,6 +247,9 @@
 - <a id="check-findings"></a>**[別の作品で得られた結果](../../skills/realism-lab/references/findings.md)**<br>
   カメラ、素材、端末、時刻の違いを書き出します。公開された結果を参考に、この場面で試すことを選びます。
 
+- <a id="check-scouting"></a>**[次に何を調べるか](../../skills/realism-lab/references/scouting.md)**<br>
+  結果によって変わる判断を一つ書き出します。同じ操作を別の言葉で検索し、最初の検索で漏れた事例を読みます。次に試すことは変わりますか。
+
 - <a id="check-tools"></a>**[測定ツールを使う前に](../../skills/realism-lab/references/tools.md)**<br>
   答えが分かる例と、意図的に誤りを入れた例を用意します。その誤りをツールが検出できるか確認します。
 

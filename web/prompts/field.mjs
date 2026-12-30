@@ -12,10 +12,10 @@ export const chapters = {
   transfer: ['transfer keys linear skin morphs carrier', 'fold carriers'],
   feedback: ['impact strike feedback teaching levels variety', 'swing interrupt'],
   signals: ['detection hearing actors path economy inventory history stories', 'suspicion undo'],
-  verify: ['playtest replay evidence findings tools', 'cost history'],
+  verify: ['playtest replay evidence findings scouting tools', 'cost history'],
 }
 const sections = Object.keys(chapters)
-const guides = Object.values(chapters).flatMap(([paths]) => paths.split(' '))
+export const guides = Object.values(chapters).flatMap(([paths]) => paths.split(' '))
 // Keep stable, language-neutral routes. For questions with several plausible
 // causes, link to the chapter so the reader can choose a more specific check.
 const landing = {

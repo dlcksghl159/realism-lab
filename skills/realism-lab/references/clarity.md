@@ -102,3 +102,21 @@ print(compare(reference, leak))
 - **Stop when the reference cannot distinguish states.** A fit can be undefined or unstable at a small signal or near-identical response. Inspect the source images and output transform. For an occluded control, measure leaked energy directly. Use a real reading test for visibility.
 
 In [one point budget test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/points/), an image-wide error optimum erased 1,027 of 1,278 distinct clear perspective pairs. A different allocation kept the change at a cost elsewhere. [Check the same point and visit budgets](https://github.com/dlcksghl159/realism-lab/tree/main/studies/points/#spend-the-same-number-of-points) in your scene.
+
+## When the second glimpse repeats the first
+
+Two signals can differ in a full animation and give exactly the same evidence before a player acts. Use this when a pillar, HUD panel or camera cut hides part of a repeated cue.
+
+1. Capture both whole loops. Represent two distinct states as `0` and `1`. Use `?` for an unknown reading. Record exposed frame ranges from a separate pass. Let both clocks run through the gaps. If the loop restarts on entry, the occlusion depends on the pose, or an input changes the timing, replay those actual histories separately.
+2. Run the [window comparison](../scripts/cue_window.py) from the skill folder. The synthetic cart in this example raises a tab twice. Each digit lasts six frames. Each range includes its start and excludes its end. Without `--hold` each digit is one frame. Use `--json` for the exact counts and example starts.
+
+```sh
+python -S scripts/cue_window.py 1100001100000000 1100000110000000 0:72 96:168 --hold 6
+python -S scripts/cue_window.py 1100001100000000 1100000110000000 0:36 43:79 --hold 6
+```
+
+3. **Read the clock before trusting a match.** The first pair has 14 unresolved starting frames on each loop. Seven matches remain when both loops advance from a common zero and the entry time is unknown. The first count allows the loops to be at unrelated phases. Only opposite, known states distinguish the two. An unknown can leave a pair unresolved.
+4. **Lose one observation.** The second pair has no unresolved starts. Omitting frame 0, 24, 54 or 78 can create one or more matches. The tool removes each observed frame separately from both histories. A held image or delayed update needs its own replay. Use short loops because every pair of starts is compared.
+5. **Try changing the pass.** Alter speed, depth, spacing and reduced-motion settings. Keep a persistent shape, label or separate channel when identity matters. Compare wrong decisions with omissions at play speed. A mathematical distinction alone cannot establish that a player saw it.
+
+In [the window study](https://github.com/dlcksghl159/realism-lab/tree/main/studies/dissent/), moving closer flipped which spacing distinguished all the histories. Two openings can reveal exactly the same phase of a moving cue.

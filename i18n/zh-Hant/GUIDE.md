@@ -247,6 +247,9 @@
 - <a id="check-findings"></a>**[引用其他專案的結果](../../skills/realism-lab/references/findings.md)**<br>
   列出攝影機、素材、裝置和時序中有哪些條件不同。參考公開結果，選一個適合目前場景的實驗。
 
+- <a id="check-scouting"></a>**[下一步要研究什麼](../../skills/realism-lab/references/scouting.md)**<br>
+  寫下一項會受研究結果影響的決定。換個說法搜尋同一個操作，讀一讀第一次漏掉的案例。接下來想做的測試會改變嗎？
+
 - <a id="check-tools"></a>**[需要量測工具](../../skills/realism-lab/references/tools.md)**<br>
   先試一個答案已知的例子，再試一個刻意加入錯誤的例子。確認工具能找出這個錯誤，再採用讀數。
 

@@ -14,7 +14,7 @@ A reading note in [the notebook](docs/notebook.json) needs a unique ID and sourc
 
 ## Language editions
 
-The [English README](README.md) holds the complete index. The [localized editions](i18n/) cover installation, 60 short field checks, 90 example prompts, visual comparisons, nine playable games and the scope of the evidence. Use the usual game development terms for the region. Keep prompt examples natural in the reader's language and preserve the exact executable commands. Document which parts are still in English. Avoid flag icons.
+The [English README](README.md) holds the complete index. The [localized editions](i18n/) cover installation, 61 short field checks, 90 example prompts, visual comparisons, nine playable games and the scope of the evidence. Use the usual game development terms for the region. Keep prompt examples natural in the reader's language and preserve the exact executable commands. Document which parts are still in English. Avoid flag icons.
 
 For a new edition, choose a BCP 47 language tag, add its native name to every switcher and its three short cover lines to [editions.json](web/reed/editions.json). Rebuild the cover from the [film's numbered PNGs](studies/reed/film/README.md) on a system with the matching fonts, Chromium and FFmpeg. The third argument is a scratch directory. For example, to check Korean locally, run
 

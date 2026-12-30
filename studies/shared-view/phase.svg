@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1160" height="828" viewBox="0 0 1160 828">
+<title id="title">A stripe can fall between the samples</title>
+<desc id="desc">The same 0.667 px stripe covers one pixel center on the integer grid and none after a half-pixel shift. At a scan radius of 80 px the cubic misses 181 positions. At 160 px all three joins miss exactly 192, for different reasons.</desc>
+<rect width="1160" height="828" fill="#fbf9f2"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="36.00" y="40.00" text-anchor="start" fill="#006959" font-size="18" font-weight="700">SHARED VIEW   /   02</text>
+<text x="1124.00" y="40.00" text-anchor="end" fill="#405d66" font-size="18" font-weight="400">Near layer   /   1 px stripe   /   cubic half-width 72 px</text>
+<text x="36.00" y="89.00" text-anchor="start" fill="#112f3c" font-size="38" font-weight="700">One stripe can fall between the samples</text>
+<text x="36.00" y="141.00" text-anchor="start" fill="#112f3c" font-size="22" font-weight="700">Integer centers</text>
+<text x="568.00" y="141.00" text-anchor="end" fill="#006959" font-size="22" font-weight="700">1 hit</text>
+<rect x="36.00" y="157.00" width="532.00" height="154.00" fill="#133f49"/>
+<rect x="248.67" y="157.00" width="106.67" height="154.00" fill="#ffd278"/>
+<path d="M62.00 157.00L62.00 311.00" stroke="#56808a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M222.00 157.00L222.00 311.00" stroke="#56808a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="142.00" cy="234.00" r="10" fill="#133f49" stroke="#fbf9f2" stroke-width="3"/>
+<text x="142.00" y="338.00" text-anchor="middle" fill="#405d66" font-size="18" font-weight="400">−1</text>
+<path d="M382.00 157.00L382.00 311.00" stroke="#56808a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="302.00" cy="234.00" r="10" fill="#112f3c" stroke="#112f3c" stroke-width="3"/>
+<circle cx="302.00" cy="234.00" r="3" fill="#ffd278" stroke="none" stroke-width="0"/>
+<text x="302.00" y="338.00" text-anchor="middle" fill="#405d66" font-size="18" font-weight="400">0</text>
+<path d="M542.00 157.00L542.00 311.00" stroke="#56808a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="462.00" cy="234.00" r="10" fill="#133f49" stroke="#fbf9f2" stroke-width="3"/>
+<text x="462.00" y="338.00" text-anchor="middle" fill="#405d66" font-size="18" font-weight="400">1</text>
+<text x="302.00" y="373.00" text-anchor="middle" fill="#405d66" font-size="20" font-weight="400">One pixel covers 0.667 px of the stripe.</text>
+<text x="592.00" y="141.00" text-anchor="start" fill="#112f3c" font-size="22" font-weight="700">Half-integer centers</text>
+<text x="1124.00" y="141.00" text-anchor="end" fill="#ad411f" font-size="22" font-weight="700">0 hits</text>
+<rect x="592.00" y="157.00" width="532.00" height="154.00" fill="#133f49"/>
+<rect x="804.67" y="157.00" width="106.67" height="154.00" fill="#ffd278"/>
+<path d="M698.00 157.00L698.00 311.00" stroke="#56808a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="618.00" cy="234.00" r="10" fill="#133f49" stroke="#fbf9f2" stroke-width="3"/>
+<text x="618.00" y="338.00" text-anchor="middle" fill="#405d66" font-size="18" font-weight="400">−1.5</text>
+<path d="M858.00 157.00L858.00 311.00" stroke="#56808a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="778.00" cy="234.00" r="10" fill="#133f49" stroke="#fbf9f2" stroke-width="3"/>
+<text x="778.00" y="338.00" text-anchor="middle" fill="#405d66" font-size="18" font-weight="400">−0.5</text>
+<path d="M1018.00 157.00L1018.00 311.00" stroke="#56808a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="938.00" cy="234.00" r="10" fill="#133f49" stroke="#fbf9f2" stroke-width="3"/>
+<text x="938.00" y="338.00" text-anchor="middle" fill="#405d66" font-size="18" font-weight="400">0.5</text>
+<circle cx="1098.00" cy="234.00" r="10" fill="#133f49" stroke="#fbf9f2" stroke-width="3"/>
+<text x="1098.00" y="338.00" text-anchor="middle" fill="#405d66" font-size="18" font-weight="400">1.5</text>
+<text x="858.00" y="373.00" text-anchor="middle" fill="#405d66" font-size="20" font-weight="400">Two pixels each cover 0.333 px.</text>
+<path d="M36.00 400.00L1124.00 400.00" stroke="#c4cfca" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text x="36.00" y="446.00" text-anchor="start" fill="#112f3c" font-size="34" font-weight="700">Widen the scan before counting misses</text>
+<text x="36.00" y="488.00" text-anchor="start" fill="#405d66" font-size="19" font-weight="700">Empty positions</text>
+<path d="M243.00 482.00L284.00 482.00" stroke="#405d66" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="294.00" y="488.00" text-anchor="start" fill="#405d66" font-size="18" font-weight="700">Cut</text>
+<path d="M347.00 482.00L388.00 482.00" stroke="#006959" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<text x="398.00" y="488.00" text-anchor="start" fill="#006959" font-size="18" font-weight="700">Linear 48</text>
+<path d="M513.00 482.00L554.00 482.00" stroke="#ad411f" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text x="564.00" y="488.00" text-anchor="start" fill="#ad411f" font-size="18" font-weight="700">Cubic 72</text>
+<text x="71.00" y="730.00" text-anchor="end" fill="#405d66" font-size="18" font-weight="400">0</text>
+<path d="M86.00 724.00L694.00 724.00" stroke="#c4cfca" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<text x="71.00" y="680.80" text-anchor="end" fill="#405d66" font-size="18" font-weight="400">48</text>
+<path d="M86.00 674.80L694.00 674.80" stroke="#c4cfca" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<text x="71.00" y="631.60" text-anchor="end" fill="#405d66" font-size="18" font-weight="400">96</text>
+<path d="M86.00 625.60L694.00 625.60" stroke="#c4cfca" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<text x="71.00" y="582.40" text-anchor="end" fill="#405d66" font-size="18" font-weight="400">144</text>
+<path d="M86.00 576.40L694.00 576.40" stroke="#c4cfca" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<text x="71.00" y="533.20" text-anchor="end" fill="#405d66" font-size="18" font-weight="400">192</text>
+<path d="M86.00 527.20L694.00 527.20" stroke="#c4cfca" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<path d="M86.00 724.00L86.00 516.95" stroke="#c4cfca" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<text x="86.00" y="753.00" text-anchor="middle" fill="#405d66" font-size="18" font-weight="400">0</text>
+<path d="M238.00 724.00L238.00 516.95" stroke="#c4cfca" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<text x="238.00" y="753.00" text-anchor="middle" fill="#405d66" font-size="18" font-weight="400">40</text>
+<path d="M390.00 724.00L390.00 516.95" stroke="#56808a" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="390.00" y="753.00" text-anchor="middle" fill="#405d66" font-size="18" font-weight="400">80</text>
+<path d="M542.00 724.00L542.00 516.95" stroke="#c4cfca" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<text x="542.00" y="753.00" text-anchor="middle" fill="#405d66" font-size="18" font-weight="400">120</text>
+<path d="M694.00 724.00L694.00 516.95" stroke="#c4cfca" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<text x="694.00" y="753.00" text-anchor="middle" fill="#405d66" font-size="18" font-weight="400">160</text>
+<rect x="743.00" y="517.00" width="381.00" height="220.00" fill="#ebeee8"/>
+<text x="764.00" y="550.00" text-anchor="start" fill="#405d66" font-size="18" font-weight="700">Range</text>
+<text x="988.00" y="550.00" text-anchor="end" fill="#405d66" font-size="18" font-weight="700">±80 px</text>
+<text x="1104.00" y="550.00" text-anchor="end" fill="#405d66" font-size="18" font-weight="700">±160 px</text>
+<path d="M86.00 722.98L89.80 714.77L93.60 706.58L97.40 698.38L101.20 690.17L105.00 681.98L108.80 673.77L112.60 665.58L116.40 657.38L120.20 649.17L124.00 640.98L127.80 632.77L131.60 624.58L135.40 616.38L139.20 608.17L143.00 599.98L146.80 591.77L150.60 583.58L154.40 575.38L158.20 567.17L162.00 558.98L165.80 550.77L169.60 542.58L173.40 534.38L177.20 527.20L181.00 527.20L184.80 527.20L188.60 527.20L192.40 527.20L196.20 527.20L200.00 527.20L203.80 527.20L207.60 527.20L211.40 527.20L215.20 527.20L219.00 527.20L222.80 527.20L226.60 527.20L230.40 527.20L234.20 527.20L238.00 527.20L241.80 527.20L245.60 527.20L249.40 527.20L253.20 527.20L257.00 527.20L260.80 527.20L264.60 527.20L268.40 527.20L272.20 527.20L276.00 527.20L279.80 527.20L283.60 527.20L287.40 527.20L291.20 527.20L295.00 527.20L298.80 527.20L302.60 527.20L306.40 527.20L310.20 527.20L314.00 527.20L317.80 527.20L321.60 527.20L325.40 527.20L329.20 527.20L333.00 527.20L336.80 527.20L340.60 527.20L344.40 527.20L348.20 527.20L352.00 527.20L355.80 527.20L359.60 527.20L363.40 527.20L367.20 527.20L371.00 527.20L374.80 527.20L378.60 527.20L382.40 527.20L386.20 527.20L390.00 527.20L393.80 527.20L397.60 527.20L401.40 527.20L405.20 527.20L409.00 527.20L412.80 527.20L416.60 527.20L420.40 527.20L424.20 527.20L428.00 527.20L431.80 527.20L435.60 527.20L439.40 527.20L443.20 527.20L447.00 527.20L450.80 527.20L454.60 527.20L458.40 527.20L462.20 527.20L466.00 527.20L469.80 527.20L473.60 527.20L477.40 527.20L481.20 527.20L485.00 527.20L488.80 527.20L492.60 527.20L496.40 527.20L500.20 527.20L504.00 527.20L507.80 527.20L511.60 527.20L515.40 527.20L519.20 527.20L523.00 527.20L526.80 527.20L530.60 527.20L534.40 527.20L538.20 527.20L542.00 527.20L545.80 527.20L549.60 527.20L553.40 527.20L557.20 527.20L561.00 527.20L564.80 527.20L568.60 527.20L572.40 527.20L576.20 527.20L580.00 527.20L583.80 527.20L587.60 527.20L591.40 527.20L595.20 527.20L599.00 527.20L602.80 527.20L606.60 527.20L610.40 527.20L614.20 527.20L618.00 527.20L621.80 527.20L625.60 527.20L629.40 527.20L633.20 527.20L637.00 527.20L640.80 527.20L644.60 527.20L648.40 527.20L652.20 527.20L656.00 527.20L659.80 527.20L663.60 527.20L667.40 527.20L671.20 527.20L675.00 527.20L678.80 527.20L682.60 527.20L686.40 527.20L690.20 527.20L694.00 527.20" stroke="#405d66" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<path d="M764.00 565.00L1104.00 565.00" stroke="#c4cfca" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="764.00" y="599.00" text-anchor="start" fill="#405d66" font-size="21" font-weight="700">Cut</text>
+<text x="988.00" y="599.00" text-anchor="end" fill="#405d66" font-size="21" font-weight="700">192</text>
+<text x="1104.00" y="599.00" text-anchor="end" fill="#405d66" font-size="21" font-weight="700">192</text>
+<path d="M86.00 722.98L89.80 721.95L93.60 717.85L97.40 714.77L101.20 713.75L105.00 709.65L108.80 706.58L112.60 705.55L116.40 701.45L120.20 698.38L124.00 697.35L127.80 693.25L131.60 690.17L135.40 689.15L139.20 685.05L143.00 681.98L146.80 680.95L150.60 676.85L154.40 673.77L158.20 672.75L162.00 668.65L165.80 665.58L169.60 664.55L173.40 660.45L177.20 657.38L181.00 656.35L184.80 652.25L188.60 649.17L192.40 648.15L196.20 644.05L200.00 640.98L203.80 639.95L207.60 635.85L211.40 632.77L215.20 631.75L219.00 627.65L222.80 624.58L226.60 623.55L230.40 619.45L234.20 616.38L238.00 615.35L241.80 611.25L245.60 608.17L249.40 607.15L253.20 603.05L257.00 599.98L260.80 598.95L264.60 594.85L268.40 591.77L272.20 590.75L276.00 586.65L279.80 583.58L283.60 582.55L287.40 578.45L291.20 575.38L295.00 574.35L298.80 570.25L302.60 567.17L306.40 566.15L310.20 562.05L314.00 558.98L317.80 557.95L321.60 553.85L325.40 550.77L329.20 549.75L333.00 545.65L336.80 542.58L340.60 541.55L344.40 537.45L348.20 534.38L352.00 533.35L355.80 529.25L359.60 527.20L363.40 527.20L367.20 527.20L371.00 527.20L374.80 527.20L378.60 527.20L382.40 527.20L386.20 527.20L390.00 527.20L393.80 527.20L397.60 527.20L401.40 527.20L405.20 527.20L409.00 527.20L412.80 527.20L416.60 527.20L420.40 527.20L424.20 527.20L428.00 527.20L431.80 527.20L435.60 527.20L439.40 527.20L443.20 527.20L447.00 527.20L450.80 527.20L454.60 527.20L458.40 527.20L462.20 527.20L466.00 527.20L469.80 527.20L473.60 527.20L477.40 527.20L481.20 527.20L485.00 527.20L488.80 527.20L492.60 527.20L496.40 527.20L500.20 527.20L504.00 527.20L507.80 527.20L511.60 527.20L515.40 527.20L519.20 527.20L523.00 527.20L526.80 527.20L530.60 527.20L534.40 527.20L538.20 527.20L542.00 527.20L545.80 527.20L549.60 527.20L553.40 527.20L557.20 527.20L561.00 527.20L564.80 527.20L568.60 527.20L572.40 527.20L576.20 527.20L580.00 527.20L583.80 527.20L587.60 527.20L591.40 527.20L595.20 527.20L599.00 527.20L602.80 527.20L606.60 527.20L610.40 527.20L614.20 527.20L618.00 527.20L621.80 527.20L625.60 527.20L629.40 527.20L633.20 527.20L637.00 527.20L640.80 527.20L644.60 527.20L648.40 527.20L652.20 527.20L656.00 527.20L659.80 527.20L663.60 527.20L667.40 527.20L671.20 527.20L675.00 527.20L678.80 527.20L682.60 527.20L686.40 527.20L690.20 527.20L694.00 527.20" stroke="#006959" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<path d="M764.00 619.00L1104.00 619.00" stroke="#c4cfca" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="764.00" y="653.00" text-anchor="start" fill="#006959" font-size="21" font-weight="700">Linear 48</text>
+<text x="988.00" y="653.00" text-anchor="end" fill="#006959" font-size="21" font-weight="700">192</text>
+<text x="1104.00" y="653.00" text-anchor="end" fill="#006959" font-size="21" font-weight="700">192</text>
+<path d="M86.00 722.98L89.80 722.98L93.60 718.88L97.40 714.77L101.20 714.77L105.00 710.67L108.80 706.58L112.60 706.58L116.40 702.48L120.20 698.38L124.00 698.38L127.80 694.27L131.60 690.17L135.40 690.17L139.20 686.08L143.00 681.98L146.80 681.98L150.60 677.88L154.40 673.77L158.20 673.77L162.00 669.67L165.80 665.58L169.60 665.58L173.40 661.48L177.20 657.38L181.00 657.38L184.80 653.27L188.60 649.17L192.40 649.17L196.20 645.08L200.00 643.02L203.80 640.98L207.60 638.92L211.40 634.83L215.20 632.77L219.00 630.73L222.80 626.62L226.60 624.58L230.40 624.58L234.20 620.48L238.00 616.38L241.80 616.38L245.60 612.27L249.40 610.23L253.20 608.17L257.00 606.12L260.80 604.08L264.60 599.98L268.40 599.98L272.20 595.88L276.00 593.83L279.80 591.77L283.60 589.73L287.40 587.67L291.20 583.58L295.00 583.58L298.80 581.52L302.60 577.42L306.40 575.38L310.20 575.38L314.00 573.33L317.80 569.23L321.60 567.17L325.40 567.17L329.20 565.12L333.00 563.08L336.80 558.98L340.60 558.98L344.40 556.92L348.20 554.88L352.00 552.83L355.80 550.77L359.60 550.77L363.40 548.73L367.20 546.67L371.00 544.62L374.80 542.58L378.60 542.58L382.40 540.52L386.20 540.52L390.00 538.48L393.80 536.42L397.60 536.42L401.40 534.38L405.20 534.38L409.00 532.33L412.80 532.33L416.60 530.27L420.40 530.27L424.20 530.27L428.00 528.23L431.80 528.23L435.60 528.23L439.40 528.23L443.20 528.23L447.00 528.23L450.80 527.20L454.60 527.20L458.40 527.20L462.20 527.20L466.00 527.20L469.80 527.20L473.60 527.20L477.40 527.20L481.20 527.20L485.00 527.20L488.80 527.20L492.60 527.20L496.40 527.20L500.20 527.20L504.00 527.20L507.80 527.20L511.60 527.20L515.40 527.20L519.20 527.20L523.00 527.20L526.80 527.20L530.60 527.20L534.40 527.20L538.20 527.20L542.00 527.20L545.80 527.20L549.60 527.20L553.40 527.20L557.20 527.20L561.00 527.20L564.80 527.20L568.60 527.20L572.40 527.20L576.20 527.20L580.00 527.20L583.80 527.20L587.60 527.20L591.40 527.20L595.20 527.20L599.00 527.20L602.80 527.20L606.60 527.20L610.40 527.20L614.20 527.20L618.00 527.20L621.80 527.20L625.60 527.20L629.40 527.20L633.20 527.20L637.00 527.20L640.80 527.20L644.60 527.20L648.40 527.20L652.20 527.20L656.00 527.20L659.80 527.20L663.60 527.20L667.40 527.20L671.20 527.20L675.00 527.20L678.80 527.20L682.60 527.20L686.40 527.20L690.20 527.20L694.00 527.20" stroke="#ad411f" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M764.00 673.00L1104.00 673.00" stroke="#c4cfca" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="764.00" y="707.00" text-anchor="start" fill="#ad411f" font-size="21" font-weight="700">Cubic 72</text>
+<text x="988.00" y="707.00" text-anchor="end" fill="#ad411f" font-size="21" font-weight="700">181</text>
+<text x="1104.00" y="707.00" text-anchor="end" fill="#ad411f" font-size="21" font-weight="700">192</text>
+<circle cx="390.00" cy="538.48" r="6" fill="#fbf9f2" stroke="#ad411f" stroke-width="3"/>
+<text x="390.00" y="794.00" text-anchor="middle" fill="#405d66" font-size="19" font-weight="400">Distance scanned on each side (px)</text>
+<text x="744.00" y="767.00" text-anchor="start" fill="#405d66" font-size="19" font-weight="400">Half-integer centers · 0.25 px steps</text>
+<text x="744.00" y="794.00" text-anchor="start" fill="#112f3c" font-size="19" font-weight="700">The wider scan adds 11 cubic misses.</text>
+</g>
+</svg>

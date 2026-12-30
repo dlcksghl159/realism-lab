@@ -247,6 +247,9 @@
 - <a id="check-findings"></a>**[다른 프로젝트에서 얻은 결과](../../skills/realism-lab/references/findings.md)**<br>
   카메라, 에셋, 기기, 타이밍 중 달라진 조건을 적으세요. 공개된 결과를 참고해 내 장면에서 해 볼 실험을 고릅니다.
 
+- <a id="check-scouting"></a>**[다음 연구 주제를 고를 때](../../skills/realism-lab/references/scouting.md)**<br>
+  결과에 따라 달라질 결정을 하나 적으세요. 같은 행동을 다른 표현으로 찾고, 처음에 놓친 사례를 읽어 보세요. 다음에 할 실험이 달라지나요?
+
 - <a id="check-tools"></a>**[측정 도구를 고를 때](../../skills/realism-lab/references/tools.md)**<br>
   답을 아는 예제와 일부러 오류를 넣은 예제부터 비교하세요. 그 오류를 도구가 실제로 잡아내는지 확인합니다.
 

@@ -177,3 +177,15 @@ An aiming ring can sit perfectly on a tracked pen while the pen misses the desk.
 4. **Count stale labels, missing marks and invented marks separately.** A blank image can have no positional error. Check a wrong revision with identical coordinates too.
 
 In a [constructed three-camera replay](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reacquire/), moving the shared origin left the pen's ring unchanged with a 250 mm room error. [Work through the basis change](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reacquire/basis.md) and the [record selection cases](https://github.com/dlcksghl159/realism-lab/tree/main/studies/reacquire/signals.md) before tuning a return. Test real tracking, prediction and comfort on the device.
+
+## When two views meet
+
+First decide which marks belong to each player. Two independent views may both need a marker. A temporary single picture during a split may need it exactly once. A tiled render of one shared camera has a simpler test. Reassemble its tiles and compare with the uncropped reference.
+
+For one continuous picture, freeze both uncropped projections, the split and the final display at the same time. Carry a marker across the join on a near, middle and far layer. In 2D change the scroll factor. In 3D move the point off the plane where the cameras agree. Count lost centers, repeated centers, missing pixels and HUD placement errors separately.
+
+- **Inspect the backward map.** For symmetric layer shifts, let `d` be half the difference of the two projections along the split normal. Let `h` be the half-width of the join. If display position `x` reads map position `q = x + d S(x/h)`, the slope is `1 + d S′(x/h)/h`. A positive lower bound prevents folding. Check the largest slope change. A cubic smoothstep with range −1 to 1 over −1 to 1 has a peak derivative of 1.5, versus 1 for linear.
+- **Place a pin on the displayed feature.** For a monotone map, solve for `x` at the desired `q`, for example by bisection. A single blend using the original position can move the pin away from the mark. For real cameras, verify the symmetry and constant-shift assumption on several points first.
+- **Check sampling independently.** Move a thin stripe a fraction of a pixel. Compare coverage at several phases and extend the scan beyond both sides of the join. A missing center and a missed sample need different remedies.
+
+In our [matched 2D and 3D example](https://github.com/dlcksghl159/realism-lab/tree/main/studies/shared-view/), a hard cut lost 48 of 161 near centers and repeated 48 far centers. A wider continuous camera avoided the gaps and still missed some thin stripes. See [a fixed-width solution and its limit](https://github.com/dlcksghl159/realism-lab/tree/main/studies/shared-view/edges.md) before increasing the blend width.

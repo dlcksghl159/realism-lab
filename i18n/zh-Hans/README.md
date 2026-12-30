@@ -47,7 +47,7 @@ $skill-installer install https://github.com/dlcksghl159/realism-lab/tree/install
 npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab --agent codex
 ```
 
-[下载技能 ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) · [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256) · [技能说明](../../skills/realism-lab/SKILL.md) · [按现象排查](GUIDE.md) · [60 篇指南](../../skills/realism-lab/references/)
+[下载技能 ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) · [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256) · [技能说明](../../skills/realism-lab/SKILL.md) · [按现象排查](GUIDE.md) · [61 篇指南](../../skills/realism-lab/references/)
 
 <details>
 <summary>手动安装、其他智能体与引擎支持</summary>

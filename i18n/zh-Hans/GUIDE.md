@@ -247,6 +247,9 @@
 - <a id="check-findings"></a>**[引用其他项目的结果](../../skills/realism-lab/references/findings.md)**<br>
   写下相机、资源、设备和时序中有哪些条件不同。参考公开结果，选一个适合当前场景的实验。
 
+- <a id="check-scouting"></a>**[下一步研究什么](../../skills/realism-lab/references/scouting.md)**<br>
+  写下一个会因证据而改变的决定。换个说法搜索同一个操作，读一读第一次遗漏的案例。你会改做别的测试吗？
+
 - <a id="check-tools"></a>**[需要测量工具](../../skills/realism-lab/references/tools.md)**<br>
   先试一个答案已知的例子，再试一个故意加了错误的例子。确认工具能查出这个错误，再采用读数。
 

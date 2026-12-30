@@ -47,7 +47,7 @@ Alternativ kannst du im Projektordner die [Skills CLI](https://github.com/vercel
 npx skills add https://github.com/dlcksghl159/realism-lab/tree/install/skills/realism-lab --agent codex
 ```
 
-[Skill als ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) · [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256) · [Anleitung für den Agenten](../../skills/realism-lab/SKILL.md) · [Probleme gezielt prüfen](GUIDE.md) · [60 Leitfäden](../../skills/realism-lab/references/)
+[Skill als ZIP](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip) · [SHA-256](https://github.com/dlcksghl159/realism-lab/releases/latest/download/realism-lab.zip.sha256) · [Anleitung für den Agenten](../../skills/realism-lab/SKILL.md) · [Probleme gezielt prüfen](GUIDE.md) · [61 Leitfäden](../../skills/realism-lab/references/)
 
 <details>
 <summary>Manuelle Installation, andere Agenten und Engines</summary>

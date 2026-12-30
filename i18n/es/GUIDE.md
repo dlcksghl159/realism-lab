@@ -247,6 +247,9 @@ Cada enlace en negrita abre una guía técnica en inglés. Al final de cada secc
 - <a id="check-findings"></a>**[Un resultado de otro proyecto](../../skills/realism-lab/references/findings.md)**<br>
   Anota las diferencias de cámara, recursos, dispositivo o tiempos. Usa los datos publicados para elegir una prueba en tu escena.
 
+- <a id="check-scouting"></a>**[Qué investigar después](../../skills/realism-lab/references/scouting.md)**<br>
+  Anota una decisión que el resultado podría cambiar. Busca la misma acción con otras palabras y lee un caso que no apareció en la primera búsqueda. ¿Harías otra prueba?
+
 - <a id="check-tools"></a>**[Hace falta medir](../../skills/realism-lab/references/tools.md)**<br>
   Empieza por un caso conocido y otro con un fallo intencionado. Comprueba si la herramienta detecta el fallo antes de confiar en la lectura.
 

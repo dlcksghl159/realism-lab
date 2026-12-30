@@ -247,6 +247,9 @@ Each bold link opens an English technical guide. The examples after each group a
 - <a id="check-findings"></a>**[A result from another project](../../skills/realism-lab/references/findings.md)**<br>
   Write down which camera, asset, device or timing differs. Use the published result to choose a test in this scene.
 
+- <a id="check-scouting"></a>**[Choosing the next study](../../skills/realism-lab/references/scouting.md)**<br>
+  Name a decision the evidence could change. Search for the same action in different words, then read a result the first search missed. Would you run a different test?
+
 - <a id="check-tools"></a>**[A measurement needs a tool](../../skills/realism-lab/references/tools.md)**<br>
   Start with a known case and one deliberate fault. Check that the tool catches the fault before relying on the reading.
 

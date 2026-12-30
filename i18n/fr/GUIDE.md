@@ -247,6 +247,9 @@ Les liens en gras ouvrent les guides techniques en anglais. Chaque section se te
 - <a id="check-findings"></a>**[Résultats d’un autre projet](../../skills/realism-lab/references/findings.md)**<br>
   Notez les différences de caméra, de ressources, d’appareil ou de synchronisation. Appuyez-vous sur le résultat publié pour choisir un essai dans votre scène.
 
+- <a id="check-scouting"></a>**[Que faut-il étudier ensuite ?](../../skills/realism-lab/references/scouting.md)**<br>
+  Notez une décision que le résultat pourrait changer. Cherchez la même action en d’autres termes, puis lisez un cas absent des premiers résultats. Feriez-vous un autre test ?
+
 - <a id="check-tools"></a>**[Il faut un outil de mesure](../../skills/realism-lab/references/tools.md)**<br>
   Commencez par un cas connu et un autre avec un défaut volontaire. Vérifiez que l’outil le détecte avant de vous fier à ses mesures.
 

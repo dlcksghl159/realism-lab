@@ -4,6 +4,10 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [How do we choose the next study?](../skills/realism-lab/references/scouting.md) | A decision, an alternative and a control to keep | Use a different search route. Check which decision changed and why. |
+| [Would a translated word change the next test?](parallax-search/) | 500 held-out exercises in nine editions, paired orders and a [locked cabinet](parallax-search/cabinet.md) | Change one word. Then check which taps escaped through a lock. |
+| [Does a landmark survive two cameras?](shared-view/) | Matched 2D and 3D maps, [camera width](shared-view/edges.md) and [thin stripes](shared-view/sampling.md) | Cross the join on three layers. Count copies before checking pixel coverage. |
+| [What did the second window show?](dissent/) | A signal table, 78 pairs, a game cart and 121 window spacings | Move closer. Check which single frame distinguishes the loops. |
 | [Which question did the search miss?](horizon/) | [Six outside sources](horizon/matrix.md), 30 topic groups and [96 editorial decisions](horizon/audit.tsv) | Remove one source. Inspect a rejected heading. Find a test the shelf already covers. |
 | [Is the same ring still in the same room?](reacquire/) | 50 constructed alignments, three cameras and 768 tracking schedules | Turn an origin and add a local offset. Draw a guide outside the rig. |
 | [Can the smaller image lose a switch?](points/) | 6,176 modeled camera and board poses and a [six-capture check](../skills/realism-lab/scripts/cue_pair.py) | Spend the same number of points on two independent changes. Repeat behind a post. |

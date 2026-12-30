@@ -247,6 +247,9 @@ Die fett gesetzten Links öffnen technische Anleitungen auf Englisch. Am Ende je
 - <a id="check-findings"></a>**[Ergebnisse aus einem anderen Projekt](../../skills/realism-lab/references/findings.md)**<br>
   Notiere Unterschiede bei Kamera, Material, Gerät oder zeitlichem Ablauf. Wähle anhand der veröffentlichten Daten einen Versuch für deine Szene.
 
+- <a id="check-scouting"></a>**[Die nächste Untersuchung wählen](../../skills/realism-lab/references/scouting.md)**<br>
+  Welche Entscheidung könnte sich durch das Ergebnis ändern? Suche mit anderen Worten nach derselben Aktion. Lies einen Fall, den die erste Suche übersehen hat. Würdest du jetzt etwas anderes testen?
+
 - <a id="check-tools"></a>**[Ein Messwerkzeug wird gebraucht](../../skills/realism-lab/references/tools.md)**<br>
   Beginne mit einem bekannten Fall und einem absichtlich eingebauten Fehler. Prüfe, ob das Werkzeug den Fehler erkennt, bevor du dich auf die Messung verlässt.
 

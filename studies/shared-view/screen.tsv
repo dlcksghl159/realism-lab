@@ -1,0 +1,19 @@
+slot	family	page_language	test	url	note
+A11	godot	en	YYY	https://github.com/godotengine/godot-demo-projects/blob/master/viewport/dynamic_split_screen/README.md	Two camera textures and a position-dependent pixel choice. The demo includes the controller.
+A12	godot	en	YYY	https://godotengine.org/asset-library/asset/2806	Asset entry for the same Godot project, including its camera placement rule.
+A13	fab	en	YYN	https://www.fab.com/listings/4e8b3650-f92d-478f-94c8-1743eddb3917	Vendor describes online split and merge volumes. Public setup text does not expose the merge implementation.
+A21	godot	en	YYY	https://github.com/godotengine/godot-demo-projects/blob/master/viewport/dynamic_split_screen/README.md	Same project README as A11.
+A22	video	?	???	https://www.youtube.com/watch?v=TxTPAVLT708	Could not inspect the linked video.
+A23	godot	en	YYY	https://github.com/godotengine/godot-demo-projects/blob/master/viewport/dynamic_split_screen/camera_controller.gd	Camera controller for the same Godot project.
+B11	scissor	en	YNY	https://how-to-3d.twodee.org/graphics-pipeline/scissor-test.html	Restricts writes with a scissor. Does not sample a neighboring camera during a filter.
+B12	screwbox	en	YNY	https://screwbox.dev/docs/guides/split-screen/	Shows viewport layout and per-view drawing. No neighboring effect test.
+B13	bloom	en	YNY	https://forums.unrealengine.com/t/post-processing-in-split-screen/32109	A developer reports missing bloom after adding a player. Cross-view bleed is explicitly conjecture in a reply.
+B21	cost	ja	NNY	https://qwzxdf.github.io/kdocs/graphics/postprocess/cost/	Single-image post-processing cost and shader examples.
+B22	post	?	???	https://kinnaji.com/2018/12/21/postprocess-editview-01/	Could not inspect the linked article.
+B23	zoom	ja	NNY	https://rwiiug.hatenablog.com/entry/PostProcessMaterial_Kihon	Single-image material examples including a zoom effect.
+C11	flax	en	YNY	https://docs.flaxengine.com/manual/graphics/cameras/split-screen.html	Per-camera canvas and output rectangles without a transferred point.
+C12	waypoint	en	YNY	https://discussions.unity.com/t/unsolved-2-player-co-op-waypoint-markers/819400	One developer reports a partner marker crossing into the wrong half. No handoff of a chosen point.
+C13	input	en	YNY	https://github.com/Unity-Technologies/InputSystem/blob/develop/Packages/com.unity.inputsystem/Documentation~/set-up-split-screen-local-multiplayer.md	Player cameras, input and UI ownership without a shared ping.
+C21	screencheat	ja	YNN	https://www.gamespark.jp/article/2019/02/07/87223.html	News item about deliberately seeing other players’ views.
+C22	screencheat	ja	YNN	https://ninten-switch.com/screencheat-unplugged-20190207-released	Second release item on the same setup.
+C23	windows	ja	YNY	https://gigazine.net/news/20201230-universal-split-screen/	Review demonstrates dividing one display between windows and binding controls.

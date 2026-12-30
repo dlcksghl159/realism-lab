@@ -16,7 +16,7 @@ Use the same skill in every language. The first link in each row includes instal
 
 ## What carries across
 
-Each field guide gives 60 short checks in the language you choose. The bold links go to the full technical references in English. Each group ends with two copyable examples in the same language as the guide.
+Each field guide gives 61 short checks in the language you choose. The bold links go to the full technical references in English. Each group ends with two copyable examples in the same language as the guide.
 
 The research library has 1,000 short exercises. Search in any of nine languages by title, source, ID or method. Choose a source language separately. Changing editions preserves the query and selected note. Open the original English text or download a table for offline use.
 
@@ -30,7 +30,7 @@ The introductions, field guides, prompts, short film captions, 3D viewer and God
 
 Open HUD Check in any of these languages to test two placements against the same set of frames. [See the method](../studies/hud/) or [look at a comparison in Korean](../studies/hud/compare.ko.webp). This tool also works offline in the skill folder.
 
-The [illustrated reader](../web/guide/) works offline from `scripts/guide.html` in the installed skill. Compare nine pairs, browse 60 checks and edit 90 prompts in each language. Only the text you choose to copy leaves the editor through your clipboard. The links to original studies open GitHub.
+The [illustrated reader](../web/guide/) works offline from `scripts/guide.html` in the installed skill. Compare nine pairs, browse 61 checks and edit 90 prompts in each language. Only the text you choose to copy leaves the editor through your clipboard. The links to original studies open GitHub.
 
 The [full project index](../README.md), core agent instructions, detailed technical articles and controls for the other eight games use English. These translations have automated checks but no independent review by native speakers. Corrections are welcome. Include the language, an example number or screen, the wording you saw and the wording you suggest.
 
