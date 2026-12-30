@@ -1,6 +1,6 @@
 # Glasshouse
 
-[Take a delivery](https://dlcksghl159.github.io/realism-lab/glass/) · [Clearance](https://dlcksghl159.github.io/realism-lab/glass/#en&mode=timing) · [Sightline](https://dlcksghl159.github.io/realism-lab/glass/#en&mode=sight) · [Run it offline](../../skills/realism-lab/scripts/glass.html) · [Source](../../web/glass/)
+[Watch 26 seconds](https://dlcksghl159.github.io/realism-lab/glass/film.html) · [Take a delivery](https://dlcksghl159.github.io/realism-lab/glass/) · [Clearance](https://dlcksghl159.github.io/realism-lab/glass/#en&mode=timing) · [Sightline](https://dlcksghl159.github.io/realism-lab/glass/#en&mode=sight) · [Run it offline](../../skills/realism-lab/scripts/glass.html) · [Source](../../web/glass/)
 
 [![A green trolley carries a crate of oranges toward two brass posts. There is a small square sign in the greenhouse across the line.](glass.webp)](https://dlcksghl159.github.io/realism-lab/glass/)
 
@@ -30,6 +30,10 @@ The two shortcuts on the right each give the same answer for both orders. Move t
 Set [the start to zero ticks](https://dlcksghl159.github.io/realism-lab/glass/#en&mode=timing&press=0&t=0.12195363494833172). The closest instant is **after** the center crossing, at +121.954 ms. The **left** side overlaps by 0.586 mm. The right has 30.733 mm to spare. Our first close-up used the sign of the time to choose the post. The number was right while the marker could point into empty space.
 
 Now we intersect both sides with the line at the chosen time. The larger outward reach picks the post. A tie can use either. [Direct edge checks](../../tests/glass-motion.mjs) verify the endpoint beside the number. The [browser test](../../tests/glass.mjs) moves the slider to zero and checks the painted area as well.
+
+### What changes when the line has thickness?
+
+[Pause at the drawing](https://dlcksghl159.github.io/realism-lab/glass/film.html#en/452). The two starts have [separate clocks](film/). The magnified distances refer to the middle of the brass. In the [actual mesh](metal/), the two visible rims can both be clear while a corner sits inside the strip.
 
 ## Which part of a sign do you need?
 

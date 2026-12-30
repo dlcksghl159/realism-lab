@@ -5,6 +5,7 @@
 *.jpg binary
 *.glb binary
 *.mp4 binary
+*.webm binary
 *.hdr binary
 *.bin binary
 *.rgb binary
@@ -79,6 +80,7 @@ docs/library/phrases.js -diff linguist-generated=true
 skills/realism-lab/scripts/guide.html -diff linguist-generated=true
 docs/index*.html linguist-generated=true
 docs/cover/index.html -diff linguist-generated=true
+docs/glass/film.html -diff linguist-generated=true
 docs/glass/index.html -diff linguist-generated=true
 skills/realism-lab/scripts/glass.html -diff linguist-generated=true
 studies/threshold/engine/*.jsonl linguist-generated=true

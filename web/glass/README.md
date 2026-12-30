@@ -30,9 +30,13 @@ The [mask experiment](../../studies/threshold/ink/) binds its recorded readings 
 3. Keep the sun camera fixed in world space. The surface pass averages ten [depth comparisons](https://developer.nvidia.com/gpugems/gpugems/part-ii-lighting-and-shadows/chapter-11-shadow-map-antialiasing) to soften shadow edges. Planter footprints, wall bases and the moving cart shape local ambient light. The full display pass samples nearby depth fourteen times to darken small contacts. Check grazing angles and screen edges for halos. [Ambient occlusion](https://developer.nvidia.com/gpugems/gpugems/part-iii-materials/chapter-17-ambient-occlusion) can help indicate depth and can also double-darken an already shaded seam.
 4. Inspect the result in motion. Full requests four samples with a 3072² shadow map. Light drops multisampling, skips the depth contact pass and uses a 1024² map. The stage caps their widescreen render widths at 1728 and 960. A 4∶3 test retains the height. If WebGL 2 is unavailable the plan stays playable. The recorded [single-sample mask counts](../../studies/threshold/ink/) describe only their recorded settings.
 
+## Pause on a corner
+
+The [26-second film](https://dlcksghl159.github.io/realism-lab/glass/film.html) opens the same time and command in the game. The offline game links out to the film only on request. The [player](film/) and [edit list](../../studies/threshold/film/) share the shot boundaries. Frame 452 has two buttons because the corners reach the brass at different times.
+
 ## Replay the checks
 
-From the repository root, install the dependencies once with `npm ci` and prepare a Playwright browser as in [the project guide](../../CONTRIBUTING.md). Run `python -m http.server 4178 --directory docs --bind 127.0.0.1` in a separate terminal. The browser checks also accept `LAB_URL` pointing to a site root.
+From the repository root, install the dependencies once with `npm ci` and prepare a Playwright browser as in [the project guide](../../CONTRIBUTING.md). Run `python tools/serve.py --port 4178` in a separate terminal. The browser checks also accept `LAB_URL` pointing to a site root.
 
 ```sh
 npm run build:glass
@@ -42,7 +46,9 @@ python -B -S studies/threshold/sources/check.py
 python -B -S studies/threshold/verify_camera.py
 python -B -S studies/threshold/engine/check.py
 python -B -S studies/threshold/ink/check.py --sources
+python -B -S studies/threshold/metal/check.py
+python -B -S studies/threshold/film/check.py
 python -B -S studies/rolling/check.py
 ```
 
-The build writes two HTML files. The test rebuilds in memory, verifies the motion and shared links, samples the cart mesh, checks the plants, runs the delivery and changes the type size in every edition. Run with `LAB_ENGINE` set to `firefox` or `webkit` for another installed browser. Keep a WebGL run alongside the fallback test. [Godot acquisition](../../studies/threshold/engine/) and [GPU acquisition](../../studies/threshold/ink/) are separate from checking their published readings.
+The build writes the web and offline games, the web film page and nine timed text tracks. The test rebuilds in memory, verifies the motion and shared links, samples the cart mesh, checks the plants, runs the delivery and changes the type size in every edition. Run with `LAB_ENGINE` set to `firefox` or `webkit` for another installed browser. Keep a WebGL run alongside the fallback test. [Godot acquisition](../../studies/threshold/engine/) and [GPU acquisition](../../studies/threshold/ink/) are separate from checking their published readings.

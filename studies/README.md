@@ -6,6 +6,8 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 | --- | --- | --- |
 | [How do we choose the next study?](../skills/realism-lab/references/scouting.md) | A decision, an alternative and a control to keep | Use a different search route. Check which decision changed and why. |
 | [Glasshouse](threshold/) | [Carry a crate through a gate](https://dlcksghl159.github.io/realism-lab/glass/), check a real [physics cast](threshold/engine/) and inspect [the arrowhead](threshold/ink/) | Move the turn one tick. Mirror the shoulder and leave the arrow pointing right. |
+| [Which turn did you pause on?](threshold/film/) | [Pause inside a 3D shot or a 2D diagram](https://dlcksghl159.github.io/realism-lab/glass/film.html#en/452) and follow its clock into the game | Compare the image and the time separately at both sides of a cut. |
+| [Where is the gap in the brass?](threshold/metal/) | Slice the actual load at the front, middle and back of the opening | Move the start half a millisecond earlier. Compare the score with the solid strip. |
 | [Does the tread stay put?](rolling/) | A profiled wheel, a [chalk mark](rolling/ride.svg) and a rolling helper | Reverse exactly where the next lug lands. |
 | [Leave room for the fruit](citrus/) | Two [plant meshes](citrus/canopy.png) and an intersection test through 144 poses and detail settings | Switch only one of two touching surfaces to a cheaper mesh. |
 | [Can both hands keep their grip?](retarget/) | A [lamp handoff](retarget/pass.svg), 21 socket grids and 21 imported animation clips | Turn the handle into depth. Give the receiver a thumb switch to use next. |

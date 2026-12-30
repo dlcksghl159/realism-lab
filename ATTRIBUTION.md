@@ -27,6 +27,8 @@ The render generator runs in [Blender](https://www.blender.org/), and video enco
 
 The [trolley, citrus trees, conservatory, signs and overhead drawing](web/glass/), [captures and masks](studies/threshold/), [wheel profile](studies/rolling/) and [plant sections](studies/citrus/) are original. The code is MIT licensed. The original art, descriptions and compiled readings are CC BY 4.0. The two browser builds include Three.js and its MIT notice. The hosted edition uses project fonts credited above. The Godot checks use original test geometry. The linked references retain their own terms.
 
+The [Glasshouse film](docs/glass/film.html), [delivery files](docs/media/glass/), [captions](docs/glass/text/) and [cut diagrams](studies/threshold/metal/) are original works by Realism Lab under CC BY 4.0. The [camera, lettering, wheel sounds and latch cues](studies/threshold/film/) use the same models and project fonts with procedurally synthesized sound. There is no recorded music. The source code is MIT licensed.
+
 ## Pen turns and Signal Quay
 
 The [drawing instrument](web/pen/), [harbor and signs](web/quay/), [comparisons of bidirectional messages](studies/bidi-hud/), [viewing angles](studies/outside-view/) and [vibration studies](studies/touch-cues/) use original artwork, examples, captures, calculations and commentary. Code is MIT licensed. Original artwork, text and measurement compilations are CC BY 4.0. We link to published experiments and library implementations. Their rights stay with the authors.

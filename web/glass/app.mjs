@@ -257,6 +257,7 @@ function refresh(force = false) {
   set('rate', String(s.speed) + '×')
   $('research').href = repo + chambers[mode]
   $('paper').href = repo + chambers[mode]
+  $('film').href = (location.protocol === 'file:' ? baseURL : './') + 'film.html#' + lang
   write('topic', mode)
   write('how', mode === 'run' ? 'rule' : mode === 'timing' ? 'geometry' : 'percept')
   write('forSpace', mode === 'run' ? 'action' : 'playKey')

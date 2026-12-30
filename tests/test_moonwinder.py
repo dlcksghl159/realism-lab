@@ -136,31 +136,39 @@ class LocalSeeking(unittest.TestCase):
 
         with TemporaryDirectory() as path:
             fixture = b"0123456789"
-            (Path(path) / "tiny.mp4").write_bytes(fixture)
+            for kind in ("mp4", "webm"):
+                (Path(path) / f"tiny.{kind}").write_bytes(fixture)
             with LocalServer(("127.0.0.1", 0), partial(Quiet, directory=path)) as server:
                 th = Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True)
                 th.start()
                 try:
-                    for method, spec, code, body, limits in [
-                        ("GET", "", 200, fixture, None),
-                        ("GET", "bytes=2-5", 206, b"2345", "bytes 2-5/10"),
-                        ("HEAD", "bytes=-4", 206, b"", "bytes 6-9/10"),
-                        ("GET", "bytes=9-", 206, b"9", "bytes 9-9/10"),
-                        ("GET", "bytes=10-", 416, b"", "bytes */10"),
-                    ]:
-                        conn = HTTPConnection(*server.server_address, timeout=4)
-                        try:
-                            conn.request(
-                                method, "/tiny.mp4?cache=v1", headers={"Range": spec} if spec else {}
-                            )
-                            response = conn.getresponse()
-                            self.assertEqual(response.status, code)
-                            self.assertEqual(response.read(), body)
-                            self.assertEqual(response.getheader("Content-Range"), limits)
-                            length = 4 if method == "HEAD" else len(body)
-                            self.assertEqual(response.getheader("Content-Length"), str(length))
-                        finally:
-                            conn.close()
+                    for kind in ("mp4", "webm"):
+                        for method, spec, code, body, limits in [
+                            ("GET", "", 200, fixture, None),
+                            ("GET", "bytes=0-4", 206, b"01234", "bytes 0-4/10"),
+                            ("GET", "bytes=-5", 206, b"56789", "bytes 5-9/10"),
+                            ("GET", "bytes=2-5", 206, b"2345", "bytes 2-5/10"),
+                            ("HEAD", "bytes=-4", 206, b"", "bytes 6-9/10"),
+                            ("GET", "bytes=9-", 206, b"9", "bytes 9-9/10"),
+                            ("GET", "bytes=10-", 416, b"", "bytes */10"),
+                        ]:
+                            conn = HTTPConnection(*server.server_address, timeout=4)
+                            try:
+                                conn.request(
+                                    method, f"/tiny.{kind}?v=1",
+                                    headers={"Range": spec} if spec else {},
+                                )
+                                response = conn.getresponse()
+                                self.assertEqual(response.status, code)
+                                if code != 416:
+                                    self.assertEqual(response.getheader("Content-Type"), "video/" + kind)
+                                    self.assertEqual(response.getheader("Accept-Ranges"), "bytes")
+                                self.assertEqual(response.read(), body)
+                                self.assertEqual(response.getheader("Content-Range"), limits)
+                                length = 4 if method == "HEAD" else len(body)
+                                self.assertEqual(response.getheader("Content-Length"), str(length))
+                            finally:
+                                conn.close()
                 finally:
                     server.shutdown()
                     th.join()

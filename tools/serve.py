@@ -35,6 +35,7 @@ class Preview(SimpleHTTPRequestHandler):
         **SimpleHTTPRequestHandler.extensions_map,
         ".vtt": "text/vtt",
         ".mp4": "video/mp4",
+        ".webm": "video/webm",
         ".mjs": "text/javascript",
         ".js": "text/javascript",
         ".wasm": "application/wasm",
@@ -51,7 +52,7 @@ class Preview(SimpleHTTPRequestHandler):
         if not path.resolve().is_relative_to(Path(self.directory).resolve()):
             self.send_error(HTTPStatus.NOT_FOUND)
             return None
-        if path.suffix.lower() != ".mp4" or not path.is_file():
+        if path.suffix.lower() not in (".mp4", ".webm") or not path.is_file():
             return super().send_head()
         try:
             f = path.open("rb")
@@ -77,7 +78,7 @@ class Preview(SimpleHTTPRequestHandler):
                 self.send_header("Content-Range", f"bytes {start}-{stop - 1}/{size}")
             self.send_header("Accept-Ranges", "bytes")
             self.send_header("Content-Length", str(self.remaining))
-            self.send_header("Content-Type", "video/mp4")
+            self.send_header("Content-Type", self.extensions_map[path.suffix.lower()])
             self.send_header("Last-Modified", self.date_time_string(info.st_mtime))
             self.end_headers()
             return f

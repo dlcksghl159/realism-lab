@@ -9,11 +9,12 @@ const json = async (name) => JSON.parse(await read(name))
 const verify = process.argv.includes('--check')
 const tags = Object.keys(await json('reed/editions.json'))
 const catalog = {}
+const filmWords = await json('glass/film/words.json')
 const tokens = (s) => (s.match(/\{\w+\}/g) || []).sort()
 for (const tag of tags) {
   const { name, short, language } = await json('reed/words/' + tag + '.json')
   const entries = await json('glass/words/' + tag + '.json')
-  catalog[tag] = { name, short, language, ...entries }
+  catalog[tag] = { name, short, language, ...entries, film: filmWords[tag].watch }
   assert.deepEqual(Object.keys(catalog[tag]), Object.keys(catalog.en))
   for (const [key, s] of Object.entries(catalog[tag])) {
     const desc = tag + '/' + key

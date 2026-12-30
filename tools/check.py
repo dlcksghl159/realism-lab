@@ -14,6 +14,8 @@ CHECKS = (
     "studies/threshold/verify_camera.py",
     "studies/threshold/engine/check.py",
     "studies/threshold/ink/check.py",
+    "studies/threshold/metal/check.py",
+    "studies/threshold/film/check.py",
     "studies/rolling/check.py",
     "studies/traces/check.py",
     "studies/retarget/check.py",

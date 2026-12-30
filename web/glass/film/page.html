@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102d27">
+<title>Glasshouse · Realism Lab</title>
+<meta name="description" content="A crate of oranges, one narrow gate and two turns a tick apart. Watch a 26-second film and try either path yourself.">
+<meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/media/glass/approach.jpg">
+<meta property="og:title" content="Glasshouse · One tick at the gate">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='28' r='17' fill='%23ffb247'/%3E%3Cpath d='M24 11 Q25 2 42 3 Q39 12 24 11' fill='%23067a59'/%3E%3C/svg%3E">
+<style>/* css */</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="icons"><defs>
+<!-- sprig -->
+<symbol id="triangle" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="loud" viewBox="0 0 24 24"><path d="M12 4 7 9H3v6h4l5 5ZM16 8q4 4 0 8M19 5q6 7 0 14"/></symbol>
+<symbol id="quiet" viewBox="0 0 24 24"><path d="M12 4 7 9H3v6h4l5 5ZM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="wide" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="narrow" viewBox="0 0 24 24"><path d="M3 8h5V3m8 0v5h5m0 8h-5v5m-8 0v-5H3"/></symbol>
+<symbol id="north" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="angle" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="step" viewBox="0 0 24 24"><path d="M5 4v16l11-8Z" stroke="none" fill="currentColor"/><path d="M19 5v14"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+</defs></svg>
+<header>
+ <a class="brand" href="../" aria-label="Realism Lab"><svg><use href="#sprig"/></svg><b>Realism Lab</b></a>
+ <a class="name" id="gameName" href="./">Glasshouse</a>
+ <label class="language"><span id="short"></span><svg><use href="#angle"/></svg><select id="language" aria-label="Language"></select></label>
+ <a class="play" id="play" href="./"><span data-w="play">Play the game</span><svg><use href="#out"/></svg></a>
+</header>
+<main>
+<section class="view" id="viewer">
+ <div class="screen">
+  <video preload="metadata" controls playsinline id="video" width="1280" height="720" poster="../media/glass/approach.jpg" aria-label="Glasshouse">
+   <source src="../media/glass/glasshouse.mp4" type="video/mp4">
+   <source src="../media/glass/glasshouse.webm" type="video/webm">
+   <!-- tracks -->
+  </video>
+  <button id="cover" aria-label="Play" hidden><svg><use href="#triangle"/></svg></button>
+ </div>
+ <p role="alert" id="unavailable" data-w="unavailable" hidden></p>
+ <div class="transport">
+  <button type="button" id="toggle" class="square"><svg><use id="face" href="#triangle"/></svg></button>
+  <button id="prev" class="square" aria-label="Back"><svg><use href="#step"/></svg></button>
+  <output id="time" aria-live="off">00:00.00</output>
+  <button id="next" class="square" aria-label="Next"><svg><use href="#step"/></svg></button>
+  <input type="range" min="0" max="779" step="1" id="seek" value="0">
+  <label class="rate"><span id="rate">1×</span><svg><use href="#angle"/></svg>
+   <select id="speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select>
+  </label>
+  <button id="sound" class="square"><svg><use id="volume" href="#loud"/></svg></button>
+  <button id="full" class="square"><svg><use id="corners" href="#wide"/></svg></button>
+ </div>
+ <div class="read">
+  <p id="now" aria-live="off"></p>
+  <div class="actions">
+   <button id="stop" hidden><svg><use href="#pause"/></svg><span data-w="pause"></span></button>
+   <a id="match" href="./#en&mode=timing"><span data-w="pose">Open this pose</span><svg><use href="#north"/></svg></a>
+   <div id="pair" hidden>
+    <a id="first"><span>37</span><svg><use href="#north"/></svg></a>
+    <a id="second"><span>38</span><svg><use href="#north"/></svg></a>
+   </div>
+  </div>
+ </div>
+</section>
+<aside>
+ <div class="label"><svg><use href="#sprig"/></svg><span>GLASSHOUSE</span><i></i>26 s</div>
+ <h1 data-w="title">One tick at the gate</h1>
+ <nav id="chapters" aria-label="Chapters"></nav>
+ <div class="compare">
+  <h2 data-w="heading">Two starts, 1/60 s apart</h2>
+  <div class="choices">
+   <a id="a" href="./#en&mode=timing"><span></span><strong></strong></a>
+   <a id="b" href="./#en&mode=timing&press=-0.6333333333333333"><span></span><strong></strong></a>
+  </div>
+  <p data-w="note"></p>
+ </div>
+</aside>
+</main>
+<details id="list">
+ <summary><span data-w="transcript">Transcript</span><svg><use href="#angle"/></svg></summary>
+ <div id="words"></div>
+</details>
+<p class="lens" data-w="camera"></p>
+<footer><a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/threshold/film/"><span data-w="source">Study and source</span><svg><use href="#north"/></svg></a><a download href="../media/glass/glasshouse.mp4"><span data-w="download">Download</span> MP4</a><a id="vtt" download href="text/en.vtt">VTT</a></footer>
+<script>/* js */</script>
+</body>
+</html>

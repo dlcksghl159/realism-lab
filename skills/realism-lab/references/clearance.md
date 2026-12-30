@@ -21,6 +21,8 @@ Try [Glasshouse offline](../scripts/glass.html) in **Clearance**. At 37 and 38 t
 
 Save which feature produced the minimum and draw it. Check a control on the other side of the opening and a turn that reaches its minimum **after** crossing the center. A correct scalar gap can still put the marker on the wrong post.
 
+If the game scores on a line, draw the line and the actual trim at the same scale. Freeze the closest pose and check which corners are inside solid material. Then minimize over time for **each** rim and the interior. With uniform forward speed `v` and rotation driven by time since the command, a slice displaced by `d` along travel maps to the center slice by subtracting `d/v` from **both** times. Recheck the full path if speed or the rotation law changes. The [brass example](https://github.com/dlcksghl159/realism-lab/tree/main/studies/threshold/metal/) clears the center by 0.040 mm while overlapping the front by 0.040 mm. Preserve the creator's choice of scoring rule.
+
 A finite set of clear slices can miss contact. For a proof use a continuous test or bound how far any point can travel between observations. Preserve the real collision response in a separate run. [Derivation and working casts](https://github.com/dlcksghl159/realism-lab/tree/main/studies/threshold/).
 
 ## Sample surfaces in Blender

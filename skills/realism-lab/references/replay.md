@@ -33,3 +33,9 @@ When the last hit ends play, let a player retry from the preceding choice. Offer
 - Run the same commands after leaving review. Then change one command in a branch. Confirm live state is intact, the alternative has its own outcome and a repeated seek never pays a reward twice.
 
 [The Lacquer Court](https://github.com/dlcksghl159/realism-lab/blob/main/web/court/review.js) keeps 25 one-second blocks and restores the actual actors and surface effects. The [test](https://github.com/dlcksghl159/realism-lab/blob/main/tests/court-round.mjs) compares state at 405 seeks in one Node process. It also revisits the moment before a successful parry and takes the hit. This does not establish cross-platform determinism or identical displayed pixels.
+
+## Open a filmed moment in the game
+
+Keep the shot, camera and simulation clock in the edit. Sample the center of the exposure. For a hold, rewind or slow turn, store the source time along that shot. If a comparison aligns separate events, give each side its own time and input. A live camera may show the same pose from a different angle.
+
+Test just before, on and after a cut. Seek from both directions, reopen a link in a fresh tab and compare the paused image with an independent decode. Compare game state separately. The [Glasshouse player](https://dlcksghl159.github.io/realism-lab/glass/film.html#en/452) carries two starts into the same game. In an [early encode](https://github.com/dlcksghl159/realism-lab/tree/main/studies/threshold/film/) one browser showed the previous shot at every edit while passing every time label. Keep a transcript and a named pose if playback fails.

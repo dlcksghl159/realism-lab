@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102d27">
+<title>Glasshouse · Realism Lab</title>
+<meta name="description" content="A crate of oranges, one narrow gate and two turns a tick apart. Watch a 26-second film and try either path yourself.">
+<meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/media/glass/approach.jpg">
+<meta property="og:title" content="Glasshouse · One tick at the gate">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='28' r='17' fill='%23ffb247'/%3E%3Cpath d='M24 11 Q25 2 42 3 Q39 12 24 11' fill='%23067a59'/%3E%3C/svg%3E">
+<style>@font-face {
+  font-family: Text;
+  src: url('../fonts/instrument.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Display;
+  src: url('../fonts/fraunces.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: KO;
+  src: url('../fonts/pretendard.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --ink: #132f29;
+  --light: #fff2d7;
+  --sun: #ffb955;
+  --mint: #95dfb7;
+  --serif: Display, Georgia, serif;
+  --mono: 'Cascadia Mono', Consolas, monospace;
+  --rule: #faf0d831;
+  background: #0d241f;
+  color: var(--light);
+  font-family: Text, KO, system-ui, sans-serif;
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+  accent-color: var(--sun);
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 34% 8%, #1c4338 0, transparent 57%);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+body:lang(ko) {
+  word-break: keep-all;
+}
+button,
+select,
+a,
+summary {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button,
+select {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+a,
+button,
+summary,
+.language {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+a:hover,
+button:hover,
+summary:hover {
+  color: var(--sun);
+}
+:focus-visible,
+.language:focus-within {
+  outline: 3px solid #80d3ff;
+  outline-offset: 3px;
+}
+aside :focus-visible {
+  outline-color: #0052bf;
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+  pointer-events: none;
+  flex: none;
+}
+.icons {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+header,
+main,
+footer,
+details,
+.lens {
+  width: min(92%, 1552px);
+  margin: auto;
+}
+header,
+.transport,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+}
+header {
+  border-bottom: 1px solid var(--rule);
+  padding-block: 20px;
+}
+.brand {
+  font-size: 1.13rem;
+  letter-spacing: -0.055em;
+  font-weight: 650;
+}
+.brand svg {
+  width: 36px;
+  height: 36px;
+  color: var(--sun);
+}
+.name {
+  font: 435 1.96rem var(--serif);
+  letter-spacing: -0.053em;
+}
+.name:before {
+  content: '';
+  width: 1px;
+  height: 1em;
+  background: var(--rule);
+  margin-right: 10px;
+}
+.language,
+.rate {
+  overflow: clip;
+}
+.language {
+  position: relative;
+  font-weight: 600;
+  margin-left: auto;
+  min-width: 48px;
+}
+.language svg {
+  width: 14px;
+}
+select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  color: #172f2b;
+  background: white;
+  font-size: 16px;
+}
+.play {
+  background: var(--sun);
+  color: #112e28;
+  font-size: 1rem;
+  font-weight: 650;
+  padding: 9px 16px;
+  border-radius: 5px;
+  text-align: center;
+}
+.play:hover {
+  background: var(--light);
+  color: var(--ink);
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(20rem, 27.7vw, 27rem);
+  gap: clamp(22px, 2.7vw, 44px);
+  margin-block: clamp(25px, 4vh, 60px);
+}
+.view {
+  min-width: 0;
+}
+.screen {
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 16/9;
+  border-radius: 8px;
+  background: #07170f;
+  box-shadow: 0 18px 52px #081b1485;
+}
+video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+video:focus-visible {
+  outline-offset: -4px;
+}
+#unavailable {
+  margin-block: 16px;
+  color: var(--sun);
+}
+.transport {
+  min-height: 65px;
+  gap: 4px;
+  border-bottom: 1px solid var(--rule);
+  flex-wrap: wrap;
+  padding-block: 7px;
+}
+.square {
+  width: 44px;
+}
+.square:hover:not(:disabled) {
+  background: #2b5446;
+  border-radius: 50%;
+}
+#prev svg {
+  transform: scaleX(-1);
+}
+#time {
+  font: 500 1rem var(--mono);
+  text-align: center;
+}
+.actions {
+  margin-left: auto;
+  max-width: 100%;
+  font-weight: 640;
+  color: var(--sun);
+}
+.actions svg {
+  width: 18px;
+}
+.actions button:hover,
+.actions a:hover {
+  color: white;
+}
+#pair {
+  display: flex;
+  gap: 20px;
+}
+#second {
+  color: var(--mint);
+}
+#now {
+  margin: 18px 0 0;
+  font-size: clamp(1.09rem, 1.685vw, 1.6rem);
+  letter-spacing: -0.019em;
+  line-height: 1.34;
+  text-wrap: pretty;
+}
+aside {
+  background: linear-gradient(137deg, #fff5df, #f4ead2);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: clamp(20px, 2.1vw, 34px);
+  align-self: start;
+}
+.label {
+  display: flex;
+  align-items: center;
+  font: 600 0.8125rem var(--mono);
+  letter-spacing: 0.08em;
+  color: #77542a;
+  gap: 10px;
+}
+.label i {
+  height: 1px;
+  flex: 1;
+  background: #c5b48f9c;
+}
+.label svg {
+  width: 28px;
+  height: 28px;
+  color: #a55c1f;
+}
+h1 {
+  font: 450 clamp(2rem, 3.07vw, 3.2rem)/1.03 var(--serif);
+  letter-spacing: -0.05em;
+  margin: 0.42em 0 0.58em;
+  text-wrap: balance;
+}
+h1:is(:lang(ko), :lang(ja), :lang(zh)) {
+  font-family: inherit;
+  font-size: clamp(1.75rem, 2.32vw, 2.66rem);
+  font-weight: 730;
+  line-height: 1.22;
+}
+nav button,
+#words button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 4.9em 1fr auto;
+  gap: 4px;
+  text-align: left;
+  border-bottom: 1px solid #8a784349;
+  font-weight: 570;
+  padding-block: 7px;
+}
+nav button:first-child {
+  border-top: 1px solid #8a784349;
+}
+nav button:hover,
+nav button[aria-current] {
+  color: #994007;
+}
+nav button[aria-current] {
+  font-weight: 700;
+}
+nav button[aria-current]::after {
+  content: '';
+  border: 7px solid transparent;
+  border-right: 0;
+  border-left: 10px solid currentColor;
+}
+time {
+  font: 0.87rem var(--mono);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+.compare {
+  margin: 24px 0 0;
+}
+h2 {
+  font-size: 1.115rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 670;
+}
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 12px 0;
+}
+.choices a {
+  display: block;
+  line-height: 1.25;
+  text-align: center;
+  background: #183e34;
+  color: var(--light);
+  padding: 11px 4px;
+  border-radius: 5px;
+  font-size: 0.96rem;
+}
+.choices a:hover {
+  background: #255342;
+}
+.choices a strong {
+  display: block;
+  font-weight: 650;
+  font-size: 1.07rem;
+  color: var(--sun);
+  margin-top: 3px;
+}
+#b strong {
+  color: var(--mint);
+}
+aside p {
+  font-size: 0.975rem;
+  line-height: 1.52;
+  color: #506356;
+}
+details {
+  border-block: 1px solid var(--rule);
+}
+summary {
+  min-height: 62px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 1.11rem;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details[open] summary svg {
+  transform: rotate(180deg);
+}
+#words {
+  padding-bottom: 18px;
+  font-size: 1.05rem;
+}
+#words button {
+  grid-template-columns: 5rem 1fr;
+  border-color: var(--rule);
+  font-weight: 450;
+}
+#words button:last-child {
+  border-bottom: 0;
+}
+#words button[aria-current] {
+  color: var(--sun);
+}
+.lens,
+footer {
+  color: #ced8c9;
+  font-size: 1rem;
+}
+.lens {
+  line-height: 1.52;
+  margin-block: 19px 6px;
+}
+footer {
+  flex-wrap: wrap;
+  padding-bottom: 26px;
+}
+footer a:first-child {
+  margin-right: auto;
+}
+footer svg {
+  width: 16px;
+}
+@container (width < 65rem) {
+  header,
+  main,
+  footer,
+  details,
+  .lens {
+    width: min(93%, 50rem);
+  }
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-block: 18px;
+  }
+  header {
+    gap: 11px;
+    padding-block: 13px;
+  }
+  .brand b {
+    display: none;
+  }
+  aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+    align-items: start;
+  }
+  .label,
+  h1 {
+    grid-column: 1/-1;
+  }
+  .compare {
+    margin: 0;
+  }
+  h1 {
+    margin-block: 9px 20px;
+  }
+}
+@container (width < 41rem) {
+  .play {
+    padding: 8px 12px;
+  }
+  .play svg {
+    display: none;
+  }
+  .name {
+    font-size: 1.56rem;
+  }
+  .name:before {
+    display: none;
+  }
+  .brand svg {
+    width: 31px;
+    height: 31px;
+  }
+  header {
+    gap: 6px;
+  }
+  main {
+    margin-top: 8px;
+  }
+  .transport {
+    min-height: 55px;
+    padding-block: 4px;
+    gap: 2px;
+  }
+  .actions {
+    font-size: 0.96rem;
+  }
+  #time {
+    font-size: 0.9rem;
+  }
+  aside {
+    display: block;
+    padding: 18px;
+  }
+  .compare {
+    margin-top: 24px;
+  }
+  #now {
+    margin-top: 10px;
+    min-height: 2.68em;
+  }
+  #pair {
+    gap: 15px;
+  }
+  footer {
+    gap: 3px 18px;
+  }
+}
+@container (width < 29rem) {
+  header {
+    flex-wrap: wrap;
+    padding-block: 8px;
+  }
+  .play {
+    font-size: 0.9rem;
+    padding: 7px 9px;
+  }
+  .name {
+    font-size: 1.37rem;
+  }
+  .transport {
+    justify-content: center;
+  }
+  .actions {
+    font-size: 0.9rem;
+  }
+  .actions a,
+  .actions button {
+    gap: 6px;
+  }
+  #pair {
+    gap: 8px;
+  }
+  .square {
+    width: 37px;
+  }
+}
+@container (width < 23rem) {
+  .actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .play {
+    flex-grow: 1;
+  }
+  header {
+    justify-content: center;
+  }
+}
+@container (width < 18rem) {
+  .choices {
+    grid-template-columns: 1fr;
+  }
+  #pair {
+    flex-wrap: wrap;
+  }
+  #words button,
+  nav button {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .language {
+    margin: 0;
+  }
+  .name {
+    max-width: 100%;
+  }
+  .label {
+    letter-spacing: 0;
+    font-size: 0.75rem;
+  }
+  .label svg {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  a,
+  button {
+    border: 1px solid ButtonText;
+  }
+  [aria-current] {
+    outline: 2px solid currentColor;
+  }
+}
+.screen > button {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(55px, 6vw, 94px);
+  aspect-ratio: 1;
+  border: 0;
+  background: #ffc163;
+  color: #112923;
+  border-radius: 50%;
+  box-shadow: 0 4px 50px #0008;
+}
+.screen > button svg {
+  width: 56%;
+  height: 56%;
+}
+.screen > button:hover {
+  background: var(--light);
+}
+video {
+  cursor: pointer;
+}
+#toggle {
+  border-radius: 50%;
+  background: var(--sun);
+  color: #0d2922;
+}
+#toggle:hover {
+  background: #ffd58e;
+}
+#seek {
+  flex: 1;
+  appearance: none;
+  height: 44px;
+  width: 30%;
+  min-width: 80px;
+  margin: 0 10px;
+  cursor: pointer;
+  touch-action: pan-y;
+  background: linear-gradient(to right, var(--sun) var(--progress), #537368 var(--progress)) center /
+    100% 4px no-repeat;
+}
+#seek::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--sun);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+#seek::-moz-range-thumb {
+  background: var(--sun);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 0;
+}
+.rate {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  gap: 4px;
+  min-width: 60px;
+  height: 44px;
+}
+.rate svg {
+  width: 13px;
+}
+.rate:focus-within {
+  outline: 3px solid #80d3ff;
+  outline-offset: 1px;
+}
+.read {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding-block: 15px;
+  justify-content: space-between;
+}
+#now {
+  margin: 5px 0 0;
+  font-size: clamp(1.05rem, 1.46vw, 1.32rem);
+  line-height: 1.43;
+}
+.actions {
+  flex-shrink: 0;
+  max-width: 48%;
+}
+#pair {
+  flex-wrap: wrap;
+}
+.view {
+  container-type: inline-size;
+}
+.view:fullscreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  background: #071814;
+  overflow-y: auto;
+  padding: 6px 12px;
+}
+.view:fullscreen .screen {
+  width: min(100%, calc((100vh - 157px) * 16 / 9));
+  flex: none;
+}
+.view:fullscreen :is(.read, .transport) {
+  width: min(100%, 76rem);
+}
+@container (width < 34rem) {
+  .read {
+    display: block;
+    padding: 6px 0 0;
+  }
+  .actions {
+    max-width: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+  }
+  #seek {
+    order: -1;
+    width: 100%;
+    flex: none;
+    margin: 0;
+    height: 34px;
+  }
+  .transport {
+    justify-content: space-between;
+  }
+  .rate {
+    min-width: 43px;
+  }
+  .square {
+    width: 37px;
+  }
+  .read #now {
+    font-size: 1.05rem;
+  }
+  #time {
+    font-size: 0.88rem;
+  }
+}
+@container (width < 20rem) {
+  .transport {
+    justify-content: center;
+  }
+  #time {
+    order: 3;
+    margin-inline: 6px;
+  }
+  .rate {
+    min-width: 0;
+    margin-left: auto;
+  }
+  #pair {
+    justify-content: center;
+    gap: 5px;
+  }
+  #now {
+    min-height: 2.6em;
+  }
+  .read {
+    overflow-wrap: anywhere;
+  }
+}
+@media (forced-colors: active) {
+  #seek {
+    appearance: auto;
+    background: none;
+  }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="icons"><defs>
+<symbol id="sprig" viewBox="0 0 48 48">
+    <path fill="currentColor" stroke="none" d="M23 13C23 6 30 2 42 3C38 10 32 14 23 13Z"/>
+    <path d="M22 16Q22 10 17 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/>
+    <circle cx="23" cy="29" r="15" fill="currentColor"/>
+    <path d="M17 20Q12 23 12 30" stroke="#0e2824" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path fill="#0e2824" stroke="none" d="m28 22 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>
+  </symbol>
+<symbol id="triangle" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="loud" viewBox="0 0 24 24"><path d="M12 4 7 9H3v6h4l5 5ZM16 8q4 4 0 8M19 5q6 7 0 14"/></symbol>
+<symbol id="quiet" viewBox="0 0 24 24"><path d="M12 4 7 9H3v6h4l5 5ZM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="wide" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="narrow" viewBox="0 0 24 24"><path d="M3 8h5V3m8 0v5h5m0 8h-5v5m-8 0v-5H3"/></symbol>
+<symbol id="north" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="angle" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="step" viewBox="0 0 24 24"><path d="M5 4v16l11-8Z" stroke="none" fill="currentColor"/><path d="M19 5v14"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+</defs></svg>
+<header>
+ <a class="brand" href="../" aria-label="Realism Lab"><svg><use href="#sprig"/></svg><b>Realism Lab</b></a>
+ <a class="name" id="gameName" href="./">Glasshouse</a>
+ <label class="language"><span id="short"></span><svg><use href="#angle"/></svg><select id="language" aria-label="Language"></select></label>
+ <a class="play" id="play" href="./"><span data-w="play">Play the game</span><svg><use href="#out"/></svg></a>
+</header>
+<main>
+<section class="view" id="viewer">
+ <div class="screen">
+  <video preload="metadata" controls playsinline id="video" width="1280" height="720" poster="../media/glass/approach.jpg" aria-label="Glasshouse">
+   <source src="../media/glass/glasshouse.mp4" type="video/mp4">
+   <source src="../media/glass/glasshouse.webm" type="video/webm">
+   <track kind="captions" srclang="en" label="English" src="text/en.vtt">
+<track kind="captions" srclang="ko" label="한국어" src="text/ko.vtt">
+<track kind="captions" srclang="ja" label="日本語" src="text/ja.vtt">
+<track kind="captions" srclang="zh-Hans" label="简体中文" src="text/zh-Hans.vtt">
+<track kind="captions" srclang="zh-Hant" label="繁體中文" src="text/zh-Hant.vtt">
+<track kind="captions" srclang="es" label="Español" src="text/es.vtt">
+<track kind="captions" srclang="pt-BR" label="Português (Brasil)" src="text/pt-BR.vtt">
+<track kind="captions" srclang="de" label="Deutsch" src="text/de.vtt">
+<track kind="captions" srclang="fr" label="Français" src="text/fr.vtt">
+  </video>
+  <button id="cover" aria-label="Play" hidden><svg><use href="#triangle"/></svg></button>
+ </div>
+ <p role="alert" id="unavailable" data-w="unavailable" hidden></p>
+ <div class="transport">
+  <button type="button" id="toggle" class="square"><svg><use id="face" href="#triangle"/></svg></button>
+  <button id="prev" class="square" aria-label="Back"><svg><use href="#step"/></svg></button>
+  <output id="time" aria-live="off">00:00.00</output>
+  <button id="next" class="square" aria-label="Next"><svg><use href="#step"/></svg></button>
+  <input type="range" min="0" max="779" step="1" id="seek" value="0">
+  <label class="rate"><span id="rate">1×</span><svg><use href="#angle"/></svg>
+   <select id="speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select>
+  </label>
+  <button id="sound" class="square"><svg><use id="volume" href="#loud"/></svg></button>
+  <button id="full" class="square"><svg><use id="corners" href="#wide"/></svg></button>
+ </div>
+ <div class="read">
+  <p id="now" aria-live="off"></p>
+  <div class="actions">
+   <button id="stop" hidden><svg><use href="#pause"/></svg><span data-w="pause"></span></button>
+   <a id="match" href="./#en&mode=timing"><span data-w="pose">Open this pose</span><svg><use href="#north"/></svg></a>
+   <div id="pair" hidden>
+    <a id="first"><span>37</span><svg><use href="#north"/></svg></a>
+    <a id="second"><span>38</span><svg><use href="#north"/></svg></a>
+   </div>
+  </div>
+ </div>
+</section>
+<aside>
+ <div class="label"><svg><use href="#sprig"/></svg><span>GLASSHOUSE</span><i></i>26 s</div>
+ <h1 data-w="title">One tick at the gate</h1>
+ <nav id="chapters" aria-label="Chapters"></nav>
+ <div class="compare">
+  <h2 data-w="heading">Two starts, 1/60 s apart</h2>
+  <div class="choices">
+   <a id="a" href="./#en&mode=timing"><span></span><strong></strong></a>
+   <a id="b" href="./#en&mode=timing&press=-0.6333333333333333"><span></span><strong></strong></a>
+  </div>
+  <p data-w="note"></p>
+ </div>
+</aside>
+</main>
+<details id="list">
+ <summary><span data-w="transcript">Transcript</span><svg><use href="#angle"/></svg></summary>
+ <div id="words"></div>
+</details>
+<p class="lens" data-w="camera"></p>
+<footer><a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/threshold/film/"><span data-w="source">Study and source</span><svg><use href="#north"/></svg></a><a download href="../media/glass/glasshouse.mp4"><span data-w="download">Download</span> MP4</a><a id="vtt" download href="text/en.vtt">VTT</a></footer>
+<script>(()=>{var A={en:{title:"One tick at the gate",watch:"Watch the film",play:"Play the game",chapters:"Chapters",trolley:"The trolley",turn:"The turn",early37:"37 ticks early",line:"At the line",early38:"38 ticks early",through:"Through the gate",pose:"Open this pose",compare:"Compare both",pause:"Pause to inspect",heading:"Two starts, 1/60 s apart",note:"The numbers measure the gap at the center line of the brass trim. Each start reaches its closest point at a different time.",camera:"The film uses a moving lens and slow motion. The demo keeps the time and command with its own camera.",transcript:"Transcript",source:"Study and source",unavailable:"Video unavailable. Read the transcript or open the game.",download:"Download",cues:["[Wheels rattle on tile.]","A crate of oranges rolls forward.","A bent arrow calls for a turn.","[A latch clicks.] Watch the left corner.","The turn starts 37 ticks early. [Tap]","One tick earlier on the right.","[Click] Left, 0.418 mm overlap. Right, 0.917 mm clear.","The turn starts 38 ticks early.","[A click.] The corner clears the gate.","[Wheels fade away.] Glasshouse · Realism Lab"],mute:"Mute",unmute:"Unmute",seek:"Film position",name:"English",short:"EN",language:"Change language",back:"Back 1/30 s",next:"Forward 1/30 s",tick:"{n} ticks",start:"Play",hold:"Pause",full:"Full screen",leave:"Exit full screen",speed:"Speed"},ko:{title:"문턱에서 갈린 한 틱",watch:"영상 보기",play:"직접 운반하기",chapters:"장면 선택",trolley:"수레와 오렌지",turn:"상자 회전",early37:"37틱 먼저",line:"선 위의 모서리",early38:"38틱 먼저",through:"문 통과",pose:"이 자세로 열기",compare:"두 시점 비교",pause:"멈춰서 살펴보기",heading:"시작 시점은 60분의 1초 차이",note:"황동 문턱의 중심선에서 잰 간격이에요. 두 시도에서 모서리가 가장 가까워지는 순간은 서로 달라요.",camera:"영상에는 이동 촬영과 느린 재생을 썼어요. 실험을 열면 같은 시점과 명령을 게임 카메라로 볼 수 있어요.",transcript:"장면 설명과 자막",source:"연구와 소스",unavailable:"영상을 재생할 수 없어요. 장면 설명을 보거나 직접 실험해 보세요.",download:"다운로드",cues:["[타일 위로 덜컹거리는 바퀴]","오렌지 상자가 실려 갑니다.","꺾인 화살표는 회전하라는 신호입니다.","[딸깍] 왼쪽 모서리를 보세요.","37틱 먼저 돌린 장면입니다. [탁]","오른쪽은 한 틱 더 일찍 돕니다.","[딸깍] 왼쪽은 0.418mm 겹치고 오른쪽은 0.917mm 여유가 있습니다.","이번에는 38틱 전에 돕니다.","[딸깍] 모서리가 문을 통과합니다.","[바퀴 소리가 멀어진다] Glasshouse · Realism Lab"],mute:"소리 끄기",unmute:"소리 켜기",seek:"영상 위치",name:"한국어",short:"KO",language:"언어 변경",back:"1/30초 뒤로",next:"1/30초 앞으로",tick:"{n}틱",start:"재생",hold:"일시 정지",full:"전체 화면",leave:"전체 화면 종료",speed:"재생 속도"},ja:{title:"門を抜ける1ステップの差",watch:"映像を見る",play:"実際に運ぶ",chapters:"チャプター",trolley:"台車とオレンジ",turn:"箱を回す",early37:"37ステップ前",line:"基準線での差",early38:"38ステップ前",through:"門を通過",pose:"この姿勢を開く",compare:"両方を比べる",pause:"止めて調べる",heading:"開始時刻の差は60分の1秒",note:"真鍮の縁の中心線で測ったすき間です。角が最も近づく時刻はそれぞれ異なります。",camera:"映像は移動撮影とスロー再生を使っています。実験では同じ時刻と操作をゲームのカメラで確認できます。",transcript:"字幕と場面の説明",source:"研究とソース",unavailable:"映像を再生できません。字幕を読むか、実験を開いてください。",download:"ダウンロード",cues:["［タイルの上で車輪が鳴る］","オレンジの箱を載せた台車。","曲がった矢印は回転の合図。","［カチッ］左の角に注目。","中心が線を越す37ステップ前に回転。［コツン］","右の図は1ステップ早く回転を開始。","［カチッ］中心線で左は0.418 mm重なり、右は0.917 mmの余裕。","38ステップ前に回転を開始。","［カチッ］角が門に触れずに通過。","［車輪の音が遠ざかる］Glasshouse · Realism Lab"],mute:"消音",unmute:"消音を解除",seek:"映像の位置",name:"日本語",short:"JA",language:"言語を切り替える",back:"1/30秒戻る",next:"1/30秒進む",tick:"{n}ステップ",start:"再生",hold:"一時停止",full:"全画面",leave:"全画面を終了",speed:"再生速度"},"zh-Hans":{title:"过门只差一步",watch:"观看短片",play:"亲自运送",chapters:"章节",trolley:"小车与橙子",turn:"转动木箱",early37:"提前 37 步",line:"看中心线",early38:"提前 38 步",through:"穿过门口",pose:"查看此刻的姿态",compare:"对比两次转动",pause:"暂停查看",heading:"起转时间相差 1/60 秒",note:"间隙是在黄铜门框的中心线上测得的。两次转动中，箱角最接近门框的时刻并不相同。",camera:"短片使用移动镜头和慢动作。打开实验，用游戏镜头查看同一时刻和操作。",transcript:"字幕和画面说明",source:"研究与源码",unavailable:"无法播放短片。请阅读字幕或打开游戏。",download:"下载",cues:["［车轮碾过地砖的声响］","小车载着一箱橙子前进。","弯箭头提示转动木箱。","［咔哒］请看左边的箱角。","回放。提前 37 步开始转动。［轻响］","右边的转动早了一步。","［咔哒］在中心线上，左边重叠 0.418 毫米，右边还剩 0.917 毫米。","这次提前 38 步转动。","［咔哒］箱角顺利通过。","［车轮声渐远］Glasshouse · Realism Lab"],mute:"静音",unmute:"取消静音",seek:"播放进度",name:"简体中文",short:"简中",language:"切换语言",back:"后退 1/30 秒",next:"前进 1/30 秒",tick:"{n} 步",start:"播放",hold:"暂停",full:"全屏",leave:"退出全屏",speed:"播放速度"},"zh-Hant":{title:"通過門口的一步之差",watch:"觀看短片",play:"親自運送",chapters:"章節",trolley:"推車與柳橙",turn:"旋轉木箱",early37:"提前 37 步",line:"查看中心線",early38:"提前 38 步",through:"通過門口",pose:"查看此刻的姿態",compare:"比較兩次旋轉",pause:"暫停查看",heading:"開始旋轉的時間相差 1/60 秒",note:"間隙是在黃銅門框的中心線上量得的。兩次旋轉中，箱角最靠近門框的時刻並不相同。",camera:"短片使用移動鏡頭與慢動作。開啟實驗就能以遊戲鏡頭查看同一時刻和操作。",transcript:"字幕與畫面說明",source:"研究與原始碼",unavailable:"無法播放短片。請閱讀字幕或開啟遊戲。",download:"下載",cues:["［車輪滾過地磚的聲響］","推車載著一箱柳橙前進。","彎箭頭提示要旋轉木箱。","［喀噠］請看左邊的箱角。","重播。提前 37 步開始旋轉。［輕響］","右邊提早一步開始旋轉。","［喀噠］在中心線上，左邊重疊 0.418 毫米，右邊還剩 0.917 毫米。","這次提前 38 步旋轉。","［喀噠］箱角順利通過。","［車輪聲漸遠］Glasshouse · Realism Lab"],mute:"靜音",unmute:"取消靜音",seek:"影片進度",name:"繁體中文",short:"繁中",language:"切換語言",back:"倒退 1/30 秒",next:"前進 1/30 秒",tick:"{n} 步",start:"播放",hold:"暫停",full:"全螢幕",leave:"結束全螢幕",speed:"播放速度"},es:{title:"Un paso de diferencia",watch:"Ver el corto",play:"Llevar la caja",chapters:"Escenas",trolley:"El carro",turn:"El giro",early37:"37 pasos antes",line:"En la línea",early38:"38 pasos antes",through:"Al otro lado",pose:"Ver esta posición",compare:"Comparar ambos",pause:"Pausar y observar",heading:"Los giros empiezan con 1/60 s de diferencia",note:"La distancia se mide en la línea central del borde de latón. La esquina llega al punto más cercano en momentos distintos.",camera:"El corto cambia de cámara y usa cámara lenta. La prueba conserva el instante y la orden con la cámara del juego.",transcript:"Transcripción",source:"Estudio y código",unavailable:"No se puede reproducir el corto. Lee la transcripción o abre el juego.",download:"Descargar",cues:["[Las ruedas traquetean.]","Avanza una caja de naranjas.","La flecha indica un giro.","[Clic del pestillo] Mira la esquina izquierda.","Repetición. Gira 37 pasos antes. [Golpe]","A la derecha, un paso antes.","[Clic] A la izquierda se solapan 0,418 mm. A la derecha sobran 0,917 mm.","El giro empieza 38 pasos antes.","[Clic] La esquina pasa sin rozar.","[Se aleja el carro.] Glasshouse · Realism Lab"],mute:"Silenciar",unmute:"Activar sonido",seek:"Posición del vídeo",name:"Español",short:"ES",language:"Cambiar idioma",back:"1/30 s atrás",next:"1/30 s adelante",tick:"{n} pasos",start:"Reproducir",hold:"Pausar",full:"Pantalla completa",leave:"Salir de pantalla completa",speed:"Velocidad"},"pt-BR":{title:"Um passo de diferença",watch:"Ver o filme",play:"Levar a caixa",chapters:"Cenas",trolley:"O carrinho",turn:"O giro",early37:"37 passos antes",line:"Na linha",early38:"38 passos antes",through:"Do outro lado",pose:"Abrir nesta posição",compare:"Comparar os dois",pause:"Pausar e observar",heading:"Os giros começam com 1/60 s de diferença",note:"A distância é medida na linha central da borda de latão. O canto da caixa atinge o ponto mais próximo em momentos diferentes.",camera:"O filme usa câmera lenta e muda de ângulo. O teste mantém o instante e o comando com a câmera do jogo.",transcript:"Transcrição",source:"Estudo e código",unavailable:"O vídeo não está disponível. Leia a transcrição ou abra o jogo.",download:"Baixar",cues:["[Rodas no piso de ladrilhos]","Uma caixa de laranjas avança.","A seta dobrada pede um giro.","[Clique da trava] Veja o canto esquerdo.","Repetição. Giro 37 passos antes. [Toque]","À direita, um passo antes.","[Clique] À esquerda, 0,418 mm de sobreposição. À direita, 0,917 mm de folga.","O giro começa 38 passos antes.","[Clique] O canto passa sem raspar.","[Rodas ao longe] Glasshouse · Realism Lab"],mute:"Silenciar",unmute:"Ativar som",seek:"Posição do vídeo",name:"Português (Brasil)",short:"PT",language:"Mudar idioma",back:"Voltar 1/30 s",next:"Avançar 1/30 s",tick:"{n} passos",start:"Reproduzir",hold:"Pausar",full:"Tela cheia",leave:"Sair da tela cheia",speed:"Velocidade"},de:{title:"Ein Tick am Tor",watch:"Film ansehen",play:"Kiste liefern",chapters:"Kapitel",trolley:"Der Wagen",turn:"Die Drehung",early37:"37 Ticks vorher",line:"An der Linie",early38:"38 Ticks vorher",through:"Durch das Tor",pose:"Diese Position öffnen",compare:"Beide vergleichen",pause:"Anhalten und prüfen",heading:"Die Drehungen beginnen um 1/60 s versetzt",note:"Wir messen an der Mittellinie der Messingkante. Die Ecke kommt der Kante bei jeder Fahrt zu einem anderen Zeitpunkt am nächsten.",camera:"Der Film wechselt die Kamera und nutzt Zeitlupe. Die Demo zeigt denselben Zeitpunkt und Befehl mit der Spielkamera.",transcript:"Transkript",source:"Studie und Quellcode",unavailable:"Der Film ist nicht verfügbar. Lies das Transkript oder öffne das Spiel.",download:"Herunterladen",cues:["[Räder rattern auf Fliesen.]","Eine Kiste Orangen rollt heran.","Der gebogene Pfeil verlangt eine Drehung.","[Die Raste klickt.] Achte auf die linke Ecke.","Wiederholung. 37 Ticks vorher drehen. [Klopfen]","Rechts einen Tick früher.","[Klick] Links 0,418 mm Überlappung. Rechts 0,917 mm Spielraum.","Die Drehung beginnt 38 Ticks vorher.","[Klick] Die Ecke kommt vorbei.","[Die Räder verklingen.] Glasshouse · Realism Lab"],mute:"Stummschalten",unmute:"Ton einschalten",seek:"Position im Film",name:"Deutsch",short:"DE",language:"Sprache wechseln",back:"1/30 s zurück",next:"1/30 s vor",tick:"{n} Ticks",start:"Abspielen",hold:"Pause",full:"Vollbild",leave:"Vollbild verlassen",speed:"Tempo"},fr:{title:"Un pas au seuil",watch:"Voir le film",play:"Livrer la caisse",chapters:"Chapitres",trolley:"Le chariot",turn:"La rotation",early37:"37 pas avant",line:"Sur la ligne",early38:"38 pas avant",through:"Le passage",pose:"Voir cette position",compare:"Comparer les deux",pause:"Arrêter pour examiner",heading:"Les rotations commencent à 1/60 s d’écart",note:"La mesure se fait sur la ligne médiane du bord en laiton. Le coin atteint son point le plus proche à un instant différent à chaque essai.",camera:"Le film change de point de vue et passe au ralenti. La démo reprend le même instant et la même commande avec la caméra du jeu.",transcript:"Transcription",source:"Étude et code",unavailable:"Le film est indisponible. Consultez la transcription ou ouvrez le jeu.",download:"Télécharger",cues:["[Roues sur le carrelage]","Une caisse d’oranges avance.","La flèche coudée indique une rotation.","[Déclic] Observez le coin gauche.","Reprise. Rotation 37 pas avant la ligne. [Toc]","À droite, un pas plus tôt.","[Clic] À gauche, 0,418 mm de trop. À droite, 0,917 mm de marge.","La rotation commence 38 pas avant.","[Déclic] Le coin passe sans frotter.","[Les roues s’éloignent.] Glasshouse · Realism Lab"],mute:"Couper le son",unmute:"Activer le son",seek:"Position dans le film",name:"Français",short:"FR",language:"Changer de langue",back:"Reculer de 1/30 s",next:"Avancer de 1/30 s",tick:"{n} pas",start:"Lire",hold:"Pause",full:"Plein écran",leave:"Quitter le plein écran",speed:"Vitesse"}};var S=Math.PI/3,$=Math.atan2(.2,.6),M=Math.hypot(.6,.2),Q=$/S;var ue=Math.sqrt(M**2-.62**2),de=Math.acos(.62/M),qe=-Q-ue-de/S,Oe=-Q+ue+de/S,Z=2e-14,Y=(e,t,a)=>Math.min(a,Math.max(t,e)),Te=(e,t)=>t===null?0:S*Y(e-t,0,1),ce=e=>e===0?0:e<0?-1:1;function Le(e,t){let a=Te(e,t),o=Math.cos(a),l=Math.sin(a);if(Math.abs(e)>.6*l+.2*o+Z)return null;let r=(-.6-e*l)/o,c=(.6-e*l)/o;return l>0&&(r=Math.max(r,(e*o-.2)/l),c=Math.min(c,(e*o+.2)/l)),{l:r,r:c,gap:.62-Math.max(-r,c)}}function N(e){if(e===null)return{at:0,gap:.62-.6,hit:!1,side:0};let t=-e-Q,a=-ce(t),o=t>=0?S-$:$,l=0,r=M*Math.sin(o);t===0&&(r=0);for(let G=0;G<60;G++){let L=(l+r)/2;L+Math.asin(L/M)/S<Math.abs(t)?l=L:r=L}let c=(l+r)/2,p=a*c,i=.62-Math.sqrt((M-c)*(M+c)),{l:f,r:x}=Le(p,e),H=Math.abs(f+x)<=Z?0:ce(f+x);return{at:p,gap:i,hit:i<=Z,side:H}}var b=30,y=26*b,j=[37,38].map(e=>({ticks:e,press:-e/60,...N(-e/60)})),J=[0,60,126,207,276,372,510,594,672,780],Me=["tread","load","order","edge","overhead","comparison","again","through","arrival"],pe=(e,t,a)=>e+(t-e)*a,Se=e=>e*e*(3-2*e);function me(e){let t=J.findIndex(i=>i>e)-1;if(t<0)throw RangeError(e);let a=J[t],o=J[t+1],l=(e-a)/(o-a),r=(i,f)=>pe(i,f,l),c={i:t,lo:a,hi:o,name:Me[t],u:l,frame:e,press:j[+(t>=6)].press};function p(i,f,x,H,G,L=.42,Ae){return{...c,t:i,eye:f,aim:x,fov:H,radius:G,shutter:L,focus:Ae}}switch(t){case 0:{let i=r(-2.5,-1.95);return p(i,[r(1.133,1.027),r(.146,.195),-i+r(.381,.81)],[.315,r(.172,.215),-i+.189],56,.0043,.56)}case 1:{let i=r(-1.95,-1.46);return p(i,[r(-.72,-.41),r(1.33,1.26),-i+r(.54,.685)],[r(-.184,-.024),1.038,-i+.012],47,.006,.44)}case 2:{let i=r(-1.46,-.38);return p(i,[r(.245,.034),r(1.59,1.5),-i+r(2.58,2.33)],[0,r(.745,.678),-i-.02],r(69,64),.003)}case 3:{let i=r(-.38,-.134);return p(i,[r(-.28,-.39),r(1.48,1.534),r(.407,.25)],[r(-.515,-.56),1.024,r(.095,.016)],47,.0031)}case 4:return{...c,t:pe(-.91,j[0].at,Se(Math.min(1,l*1.32)))};case 5:return c;case 6:return{...c,t:r(-.92,.138)};case 7:{let i=r(.138,1.38);return p(i,[r(-.156,.02),r(1.25,1.503),-i+r(1.861,2.36)],[0,r(.606,.653),-i],r(72,63),.0029)}case 8:{let i=r(1.38,3);return p(i,[r(.06,.631),r(1.56,2.211),-i+r(2.231,2.546)],[r(-.02,-.926),r(.652,.758),-i-.18],r(76,74),.003)}}}var Ie=16/9,Ke=4/3;var Ce=["tip","wall","crop"];var fe=[[!0,-1],[!1,1],[!0,1],[!0,-1],[!1,-1],[!1,1],[!0,1],[!1,-1]];function X(e=0){let[t,a]=fe[e%fe.length];return{mode:"run",view:"ride",t:-2.5,playing:!1,speed:1,phase:"ready",press:null,turn:t,side:a,strict:!1,repeat:!0,index:e,offset:0,lens:48,near:.25,narrow:!1,trial:"tip",variant:0}}function R(e=37,t="plan"){let a=-e/60;return{...X(),mode:"timing",t:N(a).at,view:t,press:a,phase:"replay",speed:.25}}function De(e="tip",t=0){let a={...X(),mode:"sight",view:"lens",trial:e,variant:t,repeat:!1,press:null,phase:"replay",speed:.25};return e==="wall"?{...a,t:2.3,side:1,offset:.55,near:t?.45:.1}:e==="crop"?{...a,t:-.65,side:-1,offset:.55,near:.25,narrow:!!t}:{...a,t:-.78,side:t?1:-1,offset:t?-.35:.35}}function ge(e,t){let a=new URLSearchParams,o=e.mode==="run"?X(e.index):e.mode==="timing"?R():De(e.trial,e.variant);e.mode!=="run"&&a.set("mode",e.mode),e.mode==="run"&&e.index&&a.set("order",e.index+1),e.mode==="sight"&&(e.trial!==Ce[0]&&a.set("test",e.trial),e.variant&&a.set("b","1"));for(let r of["view","speed","offset","lens","near","side","repeat","strict","narrow","turn"])e[r]!==o[r]&&a.set(r,typeof e[r]=="boolean"?Number(e[r]):e[r]);e.mode==="run"&&e.phase!=="ready"&&a.set("watch",e.phase==="replay"?"1":"preview"),e.press!==o.press&&a.set("press",e.press===null?"none":e.press),e.t!==o.t&&a.set("t",e.t);let l=a.toString();return"#"+t+(l?"&"+l:"")}var be=["trolley","turn","early37","line","early38","through"],ee=[0,126,276,372,510,594],B=[0,60,126,189,276,372,420,510,594,672,780],V=(e,t)=>e.findLastIndex(a=>t>=a);function C(e,t=!1){let a=t?Math.round(e*b):Math.floor(e*b);return Math.min(y-1,Math.max(0,Number.isFinite(a)?a:0))}var z=e=>"00:"+String(Math.floor(e/b)).padStart(2,"0")+"."+String(Math.round(e%b*100/b)).padStart(2,"0"),te=e=>(e+.48)/b;function ve(e){let t=me(e+.5);if(t.i===5){let o=Math.min(t.u/.348,1),l=.003*(1-o*o*(3-2*o));return j.map(r=>({...R(r.ticks),t:r.at-l}))}return[{...R(t.i>5?38:37,t.eye?"ride":"plan"),t:t.t}]}function D(e,t){return"./"+ge(e,t)}function ae(e,t){let[a,o]=e.replace(/^#/,"").split("/");return{tag:Object.hasOwn(t,a)?a:"en",frame:/^\d{1,3}$/.test(o)&&Number(o)<y?Number(o):0}}var T=A,s=e=>document.getElementById(e),n=s("video"),O=s("language"),{tag:d,frame:m}=ae(location.hash,T),u=null,se=!1,E,oe="",h=!1,ye=s("viewer"),P=s("seek"),ne=s("speed"),v=!m&&!/^#[\w-]+\/0$/.test(location.hash),I=0;n.controls=!1;var k=(e,t)=>{let a=s(e);a.title!==t&&(a.title=t,a.setAttribute("aria-label",t))},re=(e,t)=>{let a=s(e);a.getAttribute("href")!==t&&a.setAttribute("href",t)};function K(){let e=T[d],t=!n.paused&&!n.ended;k("toggle",t?e.hold:e.start),k("cover",e.watch),k("sound",n.muted?e.unmute:e.mute),k("full",document.fullscreenElement?e.leave:e.full),k("prev",e.back),k("next",e.next),k("seek",e.seek),k("speed",e.speed),re("face",t?"#pause":"#triangle"),re("volume",n.muted?"#quiet":"#loud"),re("corners",document.fullscreenElement?"#narrow":"#wide"),s("cover").hidden=!v||h,s("toggle").disabled=h,s("sound").disabled=h,s("speed").disabled=h,s("full").hidden=!document.fullscreenEnabled&&!n.webkitEnterFullscreen}async function W(){if(h)return;if(!n.paused){n.pause();return}let e=++I;n.readyState||U();try{(n.ended||m===y-1)&&(n.currentTime=0),await n.play()}catch(t){e===I&&t.name!=="AbortError"&&(n.error?F():n.controls=!0)}}n.addEventListener("volumechange",K);document.addEventListener("fullscreenchange",K);s("toggle").onclick=W;s("cover").onclick=()=>{s("toggle").focus({preventScroll:!0}),W()};s("sound").onclick=()=>{n.muted=!n.muted,K()};s("full").onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():document.fullscreenEnabled?await ye.requestFullscreen():n.webkitEnterFullscreen&&n.webkitEnterFullscreen()}catch{ye.scrollIntoView({block:"start"})}};n.addEventListener("click",()=>{n.controls||W()});P.oninput=()=>w(P.valueAsNumber);ne.onchange=()=>{n.playbackRate=+ne.value,s("rate").textContent=ne.selectedOptions[0].textContent};window.addEventListener("keydown",e=>{e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.target!==document.body||(e.key===" "||e.key.toLowerCase()==="k"?(e.preventDefault(),e.repeat||W()):(e.key==="ArrowLeft"||e.key==="ArrowRight")&&(e.preventDefault(),w(m+(e.key==="ArrowLeft"?-1:1))))});var xe=(e,t,a)=>{let o=s(e),l=t.map((r,c)=>{let p=document.createElement("button"),i=document.createElement("time"),f=document.createElement("span"),x=a[c];return i.textContent=z(x).slice(0,7),i.dateTime="PT"+x/b+"S",f.textContent=r,p.append(i,f),p.onclick=()=>{w(x),n.getBoundingClientRect().bottom<64&&n.scrollIntoView({block:"start"})},p});o.replaceChildren(...l)};function ke(e,t){Array.from(s(e).children).forEach((a,o)=>{o===t?a.setAttribute("aria-current","time"):a.removeAttribute("aria-current")})}function g(e=m,t=!1){let a=!n.paused&&!n.ended,o=V(B,e),l=t||V(B,m)!==o;if(m=e,l&&(ke("chapters",V(ee,e)),ke("words",o),s("now").textContent=T[d].cues[o]),v&&t&&(s("now").textContent=T[d].watch+" · 26 s"),s("time").value=z(e),P.value=e,P.style.setProperty("--progress",e/(y-1)*100+"%"),P.setAttribute("aria-valuetext",z(e)),K(),s("prev").disabled=e===0,s("next").disabled=e===y-1,a)s("pair").hidden=!0,s("match").hidden=!0;else{let[r,c]=ve(e);c?(s("first").href=D(r,d),s("second").href=D(c,d)):s("match").href=D(r,d),s("pair").hidden=!c,s("match").hidden=!!c||v,u===null&&_()}s("stop").hidden=!a}function _(){let e="#"+d+(v?"":"/"+m);if(e!==location.hash&&e!==oe)try{history.replaceState(null,"",e)}catch{return}oe=e}function ie(){let e=T[d];document.documentElement.lang=d,document.title=e.title+" · Glasshouse";for(let a of document.querySelectorAll("[data-w]"))a.textContent=e[a.dataset.w];s("short").textContent=e.short,O.value=d,O.setAttribute("aria-label",e.language),s("play").href=s("gameName").href="./#"+d,n.setAttribute("aria-label",e.title),s("vtt").href="text/"+d+".vtt",s("chapters").setAttribute("aria-label",e.chapters),xe("chapters",be.map(a=>e[a]),ee),xe("words",e.cues,B);for(let[a,o,l]of[["a",37,"first"],["b",38,"second"]]){let r=s(a),c=R(o);r.href=D(c,d);let p=o===37?-.418:.917,i=p<0?"−":"+",f=e.tick.replace("{n}",String(o));r.querySelector("span").textContent=f+" ↗",r.querySelector("strong").textContent=i+Math.abs(p).toLocaleString(d,{minimumFractionDigits:3,maximumFractionDigits:3})+" mm",s(l).querySelector("span").textContent=f}let t=Array.from(n.textTracks);if(t.some(a=>a.mode==="showing"))for(let a of t)a.mode=a.language===d?"showing":"disabled";g(m,!0)}function w(e){I++,n.pause();let t=v;v=!1,E=void 0,se=!0,u=Math.max(0,Math.min(y-1,e)),g(u,t),h?(u=null,_()):n.readyState>=1?n.currentTime=te(u):(n.preload="auto",U())}function le(){if(n.seeking||h)return;let e=C(n.currentTime),t=Math.abs(u-e)<=1;if(u!==null&&!t&&se&&n.paused){se=!1,E=void 0,n.currentTime=te(u);return}let a=Number.isInteger(E)&&Math.abs(E-e)<=1?E:e,o=u!==null&&t?u:a;u=null,g(o)}n.addEventListener("play",()=>{v&&(v=!1,g(0,!0)),u=null,E=void 0,g(C(n.currentTime))});n.addEventListener("pause",()=>{h||(g(),!n.seeking&&u===null&&le())});n.addEventListener("seeked",le);n.addEventListener("timeupdate",()=>{!n.paused&&!n.seeking&&!n.requestVideoFrameCallback&&g(C(n.currentTime))});n.addEventListener("ended",()=>{u=null,g(y-1)});if(n.requestVideoFrameCallback){let e=(t,a)=>{let o=C(a.mediaTime,!0);n.seeking||(E=o,n.paused||g(o)),n.requestVideoFrameCallback(e)};n.requestVideoFrameCallback(e)}var q;function U(){q||h||(q=setTimeout(()=>{q=void 0,n.readyState||F()},12e3))}function F(){h||(h=!0,I++,n.pause(),v=!1,s("unavailable").hidden=!1,s("list").open=!0,u=null,g(m,!0))}for(let[e,t]of Object.entries(T)){let a=new Option(t.name,e);a.lang=e,O.add(a)}O.onchange=()=>{n.pause(),d=O.value,ie(),_()};s("prev").onclick=()=>w(m-1);s("next").onclick=()=>w(m+1);s("stop").onclick=()=>{n.pause(),n.seeking?g():le(),(s("match").hidden?s("first"):s("match")).focus({preventScroll:!0})};window.addEventListener("hashchange",()=>{let e=ae(location.hash,T);oe="",n.pause(),d=e.tag,m=e.frame,ie(),w(m)});window.addEventListener("pagehide",()=>{n.pause(),_()});document.addEventListener("visibilitychange",()=>{document.hidden&&n.pause()});n.addEventListener("error",F);function we(){(n.error||n.networkState===n.NETWORK_NO_SOURCE)&&F()}for(let e of n.querySelectorAll("source"))e.addEventListener("error",()=>{U(),setTimeout(we,0)});window.addEventListener("load",we);n.addEventListener("loadedmetadata",()=>{clearTimeout(q),q=void 0,h&&(h=!1,s("unavailable").hidden=!0,u=m),u!==null&&w(u)});ie();v||w(m);n.error&&F();!n.readyState&&n.currentSrc.endsWith(".webm")&&U();document.body.dataset.ready="1";})();
+</script>
+</body>
+</html>
