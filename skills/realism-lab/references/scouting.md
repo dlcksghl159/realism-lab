@@ -47,6 +47,12 @@ Try the [berry row](../scripts/rowan.html). Start with the least paint that dist
 
 Keep the old choice and check it at each step. Record the first condition under which it loses and the cost of the replacement. Borrow a constraint from another field, test it in the game's own task and state which decision it changed. This does not establish that reading a particular source was necessary.
 
+### When there is no bug report yet
+
+Ask people who make, illuminate and animate the same kind of object what they must preserve. Rank ideas separately. Revisit one low-ranked idea **before** merging the lists. The fourth suggestion in a [stage review](https://github.com/dlcksghl159/realism-lab/tree/main/studies/origins/) concerned light leaking through gauze. It made a useful pair with a maker's first suggestion about folding paper. In the same shot you can check the length of a painted strip even in darkness, then check illumination while the paper stays still.
+
+Try the winning pair without each source family. Keep a single idea that changes the choice under another brief. Follow references back to their source. Two video descriptions and a lecture can point to the same two talks. Count the underlying examples once and record any different test each explanation adds.
+
 ## Decide whether a lead earns a test
 
 - **Find an existing exercise.** Search by the symptom and mechanism independently. Would it change the same decision for the same player, device and moment? If so, reuse it. A new language, title, engine or citation alone need not mean a new experiment.
