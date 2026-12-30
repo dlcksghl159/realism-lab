@@ -5,6 +5,7 @@ import csv
 from hashlib import sha256
 from pathlib import Path
 import subprocess
+import sys
 
 DIR = Path(__file__).resolve().parent
 GROUPS = ('symptom', 'transfer', 'preserve')
@@ -130,9 +131,11 @@ def main():
     args = p.parse_args()
     tasks = recorded()
     extra(tasks)
+    subprocess.run([sys.executable, '-B', '-S', 'extra/verify.py'], cwd=DIR, check=True)
     if args.run:
         subprocess.run(['node', 'evaluate.mjs', '--solutions'], cwd=DIR, check=True)
         subprocess.run(['node', 'extra/replay.mjs'], cwd=DIR, check=True)
+        subprocess.run(['node', 'extra/contact.mjs'], cwd=DIR, check=True)
     rows = summarize(grade(tasks))
     path = DIR / 'pairs.tsv'
     if args.write:

@@ -18,4 +18,4 @@ All 18 checks rejected their corresponding original starter. The nine reference 
 
 From the root run `node studies/repairs/extra/replay.mjs` with Node 22. The script runs each pair of checks twice on fresh instances and compares both with the same table. A 1 means every observation in the named composite check passed.
 
-No submission failed this extension. After inspecting the four A3 programs we designed [a different boundary probe](contact-plan.md). Its selection is unblinded.
+No submission failed this extension. After inspecting the four A3 programs we designed [a different boundary probe](contact-plan.md). Its selection is unblinded. [What changed at the third flower?](contact.md)
