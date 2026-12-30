@@ -66,6 +66,8 @@ These five received only partial or off-target suggestions under the new reading
 | Q25 · One-way camera | Give equal left and right pulses to one binding. Repeat with the known working pair. | Release stops the turn. |
 | Q26 · Backward run | Check the direction of the first drawing after a mid-stride reversal. | Keep the stride and any deliberate backpedal. |
 
+**Follow-up experiments.** [Place the thumb on both sides](../touch-start/) for Q05 and Q25. [Hold against the wall](../wall-cue/) for Q14 and compare what the camera and a listener can tell. We kept these later tests outside the frozen catalogue and both rounds of voting.
+
 ## Reproduce
 
 From the repository root, use Python 3.10 or later for the independent table checks. They read only the published files. Node 22 also recreates the lists and both pools from the recorded editions.

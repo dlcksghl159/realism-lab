@@ -13,6 +13,12 @@ Pick a decision that depends on the result. A parry can create a counter, a land
 
 If you need more weight, compare a larger anticipation, a sharper change of speed, recoil, a short pause in the actors' motion and a better matched sound **one at a time**. Then check promising pairs. Keep a no-shake, no-flash path. A screen effect that hides the opponent's next move costs the player information. Check camera comfort with players. A correct trace cannot measure comfort or satisfaction.
 
+## Two pushes, one wall
+
+For a bump that marks an obstacle, hold into a wall, release for one update and try again from the same position. Compare the keyboard and stick. Include a refused step that the collision solver never sees. Keep a sustained hold separate from a second attempt. Check whether the game should signal a slide, a full stop or both.
+
+A conveyor can cancel a push with no obstacle. A pending menu input can leave the body still. Try both before inferring a wall from zero displacement. The [paired replay](https://github.com/dlcksghl159/realism-lab/tree/main/studies/wall-cue/) checks event timing. Listen in the scene for masking and whether a deliberate retry remains audible.
+
 ## A result and the next objective
 
 In a collection, quest or combo, a successful action can change the active target before its feedback disappears. Ask what the new instruction refers to. Try this sequence.

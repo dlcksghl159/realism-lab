@@ -182,6 +182,12 @@ A useful test for a dash or lunge is to compare three passes. Hold the pivot sti
 
 Use a few groups. The script checks pairs of group constraints. A solution covers the supplied points or spheres at one instant. It cannot guarantee visibility through a wall, avoid self-occlusion, or measure comfort.
 
+## The wall shakes while the body rests
+
+Follow a mark on a flat wall while pressing into it. Compare attempted position, solver result, each camera write and the pose actually drawn. Sample twice in a simulation step and vary display phase. In [one 60 Hz replay](https://github.com/dlcksghl159/realism-lab/tree/main/studies/wall-cue/), a 60 Hz view looked steady while a 120 Hz view saw four pixels of motion each way. Following the settled pose kept the mark still. Check retreat immediately too.
+
+Keep any useful contact cue. A keyboard step can fail before a move reaches the solver. Pair the refusal with the attempted movement. [Test a second knock](feedback.md#two-pushes-one-wall).
+
 ## Follow a target between samples
 
 If a stationary step matches at two frame rates but a running actor does not, inspect which point the filter chased for the whole interval. In a fixed basis, follow the segment joining two **resolved** poses `a` and `b`. For each axis subtract any constant framing offset first. For a positive half-life `H` and duration `dt` in seconds, the first-order filter `c′ = ln(2) (target − c) / H` gives

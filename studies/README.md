@@ -4,6 +4,9 @@ Pick the closest failure to reproduce. The [skill](../skills/realism-lab/SKILL.m
 
 | Question | Evidence | Try to disprove it |
 | --- | --- | --- |
+| [What ended the hold?](key-up/) | [One start, two heights](key-up/arc.svg) · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. |
+| [Why does the stick turn one way?](touch-start/) | [Two camera drags](touch-start/controls.svg) · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. |
+| [Why does a wall shake?](wall-cue/) | [A steady mark and two knocks](wall-cue/wall.svg) · 7,776 short inputs | Change the draw phase. Make the keyboard refuse a step before the solver sees it. |
 | [Where did the useful test go?](find-it/) | [First three suggestions](find-it/suggestions.svg) for 18 first-hand reports in nine languages | Give a second searcher the working case. Which tests would still miss the reported failure? |
 | [Which turn would you study first?](forks/) | [1,998 navigation observations](forks/choices.svg) · [Try your logs](../skills/realism-lab/references/visits.md) | Give a landmark two approaches. Count affected IDs. Check which rankings can change in the gaps. |
 | [Would you watch the right moment?](next-report/) | [39 play sessions](next-report/picks.svg), nine proposals and three simple baselines | Keep the score fixed. Take the last tied interval instead of the first. Separate reported confusion from frustration. |

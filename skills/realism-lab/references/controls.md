@@ -56,6 +56,12 @@ This table has one control per action and requires unique strings. An invalid sa
 | Unity Input System | Choose the binding within its control scheme. Save and restore [binding overrides](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/ActionBindings.html). Test each composite part and the [UI input module](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/UISupport.html). |
 | Unreal | Check active [mapping contexts and modifiers](https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine). Where available, inspect [MapPlayerKey and its failure reasons](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UEnhancedInputUserSettings) per local player. Check what [CommonUI](https://dev.epicgames.com/documentation/en-us/unreal-engine/input-fundamentals-for-commonui-in-unreal-engine) restores when the menu closes. |
 
+### A second press disappears
+
+Hold keypad 7. Press the separate Home key and release it. Finish the original hold, then tap 7 again. Repeat with keypad 0 and Insert. For a physical binding, compare position codes on **both edges** with the names, repeat flags and time the action is held. A changed name can strand the first press. Accepting either name on release can let the other key end it.
+
+Check an effect with duration. In [a synthetic jump](https://github.com/dlcksghl159/realism-lab/tree/main/studies/key-up/#what-happens-on-screen), both rules accept one jump and end idle. A tap of Home cuts **52.5 cm** off one arc. Logging just the starts or the final state hides it. For an ambiguous release, write down what the next tick actually knows. A later event can explain a wrong decision too late to prevent it. Check blur and return with a key already down and with a fresh press. Keep text editing and symbol-based bindings on their intended paths.
+
 ### A visible remap with no effect
 
 Rebind Launch from K to C on the pier. Enter the boat. Steer and keep that direction pressed while trying **C first, then K**. Check the shot count and binding source after each key. Leave the boat and test steering again. Even with a broken remap the correct total can appear. In [Beacon Run](https://dlcksghl159.github.io/realism-lab/arcade-keys/), both routes finish with the same flare. [The history](https://github.com/dlcksghl159/realism-lab/tree/main/studies/arcade-keys/) shows which key fired it.

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 864 360" role="img" aria-labelledby="title description">
+  <title id="title">Two pushes against a wall over eight updates</title>
+  <desc id="description">In a stick replay the attempted position moves a wall mark four pixels left and back on every push. The mark stays fixed when the camera follows settled positions. Separate keyboard and stick runs see a refusal on updates one through four and six through eight. Each sends two cues, on one and six.</desc>
+  <defs>
+    <path id="cross" d="M-5 -5 5 5 M-5 5 5 -5" stroke="#354b5a" stroke-width="3" stroke-linecap="round"/>
+    <path id="diamond" d="M0 -10 10 0 0 10 -10 0Z" fill="#006876"/>
+  </defs>
+  <rect width="864" height="360" fill="#fffefa"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#183144">
+    <text x="22" y="33" font-size="20" font-weight="700">Wall mark in the stick replay</text>
+    <path d="M448 27h38" stroke="#aa421c" stroke-width="3" stroke-dasharray="7 4"/>
+    <text x="496" y="33">Including trial</text>
+    <path d="M644 27h38" stroke="#006876" stroke-width="4"/>
+    <text x="692" y="33">Settled positions</text>
+    <rect x="524" y="49" width="78" height="290" fill="#f1eee5"/>
+    <path d="M212 49v290 M290 49v290 M368 49v290 M446 49v290 M524 49v290 M602 49v290 M680 49v290 M758 49v290 M836 49v290"
+          fill="none" stroke="#d6dcdd"/>
+    <path d="M212 94H836 M212 150H836 M22 205H836 M22 249H836 M22 293H836 M22 339H836"
+          fill="none" stroke="#bdc8ca"/>
+    <text x="22" y="70" font-weight="700">Update</text>
+    <g text-anchor="middle" font-weight="700">
+      <text x="251" y="70">1</text><text x="329" y="70">2</text>
+      <text x="407" y="70">3</text><text x="485" y="70">4</text>
+      <text x="563" y="70">5</text><text x="641" y="70">6</text>
+      <text x="719" y="70">7</text><text x="797" y="70">8</text>
+    </g>
+    <text x="192" y="100" text-anchor="end">4 px left</text>
+    <text x="192" y="156" text-anchor="end">0 px</text>
+    <polyline id="trial" fill="none" stroke="#aa421c" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="7 4"
+              points="212,150 251,94 290,150 329,94 368,150 407,94 446,150 485,94 524,150 563,150 602,150 641,94 680,150 719,94 758,150 797,94 836,150"/>
+    <polyline id="settled" fill="none" stroke="#006876" stroke-width="4"
+              points="212,150 251,150 290,150 329,150 368,150 407,150 446,150 485,150 524,150 563,150 602,150 641,150 680,150 719,150 758,150 797,150 836,150"/>
+    <text x="22" y="189">Input</text>
+    <g text-anchor="middle">
+      <text x="251" y="189">Push</text><text x="329" y="189">Hold</text>
+      <text x="407" y="189">Hold</text><text x="485" y="189">Hold</text>
+      <text x="563" y="189">Rest</text><text x="641" y="189">Push</text>
+      <text x="719" y="189">Hold</text><text x="797" y="189">Hold</text>
+    </g>
+    <text x="22" y="233">Key step refused</text>
+    <g id="veto" transform="translate(0 227)">
+      <use x="251" xlink:href="#cross"/><use x="329" xlink:href="#cross"/>
+      <use x="407" xlink:href="#cross"/><use x="485" xlink:href="#cross"/>
+      <use x="641" xlink:href="#cross"/><use x="719" xlink:href="#cross"/><use x="797" xlink:href="#cross"/>
+    </g>
+    <text x="22" y="277">Stick motion clipped</text>
+    <g id="clip" transform="translate(0 271)">
+      <use x="251" xlink:href="#cross"/><use x="329" xlink:href="#cross"/>
+      <use x="407" xlink:href="#cross"/><use x="485" xlink:href="#cross"/>
+      <use x="641" xlink:href="#cross"/><use x="719" xlink:href="#cross"/><use x="797" xlink:href="#cross"/>
+    </g>
+    <text x="22" y="322" font-weight="700" fill="#006876">Cue in each run</text>
+    <g id="cue" transform="translate(0 316)">
+      <use x="251" xlink:href="#diamond"/><use x="641" xlink:href="#diamond"/>
+    </g>
+  </g>
+</svg>

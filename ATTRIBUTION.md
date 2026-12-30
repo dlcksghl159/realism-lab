@@ -117,6 +117,10 @@ The [kingfisher](studies/landfall/), [boats](studies/rowing/) and [portraits](st
 
 [The coupler](studies/distant/) is an original Godot study by Realism Lab contributors with AI assistance. Code is MIT. The report, diagram and data are CC BY 4.0. Godot is a separately installed engine. The study includes no engine binaries or external artwork.
 
+## A hold, a drag and a wall
+
+The original diagrams, writing and synthetic traces in [Key Up](studies/key-up/), [Touch Start](studies/touch-start/) and [Wall Cue](studies/wall-cue/) are CC BY 4.0. Code is MIT. Each study links the reports, interviews, papers or documentation that motivated the comparison. The models and measurements are ours. No third-party recordings or game materials are included.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

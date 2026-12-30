@@ -43,6 +43,12 @@ console.assert(resolvePick(at(39, 20)) === 'B')
 
 Here `0` is a valid action. A null ID with distance zero is a direct blocker. Null distance means the list was empty. A nonzero distance means the point is in a gap. If `resolvePick` returns null, look at the sample before deciding what the background may do. For example, leave a close contest uncommitted and reserve distant blank space for ground movement. This helper only resolves direct or nearest-boundary policy. It does not consume an engine event.
 
+### A floating stick misses blank space
+
+Mark the intended region, any holes for buttons and the visible drawing separately. Start at the drawing, a blank corner, an overlay and the neighboring action. A floating base should land on the initial contact and start neutral. In [one layout](https://github.com/dlcksghl159/realism-lab/tree/main/studies/touch-start/), expanding the first listener caught every intended start and stole all 16 sampled action taps.
+
+Repeat equal left and right camera drags near each edge and at the center. Record raw displacement, capture owner, signed value before mapping and turn **during** the drag. Check the inversion setting. If the missing direction swaps edges, inspect repeated hit tests. If the same sign disappears across the middle, inspect the mapping. Try both faults together. Hold movement while the other finger taps twice, then reverse immediately with the original contact.
+
 ### Own a press until it ends
 
 For taps that can safely wait, show focus on press and commit once on release. Change the revision when an item, binding, view or game state changes the proposed action. Do not advance it for every harmless animation frame. Use a distinct monotonically increasing revision if an item can disappear and return to the same slot. The release must still resolve to the same available action.
