@@ -220,6 +220,10 @@ Original illustration and text in [Tap or drag?](web/travel/) by Realism Lab, CC
 
 [High or hollow?](web/raised/) and [board measurements](studies/raised/board/) use original geometry, procedural materials, diagrams, text and renderings by Realism Lab under CC BY 4.0. The [earlier study](studies/raised/) inspired the question. The game board and tables in this companion were made independently. Code under MIT.
 
+## Which repair would you investigate first?
+
+Original analysis, short examples and diagrams by Realism Lab in [three reviews](studies/skipped/), CC BY 4.0. The game tables rework our own studies. The [sampling note](studies/skipped/sorting.md) cites NACS-J and Nikon’s published totals, two field studies, a training exercise and our recorded film seeks. It reproduces no camera images. Code under MIT.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

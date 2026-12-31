@@ -122,6 +122,8 @@ CONTENTS = (
     "scripts/distinguish.tsv",
     "scripts/visits.py",
     "scripts/visits.tsv",
+    "scripts/slices.py",
+    "scripts/slices.tsv",
     "scripts/moments.mjs",
     "scripts/setting-pairs.mjs",
     "scripts/shortlist.py",

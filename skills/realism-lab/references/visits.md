@@ -47,6 +47,39 @@ A 1 is an incident, a 0 a clean observation. Use `?` for unknown. Omitted rows a
 
 Under `if_all_cells_possible`, `possible` means first or tied for first in **some** filling of the gaps. `guaranteed` means first or tied in **every** filling. One group's maximum against its rivals' minima tests possibility. Its minimum against their maxima tests certainty. These are logical limits for the given file. They say nothing about future play.
 
+## Which frames should I open?
+
+Start from an obligation. Pick a reversal with the button still held, the instant an action becomes available, or the first new image after a skipped draw. Keep an unchanged control. When all three checks find something, still open a case the rule skipped. A held picture might accompany new steering values. A successful action can hide in the same gap as a failed one.
+
+In [a boat race](https://github.com/dlcksghl159/realism-lab/tree/main/studies/skipped/) evenly spaced checks found one of six known problems across 15 runs. Three checks tied to the script found all six. The same comparison on a pier and moving signs tied. On the signs one **extra distinction** mattered. Move the sign before editing the text. One implementation fails then and a second fails only later. Inspecting later frames alone finds both and hides the difference.
+
+### Try a different review budget
+
+From the skill root run [the reader](../scripts/slices.py) on [the race](../scripts/slices.tsv). The first command reports the full review, first, middle, last, spaced and custom schedule from the file. The second sees just those three positions. The third enumerates the common single positions and triples. The best and worst choices use hindsight.
+
+```sh
+python scripts/slices.py scripts/slices.tsv
+python scripts/slices.py scripts/slices.tsv --at 10,25,40
+python scripts/slices.py scripts/slices.tsv --enumerate
+```
+
+Use a local UTF-8 TSV. Give every case the same unique integer steps and include every planned opportunity. The tool sorts steps by number. Spaced checks use the endpoints and middle by row order, both middle choices for even windows. Wall-clock spacing can differ. For a missing observation enter `?`. Leave private identifiers out.
+
+```text
+case	step	draw	pick	cached	end
+signA	0	1	0	0	0
+signA	1	1	1	1	0
+signA	2	0	0	-	-
+signA	3	1	1	1	1
+signA	4	1	0	1	1
+```
+
+- `draw` is 1 for new, 0 for held or a dash when drawings are untracked. `pick` is 1 to open this row for the scripted review, 0 to skip. A held image can contain an opportunity to inspect inputs.
+- Give each issue its own column with 1 for a failure, 0 for success, `?` for unknown or `-` when inapplicable. Use up to 64 distinct names with the same codes as the visits file. Mark no opportunity only when the contract rules one out. A missing picture that **was due** might itself be a failure.
+- `affected_cases` counts a confirmed failure once per case and issue. `unresolved_cases` counts remaining cases with unknown or unreviewed applicable rows. `leaders` includes ties on confirmed counts, empty when none were seen. Compare coverage as well as rank. Score duration, severity and prevalence separately.
+- Pass `--contrast cached,end` on this sign example to compare alternatives on exactly the same opportunities. The two implementations first disagree on step 1. Preserve magnitudes and direction too. The binary labels can agree while the errors differ. Only compare methods tested on matched inputs.
+- `--enumerate` accepts up to 85 positions for triples. The histogram counts case–issue pairs seen across common position sets. It cannot account for problems missing from the original measurements. Read `per_case` as the minimum and maximum review cost, in rows.
+
 ## If you can watch one moment
 
 Decide how to break ties before looking at the reports. Keep a comparison chosen without the suspected symptom, including a quiet or successful moment. Try a short recent window as well as the whole attempt. A burst can stand out because the question followed it immediately.

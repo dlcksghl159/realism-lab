@@ -227,6 +227,12 @@ Use this comparison for a small, defined menu. It cannot invent missing candidat
 | [Survey methods](https://github.com/dlcksghl159/realism-lab/tree/main/studies/unseen/) supplied an independent schedule of expected events. | [Ask for one key combination at a time](controls.md#when-no-event-arrives). | An undelivered request and a missed attempt can leave identical logs. Allow unknowns. |
 | [Printing research](https://github.com/dlcksghl159/realism-lab/tree/main/studies/print-screen/route.md) shifted the question from a single mask to where several masks overlap. | [Check the third layer](layers.md#when-the-third-layer-disappears) at the next viewing distance. | Ink and depth rejection combine differently. Predict the expected contribution of each surface in the game first. |
 
+### Audit what you skipped
+
+Test the rule that chooses the evidence. If you keep one row from each cluster of similar images, does the cut or missed press survive? Check a few of the discarded rows as well. [Which frames should I open?](visits.md#which-frames-should-i-open) compares equal budgets on the same game traces.
+
+[A wildlife camera trial](https://github.com/dlcksghl159/realism-lab/tree/main/studies/skipped/sorting.md#what-can-hide-among-the-rejects) had a discarded pile that was 99.6% empty. That pile still contained 46% of all photos with an animal. Ask both questions in a game. When the tool says “clean”, how often is it right? Of the actual failures, how many did it discard? A handful of clean spot checks can easily miss rare failures.
+
 ### Borrow a measurement from a different field
 
 Search for another discipline that must tell the same two failures apart. Translate the variables before borrowing a threshold. A camera can cut a subject off at the edge, or the roof can hide it. Synthetic driving data and pose estimation led us to [count both](https://github.com/dlcksghl159/realism-lab/blob/main/studies/awning/after.md). With the exact same visible pixels, one unmarked crane changed sides of a test when the denominator changed. None of the 96 marked kites did. Preserve that negative control. If an earlier result changes, name the new question, retain the original table and report whether the actual decision changed.

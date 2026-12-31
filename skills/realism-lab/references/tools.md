@@ -26,6 +26,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/strand.mjs`](../scripts/strand.mjs) | [Drive a flexible 2D or 3D attachment](animation.md#pin-a-strand-to-a-moving-hand) | JavaScript module |
 | [`scripts/cue_window.py`](../scripts/cue_window.py) | [Find repeated signals that could look identical through an obstruction](clarity.md#when-the-second-glimpse-repeats-the-first) | None |
 | [`scripts/cue_pair.py`](../scripts/cue_pair.py) | [Check whether two small signals survive separately](clarity.md#did-the-right-light-change) | None |
+| [`scripts/slices.py`](../scripts/slices.py) · [sample](../scripts/slices.tsv) | [Which checks would you miss by keeping three frames?](visits.md#which-frames-should-i-open) Count distinct problems, ties and unexamined opportunities | None |
 | [`scripts/visits.py`](../scripts/visits.py) · [sample](../scripts/visits.tsv) | [Find the most incidents, affected IDs and highest rate. Check gaps and ties](visits.md) | None |
 | [`scripts/moments.mjs`](../scripts/moments.mjs) | [Choose a minimum list of pictures that detects or distinguishes known defects](scouting.md#which-picture-would-change-your-mind) | JavaScript module |
 | [`scripts/setting-pairs.mjs`](../scripts/setting-pairs.mjs) | [List every minimum set of replays covering the legal pairs of options](scouting.md#test-two-options-together) | JavaScript module |

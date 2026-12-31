@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="510" viewBox="0 0 760 510" role="img" aria-labelledby="title desc">
+<title id="title">Which frame would you check?</title>
+<desc id="desc">On WebKit the first MP4 shows the wrong shot at frame 60 between two correct shots. Among 396 seeks across eleven files, keeping only the first or last of each consecutive run misses all eight wrong shots. The middle catches eight. Starting each group from its first frame splits the triple into a pair and a single. Keeping the first still misses all eight. Keeping the last catches eight.</desc>
+<rect width="760" height="510" fill="#fbfaf6"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="26" y="38" font-size="29" fill="#172f3d" font-weight="700" text-anchor="start">Which frame would you check?</text>
+<text x="336" y="76" font-size="17" fill="#435f6c" font-weight="700" text-anchor="middle">First MP4 on WebKit</text>
+<text x="588" y="76" font-size="17" fill="#435f6c" font-weight="700" text-anchor="middle">All eleven files</text>
+<text x="266" y="103" font-size="19" fill="#172f3d" font-weight="700" text-anchor="middle">59</text>
+<text x="336" y="103" font-size="19" fill="#172f3d" font-weight="700" text-anchor="middle">60</text>
+<text x="406" y="103" font-size="19" fill="#172f3d" font-weight="700" text-anchor="middle">61</text>
+<text x="515" y="103" font-size="18" fill="#172f3d" font-weight="700" text-anchor="middle">Checks</text>
+<text x="663" y="103" font-size="18" fill="#172f3d" font-weight="700" text-anchor="middle">Wrong shots kept</text>
+<text x="36" y="141" font-size="20" fill="#172f3d" font-weight="400" text-anchor="start">All requests</text>
+<circle cx="266" cy="134" r="8" fill="#006d69"/>
+<path d="M336 123l11 11 -11 11 -11 -11Z" fill="#b6391b"/>
+<circle cx="406" cy="134" r="8" fill="#006d69"/>
+<text x="515" y="141" font-size="21" fill="#172f3d" font-weight="700" text-anchor="middle">396</text>
+<text x="663" y="141" font-size="21" fill="#b6391b" font-weight="700" text-anchor="middle">8 / 8</text>
+<rect x="16" y="158" width="728" height="34" fill="#e6edec"/>
+<text x="28" y="182" font-size="17" fill="#435f6c" font-weight="700" text-anchor="start">Gap from previous row</text>
+<path d="M246 180v-10H426v10h-3v-7H249v7Z" fill="#435f6c"/>
+<text x="36" y="223" font-size="20" fill="#172f3d" font-weight="400" text-anchor="start">Keep first</text>
+<circle cx="266" cy="216" r="8" fill="#006d69"/>
+<rect x="328" y="214" width="16" height="4" fill="#637b84"/>
+<rect x="398" y="214" width="16" height="4" fill="#637b84"/>
+<text x="515" y="223" font-size="21" fill="#172f3d" font-weight="700" text-anchor="middle">220</text>
+<text x="663" y="223" font-size="21" fill="#435f6c" font-weight="700" text-anchor="middle">0 / 8</text>
+<text x="36" y="261" font-size="20" fill="#172f3d" font-weight="400" text-anchor="start">Keep middle</text>
+<rect x="258" y="252" width="16" height="4" fill="#637b84"/>
+<path d="M336 243l11 11 -11 11 -11 -11Z" fill="#b6391b"/>
+<rect x="398" y="252" width="16" height="4" fill="#637b84"/>
+<text x="515" y="261" font-size="21" fill="#172f3d" font-weight="700" text-anchor="middle">220</text>
+<text x="663" y="261" font-size="21" fill="#b6391b" font-weight="700" text-anchor="middle">8 / 8</text>
+<text x="36" y="299" font-size="20" fill="#172f3d" font-weight="400" text-anchor="start">Keep last</text>
+<rect x="258" y="290" width="16" height="4" fill="#637b84"/>
+<rect x="328" y="290" width="16" height="4" fill="#637b84"/>
+<circle cx="406" cy="292" r="8" fill="#006d69"/>
+<text x="515" y="299" font-size="21" fill="#172f3d" font-weight="700" text-anchor="middle">220</text>
+<text x="663" y="299" font-size="21" fill="#435f6c" font-weight="700" text-anchor="middle">0 / 8</text>
+<rect x="16" y="318" width="728" height="34" fill="#e6edec"/>
+<text x="28" y="342" font-size="17" fill="#435f6c" font-weight="700" text-anchor="start">Gap from group start</text>
+<path d="M246 340v-10H356v10h-3v-7H249v7Z" fill="#435f6c"/>
+<path d="M386 340v-10H426v10h-3v-7H389v7Z" fill="#435f6c"/>
+<text x="36" y="383" font-size="20" fill="#172f3d" font-weight="400" text-anchor="start">Keep first</text>
+<circle cx="266" cy="376" r="8" fill="#006d69"/>
+<rect x="328" y="374" width="16" height="4" fill="#637b84"/>
+<circle cx="406" cy="376" r="8" fill="#006d69"/>
+<text x="515" y="383" font-size="21" fill="#172f3d" font-weight="700" text-anchor="middle">308</text>
+<text x="663" y="383" font-size="21" fill="#435f6c" font-weight="700" text-anchor="middle">0 / 8</text>
+<text x="36" y="421" font-size="20" fill="#172f3d" font-weight="400" text-anchor="start">Keep last</text>
+<rect x="258" y="412" width="16" height="4" fill="#637b84"/>
+<path d="M336 403l11 11 -11 11 -11 -11Z" fill="#b6391b"/>
+<circle cx="406" cy="414" r="8" fill="#006d69"/>
+<text x="515" y="421" font-size="21" fill="#172f3d" font-weight="700" text-anchor="middle">308</text>
+<text x="663" y="421" font-size="21" fill="#b6391b" font-weight="700" text-anchor="middle">8 / 8</text>
+<rect x="26" y="447" width="708" height="2" fill="#bed0d2"/>
+<circle cx="63" cy="475" r="8" fill="#006d69"/>
+<text x="84" y="482" font-size="19" fill="#172f3d" font-weight="400" text-anchor="start">Right shot</text>
+<path d="M296 464l11 11 -11 11 -11 -11Z" fill="#b6391b"/>
+<text x="317" y="482" font-size="19" fill="#172f3d" font-weight="400" text-anchor="start">Wrong shot</text>
+<rect x="551" y="473" width="16" height="4" fill="#637b84"/>
+<text x="580" y="482" font-size="19" fill="#172f3d" font-weight="400" text-anchor="start">Skipped</text>
+</g>
+</svg>
