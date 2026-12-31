@@ -73,6 +73,8 @@ If parts can change detail independently, try all four near and far pairings and
 
 ## Which way do the ripples run?
 
+Open [First Light offline](../scripts/current.html) and press **Play both**. The striped post holds the same place in the world as the camera crosses at six seconds. Compare **Shore** and **Boat** at 7 m/s. The fine arrow changes sign. Now [reverse the short wave](https://dlcksghl159.github.io/realism-lab/current/#en/cross). The fine arrow stays left even on shore. Try both causes before changing an asset.
+
 Freeze the heading. Replay one segment twice, once with a fixed camera and once following the player. Compare the fine and broad height passes at each speed. A camera can overtake the short waves while the long ones keep running ahead. If the reversal survives at rest, check the headings by wavelength. If only the highlights change direction, inspect the normals and reflection sampling next.
 
 For a linear height field, use [encounter.mjs](../scripts/encounter.mjs). Pass `length` and `amplitude` in metres, travel `direction` in XZ, and positive `omega` in radians per second if you override deep-water dispersion. Keep horizontal steepness at zero. Set `axis` to a world XZ direction and `velocity` to the camera's world XZ metres per second. `sigma` is the standard deviation of an isotropic Gaussian blur in metres before sampling the line.

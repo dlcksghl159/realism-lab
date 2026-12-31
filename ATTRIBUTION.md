@@ -281,6 +281,10 @@ Realism Lab drew [the rooftop crossing](web/upbeat/roof/) and created [the clear
 
 NOAA National Data Buoy Center provided the 2023 [South Hatteras](studies/swell/41002-sources.tsv) and [West Oregon](studies/swell/46002-sources.tsv) observations. The selected, reordered day records in `41002-extract.tsv` and `46002-extract.tsv` retain the source's [public domain terms](https://www.weather.gov/disclaimer/). The [direction analysis](studies/swell/), cue plot, synthetic examples and game guidance are by Realism Lab with AI assistance under CC BY 4.0. No endorsement is implied. The code and [motion helper](skills/realism-lab/scripts/encounter.mjs) are MIT.
 
+## First Light
+
+[First Light](web/current/) and its [portable edition](skills/realism-lab/scripts/current.html) include an original coast, tide gauges, procedural water, interface, writing and translations under CC BY 4.0. The code, including the shaders, uses MIT. The [Instrument Sans](docs/fonts/instrument-license.txt) and [Cormorant](docs/fonts/cormorant-license.txt) fonts keep their SIL Open Font Licenses. Both notices travel inside each page.
+
 ## A blink under a lock of hair
 
 [Night Shift](web/blink/) packages this original art in [a portable player](skills/realism-lab/scripts/blink.html). The viewer, renderer, codec and checks use MIT. The embedded pictures, text and translations use CC BY 4.0.

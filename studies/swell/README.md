@@ -1,5 +1,7 @@
 # The ripples turn when the camera moves
 
+[Play both cameras](https://dlcksghl159.github.io/realism-lab/current/#en) · [Change the wave itself](https://dlcksghl159.github.io/realism-lab/current/#en/cross) · [Controls, equations and offline page](../../web/current/)
+
 A boat runs right. From its deck, the little waves seem to come back at you while the big crests run ahead. **Would you turn the ripples around?** First replay the same stretch from shore.
 
 ![Signed motion versus camera speed. Both wave components go right. At seven metres per second the fine detail scores minus 0.18 and the broad crests plus 0.50.](view.svg)

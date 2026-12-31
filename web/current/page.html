@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091d29">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Watch the same dawn from shore and from a moving boat in an original, interactive water study.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23091d29'/%3E%3Cpath d='M6 16a10 10 0 0 1 20 0H6Z' fill='%23ffb97c'/%3E%3Cpath d='M4 20h24M8 24h16' stroke='%2378ded5' stroke-width='2'/%3E%3C/svg%3E">
+<title>First Light · Realism Lab</title>
+<style>/* design */</style>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3v18l16-9Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="i-again" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></symbol>
+<symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v13m-9-6c2 6 7 4 9 7 2-3 7-1 9-7M2 17l1-4 4 2m10 0 4-2 1 4M8 10h8"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M18 5l-9 7 9 7Z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7Z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-4-1 4-4a4 4 0 0 1 6 6l-4 4m-2 0-4 4a4 4 0 0 1-6-6l4-4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol id="i-fold" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-sea" viewBox="0 0 24 24"><path d="m12 2-10 5.5V17l10 5 10-5V7.5Z M2 7.5l10 5 10-5M12 22v-9.5"/></symbol>
+<symbol id="i-cut" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5 M2 16l10 5 10-5"/></symbol>
+<symbol id="i-shore" viewBox="0 0 24 24"><path d="m9 20 1-10h4l1 10m-7-10h8M9 6h6v4H9zM8 6l4-3 4 3M2 6l4 1m12 0 4-1M5 20h14"/></symbol>
+<symbol id="i-boat" viewBox="0 0 24 24"><path d="M2 15h20l-4 5H7zM12 15V3l7 9h-7m-3-5-5 5h5Z"/></symbol>
+<symbol id="i-pair" viewBox="0 0 24 24"><path d="M2.5 4.5v15l10-7.5ZM14 5l8 7-8 7"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="i-small" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M21 12H3m6-6-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h18m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-weak" viewBox="0 0 24 24"><path d="M4 12h3m4 0h2m4 0h3"/></symbol>
+</svg>
+<div class="wrap">
+<header>
+<div class="identity">
+<svg viewBox="0 0 72 67" aria-hidden="true" id="sun">
+<path d="M13 35a23 23 0 0 1 46 0Z" fill="#ffbb82"/>
+<path d="M3 35h66M36 1v6M11 10l5 5M61 10l-5 5M4 23l6 2m52 0 6-2" stroke="#ffbb82" stroke-width="2"/>
+<path d="M4 42q8-4 16 0t16 0 16 0 16 0M9 50q7-4 14 0t14 0 14 0 12 0M18 58q6-4 12 0t12 0 12 0" fill="none" stroke="#79dfcf" stroke-width="2.7" stroke-linecap="round"/>
+</svg>
+<div><span class="kicker">Realism Lab</span><h1 data-t="title"></h1></div>
+</div>
+<nav class="tabs" data-label="controls">
+<button data-mode="sea" id="three"><svg><use href="#i-sea"/></svg><span data-t="sea"></span></button>
+<button data-mode="cut" id="two"><svg><use href="#i-cut"/></svg><span data-t="cut"></span></button>
+</nav>
+<div class="tools">
+<button id="reset" data-tip="reset"><svg><use href="#i-again"/></svg></button>
+<button id="copy" data-tip="copy"><svg><use href="#i-link"/></svg><span data-t="copy"></span></button>
+<label class="language"><svg><use href="#i-globe"/></svg>
+<span aria-hidden="true" id="langName"></span><select id="lang" data-label="language"><!-- languages --></select>
+<svg><use href="#i-fold"/></svg></label>
+</div>
+</header>
+<div id="share"><span id="message" role="status"></span><input data-label="url" id="url" type="text" readonly hidden></div>
+<div id="warning" hidden role="status"><span id="notice"></span><button id="retry" data-t="try3d"></button></div>
+<main>
+<div id="player">
+<div id="window"><button id="scene" type="button"><canvas id="view" width="960" height="540"></canvas></button>
+<span id="counter" class="counter" aria-live="polite" hidden></span>
+</div>
+<div id="transport" role="group" data-label="timing">
+<button id="play"><svg><use href="#i-play"/></svg><span class="caption"><span id="playWord"></span><span id="playFit" aria-hidden="true"></span></span></button>
+<button id="prev" data-tip="goBack"><svg><use href="#i-prev"/></svg></button>
+<div class="seek">
+<div aria-hidden="true" class="marks"></div>
+<input id="seek" type="range" min="0" max="720" value="360" step="1" data-label="seek">
+</div>
+<button id="next" data-tip="goNext"><svg><use href="#i-next"/></svg></button>
+<span id="stamp"></span>
+<button id="full" aria-pressed="false"><svg><use href="#i-full"/></svg></button>
+</div>
+</div>
+<section class="compare">
+<div class="line"><h2 data-t="camera"></h2><span class="status" id="status"></span></div>
+<div class="tabs views" role="group" data-label="choose">
+<button id="shore" data-move="0"><svg><use href="#i-shore"/></svg><span data-t="shore"></span></button>
+<button id="boat" data-move="1"><svg><use href="#i-boat"/></svg><span data-t="boat"></span></button>
+</div>
+<div class="line speed"><label for="speed" data-t="pace"></label><strong id="velocity"></strong></div>
+<input id="speed" type="range" min="0" max="9" value="7" step=".1" data-label="pace">
+<div class="rates" role="group" data-label="speedLabels">
+<button data-rate="0">0</button><button data-rate="5">5</button><button data-rate="6">6</button><button data-rate="7">7</button><button data-rate="9">9</button>
+</div>
+<div class="buttons">
+<button id="pair"><svg><use href="#i-pair"/></svg><span class="caption"><span id="pairWord"></span><span id="pairFit" aria-hidden="true"></span></span></button>
+<button id="anchor" data-tip="step"><svg><use href="#i-anchor"/></svg><span data-t="anchor"></span></button>
+</div>
+</section>
+<section id="readings" aria-labelledby="result">
+<div class="stories"><div><h2 id="result" class="outcome"></h2>
+<p id="cause" class="explanation"></p></div><div id="reserve" aria-hidden="true" inert></div></div>
+<div class="traces" role="group" data-label="section">
+<div class="trace" id="fine">
+<div class="line"><div><b data-t="fine"></b> <span class="sigma" id="width2"></span></div>
+<span id="sign2" class="vector"><span id="v2"></span><svg><use href="#i-left"/></svg></span></div>
+<canvas width="960" height="168" id="strip2" aria-hidden="true"></canvas>
+</div>
+<div class="trace" id="broad">
+<div class="line"><div><b data-t="broad"></b> <span class="sigma" id="width12"></span></div>
+<span id="sign12" class="vector"><span id="v12"></span><svg><use href="#i-right"/></svg></span></div>
+<canvas width="960" height="168" id="strip12" aria-hidden="true"></canvas>
+</div>
+</div>
+</section>
+<section id="settings" aria-label="" data-label="motions">
+<div>
+<h3 data-t="heading"></h3>
+<div class="tabs" role="group" data-label="heading">
+<button data-side="-1"><svg><use href="#i-left"/></svg><span data-t="left"></span></button>
+<button data-side="1"><span data-t="right"></span><svg><use href="#i-right"/></svg></button>
+</div>
+</div>
+<div>
+<h3 data-t="filter"></h3>
+<div class="tabs" role="group" data-label="filter">
+<button data-blur="0" data-t="whole"></button>
+<button data-blur="2"></button><button data-blur="12"></button>
+</div>
+</div>
+<label class="detail"><input type="checkbox" id="detail" checked><span data-t="glint"></span></label>
+</section>
+</main>
+<details id="notes">
+<summary><span data-t="model"></span><svg><use href="#i-fold"/></svg></summary>
+<div class="body">
+<div><p class="intro" data-t="lead"></p><p data-t="s1"></p></div>
+<div><p data-t="s2"></p><p data-t="s3"></p></div>
+<div><p data-t="s4"></p><p data-t="extra"></p></div>
+</div>
+</details>
+<footer><a href="https://dlcksghl159.github.io/realism-lab/" id="home" target="_blank" rel="noopener">Realism Lab</a>
+<svg width="90" height="20" viewBox="0 0 90 20" aria-hidden="true"><path stroke="currentColor" fill="none" d="M2 10h31m24 0h31M37 10l8-5 8 5-8 5Z"/></svg>
+<a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/swell/" target="_blank" rel="noopener"><span data-t="study"></span><svg><use href="#i-open"/></svg></a></footer>
+</div>
+<script>/* source */</script>
+</body>
+</html>

@@ -176,6 +176,7 @@ CONTENTS = (
     "scripts/upbeat.html",
     "scripts/blink.html",
     "scripts/footing.html",
+    "scripts/current.html",
     "scripts/frame.mjs",
     "scripts/frames.py",
     "scripts/focus.mjs",

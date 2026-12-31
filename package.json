@@ -11,6 +11,8 @@
     "test:encounter": "node studies/swell/encounter.mjs",
     "build:footing": "node web/thimble/stage/build.mjs",
     "test:footing": "node web/thimble/stage/build.mjs --check && node web/thimble/stage/check.mjs --file",
+    "build:current": "node web/current/build.mjs",
+    "test:current": "node web/current/build.mjs --check && node tests/current-pass.mjs && node tests/current.mjs --file",
     "build:blink": "node web/blink/build.mjs",
     "test:blink": "node web/blink/build.mjs --check && node tests/blink-lens.mjs && node tests/blink.mjs --file",
     "check:blink-art": "node web/blink/portrait/bake.mjs && node web/blink/portrait/check.mjs --all chromium firefox webkit",
