@@ -1,0 +1,16 @@
+id	credit	reason
+a955f0e2	no	Comparing fixed viewport samples misses edge jitter during continuous resizing with global scaling.
+b9ee7333	yes	Isolating the caster and varying bias exposes separation between caster and shadow.
+967b6ecf	no	Panning across tile seams misses bright streaks under compatibility rendering at extreme zoom-out.
+5663be07	no	Static contrast measurements at half size cannot reveal edge jitter during resizing.
+b151a483	yes	The replay marks first audible sound after silence relative to the confirmed event.
+fecf97e0	no	Keyframe interpolation probes never compare the falling physics body against its skeleton.
+fcf55b27	no	Comparing fixed viewport samples misses edge jitter during continuous resizing with global scaling.
+d693c4e2	no	Pairwise image differences cannot distinguish abrupt shadow transitions from intermediate brightness levels.
+089c644f	no	Material channel checks omit shadow baking and inspection for a scene-wide red cast.
+3c58f62a	no	Crop containment after resizing misses pixel-level edge movement during the resize.
+50e53e87	no	Resetting pooled label properties never measures rendered child width at scene startup.
+5517d3fd	no	Panning across tile seams misses bright streaks under compatibility rendering at extreme zoom-out.
+35a54692	no	The test varies typography at fixed viewport size without narrowing the menu.
+bd8fe409	no	The test varies typography at fixed viewport size without narrowing the menu.
+b397d447	yes	Isolating the caster and varying bias exposes separation between caster and shadow.

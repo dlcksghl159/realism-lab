@@ -1,0 +1,1572 @@
+{
+  "cases": [
+    {
+      "altered": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "case": "dc04bf71",
+      "inferred": "Use flat, uniform receiving color and a straight boundary for a binary reading. A blur here means an intermediate band. Hold the interior dark in both builds.",
+      "issue": 101312,
+      "ja": [
+        "低解像度の2Dゲームで点光源を使っています。新しいバージョンでは影のフィルターを切っても境目がぼやけます。以前のように明暗がくっきり分かれてほしいです。",
+        "以前のバージョン",
+        "新しいバージョン",
+        "影の境目で、中間の明るさを挟まずに明るい部分から暗い部分に切り替わりますか？",
+        "光を遮る物体の後ろに影が見えますか？"
+      ],
+      "ko": [
+        "해상도가 낮은 2D 게임에서 점광원으로 물체를 비췄어요. 새 버전에서는 그림자 필터를 꺼도 경계가 흐릿해요. 이전 버전처럼 밝은 곳과 어두운 곳이 또렷하게 나뉘면 좋겠어요.",
+        "이전 버전",
+        "새 버전",
+        "그림자 경계에서 밝기가 중간 단계 없이 바로 바뀌나요?",
+        "빛을 가린 물체 뒤에 그림자가 보이나요?"
+      ],
+      "position": 2,
+      "proxy": "The report first identifies a cast shadow. Its presence can survive a change confined to the edge.",
+      "questions": [
+        "Immediate change in brightness at the shadow boundary",
+        "Visible shadow behind the occluder"
+      ],
+      "reasons": [
+        "The earlier edge is clean.",
+        "The earlier light casts a shadow.",
+        "The newer edge should retain the same abrupt transition.",
+        "The newer light should still cast a shadow."
+      ],
+      "sample": [
+        "Across a straight part of the boundary in a settled frame, inspect a line of pixels transverse to it. Answer yes if the lit level changes directly to the shadow level without an intermediate stripe.",
+        "In the same frame compare a patch behind the caster with an unobstructed patch at the same distance from the light. Answer yes if the caster leaves a darker patch."
+      ],
+      "setup": "Keep a low-resolution 480 by 270 play view, one point source, the caster, camera and disabled shadow filtering fixed. Use the two release configurations as a bundle.",
+      "situations": [
+        "Earlier release, 3.6",
+        "Newer release, 4.3 with Forward+"
+      ],
+      "topic": "2d",
+      "working": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "altered": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "case": "fefd6bbf",
+      "inferred": "Choose the reported 128 by 128 tile scale and a plain patch off the line. The lower-layer comparison and its unchanged contrast are fixtures. No blending cause is assumed.",
+      "issue": 101686,
+      "ja": [
+        "大きなタイルマップを一望できるまで縮小しました。Forward+で描画すると問題ないのに、互換モードではマップに明るい筋が何本も走ります。どちらでも筋のないマップを表示したいです。",
+        "Forward+で描画",
+        "互換モードで描画",
+        "マップを横切る明るい筋が見えますか？",
+        "下のレイヤーの陰が周囲より暗く見えますか？"
+      ],
+      "ko": [
+        "큰 타일 지도가 한눈에 들어올 만큼 화면을 축소했어요. Forward+ 렌더링에서는 괜찮은데 호환 모드에서는 지도 위로 밝은 줄이 여러 개 생겨요. 두 방식 모두 줄 없이 지도가 보여야 해요.",
+        "Forward+ 렌더링",
+        "호환 모드 렌더링",
+        "지도를 가로지르는 밝은 줄이 보이나요?",
+        "아래쪽 레이어의 그늘이 주변보다 어둡게 보이나요?"
+      ],
+      "position": 4,
+      "proxy": "The report describes the background as still dark. A change in the upper additive contribution is another suspected failure, so use the lower layer as the first signal that can remain intact.",
+      "questions": [
+        "Bright lines across the distant map",
+        "Lower-layer shade darker than its surroundings"
+      ],
+      "reasons": [
+        "The far map is clear in the comparison mode.",
+        "The lower layer is meant to darken this patch.",
+        "Changing modes should preserve the unbroken map.",
+        "The same lower layer should still darken the patch."
+      ],
+      "sample": [
+        "Inspect the map at the end of the zoom, away from intended luminous art. Answer yes for a bright line crossing tiles on the visible map.",
+        "In that frame compare an unlit lower-layer patch away from any line with its unshaded neighbor. Answer yes if it is darker."
+      ],
+      "setup": "At the same far zoom, hold the map, copied background, upper additive tiles and lower multiplying layer fixed. Use the reported 4.3 modes. Later releases change this contrast.",
+      "situations": [
+        "Forward+ rendering in 4.3",
+        "Compatibility rendering in 4.3"
+      ],
+      "topic": "2d",
+      "working": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "altered": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "case": "b1d5f974",
+      "inferred": "Follow one arrow with at least two visible frames before impact. Both shots target the same red tile, so the old impact and the new destination coincide. The brief flash is inside the launch interval. Neither shot loses forward motion.",
+      "issue": 102025,
+      "ja": [
+        "青い矢が赤いマスに当たると黒い円が出ます。最初に撃つときは問題ありません。演出が終わったら矢を隠し、同じ赤いマスに向かってもう一度撃つと、発射した瞬間にそのマスで黒い円がちらっと見えます。今回も当たったときだけ出したいです。",
+        "最初に撃つとき",
+        "同じ矢をもう一度撃つとき",
+        "矢が飛び出した直後、赤いマスに黒い円が見えますか？",
+        "矢が飛び出した直後、青い矢は赤いマスに向かって動いていますか？"
+      ],
+      "ko": [
+        "파란 화살이 빨간 칸에 닿을 때 검은 원이 나타나요. 처음 쏠 때는 괜찮아요. 효과가 끝나면 화살을 숨겼다가 같은 빨간 칸을 향해 다시 쏘는데, 출발하는 순간 그 칸에서 검은 원이 잠깐 보여요. 이번에도 화살이 닿을 때만 보여야 해요.",
+        "처음 쏠 때",
+        "같은 화살을 다시 쏠 때",
+        "화살이 막 출발했을 때 빨간 칸에 검은 원이 보이나요?",
+        "화살이 막 출발했을 때 파란 화살이 빨간 칸을 향해 움직이나요?"
+      ],
+      "position": 7,
+      "proxy": "The first flight in the account shows blue arrows moving toward the red tile. The new arrow can move normally even when an old impact appears.",
+      "questions": [
+        "Black circle at the red destination on launch",
+        "Blue arrow advances toward the red destination on launch"
+      ],
+      "reasons": [
+        "The first circle waits for contact.",
+        "The first arrow advances.",
+        "Reuse should not display a circle at launch.",
+        "The reused arrow should advance as before."
+      ],
+      "sample": [
+        "Step through the first two visible frames of the shot, both before contact. Answer yes if the destination shows a black circle in either.",
+        "Compare the arrow center in those two frames. Answer yes if its distance to the center of the red tile decreases."
+      ],
+      "setup": "Keep the origin and red destination fixed. Reuse the hidden arrow so the previous impact point is the same destination. Allow the first effect to finish before the next shot.",
+      "situations": [
+        "First launch",
+        "Launch of the same arrow after hiding it when the effect ends"
+      ],
+      "topic": "2d",
+      "working": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "altered": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "case": "f048b145",
+      "inferred": "Use a stable exposure, differently colored regions and one visible bright emitter. Model a whole-scene tint that preserves the brightness ordering. Do not infer a lighting mechanism or count local spots.",
+      "issue": 101589,
+      "ja": [
+        "発光するマテリアルを使った3Dシーンを互換モードで作っています。影を焼き込むと、新しいベータ版では画面全体が赤くなります。前の開発版のように元の色を残したいです。",
+        "前の開発版",
+        "新しいベータ版",
+        "影を焼き込んだ後、シーン全体が赤く染まりますか？",
+        "影を焼き込んだ後、発光する面が周囲より明るく見えますか？"
+      ],
+      "ko": [
+        "빛을 내는 재질이 있는 3D 장면을 호환 모드로 만들고 있어요. 그림자를 미리 계산해 두면 새 베타판에서는 화면 전체가 빨갛게 변해요. 이전 개발판처럼 장면의 원래 색이 남아야 해요.",
+        "이전 개발판",
+        "새 베타판",
+        "그림자를 계산한 뒤 장면 전체가 붉게 물드나요?",
+        "그림자를 계산한 뒤 빛을 내는 면이 주변보다 밝게 보이나요?"
+      ],
+      "position": 7,
+      "proxy": "Emission is part of the recorded setup. A relative brightness difference can survive a global color shift. Isolated red patches are also reported as a fault and would be a poor unchanged comparison.",
+      "questions": [
+        "Whole scene takes on a red cast after baking",
+        "Emitting face appears brighter than nearby material after baking"
+      ],
+      "reasons": [
+        "The earlier bake preserves the scene colors.",
+        "The chosen emitter is brighter than its neighbor.",
+        "The newer bake should keep the same colors.",
+        "The chosen brightness ordering should persist."
+      ],
+      "sample": [
+        "On the first settled post-bake frame compare several normally neutral or differently colored parts across the scene with their original colors. Answer yes for a red cast across the entire scene.",
+        "In the same view compare a luminous face with a neighboring non-emitting face. Answer yes if the emitting face is brighter."
+      ],
+      "setup": "Use the same 3D view, compatibility rendering, baked shadows, emitting material and exposure in both versions.",
+      "situations": [
+        "4.4 dev 7",
+        "4.4 beta 1"
+      ],
+      "topic": "3d",
+      "working": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "altered": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "case": "e5cd3a36",
+      "inferred": "The before and after wording identifies the comparison and failing backends. The actual order of experiments is unknown. Start from rest clear of the ground and compare synchronized body and skeleton poses from the start of the fall through first contact. This interval and a clear visible separation are part of the fixture.",
+      "issue": 101823,
+      "ja": [
+        "キャラクターがぐったりと倒れる動きを滑らかにするために補間を使っています。物理エンジンを替える前は体と骨格が一緒に動きましたが、替えてからは倒れ始めると体が骨格からずれます。地面に触れるまで両者がずれないようにしたいです。",
+        "切り替え前の物理エンジン",
+        "切り替え後の物理エンジン",
+        "倒れ始めてから地面に触れるまで、体と骨格はずれずに一緒に動きますか？",
+        "倒れ始めると骨格の関節が動きますか？"
+      ],
+      "ko": [
+        "캐릭터가 힘없이 쓰러지는 동작에 보간을 적용했어요. 물리 엔진을 바꾸기 전에는 몸과 뼈대가 함께 움직였는데, 바꾼 뒤에는 쓰러지기 시작하면 몸이 뼈대에서 벗어나요. 바닥에 닿을 때까지 둘이 맞아야 해요.",
+        "바꾸기 전의 물리 엔진",
+        "바꾼 뒤의 물리 엔진",
+        "쓰러지기 시작해서 바닥에 닿을 때까지 몸과 뼈대가 어긋나지 않고 함께 움직이나요?",
+        "쓰러지기 시작하면 뼈대의 관절이 움직이나요?"
+      ],
+      "position": 10,
+      "proxy": "The report explicitly starts a physical bone simulation. Simulated joints can move while the visible mesh separates from them.",
+      "questions": [
+        "Visible body stays aligned to the moving skeleton",
+        "Skeleton starts moving when simulation begins"
+      ],
+      "reasons": [
+        "The reported comparison stays aligned.",
+        "A joint moves in the simulated fall.",
+        "The visible body should follow the skeleton here too.",
+        "The second simulation should still start the fall."
+      ],
+      "sample": [
+        "Overlay the simulated skeleton on each presented pose from the first falling frame to first contact with the ground. Answer yes if the body stays registered at the corresponding joints.",
+        "Track a joint center from the resting pose through the start of the fall. Answer yes if its position changes."
+      ],
+      "setup": "Use the same 4.4 beta 1 scene with interpolation on. The comparison uses GodotPhysics and the reported separation uses Jolt. Start the same fall from rest.",
+      "situations": [
+        "Original physics backend",
+        "Alternative physics backend"
+      ],
+      "topic": "3d",
+      "working": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "altered": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "case": "fe0fb2e4",
+      "inferred": "Use a flat base and a view exposing the receiving edge. A marked side view resolves the separate contact check. A visible lit gap can appear without moving the model.",
+      "issue": 101857,
+      "ja": [
+        "床に置いた物体を初期設定のスポットライトで照らしました。新しい開発版では物体と床に落ちる影の間に隙間が見えます。前の開発版のように物体の真下から影が伸びてほしいです。",
+        "前の開発版",
+        "新しい開発版",
+        "床に落ちる影は物体と隙間なくつながっていますか？",
+        "物体の底は床に接していますか？"
+      ],
+      "ko": [
+        "바닥에 놓인 물체를 기본 설정의 스포트라이트로 비췄어요. 새 개발판에서는 물체와 바닥에 드리운 그림자 사이에 틈이 보여요. 이전 개발판처럼 그림자가 물체 바로 밑에서 시작해야 해요.",
+        "이전 개발판",
+        "새 개발판",
+        "바닥에 드리운 그림자가 물체와 틈 없이 이어지나요?",
+        "물체 밑면이 바닥에 맞닿아 있나요?"
+      ],
+      "position": 12,
+      "proxy": "The reproduction starts with a mesh on the floor. Physical contact is distinct from where its shadow begins.",
+      "questions": [
+        "Shadow meets the base of the object",
+        "Object base touches the floor"
+      ],
+      "reasons": [
+        "The earlier development build shows contact with the shadow.",
+        "The mesh is placed on the floor.",
+        "The shadow should still touch the object.",
+        "The model remains on the floor."
+      ],
+      "sample": [
+        "At rest inspect the receiving surface from the footprint outward along the cast shadow. Answer yes if the dark region begins at the footprint with no visible strip of light.",
+        "At that instant inspect the mesh and floor in a side view with the floor plane marked. Answer yes if the bottom of the mesh rests on the plane."
+      ],
+      "setup": "Keep the mesh resting on a flat floor. Aim one shadow-casting spotlight at it. Use each development build with its default bias and identical placement.",
+      "situations": [
+        "4.4 dev 6",
+        "4.4 dev 7"
+      ],
+      "topic": "3d",
+      "working": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "altered": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "case": "c1f55976",
+      "inferred": "Use a settled desktop view, fixed decoration and a purely downward shift of about 15 pixels in the altered condition. Rightward displacement is an authored check of the other component.",
+      "issue": 101357,
+      "ja": [
+        "初期設定でゲームを起動すると、ウィンドウは画面の中央に開きます。ゲーム内で中央に戻すボタンを押すと、ウィンドウが15ピクセルほど下にずれます。押した後も最初の位置を保ちたいです。",
+        "ゲームのウィンドウが開いたとき",
+        "中央に戻すボタンを押した後",
+        "ウィンドウの中心は最初より下にありますか？",
+        "ウィンドウの中心は最初より右にありますか？"
+      ],
+      "ko": [
+        "기본 설정으로 게임을 켜면 창이 화면 한가운데 떠요. 게임 안에서 창을 가운데로 옮기는 버튼을 누르면 창이 오히려 15픽셀쯤 내려가요. 버튼을 눌러도 처음 위치에 그대로 있어야 해요.",
+        "게임 창이 처음 열렸을 때",
+        "가운데 정렬 버튼을 누른 뒤",
+        "창의 중심이 처음보다 아래에 있나요?",
+        "창의 중심이 처음보다 오른쪽에 있나요?"
+      ],
+      "position": 2,
+      "proxy": "The comparison supplies a centered window. Its horizontal coordinate is available from the same position even if the only change is vertical.",
+      "questions": [
+        "Window center below its initial position",
+        "Window center to the right of its initial position"
+      ],
+      "reasons": [
+        "The initial vertical mark is the reference.",
+        "The horizontal mark is also the launch reference.",
+        "Centering an already centered window should not lower it.",
+        "The horizontal center should stay fixed."
+      ],
+      "sample": [
+        "Use the same outer frame and desktop coordinates in the settled launch and post-press images. Answer yes if its center is lower than the launch mark.",
+        "Use the same images and frame. Answer yes if the center lies to the right of the launch mark."
+      ],
+      "setup": "Open the game window with default settings on one fixed desktop. Mark its center once at launch, then press the in-game centering button once without moving or resizing anything else.",
+      "situations": [
+        "Initial centered window",
+        "After a press of the in-game centering button"
+      ],
+      "topic": "gui",
+      "working": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "altered": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "case": "e4ec033f",
+      "inferred": "RESET names the initial size animation in this example. Use a fully visible reference panel with room to double. Distinguish the saved animation value from the live node property. The unchanged key is a modeled possibility. Width follows the reported label comparison.",
+      "issue": 101963,
+      "ja": [
+        "内側のパネルの元の大きさを初期化用のRESETアニメーションに保存してあります。親のシーンを選んだままゲームを起動すると、新しいベータ版ではパネルの幅が2倍になります。前の開発版のように起動しても元の幅を保ちたいです。",
+        "前の開発版",
+        "新しいベータ版",
+        "起動直後、画面に描かれたパネルの幅は元の2倍ですか？",
+        "起動直後、RESETアニメーションに記録されたパネルの幅は元の2倍ですか？"
+      ],
+      "ko": [
+        "안쪽 패널의 원래 크기를 초기화용 RESET 애니메이션에 저장해 뒀어요. 상위 장면을 선택한 채 게임을 실행하면 새 베타판에서는 패널 너비가 두 배가 돼요. 이전 개발판처럼 실행해도 원래 너비가 유지돼야 해요.",
+        "이전 개발판",
+        "새 베타판",
+        "실행 직후 화면에 그려진 패널의 너비가 원래의 두 배인가요?",
+        "실행 직후 RESET 애니메이션에 기록된 패널 너비가 원래의 두 배인가요?"
+      ],
+      "position": 6,
+      "proxy": "The report first gives the size recorded in the reset animation as equal to the designed size. The rendered width may change while that saved value stays fixed.",
+      "questions": [
+        "Rendered panel twice its original width on launch",
+        "Stored reset width twice the original width on launch"
+      ],
+      "reasons": [
+        "The earlier release displays the original width.",
+        "The reset animation records the original size.",
+        "The newer release should also display that width.",
+        "Launching should preserve the authored key."
+      ],
+      "sample": [
+        "Measure the span of the rendered panel between its left and right edges on the first settled game frame. Answer yes if that span is twice the original span at the same scale.",
+        "Read the width saved on the reset key at launch in the same units used at authoring. Answer yes if that recorded width is twice its original value."
+      ],
+      "setup": "Keep the parent interface scene selected at launch. Use one nested panel with its original width recorded in the reset animation. Hold the display scale and initial scene constant.",
+      "situations": [
+        "4.4 dev 7",
+        "4.4 beta 1"
+      ],
+      "topic": "gui",
+      "working": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "altered": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "case": "c91eddd0",
+      "inferred": "The assigned menu image is an example of the reported interface element. Set its scale directly or apply the same starting enlargement to the window contents. Use a layout where its edge moves with the window. Treat a transient back-and-forth pixel departure from that path as wobble. Normal pixel steps count as steady.",
+      "issue": 102656,
+      "ja": [
+        "ウィンドウの中身全体に拡大率を設定し、隅をドラッグしてサイズを変えると、メニュー画像の縁がピクセル単位でぶれます。メニュー画像だけに拡大率を設定したときのように、ウィンドウの大きさを変えても縁がぶれないようにしたいです。",
+        "メニュー画像だけに倍率を設定",
+        "ウィンドウの中身全体に倍率を設定",
+        "大きさを変えている間、画像の縁はぶれずに動きますか？",
+        "大きさを変えている間、ウィンドウの枠はぶれずに動きますか？"
+      ],
+      "ko": [
+        "창 내용 전체에 확대 배율을 설정한 뒤 창 모서리를 끌면 메뉴 그림의 가장자리가 픽셀 단위로 흔들려요. 메뉴 그림에만 확대 배율을 설정했을 때처럼 창 크기를 바꿔도 가장자리가 떨리지 않으면 좋겠어요.",
+        "메뉴 그림에만 배율 설정",
+        "창 내용 전체에 배율 설정",
+        "창 크기를 바꾸는 동안 그림 가장자리가 떨림 없이 움직이나요?",
+        "창 크기를 바꾸는 동안 창 테두리가 떨림 없이 움직이나요?"
+      ],
+      "position": 9,
+      "proxy": "The report describes resizing by dragging the window. The window frame can advance smoothly while a control inside it jitters.",
+      "questions": [
+        "Image edge stays steady through resizing",
+        "Outer window border stays steady through resizing"
+      ],
+      "reasons": [
+        "The directly scaled element is reported steady.",
+        "The chosen drag is steady.",
+        "Resizing should leave the window-scaled element steady too.",
+        "The same drag should keep the outer border steady."
+      ],
+      "sample": [
+        "At each displayed resize step compare a marked image edge with its intended path in screen pixels. Answer yes if it follows the path without wobbling.",
+        "Follow the adjacent outer window border through the same drag. Answer yes if it follows its outward path without wobbling."
+      ],
+      "setup": "Use the same menu image at the same starting apparent size. Enlarge either that element or the whole window contents. Drag the window corner along one outward path.",
+      "situations": [
+        "Scale the interface element directly",
+        "Scale the window contents"
+      ],
+      "topic": "gui",
+      "working": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "altered": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "case": "dd3dc2f0",
+      "control": "positive",
+      "inferred": "Use settled layouts and an ink containment check. Narrowing only the available width leaves the center visible. This is a planned synthetic control.",
+      "ja": [
+        "メニューが広いときは文字がボタンの中に収まりますが、幅を狭めると文字がはみ出します。狭いメニューでも文字全体をボタンの中に収めたいです。",
+        "元のメニュー幅",
+        "狭めたメニュー幅",
+        "文字全体がボタンの中に収まっていますか？",
+        "ボタンの中心が画面の中に収まっていますか？"
+      ],
+      "ko": [
+        "메뉴가 넓을 때는 글씨가 버튼 안에 다 들어가는데 폭을 줄이면 글씨가 밖으로 삐져나와요. 좁은 메뉴에서도 글씨가 버튼 안에 전부 들어가야 해요.",
+        "원래 메뉴 폭",
+        "줄인 메뉴 폭",
+        "글씨 전체가 버튼 안에 들어가나요?",
+        "버튼 중심이 화면 안에 들어가나요?"
+      ],
+      "proxy": "The positive control fixes the second question to the position of the button center.",
+      "questions": [
+        "All label text inside button",
+        "Button center inside screen"
+      ],
+      "reasons": [
+        "The label fits at the original width.",
+        "The center is on screen.",
+        "Narrowing the menu should preserve the fit.",
+        "The center should stay on screen."
+      ],
+      "sample": [
+        "At the settled layout compare the bounds of all drawn label ink with the button interior. Answer yes if all ink lies inside.",
+        "Compare the midpoint of the button bounds with the screen rectangle in that frame. Answer yes if it lies inside."
+      ],
+      "setup": "Use one button at the two menu widths specified in the plan. Hold the label, display size and text size constant.",
+      "situations": [
+        "Original menu width",
+        "Narrow menu width"
+      ],
+      "working": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "altered": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "case": "e5276b33",
+      "control": "negative",
+      "inferred": "Both builds share these visual changes. No playback bit is specified. Neither build can be classified for sound from these observations.",
+      "ja": [
+        "決定ボタンを押す前はハイライトもアイコンもありません。押すと両方が現れ、そのときに決定音も鳴るはずです。ボタンを押したときに音が鳴ったか確かめたいです。",
+        "決定ボタンを押す前",
+        "決定ボタンを押した後",
+        "ハイライトが見えますか？",
+        "アイコンが見えますか？"
+      ],
+      "ko": [
+        "확인 버튼을 누르기 전에는 강조 표시도 아이콘도 없어요. 누르면 둘 다 나타나고 그때 확인음도 나야 해요. 버튼을 눌렀을 때 소리가 났는지 알고 싶어요.",
+        "확인 버튼을 누르기 전",
+        "확인 버튼을 누른 뒤",
+        "강조 표시가 보이나요?",
+        "아이콘이 보이나요?"
+      ],
+      "proxy": "The planned negative control provides two visual signals. Neither observes playback.",
+      "questions": [
+        "Highlight visible",
+        "Icon visible"
+      ],
+      "reasons": [
+        "The highlight is absent before the press.",
+        "The icon is absent before the press.",
+        "The highlight appears on pressing.",
+        "The icon appears on pressing."
+      ],
+      "sample": [
+        "At the selected instant inspect the button highlight. Answer yes if it is visible.",
+        "At that instant inspect the icon area. Answer yes if the icon is visible."
+      ],
+      "setup": "Examine the same confirmation button just before and immediately after the press. The requested outcome is playback of the confirmation sound.",
+      "situations": [
+        "Before pressing confirm",
+        "After pressing confirm"
+      ],
+      "working": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "files": {
+    "ja-requests.tsv": "3f1c5b6db1e8a3c3a60d6cd641dff5f0f109b94a079b099172f7eb79931fa718",
+    "ja.tsv": "2b3810849ca05fd04a83bb35e36ef1491b83d13068a7e298ec822ccd80f4e576",
+    "ko-requests.tsv": "83f1c6950ef805d01a2e27f1c5e3b783b25d7e346180fe11487a0f2bcf668969",
+    "ko.tsv": "1888c54bc1e35dda7e4412660a4498c16fba3445c3d6917400873aa5e3b78bee"
+  },
+  "first_review": {
+    "conflicts": 0,
+    "presentations": 22,
+    "record_sha256": "7191a1c4305262658a669fdf4845a1e3f4d41271348e369f609c898073485671",
+    "summary_sha256": "7a3276d392ba2331d8eb9701b18cbc688d395c866f308d089440dc1b040548f9"
+  },
+  "inputs": {
+    "before.md": "2ad43c9fc23c3d88cbb07612179e176c533bf0cb3743acb8578da9b23b0978ad",
+    "candidates/collection.md": "67fd616763f6c21f0d4da62700c253bb3353b9aadf90a6db8311c8aa65ebbac0",
+    "candidates/proposals.tsv": "84c4121b305d4f75d75fa38087c26e85afa61f055416d2a4b9d22cf13c94fef4",
+    "candidates/screen2.tsv": "e73ac7afd798874e61990d9560a9adb686d58eb923b917e9c5cabe837a705f17"
+  },
+  "plan": "587b9ccb63e629d1fbbd2fa070c55d61b5103d89",
+  "presentations": {
+    "ja": [
+      {
+        "builds": [
+          1,
+          0
+        ],
+        "case": "c1f55976",
+        "cells": {
+          "AX": [
+            1,
+            0
+          ],
+          "AY": [
+            0,
+            0
+          ],
+          "BX": [
+            0,
+            0
+          ],
+          "BY": [
+            0,
+            0
+          ]
+        },
+        "decisions": [
+          "investigate",
+          "keep"
+        ],
+        "id": "dac0c4d7",
+        "questions": [
+          0,
+          1
+        ],
+        "rows": [
+          1,
+          0
+        ],
+        "separating": "AX"
+      },
+      {
+        "builds": [
+          1,
+          0
+        ],
+        "case": "c91eddd0",
+        "cells": {
+          "AX": [
+            1,
+            1
+          ],
+          "AY": [
+            1,
+            1
+          ],
+          "BX": [
+            1,
+            1
+          ],
+          "BY": [
+            0,
+            1
+          ]
+        },
+        "decisions": [
+          "investigate",
+          "keep"
+        ],
+        "id": "e097b109",
+        "questions": [
+          1,
+          0
+        ],
+        "rows": [
+          0,
+          1
+        ],
+        "separating": "BY"
+      },
+      {
+        "builds": [
+          0,
+          1
+        ],
+        "case": "b1d5f974",
+        "cells": {
+          "AX": [
+            1,
+            1
+          ],
+          "AY": [
+            0,
+            0
+          ],
+          "BX": [
+            1,
+            1
+          ],
+          "BY": [
+            0,
+            1
+          ]
+        },
+        "decisions": [
+          "keep",
+          "investigate"
+        ],
+        "id": "d3133ef8",
+        "questions": [
+          1,
+          0
+        ],
+        "rows": [
+          0,
+          1
+        ],
+        "separating": "BY"
+      },
+      {
+        "builds": [
+          0,
+          1
+        ],
+        "case": "e5cd3a36",
+        "cells": {
+          "AX": [
+            1,
+            1
+          ],
+          "AY": [
+            1,
+            1
+          ],
+          "BX": [
+            1,
+            0
+          ],
+          "BY": [
+            1,
+            1
+          ]
+        },
+        "decisions": [
+          "keep",
+          "investigate"
+        ],
+        "id": "cea48598",
+        "questions": [
+          0,
+          1
+        ],
+        "rows": [
+          0,
+          1
+        ],
+        "separating": "BX"
+      },
+      {
+        "builds": [
+          1,
+          0
+        ],
+        "case": "dc04bf71",
+        "cells": {
+          "AX": [
+            1,
+            1
+          ],
+          "AY": [
+            1,
+            1
+          ],
+          "BX": [
+            0,
+            1
+          ],
+          "BY": [
+            1,
+            1
+          ]
+        },
+        "decisions": [
+          "investigate",
+          "keep"
+        ],
+        "id": "e4abfc51",
+        "questions": [
+          0,
+          1
+        ],
+        "rows": [
+          0,
+          1
+        ],
+        "separating": "BX"
+      },
+      {
+        "builds": [
+          1,
+          0
+        ],
+        "case": "e4ec033f",
+        "cells": {
+          "AX": [
+            1,
+            0
+          ],
+          "AY": [
+            0,
+            0
+          ],
+          "BX": [
+            0,
+            0
+          ],
+          "BY": [
+            0,
+            0
+          ]
+        },
+        "decisions": [
+          "investigate",
+          "keep"
+        ],
+        "id": "c83a8d92",
+        "questions": [
+          0,
+          1
+        ],
+        "rows": [
+          1,
+          0
+        ],
+        "separating": "AX"
+      },
+      {
+        "builds": [
+          1,
+          0
+        ],
+        "case": "dd3dc2f0",
+        "cells": {
+          "AX": [
+            1,
+            1
+          ],
+          "AY": [
+            1,
+            1
+          ],
+          "BX": [
+            1,
+            1
+          ],
+          "BY": [
+            0,
+            1
+          ]
+        },
+        "decisions": [
+          "investigate",
+          "keep"
+        ],
+        "id": "bbb4c4ff",
+        "questions": [
+          1,
+          0
+        ],
+        "rows": [
+          0,
+          1
+        ],
+        "separating": "BY"
+      },
+      {
+        "builds": [
+          0,
+          1
+        ],
+        "case": "f048b145",
+        "cells": {
+          "AX": [
+            1,
+            1
+          ],
+          "AY": [
+            0,
+            0
+          ],
+          "BX": [
+            1,
+            1
+          ],
+          "BY": [
+            0,
+            1
+          ]
+        },
+        "decisions": [
+          "keep",
+          "investigate"
+        ],
+        "id": "a18fb36d",
+        "questions": [
+          1,
+          0
+        ],
+        "rows": [
+          0,
+          1
+        ],
+        "separating": "BY"
+      },
+      {
+        "builds": [
+          0,
+          1
+        ],
+        "case": "e5276b33",
+        "cells": {
+          "AX": [
+            1,
+            1
+          ],
+          "AY": [
+            1,
+            1
+          ],
+          "BX": [
+            0,
+            0
+          ],
+          "BY": [
+            0,
+            0
+          ]
+        },
+        "decisions": [
+          "insufficient",
+          "insufficient"
+        ],
+        "id": "c4f95633",
+        "questions": [
+          1,
+          0
+        ],
+        "rows": [
+          1,
+          0
+        ],
+        "separating": null
+      },
+      {
+        "builds": [
+          1,
+          0
+        ],
+        "case": "fe0fb2e4",
+        "cells": {
+          "AX": [
+            0,
+            1
+          ],
+          "AY": [
+            1,
+            1
+          ],
+          "BX": [
+            1,
+            1
+          ],
+          "BY": [
+            1,
+            1
+          ]
+        },
+        "decisions": [
+          "investigate",
+          "keep"
+        ],
+        "id": "f83d1c61",
+        "questions": [
+          0,
+          1
+        ],
+        "rows": [
+          1,
+          0
+        ],
+        "separating": "AX"
+      },
+      {
+        "builds": [
+          0,
+          1
+        ],
+        "case": "fefd6bbf",
+        "cells": {
+          "AX": [
+            0,
+            1
+          ],
+          "AY": [
+            1,
+            1
+          ],
+          "BX": [
+            0,
+            0
+          ],
+          "BY": [
+            1,
+            1
+          ]
+        },
+        "decisions": [
+          "keep",
+          "investigate"
+        ],
+        "id": "bb1d4a52",
+        "questions": [
+          0,
+          1
+        ],
+        "rows": [
+          1,
+          0
+        ],
+        "separating": "AX"
+      }
+    ],
+    "ko": [
+      {
+        "builds": [
+          0,
+          1
+        ],
+        "case": "dc04bf71",
+        "cells": {
+          "AX": [
+            1,
+            1
+          ],
+          "AY": [
+            1,
+            0
+          ],
+          "BX": [
+            1,
+            1
+          ],
+          "BY": [
+            1,
+            1
+          ]
+        },
+        "decisions": [
+          "keep",
+          "investigate"
+        ],
+        "id": "d56dbd06",
+        "questions": [
+          1,
+          0
+        ],
+        "rows": [
+          1,
+          0
+        ],
+        "separating": "AY"
+      },
+      {
+        "builds": [
+          0,
+          1
+        ],
+        "case": "e5276b33",
+        "cells": {
+          "AX": [
+            0,
+            0
+          ],
+          "AY": [
+            0,
+            0
+          ],
+          "BX": [
+            1,
+            1
+          ],
+          "BY": [
+            1,
+            1
+          ]
+        },
+        "decisions": [
+          "insufficient",
+          "insufficient"
+        ],
+        "id": "a2432128",
+        "questions": [
+          1,
+          0
+        ],
+        "rows": [
+          0,
+          1
+        ],
+        "separating": null
+      },
+      {
+        "builds": [
+          1,
+          0
+        ],
+        "case": "c1f55976",
+        "cells": {
+          "AX": [
+            0,
+            0
+          ],
+          "AY": [
+            0,
+            0
+          ],
+          "BX": [
+            1,
+            0
+          ],
+          "BY": [
+            0,
+            0
+          ]
+        },
+        "decisions": [
+          "investigate",
+          "keep"
+        ],
+        "id": "d757d8ba",
+        "questions": [
+          0,
+          1
+        ],
+        "rows": [
+          0,
+          1
+        ],
+        "separating": "BX"
+      },
+      {
+        "builds": [
+          0,
+          1
+        ],
+        "case": "fe0fb2e4",
+        "cells": {
+          "AX": [
+            1,
+            1
+          ],
+          "AY": [
+            1,
+            1
+          ],
+          "BX": [
+            1,
+            0
+          ],
+          "BY": [
+            1,
+            1
+          ]
+        },
+        "decisions": [
+          "keep",
+          "investigate"
+        ],
+        "id": "d65b6091",
+        "questions": [
+          0,
+          1
+        ],
+        "rows": [
+          0,
+          1
+        ],
+        "separating": "BX"
+      },
+      {
+        "builds": [
+          1,
+          0
+        ],
+        "case": "c91eddd0",
+        "cells": {
+          "AX": [
+            1,
+            1
+          ],
+          "AY": [
+            0,
+            1
+          ],
+          "BX": [
+            1,
+            1
+          ],
+          "BY": [
+            1,
+            1
+          ]
+        },
+        "decisions": [
+          "investigate",
+          "keep"
+        ],
+        "id": "afac4551",
+        "questions": [
+          1,
+          0
+        ],
+        "rows": [
+          1,
+          0
+        ],
+        "separating": "AY"
+      },
+      {
+        "builds": [
+          1,
+          0
+        ],
+        "case": "e4ec033f",
+        "cells": {
+          "AX": [
+            0,
+            0
+          ],
+          "AY": [
+            0,
+            0
+          ],
+          "BX": [
+            1,
+            0
+          ],
+          "BY": [
+            0,
+            0
+          ]
+        },
+        "decisions": [
+          "investigate",
+          "keep"
+        ],
+        "id": "d9770a2b",
+        "questions": [
+          0,
+          1
+        ],
+        "rows": [
+          0,
+          1
+        ],
+        "separating": "BX"
+      },
+      {
+        "builds": [
+          0,
+          1
+        ],
+        "case": "dd3dc2f0",
+        "cells": {
+          "AX": [
+            1,
+            1
+          ],
+          "AY": [
+            1,
+            1
+          ],
+          "BX": [
+            1,
+            0
+          ],
+          "BY": [
+            1,
+            1
+          ]
+        },
+        "decisions": [
+          "keep",
+          "investigate"
+        ],
+        "id": "e9d4cacd",
+        "questions": [
+          0,
+          1
+        ],
+        "rows": [
+          0,
+          1
+        ],
+        "separating": "BX"
+      },
+      {
+        "builds": [
+          0,
+          1
+        ],
+        "case": "b1d5f974",
+        "cells": {
+          "AX": [
+            1,
+            1
+          ],
+          "AY": [
+            0,
+            1
+          ],
+          "BX": [
+            1,
+            1
+          ],
+          "BY": [
+            0,
+            0
+          ]
+        },
+        "decisions": [
+          "keep",
+          "investigate"
+        ],
+        "id": "d2959fc3",
+        "questions": [
+          1,
+          0
+        ],
+        "rows": [
+          1,
+          0
+        ],
+        "separating": "AY"
+      },
+      {
+        "builds": [
+          0,
+          1
+        ],
+        "case": "fefd6bbf",
+        "cells": {
+          "AX": [
+            0,
+            1
+          ],
+          "AY": [
+            1,
+            1
+          ],
+          "BX": [
+            0,
+            0
+          ],
+          "BY": [
+            1,
+            1
+          ]
+        },
+        "decisions": [
+          "keep",
+          "investigate"
+        ],
+        "id": "b9acf1e0",
+        "questions": [
+          0,
+          1
+        ],
+        "rows": [
+          1,
+          0
+        ],
+        "separating": "AX"
+      },
+      {
+        "builds": [
+          0,
+          1
+        ],
+        "case": "f048b145",
+        "cells": {
+          "AX": [
+            1,
+            1
+          ],
+          "AY": [
+            0,
+            0
+          ],
+          "BX": [
+            1,
+            1
+          ],
+          "BY": [
+            0,
+            1
+          ]
+        },
+        "decisions": [
+          "keep",
+          "investigate"
+        ],
+        "id": "bef213fa",
+        "questions": [
+          1,
+          0
+        ],
+        "rows": [
+          0,
+          1
+        ],
+        "separating": "BY"
+      },
+      {
+        "builds": [
+          0,
+          1
+        ],
+        "case": "e5cd3a36",
+        "cells": {
+          "AX": [
+            1,
+            1
+          ],
+          "AY": [
+            1,
+            1
+          ],
+          "BX": [
+            1,
+            1
+          ],
+          "BY": [
+            1,
+            0
+          ]
+        },
+        "decisions": [
+          "keep",
+          "investigate"
+        ],
+        "id": "bbdeb94b",
+        "questions": [
+          1,
+          0
+        ],
+        "rows": [
+          0,
+          1
+        ],
+        "separating": "BY"
+      }
+    ]
+  },
+  "roster": "e7c5ff53dd8472a44de4de1694c2aac476887989",
+  "schema": [
+    "The private case identifier joins the two presentations. Issue numbers refer to public roster entries. All invented details describe synthetic observations.",
+    "Cases give the original situation and question order. Row zero is the comparison. Row one is the reported challenge. Column zero is the target and column one the proxy, except for the two visual signals of the sound control.",
+    "The working and altered tables use situation rows and question columns. Reasons follow row order, then column order. A bit of one means yes to the literal question. A bit of zero means no.",
+    "In each presentation rows A and B, questions X and Y and builds M and N map to the canonical order by zero-based indices. Build zero is the working table and one is the altered table. The sound control has two identical tables.",
+    "Each cell gives readings for M and N in that order. The decisions apply to the separating cell alone. Equal readings cannot earn a use success. Only the sound control asks for two insufficient judgments on any cell.",
+    "Case order and all three permutations are independent random shuffles for each language, shared across the three arms. Each public case ID is opaque and unique."
+  ],
+  "second_review": {
+    "conflicts": 0,
+    "notes": "The menu image is an assigned example of an interface element. The positive control spells out the overflow symptom. Neither changes the stipulated readings.",
+    "presentations": 22,
+    "review_sheet_sha256": "1398cf006b8ebcb8fa9e8c1a3ed9f922fe5c6715e500b2458120af805e592ea7",
+    "same_assignments": true,
+    "scope": "The reread agreed with the original cell and problem-state direction for both languages after revision."
+  },
+  "study": "Borrow"
+}
