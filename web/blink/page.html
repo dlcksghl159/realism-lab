@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151529">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Inspect a courier's blink through a lock of hair in two original game portraits.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect width='44' height='44' rx='9' fill='%23151529'/%3E%3Cpath fill='%23ffd286' d='M31 7A17 17 0 1 0 37 32A16 16 0 0 1 31 7'/%3E%3C/svg%3E">
+<title>Night Shift · Realism Lab</title>
+<style>/* design */</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol viewBox="0 0 24 24" id="i-play"><path fill="currentColor" stroke="none" d="M6 3v18l15-9Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-pause"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-again"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-prev"><path d="M5 5v14M18 5l-9 7 9 7Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-next"><path d="M19 5v14M6 5l9 7-9 7Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-link"><path d="M13 6l2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-5 0M11 18l-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 5 0M8 16l8-8"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-globe"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-arrow"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-fold"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-check"><path d="m4 13 5 5L20 6" stroke-width="3"/></symbol>
+</svg>
+<div class="folio">
+<header>
+<div class="brand">
+<svg class="moon" viewBox="0 0 68 68" aria-hidden="true">
+<circle cx="34" cy="34" r="32" stroke="currentColor" fill="none" stroke-width="1.75"/>
+<circle cx="34" cy="34" r="29" stroke="currentColor" fill="none" stroke-dasharray="1.5 5.5" stroke-width="2.5"/>
+<path fill="currentColor" d="M30 12a22 22 0 1 0 25 28A20 20 0 0 1 30 12M43 12q0 12-10 14 10 0 10 10 0-10 10-10-10-2-10-14M31 27l-1 4-4 1 4 1 1 4 1-4 4-1-4-1Z"/>
+</svg>
+<div><p>Realism Lab</p><h1 data-t="title">Night Shift</h1></div>
+</div>
+<div class="quick" role="group" data-label="cases">
+<button data-case="0"><small>01</small><span data-t="strand"></span></button>
+<button data-case="1"><small>02</small><span data-t="edge"></span></button>
+<button data-case="2"><small>03</small><span data-t="closed"></span></button>
+</div>
+<label class="language combo"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span id="langChoice" aria-hidden="true"></span><select id="lang" data-label="language"><!-- languages --></select></label>
+</header>
+<main>
+<div class="gallery">
+<section class="scene" data-label="painting">
+<div id="mat">
+<div class="frame" id="pane">
+<canvas id="portrait" width="96" height="96" role="img" data-label="scene" tabindex="0" aria-describedby="keys"></canvas>
+<span aria-hidden="true" class="scope" id="scope"></span>
+</div>
+<span id="busy" role="status" hidden></span>
+</div>
+<div class="caption"><span id="count"></span><button id="target" data-t="showTarget" aria-pressed="false"></button><button id="native" aria-pressed="false" data-t="native"></button></div>
+<div class="transport">
+<button id="play" data-tip="play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+<button id="prev" data-tip="prev"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button>
+<input type="range" id="scrub" data-label="time" min="0" max="12" value="2" step="1">
+<button id="next" data-tip="next"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+<strong id="pose"></strong>
+</div>
+</section>
+<aside class="settings" data-label="tools">
+<div class="heading"><h2 data-t="model"></h2><button id="reset" data-t="reset"></button></div>
+<div class="seg" role="group" data-label="model"><button data-art="paint" data-t="paint"></button><button data-art="round" data-t="round"></button></div>
+<div class="row"><span data-t="turn"></span><div class="seg" role="group" data-label="turn"><button data-sign="1" data-t="first"></button><button data-sign="-1" data-t="reverse"></button></div></div>
+<div class="row"><span data-t="resolution"></span><div class="seg" role="group" data-label="resolution"><button data-size="96">96 px</button><button data-size="288">288 px</button></div></div>
+<div class="row"><span data-t="aim"></span><div class="seg" role="group" data-label="aim"><button data-aim="L" data-t="left"></button><button data-aim="R" data-t="right"></button></div></div>
+<div class="treat"><h2 data-t="method"></h2>
+<div class="methods" role="group" data-label="method">
+<button data-method="ordinary"><svg width="32" height="20" viewBox="0 0 32 20" aria-hidden="true">
+<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 3h26M5 8h22M7 13h18"/>
+
+</svg><span data-t="opaque"></span><b></b></button><button data-method="D1"><svg width="32" height="20" viewBox="0 0 32 20" aria-hidden="true">
+<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 3h24M7 9h18M4 15h24"/>
+<circle cx="16" cy="10" r="3.8" fill="currentColor"/>
+</svg><span data-t="duplicate"></span><b>1×</b></button><button data-method="G1"><svg width="32" height="20" viewBox="0 0 32 20" aria-hidden="true">
+<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 3h24v13H4Z"/>
+<circle cx="16" cy="10" r="3.8" fill="currentColor"/>
+</svg><span data-t="group"></span><b>1×</b></button><button data-method="D2"><svg width="32" height="20" viewBox="0 0 32 20" aria-hidden="true">
+<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 3h24M7 9h18M4 15h24"/>
+<circle cx="16" cy="10" r="3.8" fill="currentColor"/>
+</svg><span data-t="duplicate"></span><b>2×</b></button><button data-method="G2"><svg width="32" height="20" viewBox="0 0 32 20" aria-hidden="true">
+<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 3h24v13H4Z"/>
+<circle cx="16" cy="10" r="3.8" fill="currentColor"/>
+</svg><span data-t="group"></span><b>2×</b></button><button data-method="alarm"><svg width="32" height="20" viewBox="0 0 32 20" aria-hidden="true">
+<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 7q13 12 26 0"/>
+<circle cx="16" cy="10" r="3.8" fill="currentColor"/>
+</svg><span data-t="leak"></span><b></b></button>
+</div></div>
+<p id="tech"></p>
+</aside>
+<section class="details" data-label="zoom">
+<div class="heading"><h2 data-t="zoom"></h2><span class="coords" id="xy"></span></div>
+<div class="compact"><label class="combo"><span id="pickChoice" aria-hidden="true"></span><select id="pick" data-label="method"></select></label><label class="combo"><span id="gazeChoice" aria-hidden="true"></span><select id="gaze" data-label="aim"></select></label></div>
+<figure>
+<figcaption><b id="inspectTitle"></b><span class="chip"><i id="inspectBlock"></i><code id="inspectCode"></code></span></figcaption>
+<div class="crop">
+<canvas id="inspect" width="230" height="110" role="img" data-label="ownLens"></canvas>
+<b aria-hidden="true"></b></div>
+</figure>
+<figure>
+<figcaption><b id="originalTitle"></b><span class="chip"><i id="originalBlock"></i><code id="originalCode"></code></span></figcaption>
+<div class="crop">
+<canvas id="original" width="230" height="110" role="img" data-label="refLens"></canvas>
+<b aria-hidden="true"></b></div>
+</figure>
+<div class="facts"><div><span data-t="gap"></span><b id="error"></b></div>
+<div><span data-t="changes"></span><b id="sensitive"></b></div></div>
+<div class="find"><button class="button" id="focus" data-t="center"></button><button class="button" id="worst" data-t="largest"></button></div>
+<p class="sr" id="pixel" role="status"></p>
+<p id="keys" data-t="inspectHelp"></p>
+</section>
+</div>
+<div class="story"><div class="knot" aria-hidden="true">✦</div><p id="observation"></p>
+<button id="copy"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span data-t="copy"></span></button></div>
+<div class="echo"><input type="text" data-label="copy" id="url" readonly spellcheck="false" hidden><p id="message" role="status"></p></div>
+<details><summary><svg class="ic" aria-hidden="true"><use href="#i-fold"/></svg><span data-t="about"></span></summary>
+<div class="tips">
+<div><h3 data-t="firstHead"></h3><p data-t="firstNote"></p></div>
+<div><h3 data-t="secondHead"></h3><p data-t="secondNote"></p></div>
+<div><h3 data-t="thirdHead"></h3><p data-t="thirdNote"></p></div>
+</div></details>
+</main>
+<footer>
+<a href="https://github.com/dlcksghl159/realism-lab" rel="noreferrer" target="_blank">Realism Lab</a>
+<span aria-hidden="true"></span>
+<a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/blink/" rel="noreferrer" target="_blank"><span data-t="study"></span><svg aria-hidden="true" class="ic"><use href="#i-arrow"/></svg></a>
+</footer>
+</div>
+<script>
+/* source */
+</script>
+</body>
+</html>

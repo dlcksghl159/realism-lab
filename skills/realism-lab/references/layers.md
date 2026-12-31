@@ -71,6 +71,8 @@ Lower a single light through the sheet. In [Firefly crossing](https://dlcksghl15
 
 ### An eye behind the fringe
 
+Open [Night Shift offline](../scripts/blink.html) or [start with the shut eye](https://dlcksghl159.github.io/realism-lab/blink/#en/paint/-1/5/alarm/R/96/-/-/0/0). Switch from **Leak test** to **Duplicate**. The number of pixels that change when the pupil moves should fall from 18 to zero. The color gap at a hair edge may remain. Select **01** and try **Duplicate 2×** to remove the local tint. On **02** the same method leaves a gap of 24. Check both cases before accepting a fix.
+
 Choose which surface may show through. Clip the iris to the eye opening, draw the lashes, then allow part of that finished eye through the specified lock of hair. Keep the hand opaque. When drawing another hair layer, limit it to the overlap. When using a group with premultiplied color, reduce color and coverage together.
 
 Now change the pupil and glint **behind a closed lid**. Try the same action under a passing glove. An unchanged view is useful only if the open eye still changes. Check both turns at dialogue size and keep the parting on the same side. In [two portraits](https://github.com/dlcksghl159/realism-lab/tree/main/studies/blink/), grouping at native resolution passed the first turn and missed the other at 96 px. Composing the eye region at twice the width and height before reducing it worked in both. At 288 px the simpler duplicate hair layer passed at native size. Measure the cost on the target device.

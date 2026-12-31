@@ -1,5 +1,7 @@
 # A blink under a lock of hair
 
+[Inspect the blink](https://dlcksghl159.github.io/realism-lab/blink/#en/paint/-1/5/alarm/R/96/-/-/0/0) · [Follow a color error](https://dlcksghl159.github.io/realism-lab/blink/#en/paint/-1/2/G1/R/96/35/43/0/0) · [Controls and offline version](../../web/blink/)
+
 The night courier turns toward the lamp. You can see a little of her eye through the fringe. When she blinks, **can you still see her pupil move?**
 
 Finish the eye first, with the iris clipped to the opening and the lashes drawn over it. For these portraits at 288 px, a faint second copy of the hair over the finished eye worked at native size. At 96 px, draw that region at **twice the width and height** and shrink it once. Turning the other way changed the choice.

@@ -277,6 +277,8 @@ Realism Lab drew [the rooftop crossing](web/upbeat/roof/) and created [the clear
 
 ## A blink under a lock of hair
 
+[Night Shift](web/blink/) packages this original art in [a portable player](skills/realism-lab/scripts/blink.html). The viewer, renderer, codec and checks use MIT. The embedded pictures, text and translations use CC BY 4.0.
+
 The [painted courier, curved model, lighting, portraits and comparison](studies/blink/) are original work by Realism Lab. Art, text and measurements use CC BY 4.0. Code uses MIT. The [search record](studies/blink/search.md) credits the CEDEC program, studio talk, technical articles and artists' discussion that prompted the experiment. No artwork from those sources is included.
 
 ## Which menu check would catch the mistake?

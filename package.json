@@ -7,6 +7,9 @@
   "type": "module",
   "scripts": {
     "test:pin": "node studies/spool/pin/check.mjs && node studies/spool/pin/picture.mjs && node studies/spool/pin/mesh.mjs",
+    "build:blink": "node web/blink/build.mjs",
+    "test:blink": "node web/blink/build.mjs --check && node tests/blink-lens.mjs && node tests/blink.mjs --file",
+    "check:blink-art": "node web/blink/portrait/bake.mjs && node web/blink/portrait/check.mjs --all chromium firefox webkit",
     "build:upbeat": "node web/upbeat/build.mjs",
     "test:upbeat": "node web/upbeat/build.mjs --check && node tests/upbeat-clock.mjs && node web/upbeat/roof/check.mjs && node tests/upbeat.mjs --file",
     "build:veil": "node web/veil/build.mjs",
