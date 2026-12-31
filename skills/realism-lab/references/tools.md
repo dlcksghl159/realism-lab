@@ -69,7 +69,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/route_queue.gd`](../scripts/route_queue.gd) | [Keep a valid route while waiting for the next](path.md#godot-queue-example) | Godot 4.8 |
 | [`scripts/frame.mjs`](../scripts/frame.mjs) | Bound a browser timestamp at entry or resume | JavaScript module |
 | [`scripts/look.mjs`](../scripts/look.mjs) · [`look.gd`](../scripts/look.gd) · [`Look.cs`](../scripts/Look.cs) | [Trace stick direction, zoom, turns and gestures](look.md) | JavaScript module, Godot 4 or C# |
-| [`scripts/reading.mjs`](../scripts/reading.mjs) | [Check line fragments, short cues and overlapping messages](locale.md#check-space-and-time-separately) | JavaScript modules with Intl.Segmenter |
+| [`scripts/reading.mjs`](../scripts/reading.mjs) | [Check line fragments, short cues and overlapping messages](locale.md#check-space-and-time-separately) and [choose reveal stops](locale.md#the-label-changes-when-i-skip) | JavaScript modules with Intl.Segmenter |
 | [`scripts/input.mjs`](../scripts/input.mjs) | Ordered local action timestamps and pause accounting | JavaScript modules |
 | [`scripts/turns.mjs`](../scripts/turns.mjs), [`checkpoint.mjs`](../scripts/checkpoint.mjs) | [Undo a turn, test a late save and recover a local session](history.md) | JavaScript modules, IndexedDB for the optional browser adapter |
 | [`scripts/carriage.mjs`](../scripts/carriage.mjs) | [Fit supports and pivots to a curved route](miniatures.md#fit-the-supports) | JavaScript module |

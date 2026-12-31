@@ -26,6 +26,25 @@ Start with a pseudo-locale for stress, including text expansion and marked edges
 
 If two views move from side by side to stacked on a phone, refer to stable labels such as A and B. Keep the comparison labels and settings unambiguous when a user swaps or isolates one side. Save a link to a nondefault moment, change language, reopen the link on another layout and check both the moment and the active side. [Try one frame of the wing study](https://dlcksghl159.github.io/realism-lab/reed/transfer.html#clock/82/b).
 
+## The label changes when I skip
+
+Use the same font, scale, width and baseline for instant display, completed reveal and skip. On every path check the actual mark against its base. Even with the same width a joined word can break. Compare a Thai pair like ท่า and ที่. Move it down one line. A single upward shift that clears the vowel can leave a tone floating over another letter. Keep a real word with a mark below the base too.
+
+In [five short examples](https://github.com/dlcksghl159/realism-lab/tree/main/studies/above/), drawing one grapheme at a time matched the intact words. More strings disclosed differences in spacing and Arabic joins. Check both sides of the boundary in the final game font. Ask a fluent reader to transcribe at play size.
+
+- For stable layout, shape the line in context, keep its final wrapping and reveal mapped glyph groups together. Include the whole join, ligature or icon where needed. Keep the reading order in mixed directions. In [Godot](https://docs.godotengine.org/en/stable/classes/class_textserver.html#enum-textserver-visiblecharactersbehavior), compare trimming before shaping and showing the mapped characters after shaping. Check for a wrap just before the last word.
+- For a typing effect, redraw the full growing prefix. Check unexpected changes to earlier text. Compare the **last** frame to a fresh full draw. Skip should reach that same result immediately. Preserve access to the whole message for assistive technology without announcing every piece.
+
+```js
+import { revealStops } from './scripts/reading.mjs'
+const text = 'ที่ A'
+const ends = revealStops(text, 'th') // [0, 3, 4, 5]
+const first = text.slice(0, ends[1]) // ที่
+const joined = revealStops('حفظ', 'ar', [[0, 3]]) // [0, 3]
+```
+
+Use the final plain string after substitution. The stops are UTF-16 offsets from the start, including zero and the end. Each optional range includes its start and excludes its end. A range removes any stop strictly inside it. Use source ranges from the actual layout or translator-approved spans. Use these boundaries to time the reveal. Draw the line with its context intact. Preserve the engine's mapping between source and glyphs. [Grapheme boundaries](https://unicode.org/reports/tr29/) alone cannot recover it.
+
 ## Give two choices opposite meanings
 
 Find two actions a player must tell apart. In [Signal Quay](https://dlcksghl159.github.io/realism-lab/quay/compare.html#en/24), the docks have two physical plates. A number on the left means a different destination from the same number on the right. Hold the caller, clock and camera still and swap only the requested dock. Capture the actual rendered calls.

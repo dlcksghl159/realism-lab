@@ -27,6 +27,49 @@ export function labelLines(boxes, vertical = false) {
   return count
 }
 
+function graphemes(locale) {
+  if (typeof locale !== 'string' || !locale.trim() || !Intl.Segmenter.supportedLocalesOf(locale).length)
+    throw new RangeError('Choose a supported locale')
+  return new Intl.Segmenter(locale, { granularity: 'grapheme' })
+}
+
+// Offsets in the final plain string, in UTF-16 code units. Only for reveal timing.
+// Preserve shaping context when drawing. A grapheme boundary can still split a join.
+export function revealStops(text, locale, together = []) {
+  if (typeof text !== 'string' || /[\uD800-\uDFFF]/u.test(text))
+    throw new TypeError('Supply plain Unicode text')
+  const segmenter = graphemes(locale)
+  if (!Array.isArray(together)) throw new TypeError('Supply a list of source ranges')
+  const spans = together
+    .map((range) => {
+      if (!Array.isArray(range) || range.length !== 2)
+        throw new TypeError('Each range needs a start and an end')
+      const [start, end] = range
+      if (
+        !Number.isSafeInteger(start) ||
+        !Number.isSafeInteger(end) ||
+        start < 0 ||
+        start >= end ||
+        end > text.length
+      )
+        throw new RangeError('Choose a nonempty range inside the displayed text')
+      return [start, end]
+    })
+    .sort((a, b) => a[0] - b[0])
+  let next = 0
+  let until = 0
+  const stops = [0]
+  for (const { index, segment } of segmenter.segment(text)) {
+    const edge = index + segment.length
+    while (next < spans.length && spans[next][0] < edge) {
+      until = Math.max(until, spans[next][1])
+      next++
+    }
+    if (until <= edge) stops.push(edge)
+  }
+  return stops
+}
+
 function finite(value, name, allowZero = false) {
   if (!Number.isFinite(value) || value < 0 || (!allowZero && value === 0))
     throw new RangeError(name + ' must be ' + (allowZero ? 'non-negative' : 'positive') + ' and finite')
@@ -64,9 +107,7 @@ export function readingWindows(messages, { locale, perSecond, speed = 1, overhea
   finite(perSecond, 'perSecond')
   finite(speed, 'speed')
   finite(overheadMs, 'overheadMs', true)
-  if (typeof locale !== 'string' || !locale.trim() || !Intl.Segmenter.supportedLocalesOf(locale).length)
-    throw new RangeError('Choose a supported locale')
-  const segmenter = new Intl.Segmenter(locale, { granularity: 'grapheme' })
+  const segmenter = graphemes(locale)
   const seen = new Set()
   const rows = messages.map(({ id, startMs, endMs, text }) => {
     if (typeof id !== 'string' || !id.trim() || seen.has(id))

@@ -1,5 +1,46 @@
 import assert from 'node:assert/strict'
-import { labelLines, readingWindows } from '../skills/realism-lab/scripts/reading.mjs'
+import { labelLines, readingWindows, revealStops } from '../skills/realism-lab/scripts/reading.mjs'
+const word = 'ที่'
+assert.deepEqual(revealStops(word, 'th'), [0, 3])
+assert.deepEqual(revealStops('ท่า', 'th'), [0, 2, 3])
+assert.deepEqual(revealStops('حفظ', 'ar', [[0, 3]]), [0, 3])
+assert.deepEqual(revealStops('👩🏽‍🚀한e\u0301\r\n', 'ko'), [0, 7, 8, 10, 12])
+assert.deepEqual(revealStops('한글', 'ko'), [0, 3, 4])
+assert.deepEqual(revealStops('', 'zh-Hant'), [0])
+assert.throws(() => revealStops('a\uD800', 'ko'))
+assert.throws(() => revealStops('a', ''))
+for (const bad of [
+  null,
+  ['x'],
+  [[0, 4]],
+  [[-1, 1]],
+  [[1, 1]],
+  [[1, NaN]],
+  [[0.5, 1]],
+  [[2, 1]],
+  [[0, 1, 2]],
+])
+  assert.throws(() => revealStops('one', 'en', bad))
+// A span beginning in the middle of a cluster can only enlarge the revealed unit.
+const probe = 'A😀e\u0301BC'
+const input = [
+  [5, 7],
+  [2, 5],
+  [0, 1],
+]
+const saved = JSON.stringify(input)
+assert.deepEqual(revealStops(probe, 'en', input), [0, 1, 5, 7])
+assert.equal(JSON.stringify(input), saved)
+const spans = []
+for (let i = 0; i < probe.length; i++) for (let j = i + 1; j <= probe.length; j++) spans.push([i, j])
+for (const a of spans)
+  for (const b of spans) {
+    const expected = [0, 1, 3, 5, 6, 7].filter(
+      (i) => ![a, b].some(([left, right]) => left < i && i < right),
+    )
+    assert.deepEqual(revealStops(probe, 'en', [a, b]), expected)
+  }
+
 const box = (left, top, width = 24, height = 14) => ({ left, top, width, height })
 assert.equal(labelLines([]), 0)
 assert.equal(labelLines([box(0, 0), box(25, 2), box(54, 1, 0)]), 1)

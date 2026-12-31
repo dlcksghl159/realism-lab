@@ -232,6 +232,10 @@ Original analysis, short examples and diagrams by Realism Lab in [three reviews]
 
 [The hit you hear when the sound stops](studies/two-edges/) reanalyzes [Experiments 1 and 4](https://osf.io/3jngc/) by H. S. Meyerhoff and S. Suzuki, [paper and authors](https://pubmed.ncbi.nlm.nih.gov/30475053/). The analysis uses [aggregate counts](studies/two-edges/method.md). The authors’ archives, task programs, diagrams and participant records remain at source. New code by Realism Lab under MIT. New text and illustration under CC BY 4.0.
 
+## Text that appears a piece at a time
+
+[The label changes when I skip](studies/above/) shows text rendered with [Noto Sans Thai and Noto Serif Thai](https://github.com/notofonts/thai), [Mali](https://github.com/cadsondemak/Mali), [Kanit](https://github.com/cadsondemak/kanit), [Charm](https://github.com/cadsondemak/charm), [Noto Sans Arabic and Noto Naskh Arabic](https://github.com/notofonts/arabic) and [Amiri](https://github.com/aliftype/amiri). The respective Noto, Mali, Kanit, Charm and Amiri project authors distribute these faces under the SIL Open Font License 1.1. See [font revisions and method](studies/above/method.md). No font files are added to this study. Original text, charts and observations by Realism Lab under CC BY 4.0. Code under MIT.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.
