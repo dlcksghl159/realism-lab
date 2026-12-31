@@ -1,6 +1,6 @@
 # A camera for the full turn
 
-[**Turn the bird in 3D**](https://dlcksghl159.github.io/realism-lab/reed/model.html) · [**Watch the uncut turn · 9 s, 1080p60, 10 MB**](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Download the game character · 16.3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [Play Reedlight](https://dlcksghl159.github.io/realism-lab/reed/) · [Build the character](run.md) · [Restore the light](studio.md) · [Follow a moving surface](coverts.md)
+[**Turn the bird in 3D**](https://dlcksghl159.github.io/realism-lab/reed/model.html) · [**Watch the uncut turn · 9 s, 1080p60, 7.5 MB**](https://dlcksghl159.github.io/realism-lab/reed/return.mp4) · [Download the game character · 16.3 MB](https://dlcksghl159.github.io/realism-lab/reed/kingfisher.glb) · [Play Reedlight](https://dlcksghl159.github.io/realism-lab/reed/) · [Build the character](run.md) · [Restore the light](studio.md) · [Follow a moving surface](coverts.md)
 
 [![Watch the half-speed take. A blue and orange kingfisher sits on a willow branch against a soft green backdrop.](plates/full-00.webp)](https://dlcksghl159.github.io/realism-lab/reed/return.mp4)
 
@@ -75,7 +75,7 @@ blender -b --factory-startup --disable-autoexec "$r/Reedlight.blend" --python-ex
 python "$s/surface_read.py" "$r/skin" "$r/finish.csv"
 ```
 
-For the uncut take, render frames **804 through 1343** on the original 120 Hz timeline, then show all 540 frames at 60 fps. The result is nine silent seconds at half speed, with no frame interpolation. The camera and lights travel with the bird. Use a separate folder for each set of render settings. The [render script](flight.py) skips completed PNGs when resuming. Pass `--step 27` for a quick 20-frame inspection before filling in the rest.
+For the source edition of the uncut take, render frames **804 through 1343** on the original 120 Hz timeline, then show all 540 frames at 60 fps. The result is nine silent seconds at half speed, with no frame interpolation. The camera and lights travel with the bird. Use a separate folder for each set of render settings. The [render script](flight.py) skips completed PNGs when resuming. Pass `--step 27` for a quick 20-frame inspection before filling in the rest.
 
 ```sh
 blender -b --factory-startup --disable-autoexec "$r/Reedlight.blend" --python-exit-code 2 \
@@ -85,5 +85,7 @@ ffmpeg -n -framerate 60 -start_number 804 -i "$r/take/%04d.png" -frames:v 540 \
   -colorspace bt709 -color_trc bt709 -color_primaries bt709 -preset slow -crf 16 \
   -movflags +faststart "$r/return.mp4"
 ```
+
+The [web edition](../../web-film/second/) uses the same 540 frames at the original resolution with a smaller download. Use the pinned input there for a close look at the feathers.
 
 The published renders use Blender 4.5.11, Cycles and `--optix` on an RTX 4060 for both `finishes.py` and `flight.py`. The former uses 48 samples. The latter uses adaptive sampling up to 80 samples with a 0.32-frame shutter. Both use Open Image Denoise. [Original scene and images by Realism Lab contributors, CC BY 4.0](../../../ATTRIBUTION.md). Credit the contributors and identify changes when adapting the artwork.

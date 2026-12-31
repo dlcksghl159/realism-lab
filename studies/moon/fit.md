@@ -2,7 +2,7 @@
 
 The legs clear the shell when the beetle is closed. They also clear it when the beetle is open. In between, a gold knee comes straight through the lacquer.
 
-[Watch the 7.2 s comparison](https://dlcksghl159.github.io/realism-lab/media/moon/hinge.mp4) · [Text track](../../docs/media/moon/hinge.vtt). The gold span marks the leg crossings on the high budget model. The moving pointer follows the source timeline through a pause and a reverse.
+[Watch the 7.2 s comparison](https://dlcksghl159.github.io/realism-lab/media/moon/hinge.mp4) · [Text track](../../docs/media/moon/hinge.vtt). The gold span marks the leg crossings on the high budget model. The moving pointer follows the source timeline through a pause and a reverse. See the [source edition and the lighter download](../web-film/second/), including [what can happen when seeking](../web-film/second/browser.md).
 
 | Swing | Lift and swing |
 | --- | --- |

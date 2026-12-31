@@ -63,6 +63,12 @@ A game can show a replay, cutscene gallery or photo editor inside the same view 
 
 The [wing and lighting test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/reed/transfer/run.md#compare-individual-frames) includes a 144-frame motion pass and a 120-frame lamp swing with only 61 distinct source images. See [controls that change range](menus.md#changing-the-range-while-a-control-has-focus).
 
+### Does the video still fill the crop?
+
+Recheck natural size after playback begins, after resize and on switching streams. Clear the destination, then verify the corners of the copied image. At one size a Windows WebKit build reported 1920 pixels at metadata and 960 after play. A row we sampled at y = 540 was **outside** the copy. Give `drawImage` explicit destination bounds when the intention is to fill those bounds. Preserve the crop and aspect ratio. For pixel inspection match the source size and verify it.
+
+Seek halfway through a known frame at a moving edge. Log the requested time, settled time, video callback time and the visible marker. In [the same tour](https://github.com/dlcksghl159/realism-lab/blob/main/studies/web-film/second/browser.md), two engines could show the same handle and report different callback times. Test a near-cut position as well. If a locator reports “absent”, inspect the shot and the measurement window before using any coordinates.
+
 ## Locate the wait
 
 Measure submission, GPU completion, CPU transfer, processing, encoding, storage and feedback separately. Time the first request as well as a warm burst. In a browser, [canvas PNG encoding](https://html.spec.whatwg.org/multipage/canvas.html#dom-canvas-toblob-dev) can complete later even when the initial copy is costly. Test a [bitmap](https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap) handed to a worker with [OffscreenCanvas](https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas/convertToBlob). A following synchronous ID read can still stall that same thread. Try [a deferred read](https://threejs.org/docs/pages/WebGLRenderer.html#readRenderTargetPixelsAsync) or a staging buffer and a completion fence. Include the cost of retrieving its bytes later.

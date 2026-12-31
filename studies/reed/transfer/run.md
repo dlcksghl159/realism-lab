@@ -107,6 +107,8 @@ The [test](../../../tests/flight-project.gd) visits all 16 method pairs. It chec
 
 ### Record the desktop tour
 
+These commands make the original tours. The [web copies](../../web-film/second/) have a second encode at the same dimensions and frame rate. We kept the originals for comparison.
+
 The [tour script](tour.gd) drives the running project with a fixed clock. It saves 672 PNGs at 1,920 × 1,080. Supply an empty directory. Use `lang=ko` for Korean or another tag from the [menu](../../../web/reed/words/desk.json). Pass the extra argument `proof` after the language for a quick look at every 24th picture in a separate directory. Only a full run can be encoded as shown.
 
 ```sh
