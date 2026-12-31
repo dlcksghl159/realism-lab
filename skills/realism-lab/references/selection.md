@@ -102,6 +102,12 @@ console.assert(hand.finish(seat).method === 'tap')
 - Show `selected` and `dragging` separately. Check IDs against `null`. Ignore release of a different pointer. Call `cancel(id)` on lost capture, `cancel()` to clear the whole interaction on escape, suspension or a new layout. Increase the revision when the action changes.
 - Try `method: 'tap'` and `method: 'drag'` separately. The same motion can mean [a click or an abandoned drag](https://github.com/dlcksghl159/realism-lab/tree/main/studies/spool/grip/). For labeled paths, `travelWindow([{ method, points: [[x0, y0], [x1, y1]] }])` returns the widest tap, shortest drag and a possible threshold. Include all the points. A null sample means these movements need another way to separate them.
 
+### Is the smallest move in the test?
+
+Before choosing a drag limit, try the shortest deliberate adjustment, a return to the start and a small slip on a tap. Repeat on each device. Give a prompt press response, then measure **the first visible change** and the first point beyond the limit, including whether that point arrives only on release. Count wrong actions separately from waiting. If the two intended actions can follow the same path, give them separate handles or modes.
+
+In [82,194 published attempts](https://github.com/dlcksghl159/realism-lab/tree/main/studies/spool/paths/), almost every drag ended more than 128 recorded units from its start. Waiting for 48 units looked good on the touch task. A nine-unit adjustment can never start at that setting. Six hypothetical short returns changed the best limit in each group. Check your own coordinates, sampling and task mix.
+
 ## Choose with the cost of a mistake
 
 [Try the four rules](https://dlcksghl159.github.io/realism-lab/pick/) on one point. Then reverse the candidate order. If the answer changes when independent objects swap list positions, check direct priority and tie handling.

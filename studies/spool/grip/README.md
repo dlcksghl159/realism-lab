@@ -61,4 +61,4 @@ node studies/spool/grip/check.mjs
 
 The table contains 12 histories × 3 method settings × 8 travel limits. In `history` each character is one release. `S` selects, `D` proposes a drag, `T` proposes a tap placement, `X` clears and `.` means there was no active request. The helper never edits a game object. [Integration example](../../../skills/realism-lab/references/selection.md#try-one-more-tap)
 
-[What changed the questions?](reading.md) · [How far does a real tap go?](../paths/before.md)
+[What changed the questions?](reading.md) · [How far does a real tap go?](../paths/)

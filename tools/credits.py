@@ -192,6 +192,10 @@ Realism Lab made the [input examples, chart, tables and text](studies/spool/grip
 
 Realism Lab made the [motion study, strips, figure and records](studies/thimble/mooring/) with AI assistance under CC BY 4.0, using the original [Thimble](studies/thimble/) geometry, wool plates and movement. The [room renderer](web/thimble/room/) and [loop helper](skills/realism-lab/scripts/mooring.mjs) are MIT. The renderer imports Three.js r180, GLTFLoader and RoundedBoxGeometry under the [Three.js MIT license](https://github.com/mrdoob/three.js/blob/r180/LICENSE).
 
+## Real movements and small adjustments
+
+[How far does a real tap go?](studies/spool/paths/) adapts the [data published by Leah Findlater and Lotus Zhang](https://github.com/leahkf/mouseandtouchinput/tree/376fbd0640d99f1ae89d6384a42d51966e4a04f5) for [ASSETS 2020](https://doi.org/10.1145/3373625.3417031) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Realism Lab contributors [selected trials, grouped distances and time differences, and added sensitivity checks, examples and a chart](studies/spool/paths/reading.md). The resulting data, writing and chart use CC BY 4.0. Our scripts are MIT licensed. No user trajectories are included.
+
 ## A second look at a working example
 
 The [six exercises, reviews and drawing](studies/one-more/) and the additional [timing comparison](studies/one-more/clocks.md) use AI assistance. Code is MIT licensed. The original data, art and text are CC BY 4.0, Realism Lab contributors. The [pilot plan](studies/one-more/before.md), [source discussion](studies/one-more/reading.md), [ordinary QA sheet](studies/one-more/ordinary.md) and [existing guide excerpt](studies/one-more/special.md) are original Realism Lab material with AI assistance, CC BY 4.0. External publications retain their respective rights.
