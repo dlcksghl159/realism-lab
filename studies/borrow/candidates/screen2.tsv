@@ -1,0 +1,11 @@
+issue	verdict	reason
+101312	agree	The report describes the gradient at the shadow edge in 4.3 and a clean edge in 3.6.
+101686	agree	The report identifies bright lines at distant zoom in Compatibility and explicitly rules them out in 4.3 Forward+.
+102025	agree	The first flight produces the circle at impact. Reusing the arrows makes it flash at the previous impact site on spawn.
+101589	agree	The scene turns red during baking in beta 1 and the report says the same bake works in dev 7.
+101711	disagree	The text identifies a line in Replace mode but leaves the editor comparison to an image after discussing several modes. It never establishes a clean Replace transition in the editor.
+101823	agree	The report describes the mesh separating from its bones under Jolt and confirms correct behavior with GodotPhysics.
+101357	agree	The same window starts centered and drops about 15 pixels when the player presses the button.
+101963	agree	The report lists dev 7 as unaffected and describes the Panel doubling on launch. The equivalent Label example identifies width as the affected dimension.
+102656	agree	The report describes visible jitter during window resizing with window scaling and explicitly says direct node scaling avoids it.
+101857	agree	The report names the gap between the mesh and its spotlight shadow as peter-panning and explicitly lists dev 6 as unaffected.
