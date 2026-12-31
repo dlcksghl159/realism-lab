@@ -47,3 +47,13 @@ To prepare local copies with network access, put `godot.json` in your working di
 ```sh
 python -B -S studies/again/packets.py G godot.json .local/frame-audit --fetch
 ```
+
+## Second reading
+
+[Both Godot judgments were saved](https://github.com/dlcksghl159/realism-lab/tree/d1cd2c85be630e8b4c74479a91a830c5d633d374/studies/again/godot/) before we scored the [Defold directories](D.tsv) or fetched any of their source text. The same budgets opened 35 different projects. One appeared on all three lists. The audit added 12 of the remaining 18 quiet names and 24 of the other 94. All 99 eligible scripts were available in full.
+
+Two fresh AI readers received those 71 projects in their own orders with the same restrictions. For each collection the two order names are **north** and **south**. A key such as P015 refers to a single collection. To make this second set of packets, use the second tree and keep the same private work root.
+
+```sh
+python -B -S studies/again/packets.py D defold.json .local/frame-audit --fetch
+```
