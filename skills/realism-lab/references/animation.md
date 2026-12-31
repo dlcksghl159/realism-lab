@@ -16,6 +16,8 @@ One transform must own each constraint. A late aim pass moving a weapon after bo
 
 ### When an idle drifts away
 
+[Try three takes offline](../scripts/footing.html). Choose a moving hip and two planted boots. Freezing the drawing can pass the foot check and lose the gesture. Now [run on a moving support](https://dlcksghl159.github.io/realism-lab/footing/#en/Run/C/6/picture/slide/left/reveal). At drawing 6, change from the picture camera to the body camera. The mouse shifts on screen. The sole stays 6.12 mm from its mark. At the end this error vanishes. Try the same comparison in the smallest view, then inspect between your own drawings.
+
 Mark a point on the collision body and its counterpart on the picture. Pick a neutral point near the feet that should stay put while the chest sways. Include the intended offset, scale, tilt and parent motion. Measure the final output on the clock a player sees.
 
 With [`mooring.mjs`](../scripts/mooring.mjs), record `anchorGap(picture, body, tilt)` for each sample. Both points use world `{x, y, z}` in one unit. This helper takes +Y up and a slope rising to +X at positive tilt in degrees. For other orientations, transform into the support frame first and use zero tilt.

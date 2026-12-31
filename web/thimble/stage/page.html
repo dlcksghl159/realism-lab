@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7edd6">
+<meta name="description" content="Find a planted foot in a tiny sprite. Track it across a moving desk, switch cameras and inspect the same instant.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,ICON">
+<title>Thimble’s boots</title>
+<style>/* style */</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M3 12h18M12 3c-5 4-5 14 0 18 5-4 5-14 0-18"/></symbol>
+  <symbol id="v" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
+  <symbol id="hold" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="step" viewBox="0 0 24 24"><path d="M18.5 4v16M5 5l9 7-9 7Z" fill="currentColor"/></symbol>
+  <symbol id="again" viewBox="0 0 24 24"><path d="M5 9a8 8 0 1 1 0 6M4.5 3.5V10H11"/></symbol>
+  <symbol id="boot" viewBox="0 0 24 24"><path d="M4 4h9v7c0 3 7 1 7 6v2H4V4Zm0 12h15M4 7h9m-3 3h3m-3 3h4"/></symbol>
+  <symbol id="resticon" viewBox="0 0 24 24"><path d="M8 5c7 3-5 7 1 13m6-13c7 3-4 7 1 13M3 12h2m14 0h2"/></symbol>
+  <symbol id="cam" viewBox="0 0 24 24"><path d="M4 6h4l1-2h6l1 2h4c1 0 2 1 2 2v10c0 1-1 2-2 2H4c-1 0-2-1-2-2V8c0-1 1-2 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="yes" viewBox="0 0 24 24"><path d="m5 12 5 5 9-11" stroke-width="3"/></symbol>
+  <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6m-14-11h6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+  <symbol id="thread" viewBox="0 0 24 24"><path d="M5 4h14M5 20h14M7 4v16M17 4v16M7 10l10-3M7 13l10-3M7 16l10-3M7 19l10-3"/></symbol>
+</svg>
+<main>
+  <header>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 86 77" aria-hidden="true">
+        <g transform="rotate(-17 39 40)" stroke="#422b29" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path fill="#df8b43" d="M15 16h45v40H15z"/>
+          <path fill="#efb055" d="M10 10h54v9q-26 5-54 0zM10 55h54v8q-26 6-54 0z"/>
+          <ellipse cx="37" cy="10" rx="27" ry="5.5" fill="#ffd77c"/>
+          <ellipse cx="37" cy="10" rx="7" ry="2" fill="#5e3425" stroke="none"/>
+          <path fill="#b43d26" d="M12 22q22 4 48 0l3 31q-26 5-52 0Z"/>
+          <path stroke="#f39457" d="M15 29l42 6m-41-1 25 4m-24 7 40-6m-42 11 25-4" fill="none"/>
+          <path d="M57 46Q19 48 36 63" fill="none" stroke="#cb5028"/>
+        </g>
+        <path d="M29 61C31 71 51 80 70 62S58 34 55 49s21 16 28 7" fill="none" stroke="#be3b24" stroke-width="3"/>
+        <path d="M48 49L74 5q4-4 7 0l-1 5Z" fill="#e8e1cf" stroke="#213e3e" stroke-width="2"/>
+        <path d="M73 13l4-6" stroke="#213e3e" stroke-width="2"/>
+      </svg>
+      <div><p class="eyebrow" data-t="series"></p><h1 data-t="title"></h1></div>
+    </div>
+    <svg class="seam" aria-hidden="true" viewBox="0 0 380 56" preserveAspectRatio="none">
+      <path d="M0 28Q29 19 76 28C155 44 164 0 209 17S161 58 175 21S251 40 380 22"/>
+    </svg>
+    <label class="language pick"><svg><use href="#globe"/></svg><select id="lang" aria-label="Language"><!-- options --></select><svg><use href="#v"/></svg></label>
+  </header>
+  <div id="stage">
+    <section class="theatre" data-label="show">
+      <div class="cabinet">
+        <div id="screen">
+          <canvas id="scene" width="800" height="450" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" data-label="show" aria-describedby="gesture"></canvas>
+          <span class="sr" id="gesture" data-t="gesture"></span>
+        </div>
+        <div class="transport">
+          <button id="play" class="honey"><svg><use href="#go"/></svg><span></span><span data-t="play" aria-hidden="true"></span><span data-t="pause" aria-hidden="true"></span></button>
+          <div class="stepper">
+            <button id="back" data-tip="previous"><svg class="flip"><use href="#step"/></svg></button>
+            <input type="range" id="seek" min="0" max="24" step="1" value="0" data-label="scrub">
+            <button id="next" data-tip="next"><svg><use href="#step"/></svg></button>
+          </div>
+          <output id="counter" for="seek" aria-live="off">00 / 24</output>
+          <button id="reset" data-tip="reset"><svg><use href="#again"/></svg></button>
+        </div>
+      </div>
+      <div class="bench" role="group" data-label="tools">
+        <label class="pick camera">
+          <svg><use href="#cam"/></svg><span id="camLabel" aria-hidden="true"></span>
+          <select id="camera" data-label="camera">
+            <option value="room" data-t="room"></option>
+            <option value="body" data-t="body"></option>
+            <option value="picture" data-t="picture"></option>
+          </select>
+          <svg><use href="#v"/></svg>
+        </label>
+        <button id="slide" class="toggle" aria-pressed="false"><i></i><span data-t="slide"></span></button>
+        <button id="left" class="toggle" aria-pressed="false"><i></i><span data-t="left"></span></button>
+        <button id="native" class="tool" aria-pressed="false" data-tip="native"><svg><use href="#lens"/></svg><b>1∶1</b></button>
+        <button id="full" class="tool" aria-pressed="false" data-tip="fullscreen"><svg><use href="#expand"/></svg></button>
+      </div>
+    </section>
+    <section class="pattern" data-label="challenge">
+      <div class="actions" role="group" data-label="action">
+        <button id="rest" data-action="Rest" aria-pressed="true"><svg><use href="#resticon"/></svg><span data-t="rest"></span></button>
+        <button id="run" data-action="Run" aria-pressed="false"><svg><use href="#boot"/></svg><span data-t="run"></span></button>
+      </div>
+      <div id="prompt"><h2 data-t="question"></h2><p id="task"></p></div>
+      <div id="result" hidden><h2 id="answer"></h2><p id="lesson"></p></div>
+      <div class="swatches" role="group" data-label="takes">
+        <button class="patch" data-take="A" aria-pressed="true"><span>A</span></button>
+        <button class="patch" data-take="B" aria-pressed="false"><span>B</span></button>
+        <button class="patch" data-take="C" aria-pressed="false"><span>C</span></button>
+      </div>
+      <div id="choose">
+        <button id="check" class="strong"><svg><use href="#yes"/></svg><span></span></button>
+        <button id="reveal" class="text" data-t="reveal"></button>
+      </div>
+      <div id="proof" hidden>
+        <dl>
+          <div><dt data-t="bootNow"></dt><dd id="bootNow"></dd></div>
+          <div><dt data-t="hipRange"></dt><dd id="hipRange"></dd></div>
+        </dl>
+        <p class="key"><i class="circle"></i><span data-t="sole"></span><i class="target"></i><span data-t="mark"></span></p>
+        <button class="text" id="hide" data-t="hide"></button>
+      </div>
+      <p class="sr" id="announce" role="status" aria-atomic="true"></p>
+    </section>
+  </div>
+  <details id="notes">
+    <summary><svg><use href="#thread"/></svg><span data-t="notes"></span><svg><use href="#v"/></svg></summary>
+    <div class="explain">
+      <div><h3 data-t="test"></h3><p data-t="how"></p><p data-t="clock"></p></div>
+      <div><h3 data-t="reading"></h3><p data-t="evidence"></p><p data-t="grid"></p></div>
+      <div><h3 data-t="keys"></h3><p data-t="gesture"></p><p data-t="controls"></p>
+        <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/mooring/" data-t="link" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </div>
+    <div class="share">
+      <label for="url" data-t="share"></label>
+      <div class="ticket" id="ticket"><textarea id="url" rows="1" dir="ltr" readonly spellcheck="false" autocapitalize="off"></textarea></div>
+      <button id="copy" data-t="copy"></button>
+      <span id="copied" role="status"></span>
+    </div>
+  </details>
+  <p id="failure" role="alert" hidden></p>
+</main>
+<script>/* script */</script>
+</body>
+</html>

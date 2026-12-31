@@ -183,6 +183,8 @@ Realism Lab made the [input examples, chart, tables and text](studies/spool/grip
 
 ## Five breaths on a moving desk
 
+[Thimble’s boots](web/thimble/stage/) and the [offline page](skills/realism-lab/scripts/footing.html) include the original Rest and Run strips. The [illustrated desk](web/thimble/desk/), interface artwork, copy and translations are CC BY 4.0. The interactive code is MIT.
+
 Realism Lab made the [motion study, strips, figure and records](studies/thimble/mooring/) with AI assistance under CC BY 4.0, using the original [Thimble](studies/thimble/) geometry, wool plates and movement. The [room renderer](web/thimble/room/) and [loop helper](skills/realism-lab/scripts/mooring.mjs) are MIT. The renderer imports Three.js r180, GLTFLoader and RoundedBoxGeometry under the [Three.js MIT license](https://github.com/mrdoob/three.js/blob/r180/LICENSE).
 
 ## Real movements and small adjustments
