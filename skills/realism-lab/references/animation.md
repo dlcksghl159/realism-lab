@@ -131,6 +131,12 @@ When a scarf twitches as the camera slows down, log **where the socket was sampl
 
 In [Wake](../scripts/wake.html), set cloth to 90 Hz, switch to camera at 12 Hz and return via cloth at 15 Hz. Both trips should now give the same shot. [The first repair](https://github.com/dlcksghl159/realism-lab/blob/main/studies/wake/history.md) fixed the crop while a camera setting could still move the tip by 139 mm. When judging a cloth solver itself, repeat with a [second reference](https://github.com/dlcksghl159/realism-lab/tree/main/studies/wake/limit/). Two references can favor the same solver and disagree on whether it meets the art budget.
 
+## What did the character decide?
+
+Stage a small mistake and a recovery. Keep the outcome, contact and timing. Change what the actor attends to afterward. An apprentice might test the repaired stitch or glance at a doorway and cover the work. Include a version where the task continues without pause. Ask what happened and what comes next before suggesting any emotion. A glance might promise an arrival the game never delivers.
+
+Try the gesture at sprite size with another viewer who has not seen the close shot. If two versions have identical silhouettes, look for the cue inside them. If all the words you hear are about waiting, check input separately. [How we picked that comparison](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/critique/).
+
 ## Time the hand and draw the stroke
 
 A pen can touch the right spot on a flat board and arrive early as soon as the camera turns. Decide which clock owns the contact. A finger touching a rune needs a shared time in object space. A flat progress scan can instead require constant screen speed.

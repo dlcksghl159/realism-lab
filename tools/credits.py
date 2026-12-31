@@ -152,6 +152,10 @@ The [Enamel Arcade](studies/apparent-hit/), [night tram](studies/painted-shadow/
 
 We drew the [gauges](studies/steam-gauge/) and [mountain trams](studies/palette-roles/) in code. Each article links the accounts and technical sources that suggested the exercise. The [small drawings](studies/thimble/windows/) come from our own Cycles frames of Thimble. We made the examples, language editions and analysis with AI assistance. No external artwork or text is bundled in these tests. Original illustrations, articles and records are CC BY 4.0. Original code is MIT.
 
+## Choosing the next question
+
+[Starting points](studies/starting-points/questions.md) and [Thimble’s critique](studies/thimble/critique/sources.md) link the accounts, papers and documentation behind each group of questions. We made the exercises, summaries, selections and diagram with AI assistance. The four editorial readings are by AI assistants. They are separate from the published research with human observers. Code is MIT. Our articles, figures and records are CC BY 4.0. The source material belongs to its respective authors.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

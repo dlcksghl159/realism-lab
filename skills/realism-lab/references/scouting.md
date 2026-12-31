@@ -55,6 +55,19 @@ Record the query, source date or version, what was accessible, and the reason fo
 
 For a substantial survey, [Wohlin’s search procedure](https://www.wohlin.eu/ease14.pdf) gives a way to follow references. [Garousi, Felderer and Mäntylä](https://arxiv.org/abs/1707.02553) discuss combining published research with practitioner material and judging source quality. Borrow the query review questions about concepts, syntax and limits from [PRESS](https://kib.ki.se/en/search-evaluate/systematic-reviews/press-2015-checklist-search-strategies). A second reader should try to find a relevant example your query excludes. If the same person made both passes, say so.
 
+### Whose questions are missing?
+
+Try three openings before choosing a topic. Ask a maker what they would protect. Ask the next person to use the asset what they must still be able to change. Find an experiment where someone actually had to decide between the two outcomes. Keep the task, the proposed change and the strongest objection. In [three builds](https://github.com/dlcksghl159/realism-lab/tree/main/studies/starting-points/), a twitching line, a duplicate color and a backward step all had a reason to stay.
+
+Give each opening the same amount of space. Remove source names and ranks. Now choose questions twice.
+
+1. What could change our **art direction** even with no broken code?
+2. What can we **check repeatedly** on this build without a new person?
+
+Save one condition before tuning. Try the opposite order. If every proposed success can be measured without someone seeing the result, bring back a question that depends on interpretation.
+
+In [one twelve-card comparison](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/critique/) the two art readers picked a slipped stitch. The two looking for a repeatable check picked a thread pull. All four AI readers chose the pull somewhere. Even the two who picked the same three in the same order wanted to try different body movements first. Save both readings. Readers choosing questions cannot tell you what a player actually saw.
+
 ### Start with a decision someone wants to keep
 
 Find a first-hand explanation of a technique that breaks the rule you are about to enforce. Cover the purpose for a first reading. Write a check and what action it would recommend. Restore the brief. Does that change what you would protect? Can your test separate a deliberate exception from a broken version that produces the same number?
