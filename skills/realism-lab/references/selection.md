@@ -108,6 +108,8 @@ Before choosing a drag limit, try the shortest deliberate adjustment, a return t
 
 In [82,194 published attempts](https://github.com/dlcksghl159/realism-lab/tree/main/studies/spool/paths/), almost every drag ended more than 128 recorded units from its start. Waiting for 48 units looked good on the touch task. A nine-unit adjustment can never start at that setting. Six hypothetical short returns changed the best limit in each group. Check your own coordinates, sampling and task mix.
 
+A loop can end on its starting point. Hold, go out and come back, then repeat with a lost contact. Write the expected outcome for each action in advance. Keep the pressed ID, whether the path ever crossed the limit, the current hover and the reason for release separate. A winding mechanic may also need the ordered path around a peg. In a [swipe typing archive](https://github.com/dlcksghl159/realism-lab/tree/main/studies/spool/returns/), 25 of 38 paths prompted to return crossed half a key pitch and finished inside the ring. The release alone hid the trip. That record cannot decide whether a player meant to commit or cancel.
+
 ## Choose with the cost of a mistake
 
 [Try the four rules](https://dlcksghl159.github.io/realism-lab/pick/) on one point. Then reverse the candidate order. If the answer changes when independent objects swap list positions, check direct priority and tie handling.
