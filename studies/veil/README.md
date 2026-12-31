@@ -33,6 +33,8 @@ Section 3.3 of a [headset study at 2 m/s](https://pmc.ncbi.nlm.nih.gov/articles/
 
 A [study at 6 m/s](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0241087#article1.body1.sec4.sec3.p2) separated the slope from the offset in a line fitted to stopping distances. The authors list reaction time, rendering, input detection and onset of the feeling of motion as possible contributors to that offset. A [Korean timing experiment](https://wikidocs.net/152613) varied target period, cue duration, input delay and the window for a press independently. Its LED task gives a useful way to think about control conditions.
 
+At 4 m/s, pressing 1% early for a 20 m target means pressing 50 ms early. In [a test of 960 scripted stops](lag/), adding 50 ms after the command reversed which of two stops was closer in every one of 16 schedules at that distance. At 40 m the same wait covered only half the lead. Keep the event timestamp and the handler time together.
+
 The tram offers **practice**. Speed is visible during setup. The start is predictable. Players can count posts or seconds, and each result may influence the next. It compares the requested distance with the last view drawn when Stop activates. It cannot record when the display lit up or the person decided to press. No stops leave the page.
 
 [Build and open the offline copy](../../web/veil/) · [Side layers](../../web/veil/shore/) · [Forward projection](../../web/veil/harbor/) · [Rebuild this illustration](cover.mjs)
