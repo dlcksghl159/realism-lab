@@ -1,0 +1,31 @@
+# Four tests from names we passed over
+
+We took the first confirmed miss and the first explicit yes/no disagreement per catalogue in [audit order](first.tsv). We then looked at the [existing skill](https://github.com/dlcksghl159/realism-lab/tree/62dbed9bf32cd385f851bdbf366ba06cd22a84ec/skills/realism-lab), including the full guides. The editor already knew these cases. This is an assessment of what could change a review. We make no claim that a new reader would find the same passages.
+
+## Two operations, one message
+
+[Godot G103 · P030](https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/misc/os_test/actions.gd#L51-L64). On desktop, two buttons can each borrow the window title for a five-second delay. A first operation may still be due after a second operation has taken over the title. A short OS demonstration can quite reasonably leave this combination unhandled.
+
+**For a game.** Send a repair and a delivery two seconds apart. Both should finish. The same strip under the reticle shows the latest job until it finishes. At five seconds check that the repair completes and the strip still names the delivery. At seven, check that the delivery finishes and the strip clears. Try again using identical text for both jobs.
+
+**Control.** Give the first job its own line and let it clear that line at five. When sharing a line, hiding the first completion notice can be correct. Cancelling the first repair to protect the line would change the game. Check the two receipts separately.
+
+**Already there?** [Haptic cleanup](https://github.com/dlcksghl159/realism-lab/blob/62dbed9bf32cd385f851bdbf366ba06cd22a84ec/skills/realism-lab/references/feedback.md#L124-L130) compares successive drags on a single control. [The night bell](https://github.com/dlcksghl159/realism-lab/blob/62dbed9bf32cd385f851bdbf366ba06cd22a84ec/skills/realism-lab/references/hearing.md#L68-L72) gives a returning visit a new identity and protects unrelated tails. Good advice on ownership already exists. What we would add to the check is the case where **both pending operations must succeed but only one may clear the notice**. Search terms such as *title* and *popup* may not lead to haptics.
+
+## One new fall, one old bridge
+
+[Defold D107 · P053](https://github.com/defold/examples/blob/8c6af7541c9ca10bed5481f82dda3d0a40fd7c39/physics/box2d_revolute_bridge/example/box2d_revolute_bridge_v2.script#L32-L75) and [the other engine version](https://github.com/defold/examples/blob/8c6af7541c9ca10bed5481f82dda3d0a40fd7c39/physics/box2d_revolute_bridge/example/box2d_revolute_bridge_v3.script#L32-L76). The input starts another fall of the same ball. The reset places the ball, clears its motion and supplies an initial downward speed. The bridge is set up separately.
+
+**For a game.** Use a practice weight over a suspended plank. Make a fresh release, then a second attempt with a restart halfway through the fall. Align by time since release. The two free-flight arcs and the start of the new streak should agree. At the first run's original impact time, a new weight still above the plank should not produce a fresh hit. Start another attempt with the plank already swinging.
+
+**Control.** Preserve a ring from a real earlier impact and let the plank keep moving if the scene calls for it. After the new contact, different trajectories can be correct. A reset of the whole room would pass the free-flight check and spoil this control. A current streak attached to the weight and a lingering mark on the plank have different owners.
+
+**Already there?** [A platform warp](https://github.com/dlcksghl159/realism-lab/blob/62dbed9bf32cd385f851bdbf366ba06cd22a84ec/skills/realism-lab/references/platforms.md#L52) already calls for clearing velocity and interpolation history. [A tracked record](https://github.com/dlcksghl159/realism-lab/blob/62dbed9bf32cd385f851bdbf366ba06cd22a84ec/skills/realism-lab/references/camera.md#L238-L244) ties projection to the correct revision. We would retain both. The extra check is to separate the end of an old free flight from a real mark on a support that should keep moving.
+
+## Two votes on the same control
+
+[Godot G108 · P066](https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/mobile/multitouch_view/touch_helper.gd#L12-L25) with [the display](https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/mobile/multitouch_view/main.gd#L4-L17). One reader counted the life of a drawn finger marker. The other required a response that continues beyond mirroring the finger. Hold A, touch and release B, then **move A again**. Look for a fresh position for A and the disappearance of B. The [two-finger exercise](https://github.com/dlcksghl159/realism-lab/blob/62dbed9bf32cd385f851bdbf366ba06cd22a84ec/skills/realism-lab/references/scouting.md#L25) already supplies the crucial extra input. We need no new rule for this example.
+
+[Defold D104 · P016](https://github.com/defold/examples/blob/8c6af7541c9ca10bed5481f82dda3d0a40fd7c39/physics/box2d_mouse_joint/example/box2d_mouse_joint_v2.script#L195-L205) with [its second implementation](https://github.com/defold/examples/blob/8c6af7541c9ca10bed5481f82dda3d0a40fd7c39/physics/box2d_mouse_joint/example/box2d_mouse_joint_v3.script#L206-L216). Input coordinates update a joint target. One reader wanted an explicit press edge. The other could test two separate taps because settling can continue after the target changes. Give one drag and two taps the same endpoints. Record which positions reach the joint and whether lifting changes who owns the target. [Persistent steering and interruption](https://github.com/dlcksghl159/realism-lab/blob/62dbed9bf32cd385f851bdbf366ba06cd22a84ec/skills/realism-lab/references/controls.md#L19-L29) and [the player's stated contract](https://github.com/dlcksghl159/realism-lab/blob/62dbed9bf32cd385f851bdbf366ba06cd22a84ec/skills/realism-lab/references/scouting.md#L7-L18) cover much of this. Without an input trace showing boundaries, the intended test is still ambiguous.
+
+The source links show the actual projects. Repairs, deliveries and the practice weight are original scenarios. We did not run the upstream games.

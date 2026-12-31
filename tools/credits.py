@@ -318,6 +318,10 @@ Realism Lab wrote [the study](studies/keepers/), [case descriptions](studies/kee
 
 [Will the raised hands read as delight?](studies/view-choice/) uses paired summary values from [DEMOS by Mingming Zhang and colleagues](https://osf.io/83fst/) and [Table S1 by Kaat Alaerts and colleagues](https://doi.org/10.1371/journal.pone.0020989.s001), both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We rearranged columns and extracted published measurements from [the workbook](studies/view-choice/method.md#source-and-credit) and [the printed table](studies/view-choice/second.md). Those pages list contributors, changes and license records. The comparisons and charts are original.
 
+## Another press
+
+[Which examples would you open?](studies/again/) uses the public directories of [Godot demo projects](https://github.com/godotengine/godot-demo-projects/tree/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e) and [Defold examples](https://github.com/defold/examples/tree/8c6af7541c9ca10bed5481f82dda3d0a40fd7c39). [Project conventions and upstream license links](studies/again/search.md) accompany the path, line and packet records. We include our own descriptions and judgments from AI-assisted reviews, CC BY 4.0, and our own selection and checking code, MIT. No third-party scripts, artwork or executable games are included.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

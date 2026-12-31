@@ -273,6 +273,10 @@ Use this comparison for a small, defined menu. It cannot invent missing candidat
 
 ### Audit what you skipped
 
+**Start with a shelf you did not curate for the answer.** A complete list of demo projects can give you examples that nobody recommended. Write down what would make a lead useful before ranking the names. Give the competing searches the same number of openings. Keep one list of all the projects they picked, then draw from the rest. Include names with no useful words. Hide the rankings while checking for a control, a continuing response and a second action with something specific to watch.
+
+Keep a denominator for every group. In [a review across two engines](https://github.com/dlcksghl159/realism-lab/tree/main/studies/again/), all three lists missed a window title with two timers and a ball dropped twice on a moving bridge. Opening 12 of 54 quiet names gives each a weight of 4.5. Opening 12 of 18 gives each a weight of 1.5. A win against another list leaves open how much all the lists missed. Check for repeated examples before treating agreement as breadth.
+
 Test the rule that chooses the evidence. If you keep one row from each cluster of similar images, does the cut or missed press survive? Check a few of the discarded rows as well. [Which frames should I open?](visits.md#which-frames-should-i-open) compares equal budgets on the same game traces.
 
 [A wildlife camera trial](https://github.com/dlcksghl159/realism-lab/tree/main/studies/skipped/sorting.md#what-can-hide-among-the-rejects) had a discarded pile that was 99.6% empty. That pile still contained 46% of all photos with an animal. Ask both questions in a game. When the tool says “clean”, how often is it right? Of the actual failures, how many did it discard? A handful of clean spot checks can easily miss rare failures.
