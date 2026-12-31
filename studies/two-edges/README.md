@@ -1,10 +1,14 @@
 # The hit you hear when the sound stops
 
+[Listen to one crossing](https://dlcksghl159.github.io/realism-lab/chime/#en) · [End the gap at contact](https://dlcksghl159.github.io/realism-lab/chime/#en/listen/gap/second/-125/workshop/675/glaze) · [Follow the flower](https://dlcksghl159.github.io/realism-lab/chime/#en/follow/short/first/0/workshop/0/glaze/lower) · [Controls and offline version](../../web/chime/desk/)
+
 Two objects trade places. The game reports no hit. Some players see a bounce. You mute the collision voice and they still see it. **What happened to the sound already playing?**
 
 [Plan before counting](before.md) · [Code, input checks and method](method.md) · [All conditions](counts.tsv) · [Change by baseline](changes.tsv) · [Paired signs](joint.tsv) · [Predictions](predict.tsv)
 
 ![Two groups of 24 listeners. A 100 ms gap drew 54.1% and 52.5% bounce reports against 29.9% and 24.4% for an uninterrupted tone.](sound.svg)
+
+The numbers come from the published tone experiments. [Our ceramic pieces](../../web/chime/table/) and [workshop sounds](../../web/chime/audio/) let you try related comparisons. Answers stay on your device. Changing the board, marking a piece and playing through a browser all change the conditions.
 
 ## The comparison we nearly missed
 

@@ -11,6 +11,8 @@
     "test:encounter": "node studies/swell/encounter.mjs",
     "build:footing": "node web/thimble/stage/build.mjs",
     "test:footing": "node web/thimble/stage/build.mjs --check && node web/thimble/stage/check.mjs --file",
+    "build:chime": "node web/chime/desk/build.mjs",
+    "test:chime": "node web/chime/desk/build.mjs --check && node web/chime/audio/check.mjs && node tests/chime.mjs --file",
     "build:current": "node web/current/build.mjs",
     "test:current": "node web/current/build.mjs --check && node tests/current-pass.mjs && node tests/current.mjs --file",
     "build:blink": "node web/blink/build.mjs",

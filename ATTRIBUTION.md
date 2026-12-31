@@ -225,6 +225,8 @@ Original analysis, short examples and diagrams by Realism Lab in [three reviews]
 
 ## The interruption at a crossing
 
+[Chime](web/chime/desk/) and the [offline page](skills/realism-lab/scripts/chime.html) include an original lacquer table, ceramic counters, workshop sounds, words and translations under CC BY 4.0. The renderer, sound synthesis, player and tests use MIT. Both pages carry the [Instrument Sans](docs/fonts/instrument-license.txt) and [Cormorant](docs/fonts/cormorant-license.txt) SIL Open Font Licenses.
+
 [The hit you hear when the sound stops](studies/two-edges/) reanalyzes [Experiments 1 and 4](https://osf.io/3jngc/) by H. S. Meyerhoff and S. Suzuki, [paper and authors](https://pubmed.ncbi.nlm.nih.gov/30475053/). The analysis uses [aggregate counts](studies/two-edges/method.md). The authors’ archives, task programs, diagrams and participant records remain at source. New code by Realism Lab under MIT. New text and illustration under CC BY 4.0.
 
 ## Text that appears a piece at a time

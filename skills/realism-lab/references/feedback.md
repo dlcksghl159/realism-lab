@@ -131,6 +131,8 @@ Start a second drag on the same widget before the first cleanup finishes. Let on
 
 ## A hit that nobody played
 
+Open [Chime offline](../scripts/chime.html). Compare **Steady air** with **Gap in air** at the same volume. [End the gap at first contact](https://dlcksghl159.github.io/realism-lab/chime/#en/listen/gap/second/-125/workshop/675/glaze). Move the end to separation. Keep a note of your first impression, including uncertainty. Then try **Follow the flower** to see whether you can tell the two paths apart. The second activity adds an identity mark. Treat it as a different task.
+
 Two identical objects cross. Run a known pass and a known collision with a mark on one object. Repeat without it. Freeze the path, frame sequence and every unrelated sound. Log first contact, full visual overlap if any and the first visible clue to identity.
 
 Compare silence, an uninterrupted background, a brief effect on its own and a gap in the background. Next, play the effect over the background with and without the usual gain changes. Mute just the effect output while leaving its control signal active. Measure both edges of the change after the mix. A gain dip or frequency cut can leave sound present.

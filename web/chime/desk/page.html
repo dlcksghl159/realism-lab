@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- credits -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f3e8">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Play a ceramic tap and a gap in the air over the same crossing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23ab432a'/%3E%3Cpath d='M23 44C24 28 13 22 5 18Q6 10 13 11Q18 5 22 7L24 17L26 7Q31 5 35 11Q42 10 43 18Q25 25 25 44Z' fill='%23ffffea'/%3E%3C/svg%3E">
+<title>Chime · Realism Lab</title>
+<style>/* design */</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.5q0-2 1.8-1L21 11q1.6 1 0 2L7.8 20.5q-1.8 1-1.8-1Z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 6M4 4v6h6"/></symbol>
+  <symbol id="i-wide" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-small" viewBox="0 0 24 24"><path d="M4 9h5V4M15 4v5h5M20 15h-5v5M9 20v-5H4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-3.5-2 3.4-3.4a4 4 0 1 1 5.6 5.6L16 13.7M13.5 16l-3.4 3.4a4 4 0 1 1-5.6-5.6L8 10.3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="i-listen" viewBox="0 0 24 24"><path d="M2 11v2m4-6v10m4-14v18m4-13v8m4-10v12m4-8v4"/></symbol>
+  <symbol id="i-follow" viewBox="0 0 24 24"><path d="M8.1 8.3C6 0 18 0 15.9 8.3c7.2-4.5 11 6.9 2.4 7.4 6.5 6.1-3.9 12-6.3 3.7-2.4 8.3-12.8 2.4-6.3-3.7C-2.9 15.2.9 3.8 8.1 8.3Z" stroke="none" fill="currentColor" transform="translate(1.5 -.2) scale(.875)"/><circle cx="12" cy="12" r="1.6" stroke="none" fill="#f7f3e8"/></symbol>
+  <symbol id="i-pass" viewBox="0 0 28 22"><path d="M2 6h23m-4-4 4 4-4 4M26 16H3m4-4-4 4 4 4"/></symbol>
+  <symbol id="i-return" viewBox="0 0 28 22"><path d="M2 6h4a5 5 0 0 1 0 10H2m4-4-4 4 4 4M26 6h-4a5 5 0 0 0 0 10h4m-4-4 4 4-4 4"/></symbol>
+  <symbol id="i-unsure" viewBox="0 0 24 24"><path d="M7.5 8a4.5 4.5 0 1 1 6.9 3.8C12 13.3 12 13.8 12 15"/><circle cx="12" cy="19" r="1.25" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-upper" viewBox="0 0 28 22"><rect x="2" y="3" width="24" height="6" rx="2" fill="currentColor"/><rect x="2" y="13" width="24" height="6" rx="2"/></symbol>
+  <symbol id="i-lower" viewBox="0 0 28 22"><rect x="2" y="3" width="24" height="6" rx="2"/><rect x="2" y="13" width="24" height="6" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-contact" viewBox="0 0 40 20"><circle cx="12.5" cy="10" r="7.5"/><circle cx="27.5" cy="10" r="7.5"/></symbol>
+  <symbol id="i-overlap" viewBox="0 0 40 20"><circle cx="20" cy="10" r="7.5"/><circle cx="20" cy="10" r="3.2" stroke="none" fill="currentColor"/></symbol>
+  <symbol id="i-separate" viewBox="0 0 40 20"><circle cx="12.5" cy="10" r="7.5"/><circle cx="27.5" cy="10" r="7.5"/><path d="M10 10H1l3-3M1 10l3 3m26-3h9l-3-3m3 3-3 3"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 6h4q3 0 5 6t5 6h4l-4-4m4 4-4 4M3 18h4q2 0 3-2M14 8q1-2 3-2h4l-4-4m4 4-4 4"/></symbol>
+  <symbol id="i-short" viewBox="0 0 85 28"><path d="M1 14h22m5-1v2m5-6v10m5-17v24m5-20v16m5-12v8m5-7v6m5-4v2m5-1h21"/></symbol>
+  <symbol id="i-gap" viewBox="0 0 85 28"><path d="M2 11v6m5-9v12m5-16v20m5-13v6m5-10v14m5-12v10m5-14v18m5-9h11m5-8v16m5-11v6m5-12v18m5-21v24m5-17v10m5-12v14m5-10v6"/></symbol>
+  <symbol id="i-steady" viewBox="0 0 85 28"><path d="M2 11v6m5-9v12m5-16v20m5-13v6m5-10v14m5-12v10m5-14v18m5-14v10m5-17v24m5-16v8m5-12v16m5-11v6m5-12v18m5-21v24m5-17v10m5-12v14m5-10v6"/></symbol>
+  <symbol id="i-silent" viewBox="0 0 85 28"><path d="M1 14h83"/></symbol>
+</svg>
+<div class="page">
+<header>
+  <div class="brand">
+    <svg class="seal" viewBox="0 0 66 66" aria-hidden="true">
+      <path fill="currentColor" d="M11 5 51 3q10-1 11 10l1 38q0 10-10 11l-41 1Q3 63 3 52L2 16Q2 6 11 5Z"/>
+      <g stroke="#fff4d6" fill="none"><path stroke-width="1.1" d="M12 8 51 6q7 0 8 8l1 37q0 7-8 8L13 60q-7 0-7-8L5 17Q5 9 12 8Z"/>
+      <path fill="#fff4d6" d="M31 54Q30 36 10 26Q10 23 14 22Q14 18 18 18Q21 13 25 15Q28 11 31 13L33 28Q35 23 36 14Q40 11 43 15Q46 14 48 18Q52 18 52 22Q56 22 56 26Q36 34 33 54Z"/>
+      </g>
+      <path fill="none" stroke="currentColor" stroke-width="1.2" d="M34 44Q32 34 14 23M32 44Q31 34 19 18M32 44Q32 36 24 15M32 44 29 13M32 44Q34 30 39 13M32 44Q36 29 45 16M32 44Q40 28 49 19M32 44Q43 28 54 24"/>
+      <path fill="#fff4d6" d="m44 45 4-5 4 5-4 5Zm-29-4 3-4 3 4-3 4Z"/>
+    </svg>
+    <div><p lang="en">Realism Lab</p><h1 data-t="title">Chime</h1></div>
+  </div>
+  <nav data-label="modes">
+    <button data-mode="listen"><svg aria-hidden="true"><use href="#i-listen"/></svg><span data-t="listen"></span></button>
+    <button data-mode="follow"><svg aria-hidden="true"><use href="#i-follow"/></svg><span data-t="follow"></span></button>
+  </nav>
+  <div class="tools">
+    <button class="icon" id="copy" data-tip="copy"><svg aria-hidden="true"><use href="#i-link"/></svg></button>
+    <label class="language"><svg aria-hidden="true"><use href="#i-globe"/></svg><select id="lang" data-label="language"><!-- languages --></select><svg aria-hidden="true"><use href="#i-down"/></svg></label>
+  </div>
+</header>
+<div class="share"><span role="status" id="copied"></span><input id="url" readonly type="text" spellcheck="false" hidden data-label="copy"></div>
+<main>
+  <div class="work">
+    <section class="stage" data-label="stage">
+      <button id="screen" aria-describedby="scene"><canvas id="art" aria-hidden="true" width="960" height="540"></canvas></button>
+      <p class="sr" id="scene"></p>
+      <div class="transport">
+        <button id="play" class="go"><svg aria-hidden="true"><use href="#i-play"/></svg><span id="action"></span></button>
+        <div class="rail">
+          <div class="railArt" aria-hidden="true">
+            <svg id="wave" viewBox="0 0 208 40" preserveAspectRatio="none"><path id="peaks"/></svg>
+            <i id="interval"></i><i id="pointer"></i>
+          </div>
+          <input type="range" id="scrub" min="0" max="1600" step="1" value="0" data-label="scrub">
+        </div>
+        <span id="stamp"></span>
+        <button id="wide" class="icon" hidden><svg aria-hidden="true"><use href="#i-wide"/></svg></button>
+      </div>
+      <p id="soundStatus" role="status"></p>
+    </section>
+    <section class="mix" aria-labelledby="prompt">
+      <h2 id="prompt"></h2>
+      <p class="guide" id="guide"></p>
+      <div class="keys" role="group" data-label="clips">
+        <button data-sound="short">
+          <svg aria-hidden="true" class="motif"><use href="#i-short"/></svg><svg aria-hidden="true" class="playKey"><use href="#i-play"/></svg>
+          <span></span><svg class="reply" hidden aria-hidden="true"><use href="#i-pass"/></svg>
+        </button>
+        <button data-sound="gap">
+          <svg aria-hidden="true" class="motif"><use href="#i-gap"/></svg><svg aria-hidden="true" class="playKey"><use href="#i-play"/></svg>
+          <span></span><svg class="reply" hidden aria-hidden="true"><use href="#i-pass"/></svg>
+        </button>
+        <button data-sound="silent">
+          <svg aria-hidden="true" class="motif"><use href="#i-silent"/></svg><svg aria-hidden="true" class="playKey"><use href="#i-play"/></svg>
+          <span></span><svg class="reply" hidden aria-hidden="true"><use href="#i-pass"/></svg>
+        </button>
+        <button data-sound="steady">
+          <svg aria-hidden="true" class="motif"><use href="#i-steady"/></svg><svg aria-hidden="true" class="playKey"><use href="#i-play"/></svg>
+          <span></span><svg class="reply" hidden aria-hidden="true"><use href="#i-pass"/></svg>
+        </button>
+      </div>
+    </section>
+    <section class="answers" aria-labelledby="ask">
+      <div id="choices">
+        <h3 id="ask"></h3>
+        <div class="picks" role="group" aria-labelledby="ask">
+          <button data-answer="0"><svg aria-hidden="true"><use href="#i-pass"/></svg><span></span></button>
+          <button data-answer="1"><svg aria-hidden="true"><use href="#i-return"/></svg><span></span></button>
+          <button data-answer="2"><svg aria-hidden="true"><use href="#i-unsure"/></svg><span></span></button>
+        </div>
+      </div>
+      <div id="result" hidden>
+        <p id="answer"></p>
+        <button id="swap"><svg aria-hidden="true"><use href="#i-swap"/></svg><span data-t="swap"></span></button>
+        <button id="shuffle"><svg aria-hidden="true"><use href="#i-replay"/></svg><span data-t="shuffle"></span></button>
+      </div>
+      <p id="announce" class="sr" role="status"></p>
+    </section>
+    <section class="timing" data-label="timing">
+      <div id="cue">
+        <div class="heading">
+          <h3 id="cueName"></h3>
+          <div class="edges" role="group" data-label="edge">
+            <button data-edge="first" data-t="first"></button>
+            <button data-edge="second" data-t="second"></button>
+          </div>
+        </div>
+        <div class="offset"><label for="offset" data-t="offset"></label><strong id="shift"></strong></div>
+        <input type="range" id="offset" min="-250" max="250" step="5" value="0" aria-describedby="window">
+        <div class="snaps" role="group" data-label="snap">
+          <button data-at="-125"><svg aria-hidden="true"><use href="#i-contact"/></svg><span data-t="touch"></span></button>
+          <button data-at="0"><svg aria-hidden="true"><use href="#i-overlap"/></svg><span data-t="meet"></span></button>
+          <button data-at="125"><svg aria-hidden="true"><use href="#i-separate"/></svg><span data-t="part"></span></button>
+        </div>
+      </div>
+      <div id="base" hidden>
+        <h3 id="baseTitle"></h3><p id="baseHint"></p>
+        <button id="compare"><svg aria-hidden="true"><use href="#i-play"/></svg><span></span></button>
+      </div>
+      <p id="window"></p>
+    </section>
+  </div>
+  <details id="study">
+    <summary><svg aria-hidden="true"><use href="#i-down"/></svg><span data-t="inspect"></span></summary>
+    <div class="inside">
+      <section>
+        <h3 data-t="picture"></h3>
+        <div class="twins" role="group" data-label="surface">
+          <button data-surface="glaze" data-t="glaze"></button><button data-surface="flat" data-t="flat"></button>
+        </div>
+        <div class="stops" role="group" data-label="seek">
+          <button data-time="contact"><span data-t="touch"></span><b></b></button>
+          <button data-time="overlap"><span data-t="meet"></span><b></b></button>
+          <button data-time="separation"><span data-t="part"></span><b></b></button>
+        </div>
+        <p id="observed" hidden></p><p id="pictureHint"></p>
+      </section>
+      <section>
+        <h3 data-t="sound"></h3>
+        <div class="twins" role="group" data-label="source">
+          <button data-signal="workshop" data-t="workshop"></button><button data-signal="tone" data-t="tone"></button>
+        </div>
+        <div class="stops" role="group" data-label="seek" id="soundJumps">
+          <button data-time="first"><span data-t="first"></span><b></b></button>
+          <button data-time="second"><span data-t="second"></span><b></b></button>
+        </div>
+        <p id="sample"></p><p id="waveHint"></p>
+      </section>
+      <section>
+        <h3 data-t="try"></h3>
+        <p data-t="tryHint"></p><p data-t="limits"></p><p data-t="keys"></p>
+        <button id="reset"><svg aria-hidden="true"><use href="#i-replay"/></svg><span data-t="reset"></span></button>
+      </section>
+    </div>
+  </details>
+</main>
+<footer>
+  <a href="https://github.com/dlcksghl159/realism-lab" target="_blank" rel="noreferrer" lang="en">Realism Lab</a>
+  <div class="rule" aria-hidden="true"></div>
+  <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/two-edges/" target="_blank" rel="noreferrer"><span data-t="study"></span><svg aria-hidden="true"><use href="#i-external"/></svg></a>
+</footer>
+</div>
+<script>
+/* source */
+</script>
+</body>
+</html>
