@@ -66,6 +66,14 @@ Use swept collision for a fast body that can cross a wall in one tick. Separate 
 | A foot slips during a stop | Compare animation travel with achieved velocity and remaining stopping distance | Try a distance-driven stop, then check stride correction and foot lock |
 | A remote avatar snaps | Separate authoritative state, prediction error and the rendered pose | Inspect saved moves and reconciliation before changing visual smoothing |
 
+### Trade time across a jump
+
+Keep an unchanged take. For the same start, height and landing, try transferring a little time from the rise to the fall. Try the reverse too. In a [point-light jump comparison](https://github.com/dlcksghl159/realism-lab/tree/main/studies/upbeat/) a quicker rise beat its mirror on the mean, yet both trailed unchanged playback. Scrambling the dots changed the order. These were ratings of observed motion. Test control separately.
+
+If the animation has `a` ticks up and `b` down, dividing them by playback multipliers `u` and `v` gives `r = a/u` and `s = b/v`. Rounding both phases independently can move contact. For a fixed total `T`, place the apex near `T × r / (r+s)`. Give each phase at least one tick. The actual rates will change. If the collision or main game clock already owns the apex, retime only the gestures allowed to shift.
+
+Track a foot, the pelvis, the head and the collision body separately. A pose can tuck early while the center of mass continues to rise. Test a short release, low ceiling and moving ledge. Check the takeoff cue once, the foot on the correct support and the first accepted input after landing.
+
 ## Camera
 
 For near-plane casts, static coverage, recoil and recovery, use the [camera checks](camera.md).

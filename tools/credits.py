@@ -260,6 +260,10 @@ The [painted overhead table](web/spool/flat/), [3D room](web/spool/volume/), met
 
 Realism Lab created the [train timing model](studies/veil/lag/), schedules, charts and tables. The cited experiments motivated the comparisons. All commands are synthetic. New code is MIT. New text and figures are CC BY 4.0.
 
+## Three ways over the apex
+
+Realism Lab recomputed the [ratings and comparisons](studies/upbeat/) from the [data of Takumi Yokosaka, Yusuke Ujitoko and Takahiro Kawabe](https://doi.org/10.6084/m9.figshare.31078738.v1) accompanying [their 2026 study](https://doi.org/10.1098/rsos.251351). We combined ratings into new means, differences, joint orders and a new diagram. Original data and these derivatives are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The separate game clocks are our own. The source workbook and video are not bundled. New code is MIT.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.
