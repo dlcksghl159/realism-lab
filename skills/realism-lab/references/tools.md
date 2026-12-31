@@ -60,6 +60,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/cues.py`](../scripts/cues.py) | [Compare the warning, press and handling deadline](playtest.md#measure-the-opportunity) | None |
 | [`scripts/sight.py`](../scripts/sight.py) | [Pick points on the actual surface](detection.md#choose-surface-points-offline) | NumPy |
 | [`scripts/footprint.mjs`](../scripts/footprint.mjs) | [Build a flat warning mesh with shared corners](detection.md#draw-the-warning) | JavaScript module and a radial fragment test |
+| [`scripts/elbow.mjs`](../scripts/elbow.mjs) | [Keep a grip and find elbow angles that miss a set of balls](clearance.md#keep-the-wrist-and-turn-the-elbow) | JavaScript module |
 | [`scripts/exposure.mjs`](../scripts/exposure.mjs) | [Integrate nine observations and confirm a first alert](detection.md#make-the-last-tick-count) | JavaScript modules |
 | [`scripts/hearing.mjs`](../scripts/hearing.mjs), [`scripts/pan.mjs`](../scripts/pan.mjs) | [Trace a sound and pan one mono cue](hearing.md) | JavaScript modules, Web Audio for playback |
 | [`scripts/witness.py`](../scripts/witness.py) | [Check two hidden routes](actors.md#fork-a-recording) | None |

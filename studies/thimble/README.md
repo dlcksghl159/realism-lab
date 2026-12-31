@@ -6,6 +6,7 @@ A tailor’s apprentice with a thimble for a hat, a needle in his pack and a pro
 
 Start with [what fits in 48 pixels](cloth/). Zoom in on the eye. Now pick a material you would protect in a smaller drawing. It is surprisingly easy to improve the average and lose that detail.
 
+- **[Where can I put the elbow?](elbows/)** · Keep the mitten still. Turn the sleeve away from the face. [See where it went](elbows/one-wrist.webp).
 - **[What covers the stitch?](seam/)** · Look at the repair from two angles. Change who seems to be hiding it. [See the arm solve](seam/method.md).
 - **[Take the animated toy](https://dlcksghl159.github.io/realism-lab/thimble/Thimble.glb)** · [Dimensions and import advice](transfer/method.md). A rigid model with a run and an idle, ready for a 3D reader.
 - **[Did the whole pose come back?](transfer/)** · Try the boot after a run, then the chest. [See a fade separate an ankle](transfer/mixer/).

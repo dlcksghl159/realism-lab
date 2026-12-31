@@ -169,6 +169,10 @@ Realism Lab made [the model](studies/thimble/transfer/), the two [illustrations 
 
 The [second film comparison](studies/web-film/second/) uses Realism Lab’s own films at the [pinned revision](https://github.com/dlcksghl159/realism-lab/tree/7bb134a896f44615084d77061a8cc323f6944234/docs). We made four smaller web editions, the two side-by-side stills in the [browser study](studies/web-film/second/browser.md), the tables and the text with AI assistance, licensed CC BY 4.0. The original credits and font licenses for the films still apply. The scripts are MIT.
 
+## A gap between the cheek and the work
+
+The [elbow study](studies/thimble/elbows/) builds on the original [workshop and toy](studies/thimble/seam/). Realism Lab made the drawing, sections, tables and article with AI assistance under CC BY 4.0. Scripts including the [angle helper](skills/realism-lab/scripts/elbow.mjs) are MIT. The [method](studies/thimble/elbows/method.md) covers the proxy shapes and measured surfaces.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

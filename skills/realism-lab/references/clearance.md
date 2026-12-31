@@ -19,6 +19,14 @@ Start with a marker near the actual grip. Subtract its **rotated offset** from t
 
 Hold the grip through the whole test. Try changing the bend first. Check the obstacle above the arm as well as the one below it. In [the sewing shot](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/seam/#what-the-toy-is-touching), lifting the sleeve to clear the work put it through the face. Changing the bench, shoulder rest and scarf made space for the original action. For a fixed work surface, try a footstool, a step or a different reach. Retest where the player stands and what the camera can see.
 
+### Keep the wrist and turn the elbow
+
+Use [`elbow.mjs`](../scripts/elbow.mjs) to find **candidate** bends. Approximate the arm with two capsules and the obstacles with balls. Pass `elbowArcs` one object with `shoulder`, `wrist` and a stable `guide` direction as XYZ triples, `upper` and `lower` lengths, `upperRadius`, `lowerRadius` and `balls` of `{center, radius}`. Stay in one right-handed space and one length unit. Tangency counts as clear. Supply a positive `margin` for a required gap.
+
+With `state === 'clear'` try the middle of each returned `[lo, hi]` interval using `elbowPoint(result, (lo + hi) / 2)`. Radians run about shoulder → wrist from the projected guide. Treat ±π as one pose. For continuity try the previous bend inside the new intervals first. Check for a jump in the guide itself. For `blocked` inspect the fixed ends and the fit of the proxies before changing the grip. Check reach or the guide for other states.
+
+Test the chosen bend against the actual surfaces through motion and transitions. A centerline without thickness can pass through a narrow gap. A generous bound can reject every useful angle. In [the repair](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/elbows/) three bends passed the surface checks in four poses. One snagged the scarf for **three drawings** elsewhere.
+
 ## Turn through an opening
 
 Find one command that clips a post and another that almost does. Keep the center path and vary only the start of rotation. At each instant intersect the object's **current edges** with the opening plane. Measure only those intersections against the posts, then repeat across the wall thickness. Also track initial overlap. A wide silhouette can be outside the wall when it reaches maximum width.

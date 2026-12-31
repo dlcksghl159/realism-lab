@@ -148,6 +148,7 @@ CONTENTS = (
     "scripts/cover.mjs",
     "scripts/decisions.mjs",
     "scripts/edge_filter.glsl",
+    "scripts/elbow.mjs",
     "scripts/exposure.mjs",
     "scripts/footprint.mjs",
     "scripts/frame.html",
