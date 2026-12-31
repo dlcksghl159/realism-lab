@@ -1,0 +1,2013 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d2324">
+<meta name="color-scheme" content="dark">
+<title>Thimble · Realism Lab</title>
+<meta name="description" content="A seven-second silent film. Watch it once, leave yourself a note, then try another cut.">
+<meta property="og:title" content="Thimble · A silent short">
+<meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/media/quiet/open.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23efad6c'/%3E%3Cpath stroke='%23622e14' stroke-width='3' d='M12 11v3m8-3v3m-8 4v3m8-3v3'/%3E%3C/svg%3E">
+<style>@font-face {
+  font-family: Letter;
+  src: url(../fonts/fraunces.woff2) format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Case;
+  src: url(../fonts/instrument.woff2) format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face{font-family:Satinkr;src:url(../fonts/reed-kr-satin.woff2) format("woff2");font-display:swap;unicode-range:U+2E80-FFFF}body:lang(ko),option[lang="ko"]{--face:Case,Satinkr;font-family:var(--face),system-ui,sans-serif}
+@font-face{font-family:Satinjp;src:url(../fonts/reed-jp-satin.woff2) format("woff2");font-display:swap;unicode-range:U+2E80-FFFF}body:lang(ja),option[lang="ja"]{--face:Case,Satinjp;font-family:var(--face),system-ui,sans-serif}
+@font-face{font-family:Satinsc;src:url(../fonts/reed-sc-satin.woff2) format("woff2");font-display:swap;unicode-range:U+2E80-FFFF}body:lang(zh-Hans),option[lang="zh-Hans"]{--face:Case,Satinsc;font-family:var(--face),system-ui,sans-serif}
+@font-face{font-family:Satintc;src:url(../fonts/reed-tc-satin.woff2) format("woff2");font-display:swap;unicode-range:U+2E80-FFFF}body:lang(zh-Hant),option[lang="zh-Hant"]{--face:Case,Satintc;font-family:var(--face),system-ui,sans-serif}
+:root {
+  --ink: #162e2d;
+  --spruce: #143f3d;
+  --cream: #f7ebd2;
+  --flax: #e2b575;
+  --fade: #c6d0c5;
+  --face: Case;
+  --serif: Letter, Georgia, serif;
+  --rule: #d6c69759;
+  font:
+    17px/1.5 Case,
+    system-ui,
+    sans-serif;
+  color: var(--cream);
+  background-color: #0b1f20;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 33% 24%, #204341 0%, #122f2f 48%, transparent 85%),
+    linear-gradient(105deg, #102a2c, #0e2221);
+  font-family: var(--face), system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+:lang(ko) {
+  word-break: keep-all;
+}
+::selection {
+  background: #ae4d31;
+  color: #fff;
+}
+button,
+input,
+a,
+summary,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+button,
+input,
+select,
+summary,
+a {
+  cursor: pointer;
+}
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.53;
+}
+:focus-visible {
+  outline: 3px solid #ffc27f;
+  outline-offset: 4px;
+}
+.paper :focus-visible {
+  outline-color: #a14224;
+}
+:focus:not(:focus-visible),
+h2[tabindex]:focus {
+  outline: none;
+}
+textarea {
+  display: block;
+  resize: vertical;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  outline-offset: 3px;
+  background: transparent;
+  padding: 0;
+}
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+.parts {
+  position: absolute;
+  overflow: hidden;
+}
+.icon {
+  height: 22px;
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #ffffff55;
+}
+a:hover,
+summary:hover,
+.utilities button:hover {
+  color: #ffcd83;
+}
+.external::after {
+  content: ' ↗';
+  font-family: system-ui;
+  font-size: 0.85em;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.page {
+  width: min(92%, 1500px);
+  margin: 0 auto;
+  padding: clamp(8px, 1.65vw, 26px) 0 20px;
+}
+header,
+footer,
+.name,
+.rule,
+.brand,
+.lang,
+.under,
+.byline,
+.primary,
+.privacy,
+.label,
+summary,
+.utilities,
+#transport,
+#curtain {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  gap: 22px;
+}
+.brand {
+  gap: 10px;
+  text-decoration: none;
+  line-height: 1.1;
+  font-size: 18px;
+  font-weight: 630;
+  letter-spacing: -0.025em;
+}
+.brand .icon {
+  width: 27px;
+  height: 27px;
+  color: var(--flax);
+  transform: rotate(23deg);
+}
+.rule {
+  flex: 1;
+  min-width: 12px;
+  height: 1px;
+  background: var(--rule);
+}
+.lang {
+  color: #ebe2ca;
+  gap: 9px;
+  font-size: 15px;
+  position: relative;
+}
+.lang .icon {
+  width: 17px;
+  height: 17px;
+  pointer-events: none;
+}
+.lang .icon:last-child {
+  width: 15px;
+  height: 15px;
+  margin-left: -25px;
+}
+.lang select {
+  background: transparent;
+  border: 0;
+  appearance: none;
+  padding: 8px 22px 8px 4px;
+  min-height: 44px;
+  field-sizing: content;
+  max-width: 100%;
+}
+option {
+  color: #f2ecdb;
+  background: #13312e;
+}
+.name {
+  gap: clamp(13px, 1.7vw, 26px);
+  padding: clamp(16px, 2.2vw, 32px) 0 clamp(21px, 2.6vw, 40px);
+  line-height: 1;
+}
+h1 {
+  font: 475 clamp(60px, 6vw, 99px)/0.95 var(--serif);
+  letter-spacing: -0.06em;
+  color: #fff0d4;
+  font-optical-sizing: auto;
+}
+.thread {
+  width: min(16vw, 210px);
+  overflow: visible;
+  align-self: center;
+  margin-top: 0.6em;
+}
+.byline {
+  margin-left: auto;
+  gap: 0.9em;
+  line-height: 1.4;
+  font-size: clamp(15px, 1.25vw, 18px);
+  color: var(--fade);
+  padding-top: 0.87em;
+}
+.byline i {
+  font-style: normal;
+  color: var(--flax);
+}
+time,
+.end,
+output {
+  font-family: Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.89em;
+}
+.table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(318px, 26%, 381px);
+  gap: clamp(20px, 2.45vw, 42px);
+  align-items: start;
+}
+#viewer {
+  position: relative;
+  background: #081819;
+  border: 1px solid #c6b88957;
+  border-radius: 6px;
+  box-shadow: 0 18px 33px #030e0f3d;
+  overflow: hidden;
+}
+.frame {
+  width: 100%;
+  aspect-ratio: 16/9;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #061414;
+  overflow: hidden;
+}
+.frame > video,
+.frame > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+#viewer:not([data-lens='bench']) .frame {
+  background-color: #081b1a;
+  background-image: radial-gradient(circle, #22403d 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+#viewer[data-lens='side'] :is(video, img) {
+  width: 128px;
+  image-rendering: pixelated;
+}
+#viewer[data-lens='zoom'] :is(video, img) {
+  width: 512px;
+  image-rendering: pixelated;
+}
+#viewer[data-pose='true'] video {
+  visibility: hidden;
+}
+#curtain {
+  position: absolute;
+  bottom: clamp(14px, 2vw, 34px);
+  left: clamp(14px, 2vw, 34px);
+  max-width: calc(100% - 36px);
+  gap: 0.65em;
+  min-height: 52px;
+  padding: 0.7em 1.3em 0.7em 1.12em;
+  letter-spacing: -0.01em;
+  background: #fff1d2;
+  color: #172e2b;
+  font-size: 17px;
+  font-weight: 675;
+  border-radius: 999px;
+  box-shadow: 0 3px 16px #24160848;
+}
+#curtain:hover {
+  background: white;
+}
+#curtain .icon {
+  width: 20px;
+  height: 20px;
+}
+#curtain:focus-visible {
+  outline-color: #fff;
+}
+.oops {
+  max-width: 100%;
+  max-height: 100%;
+  padding: 1.1em;
+  text-align: center;
+  background: #0c2020ef;
+  overflow: auto;
+  z-index: 1;
+}
+.oops a {
+  color: #f9c680;
+}
+#transport {
+  padding: 4px 8px;
+  gap: clamp(9px, 1.05vw, 18px);
+  font-size: 16px;
+  color: #fcf1d7;
+}
+.round {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+.round:hover {
+  color: var(--flax);
+}
+.round:focus-visible {
+  outline-offset: -3px;
+}
+.end {
+  color: #bccec5;
+}
+#seek {
+  height: 42px;
+  flex: auto;
+  width: 0;
+  min-width: 1px;
+  margin: 0;
+  appearance: none;
+  direction: ltr;
+  background: transparent;
+  accent-color: #edb87b;
+  touch-action: pan-y;
+}
+#seek::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #f0bd77 var(--t, 0%), #415753 var(--t, 0%));
+  height: 4px;
+  border-radius: 4px;
+}
+#seek::-moz-range-track {
+  background: linear-gradient(to right, #f0bd77 var(--t, 0%), #415753 var(--t, 0%));
+  height: 4px;
+  border-radius: 4px;
+}
+#seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #fff1ce;
+  border: 2px solid #d5ac70;
+  border-radius: 50%;
+  margin-top: -5px;
+}
+#seek::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: #fff1ce;
+  border: 2px solid #d5ac70;
+  border-radius: 50%;
+}
+#viewer:fullscreen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+}
+#viewer:fullscreen .frame {
+  aspect-ratio: auto;
+  flex: auto;
+  min-height: 0;
+}
+#viewer:fullscreen #transport {
+  padding-bottom: max(4px, env(safe-area-inset-bottom));
+}
+.under {
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--fade);
+  font-size: 15px;
+  margin-top: 4px;
+}
+.under details {
+  max-width: 74%;
+}
+.under p {
+  color: var(--cream);
+  margin: 0.4em 0;
+}
+.under a {
+  text-decoration: none;
+  white-space: normal;
+  min-height: 44px;
+  padding: 10px 0;
+  text-align: right;
+}
+summary {
+  gap: 6px;
+  list-style: none;
+  width: fit-content;
+  min-height: 44px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary .icon {
+  width: 16px;
+  height: 16px;
+}
+details[open] summary .icon {
+  transform: rotate(180deg);
+}
+.paper {
+  position: relative;
+  padding: clamp(22px, 2.35vw, 39px);
+  background-color: #f3e6c9;
+  background-image:
+    radial-gradient(ellipse at 70% 23%, #fffae6 0%, transparent 75%),
+    repeating-linear-gradient(38deg, transparent 0 2px, #814e2106 3px, transparent 4px);
+  color: var(--ink);
+  box-shadow: 0 14px 38px #030e0f40;
+  border-radius: 3px;
+  isolation: isolate;
+}
+.paper::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed #95643d75;
+  z-index: -1;
+  pointer-events: none;
+}
+.paper .label {
+  justify-content: space-between;
+  gap: 8px;
+  color: #8b4228;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 675;
+  letter-spacing: 0.12em;
+}
+.label .icon {
+  width: 26px;
+  height: 26px;
+  transform: rotate(27deg);
+  color: #a05232;
+}
+h2,
+h3 {
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  font-family: Letter, var(--face), Georgia, serif;
+  font-weight: 510;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(30px, 2.6vw, 38px);
+}
+.paper h2 {
+  margin: 0.68em 0 0.4em;
+}
+.paper p {
+  line-height: 1.47;
+}
+#first textarea {
+  margin: 1.15em 0;
+  line-height: 30px;
+  color: var(--ink);
+  padding: 0 0.1em;
+  min-height: 92px;
+  height: clamp(95px, 10.2vw, 158px);
+  background: repeating-linear-gradient(transparent 0 28px, #68512b56 28px 29px, transparent 29px 30px);
+}
+#first textarea::placeholder {
+  color: #756249;
+  opacity: 1;
+  font-size: 16px;
+}
+.privacy,
+.paper .small,
+#note {
+  font-size: 15px;
+}
+.privacy {
+  color: #515750;
+  gap: 0.6em;
+  align-items: baseline;
+}
+.privacy .icon {
+  width: 17px;
+  height: 17px;
+  transform: translateY(3px);
+}
+.primary {
+  margin-top: 1.35em;
+  gap: 12px;
+  background: #134641;
+  color: #fff2d3;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 54px;
+  text-align: left;
+  padding: 0.8em 1.1em;
+  border-radius: 4px;
+  font-weight: 640;
+}
+.primary:hover {
+  background: #0d5951;
+}
+.paper a,
+.paper summary,
+.paper button:not(.primary) {
+  font-weight: 610;
+}
+.paper a,
+.paper details {
+  font-size: 15px;
+}
+.paper .external {
+  display: inline-block;
+  color: #624829;
+  text-decoration-color: #8f774e;
+  padding: 8px 0;
+}
+.paper summary:hover,
+.paper a:hover {
+  color: #a03c22;
+}
+.choices {
+  display: grid;
+  gap: 5px;
+  margin: 18px 0;
+}
+#takes {
+  grid-template-columns: repeat(5, 1fr);
+}
+.choices button,
+#freeze {
+  border: 1px solid #9c8d71;
+  min-height: 46px;
+  background: #fffaeb60;
+  border-radius: 4px;
+  padding: 6px;
+  font-size: 16px;
+}
+#takes button {
+  font-family: Letter, Georgia, serif;
+  font-size: 19px;
+}
+.choices button:not([aria-pressed='true']):hover,
+#freeze:hover {
+  background: #fffae7;
+}
+.choices button[aria-pressed='true'],
+#freeze[aria-pressed='true'] {
+  color: #fff1d3;
+  background: #174844;
+  border-color: #14403c;
+}
+#lenses {
+  display: flex;
+  flex-wrap: wrap;
+}
+#lenses button {
+  flex: auto;
+}
+#tiny {
+  margin: 0 0 1em;
+}
+#freeze {
+  width: 100%;
+  font-size: 16px;
+  margin-bottom: 0.55em;
+}
+#note {
+  white-space: pre-wrap;
+  max-height: 200px;
+  overflow: auto;
+  background: #ecdcb7aa;
+  padding: 0.7em;
+}
+#proof {
+  margin: 1.5em 0 2em;
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(25px, 3vw, 45px);
+}
+#proof > p {
+  color: var(--fade);
+  margin-top: 0.75em;
+}
+#sequence {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 1.5em 0 2em;
+}
+#sequence button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-radius: 4px;
+  background: #071716;
+  padding: 4px 4px 10px;
+  position: relative;
+  border: 2px solid transparent;
+  font-size: 16px;
+}
+#sequence button:hover {
+  border-color: var(--fade);
+}
+#sequence button[aria-pressed='true'] {
+  border-color: var(--flax);
+  color: var(--flax);
+}
+#sequence img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 2px;
+}
+#sequence.tiny img {
+  max-width: 128px;
+  image-rendering: pixelated;
+}
+#sequence.zoom img {
+  image-rendering: pixelated;
+}
+#sequence span {
+  padding: 0 3px;
+}
+#proof h3 {
+  font-size: clamp(22px, 2.05vw, 28px);
+}
+.aside {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(18px, 5vw, 64px);
+}
+.aside details {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  align-self: start;
+}
+.aside p {
+  color: var(--fade);
+  margin: 0.6em 0;
+}
+.aside summary {
+  width: 100%;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.8em 0;
+  color: var(--flax);
+  font-weight: 580;
+}
+.aside a {
+  display: inline-block;
+  margin: 0.6em 0 1.45em;
+}
+#reason {
+  margin-top: 1em;
+  background: #0a2020b0;
+  border: 1px solid #d7d9af66;
+  color: var(--cream);
+  padding: 9px 12px;
+  border-radius: 4px;
+}
+#reason::placeholder {
+  color: var(--fade);
+}
+#priv2,
+footer {
+  font-size: 14px;
+}
+.utilities {
+  gap: 1em;
+  justify-content: space-between;
+  margin-top: 2em;
+}
+.utilities button {
+  color: var(--fade);
+  font-size: 15px;
+  text-align: left;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.utilities button:last-child {
+  text-align: right;
+}
+footer {
+  color: #b7c6bc;
+  line-height: 1.3;
+  padding: 1.6em 0 0.8em;
+}
+footer a {
+  flex: none;
+}
+@media (min-width: 1600px) {
+  .page {
+    max-width: min(1500px, 165vh);
+  }
+}
+@media (min-width: 950px) and (max-height: 790px) {
+  .page {
+    padding-top: 8px;
+    max-width: max(1100px, 169vh);
+  }
+  .name {
+    padding: 12px 0 22px;
+  }
+  h1 {
+    font-size: clamp(54px, 5vw, 72px);
+  }
+  #first textarea {
+    height: 92px;
+    margin: 0.75em 0;
+  }
+  .paper {
+    padding: 25px;
+  }
+}
+@media (max-width: 1040px) {
+  .page {
+    width: 94%;
+  }
+  .table {
+    grid-template-columns: minmax(0, 1fr) 303px;
+    gap: 18px;
+  }
+  .paper {
+    padding: 24px;
+  }
+  #first textarea {
+    height: 91px;
+  }
+  .paper h2 {
+    font-size: 29px;
+    margin-top: 0.45em;
+  }
+}
+@media (max-width: 890px) {
+  .page {
+    width: 92%;
+    max-width: 760px;
+  }
+  .table,
+  .aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .table {
+    gap: 14px;
+  }
+  #first textarea {
+    margin: 0.8em 0;
+    min-height: 62px;
+    height: 64px;
+  }
+  .primary {
+    margin-top: 0.85em;
+  }
+  .name {
+    padding: 17px 0 22px;
+  }
+  .paper h2 {
+    margin: 0.38em 0 0.2em;
+  }
+  #sequence {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #lenses {
+    margin: 0.7em 0;
+  }
+  #takes {
+    margin-bottom: 0.4em;
+  }
+  .paper {
+    padding: 25px 27px;
+  }
+  #after details {
+    margin-top: 7px;
+  }
+}
+@media (max-width: 590px) {
+  .page {
+    width: 93%;
+    padding: 6px 0 14px;
+  }
+  h1 {
+    font-size: clamp(43px, 11vw, 61px);
+  }
+  .thread {
+    width: 15vw;
+    margin-top: 8px;
+  }
+  .name {
+    padding: 9px 0 18px;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .byline {
+    font-size: 14px;
+    display: grid;
+    gap: 3px;
+    text-align: right;
+    align-self: center;
+    padding-top: 0.24em;
+  }
+  .byline i {
+    display: none;
+  }
+  .lang {
+    font-size: 14px;
+    gap: 4px;
+  }
+  header,
+  footer {
+    gap: 12px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 7px;
+  }
+  .brand .icon {
+    width: 23px;
+    height: 23px;
+  }
+  #curtain {
+    font-size: 15px;
+    min-height: 44px;
+    padding: 0.65em 0.95em;
+    left: 12px;
+    bottom: 12px;
+  }
+  #curtain .icon {
+    width: 16px;
+    height: 16px;
+  }
+  .under {
+    margin-top: 0;
+    font-size: 14px;
+  }
+  #transport {
+    padding: 1px 3px;
+    gap: 7px;
+    font-size: 14px;
+  }
+  .paper {
+    padding: 21px;
+  }
+  .paper .label {
+    font-size: 13px;
+  }
+  .table {
+    gap: 8px;
+  }
+  .paper p {
+    font-size: 16px;
+  }
+  .privacy,
+  .small {
+    font-size: 14px !important;
+  }
+  .primary {
+    min-height: 48px;
+  }
+  .paper h2 {
+    font-size: 27px;
+  }
+  #first textarea {
+    line-height: 29px;
+  }
+  #sequence {
+    gap: 9px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .utilities {
+    flex-direction: column;
+    align-items: start;
+    gap: 0;
+  }
+  .utilities button:last-child {
+    text-align: left;
+  }
+}
+@media (max-width: 394px) {
+  .thread {
+    display: none;
+  }
+  .name {
+    gap: 8px;
+    align-items: end;
+  }
+  header .rule {
+    display: none;
+  }
+  header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  .lang .icon:first-child {
+    display: none;
+  }
+  .brand {
+    min-height: 38px;
+  }
+  #sequence button {
+    font-size: 14px;
+  }
+  #transport .round {
+    width: 38px;
+  }
+  #transport {
+    gap: 5px;
+  }
+  .under {
+    gap: 6px;
+  }
+}
+@media (max-width: 320px) {
+  #takes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .frame {
+    min-height: 110px;
+  }
+  #sequence.tiny {
+    grid-template-columns: 1fr;
+  }
+  footer .rule,
+  .end {
+    display: none;
+  }
+  footer {
+    justify-content: space-between;
+  }
+}
+@media (forced-colors: active) {
+  #seek {
+    appearance: auto;
+  }
+  .choices button[aria-pressed='true'],
+  #sequence button[aria-pressed='true'],
+  #freeze[aria-pressed='true'] {
+    outline: 3px solid ButtonText;
+  }
+}
+</style>
+</head>
+<body>
+<svg class="parts" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="go" viewBox="0 0 24 24"><path d="M6.7 3.9q-1-.6-1 .6v15q0 1.2 1 .6l13.5-7.4q1.2-.7 0-1.4Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="halt" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 6"/></symbol>
+<symbol id="wide" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M9 4v5H4m0 6h5v5m6 0v-5h5m0-6h-5V4"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3C7 7 7 17 12 21M12 3c5 4 5 14 0 18"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="angle" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></symbol>
+<symbol id="mark" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14.5"/><circle cx="16" cy="16" r="11.5" stroke-dasharray="1 3.1"/><path stroke-width="3.7" d="M12.8 12.8h.1m6.3 0h.1m-6.5 6.4h.1m6.3 0h.1"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2M12 14v3"/><rect x="4" y="10" width="16" height="11" rx="2"/></symbol>
+</defs></svg>
+<div class="page">
+<header>
+ <a id="home" class="brand" href="../"><svg class="icon" aria-hidden="true"><use href="#mark"/></svg>Realism Lab</a>
+ <div class="rule"></div>
+ <label class="lang"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><select id="language" aria-label="Language"><option lang="en" value="en">English</option><option lang="ko" value="ko">한국어</option><option lang="ja" value="ja">日本語</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="de" value="de">Deutsch</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="pt-BR" value="pt-BR">Português (Brasil)</option></select><svg class="icon" aria-hidden="true"><use href="#angle"/></svg></label>
+</header>
+<main>
+ <div class="name">
+ <h1>Thimble</h1>
+ <svg class="thread" viewBox="0 0 210 50" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M3 38c33-27 85 18 101-14 8-16-11-23-21-10-24 32 36 35 65 8l9-9" stroke="#ed946a" stroke-width="2"/>
+ <path d="M212 33 153 8c-9-4-11 4-5 6 12 5 51 16 64 19Z" stroke="#eec381" fill="#e8bd75" stroke-width="1"/>
+ <path d="m148 11 10 4" stroke="#173233" stroke-width="2"/>
+ <path d="M154 15q-4-5-10-6" stroke="#ed946a" stroke-width="2"/>
+ </svg>
+ <div class="byline"><span data-s="silent"></span><i>·</i><time datetime="PT7S">00:07</time></div>
+ </div>
+ <div class="table">
+ <div class="screen">
+ <div id="viewer" data-lens="bench" data-pose="false">
+  <div class="frame" id="stage">
+   <video id="movie" controls muted playsinline preload="metadata" width="1280" height="720" poster="../media/quiet/open.webp"></video>
+   <img id="exact" hidden alt="">
+   <button type="button" id="curtain" hidden><svg class="icon" aria-hidden="true"><use href="#go"/></svg><span data-s="film"></span></button>
+   <div class="oops" hidden id="error"><p data-s="unavailable"></p><a data-s="file" id="rescue"></a></div>
+  </div>
+  <div id="transport" hidden>
+    <button type="button" class="round" id="play"><svg class="icon" aria-hidden="true"><use id="face" href="#go"/></svg></button>
+    <output id="elapsed" for="seek" aria-live="off">0:00</output>
+    <input type="range" value="0" min="0" max="7000" step="10" id="seek">
+    <span class="end">0:07</span>
+    <button type="button" class="round" id="max"><svg class="icon" aria-hidden="true"><use id="corner" href="#wide"/></svg></button>
+  </div>
+ </div>
+ <div class="under">
+  <details id="desc"><summary><span data-s="description"></span><svg class="icon" aria-hidden="true"><use href="#angle"/></svg></summary>
+  <p data-s="opening"></p><p data-s="repair"></p><p id="action"></p><p data-s="final"></p>
+  </details>
+  <a id="file" class="external" data-s="file" target="_blank" rel="noopener noreferrer"></a>
+ </div>
+ </div>
+ <section class="paper" id="paper">
+  <div id="first">
+   <div class="label"><span data-s="first"></span><svg class="icon" aria-hidden="true"><use href="#mark"/></svg></div>
+   <h2><label for="response" data-s="question"></label></h2>
+   <p id="suggest" data-s="suggest"></p>
+   <textarea id="response" rows="4" maxlength="1600" autocomplete="off" spellcheck="false" aria-describedby="suggest privacy notice"></textarea>
+   <p class="privacy" id="privacy"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg><span data-s="privacy"></span></p>
+   <button class="primary" id="commit" type="button"><span data-s="compare"></span><svg class="icon" aria-hidden="true"><use href="#send"/></svg></button>
+   <span class="sr" id="notice" data-s="notice"></span>
+  </div>
+  <div id="after" hidden>
+   <div class="label"><span data-s="desk"></span><svg class="icon" aria-hidden="true"><use href="#mark"/></svg></div>
+   <h2 tabindex="-1" id="active"></h2>
+   <div class="choices" id="takes" role="group"></div>
+   <div class="choices" role="group" id="lenses">
+    <button data-lens="bench" data-s="bench"></button><button data-lens="side" data-s="side"></button><button data-lens="zoom" data-s="zoom"></button>
+   </div>
+   <p id="tiny" class="small" hidden data-s="tiny"></p>
+   <button type="button" id="freeze" data-s="frame"></button>
+   <details><summary><span id="reminder"></span><svg class="icon" aria-hidden="true"><use href="#angle"/></svg></summary><p id="note"></p></details>
+   <a id="same" class="external" target="_blank" rel="noopener noreferrer" data-s="link"></a>
+  </div>
+ </section>
+ </div>
+ <section id="proof" hidden>
+  <h2 data-s="same"></h2>
+  <p><span data-s="watchEach"></span> <span data-s="seekTip"></span></p>
+  <div id="sequence"></div>
+  <div class="aside">
+   <section>
+    <h3><label for="reason" data-s="prefer"></label></h3>
+    <textarea rows="2" maxlength="1600" autocomplete="off" spellcheck="false" id="reason" aria-describedby="priv2"></textarea><p id="priv2" data-s="privacy"></p>
+   </section>
+   <details id="answer">
+    <summary><span data-s="show"></span><svg class="icon" aria-hidden="true"><use href="#angle"/></svg></summary>
+    <h3 data-s="answer"></h3>
+    <p data-s="rule"></p><p data-s="faces"></p><p data-s="change"></p>
+    <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/quiet/" class="external" data-s="study" target="_blank" rel="noopener noreferrer"></a>
+   </details>
+  </div>
+  <div class="utilities"><button type="button" id="back" data-s="back"></button><button type="button" id="clear" data-s="clear"></button></div>
+ </section>
+ <noscript><p>Thimble · <a href="../media/quiet/quiet-A-bench.mp4">Play MP4</a> · <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/quiet/">Film notes</a></p></noscript>
+</main>
+<footer><span data-s="credit"></span><div class="rule"></div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></footer>
+</div>
+<script>;(()=>{
+"use strict"
+// All state is local to this tab. The fragment names only a language and a take.
+const words = {
+  "en": {
+    "name": "English",
+    "language": "Language",
+    "silent": "A silent short",
+    "film": "Watch the film",
+    "play": "Play",
+    "again": "Replay",
+    "pause": "Pause",
+    "seek": "Position in the film",
+    "full": "Full screen",
+    "leave": "Leave full screen",
+    "unavailable": "This browser could not play the film. Open the MP4 or read the description.",
+    "file": "Open MP4",
+    "description": "Read a description",
+    "notes": "Viewing notes",
+    "first": "First look",
+    "question": "What happened?",
+    "suggest": "What might happen next? Which moment gave you that idea?",
+    "placeholder": "Anything you noticed, if you like…",
+    "privacy": "Notes stay on this page. Reloading clears them.",
+    "compare": "Compare takes",
+    "desk": "The cutting table",
+    "letter": "Take",
+    "firstTake": "First shown",
+    "bench": "Close",
+    "side": "Side",
+    "zoom": "Side ×4",
+    "frame": "Still at 4.25 s",
+    "seekTip": "Playback seeks may land nearby. The stills below all come from frame 102.",
+    "preference": "Second look",
+    "prefer": "Which take would you keep? Why?",
+    "optional": "Optional",
+    "show": "See what changed",
+    "answer": "Two gestures, five takes",
+    "rule": "The middle of the shot changes. The opening and ending stay the same.",
+    "same": "Same instant",
+    "tiny": "The small view is a new camera looking straight across the table. It plays at 128 × 72. Zoom enlarges those same pixels.",
+    "watchEach": "Choose a still to hold it in the viewer.",
+    "reminder": "Your first note",
+    "study": "Study & source",
+    "reset": "Start again",
+    "clear": "Clear notes and start with a new draw",
+    "noNote": "No notes this time.",
+    "opening": "A felt mouse wears a brass thimble. Two mittens pull a yellow cord through eyelets in blue fabric. The thread slips, the hands spring apart and a gap opens.",
+    "repair": "The mouse leans in, takes hold of the cord and pulls the fabric together again.",
+    "A": "The mouse looks down and touches the seam twice.",
+    "B": "The mouse turns toward the door and brings both mittens together over the seam.",
+    "C": "The mouse turns toward the door and touches the seam twice.",
+    "D": "The mouse looks down and brings both mittens together over the seam.",
+    "E": "The mouse keeps working the cord.",
+    "final": "The mouse takes up the cord again. The room stays quiet.",
+    "change": "Hold either the head or the hands still in your comparison. How much does the other change your reading?",
+    "faces": "A and C use the same hand movements. A and D share a gaze. In E the mouse goes straight on with the job.",
+    "credit": "An original film by Realism Lab",
+    "back": "Back to the first take",
+    "read": "Private note",
+    "link": "Open this take in a new tab",
+    "block": "Camera",
+    "notice": "Your notes are optional. You can compare right away."
+  },
+  "ko": {
+    "name": "한국어",
+    "language": "언어",
+    "silent": "무성 단편",
+    "film": "영상 보기",
+    "play": "재생",
+    "again": "다시 보기",
+    "pause": "일시 정지",
+    "seek": "재생 위치",
+    "full": "전체 화면",
+    "leave": "전체 화면 종료",
+    "unavailable": "이 브라우저에서는 영상을 재생할 수 없어요. MP4 파일을 열거나 장면 설명을 읽어 보세요.",
+    "file": "MP4 열기",
+    "description": "장면 설명 읽기",
+    "notes": "감상 기록",
+    "first": "첫인상",
+    "question": "무슨 일이 있었나요?",
+    "suggest": "이후엔 어떤 일이 생길 것 같나요? 어느 순간에 그런 생각이 들었나요?",
+    "placeholder": "눈에 들어온 게 있다면 적어 보세요.",
+    "privacy": "메모는 이 화면에만 남아요. 새로고침하면 사라져요.",
+    "compare": "다른 연출과 비교",
+    "desk": "편집대",
+    "letter": "버전",
+    "firstTake": "처음 본 버전",
+    "bench": "가까이",
+    "side": "옆에서",
+    "zoom": "옆에서 4배",
+    "frame": "4.25초 장면",
+    "seekTip": "재생 위치는 조금씩 다를 수 있어요. 아래 사진은 모두 0부터 센 102번 프레임이에요.",
+    "preference": "다시 보기",
+    "prefer": "어떤 연출을 남기고 싶나요? 그 이유는요?",
+    "optional": "선택 사항",
+    "show": "무엇을 바꿨는지 보기",
+    "answer": "두 가지 몸짓과 다섯 가지 연출",
+    "rule": "처음과 끝은 같고 중간 동작만 달라요.",
+    "same": "같은 순간",
+    "tiny": "작은 화면은 작업대 옆에서 새로 촬영한 128 × 72 영상이에요. 4배로 키워도 같은 픽셀이 보여요.",
+    "watchEach": "사진을 고르면 그 장면에서 멈춰요.",
+    "reminder": "처음 쓴 메모",
+    "study": "연구와 소스 코드",
+    "reset": "처음부터",
+    "clear": "메모를 지우고 무작위로 다시 시작",
+    "noNote": "남긴 메모가 없어요.",
+    "opening": "황동 골무를 쓴 펠트 생쥐가 파란 천의 구멍 사이로 노란 끈을 당깁니다. 끈이 빠지며 양손이 벌어지고 천 사이에 틈이 생깁니다.",
+    "repair": "생쥐가 몸을 숙여 끈을 다시 잡고 두 장의 천을 맞붙입니다.",
+    "A": "생쥐가 아래를 보며 이음새를 두 번 톡톡 건드립니다.",
+    "B": "생쥐가 문 쪽으로 고개를 돌리고 두 손으로 이음새를 덮습니다.",
+    "C": "생쥐가 문 쪽으로 고개를 돌리고 이음새를 두 번 톡톡 건드립니다.",
+    "D": "생쥐가 아래를 보며 두 손으로 이음새를 덮습니다.",
+    "E": "생쥐가 계속 끈을 당겨 작업합니다.",
+    "final": "생쥐가 다시 끈을 잡습니다. 방 안은 조용합니다.",
+    "change": "고개와 손 중 한쪽 동작이 같은 두 장면을 골라 보세요. 다른 쪽 동작에 따라 어떻게 달리 보이나요?",
+    "faces": "A와 C는 손동작이 같고, A와 D는 시선이 같아요. E는 바로 다음 작업을 이어 가요.",
+    "credit": "Realism Lab 제작",
+    "back": "처음 본 버전으로",
+    "read": "나만 보는 메모",
+    "link": "새 탭에서 이 버전 열기",
+    "block": "카메라",
+    "notice": "메모를 쓰지 않고 바로 비교해도 돼요."
+  },
+  "ja": {
+    "name": "日本語",
+    "language": "言語",
+    "silent": "無声短編",
+    "film": "作品を見る",
+    "play": "再生",
+    "again": "もう一度",
+    "pause": "一時停止",
+    "seek": "再生位置",
+    "full": "全画面",
+    "leave": "全画面を終了",
+    "unavailable": "このブラウザーでは再生できません。MP4 を開くか、場面の説明をお読みください。",
+    "file": "MP4 を開く",
+    "description": "場面の説明を読む",
+    "notes": "鑑賞メモ",
+    "first": "第一印象",
+    "question": "何が起きましたか？",
+    "suggest": "この先、何が起きそうですか？ どの瞬間にそう感じましたか？",
+    "placeholder": "気づいたことがあれば、自由にどうぞ。",
+    "privacy": "メモはこの画面だけに残ります。再読み込みすると消えます。",
+    "compare": "別の演出と比べる",
+    "desk": "編集台",
+    "letter": "テイク",
+    "firstTake": "最初に見たテイク",
+    "bench": "寄り",
+    "side": "真横",
+    "zoom": "真横 4倍",
+    "frame": "4.25秒の静止画",
+    "seekTip": "再生位置には多少のずれがあります。下の静止画はすべて、0から数えて102番のフレームです。",
+    "preference": "もう一度見て",
+    "prefer": "どのテイクを残したいですか？ その理由は？",
+    "optional": "任意",
+    "show": "違いを確かめる",
+    "answer": "二つのしぐさと五つのテイク",
+    "rule": "冒頭と結末は同じで、途中の動きだけが変わります。",
+    "same": "同じ瞬間",
+    "tiny": "小さな映像は、作業台を真横から撮り直したものです。128 × 72 画素で再生し、拡大時も同じ画素を使います。",
+    "watchEach": "静止画を選ぶと、上の画面にその瞬間が映ります。",
+    "reminder": "最初のメモ",
+    "study": "研究とソースコード",
+    "reset": "最初から",
+    "clear": "メモを消して、ランダムに選び直す",
+    "noNote": "メモはありません。",
+    "opening": "真ちゅうの指ぬきをかぶったフェルトのネズミが、青い布のハトメに通した黄色いひもを引きます。ひもが外れて両手が開き、布に隙間ができます。",
+    "repair": "ネズミは身をかがめ、ひもをつかみ直して布を引き寄せます。",
+    "A": "ネズミは下を向き、縫い目を二度たたきます。",
+    "B": "ネズミはドアに顔を向け、両手で縫い目を覆います。",
+    "C": "ネズミはドアに顔を向け、縫い目を二度たたきます。",
+    "D": "ネズミは下を向き、両手で縫い目を覆います。",
+    "E": "ネズミはそのままひもを引き続けます。",
+    "final": "ネズミはまたひもを手に取ります。部屋は静かなままです。",
+    "change": "頭か手の動きが同じ二つを選んでみてください。もう一方の動きで印象はどう変わりますか？",
+    "faces": "A と C は手の動きが、A と D は視線が同じです。E はすぐ次の作業に移ります。",
+    "credit": "制作 Realism Lab",
+    "back": "最初に見たテイクへ",
+    "read": "自分用メモ",
+    "link": "このテイクを新しいタブで開く",
+    "block": "カメラ",
+    "notice": "メモを取らずに比較してもかまいません。"
+  },
+  "zh-Hans": {
+    "name": "简体中文",
+    "language": "语言",
+    "silent": "无声短片",
+    "film": "观看短片",
+    "play": "播放",
+    "again": "重播",
+    "pause": "暂停",
+    "seek": "播放位置",
+    "full": "全屏",
+    "leave": "退出全屏",
+    "unavailable": "当前浏览器无法播放。请打开 MP4 文件或阅读画面描述。",
+    "file": "打开 MP4",
+    "description": "阅读画面描述",
+    "notes": "观影笔记",
+    "first": "第一印象",
+    "question": "发生了什么？",
+    "suggest": "你觉得接下来会发生什么？是哪个瞬间让你这么想的？",
+    "placeholder": "可以写下你注意到的细节。",
+    "privacy": "笔记只留在当前页面。刷新后就会清空。",
+    "compare": "对比不同版本",
+    "desk": "剪辑台",
+    "letter": "版本",
+    "firstTake": "最先看到的版本",
+    "bench": "近景",
+    "side": "侧面",
+    "zoom": "侧面 4 倍",
+    "frame": "4.25 秒的画面",
+    "seekTip": "拖动进度条时可能会有细微偏差。下方图片都取自从零开始计数的第 102 帧。",
+    "preference": "再看一次",
+    "prefer": "你会保留哪个版本？为什么？",
+    "optional": "选填",
+    "show": "查看改动",
+    "answer": "两个动作，五个版本",
+    "rule": "开头和结尾相同，只有中间的动作有变化。",
+    "same": "同一瞬间",
+    "tiny": "小画面从工作台正侧面重新拍摄，按 128 × 72 像素播放。放大后显示的还是这些像素。",
+    "watchEach": "选择图片，让播放器停在这一刻。",
+    "reminder": "最初的笔记",
+    "study": "研究与源代码",
+    "reset": "重新开始",
+    "clear": "清空笔记并重新随机选择",
+    "noNote": "没有留下笔记。",
+    "opening": "一只戴着黄铜顶针的毛毡小老鼠，双手拉着穿过蓝布金属孔眼的黄绳。绳子滑脱，双手弹开，两片布之间出现了缝隙。",
+    "repair": "小老鼠俯身重新抓住绳子，把两片布拉到一起。",
+    "A": "小老鼠低头轻敲了两下接缝。",
+    "B": "小老鼠转头望向门口，用双手盖住接缝。",
+    "C": "小老鼠转头望向门口，轻敲了两下接缝。",
+    "D": "小老鼠低头，用双手盖住接缝。",
+    "E": "小老鼠继续拉绳干活。",
+    "final": "小老鼠又拿起绳子。房间里依然安静。",
+    "change": "选两个头部或手部动作相同的版本。另一处动作的差别如何影响你的理解？",
+    "faces": "A 和 C 的手部动作相同，A 和 D 的视线相同。E 直接继续干活。",
+    "credit": "Realism Lab 原创短片",
+    "back": "返回最先看到的版本",
+    "read": "私人笔记",
+    "link": "在新标签页打开这个版本",
+    "block": "机位",
+    "notice": "也可以跳过笔记，直接对比。"
+  },
+  "zh-Hant": {
+    "name": "繁體中文",
+    "language": "語言",
+    "silent": "無聲短片",
+    "film": "觀看短片",
+    "play": "播放",
+    "again": "重播",
+    "pause": "暫停",
+    "seek": "播放位置",
+    "full": "全螢幕",
+    "leave": "離開全螢幕",
+    "unavailable": "這個瀏覽器無法播放。請開啟 MP4 檔案或閱讀畫面描述。",
+    "file": "開啟 MP4",
+    "description": "閱讀畫面描述",
+    "notes": "觀影筆記",
+    "first": "第一印象",
+    "question": "發生了什麼事？",
+    "suggest": "你覺得接下來會發生什麼事？是哪個瞬間讓你這麼想？",
+    "placeholder": "可以寫下你注意到的細節。",
+    "privacy": "筆記只會留在這個頁面。重新整理後就會清空。",
+    "compare": "比較不同版本",
+    "desk": "剪輯台",
+    "letter": "版本",
+    "firstTake": "最先看到的版本",
+    "bench": "近景",
+    "side": "側面",
+    "zoom": "側面 4 倍",
+    "frame": "4.25 秒的畫面",
+    "seekTip": "拖曳進度條時可能會有些微誤差。下方圖片都取自從零開始計數的第 102 格。",
+    "preference": "再看一次",
+    "prefer": "你會保留哪個版本？為什麼？",
+    "optional": "選填",
+    "show": "看看改了什麼",
+    "answer": "兩個動作，五個版本",
+    "rule": "開頭和結尾相同，只有中間的動作有變化。",
+    "same": "同一瞬間",
+    "tiny": "小畫面從工作檯正側面重新拍攝，以 128 × 72 像素播放。放大後顯示的還是這些像素。",
+    "watchEach": "選取圖片，讓播放器停在這一刻。",
+    "reminder": "最初的筆記",
+    "study": "研究與原始碼",
+    "reset": "重新開始",
+    "clear": "清空筆記並重新隨機選擇",
+    "noNote": "沒有留下筆記。",
+    "opening": "一隻戴著黃銅頂針的羊毛氈小老鼠，雙手拉著穿過藍布金屬孔眼的黃繩。繩子滑脫，雙手彈開，兩片布之間出現了縫隙。",
+    "repair": "小老鼠俯身重新抓住繩子，把兩片布拉在一起。",
+    "A": "小老鼠低頭輕敲了兩下接縫。",
+    "B": "小老鼠轉頭望向門口，用雙手蓋住接縫。",
+    "C": "小老鼠轉頭望向門口，輕敲了兩下接縫。",
+    "D": "小老鼠低頭，用雙手蓋住接縫。",
+    "E": "小老鼠繼續拉繩工作。",
+    "final": "小老鼠又拿起繩子，房間裡依然安靜。",
+    "change": "選兩個頭部或手部動作相同的版本。另一處動作的差別如何影響你的理解？",
+    "faces": "A 和 C 的手部動作相同，A 和 D 的視線相同。E 直接繼續工作。",
+    "credit": "Realism Lab 原創短片",
+    "back": "回到最先看到的版本",
+    "read": "私人筆記",
+    "link": "在新分頁開啟這個版本",
+    "block": "機位",
+    "notice": "也可以略過筆記，直接比較。"
+  },
+  "de": {
+    "name": "Deutsch",
+    "language": "Sprache",
+    "silent": "Stummer Kurzfilm",
+    "film": "Film ansehen",
+    "play": "Abspielen",
+    "again": "Noch einmal",
+    "pause": "Pause",
+    "seek": "Filmposition",
+    "full": "Vollbild",
+    "leave": "Vollbild beenden",
+    "unavailable": "Der Film lässt sich hier nicht abspielen. Öffne die MP4-Datei oder lies die Beschreibung.",
+    "file": "MP4 öffnen",
+    "description": "Bildbeschreibung lesen",
+    "notes": "Filmnotizen",
+    "first": "Erster Eindruck",
+    "question": "Was ist passiert?",
+    "suggest": "Wie geht es wohl weiter? Welcher Moment hat dich auf diese Idee gebracht?",
+    "placeholder": "Was ist dir aufgefallen?",
+    "privacy": "Die Notizen bleiben hier. Beim Neuladen verschwinden sie.",
+    "compare": "Varianten vergleichen",
+    "desk": "Am Schneidetisch",
+    "letter": "Variante",
+    "firstTake": "Zuerst gesehen",
+    "bench": "Nah",
+    "side": "Seitlich",
+    "zoom": "Seite ×4",
+    "frame": "Standbild bei 4,25 s",
+    "seekTip": "Die Wiedergabe kann etwas versetzt beginnen. Die Standbilder unten zeigen Bild 102, gezählt ab 0.",
+    "preference": "Zweiter Blick",
+    "prefer": "Welche Variante würdest du behalten? Warum?",
+    "optional": "Freiwillig",
+    "show": "Unterschiede ansehen",
+    "answer": "Zwei Gesten, fünf Varianten",
+    "rule": "Anfang und Ende sind gleich. Nur die Mitte ändert sich.",
+    "same": "Im selben Moment",
+    "tiny": "Für die kleine Ansicht steht die Kamera seitlich am Tisch. Beim Vergrößern bleiben es dieselben 128 × 72 Pixel.",
+    "watchEach": "Wähle ein Standbild für die große Ansicht.",
+    "reminder": "Deine erste Notiz",
+    "study": "Studie und Quellcode",
+    "reset": "Neustart",
+    "clear": "Notizen löschen und neu auslosen",
+    "noNote": "Keine Notizen.",
+    "opening": "Eine Filzmaus trägt einen Fingerhut aus Messing. Ihre Fäustlinge ziehen eine gelbe Schnur durch die Ösen zweier blauer Stoffstücke. Die Schnur rutscht weg, die Hände schnellen auseinander und ein Spalt öffnet sich.",
+    "repair": "Die Maus beugt sich vor, greift die Schnur und zieht die Stoffstücke wieder zusammen.",
+    "A": "Die Maus blickt nach unten und tippt zweimal auf die Naht.",
+    "B": "Die Maus dreht den Kopf zur Tür und verdeckt die Naht mit beiden Händen.",
+    "C": "Die Maus dreht den Kopf zur Tür und tippt zweimal auf die Naht.",
+    "D": "Die Maus blickt nach unten und verdeckt die Naht mit beiden Händen.",
+    "E": "Die Maus arbeitet mit der Schnur weiter.",
+    "final": "Die Maus nimmt die Schnur wieder auf. Es bleibt still im Zimmer.",
+    "change": "Vergleiche zwei Varianten mit derselben Kopf- oder Handbewegung. Was ändert die jeweils andere Geste an deinem Eindruck?",
+    "faces": "Bei A und C bewegen sich die Hände gleich. Bei A und D geht der Blick in dieselbe Richtung. Bei E geht die Arbeit sofort weiter.",
+    "credit": "Ein Film von Realism Lab",
+    "back": "Zur ersten Variante",
+    "read": "Private Notiz",
+    "link": "Variante in neuem Tab öffnen",
+    "block": "Kamera",
+    "notice": "Du kannst die Varianten auch ohne Notiz vergleichen."
+  },
+  "es": {
+    "name": "Español",
+    "language": "Idioma",
+    "silent": "Corto mudo",
+    "film": "Ver el corto",
+    "play": "Reproducir",
+    "again": "Volver a ver",
+    "pause": "Pausar",
+    "seek": "Posición en el corto",
+    "full": "Pantalla completa",
+    "leave": "Salir de pantalla completa",
+    "unavailable": "No se puede reproducir el corto en este navegador. Abre el MP4 o lee la descripción.",
+    "file": "Abrir MP4",
+    "description": "Leer la descripción",
+    "notes": "Notas de visionado",
+    "first": "Primera impresión",
+    "question": "¿Qué ha pasado?",
+    "suggest": "¿Qué crees que pasará después? ¿En qué momento se te ocurrió?",
+    "placeholder": "Anota lo que te haya llamado la atención…",
+    "privacy": "Las notas se quedan aquí y se borran al recargar la página.",
+    "compare": "Comparar tomas",
+    "desk": "Mesa de montaje",
+    "letter": "Toma",
+    "firstTake": "Primera toma que viste",
+    "bench": "Cerca",
+    "side": "Perfil",
+    "zoom": "Perfil ×4",
+    "frame": "Fotograma de 4,25 s",
+    "seekTip": "El reproductor puede mostrar un instante cercano. Las imágenes de abajo corresponden al fotograma 102 contando desde cero.",
+    "preference": "Segunda mirada",
+    "prefer": "¿Con qué toma te quedarías? ¿Por qué?",
+    "optional": "Opcional",
+    "show": "Ver los cambios",
+    "answer": "Dos gestos, cinco tomas",
+    "rule": "El principio y el final son iguales. Solo cambia la parte central.",
+    "same": "El mismo instante",
+    "tiny": "La vista pequeña se filmó desde el lateral de la mesa. Se reproduce a 128 × 72. El zoom amplía esos mismos píxeles.",
+    "watchEach": "Selecciona una imagen para verla en el reproductor.",
+    "reminder": "Tu primera nota",
+    "study": "Estudio y código",
+    "reset": "Empezar de nuevo",
+    "clear": "Borrar las notas y elegir otra vez al azar",
+    "noNote": "No hay notas.",
+    "opening": "Un ratón de fieltro lleva un dedal de latón. Tira con sus manoplas de un cordón amarillo que pasa por los ojales de dos telas azules. El cordón se le escapa, las manos se separan de golpe y se abre un hueco.",
+    "repair": "El ratón se inclina, recupera el cordón y vuelve a juntar las telas.",
+    "A": "El ratón mira hacia abajo y toca dos veces la costura.",
+    "B": "El ratón gira la cabeza hacia la puerta y cubre la costura con las dos manos.",
+    "C": "El ratón gira la cabeza hacia la puerta y toca dos veces la costura.",
+    "D": "El ratón mira hacia abajo y cubre la costura con las dos manos.",
+    "E": "El ratón sigue trabajando con el cordón.",
+    "final": "El ratón retoma el cordón. La habitación sigue en silencio.",
+    "change": "Compara dos tomas con el mismo gesto de cabeza o de manos. ¿Cómo cambia tu interpretación al variar el otro gesto?",
+    "faces": "Las manos hacen lo mismo en A y C. La mirada es idéntica en A y D. En E el ratón sigue con su labor de inmediato.",
+    "credit": "Un corto original de Realism Lab",
+    "back": "Volver a la primera toma",
+    "read": "Nota privada",
+    "link": "Abrir esta toma en otra pestaña",
+    "block": "Cámara",
+    "notice": "Puedes comparar las tomas sin escribir nada."
+  },
+  "fr": {
+    "name": "Français",
+    "language": "Langue",
+    "silent": "Court métrage muet",
+    "film": "Voir le film",
+    "play": "Lecture",
+    "again": "Revoir",
+    "pause": "Pause",
+    "seek": "Position dans le film",
+    "full": "Plein écran",
+    "leave": "Quitter le plein écran",
+    "unavailable": "Ce navigateur ne peut pas lire le film. Ouvrez le MP4 ou lisez la description.",
+    "file": "Ouvrir le MP4",
+    "description": "Lire la description",
+    "notes": "Carnet de séance",
+    "first": "Première impression",
+    "question": "Que s’est-il passé ?",
+    "suggest": "Et ensuite, à votre avis ? Quel moment vous a donné cette idée ?",
+    "placeholder": "Un détail vous a frappé ?",
+    "privacy": "Vos notes restent ici et s’effacent au rechargement de la page.",
+    "compare": "Comparer les prises",
+    "desk": "Table de montage",
+    "letter": "Prise",
+    "firstTake": "Première prise vue",
+    "bench": "De près",
+    "side": "Profil",
+    "zoom": "Profil ×4",
+    "frame": "Image à 4,25 s",
+    "seekTip": "Le lecteur peut s’arrêter un peu avant ou après. Les vues ci-dessous correspondent à l’image 102 en comptant à partir de zéro.",
+    "preference": "Deuxième regard",
+    "prefer": "Quelle prise garderiez-vous ? Pourquoi ?",
+    "optional": "Facultatif",
+    "show": "Voir les différences",
+    "answer": "Deux gestes, cinq prises",
+    "rule": "Le début et la fin sont identiques. Seul le milieu change.",
+    "same": "Au même instant",
+    "tiny": "La petite vue a été filmée de côté, face au bord de la table. Le zoom agrandit les mêmes 128 × 72 pixels.",
+    "watchEach": "Choisissez une image pour la voir dans le lecteur.",
+    "reminder": "Votre première note",
+    "study": "Étude et code source",
+    "reset": "Recommencer",
+    "clear": "Effacer les notes et tirer une nouvelle prise au sort",
+    "noNote": "Aucune note.",
+    "opening": "Une souris en feutre porte un dé à coudre en laiton. Ses moufles tirent un cordon jaune passé dans les œillets de deux pièces de tissu bleu. Le cordon lui échappe, les mains s’écartent brusquement et le tissu s’entrouvre.",
+    "repair": "La souris se penche, ressaisit le cordon et rapproche les deux pièces de tissu.",
+    "A": "La souris baisse les yeux et tapote deux fois la couture.",
+    "B": "La souris tourne la tête vers la porte et couvre la couture des deux mains.",
+    "C": "La souris tourne la tête vers la porte et tapote deux fois la couture.",
+    "D": "La souris baisse les yeux et couvre la couture des deux mains.",
+    "E": "La souris continue de tirer le cordon.",
+    "final": "La souris reprend le cordon. La pièce reste silencieuse.",
+    "change": "Comparez deux prises où la tête ou les mains font le même geste. Que change l’autre geste à votre lecture ?",
+    "faces": "Les mains font le même geste dans A et C. Le regard est identique dans A et D. Dans E, la souris se remet aussitôt au travail.",
+    "credit": "Un film original de Realism Lab",
+    "back": "Revenir à la première prise",
+    "read": "Note privée",
+    "link": "Ouvrir cette prise dans un nouvel onglet",
+    "block": "Caméra",
+    "notice": "Vous pouvez comparer les prises sans prendre de notes."
+  },
+  "pt-BR": {
+    "name": "Português (Brasil)",
+    "language": "Idioma",
+    "silent": "Curta sem som",
+    "film": "Assistir ao curta",
+    "play": "Reproduzir",
+    "again": "Rever",
+    "pause": "Pausar",
+    "seek": "Posição no vídeo",
+    "full": "Tela cheia",
+    "leave": "Sair da tela cheia",
+    "unavailable": "Este navegador não conseguiu reproduzir o vídeo. Abra o MP4 ou leia a descrição.",
+    "file": "Abrir MP4",
+    "description": "Ler a descrição",
+    "notes": "Notas da sessão",
+    "first": "Primeira impressão",
+    "question": "O que aconteceu?",
+    "suggest": "O que você acha que vem depois? Que momento deu essa pista?",
+    "placeholder": "Se quiser, anote o que chamou a sua atenção…",
+    "privacy": "As notas ficam nesta página e somem quando você a recarrega.",
+    "compare": "Comparar tomadas",
+    "desk": "Mesa de edição",
+    "letter": "Tomada",
+    "firstTake": "Primeira que você viu",
+    "bench": "De perto",
+    "side": "De lado",
+    "zoom": "Lado ×4",
+    "frame": "Quadro em 4,25 s",
+    "seekTip": "O vídeo pode parar um pouco antes ou depois. Todas as imagens abaixo são do quadro 102, contando a partir de zero.",
+    "preference": "Segundo olhar",
+    "prefer": "Qual tomada você manteria? Por quê?",
+    "optional": "Opcional",
+    "show": "Ver o que mudou",
+    "answer": "Dois gestos, cinco tomadas",
+    "rule": "O início e o fim são iguais. Só muda o meio.",
+    "same": "Mesmo instante",
+    "tiny": "A imagem pequena foi filmada de lado, junto à mesa. A reprodução usa 128 × 72 pixels. O zoom amplia esses mesmos pixels.",
+    "watchEach": "Escolha uma imagem para exibi-la no reprodutor.",
+    "reminder": "Sua primeira nota",
+    "study": "Estudo e código-fonte",
+    "reset": "Recomeçar",
+    "clear": "Apagar as notas e sortear de novo",
+    "noNote": "Nenhuma anotação.",
+    "opening": "Um ratinho de feltro usa um dedal de latão. Com as luvas, puxa um cordão amarelo pelos ilhoses de dois pedaços de tecido azul. O cordão escapa, as mãos se afastam de repente e abre-se uma fresta.",
+    "repair": "O ratinho se inclina, pega o cordão e junta os dois pedaços de tecido outra vez.",
+    "A": "O ratinho olha para baixo e dá dois toques na costura.",
+    "B": "O ratinho vira a cabeça para a porta e cobre a costura com as duas mãos.",
+    "C": "O ratinho vira a cabeça para a porta e dá dois toques na costura.",
+    "D": "O ratinho olha para baixo e cobre a costura com as duas mãos.",
+    "E": "O ratinho continua trabalhando com o cordão.",
+    "final": "O ratinho retoma o cordão. O quarto continua em silêncio.",
+    "change": "Compare duas tomadas em que a cabeça ou as mãos fazem o mesmo movimento. Como o outro gesto muda sua interpretação?",
+    "faces": "As mãos fazem o mesmo movimento em A e C. O olhar é o mesmo em A e D. Em E, o ratinho volta imediatamente ao trabalho.",
+    "credit": "Um curta original do Realism Lab",
+    "back": "Voltar à primeira tomada",
+    "read": "Nota privada",
+    "link": "Abrir esta tomada em uma nova aba",
+    "block": "Câmera",
+    "notice": "Você também pode comparar sem fazer anotações."
+  }
+}
+
+const letters = 'ABCDE'.split('')
+const $ = (id) => document.getElementById(id)
+const el = (type, klass) => {
+  const item = document.createElement(type)
+  if (klass) item.className = klass
+  return item
+}
+const range = $('seek'),
+  film = $('movie'),
+  stage = $('viewer')
+const base = '../media/quiet/'
+const fixed = 4.25,
+  length = 7
+function parse() {
+  const [code, take] = location.hash.slice(1).split(/[./]/)
+  return [Object.hasOwn(words, code) ? code : 'en', letters.includes(take) ? take : null]
+}
+let [lang, pick] = parse()
+const random = () => letters[Math.floor(Math.random() * letters.length)]
+let first = pick || random(),
+  take = first,
+  lens = 'bench'
+let revealed = false,
+  stopped = false,
+  intro = true,
+  broken = false
+let pending = null,
+  owner = 0,
+  raf = 0,
+  file = ''
+const media = () => (lens === 'bench' ? 'bench' : 'side')
+const still = (k) => base + k + (media() === 'bench' ? '.webp' : '.png')
+const label = (node, s) => {
+  if (node.title !== s) {
+    node.title = s
+    node.setAttribute('aria-label', s)
+  }
+}
+const icon = (id, s) => {
+  if ($(id).getAttribute('href') !== '#' + s) $(id).setAttribute('href', '#' + s)
+}
+const mark = (node, on) => node.setAttribute('aria-pressed', String(on))
+const hadTime = () => (Number.isFinite(film.currentTime) ? film.currentTime : 0)
+function time() {
+  const value = stopped ? fixed : (pending ?? hadTime())
+  return Math.min(length, Math.max(0, value))
+}
+const stamp = (s) => '0:0' + Math.floor(s)
+function meter() {
+  const t = time(),
+    v = Math.round(t * 1000)
+  if (range.valueAsNumber !== v) range.value = String(v)
+  range.style.setProperty('--t', v / 70 + '%')
+  range.setAttribute('aria-valuetext', stamp(t) + ' / 0:07')
+  $('elapsed').value = stamp(t)
+}
+function live() {
+  meter()
+  if (!film.paused && !film.ended) raf = requestAnimationFrame(live)
+  else controls()
+}
+function controls() {
+  const t = words[lang],
+    go = !film.paused && !film.ended && !stopped
+  const done = film.ended || time() >= 6.999
+  const full = !!document.fullscreenElement
+  label($('play'), go ? t.pause : done ? t.again : t.play)
+  label($('max'), full ? t.leave : t.full)
+  icon('face', go ? 'halt' : done ? 'again' : 'go')
+  icon('corner', full ? 'close' : 'wide')
+  $('max').hidden = !document.fullscreenEnabled && !film.webkitEnterFullscreen
+  $('curtain').hidden = !intro || revealed || broken
+  $('play').disabled = range.disabled = broken
+  $('error').hidden = !broken || stopped
+  stage.dataset.pose = String(stopped)
+  $('exact').hidden = !stopped
+  mark($('freeze'), stopped)
+  meter()
+}
+function seek(t) {
+  if (film.readyState < 1 || !Number.isFinite(film.duration)) {
+    pending = t
+  } else {
+    pending = null
+    film.currentTime = t
+  }
+  meter()
+}
+function sync() {
+  const t = words[lang]
+  stage.dataset.lens = lens
+  $('exact').alt = t[take]
+  if (stopped) $('exact').src = still(take)
+  $('active').textContent = t.letter + ' ' + take
+  $('action').textContent = t[take]
+  $('desc').open = false
+  if (revealed) {
+    const show = $('sequence')
+    show.className = lens === 'side' ? 'tiny' : lens === 'zoom' ? 'zoom' : ''
+    for (const k of letters) {
+      const key = $('key' + k),
+        thumb = $('stamp' + k)
+      label(key, t.letter + ' ' + k + (first === k ? ' · ' + t.firstTake : ''))
+      mark(key, k === take)
+      const text = t.letter + ' ' + k
+      mark(thumb, k === take && stopped)
+      thumb.querySelector('span').textContent = text
+      let src = still(k)
+      const img = thumb.firstElementChild
+      if (img.getAttribute('src') !== src) img.src = src
+      label(thumb, text + ' · ' + t.frame)
+    }
+    for (let b of $('lenses').children) mark(b, b.dataset.lens === lens)
+    $('reminder').textContent = t.reminder + ' · ' + first
+    $('note').textContent = $('response').value.trim() || t.noNote
+    $('same').href = '#' + lang + '.' + take
+    $('tiny').hidden = lens === 'bench'
+  }
+  controls()
+}
+function source(at = 0) {
+  const next = base + 'quiet-' + take + '-' + media() + '.mp4'
+  $('file').href = $('rescue').href = next
+  film.setAttribute('aria-label', 'Thimble · ' + words[lang].silent + (revealed ? ' · ' + take : ''))
+  film.poster = media() === 'bench' ? base + 'open.webp' : ''
+  if (next !== file || broken) {
+    ++owner
+    film.pause()
+    broken = false
+    file = next
+    film.controls = false
+    film.src = next
+    pending = at
+    film.load()
+  } else if (!stopped && Math.abs(at - hadTime()) > 0.002) seek(at)
+  sync()
+}
+function locale() {
+  const t = words[lang]
+  document.documentElement.lang = lang
+  document.title = 'Thimble · ' + t.silent + ' · Realism Lab'
+  for (let node of document.querySelectorAll('[data-s]')) node.textContent = t[node.dataset.s]
+  $('home').href = lang === 'en' ? '../' : '../index.' + lang + '.html'
+  $('language').value = lang
+  $('response').placeholder = t.placeholder
+  $('reason').placeholder = t.optional
+  $('takes').setAttribute('aria-label', t.letter)
+  $('lenses').setAttribute('aria-label', t.block)
+  label($('language'), t.language)
+  label(range, t.seek)
+  film.setAttribute('aria-label', 'Thimble · ' + t.silent + (revealed ? ' · ' + take : ''))
+  sync()
+}
+function curtain() {
+  intro = false
+  $('curtain').hidden = true
+}
+function failure() {
+  if (!film.error) return
+  broken = true
+  film.controls = false
+  controls()
+}
+function pause() {
+  ++owner
+  film.pause()
+  cancelAnimationFrame(raf)
+  controls()
+}
+async function toggle() {
+  if (broken) return
+  if (!film.paused && !film.ended) {
+    pause()
+    return
+  }
+  let step = ++owner
+  if (stopped) {
+    stopped = false
+    seek(fixed)
+  } else if (film.ended || time() >= 6.999) seek(0)
+  curtain()
+  controls()
+  try {
+    await film.play()
+  } catch (e) {
+    if (step !== owner || e.name === 'AbortError') return
+    if (film.error) failure()
+    else film.controls = true
+  }
+}
+function action(k, view, hold) {
+  const where = hold || stopped ? fixed : time() >= 6.999 || broken ? 0 : time()
+  pause()
+  take = k
+  lens = view
+  stopped = hold
+  source(where)
+}
+function focusFilm() {
+  if (stage.getBoundingClientRect().top < 0 || stage.getBoundingClientRect().bottom > innerHeight)
+    stage.scrollIntoView({ block: 'center', behavior: 'instant' })
+  ;(broken ? $('freeze') : $('play')).focus({ preventScroll: true })
+}
+function watch() {
+  pause()
+  curtain()
+  revealed = true
+  $('first').hidden = true
+  $('after').hidden = false
+  $('proof').hidden = false
+  if (!casts()) {
+    for (const k of letters) {
+      const key = el('button')
+      key.type = 'button'
+      key.id = 'key' + k
+      key.textContent = k
+      key.addEventListener('click', () => action(k, lens, stopped))
+      $('takes').append(key)
+      const thumb = el('button'),
+        img = el('img')
+      img.alt = ''
+      thumb.type = 'button'
+      thumb.id = 'stamp' + k
+      thumb.append(img, el('span'))
+      thumb.addEventListener('click', () => {
+        action(k, lens, true)
+        focusFilm()
+      })
+      $('sequence').append(thumb)
+    }
+  }
+  source(time() >= 6.999 ? 0 : time())
+  $('active').focus({ preventScroll: true })
+  if ($('paper').getBoundingClientRect().top >= innerHeight)
+    $('paper').scrollIntoView({ block: 'start' })
+}
+function casts() {
+  return $('takes').childElementCount > 0
+}
+function restart(id) {
+  pause()
+  take = first = id || random()
+  $('response').value = ''
+  $('reason').value = ''
+  $('note').replaceChildren()
+  for (let node of document.querySelectorAll('details')) node.open = false
+  $('first').hidden = false
+  $('after').hidden = true
+  $('proof').hidden = true
+  intro = true
+  revealed = stopped = false
+  lens = 'bench'
+  source()
+  document.querySelector('header').scrollIntoView({ block: 'start' })
+  if (!broken) $('curtain').focus({ preventScroll: true })
+}
+film.addEventListener('loadedmetadata', () => {
+  if (pending != null) seek(pending)
+  controls()
+})
+film.addEventListener('error', failure)
+film.addEventListener('play', () => {
+  curtain()
+  cancelAnimationFrame(raf)
+  live()
+  controls()
+})
+for (const event of ['pause', 'ended', 'emptied', 'seeked', 'durationchange']) {
+  film.addEventListener(event, () => {
+    if (film.paused) cancelAnimationFrame(raf)
+    controls()
+  })
+}
+film.addEventListener('timeupdate', meter)
+$('language').addEventListener('change', (e) => {
+  lang = e.target.value
+  history.replaceState(null, '', '#' + lang + (pick ? '.' + pick : ''))
+  locale()
+})
+window.addEventListener('hashchange', () => {
+  let [code, id] = parse()
+  lang = code
+  if (id && revealed && id !== take) action(id, lens, stopped)
+  else if (id && !revealed && id !== first) {
+    if (!$('response').value) restart(id)
+    else {
+      id = first
+      history.replaceState(null, '', '#' + lang + '.' + first)
+    }
+  }
+  pick = id
+  locale()
+})
+$('curtain').addEventListener('click', () => {
+  toggle()
+  $('play').focus({ preventScroll: true })
+})
+$('play').addEventListener('click', toggle)
+$('stage').addEventListener('click', (e) => {
+  if ((e.target === film && !film.controls) || e.target === $('exact')) toggle()
+})
+$('commit').addEventListener('click', watch)
+for (let b of $('lenses').children)
+  b.addEventListener('click', () => action(take, b.dataset.lens, stopped))
+$('freeze').addEventListener('click', () => action(take, lens, !stopped))
+$('back').addEventListener('click', () => {
+  action(first, 'bench', false)
+  seek(0)
+  focusFilm()
+})
+$('clear').addEventListener('click', () => {
+  pick = null
+  history.replaceState(null, '', '#' + lang)
+  restart(null)
+})
+range.addEventListener('input', () => {
+  const t = range.valueAsNumber * 0.001
+  curtain()
+  stopped = false
+  seek(t)
+  controls()
+})
+$('max').addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen()
+    else if (document.fullscreenEnabled) await stage.requestFullscreen()
+    else if (film.webkitEnterFullscreen && !stopped) film.webkitEnterFullscreen()
+  } catch {
+    if (!film.error) film.controls = true
+  }
+})
+document.addEventListener('fullscreenchange', controls)
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pause()
+})
+window.addEventListener('pagehide', pause)
+film.controls = false
+$('transport').hidden = false
+locale()
+source()
+document.body.dataset.ready = 'true'
+
+})()</script>
+</body></html>

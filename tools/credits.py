@@ -204,6 +204,10 @@ The [six exercises, reviews and drawing](studies/one-more/) and the additional [
 
 [Return study](studies/spool/returns/) and figure by Realism Lab, CC BY 4.0. Source data © 2025 FUTO, [swipe.futo.org](https://huggingface.co/datasets/futo-org/swipe.futo.org/tree/d71bf5fd7f45b3e7c2ed2d76a21b0dbd3b4ba566) under the [MIT License](studies/spool/returns/FUTO-LICENSE.txt). This repository includes aggregate counts, original analysis code under MIT and the source notice. [Search notes](studies/spool/returns/search.md) credit the studies consulted.
 
+## A stitch slips
+
+[The five performances](studies/thimble/quiet/) and [their studio](studies/thimble/seam/) are original work by Realism Lab. The silent films, stills, measurements and text use CC BY 4.0. The [viewer](web/quiet/) and production code use MIT. Type in the viewer combines [Fraunces](docs/fonts/fraunces-license.txt), [Instrument Sans](docs/fonts/instrument-license.txt) and locally generated Reed Satin subsets of [Noto Sans CJK](docs/fonts/reed-license.txt) under SIL OFL 1.1. See [the subset recipe](tools/quiet_type.py).
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

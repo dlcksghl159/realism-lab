@@ -6,6 +6,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "build:quiet": "node web/quiet/build.mjs",
+    "test:quiet": "node web/quiet/build.mjs --check && node tests/quiet.mjs && node tests/quiet-media.mjs",
     "build:prompts": "node web/build-prompts.mjs && node web/build-guide.mjs && npm run build:home",
     "build:home": "node web/build-home.mjs && node web/build-cover.mjs",
     "test:home": "node web/build-home.mjs --check && node web/build-cover.mjs --check && node tests/home.mjs && node tests/home-pair.mjs && node tests/home-cover.mjs",

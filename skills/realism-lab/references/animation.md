@@ -149,6 +149,10 @@ Try the gesture at sprite size with another viewer who has not seen the close sh
 
 **Split the gesture before asking for a bigger one.** Make a square of four takes. Keep or turn the head. Tap or cover the work. Keep the repair and its timing. Try one angle at the bench and one from above. In [a felt tailor’s workroom](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/seam/), the version with *both* hands covering the seam still showed more thread from above. The nod in the other take hid it. Changing just the hands never reversed the count. Ask which surface is in the way before asking for a different performance.
 
+[Watch a single take](https://dlcksghl159.github.io/realism-lab/quiet/) before comparing gestures. Switch to the small view, then hold the [same drawing in all five performances](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/quiet/). Give a fresh viewer the small version first. A close-up might already have taught you which hand to watch.
+
+If your video test spots a change after two performances meet again, compare the pose, source frame and **decoded** picture separately. In [this cut](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/quiet/delivery.md) the encoder produced more changed pixels between two identical inputs than between two different hand poses. A shared cut at the moment the head returns keeps the comparison clean.
+
 ## Time the hand and draw the stroke
 
 A pen can touch the right spot on a flat board and arrive early as soon as the camera turns. Decide which clock owns the contact. A finger touching a rune needs a shared time in object space. A flat progress scan can instead require constant screen speed.

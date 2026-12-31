@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d2324">
+<meta name="color-scheme" content="dark">
+<title>Thimble · Realism Lab</title>
+<meta name="description" content="A seven-second silent film. Watch it once, leave yourself a note, then try another cut.">
+<meta property="og:title" content="Thimble · A silent short">
+<meta property="og:image" content="https://dlcksghl159.github.io/realism-lab/media/quiet/open.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23efad6c'/%3E%3Cpath stroke='%23622e14' stroke-width='3' d='M12 11v3m8-3v3m-8 4v3m8-3v3'/%3E%3C/svg%3E">
+<style>/* quiet */</style>
+</head>
+<body>
+<svg class="parts" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="go" viewBox="0 0 24 24"><path d="M6.7 3.9q-1-.6-1 .6v15q0 1.2 1 .6l13.5-7.4q1.2-.7 0-1.4Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="halt" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 6"/></symbol>
+<symbol id="wide" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M9 4v5H4m0 6h5v5m6 0v-5h5m0-6h-5V4"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3C7 7 7 17 12 21M12 3c5 4 5 14 0 18"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="angle" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></symbol>
+<symbol id="mark" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14.5"/><circle cx="16" cy="16" r="11.5" stroke-dasharray="1 3.1"/><path stroke-width="3.7" d="M12.8 12.8h.1m6.3 0h.1m-6.5 6.4h.1m6.3 0h.1"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2M12 14v3"/><rect x="4" y="10" width="16" height="11" rx="2"/></symbol>
+</defs></svg>
+<div class="page">
+<header>
+ <a id="home" class="brand" href="../"><svg class="icon" aria-hidden="true"><use href="#mark"/></svg>Realism Lab</a>
+ <div class="rule"></div>
+ <label class="lang"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><select id="language" aria-label="Language"><!-- names --></select><svg class="icon" aria-hidden="true"><use href="#angle"/></svg></label>
+</header>
+<main>
+ <div class="name">
+ <h1>Thimble</h1>
+ <svg class="thread" viewBox="0 0 210 50" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M3 38c33-27 85 18 101-14 8-16-11-23-21-10-24 32 36 35 65 8l9-9" stroke="#ed946a" stroke-width="2"/>
+ <path d="M212 33 153 8c-9-4-11 4-5 6 12 5 51 16 64 19Z" stroke="#eec381" fill="#e8bd75" stroke-width="1"/>
+ <path d="m148 11 10 4" stroke="#173233" stroke-width="2"/>
+ <path d="M154 15q-4-5-10-6" stroke="#ed946a" stroke-width="2"/>
+ </svg>
+ <div class="byline"><span data-s="silent"></span><i>·</i><time datetime="PT7S">00:07</time></div>
+ </div>
+ <div class="table">
+ <div class="screen">
+ <div id="viewer" data-lens="bench" data-pose="false">
+  <div class="frame" id="stage">
+   <video id="movie" controls muted playsinline preload="metadata" width="1280" height="720" poster="../media/quiet/open.webp"></video>
+   <img id="exact" hidden alt="">
+   <button type="button" id="curtain" hidden><svg class="icon" aria-hidden="true"><use href="#go"/></svg><span data-s="film"></span></button>
+   <div class="oops" hidden id="error"><p data-s="unavailable"></p><a data-s="file" id="rescue"></a></div>
+  </div>
+  <div id="transport" hidden>
+    <button type="button" class="round" id="play"><svg class="icon" aria-hidden="true"><use id="face" href="#go"/></svg></button>
+    <output id="elapsed" for="seek" aria-live="off">0:00</output>
+    <input type="range" value="0" min="0" max="7000" step="10" id="seek">
+    <span class="end">0:07</span>
+    <button type="button" class="round" id="max"><svg class="icon" aria-hidden="true"><use id="corner" href="#wide"/></svg></button>
+  </div>
+ </div>
+ <div class="under">
+  <details id="desc"><summary><span data-s="description"></span><svg class="icon" aria-hidden="true"><use href="#angle"/></svg></summary>
+  <p data-s="opening"></p><p data-s="repair"></p><p id="action"></p><p data-s="final"></p>
+  </details>
+  <a id="file" class="external" data-s="file" target="_blank" rel="noopener noreferrer"></a>
+ </div>
+ </div>
+ <section class="paper" id="paper">
+  <div id="first">
+   <div class="label"><span data-s="first"></span><svg class="icon" aria-hidden="true"><use href="#mark"/></svg></div>
+   <h2><label for="response" data-s="question"></label></h2>
+   <p id="suggest" data-s="suggest"></p>
+   <textarea id="response" rows="4" maxlength="1600" autocomplete="off" spellcheck="false" aria-describedby="suggest privacy notice"></textarea>
+   <p class="privacy" id="privacy"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg><span data-s="privacy"></span></p>
+   <button class="primary" id="commit" type="button"><span data-s="compare"></span><svg class="icon" aria-hidden="true"><use href="#send"/></svg></button>
+   <span class="sr" id="notice" data-s="notice"></span>
+  </div>
+  <div id="after" hidden>
+   <div class="label"><span data-s="desk"></span><svg class="icon" aria-hidden="true"><use href="#mark"/></svg></div>
+   <h2 tabindex="-1" id="active"></h2>
+   <div class="choices" id="takes" role="group"></div>
+   <div class="choices" role="group" id="lenses">
+    <button data-lens="bench" data-s="bench"></button><button data-lens="side" data-s="side"></button><button data-lens="zoom" data-s="zoom"></button>
+   </div>
+   <p id="tiny" class="small" hidden data-s="tiny"></p>
+   <button type="button" id="freeze" data-s="frame"></button>
+   <details><summary><span id="reminder"></span><svg class="icon" aria-hidden="true"><use href="#angle"/></svg></summary><p id="note"></p></details>
+   <a id="same" class="external" target="_blank" rel="noopener noreferrer" data-s="link"></a>
+  </div>
+ </section>
+ </div>
+ <section id="proof" hidden>
+  <h2 data-s="same"></h2>
+  <p><span data-s="watchEach"></span> <span data-s="seekTip"></span></p>
+  <div id="sequence"></div>
+  <div class="aside">
+   <section>
+    <h3><label for="reason" data-s="prefer"></label></h3>
+    <textarea rows="2" maxlength="1600" autocomplete="off" spellcheck="false" id="reason" aria-describedby="priv2"></textarea><p id="priv2" data-s="privacy"></p>
+   </section>
+   <details id="answer">
+    <summary><span data-s="show"></span><svg class="icon" aria-hidden="true"><use href="#angle"/></svg></summary>
+    <h3 data-s="answer"></h3>
+    <p data-s="rule"></p><p data-s="faces"></p><p data-s="change"></p>
+    <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/quiet/" class="external" data-s="study" target="_blank" rel="noopener noreferrer"></a>
+   </details>
+  </div>
+  <div class="utilities"><button type="button" id="back" data-s="back"></button><button type="button" id="clear" data-s="clear"></button></div>
+ </section>
+ <noscript><p>Thimble · <a href="../media/quiet/quiet-A-bench.mp4">Play MP4</a> · <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/quiet/">Film notes</a></p></noscript>
+</main>
+<footer><span data-s="credit"></span><div class="rule"></div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></footer>
+</div>
+<script>/* show */</script>
+</body></html>
