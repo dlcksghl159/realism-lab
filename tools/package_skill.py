@@ -172,6 +172,7 @@ CONTENTS = (
     "scripts/travel.html",
     "scripts/raised.html",
     "scripts/veil.html",
+    "scripts/upbeat.html",
     "scripts/frame.mjs",
     "scripts/frames.py",
     "scripts/focus.mjs",

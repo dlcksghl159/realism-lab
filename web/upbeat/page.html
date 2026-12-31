@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f4ed">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Jump a snowy rooftop. Retime the pose, check the clearance and see three edits without labels.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' rx='9' fill='%23bc3622'/%3E%3Crect x='7' y='13' width='34' height='22' fill='%23fffaed'/%3E%3Cpath d='m7 14 17 12 17-12' stroke='%23bc3622' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<title>Snow Post · Realism Lab</title>
+<style>/* design */</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol viewBox="0 0 24 24" id="i-play"><path fill="currentColor" stroke="none" d="M6 3v18l15-9Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-pause"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-again"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-prev"><path d="M5 5v14M18 5l-9 7 9 7Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-next"><path d="M19 5v14M6 5l9 7-9 7Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-link"><path d="M13 6l2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-5 0M11 18l-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 5 0M8 16l8-8"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-globe"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-arrow"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-fold"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-check"><path d="m4 13 5 5L20 6" stroke-width="3"/></symbol>
+</svg>
+<div class="wrap">
+<header>
+<div class="sign">
+<svg class="seal" viewBox="0 0 94 69" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="2.6">
+<circle cx="59" cy="34" r="31"/><circle cx="59" cy="34" r="26" stroke-dasharray="1.5 3"/>
+<path d="M0 25C18 19 24 31 41 25M0 34C18 28 24 40 41 34M0 43C18 37 24 49 41 43"/>
+<path d="M40 46V24h38v22ZM40 24l19 14 19-14M40 46l14-12m10 0 14 12" fill="#f5f5ec" stroke-linejoin="round"/>
+</g></svg>
+<div><p class="over">Realism Lab</p><h1 data-t="title">Snow Post</h1></div></div>
+<nav data-label="section" class="seg modes">
+<button data-mode="jump" data-t="jump"></button>
+<button data-mode="line" data-t="line"></button>
+<button data-mode="blind" data-t="blind"></button>
+</nav>
+<label class="language"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><select id="lang" data-label="language"><!-- languages --></select></label>
+</header>
+<main>
+<div class="instrument">
+<div class="player">
+<button class="screen" id="screen" type="button" aria-describedby="sceneText">
+<canvas id="art" width="960" height="540" aria-hidden="true"></canvas>
+<canvas id="marks" width="960" height="540" aria-hidden="true" hidden></canvas>
+</button>
+<div class="transport">
+<button class="action" id="play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span id="playing"></span></button>
+<button class="solo" data-tip="back" id="restart"><svg class="ic" aria-hidden="true"><use href="#i-again"/></svg></button>
+<button class="solo" id="prev" data-tip="prev"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button>
+<div class="track">
+<div class="guide" aria-hidden="true"><i id="off"></i><i id="contact"></i><i id="here" hidden></i></div>
+<input id="scrub" type="range" data-label="frame" min="-12" max="72" step="1" value="29">
+</div>
+<button class="solo" id="next" data-tip="next"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+<span id="stamp"></span>
+<select id="rate" data-label="rate"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select>
+</div>
+<p class="sr" id="sceneText"></p>
+<div id="pass" role="status" class="sr"></div>
+
+</div>
+<section class="panel" id="cross" hidden>
+<svg viewBox="0 0 126 100" aria-hidden="true" class="crossSection">
+<path d="M31 4v91M95 4v91" stroke="#95aebb" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M6 50h114" stroke="#183248" stroke-width="3"/>
+<path d="M0 -9l9 9-9 9-9-9Z" stroke="#fff" stroke-width="1.8" fill="#07567c" id="gameDot"/>
+<g id="artDot" fill="none"><circle r="8" stroke="white" stroke-width="7"/><circle r="8" stroke="#b83711" stroke-width="4"/></g></svg>
+<div class="record"><div class="facts" aria-live="polite">
+<div class="pair blue"><strong data-t="game"></strong><span id="rHeight"></span><b id="rScore"></b></div>
+<div class="pair rust"><strong data-t="drawing"></strong><span id="dHeight"></span><b id="dScore"></b></div>
+</div>
+<p id="holds" aria-live="polite"></p></div>
+</section>
+<aside data-label="settings">
+<div id="edit">
+<div class="knob"><h2 data-t="take"></h2><button class="link" id="reset" data-t="reset"></button></div>
+<div class="takes" role="group" data-label="take">
+<button data-take="N"><svg class="arc" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 25H60" stroke-width="1"/><path d="M4 25Q18 4 32 4Q50 4 60 25"/><circle cx="32" cy="4" r="3.3"/></svg><span data-t="original"></span><i></i></button>
+<button data-take="U"><svg class="arc" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 25H60" stroke-width="1"/><path d="M4 25Q12 4 23 4Q42 4 60 25"/><circle cx="23" cy="4" r="3.3"/></svg><span data-t="up"></span><i></i></button>
+<button data-take="D"><svg class="arc" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 25H60" stroke-width="1"/><path d="M4 25Q24 4 41 4Q50 4 60 25"/><circle cx="41" cy="4" r="3.3"/></svg><span data-t="down"></span><i></i></button>
+</div>
+<div class="setting"><label for="curve" data-t="curve"></label>
+<select id="curve"><option value="linear" data-t="linear"></option><option value="cubic" data-t="cubic"></option><option value="rational" data-t="rational"></option></select></div>
+<div class="knob"><h3 data-t="apply"></h3></div>
+<div class="seg" role="group" data-label="apply"><button data-bind="pose" data-t="pose"></button><button data-bind="body" data-t="body"></button></div>
+<div class="setting wraprow"><label for="duration" data-t="flight"></label><select id="duration"><option value="36"></option><option value="60"></option><option value="90"></option></select></div>
+<label class="rig"><input type="checkbox" id="rig"><span data-t="rig"></span></label>
+<div id="editFoot"><div class="numbers">
+<div><span data-t="vertex"></span><strong id="peak"></strong></div><div><span data-t="fast"></span><strong id="fast"></strong></div></div><p id="hint"></p></div>
+</div>
+<div id="aim" hidden>
+<div class="knob"><h2 data-t="mark"></h2><button class="link" id="seek" data-t="seek"></button></div>
+<label><span data-t="gate"></span><strong id="at"></strong></label>
+<input type="range" id="gate" min="1" max="59" value="15" step="1" data-label="gate">
+<label><span data-t="height"></span><strong id="high"></strong></label>
+<input type="range" id="height" min="1" max="146" value="116" step="1" data-label="height">
+<div class="seg"><button data-point="0" data-t="first"></button><button data-point="1" data-t="second"></button></div>
+<p id="pointNote" data-t="lineNote"></p>
+</div>
+<div id="blind" hidden>
+<h2 data-t="blindTitle"></h2>
+<p data-t="blindTip"></p>
+<div class="trials" role="group" data-label="listen">
+<button data-cut="0"><b>A</b><span></span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+<button data-cut="1"><b>B</b><span></span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+<button data-cut="2"><b>C</b><span></span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+</div>
+<div id="vote"><h3 data-t="which"></h3>
+<div class="picks">
+<button data-choice="0">A</button><button data-choice="1">B</button><button data-choice="2">C</button><button data-choice="3" data-t="equal"></button>
+</div></div>
+<p id="notice" role="status"></p>
+<button id="reshuffle" class="new" data-t="mix"></button>
+</div>
+</aside>
+</div>
+<div class="lower">
+<details id="about">
+<summary><svg aria-hidden="true" class="ic"><use href="#i-fold"/></svg><span data-t="guide"></span></summary>
+<div class="inside">
+<section><h3 data-t="keys"></h3><p data-t="keyTip"></p><p data-t="ringTip"></p></section>
+<section><h3 data-t="trade"></h3><p data-t="explain"></p><p data-t="blindInfo"></p></section>
+<section><h3 data-t="try"></h3><p data-t="studyTip"></p><a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/upbeat/" target="_blank" rel="noreferrer" data-t="ratings"></a></section>
+</div></details>
+<div class="perma"><button id="copy"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span data-t="copy"></span></button>
+<span role="status" id="copyMsg"></span></div>
+</div>
+<div class="manual" hidden><input type="text" readonly id="url" data-label="copy" spellcheck="false"></div>
+</main>
+<footer>
+<a href="https://github.com/dlcksghl159/realism-lab" target="_blank" rel="noreferrer">Realism Lab</a>
+<div class="stripe"></div>
+<a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/upbeat/line/" target="_blank" rel="noreferrer"><span data-t="research"></span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</footer>
+</div>
+<script>
+/* source */
+</script>
+</body>
+</html>

@@ -68,6 +68,8 @@ Use swept collision for a fast body that can cross a wall in one tick. Separate 
 
 ### Trade time across a jump
 
+[Jump between the roofs offline](../scripts/upbeat.html) or [go straight to tick 15](https://dlcksghl159.github.io/realism-lab/upbeat/#en/line/U/cubic/body/60/15/1/0/15/116). The ring clears the line. The game does not. Switch to **Pose only**. Then show the unlabelled takes and ask which gesture looks most natural. Keep the option to have no favorite.
+
 Keep an unchanged take. For the same start, height and landing, try transferring a little time from the rise to the fall. Try the reverse too. In a [point-light jump comparison](https://github.com/dlcksghl159/realism-lab/tree/main/studies/upbeat/) a quicker rise beat its mirror on the mean, yet both trailed unchanged playback. Scrambling the dots changed the order. These were ratings of observed motion. Test control separately.
 
 If the animation has `a` ticks up and `b` down, dividing them by playback multipliers `u` and `v` gives `r = a/u` and `s = b/v`. Rounding both phases independently can move contact. For a fixed total `T`, place the apex near `T × r / (r+s)`. Give each phase at least one tick. The actual rates will change. If the collision or main game clock already owns the apex, retime only the gestures allowed to shift.

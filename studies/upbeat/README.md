@@ -1,5 +1,7 @@
 # Is either jump better than the original?
 
+[Try three unlabelled takes](https://dlcksghl159.github.io/realism-lab/upbeat/#en/blind) · [Look at one instant in the game](https://dlcksghl159.github.io/realism-lab/upbeat/#en/line) · [Check the gameplay math](line/)
+
 Two edits to a jump. One speeds up the rise and slows down the fall. The other does the opposite. **Keep an unchanged take in the comparison.** In a set of published ratings, the first edit led the second by 7.17 points. It still scored 2.82 points below normal playback.
 
 [Question written before processing the ratings](https://github.com/dlcksghl159/realism-lab/blob/cd7b7849e1c0613544051be784249fc4082424e3/studies/upbeat/before.md) · [Measurements and checks](method.md) · [Every cell](cells.tsv)

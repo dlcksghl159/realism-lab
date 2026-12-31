@@ -7,6 +7,8 @@
   "type": "module",
   "scripts": {
     "test:pin": "node studies/spool/pin/check.mjs && node studies/spool/pin/picture.mjs && node studies/spool/pin/mesh.mjs",
+    "build:upbeat": "node web/upbeat/build.mjs",
+    "test:upbeat": "node web/upbeat/build.mjs --check && node tests/upbeat-clock.mjs && node web/upbeat/roof/check.mjs && node tests/upbeat.mjs --file",
     "build:veil": "node web/veil/build.mjs",
     "test:veil": "node web/veil/build.mjs --check && node tests/veil-motion.mjs && node tests/veil.mjs --file",
     "build:raised": "node web/raised/build.mjs",

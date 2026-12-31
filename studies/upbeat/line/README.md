@@ -1,5 +1,7 @@
 # Did the marker clear the line?
 
+[Play the rise](https://dlcksghl159.github.io/realism-lab/upbeat/#en/line/U/cubic/body/60/15/1/0/15/116) · [Play the fall](https://dlcksghl159.github.io/realism-lab/upbeat/#en/line/U/cubic/body/60/41/1/0/41/121) · [Controls and offline version](../../../web/upbeat/)
+
 A courier crosses the gap in one second. The roof, landing and maximum height all agree. **Two marks along the way get opposite answers from the picture and the game.**
 
 ![At tick 15 the drawing clears a 116 px line while the game misses. At tick 41 the drawing misses a 121 px line while the game clears.](line.svg)

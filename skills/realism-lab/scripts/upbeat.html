@@ -1,0 +1,3067 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f4ed">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Jump a snowy rooftop. Retime the pose, check the clearance and see three edits without labels.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' rx='9' fill='%23bc3622'/%3E%3Crect x='7' y='13' width='34' height='22' fill='%23fffaed'/%3E%3Cpath d='m7 14 17 12 17-12' stroke='%23bc3622' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<title>Snow Post · Realism Lab</title>
+<style>* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #18384b;
+  --dark: #102d42;
+  --muted: #506779;
+  --blue: #105d81;
+  --rail: #c4d3d4;
+  --hot: #b4321a;
+  --ice: #e3edf0;
+  --page: #f5f5ed;
+  --paper: #fffef6;
+  --display: Georgia, 'Noto Serif KR', 'Yu Mincho', 'Malgun Gothic', serif;
+  font:
+    16px/1.45 system-ui,
+    -apple-system,
+    'Segoe UI',
+    'Malgun Gothic',
+    'Yu Gothic UI',
+    sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  font-variant-numeric: tabular-nums;
+  text-size-adjust: 100%;
+}
+body,
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+body {
+  border-top: 5px solid var(--dark);
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  accent-color: var(--hot);
+  margin: 0;
+}
+button,
+select,
+summary,
+a {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  line-height: 1.2;
+  font-size: 0.91rem;
+  font-weight: 675;
+  min-width: 0;
+}
+button,
+summary,
+a,
+label,
+div,
+article,
+section,
+nav,
+aside {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button,
+select {
+  min-height: 44px;
+}
+select {
+  border: 1px solid var(--rail);
+  background: var(--paper);
+  font-weight: 595;
+  max-width: 100%;
+  border-radius: 6px;
+  padding: 0 0.5rem;
+  min-width: 0;
+}
+:focus-visible {
+  outline: 3px solid #0976a5;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+[lang='ko'] {
+  word-break: keep-all;
+}
+.ic {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  flex-shrink: 0;
+}
+.symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wrap {
+  width: min(1376px, 94vw);
+  margin: auto;
+  padding: 0 0 max(1rem, env(safe-area-inset-bottom));
+}
+header,
+.sign,
+.language,
+.seg,
+.setting,
+.knob,
+.rig,
+.pair,
+.perma,
+footer,
+a,
+summary,
+#copy {
+  display: flex;
+  align-items: center;
+}
+header {
+  padding: clamp(14px, 2.8vh, 36px) 0;
+  justify-content: space-between;
+  gap: 2vw;
+}
+.sign {
+  gap: 15px;
+}
+.seal {
+  width: clamp(62px, 6.6vw, 97px);
+  height: auto;
+  color: var(--hot);
+  flex-shrink: 0;
+}
+h1 {
+  font-family: var(--display);
+  font-weight: 740;
+  font-size: clamp(1.7rem, 3.4vw, 2.85rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+.over {
+  font-size: 0.69rem;
+  color: var(--hot);
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+  font-weight: 850;
+}
+.language {
+  gap: 7px;
+  font-size: 0.89rem;
+}
+.language select {
+  border: 0;
+  background-color: transparent;
+  color: var(--ink);
+  padding-left: 3px;
+}
+.seg {
+  border: 1px solid #b7c8ca;
+  padding: 3px;
+  gap: 3px;
+  border-radius: 9px;
+  background: #e8edea;
+}
+.seg button {
+  border-radius: 6px;
+  padding: 7px 10px;
+  flex: 1 1 0;
+  min-height: 41px;
+}
+.seg button[aria-pressed='true'] {
+  color: white;
+  background: var(--ink);
+  box-shadow: 0 1px 2px #122f4a18;
+}
+.modes {
+  max-width: 52%;
+  margin-right: 1.5%;
+}
+.modes button {
+  min-height: 42px;
+  flex: auto;
+  padding-inline: clamp(13px, 1.65vw, 31px);
+  font-size: 0.98rem;
+}
+.instrument {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(278px, 24vw, 339px);
+  gap: clamp(20px, 2.34vw, 41px);
+  align-items: start;
+}
+.player {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 2px 5px #26313a14,
+    0 14px 28px -21px #24476e88;
+  background: var(--dark);
+}
+.player:focus-within {
+  overflow: visible;
+}
+.screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  line-height: 0;
+  background: var(--dark);
+  border-radius: 11px 11px 0 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.screen canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.screen:focus-visible {
+  outline: 3px solid var(--dark);
+  outline-offset: -5px;
+}
+[data-mode-now='line'] .screen {
+  cursor: crosshair;
+}
+.transport {
+  display: grid;
+  grid-template-columns: auto 44px 44px 1fr 44px auto auto;
+  gap: 5px;
+  align-items: center;
+  color: white;
+  padding: 14px 16px;
+  min-height: 79px;
+}
+.transport :focus-visible {
+  outline: 3px solid #f7ce60;
+  outline-offset: 1px;
+}
+.action,
+.solo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  min-height: 46px;
+}
+.action {
+  gap: 7px;
+  padding: 0.6rem 1rem 0.6rem 0.9rem;
+  background: #ffbb50;
+  color: #102d42;
+  font-size: 1rem;
+  min-width: clamp(6.4rem, 8.4vw, 9.3rem);
+  margin-right: 5px;
+}
+#stamp {
+  padding: 0 12px 0 6px;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  min-width: 6ch;
+  text-align: center;
+}
+#rate {
+  color: white;
+  background: var(--ink);
+  border-color: #668397;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  padding-left: 0.36rem;
+}
+.track {
+  position: relative;
+  width: 100%;
+}
+input[type='range'] {
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  margin: 0;
+  min-height: 40px;
+}
+#scrub {
+  position: relative;
+  z-index: 1;
+  accent-color: #ffbb50;
+}
+.guide {
+  position: absolute;
+  inset: -1px 9px;
+  pointer-events: none;
+}
+.guide i {
+  position: absolute;
+  left: var(--left);
+  height: 100%;
+  border-left: 1px solid #aac4cf90;
+}
+#here {
+  border-color: #ff9461;
+  border-width: 2px;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+#edit,
+#aim,
+#blind {
+  display: grid;
+  gap: 11px;
+}
+h2 {
+  font-family: var(--display);
+  font-size: 1.48rem;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+h3,
+.setting label,
+.rig,
+#aim label {
+  font-size: 0.93rem;
+  font-weight: 660;
+}
+.knob,
+.setting,
+#aim label {
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.knob {
+  min-height: 24px;
+}
+.link {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.takes,
+.trials {
+  display: grid;
+  gap: 6px;
+}
+.takes button,
+.trials button {
+  min-height: 54px;
+  display: grid;
+  grid-template-columns: 56px 1fr 17px;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  border: 1px solid #bdcacc;
+  background: #fffef7;
+  border-radius: 8px;
+  padding: 8px 13px;
+}
+.takes button[aria-pressed='true'],
+.trials button[aria-pressed='true'] {
+  background: #e0ebee;
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.takes i {
+  border: 1.5px solid #7795a0;
+  width: 16px;
+  height: 16px;
+  border-radius: 100%;
+}
+.takes [aria-pressed='true'] i {
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 3px white;
+}
+.arc {
+  height: 27px;
+  width: 55px;
+  stroke: var(--blue);
+  fill: none;
+  stroke-width: 2.5;
+}
+.arc circle {
+  fill: var(--hot);
+  stroke: none;
+}
+.setting {
+  min-height: 48px;
+}
+.setting select {
+  font-size: 0.9rem;
+  flex: 0 1 auto;
+}
+#curve {
+  width: min(100%, 9.7rem);
+}
+#duration {
+  min-width: 6.2rem;
+}
+.rig {
+  gap: 12px;
+  min-height: 39px;
+  cursor: pointer;
+}
+.rig input {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+#editFoot,
+#aim {
+  border-top: 1px solid var(--rail);
+  padding-top: 1rem;
+}
+#editFoot p,
+#aim p,
+#blind p,
+.inside p {
+  font-size: 0.92rem;
+  color: #385466;
+  line-height: 1.51;
+}
+.numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 0.6rem;
+}
+.numbers span {
+  display: block;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.numbers strong {
+  font-size: 1.21rem;
+}
+#aim {
+  gap: 4px;
+}
+#aim label {
+  display: flex;
+  align-items: baseline;
+  margin-top: 3px;
+}
+#aim label strong {
+  color: var(--blue);
+}
+#aim .seg {
+  margin: 7px 0 4px;
+}
+#aim p {
+  font-size: 0.85rem;
+}
+[data-mode-now='line'] .instrument {
+  grid-template-rows: auto 1fr;
+}
+[data-mode-now='line'] aside {
+  grid-column: 2;
+  grid-row: span 2;
+  gap: 10px;
+}
+[data-mode-now='line'] #edit {
+  gap: 7px;
+}
+[data-mode-now='line'] #aim {
+  padding-top: 0.45rem;
+}
+[data-mode-now='line'] .takes {
+  display: flex;
+}
+[data-mode-now='line'] .takes button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  padding: 6px 4px;
+  flex: 1 1 30%;
+  text-align: center;
+  font-size: 0.86rem;
+}
+[data-mode-now='line'] .takes i {
+  display: none;
+}
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--rail);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.facts {
+  display: flex;
+  gap: 10px 2rem;
+  flex-wrap: wrap;
+}
+.pair {
+  gap: 10px;
+  flex: 1 1 280px;
+  flex-wrap: wrap;
+}
+.pair.blue {
+  color: #07567c;
+}
+.pair.rust {
+  color: #a43115;
+}
+.pair strong {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+}
+.pair strong:before {
+  content: '';
+  display: block;
+  flex: none;
+  width: 0.68rem;
+  height: 0.68rem;
+  background: currentColor;
+  transform: rotate(45deg);
+  margin-left: 3px;
+}
+.pair.rust strong:before {
+  border: 3px solid;
+  border-radius: 100%;
+  background: transparent;
+}
+.pair b {
+  margin-left: auto;
+  font-size: 0.94rem;
+}
+#holds {
+  border-top: 1px solid var(--rail);
+  margin-top: 12px;
+  padding-top: 10px;
+  color: var(--muted);
+  font-weight: 580;
+  font-size: 0.91rem;
+}
+.trials {
+  margin: 0.5rem 0 1rem;
+}
+.trials button {
+  grid-template-columns: 34px 1fr 22px;
+  padding: 10px 13px;
+  gap: 12px;
+}
+.trials b {
+  font: 700 1.7rem var(--display);
+  text-align: center;
+}
+.trials button[aria-pressed='true'] .ic {
+  color: var(--hot);
+}
+.picks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-top: 0.7rem;
+}
+.picks button,
+.new {
+  background: var(--blue);
+  color: white;
+  border-radius: 6px;
+  padding: 0.6rem;
+}
+.picks button:last-child {
+  grid-column: 1/-1;
+}
+.picks button[aria-pressed='true'] {
+  background: var(--hot);
+  opacity: 1;
+}
+.new {
+  color: var(--ink);
+  border: 1px solid var(--rail);
+  background: var(--paper);
+}
+#blind {
+  gap: 1rem;
+  padding: 7px 0;
+}
+#notice {
+  min-height: 2.5em;
+}
+#blind:has([data-result]) #notice {
+  font-weight: 700;
+}
+.lower {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 24px 0;
+}
+details {
+  flex: 1 1 50%;
+}
+summary {
+  font-size: 1rem;
+  min-height: 46px;
+  gap: 9px;
+  font-weight: 725;
+  list-style: none;
+  align-items: center;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+[open] summary .ic {
+  transform: rotate(180deg);
+}
+details[open] {
+  flex-basis: 100%;
+}
+.inside {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+  gap: 2.5rem;
+  border-top: 1px solid var(--rail);
+  padding: 1.15rem 0 0;
+  margin-top: 8px;
+}
+.inside p {
+  margin: 0.6rem 0;
+}
+.inside a {
+  text-decoration: underline;
+}
+.perma {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.perma:has(#copyMsg:empty) {
+  gap: 0;
+}
+#copy {
+  gap: 7px;
+  color: var(--blue);
+}
+#copyMsg {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.manual input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--rail);
+  border-radius: 6px;
+  background: white;
+  padding: 6px 12px;
+}
+a {
+  display: inline-flex;
+  gap: 4px;
+  text-decoration: none;
+  text-underline-offset: 4px;
+  color: var(--blue);
+  min-height: 36px;
+  font-size: 0.9rem;
+  font-weight: 645;
+}
+footer {
+  border-top: 1px solid var(--rail);
+  gap: 26px;
+  justify-content: space-between;
+  padding-top: 13px;
+}
+.stripe {
+  height: 5px;
+  flex: 1;
+  background: repeating-linear-gradient(
+    -55deg,
+    transparent 0 10px,
+    var(--hot) 10px 24px,
+    transparent 24px 34px,
+    #285375 34px 48px
+  );
+  opacity: 0.7;
+}
+footer a {
+  min-height: 44px;
+}
+footer a .ic {
+  width: 0.87rem;
+}
+@media (hover: hover) {
+  .takes button:hover,
+  .trials button:hover,
+  .new:hover {
+    border-color: var(--blue);
+  }
+  .solo:not(:disabled):hover {
+    background: #365570;
+  }
+  .action:hover {
+    background: #ffd38b;
+  }
+  .seg button:hover:not([aria-pressed='true']) {
+    background: #fffefa;
+  }
+  .picks button:not(:disabled):hover {
+    background: var(--ink);
+  }
+  a:hover,
+  summary:hover,
+  #copy:hover {
+    text-decoration: underline;
+  }
+}
+@media (max-width: 1130px) {
+  .transport {
+    grid-template-columns: auto 42px 42px minmax(58px, 1fr) 42px auto auto;
+    padding: 11px 10px;
+    gap: 2px;
+  }
+  .action {
+    padding: 0.5rem 0.72rem;
+    min-width: 0;
+  }
+  #stamp {
+    padding: 0 7px;
+  }
+  .instrument {
+    gap: 18px;
+  }
+}
+@media (max-width: 930px) {
+  .instrument,
+  [data-mode-now='line'] .instrument {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 18px;
+  }
+  [data-mode-now='line'] aside {
+    grid-column: 1;
+    grid-row: auto;
+    display: contents;
+  }
+  #aim {
+    grid-row: 3;
+  }
+  .sign {
+    gap: 9px;
+  }
+  header {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .modes {
+    order: 3;
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+  }
+  .modes button {
+    flex: 1 1 0;
+  }
+  .wrap {
+    max-width: 794px;
+  }
+  #edit {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 25px;
+    align-items: center;
+  }
+  #edit .knob:first-child,
+  .takes,
+  #editFoot {
+    grid-column: 1/-1;
+  }
+  #edit .knob:not(:first-child) {
+    grid-column: 1;
+    grid-row: 4;
+  }
+  #edit .seg {
+    grid-row: 4;
+    grid-column: 2;
+  }
+  #edit .wraprow {
+    grid-row: 3;
+    grid-column: 2;
+  }
+  .rig {
+    grid-column: 1 /-1;
+  }
+  .takes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .takes button {
+    grid-template-columns: 46px 1fr auto;
+    gap: 8px;
+    padding: 7px;
+  }
+  .arc {
+    width: 45px;
+  }
+  .panel {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .lower {
+    padding: 13px 0;
+  }
+  #blind {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 30px;
+  }
+  #blind h2,
+  #blind > p:not(#notice) {
+    grid-column: 1/-1;
+  }
+  .trials {
+    grid-row: 3 / span 3;
+    margin: 0;
+  }
+  .new,
+  #notice {
+    grid-column: 2;
+  }
+  #editFoot {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .numbers {
+    margin: 0;
+    min-width: 42%;
+  }
+  #editFoot p {
+    flex: 1 1 40%;
+  }
+  .facts {
+    flex-wrap: nowrap;
+  }
+  .rig {
+    margin-top: 1px;
+  }
+  [data-mode-now='line'] .takes {
+    display: grid;
+  }
+}
+@media (max-width: 670px) {
+  .wrap {
+    width: calc(100% - 28px);
+  }
+  body {
+    border-width: 4px;
+  }
+  .language .ic {
+    display: none;
+  }
+  .language {
+    max-width: 38%;
+    font-size: 0.83rem;
+  }
+  .seal {
+    width: 54px;
+  }
+  h1 {
+    font-size: 1.65rem;
+  }
+  .sign {
+    flex: 1;
+  }
+  .over {
+    font-size: 0.6rem;
+  }
+  .modes button {
+    font-size: 0.88rem;
+    padding: 6px;
+    min-height: 42px;
+  }
+  header {
+    padding: 12px 0;
+    gap: 11px;
+  }
+  .transport {
+    grid-template-columns: minmax(0, 1.5fr) 42px 42px 42px auto auto;
+    gap: 3px 2px;
+    padding: 4px 9px 10px;
+  }
+  .track {
+    grid-row: 1;
+    grid-column: 1/-1;
+  }
+  .guide {
+    inset: 4px 9px;
+  }
+  .action {
+    font-size: 0.93rem;
+    padding: 0.5rem;
+    gap: 5px;
+  }
+  #stamp {
+    padding: 0 0.22rem;
+    font-size: 0.84rem;
+  }
+  #rate {
+    font-size: 0.84rem;
+  }
+  .takes button {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 7px 3px;
+    gap: 4px;
+    font-size: 0.87rem;
+  }
+  .takes i {
+    display: none;
+  }
+  #edit {
+    gap: 9px;
+    grid-template-columns: 1fr 1fr;
+  }
+  #edit .setting {
+    grid-column: 1/-1;
+  }
+  #edit .wraprow {
+    grid-row: 5;
+    grid-column: 1;
+  }
+  #edit .knob:not(:first-child) {
+    grid-column: 1/-1;
+    grid-row: 4;
+  }
+  #edit .seg {
+    grid-row: 5;
+    grid-column: 1/-1;
+  }
+  #edit .wraprow {
+    grid-row: 6;
+    grid-column: 1/-1;
+  }
+  #curve,
+  #duration {
+    width: 50%;
+  }
+  .setting label {
+    flex: 1;
+  }
+  .facts {
+    flex-wrap: wrap;
+  }
+  .pair {
+    gap: 6px;
+    flex: 1 1 100%;
+  }
+  #editFoot {
+    gap: 14px;
+  }
+  .numbers {
+    flex: 1 1 100%;
+  }
+  #blind {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .trials {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .trials button {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+    padding: 8px 4px;
+  }
+  .trials b {
+    font-size: 1.3rem;
+    line-height: 1.15;
+  }
+  .lower {
+    gap: 6px 13px;
+  }
+  .panel {
+    padding: 12px;
+  }
+  footer {
+    gap: 12px;
+  }
+  .inside {
+    gap: 1.2rem;
+  }
+  .picks {
+    grid-template-columns: repeat(3, 1fr) 1.6fr;
+  }
+  .picks button:last-child {
+    grid-column: auto;
+  }
+}
+@media (max-width: 420px) {
+  .transport {
+    grid-template-columns: minmax(74px, 1fr) 39px 39px 39px minmax(55px, auto);
+    gap: 2px;
+  }
+  .transport #stamp {
+    grid-row: 1;
+    grid-column: 4/-1;
+    text-align: right;
+  }
+  .track {
+    grid-column: 1/4;
+  }
+  .player {
+    border-radius: 9px;
+  }
+  .action {
+    flex-wrap: wrap;
+    min-height: 46px;
+  }
+  .action .ic {
+    width: 1rem;
+  }
+  .modes button {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 330px) {
+  .wrap {
+    width: calc(100% - 18px);
+  }
+  .seal {
+    width: 34px;
+  }
+  .language {
+    max-width: 39%;
+  }
+  .transport {
+    padding-inline: 6px;
+    grid-template-columns: minmax(57px, 1fr) 35px 35px 35px minmax(55px, auto);
+  }
+  .action .ic {
+    display: none;
+  }
+  .action {
+    padding: 5px;
+  }
+  .pair {
+    font-size: 0.86rem;
+  }
+  .pair b {
+    font-size: 0.82rem;
+  }
+  .modes button {
+    font-size: 0.82rem;
+  }
+  #rate {
+    padding: 0;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --rail: #3a4b53;
+    --muted: var(--ink);
+  }
+  button,
+  select {
+    outline: 1px solid currentColor;
+  }
+}
+@media (forced-colors: active) {
+  [aria-pressed='true'] {
+    outline: 2px solid ButtonText;
+    outline-offset: -3px;
+  }
+  .takes [aria-pressed='true'] i {
+    background: Highlight;
+  }
+  .guide i {
+    border-color: ButtonText;
+  }
+}
+
+@media (min-width: 931px) {
+  [data-mode-now='line'] aside {
+    grid-row: 1 / span 2;
+  }
+  [data-mode-now='line'] .panel {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+@media (max-width: 930px) {
+  [data-mode-now='line'] #edit {
+    grid-row: 4;
+  }
+}
+:root[lang^='zh'] h1,
+:root[lang='ja'] h1 {
+  letter-spacing: 0.02em;
+}
+@media (min-width: 931px) and (max-width: 1120px) {
+  .transport {
+    grid-template-columns: 1fr 44px 44px 44px auto auto;
+  }
+  .track {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+}
+.crossSection {
+  width: 136px;
+  flex: none;
+  align-self: center;
+  display: block;
+  border: 1px solid var(--rail);
+  border-radius: 6px;
+  background: #edf3f4;
+}
+.panel {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.record {
+  flex: 1;
+}
+.pair {
+  flex: 1 1 100%;
+}
+@media (max-width: 931px) {
+  .panel {
+    gap: 12px;
+  }
+  .crossSection {
+    width: 108px;
+  }
+}
+@media (max-width: 570px) {
+  .panel {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+  .crossSection {
+    width: 88px;
+  }
+  .pair b {
+    font-size: 0.86rem;
+  }
+  .pair {
+    gap: 5px 8px;
+  }
+  #holds {
+    font-size: 0.86rem;
+  }
+  .pair strong {
+    font-size: 0.88rem;
+  }
+}
+@media (max-width: 370px) {
+  .crossSection {
+    width: 72px;
+  }
+  .panel {
+    padding: 10px;
+    gap: 9px;
+  }
+  .pair b {
+    margin-left: 0;
+  }
+  .facts {
+    gap: 9px;
+  }
+}
+@media (min-width: 671px) and (max-width: 930px) {
+  .facts {
+    flex-wrap: wrap;
+  }
+}
+/* Preserve the width of the scene at large type sizes. */
+.wrap {
+  container-type: inline-size;
+}
+.solo .ic,
+.trials .ic {
+  width: 20px;
+  height: 20px;
+}
+.trials button {
+  grid-template-columns: max-content minmax(0, 1fr) 20px;
+}
+:root[lang='ko'] h1,
+:root[lang='ja'] h1,
+:root[lang^='zh'] h1 {
+  line-height: 1.32;
+}
+.language select {
+  min-width: 0;
+  max-width: 100%;
+}
+@container (max-width:42em) {
+  .transport .action .ic {
+    display: none;
+  }
+  .trials b {
+    line-height: 1.25;
+  }
+  .setting select {
+    min-width: 0;
+  }
+  .panel {
+    flex-wrap: wrap;
+  }
+  .record {
+    flex: 1 1 200px;
+  }
+  #stamp {
+    font-size: 0.82rem;
+  }
+}
+@container (max-width:24em) {
+  .language {
+    max-width: 100%;
+    flex: 0 0 auto;
+  }
+  .sign {
+    flex: 1 1 55%;
+  }
+  .language select {
+    max-width: 100%;
+    font-size: 0.86rem;
+  }
+  .language .ic {
+    display: none;
+  }
+  .trials .ic {
+    width: 18px;
+    height: 18px;
+  }
+}
+@container (max-width:17em) {
+  header {
+    gap: 4px;
+  }
+  .sign {
+    flex: 1 1 100%;
+  }
+  .language {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .language select {
+    width: 100%;
+    font-size: 0.85rem;
+  }
+  .transport {
+    grid-template-columns: repeat(3, 1fr) minmax(88px, 1fr);
+    padding: 5px 8px;
+    gap: 5px;
+  }
+  .track {
+    grid-row: 1;
+    grid-column: 1/-1;
+  }
+  .transport #stamp {
+    grid-row: 2;
+    grid-column: 3/-1;
+  }
+  .action {
+    grid-column: 1/3;
+    grid-row: 2;
+  }
+  .action .ic {
+    display: none;
+  }
+  .modes,
+  .takes,
+  [data-mode-now='line'] .takes,
+  .seg,
+  .trials {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+  .takes button,
+  [data-mode-now='line'] .takes button,
+  .trials button {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .setting,
+  .rig {
+    flex-wrap: wrap;
+  }
+  #curve,
+  #duration {
+    width: 100%;
+  }
+  #editFoot .numbers {
+    grid-template-columns: 1fr;
+  }
+  .picks {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .picks button:last-child {
+    grid-column: 1/-1;
+  }
+}
+@container (max-width:46em) {
+  header {
+    flex-wrap: wrap;
+  }
+  .language {
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
+  .modes {
+    order: 3;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+  .modes button {
+    flex: 1 1 0;
+  }
+}
+</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol viewBox="0 0 24 24" id="i-play"><path fill="currentColor" stroke="none" d="M6 3v18l15-9Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-pause"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-again"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-prev"><path d="M5 5v14M18 5l-9 7 9 7Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-next"><path d="M19 5v14M6 5l9 7-9 7Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-link"><path d="M13 6l2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-5 0M11 18l-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 5 0M8 16l8-8"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-globe"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-arrow"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-fold"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-check"><path d="m4 13 5 5L20 6" stroke-width="3"/></symbol>
+</svg>
+<div class="wrap">
+<header>
+<div class="sign">
+<svg class="seal" viewBox="0 0 94 69" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="2.6">
+<circle cx="59" cy="34" r="31"/><circle cx="59" cy="34" r="26" stroke-dasharray="1.5 3"/>
+<path d="M0 25C18 19 24 31 41 25M0 34C18 28 24 40 41 34M0 43C18 37 24 49 41 43"/>
+<path d="M40 46V24h38v22ZM40 24l19 14 19-14M40 46l14-12m10 0 14 12" fill="#f5f5ec" stroke-linejoin="round"/>
+</g></svg>
+<div><p class="over">Realism Lab</p><h1 data-t="title">Snow Post</h1></div></div>
+<nav data-label="section" class="seg modes">
+<button data-mode="jump" data-t="jump"></button>
+<button data-mode="line" data-t="line"></button>
+<button data-mode="blind" data-t="blind"></button>
+</nav>
+<label class="language"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><select id="lang" data-label="language"><option lang="en" value="en">English</option><option lang="ko" value="ko">한국어</option><option lang="ja" value="ja">日本語</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option><option lang="es" value="es">Español</option><option lang="pt-BR" value="pt-BR">Português (Brasil)</option></select></label>
+</header>
+<main>
+<div class="instrument">
+<div class="player">
+<button class="screen" id="screen" type="button" aria-describedby="sceneText">
+<canvas id="art" width="960" height="540" aria-hidden="true"></canvas>
+<canvas id="marks" width="960" height="540" aria-hidden="true" hidden></canvas>
+</button>
+<div class="transport">
+<button class="action" id="play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span id="playing"></span></button>
+<button class="solo" data-tip="back" id="restart"><svg class="ic" aria-hidden="true"><use href="#i-again"/></svg></button>
+<button class="solo" id="prev" data-tip="prev"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button>
+<div class="track">
+<div class="guide" aria-hidden="true"><i id="off"></i><i id="contact"></i><i id="here" hidden></i></div>
+<input id="scrub" type="range" data-label="frame" min="-12" max="72" step="1" value="29">
+</div>
+<button class="solo" id="next" data-tip="next"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+<span id="stamp"></span>
+<select id="rate" data-label="rate"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select>
+</div>
+<p class="sr" id="sceneText"></p>
+<div id="pass" role="status" class="sr"></div>
+
+</div>
+<section class="panel" id="cross" hidden>
+<svg viewBox="0 0 126 100" aria-hidden="true" class="crossSection">
+<path d="M31 4v91M95 4v91" stroke="#95aebb" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M6 50h114" stroke="#183248" stroke-width="3"/>
+<path d="M0 -9l9 9-9 9-9-9Z" stroke="#fff" stroke-width="1.8" fill="#07567c" id="gameDot"/>
+<g id="artDot" fill="none"><circle r="8" stroke="white" stroke-width="7"/><circle r="8" stroke="#b83711" stroke-width="4"/></g></svg>
+<div class="record"><div class="facts" aria-live="polite">
+<div class="pair blue"><strong data-t="game"></strong><span id="rHeight"></span><b id="rScore"></b></div>
+<div class="pair rust"><strong data-t="drawing"></strong><span id="dHeight"></span><b id="dScore"></b></div>
+</div>
+<p id="holds" aria-live="polite"></p></div>
+</section>
+<aside data-label="settings">
+<div id="edit">
+<div class="knob"><h2 data-t="take"></h2><button class="link" id="reset" data-t="reset"></button></div>
+<div class="takes" role="group" data-label="take">
+<button data-take="N"><svg class="arc" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 25H60" stroke-width="1"/><path d="M4 25Q18 4 32 4Q50 4 60 25"/><circle cx="32" cy="4" r="3.3"/></svg><span data-t="original"></span><i></i></button>
+<button data-take="U"><svg class="arc" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 25H60" stroke-width="1"/><path d="M4 25Q12 4 23 4Q42 4 60 25"/><circle cx="23" cy="4" r="3.3"/></svg><span data-t="up"></span><i></i></button>
+<button data-take="D"><svg class="arc" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 25H60" stroke-width="1"/><path d="M4 25Q24 4 41 4Q50 4 60 25"/><circle cx="41" cy="4" r="3.3"/></svg><span data-t="down"></span><i></i></button>
+</div>
+<div class="setting"><label for="curve" data-t="curve"></label>
+<select id="curve"><option value="linear" data-t="linear"></option><option value="cubic" data-t="cubic"></option><option value="rational" data-t="rational"></option></select></div>
+<div class="knob"><h3 data-t="apply"></h3></div>
+<div class="seg" role="group" data-label="apply"><button data-bind="pose" data-t="pose"></button><button data-bind="body" data-t="body"></button></div>
+<div class="setting wraprow"><label for="duration" data-t="flight"></label><select id="duration"><option value="36"></option><option value="60"></option><option value="90"></option></select></div>
+<label class="rig"><input type="checkbox" id="rig"><span data-t="rig"></span></label>
+<div id="editFoot"><div class="numbers">
+<div><span data-t="vertex"></span><strong id="peak"></strong></div><div><span data-t="fast"></span><strong id="fast"></strong></div></div><p id="hint"></p></div>
+</div>
+<div id="aim" hidden>
+<div class="knob"><h2 data-t="mark"></h2><button class="link" id="seek" data-t="seek"></button></div>
+<label><span data-t="gate"></span><strong id="at"></strong></label>
+<input type="range" id="gate" min="1" max="59" value="15" step="1" data-label="gate">
+<label><span data-t="height"></span><strong id="high"></strong></label>
+<input type="range" id="height" min="1" max="146" value="116" step="1" data-label="height">
+<div class="seg"><button data-point="0" data-t="first"></button><button data-point="1" data-t="second"></button></div>
+<p id="pointNote" data-t="lineNote"></p>
+</div>
+<div id="blind" hidden>
+<h2 data-t="blindTitle"></h2>
+<p data-t="blindTip"></p>
+<div class="trials" role="group" data-label="listen">
+<button data-cut="0"><b>A</b><span></span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+<button data-cut="1"><b>B</b><span></span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+<button data-cut="2"><b>C</b><span></span><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+</div>
+<div id="vote"><h3 data-t="which"></h3>
+<div class="picks">
+<button data-choice="0">A</button><button data-choice="1">B</button><button data-choice="2">C</button><button data-choice="3" data-t="equal"></button>
+</div></div>
+<p id="notice" role="status"></p>
+<button id="reshuffle" class="new" data-t="mix"></button>
+</div>
+</aside>
+</div>
+<div class="lower">
+<details id="about">
+<summary><svg aria-hidden="true" class="ic"><use href="#i-fold"/></svg><span data-t="guide"></span></summary>
+<div class="inside">
+<section><h3 data-t="keys"></h3><p data-t="keyTip"></p><p data-t="ringTip"></p></section>
+<section><h3 data-t="trade"></h3><p data-t="explain"></p><p data-t="blindInfo"></p></section>
+<section><h3 data-t="try"></h3><p data-t="studyTip"></p><a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/upbeat/" target="_blank" rel="noreferrer" data-t="ratings"></a></section>
+</div></details>
+<div class="perma"><button id="copy"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span data-t="copy"></span></button>
+<span role="status" id="copyMsg"></span></div>
+</div>
+<div class="manual" hidden><input type="text" readonly id="url" data-label="copy" spellcheck="false"></div>
+</main>
+<footer>
+<a href="https://github.com/dlcksghl159/realism-lab" target="_blank" rel="noreferrer">Realism Lab</a>
+<div class="stripe"></div>
+<a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/upbeat/line/" target="_blank" rel="noreferrer"><span data-t="research"></span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</footer>
+</div>
+<script>
+;(()=>{
+"use strict"
+const {createRoof}=(()=>{
+// Winter crossing. One pose and one picture for any supplied instant.
+const roofIllustration = (() => {
+  const W = 960, H = 540, GROUND = 397, LEFT = 302, RIGHT = 658
+  const rad = Math.PI / 180, { cos, sin, hypot, atan2, PI } = Math
+  const clamp = x => Math.min(1, Math.max(0, x))
+  const mix = (a,b,t) => a+(b-a)*t
+  const smooth = t => (t=clamp(t), t*t*(3-2*t))
+  const v = (x,y) => ({x,y})
+  const offset = (o,x,y) => v(o.x+x,o.y+y)
+  const turn = (o,a,x,y) => offset(o,x*cos(a)-y*sin(a),x*sin(a)+y*cos(a))
+  const angle = (a,b) => atan2(b.y-a.y,b.x-a.x)
+  const down = (p,degrees,length) => offset(p,length*sin(degrees*rad),length*cos(degrees*rad))
+
+  // Channels in body space. Each row starts with the fraction through its action.
+  // pelvis x and height, lean, back and lead boots (center, clearance, pitch),
+  // upper and lower arm angles, scarf lift angle and bag swing.
+  const leaving = [0,   7,93,25,  -16*cos(27*rad), 0, 27,   38,32,-10,   40,136,-78,-52, -18,  9]
+  const arriving = [1, -9,87,19,  -54,14, 64,   10*cos(10*rad), 0,-10,   17, 89,-88,-34,  31, 23]
+  const air = [
+    leaving,
+    [.16,  5,86,23,  -41, 8, 52,   49,41,-12,   55,145,-81,-56,  -7, 17],
+    [.35,  2,81,17,  -63,23, 66,   60,38,-15,   68,146,-87,-59,   1, 26],
+    [.53,  0,79,13,  -71,30, 74,   69,29,-18,   69,139,-89,-58,  6, 30],
+    [.72, -4,77,10,  -68,30, 78,   58,18,-22,   54,121,-96,-53, 16, 34],
+    [.88, -7,81,12,  -61,23, 73,   33, 8,-18,   35,103,-98,-49, 23, 31],
+    arriving
+  ]
+  const ready = [
+    leaving,
+    [.18,  2,78,31,  -16, 0, 22,  35,18, -6,   20,110,-72,-31,-26,  4],
+    [.46,-17,62,44,  -16, 0, 24,  15, 0,  0,  -71,-31,-43, -8,-41, -9],
+    [.64,-15,66,35,  -16, 0, 24,  15, 0,  0,  -62,-12,-33,  9,-47, -6],
+    [1,   -5,83,11,  -16, 0,  5,  15, 0,  0,  -17, 18,  8, 58,-52, -2]
+  ]
+  const recover = [
+    [0, ...arriving.slice(1)],
+    [.14,-10,70,34,  -45, 6, 62,   10,0, -2,   27, 89,-56, -8, 36,  6],
+    [.34, -9,60,46,  -33, 0, 58,   10,0,  0,   57, 93, 16, 53, 14,-10],
+    [.55, -4,67,36,  -33, 0, 45,   10,0,  0,   46, 67, 10, 40,-30, -2],
+    [.87,  1,82,11,  -33, 0, 18,   10,0,  0,   -7, 16,-12, 39,-54,  4],
+    [1,    0,81,10,  -33, 0, 12,   10,0,  0,  -14, 23,  7, 50,-49,  0]
+  ]
+
+  // Shape-preserving cubic segments. No joint overshoots a resting key.
+  function sample(keys,t) {
+    let i = 1
+    while (i<keys.length-1 && t>keys[i][0]) ++i
+    const a=keys[i-1], b=keys[i], dt=b[0]-a[0], t1=(t-a[0])/dt
+    return a.slice(1).map((p,j) => {
+      const k=j+1, q=b[k], d=(q-p)/dt
+      const tangent = (r,s) => r*s>0 ? 2*r*s/(r+s) : 0
+      const before=keys[i-2], after=keys[i+1]
+      const m=before?tangent((p-before[k])/(a[0]-before[0]),d):d
+      const n=after?tangent(d,(after[k]-q)/(after[0]-b[0])):keys===air?d:0
+      return mix(p,q,smooth(t1))+dt*t1*(1-t1)*(m*(1-t1)-n*t1)
+    })
+  }
+
+  // A boot pivots at its supported end. The heel and toe are the extremes
+  // of the drawn sole. The shin meets the boot ten units above the sole.
+  function boot(root,x,lift,degrees) {
+    const a=degrees*rad, drop=Math.max(16*sin(a),-10*sin(a))
+    const sole=offset(root,x,-lift-drop)
+    return {sole, angle:a, ankle:turn(sole,a,-3,-10),
+      heel:turn(sole,a,-10,0), toe:turn(sole,a,16,0)}
+  }
+  function leg(hip,boot) {
+    const dx=boot.ankle.x-hip.x, dy=boot.ankle.y-hip.y
+    const d=hypot(dx,dy)
+    const r=Math.sqrt(Math.max(0,39.5**2-d*d/4))/d
+    const knee=offset(hip,dx/2+dy*r,dy/2-dx*r)
+    return {hip,knee,...boot}
+  }
+  function arm(shoulder,upper,lower) {
+    const elbow=down(shoulder,upper,28)
+    const wrist=down(elbow,lower,25)
+    return {shoulder,elbow,wrist,palm:down(wrist,lower,6)}
+  }
+  function pose(u,phase,heightPhase,prepare,settle) {
+    const root=v(260+440*u,GROUND-584*heightPhase*(1-heightPhase))
+    if (u!==0) prepare=0
+    if (u!==1) settle=0
+    const first=prepare>0, end=settle>0
+    const terms=first?sample(ready,prepare):end?sample(recover,settle):sample(air,phase)
+    const [hx,h,lean,bx,by,ba,fx,fy,fa,na,nb,aa,ab,wind,swing]=terms
+    const tilt=lean*rad, hip=offset(root,hx,-h), neck=turn(hip,tilt,2,-44)
+    const head=turn(neck,tilt*.62,4,-14)
+    const backX=first ? -16*cos(ba*rad) :
+      end ? bx + 16*(1-cos(ba*rad))*smooth(settle/.34) : bx
+    const leadX=end ? 10*cos(fa*rad) : fx
+    const back=leg(hip,boot(root,backX,by,ba))
+    const lead=leg(hip,boot(root,leadX,fy,fa))
+    const near=arm(turn(hip,tilt,2,-37),na,nb)
+    const far=arm(turn(hip,tilt,-4,-37),aa,ab)
+    const bag=turn(hip,tilt,-12,-17)
+    return {root,hip,neck,head,tilt,lead,back,near,far,bag,
+      wind:wind*rad, swing:swing*rad, u,phase,heightPhase,prepare,settle}
+  }
+
+
+  const NIGHT='#102c41', COLD='#254a60', SNOW='#fff9e9'
+  function fill(c,color,d,outline='',width=1) {
+    const p=typeof d==='string'?new Path2D(d):d
+    c.fillStyle=color
+    c.fill(p)
+    if (outline) { c.strokeStyle=outline; c.lineWidth=width; c.stroke(p) }
+  }
+  function poly(c,color,...p) {
+    c.beginPath()
+    for (let i=0;i<p.length;i+=2) c.lineTo(p[i],p[i+1])
+    c.closePath()
+    c.fillStyle=color
+    c.fill()
+  }
+  function line(c,color,w,...p) {
+    c.beginPath()
+    for (let i=0;i<p.length;i+=2) c.lineTo(p[i],p[i+1])
+    c.lineWidth=w
+    c.strokeStyle=color
+    c.stroke()
+  }
+  function box(c,col,x,y,w,h) {
+    c.fillStyle=col
+    c.fillRect(x,y,w,h)
+  }
+  function oval(c,color,x,y,w,h=w,a=0) {
+    c.beginPath()
+    c.ellipse(x,y,w,h,a,0,PI*2)
+    c.fillStyle=color
+    c.fill()
+  }
+  function local(c,p,a=0) {
+    c.save()
+    c.translate(p.x,p.y)
+    c.rotate(a)
+  }
+  function along(c,a,b) { local(c,a,angle(a,b)-PI/2) }
+
+  function boots(c,b,near) {
+    local(c,b.sole,b.angle)
+    fill(c,NIGHT,'M-10 -2L-9 -15 -10 -22 3 -23 4 -14 7 -10 14 -8Q16 -7 16 -3V0H-10Z')
+    fill(c,near?'#934628':'#673630','M-8 -4L-8 -14 -1 -16 4 -13 7 -9 13 -7Q15 -6 15 -4Z')
+    poly(c,near?'#c67938':'#875036', -8,-13, -2,-15, 4,-11, -2,-10, -5,-5)
+    poly(c,'#522a27', -9,-9, -3,-7, -1,-4, -9,-4)
+    line(c,'#bd9366',1.15,-8,-4,14,-4)
+    line(c,near?'#f4c383':'#ad744d',1.2,2,-11,5,-13)
+    line(c,near?'#f4c383':'#ad744d',1.2,4,-9,7,-11)
+    poly(c,near?'#ffe2ab':'#b29f81', -9,-19, 3,-20, 3,-16, -8,-15)
+    line(c,NIGHT,1,-9,-18,3,-19)
+    c.restore()
+  }
+  function trousers(c,b,near) {
+    const base=near?'#203c50':'#2d5161', dark=near?'#0e273d':'#183648'
+    along(c,b.hip,b.knee)
+    fill(c,base,'M-12 -5L9 -7Q16 -4 12 14L9 35Q8 42 2 45L-9 42 -9 29 -14 16Z',dark,2)
+    poly(c,dark,-12,0,-4,3,0,22,-3,35,-9,35,-9,26,-13,15)
+    poly(c,near?'#396176':'#527183', 8,5,12,4,10,23,5,32)
+    line(c,dark,1.5,-3,26,8,22)
+    c.restore()
+    along(c,b.knee,b.ankle)
+    fill(c,base,'M-8 -4Q4 -11 10 -4L8 9 10 14 4 37 -6 38 -9 18 -11 8Z',dark,2)
+    poly(c,dark,-9,0,-2,5,-3,10,5,7,0,17,-3,25,-8,26,-9,14)
+    poly(c,near?'#31546a':'#54778a',7,-4,10,-2,8,8,1,11,5,6)
+    poly(c,dark,-6,28,7,25,6,34,-7,36)
+    c.restore()
+    boots(c,b,near)
+  }
+  function sleeve(c,arm,near) {
+    const shade=near?'#bf5724':'#903d25', tone=near?'#ef8f20':'#cb621e'
+    const light=near?'#ffd369':'#ffaf37'
+    along(c,arm.shoulder,arm.elbow)
+    fill(c,tone,'M-10 -2Q-6 -13 6 -8Q12 -5 11 6L9 15 11 22 8 31Q4 36 -5 34L-9 26 -12 12Z','#74371f',1.65)
+    poly(c,shade, -10,1,-6,6,-4,20,3,18,-4,24,0,29,-8,27,-11,13)
+    poly(c,light, -4,-6,3,-8,8,-3,9,8,7,14,5,3)
+    line(c,'#b2551b',1.1,2,12,8,10)
+    c.restore()
+    along(c,arm.elbow,arm.wrist)
+    fill(c,tone,'M-9 -1Q-7 -9 3 -8L9 -4 11 5 8 9 9 15 7 22 -6 22 -10 11Z','#813a25',1.45)
+    poly(c,shade,-8,0,-4,4,-4,11,3,12,-4,15,-2,22,-7,20,-10,8)
+    poly(c,light,3,-5,8,-3,9,3,6,9,5,2)
+    fill(c,NIGHT,'M-6 19L7 19 7 24 10 29Q10 34 6 31Q7 38 -1 38Q-7 38 -7 31Z')
+    poly(c,near?'#3b5661':'#1b4355', -5,25,2,26,5,31,3,35,-2,36)
+    box(c,near?'#fff0b7':'#dfb067',-6,19,13,2.5)
+    c.restore()
+  }
+
+  function coat(c,b) {
+    local(c,b.hip,b.tilt)
+    fill(c,'#ed8421','M-16 -2L-18 -13 -15 -29Q-17 -38 -10 -43L4 -47Q15 -44 17 -32L16 -12 20 3 15 8Q-2 12 -22 6Z','#793320',1.9)
+    fill(c,'#bb4b25','M-16 -4L-18 -13 -14 -34 -5 -35 -4 -14 1 -6 11 -5 0 -1 -2 7 -20 5Z')
+    fill(c,'#ffb732','M-5 -39L7 -44 13 -40 12 -12 16 2 4 3 6 -10Z')
+    poly(c,'#ffda7c', 9,-43,14,-40,17,-31,14,-18,12,-32)
+    poly(c,'#f5a330', -16,-10,4,-16,-4,-11,-15,-7)
+    line(c,'#7e4029',2.2,-20,4,2,7,17,5)
+    line(c,'#884021',1.3,10,-39,11,-22,12,-10,16,4)
+    line(c,'#ffd767',1.1,9,-33,11,-6)
+    poly(c,'#b94a19', -1,-11,7,-15,7,-11,0,-7)
+    line(c,'#402b2c',5.5,-16,-13,5,-41)
+    line(c,'#99542b',2,-15,-13,6,-41)
+    poly(c,'#f7bd53', -10,-19,-6,-17,-4,-20,-8,-23)
+    c.restore()
+  }
+  function satchel(c,b) {
+    local(c,b.bag,b.swing)
+    fill(c,'#663325','M-23 -2L1 -4Q5 -4 5 1L5 17Q3 21 -1 20L-21 20 -24 16Z','#352a28',1.8)
+    poly(c,'#a04b22',-19,1,3,0,3,17,-17,18)
+    fill(c,'#c36b32','M-23 0L-21 -4 2 -5Q6 -3 6 5L3 8 -15 10 -21 7Z','#532d21',1.55)
+    line(c,'#e89d51',1.3,-21,-2,2,-3)
+    box(c,'#5b3123',-8,4,4.5,12)
+    box(c,'#efbc67',-9,7,6,4)
+    box(c,'#673420',-8,8,4,1.6)
+    c.restore()
+  }
+  function face(c,b) {
+    local(c,b.head,b.tilt*.38-.05)
+    fill(c,'#442939','M-12 -7Q1 -18 10 -10L10 -3 15 2 12 4 12 10 8 14 2 14 -4 18 -10 14 -9 7 -14 4Z')
+    fill(c,'#cf7246','M-9 -5L9 -8 9 -3 14 2 11 3 11 9 8 12 3 12 -3 15 -5 8 -9 6Z')
+    poly(c,'#ffb66b', 2,-5,9,-6,9,-3,14,2,10,3,10,8,7,10,4,8,1,3)
+    poly(c,'#4a2b2b', 1,6,6,10,11,9,8,13,3,13,-1,10)
+    line(c,'#4a2932',1.3,4,-2,9,-2)
+    oval(c,NIGHT,7,0,1.15,1.4)
+    fill(c,'#232739','M-13 -6Q-17 2 -13 5L-15 8 -10 8 -11 11 -5 10 -2 4 1 6 1 -6Z')
+    oval(c,'#bb5c38',-2,3,3.1,4)
+    oval(c,'#813927',-2,4,1.55,2.1)
+    fill(c,'#183950','M-16 -5Q-17 -20 -5 -20Q9 -20 12 -8L12 -4 -13 0Z',NIGHT,1.6)
+    poly(c,'#366078',-14,-11,-10,-17,-6,-19,3,-18,7,-14,-1,-15,-7,-11)
+    fill(c,'#14344c','M-16 -9Q-5 -13 12 -9L14 -4Q1 -6 -15 1Z',NIGHT,1.35)
+    fill(c,'#c94b36','M-15 -6Q-4 -10 13 -8L14 -5Q2 -7 -15 -3Z')
+    line(c,'#ffb556',1,-11,-8,-4,-9.5,9,-9)
+    c.restore()
+  }
+
+  function scarf(c,b) {
+    const cycle=2*PI*(.8*b.phase-.23*b.prepare+.35*b.settle)
+    const anchor=turn(b.neck,b.tilt,-7,0)
+    function tail(length,theta,width,shift,tint,light) {
+      const edge=[], ridge=[], under=[]
+      for (let i=0;i<=36;i++) {
+        const t=i/36
+        const wave=(4+2*t)*sin(t*8-cycle+shift)*t
+        const w=width*(1-.32*t) + .8*sin(10*t)
+        edge.push(turn(anchor,theta,-length*t,wave-w))
+        ridge.push(turn(anchor,theta,-length*t,wave-w+.34*w))
+        under.push(turn(anchor,theta,-length*t,wave+w))
+      }
+      const vertices=points=>points.flatMap(p=>[p.x,p.y])
+      poly(c,tint,...vertices([...edge,...under.reverse()]))
+      poly(c,light,...vertices([...edge,...ridge.reverse()]))
+      for (let j=0;j<4;j++) {
+        const p=edge.at(-1), q=under[0]
+        const a=v(mix(p.x,q.x,j/4),mix(p.y,q.y,j/4))
+        const z=turn(a,theta,-4-(j%2)*2,j-1)
+        line(c,tint,1.8,a.x,a.y,z.x,z.y)
+      }
+    }
+    tail(52,b.wind-.23,4.7,1,'#962d33','#b74337')
+    tail(79,b.wind,6.6,0,'#be3937','#eb6751')
+  }
+  function courier(c,b) {
+    scarf(c,b)
+    sleeve(c,b.far,false)
+    trousers(c,b.lead,false)
+    trousers(c,b.back,true)
+    coat(c,b)
+    satchel(c,b)
+    face(c,b)
+    local(c,b.neck,b.tilt*.6)
+    fill(c,'#af2e34','M-16 -7Q-4 -3 13 -4L15 1 11 6 2 7 -13 5 -19 0Z','#702736',1.5)
+    fill(c,'#da4737','M-14 -6Q-7 -4 13 -4L12 0 4 2 -12 -2Z')
+    line(c,'#f67a52',1.6,-11,-5,1,-3,10,-3)
+    c.restore()
+    sleeve(c,b.near,true)
+  }
+
+
+  // The valley is a fixed print. Its broken pencil marks use a local sequence
+  // so painting a new size never changes the scenery on a later visit.
+  function grainSource(seed) {
+    let state=seed|0
+    return () => {
+      state^=state<<13
+      state^=state>>>17
+      state^=state<<5
+      return (state>>>0)/4294967296
+    }
+  }
+  function wash(c,top,bottom,stops) {
+    const g=c.createLinearGradient(0,top,0,bottom)
+    for (const [k,col] of stops) g.addColorStop(k,col)
+    return g
+  }
+  function sky(c) {
+    box(c,wash(c,0,330,[[0,'#94c8dc'],[.57,'#c6e0e6'],[1,'#fce7c7']]),0,0,W,H)
+    oval(c,'#fff1c6',769,103,49)
+    oval(c,'#fff7d9',769,102,46)
+    fill(c,'#ffffff80','M-8 101L61 99Q77 87 92 91Q101 78 124 86Q141 84 154 96L228 101L188 104 76 105Z')
+    fill(c,'#fff9e67f','M568 142L664 135Q681 129 704 132Q718 125 740 129L778 136L828 138 718 142 590 143Z')
+    fill(c,'#fffae6a0','M808 88L865 84Q878 67 894 75Q909 49 935 61Q955 65 966 77V91L887 90Z')
+    fill(c,'#fcf9e380','M-10 132L183 129 270 132 207 134 101 134Z')
+    poly(c,'#fffbed80',575,150,709,149,671,152)
+    poly(c,'#fffbed73',842,100,915,99,880,102)
+    const swift='M-10 -3Q-3 -4 0 0Q4 -5 11 -5Q4 -3 0 3Q-4 -2 -10 -3Z'
+    for (const [x,y,s,r] of [[196,83,.86,-.19],[223,105,.62,.08],[238,78,.51,-.08]]) {
+      local(c,v(x,y),r)
+      c.scale(s,s)
+      fill(c,'#49738a',swift)
+      c.restore()
+    }
+  }
+  function alps(c) {
+    // Pale, overlapping ridges leave a band of open atmosphere through the leap.
+    fill(c,'#edf1e7','M-4 186L41 177 70 185 134 155 182 189 230 161 248 170 275 157 305 189 341 201 355 213 373 207 390 221 415 223 427 236 467 253 486 246 497 249 530 228 544 227 578 209 592 217 616 199 627 202 679 169 692 178 703 174 746 202 807 154 866 162 962 153V421H-4Z')
+    fill(c,'#c2d8df','M10 230L159 180 229 214 229 189 249 193 258 179 268 185 275 164 291 201 307 212 300 195 320 210 353 217 366 230 378 219 395 228 379 225 428 260 466 257 524 249 543 232 539 249 558 233 579 215 576 235 613 213 615 206 627 211 679 175 658 212 679 197 677 212 703 193 705 208 750 213 851 193 970 246V386H-4Z')
+    fill(c,'#d9e4e3','M316 245L355 221 344 239 366 239 380 231 401 242 422 243 446 258 473 257 501 254 531 235 516 249 516 259 553 254 582 232 596 232 635 202 634 221 647 220 602 248 587 265 490 292 395 289Z')
+    // North faces.
+    fill(c,'#a2c0d1','M0 176L41 138 61 143 96 110 116 135 147 146 176 176 197 183 211 197 246 190 261 207 285 222 310 227 361 256 385 263 429 290 0 383Z')
+    fill(c,'#f6f5e9','M0 175L41 136 61 142 96 108 116 134 147 145 177 176 197 182 211 197 229 199 246 190 263 209 286 221 328 236 382 268 346 260 300 239 277 233 285 244 259 234 245 209 241 218 225 207 212 212 225 230 192 200 173 194 181 207 152 182 139 159 139 171 125 161 112 148 101 127 102 142 95 135 90 145 87 129 78 143 76 162 62 148 44 163 46 145 28 165Z')
+    fill(c,'#769bb2','M0 185L46 153 30 197 64 163 72 172 79 153 97 132 83 182 92 174 87 209 105 181 102 147 125 182 145 197 126 174 152 185 162 211 186 232 179 205 200 232 243 260 218 239 263 259 274 273 246 281 0 292Z')
+    fill(c,'#d5e1e2','M101 140L131 188 146 211 114 178Z M127 194L159 215 175 236 165 233Z M182 222L219 250 206 246Z M220 213L245 230 253 241 237 236Z')
+    fill(c,'#849fb5','M548 304L627 250 657 243 686 219 711 212 749 181 760 189 785 176 816 136 828 142 854 125 876 156 905 171 928 158 960 194V328Z')
+    fill(c,'#eaf0e7','M528 307L611 255 643 248 678 221 704 213 749 180 757 186 785 175 816 135 830 140 855 123 873 155 901 174 928 157 953 174 961 190 927 176 905 186 908 195 870 167 852 141 843 157 847 171 830 152 814 149 804 167 827 159 789 188 779 206 813 188 794 211 765 215 748 228 759 207 742 198 735 215 703 225 698 236 664 241 681 234 673 232 652 249 636 253 622 267Z')
+    fill(c,'#a8c2ce','M549 304L627 266 659 259 685 244 712 243 742 224 772 221 791 212 832 185 845 169 860 183 828 212 847 207 842 213 852 222 800 246 768 251 697 285 639 311Z')
+    fill(c,'#f4f3e7','M618 273L668 251 690 249 722 233 714 245 677 258 708 254 652 267Z M789 228L820 205 820 214 808 219Z M783 235L844 212 823 229Z')
+    // A little mist against the rim of the bowl.
+    box(c,wash(c,210,349,[[0,'#eff3ee00'],[1,'#eff3eebb']]),0,210,W,155)
+  }
+  function fir(c,x,y,h,ink,tone,snow,random) {
+    const w=h*(.16+random()*.09), count=h>81 ? 9 : h>38 ? 7 : 5
+    const bend=w*(random()-.5)*.29
+    const dx=t => x+bend*(1-t)
+    poly(c,ink,x-.04*w,y-h*.87,x+.04*w,y-h*.87,x+.067*w,y,x-.08*w,y)
+    for (let i=count-1;i>=0;--i) {
+      const f=i/count, top=.72*f, low=top+.19+.075*f, span=w*(.16+.95*f)
+      const tx=dx(top), ty=y-h*(1-top), by=y-h*(1-low)
+      const l=tx-span*(1+random()*.25), r=tx+span*(.8+random()*.3)
+      const mid=mix(ty,by,.62)
+      poly(c,ink, tx,ty, tx+span*.48,mid, r,by-h*.025,
+        tx+span*.72,by-h*.034, r-w*.12,by+h*.012, tx+.12*w,by-h*.038,
+        tx-.2*w,by, l+w*.15,by-h*.022, l,by, tx-span*.45,mid)
+      if (h>44) {
+        poly(c,tone,tx,ty, tx+span*.43,mid, r,by-h*.023,
+          tx+span*.42,by-h*.042,tx+span*.28,by-h*.073)
+      }
+      if (snow && i%4!==3) {
+        const dy=(.015+random()*.024)*h
+        poly(c,snow, l,by-.013*h,tx-span*.39,mid-.04*h,tx,ty-.02*h,
+          tx+.43*span,mid-.012*h,r,by-.032*h,tx+span*.49,by-dy-.035*h,
+          tx+span*.15,by-dy-.066*h,tx-.12*span,by-dy-.044*h,tx-.54*span,by-dy)
+      }
+    }
+  }
+  function drift(c,rand) {
+    fill(c,'#e0ecec','M0 229L208 262 419 325 481 305 623 326 913 269 960 247V540H0Z')
+    for (let j=0;j<3;j++) {
+      const col=['#9dbac6','#789ead','#527d90'][j]
+      const len=17+j*10
+      const getY=x=>294+29*j-Math.abs(x-(480-35*j))*(.085+.06*j)+7*sin(x/52+2*j)
+      const p=[-5,H+1]
+      for (let x=-5;x<992;x+=20) p.push(x,getY(x))
+      poly(c,col,...p,990,H+2)
+      for (let x=-10;x<W+10;x+=2+rand()*5) {
+        fir(c,x,getY(x)+5,len*(.4+rand()*.65),col,col,null,rand)
+      }
+    }
+    fill(c,'#cedeE2','M-9 318Q155 288 362 336Q473 369 528 329L570 318 960 330V541H0Z')
+    fill(c,'#eaf0ee','M-9 310Q203 275 363 329Q425 351 494 338Q333 341 135 334L0 373Z')
+    fill(c,'#90b3c3','M332 389Q487 356 588 356Q681 358 722 347L806 355 661 410 529 401 368 414Z')
+  }
+
+
+  // A bell tower, a bridge and gables stepping down the bank.
+  function lodge(c,x,y,size,index,mirror=false) {
+    const [front,side,rim] = [
+      ['#dad9cb','#87a1ac','#48647b'],
+      ['#e4be8c','#ad7362','#5b5159'],
+      ['#b57964','#7f5654','#483f48'],
+      ['#e9e2cb','#879994','#355365']
+    ][index]
+    local(c,v(x,y))
+    c.scale(mirror?-size:size,size)
+    poly(c,side,-52,-24,-13,-48,-6,-44,-6,0,-52,-3)
+    poly(c,front,-13,-27,11,-52,38,-27,38,1,-13,1)
+    poly(c,'#54687a64',-13,-27,11,-52,38,-27,38,-17,11,-39,-13,-17)
+    box(c,rim,-52,-8,39,3)
+    for (const u of [-44,-33,-22]) {
+      box(c,rim,u,-21,5,9)
+      box(c,index===3?'#ffdd8a':'#f4cfa0',u,-21,4,5)
+    }
+    for (const u of [-7,23]) {
+      box(c,rim,u,-18,9,12)
+      box(c,'#ffda92',u+2,-17,5,8)
+      line(c,rim,.85,u+4.5,-16,u+4.5,-9)
+      box(c,'#faf5de',u-1,-7,11,2)
+    }
+    box(c,rim,9,-15,7,16)
+    box(c,rim,8,-31,8,9)
+    box(c,index%2===0?'#e8c393':'#f3b671',10,-30,4,5)
+    poly(c,rim,-59,-22,-35,-50,11,-53,46,-22,39,-22,11,-47,-15,-22)
+    poly(c,'#aac6d4',-59,-26,-36,-53,12,-55,-15,-26)
+    poly(c,'#fcf9eb',-61,-26,-35,-54,12,-57,47,-26,43,-25,11,-50,-13,-31,-40,-32)
+    poly(c,'#e9f2ed',-59,-24,-34,-29,-15,-29,-15,-24)
+    if (index!==0) {
+      box(c,rim,-31,-59,7,15)
+      poly(c,'#839bae',-31,-44,-24,-44,-33,-33,-45,-33)
+      box(c,'#f4efdf',-33,-61,11,4)
+    }
+    c.restore()
+  }
+  function tower(c) {
+    box(c,'#d2c3a2',515,321,23,61)
+    box(c,'#889da5',515,322,8,59)
+    box(c,'#526978',513,321,27,4)
+    box(c,'#967464',516,340,21,3)
+    for (const x of [527,532]) {
+      box(c,'#63606a',x,329,3,9)
+      oval(c,'#63606a',x+1.5,329,1.5,3)
+    }
+    oval(c,'#476779',529.5,351,6)
+    oval(c,'#ffefc9',529.5,351,4.6)
+    line(c,'#476779',1,529,347,529,351.5,532,352)
+    poly(c,'#34606f',510,322,519,310,526,274,533,308,543,322)
+    poly(c,'#83a5a8',525,318,526,274,534,309,542,319,534,316)
+    poly(c,'#fffaec',513,316,519,313,526,280,524,308,521,316,516,317,511,321)
+    poly(c,'#f1f1db',534,309,544,321,539,319)
+    line(c,'#405f76',1.5,526,270,526,287)
+    oval(c,'#a56447',526,270,2.5)
+  }
+  function stream(c) {
+    fill(c,'#f0f2ea','M-8 406Q297 374 364 377Q441 378 465 367Q631 380 960 350V541H0Z')
+    fill(c,'#8bb3bf','M487 368C550 386 393 400 468 415C506 424 581 440 559 453C536 470 415 472 481 541H319C262 462 592 458 508 434C453 418 391 415 457 396Q516 377 487 368Z')
+    fill(c,'#577d93','M427 413Q463 421 515 434C591 467 266 455 325 540L286 540C258 480 345 477 419 464C495 451 539 445 490 433Z')
+    fill(c,'#b6d1db','M485 423Q619 452 534 485L483 508 519 538 484 540Q415 476 527 466Q608 446 485 423Z')
+    fill(c,'#fffdf2','M332 491Q346 471 484 458L433 467 392 475Z M466 485Q540 450 618 475L584 541H530L484 520Z')
+    fill(c,'#dcE6e4','M215 444L347 420Q406 428 475 435L439 443 381 445 418 452 389 458 290 477Z')
+    fill(c,'#ecf0e6','M367 492L399 485 430 485 396 490Z M373 516L414 511 421 514 395 518Z M480 469L491 463 531 458Z M513 443L522 444 512 448 476 453Z')
+    fill(c,'#3c6074','M405 407Q455 398 525 403L526 424 497 423C494 408 433 405 431 419L405 420Z')
+    fill(c,'#7694a2','M405 405Q455 394 526 401L526 416 505 417C489 401 434 399 425 416L406 419Z')
+    fill(c,'#fff8e5','M398 402Q456 391 528 399L528 403Q464 396 400 406Z')
+    for (let i=0;i<11;i++) {
+      const x=407+i*11, y=397+(x-475)**2*.001
+      line(c,'#54727b',1.45,x,y-5,x,y)
+      if (i<10) line(c,'#5b727c',1.45,x,y-5,x+11,392+(x+11-475)**2*.001)
+    }
+    poly(c,'#f4f0e0',415,417,432,415,444,420,407,423,390,423)
+    poly(c,'#f4f0e0',498,419,507,416,539,419,535,425,490,424)
+  }
+  function village(c,rand) {
+    const trees=(points,ink,lit,snow) => {
+      for (const [x,y,h] of points) fir(c,x,y,h,ink,lit,snow,rand)
+    }
+    trees([[305,363,94],[335,350,72],[382,362,72],[399,342,38],[498,359,39],
+      [555,360,65],[570,345,24],[617,355,72],[643,354,90],[709,345,88]],
+      '#568392','#7ba0a7','#d7e5e5')
+    for (const x of [237,272,338,361,407,443,478,555,599,625,667]) {
+      lodge(c,x,357+8*sin(x*.29),.35+rand()*.16,0,x%2===1)
+    }
+    fill(c,'#e5ebea','M236 353Q459 342 478 369L486 389 302 398Z')
+    fill(c,'#cedee1','M453 379Q537 358 578 353L765 339 779 389Z')
+    stream(c)
+    tower(c)
+    for (const args of [[309,370,.68,0],[372,371,.59,3,true],[450,367,.56,1],
+      [504,380,.51,0],[546,385,.59,1,true],[609,375,.86,2],[668,365,.75,0]]) {
+      lodge(c,...args)
+    }
+    trees([[41,380,102],[200,383,78],[351,386,80],[416,381,50],[429,371,47],
+      [572,409,77],[596,403,56],[646,394,83],[781,357,87]],
+      '#3b7080','#73989d','#dee9e9')
+    for (const args of [[165,403,1.39,0,true],[276,403,1.13,1],[379,409,.95,2,true],
+      [571,420,.88,0],[681,398,1.31,3,true],[809,395,1.14,0]]) {
+      lodge(c,...args)
+    }
+    trees([[224,422,48],[298,439,73],[317,423,62],[432,448,49],
+      [541,440,68],[583,452,97],[603,436,80],[807,415,77]],
+      '#326272','#4b7c82','#e1e9e3')
+    for (const args of [[224,455,1.66,3],[348,451,1.19,3],[643,458,1.41,1,true]]) {
+      lodge(c,...args)
+    }
+    fill(c,'#b2cdd7','M492 522Q526 467 631 444L836 415 743 541H522Z M96 472L220 437 319 452 402 449 371 461 270 477Z')
+    fill(c,'#edf2e8','M472 517Q554 459 640 461L668 463 572 467 527 486Z M66 435L268 428 338 452 218 449Z')
+    trees([[343,499,98],[363,485,65],[598,488,105]],
+      '#19485a','#337082','#d5e6e7')
+    lodge(c,281,535,1.75,1)
+    lodge(c,625,539,1.6,0,true)
+    box(c,wash(c,295,560,[[0,'#f0efdf00'],[.3,'#e9f0ed50'],[1,'#b2dcea33']]),0,295,W,250)
+    trees([[335,554,122],[383,564,96],[519,557,75],[593,570,135],[656,563,116]],
+      '#163e50','#266073','#d5e7e8')
+  }
+
+  function banks(c,rand) {
+    // Close snow banks separate the positions of both planted boots from
+    // the busier roofs and trees down in the valley.
+    for (const x of [247,716]) {
+      const veil=c.createRadialGradient(x,318,3,x,318,180)
+      veil.addColorStop(0,'#f5f3e6b0')
+      veil.addColorStop(.45,'#f5f3e699')
+      veil.addColorStop(1,'#f5f3e600')
+      box(c,veil,x-181,137,362,362)
+    }
+    fill(c,'#e4eef1','M-3 268Q73 252 231 315L322 352 346 380 354 393 328 401 339 410 0 476Z M618 438Q653 371 711 336C788 294 809 294 959 264V465Z')
+    fill(c,'#fcf7e7','M-3 266C63 256 165 283 285 338L346 370 248 350 330 382 119 343 0 398Z M619 432Q647 334 919 271L962 332 880 329 691 369 798 356 677 398 622 399Z')
+    fill(c,'#b5cfdb','M106 387L163 366 229 365 318 377 236 381 340 396 353 421 344 411 0 463Z M607 433L665 383 738 369 704 386 805 359 927 371 945 403Z')
+    fill(c,'#eef3eb','M85 382Q118 357 209 351L167 368 296 385 346 415 263 402 40 406Z M633 415Q741 365 920 349L960 366 817 391Z')
+    for (const [x,y,h] of [[150,381,137],[182,399,97],[813,388,148],[801,416,117]]) {
+      fir(c,x,y,h,'#3b6a75','#729ba0','#e4eeeb',rand)
+    }
+    for (const [x,y,h] of [[-17,429,219],[111,435,237],[132,446,144],
+      [822,434,145],[858,415,224],[956,436,264]]) {
+      fir(c,x,y,h,'#174756','#2c6571','#ddebea',rand)
+    }
+  }
+
+  function windowFrame(c,x,y) {
+    local(c,v(x,y))
+    box(c,'#163449',-5,-4,63,76)
+    box(c,'#a57552',0,1,53,71)
+    box(c,'#2a3f48',2,2,49,67)
+    for (let i=0;i<3;i++) {
+      const px=5+i*15
+      box(c,'#efa049',px,6,12,14)
+      box(c,'#ffdf92',px,14,12,6)
+      box(c,'#ffc463',px,23,12,26)
+      poly(c,'#ffebad',px,31-i*2,px+12,26-i*2,px+12,46,px,46)
+    }
+    box(c,'#704331',-21,2,14,54)
+    box(c,'#966146',-20,2,3,54)
+    box(c,'#804634',60,2,14,54)
+    for (let i=0;i<9;i++) {
+      box(c,'#3a3a42',-20,5+5*i,11,2)
+      box(c,'#3a3a42',61,5+5*i,11,2)
+    }
+    c.restore()
+  }
+  function eaves(c,left,rand) {
+    local(c,v(left?LEFT:RIGHT,GROUND))
+    if (!left) c.scale(-1,1)
+    // Exterior wall and overhanging tiles. The top edge stays at y=0.
+    box(c,left?'#5b4540':'#4a605a',-305,66,289,85)
+    for (let i=-303;i<-26;i+=17) {
+      box(c,left?'#7b4d36':'#566d63',i,75,13,85)
+      box(c,'#3d3939',i-2,75,2,85)
+    }
+    box(c,'#2d3038',-33,86,17,74)
+    box(c,'#86523a',-37,81,6,72)
+    windowFrame(c,left?-121:-136,left?107:99)
+    windowFrame(c,left?-248:-261,107)
+    poly(c,'#122b40a3',-305,71,-16,71,-16,111,-35,120,-273,126,-305,139)
+    for (const x of left?[-296,-158,-54]:[-302,-175,-46]) {
+      poly(c,'#242d39',x,77,x+13,77,x+14,110,x+2,130)
+      poly(c,'#613930',x-6,77,x+8,77,x+8,106,x-5,127)
+      poly(c,'#985639',x+5,99,x+9,94,x+9,107,x-5,127)
+    }
+    box(c,'#112b3c',-305,72,313,25)
+    box(c,'#3a2f30',-305,81,315,11)
+    box(c,'#a75b36',-305,81,315,4)
+    poly(c,'#122d41',-305,12,-2,12,17,78,13,85,-305,85)
+    poly(c,left?'#34556b':'#813f38',-305,19,-4,18,11,77,-305,77)
+    c.save()
+    c.clip(new Path2D('M-305 16H-4L11 76H-305Z'))
+    for (let i=-317;i<0;i+=27) {
+      const dx=17+i*.095
+      poly(c,left?'#41677b':'#a85840',i+2,23,i+25,23,i+25+dx,76,i+5+dx,76)
+      poly(c,left?'#678493':'#ce7950',i+22,27,i+25,27,i+25+dx,76,i+20+dx,76)
+      line(c,left?'#193d53':'#562f30',2,i,19,i+dx,78)
+    }
+    box(c,'#11273355',-311,47,324,4)
+    fill(c,'#152c404d','M-306 14H0V35L-25 38 -66 32 -110 41 -188 37 -284 44 -305 41Z')
+    if (!left) c.translate(-27,-11)
+    fill(c,'#a3beca','M-308 31L-225 22 -164 28 -185 39 -231 37 -253 44 -308 39Z M-116 65L-89 61 -81 65 -72 66 -65 70 -101 70Z')
+    fill(c,'#f4f5e7','M-117 65L-89 59 -81 63 -72 66 -76 67 -98 66Z')
+    c.restore()
+    const ice=left?[-280,-268,-259,-192,-142,-129,-27,-12]:[-279,-214,-206,-202,-136,-80,-61,-54,-33]
+    for (const x of ice) {
+      const h=7+rand()*24
+      poly(c,'#78a1af',x-5,78,x+4,77,x+1,78+h)
+      poly(c,'#d5ebe7',x-2,78,x+3,77,x+1,78+h)
+    }
+    fill(c,'#a8c9d2','M-306 69Q-273 66 -251 72L-190 77 -177 74 -161 78 -110 75 -74 78Q-50 67 -23 70Q13 67 18 80Q13 85 -12 84L-49 86 -79 81 -117 82 -142 86 -172 82 -198 84 -264 81 -279 86 -306 83Z')
+    fill(c,'#f6f5e8','M-306 67Q-273 65 -251 71L-190 75 -177 73 -161 76 -110 74 -74 76Q-50 66 -23 69Q12 66 18 77Q-9 75 -29 79L-46 77 -85 80 -134 77 -153 82 -239 78 -260 80 -279 76 -306 78Z')
+    fill(c,'#91b3c6','M-306 4H-6Q4 9 5 17Q8 27 -14 28L-31 27Q-45 34 -56 29L-120 33 -181 28 -190 35 -207 32 -256 37 -275 31 -307 32Z')
+    fill(c,'#dcecef','M-306 1H-4Q5 8 4 18Q2 24 -17 23L-52 27 -96 22Q-110 30 -127 26L-185 25 -215 30 -260 22 -306 29Z')
+    fill(c,'#fff9e9','M-306 -3L-250 -4Q-196 -1 -169 0H-5Q4 0 3 12L-8 16 -37 16 -64 19 -98 15 -127 19 -183 16 -218 21 -259 18 -301 23 -306 20Z')
+    poly(c,'#cadfe3',-112,13,-87,10,-98,14,-81,18,-126,17)
+    poly(c,'#e2eef0',-299,8,-260,5,-198,9,-172,15,-246,14)
+    for (let i=0;i<23;++i) {
+      const x=-302+rand()*290
+      line(c,'#c9dde1',.9,x,4+rand()*9,x+rand()*4+1,6+rand()*6)
+    }
+    c.restore()
+  }
+
+  function flue(c,x,y,h,rand) {
+    local(c,v(x,y))
+    const ink='#773c32', red='#a95139'
+    fill(c,'#fff7e391','M-13 -8C-39 -30 2 -31 -54 -53C-99 -73 -63 -101 -124 -120C-59 -110 -86 -82 -17 -67C20 -58 6 -35 16 -26L10 -8Z')
+    fill(c,'#fffbed65','M-11 -16C-33 -43 9 -37 -49 -64C-76 -77 -42 -80 -74 -104C-48 -96 -67 -79 -21 -70C39 -55 -4 -38 13 -20Z')
+    poly(c,'#b9d1dc',-33,h-6,44,h-3,72,h+7,-31,h+14,-120,h+15,-76,h+4)
+    box(c,'#412e34',-35,5,68,h+4)
+    box(c,ink,-33,4,19,h+4)
+    box(c,red,-13,4,43,h+4)
+    for (let i=13,j=0;i<h;i+=13,++j) {
+      const color=['#984230','#ba6746','#d67648','#914332'][Math.floor(4*rand())]
+      box(c,color,-13+(j%2)*22,i-10,21,10)
+      box(c,'#6d3533',-33,i,66,2)
+      box(c,'#5f3332',j%2===1?7:18,i-11,2,11)
+      box(c,'#4e3133',j%2===1?-26:-20,i-11,2,11)
+      box(c,'#e08c58',-12,i+2,40,1)
+    }
+    poly(c,'#371f2d80',-35,2,34,2,34,29,-13,48,-35,34)
+    box(c,'#e99462',26,14,4,h-12)
+    box(c,'#322e36',-42,-4,84,21)
+    box(c,'#874133',-41,-7,82,17)
+    box(c,'#c06440',-12,-7,52,17)
+    box(c,'#603636',-13,0,3,11)
+    fill(c,'#a8c9da','M-45 -11Q-43 -22 -11 -22L39 -19Q54 -16 45 5L29 7 1 5 -2 14 -7 7 -39 3Q-49 0 -45 -11Z')
+    fill(c,'#fff9e9','M-46 -11Q-41 -23 -14 -23L5 -20Q31 -23 43 -18Q51 -13 47 -4Q21 4 -2 0L-43 -4Z')
+    local(c,v(0,h))
+    fill(c,'#c5dce1','M-65 12Q-40 -4 -21 2Q11 -4 23 -3Q49 3 71 10L29 12 0 16 -37 10Z')
+    fill(c,'#fffaeb','M-62 9Q-44 -6 -22 -2Q3 -10 24 -7L40 -7 57 4 85 8 33 6 12 11 -31 5Z')
+    c.restore()
+    c.restore()
+  }
+  function stove(c) {
+    local(c,v(895,397))
+    fill(c,'#fff8de6b','M0 -121C-14 -142 7 -147 -42 -150C-101 -156 -66 -180 -111 -195C-66 -184 -92 -172 -37 -169C28 -165 14 -140 22 -121Z')
+    fill(c,'#ffffeb54','M0 -126C-1 -142 -3 -143 -44 -154Q-84 -157 -84 -183C-64 -153 8 -184 13 -130Z')
+    for (const [x,y] of [[-18,-93],[14,-122]]) {
+      box(c,'#1a3b4b',x-11,y,22,72)
+      box(c,'#326074',x-6,y,16,71)
+      box(c,'#7494a1',x+6,y,3,69)
+      box(c,'#182e40',x-14,y,28,9)
+      box(c,'#995234',x-13,y-3,26,8)
+      box(c,'#d88950',x-4,y-3,15,7)
+      box(c,'#263b47',x-12,y+32,24,6)
+      box(c,'#60808b',x-4,y+32,15,1.6)
+      oval(c,'#aeccd2',x-9,y-4,8,4)
+      oval(c,'#fff8e8',x-9,y-5,9,3)
+    }
+    poly(c,'#b5cfdb',-38,-6,-85,11,30,13,61,5)
+    box(c,'#2b4151',-34,-56,69,59)
+    box(c,'#688590',-16,-52,49,56)
+    box(c,'#96aaad',27,-49,6,53)
+    box(c,'#304e5a',-33,-55,66,9)
+    for (const x of [-10,-1,8,17]) {
+      box(c,'#324d56',x,-36,5,15)
+      box(c,'#a0b7b5',x,-21,6,2)
+    }
+    fill(c,'#b9d7dc','M-42 -54Q-45 -70 -5 -65L20 -65Q49 -65 46 -55L41 -48 -13 -47 -19 -42 -24 -49Z')
+    fill(c,'#fff7e7','M-44 -54Q-45 -69 -10 -67Q15 -62 19 -67Q43 -69 47 -53L22 -54 0 -51 -16 -53 -26 -50Z')
+    fill(c,'#d7e8eb','M-61 8Q-28 -6 -18 -2Q-6 -11 26 -7L61 7 31 11 -30 12Z')
+    fill(c,'#fff9e9','M-73 6Q-43 -8 -15 -5Q-3 -14 20 -10L42 -5 56 6 30 4 -14 7Z')
+    c.restore()
+  }
+  function landscape(c,scale) {
+    const rand=grainSource(5468)
+    sky(c)
+    alps(c)
+    drift(c,rand)
+    village(c,rand)
+    banks(c,rand)
+    for (const left of [true,false]) eaves(c,left,rand)
+    flue(c,55,261,139,rand)
+    stove(c)
+    // Subtle printed paper. Added only once on each backing size.
+    const image=c.getImageData(0,0,W*scale,H*scale)
+    const data=image.data
+    let grain=36963
+    for (let i=0;i<data.length;i+=4) {
+      grain^=grain<<13
+      grain^=grain>>>17
+      grain^=grain<<5
+      const s=((grain&255)+((grain>>>16)&255)-255)/29
+      data[i]+=s
+      data[i+1]+=s
+      data[i+2]+=s
+    }
+    c.putImageData(image,0,0)
+  }
+
+  function powder(c,b) {
+    for (const foot of [b.back,b.lead]) {
+      const height=GROUND-Math.max(foot.heel.y,foot.toe.y)
+      const visibility=clamp(1-height/53)
+      if (visibility<=0) continue
+      const left=foot.sole.x<W/2
+      c.save()
+      c.beginPath()
+      c.rect(left?0:RIGHT,GROUND,left?LEFT:W-RIGHT,18)
+      c.clip()
+      c.globalAlpha=visibility
+      oval(c,'#89afc4',foot.sole.x-11,GROUND+1.8,30+height*.22,3.1)
+      oval(c,'#62879d',foot.sole.x+1,GROUND+.4,16,1.8)
+      c.restore()
+    }
+    const land=b.u===1
+    const age=land?b.settle*1.7:b.u*5.4
+    if (age<=0||age>=1) return
+    const rand=grainSource(land?2036:1672)
+    c.save()
+    for (let i=0;i<29;++i) {
+      const t=age*(1+rand()*.62)
+      const origin=land?702:255
+      const dx=(land&&i%2===1?1:-1)*(12+rand()*52)
+      const x=origin+(rand()-.5)*16+dx*t
+      const y=GROUND-(land?80:112)*(.11+rand())*t*(1-t)
+      c.globalAlpha=clamp((1-t)*2.4)*clamp(t*19)
+      const r=1+rand()*1.65
+      oval(c,'#769bb1',x,y+.55,r,r*.76)
+      oval(c,'#fffdf0',x,y-.25,r,r*.73)
+    }
+    c.restore()
+  }
+
+  function guide(c,b) {
+    box(c,'#f4f3ec',0,0,W,H)
+    for (const [x,w] of [[0,LEFT],[RIGHT,W-RIGHT]]) {
+      box(c,'#d6e3df',x,GROUND,w,H-GROUND)
+      box(c,COLD,x,GROUND,w,3)
+    }
+    function chain(color,...p) {
+      line(c,color,5,...p.flatMap(q=>[q.x,q.y]))
+      for (const a of p) {
+        oval(c,color,a.x,a.y,5)
+        oval(c,'#f4f3ec',a.x,a.y,2)
+      }
+    }
+    for (const [leg,col] of [[b.lead,'#558294'],[b.back,NIGHT]]) {
+      chain(col,leg.hip,leg.knee,leg.ankle)
+      line(c,col,3,leg.heel.x,leg.heel.y-1.5,leg.toe.x,leg.toe.y-1.5)
+      line(c,col,3,leg.ankle.x,leg.ankle.y,leg.heel.x,leg.heel.y-1.5)
+    }
+    chain('#558294',b.far.shoulder,b.far.elbow,b.far.wrist)
+    chain('#b25126',b.hip,b.neck,b.head)
+    oval(c,NIGHT,b.head.x,b.head.y,10,14,b.tilt*.38)
+    chain(NIGHT,b.near.shoulder,b.near.elbow,b.near.wrist)
+  }
+  function create(canvas) {
+    const ctx=canvas.getContext('2d')
+    if (!ctx) throw new TypeError('Expected a 2D canvas')
+    let paper, scene, closed=false
+    function sheet(width,height) {
+      if (!canvas.ownerDocument) return new OffscreenCanvas(width,height)
+      const layer=canvas.ownerDocument.createElement('canvas')
+      layer.width=width
+      layer.height=height
+      return layer
+    }
+    function backdrop(width,height) {
+      if (scene?.width===width&&scene.height===height) return scene
+      const scale=width>W||height>H?2:1
+      if (paper?.width!==W*scale) {
+        paper=sheet(W*scale,H*scale)
+        const ink=paper.getContext('2d',{alpha:false,willReadFrequently:true})
+        ink.scale(scale,scale)
+        ink.lineJoin='round'
+        ink.lineCap='round'
+        landscape(ink,scale)
+      }
+      // Sample the illustration once at this size, including on small screens.
+      if (paper.width===width&&paper.height===height) scene=paper
+      else {
+        scene=sheet(width,height)
+        const layer=scene.getContext('2d',{alpha:false,willReadFrequently:true})
+        layer.imageSmoothingQuality='high'
+        layer.drawImage(paper,0,0,width,height)
+      }
+      return scene
+    }
+    function dispose() {
+      if (scene&&scene!==paper) scene.width=scene.height=0
+      if (paper) paper.width=paper.height=0
+      closed=true
+      scene=paper=null
+    }
+    function draw({width=W,height=H,u=0,phase=0,heightPhase=phase,
+        prepare=0,settle=0,mark=false,rig=false}={}) {
+      if (closed) throw new Error('Roof renderer disposed')
+      if (![width,height].every(n=>Number.isSafeInteger(n)&&n>0))
+        throw new RangeError('Expected positive integer canvas dimensions')
+      if (![u,phase,heightPhase,prepare,settle].every(n=>Number.isFinite(n)&&n>=0&&n<=1))
+        throw new RangeError('Expected normalized time and phase')
+      if (canvas.width!==width) canvas.width=width
+      if (canvas.height!==height) canvas.height=height
+      const b=pose(u,phase,heightPhase,prepare,settle)
+      ctx.save()
+      ctx.setTransform(width/W,0,0,height/H,0,0)
+      ctx.globalCompositeOperation='source-over'
+      ctx.globalAlpha=1
+      ctx.lineWidth=1
+      ctx.lineJoin='round'
+      ctx.lineCap='round'
+      if (rig) guide(ctx,b)
+      else {
+        ctx.drawImage(backdrop(width,height),0,0,W,H)
+        powder(ctx,b)
+        courier(ctx,b)
+      }
+      if (mark) {
+        for (const [r,col] of [[4.7,'#fff7d4'],[2.5,'#142636']]) {
+          ctx.beginPath()
+          ctx.arc(b.root.x,b.root.y,6.2,0,2*PI)
+          ctx.lineWidth=r
+          ctx.strokeStyle=col
+          ctx.stroke()
+        }
+      }
+      ctx.restore()
+      return b
+    }
+    return Object.freeze({draw,dispose})
+  }
+  return create
+})()
+
+function createRoof(canvas) {
+  return roofIllustration(canvas)
+}
+
+return {createRoof}})()
+const {jumpClock,poseClock}=(()=>{
+// A clock for poses in normalized time. Read authoritative events from the game.
+const unit = (n) => Number.isFinite(n) && 0 <= n && n <= 1
+const curves = ['linear', 'cubic', 'rational']
+
+// Select a curve through strictly increasing [playback time, source time] anchors.
+// Each smooth segment enters and exits at speed 1, measured in the full time units.
+function poseClock(points, curve = 'linear') {
+  if (!curves.includes(curve) || !Array.isArray(points) || points.length < 2) {
+    throw new RangeError('Choose a curve and at least two timing anchors')
+  }
+  const spans = []
+  let allEqual = true
+  for (let i = 0; i < points.length; ++i) {
+    const point = points[i]
+    if (!Array.isArray(point) || point.length !== 2 || !unit(point[0]) || !unit(point[1])) {
+      throw new RangeError('Timing anchors must be pairs in the unit square')
+    }
+    const [a, b] = point
+    if ((!i && (a !== 0 || b !== 0)) || (i === points.length - 1 && (a !== 1 || b !== 1))) {
+      throw new RangeError('Start at [0, 0] and end at [1, 1]')
+    }
+    if (!i) continue
+    const [x, y] = points[i - 1]
+    const width = a - x,
+      height = b - y
+    if (width <= 0 || height <= 0) throw new RangeError('Both clocks must move forward')
+    const slope = height / width
+    if (!Number.isFinite(slope) || slope === 0) throw new RangeError('Unrepresentable speed')
+    // At the midpoint the cubic reaches (3 * slope - 1) / 2.
+    if (curve === 'cubic' && slope <= 1 / 3 + 4 * Number.EPSILON)
+      throw new RangeError('Cubic would stall or reverse')
+    const middle =
+      curve === 'linear'
+        ? slope
+        : curve === 'cubic'
+          ? (3 * slope - 1) / 2
+          : slope * (2 * (slope / (slope + 1)))
+    if (!(middle > 0 && Number.isFinite(middle))) throw new RangeError('Unrepresentable peak speed')
+    spans.push({ x, y, a, b, width, height, slope, middle })
+    if (a !== b) allEqual = false
+  }
+
+  function locate(u, side) {
+    if (!unit(u)) throw new RangeError('Playback must be in [0, 1]')
+    if (side !== 'left' && side !== 'right') throw new RangeError('Choose left or right')
+    let lo = 0,
+      hi = spans.length - 1
+    while (lo < hi) {
+      const m = Math.floor((lo + hi) / 2)
+      if (spans[m].a < u || (spans[m].a === u && side === 'right')) lo = m + 1
+      else hi = m
+    }
+    return spans[lo]
+  }
+
+  // Gregory and Delbourgo rational quadratic, evaluated as a ratio of
+  // nonnegative terms. See studies/upbeat/line for the derivation and tests.
+  function at(u) {
+    const { x, y, a, b, width, height, slope } = locate(u, 'right')
+    if (allEqual) return u
+    if (u === x) return y
+    if (u === a) return b
+    const t = (u - x) / width
+    const f = t * (1 - t)
+    const k = slope * (1 - 2 * f) + 2 * f
+    const value =
+      curve === 'cubic'
+        ? y + width * t + (height - width) * t * t * (3 - 2 * t)
+        : curve === 'linear'
+          ? y + height * t
+          : y + height * ((slope * t * t + f) / k)
+    return Math.min(b, Math.max(y, value))
+  }
+
+  function speed(u, side = 'right') {
+    const { x, width, slope } = locate(u, side)
+    if (curve === 'linear') return slope
+    const t = (u - x) / width
+    const f = t * (1 - t)
+    if (curve === 'cubic') return 1 + 6 * (slope - 1) * f
+    const k = slope * (1 - 2 * f) + 2 * f
+    const r = slope / k
+    return r * r * (1 - 2 * f + 2 * f * slope)
+  }
+
+  const limits = spans.reduce(
+    ([lo, hi], s) => [Math.min(lo, s.middle), Math.max(hi, s.middle)],
+    curve === 'linear' ? [Infinity, 0] : [1, 1],
+  )
+  return Object.freeze({ at, speed, minSpeed: limits[0], maxSpeed: limits[1] })
+}
+
+// Three examples for an evenly divided flight. Use poseClock directly for other source marks.
+// Divide the two desired durations by their sum before rounding just the apex.
+function jumpClock(ticks, take = 'N', curve = 'linear') {
+  if (
+    !Number.isSafeInteger(ticks) ||
+    ticks < 2 ||
+    ticks > 1000000 ||
+    ticks % 2 ||
+    !['N', 'U', 'D'].includes(take)
+  ) {
+    throw new RangeError('Choose an even flight of 2 to 1000000 ticks and take N, U or D')
+  }
+  const apex = take === 'N' ? ticks / 2 : Math.round((ticks * (take === 'U' ? 84 : 119)) / 203)
+  const clock = poseClock(
+    [
+      [0, 0],
+      [apex / ticks, 0.5],
+      [1, 1],
+    ],
+    curve,
+  )
+  return Object.freeze({ ticks, apex, ...clock })
+}
+
+return {jumpClock,poseClock}})()
+// All durations use the simulation tick, even when advancing at a fraction of normal playback speed.
+const before = 12,
+  after = 12
+const takeNames = { N: 'original', U: 'up', D: 'down' }
+const rates = [1, 0.5, 0.25]
+const spans = [36, 60, 90]
+const clamp = (x, a, b) => Math.max(a, Math.min(x, b))
+
+function instant(clock, tick, body = false) {
+  const u = clamp(tick / clock.ticks, 0, 1)
+  const phase = clock.at(u)
+  return {
+    u,
+    phase,
+    heightPhase: body ? phase : u,
+    prepare: clamp(-tick / before, 0, 1),
+    settle: clamp((tick - clock.ticks) / after, 0, 1),
+  }
+}
+
+function probe(clock, tick, y, body) {
+  const { u, heightPhase } = instant(clock, tick, body)
+  const height = (t) => 584 * t * (1 - t)
+  const rule = height(u),
+    drawing = height(heightPhase)
+  return {
+    x: 260 + 440 * u,
+    y: 397 - y,
+    rule,
+    drawing,
+    clears: rule >= y - 1e-9,
+    shown: drawing >= y - 1e-9,
+  }
+}
+
+// A value that is half a tick between two samples belongs to the later sample.
+function tickAt(x, n) {
+  return clamp(Math.floor((n * (x - 260)) / 440 + 0.5), 1, n - 1)
+}
+
+function shuffled(random = Math.random) {
+  const order = ['N', 'U', 'D']
+  for (let i = order.length - 1; i > 0; --i) {
+    const j = Math.floor(random() * (i + 1))
+    const temp = order[i]
+    order[i] = order[j]
+    order[j] = temp
+  }
+  return order
+}
+
+function playhead(start, elapsed, ratio, n) {
+  return Math.min(n + after, start + Math.floor(Math.max(0, elapsed) * 0.06 * ratio + 1e-8))
+}
+
+function routeOf(s) {
+  if (s.mode === 'blind') return '#' + s.locale + '/blind'
+  return (
+    '#' +
+    [
+      s.locale,
+      s.mode,
+      s.take,
+      s.curve,
+      s.body ? 'body' : 'pose',
+      s.n,
+      s.tick,
+      s.rate,
+      Number(s.rig),
+      s.gate,
+      s.height,
+    ].join('/')
+  )
+}
+
+function routeFrom(hash, languages) {
+  const fields = hash.slice(1, 193).split('/')
+  const one = (v, choices, fallback) => (choices.includes(v) ? v : fallback)
+  const num = (s, min, max, fallback) =>
+    Number.isInteger(+s) && s !== '' && +s >= min && +s <= max ? +s : fallback
+  const [l, m, d, c, a, n, t, r, g, k, y] = fields
+  const mode = one(m, ['jump', 'line', 'blind'], 'jump')
+  const locale = one(l, languages, 'en')
+  const length = one(+n, spans, 60)
+  const gate = num(k, 1, length - 1, Math.round(length / 4))
+  const blind = mode === 'blind'
+  return {
+    mode,
+    locale,
+    take: blind ? 'N' : one(d, ['N', 'U', 'D'], mode === 'line' ? 'U' : 'N'),
+    curve: blind ? 'cubic' : one(c, ['linear', 'cubic', 'rational'], 'cubic'),
+    body: blind ? false : one(a, ['body', 'pose'], mode === 'line' ? 'body' : 'pose') === 'body',
+    n: blind ? 60 : length,
+    tick: blind
+      ? -before
+      : num(t, -before, length + after, mode === 'line' ? gate : Math.floor(length * 0.48)),
+    rate: blind ? 1 : one(+r, rates, 1),
+    rig: !blind && g === '1',
+    gate: blind ? 15 : gate,
+    height: blind ? 116 : num(y, 1, 146, 116),
+  }
+}
+
+/** Three ways to inspect a jump. Replay choices live only in this tab. */
+const languages = {"en":{"name":"English","title":"Snow Post","description":"Jump between snowy roofs. Change the timing of a pose, check a crossing or watch three edits without labels.","language":"Language","section":"View","jump":"Jump","line":"Clearance","blind":"Blind test","scene":"A courier in a gold coat jumps across a snow-covered village.","settings":"Jump settings","take":"Timing","reset":"Reset","original":"Original","up":"Quicker rise","down":"Quicker fall","curve":"Speed curve","linear":"Linear","cubic":"Cubic","rational":"Rational","apply":"Retime","pose":"Pose only","body":"Whole body","flight":"Air time","rig":"Show the rig","vertex":"Peak pose","fast":"Top speed","atTick":"Tick {i}","still":"The pose and the path share one clock. Change the timing to pull them apart.","fixed":"The legs and arms change pace. The marker follows the game's arc.","loose":"The picture moves ahead or behind the game's arc. Try Clearance.","go":"Jump","start":"Play","stop":"Pause","keep":"Continue","again":"Replay","back":"Back to the start","prev":"One tick back","next":"One tick forward","frame":"Jump timeline","rate":"Playback speed","frameValue":"Tick {i} of {n}","waiting":"Before takeoff","air":"In flight","home":"On the roof","done":"Landed","jumpHere":"Play or pause the jump","mark":"Test line","seek":"Go to line","gate":"Crossing tick","height":"Line height","first":"On the rise","second":"On the fall","lineNote":"Tap in the picture to move the line. The two examples restore a one-second jump.","game":"Game","drawing":"Drawing","clears":"Clears","misses":"Misses","match":"Same result at tick {i}.","mismatch":"Different results at tick {i}.","ringTip":"The blue diamond follows the game's rule. The orange ring follows the drawing. The center must reach the line or go higher. The boots are free to move.","lineAction":"Move the test line","blindTitle":"Three deliveries","blindTip":"Watch each jump to the end. The same courier takes the same route. Only the poses change pace.","listen":"Play a take","watch":"Watch","watched":"Watched","which":"Which looks most natural?","equal":"No favorite","last":"Watch all three to choose. {n} of 3 complete.","picked":"You chose {a}.","tied":"You had no favorite.","mix":"Shuffle again","guide":"How it works","keys":"Controls","keyTip":"Press Space to play or pause. Use the arrow keys to step. Escape pauses. The timeline includes 12 ticks before takeoff and 12 after landing.","trade":"Trading time","explain":"The two edits move the peak pose earlier or later. Both keep the landing tick. Smooth curves reach normal speed at the joins, so they need to change speed more in between.","blindInfo":"Blind test uses a cubic curve and changes the pose only. The order and your choice stay in this tab. Its link opens a fresh shuffle.","try":"Why keep the original?","studyTip":"In published ratings of moving dots shaped like people, the quicker rise beat the quicker fall. Both scored below unchanged motion. This courier has different poses and a fixed landing.","ratings":"Read the jump study","copy":"Copy link","copied":"Copied","manual":"Select and copy","research":"See the math","secondUnit":"{s} s","trial":"Take {a}","together":"Same height","apart":"Gap of {x} px","position":"The marker is {x} px above the roof.","before":"At the start","waitingFor":"Press play to watch {a}.","tap":"At the line"},"ko":{"name":"한국어","title":"설원 우편국","description":"눈 덮인 지붕 사이를 뛰어보세요. 자세의 타이밍을 바꾸고 판정을 확인하거나, 이름을 가린 세 점프를 비교할 수 있습니다.","language":"언어","section":"실험 선택","jump":"점프","line":"판정 비교","blind":"가리고 보기","scene":"노란 외투를 입은 배달부가 눈 덮인 마을에서 지붕 사이를 뛰어넘습니다.","settings":"점프 설정","take":"동작 타이밍","reset":"초기화","original":"원본","up":"빠른 상승","down":"빠른 하강","curve":"속도 곡선","linear":"직선","cubic":"3차 곡선","rational":"유리 2차 곡선","apply":"바꿀 범위","pose":"자세만","body":"몸 전체","flight":"체공 시간","rig":"관절 보기","vertex":"정점 자세","fast":"최고 배속","atTick":"{i}틱","still":"지금은 자세와 이동 경로의 시간이 같습니다. 빠른 상승이나 하강을 골라 보세요.","fixed":"팔다리의 속도가 달라져도 기준점은 게임의 원래 궤적을 따라갑니다.","loose":"화면 속 몸이 원래 궤적보다 앞서거나 뒤처집니다. 판정 비교에서 확인해 보세요.","go":"점프","start":"재생","stop":"일시 정지","keep":"이어 보기","again":"다시 보기","back":"처음으로","prev":"이전 틱","next":"다음 틱","frame":"점프 시간","rate":"재생 속도","frameValue":"전체 {n}틱 중 {i}틱","waiting":"도약 전","air":"공중","home":"지붕 위","done":"착지","jumpHere":"점프 재생 또는 일시 정지","mark":"기준선","seek":"해당 순간 보기","gate":"통과 시점","height":"기준선 높이","first":"올라갈 때","second":"내려올 때","lineNote":"그림에서 원하는 곳을 누르면 기준선이 움직입니다. 두 예시를 누르면 체공 시간이 1초로 돌아갑니다.","game":"게임","drawing":"그림","clears":"통과","misses":"미달","match":"{i}틱에서 결과가 같습니다.","mismatch":"{i}틱에서 결과가 다릅니다.","ringTip":"파란 마름모는 게임의 판정 위치, 주황색 고리는 그림의 기준점입니다. 중심이 선에 닿거나 그보다 높으면 통과합니다. 발 위치는 달라도 됩니다.","lineAction":"기준선 이동","blindTitle":"세 번의 배달","blindTip":"세 점프를 끝까지 보세요. 배달부와 경로는 같고, 자세가 바뀌는 속도만 다릅니다.","listen":"비교할 점프 재생","watch":"보기","watched":"시청 완료","which":"어느 쪽이 가장 자연스러운가요?","equal":"선호 없음","last":"세 점프를 모두 보면 고를 수 있어요. 현재 {n}개를 봤습니다.","picked":"{a}를 골랐습니다.","tied":"따로 선호하는 점프가 없었습니다.","mix":"다시 섞기","guide":"사용법과 연구","keys":"조작","keyTip":"스페이스바로 재생하거나 멈추고 방향키로 한 틱씩 이동하세요. Esc를 누르면 멈춥니다. 도약 전과 착지 후에는 각각 12틱이 있습니다.","trade":"상승과 하강에 쓰는 시간","explain":"두 편집본은 정점 자세를 앞당기거나 늦춰도 같은 순간에 착지합니다. 매끄러운 곡선은 구간이 만나는 곳에서 원래 속도로 돌아오기 때문에 중간에 더 큰 속도 변화가 생깁니다.","blindInfo":"가리고 보기에서는 3차 곡선으로 자세만 바꿉니다. 순서와 선택은 이 탭에만 남고, 링크를 열면 새로 섞습니다.","try":"원본은 왜 남겨 둘까요?","studyTip":"사람 모양으로 움직이는 점을 평가한 연구에서 빠른 상승이 빠른 하강보다 높은 점수를 받았지만, 둘 다 원본보다 낮았습니다. 이 배달부는 자세가 다르고 착지 시점이 고정돼 있습니다.","ratings":"점프 평가 연구","copy":"링크 복사","copied":"복사했습니다","manual":"선택해서 복사하세요","research":"수식과 실험","secondUnit":"{s}초","trial":"점프 {a}","together":"같은 높이","apart":"높이 차이 {x}px","position":"기준점은 지붕보다 {x}px 높습니다.","before":"시작 위치","waitingFor":"재생을 누르면 {a}가 시작됩니다.","tap":"기준선 위치"},"ja":{"name":"日本語","title":"雪の郵便局","description":"雪の屋根を跳び越えます。ポーズのタイミングを変えたり、判定を調べたり、名前を隠した3本のジャンプを比べたりできます。","language":"言語","section":"表示モード","jump":"ジャンプ","line":"判定を比べる","blind":"名前を隠す","scene":"黄色い上着の配達員が雪の村で屋根から屋根へ跳び移ります。","settings":"ジャンプの設定","take":"タイミング","reset":"初期化","original":"元の動き","up":"速い上昇","down":"速い下降","curve":"速度曲線","linear":"直線","cubic":"3次曲線","rational":"有理2次曲線","apply":"変更する範囲","pose":"ポーズのみ","body":"体全体","flight":"滞空時間","rig":"骨格を表示","vertex":"頂点のポーズ","fast":"最高倍率","atTick":"{i}ティック目","still":"ポーズと移動の時間は同じです。上昇か下降を速めてみましょう。","fixed":"手足の動きが変わっても、基準点はゲーム本来の軌道をたどります。","loose":"絵の位置がゲームの軌道より先に進んだり遅れたりします。判定を比べてみましょう。","go":"跳ぶ","start":"再生","stop":"一時停止","keep":"再開","again":"もう一度","back":"最初に戻る","prev":"1ティック戻る","next":"1ティック進む","frame":"ジャンプの時間軸","rate":"再生速度","frameValue":"{i}ティック目、滞空時間は{n}ティック","waiting":"踏み切り前","air":"空中","home":"屋根の上","done":"着地","jumpHere":"ジャンプを再生または一時停止","mark":"判定線","seek":"線まで移動","gate":"判定の時刻","height":"線の高さ","first":"上昇中","second":"下降中","lineNote":"画面をタップすると線が移動します。2つの例では滞空時間が1秒に戻ります。","game":"ゲーム","drawing":"絵","clears":"通過","misses":"届かない","match":"{i}ティック目の結果は同じです。","mismatch":"{i}ティック目の結果が違います。","ringTip":"青いひし形はゲームの判定位置、オレンジの輪は絵の基準点です。中心が線と同じ高さか、それより上なら通過です。足の位置は判定に使いません。","lineAction":"判定線を移動","blindTitle":"3つの配達","blindTip":"3本とも最後まで再生してください。同じ配達員が同じ軌道をたどり、ポーズの速さだけが変わります。","listen":"ジャンプを再生","watch":"見る","watched":"再生済み","which":"どれが一番自然に見えますか？","equal":"好みなし","last":"3本とも見ると選べます。再生済みは{n}本です。","picked":"{a}を選びました。","tied":"特に好みはありません。","mix":"もう一度混ぜる","guide":"使い方と研究","keys":"操作方法","keyTip":"スペースで再生と一時停止、矢印キーでコマ送りができます。Escで停止します。踏み切り前と着地後に各12ティックあります。","trade":"上昇と下降の時間配分","explain":"どちらの編集でも頂点のポーズを早めたり遅らせたりしても同じ時刻に着地します。滑らかな曲線では区間の境目で等速に戻るため、途中の速度変化が大きくなります。","blindInfo":"名前を隠すモードでは3次曲線でポーズだけを変えます。順番と回答はこのタブ内だけで使い、リンクを開くと新しい順番になります。","try":"元の動きを残す理由","studyTip":"人の形に動く光点を評価した研究では、速い上昇が速い下降を上回りました。両方とも元の動きより低い評価でした。この配達員はポーズが異なり、着地の時刻も固定されています。","ratings":"ジャンプの評価研究","copy":"リンクをコピー","copied":"コピーしました","manual":"選択してコピー","research":"数式と実験","secondUnit":"{s}秒","trial":"ジャンプ{a}","together":"同じ高さ","apart":"高さの差は{x}px","position":"基準点は屋根から{x}pxの高さにあります。","before":"開始位置","waitingFor":"再生すると{a}が始まります。","tap":"判定線の位置"},"zh-Hans":{"name":"简体中文","title":"雪地邮局","description":"跳过积雪的屋顶。改变姿势的节奏、检查过线判定，或隐藏名称观看三种跳跃。","language":"语言","section":"查看方式","jump":"跳跃","line":"过线判定","blind":"盲测","scene":"一名穿黄色外套的邮递员在雪村的屋顶之间跳跃。","settings":"跳跃设置","take":"动作节奏","reset":"重置","original":"原版","up":"上升更快","down":"下落更快","curve":"速度曲线","linear":"线性","cubic":"三次曲线","rational":"有理二次曲线","apply":"调整范围","pose":"仅姿势","body":"整个身体","flight":"腾空时间","rig":"显示骨架","vertex":"顶点姿势","fast":"最高倍速","atTick":"第 {i} 步","still":"姿势与轨迹使用同一时钟。试试加快上升或下落。","fixed":"四肢改变了节奏，标记仍沿游戏原有的轨迹移动。","loose":"画面会领先或落后于游戏的轨迹。切换到过线判定查看。","go":"跳跃","start":"播放","stop":"暂停","keep":"继续","again":"重播","back":"回到起点","prev":"退一步","next":"进一步","frame":"跳跃时间轴","rate":"播放速度","frameValue":"第 {i} 步，腾空共 {n} 步","waiting":"起跳前","air":"空中","home":"屋顶上","done":"已落地","jumpHere":"播放或暂停跳跃","mark":"判定线","seek":"定位到线","gate":"判定时刻","height":"线的高度","first":"上升时","second":"下落时","lineNote":"点击画面移动判定线。两个示例都会将腾空时间恢复为一秒。","game":"游戏","drawing":"画面","clears":"通过","misses":"未通过","match":"第 {i} 步的结果一致。","mismatch":"第 {i} 步的结果不同。","ringTip":"蓝色菱形代表游戏判定点，橙色圆环代表画面标记。中心达到或超过线的高度就算通过。脚的位置不参与判定。","lineAction":"移动判定线","blindTitle":"三次投递","blindTip":"请完整观看三次跳跃。邮递员和路线不变，只有姿势变化的节奏不同。","listen":"播放片段","watch":"观看","watched":"已看完","which":"哪一次看起来最自然？","equal":"没有偏好","last":"三次都看完后即可选择。目前已看完 {n} 次。","picked":"你选择了 {a}。","tied":"你没有特别偏好。","mix":"重新打乱","guide":"使用与研究","keys":"操作","keyTip":"按空格播放或暂停，用方向键逐步查看。按 Esc 暂停。起跳前和落地后各有 12 步。","trade":"分配上升和下落时间","explain":"两个版本分别提前或推迟顶点姿势，落地时间不变。平滑曲线在分段接点回到原速，因此中途的速度变化更大。","blindInfo":"盲测使用三次曲线，只改变姿势。顺序和选择仅保留在此标签页，打开链接会重新打乱。","try":"为什么保留原版？","studyTip":"在一项对人体运动光点的评分研究中，上升更快的版本优于下落更快的版本。两者的评分都低于原版。这里的邮递员有不同的姿势和固定的落地时刻。","ratings":"跳跃评分研究","copy":"复制链接","copied":"已复制","manual":"选中并复制","research":"公式与实验","secondUnit":"{s} 秒","trial":"片段 {a}","together":"高度相同","apart":"高度差 {x} 像素","position":"标记在屋顶上方 {x} 像素处。","before":"起点","waitingFor":"按播放观看 {a}。","tap":"判定线处"},"zh-Hant":{"name":"繁體中文","title":"雪地郵局","description":"跳過積雪的屋頂。調整姿勢的節奏、查看過線判定，或隱藏名稱觀看三種跳躍。","language":"語言","section":"檢視模式","jump":"跳躍","line":"過線判定","blind":"盲測","scene":"穿著黃色外套的郵差在雪村的屋頂之間跳躍。","settings":"跳躍設定","take":"動作節奏","reset":"重設","original":"原版","up":"上升加快","down":"落下加快","curve":"速度曲線","linear":"線性","cubic":"三次曲線","rational":"有理二次曲線","apply":"調整範圍","pose":"只有姿勢","body":"整個身體","flight":"滯空時間","rig":"顯示骨架","vertex":"頂點姿勢","fast":"最高倍速","atTick":"第 {i} 步","still":"姿勢和軌跡的時間一致。試著加快上升或落下的速度。","fixed":"四肢改變了節奏，標記仍沿著遊戲原有的軌跡移動。","loose":"畫面會領先或落後於遊戲的軌跡。切換到過線判定查看。","go":"跳躍","start":"播放","stop":"暫停","keep":"繼續","again":"重播","back":"回到起點","prev":"往前一步","next":"往後一步","frame":"跳躍時間軸","rate":"播放速度","frameValue":"第 {i} 步，滯空共 {n} 步","waiting":"起跳前","air":"空中","home":"屋頂上","done":"已落地","jumpHere":"播放或暫停跳躍","mark":"判定線","seek":"移至判定線","gate":"判定時刻","height":"線的高度","first":"上升時","second":"落下時","lineNote":"點選畫面移動判定線。兩個範例都會將滯空時間還原為一秒。","game":"遊戲","drawing":"畫面","clears":"通過","misses":"未通過","match":"第 {i} 步的結果一致。","mismatch":"第 {i} 步的結果不同。","ringTip":"藍色菱形代表遊戲判定點，橘色圓環代表畫面標記。中心達到或超過線的高度就算通過。腳的位置不影響判定。","lineAction":"移動判定線","blindTitle":"三次投遞","blindTip":"請完整觀看三次跳躍。郵差與路線相同，只有姿勢變化的節奏不同。","listen":"播放片段","watch":"觀看","watched":"已看完","which":"哪一次看起來最自然？","equal":"沒有偏好","last":"三次都看完後即可選擇。目前已看完 {n} 次。","picked":"你選了 {a}。","tied":"你沒有特別偏好。","mix":"重新洗牌","guide":"使用說明與研究","keys":"操作","keyTip":"按空白鍵播放或暫停，用方向鍵逐步查看。按 Esc 暫停。起跳前和落地後各有 12 步。","trade":"分配上升和落下的時間","explain":"兩個版本分別提早或延後頂點姿勢，落地時間不變。平滑曲線在分段接點回到原速，因此中途的速度變化更大。","blindInfo":"盲測使用三次曲線，只改變姿勢。順序與選擇只留在這個分頁，開啟連結會重新洗牌。","try":"為什麼保留原版？","studyTip":"在一項對人體動作光點的評分研究中，上升較快的版本優於落下較快的版本。兩者的分數都低於原版。這裡的郵差有不同的姿勢，落地時間也固定。","ratings":"跳躍評分研究","copy":"複製連結","copied":"已複製","manual":"選取並複製","research":"公式與實驗","secondUnit":"{s} 秒","trial":"片段 {a}","together":"高度相同","apart":"高度差 {x} 像素","position":"標記在屋頂上方 {x} 像素處。","before":"起點","waitingFor":"按播放觀看 {a}。","tap":"判定線處"},"fr":{"name":"Français","title":"Poste des neiges","description":"Sautez entre les toits enneigés. Réglez la cadence du geste, vérifiez le passage ou comparez trois sauts à l’aveugle.","language":"Langue","section":"Mode","jump":"Saut","line":"Franchissement","blind":"À l’aveugle","scene":"Un facteur en veste jaune saute d’un toit à l’autre dans un village enneigé.","settings":"Réglages du saut","take":"Rythme","reset":"Réinitialiser","original":"Original","up":"Montée rapide","down":"Chute rapide","curve":"Vitesse","linear":"Linéaire","cubic":"Cubique","rational":"Rationnelle","apply":"Modifier","pose":"La pose","body":"Tout le corps","flight":"Temps en l’air","rig":"Voir le squelette","vertex":"Pose au sommet","fast":"Vitesse max.","atTick":"Pas {i}","still":"La pose et le déplacement suivent la même horloge. Accélérez la montée ou la chute.","fixed":"Les bras et les jambes changent de rythme. Le repère suit la trajectoire du jeu.","loose":"Le dessin prend de l’avance ou du retard. Vérifiez le franchissement.","go":"Sauter","start":"Lire","stop":"Pause","keep":"Reprendre","again":"Rejouer","back":"Retour au début","prev":"Reculer d’un pas","next":"Avancer d’un pas","frame":"Chronologie du saut","rate":"Vitesse de lecture","frameValue":"Pas {i} sur {n}","waiting":"Avant l’envol","air":"En l’air","home":"Sur le toit","done":"Réception","jumpHere":"Lancer le saut ou mettre en pause","mark":"Ligne de test","seek":"Aller à la ligne","gate":"Pas du test","height":"Hauteur","first":"À la montée","second":"À la descente","lineNote":"Touchez l’image pour déplacer la ligne. Les deux exemples rétablissent un saut d’une seconde.","game":"Jeu","drawing":"Dessin","clears":"Franchi","misses":"Trop bas","match":"Même résultat au pas {i}.","mismatch":"Résultats différents au pas {i}.","ringTip":"Le losange bleu suit la règle du jeu et le cercle orange suit le dessin. Le centre doit atteindre ou dépasser la ligne. Les pieds peuvent bouger librement.","lineAction":"Déplacer la ligne","blindTitle":"Trois livraisons","blindTip":"Regardez chaque saut jusqu’au bout. Le facteur et le trajet restent les mêmes. Seul le rythme des poses varie.","listen":"Lire une version","watch":"Voir","watched":"Vu","which":"Quel saut paraît le plus naturel ?","equal":"Sans préférence","last":"Regardez les trois sauts pour choisir. Vous en avez vu {n} sur 3.","picked":"Vous avez choisi {a}.","tied":"Vous n’avez pas de préférence.","mix":"Mélanger","guide":"Mode d’emploi","keys":"Commandes","keyTip":"Espace lance la lecture ou la suspend. Les flèches avancent ou reculent d’un pas. Échap met en pause. Le saut est précédé et suivi de 12 pas.","trade":"Répartir le temps","explain":"Les deux montages avancent ou retardent la pose au sommet sans changer la réception. Les courbes lisses retrouvent la vitesse normale aux raccords, ce qui accentue les variations entre eux.","blindInfo":"À l’aveugle, seule la pose change avec une courbe cubique. L’ordre et votre choix restent dans cet onglet. Le lien ouvre un nouveau tirage.","try":"Pourquoi garder l’original ?","studyTip":"Dans une étude sur des points lumineux en mouvement figurant une personne, une montée rapide a obtenu une meilleure note qu’une chute rapide. Les deux restaient derrière l’original. Ici, les poses diffèrent et le moment de la réception est fixe.","ratings":"Lire l’étude sur les sauts","copy":"Copier le lien","copied":"Lien copié","manual":"Sélectionnez et copiez","research":"Calculs et essais","secondUnit":"{s} s","trial":"Version {a}","together":"Même hauteur","apart":"Écart de {x} px","position":"Le repère est à {x} px au-dessus du toit.","before":"Au départ","waitingFor":"Lancez la lecture pour voir {a}.","tap":"Sur la ligne"},"de":{"name":"Deutsch","title":"Schneepost","description":"Springe über verschneite Dächer. Ändere das Timing der Pose, prüfe die Höhe oder vergleiche drei Sprünge ohne Beschriftung.","language":"Sprache","section":"Ansicht","jump":"Sprung","line":"Höhenprüfung","blind":"Blindtest","scene":"Ein Bote in gelber Jacke springt in einem verschneiten Dorf von Dach zu Dach.","settings":"Sprungeinstellungen","take":"Timing","reset":"Zurücksetzen","original":"Original","up":"Schneller hoch","down":"Schneller runter","curve":"Verlauf","linear":"Linear","cubic":"Kubisch","rational":"Rational","apply":"Timing ändern","pose":"Nur Pose","body":"Ganzer Körper","flight":"Flugdauer","rig":"Skelett zeigen","vertex":"Pose am Gipfel","fast":"Höchsttempo","atTick":"Schritt {i}","still":"Pose und Flugbahn sind synchron. Beschleunige den Aufstieg oder den Fall.","fixed":"Arme und Beine ändern ihr Tempo. Die Markierung bleibt auf der Flugbahn des Spiels.","loose":"Die Zeichnung eilt der Flugbahn voraus oder bleibt zurück. Probiere die Höhenprüfung.","go":"Springen","start":"Start","stop":"Pause","keep":"Weiter","again":"Nochmal","back":"Zum Anfang","prev":"Einen Schritt zurück","next":"Einen Schritt vor","frame":"Zeitachse des Sprungs","rate":"Abspieltempo","frameValue":"Schritt {i} von {n}","waiting":"Vor dem Absprung","air":"In der Luft","home":"Auf dem Dach","done":"Gelandet","jumpHere":"Sprung starten oder anhalten","mark":"Prüflinie","seek":"Zur Linie","gate":"Prüfschritt","height":"Linienhöhe","first":"Aufwärts","second":"Abwärts","lineNote":"Tippe ins Bild, um die Linie zu verschieben. Beide Beispiele setzen die Flugzeit auf eine Sekunde.","game":"Spiel","drawing":"Bild","clears":"Geschafft","misses":"Zu tief","match":"Gleiches Ergebnis bei Schritt {i}.","mismatch":"Unterschiedliche Ergebnisse bei Schritt {i}.","ringTip":"Die blaue Raute folgt der Spielregel, der orange Ring der Zeichnung. Der Mittelpunkt muss die Linie erreichen oder höher liegen. Die Füße dürfen sich frei bewegen.","lineAction":"Prüflinie verschieben","blindTitle":"Drei Lieferungen","blindTip":"Sieh dir jeden Sprung bis zum Ende an. Bote und Flugbahn bleiben gleich. Nur das Tempo der Posen wechselt.","listen":"Variante abspielen","watch":"Ansehen","watched":"Gesehen","which":"Was wirkt am natürlichsten?","equal":"Keine Vorliebe","last":"Sieh dir vor der Wahl alle Sprünge an. {n} von 3 gesehen.","picked":"Du hast {a} gewählt.","tied":"Du hast keinen Favoriten.","mix":"Neu mischen","guide":"So funktioniert es","keys":"Steuerung","keyTip":"Die Leertaste startet und pausiert. Mit den Pfeiltasten geht es schrittweise vor und zurück. Esc pausiert. Vor dem Absprung und nach der Landung liegen je 12 Schritte.","trade":"Zeit aufteilen","explain":"Beide Varianten verlagern die Gipfelpose und landen zur gleichen Zeit. Glatte Kurven erreichen an den Übergängen das ursprüngliche Tempo. Dazwischen schwankt es stärker.","blindInfo":"Der Blindtest ändert nur die Pose mit einer kubischen Kurve. Reihenfolge und Wahl bleiben in diesem Tab. Der Link mischt die Varianten neu.","try":"Warum das Original behalten?","studyTip":"In einer Studie über Lichtpunkte, die einen Menschen in Bewegung darstellen, schnitt der schnellere Aufstieg besser ab als der schnellere Fall. Beide lagen hinter dem Original. Unser Bote hat andere Posen und einen festen Landezeitpunkt.","ratings":"Zur Studie über Sprünge","copy":"Link kopieren","copied":"Kopiert","manual":"Markieren und kopieren","research":"Formeln und Tests","secondUnit":"{s} s","trial":"Variante {a}","together":"Gleiche Höhe","apart":"Abstand von {x} px","position":"Die Markierung liegt {x} px über dem Dach.","before":"Am Start","waitingFor":"Starte die Wiedergabe für {a}.","tap":"An der Linie"},"es":{"name":"Español","title":"Correo de nieve","description":"Salta entre tejados nevados. Cambia el ritmo de las poses, comprueba la altura o compara tres saltos a ciegas.","language":"Idioma","section":"Vista","jump":"Salto","line":"Altura","blind":"A ciegas","scene":"Un cartero con chaqueta amarilla salta de un tejado a otro en un pueblo nevado.","settings":"Ajustes del salto","take":"Ritmo","reset":"Restablecer","original":"Original","up":"Subida rápida","down":"Caída rápida","curve":"Curva","linear":"Lineal","cubic":"Cúbica","rational":"Racional","apply":"Cambiar el ritmo","pose":"Solo la pose","body":"Todo el cuerpo","flight":"Tiempo de vuelo","rig":"Ver esqueleto","vertex":"Pose más alta","fast":"Velocidad máx.","atTick":"Paso {i}","still":"La pose y la trayectoria van al mismo ritmo. Acelera la subida o la caída.","fixed":"Los brazos y las piernas cambian de ritmo. La marca sigue la trayectoria del juego.","loose":"El dibujo se adelanta o se retrasa respecto a la trayectoria del juego. Prueba la vista de altura.","go":"Saltar","start":"Iniciar","stop":"Pausa","keep":"Seguir","again":"Repetir","back":"Volver al inicio","prev":"Retroceder un paso","next":"Avanzar un paso","frame":"Cronología del salto","rate":"Velocidad de reproducción","frameValue":"Paso {i} de {n}","waiting":"Antes del despegue","air":"En el aire","home":"En el tejado","done":"Aterrizaje","jumpHere":"Reproducir o pausar el salto","mark":"Línea de prueba","seek":"Ir a la línea","gate":"Paso de cruce","height":"Altura de la línea","first":"Al subir","second":"Al caer","lineNote":"Toca la imagen para mover la línea. Los dos ejemplos restablecen el vuelo de un segundo.","game":"Juego","drawing":"Dibujo","clears":"Pasa","misses":"No pasa","match":"Mismo resultado en el paso {i}.","mismatch":"Resultados distintos en el paso {i}.","ringTip":"El rombo azul sigue la regla del juego y el aro naranja sigue el dibujo. El centro debe alcanzar o superar la línea. Los pies pueden moverse libremente.","lineAction":"Mover la línea de prueba","blindTitle":"Tres entregas","blindTip":"Mira los tres saltos hasta el final. El cartero y la trayectoria son los mismos. Solo cambia el ritmo de las poses.","listen":"Reproducir una versión","watch":"Ver","watched":"Visto","which":"¿Cuál parece más natural?","equal":"Sin preferencia","last":"Mira los tres saltos para elegir. Has visto {n} de 3.","picked":"Has elegido {a}.","tied":"No tienes preferencia.","mix":"Volver a mezclar","guide":"Cómo funciona","keys":"Controles","keyTip":"Usa la barra espaciadora para reproducir o pausar y las flechas para avanzar o retroceder un paso. Esc pone en pausa. Hay 12 pasos antes del despegue y otros 12 tras el aterrizaje.","trade":"Repartir el tiempo","explain":"Las dos ediciones adelantan o retrasan la pose más alta sin cambiar el instante de aterrizaje. Las curvas suaves vuelven a la velocidad normal en las uniones, así que varían más entre ellas.","blindInfo":"La prueba a ciegas usa una curva cúbica y solo cambia la pose. El orden y tu elección se quedan en esta pestaña. El enlace vuelve a mezclar los saltos.","try":"¿Por qué conservar el original?","studyTip":"En un estudio con puntos luminosos que representaban una figura humana en movimiento, la subida rápida superó a la caída rápida. Ambas quedaron por debajo del original. Este cartero usa otras poses y aterriza en un instante fijo.","ratings":"Leer el estudio del salto","copy":"Copiar enlace","copied":"Copiado","manual":"Selecciona y copia","research":"Cálculos y pruebas","secondUnit":"{s} s","trial":"Versión {a}","together":"Misma altura","apart":"Diferencia de {x} px","position":"La marca está a {x} px sobre el tejado.","before":"Al inicio","waitingFor":"Inicia la reproducción para ver {a}.","tap":"En la línea"},"pt-BR":{"name":"Português (Brasil)","title":"Correio da neve","description":"Salte entre telhados nevados. Ajuste o ritmo da pose, confira a altura ou compare três saltos sem ver os nomes.","language":"Idioma","section":"Visualização","jump":"Salto","line":"Altura","blind":"Teste às cegas","scene":"Um carteiro de casaco amarelo salta entre os telhados de uma vila coberta de neve.","settings":"Ajustes do salto","take":"Ritmo","reset":"Restaurar","original":"Original","up":"Subida rápida","down":"Queda rápida","curve":"Curva","linear":"Linear","cubic":"Cúbica","rational":"Racional","apply":"Ajustar o ritmo","pose":"Só a pose","body":"Corpo todo","flight":"Tempo no ar","rig":"Ver esqueleto","vertex":"Pose no topo","fast":"Maior velocidade","atTick":"Passo {i}","still":"A pose e a trajetória seguem o mesmo relógio. Experimente acelerar a subida ou a queda.","fixed":"Os braços e as pernas mudam de ritmo. A marca segue a trajetória do jogo.","loose":"O desenho se adianta ou se atrasa em relação à trajetória do jogo. Confira a altura.","go":"Saltar","start":"Iniciar","stop":"Pausar","keep":"Continuar","again":"Repetir","back":"Voltar ao início","prev":"Voltar um passo","next":"Avançar um passo","frame":"Linha do tempo do salto","rate":"Velocidade de reprodução","frameValue":"Passo {i} de {n}","waiting":"Antes do salto","air":"No ar","home":"No telhado","done":"Pouso","jumpHere":"Iniciar ou pausar o salto","mark":"Linha de teste","seek":"Ir para a linha","gate":"Passo do teste","height":"Altura da linha","first":"Na subida","second":"Na queda","lineNote":"Toque na imagem para mover a linha. Os dois exemplos restauram o salto de um segundo.","game":"Jogo","drawing":"Desenho","clears":"Passa","misses":"Não passa","match":"Mesmo resultado no passo {i}.","mismatch":"Resultados diferentes no passo {i}.","ringTip":"O losango azul segue a regra do jogo e o aro laranja acompanha o desenho. O centro precisa alcançar ou ultrapassar a linha. Os pés podem se mover livremente.","lineAction":"Mover a linha de teste","blindTitle":"Três entregas","blindTip":"Veja cada salto até o fim. O carteiro e a trajetória são os mesmos. Só muda o ritmo das poses.","listen":"Reproduzir uma versão","watch":"Assistir","watched":"Visto","which":"Qual parece mais natural?","equal":"Sem preferência","last":"Veja os três saltos para escolher. Você viu {n} de 3.","picked":"Você escolheu {a}.","tied":"Você não indicou preferência.","mix":"Embaralhar","guide":"Como funciona","keys":"Controles","keyTip":"Use a barra de espaço para iniciar ou pausar e as setas para andar um passo por vez. Esc pausa. Há 12 passos antes do salto e mais 12 depois do pouso.","trade":"Dividir o tempo","explain":"As duas edições antecipam ou atrasam a pose mais alta sem mudar o instante do pouso. As curvas suaves voltam à velocidade normal nas junções, então variam mais no meio de cada trecho.","blindInfo":"O teste às cegas usa uma curva cúbica e só muda a pose. A ordem e a escolha ficam nesta aba. O link embaralha os saltos de novo.","try":"Por que manter o original?","studyTip":"Em um estudo com pontos luminosos que formavam uma figura humana em movimento, a subida rápida recebeu notas melhores que a queda rápida. Ambas ficaram abaixo do original. Aqui as poses são outras e o pouso tem hora fixa.","ratings":"Ler o estudo dos saltos","copy":"Copiar link","copied":"Copiado","manual":"Selecione e copie","research":"Cálculos e testes","secondUnit":"{s} s","trial":"Versão {a}","together":"Mesma altura","apart":"Diferença de {x} px","position":"A marca está {x} px acima do telhado.","before":"No início","waitingFor":"Aperte o botão de reprodução para ver {a}.","tap":"Na linha"}}
+const $ = (id) => document.getElementById(id)
+const all = (selector) => [...document.querySelectorAll(selector)]
+const press = (b, v) => b.setAttribute('aria-pressed', String(v))
+const set = (key, s) => {
+  if ($(key).textContent !== s) $(key).textContent = s
+}
+function icon(b, name) {
+  b.querySelector('use').setAttribute('href', '#ic-' + name)
+}
+const array = (key) => all('[data-' + key + ']')
+const setButtons = (key, selected) => {
+  for (const b of array(key)) press(b, String(selected) === b.dataset[key])
+}
+let locale = 'en',
+  words = languages.en
+const tr = (id, args = {}) => words[id].replace(/\{(\w+)\}/g, (_, k) => String(args[k]))
+const formats = new Map()
+function fmt(num, places = 0) {
+  const k = locale + places
+  if (!formats.has(k))
+    formats.set(
+      k,
+      new Intl.NumberFormat(locale, { minimumFractionDigits: places, maximumFractionDigits: places }),
+    )
+  return formats.get(k).format(num)
+}
+function label(id, text) {
+  $(id).setAttribute('aria-label', text)
+}
+function tip(id, value) {
+  label(id, value)
+  $(id).title = value
+}
+function translate() {
+  words = languages[locale]
+  document.documentElement.lang = locale
+  document.title = tr('title') + ' · Realism Lab'
+  document.querySelector('meta[name="description"]').content = tr('description')
+  $('lang').value = locale
+  for (const x of array('t')) x.textContent = tr(x.dataset.t)
+  for (const b of array('label')) b.setAttribute('aria-label', tr(b.dataset.label))
+  for (const b of array('tip')) tip(b.id, tr(b.dataset.tip))
+}
+
+const roof = createRoof($('art'))
+const ink = $('marks').getContext('2d')
+const path = 'https://dlcksghl159.github.io/realism-lab/upbeat/'
+let s,
+  clock,
+  running = false,
+  raf = 0,
+  playingFrom = 0,
+  origin = null,
+  poster = true
+let session,
+  lastFrame = ''
+const blind = () => s.mode === 'blind',
+  line = () => s.mode === 'line'
+const point = () => probe(clock, s.gate, s.height, s.body)
+const modeInfo = () => (s.tick < 0 ? 'waiting' : s.tick >= s.n ? 'home' : 'air')
+const airtime = (n) => tr('secondUnit', { s: fmt(n / 60, n === 60 ? 0 : 1) })
+const publicLink = () => path + routeOf(s)
+function remember() {
+  const hash = routeOf(s)
+  if (location.hash !== hash)
+    try {
+      history.replaceState(null, '', hash)
+    } catch {}
+  if ($('url').value !== publicLink()) {
+    $('url').value = publicLink()
+    $('url').parentElement.hidden = true
+    set('copyMsg', '')
+  }
+}
+function refreshClock() {
+  clock = jumpClock(s.n, blind() ? session.order[session.cut] : s.take, s.curve)
+}
+function newSession() {
+  session = { order: shuffled(), cut: 0, seen: new Set(), choice: null }
+}
+function openFromHash() {
+  halt()
+  s = routeFrom(location.hash, Object.keys(languages))
+  locale = s.locale
+  translate()
+  newSession()
+  poster = location.hash.split('/').length < 7 && s.mode === 'jump'
+  repaint()
+}
+function pixelScale() {
+  const w = $('screen').getBoundingClientRect().width * (devicePixelRatio || 1)
+  return w > 1440 ? 2 : w > 1000 ? 1.5 : 1
+}
+function marks(b, w) {
+  if (!line()) return
+  const g = point(),
+    x = g.x,
+    y = g.y
+  ink.setTransform(w / 960, 0, 0, w / 960, 0, 0)
+  ink.clearRect(0, 0, 960, 540)
+  const thick = Math.max(1, Math.min(1.65, 680 / Math.max($('screen').clientWidth, 1)))
+  function stroke(color, size, dash = []) {
+    ink.lineWidth = size * thick
+    ink.strokeStyle = color
+    ink.lineJoin = 'round'
+    ink.lineCap = 'round'
+    ink.setLineDash(dash)
+    ink.stroke()
+  }
+  const guide = (fn, c, w, d) => {
+    ink.beginPath()
+    fn()
+    stroke('#fffef4', w + 2.6, d)
+    stroke(c, w, d)
+  }
+  guide(
+    () => {
+      ink.moveTo(x, 74)
+      ink.lineTo(x, 397)
+    },
+    '#1d3c50',
+    1.4,
+    [3, 6],
+  )
+  guide(
+    () => {
+      ink.moveTo(x - 61, y)
+      ink.lineTo(x + 61, y)
+    },
+    '#172e42',
+    3.2,
+  )
+  const radius = 8.7 * thick
+  const gx = b.root.x,
+    gy = 397 - 584 * b.u * (1 - b.u)
+  if (Math.abs(gy - b.root.y) > 0.05) {
+    guide(
+      () => {
+        ink.moveTo(gx, gy)
+        ink.lineTo(gx, b.root.y)
+      },
+      '#153552',
+      1.25,
+    )
+  }
+  ink.beginPath()
+  const a = radius * 0.67
+  ink.moveTo(gx, gy - a)
+  ink.lineTo(gx + a, gy)
+  ink.lineTo(gx, gy + a)
+  ink.lineTo(gx - a, gy)
+  ink.closePath()
+  stroke('#fffef4', 2.1)
+  ink.fillStyle = '#095884'
+  ink.fill()
+  guide(() => ink.arc(b.root.x, b.root.y, radius, 0, 2 * Math.PI), '#b83711', 2.65)
+}
+function draw(force = false) {
+  const a = instant(clock, s.tick, s.body)
+  const scale = pixelScale(),
+    width = 960 * scale,
+    height = 540 * scale
+  const key = [...Object.values(a), s.rig, width].join('/')
+  if (key !== lastFrame || force || !framePose) {
+    framePose = roof.draw({ ...a, rig: s.rig, width, height })
+    lastFrame = key
+  }
+  if ($('marks').width !== width) {
+    $('marks').width = width
+    $('marks').height = height
+  }
+  marks(framePose, width)
+}
+let framePose = null
+
+function bar() {
+  const i = s.tick
+  $('scrub').value = i
+  const txt = tr('frameValue', { i: fmt(i), n: fmt(s.n) })
+  const t = tr(modeInfo()) + ' · ' + txt
+  $('scrub').setAttribute('aria-valuetext', t)
+  set('stamp', i < 0 ? '−' + fmt(-i) : i > s.n ? '+' + fmt(i - s.n) : fmt(i) + ' / ' + fmt(s.n))
+  $('prev').disabled = i === -before
+  $('next').disabled = i === s.n + after
+  const action = running
+    ? 'stop'
+    : poster
+      ? 'go'
+      : i === s.n + after
+        ? 'again'
+        : i === -before
+          ? 'start'
+          : 'keep'
+  set('playing', tr(action))
+  icon($('play'), running ? 'pause' : i === s.n + after ? 'again' : 'play')
+  label('screen', tr(line() ? 'lineAction' : 'jumpHere'))
+  if (!running) {
+    const p = instant(clock, i, s.body)
+    set(
+      'sceneText',
+      tr('scene') +
+        ' ' +
+        t +
+        ' ' +
+        tr('position', { x: fmt(584 * p.heightPhase * (1 - p.heightPhase), 2) }),
+    )
+  }
+}
+function adjust() {
+  const path = (i) => ((i + before) / (s.n + before + after)) * 100 + '%'
+  for (const [id, t] of [
+    ['off', 0],
+    ['contact', s.n],
+    ['here', s.gate],
+  ])
+    $(id).style.setProperty('--left', path(t))
+  $('here').hidden = !line()
+  $('scrub').max = s.n + after
+  $('gate').max = s.n - 1
+  $('gate').value = s.gate
+  $('height').value = s.height
+  $('rig').checked = s.rig
+  $('curve').value = s.curve
+  $('duration').value = s.n
+  $('rate').value = s.rate
+  for (let opt of $('duration').options) opt.textContent = airtime(+opt.value)
+  for (let opt of $('rate').options) {
+    const n = +opt.value
+    opt.textContent = fmt(n, n === 1 ? 0 : n === 0.5 ? 1 : 2) + '×'
+  }
+  set('peak', tr('atTick', { i: fmt(clock.apex) }))
+  set('fast', fmt(clock.maxSpeed, 2) + '×')
+  set('hint', tr(s.take === 'N' ? 'still' : s.body ? 'loose' : 'fixed'))
+}
+
+function scoring() {
+  if (!line()) return
+  const p = point()
+  set('at', tr('atTick', { i: s.gate }))
+  set('high', fmt(s.height) + ' px')
+  set('rHeight', fmt(p.rule, 2) + ' px')
+  set('dHeight', fmt(p.drawing, 2) + ' px')
+  set('rScore', tr(p.clears ? 'clears' : 'misses'))
+  set('dScore', tr(p.shown ? 'clears' : 'misses'))
+  const gap = Math.abs(p.rule - p.drawing)
+  const extent = Math.max(Math.abs(s.height - p.rule), Math.abs(s.height - p.drawing), 0.1)
+  for (const [id, x, v] of [
+    ['gameDot', 31, p.rule],
+    ['artDot', 95, p.drawing],
+  ]) {
+    $(id).setAttribute(
+      'transform',
+      'translate(' + x + ' ' + (50 + ((s.height - v) * 34) / extent) + ')',
+    )
+  }
+  set(
+    'holds',
+    tr(p.clears === p.shown ? 'match' : 'mismatch', { i: s.gate }) +
+      ' ' +
+      tr(gap < 1e-9 ? 'together' : 'apart', { x: fmt(gap, 2) }),
+  )
+  $('cross').dataset.same = String(p.clears === p.shown)
+  $('gate').setAttribute('aria-valuetext', tr('atTick', { i: s.gate }))
+  $('height').setAttribute('aria-valuetext', fmt(s.height) + ' px')
+}
+function trials() {
+  if (!blind()) return
+  const { cut, seen, choice, order } = session
+  const done = choice !== null
+  setButtons('cut', cut)
+  setButtons('choice', choice)
+  for (const b of array('cut')) {
+    const i = +b.dataset.cut
+    const watched = seen.has(i)
+    const active = i === cut && running
+    b.querySelector('span').textContent = tr(
+      done ? takeNames[order[i]] : active ? 'stop' : watched ? 'watched' : 'watch',
+    )
+    b.dataset.seen = String(watched)
+    icon(b, active ? 'pause' : watched ? 'check' : 'play')
+  }
+  for (const b of array('choice')) b.disabled = seen.size < 3 || done
+  set(
+    'notice',
+    done
+      ? choice === 3
+        ? tr('tied')
+        : tr('picked', { a: 'ABC'[choice] })
+      : tr('last', { n: seen.size }),
+  )
+}
+function repaint() {
+  refreshClock()
+  document.body.dataset.modeNow = s.mode
+  setButtons('mode', s.mode)
+  setButtons('bind', s.body ? 'body' : 'pose')
+  setButtons('take', s.take)
+  $('edit').hidden = blind()
+  $('editFoot').hidden = line()
+  $('blind').hidden = !blind()
+  for (const id of ['cross', 'aim', 'marks']) $(id).hidden = !line()
+  adjust()
+  draw()
+  bar()
+  scoring()
+  trials()
+  remember()
+}
+
+let completeRun = false
+function halt() {
+  if (running) {
+    cancelAnimationFrame(raf)
+    document.body.removeAttribute('data-running')
+    running = false
+  }
+  origin = null
+}
+function pause() {
+  if (!running) return
+  halt()
+  bar()
+  trials()
+  remember()
+}
+function seek(tick) {
+  halt()
+  completeRun = false
+  poster = false
+  s.tick = clamp(Math.round(tick), -before, s.n + after)
+  repaint()
+}
+function nextFrame(now) {
+  if (!running) return
+  if (origin === null) origin = now
+  const step = playhead(playingFrom, now - origin, s.rate, s.n)
+  if (s.tick !== step) {
+    s.tick = step
+    draw()
+    bar()
+  }
+  if (s.tick === s.n + after) {
+    halt()
+    if (blind() && completeRun) session.seen.add(session.cut)
+    bar()
+    trials()
+    remember()
+    set('pass', blind() ? tr('trial', { a: 'ABC'[session.cut] }) + ' · ' + tr('done') : tr('done'))
+    return
+  }
+  raf = requestAnimationFrame(nextFrame)
+}
+function play(reset = false) {
+  if (running) {
+    pause()
+    return
+  }
+  if (reset || poster || s.tick === s.n + after) s.tick = -before
+  if (s.tick === -before) completeRun = true
+  set('pass', '')
+  playingFrom = s.tick
+  poster = false
+  origin = null
+  running = true
+  document.body.setAttribute('data-running', '')
+  refreshClock()
+  draw()
+  bar()
+  trials()
+  raf = requestAnimationFrame(nextFrame)
+}
+function assign(update) {
+  halt()
+  poster = poster && s.mode === 'jump' && !update.mode
+  completeRun = false
+  Object.assign(s, update)
+  repaint()
+}
+function openMode(mode) {
+  if (s.mode === mode) return
+  newSession()
+  const next = routeFrom('#' + locale + '/' + mode, Object.keys(languages))
+  assign(next)
+  poster = mode === 'jump'
+  bar()
+}
+function place(k, h) {
+  assign({ gate: k, height: h, tick: k })
+}
+function sample(i) {
+  const k = i === 0 ? 15 : 41
+  assign({
+    n: 60,
+    curve: 'cubic',
+    body: true,
+    take: 'U',
+    rig: false,
+    tick: k,
+    gate: k,
+    height: i === 0 ? 116 : 121,
+  })
+}
+$('screen').onclick = (e) => {
+  if (!line()) {
+    play()
+    return
+  }
+  if (!e.detail) {
+    seek(s.gate)
+    return
+  }
+  const r = $('screen').getBoundingClientRect()
+  const k = tickAt((960 * (e.clientX - r.left)) / r.width, s.n)
+  const h = clamp(Math.round(397 - (540 * (e.clientY - r.top)) / r.height), 1, 146)
+  place(k, h)
+}
+$('rate').onchange = () => {
+  const keep = running
+  pause()
+  s.rate = +$('rate').value
+  remember()
+  if (keep) play()
+}
+$('play').onclick = () => play()
+$('prev').onclick = () => seek(s.tick - 1)
+$('next').onclick = () => seek(s.tick + 1)
+$('scrub').oninput = () => seek(+$('scrub').value)
+$('restart').onclick = () => seek(-before)
+$('rig').onchange = () => assign({ rig: $('rig').checked })
+$('duration').onchange = () => {
+  const n = +$('duration').value
+  const t = s.tick < 0 ? s.tick : s.tick > s.n ? n + (s.tick - s.n) : Math.round((s.tick * n) / s.n)
+  assign({ tick: t, gate: clamp(Math.round((s.gate * n) / s.n), 1, n - 1), n })
+}
+$('curve').onchange = () => assign({ curve: $('curve').value })
+$('gate').oninput = () => place(+$('gate').value, s.height)
+$('height').oninput = () => place(s.gate, +$('height').value)
+$('seek').onclick = () => seek(s.gate)
+$('reset').onclick = () => {
+  assign(routeFrom('#' + locale + '/' + s.mode, Object.keys(languages)))
+  poster = s.mode === 'jump'
+  bar()
+}
+$('lang').onchange = () => {
+  pause()
+  locale = s.locale = $('lang').value
+  translate()
+  repaint()
+}
+for (const b of array('mode')) b.onclick = () => openMode(b.dataset.mode)
+for (const b of array('take')) b.onclick = () => assign({ take: b.dataset.take })
+for (const b of array('bind')) b.onclick = () => assign({ body: b.dataset.bind === 'body' })
+for (const b of array('point')) b.onclick = () => sample(+b.dataset.point)
+for (const b of array('cut'))
+  b.onclick = () => {
+    const i = +b.dataset.cut
+    if (running && i === session.cut) {
+      pause()
+      return
+    }
+    halt()
+    session.cut = i
+    play(true)
+  }
+for (const b of array('choice'))
+  b.onclick = () => {
+    if (session.seen.size !== 3 || session.choice !== null) return
+    pause()
+    session.choice = +b.dataset.choice
+    trials()
+    $('reshuffle').focus({ preventScroll: true })
+  }
+$('reshuffle').onclick = () => {
+  newSession()
+  assign({ tick: -before })
+  array('cut')[0].focus({ preventScroll: true })
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+  if (e.key === 'Escape') {
+    pause()
+    return
+  }
+  const focus = e.target
+  if (focus.matches('select,input,summary,a,[contenteditable]')) return
+  if (e.repeat && e.code === 'Space' && focus.matches('button')) {
+    e.preventDefault()
+    return
+  }
+  const r = $('screen').getBoundingClientRect()
+  if (r.bottom < 40 || r.top > innerHeight - 40) return
+  if (e.code === 'Space' && !focus.matches('button')) {
+    e.preventDefault()
+    if (!e.repeat) play()
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault()
+    seek(s.tick + (e.key === 'ArrowRight' ? 1 : -1))
+  }
+})
+$('copy').onclick = async () => {
+  pause()
+  remember()
+  const link = publicLink()
+  try {
+    await navigator.clipboard.writeText(link)
+    if (link === publicLink()) set('copyMsg', tr('copied'))
+  } catch {
+    if (link !== publicLink()) return
+    $('url').parentElement.hidden = false
+    $('url').focus()
+    $('url').select()
+    set('copyMsg', tr('manual'))
+  }
+}
+$('url').onfocus = () => $('url').select()
+$('url').onclick = () => $('url').select()
+window.addEventListener('resize', () => draw())
+window.addEventListener('hashchange', openFromHash)
+window.addEventListener('pagehide', pause)
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pause()
+})
+openFromHash()
+document.body.setAttribute('data-ready', '')
+
+})()
+</script>
+</body>
+</html>

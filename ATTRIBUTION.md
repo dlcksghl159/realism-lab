@@ -271,6 +271,8 @@ Realism Lab wrote [the analysis, example and masked comparisons](studies/patch-n
 
 ## A courier above the snow
 
+[Snow Post](web/upbeat/) and [its portable edition](skills/realism-lab/scripts/upbeat.html) use the lab’s own character and art under CC BY 4.0. New writing and translations use the same license. The interactive code is MIT. The app contains no rating records.
+
 Realism Lab drew [the rooftop crossing](web/upbeat/roof/) and created [the clearance comparison](studies/upbeat/line/) with original poses, rules and markers. Code including [the pose clock](skills/realism-lab/scripts/retime.mjs) uses MIT. The illustration, writing and measurements use CC BY 4.0. [Timing references and math](studies/upbeat/line/math.md) credit the related work.
 
 ## A blink under a lock of hair
