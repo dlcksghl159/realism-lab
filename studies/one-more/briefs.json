@@ -1,0 +1,139 @@
+[
+  {
+    "id": "A",
+    "title": "Harbor atlas | 2D labels",
+    "aim": "The map artist wants the whole place name visible beside its pin at every text size.",
+    "rule": "The map spans x = 0 to width. The label must stay at least 12 px inside both edges. Its nearer end sits 16 px from the pin center, on either side. At 100% its full width is 8 px per letter plus 16 px padding. Text zoom scales that whole width.",
+    "note": "One reviewer suggested a softer shadow behind the lettering.",
+    "request": "Send one integer array [widthPx, pinCenterXPx, letters, zoomPercent]. Width runs from 640 to 1280 in steps of 80. Pin x runs from 24 through width minus 24. Use 3 to 16 letters and 100 to 200 percent in steps of 25.",
+    "example": {
+      "input": [
+        800,
+        420,
+        10,
+        150
+      ],
+      "output": {
+        "ok": true,
+        "side": "right",
+        "labelSpanPx": [
+          436,
+          580
+        ],
+        "smallestMarginPx": 220
+      }
+    }
+  },
+  {
+    "id": "B",
+    "title": "Observatory | 3D camera",
+    "aim": "The camera operator wants a short, steady turn between telescope views so players can follow the horizon.",
+    "rule": "Yaw is a heading on a circle. The blend must follow a shortest arc at constant angular speed, reaching the target on frame 6. The trace includes frame 0. Displayed angles are rounded to two decimal places.",
+    "note": "The art lead has suggested a hint of motion blur during the turn.",
+    "request": "Send one integer array [startingYawDeg, targetYawDeg]. Each heading runs from 0 through 359 degrees.",
+    "example": {
+      "input": [
+        75,
+        15
+      ],
+      "output": {
+        "ok": true,
+        "headingsDeg": [
+          75,
+          65,
+          55,
+          45,
+          35,
+          25,
+          15
+        ],
+        "totalTurnDeg": 60
+      }
+    }
+  },
+  {
+    "id": "C",
+    "title": "Dye book | 2D input",
+    "aim": "Players can switch hands between the keyboard and gamepad while scrolling a long swatch strip.",
+    "rule": "Right is held whenever either control is down. Each continuous hold advances immediately, again 12 frames later and every 4 frames thereafter while held. Read both controls together once per frame. A hold starting at frame s for n frames includes s through s+n-1.",
+    "note": "The sound designer has offered a brighter tick for each swatch.",
+    "request": "Send one integer array [keyboardFrames, padStartFrame, padFrames]. The keyboard starts on frame 0. Each hold lasts 1 to 32 frames. The pad starts on any frame from 0 through 32. Reported frames count from zero.",
+    "example": {
+      "input": [
+        13,
+        17,
+        6
+      ],
+      "output": {
+        "ok": true,
+        "advanceFrames": [
+          0,
+          12,
+          17
+        ]
+      }
+    }
+  },
+  {
+    "id": "D",
+    "title": "Foundry tour | 3D markers",
+    "aim": "Tour visitors need to see which exhibits have a clear sight line and keep track of a selected exhibit behind cover.",
+    "rule": "A camera at (0,0) looks along +z in the horizontal x,z plane. A wall at z = 6 m spans x = -2 to +2 m, including both ends. An exhibit farther than the wall is blocked if the line to its center touches the wall. Clear markers show a solid dot and name. Blocked markers disappear, except that a selected one must keep a hollow dot with its name hidden.",
+    "note": "A reviewer would like a stronger outline on the dot.",
+    "request": "Send one array [xMetres, zMetres, selected]. Use whole metres with z from 3 to 24 and x strictly between -z and z. Use a JSON boolean for selected.",
+    "example": {
+      "input": [
+        5,
+        12,
+        true
+      ],
+      "output": {
+        "ok": true,
+        "marker": "solid",
+        "nameVisible": true
+      }
+    }
+  },
+  {
+    "id": "E",
+    "title": "Model stage | 3D input",
+    "aim": "In a scenery preview, a player pans the camera focus across the floor with the stick. Small resting offsets should leave the view still.",
+    "rule": "A half-second hold moves the focus 2 cm for each percentage point of stick length beyond a neutral radius of 25%. Length is the straight-line distance from the center. Motion follows the stick relative to the camera. At yaw 0, forward is +z and right is +x. Positive yaw turns forward toward +x. Distances are shown to 0.01 cm.",
+    "note": "The UI artist suggested a pulse on the neutral indicator.",
+    "request": "Send one integer array [cameraYawDeg, rightPercent, forwardPercent]. Yaw runs from 0 to 330 in steps of 30 degrees. Both stick components run from -100 through 100 with a combined length at most 100.",
+    "example": {
+      "input": [
+        90,
+        0,
+        75
+      ],
+      "output": {
+        "ok": true,
+        "travelCm": 100,
+        "deltaXCm": 100,
+        "deltaZCm": 0
+      }
+    }
+  },
+  {
+    "id": "F",
+    "title": "Print drawer | 2D touch",
+    "aim": "Collectors tap to open a print and drag to slide the print sheet. A drag should never open a print.",
+    "rule": "Touch starts at (0,0) on a large print. The first sample at least 8 px away in a straight line starts a drag. All samples count through release. A gesture that stays inside that radius must open the print on release.",
+    "note": "The illustrator is considering a wider glow around an opened print.",
+    "request": "Send one integer array [heldXPx, heldYPx, releaseXPx, releaseYPx]. Each coordinate runs from -20 through 20 and is measured from the touch start. There is one held sample followed by release.",
+    "example": {
+      "input": [
+        3,
+        4,
+        9,
+        0
+      ],
+      "output": {
+        "ok": true,
+        "dragStarted": true,
+        "printOpened": false
+      }
+    }
+  }
+]

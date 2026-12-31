@@ -11,6 +11,12 @@ Follow one action from a button to its visible result in a controlled playtest. 
 - Give each touch contact its own owner and ID. Handle [capture](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture), release, [cancellation](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointercancel_event) and fingers leaving the canvas. Keep movement independent of jump and look. Check reach, occlusion by a thumb, left-handed play and a controller connecting mid-gesture.
 - Let players invert each axis. Offer alternatives to holding, repeating or pressing simultaneously. Verify pause, navigation, confirm, cancel and retry on each device alone. Include disabled players when assessing usability. [Xbox input guidance](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/107)
 
+### When two buttons mean Right
+
+Can the player keep scrolling by moving from keyboard to gamepad? Hold Right on the key. Press Right on the pad just before the first repeat. Keep the pad down for at least two more repeats. Release the key on the pad press, then one tick later, then after the first repeat. Swap roles. Leave a one-tick gap as a separate check.
+
+If the game promises a continuous hold, keep physical sources separate and sample their union per simulation tick. Drive repetition from the action's age. Record **every requested step and every visible step**. A restart can land on the same final color. A release that clears a shared flag can lose the next repeat. Check deliberate device takeover, toggles and end stops against their own rules. [Two hands and six clocks](https://github.com/dlcksghl159/realism-lab/blob/main/studies/one-more/clocks.md).
+
 ### Interrupt an action
 
 In a disposable profile, hold forward, open the menu and release outside the window. Repeat with a stick deflected and with a second finger on a button. Record the tick, physical sources, command queue, menu focus and sound before leaving, on return and after resume.

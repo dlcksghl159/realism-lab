@@ -120,6 +120,12 @@ The shortest selection can be fragile. Check a nearby release, an interrupted ac
 
 Compare the same case with the project alone and a brief note. If all succeed, report the tie. Look for a failure that survives the strongest existing test. In [54 game repairs](https://github.com/dlcksghl159/realism-lab/blob/main/studies/lookalikes/results.md), every condition matched the requested behavior. Two reports also identified a flash that outlived the game timer. Keep the original scores, show that family separately and test a contrasting effect that **should** continue. Then try to make the original result fail with an ordinary player action outside the replay.
 
+### Did the advice help?
+
+Save the first proposal. Compare a fresh look, ordinary advice and the guide on the same tasks. Include a working exception. Ask for the required result separately from the predicted behavior. A good way to challenge an effect can still leave it intact. After running the test, check which parts someone would actually change.
+
+Check the handoff itself. Read the file a second reviewer receives. A suggested input may include an earlier verdict. Count newly caught and newly missed cases. Drop each **whole scene** once, even if it was tested many times. In a [six-scene trial](https://github.com/dlcksghl159/realism-lab/tree/main/studies/one-more/), removing one keyboard handoff erased every difference.
+
 ### Try to answer the question the wrong way
 
 Keep your score and change the information available to the observer. Could a fixed reply, one still image, a count of changing pixels or a leftover sound cue predict the answer? Keep any useful game cues. To evaluate a particular one, compare matched cases or ask for the missing detail. An [ordered pair](playtest.md#can-someone-answer-without-looking-where-we-expect) can reveal a difference that a same-or-different answer hides. Record the art or timing lost in making the control.

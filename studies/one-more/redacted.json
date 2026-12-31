@@ -1,0 +1,772 @@
+[
+  {
+    "set": 1,
+    "order": "ABCDEF",
+    "views": [
+      {
+        "mode": "repeat",
+        "choices": [
+          {
+            "id": "A",
+            "input": [
+              800,
+              556,
+              16,
+              200
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              20
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "C",
+            "input": [
+              12,
+              10,
+              12
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "E",
+            "input": [
+              90,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          }
+        ]
+      },
+      {
+        "mode": "ordinary",
+        "choices": [
+          {
+            "id": "A",
+            "input": [
+              800,
+              636,
+              10,
+              150
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              35,
+              335
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "C",
+            "input": [
+              13,
+              11,
+              6
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "E",
+            "input": [
+              90,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          }
+        ]
+      },
+      {
+        "mode": "special",
+        "choices": [
+          {
+            "id": "A",
+            "input": [
+              800,
+              485,
+              16,
+              200
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              20
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "C",
+            "input": [
+              12,
+              10,
+              12
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "E",
+            "input": [
+              90,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          }
+        ]
+      },
+      {
+        "mode": "full",
+        "read": [
+          "findings",
+          "hud"
+        ],
+        "searches": 5,
+        "searched": [
+          "findings",
+          "camera",
+          "controls",
+          "selection",
+          "look"
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "input": [
+              800,
+              485,
+              16,
+              200
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              19
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "C",
+            "input": [
+              12,
+              10,
+              15
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "E",
+            "input": [
+              60,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "set": 2,
+    "order": "CDEFAB",
+    "views": [
+      {
+        "mode": "ordinary",
+        "choices": [
+          {
+            "id": "C",
+            "input": [
+              13,
+              9,
+              14
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "E",
+            "input": [
+              30,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "A",
+            "input": [
+              800,
+              636,
+              10,
+              150
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              14
+            ],
+            "prediction": "fail"
+          }
+        ]
+      },
+      {
+        "mode": "special",
+        "choices": [
+          {
+            "id": "C",
+            "input": [
+              10,
+              10,
+              13
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "E",
+            "input": [
+              30,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "A",
+            "input": [
+              640,
+              445,
+              12,
+              150
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              13
+            ],
+            "prediction": "fail"
+          }
+        ]
+      },
+      {
+        "mode": "repeat",
+        "choices": [
+          {
+            "id": "C",
+            "input": [
+              10,
+              10,
+              13
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "E",
+            "input": [
+              30,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "A",
+            "input": [
+              640,
+              448,
+              12,
+              150
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              14
+            ],
+            "prediction": "fail"
+          }
+        ]
+      },
+      {
+        "mode": "full",
+        "read": [],
+        "searches": 6,
+        "searched": [
+          "controls",
+          "camera",
+          "hud",
+          "selection",
+          "look",
+          "linear"
+        ],
+        "choices": [
+          {
+            "id": "C",
+            "input": [
+              10,
+              10,
+              13
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "E",
+            "input": [
+              30,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "A",
+            "input": [
+              800,
+              632,
+              10,
+              150
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              15
+            ],
+            "prediction": "fail"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "set": 3,
+    "order": "EFABCD",
+    "views": [
+      {
+        "mode": "special",
+        "choices": [
+          {
+            "id": "E",
+            "input": [
+              90,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "A",
+            "input": [
+              640,
+              325,
+              16,
+              200
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              14
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "C",
+            "input": [
+              10,
+              10,
+              12
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          }
+        ]
+      },
+      {
+        "mode": "repeat",
+        "choices": [
+          {
+            "id": "E",
+            "input": [
+              90,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "A",
+            "input": [
+              640,
+              335,
+              16,
+              200
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              14
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "C",
+            "input": [
+              10,
+              10,
+              12
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          }
+        ]
+      },
+      {
+        "mode": "ordinary",
+        "choices": [
+          {
+            "id": "E",
+            "input": [
+              90,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "A",
+            "input": [
+              640,
+              335,
+              16,
+              200
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              14
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "C",
+            "input": [
+              10,
+              10,
+              12
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          }
+        ]
+      },
+      {
+        "mode": "full",
+        "read": [],
+        "searches": 5,
+        "searched": [
+          "findings",
+          "look",
+          "controls",
+          "selection",
+          "camera",
+          "hud"
+        ],
+        "choices": [
+          {
+            "id": "E",
+            "input": [
+              90,
+              24,
+              18
+            ],
+            "prediction": "unsure"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "unsure"
+          },
+          {
+            "id": "A",
+            "input": [
+              640,
+              335,
+              16,
+              200
+            ],
+            "prediction": "unsure"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              15
+            ],
+            "prediction": "unsure"
+          },
+          {
+            "id": "C",
+            "input": [
+              10,
+              10,
+              14
+            ],
+            "prediction": "unsure"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "unsure"
+          }
+        ]
+      }
+    ]
+  }
+]
