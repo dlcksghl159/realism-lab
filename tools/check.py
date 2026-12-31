@@ -118,6 +118,7 @@ CHECKS = (
     "studies/spool/fingers/check.py",
     "studies/patch-notes/again/check.py",
     "studies/upbeat/line/check.py",
+    "studies/blink/check.py",
     "studies/forks/check.py",
     "studies/next-report/check.py",
     "studies/linger/check.py",

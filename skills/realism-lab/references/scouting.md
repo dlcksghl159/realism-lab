@@ -160,6 +160,10 @@ Look for the person who makes a detail and the one who has to ship it. Try their
 
 In [five production examples](https://github.com/dlcksghl159/realism-lab/tree/main/studies/outside/), a missing mark led to a type designer’s preview settings. A cutout led to a print artist’s account of grain. Each yielded a small paired experiment. A punch that looks as if it landed after cancellation already had [a test](play.md). Reuse it and try changing the first recovery drawing alone.
 
+### Search for a production exception
+
+Read one complete shortlist or exhibition program before searching for terms you know. Follow one concrete art decision into another community's production vocabulary. Keep the work you skipped and your reason. In [one Japanese shortlist](https://github.com/dlcksghl159/realism-lab/blob/main/studies/blink/search.md), seeing a brow through hair led to a familiar technique. A 2D artist's question about the iris showing through the lashes added a different test. [Move the gaze behind a shut lid](layers.md#an-eye-behind-the-fringe), then reverse the turn. Keep the error and the size of the intended change. A smaller change can make the relative error grow even when the absolute miss barely moves.
+
 ## Decide whether a lead earns a test
 
 - **Find an existing exercise.** Search by the symptom and mechanism independently. Would it change the same decision for the same player, device and moment? If so, reuse it. A new language, title, engine or citation alone need not mean a new experiment.

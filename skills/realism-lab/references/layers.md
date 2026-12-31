@@ -69,6 +69,12 @@ Orbit from one end of a long translucent span to the other. Put two lights above
 
 Lower a single light through the sheet. In [Firefly crossing](https://dlcksghl159.github.io/realism-lab/fireflies/) one disc has 26 samples above and 20 below. A single draw order must get at least 20 wrong. [Clip contributions](https://github.com/dlcksghl159/realism-lab/tree/main/studies/fireflies/) behind and in front of the glass at each sample. Test a camera that leaves the span and check both missing and excess light.
 
+### An eye behind the fringe
+
+Choose which surface may show through. Clip the iris to the eye opening, draw the lashes, then allow part of that finished eye through the specified lock of hair. Keep the hand opaque. When drawing another hair layer, limit it to the overlap. When using a group with premultiplied color, reduce color and coverage together.
+
+Now change the pupil and glint **behind a closed lid**. Try the same action under a passing glove. An unchanged view is useful only if the open eye still changes. Check both turns at dialogue size and keep the parting on the same side. In [two portraits](https://github.com/dlcksghl159/realism-lab/tree/main/studies/blink/), grouping at native resolution passed the first turn and missed the other at 96 px. Composing the eye region at twice the width and height before reducing it worked in both. At 288 px the simpler duplicate hair layer passed at native size. Measure the cost on the target device.
+
 ## Fine detail slips over the surface
 
 A tuft on a shoulder, a loose thread on a cuff or a fleck of paint on a moving panel needs a stable address. Pick a known triangle on the rest mesh and keep the same three vertex IDs and barycentric weights. Repeating a nearest-point search can switch to a different face, UV island or sleeve during a fold.

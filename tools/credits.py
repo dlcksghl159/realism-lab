@@ -280,6 +280,10 @@ Realism Lab wrote [the analysis, example and masked comparisons](studies/patch-n
 
 Realism Lab drew [the rooftop crossing](web/upbeat/roof/) and created [the clearance comparison](studies/upbeat/line/) with original poses, rules and markers. Code including [the pose clock](skills/realism-lab/scripts/retime.mjs) uses MIT. The illustration, writing and measurements use CC BY 4.0. [Timing references and math](studies/upbeat/line/math.md) credit the related work.
 
+## A blink under a lock of hair
+
+The [painted courier, curved model, lighting, portraits and comparison](studies/blink/) are original work by Realism Lab. Art, text and measurements use CC BY 4.0. Code uses MIT. The [search record](studies/blink/search.md) credits the CEDEC program, studio talk, technical articles and artists' discussion that prompted the experiment. No artwork from those sources is included.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.
