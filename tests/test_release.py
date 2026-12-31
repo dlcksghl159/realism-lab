@@ -24,6 +24,16 @@ def read(path):
 
 
 class Release(unittest.TestCase):
+    def test_build_and_test_commands_have_unique_names(self):
+        # A repeated npm script key silently hides the first test suite.
+        def unique(items):
+            names = Counter(name for name, _ in items)
+            self.assertEqual([name for name, count in names.items() if count > 1], [])
+            return dict(items)
+
+        package = json.loads((ROOT / "package.json").read_bytes(), object_pairs_hook=unique)
+        self.assertTrue(package["scripts"])
+
     def test_skill_contents_and_repeatable_archive(self):
         root = package_skill.SOURCE
         names = {
