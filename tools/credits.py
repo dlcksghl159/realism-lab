@@ -192,6 +192,10 @@ Realism Lab made the [input examples, chart, tables and text](studies/spool/grip
 
 Realism Lab made the [motion study, strips, figure and records](studies/thimble/mooring/) with AI assistance under CC BY 4.0, using the original [Thimble](studies/thimble/) geometry, wool plates and movement. The [room renderer](web/thimble/room/) and [loop helper](skills/realism-lab/scripts/mooring.mjs) are MIT. The renderer imports Three.js r180, GLTFLoader and RoundedBoxGeometry under the [Three.js MIT license](https://github.com/mrdoob/three.js/blob/r180/LICENSE).
 
+## A second look at a working example
+
+The [pilot plan](studies/one-more/before.md), [source discussion](studies/one-more/reading.md), [ordinary QA sheet](studies/one-more/ordinary.md) and [existing guide excerpt](studies/one-more/special.md) are original Realism Lab material with AI assistance, CC BY 4.0. External publications retain their respective rights.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

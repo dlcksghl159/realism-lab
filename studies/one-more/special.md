@@ -1,0 +1,9 @@
+For open exploration, pick a short sequence with a transition. Record the first frame before the action, the action itself and what persists afterward. Try a different arrival history. A menu reached by Back and one opened from the title can look identical and respond to different devices.
+
+**Could both readers accept a test that misses the failure?** Finish “Even if this passes, the player could still …” using the original symptom. If typing Enter finishes a word correctly, the list of character choices could still open in the corner. Move the caret and observe the panel itself. Ask a fresh reader for the one observation that would change the decision *before* showing any matches.
+
+**Follow the result one step further.** Ask what consumes a value after the last successful check. A correct heading can still yield an old interpolated pose. A winning boat can ignore the reversal. A receipt and a menu can agree while the portrait wears another shade. Perturb only that last handoff. If the test still passes, name which output it actually verified.
+
+A reproduced bug gives you a starting point. To choose a repair, look for **the first observation where two explanations predict different results**. Mark the input, camera and game tick on each capture. Compare pictures on the same clock. Then move the test by one tick to see whether its answer survives.
+
+**Look where the rule changes.** Write down the sizes, times or distances at which the program changes behavior. Try just below the cut, exactly on it and just above it. Shift the phase of the input across a tick. Keep a second set scattered away from those cuts. In a waterline study, 1,024 scattered conditions missed a failure found among 23 targeted widths. Count cases for each search separately. The targeted set can expose a defect without telling you how common it is.
