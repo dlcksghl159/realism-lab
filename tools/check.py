@@ -87,6 +87,7 @@ CHECKS = (
     "studies/thimble/transfer/poses/check.py",
     "studies/thimble/transfer/check.py",
     "studies/thimble/seam/check.py",
+    "studies/thimble/bearing/check.py",
     "studies/forks/check.py",
     "studies/next-report/check.py",
     "studies/linger/check.py",

@@ -103,6 +103,7 @@ CONTENTS = (
     "scripts/bearing.gd",
     "scripts/bindings.mjs",
     "scripts/boom.mjs",
+    "scripts/bootstep.mjs",
     "scripts/browse.mjs",
     "scripts/cadence.mjs",
     "scripts/carriage.mjs",

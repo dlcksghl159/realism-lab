@@ -11,6 +11,28 @@ Use this when the character pivots cleanly at rest but the outside leg skates at
 | A toe pierces cover while the body clears it | Draw the shoe through its full arc | Check both the destination and the path |
 | The numbers look clean but the character feels heavy | First tick moving back, distance after release and final frame | Tune release separately from reversing direction |
 
+## Inspect the first drawing
+
+A character can turn a tick late and still face the right way in 552 of 576 drawings. In [one run](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/bearing/), it missed the first **every** time. Try the change at each starting phase. Test an intentional backpedal and a platform overtaking a moving camera.
+
+1. At the instant of reversal, keep the root fixed. Name the intended facing independently of travel. Check the body's forward axis in support space. For a sprite, multiply the desired sign by the sheet's baked sign to get the reflection. Mirror the view last.
+2. Project arrows for both the intended direction and what the drawing shows. `screenFacing(project, wanted, shown, minWidth)` expects pairs of points and a projection returning `[u,v]` or `null`. Keep clipped and too-narrow cases separate. A nose seen through the back of a head can pass this signed test. Check first surfaces and actual size.
+3. Follow the center, toe and heel in the same support coordinates across the turn **and** through the next step. Log which foot was planted and any contact discarded. `footChange` also measures how close the two ends are if allowed to swap. An outline can match after a toe becomes a heel.
+
+For a centered linear stance from tick 0 to 8, equal steps and a 24-tick stride, reflect the phase *before* advancing. In this particular sprite the foot center on the stance line changes sign. Horizontal reflection then restores its position.
+
+```js
+import { turnPhase, runSupport, footChange } from './scripts/bootstep.mjs'
+const cut = turnPhase(3, 8, 24)
+console.assert(cut === 5 && runSupport(cut).foot === 'near')
+const next = (cut + 1) % 24
+const sole = { center: [0, 0], toe: [1, 0], heel: [-1, 0] }
+const change = footChange(sole, { ...sole, heel: sole.toe, toe: sole.heel })
+console.assert(change.center === 0 && change.toe === 2 && change.unordered === 0)
+```
+
+`runSupport` is specific to the sample. Derive stance from your own markers and timing. A 3D half-turn swaps side lanes. If the same foot must stay put, compare turning during flight with a separate planted pivot. If the response needs to be immediate, compare a different stride or a lifted heel, and keep testing the command on the first frame.
+
 ## Plan in the support frame
 
 Keep one owner for gameplay movement. Resolve the requested displacement and then hand the actual root to the animation. A rejected move into a wall should not wind up the stride predictor. For one rigid moving floor, remove its full transform from the pose and the collision proxies first. Reset prediction on support changes or a teleport. If feet use different supports, store an attachment per foot and solve the pelvis separately.
