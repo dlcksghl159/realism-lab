@@ -39,6 +39,8 @@ console.assert(thinLinear(step, .01, [1]).keep.length === 4)
 
 Compare the original import with a copy using the authored sample rate and the AnimationPlayer optimizer disabled. Inspect the actual key counts and pose. If the problem is in the source curve, increasing the import rate cannot recover the missing motion. On the test versions of Godot, even a tight optimizer setting could lose an equal-speed reversal. [Repeat the three-key case](https://github.com/dlcksghl159/realism-lab/blob/main/studies/line/transfer/corner.gd).
 
+When the track count looks right, compare the keys and their effects. In [one 4.8 editor import](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/transfer/#the-editor-can-change-the-answer-again), two clips kept 25 tracks each at four settings. Only one setting preserved all the checked poses. Importing at 59 Hz lost more poses than 30 Hz in the separate runtime test while reducing the largest error. Keep both measures.
+
 Copy [linear_track.gd](../scripts/linear_track.gd) into `res://scripts/`. Try a duplicate of a single, uncompressed position track spanning the entire clip. The helper rejects loops, easing, missing endpoints and non-linear interpolation. It returns a separate animation or `null`. Review the duplicate before using it.
 
 ```gdscript

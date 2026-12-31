@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1060" height="466" viewBox="0 0 1060 466" role="img" aria-labelledby="title desc">
+  <title id="title">The middle of the fade</title>
+  <desc id="desc">The near leg at 50 milliseconds in Run 11 to Rest 5. The blended shin end sits 2.364 mm from the boot attachment. Moving the knee forward and up by 2.363 mm puts the end on the attachment without moving the boot. The distance at both ends of the fade is below 0.00001 mm.</desc>
+  <style>
+    text { font: 20px 'Segoe UI',Arial,sans-serif; fill: #143d40 }
+    .title { font-size: 33px; font-weight: 700 }
+    .sub { font-size: 18px }
+    .label { font-size: 17px; font-weight: 700; letter-spacing: 1.6px }
+    .number { font-size: 21px; font-weight: 700 }
+    .ink { stroke: #174a4d; fill: none; stroke-width: .78; stroke-linecap: round; stroke-linejoin: round }
+    .pivot { stroke: #174a4d; fill: #fff7e5; stroke-width: .43 }
+    .socket { fill:#f9ce65; stroke:#704925; stroke-width:.26 }
+    .tip { fill:#c94323; stroke:#fff8e8; stroke-width:.17 }
+    .grid { stroke: #c6cbbd; stroke-width: 1; stroke-dasharray: 4 5 }
+    .sample { fill:#bd3f22; stroke:#fff7e5; stroke-width:2 }
+  </style>
+  <defs>
+    <g id="shoe">
+      <path d="M -6.899 -20.961 L 9.339 -23.112" stroke-width="1.3" stroke-linecap="round" stroke="#a9763e"/>
+      <path d="M -.972 -14.826 L -1.873 -21.627" stroke-width=".4" stroke-dasharray=".55 .34" stroke="#a9763e"/>
+      <circle id="socket" class="socket" cx="-.972" cy="-14.826" r=".83"/>
+      <circle cx="0" cy="0" r=".78" class="pivot"/>
+    </g>
+  </defs>
+  <rect width="1060" height="466" rx="20" fill="#f6efde"/>
+  <text x="31" y="46" class="title">Where the leg and boot disagree</text>
+  <text x="32" y="79">Run 11 to Rest 5 · near leg at 50 ms, drawn from the measured pivots</text>
+  <rect x="22" y="98" width="244" height="308" rx="13" fill="#fff9e9"/>
+  <rect x="277" y="98" width="244" height="308" rx="13" fill="#deebe2"/>
+  <text class="label" x="42" y="127">MIXER</text>
+  <text class="label" x="296" y="127">LEG SOLVED</text>
+  <g transform="translate(130 150) scale(10 -10)">
+    <polyline id="mixed" points="0,0 5.803,-9.731 -2.798,-16.327" class="ink"/>
+    <use xlink:href="#shoe"/>
+    <circle cx="5.803" cy="-9.731" r=".81" class="pivot"/>
+    <path d="M -2.798 -16.327 L -.972 -14.826" stroke="#c94323" stroke-width=".26"/>
+    <circle cx="-2.798" cy="-16.327" r=".51" class="tip"/>
+  </g>
+  <g transform="translate(385 150) scale(10 -10)">
+    <polyline points="0,0 5.803,-9.731 -2.798,-16.327" stroke="#88a29b" stroke-width=".46" stroke-dasharray=".6 .5" fill="none"/>
+    <polyline id="solved" points="0,0 7.695,-8.316 -.972,-14.826" class="ink"/>
+    <use xlink:href="#shoe"/>
+    <circle cx="7.695" cy="-8.316" r=".81" class="pivot"/>
+    <circle cx="-.972" cy="-14.826" r=".44" class="tip"/>
+  </g>
+  <text x="564" y="126" class="label">SOCKET DISTANCE BEFORE SOLVING</text>
+  <path d="M623 174H1018 M623 254H1018" class="grid"/>
+  <path d="M623 334H1018" stroke="#6b7d76" stroke-width="1.8"/>
+  <g text-anchor="end">
+    <text x="611" y="181" class="sub">2 mm</text>
+    <text x="611" y="261" class="sub">1 mm</text>
+    <text x="611" y="341" class="sub">0</text>
+  </g>
+  <path d="M640 334V334 M700 334V251.42 M760 334V181.377 M820 334V144.842 M880 334V177.848 M940 334V264.947 M1000 334V334" stroke="#cf7b41" stroke-width="6"/>
+  <g id="curve" class="sample">
+    <circle cx="640" cy="334" r="7"/>
+    <circle cx="700" cy="251.42" r="7"/>
+    <circle cx="760" cy="181.377" r="7"/>
+    <circle cx="820" cy="144.842" r="7"/>
+    <circle cx="880" cy="177.848" r="7"/>
+    <circle cx="940" cy="264.947" r="7"/>
+    <circle cx="1000" cy="334" r="7"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="640" y="363" class="sub">0 ms</text>
+    <text x="820" y="363" class="sub">50 ms</text>
+    <text x="990" y="363" class="sub">100 ms</text>
+    <text x="820" y="400" class="number">Peak separation 2.364 mm</text>
+  </g>
+  <circle cx="42" cy="435" r="6" fill="#c94323"/><text x="58" y="442">Shin end</text>
+  <circle cx="189" cy="435" r="8" fill="#f9ce65" stroke="#704925" stroke-width="2"/><text x="207" y="442">Boot socket</text>
+  <text x="565" y="442">The knee moves 2.363 mm to close it.</text>
+</svg>

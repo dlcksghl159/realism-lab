@@ -6,6 +6,8 @@ A tailor’s apprentice with a thimble for a hat, a needle in his pack and a pro
 
 Start with [what fits in 48 pixels](cloth/). Zoom in on the eye. Now pick a material you would protect in a smaller drawing. It is surprisingly easy to improve the average and lose that detail.
 
+- **[Take the animated toy](https://dlcksghl159.github.io/realism-lab/thimble/Thimble.glb)** · [Dimensions and import advice](transfer/method.md). A rigid model with a run and an idle, ready for a 3D reader.
+- **[Did the whole pose come back?](transfer/)** · Try the boot after a run, then the chest. [See a fade separate an ankle](transfer/mixer/).
 - **[Play the step](https://dlcksghl159.github.io/realism-lab/step/)** · Move the mouse to the left. Point the nose right. Which way do the drawings run? [Take the trial offline](player/).
 - **[Which drawing should you keep?](reading/)** · Try a wide stride and a crossing. Can four cards play both ways? [See how sixteen studies change the question](reading/sources.md).
 - **[What did the dots miss?](windows/)** · Both boots stay in the same two cells while seven places in the outline change. Reverse all six drawings. Now watch just four ticks.
@@ -19,6 +21,6 @@ Two reports in [our search study](../find-it/#five-tests-worth-trying-next) ask 
 
 [Original plan](plan.md) · [Side view markers](studio/poses.json) · [Lighting and camera](studio/show.py) · [Render log](cloth/renders.tsv)
 
-[Try to break the animation on the second visit](transfer/before.md) or [choose what to study when the numbers look good](critique/plan.md). The [skill](../../skills/realism-lab/) works without the artwork or Blender.
+[Read the original cut test](transfer/before.md) or [choose what to study when the numbers look good](critique/). The [skill](../../skills/realism-lab/) works without the artwork or Blender.
 
 Thimble and the study illustrations are original work by Realism Lab, shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The source code is [MIT licensed](../../LICENSE).

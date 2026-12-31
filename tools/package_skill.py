@@ -209,6 +209,7 @@ CONTENTS = (
     "scripts/relief.py",
     "scripts/repeat_delta.py",
     "scripts/rigid_player.gd",
+    "scripts/rigid_tracks.gd",
     "scripts/route_queue.gd",
     "scripts/selection.mjs",
     "scripts/sequence.mjs",

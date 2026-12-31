@@ -160,6 +160,10 @@ We drew the [gauges](studies/steam-gauge/) and [mountain trams](studies/palette-
 
 [The viewer](studies/thimble/player/) repacks our own [small drawings](studies/thimble/windows/) without a remote dependency. The original art, comparisons, text and nine language editions are CC BY 4.0. Code is MIT. We used AI assistance for art, programming, analysis and translation. The deck contains no participant data.
 
+## A second visit to Thimble
+
+[Thimble](studies/thimble/) is an original Realism Lab character. [The animated model](docs/thimble/Thimble.glb), [pose illustrations, articles and measured results](studies/thimble/transfer/) are CC BY 4.0. The GLB carries the credit in its asset field. The model uses geometry and vertex colors generated from our own artwork. We used AI assistance, Blender, Godot and Three.js to produce and check these demonstrations. The studio render shows measured transforms. The original scripts, including the [Godot helper](skills/realism-lab/scripts/rigid_tracks.gd), are MIT. The [method](studies/thimble/transfer/method.md) and [mixer guide](studies/thimble/transfer/mixer/) link to the third-party implementations and documentation. No engine binaries are bundled with the study.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

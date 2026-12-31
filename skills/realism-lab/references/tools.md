@@ -93,6 +93,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/skin_tracks.gd`](../scripts/skin_tracks.gd) | [Rebuild a matching skinned clip at original key times](skin.md#check-a-resampled-skeleton-in-godot) | Godot 4.8 |
 | [`scripts/mask-gap.mjs`](../scripts/mask-gap.mjs) | [Measure overlap or the closest pair of pixel centres](clarity.md#measure-a-gap-on-screen) | JavaScript module |
 | [`scripts/rigid_player.gd`](../scripts/rigid_player.gd) | [Reset a reused rigid model without moving its owner](keys.md#restart-a-rigid-action-in-godot) | Godot 4.8 |
+| [`scripts/rigid_tracks.gd`](../scripts/rigid_tracks.gd) | [Complete silent components on private full-body actions](keys.md#check-a-missing-component) | Godot 4.8 |
 | [`scripts/marker_compare.py`](../scripts/marker_compare.py) | [Compare two marker captures](transfer.md) after a change in export, import or playback | Python standard library |
 | [`scripts/linear.mjs`](../scripts/linear.mjs), [`scripts/linear_track.gd`](../scripts/linear_track.gd) | [Check a lost turn and preserve timed positions](linear.md) | JavaScript module or Godot 4 |
 | [`scripts/keys.mjs`](../scripts/keys.mjs) | [Choose keys by local angle or marker position and preserve events](keys.md#choose-which-keys-to-keep) | JavaScript module |
