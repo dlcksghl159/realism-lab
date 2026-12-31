@@ -33,7 +33,7 @@ A separate search in drawing and physical performance also put the narrow contac
 
 - **How much should it turn?** [A developer working with a spatula](https://nicorakku.hatenablog.com/entry/2022/04/10/011956) describes fixing its angle. A puzzle may need a constant facing. At zero lift and zero turn the same grip comparison loses much of its purpose. Keep the game's orientation rule.
 - **How should it arrive?** A timed approach can keep moving when the hand stops. A distance-based approach can spend most of the lift in a single frame. On the [fast edge drop](settle/) all four approaches tied. The two 3 mm versions are candidates to show beside one another. The 3 mm reserve depends on this prop, camera and task.
-- **What should sound and delay add?** A wooden landing sound and a little resistance remain plausible. We left the desk silent so a tap could not answer for the foot. [The next comparison](lag/before.md) comes back to easing and the original fast reversal. A playback can catch a changed drop. It cannot choose a favorite animation for a player.
+- **What should sound and delay add?** A wooden landing sound and a little resistance remain plausible. We left the desk silent so a tap could not answer for the foot. On [two drops a quarter millimetre apart](lag/), easing the whole piece made both land at one setting and both miss at another. A playback can catch a changed drop. It cannot choose a favorite animation for a player.
 
 ## Use the pieces separately
 

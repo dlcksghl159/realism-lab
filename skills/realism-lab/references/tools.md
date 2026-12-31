@@ -24,7 +24,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/current.html`](../scripts/current.html) | [Read the ripples](environment.md#which-way-do-the-ripples-run) from shore and from a moving boat, then reverse one wave in 2D or 3D | Browser, offline in nine languages |
 | [`scripts/encounter.mjs`](../scripts/encounter.mjs) | [Check wave direction at rest, in motion and under finite sampling](environment.md#which-way-do-the-ripples-run) | JavaScript module |
 | [`scripts/swell.mjs`](../scripts/swell.mjs) | [Find the surface under a point, its normal and its speed](environment.md#put-a-marker-on-a-moving-crest) | JavaScript module |
-| [`scripts/follow.mjs`](../scripts/follow.mjs) | [Follow resolved motion or integrate a speed ramp](camera.md#follow-a-target-between-samples) | JavaScript module |
+| [`scripts/follow.mjs`](../scripts/follow.mjs) | [Follow resolved motion](camera.md#follow-a-target-between-samples), integrate a speed ramp or [isolate lag on an ornament](selection.md#does-easing-move-the-drop) | JavaScript module |
 | [`scripts/response.mjs`](../scripts/response.mjs) | [Retarget a moving highlight without crossing its goal](menus.md#reverse-a-moving-highlight) | JavaScript module |
 | [`scripts/strand.mjs`](../scripts/strand.mjs) | [Drive a flexible 2D or 3D attachment](animation.md#pin-a-strand-to-a-moving-hand) | JavaScript module |
 | [`scripts/cue_window.py`](../scripts/cue_window.py) | [Find repeated signals that could look identical through an obstruction](clarity.md#when-the-second-glimpse-repeats-the-first) | None |

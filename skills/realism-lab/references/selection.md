@@ -99,6 +99,12 @@ The helper fits an upright prop to one perspective or parallel view. World Y poi
 
 In a [3D spool test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/spool/pin/), a perfect projection still let a new pick return a point over 1 mm away in 237 of 1,040 samples. The same projected point can lie on both sides of the object.
 
+### Does easing move the drop?
+
+Carry the point beyond the rim. Reverse once and release exactly on the edge. Repeat just outside it. Compare the last held mark, the proposed foot, the commit and the next grab. If the grip should follow the hand, try lag on a loose ornament. For an intentionally heavy tool show which end governs contact.
+
+Feed `followLine(value, previous, current, seconds, halfLife)` from [follow.mjs](../scripts/follow.mjs) one **linear** segment at a time in the same coordinates. Start at the pickup and split at each recorded turn. Replay at two rates first keeping all turns, then dropping those between updates. [One reversal](https://github.com/dlcksghl159/realism-lab/tree/main/studies/spool/lag/) made a 5 ms half-life miss a valid edge and a 10 ms half-life accept an invalid one. A correct exponential cannot infer a missing turn.
+
 ### Could the player take it back?
 
 Drag onto the stand and hold still. Branch from the same moment. On one pass release. On another pull away and cancel. The pictures before the branch must agree. Now compare the last **held** picture with an actual placement, under a fingertip and uncovered. If it already looks finished, try reserving some lift or keeping a visible handle until release.

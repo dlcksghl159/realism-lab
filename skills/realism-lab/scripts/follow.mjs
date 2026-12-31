@@ -15,12 +15,37 @@ function weights(dt, halfLife) {
   return [Math.exp(-z), f, g]
 }
 
-// Use this when all you have is the last and current resolved positions.
-export function followLine(camera, x0, x1, dt, halfLife) {
-  if (![camera, x0, x1].every(Number.isFinite)) throw new RangeError('Use finite coordinates')
-  const [e, f] = weights(dt, halfLife)
-  if (dt === 0) return camera
-  return x1 - e * (x0 - camera) - f * (x1 - x0)
+// Advance one scalar toward a goal that traveled from start to end at a
+// constant speed during seconds. Use equal endpoints for a stationary goal.
+// Reinitialize x and both endpoints after a cut, cancel or new grab.
+export function followLine(x, start, end, seconds, halfLife) {
+  if (![x, start, end, seconds, halfLife].every(Number.isFinite) ||
+      seconds < 0 || halfLife <= 0)
+    throw new RangeError('Use finite positions, nonnegative time and positive half-life')
+  if (seconds === 0 || (x === start && x === end)) return x
+
+  const u = (seconds / halfLife) * Math.LN2
+  const p = -Math.expm1(-u)
+  // All three coefficients are nonnegative and sum to one. Scale extreme
+  // inputs before taking differences, and keep roundoff inside the hull.
+  const largest = Math.max(Math.abs(x), Math.abs(start), Math.abs(end))
+  const scale = largest > 1e300 || largest < 1e-300 ? largest : 1
+  const a = x / scale, b = start / scale, c = end / scale
+  let result
+  if (u < 0.5) {
+    // Weight of the new endpoint. Direct subtraction loses a short step.
+    let w
+    if (u < 0.01) {
+      w = u * (1/2 - u * (1/6 - u * (1/24 - u * (1/120 - u * (1/720 - u/5040)))))
+    } else w = 1 - p / u
+    result = a + ((p - w) * (b - a) + w * (c - a))
+  } else {
+    // Retain both a tiny memory of x and the trailing part of the ramp.
+    const decay = Math.exp(-u)
+    const trail = p * (halfLife / seconds) / Math.LN2
+    result = decay * a + (trail - decay) * b + (1 - trail) * c
+  }
+  return Math.max(Math.min(x, start, end), Math.min(Math.max(x, start, end), result * scale))
 }
 
 // If the path is known, preserve the camera across changes in acceleration.
