@@ -129,6 +129,7 @@ CHECKS = (
     "studies/aim-path/both.py",
     "studies/spool/lag/check.py",
     "studies/flight-marks/check.py",
+    "studies/flight-marks/second/check.py",
     "studies/forks/check.py",
     "studies/next-report/check.py",
     "studies/linger/check.py",

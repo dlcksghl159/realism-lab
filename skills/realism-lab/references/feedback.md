@@ -117,7 +117,7 @@ In [Thimble Post](https://dlcksghl159.github.io/realism-lab/postman/), pause hal
 
 ## Read a trail after a turn
 
-Hide the moving object behind a post. Let it reappear for a single frame. Repeat with a recent change of direction and check whether the trail sticks out past the edge that hits first. If you clear old strokes, keep the actual age of the surviving span. A short trail can mean a fresh turn as well as a slow object.
+Hide the moving object behind a post. Let it reappear for a single frame. Repeat with a recent change of direction and check whether the trail sticks out past the edge that hits first. Time the trail in seconds. [At 24 Hz](https://github.com/dlcksghl159/realism-lab/tree/main/studies/flight-marks/second/), two whole frame intervals give 83.3 ms and three give 125 ms. For a straight path, interpolate a 100 ms endpoint between samples if that's what the drawing needs. After clearing old strokes, keep the real age of the remaining span. A short trail can mean a fresh turn as well as a slow object.
 
 Check two drawings in succession. In [a pair of throws](https://github.com/dlcksghl159/realism-lab/tree/main/studies/flight-marks/), identical final pictures conceal contact times 87.5 ms apart. Revealing an earlier pose separates them. Ask for a timed press, a speed judgment and a preference separately.
 

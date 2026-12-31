@@ -2,7 +2,7 @@
 
 Give the ball a clear leading edge. **Try a short trail if the ball can emerge from cover with only one pose left to see.** After a turn, preserve one more recent pose if possible. Two different arrivals can leave exactly the same trail.
 
-These are readings from original game pixels. We have no player presses, speed votes or preferences. [The published studies](search.md) give good reasons to ask for all three separately. This first run follows the [plan](before.md). The separate 24 Hz test remains unopened.
+These are readings from original game pixels. We have no player presses, speed votes or preferences. [The published studies](search.md) give good reasons to ask for all three separately. This first run follows the [plan](before.md). We then [tested 24 Hz](second/) with the same rules. Find out why a 40 ms glimpse and a 42 ms glimpse gave different results.
 
 ![A stitched plum ball approaches a glove in two projections. Five lines add catches on brief straight views. With 120 ms of history, the edge alone ties.](glimpse.svg)
 
