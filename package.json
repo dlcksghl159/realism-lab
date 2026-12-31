@@ -54,7 +54,7 @@
     "test:frame": "node web/build-frame.mjs --check && node tests/frame-samples.mjs && node tests/frame.mjs",
     "test:pixel": "node web/build-pixel.mjs --check && node tests/pixelgrid.mjs && node studies/pixel/grid.mjs && node studies/pixel/route.mjs && node tests/pixel.mjs",
     "test:line-saving": "node web/build-line.mjs --check && node tests/draft.mjs && node tests/line-saving.mjs",
-    "test:line": "node web/build-line.mjs --check && node tests/yard.mjs && node tests/jobs.mjs && python -S studies/line/verify_jobs.py --short && node tests/line.mjs && node tests/orchard.mjs",
+    "test:line": "node web/build-line.mjs --check && node tests/line-pack.mjs && node tests/yard.mjs && node tests/jobs.mjs && python -S studies/line/verify_jobs.py --short && node tests/line.mjs && node tests/orchard.mjs",
     "test:pick": "node web/build-pick.mjs --check && node tests/selection.mjs && python -S studies/window/crosscheck.py && node tests/pick.mjs",
     "test:turns": "node tests/puzzle.mjs && node tests/turns.mjs && node tests/checkpoint.mjs",
     "test:rail": "node tests/rail.mjs && node studies/line/rail.mjs --check && node tests/playhead.mjs && node tests/periodic.mjs && node studies/line/trail.mjs",

@@ -1,6 +1,6 @@
 /** Turn the original game buffers into uncompressed, editable rigid parts. */
 import { Asset } from '../../court/binary.mjs'
-import { decode } from '../../../web/court/mesh.js'
+import { decode } from '../../../web/line/mesh.js'
 import { readFile, mkdir } from 'node:fs/promises'
 import { motor, keys, clip } from './motion.mjs'
 import { pair, materials, color } from './fields.mjs'

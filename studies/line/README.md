@@ -39,6 +39,8 @@ npm run test:scenery
 
 Change [the game source](../../web/line/) and run `npm run build:line` to rebuild its scripts, styles and manifest. `node web/build-line.mjs --check` compares the generated files and checks the packed resources without writing. Only use `node web/build-line.mjs --assets` after a complete model build. It replaces both published sets of geometry from `.local/line/site/gear`. The [film and frame viewer](film.md) has its own build.
 
+Both the yard and the [locomotive bench](../../docs/bench/) read the same engine meshes. [Check the 62 packed meshes](pack.md) against the originals with `node tests/line-pack.mjs`. Rebuild both viewers after changing the reader.
+
 For the project introduction, `node studies/line/gallery.mjs` makes small WebP previews. `node studies/line/banner.mjs` makes the still. Add `--motion` with FFmpeg and the title sequence from the film render for the four-second animation. Use the [full frames](https://dlcksghl159.github.io/realism-lab/orchard/) for visual comparisons.
 
 ## Rebuild the locomotive

@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { decode } from '../court/mesh.js'
+import { readMesh } from './mesh.js'
 import { sprigMips } from './sprig.mjs'
 import roomShader from './room.glsl'
 import vertexShader from './finish.vert.glsl'
@@ -128,9 +128,8 @@ export function paint(fine = true, multisample = false, room = false) {
     const url = new URL(key + '.bin', new URL(base, location.href))
     const request = fetch(url).then(async (r) => {
       if (!r.ok) throw Error('Missing model ' + key)
-      const raw = await decode(await r.arrayBuffer())
+      const raw = await readMesh(r)
       const { geometry, spec } = raw
-      if (spec.joints.length > 16) throw Error('Rigid part count')
       geometry.computeBoundingSphere()
       geometry.boundingSphere.center.multiplyScalar(1 / spec.pitch)
       geometry.boundingSphere.radius =

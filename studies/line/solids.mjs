@@ -2,7 +2,7 @@
 import * as T from 'three'
 import { readFile } from 'node:fs/promises'
 import { MeshBVH } from 'three-mesh-bvh'
-import { decode } from '../../web/court/mesh.js'
+import { decode } from '../../web/line/mesh.js'
 import { bind } from './rig.mjs'
 
 export const path = new URL(
