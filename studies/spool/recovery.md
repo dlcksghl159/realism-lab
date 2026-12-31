@@ -6,6 +6,8 @@ We have a desk and a wooden spool in two views. We have looked at the drawings, 
 
 What about the time around those trials? We have one extra set of comparisons to choose. Our first guess is to interrupt the movement, hide the animation and ask **where the spool ended up**. Keep a missed drop, a cancelled one and a successful one. Try with sound off. Save the final picture and the state the next input would act on. We would prefer this to a second way to show settling if those outcomes could look the same.
 
+[What changed when we collected the reports?](grip/reading.md) · [Run the same gesture twice](grip/)
+
 ## Test the choice itself
 
 Find public, first-person descriptions of handling an object on a screen. Search for someone who stopped, could not start, tried a different action or could not get back. Keep the original activity with each report. A person who wants to reorganize a board can need a different outcome than a person moving one spool.

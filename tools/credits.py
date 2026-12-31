@@ -184,6 +184,10 @@ The [elbow study](studies/thimble/elbows/) builds on the original [workshop and 
 
 The [proposed study](studies/spool/plan.md), [three readings and local search record](studies/spool/prior.md) and the [follow-up on a missing task](studies/spool/recovery.md) are original Realism Lab work with AI assistance under CC BY 4.0. Outside studies and production accounts are linked for reference and retain their own terms.
 
+## One tap after a drag
+
+Realism Lab made the [input examples, chart, tables and text](studies/spool/grip/) with AI assistance, CC BY 4.0. The [public accounts](studies/spool/grip/reading.md) remain with their authors. The [follow-up plan](studies/spool/paths/before.md) describes a separate use of CC BY 4.0 research data by Leah Findlater and Lotus Zhang. The input scripts including [pickup.mjs](skills/realism-lab/scripts/pickup.mjs) are MIT.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

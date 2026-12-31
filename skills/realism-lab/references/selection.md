@@ -76,6 +76,32 @@ This recognizer owns one pointer. Feed all delivered motion samples, including c
 | Unity | Check [pointer, device and touch identity](https://docs.unity3d.com/ja/Packages/com.unity.inputsystem%401.4/api/UnityEngine.InputSystem.UI.ExtendedPointerEventData.html) on the package version in the project. Repeat with a second finger when a menu opens. |
 | Unreal | Exercise [OnDrop](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/UMG/UUserWidget/OnDrop?lang=en-US) and [cancellation](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/Widget/DragAndDrop/CancelDragDrop) on different paths. Confirm that only a validated destination changes the model. |
 
+### Try one more tap
+
+After a rejected drag, tap the empty destination. Does the item jump? Put it back again, then try two deliberate taps with a little motion. A control that always clears the selection can fail the second test.
+
+Use [`Pickup`](../scripts/pickup.mjs) for one selected or dragged item. Name the object in `item` and the visible tap target in `site`. A drag can test the fit of the whole footprint separately in `drop`. Omit a target or use `null` when it cannot receive the item.
+
+~~~js
+import { Pickup } from './scripts/pickup.mjs'
+const hand = new Pickup({ method: 'both', travel: 6 })
+const first = { pointer: 7, revision: 14, x: 80, y: 40, item: 'spool' }
+const seat = { pointer: 7, revision: 14, x: 170, y: 40, site: 'east' }
+hand.begin(first)
+hand.move(7, 126, 40)
+console.assert(hand.finish({ ...first, x: 82 }).action === 'cancel')
+console.assert(!hand.begin(seat))
+
+hand.begin(first)
+console.assert(hand.finish({ ...first, x: 82 }).action === 'select')
+hand.begin(seat)
+console.assert(hand.finish(seat).method === 'tap')
+~~~
+
+- Capture on a successful `begin`. Feed all samples. On a fast release `finish` can start **and end** a drag, so pass the final `drop` even if no move arrived. A `drop` result is a proposal. Recheck the target and revision before applying it once.
+- Show `selected` and `dragging` separately. Check IDs against `null`. Ignore release of a different pointer. Call `cancel(id)` on lost capture, `cancel()` to clear the whole interaction on escape, suspension or a new layout. Increase the revision when the action changes.
+- Try `method: 'tap'` and `method: 'drag'` separately. The same motion can mean [a click or an abandoned drag](https://github.com/dlcksghl159/realism-lab/tree/main/studies/spool/grip/). For labeled paths, `travelWindow([{ method, points: [[x0, y0], [x1, y1]] }])` returns the widest tap, shortest drag and a possible threshold. Include all the points. A null sample means these movements need another way to separate them.
+
 ## Choose with the cost of a mistake
 
 [Try the four rules](https://dlcksghl159.github.io/realism-lab/pick/) on one point. Then reverse the candidate order. If the answer changes when independent objects swap list positions, check direct priority and tie handling.

@@ -90,6 +90,7 @@ CHECKS = (
     "studies/thimble/bearing/check.py",
     "studies/web-film/second/check.py",
     "studies/thimble/elbows/check.py",
+    "studies/spool/grip/check.py",
     "studies/forks/check.py",
     "studies/next-report/check.py",
     "studies/linger/check.py",
