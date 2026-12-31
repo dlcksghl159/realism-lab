@@ -76,6 +76,27 @@ This recognizer owns one pointer. Feed all delivered motion samples, including c
 | Unity | Check [pointer, device and touch identity](https://docs.unity3d.com/ja/Packages/com.unity.inputsystem%401.4/api/UnityEngine.InputSystem.UI.ExtendedPointerEventData.html) on the package version in the project. Repeat with a second finger when a menu opens. |
 | Unreal | Exercise [OnDrop](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/UMG/UUserWidget/OnDrop?lang=en-US) and [cancellation](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/Widget/DragAndDrop/CancelDragDrop) on different paths. Confirm that only a validated destination changes the model. |
 
+### Keep the point that was grabbed
+
+Pick up a small off-center detail. Keep the finger still. Lift and turn the item. The item's center may need to move. If you constrain only the center, the paper under the finger can slip. Repeating the hit test each frame can pick a different face. Keep the original local point until the gesture ends.
+
+```js
+import { localGrip, pin } from './scripts/pin.mjs'
+
+// On press, use the world hit and the exact pose on screen.
+const grip = localGrip(hit, pose)
+// On each move, resize or final release, after updating the viewport.
+const next = pin(project, grip, { u, v }, { h: 12, yaw: Math.PI / 2 })
+```
+
+The helper fits an upright prop to one perspective or parallel view. World Y points up. Use millimetres, yaw in radians from +X toward −Z and a base pose `{x,z,h,yaw}`. For other units, pass `{maxX,maxZ,maxH}` as the fifth argument. The defaults let the center move ±57 in X, ±26 in Z and 0 to 20 in height. `project(x,y,z)` returns continuous `{u,v}` or `null`. Map the pointer to the same pixels. Use one camera through the solve and draw. Perspective corners must lie in front of the camera. Use the geometry that actually turns.
+
+- On success draw `next.x, next.z, next.h, next.yaw`. Compare `next.u, next.v` to the requested pixel and show the real landing area if `next.limited`. The returned `error` is the final pixel gap after independently clamping the two center coordinates. This is a physical stop. Other designs can minimize the gap along the projected boundary.
+- On `null` keep the last valid pose or cancel. Try an unreachable location, a lens change and contact hidden by another surface. A precise projection can point to a spot the player cannot see.
+- Evaluate the target with the actual footprint at release. Keep the intended input and the displayed footprint separately if the drawing trails the pointer. Check one valid placement at the edge and a second press immediately afterward.
+
+In a [3D spool test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/spool/pin/), a perfect projection still let a new pick return a point over 1 mm away in 237 of 1,040 samples. The same projected point can lie on both sides of the object.
+
 ### Try one more tap
 
 After a rejected drag, tap the empty destination. Does the item jump? Put it back again, then try two deliberate taps with a little motion. A control that always clears the selection can fail the second test.

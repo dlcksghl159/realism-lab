@@ -245,6 +245,10 @@ Original [side view](web/veil/shore/) and [forward view](web/veil/harbor/), proc
 
 The [railway controls and translations](web/veil/), original badges and [paired view](studies/veil/coast.jpg), [replay](studies/veil/trip/) and article were created for Realism Lab. The page uses the two original pier renderers and the [stripes](studies/veil/bands.md). New code is MIT. Illustrations, text and observations are CC BY 4.0. No participant records are included.
 
+## The two sewing tables
+
+The [painted overhead table](web/spool/flat/), [3D room](web/spool/volume/), metalwork, fabrics, spool, patterns, [height comparisons](studies/spool/paint/) and [grip diagrams](studies/spool/pin/) are original to Realism Lab. The oblique view and mesh test use Three.js under MIT. New art, measurements and writing are CC BY 4.0. New code, including the [grip helper](skills/realism-lab/scripts/pin.mjs), is MIT.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

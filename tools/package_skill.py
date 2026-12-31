@@ -197,6 +197,7 @@ CONTENTS = (
     "scripts/landmarks.mjs",
     "scripts/periodic.mjs",
     "scripts/pickup.mjs",
+    "scripts/pin.mjs",
     "scripts/pixelgrid.mjs",
     "scripts/conform.mjs",
     "scripts/playhead.mjs",

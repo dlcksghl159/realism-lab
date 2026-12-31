@@ -47,6 +47,14 @@ If a printed word appears twice under side light, find out whether the second ou
 
 Filtering increases visibility smoothness. It cannot recreate missing blockers. A contact shadow can bridge a resolution gap only if the relevant information is available to that pass.
 
+### Separate lift from its shadows
+
+Set the prop on the support. Change only the height sent to the cast shadow. Then fade the tight contact rim without lifting the prop. Finally lift the prop to that height. Which step changed the answer? Add an empty-table view, bring the camera down to show the base and repeat with a fingertip covering the press site.
+
+In [two drawings of a spool](https://github.com/dlcksghl159/realism-lab/tree/main/studies/spool/paint/), the seated and raised poses with matching shadow inputs made identical overhead images. Both renderers faded the rim out by 3 mm. Above that height a wider shadow could still move. In the phone-size overhead view a 48 px disk hid the entire measured rim change at the chosen cutoff. Moving the cover or threshold changes what survives.
+
+If a game needs both atmospheric light and a landing aid, test the cast shadow and a marker directly below the foot independently. A cast that follows the sun may point away from the drop target. Confirm where the next input will act. [Watch the point under the finger](selection.md#keep-the-point-that-was-grabbed) when the object turns.
+
 ## Interior and exterior
 
 1. Lock exposure, tone mapping and white balance. Check direct and indirect illuminance contributions on a neutral patch before adding fill. Check a dark doorway and a bright patch of sky on the same path.

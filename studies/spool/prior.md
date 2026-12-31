@@ -33,6 +33,6 @@ The contact shadow was also the first choice from a search through drawing and p
 
 The game may need no extra movement at all. A round, unmarked bobbin can spin about its center without changing its picture. A cue that distinguishes two pictures could still give the wrong impression. Keep each question open for a first showing.
 
-[Who got far enough to judge the landing?](recovery.md)
+[Who got far enough to judge the landing?](recovery.md) · [What the rim could show](paint/) · [Holding a point through a turn](pin/)
 
 **Timing.** This is a follow-up to the [original plan](plan.md). The editors knew what the wider searches had proposed before commissioning the three local readings. We began drawing the test piece after those replies. The first art checks already exercised the shadow switches and rotation. At this point we had no player judgments, completed carry comparisons or landing comparisons.

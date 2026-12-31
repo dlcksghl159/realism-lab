@@ -110,6 +110,8 @@ CHECKS = (
     "studies/horizon/kyoto/check.py",
     "studies/horizon/budget/check.py",
     "studies/veil/trip/check.py",
+    "studies/spool/pin/check.py",
+    "studies/spool/paint/check.py",
     "studies/forks/check.py",
     "studies/next-report/check.py",
     "studies/linger/check.py",

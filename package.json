@@ -6,6 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "test:pin": "node studies/spool/pin/check.mjs && node studies/spool/pin/picture.mjs && node studies/spool/pin/mesh.mjs",
     "build:veil": "node web/veil/build.mjs",
     "test:veil": "node web/veil/build.mjs --check && node tests/veil-motion.mjs && node tests/veil.mjs --file",
     "build:raised": "node web/raised/build.mjs",
