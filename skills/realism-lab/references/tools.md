@@ -20,6 +20,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/pen.html`](../scripts/pen.html) | [Time contact on a tilted board](animation.md#time-the-hand-and-draw-the-stroke) and inspect a missing stroke sample | Browser, offline in nine languages |
 | [`scripts/rays.py`](../scripts/rays.py) | [Compare beacon spacing](hud.md#move-the-viewer) from an assumed seat and look point | None |
 | [`scripts/wake.html`](../scripts/wake.html) | Compare [water](environment.md#read-the-line-that-was-drawn), [cloth](animation.md#give-the-pin-its-own-clock), [camera](camera.md#follow-a-target-between-samples) and [focus](menus.md#reverse-a-moving-highlight) in the same shot | Browser, offline in nine languages. 3D needs WebGL 2 |
+| [`scripts/encounter.mjs`](../scripts/encounter.mjs) | [Check wave direction at rest, in motion and under finite sampling](environment.md#which-way-do-the-ripples-run) | JavaScript module |
 | [`scripts/swell.mjs`](../scripts/swell.mjs) | [Find the surface under a point, its normal and its speed](environment.md#put-a-marker-on-a-moving-crest) | JavaScript module |
 | [`scripts/follow.mjs`](../scripts/follow.mjs) | [Follow resolved motion or integrate a speed ramp](camera.md#follow-a-target-between-samples) | JavaScript module |
 | [`scripts/response.mjs`](../scripts/response.mjs) | [Retarget a moving highlight without crossing its goal](menus.md#reverse-a-moving-highlight) | JavaScript module |

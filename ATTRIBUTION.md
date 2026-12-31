@@ -277,6 +277,10 @@ Realism Lab wrote [the analysis, example and masked comparisons](studies/patch-n
 
 Realism Lab drew [the rooftop crossing](web/upbeat/roof/) and created [the clearance comparison](studies/upbeat/line/) with original poses, rules and markers. Code including [the pose clock](skills/realism-lab/scripts/retime.mjs) uses MIT. The illustration, writing and measurements use CC BY 4.0. [Timing references and math](studies/upbeat/line/math.md) credit the related work.
 
+## Two wave directions from a moving camera
+
+NOAA National Data Buoy Center provided the 2023 [South Hatteras](studies/swell/41002-sources.tsv) and [West Oregon](studies/swell/46002-sources.tsv) observations. The selected, reordered day records in `41002-extract.tsv` and `46002-extract.tsv` retain the source's [public domain terms](https://www.weather.gov/disclaimer/). The [direction analysis](studies/swell/), cue plot, synthetic examples and game guidance are by Realism Lab with AI assistance under CC BY 4.0. No endorsement is implied. The code and [motion helper](skills/realism-lab/scripts/encounter.mjs) are MIT.
+
 ## A blink under a lock of hair
 
 [Night Shift](web/blink/) packages this original art in [a portable player](skills/realism-lab/scripts/blink.html). The viewer, renderer, codec and checks use MIT. The embedded pictures, text and translations use CC BY 4.0.

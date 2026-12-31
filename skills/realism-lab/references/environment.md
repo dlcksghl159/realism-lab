@@ -71,6 +71,25 @@ Pin one leaf to a fruit by object IDs and keep the same plant seed. Rotate the l
 
 If parts can change detail independently, try all four near and far pairings and any simultaneous fade. Check the transition both ways. In a [citrus tree test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/citrus/) three pairs cut only with a coarse blade against fine fruit. Try switching a whole cluster together. Then watch another branch in motion, at game size, before paying to keep extra triangles.
 
+## Which way do the ripples run?
+
+Freeze the heading. Replay one segment twice, once with a fixed camera and once following the player. Compare the fine and broad height passes at each speed. A camera can overtake the short waves while the long ones keep running ahead. If the reversal survives at rest, check the headings by wavelength. If only the highlights change direction, inspect the normals and reflection sampling next.
+
+For a linear height field, use [encounter.mjs](../scripts/encounter.mjs). Pass `length` and `amplitude` in metres, travel `direction` in XZ, and positive `omega` in radians per second if you override deep-water dispersion. Keep horizontal steepness at zero. Set `axis` to a world XZ direction and `velocity` to the camera's world XZ metres per second. `sigma` is the standard deviation of an isotropic Gaussian blur in metres before sampling the line.
+
+```js
+import { encounter } from './scripts/encounter.mjs'
+const waves = [{ length: 128, amplitude: 1 }, { length: 16, amplitude: 0.5 }]
+for (const sigma of [2, 12]) {
+  const d = encounter(waves, { sigma, velocity: [7, 0], spacing: 0.25, step: 1/30 })
+  console.log(d.fixedSign, d.movingSign, d.sampledSign) // + − − then + + +
+}
+```
+
+Use `fixed` and `moving` for the mean negative product of spatial slope and time derivative divided by a common motion scale. Positive points along the axis. `sampled` uses centered differences at the requested `spacing` and `step`. A zero sign means weak or absent motion. The default margin of 0.10 is a test choice. Inspect `height` (four times RMS), `spaceRisk` and `timeRisk` before trusting the sign. Repeat at twice the spatial and temporal density. Phase averaging assumes independent components and cannot stand in for a short clip.
+
+In [two offshore samples](https://github.com/dlcksghl159/realism-lab/tree/main/studies/swell/) camera travel created opposite signs at the two scales on 19 and 39 dates. Giving the low and high frequencies separate directions recovered fewer than half the reversals at rest on either coast. Changing blur or the sign margin changed the counts. Check your game's own movement and filters.
+
 ## Put a marker on a moving crest
 
 For one wave along X, let `k = 2π / wavelength`, `θ = k p − ω t + phase` and use `x = p − (s/k) sin θ`, `y = A cos θ`. A vertex tagged `p` moves sideways. A fixed post at `x` needs the inverse. Start at `p = x` and repeat `p = x + (s/k) sin θ(p)` with `|s| < 1`. For residual `r = p − (s/k) sin θ(p) − x`, a height error bound is `|A k r| / (1 − |s|)`. Stop against the required precision with an iteration cap and a bracketed fallback. Match phase time, displacement and the mesh diagonal. On a coarse mesh query the drawn triangle for visual contact. Keep the simulation’s support model explicit. [Test a post and crossing waves](https://github.com/dlcksghl159/realism-lab/tree/main/studies/ripples/).

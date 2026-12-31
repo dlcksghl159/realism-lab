@@ -136,6 +136,7 @@ CONTENTS = (
     "scripts/response.mjs",
     "scripts/follow.mjs",
     "scripts/swell.mjs",
+    "scripts/encounter.mjs",
     "scripts/strand.mjs",
     "scripts/variety.mjs",
     "scripts/morphs.mjs",
