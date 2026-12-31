@@ -6,6 +6,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "build:raised": "node web/raised/build.mjs",
+    "test:raised": "node web/raised/build.mjs --check && node web/raised/art/check.mjs chrome && node tests/raised.mjs --file",
     "build:travel": "python tools/travel.py --write",
     "test:travel": "python tools/travel.py && node web/travel/check.mjs chrome skills/realism-lab/scripts/travel.html",
     "build:quiet": "node web/quiet/build.mjs",

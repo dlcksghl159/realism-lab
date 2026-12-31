@@ -1,0 +1,2763 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c232d">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 16 9 3h14l8 13-8 13H9Z' fill='%23e5b56d'/%3E%3Cpath d='M6 16l5-9h10l5 9-5 9H11Z' fill='%23153239'/%3E%3Cpath d='M16 8l2 6 5 2-5 2-2 6-2-6-5-2 5-2Z' fill='%238ce1df'/%3E%3C/svg%3E">
+<title>High or hollow? · Realism Lab</title>
+<style>:root {
+  color-scheme: dark;
+  --ink: #f7f0d9;
+  --night: #0c232d;
+  --quiet: #adc5c9;
+  --gold: #f0c37f;
+  --aqua: #95e2d6;
+  --line: #a9caca44;
+  --wash: #2b4a5344;
+  font:
+    17px/1.48 'Segoe UI',
+    'Helvetica Neue',
+    system-ui,
+    sans-serif;
+  background: var(--night);
+  color: var(--ink);
+  font-synthesis: none;
+  text-size-adjust: 100%;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 28% 45%, #153c45 0%, transparent 54%),
+    linear-gradient(106deg, #0c2632, #0b1e28);
+  min-height: 100vh;
+  overflow-wrap: anywhere;
+}
+button,
+select,
+output,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+summary,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+summary,
+select,
+input:not([type='range']),
+a {
+  touch-action: manipulation;
+}
+button,
+summary,
+select,
+input {
+  cursor: pointer;
+}
+button,
+a,
+summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+a,
+summary {
+  color: var(--quiet);
+}
+button,
+.choices span {
+  justify-content: center;
+  text-align: center;
+  font-weight: 620;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--wash);
+  line-height: 1.23;
+  min-height: 48px;
+  padding: 0.6rem 0.8rem;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex: none;
+  pointer-events: none;
+}
+a svg,
+summary svg {
+  width: 17px;
+  height: 17px;
+}
+.reverse {
+  transform: scaleX(-1);
+}
+button:disabled,
+input:disabled {
+  opacity: 0.47;
+  cursor: default;
+}
+:focus-visible,
+.choices input:focus-visible + span,
+.locale:focus-within {
+  outline: 3px solid #8be6e2;
+  outline-offset: 4px;
+}
+h1:focus {
+  outline: none;
+}
+.sr,
+.choices input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  padding: 0;
+  opacity: 0;
+}
+h1,
+h2,
+p,
+fieldset,
+form {
+  margin: 0;
+}
+h1,
+h2 {
+  font-family: Georgia, Cambria, serif;
+  letter-spacing: -0.039em;
+  text-wrap: balance;
+  font-weight: 400;
+}
+h1 {
+  font-size: clamp(2.28rem, 4.4vw, 3.6rem);
+  line-height: 1.08;
+  margin: 0.6rem 0 0.72rem;
+}
+h2 {
+  font-size: 1.55rem;
+  line-height: 1.18;
+}
+h1:lang(ja),
+h1:lang(zh),
+h1:lang(ko),
+h2:lang(ja),
+h2:lang(zh),
+h2:lang(ko) {
+  font-family: inherit;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.036em;
+}
+:lang(ko) {
+  word-break: keep-all;
+}
+p {
+  color: #c3d1d1;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+header,
+footer,
+main,
+noscript {
+  width: min(1240px, 92%);
+  margin: auto;
+}
+header,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+header {
+  flex-wrap: wrap;
+  padding: 1.3rem 0 0.5rem;
+}
+#home {
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 1.12rem;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+#home svg {
+  width: 30px;
+  height: 30px;
+  color: var(--gold);
+  stroke-width: 1.15;
+}
+.hair {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.locale {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 8px;
+  padding: 8px 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  min-height: 44px;
+}
+.locale span {
+  min-width: 0;
+}
+.locale svg {
+  color: var(--gold);
+  width: 17px;
+}
+.locale svg:last-of-type {
+  color: var(--quiet);
+  width: 14px;
+}
+select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+option {
+  background: var(--night);
+  color: white;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.26fr) minmax(380px, 1fr);
+  column-gap: clamp(2rem, 5.2vw, 6rem);
+  row-gap: 1.6rem;
+  align-items: center;
+  padding: clamp(1.6rem, 4vh, 3rem) 1.5% 1.65rem;
+  min-height: min(calc(100svh - 155px), 880px);
+}
+article {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  min-width: 0;
+}
+#trial,
+#lab {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  min-width: 0;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--gold);
+  font-size: 0.83rem;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  font-weight: 650;
+}
+.eyebrow i {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  rotate: 45deg;
+  background: var(--gold);
+}
+#progress {
+  display: flex;
+  gap: 5px;
+  margin-inline-start: auto;
+  align-items: center;
+}
+#progress i {
+  height: 3px;
+  width: clamp(11px, 1.6vw, 26px);
+  transform: none;
+  rotate: 35deg;
+  background: #46626a;
+  border-radius: 3px;
+}
+#progress .on {
+  background: var(--gold);
+}
+.deck {
+  max-width: 34em;
+  font-size: clamp(1.02rem, 1.31vw, 1.16rem);
+}
+.piece {
+  position: relative;
+  display: grid;
+  place-items: center;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: center;
+  min-width: 0;
+}
+.dial {
+  width: 100%;
+  max-width: min(700px, 83svh);
+  aspect-ratio: 1;
+  position: relative;
+  margin: auto;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#bezel {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  stroke-linecap: butt;
+  stroke-width: 1;
+}
+#degrees {
+  stroke-width: 1.8;
+}
+#board {
+  width: 89.5%;
+  height: 89.5%;
+  position: absolute;
+  inset: 5.25%;
+  border-radius: 50%;
+  filter: drop-shadow(0 1.25rem 1rem #0412159e);
+}
+body.lab #board {
+  cursor: grab;
+  touch-action: none;
+}
+body.lab #board:active {
+  cursor: grabbing;
+}
+#land {
+  position: absolute;
+  inset: 5.25%;
+  pointer-events: none;
+}
+#land button {
+  position: absolute;
+  inset: auto;
+  min-height: 44px;
+  width: clamp(44px, 14%, 66px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 0;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  border: 1.5px dashed #fff5da;
+  box-shadow:
+    0 0 0 1px #001d24,
+    inset 0 0 0 1px #001d24;
+  background: #0000;
+  outline-offset: 2px;
+}
+#land button:focus-visible {
+  outline-offset: 0;
+  outline-color: white;
+}
+#land button::after {
+  content: attr(data-index);
+  color: #ffefc8;
+  font-size: 0.68rem;
+  display: grid;
+  place-items: center;
+  background: #092c34;
+  border-radius: 50%;
+  height: 20px;
+  width: 20px;
+  position: absolute;
+  right: -2px;
+  top: -5px;
+}
+#land button[data-mark] {
+  background: #08232bbb;
+  box-shadow: 0 0 0 2px #fff;
+  border: 0;
+  color: var(--ink);
+  font-size: 1.6rem;
+}
+.read {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  place-items: center;
+  margin: 0.8rem auto 0;
+  text-align: center;
+  max-width: 32rem;
+  font-size: 0.84rem;
+}
+summary {
+  list-style: none;
+  min-height: 40px;
+  font-size: 0.94em;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details[open] > summary svg {
+  transform: rotate(180deg);
+}
+.read details {
+  width: 100%;
+}
+.read p {
+  margin: 0.22rem 0;
+  color: var(--quiet);
+}
+fieldset {
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+fieldset + fieldset {
+  margin-top: 1.17rem;
+}
+legend {
+  font-size: 0.94rem;
+  font-weight: 600;
+  padding: 0 0 0.58rem;
+  color: var(--ink);
+  line-height: 1.38;
+  max-width: 100%;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+.choices label {
+  display: flex;
+  min-width: 0;
+  cursor: pointer;
+  position: relative;
+}
+.choices span {
+  color: #d3e1df;
+  flex: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.43rem;
+  padding: 0.78rem 0.38rem;
+  font-size: 0.95rem;
+}
+.choices span svg {
+  stroke-width: 1.55;
+  width: 29px;
+  height: 24px;
+  color: var(--gold);
+}
+.choices input:checked + span {
+  border-color: var(--aqua);
+  background: #225052;
+  box-shadow: inset 0 0 0 1px var(--aqua);
+  color: white;
+}
+.choices input:checked + span svg {
+  color: var(--aqua);
+}
+.nav {
+  display: flex;
+  align-items: stretch;
+  gap: 0.64rem;
+  margin-top: 1.5rem;
+}
+.primary {
+  flex: 1;
+  color: #122931;
+  border-color: transparent;
+  background: var(--gold);
+  min-height: 54px;
+  gap: 0.8rem;
+}
+.primary:disabled {
+  opacity: 0.6;
+}
+.box {
+  min-width: 50px;
+  padding: 0.52rem;
+}
+.secondary {
+  color: var(--aqua);
+}
+.link {
+  background: none;
+  padding: 0.2rem 0.08rem;
+  border: none;
+  color: var(--aqua);
+  font-size: 0.94rem;
+}
+.link svg {
+  width: 17px;
+}
+#skip {
+  margin-top: 0.49rem;
+}
+.fine {
+  font-size: 0.85rem;
+  color: var(--quiet);
+  margin-top: 0.45rem;
+}
+body.lab main {
+  row-gap: 1rem;
+}
+body.lab h1 {
+  font-size: clamp(2rem, 3.3vw, 2.9rem);
+  margin: 0.22rem 0 0.3rem;
+}
+body.lab article {
+  display: flex;
+  flex-direction: column;
+}
+body.lab .deck {
+  font-size: 1rem;
+  color: var(--aqua);
+}
+.turns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(4px, 0.48rem, 9px);
+}
+.turns button:not(.box) {
+  flex: auto;
+  padding-inline: min(0.5rem, 8px);
+  gap: min(0.5rem, 8px);
+}
+.turns svg {
+  color: var(--gold);
+}
+#angles {
+  margin: 0.63rem 0 0.8rem;
+}
+#angles label {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, min(36%, 6.5rem)) minmax(0, 1fr) 3.12em;
+  gap: 0.5rem;
+  min-height: 46px;
+  font-size: 0.9rem;
+}
+output {
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+  text-align: right;
+}
+input[type='range'] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--aqua);
+  background: none;
+  min-height: 42px;
+}
+input[type='checkbox'] {
+  accent-color: var(--aqua);
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  margin: 0;
+}
+#lighting span {
+  padding: 0.55rem 0.24rem;
+  font-size: 0.85rem;
+  min-height: 46px;
+  justify-content: center;
+}
+#lampNote {
+  min-height: 3.1em;
+  margin: 0.69rem 0 0.3rem;
+}
+.switches,
+.alter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.02rem;
+  font-size: 0.87rem;
+}
+.switches label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.43rem;
+  min-height: 42px;
+}
+.alter {
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.alter button {
+  flex: 1;
+  padding: 0.55rem 0.45rem;
+}
+#lab .nav {
+  margin-top: 0.71rem;
+  font-size: 0.93rem;
+}
+#record,
+#why {
+  grid-column: 1 / -1;
+  padding: 1.4rem 0 0.77rem;
+  border-top: 1px solid var(--line);
+}
+#record > p,
+#path p {
+  margin-top: 0.55rem;
+}
+#table {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+  gap: 0.6rem;
+  margin: 1.1rem 0;
+}
+#table button {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.92rem;
+  padding: 0.8rem;
+  gap: 0.35rem;
+}
+#table small {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--gold);
+}
+#table svg {
+  width: 2rem;
+  height: 2rem;
+}
+#table button[aria-pressed='true'] {
+  border-color: var(--gold);
+}
+#why summary {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+#why summary svg {
+  color: var(--gold);
+}
+#why div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0.72rem 0;
+}
+#path {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  padding: 1.1rem 0;
+}
+#path p {
+  max-width: 27rem;
+  font-size: 0.94rem;
+}
+#path #outcome {
+  font-weight: 600;
+  color: var(--gold);
+}
+footer {
+  padding: 1.15rem 0 1.7rem;
+  font-size: 0.81rem;
+  flex-wrap: wrap;
+  color: var(--quiet);
+  line-height: 1.4;
+}
+footer a {
+  min-height: 32px;
+}
+footer a:first-child {
+  color: var(--gold);
+}
+noscript {
+  display: block;
+  max-width: 38rem;
+  padding: 1.65rem 0;
+}
+@media (hover: hover) {
+  button:not(:disabled):not(.link):hover,
+  .choices input:not(:checked) + span:hover {
+    background: #274954;
+    border-color: #bbd9d6;
+    color: white;
+  }
+  button.primary:not(:disabled):hover {
+    background: #ffdb9d;
+    color: var(--night);
+    border-color: var(--gold);
+  }
+  a:hover,
+  .link:hover,
+  summary:hover,
+  .locale:hover {
+    color: white;
+  }
+  #land button:hover {
+    background: #ffefcf35;
+    box-shadow: 0 0 0 2px white;
+  }
+}
+@media (max-width: 980px) {
+  :root {
+    font-size: 16px;
+  }
+  main {
+    column-gap: 1.4rem;
+    width: 95%;
+    padding-inline: 0.3rem;
+    grid-template-columns: minmax(0, 1fr) minmax(356px, 1fr);
+  }
+  .dial {
+    max-width: 580px;
+  }
+}
+@media (max-width: 785px) {
+  header,
+  footer,
+  main {
+    width: min(93%, 600px);
+  }
+  main,
+  body.lab main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.85rem 0 1.4rem;
+    min-height: 0;
+  }
+  header {
+    padding: 0.45rem 0 0.1rem;
+  }
+  header,
+  footer {
+    gap: 0.56rem;
+  }
+  .hair {
+    min-width: 5px;
+  }
+  .locale {
+    font-size: 0.87rem;
+  }
+  #home {
+    font-size: 1rem;
+  }
+  #home svg {
+    width: 24px;
+  }
+  #trial,
+  #lab,
+  article,
+  .piece {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  h1,
+  body.lab h1 {
+    font-size: clamp(1.83rem, 7.7vw, 2.5rem);
+    margin: 0.35rem 0;
+  }
+  .deck {
+    font-size: 1rem;
+  }
+  .dial {
+    max-width: clamp(280px, 41svh, 475px);
+  }
+  .read {
+    margin-top: 0.18rem;
+  }
+  .read p {
+    font-size: 0.88rem;
+  }
+  .read:not(:has(details[open])) {
+    margin-bottom: -0.56rem;
+  }
+  .choices span {
+    font-size: 0.9rem;
+    gap: 0.28rem;
+    padding: 0.48rem 0.23rem;
+  }
+  .choices span svg {
+    height: 20px;
+  }
+  .choices {
+    gap: 0.42rem;
+  }
+  fieldset + fieldset {
+    margin-top: 0.86rem;
+  }
+  legend {
+    padding-bottom: 0.4rem;
+  }
+  .nav {
+    margin-top: 0.95rem;
+  }
+  .box {
+    min-width: 44px;
+  }
+  .turns {
+    gap: 0.38rem;
+  }
+  .turns button,
+  .turns button:not(.box) {
+    padding: min(0.4rem, 6px);
+    gap: 0.26rem;
+  }
+  .turns svg {
+    width: 18px;
+  }
+  #lab .nav {
+    font-size: 0.9rem;
+  }
+  .switches label {
+    min-height: 42px;
+  }
+  #table {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #why div {
+    grid-template-columns: 1fr;
+  }
+  footer .hair {
+    display: none;
+  }
+  footer {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 380px) {
+  .hair {
+    display: none;
+  }
+  header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .turns button,
+  .turns button:not(.box) {
+    font-size: 0.91rem;
+    padding: 0.28rem 0.12rem;
+  }
+  #angles label {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.15rem;
+  }
+  #angles input {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  #angles span {
+    max-width: 6rem;
+  }
+  .dial {
+    max-width: 100%;
+  }
+  .choices {
+    gap: 0.38rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+.piece #path {
+  justify-content: center;
+  text-align: center;
+  padding: 0.65rem 0 0;
+  gap: 0.5rem;
+}
+#path p {
+  margin: 0;
+}
+#path p:empty {
+  display: none;
+}
+#path h2 {
+  width: 100%;
+}
+.dim {
+  opacity: 0.64;
+}
+.choices b {
+  min-width: 0;
+}
+#lighting span {
+  display: grid;
+  place-items: center;
+}
+#board:focus-visible {
+  outline-offset: 8px;
+}
+.worktop {
+  display: contents;
+}
+@media (max-width: 785px) and (min-height: 650px) {
+  body.lab .worktop {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+    --size: min(87vw, 36svh, 375px);
+  }
+  body.lab .piece {
+    display: contents;
+  }
+  body.lab .dial {
+    position: sticky;
+    top: 0;
+    width: var(--size);
+    max-width: 100%;
+    z-index: 2;
+  }
+  body.lab .dial::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc((var(--size) - min(95vw, 610px)) / 2) -7px;
+    background: radial-gradient(ellipse at center, #153b44 0%, #0c242e 72%, #0e242b);
+    border-bottom: 1px solid #64898b40;
+    z-index: -1;
+    pointer-events: none;
+  }
+  body.lab .read {
+    margin-top: 0;
+  }
+  body.lab .dial ~ *,
+  body.lab .worktop :is(input, button, summary, select) {
+    scroll-margin-top: calc(var(--size) + 22px);
+    scroll-margin-bottom: 14px;
+  }
+  body.lab #path {
+    gap: 0.3rem;
+    padding-top: 0.35rem;
+  }
+  #path h2 {
+    font-size: 1.23rem;
+  }
+  #path p {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 335px) and (min-height: 650px) {
+  #land button {
+    min-height: 38px;
+    width: 38px;
+  }
+  #land button::after {
+    right: -2px;
+    width: 18px;
+    height: 18px;
+  }
+}
+#pair {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: clamp(1rem, 3.5vw, 4rem);
+  padding: 1.8rem 0 1rem;
+  border-top: 1px solid var(--line);
+}
+.pairText > p {
+  margin-top: 0.6rem;
+}
+#different {
+  display: block;
+  text-align: left;
+  margin: 1.05rem 0 0.41rem;
+  color: var(--aqua);
+  font-weight: 600;
+  font-size: 1.08rem;
+}
+#pair .switches label {
+  min-height: 43px;
+}
+.plates {
+  overflow: clip;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.72rem;
+}
+.plates figure {
+  margin: 0;
+  min-width: 0;
+}
+.plates canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  clip-path: circle(40%);
+  transform: scale(1.2);
+}
+figcaption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--ink);
+  padding: 0.44rem 0 0.5rem;
+}
+figcaption svg {
+  height: 23px;
+  width: 25px;
+  color: var(--gold);
+}
+figcaption small {
+  color: var(--quiet);
+  white-space: nowrap;
+}
+@media (max-width: 785px) {
+  #pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.95rem;
+  }
+  .plates {
+    gap: 0.2rem;
+  }
+  figcaption {
+    font-size: 0.91rem;
+  }
+  .pairText h2 {
+    font-size: 1.6rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .choices input:checked + span,
+  #table button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+  .choices span,
+  button {
+    border: 1px solid ButtonText;
+  }
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;left:0">
+  <defs>
+    <symbol id="brandmark" viewBox="0 0 32 32"><path d="M1 16 8.5 3h15L31 16l-7.5 13h-15Z M5 16l5.5-9.5h11L27 16l-5.5 9.5h-11Z"/><path d="m16 9 2 5 4.7 2-4.7 2-2 5-2-5-4.7-2 4.7-2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="raisedIcon" viewBox="0 0 30 24"><path d="m2 17 7-11h12l7 11M2 21h26"/><path d="M10 8 5 16h20l-5-8Z" stroke="none" fill="currentColor" fill-opacity=".25"/></symbol>
+    <symbol id="lowerIcon" viewBox="0 0 30 24"><path d="m2 6 7 11h12l7-11M2 21h26"/><path d="m5 7 5 8h10l5-8Z" stroke="none" fill="currentColor" fill-opacity=".25"/></symbol>
+    <symbol id="unsureIcon" viewBox="0 0 30 24"><path d="M10 8a5 5 0 1 1 8 4c-2 1-3 1-3 4M15 20v.4" stroke-width="2"/></symbol>
+    <symbol id="stoneIcon" viewBox="0 0 30 24"><g transform="translate(15 12)"><circle r="10.5"/><path d="M0 0Q-5-3 0-8Q5-3 0 0Q3-5 8 0Q3 5 0 0Q5 3 0 8Q-5 3 0 0Q-3 5-8 0Q-3-5 0 0Z"/></g></symbol>
+    <symbol id="iceIcon" viewBox="0 0 30 24"><path d="m3 12 6-10h12l6 10-6 10H9Z M10 3l5 6-3 5 4 8M12 14l-8-1M20 3l-2 4-3 2 6 5 4 1M18 12l-3 2-2 4"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M4 11A8.2 8.2 0 1 1 6 18M4 5v6h6"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="spin" viewBox="0 0 24 24"><path d="M7 5c-8 1-7 12 5 12h7m-4-4 4 4-4 4M10 4c4-1 10 1 11 5"/></symbol>
+    <symbol id="worldIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 8.5 7 7 7-7"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3Z"/></symbol>
+    <symbol id="turn" viewBox="0 0 24 24"><path d="M3 9a9.3 9.3 0 0 1 18 0M16 8l5 1 1-5"/><path d="M21 15a9.3 9.3 0 0 1-18 0m5 1-5-1-1 5"/></symbol>
+    <symbol id="stepIcon" viewBox="0 0 24 24"><path d="M1 20h7v-5h6V9h6V4h3M8 20h14"/></symbol>
+  </defs>
+</svg>
+<header>
+<a href="https://dlcksghl159.github.io/realism-lab/" id="home"><svg aria-hidden="true"><use href="#brandmark"/></svg>Realism Lab</a>
+<div class="hair"></div>
+<label class="locale"><svg aria-hidden="true"><use href="#worldIcon"/></svg><span id="langName"></span><svg aria-hidden="true"><use href="#down"/></svg><select id="lang" aria-label="Language"><option lang="en" value="en">English</option><option lang="ko" value="ko">한국어</option><option lang="ja" value="ja">日本語</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option><option lang="es" value="es">Español</option><option lang="pt-BR" value="pt-BR">Português (Brasil)</option></select></label>
+</header>
+<noscript>Turn on JavaScript to see the seven tiles. You can also <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/raised/">read the comparison</a>.</noscript>
+<main hidden>
+  <div class="worktop">
+  <article>
+   <div class="eyebrow" id="part" aria-live="polite" aria-atomic="true"><i></i><span id="count"></span><div id="progress" aria-hidden="true"></div></div>
+   <h1 id="title" tabindex="-1"></h1>
+   <p class="deck" id="prompt"></p>
+  </article>
+  <div class="piece">
+   <div class="dial" id="dial">
+    <svg viewBox="0 0 800 800" id="bezel" aria-hidden="true">
+     <circle cx="400" cy="400" r="392" opacity=".55" stroke="#d8b677"/>
+     <circle cx="400" cy="400" r="370" opacity=".32" stroke="#d8b677"/>
+     <path id="ticks" stroke="#c5a46a"/>
+     <path id="degrees" stroke="#ecbf78"/>
+     <path fill="#f5ca81" stroke="none" d="m400 0 7 7-7 14-7-14Z"/>
+    </svg>
+    <canvas id="board" width="900" height="900" role="img"></canvas>
+    <div id="land" hidden></div>
+   </div>
+   <div class="read">
+    <details id="description"><summary><span data-t="describe"></span><svg aria-hidden="true"><use href="#down"/></svg></summary><p id="words"></p></details>
+    <p id="moveHint" data-t="hand" hidden></p>
+   </div>
+  </div>
+  <section id="trial">
+   <form autocomplete="off" id="choices">
+    <fieldset><legend data-t="ask"></legend><div class="choices" id="heights"></div></fieldset>
+    <fieldset><legend data-t="material"></legend><div class="choices" id="finishes"></div></fieldset>
+    <div class="nav">
+     <button class="box" type="button" id="prev" data-label="back"><svg aria-hidden="true" class="reverse"><use href="#arrow"/></svg></button>
+     <button id="next" class="primary" type="submit" aria-describedby="pickHint"><span id="nextText"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <span id="pickHint" class="sr" data-t="pickHint"></span>
+   </form>
+   <button id="skip" class="link" data-label="skipLong"><span data-t="skip"></span><svg aria-hidden="true"><use href="#send"/></svg></button>
+   <p class="fine" data-t="note"></p>
+  </section>
+  <section id="lab" hidden>
+   <div class="turns">
+    <button id="ccw" data-label="left"><svg class="reverse" aria-hidden="true"><use href="#spin"/></svg>60°</button>
+    <button id="cw" data-label="right"><svg aria-hidden="true"><use href="#spin"/></svg>60°</button>
+    <button id="opposite" data-label="half"><svg aria-hidden="true"><use href="#turn"/></svg>180°</button>
+    <button class="box" id="reset" data-label="reset"><svg aria-hidden="true"><use href="#again"/></svg></button>
+   </div>
+   <div id="angles">
+    <label><span data-t="angle"></span><input type="range" max="359" value="0" id="angle"><output for="angle"></output></label>
+    <label><span data-t="tilt"></span><input type="range" max="42" value="0" id="tilt"><output for="tilt"></output></label>
+   </div>
+   <fieldset>
+    <legend data-t="lamp"></legend>
+    <div class="choices" id="lighting"></div>
+   </fieldset>
+   <p id="lampNote" class="fine"></p>
+   <div class="switches">
+    <label><input id="cue" type="checkbox"><span data-t="cue"></span></label>
+    <label><input id="plain" type="checkbox"><span data-t="neutral"></span></label>
+    <label><input id="motion" type="checkbox"><span data-t="motion"></span></label>
+   </div>
+   <div class="alter">
+    <button id="flip" data-t="flipped"></button>
+    <button id="swap" data-t="contrast"></button>
+   </div>
+   <div class="nav">
+    <button id="step" class="primary"><svg aria-hidden="true"><use href="#stepIcon"/></svg><span id="stepText"></span></button>
+    <button id="new" class="secondary"><span data-t="new"></span></button>
+   </div>
+  </section>
+  <section id="path" hidden>
+    <h2 data-t="route"></h2>
+    <p data-t="stepText"></p>
+    <p role="status" id="outcome"></p>
+    <button id="approach"><svg aria-hidden="true"><use href="#spin"/></svg><span data-t="another"></span></button>
+  </section>
+  </div>
+  <section id="record" hidden>
+    <h2 data-t="choose"></h2>
+    <p data-t="introduced"></p>
+    <div id="table"></div>
+    <p id="duplicate" class="fine" data-t="same"></p>
+    <p class="fine" data-t="later"></p>
+    <button class="link" id="original"><svg aria-hidden="true"><use href="#again"/></svg><span data-t="original"></span></button>
+  </section>
+  <section id="pair" hidden>
+    <div class="plates">
+     <figure><canvas id="hill" width="800" height="800" aria-hidden="true"></canvas><figcaption><svg aria-hidden="true"><use href="#raisedIcon"/></svg><span data-t="raised"></span><small>0°</small></figcaption></figure>
+     <figure><canvas id="pit" width="800" height="800" aria-hidden="true"></canvas><figcaption><svg aria-hidden="true"><use href="#lowerIcon"/></svg><span data-t="lower"></span><small>180°</small></figcaption></figure>
+    </div>
+    <div class="pairText">
+     <h2 data-t="twins"></h2><p data-t="pairText"></p>
+     <output id="different" for="slant stairs" aria-live="polite"></output>
+     <div class="switches">
+      <label><input type="checkbox" id="slant"><span data-t="slant"></span></label>
+      <label><input type="checkbox" id="stairs"><span data-t="stairs"></span></label>
+      <label><input type="checkbox" id="mark"><span data-t="mark"></span></label>
+     </div>
+     <p class="fine" data-t="compare"></p>
+    </div>
+  </section>
+  <details id="why" hidden>
+    <summary><span data-t="explain"></span><svg aria-hidden="true"><use href="#down"/></svg></summary>
+    <div><p data-t="why"></p><p data-t="reason"></p></div>
+  </details>
+</main>
+<footer><a target="_blank" rel="noopener noreferrer" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/raised/"><span data-t="study"></span><svg aria-hidden="true"><use href="#send"/></svg></a>
+<div class="hair"></div><span data-t="credit"></span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></footer>
+<script>;(()=>{
+"use strict"
+/*
+ * Seven reliefs. Orthographic mesh, procedural enamel and a software depth
+ * buffer. Coordinates use an 800-unit square, with y down and z toward us.
+ * Texture coordinates are measured in the plane of the unturned board.
+ */
+const raisedDialArt = (() => {
+  'use strict'
+  const PI = Math.PI
+  const sixth = PI / 3
+  const TAU = 2 * PI
+  const deg = PI / 180
+  const cos30 = Math.cos(PI / 6)
+  const pitch = 208
+  const cap = 67
+  const foot = 97
+  const relief = 28
+  const up = [0, 0, 1]
+  const clamp = x => x < 0 ? 0 : x > 1 ? 1 : x
+  function unit(x, y, z) {
+    const f = 1 / Math.hypot(x, y, z)
+    return [x * f, y * f, z * f]
+  }
+  const key = unit(-.52, -.64, .72)
+  const cells = [[0, 0]]
+  for (let i = 0; i < 6; ++i) {
+    const a = (i + .5) * sixth
+    cells.push([pitch * Math.cos(a), pitch * Math.sin(a)])
+  }
+
+  // One fixed, asymmetric route around the edge. A material swap at the
+  // center must not reroll the six neighboring surfaces.
+  const route = [null, 'stone', 'ice', 'stone', 'stone', 'ice', 'ice']
+
+  function finishes(material) {
+    if (material === 'mixed-ice' || material === 'mixed-stone') {
+      return [material.slice(6), ...route.slice(1)]
+    }
+    return Array(7).fill(material)
+  }
+
+  function camera(angle, tilt) {
+    const t = Math.min(42, Math.max(0, tilt)) * deg
+    const a = (angle % 360 + 360) % 360
+    const c = a === 90 || a === 270 ? 0 : Math.cos(deg * a)
+    const s = a === 180 ? 0 : Math.sin(deg * a)
+    return {c, s, ct: Math.cos(t), st: Math.sin(t)}
+  }
+
+  function locate({size = 800, angle = 0, tilt = 0, raised = true, material = 'neutral'} = {}) {
+    const {c, s, ct, st} = camera(angle, tilt)
+    const coats = finishes(material)
+    return cells.map(([a, b], id) => {
+      const z = (!!raised === (id === 0) ? 1 : -1) * relief
+      const u = .5 + (c * a - s * b) / 800
+      const v = .5 + (ct * (s * a + c * b) - st * z) / 800
+      return {id, material: coats[id], u, v, x: u * size, y: v * size, z}
+    })
+  }
+
+  // Unlit pigment, then a family of reflection curves.
+  const plain = [192, 193, 188, 0]
+  const grout = [73, 84, 88, 0]
+  const bezel = [109, 118, 115, 0]
+  const black = [21, 28, 29, 1]
+  const bronze = [116, 67, 34, 1]
+  const metal = [204, 139, 70, 1]
+  const gilt = [242, 183, 86, 1]
+  const gold = [253, 204, 120, 1]
+  const patina = [61, 62, 47, 1]
+  const teal = [21, 85, 88, 2]
+  const jade = [30, 148, 139, 2]
+  const glaze = [0, 0, 0, 3]
+  const enamel = [0, 0, 0, 4]
+  const geometry = new Map()
+  const paintings = new Map()
+
+  function randomStream(seed) {
+    let t = seed | 0
+    return () => {
+      t = Math.imul(t, 1664525) + 1013904223 | 0
+      return (t >>> 0) / 4294967296
+    }
+  }
+
+  function surface(w, h) {
+    if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(w, h)
+    const canvas = document.createElement('canvas')
+    canvas.width = w
+    canvas.height = h
+    return canvas
+  }
+
+  // Low-frequency inclusions, medium mineral bands and fine grains come from
+  // independent seeded layers. These live in map space, never in screen space.
+  let cloudSeed, cloudMap
+  function minerals(seed) {
+    if (cloudMap && cloudSeed === seed) return cloudMap
+    const rng = randomStream(seed ^ 0x7e63ab)
+    const side = atlasSize / 2
+    const canvas = surface(side, side)
+    const mix = canvas.getContext('2d', {willReadFrequently: true})
+    for (let k = 0; k < 6; ++k) {
+      const n = 9 << k
+      const octave = surface(n, n)
+      const g = octave.getContext('2d', {willReadFrequently: true})
+      const pixels = g.createImageData(n, n)
+      const a = pixels.data
+      for (let i = 0; i < a.length; i += 4) {
+        a[i] = 255 * rng()
+        a[i + 1] = 255 * rng()
+        a[i + 2] = 255 * rng()
+        a[i + 3] = 255
+      }
+      g.putImageData(pixels, 0, 0)
+      mix.globalAlpha = [1, .46, .27, .17, .103, .066][k]
+      mix.drawImage(octave, 0, 0, side, side)
+    }
+    const field = surface(atlasSize, atlasSize).getContext('2d', {willReadFrequently: true})
+    field.drawImage(canvas, 0, 0, atlasSize, atlasSize)
+    cloudMap = field.getImageData(0, 0, atlasSize, atlasSize).data
+    cloudSeed = seed
+    return cloudMap
+  }
+
+  function weatherField(pixels, seed) {
+    const noise = minerals(seed)
+    const outer = (374 * texScale) ** 2
+    const inner = (224 * texScale) ** 2
+    const half = atlasSize / 2
+    for (let y = 0; y < atlasSize; ++y) {
+      const dy = (y - half) ** 2
+      if (dy >= outer) continue
+      const start = Math.floor(Math.sqrt(Math.max(inner - dy, 0)))
+      const end = Math.ceil(Math.sqrt(outer - dy))
+      for (const side of [-1, 1]) {
+        const x0 = side > 0 ? half + start : half - end
+        const x1 = side > 0 ? half + end : half - start
+        for (let i = (y * atlasSize + x0) * 4; i < (y * atlasSize + x1) * 4; i += 4) {
+          const stain = (noise[i] - 128) * .24 + (noise[i + 1] - 128) * .15
+          pixels[i] += stain
+          pixels[i + 1] += stain
+          pixels[i + 2] += stain * .8
+        }
+      }
+    }
+    return pixels
+  }
+
+  function incise(pixels, material, seed, cell) {
+    const stone = material === 'stone'
+    const noise = minerals(seed)
+    const rng = randomStream(seed ^ (cell + 1) * 0x524134)
+    const row = tileWidth * 4
+    // Pack two small relief slopes into the spare alpha byte before adding
+    // pigment flecks. This keeps a dark fleck from becoming a deep hole.
+    const gain = (stone ? .025 : -.014) * texScale
+    const dxMax = Math.ceil(79 * texScale)
+    const dyMax = Math.ceil(68 * texScale)
+    for (let y = tileHeight / 2 - dyMax; y < tileHeight / 2 + dyMax; ++y) {
+      const mid = y * row + tileWidth * 2
+      for (let i = mid - dxMax * 4; i < mid + dxMax * 4; i += 4) {
+        const dx = Math.round((pixels[i - 4] - pixels[i + 4]) * gain)
+        const dy = Math.round((pixels[i - row] - pixels[i + row]) * gain)
+        pixels[i + 3] = Math.max(0, Math.min(15, dx + 8)) + 16 * Math.max(0, Math.min(15, dy + 8))
+      }
+    }
+    const x0 = Math.round((400 + cells[cell][0]) * texScale) - tileWidth / 2
+    const y0 = Math.round((400 + cells[cell][1]) * texScale) - tileHeight / 2
+    let i = 0
+    for (let y = 0; y < tileHeight; ++y) {
+      let j = (x0 + (y0 + y) * atlasSize) * 4
+      for (let x = 0; x < tileWidth; ++x, i += 4, j += 4) {
+        const a = noise[j] - 128
+        const b = noise[j + 1] - 128
+        const c = noise[j + 2] - 128
+        const speck = rng()
+        if (stone) {
+          const vein = Math.max(0, 1 - Math.abs(a + b * .28 - 18) * .18)
+          const grain = a * .27 + b * .15 + c * .18 - 29 * vein * clamp(.62 + c / 55)
+            + (speck - .5) * 18 - (speck < .014 ? 32 : 0)
+          pixels[i] += grain
+          pixels[i + 1] += grain * 1.06
+          pixels[i + 2] += grain * 1.12 + c * .16
+        } else {
+          const cloud = a * .36 + b * .19 + c * .26 + (speck - .5) * 7
+          pixels[i] += cloud
+          pixels[i + 1] += cloud * .93
+          pixels[i + 2] += cloud * .52
+        }
+      }
+    }
+    return pixels
+  }
+
+  // Cracks divide at joints. Each long fracture gets a dim internal reflection,
+  // one icy edge and a tapering shard. A second layer catches suspended bubbles.
+  function fracture(g, rng, line, dot) {
+    g.save()
+    g.rotate(rng() * TAU)
+    for (let j = 0; j < 35; ++j) {
+      const x = (rng() - .5) * 208
+      const y = (rng() - .5) * 208
+      g.beginPath()
+      g.moveTo(x, y)
+      g.lineTo(x + 9 + rng() * 65, y - 43)
+      g.lineTo(x + 8 + rng() * 36, y + 30 - rng() * 93)
+      g.closePath()
+      g.fillStyle = j % 2 ? '#baffff27' : '#00367329'
+      g.fill()
+    }
+    function split(x, y, heading, length, strength, depth) {
+      let left = length
+      let count = 0
+      while (left > 1 && count < 30) {
+        const run = Math.min(left, (depth ? 14 : 7) + rng() * 16)
+        const a = heading + (rng() - .5) * .84
+        const tx = Math.cos(a)
+        const ty = Math.sin(a)
+        const endX = x + tx * run
+        const endY = y + ty * run
+        const scale = strength * (.35 + .65 * left / length)
+        const offset = scale * (7 + 11 * rng())
+        const dx = -ty * offset
+        const dy = tx * offset
+        const glint = g.createLinearGradient(x, y, x + dx, y + dy)
+        glint.addColorStop(0, '#dcffffb5')
+        glint.addColorStop(1, '#689ed305')
+        g.beginPath()
+        g.moveTo(x, y)
+        g.lineTo(endX, endY)
+        g.lineTo(endX + dx, endY + dy)
+        g.lineTo(x + dx * rng(), y + dy * rng())
+        g.closePath()
+        g.fillStyle = glint
+        g.fill()
+        g.beginPath()
+        g.moveTo(x - .12 * dx, y - .12 * dy)
+        g.lineTo(endX - .07 * dx, endY - .07 * dy)
+        line('#0755939c', 1.85 * scale)
+        g.beginPath()
+        g.moveTo(x, y)
+        g.lineTo(endX, endY)
+        line('#9cffff4b', scale * 5)
+        line('#f6ffffee', scale * 1.38)
+        x = endX
+        y = endY
+        ++count
+        left -= run
+        if (depth && left > 16 && rng() < .42) {
+          const angle = heading + (rng() > .5 ? 1 : -1) * (.75 + rng() * .96)
+          split(x, y, angle, 23 + rng() * 74, strength * .58, depth - 1)
+        }
+      }
+    }
+    const main = (rng() - .5) * .54
+    const branch = (rng() - .5) * .77
+    split(-118, (rng() - .5) * 30 - 118 * Math.tan(main), main, 262, 1.54, 2)
+    split((rng() - .5) * 68 + 118 * Math.tan(branch), -118, PI / 2 + branch, 228, 1.14, 1)
+    split(115, 65 - rng() * 40, 3.06 + rng() * .4, 126, .86, 1)
+    for (let cluster = 0; cluster < 10; ++cluster) {
+      const cx = 190 * rng() - 95
+      const cy = 190 * rng() - 95
+      for (let j = 0; j < 9; ++j) {
+        const x = cx + (rng() - .5) * 21
+        const y = cy + (rng() - .5) * 27
+        const r = .35 + rng() ** 3 * 1.14
+        dot(x, y, r + .55, '#1155806c')
+        dot(x, y, r, '#b6effdce')
+        if (r > 1) dot(x, y, r * .51, '#278abfca')
+      }
+    }
+    g.restore()
+  }
+
+  const atlasSize = 1280
+  const texScale = atlasSize / 800
+  const tileWidth = 368
+  const tileHeight = 320
+  let lastSeed, workspace
+
+  // Draw only the coatings in this view. Exchanging the center stone for ice
+  // reuses its neighbors, the dial and exactly the same inclusions in the field.
+  function pigment(material, seed, cell) {
+    const token = material + '/' + cell
+    if (lastSeed !== seed) {
+      paintings.clear()
+      lastSeed = seed
+    }
+    if (paintings.has(token)) return paintings.get(token)
+    const field = cell < 0
+    const width = field ? atlasSize : tileWidth
+    const height = field ? atlasSize : tileHeight
+    if (!field) workspace ??= surface(width, height)
+    const g = (field ? surface(width, height) : workspace).getContext('2d', {willReadFrequently: true})
+    g.save()
+    g.clearRect(0, 0, width, height)
+    g.setTransform(texScale, 0, 0, texScale, width / 2, height / 2)
+    g.lineCap = 'round'
+    g.lineJoin = 'round'
+    const rng = randomStream(seed + Math.imul(cell, 0x25554eb))
+    function line(color, width, path) {
+      g.strokeStyle = color
+      g.lineWidth = width
+      if (path) g.stroke(new Path2D(path))
+      else g.stroke()
+    }
+    function dot(x, y, r, color) {
+      g.beginPath()
+      g.arc(x, y, r, 0, TAU)
+      g.fillStyle = color
+      g.fill()
+    }
+    function ring(r, color, width) {
+      g.beginPath()
+      g.arc(0, 0, r, 0, TAU)
+      line(color, width)
+    }
+    function shade(radius, colors) {
+      const paint = g.createRadialGradient(0, 0, 0, 0, 0, radius)
+      colors.forEach((color, i) => paint.addColorStop(i / (colors.length - 1), color))
+      return paint
+    }
+
+    if (field) {
+      g.fillStyle = '#0b3a3a'
+      g.fillRect(-400, -400, 800, 800)
+      dot(0, 0, 334, shade(330, ['#142928', '#103838', '#195351', '#072c2e']))
+      ring(351.5, '#060f18', 4)
+      ring(368.5, '#060f18', 4)
+      ring(354, '#c3924b', .9)
+      ring(365.6, '#b38646', 1.3)
+      ring(319, '#936e3a', 1.1)
+      ring(322, '#805629', 1)
+      g.save()
+      for (let i = 0; i < 144; ++i) {
+        line('#396d60', 1.2, 'M356 -5Q360 0 364 -5M356 0Q360 5 364 0')
+        if (i % 3 === 0) line('#e3ae62', 1.3, 'M355 0L360 3L365 0L360 -3Z')
+        g.rotate(TAU / 144)
+      }
+      g.restore()
+      g.save()
+      for (let i = 0; i < 6; ++i) {
+        g.save()
+        g.translate(286, 0)
+        line('#a27d42', 1.8, 'M-38 0 Q-16 -6 -3 -22 Q11 -8 31 0 Q11 8 -3 22 Q-16 6 -38 0Z')
+        line('#efd595', .85, 'M-33 0 Q-15 -4 -3 -18 Q10 -6 26 0 Q10 6 -3 18 Q-15 4 -33 0Z')
+        line('#cc9f56', 1.2, 'M-32 0H24 M0 -18Q6 -37 14 -29 Q20 -23 8 -23 Q26 -21 32 -12 M0 18Q6 37 14 29 Q20 23 8 23 Q26 21 32 12')
+        dot(13, 24, 1.7, '#e6c38d')
+        dot(13, -24, 1.7, '#e6c38d')
+        g.restore()
+        g.rotate(sixth)
+      }
+      g.restore()
+    } else {
+      if (material === 'stone') {
+        dot(0, 0, 128, shade(110, ['#e6cea7', '#f0dcbd', '#e0c397', '#e6c8a4', '#d4b187']))
+        for (let k = 0; k < 190; ++k) {
+          const x = rng() * 210 - 105
+          const y = rng() * 210 - 105
+          const r = rng() * .9 + .25
+          dot(x, y, r, k % 2 ? '#fff7dc86' : '#88522744')
+        }
+        ring(55, '#fff0c0', .9)
+        ring(53, '#81582e', 1.6)
+        ring(51, '#fff6e0', 1.2)
+        ring(48, '#ab8761', .75)
+        for (let j = 0; j < 6; ++j) {
+          const petal = 'M9 0C21 -7 26 -16 44 0C26 16 21 7 9 0Z'
+          line('#ffefc7', 5.6, petal)
+          line('#ad8352', 4.2, petal)
+          line('#754622', 1.7, petal)
+          line('#fff5d6', 1.1, 'M15 0Q27 -14 40 0Q27 14 15 0Z')
+          line('#ad7c45', 1, 'M16 0L24 -2H33L38 0L33 2H24Z')
+          dot(31, 0, 1.6, '#805531')
+          g.rotate(sixth / 2)
+          dot(42, 0, 3.5, '#774a2a')
+          dot(42, 0, 1.85, '#fceabc')
+          line('#976830', 1.15, 'M21 0L31 -3.3L37 0L31 3.3Z')
+          line('#ffefd0', 1.2, 'M22 0H35')
+          g.rotate(sixth / 2)
+        }
+        dot(0, 0, 10.6, '#8f6236')
+        ring(8, '#ffd991', 2.5)
+        dot(0, 0, 4.2, '#b88350')
+        dot(0, 0, 2.4, '#ffedc3')
+      } else {
+        dot(0, 0, 128, shade(110, ['#438cb5', '#308abe', '#55c7d7', '#2d82af', '#245682']))
+        fracture(g, rng, line, dot)
+      }
+    }
+    g.restore()
+    const src = g.getImageData(0, 0, width, height).data
+    const pixels = field ? weatherField(src, seed) : incise(src, material, seed, cell)
+    paintings.set(token, pixels)
+    return pixels
+  }
+
+  function sculpt(raised, neutral, cue, opposite) {
+    const cacheKey = +raised + 2 * neutral + 4 * cue + 8 * (cue && opposite)
+    if (geometry.has(cacheKey)) return geometry.get(cacheKey)
+    const vertices = []
+    const indexes = []
+    const probes = []
+    let tile = 0
+
+    function vertex(x, y, z, n, coat, ao = 1) {
+      const index = vertices.length
+      vertices.push({x, y, z, nx: n[0], ny: n[1], nz: n[2], coat, ao, tile})
+      return index
+    }
+
+    function quad(a, b, c, d) {
+      indexes.push(a, b, c, a, c, d)
+    }
+
+    // Traverse a lathe profile from the axis out and down. The rolled edge,
+    // inset and vertical skirt share the same depth test as the playing surface.
+    function turn(x, y, steps, profile) {
+      for (let j = 1; j < profile.length; ++j) {
+        const [r0, z0] = profile[j - 1]
+        const [r1, z1, coat, dark0 = 1, dark1 = 1] = profile[j]
+        const [nr, , nz] = unit(z0 - z1, 0, r1 - r0)
+        let a, b
+        for (let i = 0; i <= steps; ++i) {
+          const t = TAU * i / steps
+          const u = Math.cos(t)
+          const v = Math.sin(t)
+          const normal = [u * nr, v * nr, nz]
+          const c = vertex(x + r0 * u, y + r0 * v, z0, normal, coat, dark0)
+          const d = vertex(x + r1 * u, y + r1 * v, z1, normal, coat, dark1)
+          if (i > 0) quad(a, b, d, c)
+          a = c
+          b = d
+        }
+      }
+    }
+
+    for (let cell = 0; cell < 7; ++cell) {
+      tile = cell
+      const [x, y] = cells[cell]
+      const h = (raised === (cell === 0) ? 1 : -1) * relief
+      for (let side = 0; side < 6; ++side) {
+        const a = sixth * (side + .5)
+        const nx = Math.cos(a)
+        const ny = Math.sin(a)
+        const corner = (r, s) => [x + nx * r - ny * r * s / Math.sqrt(3), y + ny * r + nx * r * s / Math.sqrt(3)]
+        function band(r0, z0, r1, z1, coat, f0 = 1, f1 = 1) {
+          const n = unit((z0 - z1) * nx, (z0 - z1) * ny, r1 - r0)
+          const first = vertex(...corner(r0, -1), z0, n, coat, f0)
+          quad(first, vertex(...corner(r1, -1), z1, n, coat, f1),
+            vertex(...corner(r1, 1), z1, n, coat, f1), vertex(...corner(r0, 1), z0, n, coat, f0))
+          return first
+        }
+
+        // Preserve the same 30-unit run and signed rise for every finish.
+        const face = neutral ? plain : glaze
+        const top = band(0, h, cap, h, face, 1, neutral ? 1 : .93)
+        const bevel = band(cap, h, foot, 0, face, 1, neutral ? 1 : .9)
+        if (cell === 0 || side === 0) probes.push({cell, side, top, bevel})
+        if (neutral) {
+          band(foot, 0, pitch / 2, 0, grout)
+        } else {
+          // A narrow inlay on the plateau and a shared raised brass curb.
+          band(61, h, 62.2, h + .38, bronze, .48, .78)
+          band(62.2, h + .38, 63.3, h + 1.02, gold)
+          band(63.3, h + 1.02, 65, h + .84, gilt)
+          band(65, h + .84, 66.1, h + .4, metal)
+          band(66.1, h + .4, cap, h, black)
+          band(foot, 0, 98.5, 0, black, .5, .95)
+          band(98.5, 0, 99.6, 1.25, metal)
+          band(99.6, 1.25, 100.5, 1.55, gold)
+          band(100.5, 1.55, 101.4, 1.4, metal)
+          band(101.4, 1.4, 102.8, 0, bronze)
+          band(102.8, 0, 104, 0, patina, .68, .4)
+        }
+        // Only the three exposed edges of each peripheral cell reach the field.
+        // Explicit strips leave real openings for the seven recessed faces.
+        const j = (side - (cell - 1) + 6) % 6
+        if (cell > 0 && (j === 0 || j === 1 || j === 5)) {
+          let a0, b0
+          for (let i = 0; i <= 16; ++i) {
+            const [sx, sy] = corner(pitch / 2, i / 8 - 1)
+            const ratio = 328 / Math.hypot(sx, sy)
+            const mat = neutral ? grout : enamel
+            const inner = vertex(sx, sy, 0, up, mat, neutral ? 1 : .8)
+            const outer = vertex(sx * ratio, sy * ratio, 0, up, mat)
+            if (i > 0) quad(a0, b0, outer, inner)
+            a0 = inner
+            b0 = outer
+          }
+        }
+      }
+    }
+
+    const rim = neutral ? [
+      [326, -.4], [332, 1, grout], [348, 1, bezel], [355, 2, grout],
+      [376, 2, bezel], [384, 0, bezel], [390, -4, bezel],
+      [390, -37, grout], [385, -42, bezel]
+    ] : [
+      [326, -.5], [328, 2, bronze], [330, 3.4, gold], [332, 3.6, gilt],
+      [333.7, 2, metal], [335, .8, black], [336.5, .7, bronze, .52, .76],
+      [339.3, 4.8, metal], [342, 5.7, gold], [344, 5.3, gilt],
+      [347, 2.2, metal], [349, 1.2, patina], [351, 1.2, bronze, .72, 1],
+      [369, 1.2, enamel, .95, .95], [370, 2, bronze], [372, 4, gilt],
+      [373, 4.25, gold], [375, 3.5, black], [377, 6, metal],
+      [380, 7.5, gold], [383, 7.5, gilt], [386, 6.3, metal],
+      [389, 3, bronze], [390, 0, metal], [390, -4, metal, .87, .68],
+      [389, -6, patina], [389, -26, teal, .53, .95],
+      [390, -28, gilt], [390, -31, metal], [389, -34, bronze],
+      [389, -39, black], [386, -43, metal]
+    ]
+    turn(0, 0, 192, rim)
+
+    if (!neutral) {
+      for (let i = 0; i < 6; ++i) {
+        const a = i * sixth
+        const x = Math.cos(a)
+        const y = Math.sin(a)
+        turn(286 * x, 286 * y, 24, [
+          [0, 7.5], [3, 7.3, jade], [5.6, 6.3, jade], [7.4, 3.8, teal],
+          [8.2, 3.6, black], [9.6, 4.4, gold], [11.6, 3.8, metal], [13.2, 0, bronze]
+        ])
+        for (const t of [a, a + PI / 6]) {
+          turn(360 * Math.cos(t), 360 * Math.sin(t), 12, [
+            [0, 5.8], [2.5, 5.5, gold], [4, 4, gilt], [4.8, 1.15, bronze]
+          ])
+        }
+      }
+    }
+    const flightBase = vertices.length
+    const flightStart = indexes.length
+    const edge = cue && opposite ? -1 : 1
+    if (cue) stairs(raised, edge, vertex, quad)
+    const flight = {indexes: Uint32Array.from(indexes.slice(flightStart), i => i - flightBase)}
+    const mesh = {vertices, indexes: Uint32Array.from(indexes), probes, flight, flightBase, edge}
+    geometry.set(cacheKey, mesh)
+    return mesh
+  }
+
+  // Coordinates run from the higher landing to the lower one. Reversing height
+  // rotates the whole flight in its plane. Treads, nosings and risers have depth.
+  function stairs(raised, edge, vertex, quad) {
+    const sign = (raised ? 1 : -1) * edge
+    const ys = [54, 77, 88, 99, 117, 128, 139, 154]
+    const zs = [31, 23, 13, 4, -2, -13, -23, -28]
+    function point(x, y, z, n, finish, occlusion) {
+      return vertex(sign * x, edge * (raised ? y : pitch - y), z,
+        [sign * n[0], sign * n[1], n[2]], finish, occlusion)
+    }
+    function strip(x0, x1, y0, z0, y1, z1, coat, top = 1, bottom = 1) {
+      const n = unit(0, z0 - z1, y1 - y0)
+      quad(point(x0, y0, z0, n, coat, top), point(x1, y0, z0, n, coat, top),
+        point(x1, y1, z1, n, coat, bottom), point(x0, y1, z1, n, coat, bottom))
+    }
+    for (let i = 0; i < 7; ++i) {
+      const z = zs[i]
+      const a = ys[i]
+      const b = ys[i + 1]
+      const w = 15.5 + i * 1.9
+      strip(-w, w, a, z + .25, a + 1.5, z, i ? bronze : gold, i ? .43 : 1, .85)
+      strip(-w, w, a + 1.5, z, b - 2.8, z, teal, .61, 1)
+      strip(-w + 4, w - 4, b - 4, z + .1, b - 3.2, z + .1, black)
+      strip(-w, w, b - 2.8, z, b - 1.6, z + 1.1, gold)
+      strip(-w, w, b - 1.6, z + 1.1, b, z + .7, gilt)
+      strip(-w, w, b, z + .7, b, zs[i + 1], bronze, 1, .51)
+      strip(-w, -w + 2.7, a, z + .65, b, z + .65, metal)
+      strip(w - 2.7, w, a, z + .65, b, z + .65, metal)
+      for (const side of [-1, 1]) {
+        const x = side * w
+        const n = [side, 0, 0]
+        const v = (y, z) => point(x, y, z, n, bronze, .8)
+        const p = [v(a, z + .65), v(a, z - 16), v(b, z - 16), v(b, z + .65)]
+        quad(...(side < 0 ? p.reverse() : p))
+      }
+    }
+    strip(-15.5, 15.5, 54, 28, 54, 31.25, metal)
+  }
+
+  // Project the relief into the camera frame. The third row is depth, with
+  // larger values closer to the camera. Its transpose takes lights back to world.
+  function prepare(mesh, width, angle, tilt, material, light) {
+    const {c, s, ct, st} = camera(angle, tilt)
+    const view = [s * st, c * st, ct]
+    const ky = ct * key[1] + st * key[2]
+    const lamp = light === 'screen' ? [c * key[0] + s * ky, -s * key[0] + c * ky, ct * key[2] - st * key[1]] : key
+    const [lx, ly, lz] = lamp
+    const [vx, vy, vz] = view
+    const [hx, hy, hz] = unit(lx + vx, ly + vy, lz + vz)
+    const k = width / 800
+    const coats = finishes(material)
+    const data = mesh.projected ??= new Float64Array(mesh.vertices.length * 9)
+    const vertices = mesh.vertices
+    for (let j = 0, i = 0; j < vertices.length; ++j, i += 9) {
+      const p = vertices[j]
+      const ys = s * p.x + c * p.y
+      data[i] = width / 2 + k * (c * p.x - s * p.y)
+      data[i + 1] = width / 2 + k * (ct * ys - st * p.z)
+      data[i + 2] = st * ys + ct * p.z
+      const diffuse = clamp(lx * p.nx + ly * p.ny + lz * p.nz)
+      const half = clamp(hx * p.nx + hy * p.ny + hz * p.nz)
+      const grazing = 1 - clamp(vx * p.nx + vy * p.ny + vz * p.nz)
+      const rim = grazing * grazing * grazing
+      const m = p.coat
+      const family = m[3]
+      const ice = family === 3 && coats[p.tile] === 'ice'
+      let value = .35 + diffuse * .8
+      let flash = 0
+      if (family === 1) {
+        const broad = half ** 8
+        const bright = broad ** 5
+        value = .33 + diffuse * .62 + .29 * broad
+        flash = 87 * bright + 143 * bright ** 4 + 37 * rim
+      } else if (family === 2 || family === 4 || ice) {
+        value = .47 + diffuse * .72
+        flash = 51 * half ** 16 + 124 * half ** 71 + 52 * rim
+      } else if (family === 3) {
+        value = .44 + diffuse * .78
+        flash = 21 * half ** 18 + 12 * rim
+      }
+      if (family < 3) {
+        data[i + 3] = (m[0] * value + flash) * p.ao
+        data[i + 4] = (m[1] * value + flash) * p.ao
+        data[i + 5] = (m[2] * value + flash * (family === 1 ? .82 : 1)) * p.ao
+      } else {
+        data[i + 3] = value * p.ao
+        data[i + 4] = flash * p.ao
+        data[i + 5] = ice ? 28 * rim : 0
+        if (family === 4) {
+          data[i + 6] = (p.x + 400) * texScale
+          data[i + 7] = (p.y + 400) * texScale
+          data[i + 8] = 1
+        } else {
+          data[i + 6] = (p.x - cells[p.tile][0]) * texScale + tileWidth / 2
+          data[i + 7] = (p.y - cells[p.tile][1]) * texScale + tileHeight / 2
+          data[i + 8] = p.tile + (p.nz < .9999 ? 9 : 2)
+        }
+      }
+    }
+    const slopes = new Float32Array(256)
+    const smooth = new Float32Array(256)
+    for (let packed = 0; packed < 256; ++packed) {
+      const dx = ((packed & 15) - 8) * .117
+      const dy = ((packed >> 4) - 8) * .117
+      const nz = 1 / Math.sqrt(1 + dx * dx + dy * dy)
+      const cosine = clamp((dx * lx + dy * ly + lz) * nz)
+      const gloss = clamp((dx * hx + dy * hy + hz) * nz)
+      slopes[packed] = .72 * (cosine - lz) + .18 * (gloss ** 19 - hz ** 19)
+    }
+    return {lamp, view, data, slopes, smooth}
+  }
+
+  // Pixel centers are at half-integers. The upper and left ends of spans are
+  // inclusive, so adjacent triangles neither double a sample nor leave a hole.
+  // At a half-pixel boundary the same rotated edge can land a few floating
+  // point steps either side of a sample. Resolve near ties consistently in
+  // internal pixels. Keep the interpolated attributes at the original center.
+  const spanBias = 1e-9
+  function raster(mesh, projection, target, textures) {
+    const {width: w, depth, rgba} = target
+    const v = projection.data
+    const faces = mesh.indexes
+    for (let f = 0; f < faces.length; f += 3) {
+      let a = faces[f] * 9
+      let b = faces[f + 1] * 9
+      let c = faces[f + 2] * 9
+      if ((v[b] - v[a]) * (v[c + 1] - v[a + 1]) <= (v[c] - v[a]) * (v[b + 1] - v[a + 1]) + 1e-9) continue
+      let tmp
+      if (v[a + 1] > v[b + 1]) { tmp = b; b = a; a = tmp }
+      if (v[b + 1] > v[c + 1]) { tmp = c; c = b; b = tmp }
+      if (v[a + 1] > v[b + 1]) { tmp = b; b = a; a = tmp }
+      const x0 = v[a], y0 = v[a + 1]
+      const x1 = v[b], y1 = v[b + 1]
+      const x2 = v[c], y2 = v[c + 1]
+      const start = Math.max(0, Math.ceil(y0 - .5 - spanBias))
+      const stop = Math.min(w, Math.ceil(y2 - .5 - spanBias))
+      if (start >= stop) continue
+      const ab = y0 === y1 ? 0 : (x1 - x0) / (y1 - y0)
+      const bc = y1 === y2 ? 0 : (x2 - x1) / (y2 - y1)
+      const ac = (x2 - x0) / (y2 - y0)
+      const inv = 1 / ((x1 - x0) * (y2 - y0) - (y1 - y0) * (x2 - x0))
+      const ux = (y2 - y0) * inv, vx = (y0 - y1) * inv
+      const uy = (x0 - x2) * inv, vy = (x1 - x0) * inv
+      const z0 = v[a + 2], zu = v[b + 2] - z0, zv = v[c + 2] - z0, dz = ux * zu + vx * zv
+      const r0 = v[a + 3], ru = v[b + 3] - r0, rv = v[c + 3] - r0, dr = ux * ru + vx * rv
+      const g0 = v[a + 4], gu = v[b + 4] - g0, gv = v[c + 4] - g0, dg = ux * gu + vx * gv
+      const b0 = v[a + 5], bu = v[b + 5] - b0, bv = v[c + 5] - b0, db = ux * bu + vx * bv
+      const u0 = v[a + 6], uu = v[b + 6] - u0, uv = v[c + 6] - u0, du = ux * uu + vx * uv
+      const v0 = v[a + 7], vu = v[b + 7] - v0, vv = v[c + 7] - v0, dv = ux * vu + vx * vv
+      const slot = v[a + 8]
+      const atlas = textures[slot]
+      const stride = slot === 1 ? atlasSize : tileWidth
+      const bumps = slot > 1 && slot < 9 ? projection.slopes : projection.smooth
+      for (let row = start; row < stop; ++row) {
+        const y = row + .5
+        const p = x0 + (y - y0) * ac
+        const q = y < y1 ? x0 + (y - y0) * ab : x1 + (y - y1) * bc
+        const left = Math.max(0, Math.ceil(Math.min(p, q) - .5 - spanBias))
+        const right = Math.min(w, Math.ceil(Math.max(p, q) - .5 - spanBias))
+        if (left >= right) continue
+        const u = (left + .5 - x0) * ux + (y - y0) * uy
+        const t = (left + .5 - x0) * vx + (y - y0) * vy
+        let z = z0 + u * zu + t * zv
+        let r = r0 + u * ru + t * rv
+        let g = g0 + u * gu + t * gv
+        let blue = b0 + u * bu + t * bv
+        let offset = row * w + left
+        if (atlas) {
+          // Resolve exact texel boundaries to the same side when a half-turn
+          // reverses the span. The offset is in texels, below a millionth.
+          let tx = u0 + u * uu + t * uv + 1e-7
+          let ty = v0 + u * vu + t * vv + 1e-7
+          for (let x = left; x < right; ++x, ++offset) {
+            if (z > depth[offset]) {
+              const tex = (((ty | 0) * stride) + (tx | 0)) * 4
+              const k = offset * 4
+              depth[offset] = z
+              const value = r + bumps[atlas[tex + 3]]
+              rgba[k] = value * atlas[tex] + g
+              rgba[k + 1] = value * atlas[tex + 1] + g
+              rgba[k + 2] = value * atlas[tex + 2] + g + blue
+              rgba[k + 3] = 255
+            }
+            tx += du
+            ty += dv
+            z += dz
+            r += dr
+            g += dg
+            blue += db
+          }
+        } else {
+          for (let x = left; x < right; ++x, ++offset) {
+            if (z > depth[offset]) {
+              const k = offset * 4
+              depth[offset] = z
+              rgba[k] = r
+              rgba[k + 1] = g
+              rgba[k + 2] = blue
+              rgba[k + 3] = 255
+            }
+            z += dz
+            r += dr
+            g += dg
+            blue += db
+          }
+        }
+      }
+    }
+  }
+
+  // The stair flight casts onto the treads and the board. Shear into a small
+  // light-space depth map centered on the shared edge. Receiver positions are
+  // reconstructed from the visible depth, even on a sloping or recessed tile.
+  const shadowWidth = 320
+  const shadowScale = shadowWidth / 208
+  let shadow
+  function flightShadow(mesh, projection, frame, cameraPose) {
+    const {lamp} = projection
+    const lx = lamp[0] / lamp[2], ly = lamp[1] / lamp[2]
+    const w = shadowWidth
+    const center = mesh.edge * pitch / 2
+    const count = mesh.vertices.length - mesh.flightBase
+    if (!shadow || shadow.data.length !== count * 9) {
+      shadow = {
+        width: w, data: new Float64Array(count * 9),
+        depth: new Float32Array(w * w), rgba: new Uint8ClampedArray(w * w * 4)
+      }
+    }
+    if (shadow.mesh !== mesh || shadow.lx !== lx || shadow.ly !== ly) {
+      shadow.mesh = mesh
+      shadow.lx = lx
+      shadow.ly = ly
+      const data = shadow.data
+      for (let j = 0; j < count; ++j) {
+        const p = mesh.vertices[mesh.flightBase + j]
+        data[j * 9] = w / 2 + shadowScale * (p.x - lx * p.z)
+        data[j * 9 + 1] = w / 2 + shadowScale * (p.y - ly * p.z - center)
+        data[j * 9 + 2] = p.z
+      }
+      shadow.depth.fill(-Infinity)
+      raster(mesh.flight, shadow, shadow, [null])
+    }
+    const {c, s, ct, st} = cameraPose
+    const {depth, rgba, width} = frame
+    const zMap = shadow.depth
+    const k = width / 800
+    const ox = width / 2 - k * s * center
+    const oy = width / 2 + k * ct * c * center
+    const radius = k * 132
+    const left = Math.max(0, Math.floor(ox - radius))
+    const right = Math.min(width, Math.ceil(ox + radius))
+    const first = Math.max(0, Math.floor(oy - radius))
+    const last = Math.min(width, Math.ceil(oy + radius))
+    for (let y = first; y < last; ++y) {
+      const sy = (y + .5 - width / 2) / k
+      let i = y * width + left
+      for (let x = left; x < right; ++x, ++i) {
+        const sx = (x + .5 - width / 2) / k
+        const vy = ct * sy + st * depth[i]
+        const z = ct * depth[i] - st * sy
+        const u = w / 2 + shadowScale * (c * sx + s * vy - lx * z)
+        const v = w / 2 + shadowScale * (c * vy - s * sx - ly * z - center)
+        if (u < 2 || v < 2 || u >= w - 2 || v >= w - 2) continue
+        const idx = (u | 0) + w * (v | 0)
+        const near = z + 1.45
+        const a = zMap[idx - 1] > near
+        const b = zMap[idx + 1] > near
+        const d = zMap[idx - w] > near
+        const e = zMap[idx + w] > near
+        const amount = (a + b + d + e + 2 * (zMap[idx] > near)) / 6
+        if (amount > 0) {
+          rgba[i * 4] *= 1 - .43 * amount
+          rgba[i * 4 + 1] *= 1 - .38 * amount
+          rgba[i * 4 + 2] *= 1 - .29 * amount
+        }
+      }
+    }
+  }
+
+  let frame
+  function dial(ctx, {
+    size = 800, angle = 0, tilt = 0, raised = true,
+    material = 'neutral', light = 'map', cue = false, cueOpposite = false, seed = 3, inspect = false
+  } = {}) {
+    size = Math.max(1, Math.round(size))
+    const neutral = material === 'neutral'
+    const mesh = sculpt(!!raised, neutral, !!cue, !!cueOpposite)
+    const textures = [null]
+    if (!neutral) {
+      const tiles = finishes(material).map((kind, cell) => pigment(kind, seed, cell))
+      textures.push(pigment('field', seed, -1), ...tiles, ...tiles)
+    }
+    const w = size <= 576 ? Math.min(768, size * 2) : Math.max(size, Math.min(1800, size * 2))
+    if (!frame || frame.width !== w) {
+      const image = ctx.createImageData(w, w)
+      const scratch = w === size ? null : surface(w, w)
+      frame = {width: w, image, depth: new Float32Array(w * w), rgba: image.data, scratch}
+    }
+    frame.depth.fill(-Infinity)
+    frame.rgba.fill(0)
+    const projection = prepare(mesh, w, angle, tilt, material, light)
+    raster(mesh, projection, frame, textures)
+    if (cue) flightShadow(mesh, projection, frame, camera(angle, tilt))
+    if (w === size) {
+      ctx.putImageData(frame.image, 0, 0)
+    } else {
+      frame.scratch ??= surface(w, w)
+      frame.scratch.getContext('2d').putImageData(frame.image, 0, 0)
+      ctx.save()
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      ctx.clearRect(0, 0, size, size)
+      ctx.imageSmoothingEnabled = true
+      ctx.imageSmoothingQuality = 'high'
+      ctx.drawImage(frame.scratch, 0, 0, size, size)
+      ctx.restore()
+    }
+    if (inspect) {
+      const {lamp, view, data} = projection
+      // The first vertex of a cap is its center. Average all four corners
+      // of a bevel to sample its interior at apothem 82 and half the rise.
+      const sample = (index, count = 1) => {
+        const p = mesh.vertices[index]
+        const n = [p.nx, p.ny, p.nz]
+        let x = 0, y = 0, z = 0
+        for (let i = index; i < index + count; ++i) {
+          x += data[9 * i]
+          y += data[9 * i + 1]
+          z += mesh.vertices[i].z
+        }
+        return {normal: n, xy: [x * size / (w * count), y * size / (w * count)],
+          z: z / count, dot: n[0] * lamp[0] + n[1] * lamp[1] + n[2] * lamp[2]}
+      }
+      return {light: [...lamp], view, faces: mesh.indexes.length / 3,
+        samples: mesh.probes.map(({cell, side, top, bevel}) => ({cell, side, top: sample(top), bevel: sample(bevel, 4)}))}
+    }
+  }
+
+  return {dial, locate}
+})()
+
+function render(ctx, options) {
+  return raisedDialArt.dial(ctx, options)
+}
+
+function dialCells(options = {}) {
+  return raisedDialArt.locate(options)
+}
+
+/** The private answers, shuffled offsets and first picture live only in memory. */
+const texts = {"en":{"name":"English","language":"Language","nameplate":"Relief","title":"High or hollow?","prompt":"Look at the center tile. Compare it with the six around it.","study":"Study and data","credit":"Original art by Realism Lab","ask":"How does the center look?","raised":"Higher","lower":"Lower","unsure":"Unsure","material":"What is it made of?","ice":"Ice","stone":"Stone","next":"Next picture","finish":"See the comparison","skip":"Explore the board","note":"Five views. No time limit. Your choices stay on this page.","view":"View {i} of 5","questionAlt":"Seven patterned hexagons on a round brass board, seen from above.","describe":"Read a description","lit":"The center tile has its brightest edge toward {side}. The surrounding bevels are shaded the other way.","stonePattern":"A flower is etched into a warm, pale surface.","icePattern":"Fine cracks cross a blue, translucent surface.","directions":"the top|the upper right|the right|the lower right|the bottom|the lower left|the left|the upper left","workshop":"Turn the board","actual":"Center","relief":"Height","finishType":"Surface","angle":"Rotation","tilt":"Tilt","lamp":"Lighting","photograph":"Frozen picture","world":"On the map","screen":"On the screen","lockInfo":"You’re rotating one picture. Switch lighting to tilt the board or add a step.","worldInfo":"The light turns with the board. Try the opposite view.","screenInfo":"The light keeps its direction on screen. Watch the bevel as the board turns.","cue":"Add steps","neutral":"Hide materials","motion":"Animate turns","flipped":"Reverse heights","contrast":"Swap the center material","left":"Turn 60° left","right":"Turn 60° right","half":"Turn 180°","reset":"Restore first view","new":"New board","hand":"Drag around the rim to turn. Use the arrow keys for 1° steps.","choose":"Look back at your choices","same":"The first picture and its repeat use exactly the same pixels.","repeated":"Repeat","first":"First","orientation":"Offset","answers":"Your choices","introduced":"You saw one board, turned in a flat picture. Nothing about the tiles changed.","later":"You can change the geometry, surface and lighting here. Your earlier choices still refer to the original.","fraction":"{name} · {surface}","location":"Angle {angle}°, tilt {tilt}°","explain":"Why compare these views?","why":"A 60° turn and a half-turn both preserve the outline of the honeycomb. Either can change which face seems higher. Try both directions from the place a player would arrive.","reason":"An unchanged picture tests whether two looks already disagree. This exercise cannot tell you what other players will see.","route":"Which way would you step?","stepText":"Choose a neighboring tile to step onto stone. Try again with another light or tilt.","near":"Tile {i}","tryAgain":"Ice. Try another tile.","good":"Stone. A firm place to step.","another":"Change the approach","test":"Try a step","leave":"Finish stepping","wash":"Show the materials to try a step.","show":"Show choices","original":"Use the original board","painted":"A round brass board with seven hexagonal tiles.","plain":"A grey board with seven hexagonal tiles.","resultText":"The center is {name}.","drag":"Rotate","never":"No choices recorded.","pickHint":"Choose a height and a material, or select Unsure.","unknown":"Hidden","back":"Previous picture","skipLong":"Go straight to the interactive comparison","twins":"Same picture, opposite heights?","pairText":"One center is raised. The other is recessed and turned 180°. Compare the seven tiles inside each circle.","different":"{n} of {total} pixels differ","slant":"Tilt both","stairs":"Add steps","mark":"Mark differences","compare":"We compare matching pixels in the two original renders before scaling. A change in any color channel counts."},"ko":{"name":"한국어","language":"언어","nameplate":"높낮이","title":"높을까, 낮을까?","prompt":"가운데 타일을 둘러싼 여섯 칸과 비교해 보세요.","study":"연구와 데이터","credit":"Realism Lab의 오리지널 그림","ask":"가운데가 어떻게 보이나요?","raised":"더 높아요","lower":"더 낮아요","unsure":"모르겠어요","material":"어떤 재질로 보이나요?","ice":"얼음","stone":"돌","next":"다음 그림","finish":"비교 결과 보기","skip":"직접 돌려보기","note":"그림은 다섯 장이에요. 시간제한은 없고, 답은 이 페이지에만 남아요.","view":"다섯 장 중 {i}번째","questionAlt":"둥근 황동 판 위에 무늬가 있는 육각 타일 일곱 개를 위에서 본 모습입니다.","describe":"그림 설명 읽기","lit":"가운데 타일은 {side} 모서리가 가장 밝아요. 주변 타일은 그 반대쪽이 밝아요.","stonePattern":"따뜻한 빛이 도는 연한 표면에 꽃무늬를 새겼어요.","icePattern":"푸른빛이 도는 반투명한 표면에 가느다란 금이 가 있어요.","directions":"위쪽|오른쪽 위|오른쪽|오른쪽 아래|아래쪽|왼쪽 아래|왼쪽|왼쪽 위","workshop":"판을 돌려 보세요","actual":"가운데 타일","relief":"높낮이","finishType":"재질","angle":"회전","tilt":"기울기","lamp":"조명","photograph":"그림 회전","world":"지도 기준","screen":"화면 기준","lockInfo":"그림 한 장을 돌리고 있어요. 조명 기준을 바꾸면 기울이거나 계단을 더할 수 있어요.","worldInfo":"판과 함께 빛도 돌아가요. 반대편에서도 살펴보세요.","screenInfo":"화면에서 빛이 오는 방향은 그대로예요. 판을 돌리며 모서리를 살펴보세요.","cue":"계단 추가","neutral":"재질 숨기기","motion":"부드럽게 회전","flipped":"높낮이 뒤집기","contrast":"가운데 재질 바꾸기","left":"왼쪽으로 60° 돌리기","right":"오른쪽으로 60° 돌리기","half":"180° 돌리기","reset":"첫 화면으로","new":"새 판","hand":"테두리를 따라 드래그하거나 방향키로 1°씩 돌려 보세요.","choose":"처음 고른 답","same":"첫 그림과 반복해서 보여 준 그림은 모든 픽셀이 같아요.","repeated":"반복","first":"처음","orientation":"회전량","answers":"내가 고른 답","introduced":"같은 판을 찍은 그림 한 장을 돌려 보여 드렸어요. 타일 자체는 그대로예요.","later":"여기서는 모양과 재질, 조명을 바꿀 수 있어요. 처음 고른 답은 원래 판을 기준으로 남아요.","fraction":"{name} · {surface}","location":"회전 {angle}°, 기울기 {tilt}°","explain":"이 각도를 비교하는 이유","why":"60°와 180°를 돌리면 벌집 모양의 윤곽이 맞아떨어져요. 그때 높낮이가 다르게 보이기도 해요. 플레이어가 처음 보는 위치에서 양쪽으로 돌려 보세요.","reason":"같은 그림도 두 번 봤을 때 다르게 느껴지는지 확인할 수 있어요. 다른 사람도 똑같이 볼지는 알 수 없어요.","route":"어디를 디딜까요?","stepText":"주변 여섯 칸에서 돌로 된 타일을 골라 보세요. 조명이나 기울기를 바꾸고 다시 시도해도 좋아요.","near":"{i}번 타일","tryAgain":"얼음이에요. 다른 칸을 골라 보세요.","good":"돌이에요. 단단한 디딤돌을 찾았어요.","another":"다른 각도로 보기","test":"디딤돌 찾기","leave":"디딤돌 찾기 종료","wash":"디딤돌을 찾으려면 재질을 표시하세요.","show":"고른 답 보기","original":"처음 판 보기","painted":"둥근 황동 판에 육각 타일 일곱 개가 있어요.","plain":"회색 판에 육각 타일 일곱 개가 있어요.","resultText":"가운데는 {name}","drag":"돌리기","never":"고른 답이 없어요.","pickHint":"높낮이와 재질을 각각 골라 주세요. 모르겠다고 답해도 좋아요.","unknown":"숨김","back":"이전 그림","skipLong":"바로 비교 화면에서 판을 돌려 보세요","twins":"같은 그림인데 높낮이는 반대?","pairText":"한쪽은 가운데가 솟아 있고, 다른 쪽은 가운데가 파인 판을 180° 돌렸어요. 원 안의 타일 일곱 개를 비교하세요.","different":"{total}픽셀 중 {n}픽셀이 달라요","slant":"둘 다 기울이기","stairs":"계단 추가","mark":"차이 표시","compare":"크기를 바꾸기 전의 두 원본에서 같은 위치끼리 비교해요. 색상 채널 하나만 달라도 셉니다."},"ja":{"name":"日本語","language":"言語","nameplate":"高低差","title":"高い？ 低い？","prompt":"中央のタイルを、周りの6枚と見比べてください。","study":"研究とデータ","credit":"原画制作　Realism Lab","ask":"中央のタイルはどう見えますか？","raised":"高い","lower":"低い","unsure":"わからない","material":"何でできているように見えますか？","ice":"氷","stone":"石","next":"次の絵へ","finish":"見比べる","skip":"盤を回してみる","note":"全部で5枚です。時間制限はありません。回答はこのページにだけ残ります。","view":"全5枚のうち{i}枚目","questionAlt":"丸い真鍮の盤を真上から見たところです。模様入りの六角形のタイルが7枚並んでいます。","describe":"絵の説明を読む","lit":"中央のタイルは{side}の縁がいちばん明るく、周りの6枚は反対側の縁が明るく見えます。","stonePattern":"暖かみのある淡い色の表面に、花模様が彫られています。","icePattern":"青く半透明の表面に、細いひびが走っています。","directions":"上|右上|右|右下|下|左下|左|左上","workshop":"盤を回してみましょう","actual":"中央のタイル","relief":"高さ","finishType":"材質","angle":"回転","tilt":"傾き","lamp":"照明","photograph":"静止画","world":"マップ基準","screen":"画面基準","lockInfo":"今は1枚の絵を回しています。照明を切り替えると、盤を傾けたり階段を追加したりできます。","worldInfo":"盤と一緒に光の向きも変わります。反対側からも見てみましょう。","screenInfo":"画面上で光の向きは一定です。盤を回しながらタイルの縁に注目してください。","cue":"階段を追加","neutral":"材質を隠す","motion":"なめらかに回す","flipped":"高低を入れ替える","contrast":"中央の材質を替える","left":"左に60°回す","right":"右に60°回す","half":"180°回す","reset":"最初の向きに戻す","new":"新しい盤","hand":"縁に沿ってドラッグすると盤が回ります。矢印キーなら1°ずつ回せます。","choose":"最初の回答を振り返る","same":"最初の絵と再び表示された絵は、1ピクセルも違いません。","repeated":"再表示","first":"初回","orientation":"回転量","answers":"あなたの回答","introduced":"同じ盤を描いた1枚の絵を平面上で回してお見せしました。タイル自体は変わっていません。","later":"ここでは形や材質、照明を変えられます。先ほどの回答は元の盤に対するものです。","fraction":"{name} · {surface}","location":"回転{angle}°、傾き{tilt}°","explain":"なぜこの向きで見比べるの？","why":"60°回しても180°回しても、蜂の巣のような輪郭は元の形に重なります。どのタイルが高く見えるかは変わることがあります。プレイヤーが近づいてくる向きから、左右に回してみましょう。","reason":"同じ絵を2回見ると、見え方が変わるかどうかを確かめられます。ほかの人にどう見えるかは、この結果からはわかりません。","route":"どこに足を乗せますか？","stepText":"周りの6枚から石のタイルを選んで乗ってみましょう。照明や傾きを変えて、もう一度試してみてください。","near":"タイル{i}","tryAgain":"氷です。別のタイルを試してみましょう。","good":"石です。しっかりした足場が見つかりました。","another":"別の向きから見る","test":"足場を探す","leave":"足場探しを終える","wash":"足場を探すには材質を表示してください。","show":"回答を見る","original":"元の盤に戻す","painted":"丸い真鍮の盤に、六角形のタイルが7枚並んでいます。","plain":"灰色の盤に、六角形のタイルが7枚並んでいます。","resultText":"中央のタイルは{name}です。","drag":"回す","never":"回答はまだありません。","pickHint":"高さと材質をそれぞれ選んでください。「わからない」も選べます。","unknown":"非表示","back":"前の絵へ","skipLong":"すぐに盤を回して見比べる","twins":"同じ絵で、高さは逆？","pairText":"一方は中央が高く、もう一方は中央が低い盤を180°回したものです。円の中の7枚を比べてください。","different":"{total}画素のうち{n}画素が異なります","slant":"両方を傾ける","stairs":"階段を追加","mark":"差を表示","compare":"拡大縮小する前の画像で同じ位置の画素を比べます。色の成分が1つでも異なれば数えます。"},"zh-Hans":{"name":"简体中文","language":"语言","nameplate":"高低差","title":"凸起还是凹陷？","prompt":"看看中间这一格，和周围六格比一比。","study":"研究与数据","credit":"Realism Lab 原创美术","ask":"中间这一格看起来怎么样？","raised":"更高","lower":"更低","unsure":"不确定","material":"看起来是什么材质？","ice":"冰","stone":"石头","next":"下一张","finish":"查看对比","skip":"动手转转看","note":"共五张图，不限时。你的选择只保留在本页。","view":"第 {i} 张，共 5 张","questionAlt":"从上方看，圆形黄铜盘上有七个带花纹的六边形格子。","describe":"阅读图片描述","lit":"中间这一格最亮的边缘在{side}，周围六格的亮边在相反的方向。","stonePattern":"浅色的表面带着暖色调，上面刻着一朵花。","icePattern":"蓝色的半透明表面上有细细的裂纹。","directions":"上方|右上方|右侧|右下方|下方|左下方|左侧|左上方","workshop":"转动圆盘","actual":"中间这一格","relief":"高度","finishType":"材质","angle":"旋转","tilt":"倾斜","lamp":"光照","photograph":"静态图","world":"随地图转动","screen":"固定在屏幕上","lockInfo":"你正在旋转一张图片。切换光照模式后，就可以倾斜圆盘或添加台阶。","worldInfo":"光线方向随圆盘一起转动。试着从对面看一看。","screenInfo":"光线在屏幕上的方向保持不变。转动圆盘，留意格子边缘的斜面。","cue":"添加台阶","neutral":"隐藏材质","motion":"平滑旋转","flipped":"高低互换","contrast":"更换中间一格的材质","left":"向左转 60°","right":"向右转 60°","half":"转动 180°","reset":"恢复初始视角","new":"新圆盘","hand":"沿圆盘边缘拖动即可旋转。按方向键每次转动 1°。","choose":"回顾最初的选择","same":"第一张图再次出现时，每个像素都和原来一样。","repeated":"再次出现","first":"首次出现","orientation":"旋转角度","answers":"你的选择","introduced":"刚才看到的是同一张圆盘图片，只是在平面上转了不同的角度。格子本身没有变化。","later":"在这里可以改变形状、材质和光照。你先前的选择仍然对应最初的圆盘。","fraction":"{name} · {surface}","location":"旋转 {angle}°，倾斜 {tilt}°","explain":"为什么要比较这些角度？","why":"无论转动 60° 还是 180°，蜂窝形的外轮廓都与原来重合。看起来更高的格子可能会变。先从玩家走近时的角度看，再分别向左、向右转动圆盘。","reason":"把同一张图看两次，可以检查自己的判断有没有变化。这个练习无法告诉你其他玩家会怎么看。","route":"你会踩哪一格？","stepText":"从周围六格里选一格，试着踩到石头上。换种光照或调整倾斜角度，再试一次。","near":"第 {i} 格","tryAgain":"是冰。换一格试试。","good":"是石头。这里站得稳。","another":"换个方向看","test":"试走一步","leave":"结束试走","wash":"请先显示材质，再试走一步。","show":"查看选择","original":"用最初的圆盘","painted":"圆形黄铜盘上有七个六边形格子。","plain":"灰色圆盘上有七个六边形格子。","resultText":"中间这一格{name}。","drag":"旋转","never":"还没有记录任何选择。","pickHint":"请分别选择高度和材质，也可以选“不确定”。","unknown":"已隐藏","back":"上一张","skipLong":"直接转动圆盘，比较不同视角","twins":"图像相同，高低相反？","pairText":"一块板的中央凸起，另一块板的中央凹陷，且旋转了 180°。比较圆内的七块砖。","different":"{total} 个像素中有 {n} 个不同","slant":"同时倾斜","stairs":"添加台阶","mark":"标出差异","compare":"在两幅原图缩放前逐一比较相同位置的像素。任一颜色通道有变化就计入。"},"zh-Hant":{"name":"繁體中文","language":"語言","nameplate":"高低差","title":"凸起還是凹下去？","prompt":"看看中間這一格，跟周圍六格比一比。","study":"研究與資料","credit":"Realism Lab 原創美術","ask":"中間這一格看起來如何？","raised":"比較高","lower":"比較低","unsure":"不確定","material":"看起來是什麼材質？","ice":"冰","stone":"石頭","next":"下一張","finish":"查看比較結果","skip":"動手轉轉看","note":"一共五張圖，沒有時間限制。你的選擇只會留在這個頁面上。","view":"第 {i} 張，共 5 張","questionAlt":"從正上方看，圓形黃銅盤上有七個帶花紋的六角形格子。","describe":"閱讀圖片說明","lit":"中間這一格最亮的邊緣在{side}，周圍六格最亮的邊緣則在相反的方向。","stonePattern":"帶有暖色調的淺色表面上刻著一朵花。","icePattern":"藍色的半透明表面上有細細的裂紋。","directions":"上方|右上方|右側|右下方|下方|左下方|左側|左上方","workshop":"轉動圓盤","actual":"中間這一格","relief":"高度","finishType":"材質","angle":"旋轉","tilt":"傾斜","lamp":"光線","photograph":"靜態圖片","world":"跟著地圖轉","screen":"固定在螢幕上","lockInfo":"你正在旋轉一張圖片。切換光線模式後，就能讓圓盤傾斜或加上階梯。","worldInfo":"光線方向會跟著圓盤一起轉。試著從對面看一看。","screenInfo":"光線在螢幕上的方向保持不變。轉動圓盤時，留意格子邊緣的斜面。","cue":"加上階梯","neutral":"隱藏材質","motion":"平滑旋轉","flipped":"高低互換","contrast":"更換中間那格的材質","left":"向左轉 60°","right":"向右轉 60°","half":"轉動 180°","reset":"回到起始視角","new":"新圓盤","hand":"沿著圓盤邊緣拖曳就能旋轉。按方向鍵，每次可轉動 1°。","choose":"回顧最初的選擇","same":"第一張圖再次出現時，每個像素都跟原來一樣。","repeated":"再次出現","first":"首次出現","orientation":"旋轉角度","answers":"你的選擇","introduced":"剛才看到的是同一張圓盤圖片，只是在平面上轉了不同的角度。格子本身沒有改變。","later":"在這裡可以改變形狀、材質和光線。你先前的選擇仍然對應最初的圓盤。","fraction":"{name} · {surface}","location":"旋轉 {angle}°，傾斜 {tilt}°","explain":"為什麼要比較這些角度？","why":"不管轉動 60° 還是 180°，蜂巢狀的外框都會和原來的輪廓重合。看起來比較高的格子可能會變。先從玩家走近時的角度看，再分別向左、向右轉動圓盤。","reason":"把同一張圖看兩次，可以確認自己的判斷有沒有改變。這個練習無法告訴你其他玩家會怎麼看。","route":"你會踩哪一格？","stepText":"從周圍六格中挑一格，試著踩到石頭上。換個光線方向或調整傾斜角度，再試一次。","near":"第 {i} 格","tryAgain":"是冰。換一格試試看。","good":"是石頭。這裡站得穩。","another":"換個方向看","test":"試走一步","leave":"結束試走","wash":"請先顯示材質，再試走一步。","show":"查看選擇","original":"用最初的圓盤","painted":"圓形黃銅盤上有七個六角形格子。","plain":"灰色圓盤上有七個六角形格子。","resultText":"中間這一格{name}。","drag":"旋轉","never":"還沒有記錄任何選擇。","pickHint":"請分別選擇高度和材質，也可以選「不確定」。","unknown":"已隱藏","back":"上一張","skipLong":"直接動手轉動圓盤，比較不同視角","twins":"圖像相同，高低相反？","pairText":"一塊板的中央凸起，另一塊板的中央凹陷，並旋轉了 180°。比較圓內的七塊磚。","different":"{total} 個像素中有 {n} 個不同","slant":"同時傾斜","stairs":"加入階梯","mark":"標示差異","compare":"縮放前先比對兩張原圖中相同位置的像素。只要任一色彩通道改變就計入。"},"fr":{"name":"Français","language":"Langue","nameplate":"Relief","title":"En relief ou en creux ?","prompt":"Comparez la dalle du centre aux six qui l’entourent.","study":"Étude et données","credit":"Illustration originale de Realism Lab","ask":"Comment voyez-vous la dalle centrale ?","raised":"Plus haute","lower":"Plus basse","unsure":"J’hésite","material":"Quelle matière voyez-vous ?","ice":"Glace","stone":"Pierre","next":"Image suivante","finish":"Comparer les vues","skip":"Explorer le plateau","note":"Cinq vues, sans limite de temps. Vos choix restent sur cette page.","view":"Vue {i} sur 5","questionAlt":"Vu de dessus, un plateau rond en laiton porte sept dalles hexagonales à motifs.","describe":"Lire la description","lit":"Le bord le plus clair de la dalle centrale se trouve {side}. Sur les six autres dalles, c’est le bord opposé.","stonePattern":"Une fleur est gravée sur une surface claire aux tons chauds.","icePattern":"De fines fissures sillonnent une surface bleue translucide.","directions":"en haut|en haut à droite|à droite|en bas à droite|en bas|en bas à gauche|à gauche|en haut à gauche","workshop":"Tournez le plateau","actual":"Centre","relief":"Hauteur","finishType":"Matière","angle":"Rotation","tilt":"Inclinaison","lamp":"Éclairage","photograph":"Image fixe","world":"Lié à la carte","screen":"Lié à l’écran","lockInfo":"Vous faites pivoter une image fixe. Changez d’éclairage pour incliner le plateau ou ajouter des marches.","worldInfo":"La lumière tourne avec le plateau. Essayez de regarder depuis le côté opposé.","screenInfo":"La lumière garde la même direction à l’écran. Observez les bords biseautés en tournant le plateau.","cue":"Ajouter des marches","neutral":"Masquer les matières","motion":"Animer la rotation","flipped":"Inverser les hauteurs","contrast":"Changer la matière au centre","left":"Tourner de 60° à gauche","right":"Tourner de 60° à droite","half":"Tourner de 180°","reset":"Vue initiale","new":"Nouveau plateau","hand":"Glissez le long du bord pour tourner. Avec les flèches du clavier, tournez de 1° à la fois.","choose":"Revoir vos choix","same":"La première image et sa reprise sont identiques au pixel près.","repeated":"Reprise","first":"Première vue","orientation":"Décalage","answers":"Vos choix","introduced":"Vous avez vu une seule image du plateau sous différentes orientations. Les dalles sont restées les mêmes.","later":"Ici, vous pouvez changer la forme, la matière et l’éclairage. Vos premiers choix portent toujours sur le plateau d’origine.","fraction":"{name} · {surface}","location":"Rotation de {angle}°, inclinaison de {tilt}°","explain":"Pourquoi comparer ces vues ?","why":"À 60° comme à 180°, le contour en nid d’abeille se superpose à celui du départ. La dalle qui paraît la plus haute peut changer. Placez-vous du côté où arrive le joueur et tournez le plateau dans les deux sens.","reason":"Revoir la même image permet de vérifier si votre impression change. Cet exercice ne permet pas de prédire ce que verront les autres joueurs.","route":"Où poseriez-vous le pied ?","stepText":"Choisissez l’une des six dalles voisines pour poser le pied sur la pierre. Réessayez avec un autre éclairage ou une autre inclinaison.","near":"Dalle {i}","tryAgain":"C’est de la glace. Essayez une autre dalle.","good":"C’est de la pierre. Un appui solide !","another":"Changer d’angle","test":"Faire un pas","leave":"Terminer l’essai","wash":"Affichez les matières pour faire un pas.","show":"Voir les choix","original":"Plateau d’origine","painted":"Un plateau rond en laiton avec sept dalles hexagonales.","plain":"Un plateau gris avec sept dalles hexagonales.","resultText":"Dalle centrale · {name}","drag":"Tourner","never":"Aucun choix enregistré.","pickHint":"Choisissez une hauteur et une matière. En cas de doute, sélectionnez « J’hésite ».","unknown":"Masqué","back":"Image précédente","skipLong":"Passer directement à la comparaison interactive","twins":"Même image, relief inversé ?","pairText":"Le centre est en saillie sur un plateau et en creux sur l’autre, tourné de 180°. Comparez les sept dalles dans chaque cercle.","different":"{n} pixels sur {total} diffèrent","slant":"Incliner les deux","stairs":"Ajouter des marches","mark":"Montrer les écarts","compare":"On compare les pixels de même position avant la mise à l’échelle. Une différence sur un seul canal de couleur suffit."},"de":{"name":"Deutsch","language":"Sprache","nameplate":"Relief","title":"Erhöht oder vertieft?","prompt":"Vergleiche das mittlere Feld mit den sechs Feldern ringsum.","study":"Studie und Daten","credit":"Originalgrafik von Realism Lab","ask":"Wie wirkt das mittlere Feld?","raised":"Höher","lower":"Tiefer","unsure":"Unsicher","material":"Woraus besteht es wohl?","ice":"Eis","stone":"Stein","next":"Nächstes Bild","finish":"Bilder vergleichen","skip":"Scheibe erkunden","note":"Fünf Ansichten, kein Zeitlimit. Deine Antworten bleiben auf dieser Seite.","view":"Bild {i} von 5","questionAlt":"Eine runde Messingscheibe mit sieben gemusterten, sechseckigen Feldern, von oben gesehen.","describe":"Beschreibung lesen","lit":"Am mittleren Feld ist die Kante {side} am hellsten. Bei den sechs anderen Feldern ist es die gegenüberliegende Kante.","stonePattern":"In die helle Oberfläche mit ihrem warmen Farbton ist eine Blume eingraviert.","icePattern":"Feine Risse durchziehen eine blaue, durchscheinende Oberfläche.","directions":"oben|oben rechts|rechts|unten rechts|unten|unten links|links|oben links","workshop":"Dreh die Scheibe","actual":"Mitte","relief":"Höhe","finishType":"Material","angle":"Drehung","tilt":"Neigung","lamp":"Licht","photograph":"Standbild","world":"Mit der Karte","screen":"Auf dem Bildschirm","lockInfo":"Du drehst ein Standbild. Wechsle das Licht, um die Scheibe zu neigen oder Stufen hinzuzufügen.","worldInfo":"Das Licht dreht sich mit der Scheibe. Schau auch von der anderen Seite darauf.","screenInfo":"Auf dem Bildschirm bleibt die Lichtrichtung gleich. Achte beim Drehen auf die abgeschrägten Kanten.","cue":"Stufen hinzufügen","neutral":"Material ausblenden","motion":"Sanft drehen","flipped":"Höhen umkehren","contrast":"Material in der Mitte ändern","left":"60° nach links drehen","right":"60° nach rechts drehen","half":"Um 180° drehen","reset":"Zur ersten Ansicht","new":"Neue Scheibe","hand":"Zieh zum Drehen am Rand entlang. Mit den Pfeiltasten drehst du die Scheibe um jeweils 1°.","choose":"Deine Antworten im Rückblick","same":"Das erste Bild und seine Wiederholung stimmen bis aufs letzte Pixel überein.","repeated":"Wiederholung","first":"Erstes Bild","orientation":"Versatz","answers":"Deine Antworten","introduced":"Bisher wurde immer dasselbe Bild gedreht. Die Felder auf der Scheibe blieben gleich.","later":"Hier kannst du Form, Material und Licht ändern. Deine bisherigen Antworten beziehen sich weiter auf die ursprüngliche Scheibe.","fraction":"{name} · {surface}","location":"Drehung {angle}°, Neigung {tilt}°","explain":"Warum diese Ansichten vergleichen?","why":"Nach einer Drehung um 60° oder 180° ist der Umriss der Waben wieder derselbe. Dabei kann ein anderes Feld höher wirken. Stell dir vor, du läufst im Spiel auf die Scheibe zu. Dreh sie aus dieser Sicht nach links und rechts.","reason":"Wenn du dasselbe Bild zweimal siehst, kannst du prüfen, ob sich dein Eindruck ändert. Wie andere das Bild sehen, lässt sich daraus nicht ableiten.","route":"Wohin würdest du treten?","stepText":"Wähle eines der sechs Nachbarfelder und versuche, auf Stein zu treten. Probiere es mit anderem Licht oder einer anderen Neigung noch einmal.","near":"Feld {i}","tryAgain":"Das ist Eis. Versuch es auf einem anderen Feld.","good":"Stein. Hier hast du festen Halt.","another":"Blickwinkel ändern","test":"Einen Schritt wagen","leave":"Versuch beenden","wash":"Blende das Material ein, um einen Schritt zu machen.","show":"Antworten zeigen","original":"Zur ersten Scheibe","painted":"Eine runde Messingscheibe mit sieben sechseckigen Feldern.","plain":"Eine graue Scheibe mit sieben sechseckigen Feldern.","resultText":"Mittleres Feld · {name}","drag":"Drehen","never":"Keine Antworten gespeichert.","pickHint":"Wähle Höhe und Material aus. Du kannst jeweils auch „Unsicher“ wählen.","unknown":"Ausgeblendet","back":"Voriges Bild","skipLong":"Direkt zum interaktiven Vergleich","twins":"Gleiches Bild, umgekehrtes Relief?","pairText":"Eine Mitte ist erhöht. Die andere ist vertieft und um 180° gedreht. Vergleiche die sieben Felder in jedem Kreis.","different":"{n} von {total} Pixeln weichen ab","slant":"Beide kippen","stairs":"Stufen ergänzen","mark":"Unterschiede zeigen","compare":"Wir vergleichen die Pixel an gleicher Stelle vor der Skalierung. Ein Unterschied in einem Farbkanal genügt."},"es":{"name":"Español","language":"Idioma","nameplate":"Relieve","title":"¿Más alta o más baja?","prompt":"Compara la loseta central con las seis que la rodean.","study":"Estudio y datos","credit":"Arte original de Realism Lab","ask":"¿Cómo ves la loseta central?","raised":"Más alta","lower":"Más baja","unsure":"No lo sé","material":"¿De qué material parece estar hecha?","ice":"Hielo","stone":"Piedra","next":"Imagen siguiente","finish":"Comparar vistas","skip":"Explorar el tablero","note":"Cinco vistas, sin límite de tiempo. Tus respuestas se quedan en esta página.","view":"Vista {i} de 5","questionAlt":"Vista desde arriba de un tablero redondo de latón con siete losetas hexagonales decoradas.","describe":"Leer la descripción","lit":"El borde más claro de la loseta central está {side}. En las seis losetas de alrededor, el borde más claro es el opuesto.","stonePattern":"Una flor está grabada en una superficie clara de tonos cálidos.","icePattern":"Unas grietas finas recorren una superficie azul translúcida.","directions":"arriba|arriba a la derecha|a la derecha|abajo a la derecha|abajo|abajo a la izquierda|a la izquierda|arriba a la izquierda","workshop":"Gira el tablero","actual":"Centro","relief":"Altura","finishType":"Material","angle":"Giro","tilt":"Inclinación","lamp":"Luz","photograph":"Imagen fija","world":"En el mapa","screen":"En la pantalla","lockInfo":"Estás girando una imagen fija. Cambia la iluminación para inclinar el tablero o añadir escalones.","worldInfo":"La luz gira con el tablero. Prueba a mirar desde el lado opuesto.","screenInfo":"La luz mantiene su dirección en la pantalla. Fíjate en los bordes biselados al girar el tablero.","cue":"Añadir escalones","neutral":"Ocultar materiales","motion":"Animar el giro","flipped":"Invertir las alturas","contrast":"Cambiar el material central","left":"Girar 60° a la izquierda","right":"Girar 60° a la derecha","half":"Girar 180°","reset":"Vista inicial","new":"Nuevo tablero","hand":"Arrastra el dedo o el cursor por el borde para girar. Con las flechas del teclado, cada pulsación gira el tablero 1°.","choose":"Repasa tus respuestas","same":"La primera imagen y su repetición coinciden píxel por píxel.","repeated":"Repetición","first":"Primera vista","orientation":"Giro relativo","answers":"Tus respuestas","introduced":"Viste una sola imagen del tablero girada en el mismo plano. Las losetas no cambiaron.","later":"Aquí puedes cambiar la forma, el material y la luz. Tus respuestas anteriores siguen vinculadas al tablero original.","fraction":"{name} · {surface}","location":"Giro de {angle}°, inclinación de {tilt}°","explain":"¿Por qué comparar estas vistas?","why":"Al girar el tablero 60° o 180°, el contorno del panal coincide con el original. En cada vista, la loseta que parece más alta puede ser otra. Mira desde donde llegaría el jugador y gira el tablero en ambos sentidos.","reason":"Al ver la misma imagen dos veces puedes comprobar si cambia tu impresión. Este ejercicio no permite saber qué verán otros jugadores.","route":"¿Dónde pisarías?","stepText":"Elige una de las seis losetas vecinas e intenta pisar piedra. Vuelve a probar con otra luz o inclinación.","near":"Loseta {i}","tryAgain":"Es hielo. Prueba con otra loseta.","good":"Es piedra. Aquí pisas sobre firme.","another":"Cambiar de ángulo","test":"Dar un paso","leave":"Terminar la prueba","wash":"Muestra los materiales para dar un paso.","show":"Ver respuestas","original":"Tablero original","painted":"Un tablero redondo de latón con siete losetas hexagonales.","plain":"Un tablero gris con siete losetas hexagonales.","resultText":"Loseta central · {name}","drag":"Girar","never":"No hay respuestas registradas.","pickHint":"Elige una altura y un material. Si tienes dudas, puedes seleccionar «No lo sé».","unknown":"Oculto","back":"Imagen anterior","skipLong":"Ir directamente a la comparación interactiva","twins":"¿Misma imagen, relieve opuesto?","pairText":"En un tablero el centro sobresale. En el otro está hundido y el tablero gira 180°. Compara las siete losas de cada círculo.","different":"Difieren {n} de {total} píxeles","slant":"Inclinar ambos","stairs":"Añadir escalones","mark":"Marcar diferencias","compare":"Comparamos los píxeles de la misma posición en las imágenes originales, antes de cambiar su tamaño. Basta con que cambie un canal de color."},"pt-BR":{"name":"Português (Brasil)","language":"Idioma","nameplate":"Relevo","title":"Mais alta ou mais baixa?","prompt":"Compare a peça central com as seis ao redor.","study":"Estudo e dados","credit":"Arte original do Realism Lab","ask":"Como você vê a peça central?","raised":"Mais alta","lower":"Mais baixa","unsure":"Não sei","material":"De que material ela parece ser feita?","ice":"Gelo","stone":"Pedra","next":"Próxima imagem","finish":"Comparar imagens","skip":"Explorar o tabuleiro","note":"São cinco imagens, sem limite de tempo. Suas respostas ficam só nesta página.","view":"Imagem {i} de 5","questionAlt":"Um tabuleiro redondo de latão visto de cima, com sete peças hexagonais decoradas.","describe":"Ler a descrição","lit":"A borda mais clara da peça central fica {side}. Nas seis peças ao redor, a borda mais clara fica do lado oposto.","stonePattern":"Há uma flor gravada em uma superfície clara de tom quente.","icePattern":"Rachaduras finas atravessam uma superfície azul translúcida.","directions":"em cima|em cima à direita|à direita|embaixo à direita|embaixo|embaixo à esquerda|à esquerda|em cima à esquerda","workshop":"Gire o tabuleiro","actual":"Centro","relief":"Altura","finishType":"Material","angle":"Giro","tilt":"Inclinação","lamp":"Luz","photograph":"Imagem fixa","world":"No mapa","screen":"Na tela","lockInfo":"Você está girando uma imagem fixa. Mude a iluminação para inclinar o tabuleiro ou adicionar degraus.","worldInfo":"A luz gira junto com o tabuleiro. Experimente olhar do lado oposto.","screenInfo":"A luz mantém a mesma direção na tela. Observe as bordas inclinadas ao girar o tabuleiro.","cue":"Adicionar degraus","neutral":"Ocultar materiais","motion":"Animar o giro","flipped":"Inverter alturas","contrast":"Trocar o material central","left":"Girar 60° à esquerda","right":"Girar 60° à direita","half":"Girar 180°","reset":"Vista inicial","new":"Novo tabuleiro","hand":"Arraste o dedo ou o cursor pela borda para girar. Use as setas do teclado para girar 1° por vez.","choose":"Reveja suas respostas","same":"A primeira imagem e sua repetição são idênticas, pixel por pixel.","repeated":"Repetição","first":"Primeira imagem","orientation":"Giro relativo","answers":"Suas respostas","introduced":"Você viu uma única imagem do tabuleiro girada no mesmo plano. As peças continuaram iguais.","later":"Aqui você pode mudar a forma, o material e a luz. Suas respostas anteriores continuam valendo para o tabuleiro original.","fraction":"{name} · {surface}","location":"Giro de {angle}°, inclinação de {tilt}°","explain":"Por que comparar esses ângulos?","why":"Ao girar o tabuleiro 60° ou 180°, o contorno da colmeia coincide com o original. A peça que parece mais alta pode mudar. Olhe do lado por onde o jogador chegaria e gire o tabuleiro nos dois sentidos.","reason":"Ao olhar duas vezes para a mesma imagem, você pode conferir se a sua impressão muda. O exercício não prevê o que outros jogadores vão ver.","route":"Onde você pisaria?","stepText":"Escolha uma das seis peças ao redor e tente pisar na pedra. Mude a luz ou a inclinação e tente de novo.","near":"Peça {i}","tryAgain":"É gelo. Tente outra peça.","good":"É pedra. Aqui dá para pisar firme.","another":"Mudar de ângulo","test":"Dar um passo","leave":"Encerrar o teste","wash":"Mostre os materiais para dar um passo.","show":"Ver respostas","original":"Tabuleiro original","painted":"Um tabuleiro redondo de latão com sete peças hexagonais.","plain":"Um tabuleiro cinza com sete peças hexagonais.","resultText":"Peça central · {name}","drag":"Girar","never":"Nenhuma resposta registrada.","pickHint":"Escolha uma altura e um material. Se tiver dúvida, selecione “Não sei”.","unknown":"Oculto","back":"Imagem anterior","skipLong":"Ir direto para a comparação interativa","twins":"Mesma imagem, relevo invertido?","pairText":"O centro de um tabuleiro é elevado. O outro tem o centro rebaixado e foi girado em 180°. Compare as sete peças em cada círculo.","different":"{n} de {total} pixels são diferentes","slant":"Inclinar os dois","stairs":"Adicionar degraus","mark":"Marcar diferenças","compare":"Comparamos os pixels na mesma posição antes de redimensionar as imagens. Basta mudar um canal de cor para contar."}}
+const $ = (key) => document.getElementById(key)
+const tr = (key, args = {}) => words[key].replace(/\{(\w+)\}/g, (_, k) => String(args[k]))
+const set = (id, value) => {
+  if ($(id).textContent !== value) $(id).textContent = value
+}
+const put = (tag, text) => {
+  const x = document.createElement(tag)
+  if (text) x.textContent = text
+  return x
+}
+const rad = Math.PI / 180
+const wrap = (d) => ((d % 360) + 360) % 360
+const choice = (el, group) => el.querySelector('input[name="' + group + '"]:checked')?.value
+function icon(type) {
+  const ns = 'http://www.w3.org/2000/svg'
+  const g = document.createElementNS(ns, 'svg')
+  const u = document.createElementNS(ns, 'use')
+  g.setAttribute('aria-hidden', 'true')
+  u.setAttribute('href', '#' + type)
+  g.append(u)
+  return g
+}
+function group(id, values, symbols = true) {
+  for (const v of values) {
+    const label = put('label'),
+      control = put('input'),
+      name = put('span')
+    control.type = 'radio'
+    control.name = id
+    control.value = v
+    if (symbols) name.append(icon(v + 'Icon'))
+    const copy = put('b')
+    copy.dataset.t = v
+    copy.style.fontWeight = 'inherit'
+    name.append(copy)
+    label.append(control, name)
+    $(id).append(label)
+  }
+}
+group('heights', ['raised', 'lower', 'unsure'])
+group('finishes', ['stone', 'ice', 'unsure'])
+group('lighting', ['photograph', 'world', 'screen'], false)
+for (let j = 0; j < 5; j++) $('progress').append(put('i'))
+for (let i = 0; i < 120; i++) {
+  const a = (i * 3 - 90) * rad
+  const point = (r) => [400 + Math.cos(a) * r, 400 + Math.sin(a) * r].map((v) => v.toFixed(2)).join(' ')
+  const path = $(i % 10 ? 'ticks' : 'degrees')
+  path.setAttribute(
+    'd',
+    (path.getAttribute('d') || '') + 'M' + point(389) + 'L' + point(i % 10 ? 384 : 375),
+  )
+}
+const board = $('board')
+// Keep repeated captures on one raster path, including after pixel reads.
+const ctx = board.getContext('2d', { willReadFrequently: true })
+const base = put('canvas')
+base.width = base.height = board.width
+const baked = base.getContext('2d', { willReadFrequently: true })
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const main = document.querySelector('main')
+let lang = 'en',
+  words = texts.en
+let trial = true,
+  first,
+  offsets,
+  index = 0,
+  answers,
+  angle = 0,
+  lamp = 'photograph'
+let raised,
+  surface,
+  tilt = 0,
+  plain = false,
+  cue = false
+let drag = null,
+  animation = 0,
+  settle = 0,
+  aim = null
+let stepping = false,
+  foot = null
+const lit = () => lamp !== 'photograph'
+const now = () => ({
+  size: board.width,
+  angle,
+  tilt: lit() ? tilt : 0,
+  raised,
+  cue: lit() && cue,
+  material: lit() && plain ? 'neutral' : 'mixed-' + surface,
+  light: lamp === 'screen' ? 'screen' : 'map',
+  seed: 3,
+})
+const initial = () => ({
+  size: base.width,
+  angle: 0,
+  raised: first.raised,
+  material: 'mixed-' + first.surface,
+  light: 'map',
+  seed: 3,
+})
+const origin = (i) => wrap(first.angle + offsets[i])
+function shuffles() {
+  const bag = [0, 60, -60, 180]
+  for (let i = bag.length - 1; i > 0; --i) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[bag[i], bag[j]] = [bag[j], bag[i]]
+  }
+  return [0, ...bag]
+}
+function switchToFirst(i = 0) {
+  lamp = 'photograph'
+  angle = origin(i)
+  raised = first.raised
+  surface = first.surface
+  tilt = 0
+  cue = plain = false
+}
+function begin() {
+  stop()
+  release()
+  stepping = false
+  foot = null
+  trial = true
+  index = 0
+  answers = new Map()
+  first = {
+    raised: Math.random() < 0.5,
+    surface: Math.random() < 0.5 ? 'stone' : 'ice',
+    angle: 15 * Math.floor(Math.random() * 24),
+  }
+  offsets = shuffles()
+  switchToFirst()
+  render(baked, initial())
+  $('why').open = false
+  for (const k of ['slant', 'stairs', 'mark']) $(k).checked = false
+  sync()
+}
+function fillAnswers() {
+  const row = answers.get(index)
+  for (const key of ['heights', 'finishes']) {
+    for (const b of $(key).querySelectorAll('input')) b.checked = b.value === row?.[key]
+  }
+  validate()
+}
+function validate() {
+  $('next').disabled = !choice($('heights'), 'heights') || !choice($('finishes'), 'finishes')
+}
+function save() {
+  const heights = choice($('heights'), 'heights'),
+    finishes = choice($('finishes'), 'finishes')
+  if (heights && finishes) answers.set(index, { heights, finishes })
+}
+function setChecked(id, on) {
+  $(id).checked = !!on
+}
+function takeFocus(node) {
+  if (!main.hidden) {
+    node.focus({ preventScroll: true })
+    const rect = $('dial').getBoundingClientRect()
+    if (rect.top < 0 || rect.bottom > innerHeight || $('title').getBoundingClientRect().top < 0)
+      main.scrollIntoView({ block: 'start', behavior: 'instant' })
+  }
+}
+function entered() {
+  $('description').open = false
+  sync()
+  takeFocus($('title'))
+}
+function setLab(i = 0) {
+  stop()
+  release()
+  trial = false
+  switchToFirst(i)
+  foot = null
+  stepping = false
+  entered()
+}
+function record() {
+  $('table').replaceChildren()
+  let seenRepeat = false
+  for (let i = 0; i < offsets.length; i++) {
+    if (!answers.has(i)) continue
+    const b = put('button')
+    b.type = 'button'
+    b.dataset.item = i
+    const label =
+      i === 0
+        ? words.first
+        : offsets[i] === 0
+          ? words.repeated
+          : (offsets[i] > 0 ? '+' : '') + offsets[i] + '°'
+    const row = answers.get(i)
+    const copy = put('span', tr('fraction', { name: words[row.heights], surface: words[row.finishes] }))
+    const top = put('small', i + 1 + ' · ' + label)
+    b.append(top, icon(row.heights + 'Icon'), copy)
+    b.addEventListener('click', () => setLab(i))
+    $('table').append(b)
+    seenRepeat ||= i !== 0 && offsets[i] === 0
+  }
+  $('duplicate').hidden = !seenRepeat || !answers.has(0)
+  $('record').hidden = trial || !answers.size
+}
+function info() {
+  if (trial) {
+    const degree = wrap(angle + (raised ? 210 : 30) + 90)
+    const side = words.directions.split('|')[Math.round(degree / 45) % 8]
+    set('words', tr('lit', { side }) + ' ' + words[surface + 'Pattern'])
+    board.setAttribute('aria-label', words.questionAlt)
+  } else {
+    const copy = tr('fraction', {
+      name: words[raised ? 'raised' : 'lower'],
+      surface: words[plain ? 'unknown' : surface],
+    })
+    set('prompt', words.actual + ' · ' + copy)
+    set(
+      'words',
+      [
+        plain ? words.plain : words.painted,
+        tr('location', { angle: wrap(Math.round(angle)), tilt: lit() ? tilt : 0 }),
+        copy,
+      ].join(' '),
+    )
+    board.setAttribute('aria-label', words.drag)
+  }
+}
+function prepareSteps() {
+  for (let j = 1; j < 7; j++) {
+    const tile = put('button')
+    tile.type = 'button'
+    tile.dataset.index = j
+    tile.addEventListener('click', () => {
+      if (!stepping) return
+      stop()
+      foot = j
+      angle = wrap(Math.round(angle))
+      refresh()
+    })
+    $('land').append(tile)
+  }
+}
+$('dial').after($('path'))
+prepareSteps()
+function steps() {
+  $('land').hidden = $('path').hidden = !stepping
+  if (!stepping) return
+  const cells = dialCells(now())
+  const types = Array.from($('land').children)
+  for (const it of types) {
+    const i = Number(it.dataset.index)
+    const c = cells[i]
+    it.style.left = c.u * 100 + '%'
+    it.style.top = c.v * 100 + '%'
+    it.setAttribute('aria-label', tr('near', { i }))
+    it.setAttribute('aria-pressed', String(foot === i))
+    if (foot === i) {
+      it.dataset.mark = c.material
+      it.textContent = c.material === 'stone' ? '✓' : '×'
+    } else {
+      delete it.dataset.mark
+      it.textContent = ''
+    }
+  }
+  set('outcome', foot === null ? '' : words[cells[foot].material === 'stone' ? 'good' : 'tryAgain'])
+}
+function draw(quick = false) {
+  if (!lit()) {
+    const size = base.width
+    if (board.width !== size) board.width = board.height = size
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    ctx.clearRect(0, 0, size, size)
+    ctx.save()
+    ctx.translate(size / 2, size / 2)
+    ctx.rotate(wrap(angle) * rad)
+    ctx.drawImage(base, -size / 2, -size / 2)
+    ctx.restore()
+  } else {
+    const size = quick ? 416 : base.width
+    if (board.width !== size) board.width = board.height = size
+    render(ctx, now())
+  }
+  steps()
+}
+function meter() {
+  const bearing = wrap(Math.round(angle))
+  const elevation = lit() ? tilt : 0
+  for (let [id, value] of [
+    ['angle', bearing],
+    ['tilt', elevation],
+  ]) {
+    const slider = $(id)
+    if (slider.valueAsNumber !== value) slider.value = value
+    const out = slider.nextElementSibling
+    if (out.value !== value + '°') out.value = value + '°'
+    slider.setAttribute('aria-valuetext', value + '°')
+  }
+  if (!trial) {
+    board.setAttribute('aria-valuenow', bearing)
+    board.setAttribute('aria-valuetext', tr('location', { angle: bearing, tilt: elevation }))
+  }
+  for (let b of $('table').children) {
+    const on = !lit() && origin(Number(b.dataset.item)) === bearing
+    b.setAttribute('aria-pressed', String(on))
+  }
+}
+function refresh(quick = false) {
+  meter()
+  info()
+  draw(quick)
+  if (quick) {
+    clearTimeout(settle)
+    settle = setTimeout(() => {
+      if (!animation && !drag) draw()
+    }, 165)
+  }
+}
+function sync() {
+  $('description').open = false
+  document.body.classList.toggle('lab', !trial)
+  document.body.dataset.mode = trial ? 'trial' : 'lab'
+  $('trial').hidden = !trial
+  $('progress').hidden = !trial
+  $('lab').hidden = $('why').hidden = $('moveHint').hidden = trial
+  if (trial) {
+    set('title', words.title)
+    set('count', tr('view', { i: index + 1 }))
+    set('prompt', words.prompt)
+    set('nextText', index === 4 ? words.finish : words.next)
+    Array.from($('progress').children).forEach((dot, i) => dot.classList.toggle('on', i <= index))
+    $('prev').hidden = !index
+    board.setAttribute('role', 'img')
+    for (let k of [
+      'tabindex',
+      'aria-valuenow',
+      'aria-valuetext',
+      'aria-valuemin',
+      'aria-valuemax',
+      'aria-describedby',
+    ])
+      board.removeAttribute(k)
+    fillAnswers()
+  } else {
+    set('count', words.nameplate)
+    set('title', words.workshop)
+    board.setAttribute('role', 'slider')
+    board.setAttribute('tabindex', '0')
+    board.setAttribute('aria-valuemin', '0')
+    board.setAttribute('aria-valuemax', '359')
+    board.setAttribute('aria-describedby', 'moveHint')
+    for (let option of $('lighting').querySelectorAll('input')) option.checked = option.value === lamp
+    $('flip').disabled = $('tilt').disabled = $('cue').disabled = $('plain').disabled = !lit()
+    $('swap').disabled = !lit() || plain
+    for (let k of ['tilt', 'cue', 'plain']) $(k).parentElement.classList.toggle('dim', !lit())
+    $('step').disabled = plain
+    set('stepText', words[stepping ? 'leave' : 'test'])
+    $('step').setAttribute('aria-pressed', String(stepping))
+    set(
+      'lampNote',
+      words[
+        plain ? 'wash' : lamp === 'world' ? 'worldInfo' : lamp === 'screen' ? 'screenInfo' : 'lockInfo'
+      ],
+    )
+    setChecked('cue', cue && lit())
+    setChecked('plain', plain && lit())
+  }
+  record()
+  refresh()
+  $('pair').hidden = trial
+  if (!trial) twins()
+}
+// Keep keyboard focus below the compact pinned view on a tall phone.
+document.addEventListener('focusin', (e) => {
+  if (trial || !['lab', 'path', 'description'].some((id) => $(id).contains(e.target))) return
+  if (getComputedStyle($('dial')).position !== 'sticky') return
+  const target = e.target.closest('label, button, summary') || e.target
+  requestAnimationFrame(() => {
+    if (document.activeElement !== e.target) return
+    const bounds = target.getBoundingClientRect()
+    const dial = $('dial').getBoundingClientRect()
+    const top = dial.height + 16
+    const end = innerHeight - 10
+    const wanted = Math.max(top, Math.min(end - bounds.height, bounds.top))
+    const offset = bounds.top - wanted
+    const back = dial.top < -1 ? dial.top : 0
+    if (Math.abs(offset) > 1 || back)
+      window.scrollBy({ top: Math.min(back || offset, offset), behavior: 'instant' })
+  })
+})
+
+// A separate experiment on a pair of signed meshes. Pixel centers use a
+// half-open disk at native resolution. Compare RGB before CSS scaling.
+let lastMatch = '',
+  differenceCount = null,
+  examined = 0
+function twins() {
+  const tilt = $('slant').checked ? 34 : 0
+  const cue = $('stairs').checked
+  const key = [tilt, cue, $('mark').checked].join(',')
+  if (lastMatch !== key) {
+    const images = ['hill', 'pit'].map((id, i) => {
+      const g = $(id).getContext('2d', { willReadFrequently: true })
+      render(g, {
+        size: 800,
+        raised: i === 0,
+        angle: 180 * i,
+        cueOpposite: i === 1,
+        light: 'map',
+        material: 'neutral',
+        tilt,
+        cue,
+      })
+      return g.getImageData(0, 0, 800, 800)
+    })
+    const [a, b] = images.map((im) => im.data)
+    differenceCount = 0
+    examined = 0
+    for (let y = 0; y < 800; y++) {
+      const dy = (y + 0.5 - 400) ** 2
+      for (let x = 0; x < 800; x++) {
+        if (dy + (x + 0.5 - 400) ** 2 >= 320 ** 2) continue
+        const j = 4 * (800 * y + x)
+        examined++
+        const delta = a[j] !== b[j] || a[j + 1] !== b[j + 1] || a[j + 2] !== b[j + 2]
+        if (delta) differenceCount++
+        if ($('mark').checked) {
+          b[j] = delta ? 250 : 18
+          b[j + 1] = delta ? 189 : 49
+          b[j + 2] = delta ? 100 : 58
+          b[j + 3] = 255
+        }
+      }
+    }
+    if ($('mark').checked) $('pit').getContext('2d').putImageData(images[1], 0, 0)
+    lastMatch = key
+  }
+  const f = new Intl.NumberFormat(lang)
+  $('different').value = tr('different', { n: f.format(differenceCount), total: f.format(examined) })
+}
+for (const k of ['slant', 'stairs', 'mark']) $(k).addEventListener('change', twins)
+
+function language() {
+  const code = location.hash.slice(1)
+  lang = Object.hasOwn(texts, code) ? code : 'en'
+  words = texts[lang]
+  document.documentElement.lang = lang
+  document.title = words.title + ' · Realism Lab'
+  $('home').href =
+    'https://dlcksghl159.github.io/realism-lab/' + (lang === 'en' ? '' : 'index.' + lang + '.html')
+  $('lang').value = lang
+  $('lang').setAttribute('aria-label', words.language)
+  set('langName', words.name)
+  for (const x of document.querySelectorAll('[data-t]')) x.textContent = words[x.dataset.t]
+  for (const x of document.querySelectorAll('[data-label]')) {
+    x.setAttribute('aria-label', words[x.dataset.label])
+    x.title = words[x.dataset.label]
+  }
+}
+function stop() {
+  cancelAnimationFrame(animation)
+  clearTimeout(settle)
+  animation = 0
+  aim = null
+}
+function release(id) {
+  if (!drag || (id !== undefined && drag.id !== id)) return
+  const key = drag.id
+  drag = null
+  if (board.hasPointerCapture(key)) board.releasePointerCapture(key)
+}
+function goto(d) {
+  if (trial) return
+  release()
+  stop()
+  angle = wrap(Math.round(d))
+  foot = null
+  refresh()
+}
+function turn(delta) {
+  if (trial) return
+  const target = (aim ?? Math.round(angle)) + delta
+  const start = angle,
+    t0 = performance.now()
+  stop()
+  release()
+  foot = null
+  if (!$('motion').checked) {
+    goto(target)
+    return
+  }
+  aim = target
+  const duration = Math.min(970, 210 + Math.abs(target - start) * 2.7)
+  function tick(t) {
+    const u = Math.min(1, Math.max(0, (t - t0) / duration))
+    angle = start + (target - start) * u * u * (3 - 2 * u)
+    if (u < 1) {
+      meter()
+      draw(true)
+      animation = requestAnimationFrame(tick)
+    } else goto(target)
+  }
+  animation = requestAnimationFrame(tick)
+}
+function angleOf(event) {
+  const box = board.getBoundingClientRect()
+  const dx = event.clientX - box.left - box.width / 2
+  const dy = event.clientY - box.top - box.height / 2
+  if (Math.hypot(dx, dy) < Math.max(10, box.width * 0.08)) return null
+  return Math.atan2(dy, dx) / rad
+}
+board.addEventListener('pointerdown', (e) => {
+  if (trial || e.button !== 0 || !e.isPrimary || drag) return
+  const a = angleOf(e)
+  if (a === null) return
+  stop()
+  foot = null
+  try {
+    board.setPointerCapture(e.pointerId)
+  } catch {
+    return
+  }
+  drag = { id: e.pointerId, last: a, from: angle }
+  board.focus({ preventScroll: true })
+})
+board.addEventListener('pointermove', (e) => {
+  if (drag?.id !== e.pointerId) return
+  const a = angleOf(e)
+  if (a !== null && drag.last !== null) angle += wrap(a - drag.last + 180) - 180
+  drag.last = a
+  refresh(true)
+})
+board.addEventListener('pointerup', (e) => {
+  if (drag?.id !== e.pointerId) return
+  const a = angleOf(e)
+  if (a !== null && drag.last !== null) angle += wrap(a - drag.last + 180) - 180
+  goto(angle)
+})
+function cancelDrag(e) {
+  if (drag && (!e || e.pointerId === drag.id)) goto(drag.from)
+}
+board.addEventListener('pointercancel', cancelDrag)
+board.addEventListener('lostpointercapture', cancelDrag)
+board.addEventListener('keydown', (e) => {
+  if (trial || e.ctrlKey || e.metaKey || e.altKey) return
+  const step = e.shiftKey ? 15 : 1
+  const map = {
+    ArrowLeft: -step,
+    ArrowDown: -step,
+    ArrowRight: step,
+    ArrowUp: step,
+    PageUp: 60,
+    PageDown: -60,
+  }
+  if (Object.hasOwn(map, e.key)) goto(angle + map[e.key])
+  else if (e.key === 'Home') goto(0)
+  else if (e.key === 'End') goto(359)
+  else if (e.key === 'Escape') cancelDrag()
+  else return
+  e.preventDefault()
+})
+function freezeMotion() {
+  if (trial) return
+  if (drag) cancelDrag()
+  else if (animation) goto(angle)
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) freezeMotion()
+})
+window.addEventListener('blur', freezeMotion)
+window.addEventListener('pagehide', freezeMotion)
+function locale() {
+  const checked = trial ? Array.from($('choices').querySelectorAll('input:checked')) : []
+  freezeMotion()
+  language()
+  sync()
+  for (let b of checked) b.checked = true
+  validate()
+}
+$('lang').addEventListener('change', () => {
+  location.hash = $('lang').value
+})
+window.addEventListener('hashchange', locale)
+$('choices').addEventListener('change', validate)
+$('choices').addEventListener('submit', (e) => {
+  e.preventDefault()
+  if (!trial || $('next').disabled) return
+  save()
+  if (index === 4) setLab()
+  else {
+    switchToFirst(++index)
+    entered()
+  }
+})
+$('prev').addEventListener('click', () => {
+  if (!trial || !index) return
+  save()
+  switchToFirst(--index)
+  entered()
+})
+$('skip').addEventListener('click', () => {
+  save()
+  setLab()
+})
+$('ccw').addEventListener('click', () => turn(-60))
+$('cw').addEventListener('click', () => turn(60))
+$('opposite').addEventListener('click', () => turn(180))
+$('reset').addEventListener('click', () => setLab())
+$('original').addEventListener('click', () => setLab())
+$('new').addEventListener('click', () => {
+  begin()
+  takeFocus($('title'))
+})
+for (const id of ['angle', 'tilt']) {
+  $(id).addEventListener('input', () => {
+    release()
+    stop()
+    angle = $('angle').valueAsNumber
+    tilt = $('tilt').valueAsNumber
+    foot = null
+    refresh(true)
+  })
+  $(id).addEventListener('change', () => {
+    if (!trial && !animation) refresh()
+  })
+}
+$('lighting').addEventListener('change', (e) => {
+  freezeMotion()
+  const value = e.target.value
+  if (value === 'photograph') {
+    const previous = angle
+    switchToFirst()
+    angle = previous
+  } else lamp = value
+  foot = null
+  sync()
+})
+function modify(key) {
+  freezeMotion()
+  if (key === 'cue') cue = $('cue').checked
+  if (key === 'plain') {
+    plain = $('plain').checked
+    if (plain) stepping = false
+  }
+  if (key === 'swap') surface = surface === 'stone' ? 'ice' : 'stone'
+  if (key === 'flip') raised = !raised
+  foot = null
+  sync()
+}
+for (const id of ['plain', 'cue']) $(id).addEventListener('change', () => modify(id))
+for (const id of ['swap', 'flip']) $(id).addEventListener('click', () => modify(id))
+$('step').addEventListener('click', () => {
+  freezeMotion()
+  stepping = !stepping
+  foot = null
+  sync()
+  if (stepping) {
+    $('land').firstElementChild.focus({ preventScroll: true })
+    $('dial').scrollIntoView({ block: 'start', behavior: 'instant' })
+  }
+})
+$('approach').addEventListener('click', () => {
+  turn(60)
+  board.focus({ preventScroll: true })
+  $('dial').scrollIntoView({ block: 'start', behavior: 'instant' })
+})
+$('motion').addEventListener('change', () => {
+  if (!$('motion').checked) freezeMotion()
+})
+reduced.addEventListener('change', () => {
+  if (reduced.matches) {
+    $('motion').checked = false
+    freezeMotion()
+  }
+})
+$('motion').checked = !reduced.matches
+language()
+begin()
+main.hidden = false
+document.body.dataset.ready = 'true'
+
+})()</script>
+</body></html>

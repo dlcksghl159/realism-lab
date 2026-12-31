@@ -166,6 +166,7 @@ CONTENTS = (
     "scripts/wake.html",
     "scripts/stick.html",
     "scripts/travel.html",
+    "scripts/raised.html",
     "scripts/frame.mjs",
     "scripts/frames.py",
     "scripts/focus.mjs",

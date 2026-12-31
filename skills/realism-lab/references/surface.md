@@ -30,6 +30,10 @@ If the metal looks right up close but sparkles as the camera pulls back, freeze 
 
 ### A bevel reads as a pit
 
+[Try a carved tile offline](../scripts/raised.html) or [turn it in a browser](https://dlcksghl159.github.io/realism-lab/raised/). First judge the center and try an unchanged repeat. Then switch the light between map and screen. Check material and height separately. At the bottom, invert the geometry and add a half-turn together. In this orthographic example, plain opposite shapes really can yield the same pixels. A reference step, tilt or different light breaks that match.
+
+If an edge cue moves to the other side under rotation, [align it on screen](https://github.com/dlcksghl159/realism-lab/tree/main/studies/raised/board/) before crediting the change to its shape. Try more than one heading. A tiny raster difference exactly on a diagonal can survive an otherwise perfect half-turn. Test identical draws and deliberately different pictures before interpreting it.
+
 Check a known raised edge under lights from ±X and ±Y. Confirm the tangent frame, mirrored UVs and the actual height in profile. Then turn a **single finished picture**. If two people disagree about what stands proud, let each see the other angle and an unchanged repeat before naming the expected shape. A shader change cannot explain a new judgment of the same unchanged pixels.
 
 In [one comparison of published observations](https://github.com/dlcksghl159/realism-lab/tree/main/studies/raised/), the half-turn was the stronger test on average. For two particular views a 60° turn exposed more disagreements. Capture both first turns from a common approach. Try a local step or an exposed side face and check whether the viewer can still tell ice from stone at play size. Use [an overhead map](camera.md#top-down-and-touch) to test a light fixed to the screen. A lamp in a world-lit scene can make a rotating sun look wrong.

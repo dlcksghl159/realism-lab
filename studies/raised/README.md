@@ -1,5 +1,7 @@
 # Can a raised tile turn into a pit?
 
+[**Try it on a brass board**](https://dlcksghl159.github.io/realism-lab/raised/) · [Check the pixels and the 3D geometry](board/)
+
 If you can inspect just two views of a game board, start with **a half-turn**. If you know where the player starts, try the first turn they can actually make, in both directions. The smaller turn can reveal more.
 
 ![Two plots of opposite depth judgments across 24 starting pictures. The half-turn usually produces more reversals. Starting at 255 degrees, a 60-degree clockwise turn gives twice as many in each experiment.](origins.svg)

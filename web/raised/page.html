@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c232d">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 16 9 3h14l8 13-8 13H9Z' fill='%23e5b56d'/%3E%3Cpath d='M6 16l5-9h10l5 9-5 9H11Z' fill='%23153239'/%3E%3Cpath d='M16 8l2 6 5 2-5 2-2 6-2-6-5-2 5-2Z' fill='%238ce1df'/%3E%3C/svg%3E">
+<title>High or hollow? · Realism Lab</title>
+<style>/* design */</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;left:0">
+  <defs>
+    <symbol id="brandmark" viewBox="0 0 32 32"><path d="M1 16 8.5 3h15L31 16l-7.5 13h-15Z M5 16l5.5-9.5h11L27 16l-5.5 9.5h-11Z"/><path d="m16 9 2 5 4.7 2-4.7 2-2 5-2-5-4.7-2 4.7-2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="raisedIcon" viewBox="0 0 30 24"><path d="m2 17 7-11h12l7 11M2 21h26"/><path d="M10 8 5 16h20l-5-8Z" stroke="none" fill="currentColor" fill-opacity=".25"/></symbol>
+    <symbol id="lowerIcon" viewBox="0 0 30 24"><path d="m2 6 7 11h12l7-11M2 21h26"/><path d="m5 7 5 8h10l5-8Z" stroke="none" fill="currentColor" fill-opacity=".25"/></symbol>
+    <symbol id="unsureIcon" viewBox="0 0 30 24"><path d="M10 8a5 5 0 1 1 8 4c-2 1-3 1-3 4M15 20v.4" stroke-width="2"/></symbol>
+    <symbol id="stoneIcon" viewBox="0 0 30 24"><g transform="translate(15 12)"><circle r="10.5"/><path d="M0 0Q-5-3 0-8Q5-3 0 0Q3-5 8 0Q3 5 0 0Q5 3 0 8Q-5 3 0 0Q-3 5-8 0Q-3-5 0 0Z"/></g></symbol>
+    <symbol id="iceIcon" viewBox="0 0 30 24"><path d="m3 12 6-10h12l6 10-6 10H9Z M10 3l5 6-3 5 4 8M12 14l-8-1M20 3l-2 4-3 2 6 5 4 1M18 12l-3 2-2 4"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M4 11A8.2 8.2 0 1 1 6 18M4 5v6h6"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="spin" viewBox="0 0 24 24"><path d="M7 5c-8 1-7 12 5 12h7m-4-4 4 4-4 4M10 4c4-1 10 1 11 5"/></symbol>
+    <symbol id="worldIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 8.5 7 7 7-7"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3Z"/></symbol>
+    <symbol id="turn" viewBox="0 0 24 24"><path d="M3 9a9.3 9.3 0 0 1 18 0M16 8l5 1 1-5"/><path d="M21 15a9.3 9.3 0 0 1-18 0m5 1-5-1-1 5"/></symbol>
+    <symbol id="stepIcon" viewBox="0 0 24 24"><path d="M1 20h7v-5h6V9h6V4h3M8 20h14"/></symbol>
+  </defs>
+</svg>
+<header>
+<a href="https://dlcksghl159.github.io/realism-lab/" id="home"><svg aria-hidden="true"><use href="#brandmark"/></svg>Realism Lab</a>
+<div class="hair"></div>
+<label class="locale"><svg aria-hidden="true"><use href="#worldIcon"/></svg><span id="langName"></span><svg aria-hidden="true"><use href="#down"/></svg><select id="lang" aria-label="Language"><!-- languages --></select></label>
+</header>
+<noscript>Turn on JavaScript to see the seven tiles. You can also <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/raised/">read the comparison</a>.</noscript>
+<main hidden>
+  <div class="worktop">
+  <article>
+   <div class="eyebrow" id="part" aria-live="polite" aria-atomic="true"><i></i><span id="count"></span><div id="progress" aria-hidden="true"></div></div>
+   <h1 id="title" tabindex="-1"></h1>
+   <p class="deck" id="prompt"></p>
+  </article>
+  <div class="piece">
+   <div class="dial" id="dial">
+    <svg viewBox="0 0 800 800" id="bezel" aria-hidden="true">
+     <circle cx="400" cy="400" r="392" opacity=".55" stroke="#d8b677"/>
+     <circle cx="400" cy="400" r="370" opacity=".32" stroke="#d8b677"/>
+     <path id="ticks" stroke="#c5a46a"/>
+     <path id="degrees" stroke="#ecbf78"/>
+     <path fill="#f5ca81" stroke="none" d="m400 0 7 7-7 14-7-14Z"/>
+    </svg>
+    <canvas id="board" width="900" height="900" role="img"></canvas>
+    <div id="land" hidden></div>
+   </div>
+   <div class="read">
+    <details id="description"><summary><span data-t="describe"></span><svg aria-hidden="true"><use href="#down"/></svg></summary><p id="words"></p></details>
+    <p id="moveHint" data-t="hand" hidden></p>
+   </div>
+  </div>
+  <section id="trial">
+   <form autocomplete="off" id="choices">
+    <fieldset><legend data-t="ask"></legend><div class="choices" id="heights"></div></fieldset>
+    <fieldset><legend data-t="material"></legend><div class="choices" id="finishes"></div></fieldset>
+    <div class="nav">
+     <button class="box" type="button" id="prev" data-label="back"><svg aria-hidden="true" class="reverse"><use href="#arrow"/></svg></button>
+     <button id="next" class="primary" type="submit" aria-describedby="pickHint"><span id="nextText"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <span id="pickHint" class="sr" data-t="pickHint"></span>
+   </form>
+   <button id="skip" class="link" data-label="skipLong"><span data-t="skip"></span><svg aria-hidden="true"><use href="#send"/></svg></button>
+   <p class="fine" data-t="note"></p>
+  </section>
+  <section id="lab" hidden>
+   <div class="turns">
+    <button id="ccw" data-label="left"><svg class="reverse" aria-hidden="true"><use href="#spin"/></svg>60°</button>
+    <button id="cw" data-label="right"><svg aria-hidden="true"><use href="#spin"/></svg>60°</button>
+    <button id="opposite" data-label="half"><svg aria-hidden="true"><use href="#turn"/></svg>180°</button>
+    <button class="box" id="reset" data-label="reset"><svg aria-hidden="true"><use href="#again"/></svg></button>
+   </div>
+   <div id="angles">
+    <label><span data-t="angle"></span><input type="range" max="359" value="0" id="angle"><output for="angle"></output></label>
+    <label><span data-t="tilt"></span><input type="range" max="42" value="0" id="tilt"><output for="tilt"></output></label>
+   </div>
+   <fieldset>
+    <legend data-t="lamp"></legend>
+    <div class="choices" id="lighting"></div>
+   </fieldset>
+   <p id="lampNote" class="fine"></p>
+   <div class="switches">
+    <label><input id="cue" type="checkbox"><span data-t="cue"></span></label>
+    <label><input id="plain" type="checkbox"><span data-t="neutral"></span></label>
+    <label><input id="motion" type="checkbox"><span data-t="motion"></span></label>
+   </div>
+   <div class="alter">
+    <button id="flip" data-t="flipped"></button>
+    <button id="swap" data-t="contrast"></button>
+   </div>
+   <div class="nav">
+    <button id="step" class="primary"><svg aria-hidden="true"><use href="#stepIcon"/></svg><span id="stepText"></span></button>
+    <button id="new" class="secondary"><span data-t="new"></span></button>
+   </div>
+  </section>
+  <section id="path" hidden>
+    <h2 data-t="route"></h2>
+    <p data-t="stepText"></p>
+    <p role="status" id="outcome"></p>
+    <button id="approach"><svg aria-hidden="true"><use href="#spin"/></svg><span data-t="another"></span></button>
+  </section>
+  </div>
+  <section id="record" hidden>
+    <h2 data-t="choose"></h2>
+    <p data-t="introduced"></p>
+    <div id="table"></div>
+    <p id="duplicate" class="fine" data-t="same"></p>
+    <p class="fine" data-t="later"></p>
+    <button class="link" id="original"><svg aria-hidden="true"><use href="#again"/></svg><span data-t="original"></span></button>
+  </section>
+  <section id="pair" hidden>
+    <div class="plates">
+     <figure><canvas id="hill" width="800" height="800" aria-hidden="true"></canvas><figcaption><svg aria-hidden="true"><use href="#raisedIcon"/></svg><span data-t="raised"></span><small>0°</small></figcaption></figure>
+     <figure><canvas id="pit" width="800" height="800" aria-hidden="true"></canvas><figcaption><svg aria-hidden="true"><use href="#lowerIcon"/></svg><span data-t="lower"></span><small>180°</small></figcaption></figure>
+    </div>
+    <div class="pairText">
+     <h2 data-t="twins"></h2><p data-t="pairText"></p>
+     <output id="different" for="slant stairs" aria-live="polite"></output>
+     <div class="switches">
+      <label><input type="checkbox" id="slant"><span data-t="slant"></span></label>
+      <label><input type="checkbox" id="stairs"><span data-t="stairs"></span></label>
+      <label><input type="checkbox" id="mark"><span data-t="mark"></span></label>
+     </div>
+     <p class="fine" data-t="compare"></p>
+    </div>
+  </section>
+  <details id="why" hidden>
+    <summary><span data-t="explain"></span><svg aria-hidden="true"><use href="#down"/></svg></summary>
+    <div><p data-t="why"></p><p data-t="reason"></p></div>
+  </details>
+</main>
+<footer><a target="_blank" rel="noopener noreferrer" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/raised/"><span data-t="study"></span><svg aria-hidden="true"><use href="#send"/></svg></a>
+<div class="hair"></div><span data-t="credit"></span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></footer>
+<script>/* source */</script>
+</body></html>

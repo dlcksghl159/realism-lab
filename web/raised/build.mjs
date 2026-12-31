@@ -1,0 +1,43 @@
+/** Inline the dial, translated interface and renderer for the site and skill. */
+import { readFile, writeFile } from 'node:fs/promises'
+import assert from 'node:assert/strict'
+const path = (name) => new URL(name, import.meta.url)
+const read = async (f) => (await readFile(path(f), 'utf8')).replaceAll('\r\n', '\n')
+const tags = ['en', 'ko', 'ja', 'zh-Hans', 'zh-Hant', 'fr', 'de', 'es', 'pt-BR']
+const texts = {}
+const fields = (s) => [...s.matchAll(/\{\w+\}/g)].map((m) => m[0]).sort()
+const [html, css, art, logic] = await Promise.all(
+  ['page.html', 'page.css', 'art/dial.mjs', 'page.mjs'].map(read),
+)
+for (let tag of tags) {
+  const t = (texts[tag] = JSON.parse(await read('text/' + tag + '.json')))
+  assert.deepEqual(Object.keys(t), Object.keys(texts.en), tag)
+  for (let [k, v] of Object.entries(t)) {
+    assert.ok(v && typeof v === 'string' && !/[<>]/.test(v), tag + ' ' + k)
+    assert.deepEqual(fields(v), fields(texts.en[k]), tag + ' ' + k)
+  }
+  assert.equal(t.directions.split('|').length, 8)
+}
+for (let m of html.matchAll(/data-(?:t|label)="(\w+)"/g)) assert.ok(Object.hasOwn(texts.en, m[1]), m[1])
+const langs = tags
+  .map((tag) => '<option lang="' + tag + '" value="' + tag + '">' + texts[tag].name + '</option>')
+  .join('')
+const scene = art.replace(/^export function (render|dialCells)\(/gm, 'function $1(')
+assert.ok(!/^\s*(import|export)\s/m.test(scene))
+const body =
+  ';(()=>{\n"use strict"\n' +
+  scene +
+  '\n' +
+  logic.replace('__TRANSLATIONS__', () => JSON.stringify(texts)) +
+  '\n})()'
+assert.ok(!body.includes('</script>'))
+const out = html
+  .replace('<!-- languages -->', () => langs)
+  .replace('/* design */', () => css)
+  .replace('/* source */', () => body)
+assert.ok(Buffer.byteLength(out) < 220000)
+for (let dest of ['../../docs/raised/index.html', '../../skills/realism-lab/scripts/raised.html']) {
+  if (process.argv.includes('--check')) assert.ok((await read(dest)) === out, 'Rebuild ' + dest)
+  else await writeFile(path(dest), out)
+}
+console.log(tags.length, 'languages, both copies', Buffer.byteLength(out), 'bytes')

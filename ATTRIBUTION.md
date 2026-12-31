@@ -209,6 +209,10 @@ Original illustration and text in [Tap or drag?](web/travel/) by Realism Lab, CC
 
 [Map turns](studies/raised/) reanalyzes trials from [Kobayashi, Zavagno and Morikawa](https://doi.org/10.1167/jov.21.6.1), [OSF AKNJ2](https://osf.io/aknj2/), CC BY 4.0. Realism Lab filtered early responses and computed new comparisons grouped by observer and starting angle. We publish only aggregate results, the original figure and notes under CC BY 4.0, and MIT code. [Method, limits and data links](studies/raised/methods.md) · [Sources for the game comparison](studies/raised/search.md).
 
+## High or hollow?
+
+[High or hollow?](web/raised/) and [board measurements](studies/raised/board/) use original geometry, procedural materials, diagrams, text and renderings by Realism Lab under CC BY 4.0. The [earlier study](studies/raised/) inspired the question. The game board and tables in this companion were made independently. Code under MIT.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.
