@@ -1,0 +1,1802 @@
+{
+  "version": 1,
+  "exclusions": [],
+  "input": {
+    "ko": {
+      "d56dbd06": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/diagnosis.md",
+            "first": 1,
+            "last": 55,
+            "display": "Find a test by symptom Return to the main workflow after choosing the most relevant test. Start where information is first lost. If a comparison needs code, see optional local tools. | Observation | First test | Next | | --- | --- | --- | | State is clear up close but becomes hard to read | Shrink the view while keeping one chosen object behind a branch. Check state and selection separately. | Berry Hill · Pixels | | Settings read fine but a dialog shows squares | Capture the two action labels, check shipped glyphs and swap the fallback. | Translated choices | | Rewatching or restarting change"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/environment.md",
+            "first": 27,
+            "last": 37,
+            "display": "A lake or a planar mirror For an implementation with a cropped capture and an oblique clip plane, see flat reflections. 1. Put a two-color post across the waterline. Freeze the eye. Flatten the waves, set the reflection weight to one and use an unlit pass with nearest sampling. Classify hardware **in the reflection only** by the sign of its distance to the plane. Use a third value for everything else. Verify a disabled mirror gives none of the two classes. 2. First match the mirror grid to the output. A reflected ray can hit submerged geometry before reaching the plane. Clip the wrong side in "
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/evidence.md",
+            "first": 102,
+            "last": 117,
+            "display": "Two matched pairs If a reflection, shadow or particle is near the noise floor, compare two pairs. Capture A and B with the same seed, camera, simulation time, exposure and dimensions. Change the seed and repeat the pair. Keep gameplay fixed when varying the render seed. Use the original opaque RGB8 display captures with the same encoding. Inspect overlays for motion before interpreting the comparison. Use a binary or grayscale mask in image coordinates. Omit it for the whole frame. For each pair the script computes B minus A. It has no access to the scene or camera settings. - `repeat` counts "
+          }
+        ],
+        "report": [
+          {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          },
+          {
+            "source": "report",
+            "path": "studies/cycles/README.md",
+            "first": 27,
+            "last": 37,
+            "display": "Grove **Check the empty spaces between the leaflets and their shadows.** 50 mm, f/6.3, 96 samples. The placements are generated with seed 642 under one low sun, cool fill and a forest environment. Scene program. - `raw` uses the selected glTF material paths as imported. These JPEG variants have separate PNG masks. - `opaque` restores alpha from those separate maps with a strict `> 0.5` cut. The name means opaque **inside** the mask. Fern, dandelion, grass and moss are affected. - `thin` mixes a translucent lobe into covered tissue at 0.43, scaled by 0.4 for moss. Empty card regions stay clear."
+          },
+          {
+            "source": "report",
+            "path": "studies/horizon/studios/README.md",
+            "first": 11,
+            "last": 25,
+            "display": "What the outside search changed We chose three signals before searching the notebook. Find a detail an artist controls, a change in representation that could erase it, and a counterexample we can measure. A fixed stride through NDC Replay found leads on animation, production tools and interfaces. None of the 32 descriptions identified the one-way facial shadow comparison. The focused route did. Hanbyori's Korean example and the MEANTS shading note give enough detail to isolate a final comparison between a light parameter and a stored value. Our encodings and measurements are independent of the"
+          }
+        ]
+      },
+      "a2432128": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/detection.md",
+            "first": 26,
+            "last": 51,
+            "display": "Make the last tick count Choose a full-exposure time, a cooling rule and what the player can still do. Give advance warning through posture and a second channel such as a distinct icon, caption or sound. Log the values that fill the meter and the tick of the irreversible action. A warning can reflect suspicion after losing sight. A penalty that requires direct sight needs fresh evidence. Exposure is one example. It advances on a fixed clock. Each call to the supplied function tests one of nine current sight points. Half visibility raises suspicion slowly, a third holds it and less cools it. Th"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/environment.md",
+            "first": 58,
+            "last": 67,
+            "display": "A living ground plane 1. Choose a dominant process. Soil compacts along traffic, water follows drainage, plants favor particular light and moisture. Define world-space fields for drainage, slope, shelter, wear and exclusion. Keep authored landmarks and walkable paths as hard constraints. 2. Place large trunks, rock groups and deadfall first. Scatter younger vegetation conditionally around the clusters. Add understory, contact litter, moss and wind response last. Use deterministic seeds by cell and stable neighbor rules across streamed borders. Keep a field debug view. 3. Inspect repeated silho"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/feedback.md",
+            "first": 22,
+            "last": 32,
+            "display": "A result and the next objective In a collection, quest or combo, a successful action can change the active target before its feedback disappears. Ask what the new instruction refers to. Try this sequence. 1. Capture the old target, action and resolved result together. If completion is asynchronous, try finishing a second action first. Check which action gets credit, which is most recent and whether a later player selection should change. 2. Show a short confirmation beside the active objective. Give the new objective a name and the condition for earning it. Suppress any ambiguous correction un"
+          }
+        ],
+        "report": [
+          {
+            "source": "report",
+            "path": "studies/cues/README.md",
+            "first": 9,
+            "last": 22,
+            "display": "Follow one contact Start after the contact decision. The game confirms one impact at time zero. Its permanent dent first appears in a picture prepared at B, unless that picture gets dropped. P is the forecast for presentation of that first picture. V is the actual first display of the dent in the model. The spark can be absent. A marks the first sound after the clip's leading silence. H marks the start of vibration at the grip. Take one case from the replay. At 60 Hz, prepare the first picture half a period after contact, at 8.33 ms. Budget two more periods for the picture to arrive, giving **"
+          },
+          {
+            "source": "report",
+            "path": "studies/doors/README.md",
+            "first": 9,
+            "last": 27,
+            "display": "Twelve requests, five reading editions The exact requests are invented examples. The linked accounts inspired the situations. Each row gives a plausible entry and the next decision after inspecting nearby material. The assessments are editorial. | Request and inspiration | Entry | What survives a second look | | --- | --- | --- | | D01 · KO · Studio Carmim’s stairs | Pixels | `p428` checks import coordinates. Separate grazing a stair from drawing the feet behind a higher tile. | | D02 · KO · FeitizoGames’ painted feathers | Notes | UV checks cover tangents and texture sets. Compare texels per "
+          },
+          {
+            "source": "report",
+            "path": "studies/handoff/README.md",
+            "first": 73,
+            "last": 78,
+            "display": "Keep the time of the press For uninterrupted fixed goals, splitting a 280 ms span at seven render rates agreed within 10⁻⁸ in each state variable in 30,240 comparisons. Then we moved the target change to the next display tick while still inspecting the same instant 50 ms after the real press. The mean absolute discrepancy at 60 Hz was **6.37 px**, reaching **21.37 px**. At 120 Hz it was 3.18 px on average, reaching 10.82 px. These are simulated phase errors. The UI and display latency of a device were not measured. Advance the old motion to the timestamp of each accepted action, change its des"
+          }
+        ]
+      },
+      "d757d8ba": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/animation.md",
+            "first": 27,
+            "last": 34,
+            "display": "Aim from the final socket Before limiting an extreme turn, hold the intended mark and sweep leg direction independently. Include a target straight below, one just behind and a crossing between keys. Keep the accepted action and hit rules fixed. Trace from the **displayed tip** along its final axis to the target surface. A ray parallel to the game’s aim can still land one shoulder width away. Where the bearing is undefined, try easing the chest toward travel while the prop swivels from its evaluated socket. Check the angle it needs and where the tip ends up during interpolation. At the swivel l"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/animation.md",
+            "first": 45,
+            "last": 55,
+            "display": "Pass a handle between two characters Put a stripe on the handle. Ask what the receiving hand must do next. A carry may leave the entire middle clear. A switch may reserve a short region for the thumb. Include the solo approach and departure in each hand’s hold time. 1. At each pose mark every handle position where the palm center can sit, respecting arm reach, joint limits, palm width and the switch. Work in prop space. For a grip that must stay fixed, intersect those sets over the hand’s entire hold. Keep disconnected intervals separate. 2. While both hands are on the prop, allow at least the"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/locale.md",
+            "first": 104,
+            "last": 134,
+            "display": "Check space and time separately A control can fit its box while its last letter drops onto another line. A caption can fit one line and still leave too little time to read. A third failure appears when two individually reasonable messages compete for the same second. For a short label expected to stay on one line, inspect the actual rendered fragments after fallback fonts load. In a browser, select the **text** with a Range and pass its client rectangles to labelLines. For vertical text pass `true` as the second argument. In an engine, prefer the shaped line index if available. A glyph quad, o"
+          }
+        ],
+        "report": [
+          {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          },
+          {
+            "source": "report",
+            "path": "studies/adaptation/README.md",
+            "first": 9,
+            "last": 14,
+            "display": "The question came from the controls for zoom We went looking for instructions on moving an enlarged screen while using another application. The PS5 guide in French says the enlarged region stays fixed in play even with automatic adjustment enabled. Windows and Android in Spanish describe both centering on the pointer and panning at an edge. **Edge panning made us add the return trip.** How we chose the manuals · What we could verify, including two misses · Test design"
+          },
+          {
+            "source": "report",
+            "path": "studies/dissent/README.md",
+            "first": 35,
+            "last": 52,
+            "display": "When a closer view reverses the result In 2D the cart moves at 100 pixels per second. In 3D it travels sideways at 2 metres per second, seen through a camera with a 400-pixel focal length. At 8 metres the two views agree. Each opening admits the tab when its projected center is inside. The loop keeps running while covered. Each cell counts **ambiguous starting frames on A, then on B**, out of 96 each. A start is ambiguous if the entire visible sequence matches any one start on the other cart. Here we include quiet glimpses too. The last three layouts expose the same total width. Spacing is mea"
+          }
+        ]
+      },
+      "d65b6091": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/space.md",
+            "first": 12,
+            "last": 20,
+            "display": "Measure rigid contact before changing light 1. Set the pose, choose the actual support plane and trace the intended load path. In world metres, use a unit normal **n** pointing up from the plane and its signed distance **d** from the origin along **n**. For each intended support, evaluate the minimum of **n**·**p** − **d** over transformed triangle vertices. A positive gap means hovering. Negative means penetration. For a rigid first touch, translate the **entire prop** by −gap × **n**. Recheck every other part. See the glTF and JavaScript recipe. 2. A tight box rebuilt from all transformed ve"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/space.md",
+            "first": 31,
+            "last": 38,
+            "display": "Check attached detail If a printed word appears twice under side light, find out whether the second outline is geometry, an actual shadow, a stale texture or a history trail. Move the light in a stationary frame and inspect the depth and object IDs. Keep intentional relief. - For paint, compare a surface decal or baked mask at the target mip. Check projection spill and clipping on the far side. For thicker inserts, measure the distance to the explicit carrier. A broad bounding box can pass while the back of a letter is in air. - Use rear-cap sampling on flat extrusions. Pick limits in world un"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/space.md",
+            "first": 39,
+            "last": 49,
+            "display": "Choose the shadow repair | Symptom | Diagnostic | Controlled change and cost | | --- | --- | --- | | Detached shadow | Isolate the caster and check front/back faces at a low sun angle | Sweep constant and slope/normal bias separately. Find the smallest setting without unacceptable acne at this resolution. Test near and far cascades. | | Stair steps or swimming | Freeze the light. Pan by subpixel offsets. Inspect shadow texel density and cascade centers | Tighten light bounds or stabilize cascade projections. Verify transition seams and worst-case draw cost. | | Contact and distant penumbra equ"
+          }
+        ],
+        "report": []
+      },
+      "afac4551": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/optics.md",
+            "first": 40,
+            "last": 53,
+            "display": "Line up the passes Put a small bright mark on a feature. Change only the viewport or render scale. With matching framing, compare the mark's projected center, its footprint and a crop around nearby detail. Disable film grain, vignette, temporal jitter and exposure adaptation one at a time. Inspect the final grade separately. An intermediate target can straddle its center on one axis and hit a texel center on the other. A quarter-turn of the display then changes sampling. A filter may also need pixels beyond the current crop. `padded(width, height, scale, border, level)` reserves a border in fi"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/pixels.md",
+            "first": 69,
+            "last": 76,
+            "display": "Why do the tiles shimmer? - **Different widths.** Show a 16-column test strip and measure every output column. At 2.5× a regular nearest-neighbour resize has to distribute 40 display pixels across 16 columns. Use integer zoom with gutters, or change the visible world dimensions. Check browser scaling, display density, the final canvas location and the recorder. - **A strip opens between tiles.** Project their common boundary once. Adjacent rectangles share that edge and own half-open intervals. Test a slow pan through negative coordinates and all four viewport corners. A tile behind the seam c"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/selection.md",
+            "first": 79,
+            "last": 99,
+            "display": "Keep the point that was grabbed Pick up a small off-center detail. Keep the finger still. Lift and turn the item. The item's center may need to move. If you constrain only the center, the paper under the finger can slip. Repeating the hit test each frame can pick a different face. Keep the original local point until the gesture ends. The helper fits an upright prop to one perspective or parallel view. World Y points up. Use millimetres, yaw in radians from +X toward −Z and a base pose `{x,z,h,yaw}`. For other units, pass `{maxX,maxZ,maxH}` as the fifth argument. The defaults let the center mov"
+          }
+        ],
+        "report": [
+          {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          },
+          {
+            "source": "report",
+            "path": "studies/frame/README.md",
+            "first": 1,
+            "last": 12,
+            "display": "Can a one-pixel outline survive resizing? Open Frame Check · Play the game · Study plan · All counts · Field guide | Without ink | One pixel in the game | Two pixels | | --- | --- | --- | | | | | Look above the red mailbox. On the right edge of the envelope the cream paper meets a bright orange glow. Try changing the outline. Leave the sample points where they are. For this pair a single pixel of ink changes the contrast ratio from **1.58 to 15.55**. Now choose **Half size**. The same one-pixel edge drops to **4.83**. In the grid menu choose **1, 0**. The two source points now share a single p"
+          },
+          {
+            "source": "report",
+            "path": "studies/hud/README.md",
+            "first": 21,
+            "last": 31,
+            "display": "Bring a scene Open the single HTML file in the skill in a current browser. Choose **Open frames**. The same file runs on the site. Its language selector works offline. - Collect up to eight images at the **same size**. Keep the framing, camera settings and action consistent. Choose informative moments such as the start of a swing, its widest extension and a return through the same space. Use a clean capture without the UI when possible. Pixels already in an image stay there. - Put one disk over the important detail in each frame. Drag the circle, tap a new position or enter a center and radius"
+          }
+        ]
+      },
+      "d9770a2b": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/clarity.md",
+            "first": 5,
+            "last": 17,
+            "display": "Find the first loss | What changed in the recording? | Cheapest discriminating test | Try first | | --- | --- | --- | | The target left the safe area | Draw its actual tip, grip and extent in the final viewport, including letterboxing. | Change the camera fit, actor positions or overscan. | | The screen projection shrank to a point | Project the two ends. Inspect the object alone at delivery size. | Turn the pose to show more length, or use a broader secondary cue on the body. | | The projection exists but most of it is covered | Keep depth, skinning and all cutouts. Compare a solo mask with a"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/diagnosis.md",
+            "first": 1,
+            "last": 55,
+            "display": "Find a test by symptom Return to the main workflow after choosing the most relevant test. Start where information is first lost. If a comparison needs code, see optional local tools. | Observation | First test | Next | | --- | --- | --- | | State is clear up close but becomes hard to read | Shrink the view while keeping one chosen object behind a branch. Check state and selection separately. | Berry Hill · Pixels | | Settings read fine but a dialog shows squares | Capture the two action labels, check shipped glyphs and swap the fallback. | Translated choices | | Rewatching or restarting change"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/keys.md",
+            "first": 60,
+            "last": 88,
+            "display": "Restart a rigid action in Godot A clip can move the root or turn a hand and leave it there. A later clip may have no channel for that node. Compare the new action on a fresh instance, then after another action played halfway and again after its last frame. Inspect the first pose and the end, with no blends. Save the parent's transform separately. For rigid articulated pieces in Godot 4.8, copy rigid_player.gd into `res:// `. Capture the imported model **before playing the first clip**, under your own gameplay node. This example uses the measured rate of a trusted local asset with one imported "
+          }
+        ],
+        "report": [
+          {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          },
+          {
+            "source": "report",
+            "path": "studies/hud/README.md",
+            "first": 13,
+            "last": 20,
+            "display": "Start with the feet 1. Choose **Touchdown** and compare **A** with **B**. Turn off **Guides** to see the result without the circle. 2. Switch to **Wingtip**. The same rectangle stays in place. A covers the target by 4.88 px. B leaves 51.21 px. 3. Return to A and select **Find room in every frame**. This tries to keep the current control size. Compare the proposed B to the design that was there before. Use Undo or reset to revisit it. The example uses two clean images from Reedlight, the game's target projections and the actual bounds of its time bar in two layouts. The movable bar is a diagram"
+          },
+          {
+            "source": "report",
+            "path": "studies/postman/README.md",
+            "first": 183,
+            "last": 202,
+            "display": "Reproduce From the repository root, the first command uses Python 3.10+ with its standard library. It reads the reference rows and writes nothing. The optional flags send grouped or individual rows to standard output. The replay uses 192 ticks per millisecond, enough for all seven periods and their 64 offsets. It also checks 12 input traces, 12 label events, the camera cases and 408 distinct route states. Winning lengths are 11 and 13. For a shortest route from the center try `LLUDDRRRRUU`. The extra per-sample column `refund_age_ticks` has a dash when no refund was submitted. The optional bro"
+          }
+        ]
+      },
+      "e9d4cacd": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/access.md",
+            "first": 18,
+            "last": 23,
+            "display": "See the whole row If the player must compare several objects at a glance, try the task before pointing at any of them. Use an independent shape, count or text cue for the local state. Preserve the rest of the art. Offer the same information without a precise hover. Include the selected, unavailable and partly covered cases. Open Berry Hill. Find all the ripe bushes in one pass. Change Color to Star. Select one, raise Leaf cover and reduce Image size. Can the player tell which one they chose **and** which are ripe? Try Read the row and the numbered buttons. If the positions become ambiguous, gi"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/access.md",
+            "first": 30,
+            "last": 39,
+            "display": "When a single button is available Automatic scanning moves a highlight through available commands. The player activates the highlighted command. Keep native semantic buttons, manual navigation and a choice of pace. Some people already use a system scanner. Start the in-game scanner only on request and test that the two systems do not both select. Android Switch Access settings give examples of separate controls for first-item time, scan speed and repeated presses. 1. Draw the smallest complete set of actions. Exclude decorative items and unreachable controls. Provide an accessible explanation "
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/access.md",
+            "first": 72,
+            "last": 77,
+            "display": "Keep reading under the player's control Hold the viewport constant and change one of font scale, line height, letter spacing, word spacing or paragraph spacing. Then combine them. A card can keep the same bounding box while its middle row has zero height. For each visible line check that the text itself fits, the next sibling begins below it and every action remains reachable. Reflow to a scrolling layout before reducing text size. Allow a manual choice when automatic checks miss a local style or custom font. After reflow, directional or switch navigation can jump over the information between "
+          }
+        ],
+        "report": [
+          {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          },
+          {
+            "source": "report",
+            "path": "studies/arcade-keys/README.md",
+            "first": 32,
+            "last": 47,
+            "display": "What did the click interrupt? Highlight Launch key on the pier. Click the water, move down and confirm. That should open Call keeper once. Select the middle reply in that conversation and repeat. The keeper should sign off. Change the blank-space setting to **Allow blur**, then **Go to first**, for two different failures. The yellow diamond marks the remembered row. The mint outline follows real focus. Tab or an ordinary button can recover. | Background policy | Intended third item | Wrong item | No activation | | --- | ---: | ---: | ---: | | Keep focus | 12 | 0 | 0 | | Allow blur | 0 | 0 | 12"
+          },
+          {
+            "source": "report",
+            "path": "studies/arcade-keys/README.md",
+            "first": 52,
+            "last": 73,
+            "display": "Reproduce Run from the repository root. Python 3.10 or later checks the recorded tables against an independent schedule and compares the catalogue keys and placeholders across languages. It reads files only. The optional Node runs require Playwright and its Chromium binary. Both open the local file and check for page errors and external requests. The English replay checks all rows. Add `--print` to that command to print fresh observations without writing files. The language replay checks the first Tab, a remap while on the pier, firing while steering, a return visit, a full round, a click on t"
+          }
+        ]
+      },
+      "d2959fc3": {
+        "catalog": [],
+        "guide": [],
+        "report": []
+      },
+      "b9acf1e0": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/camera.md",
+            "first": 114,
+            "last": 144,
+            "display": "Top-down and touch A centered player can be fully visible while the next decision is off-screen. Put a world-space marker one reaction distance along each clear exit. Choose that distance from the intended action, for example travel speed times the time to notice a turn plus braking distance. A projectile, dash or vehicle may need a different preview than walking. Check when the threat becomes recognizable, including when standing still. 1. Reserve the actual occupied rectangles for the HUD, captions, touch zones and device insets. Include the player's fingers and enlarged text. Try both lands"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/pixels.md",
+            "first": 5,
+            "last": 19,
+            "display": "Find the first moving pixel 1. Freeze the stride. Keep a coloured point on the belt and another in the background. Move the camera at exactly the speed of the character. The belt should remain still. The other point should move. Capture the coordinates before and after each rounding operation. 2. Try a diagonal at an awkward speed such as 23.5 units per second. Include negative positions, a direction reversal and the camera limits. Match the physics and render timestamps. If the player is interpolated and the camera follows the last physics state, rounding either one can make a cadence error m"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/pixels.md",
+            "first": 69,
+            "last": 76,
+            "display": "Why do the tiles shimmer? - **Different widths.** Show a 16-column test strip and measure every output column. At 2.5× a regular nearest-neighbour resize has to distribute 40 display pixels across 16 columns. Use integer zoom with gutters, or change the visible world dimensions. Check browser scaling, display density, the final canvas location and the recorder. - **A strip opens between tiles.** Project their common boundary once. Adjacent rectangles share that edge and own half-open intervals. Test a slow pan through negative coordinates and all four viewport corners. A tile behind the seam c"
+          }
+        ],
+        "report": [
+          {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          },
+          {
+            "source": "report",
+            "path": "studies/postman/README.md",
+            "first": 96,
+            "last": 109,
+            "display": "Try a different camera For `project(q) = z R(q − c)` the requested motion stays vertical and 15 art pixels long at the midpoint. We used three zooms, three quarter-turn orientations, two pans and two source motions. A stationary view and a stationary source conceal separate bugs. | Midpoint treatment | Misplaced out of 36 | Maximum error, art px | | --- | ---: | ---: | | Project the saved event first, add the rise | 0 | 0 | | Freeze the initial projected position | 18 | 83.52 | | Follow the moving target | 18 | 35.78 | | Apply rise before zoom and rotation | 32 | 45 | | Fade at the origin | 36"
+          },
+          {
+            "source": "report",
+            "path": "studies/tile-swap/README.md",
+            "first": 30,
+            "last": 33,
+            "display": "Two false alarms At each zoom, a fixed screen sample at the fish’s starting center differed from its initial color on 13 of 17 clean frames. By the turn it covered the right tile. Even with the camera matched, six of eight return views differed from the outward pass because the fish blinks. At 2.5× the blink changes 12 pixels between ticks 7 and 9. Compare the scheduled animation frame or freeze it."
+          }
+        ]
+      },
+      "bef213fa": {
+        "catalog": [],
+        "guide": [],
+        "report": []
+      },
+      "bbdeb94b": {
+        "catalog": [],
+        "guide": [],
+        "report": []
+      }
+    },
+    "ja": {
+      "dac0c4d7": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/animation.md",
+            "first": 27,
+            "last": 34,
+            "display": "Aim from the final socket Before limiting an extreme turn, hold the intended mark and sweep leg direction independently. Include a target straight below, one just behind and a crossing between keys. Keep the accepted action and hit rules fixed. Trace from the **displayed tip** along its final axis to the target surface. A ray parallel to the game’s aim can still land one shoulder width away. Where the bearing is undefined, try easing the chest toward travel while the prop swivels from its evaluated socket. Check the angle it needs and where the tip ends up during interpolation. At the swivel l"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/animation.md",
+            "first": 45,
+            "last": 55,
+            "display": "Pass a handle between two characters Put a stripe on the handle. Ask what the receiving hand must do next. A carry may leave the entire middle clear. A switch may reserve a short region for the thumb. Include the solo approach and departure in each hand’s hold time. 1. At each pose mark every handle position where the palm center can sit, respecting arm reach, joint limits, palm width and the switch. Work in prop space. For a grip that must stay fixed, intersect those sets over the hand’s entire hold. Keep disconnected intervals separate. 2. While both hands are on the prop, allow at least the"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/locale.md",
+            "first": 104,
+            "last": 134,
+            "display": "Check space and time separately A control can fit its box while its last letter drops onto another line. A caption can fit one line and still leave too little time to read. A third failure appears when two individually reasonable messages compete for the same second. For a short label expected to stay on one line, inspect the actual rendered fragments after fallback fonts load. In a browser, select the **text** with a Range and pass its client rectangles to labelLines. For vertical text pass `true` as the second argument. In an engine, prefer the shaped line index if available. A glyph quad, o"
+          }
+        ],
+        "report": [
+          {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          },
+          {
+            "source": "report",
+            "path": "studies/adaptation/README.md",
+            "first": 9,
+            "last": 14,
+            "display": "The question came from the controls for zoom We went looking for instructions on moving an enlarged screen while using another application. The PS5 guide in French says the enlarged region stays fixed in play even with automatic adjustment enabled. Windows and Android in Spanish describe both centering on the pointer and panning at an edge. **Edge panning made us add the return trip.** How we chose the manuals · What we could verify, including two misses · Test design"
+          },
+          {
+            "source": "report",
+            "path": "studies/dissent/README.md",
+            "first": 35,
+            "last": 52,
+            "display": "When a closer view reverses the result In 2D the cart moves at 100 pixels per second. In 3D it travels sideways at 2 metres per second, seen through a camera with a 400-pixel focal length. At 8 metres the two views agree. Each opening admits the tab when its projected center is inside. The loop keeps running while covered. Each cell counts **ambiguous starting frames on A, then on B**, out of 96 each. A start is ambiguous if the entire visible sequence matches any one start on the other cart. Here we include quiet glimpses too. The last three layouts expose the same total width. Spacing is mea"
+          }
+        ]
+      },
+      "e097b109": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/optics.md",
+            "first": 40,
+            "last": 53,
+            "display": "Line up the passes Put a small bright mark on a feature. Change only the viewport or render scale. With matching framing, compare the mark's projected center, its footprint and a crop around nearby detail. Disable film grain, vignette, temporal jitter and exposure adaptation one at a time. Inspect the final grade separately. An intermediate target can straddle its center on one axis and hit a texel center on the other. A quarter-turn of the display then changes sampling. A filter may also need pixels beyond the current crop. `padded(width, height, scale, border, level)` reserves a border in fi"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/pixels.md",
+            "first": 69,
+            "last": 76,
+            "display": "Why do the tiles shimmer? - **Different widths.** Show a 16-column test strip and measure every output column. At 2.5× a regular nearest-neighbour resize has to distribute 40 display pixels across 16 columns. Use integer zoom with gutters, or change the visible world dimensions. Check browser scaling, display density, the final canvas location and the recorder. - **A strip opens between tiles.** Project their common boundary once. Adjacent rectangles share that edge and own half-open intervals. Test a slow pan through negative coordinates and all four viewport corners. A tile behind the seam c"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/selection.md",
+            "first": 79,
+            "last": 99,
+            "display": "Keep the point that was grabbed Pick up a small off-center detail. Keep the finger still. Lift and turn the item. The item's center may need to move. If you constrain only the center, the paper under the finger can slip. Repeating the hit test each frame can pick a different face. Keep the original local point until the gesture ends. The helper fits an upright prop to one perspective or parallel view. World Y points up. Use millimetres, yaw in radians from +X toward −Z and a base pose `{x,z,h,yaw}`. For other units, pass `{maxX,maxZ,maxH}` as the fifth argument. The defaults let the center mov"
+          }
+        ],
+        "report": [
+          {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          },
+          {
+            "source": "report",
+            "path": "studies/hud/README.md",
+            "first": 21,
+            "last": 31,
+            "display": "Bring a scene Open the single HTML file in the skill in a current browser. Choose **Open frames**. The same file runs on the site. Its language selector works offline. - Collect up to eight images at the **same size**. Keep the framing, camera settings and action consistent. Choose informative moments such as the start of a swing, its widest extension and a return through the same space. Use a clean capture without the UI when possible. Pixels already in an image stay there. - Put one disk over the important detail in each frame. Drag the circle, tap a new position or enter a center and radius"
+          },
+          {
+            "source": "report",
+            "path": "studies/reed/cover/README.md",
+            "first": 25,
+            "last": 33,
+            "display": "How the measurements work 1. Mark disks on the 1,920 by 1,080 source. The eye is centered at (1500, 406) with radius 42. The crown is at (1396, 274) with radius 18. The bill tip is at (980, 460) with radius 10. 2. Project those disks using the actual image box, `object-fit: cover` and the browser's percentage position. Wait for the decoded image and fonts. Read the box before the position after a resize. A stale position in WebKit briefly paired the new width with the previous crop. 3. On the full page, intersect the image with the showcase. Flag a disk extending outside that rectangle. Check "
+          }
+        ]
+      },
+      "d3133ef8": {
+        "catalog": [],
+        "guide": [],
+        "report": []
+      },
+      "cea48598": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/keys.md",
+            "first": 22,
+            "last": 51,
+            "display": "Choose which keys to keep A quick first test is to keep a fixed budget at uniform intervals. Compare it to spending the same keys on intervals where interpolation misses a marker. For a shoulder and wrist, put the probe at the grip and another off-axis near the blade tip. For a wheel, use a point on the rim. A marker exactly on a rotation axis cannot see twist. The helper uses one time grid for a line of rigid links with constant parent-relative translations and local quaternion rotations in XYZW order. Positions, offsets and tolerances must use one length unit. This example uses metres. It pi"
+          }
+        ],
+        "report": []
+      },
+      "e4abfc51": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/diagnosis.md",
+            "first": 1,
+            "last": 55,
+            "display": "Find a test by symptom Return to the main workflow after choosing the most relevant test. Start where information is first lost. If a comparison needs code, see optional local tools. | Observation | First test | Next | | --- | --- | --- | | State is clear up close but becomes hard to read | Shrink the view while keeping one chosen object behind a branch. Check state and selection separately. | Berry Hill · Pixels | | Settings read fine but a dialog shows squares | Capture the two action labels, check shipped glyphs and swap the fallback. | Translated choices | | Rewatching or restarting change"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/environment.md",
+            "first": 27,
+            "last": 37,
+            "display": "A lake or a planar mirror For an implementation with a cropped capture and an oblique clip plane, see flat reflections. 1. Put a two-color post across the waterline. Freeze the eye. Flatten the waves, set the reflection weight to one and use an unlit pass with nearest sampling. Classify hardware **in the reflection only** by the sign of its distance to the plane. Use a third value for everything else. Verify a disabled mirror gives none of the two classes. 2. First match the mirror grid to the output. A reflected ray can hit submerged geometry before reaching the plane. Clip the wrong side in "
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/evidence.md",
+            "first": 102,
+            "last": 117,
+            "display": "Two matched pairs If a reflection, shadow or particle is near the noise floor, compare two pairs. Capture A and B with the same seed, camera, simulation time, exposure and dimensions. Change the seed and repeat the pair. Keep gameplay fixed when varying the render seed. Use the original opaque RGB8 display captures with the same encoding. Inspect overlays for motion before interpreting the comparison. Use a binary or grayscale mask in image coordinates. Omit it for the whole frame. For each pair the script computes B minus A. It has no access to the scene or camera settings. - `repeat` counts "
+          }
+        ],
+        "report": [
+          {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          },
+          {
+            "source": "report",
+            "path": "studies/cycles/README.md",
+            "first": 27,
+            "last": 37,
+            "display": "Grove **Check the empty spaces between the leaflets and their shadows.** 50 mm, f/6.3, 96 samples. The placements are generated with seed 642 under one low sun, cool fill and a forest environment. Scene program. - `raw` uses the selected glTF material paths as imported. These JPEG variants have separate PNG masks. - `opaque` restores alpha from those separate maps with a strict `> 0.5` cut. The name means opaque **inside** the mask. Fern, dandelion, grass and moss are affected. - `thin` mixes a translucent lobe into covered tissue at 0.43, scaled by 0.4 for moss. Empty card regions stay clear."
+          },
+          {
+            "source": "report",
+            "path": "studies/horizon/studios/README.md",
+            "first": 11,
+            "last": 25,
+            "display": "What the outside search changed We chose three signals before searching the notebook. Find a detail an artist controls, a change in representation that could erase it, and a counterexample we can measure. A fixed stride through NDC Replay found leads on animation, production tools and interfaces. None of the 32 descriptions identified the one-way facial shadow comparison. The focused route did. Hanbyori's Korean example and the MEANTS shading note give enough detail to isolate a final comparison between a light parameter and a stored value. Our encodings and measurements are independent of the"
+          }
+        ]
+      },
+      "c83a8d92": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/animation.md",
+            "first": 79,
+            "last": 84,
+            "display": "The actor arrives before the pose Request the same turn on the spot, on an accepted teleport and on a refused one. At the first draw between updates and again a few frames later, separate the actor heading, root offset, evaluated chest axis, displayed chest axis and the last writer of the aim target. A correct first frame can hide an old command that steers the next turn. On an accepted jump, settle the desired aim, place the actor, evaluate the landing pose, then reseed interpolation for the moved hierarchy. Keep unrelated animation state. Retest the remaining turn and the refused jump. In on"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/clarity.md",
+            "first": 5,
+            "last": 17,
+            "display": "Find the first loss | What changed in the recording? | Cheapest discriminating test | Try first | | --- | --- | --- | | The target left the safe area | Draw its actual tip, grip and extent in the final viewport, including letterboxing. | Change the camera fit, actor positions or overscan. | | The screen projection shrank to a point | Project the two ends. Inspect the object alone at delivery size. | Turn the pose to show more length, or use a broader secondary cue on the body. | | The projection exists but most of it is covered | Keep depth, skinning and all cutouts. Compare a solo mask with a"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/diagnosis.md",
+            "first": 1,
+            "last": 55,
+            "display": "Find a test by symptom Return to the main workflow after choosing the most relevant test. Start where information is first lost. If a comparison needs code, see optional local tools. | Observation | First test | Next | | --- | --- | --- | | State is clear up close but becomes hard to read | Shrink the view while keeping one chosen object behind a branch. Check state and selection separately. | Berry Hill · Pixels | | Settings read fine but a dialog shows squares | Capture the two action labels, check shipped glyphs and swap the fallback. | Translated choices | | Rewatching or restarting change"
+          }
+        ],
+        "report": [
+          {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          },
+          {
+            "source": "report",
+            "path": "studies/linger/README.md",
+            "first": 36,
+            "last": 58,
+            "display": "A camera button changes the score In a second review a reader noticed that a live view swap replaced the frame timestamp. A replay advancing exact whole ticks skips this code. **We pressed the button twice, restoring the same bank, and shot at the same time.** | Draw intervals | Swaps at 995 and 1,995 ms | No swaps | Both controls after the time fix | | --- | --- | --- | --- | | 20 ms | tick 192 · 100 points | tick 194 · 96 | tick 194 · 96 | | 40 ms | tick 190 · 96 points | tick 194 · 96 | tick 194 · 96 | | 10, 34, 16 ms repeated | tick 192 · 100 points | tick 194 · 96 | tick 194 · 96 | | 40 m"
+          },
+          {
+            "source": "report",
+            "path": "studies/postman/README.md",
+            "first": 158,
+            "last": 182,
+            "display": "Unity 2D Use one prefab definition with a live instance per simultaneous label. Give the outer `HitRoot` its saved position and bind only the `Glyph` child’s local offset and opacity in the reusable clip. Inspect **every** position track in the Korean Animation window guide. Sampling a clip replaces its animated properties. On checkout reset text, child offset, alpha and playhead before showing the first frame. Animator.Play accepts a normalized start time. Use a fresh identity on each pool checkout. Parent scale and rotation affect local position. For a constant screen-pixel rise on a Screen "
+          }
+        ]
+      },
+      "bbb4c4ff": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/access.md",
+            "first": 18,
+            "last": 23,
+            "display": "See the whole row If the player must compare several objects at a glance, try the task before pointing at any of them. Use an independent shape, count or text cue for the local state. Preserve the rest of the art. Offer the same information without a precise hover. Include the selected, unavailable and partly covered cases. Open Berry Hill. Find all the ripe bushes in one pass. Change Color to Star. Select one, raise Leaf cover and reduce Image size. Can the player tell which one they chose **and** which are ripe? Try Read the row and the numbered buttons. If the positions become ambiguous, gi"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/access.md",
+            "first": 30,
+            "last": 39,
+            "display": "When a single button is available Automatic scanning moves a highlight through available commands. The player activates the highlighted command. Keep native semantic buttons, manual navigation and a choice of pace. Some people already use a system scanner. Start the in-game scanner only on request and test that the two systems do not both select. Android Switch Access settings give examples of separate controls for first-item time, scan speed and repeated presses. 1. Draw the smallest complete set of actions. Exclude decorative items and unreachable controls. Provide an accessible explanation "
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/access.md",
+            "first": 72,
+            "last": 77,
+            "display": "Keep reading under the player's control Hold the viewport constant and change one of font scale, line height, letter spacing, word spacing or paragraph spacing. Then combine them. A card can keep the same bounding box while its middle row has zero height. For each visible line check that the text itself fits, the next sibling begins below it and every action remains reachable. Reflow to a scrolling layout before reducing text size. Allow a manual choice when automatic checks miss a local style or custom font. After reflow, directional or switch navigation can jump over the information between "
+          }
+        ],
+        "report": [
+          {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          },
+          {
+            "source": "report",
+            "path": "studies/arcade-keys/README.md",
+            "first": 32,
+            "last": 47,
+            "display": "What did the click interrupt? Highlight Launch key on the pier. Click the water, move down and confirm. That should open Call keeper once. Select the middle reply in that conversation and repeat. The keeper should sign off. Change the blank-space setting to **Allow blur**, then **Go to first**, for two different failures. The yellow diamond marks the remembered row. The mint outline follows real focus. Tab or an ordinary button can recover. | Background policy | Intended third item | Wrong item | No activation | | --- | ---: | ---: | ---: | | Keep focus | 12 | 0 | 0 | | Allow blur | 0 | 0 | 12"
+          },
+          {
+            "source": "report",
+            "path": "studies/arcade-keys/README.md",
+            "first": 52,
+            "last": 73,
+            "display": "Reproduce Run from the repository root. Python 3.10 or later checks the recorded tables against an independent schedule and compares the catalogue keys and placeholders across languages. It reads files only. The optional Node runs require Playwright and its Chromium binary. Both open the local file and check for page errors and external requests. The English replay checks all rows. Add `--print` to that command to print fresh observations without writing files. The language replay checks the first Tab, a remap while on the pier, firing while steering, a return visit, a full round, a click on t"
+          }
+        ]
+      },
+      "a18fb36d": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/space.md",
+            "first": 75,
+            "last": 87,
+            "display": "When a small shadow turns For a desk fan, a dial or a turret that only turns about a fixed pivot, first decide whether the silhouette change is visible at gameplay distance. Lock exposure, isolate one light, turn 90° and blink the captures. Check performance at the shipping camera. A fixed approximation can be enough. If a flat surface and fixed sources dominate, an alternative to a per-frame depth pass is a **local texture of missing light**. 1. Bake the unoccupied receiver once. Keep fixed parts such as the base in place. 2. For each sampled angle, trace with the rotating part and subtract i"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/surface.md",
+            "first": 20,
+            "last": 30,
+            "display": "Channel test 1. Use an unlit pass for base color, apply a neutral diagnostic material, then restore each input independently. For core glTF 2.0, base color RGB and emissive RGB use sRGB textures. Base alpha is linear. Metallic-roughness G is roughness and B is metalness. R supplies occlusion **only** if that image/channel is referenced as occlusion. Use linear sampling for these data maps and normals. Check multipliers and extension semantics after import. 2. Probe a known mid-value. A stored sRGB value of 0.5 decodes to about 0.214 in linear light. Applying that decode to a roughness channel "
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/surface.md",
+            "first": 124,
+            "last": 132,
+            "display": "Does the reflection belong to the room? Use a mirror sphere, a rough floor and a small brushed metal part in the same shot. Record a neutral image, move the object toward a wall, then move the camera alone. Inspect the sign of travel, shape and contrast of a window. Lock exposure. Keep a seam, a pole, a bright light and a deep recess in the test. - **Highlights face the wrong way.** Put an asymmetric marker on each axis before converting a panorama. Check image row order, orientation, handedness, normal map convention and the sign of the view vector. Compare scene-linear values before applying"
+          }
+        ],
+        "report": []
+      },
+      "c4f95633": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/access.md",
+            "first": 1,
+            "last": 17,
+            "display": "Let the player finish the whole trip Play Yuja House with one switch · Test record · Controls · Menus · Captions and sound Take an actual task, including how to find the game, change options, start, make a mistake, recover, save and return. Record **which step fails, for whom, under which conditions**. One required gesture on a later screen can defeat a good preset. | Signal from the player | Try a change | Break it deliberately | | --- | --- | --- | | “I know the move. I can't do those two things together.” | Make each action remappable. Offer one press for a chord, a toggle for a hold, an au"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/carrier.md",
+            "first": 76,
+            "last": 108,
+            "display": "A moving prop in Godot First test a regular import. Check one fast turn twice at different bake rates. Watch a hard visibility cut a frame before and after its key. Compare vertex position and shading direction separately. If the native pipeline looks right on the target hardware, keep it. For a diagnostic copy or a single close subject, try morph_clip.gd. It plays the source samples on an isolated node hierarchy. There is no AnimationPlayer on this copy. Keep the scene alive and call `clock.seek(seconds)` from your own clock. Negative times hold the first sample. Times past a channel's last k"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/diagnosis.md",
+            "first": 1,
+            "last": 55,
+            "display": "Find a test by symptom Return to the main workflow after choosing the most relevant test. Start where information is first lost. If a comparison needs code, see optional local tools. | Observation | First test | Next | | --- | --- | --- | | State is clear up close but becomes hard to read | Shrink the view while keeping one chosen object behind a branch. Check state and selection separately. | Berry Hill · Pixels | | Settings read fine but a dialog shows squares | Capture the two action labels, check shipped glyphs and swap the fallback. | Translated choices | | Rewatching or restarting change"
+          }
+        ],
+        "report": [
+          {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          },
+          {
+            "source": "report",
+            "path": "studies/cues/README.md",
+            "first": 85,
+            "last": 94,
+            "display": "When to retire a late sound Try the two contacts again. Let the first request reach the sound system anywhere from 0 through 64 ms. Send the second on time. For this test only, the first optional attack must **start before 50 ms**. That deadline is fixed at the first contact. We use the next batch without a deliberate wait. - Sending everything reversed the two attacks in 53 of 260 cases per route. Checking age at receipt stopped all reversals but left four exact ties. - On the 14 ms route, 60 of the 200 requests admitted by receipt time still started late. On the 38 ms route, 156 started late"
+          },
+          {
+            "source": "report",
+            "path": "studies/docks/README.md",
+            "first": 73,
+            "last": 101,
+            "display": "Recreate the footage Install the **4.8 stable Web export templates**, run `npm ci` and install the Playwright Chromium browser with `npx playwright install chromium`. The commands assume `godot` and `ffmpeg` on the path. All capture projects and uncompressed images stay under . Allow several GB. We used `LAB_GPU=1` on Windows for hardware WebGL. The camera and comparison scripts are outside the shipped game. 1. **Player camera** · Record compares 666 simulation ticks against the headless run, including the cue list. The clip has 326 frames, HUD included, at 1920 × 1080 and 30 fps. 2. **Film ca"
+          }
+        ]
+      },
+      "f83d1c61": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/space.md",
+            "first": 12,
+            "last": 20,
+            "display": "Measure rigid contact before changing light 1. Set the pose, choose the actual support plane and trace the intended load path. In world metres, use a unit normal **n** pointing up from the plane and its signed distance **d** from the origin along **n**. For each intended support, evaluate the minimum of **n**·**p** − **d** over transformed triangle vertices. A positive gap means hovering. Negative means penetration. For a rigid first touch, translate the **entire prop** by −gap × **n**. Recheck every other part. See the glTF and JavaScript recipe. 2. A tight box rebuilt from all transformed ve"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/space.md",
+            "first": 31,
+            "last": 38,
+            "display": "Check attached detail If a printed word appears twice under side light, find out whether the second outline is geometry, an actual shadow, a stale texture or a history trail. Move the light in a stationary frame and inspect the depth and object IDs. Keep intentional relief. - For paint, compare a surface decal or baked mask at the target mip. Check projection spill and clipping on the far side. For thicker inserts, measure the distance to the explicit carrier. A broad bounding box can pass while the back of a letter is in air. - Use rear-cap sampling on flat extrusions. Pick limits in world un"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/space.md",
+            "first": 39,
+            "last": 49,
+            "display": "Choose the shadow repair | Symptom | Diagnostic | Controlled change and cost | | --- | --- | --- | | Detached shadow | Isolate the caster and check front/back faces at a low sun angle | Sweep constant and slope/normal bias separately. Find the smallest setting without unacceptable acne at this resolution. Test near and far cascades. | | Stair steps or swimming | Freeze the light. Pan by subpixel offsets. Inspect shadow texel density and cascade centers | Tighten light bounds or stabilize cascade projections. Verify transition seams and worst-case draw cost. | | Contact and distant penumbra equ"
+          }
+        ],
+        "report": []
+      },
+      "bb1d4a52": {
+        "catalog": [],
+        "guide": [
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/carrier.md",
+            "first": 54,
+            "last": 75,
+            "display": "The outline matches but the highlight moves Record the same screen point, vertex ID and incident corner in two readers. First compare world positions, then the **direction** at that corner. If the base and each target are unit normals, a weighted sum can still have a very different direction after normalizing intermediate results. Test a pair of simultaneous changes, a reverse seek, the all-zero state and the actual rest pose. Watch the back of a folded surface and the moment it turns toward the light. If the file and CPU agree, check the vertex shader directly. On a diagnostic copy, run the s"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/pixels.md",
+            "first": 69,
+            "last": 76,
+            "display": "Why do the tiles shimmer? - **Different widths.** Show a 16-column test strip and measure every output column. At 2.5× a regular nearest-neighbour resize has to distribute 40 display pixels across 16 columns. Use integer zoom with gutters, or change the visible world dimensions. Check browser scaling, display density, the final canvas location and the recorder. - **A strip opens between tiles.** Project their common boundary once. Adjacent rectangles share that edge and own half-open intervals. Test a slow pan through negative coordinates and all four viewport corners. A tile behind the seam c"
+          },
+          {
+            "source": "guide",
+            "path": "skills/realism-lab/references/space.md",
+            "first": 75,
+            "last": 87,
+            "display": "When a small shadow turns For a desk fan, a dial or a turret that only turns about a fixed pivot, first decide whether the silhouette change is visible at gameplay distance. Lock exposure, isolate one light, turn 90° and blink the captures. Check performance at the shipping camera. A fixed approximation can be enough. If a flat surface and fixed sources dominate, an alternative to a per-frame depth pass is a **local texture of missing light**. 1. Bake the unoccupied receiver once. Keep fixed parts such as the base in place. 2. For each sampled angle, trace with the rotating part and subtract i"
+          }
+        ],
+        "report": [
+          {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          }
+        ]
+      }
+    }
+  },
+  "presentations": {
+    "ko-p": {
+      "d56dbd06": [
+        {
+          "id": "18adf3df23",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/evidence.md",
+            "first": 102,
+            "last": 117,
+            "display": "Two matched pairs If a reflection, shadow or particle is near the noise floor, compare two pairs. Capture A and B with the same seed, camera, simulation time, exposure and dimensions. Change the seed and repeat the pair. Keep gameplay fixed when varying the render seed. Use the original opaque RGB8 display captures with the same encoding. Inspect overlays for motion before interpreting the comparison. Use a binary or grayscale mask in image coordinates. Omit it for the whole frame. For each pair the script computes B minus A. It has no access to the scene or camera settings. - `repeat` counts "
+          }
+        },
+        {
+          "id": "11eb27e8b9",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/diagnosis.md",
+            "first": 1,
+            "last": 55,
+            "display": "Find a test by symptom Return to the main workflow after choosing the most relevant test. Start where information is first lost. If a comparison needs code, see optional local tools. | Observation | First test | Next | | --- | --- | --- | | State is clear up close but becomes hard to read | Shrink the view while keeping one chosen object behind a branch. Check state and selection separately. | Berry Hill · Pixels | | Settings read fine but a dialog shows squares | Capture the two action labels, check shipped glyphs and swap the fallback. | Translated choices | | Rewatching or restarting change"
+          }
+        },
+        {
+          "id": "2a0197e14a",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/environment.md",
+            "first": 27,
+            "last": 37,
+            "display": "A lake or a planar mirror For an implementation with a cropped capture and an oblique clip plane, see flat reflections. 1. Put a two-color post across the waterline. Freeze the eye. Flatten the waves, set the reflection weight to one and use an unlit pass with nearest sampling. Classify hardware **in the reflection only** by the sign of its distance to the plane. Use a third value for everything else. Verify a disabled mirror gives none of the two classes. 2. First match the mirror grid to the output. A reflected ray can hit submerged geometry before reaching the plane. Clip the wrong side in "
+          }
+        }
+      ],
+      "a2432128": [
+        {
+          "id": "21ad727dba",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/environment.md",
+            "first": 58,
+            "last": 67,
+            "display": "A living ground plane 1. Choose a dominant process. Soil compacts along traffic, water follows drainage, plants favor particular light and moisture. Define world-space fields for drainage, slope, shelter, wear and exclusion. Keep authored landmarks and walkable paths as hard constraints. 2. Place large trunks, rock groups and deadfall first. Scatter younger vegetation conditionally around the clusters. Add understory, contact litter, moss and wind response last. Use deterministic seeds by cell and stable neighbor rules across streamed borders. Keep a field debug view. 3. Inspect repeated silho"
+          }
+        },
+        {
+          "id": "2124985fc1",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/detection.md",
+            "first": 26,
+            "last": 51,
+            "display": "Make the last tick count Choose a full-exposure time, a cooling rule and what the player can still do. Give advance warning through posture and a second channel such as a distinct icon, caption or sound. Log the values that fill the meter and the tick of the irreversible action. A warning can reflect suspicion after losing sight. A penalty that requires direct sight needs fresh evidence. Exposure is one example. It advances on a fixed clock. Each call to the supplied function tests one of nine current sight points. Half visibility raises suspicion slowly, a third holds it and less cools it. Th"
+          }
+        },
+        {
+          "id": "ff128d2675",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/feedback.md",
+            "first": 22,
+            "last": 32,
+            "display": "A result and the next objective In a collection, quest or combo, a successful action can change the active target before its feedback disappears. Ask what the new instruction refers to. Try this sequence. 1. Capture the old target, action and resolved result together. If completion is asynchronous, try finishing a second action first. Check which action gets credit, which is most recent and whether a later player selection should change. 2. Show a short confirmation beside the active objective. Give the new objective a name and the condition for earning it. Suppress any ambiguous correction un"
+          }
+        }
+      ],
+      "d757d8ba": [
+        {
+          "id": "2b1d3152ed",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/locale.md",
+            "first": 104,
+            "last": 134,
+            "display": "Check space and time separately A control can fit its box while its last letter drops onto another line. A caption can fit one line and still leave too little time to read. A third failure appears when two individually reasonable messages compete for the same second. For a short label expected to stay on one line, inspect the actual rendered fragments after fallback fonts load. In a browser, select the **text** with a Range and pass its client rectangles to labelLines. For vertical text pass `true` as the second argument. In an engine, prefer the shaped line index if available. A glyph quad, o"
+          }
+        },
+        {
+          "id": "ccce08f368",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/animation.md",
+            "first": 27,
+            "last": 34,
+            "display": "Aim from the final socket Before limiting an extreme turn, hold the intended mark and sweep leg direction independently. Include a target straight below, one just behind and a crossing between keys. Keep the accepted action and hit rules fixed. Trace from the **displayed tip** along its final axis to the target surface. A ray parallel to the game’s aim can still land one shoulder width away. Where the bearing is undefined, try easing the chest toward travel while the prop swivels from its evaluated socket. Check the angle it needs and where the tip ends up during interpolation. At the swivel l"
+          }
+        },
+        {
+          "id": "7e5120ea71",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/animation.md",
+            "first": 45,
+            "last": 55,
+            "display": "Pass a handle between two characters Put a stripe on the handle. Ask what the receiving hand must do next. A carry may leave the entire middle clear. A switch may reserve a short region for the thumb. Include the solo approach and departure in each hand’s hold time. 1. At each pose mark every handle position where the palm center can sit, respecting arm reach, joint limits, palm width and the switch. Work in prop space. For a grip that must stay fixed, intersect those sets over the hand’s entire hold. Keep disconnected intervals separate. 2. While both hands are on the prop, allow at least the"
+          }
+        }
+      ],
+      "d65b6091": [
+        {
+          "id": "d552eee821",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/space.md",
+            "first": 31,
+            "last": 38,
+            "display": "Check attached detail If a printed word appears twice under side light, find out whether the second outline is geometry, an actual shadow, a stale texture or a history trail. Move the light in a stationary frame and inspect the depth and object IDs. Keep intentional relief. - For paint, compare a surface decal or baked mask at the target mip. Check projection spill and clipping on the far side. For thicker inserts, measure the distance to the explicit carrier. A broad bounding box can pass while the back of a letter is in air. - Use rear-cap sampling on flat extrusions. Pick limits in world un"
+          }
+        },
+        {
+          "id": "5ac233de9d",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/space.md",
+            "first": 39,
+            "last": 49,
+            "display": "Choose the shadow repair | Symptom | Diagnostic | Controlled change and cost | | --- | --- | --- | | Detached shadow | Isolate the caster and check front/back faces at a low sun angle | Sweep constant and slope/normal bias separately. Find the smallest setting without unacceptable acne at this resolution. Test near and far cascades. | | Stair steps or swimming | Freeze the light. Pan by subpixel offsets. Inspect shadow texel density and cascade centers | Tighten light bounds or stabilize cascade projections. Verify transition seams and worst-case draw cost. | | Contact and distant penumbra equ"
+          }
+        },
+        {
+          "id": "57e0b2f8fc",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/space.md",
+            "first": 12,
+            "last": 20,
+            "display": "Measure rigid contact before changing light 1. Set the pose, choose the actual support plane and trace the intended load path. In world metres, use a unit normal **n** pointing up from the plane and its signed distance **d** from the origin along **n**. For each intended support, evaluate the minimum of **n**·**p** − **d** over transformed triangle vertices. A positive gap means hovering. Negative means penetration. For a rigid first touch, translate the **entire prop** by −gap × **n**. Recheck every other part. See the glTF and JavaScript recipe. 2. A tight box rebuilt from all transformed ve"
+          }
+        }
+      ],
+      "afac4551": [
+        {
+          "id": "bd25f14366",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/optics.md",
+            "first": 40,
+            "last": 53,
+            "display": "Line up the passes Put a small bright mark on a feature. Change only the viewport or render scale. With matching framing, compare the mark's projected center, its footprint and a crop around nearby detail. Disable film grain, vignette, temporal jitter and exposure adaptation one at a time. Inspect the final grade separately. An intermediate target can straddle its center on one axis and hit a texel center on the other. A quarter-turn of the display then changes sampling. A filter may also need pixels beyond the current crop. `padded(width, height, scale, border, level)` reserves a border in fi"
+          }
+        },
+        {
+          "id": "cca45c0038",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/pixels.md",
+            "first": 69,
+            "last": 76,
+            "display": "Why do the tiles shimmer? - **Different widths.** Show a 16-column test strip and measure every output column. At 2.5× a regular nearest-neighbour resize has to distribute 40 display pixels across 16 columns. Use integer zoom with gutters, or change the visible world dimensions. Check browser scaling, display density, the final canvas location and the recorder. - **A strip opens between tiles.** Project their common boundary once. Adjacent rectangles share that edge and own half-open intervals. Test a slow pan through negative coordinates and all four viewport corners. A tile behind the seam c"
+          }
+        },
+        {
+          "id": "2f01555a5d",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/selection.md",
+            "first": 79,
+            "last": 99,
+            "display": "Keep the point that was grabbed Pick up a small off-center detail. Keep the finger still. Lift and turn the item. The item's center may need to move. If you constrain only the center, the paper under the finger can slip. Repeating the hit test each frame can pick a different face. Keep the original local point until the gesture ends. The helper fits an upright prop to one perspective or parallel view. World Y points up. Use millimetres, yaw in radians from +X toward −Z and a base pose `{x,z,h,yaw}`. For other units, pass `{maxX,maxZ,maxH}` as the fifth argument. The defaults let the center mov"
+          }
+        }
+      ],
+      "d9770a2b": [
+        {
+          "id": "b0036c76cb",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/clarity.md",
+            "first": 5,
+            "last": 17,
+            "display": "Find the first loss | What changed in the recording? | Cheapest discriminating test | Try first | | --- | --- | --- | | The target left the safe area | Draw its actual tip, grip and extent in the final viewport, including letterboxing. | Change the camera fit, actor positions or overscan. | | The screen projection shrank to a point | Project the two ends. Inspect the object alone at delivery size. | Turn the pose to show more length, or use a broader secondary cue on the body. | | The projection exists but most of it is covered | Keep depth, skinning and all cutouts. Compare a solo mask with a"
+          }
+        },
+        {
+          "id": "ee45b92a2f",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/diagnosis.md",
+            "first": 1,
+            "last": 55,
+            "display": "Find a test by symptom Return to the main workflow after choosing the most relevant test. Start where information is first lost. If a comparison needs code, see optional local tools. | Observation | First test | Next | | --- | --- | --- | | State is clear up close but becomes hard to read | Shrink the view while keeping one chosen object behind a branch. Check state and selection separately. | Berry Hill · Pixels | | Settings read fine but a dialog shows squares | Capture the two action labels, check shipped glyphs and swap the fallback. | Translated choices | | Rewatching or restarting change"
+          }
+        },
+        {
+          "id": "5858a313c4",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/keys.md",
+            "first": 60,
+            "last": 88,
+            "display": "Restart a rigid action in Godot A clip can move the root or turn a hand and leave it there. A later clip may have no channel for that node. Compare the new action on a fresh instance, then after another action played halfway and again after its last frame. Inspect the first pose and the end, with no blends. Save the parent's transform separately. For rigid articulated pieces in Godot 4.8, copy rigid_player.gd into `res:// `. Capture the imported model **before playing the first clip**, under your own gameplay node. This example uses the measured rate of a trusted local asset with one imported "
+          }
+        }
+      ],
+      "e9d4cacd": [
+        {
+          "id": "45b4fb4f20",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/access.md",
+            "first": 18,
+            "last": 23,
+            "display": "See the whole row If the player must compare several objects at a glance, try the task before pointing at any of them. Use an independent shape, count or text cue for the local state. Preserve the rest of the art. Offer the same information without a precise hover. Include the selected, unavailable and partly covered cases. Open Berry Hill. Find all the ripe bushes in one pass. Change Color to Star. Select one, raise Leaf cover and reduce Image size. Can the player tell which one they chose **and** which are ripe? Try Read the row and the numbered buttons. If the positions become ambiguous, gi"
+          }
+        },
+        {
+          "id": "695df8f4c4",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/access.md",
+            "first": 72,
+            "last": 77,
+            "display": "Keep reading under the player's control Hold the viewport constant and change one of font scale, line height, letter spacing, word spacing or paragraph spacing. Then combine them. A card can keep the same bounding box while its middle row has zero height. For each visible line check that the text itself fits, the next sibling begins below it and every action remains reachable. Reflow to a scrolling layout before reducing text size. Allow a manual choice when automatic checks miss a local style or custom font. After reflow, directional or switch navigation can jump over the information between "
+          }
+        },
+        {
+          "id": "8957ebb274",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/access.md",
+            "first": 30,
+            "last": 39,
+            "display": "When a single button is available Automatic scanning moves a highlight through available commands. The player activates the highlighted command. Keep native semantic buttons, manual navigation and a choice of pace. Some people already use a system scanner. Start the in-game scanner only on request and test that the two systems do not both select. Android Switch Access settings give examples of separate controls for first-item time, scan speed and repeated presses. 1. Draw the smallest complete set of actions. Exclude decorative items and unreachable controls. Provide an accessible explanation "
+          }
+        }
+      ],
+      "d2959fc3": [],
+      "b9acf1e0": [
+        {
+          "id": "d1a4421e12",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/pixels.md",
+            "first": 5,
+            "last": 19,
+            "display": "Find the first moving pixel 1. Freeze the stride. Keep a coloured point on the belt and another in the background. Move the camera at exactly the speed of the character. The belt should remain still. The other point should move. Capture the coordinates before and after each rounding operation. 2. Try a diagonal at an awkward speed such as 23.5 units per second. Include negative positions, a direction reversal and the camera limits. Match the physics and render timestamps. If the player is interpolated and the camera follows the last physics state, rounding either one can make a cadence error m"
+          }
+        },
+        {
+          "id": "6bd7cd2e93",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/pixels.md",
+            "first": 69,
+            "last": 76,
+            "display": "Why do the tiles shimmer? - **Different widths.** Show a 16-column test strip and measure every output column. At 2.5× a regular nearest-neighbour resize has to distribute 40 display pixels across 16 columns. Use integer zoom with gutters, or change the visible world dimensions. Check browser scaling, display density, the final canvas location and the recorder. - **A strip opens between tiles.** Project their common boundary once. Adjacent rectangles share that edge and own half-open intervals. Test a slow pan through negative coordinates and all four viewport corners. A tile behind the seam c"
+          }
+        },
+        {
+          "id": "38b122cb17",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/camera.md",
+            "first": 114,
+            "last": 144,
+            "display": "Top-down and touch A centered player can be fully visible while the next decision is off-screen. Put a world-space marker one reaction distance along each clear exit. Choose that distance from the intended action, for example travel speed times the time to notice a turn plus braking distance. A projectile, dash or vehicle may need a different preview than walking. Check when the threat becomes recognizable, including when standing still. 1. Reserve the actual occupied rectangles for the HUD, captions, touch zones and device insets. Include the player's fingers and enlarged text. Try both lands"
+          }
+        }
+      ],
+      "bef213fa": [],
+      "bbdeb94b": []
+    },
+    "ko-q": {
+      "d56dbd06": [
+        {
+          "id": "af533994fa",
+          "item": {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          }
+        },
+        {
+          "id": "71b6b09424",
+          "item": {
+            "source": "report",
+            "path": "studies/cycles/README.md",
+            "first": 27,
+            "last": 37,
+            "display": "Grove **Check the empty spaces between the leaflets and their shadows.** 50 mm, f/6.3, 96 samples. The placements are generated with seed 642 under one low sun, cool fill and a forest environment. Scene program. - `raw` uses the selected glTF material paths as imported. These JPEG variants have separate PNG masks. - `opaque` restores alpha from those separate maps with a strict `> 0.5` cut. The name means opaque **inside** the mask. Fern, dandelion, grass and moss are affected. - `thin` mixes a translucent lobe into covered tissue at 0.43, scaled by 0.4 for moss. Empty card regions stay clear."
+          }
+        },
+        {
+          "id": "ea0c014949",
+          "item": {
+            "source": "report",
+            "path": "studies/horizon/studios/README.md",
+            "first": 11,
+            "last": 25,
+            "display": "What the outside search changed We chose three signals before searching the notebook. Find a detail an artist controls, a change in representation that could erase it, and a counterexample we can measure. A fixed stride through NDC Replay found leads on animation, production tools and interfaces. None of the 32 descriptions identified the one-way facial shadow comparison. The focused route did. Hanbyori's Korean example and the MEANTS shading note give enough detail to isolate a final comparison between a light parameter and a stored value. Our encodings and measurements are independent of the"
+          }
+        }
+      ],
+      "a2432128": [
+        {
+          "id": "e17f04a2c8",
+          "item": {
+            "source": "report",
+            "path": "studies/cues/README.md",
+            "first": 9,
+            "last": 22,
+            "display": "Follow one contact Start after the contact decision. The game confirms one impact at time zero. Its permanent dent first appears in a picture prepared at B, unless that picture gets dropped. P is the forecast for presentation of that first picture. V is the actual first display of the dent in the model. The spark can be absent. A marks the first sound after the clip's leading silence. H marks the start of vibration at the grip. Take one case from the replay. At 60 Hz, prepare the first picture half a period after contact, at 8.33 ms. Budget two more periods for the picture to arrive, giving **"
+          }
+        },
+        {
+          "id": "cbb562e253",
+          "item": {
+            "source": "report",
+            "path": "studies/doors/README.md",
+            "first": 9,
+            "last": 27,
+            "display": "Twelve requests, five reading editions The exact requests are invented examples. The linked accounts inspired the situations. Each row gives a plausible entry and the next decision after inspecting nearby material. The assessments are editorial. | Request and inspiration | Entry | What survives a second look | | --- | --- | --- | | D01 · KO · Studio Carmim’s stairs | Pixels | `p428` checks import coordinates. Separate grazing a stair from drawing the feet behind a higher tile. | | D02 · KO · FeitizoGames’ painted feathers | Notes | UV checks cover tangents and texture sets. Compare texels per "
+          }
+        },
+        {
+          "id": "69c64ab6bb",
+          "item": {
+            "source": "report",
+            "path": "studies/handoff/README.md",
+            "first": 73,
+            "last": 78,
+            "display": "Keep the time of the press For uninterrupted fixed goals, splitting a 280 ms span at seven render rates agreed within 10⁻⁸ in each state variable in 30,240 comparisons. Then we moved the target change to the next display tick while still inspecting the same instant 50 ms after the real press. The mean absolute discrepancy at 60 Hz was **6.37 px**, reaching **21.37 px**. At 120 Hz it was 3.18 px on average, reaching 10.82 px. These are simulated phase errors. The UI and display latency of a device were not measured. Advance the old motion to the timestamp of each accepted action, change its des"
+          }
+        }
+      ],
+      "d757d8ba": [
+        {
+          "id": "8c5d57f9eb",
+          "item": {
+            "source": "report",
+            "path": "studies/adaptation/README.md",
+            "first": 9,
+            "last": 14,
+            "display": "The question came from the controls for zoom We went looking for instructions on moving an enlarged screen while using another application. The PS5 guide in French says the enlarged region stays fixed in play even with automatic adjustment enabled. Windows and Android in Spanish describe both centering on the pointer and panning at an edge. **Edge panning made us add the return trip.** How we chose the manuals · What we could verify, including two misses · Test design"
+          }
+        },
+        {
+          "id": "aae571a340",
+          "item": {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          }
+        },
+        {
+          "id": "9dc924d611",
+          "item": {
+            "source": "report",
+            "path": "studies/dissent/README.md",
+            "first": 35,
+            "last": 52,
+            "display": "When a closer view reverses the result In 2D the cart moves at 100 pixels per second. In 3D it travels sideways at 2 metres per second, seen through a camera with a 400-pixel focal length. At 8 metres the two views agree. Each opening admits the tab when its projected center is inside. The loop keeps running while covered. Each cell counts **ambiguous starting frames on A, then on B**, out of 96 each. A start is ambiguous if the entire visible sequence matches any one start on the other cart. Here we include quiet glimpses too. The last three layouts expose the same total width. Spacing is mea"
+          }
+        }
+      ],
+      "d65b6091": [],
+      "afac4551": [
+        {
+          "id": "e5c8e98739",
+          "item": {
+            "source": "report",
+            "path": "studies/frame/README.md",
+            "first": 1,
+            "last": 12,
+            "display": "Can a one-pixel outline survive resizing? Open Frame Check · Play the game · Study plan · All counts · Field guide | Without ink | One pixel in the game | Two pixels | | --- | --- | --- | | | | | Look above the red mailbox. On the right edge of the envelope the cream paper meets a bright orange glow. Try changing the outline. Leave the sample points where they are. For this pair a single pixel of ink changes the contrast ratio from **1.58 to 15.55**. Now choose **Half size**. The same one-pixel edge drops to **4.83**. In the grid menu choose **1, 0**. The two source points now share a single p"
+          }
+        },
+        {
+          "id": "9b1e7f53ac",
+          "item": {
+            "source": "report",
+            "path": "studies/hud/README.md",
+            "first": 21,
+            "last": 31,
+            "display": "Bring a scene Open the single HTML file in the skill in a current browser. Choose **Open frames**. The same file runs on the site. Its language selector works offline. - Collect up to eight images at the **same size**. Keep the framing, camera settings and action consistent. Choose informative moments such as the start of a swing, its widest extension and a return through the same space. Use a clean capture without the UI when possible. Pixels already in an image stay there. - Put one disk over the important detail in each frame. Drag the circle, tap a new position or enter a center and radius"
+          }
+        },
+        {
+          "id": "cbb3b97454",
+          "item": {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          }
+        }
+      ],
+      "d9770a2b": [
+        {
+          "id": "8986cfe533",
+          "item": {
+            "source": "report",
+            "path": "studies/postman/README.md",
+            "first": 183,
+            "last": 202,
+            "display": "Reproduce From the repository root, the first command uses Python 3.10+ with its standard library. It reads the reference rows and writes nothing. The optional flags send grouped or individual rows to standard output. The replay uses 192 ticks per millisecond, enough for all seven periods and their 64 offsets. It also checks 12 input traces, 12 label events, the camera cases and 408 distinct route states. Winning lengths are 11 and 13. For a shortest route from the center try `LLUDDRRRRUU`. The extra per-sample column `refund_age_ticks` has a dash when no refund was submitted. The optional bro"
+          }
+        },
+        {
+          "id": "6bcd196f7c",
+          "item": {
+            "source": "report",
+            "path": "studies/hud/README.md",
+            "first": 13,
+            "last": 20,
+            "display": "Start with the feet 1. Choose **Touchdown** and compare **A** with **B**. Turn off **Guides** to see the result without the circle. 2. Switch to **Wingtip**. The same rectangle stays in place. A covers the target by 4.88 px. B leaves 51.21 px. 3. Return to A and select **Find room in every frame**. This tries to keep the current control size. Compare the proposed B to the design that was there before. Use Undo or reset to revisit it. The example uses two clean images from Reedlight, the game's target projections and the actual bounds of its time bar in two layouts. The movable bar is a diagram"
+          }
+        },
+        {
+          "id": "66c29f7076",
+          "item": {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          }
+        }
+      ],
+      "e9d4cacd": [
+        {
+          "id": "ad6e4b51ab",
+          "item": {
+            "source": "report",
+            "path": "studies/arcade-keys/README.md",
+            "first": 52,
+            "last": 73,
+            "display": "Reproduce Run from the repository root. Python 3.10 or later checks the recorded tables against an independent schedule and compares the catalogue keys and placeholders across languages. It reads files only. The optional Node runs require Playwright and its Chromium binary. Both open the local file and check for page errors and external requests. The English replay checks all rows. Add `--print` to that command to print fresh observations without writing files. The language replay checks the first Tab, a remap while on the pier, firing while steering, a return visit, a full round, a click on t"
+          }
+        },
+        {
+          "id": "434b1d8616",
+          "item": {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          }
+        },
+        {
+          "id": "546a1fefa7",
+          "item": {
+            "source": "report",
+            "path": "studies/arcade-keys/README.md",
+            "first": 32,
+            "last": 47,
+            "display": "What did the click interrupt? Highlight Launch key on the pier. Click the water, move down and confirm. That should open Call keeper once. Select the middle reply in that conversation and repeat. The keeper should sign off. Change the blank-space setting to **Allow blur**, then **Go to first**, for two different failures. The yellow diamond marks the remembered row. The mint outline follows real focus. Tab or an ordinary button can recover. | Background policy | Intended third item | Wrong item | No activation | | --- | ---: | ---: | ---: | | Keep focus | 12 | 0 | 0 | | Allow blur | 0 | 0 | 12"
+          }
+        }
+      ],
+      "d2959fc3": [],
+      "b9acf1e0": [
+        {
+          "id": "c0193cd02e",
+          "item": {
+            "source": "report",
+            "path": "studies/postman/README.md",
+            "first": 96,
+            "last": 109,
+            "display": "Try a different camera For `project(q) = z R(q − c)` the requested motion stays vertical and 15 art pixels long at the midpoint. We used three zooms, three quarter-turn orientations, two pans and two source motions. A stationary view and a stationary source conceal separate bugs. | Midpoint treatment | Misplaced out of 36 | Maximum error, art px | | --- | ---: | ---: | | Project the saved event first, add the rise | 0 | 0 | | Freeze the initial projected position | 18 | 83.52 | | Follow the moving target | 18 | 35.78 | | Apply rise before zoom and rotation | 32 | 45 | | Fade at the origin | 36"
+          }
+        },
+        {
+          "id": "15362a1c6d",
+          "item": {
+            "source": "report",
+            "path": "studies/tile-swap/README.md",
+            "first": 30,
+            "last": 33,
+            "display": "Two false alarms At each zoom, a fixed screen sample at the fish’s starting center differed from its initial color on 13 of 17 clean frames. By the turn it covered the right tile. Even with the camera matched, six of eight return views differed from the outward pass because the fish blinks. At 2.5× the blink changes 12 pixels between ticks 7 and 9. Compare the scheduled animation frame or freeze it."
+          }
+        },
+        {
+          "id": "3776842109",
+          "item": {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          }
+        }
+      ],
+      "bef213fa": [],
+      "bbdeb94b": []
+    },
+    "ja-p": {
+      "dac0c4d7": [
+        {
+          "id": "14ff3331bf",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/animation.md",
+            "first": 27,
+            "last": 34,
+            "display": "Aim from the final socket Before limiting an extreme turn, hold the intended mark and sweep leg direction independently. Include a target straight below, one just behind and a crossing between keys. Keep the accepted action and hit rules fixed. Trace from the **displayed tip** along its final axis to the target surface. A ray parallel to the game’s aim can still land one shoulder width away. Where the bearing is undefined, try easing the chest toward travel while the prop swivels from its evaluated socket. Check the angle it needs and where the tip ends up during interpolation. At the swivel l"
+          }
+        },
+        {
+          "id": "ed72442dc6",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/locale.md",
+            "first": 104,
+            "last": 134,
+            "display": "Check space and time separately A control can fit its box while its last letter drops onto another line. A caption can fit one line and still leave too little time to read. A third failure appears when two individually reasonable messages compete for the same second. For a short label expected to stay on one line, inspect the actual rendered fragments after fallback fonts load. In a browser, select the **text** with a Range and pass its client rectangles to labelLines. For vertical text pass `true` as the second argument. In an engine, prefer the shaped line index if available. A glyph quad, o"
+          }
+        },
+        {
+          "id": "cae6bf5de8",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/animation.md",
+            "first": 45,
+            "last": 55,
+            "display": "Pass a handle between two characters Put a stripe on the handle. Ask what the receiving hand must do next. A carry may leave the entire middle clear. A switch may reserve a short region for the thumb. Include the solo approach and departure in each hand’s hold time. 1. At each pose mark every handle position where the palm center can sit, respecting arm reach, joint limits, palm width and the switch. Work in prop space. For a grip that must stay fixed, intersect those sets over the hand’s entire hold. Keep disconnected intervals separate. 2. While both hands are on the prop, allow at least the"
+          }
+        }
+      ],
+      "e097b109": [
+        {
+          "id": "01c7941a12",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/optics.md",
+            "first": 40,
+            "last": 53,
+            "display": "Line up the passes Put a small bright mark on a feature. Change only the viewport or render scale. With matching framing, compare the mark's projected center, its footprint and a crop around nearby detail. Disable film grain, vignette, temporal jitter and exposure adaptation one at a time. Inspect the final grade separately. An intermediate target can straddle its center on one axis and hit a texel center on the other. A quarter-turn of the display then changes sampling. A filter may also need pixels beyond the current crop. `padded(width, height, scale, border, level)` reserves a border in fi"
+          }
+        },
+        {
+          "id": "698e4105d5",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/pixels.md",
+            "first": 69,
+            "last": 76,
+            "display": "Why do the tiles shimmer? - **Different widths.** Show a 16-column test strip and measure every output column. At 2.5× a regular nearest-neighbour resize has to distribute 40 display pixels across 16 columns. Use integer zoom with gutters, or change the visible world dimensions. Check browser scaling, display density, the final canvas location and the recorder. - **A strip opens between tiles.** Project their common boundary once. Adjacent rectangles share that edge and own half-open intervals. Test a slow pan through negative coordinates and all four viewport corners. A tile behind the seam c"
+          }
+        },
+        {
+          "id": "36cf96ad29",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/selection.md",
+            "first": 79,
+            "last": 99,
+            "display": "Keep the point that was grabbed Pick up a small off-center detail. Keep the finger still. Lift and turn the item. The item's center may need to move. If you constrain only the center, the paper under the finger can slip. Repeating the hit test each frame can pick a different face. Keep the original local point until the gesture ends. The helper fits an upright prop to one perspective or parallel view. World Y points up. Use millimetres, yaw in radians from +X toward −Z and a base pose `{x,z,h,yaw}`. For other units, pass `{maxX,maxZ,maxH}` as the fifth argument. The defaults let the center mov"
+          }
+        }
+      ],
+      "d3133ef8": [],
+      "cea48598": [
+        {
+          "id": "aba0c0028e",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/keys.md",
+            "first": 22,
+            "last": 51,
+            "display": "Choose which keys to keep A quick first test is to keep a fixed budget at uniform intervals. Compare it to spending the same keys on intervals where interpolation misses a marker. For a shoulder and wrist, put the probe at the grip and another off-axis near the blade tip. For a wheel, use a point on the rim. A marker exactly on a rotation axis cannot see twist. The helper uses one time grid for a line of rigid links with constant parent-relative translations and local quaternion rotations in XYZW order. Positions, offsets and tolerances must use one length unit. This example uses metres. It pi"
+          }
+        }
+      ],
+      "e4abfc51": [
+        {
+          "id": "f691c219c9",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/environment.md",
+            "first": 27,
+            "last": 37,
+            "display": "A lake or a planar mirror For an implementation with a cropped capture and an oblique clip plane, see flat reflections. 1. Put a two-color post across the waterline. Freeze the eye. Flatten the waves, set the reflection weight to one and use an unlit pass with nearest sampling. Classify hardware **in the reflection only** by the sign of its distance to the plane. Use a third value for everything else. Verify a disabled mirror gives none of the two classes. 2. First match the mirror grid to the output. A reflected ray can hit submerged geometry before reaching the plane. Clip the wrong side in "
+          }
+        },
+        {
+          "id": "20429a51fb",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/diagnosis.md",
+            "first": 1,
+            "last": 55,
+            "display": "Find a test by symptom Return to the main workflow after choosing the most relevant test. Start where information is first lost. If a comparison needs code, see optional local tools. | Observation | First test | Next | | --- | --- | --- | | State is clear up close but becomes hard to read | Shrink the view while keeping one chosen object behind a branch. Check state and selection separately. | Berry Hill · Pixels | | Settings read fine but a dialog shows squares | Capture the two action labels, check shipped glyphs and swap the fallback. | Translated choices | | Rewatching or restarting change"
+          }
+        },
+        {
+          "id": "61b866fb8b",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/evidence.md",
+            "first": 102,
+            "last": 117,
+            "display": "Two matched pairs If a reflection, shadow or particle is near the noise floor, compare two pairs. Capture A and B with the same seed, camera, simulation time, exposure and dimensions. Change the seed and repeat the pair. Keep gameplay fixed when varying the render seed. Use the original opaque RGB8 display captures with the same encoding. Inspect overlays for motion before interpreting the comparison. Use a binary or grayscale mask in image coordinates. Omit it for the whole frame. For each pair the script computes B minus A. It has no access to the scene or camera settings. - `repeat` counts "
+          }
+        }
+      ],
+      "c83a8d92": [
+        {
+          "id": "bceb79a505",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/animation.md",
+            "first": 79,
+            "last": 84,
+            "display": "The actor arrives before the pose Request the same turn on the spot, on an accepted teleport and on a refused one. At the first draw between updates and again a few frames later, separate the actor heading, root offset, evaluated chest axis, displayed chest axis and the last writer of the aim target. A correct first frame can hide an old command that steers the next turn. On an accepted jump, settle the desired aim, place the actor, evaluate the landing pose, then reseed interpolation for the moved hierarchy. Keep unrelated animation state. Retest the remaining turn and the refused jump. In on"
+          }
+        },
+        {
+          "id": "f568e9068d",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/clarity.md",
+            "first": 5,
+            "last": 17,
+            "display": "Find the first loss | What changed in the recording? | Cheapest discriminating test | Try first | | --- | --- | --- | | The target left the safe area | Draw its actual tip, grip and extent in the final viewport, including letterboxing. | Change the camera fit, actor positions or overscan. | | The screen projection shrank to a point | Project the two ends. Inspect the object alone at delivery size. | Turn the pose to show more length, or use a broader secondary cue on the body. | | The projection exists but most of it is covered | Keep depth, skinning and all cutouts. Compare a solo mask with a"
+          }
+        },
+        {
+          "id": "e6d1e737af",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/diagnosis.md",
+            "first": 1,
+            "last": 55,
+            "display": "Find a test by symptom Return to the main workflow after choosing the most relevant test. Start where information is first lost. If a comparison needs code, see optional local tools. | Observation | First test | Next | | --- | --- | --- | | State is clear up close but becomes hard to read | Shrink the view while keeping one chosen object behind a branch. Check state and selection separately. | Berry Hill · Pixels | | Settings read fine but a dialog shows squares | Capture the two action labels, check shipped glyphs and swap the fallback. | Translated choices | | Rewatching or restarting change"
+          }
+        }
+      ],
+      "bbb4c4ff": [
+        {
+          "id": "cd888f0051",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/access.md",
+            "first": 72,
+            "last": 77,
+            "display": "Keep reading under the player's control Hold the viewport constant and change one of font scale, line height, letter spacing, word spacing or paragraph spacing. Then combine them. A card can keep the same bounding box while its middle row has zero height. For each visible line check that the text itself fits, the next sibling begins below it and every action remains reachable. Reflow to a scrolling layout before reducing text size. Allow a manual choice when automatic checks miss a local style or custom font. After reflow, directional or switch navigation can jump over the information between "
+          }
+        },
+        {
+          "id": "e6f878e90d",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/access.md",
+            "first": 30,
+            "last": 39,
+            "display": "When a single button is available Automatic scanning moves a highlight through available commands. The player activates the highlighted command. Keep native semantic buttons, manual navigation and a choice of pace. Some people already use a system scanner. Start the in-game scanner only on request and test that the two systems do not both select. Android Switch Access settings give examples of separate controls for first-item time, scan speed and repeated presses. 1. Draw the smallest complete set of actions. Exclude decorative items and unreachable controls. Provide an accessible explanation "
+          }
+        },
+        {
+          "id": "920bfe32ae",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/access.md",
+            "first": 18,
+            "last": 23,
+            "display": "See the whole row If the player must compare several objects at a glance, try the task before pointing at any of them. Use an independent shape, count or text cue for the local state. Preserve the rest of the art. Offer the same information without a precise hover. Include the selected, unavailable and partly covered cases. Open Berry Hill. Find all the ripe bushes in one pass. Change Color to Star. Select one, raise Leaf cover and reduce Image size. Can the player tell which one they chose **and** which are ripe? Try Read the row and the numbered buttons. If the positions become ambiguous, gi"
+          }
+        }
+      ],
+      "a18fb36d": [
+        {
+          "id": "c0cd19153e",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/space.md",
+            "first": 75,
+            "last": 87,
+            "display": "When a small shadow turns For a desk fan, a dial or a turret that only turns about a fixed pivot, first decide whether the silhouette change is visible at gameplay distance. Lock exposure, isolate one light, turn 90° and blink the captures. Check performance at the shipping camera. A fixed approximation can be enough. If a flat surface and fixed sources dominate, an alternative to a per-frame depth pass is a **local texture of missing light**. 1. Bake the unoccupied receiver once. Keep fixed parts such as the base in place. 2. For each sampled angle, trace with the rotating part and subtract i"
+          }
+        },
+        {
+          "id": "2830b39795",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/surface.md",
+            "first": 20,
+            "last": 30,
+            "display": "Channel test 1. Use an unlit pass for base color, apply a neutral diagnostic material, then restore each input independently. For core glTF 2.0, base color RGB and emissive RGB use sRGB textures. Base alpha is linear. Metallic-roughness G is roughness and B is metalness. R supplies occlusion **only** if that image/channel is referenced as occlusion. Use linear sampling for these data maps and normals. Check multipliers and extension semantics after import. 2. Probe a known mid-value. A stored sRGB value of 0.5 decodes to about 0.214 in linear light. Applying that decode to a roughness channel "
+          }
+        },
+        {
+          "id": "869a9d3a66",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/surface.md",
+            "first": 124,
+            "last": 132,
+            "display": "Does the reflection belong to the room? Use a mirror sphere, a rough floor and a small brushed metal part in the same shot. Record a neutral image, move the object toward a wall, then move the camera alone. Inspect the sign of travel, shape and contrast of a window. Lock exposure. Keep a seam, a pole, a bright light and a deep recess in the test. - **Highlights face the wrong way.** Put an asymmetric marker on each axis before converting a panorama. Check image row order, orientation, handedness, normal map convention and the sign of the view vector. Compare scene-linear values before applying"
+          }
+        }
+      ],
+      "c4f95633": [
+        {
+          "id": "c5c7666edd",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/carrier.md",
+            "first": 76,
+            "last": 108,
+            "display": "A moving prop in Godot First test a regular import. Check one fast turn twice at different bake rates. Watch a hard visibility cut a frame before and after its key. Compare vertex position and shading direction separately. If the native pipeline looks right on the target hardware, keep it. For a diagnostic copy or a single close subject, try morph_clip.gd. It plays the source samples on an isolated node hierarchy. There is no AnimationPlayer on this copy. Keep the scene alive and call `clock.seek(seconds)` from your own clock. Negative times hold the first sample. Times past a channel's last k"
+          }
+        },
+        {
+          "id": "342572afd4",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/access.md",
+            "first": 1,
+            "last": 17,
+            "display": "Let the player finish the whole trip Play Yuja House with one switch · Test record · Controls · Menus · Captions and sound Take an actual task, including how to find the game, change options, start, make a mistake, recover, save and return. Record **which step fails, for whom, under which conditions**. One required gesture on a later screen can defeat a good preset. | Signal from the player | Try a change | Break it deliberately | | --- | --- | --- | | “I know the move. I can't do those two things together.” | Make each action remappable. Offer one press for a chord, a toggle for a hold, an au"
+          }
+        },
+        {
+          "id": "a0d30f2c4e",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/diagnosis.md",
+            "first": 1,
+            "last": 55,
+            "display": "Find a test by symptom Return to the main workflow after choosing the most relevant test. Start where information is first lost. If a comparison needs code, see optional local tools. | Observation | First test | Next | | --- | --- | --- | | State is clear up close but becomes hard to read | Shrink the view while keeping one chosen object behind a branch. Check state and selection separately. | Berry Hill · Pixels | | Settings read fine but a dialog shows squares | Capture the two action labels, check shipped glyphs and swap the fallback. | Translated choices | | Rewatching or restarting change"
+          }
+        }
+      ],
+      "f83d1c61": [
+        {
+          "id": "2766e374e2",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/space.md",
+            "first": 31,
+            "last": 38,
+            "display": "Check attached detail If a printed word appears twice under side light, find out whether the second outline is geometry, an actual shadow, a stale texture or a history trail. Move the light in a stationary frame and inspect the depth and object IDs. Keep intentional relief. - For paint, compare a surface decal or baked mask at the target mip. Check projection spill and clipping on the far side. For thicker inserts, measure the distance to the explicit carrier. A broad bounding box can pass while the back of a letter is in air. - Use rear-cap sampling on flat extrusions. Pick limits in world un"
+          }
+        },
+        {
+          "id": "37739a3cee",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/space.md",
+            "first": 12,
+            "last": 20,
+            "display": "Measure rigid contact before changing light 1. Set the pose, choose the actual support plane and trace the intended load path. In world metres, use a unit normal **n** pointing up from the plane and its signed distance **d** from the origin along **n**. For each intended support, evaluate the minimum of **n**·**p** − **d** over transformed triangle vertices. A positive gap means hovering. Negative means penetration. For a rigid first touch, translate the **entire prop** by −gap × **n**. Recheck every other part. See the glTF and JavaScript recipe. 2. A tight box rebuilt from all transformed ve"
+          }
+        },
+        {
+          "id": "db8d772838",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/space.md",
+            "first": 39,
+            "last": 49,
+            "display": "Choose the shadow repair | Symptom | Diagnostic | Controlled change and cost | | --- | --- | --- | | Detached shadow | Isolate the caster and check front/back faces at a low sun angle | Sweep constant and slope/normal bias separately. Find the smallest setting without unacceptable acne at this resolution. Test near and far cascades. | | Stair steps or swimming | Freeze the light. Pan by subpixel offsets. Inspect shadow texel density and cascade centers | Tighten light bounds or stabilize cascade projections. Verify transition seams and worst-case draw cost. | | Contact and distant penumbra equ"
+          }
+        }
+      ],
+      "bb1d4a52": [
+        {
+          "id": "650eae55d0",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/space.md",
+            "first": 75,
+            "last": 87,
+            "display": "When a small shadow turns For a desk fan, a dial or a turret that only turns about a fixed pivot, first decide whether the silhouette change is visible at gameplay distance. Lock exposure, isolate one light, turn 90° and blink the captures. Check performance at the shipping camera. A fixed approximation can be enough. If a flat surface and fixed sources dominate, an alternative to a per-frame depth pass is a **local texture of missing light**. 1. Bake the unoccupied receiver once. Keep fixed parts such as the base in place. 2. For each sampled angle, trace with the rotating part and subtract i"
+          }
+        },
+        {
+          "id": "5d27d35953",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/carrier.md",
+            "first": 54,
+            "last": 75,
+            "display": "The outline matches but the highlight moves Record the same screen point, vertex ID and incident corner in two readers. First compare world positions, then the **direction** at that corner. If the base and each target are unit normals, a weighted sum can still have a very different direction after normalizing intermediate results. Test a pair of simultaneous changes, a reverse seek, the all-zero state and the actual rest pose. Watch the back of a folded surface and the moment it turns toward the light. If the file and CPU agree, check the vertex shader directly. On a diagnostic copy, run the s"
+          }
+        },
+        {
+          "id": "160ac7dcb8",
+          "item": {
+            "source": "guide",
+            "path": "skills/realism-lab/references/pixels.md",
+            "first": 69,
+            "last": 76,
+            "display": "Why do the tiles shimmer? - **Different widths.** Show a 16-column test strip and measure every output column. At 2.5× a regular nearest-neighbour resize has to distribute 40 display pixels across 16 columns. Use integer zoom with gutters, or change the visible world dimensions. Check browser scaling, display density, the final canvas location and the recorder. - **A strip opens between tiles.** Project their common boundary once. Adjacent rectangles share that edge and own half-open intervals. Test a slow pan through negative coordinates and all four viewport corners. A tile behind the seam c"
+          }
+        }
+      ]
+    },
+    "ja-q": {
+      "dac0c4d7": [
+        {
+          "id": "c2b9408391",
+          "item": {
+            "source": "report",
+            "path": "studies/dissent/README.md",
+            "first": 35,
+            "last": 52,
+            "display": "When a closer view reverses the result In 2D the cart moves at 100 pixels per second. In 3D it travels sideways at 2 metres per second, seen through a camera with a 400-pixel focal length. At 8 metres the two views agree. Each opening admits the tab when its projected center is inside. The loop keeps running while covered. Each cell counts **ambiguous starting frames on A, then on B**, out of 96 each. A start is ambiguous if the entire visible sequence matches any one start on the other cart. Here we include quiet glimpses too. The last three layouts expose the same total width. Spacing is mea"
+          }
+        },
+        {
+          "id": "d2c82a7ceb",
+          "item": {
+            "source": "report",
+            "path": "studies/adaptation/README.md",
+            "first": 9,
+            "last": 14,
+            "display": "The question came from the controls for zoom We went looking for instructions on moving an enlarged screen while using another application. The PS5 guide in French says the enlarged region stays fixed in play even with automatic adjustment enabled. Windows and Android in Spanish describe both centering on the pointer and panning at an edge. **Edge panning made us add the return trip.** How we chose the manuals · What we could verify, including two misses · Test design"
+          }
+        },
+        {
+          "id": "5ec500b189",
+          "item": {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          }
+        }
+      ],
+      "e097b109": [
+        {
+          "id": "d38e54b3eb",
+          "item": {
+            "source": "report",
+            "path": "studies/reed/cover/README.md",
+            "first": 25,
+            "last": 33,
+            "display": "How the measurements work 1. Mark disks on the 1,920 by 1,080 source. The eye is centered at (1500, 406) with radius 42. The crown is at (1396, 274) with radius 18. The bill tip is at (980, 460) with radius 10. 2. Project those disks using the actual image box, `object-fit: cover` and the browser's percentage position. Wait for the decoded image and fonts. Read the box before the position after a resize. A stale position in WebKit briefly paired the new width with the previous crop. 3. On the full page, intersect the image with the showcase. Flag a disk extending outside that rectangle. Check "
+          }
+        },
+        {
+          "id": "30fb7293d9",
+          "item": {
+            "source": "report",
+            "path": "studies/hud/README.md",
+            "first": 21,
+            "last": 31,
+            "display": "Bring a scene Open the single HTML file in the skill in a current browser. Choose **Open frames**. The same file runs on the site. Its language selector works offline. - Collect up to eight images at the **same size**. Keep the framing, camera settings and action consistent. Choose informative moments such as the start of a swing, its widest extension and a return through the same space. Use a clean capture without the UI when possible. Pixels already in an image stay there. - Put one disk over the important detail in each frame. Drag the circle, tap a new position or enter a center and radius"
+          }
+        },
+        {
+          "id": "6941d84e34",
+          "item": {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          }
+        }
+      ],
+      "d3133ef8": [],
+      "cea48598": [],
+      "e4abfc51": [
+        {
+          "id": "ad8857147e",
+          "item": {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          }
+        },
+        {
+          "id": "8e613853ba",
+          "item": {
+            "source": "report",
+            "path": "studies/horizon/studios/README.md",
+            "first": 11,
+            "last": 25,
+            "display": "What the outside search changed We chose three signals before searching the notebook. Find a detail an artist controls, a change in representation that could erase it, and a counterexample we can measure. A fixed stride through NDC Replay found leads on animation, production tools and interfaces. None of the 32 descriptions identified the one-way facial shadow comparison. The focused route did. Hanbyori's Korean example and the MEANTS shading note give enough detail to isolate a final comparison between a light parameter and a stored value. Our encodings and measurements are independent of the"
+          }
+        },
+        {
+          "id": "41179fba1c",
+          "item": {
+            "source": "report",
+            "path": "studies/cycles/README.md",
+            "first": 27,
+            "last": 37,
+            "display": "Grove **Check the empty spaces between the leaflets and their shadows.** 50 mm, f/6.3, 96 samples. The placements are generated with seed 642 under one low sun, cool fill and a forest environment. Scene program. - `raw` uses the selected glTF material paths as imported. These JPEG variants have separate PNG masks. - `opaque` restores alpha from those separate maps with a strict `> 0.5` cut. The name means opaque **inside** the mask. Fern, dandelion, grass and moss are affected. - `thin` mixes a translucent lobe into covered tissue at 0.43, scaled by 0.4 for moss. Empty card regions stay clear."
+          }
+        }
+      ],
+      "c83a8d92": [
+        {
+          "id": "a75b0df77f",
+          "item": {
+            "source": "report",
+            "path": "studies/linger/README.md",
+            "first": 36,
+            "last": 58,
+            "display": "A camera button changes the score In a second review a reader noticed that a live view swap replaced the frame timestamp. A replay advancing exact whole ticks skips this code. **We pressed the button twice, restoring the same bank, and shot at the same time.** | Draw intervals | Swaps at 995 and 1,995 ms | No swaps | Both controls after the time fix | | --- | --- | --- | --- | | 20 ms | tick 192 · 100 points | tick 194 · 96 | tick 194 · 96 | | 40 ms | tick 190 · 96 points | tick 194 · 96 | tick 194 · 96 | | 10, 34, 16 ms repeated | tick 192 · 100 points | tick 194 · 96 | tick 194 · 96 | | 40 m"
+          }
+        },
+        {
+          "id": "8e0942a4ff",
+          "item": {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          }
+        },
+        {
+          "id": "a27495785e",
+          "item": {
+            "source": "report",
+            "path": "studies/postman/README.md",
+            "first": 158,
+            "last": 182,
+            "display": "Unity 2D Use one prefab definition with a live instance per simultaneous label. Give the outer `HitRoot` its saved position and bind only the `Glyph` child’s local offset and opacity in the reusable clip. Inspect **every** position track in the Korean Animation window guide. Sampling a clip replaces its animated properties. On checkout reset text, child offset, alpha and playhead before showing the first frame. Animator.Play accepts a normalized start time. Use a fresh identity on each pool checkout. Parent scale and rotation affect local position. For a constant screen-pixel rise on a Screen "
+          }
+        }
+      ],
+      "bbb4c4ff": [
+        {
+          "id": "bc2fbdff96",
+          "item": {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          }
+        },
+        {
+          "id": "3c7f3bea21",
+          "item": {
+            "source": "report",
+            "path": "studies/arcade-keys/README.md",
+            "first": 32,
+            "last": 47,
+            "display": "What did the click interrupt? Highlight Launch key on the pier. Click the water, move down and confirm. That should open Call keeper once. Select the middle reply in that conversation and repeat. The keeper should sign off. Change the blank-space setting to **Allow blur**, then **Go to first**, for two different failures. The yellow diamond marks the remembered row. The mint outline follows real focus. Tab or an ordinary button can recover. | Background policy | Intended third item | Wrong item | No activation | | --- | ---: | ---: | ---: | | Keep focus | 12 | 0 | 0 | | Allow blur | 0 | 0 | 12"
+          }
+        },
+        {
+          "id": "ead6bda9d3",
+          "item": {
+            "source": "report",
+            "path": "studies/arcade-keys/README.md",
+            "first": 52,
+            "last": 73,
+            "display": "Reproduce Run from the repository root. Python 3.10 or later checks the recorded tables against an independent schedule and compares the catalogue keys and placeholders across languages. It reads files only. The optional Node runs require Playwright and its Chromium binary. Both open the local file and check for page errors and external requests. The English replay checks all rows. Add `--print` to that command to print fresh observations without writing files. The language replay checks the first Tab, a remap while on the pier, firing while steering, a return visit, a full round, a click on t"
+          }
+        }
+      ],
+      "a18fb36d": [],
+      "c4f95633": [
+        {
+          "id": "ce668f8334",
+          "item": {
+            "source": "report",
+            "path": "studies/cues/README.md",
+            "first": 85,
+            "last": 94,
+            "display": "When to retire a late sound Try the two contacts again. Let the first request reach the sound system anywhere from 0 through 64 ms. Send the second on time. For this test only, the first optional attack must **start before 50 ms**. That deadline is fixed at the first contact. We use the next batch without a deliberate wait. - Sending everything reversed the two attacks in 53 of 260 cases per route. Checking age at receipt stopped all reversals but left four exact ties. - On the 14 ms route, 60 of the 200 requests admitted by receipt time still started late. On the 38 ms route, 156 started late"
+          }
+        },
+        {
+          "id": "0f7eccbaec",
+          "item": {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          }
+        },
+        {
+          "id": "ed433c556f",
+          "item": {
+            "source": "report",
+            "path": "studies/docks/README.md",
+            "first": 73,
+            "last": 101,
+            "display": "Recreate the footage Install the **4.8 stable Web export templates**, run `npm ci` and install the Playwright Chromium browser with `npx playwright install chromium`. The commands assume `godot` and `ffmpeg` on the path. All capture projects and uncompressed images stay under . Allow several GB. We used `LAB_GPU=1` on Windows for hardware WebGL. The camera and comparison scripts are outside the shipped game. 1. **Player camera** · Record compares 666 simulation ticks against the headless run, including the cue list. The clip has 326 frames, HUD included, at 1920 × 1080 and 30 fps. 2. **Film ca"
+          }
+        }
+      ],
+      "f83d1c61": [],
+      "bb1d4a52": [
+        {
+          "id": "ea78f32916",
+          "item": {
+            "source": "report",
+            "path": "studies/README.md",
+            "first": 1,
+            "last": 209,
+            "display": "Study index Pick the closest failure to reproduce. The skill works on its own. The studies here document where the guidance came from and which assumptions might break it. | Question | Evidence | Try to disprove it | | --- | --- | --- | | What ended the hold? | One start, two heights · 152 input orders and 324 release times | Hold keypad 7 and tap the separate Home key. Watch the peak. | | Why does the stick turn one way? | Two camera drags · 512 pulses per rule | Repeat at the other edge. Keep the action button usable. | | Why does a wall shake? | A steady mark and two knocks · 7,776 short in"
+          }
+        }
+      ]
+    }
+  }
+}
