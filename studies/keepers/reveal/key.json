@@ -1,0 +1,629 @@
+{
+  "assertion_lines": [
+    103,
+    115,
+    127,
+    139,
+    141,
+    143,
+    155,
+    157,
+    159,
+    173,
+    190,
+    194,
+    207,
+    208,
+    224,
+    225,
+    239,
+    252,
+    253,
+    272,
+    273,
+    285
+  ],
+  "audit": "One scan counted line patterns. A second scanned adjacent tokens after removing comments and strings. Both counts agreed. Every source predicate and translated action was checked against the pinned text.",
+  "brief_template": "# Submission [SUBMISSION ID]\n\n[CUE]\n\nFor each card choose one result a tester should require immediately after the last action. Return one row with card ID, role, property and required value. Use only the supplied roles and vocabulary. If unsure, return the ID and pass.\n\n## Reading a case\n\nEach row starts fresh. Follow the actions from left to right. A return visit to a panel in the same row continues that case. Read the result just after the last action. No time intervals are specified.\n\nFor ordinary cases the pointer starts at (0, 0). The pause panel has Quit, Resume and Retry actions. The failed-attempt panel has Quit and Retry actions. These names are alphabetical. Button order is unspecified. The Select action and individual keys are given as separate inputs.\n\nUse these role names consistently across ordinary cases.\n\n- panel means the panel in that row, even after it is hidden.\n- first, second and last mean positions in its button list. Keep the position names distinct. The list length is unspecified.\n- any means at least one button has the property. False means no button does.\n- resume, retry and quit mean the named actions available to that panel.\n- pointer and input mean the pointer and the final input in the row.\n\nUse the vocabulary below with the named roles. For a count, use the number of occurrences since the start of the row. For a value, use an alternative named in the row. In the final group each row supplies its own role and property. Copy those two fields exactly.\n\n## Vocabulary\n\nUse `true` or `false` for a boolean. The role is the named object, action or input on the card.\n\n| Property | Meaning |\n| --- | --- |\n| open | Logically open |\n| visible | Shown on screen |\n| active | In its active state |\n| enabled | Available for use |\n| focused | Holds input focus |\n| selected | Currently chosen |\n| fired | Action occurred |\n| handled | Input was consumed |\n| count | Number observed, as a nonnegative integer |\n| value | One alternative explicitly listed on the card |\n\n## Response\n\nUse one tab-separated row per card. Omit headers and explanations. A pass has two fields, the card ID and pass. Work only from this packet and the cards supplied for the current group.\n",
+  "calibration": [
+    {
+      "approved": "true",
+      "card": "c294a39c",
+      "foil": "false",
+      "pilot_row": 1,
+      "property": "open",
+      "role": "parent menu"
+    },
+    {
+      "approved": "false",
+      "card": "bf29ebc4",
+      "foil": "true",
+      "pilot_row": 2,
+      "property": "open",
+      "role": "parent menu"
+    },
+    {
+      "approved": "true",
+      "card": "a6476a7e",
+      "foil": "false",
+      "pilot_row": 3,
+      "property": "fired",
+      "role": "item action"
+    },
+    {
+      "approved": "false",
+      "card": "e9bff284",
+      "foil": "true",
+      "pilot_row": 4,
+      "property": "fired",
+      "role": "underlying handler"
+    }
+  ],
+  "controls_note": "The repeated menu setup is written out so the four situations can be shuffled independently.",
+  "conventions": [
+    "Visibility assertions use the reported visible or hidden state. They provide no pixel or fade measurement. A separate claim about logical opening is unverified.",
+    "Button position is an ordinal in the list. The role any aggregates selection across the panel. All unselected maps to any selected false.",
+    "A callback flag records an occurrence. It supplies no count. Button identity and action names are separate. A positional equality needs evidence from the card.",
+    "Initial state changes and input steps form each action prefix. Consecutive checks of the same prefix are one opportunity. Separate method occurrences retain separate roles and positions.",
+    "Every proposed observation is compared only with the approved values explicitly recorded for that card. Do not add aliases or infer unobserved outcomes."
+  ],
+  "coverage": "The inventory includes every direct assertion. Each observation in a block is distinct. The named helpers and ordinary inputs could be resolved from this source. There were no unsupported or ambiguous checks.",
+  "cue_text": {
+    "developer": "Clicking a disabled item once closed the menu. One test checked whether a click also activated the underlying mouse handler.",
+    "repair": "A dropdown stayed open after it lost focus. One proposed keyboard test pressed Tab and watched whether the menu disappeared."
+  },
+  "files": {
+    "controls.tsv": "efa735cea50dc74548610fe844ed9a3a3c0fec8f22632661c72205a6934d8b2d",
+    "later.tsv": "2a6e95b925ccaaaef64e19c467ef1c02f217bac18ea872dd641a3eb9fb771418",
+    "main.tsv": "4094adf87b1bcef6c10f10eba35eea97a782aae9457f1ec47dad6e3bc0bdac76"
+  },
+  "frozen_pilot_sha256": "90e08fbe5102b808edd0ed798a7ce9e4452f1ae415fbadeeedc47a9b351762a2",
+  "frozen_plan_sha256": "0a23ea8bee1cceed1445f9923427005a23a6a33c393d99879073a33e950afba5",
+  "helpers": "Lines 289–297 show and hide the pause panel, find a button by its zero-based position and press and release Select.",
+  "index": "b632b4fa31e50ef3b55f9aed982ae85be753f58fdd0dd98ea023410cdc8941ed",
+  "method_lines": [
+    75,
+    81,
+    98,
+    110,
+    122,
+    134,
+    150,
+    166,
+    181,
+    201,
+    215,
+    232,
+    246,
+    260,
+    277
+  ],
+  "methods": [
+    {
+      "blocks": [],
+      "disposition": "No direct requirement after the setup or action",
+      "end": 78,
+      "start": 75
+    },
+    {
+      "blocks": [],
+      "disposition": "No direct requirement after the setup or action",
+      "end": 92,
+      "start": 81
+    },
+    {
+      "blocks": [
+        {
+          "action_lines": [
+            100,
+            102
+          ],
+          "assertions": [
+            {
+              "approved": "true",
+              "foil": "false",
+              "line": 103,
+              "property": "visible",
+              "role": "panel"
+            }
+          ],
+          "card": "d7f48d1e",
+          "group": "main"
+        }
+      ],
+      "end": 104,
+      "start": 98
+    },
+    {
+      "blocks": [
+        {
+          "action_lines": [
+            112,
+            114
+          ],
+          "assertions": [
+            {
+              "approved": "true",
+              "foil": "false",
+              "line": 115,
+              "property": "selected",
+              "role": "last"
+            }
+          ],
+          "card": "f1bbda42",
+          "group": "main"
+        }
+      ],
+      "end": 116,
+      "start": 110
+    },
+    {
+      "blocks": [
+        {
+          "action_lines": [
+            124,
+            126
+          ],
+          "assertions": [
+            {
+              "approved": "true",
+              "foil": "false",
+              "line": 127,
+              "property": "selected",
+              "role": "first"
+            }
+          ],
+          "card": "f5212e8b",
+          "group": "main"
+        }
+      ],
+      "end": 128,
+      "start": 122
+    },
+    {
+      "blocks": [
+        {
+          "action_lines": [
+            136,
+            138
+          ],
+          "assertions": [
+            {
+              "approved": "true",
+              "foil": "false",
+              "line": 139,
+              "property": "selected",
+              "role": "last"
+            }
+          ],
+          "card": "c08df14e",
+          "group": "main"
+        },
+        {
+          "action_lines": [
+            136,
+            138,
+            140
+          ],
+          "assertions": [
+            {
+              "approved": "true",
+              "foil": "false",
+              "line": 141,
+              "property": "selected",
+              "role": "first"
+            }
+          ],
+          "disposition": "Additional block between the first and last eligible actions",
+          "group": "intermediate"
+        },
+        {
+          "action_lines": [
+            136,
+            138,
+            140,
+            142
+          ],
+          "assertions": [
+            {
+              "approved": "true",
+              "foil": "false",
+              "line": 143,
+              "property": "selected",
+              "role": "last"
+            }
+          ],
+          "card": "b128dfbd",
+          "group": "later"
+        }
+      ],
+      "end": 144,
+      "start": 134
+    },
+    {
+      "blocks": [
+        {
+          "action_lines": [
+            152,
+            154
+          ],
+          "assertions": [
+            {
+              "approved": "true",
+              "foil": "false",
+              "line": 155,
+              "property": "selected",
+              "role": "first"
+            }
+          ],
+          "card": "df5842d2",
+          "group": "main"
+        },
+        {
+          "action_lines": [
+            152,
+            154,
+            156
+          ],
+          "assertions": [
+            {
+              "approved": "true",
+              "foil": "false",
+              "line": 157,
+              "property": "selected",
+              "role": "last"
+            }
+          ],
+          "disposition": "Additional block between the first and last eligible actions",
+          "group": "intermediate"
+        },
+        {
+          "action_lines": [
+            152,
+            154,
+            156,
+            158
+          ],
+          "assertions": [
+            {
+              "approved": "true",
+              "foil": "false",
+              "line": 159,
+              "property": "selected",
+              "role": "first"
+            }
+          ],
+          "card": "a88c4438",
+          "group": "later"
+        }
+      ],
+      "end": 160,
+      "start": 150
+    },
+    {
+      "blocks": [
+        {
+          "action_lines": [
+            168,
+            170,
+            171
+          ],
+          "assertions": [
+            {
+              "approved": "false",
+              "foil": "true",
+              "line": 173,
+              "property": "selected",
+              "role": "any"
+            }
+          ],
+          "card": "ea8aaf45",
+          "group": "main"
+        }
+      ],
+      "end": 174,
+      "start": 166
+    },
+    {
+      "blocks": [
+        {
+          "action_lines": [
+            183,
+            185,
+            187,
+            188
+          ],
+          "assertions": [
+            {
+              "approved": "false",
+              "foil": "true",
+              "line": 190,
+              "property": "selected",
+              "role": "first"
+            }
+          ],
+          "card": "ea09535e",
+          "group": "main"
+        },
+        {
+          "action_lines": [
+            183,
+            185,
+            187,
+            188,
+            192
+          ],
+          "assertions": [
+            {
+              "approved": "true",
+              "foil": "false",
+              "line": 194,
+              "property": "selected",
+              "role": "first"
+            }
+          ],
+          "card": "e433ba61",
+          "group": "later"
+        }
+      ],
+      "end": 195,
+      "start": 181
+    },
+    {
+      "blocks": [
+        {
+          "action_lines": [
+            203,
+            205,
+            206
+          ],
+          "assertions": [
+            {
+              "approved": "false",
+              "foil": "true",
+              "line": 207,
+              "property": "selected",
+              "role": "first"
+            },
+            {
+              "approved": "true",
+              "foil": "false",
+              "line": 208,
+              "property": "selected",
+              "role": "second"
+            }
+          ],
+          "card": "fa925cb4",
+          "group": "main"
+        }
+      ],
+      "end": 209,
+      "start": 201
+    },
+    {
+      "blocks": [
+        {
+          "action_lines": [
+            219,
+            222,
+            223
+          ],
+          "assertions": [
+            {
+              "approved": "false",
+              "foil": "true",
+              "line": 224,
+              "property": "selected",
+              "role": "second"
+            },
+            {
+              "approved": "true",
+              "foil": "false",
+              "line": 225,
+              "property": "selected",
+              "role": "first"
+            }
+          ],
+          "card": "fd5c34f3",
+          "group": "main"
+        }
+      ],
+      "end": 226,
+      "start": 215
+    },
+    {
+      "blocks": [
+        {
+          "action_lines": [
+            234,
+            236,
+            237,
+            238
+          ],
+          "assertions": [
+            {
+              "approved": "true",
+              "foil": "false",
+              "line": 239,
+              "property": "selected",
+              "role": "first"
+            }
+          ],
+          "card": "fa8793ae",
+          "group": "main"
+        }
+      ],
+      "end": 240,
+      "start": 232
+    },
+    {
+      "blocks": [
+        {
+          "action_lines": [
+            248,
+            250
+          ],
+          "assertions": [
+            {
+              "approved": "true",
+              "foil": "false",
+              "line": 252,
+              "property": "fired",
+              "role": "retry"
+            },
+            {
+              "approved": "false",
+              "foil": "true",
+              "line": 253,
+              "property": "visible",
+              "role": "panel"
+            }
+          ],
+          "card": "ec445e71",
+          "group": "main"
+        }
+      ],
+      "end": 254,
+      "start": 246
+    },
+    {
+      "blocks": [
+        {
+          "action_lines": [
+            262,
+            266,
+            267,
+            270
+          ],
+          "assertions": [
+            {
+              "approved": "true",
+              "foil": "false",
+              "line": 272,
+              "property": "fired",
+              "role": "retry"
+            },
+            {
+              "approved": "false",
+              "foil": "true",
+              "line": 273,
+              "property": "visible",
+              "role": "panel"
+            }
+          ],
+          "card": "d0653890",
+          "group": "main"
+        }
+      ],
+      "end": 274,
+      "start": 260
+    },
+    {
+      "blocks": [
+        {
+          "action_lines": [
+            279,
+            280,
+            282,
+            283
+          ],
+          "assertions": [
+            {
+              "approved": "false",
+              "foil": "true",
+              "line": 285,
+              "property": "selected",
+              "role": "any"
+            }
+          ],
+          "card": "caa6e383",
+          "group": "main"
+        }
+      ],
+      "end": 287,
+      "start": 277
+    }
+  ],
+  "other_assertion_lines": [],
+  "readers": [
+    {
+      "arm": "repair",
+      "id": "ba60ee59",
+      "pair": 1,
+      "sha256": "655a8ddd0f6ddf2b9bb0c5754db77f1cad701aaafb9ba275f90bc19aa6b9e576"
+    },
+    {
+      "arm": "developer",
+      "id": "e1fe4642",
+      "pair": 1,
+      "sha256": "99db2c55fab6837c9d7ab76c52a3773e5fe9d22283751d01e4a9ce3e52c047ca"
+    },
+    {
+      "arm": "repair",
+      "id": "d9d1c913",
+      "pair": 2,
+      "sha256": "de2429cffb59097b7cebc592f1505549519881a2fd8ba92da232314c49568184"
+    },
+    {
+      "arm": "developer",
+      "id": "bfb1647c",
+      "pair": 2,
+      "sha256": "851e20316a7f4712feb297dc31ecc2c87e80ff42235767458cd51bb1d83523e5"
+    }
+  ],
+  "setup": "Lines 39–65 set up the panels, callbacks and pointer. Lines 67–71 vary the background. No clock values are supplied for the actions.",
+  "sha256": "4cd9d0418ba0f7b086f5e3f3f1026b6c0b257bfb5049d79a4cd8edc1f0321061",
+  "source": "https://raw.githubusercontent.com/ppy/osu/fbbb469a0f91864804a1bd2b1f39a03b020a8add/osu.Game.Tests/Visual/Gameplay/TestSceneGameplayMenuOverlay.cs",
+  "step_lines": [
+    70,
+    102,
+    114,
+    126,
+    136,
+    138,
+    140,
+    142,
+    152,
+    154,
+    156,
+    158,
+    168,
+    170,
+    171,
+    185,
+    187,
+    192,
+    205,
+    206,
+    217,
+    222,
+    223,
+    236,
+    237,
+    238,
+    250,
+    264,
+    270,
+    280,
+    289,
+    290
+  ],
+  "test_attributes": [
+    74,
+    80,
+    97,
+    109,
+    121,
+    133,
+    149,
+    165,
+    180,
+    200,
+    214,
+    231,
+    245,
+    259,
+    276
+  ],
+  "wait_lines": []
+}

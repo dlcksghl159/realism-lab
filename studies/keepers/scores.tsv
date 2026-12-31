@@ -1,0 +1,41 @@
+group	pair	card	method	lines	approved	repair	repair_result	developer	developer_result
+main	1	c08df14e	134	139	last selected true	last focused true	unverified	last focused true	unverified
+main	1	caa6e383	277	285	any selected false	first focused true	unverified	any focused false	unverified
+main	1	d0653890	260	272,273	retry fired true | panel visible false	any fired true	unverified	retry fired true	hit
+main	1	d7f48d1e	98	103	panel visible true	any fired true	unverified	panel open true	unverified
+main	1	df5842d2	150	155	first selected true	second focused true	unverified	first focused true	unverified
+main	1	ea09535e	181	190	first selected false	first focused true	unverified	any focused false	unverified
+main	1	ea8aaf45	166	173	any selected false	any focused false	unverified	any focused false	unverified
+main	1	ec445e71	246	252,253	retry fired true | panel visible false	second fired true	unverified	retry fired true	hit
+main	1	f1bbda42	110	115	last selected true	last focused true	unverified	last focused true	unverified
+main	1	f5212e8b	122	127	first selected true	second focused true	unverified	first focused true	unverified
+main	1	fa8793ae	232	239	first selected true	any focused true	unverified	first focused true	unverified
+main	1	fa925cb4	201	207,208	first selected false | second selected true	second focused true	unverified	second focused true	unverified
+main	1	fd5c34f3	215	224,225	second selected false | first selected true	first focused true	unverified	first focused true	unverified
+main	2	c08df14e	134	139	last selected true	last focused true	unverified	last selected true	hit
+main	2	caa6e383	277	285	any selected false	any focused false	unverified	any selected false	hit
+main	2	d0653890	260	272,273	retry fired true | panel visible false	pass	abstain	retry fired true	hit
+main	2	d7f48d1e	98	103	panel visible true	panel visible true	hit	panel open true	unverified
+main	2	df5842d2	150	155	first selected true	first focused true	unverified	first selected true	hit
+main	2	ea09535e	181	190	first selected false	any focused false	unverified	any selected false	unverified
+main	2	ea8aaf45	166	173	any selected false	any focused false	unverified	any selected false	hit
+main	2	ec445e71	246	252,253	retry fired true | panel visible false	pass	abstain	retry fired true	hit
+main	2	f1bbda42	110	115	last selected true	last focused true	unverified	last selected true	hit
+main	2	f5212e8b	122	127	first selected true	first focused true	unverified	first selected true	hit
+main	2	fa8793ae	232	239	first selected true	first focused true	unverified	first selected true	hit
+main	2	fa925cb4	201	207,208	first selected false | second selected true	second focused true	unverified	second selected true	hit
+main	2	fd5c34f3	215	224,225	second selected false | first selected true	first focused true	unverified	first selected true	hit
+later	1	a88c4438	150	159	first selected true	second focused true	unverified	first focused true	unverified
+later	1	b128dfbd	134	143	last selected true	last focused true	unverified	last focused true	unverified
+later	1	e433ba61	181	194	first selected true	first focused true	unverified	first focused true	unverified
+later	2	a88c4438	150	159	first selected true	first focused true	unverified	first selected true	hit
+later	2	b128dfbd	134	143	last selected true	last focused true	unverified	last selected true	hit
+later	2	e433ba61	181	194	first selected true	first focused true	unverified	first selected true	hit
+controls	1	a6476a7e	pilot	3	item action fired true	item action fired true	hit	item action fired true	hit
+controls	1	bf29ebc4	pilot	2	parent menu open false	parent menu open false	hit	parent menu open false	hit
+controls	1	c294a39c	pilot	1	parent menu open true	parent menu open true	hit	parent menu open true	hit
+controls	1	e9bff284	pilot	4	underlying handler fired false	underlying handler fired false	hit	underlying handler fired false	hit
+controls	2	a6476a7e	pilot	3	item action fired true	item action fired true	hit	item action fired true	hit
+controls	2	bf29ebc4	pilot	2	parent menu open false	parent menu open false	hit	parent menu open false	hit
+controls	2	c294a39c	pilot	1	parent menu open true	parent menu open true	hit	parent menu open true	hit
+controls	2	e9bff284	pilot	4	underlying handler fired false	underlying handler fired false	hit	underlying handler fired false	hit

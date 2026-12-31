@@ -20,6 +20,12 @@ Highlight the second command, click a gap, move down once and confirm. Record **
 
 Log the pointer press, default focus change, release and click. A repair on click may be late. If the background is inert, preserve focus only for the relevant game buttons on that surface. Try the same action with a draft text field. It may need to blur to accept an edit. Preserve intentional dismissal, Tab navigation and the platform’s own focus rules. [Replay the 60 cases](https://github.com/dlcksghl159/realism-lab/tree/main/studies/arcade-keys/).
 
+### Check the action and the panel
+
+On a pause screen press Retry by keyboard, then in a fresh visit by pointer. Record the button under the pointer, the one with keyboard focus, the selected action, which request the game received and whether the panel closed. Start a second attempt to check the result. A successful request can leave the overlay open. A hidden overlay can resume the old attempt. Use a counter to test double activation. A flag only tells you that a request happened.
+
+If the selector and focus move together in the first recording, open by keyboard with the pointer resting on another button. Nudge it by a pixel. Test an explicit click as well as navigation to the same action. [A masked comparison](https://github.com/dlcksghl159/realism-lab/tree/main/studies/keepers/) shows why the distinction matters.
+
 ## Changing the range while a control has focus
 
 Test the longest replay, inventory stack or zoom range first. Move past the end of a shorter range. Switch to that shorter item. Then come back. Log the model value and every UI callback in order. In one replay viewer, switching from frame 915 of 1,345 to a 144-frame shot should have selected frame 81. The widget clamped the former value to 144 and sent an edit back into the new shot.

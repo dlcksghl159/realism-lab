@@ -226,6 +226,12 @@ Before looking at the next patch, name the control, trigger and result. For a me
 
 Have a second reader match later reports with your proposed tests hidden. Keep borderline matches in their own list. In [a review of 20 repairs](https://github.com/dlcksghl159/realism-lab/tree/main/studies/patch-notes/again/), a second patch added zero confirmed follow-ups. Counting an unintended action as the same fault as a menu staying open would add one. With no confirmed match, the quality of the proposed tests is still unknown. Look for a failing and a passing example where the intended outcome is recorded.
 
+### What would pass for the wrong reason?
+
+Take the check you can afford. Write down one plausible mistake it must expose and one intended variant it must accept. Hide the expected results before trying the check. Separate contradictions from ideas nobody verified. Recalculate your choice giving unresolved cases to the alternative. If that changes your decision, collect the missing observations first.
+
+In [two pairs of menu reviews](https://github.com/dlcksghl159/realism-lab/tree/main/studies/keepers/), a short developer example led to more exact matches with a game's tests. The advantage did not survive this treatment of unresolved cases. Three readers kept asking about focus where the test checked selection. A close match in vocabulary can still describe two [different menu states](menus.md#check-the-action-and-the-panel).
+
 ## When the last slot is tied
 
 A team has time for three checks. One list favors what needed repairs in earlier builds. A second list favors features that just changed. Before opening the next build, write the **actual action** for each check and name what would count as a hit. Reserve any routine checks, agree on the budget and retain candidates with no evidence. Mark time and risk separately if checks cost very different amounts.
