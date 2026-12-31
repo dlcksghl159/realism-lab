@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Mulberry · A paper lantern in five shots.">
+<title>Mulberry · Realism Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23dc603d' d='M32 9Q50-3 54 18Q70 33 54 43Q51 65 32 54Q14 66 10 44Q-6 31 10 18Q15-4 32 9'/%3E%3Cpath fill='%23ffc47e' d='M43 20Q51 30 39 41T18 40Q9 19 32 17Q48 26 32 36Q41 21 24 26Q14 41 35 43Q51 33 43 20'/%3E%3C/svg%3E">
+<!-- credits -->
+<style>/* desk */</style>
+</head>
+<body>
+<!-- symbols -->
+<div class="book">
+<header>
+  <h1><svg class="bloom" aria-hidden="true"><use href="#flower"/></svg><span data-t="title">Mulberry</span></h1>
+  <nav data-label="workspaces"><!-- spaces --></nav>
+  <div class="pageTools">
+    <button class="square" id="share" data-tip="share">{{share}}</button>
+    <label class="language">{{lang}}<select data-label="language" id="language"><!-- languages --></select>{{down}}</label>
+  </div>
+</header>
+<div class="copier"><p role="status" id="copied"></p><input id="link" type="text" readonly hidden data-label="share" spellcheck="false"></div>
+<main>
+<div class="edit">
+  <section class="stage" id="stage" data-label="studio">
+    <div class="matte" id="matte">
+      <div id="pane">
+        <canvas id="glass" width="960" height="540" aria-hidden="true"></canvas>
+        <canvas id="sheet" width="960" height="540" hidden aria-hidden="true"></canvas>
+        <video id="film" playsinline disablepictureinpicture preload="none" aria-hidden="true" hidden></video>
+        <img id="still" alt="" hidden>
+        <svg aria-hidden="true" id="beam" viewBox="0 0 960 540" style="display:none">
+          <path class="ray"/><path class="measure"/><path class="now"/><path class="low"/><path class="ray"/>
+          <circle class="handle" r="5.5"/><circle class="handle" r="4.5"/>
+        </svg>
+        <button id="touch" aria-describedby="scene"></button>
+        <div id="splitter" hidden>
+          <i id="rule" aria-hidden="true"><span>{{open}}</span></i>
+          <input id="split" type="range" min="0" max="100" step="1" value="54" data-label="divider">
+        </div>
+        <div class="letters" id="letters" aria-hidden="true">
+          <span id="source"></span><span id="match" hidden></span>
+        </div>
+      </div>
+    </div>
+    <div class="transport">
+      <button id="play" class="square">{{play}}</button>
+      <div class="step">
+        <button id="back" class="square" data-tip="previous">{{back}}</button>
+        <button id="next" class="square" data-tip="next">{{next}}</button>
+      </div>
+      <div class="track">
+        <div class="rail" aria-hidden="true">
+          <svg viewBox="0 0 479 48" preserveAspectRatio="none" id="chart">
+            <path id="cuts"/>
+            <path id="line"/>
+            <path id="passed"/>
+          </svg>
+          <i id="pin"><b></b></i>
+        </div>
+        <input id="time" type="range" min="0" max="479" step="1" value="74" data-label="timeline">
+      </div>
+      <div class="clock"><b id="counter"></b><span id="stamp"></span></div>
+      <button class="square" id="mute" hidden>{{volume}}</button>
+      <button class="square" id="wide" hidden>{{wide}}</button>
+    </div>
+    <div class="notices">
+      <p id="engine" role="status"></p>
+      <p id="feedback" role="status"></p>
+    </div>
+    <p id="scene" class="sr"></p>
+  </section>
+
+  <div class="actions" id="actions">
+    <button id="watch" class="lead">{{play}} <span></span></button>
+    <a id="watchLink" class="lead" target="_blank" rel="noreferrer" hidden>{{out}} <span data-t="movie"></span></a>
+    <button id="compare" class="alt">{{wipe}} <span></span></button>
+  </div>
+  <section class="reel" id="reel" data-label="reel"><!-- reel --></section>
+
+  <section id="bench" class="bench" hidden data-label="profile">
+    <div id="screenRig" hidden>
+      <div class="pair preset" data-label="settings" role="group">
+        <button data-rig="base" data-t="base"></button>
+        <button data-rig="steep" data-t="steep"></button>
+        <button data-rig="away" data-t="away"></button>
+      </div>
+      <!-- range tilt -->
+      <!-- range shift -->
+      <!-- range bow -->
+      <div class="pair toggles">
+        <button id="cloth">{{scrim}}<span data-t="cloth"></span></button>
+        <button id="backlight">{{lamp}}<span data-t="light"></span></button>
+      </div>
+    </div>
+    <div class="values" id="screenStats" hidden>
+      <dl>
+        <div><dt data-t="gap"></dt><dd id="gap"></dd></div>
+        <div><dt class="present" data-t="clear"></dt><dd id="clear"></dd></div>
+        <div><dt class="worst" data-t="worst"></dt><dd id="worst"></dd></div>
+      </dl>
+      <p id="margin"></p>
+    </div>
+    <div id="stock">
+      <div class="pair" role="group" data-label="stock"><!-- forms --></div>
+      <div class="pair cuts" role="group" data-label="creasetype"><!-- methods --></div>
+    </div>
+    <!-- range fold -->
+    <div id="paint">
+      <!-- range turn -->
+      <!-- range lamp -->
+    </div>
+    <div class="values" id="paperStats">
+      <svg aria-hidden="true" id="pleat" viewBox="0 0 145 128">
+        <path class="baseline"/><path class="ink"/><circle r="5"/><circle r="5"/><circle r="5"/>
+      </svg>
+      <dl>
+        <div><dt data-t="half"></dt><dd id="difference"></dd></div>
+        <div><dt data-t="area"></dt><dd id="area"></dd></div>
+        <div><dt data-t="waist"></dt><dd id="waist"></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="caption" id="caption" data-label="guide">
+    <div id="shotsInfo">
+      <p id="advice"></p>
+      <p id="reading"></p>
+      <button id="load" hidden>{{next}} <span id="loadText"></span></button>
+    </div>
+    <div id="hands" hidden>
+      <div class="handRow">
+        <div class="pair grip" id="grip"><!-- handles --></div>
+        <div class="pair seats">
+          <button data-seat="side" data-t="side" hidden></button>
+          <button data-seat="front" data-t="front"></button>
+          <button data-seat="raised" data-t="raised"></button>
+        </div>
+        <div class="zoom" id="zoomTools">
+          <button class="square" id="minus" data-tip="smaller">{{minus}}</button>
+          <span id="zoom"></span>
+          <button class="square" id="plus" data-tip="larger">{{plus}}</button>
+        </div>
+        <button class="square" id="reset" data-tip="reset">{{reset}}</button>
+      </div>
+      <p id="moveHint"></p>
+    </div>
+    <dl class="facts">
+      <div><dt data-t="height"></dt><dd id="height"></dd></div>
+      <div id="factB"><dt id="secondMetric"></dt><dd id="secondValue"></dd></div>
+      <div id="factC"><dt id="thirdMetric"></dt><dd id="thirdValue"></dd></div>
+    </dl>
+  </section>
+</div>
+<details id="notes">
+  <summary>{{down}}<span id="heading"></span></summary>
+  <div class="pages">
+    <div>
+      <h2 id="studyTitle"></h2>
+      <p id="lesson"></p>
+      <dl class="exact" id="exact">
+        <div><dt data-t="fold"></dt><dd id="fineFold"></dd></div>
+        <div><dt data-t="turn"></dt><dd id="fineTurn"></dd></div>
+        <div><dt data-t="height"></dt><dd id="fineHeight"></dd></div>
+      </dl>
+      <p id="limit"></p>
+    </div>
+    <div>
+      <h2 data-t="act"></h2>
+      <p id="steps"></p>
+      <p id="keyText"></p>
+      <button id="restart" class="alt">{{reset}}<span data-t="home"></span></button>
+    </div>
+    <div>
+      <h2 data-t="filmTitle"></h2>
+      <p data-t="credit"></p>
+      <p data-t="timing"></p>
+      <div class="links">
+        <a id="mp4" target="_blank" rel="noreferrer">MP4 {{out}}</a>
+        <a id="webm" target="_blank" rel="noreferrer">WebM {{out}}</a>
+      </div>
+    </div>
+  </div>
+</details>
+<p role="status" id="announce" class="sr"></p>
+</main>
+<footer>
+  <a target="_blank" rel="noreferrer" lang="en" href="https://github.com/dlcksghl159/realism-lab">Realism Lab</a>
+  <div class="links">
+    <a target="_blank" rel="noreferrer" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/shade/"><span data-t="study"></span>{{out}}</a>
+    <a target="_blank" rel="noreferrer" href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/shade/studio/"><span data-t="studioNotes"></span>{{out}}</a>
+  </div>
+</footer>
+</div>
+<script>/* show */</script>
+</body>
+</html>

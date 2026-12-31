@@ -12,6 +12,8 @@
     "test:encounter": "node studies/swell/encounter.mjs",
     "build:footing": "node web/thimble/stage/build.mjs",
     "test:footing": "node web/thimble/stage/build.mjs --check && node web/thimble/stage/check.mjs --file",
+    "build:shade": "node web/shade/desk/build.mjs",
+    "test:shade": "node web/shade/desk/build.mjs --check && node studies/shade/studio/receipt.mjs && node tests/shade.mjs --file",
     "build:spool": "node web/spool/desk/build.mjs",
     "test:spool": "node web/spool/desk/build.mjs --check && node studies/spool/grip/check.mjs && node studies/spool/pin/check.mjs && node studies/spool/lag/run.mjs && node tests/spool.mjs --file",
     "build:chime": "node web/chime/desk/build.mjs",

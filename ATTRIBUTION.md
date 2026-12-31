@@ -53,7 +53,7 @@ The shortlists, comparisons and proposed experiments in [Origins](studies/origin
 
 ## Mulberry
 
-The original [lantern sections](web/shade/), [test conditions, sampling results and observations](studies/shade/) are by Realism Lab contributors. Code is MIT licensed. Original descriptions, designs and data are CC BY 4.0. The [maker and stage accounts](studies/origins/) remain with their authors.
+The original [lantern sections](web/shade/), [test conditions, sampling results and observations](studies/shade/) are by Realism Lab contributors. Code is MIT licensed. Original descriptions, designs and data are CC BY 4.0. The [film, camellia print, five reference images and synthesized sound effects](studies/shade/studio/) are original work by Realism Lab, CC BY 4.0. The [interactive room](web/shade/desk/) uses Three.js under MIT, Instrument Sans and Fraunces under the SIL Open Font License. The [offline player](skills/realism-lab/scripts/shade.html) contains those notices. The [maker and stage accounts](studies/origins/) remain with their authors.
 
 ## Cabinet, cab and dialogue
 

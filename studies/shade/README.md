@@ -1,10 +1,16 @@
 # Mulberry
 
+[Watch the film](https://dlcksghl159.github.io/realism-lab/shade/) · [Fold the taper](https://dlcksghl159.github.io/realism-lab/shade/#en/paper/306/taper/chord/60/-14/80/24/18/100/move) · [Tilt the lamp](https://dlcksghl159.github.io/realism-lab/shade/#en/scrim) · [Player controls](../../web/shade/desk/)
+
 [The question](../origins/) · [Plan](plan.md) · [First result](first.md) · [What broke on the second stage](reserved.md)
 
 **The same photograph can hide two problems.** A lantern is supposed to open behind a lit cloth. Its folds should keep their painted detail. The player should see the reveal only when the rear cue starts. We borrowed one constraint from [paper lantern makers](../origins/makers.md) and another from [theatrical lighting](../origins/screen.md).
 
 Start with the paper in full light. Then stop it and test for light escaping behind the scrim before the cue. Keep a stationary and an empty comparison. Changing the screen light alone cannot repair a stretching picture. Preserving the length of the painted paper cannot put the lamp in the right place.
+
+[![A glowing flower on a paper lantern by the window. Play Mulberry.](../../docs/media/shade/garden.jpg)](https://dlcksghl159.github.io/realism-lab/shade/)
+
+[The film](studio/) follows a circular shade with a camellia print over twenty seconds. [Compare the fourth cut](https://dlcksghl159.github.io/realism-lab/shade/#en/shots/306/wipe/54) against the live scene. The taper and the stage screen are separate tests.
 
 ## A fold on a taper
 

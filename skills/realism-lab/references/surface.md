@@ -100,6 +100,8 @@ console.log(p.r, p.y, p.room)
 
 Two equal straight links meet on the perpendicular bisector in that section. The inward solution changes crease height on a taper. Reject a crossed support or an impossible length. Check the circumference separately. In the [paper example](https://github.com/dlcksghl159/realism-lab/tree/main/studies/shade/) a profile kept both lengths but a crease lost over 11% of its circumference. Use the approximation only where the missing wrinkles are acceptable. Include self-cover, silhouettes and [spill from the front light](space.md#when-a-screen-reveals-a-subject-too-soon) in the moving test.
 
+[Try the taper](../scripts/shade.html#en/paper/306/taper/chord/60/-14/80/24/18/100/move). Swap the crease methods. Mark the shortest half, then the smallest circumference. For a texture check, [hold frame 306](../scripts/shade.html#en/shots/306/wipe/54) and compare the red bud on both sides of the divider. The live and film views share the print, camera plan and fold timing. Lighting, fine relief and focus differ. Track the bud against a rib in the live view through frame 312 while the shade turns at a fixed fold.
+
 ## A second cut in a moving piece
 
 Paint a rail across its future break. Save its intact material coordinates. Break it, let one part turn, then cut **that** part again. Newly created points need a position in the original stock. Track the chain of transforms or carry material coordinates through the split. Compare both cut faces against the same section of the master. Merely comparing them to each other can accept a shared mistake.

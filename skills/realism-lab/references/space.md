@@ -105,7 +105,7 @@ const shot = spill(93, 345, 68, 10) // gap, drop, angle from horizontal, vertica
 console.log(shot.clearance, shot.angleAtLimit, shot.gapAtLimit)
 ```
 
-Use the minimum gap over the whole motion. A 10 mm vertical guard can disappear under a much smaller change in depth. Include screen bow, extended lights and any luminous trim. In [Mulberry](https://github.com/dlcksghl159/realism-lab/tree/main/studies/shade/), the first 8,064 samples missed a patch at the bottom rim. Recheck the limiting ray. If a change of lamp angle costs too much light, try moving the set or using a backing. Check the image from the audience seat.
+Use the minimum gap over the whole motion. A 10 mm vertical guard can disappear under a much smaller change in depth. Include screen bow, extended lights and any luminous trim. In [Mulberry](https://github.com/dlcksghl159/realism-lab/tree/main/studies/shade/), the first 8,064 samples missed a patch at the bottom rim. Recheck the limiting ray. [Move the beam](../scripts/shade.html#en/scrim), then bow the cloth without touching the lamp. Check the whole turn after a change. If a change of lamp angle costs too much light, try moving the set or using a backing. Check the image from the audience seat.
 
 ## Move a reflection through a room
 

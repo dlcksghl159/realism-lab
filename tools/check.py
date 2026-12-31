@@ -31,6 +31,7 @@ CHECKS = (
     "studies/rowan/check.py",
     "studies/origins/check.py",
     "studies/shade/check.py",
+    "studies/shade/studio/check.py",
     "studies/arcade-keys/check.py",
     "studies/pivots/check.py",
     "studies/line-audio/check.py",

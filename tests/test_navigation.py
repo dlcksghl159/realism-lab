@@ -51,6 +51,12 @@ class Guide(unittest.TestCase):
                     if anchor and file == "scripts/rowan.html":
                         # URL states exercised in both built copies by tests/rowan.mjs.
                         self.assertIn(anchor, {"en/small", "en/gray", "zh-Hant/fixed"})
+                    elif anchor and file == "scripts/shade.html":
+                        # Playable states, parsed by web/shade/desk/model.mjs.
+                        self.assertIn(anchor, {
+                            "en/scrim", "en/shots/306/wipe/54",
+                            "en/paper/306/taper/chord/60/-14/80/24/18/100/move",
+                        })
                     elif anchor and file == "scripts/guide.html":
                         # Reader routes use translated keys in the offline data, exercised by guide-search.mjs.
                         data = self.files[file].split('<script id="data" type="application/json">')[1]
