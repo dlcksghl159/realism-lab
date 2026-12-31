@@ -10,6 +10,7 @@ Start with [what fits in 48 pixels](cloth/). Zoom in on the eye. Now pick a mate
 - **[What covers the stitch?](seam/)** · Look at the repair from two angles. Change who seems to be hiding it. [See the arm solve](seam/method.md).
 - **[Take the animated toy](https://dlcksghl159.github.io/realism-lab/thimble/Thimble.glb)** · [Dimensions and import advice](transfer/method.md). A rigid model with a run and an idle, ready for a 3D reader.
 - **[Did the whole pose come back?](transfer/)** · Try the boot after a run, then the chest. [See a fade separate an ankle](transfer/mixer/).
+- **[Watch the boots](mooring/)** · Finish five loops in the right place. [See what moved in between](mooring/five.webp).
 - **[Turn at full speed](bearing/)** · Does a delayed turn pass 552 drawings and miss every first step? [Watch the boot change lanes](bearing/slide.webp).
 - **[Play the step](https://dlcksghl159.github.io/realism-lab/step/)** · Move the mouse to the left. Point the nose right. Which way do the drawings run? [Take the trial offline](player/).
 - **[Which drawing should you keep?](reading/)** · Try a wide stride and a crossing. Can four cards play both ways? [See how sixteen studies change the question](reading/sources.md).

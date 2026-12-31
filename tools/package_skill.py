@@ -197,6 +197,7 @@ CONTENTS = (
     "scripts/mask-gap.mjs",
     "scripts/mesh_read.py",
     "scripts/mirror.mjs",
+    "scripts/mooring.mjs",
     "scripts/motor.mjs",
     "scripts/normal_field.py",
     "scripts/find.mjs",

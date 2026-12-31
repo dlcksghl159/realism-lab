@@ -14,6 +14,16 @@ When the palm folds under a prop, put dots on the elbow, wrist, grip and tip. Sc
 
 One transform must own each constraint. A late aim pass moving a weapon after both hands have been solved can break both contacts. A camera shake attached to the same hierarchy can change the collision path. Log the important transforms before and after each pass. Keep decorative chains out of gameplay unless they are intentional sensors.
 
+### When an idle drifts away
+
+Mark a point on the collision body and its counterpart on the picture. Pick a neutral point near the feet that should stay put while the chest sways. Include the intended offset, scale, tilt and parent motion. Measure the final output on the clock a player sees.
+
+With [`mooring.mjs`](../scripts/mooring.mjs), record `anchorGap(picture, body, tilt)` for each sample. Both points use world `{x, y, z}` in one unit. This helper takes +Y up and a slope rising to +X at positive tilt in degrees. For other orientations, transform into the support frame first and use zero tilt.
+
+Call `loopSummary(gaps, period)` with several complete loops at uniform intervals, including one final sample at the starting phase. `period` counts intervals per loop. Compare the returns and net change, the largest gap anywhere, the biggest single step and the biggest difference a period apart. Restart at another phase. Test the body against its own expected path too.
+
+In [five idle loops](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/mooring/) resetting at each wrap hid every return error and made a jump. A shorter pulse vanished at drawing times. Try the actual interpolation and a camera that follows the mistake. For a sprite, shift the whole test slightly before rounding. Check the soles again after correcting the root.
+
 ## Aim from the final socket
 
 Before limiting an extreme turn, hold the intended mark and sweep leg direction independently. Include a target straight below, one just behind and a crossing between keys. Keep the accepted action and hit rules fixed. Trace from the **displayed tip** along its final axis to the target surface. A ray parallel to the game’s aim can still land one shoulder width away.

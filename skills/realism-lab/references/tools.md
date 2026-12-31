@@ -79,6 +79,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/intent.mjs`](../scripts/intent.mjs) | [Keep one terminal result per interaction](controls.md#when-a-press-is-still-pending) | JavaScript modules |
 | [`scripts/bindings.mjs`](../scripts/bindings.mjs), [`scripts/ticks.mjs`](../scripts/ticks.mjs) | [Conflict checks, fixed ticks and buffered jumps](controls.md) | JavaScript modules |
 | [`scripts/twist.mjs`](../scripts/twist.mjs) | [Plan the turn of a hand along a moving grip](animation.md#anticipate-a-turn) | JavaScript modules |
+| [`scripts/mooring.mjs`](../scripts/mooring.mjs) | [Compare a drawing with its collision body across several loops](animation.md#when-an-idle-drifts-away) | JavaScript module |
 | [`scripts/bootstep.mjs`](../scripts/bootstep.mjs) | [Reflect a run phase and compare the visible direction, toe and heel separately](stride.md#inspect-the-first-drawing) | JavaScript module |
 | [`scripts/stride.mjs`](../scripts/stride.mjs), [`scripts/planes.mjs`](../scripts/planes.mjs) | [Plan steps, redirect a foot, solve two links and resolve contacts](stride.md) | JavaScript modules |
 | [`scripts/motor.mjs`](../scripts/motor.mjs) | [Sweep and slide a disk on a flat plane](controls.md#stop-at-the-surface) | JavaScript modules |
