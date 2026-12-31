@@ -62,6 +62,14 @@ Try three spacings for a repeated edge such as a road post at both walk and dash
 - If the route has equal costs for reciprocal mistakes, compare `abs(ln(perceived / actual))` for positive distances. Check the signed value too. If the job is landing safely, count overshoots, undershoots and clearance in game units. Keep missing responses and zero travel separate.
 - In [one headset dataset](https://github.com/dlcksghl159/realism-lab/tree/main/studies/veil/stars/) the middle density beat the sparse one on mean stopping error at the slowest speed and lost at the fastest. The endpoints alone missed that reversal. The files and plot labels have [limitations](https://github.com/dlcksghl159/realism-lab/tree/main/studies/veil/stars/method.md). Use this to choose tests. Derive actual spacing from your scene.
 
+## Which layer carries the speed?
+
+Record a slow pass, a normal one and a sharp acceleration. Keep pose times fixed. Try clear air, uniform haze and depth fog. Let players stop at a familiar distance and identify the next turn separately. Keep camera motion optional. Compare the cue at the expected stopping point with and without the foreground.
+
+For a side view with a fixed camera orientation, a plane at axial depth `z` moves `f × distance / z` pixels opposite the camera, with focal length `f` in pixels. A stripe that travels exactly its own repeat between samples can stand still. Log projected spacing and inspect adjacent frames around a hitch. In [this test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/veil/bands.md), two variants agreed pixel for pixel every tenth frame. Two thirds of the frame differed halfway between.
+
+Switch from equal spacing on the screen to equal spacing in world units. Even the ordering of changes in brightness can reverse. For a forward view, track the projection of fixed points as their depths change. Use direct player judgments for apparent speed, turning comfort and the distance at which a marker can be read.
+
 ## Read the sign before the turn
 
 Set the last useful **start** of an action, then change the rule to require its **finish**. Mark the interval when a cue fits, clears blockers and still conveys its meaning. An earlier view can buy useful time even if the camera loses the sign by the deadline. Test someone arriving mid-sequence.

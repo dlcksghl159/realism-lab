@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="964" viewBox="0 0 1200 964" role="img" aria-labelledby="title desc">
+<title id="title">Which bars keep their contrast?</title>
+<desc id="desc">Each column shows a different atmosphere at the same speed. Colored ticks show which pixels change after one step. The depth and swapped strips share a whole-frame histogram. Their mean absolute frame differences can rank either way or tie, depending on speed and spacing.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1200" height="964" fill="#FAF9F5"/>
+<text x="56" y="45" text-anchor="start" font-size="17" font-weight="700" fill="#495E68">REALISM LAB     /     960 × 540     /     60 Hz</text>
+<text x="56" y="104" text-anchor="start" font-size="45" font-weight="700" fill="#182F3B">Which bars keep their contrast?</text>
+<text x="56" y="145" text-anchor="start" font-size="21" font-weight="400" fill="#182F3B">Each crop shows 240 columns at frame 0. Colored marks show which pixels change at frame 1.</text>
+<text x="56" y="177" text-anchor="start" font-size="21" font-weight="400" fill="#182F3B">The numbers below each crop give its sRGB bytes and the step in linear luminance (ΔY).</text>
+<g transform="translate(0 34)">
+<text x="56" y="201" text-anchor="start" font-size="19" font-weight="700" fill="#495E68">60 px repeat at 4 m/s</text>
+<text x="418" y="201" text-anchor="middle" font-size="22" font-weight="700" fill="#006F63">Depth fog</text>
+<text x="714" y="201" text-anchor="middle" font-size="22" font-weight="700" fill="#485D9A">Uniform veil</text>
+<text x="1010" y="201" text-anchor="middle" font-size="22" font-weight="700" fill="#AE4619">Swapped levels</text>
+<text x="56" y="254" text-anchor="start" font-size="25" font-weight="700" fill="#182F3B">Near  /  4 m</text>
+<text x="56" y="291" text-anchor="start" font-size="20" font-weight="400" fill="#495E68">8 px per frame</text>
+<rect x="298" y="224" width="30" height="42" fill="#707070"/>
+<rect x="320" y="269" width="8" height="8" fill="#006F63"/>
+<rect x="328" y="224" width="30" height="42" fill="#9D9D9D"/>
+<rect x="350" y="269" width="8" height="8" fill="#006F63"/>
+<rect x="358" y="224" width="30" height="42" fill="#707070"/>
+<rect x="380" y="269" width="8" height="8" fill="#006F63"/>
+<rect x="388" y="224" width="30" height="42" fill="#9D9D9D"/>
+<rect x="410" y="269" width="8" height="8" fill="#006F63"/>
+<rect x="418" y="224" width="30" height="42" fill="#707070"/>
+<rect x="440" y="269" width="8" height="8" fill="#006F63"/>
+<rect x="448" y="224" width="30" height="42" fill="#9D9D9D"/>
+<rect x="470" y="269" width="8" height="8" fill="#006F63"/>
+<rect x="478" y="224" width="30" height="42" fill="#707070"/>
+<rect x="500" y="269" width="8" height="8" fill="#006F63"/>
+<rect x="508" y="224" width="30" height="42" fill="#9D9D9D"/>
+<rect x="530" y="269" width="8" height="8" fill="#006F63"/>
+<text x="298" y="305" text-anchor="start" font-size="19" font-weight="400" fill="#495E68">112 / 157</text>
+<text x="538" y="305" text-anchor="end" font-size="19" font-weight="700" fill="#182F3B">ΔY 0.1751</text>
+<rect x="594" y="224" width="30" height="42" fill="#777777"/>
+<rect x="616" y="269" width="8" height="8" fill="#485D9A"/>
+<rect x="624" y="224" width="30" height="42" fill="#989898"/>
+<rect x="646" y="269" width="8" height="8" fill="#485D9A"/>
+<rect x="654" y="224" width="30" height="42" fill="#777777"/>
+<rect x="676" y="269" width="8" height="8" fill="#485D9A"/>
+<rect x="684" y="224" width="30" height="42" fill="#989898"/>
+<rect x="706" y="269" width="8" height="8" fill="#485D9A"/>
+<rect x="714" y="224" width="30" height="42" fill="#777777"/>
+<rect x="736" y="269" width="8" height="8" fill="#485D9A"/>
+<rect x="744" y="224" width="30" height="42" fill="#989898"/>
+<rect x="766" y="269" width="8" height="8" fill="#485D9A"/>
+<rect x="774" y="224" width="30" height="42" fill="#777777"/>
+<rect x="796" y="269" width="8" height="8" fill="#485D9A"/>
+<rect x="804" y="224" width="30" height="42" fill="#989898"/>
+<rect x="826" y="269" width="8" height="8" fill="#485D9A"/>
+<text x="594" y="305" text-anchor="start" font-size="19" font-weight="400" fill="#495E68">119 / 152</text>
+<text x="834" y="305" text-anchor="end" font-size="19" font-weight="700" fill="#182F3B">ΔY 0.1295</text>
+<rect x="890" y="224" width="30" height="42" fill="#808080"/>
+<rect x="912" y="269" width="8" height="8" fill="#AE4619"/>
+<rect x="920" y="224" width="30" height="42" fill="#919191"/>
+<rect x="942" y="269" width="8" height="8" fill="#AE4619"/>
+<rect x="950" y="224" width="30" height="42" fill="#808080"/>
+<rect x="972" y="269" width="8" height="8" fill="#AE4619"/>
+<rect x="980" y="224" width="30" height="42" fill="#919191"/>
+<rect x="1002" y="269" width="8" height="8" fill="#AE4619"/>
+<rect x="1010" y="224" width="30" height="42" fill="#808080"/>
+<rect x="1032" y="269" width="8" height="8" fill="#AE4619"/>
+<rect x="1040" y="224" width="30" height="42" fill="#919191"/>
+<rect x="1062" y="269" width="8" height="8" fill="#AE4619"/>
+<rect x="1070" y="224" width="30" height="42" fill="#808080"/>
+<rect x="1092" y="269" width="8" height="8" fill="#AE4619"/>
+<rect x="1100" y="224" width="30" height="42" fill="#919191"/>
+<rect x="1122" y="269" width="8" height="8" fill="#AE4619"/>
+<text x="890" y="305" text-anchor="start" font-size="19" font-weight="400" fill="#495E68">128 / 145</text>
+<text x="1130" y="305" text-anchor="end" font-size="19" font-weight="700" fill="#182F3B">ΔY 0.0673</text>
+<text x="56" y="362" text-anchor="start" font-size="25" font-weight="700" fill="#182F3B">Middle  /  8 m</text>
+<text x="56" y="399" text-anchor="start" font-size="20" font-weight="400" fill="#495E68">4 px per frame</text>
+<rect x="298" y="332" width="30" height="42" fill="#787878"/>
+<rect x="324" y="377" width="4" height="8" fill="#006F63"/>
+<rect x="328" y="332" width="30" height="42" fill="#989898"/>
+<rect x="354" y="377" width="4" height="8" fill="#006F63"/>
+<rect x="358" y="332" width="30" height="42" fill="#787878"/>
+<rect x="384" y="377" width="4" height="8" fill="#006F63"/>
+<rect x="388" y="332" width="30" height="42" fill="#989898"/>
+<rect x="414" y="377" width="4" height="8" fill="#006F63"/>
+<rect x="418" y="332" width="30" height="42" fill="#787878"/>
+<rect x="444" y="377" width="4" height="8" fill="#006F63"/>
+<rect x="448" y="332" width="30" height="42" fill="#989898"/>
+<rect x="474" y="377" width="4" height="8" fill="#006F63"/>
+<rect x="478" y="332" width="30" height="42" fill="#787878"/>
+<rect x="504" y="377" width="4" height="8" fill="#006F63"/>
+<rect x="508" y="332" width="30" height="42" fill="#989898"/>
+<rect x="534" y="377" width="4" height="8" fill="#006F63"/>
+<text x="298" y="413" text-anchor="start" font-size="19" font-weight="400" fill="#495E68">120 / 152</text>
+<text x="538" y="413" text-anchor="end" font-size="19" font-weight="700" fill="#182F3B">ΔY 0.1262</text>
+<rect x="594" y="332" width="30" height="42" fill="#777777"/>
+<rect x="620" y="377" width="4" height="8" fill="#485D9A"/>
+<rect x="624" y="332" width="30" height="42" fill="#989898"/>
+<rect x="650" y="377" width="4" height="8" fill="#485D9A"/>
+<rect x="654" y="332" width="30" height="42" fill="#777777"/>
+<rect x="680" y="377" width="4" height="8" fill="#485D9A"/>
+<rect x="684" y="332" width="30" height="42" fill="#989898"/>
+<rect x="710" y="377" width="4" height="8" fill="#485D9A"/>
+<rect x="714" y="332" width="30" height="42" fill="#777777"/>
+<rect x="740" y="377" width="4" height="8" fill="#485D9A"/>
+<rect x="744" y="332" width="30" height="42" fill="#989898"/>
+<rect x="770" y="377" width="4" height="8" fill="#485D9A"/>
+<rect x="774" y="332" width="30" height="42" fill="#777777"/>
+<rect x="800" y="377" width="4" height="8" fill="#485D9A"/>
+<rect x="804" y="332" width="30" height="42" fill="#989898"/>
+<rect x="830" y="377" width="4" height="8" fill="#485D9A"/>
+<text x="594" y="413" text-anchor="start" font-size="19" font-weight="400" fill="#495E68">119 / 152</text>
+<text x="834" y="413" text-anchor="end" font-size="19" font-weight="700" fill="#182F3B">ΔY 0.1295</text>
+<rect x="890" y="332" width="30" height="42" fill="#787878"/>
+<rect x="916" y="377" width="4" height="8" fill="#AE4619"/>
+<rect x="920" y="332" width="30" height="42" fill="#989898"/>
+<rect x="946" y="377" width="4" height="8" fill="#AE4619"/>
+<rect x="950" y="332" width="30" height="42" fill="#787878"/>
+<rect x="976" y="377" width="4" height="8" fill="#AE4619"/>
+<rect x="980" y="332" width="30" height="42" fill="#989898"/>
+<rect x="1006" y="377" width="4" height="8" fill="#AE4619"/>
+<rect x="1010" y="332" width="30" height="42" fill="#787878"/>
+<rect x="1036" y="377" width="4" height="8" fill="#AE4619"/>
+<rect x="1040" y="332" width="30" height="42" fill="#989898"/>
+<rect x="1066" y="377" width="4" height="8" fill="#AE4619"/>
+<rect x="1070" y="332" width="30" height="42" fill="#787878"/>
+<rect x="1096" y="377" width="4" height="8" fill="#AE4619"/>
+<rect x="1100" y="332" width="30" height="42" fill="#989898"/>
+<rect x="1126" y="377" width="4" height="8" fill="#AE4619"/>
+<text x="890" y="413" text-anchor="start" font-size="19" font-weight="400" fill="#495E68">120 / 152</text>
+<text x="1130" y="413" text-anchor="end" font-size="19" font-weight="700" fill="#182F3B">ΔY 0.1262</text>
+<text x="56" y="470" text-anchor="start" font-size="25" font-weight="700" fill="#182F3B">Far  /  16 m</text>
+<text x="56" y="507" text-anchor="start" font-size="20" font-weight="400" fill="#495E68">2 px per frame</text>
+<rect x="298" y="440" width="30" height="42" fill="#808080"/>
+<rect x="326" y="485" width="2" height="8" fill="#006F63"/>
+<rect x="328" y="440" width="30" height="42" fill="#919191"/>
+<rect x="356" y="485" width="2" height="8" fill="#006F63"/>
+<rect x="358" y="440" width="30" height="42" fill="#808080"/>
+<rect x="386" y="485" width="2" height="8" fill="#006F63"/>
+<rect x="388" y="440" width="30" height="42" fill="#919191"/>
+<rect x="416" y="485" width="2" height="8" fill="#006F63"/>
+<rect x="418" y="440" width="30" height="42" fill="#808080"/>
+<rect x="446" y="485" width="2" height="8" fill="#006F63"/>
+<rect x="448" y="440" width="30" height="42" fill="#919191"/>
+<rect x="476" y="485" width="2" height="8" fill="#006F63"/>
+<rect x="478" y="440" width="30" height="42" fill="#808080"/>
+<rect x="506" y="485" width="2" height="8" fill="#006F63"/>
+<rect x="508" y="440" width="30" height="42" fill="#919191"/>
+<rect x="536" y="485" width="2" height="8" fill="#006F63"/>
+<text x="298" y="521" text-anchor="start" font-size="19" font-weight="400" fill="#495E68">128 / 145</text>
+<text x="538" y="521" text-anchor="end" font-size="19" font-weight="700" fill="#182F3B">ΔY 0.0673</text>
+<rect x="594" y="440" width="30" height="42" fill="#777777"/>
+<rect x="622" y="485" width="2" height="8" fill="#485D9A"/>
+<rect x="624" y="440" width="30" height="42" fill="#989898"/>
+<rect x="652" y="485" width="2" height="8" fill="#485D9A"/>
+<rect x="654" y="440" width="30" height="42" fill="#777777"/>
+<rect x="682" y="485" width="2" height="8" fill="#485D9A"/>
+<rect x="684" y="440" width="30" height="42" fill="#989898"/>
+<rect x="712" y="485" width="2" height="8" fill="#485D9A"/>
+<rect x="714" y="440" width="30" height="42" fill="#777777"/>
+<rect x="742" y="485" width="2" height="8" fill="#485D9A"/>
+<rect x="744" y="440" width="30" height="42" fill="#989898"/>
+<rect x="772" y="485" width="2" height="8" fill="#485D9A"/>
+<rect x="774" y="440" width="30" height="42" fill="#777777"/>
+<rect x="802" y="485" width="2" height="8" fill="#485D9A"/>
+<rect x="804" y="440" width="30" height="42" fill="#989898"/>
+<rect x="832" y="485" width="2" height="8" fill="#485D9A"/>
+<text x="594" y="521" text-anchor="start" font-size="19" font-weight="400" fill="#495E68">119 / 152</text>
+<text x="834" y="521" text-anchor="end" font-size="19" font-weight="700" fill="#182F3B">ΔY 0.1295</text>
+<rect x="890" y="440" width="30" height="42" fill="#707070"/>
+<rect x="918" y="485" width="2" height="8" fill="#AE4619"/>
+<rect x="920" y="440" width="30" height="42" fill="#9D9D9D"/>
+<rect x="948" y="485" width="2" height="8" fill="#AE4619"/>
+<rect x="950" y="440" width="30" height="42" fill="#707070"/>
+<rect x="978" y="485" width="2" height="8" fill="#AE4619"/>
+<rect x="980" y="440" width="30" height="42" fill="#9D9D9D"/>
+<rect x="1008" y="485" width="2" height="8" fill="#AE4619"/>
+<rect x="1010" y="440" width="30" height="42" fill="#707070"/>
+<rect x="1038" y="485" width="2" height="8" fill="#AE4619"/>
+<rect x="1040" y="440" width="30" height="42" fill="#9D9D9D"/>
+<rect x="1068" y="485" width="2" height="8" fill="#AE4619"/>
+<rect x="1070" y="440" width="30" height="42" fill="#707070"/>
+<rect x="1098" y="485" width="2" height="8" fill="#AE4619"/>
+<rect x="1100" y="440" width="30" height="42" fill="#9D9D9D"/>
+<rect x="1128" y="485" width="2" height="8" fill="#AE4619"/>
+<text x="890" y="521" text-anchor="start" font-size="19" font-weight="400" fill="#495E68">112 / 157</text>
+<text x="1130" y="521" text-anchor="end" font-size="19" font-weight="700" fill="#182F3B">ΔY 0.1751</text>
+<rect x="56" y="551" width="1088" height="2" fill="#CCD5D4"/>
+<text x="56" y="600" text-anchor="start" font-size="31" font-weight="700" fill="#182F3B">Mean absolute change between frames</text>
+<text x="56" y="636" text-anchor="start" font-size="20" font-weight="400" fill="#182F3B">The bars average 60 steps across the whole frame. The scale runs from 0 to 0.08 in linear luminance.</text>
+<text x="56" y="689" text-anchor="start" font-size="19" font-weight="700" fill="#495E68">Repeat  /  Speed</text>
+<text x="418" y="689" text-anchor="middle" font-size="22" font-weight="700" fill="#006F63">Depth fog</text>
+<text x="714" y="689" text-anchor="middle" font-size="22" font-weight="700" fill="#485D9A">Uniform veil</text>
+<text x="1010" y="689" text-anchor="middle" font-size="22" font-weight="700" fill="#AE4619">Swapped levels</text>
+<text x="56" y="738" text-anchor="start" font-size="22" font-weight="700" fill="#182F3B">60 px  /  4 m/s</text>
+<rect x="298" y="721" width="152" height="19" fill="#E6E9E6"/>
+<rect x="298" y="721" width="43.073" height="19" fill="#006F63"/>
+<text x="538" y="738" text-anchor="end" font-size="20" font-weight="700" fill="#182F3B">0.0227</text>
+<rect x="594" y="721" width="152" height="19" fill="#E6E9E6"/>
+<rect x="594" y="721" width="38.278" height="19" fill="#485D9A"/>
+<text x="834" y="738" text-anchor="end" font-size="20" font-weight="700" fill="#182F3B">0.0201</text>
+<rect x="890" y="721" width="152" height="19" fill="#E6E9E6"/>
+<rect x="890" y="721" width="29.413" height="19" fill="#AE4619"/>
+<text x="1130" y="738" text-anchor="end" font-size="20" font-weight="700" fill="#182F3B">0.0155</text>
+<text x="56" y="790" text-anchor="start" font-size="22" font-weight="700" fill="#182F3B">1 m  /  4 m/s</text>
+<rect x="298" y="773" width="152" height="19" fill="#E6E9E6"/>
+<rect x="298" y="773" width="31.125" height="19" fill="#006F63"/>
+<text x="538" y="790" text-anchor="end" font-size="20" font-weight="700" fill="#182F3B">0.0164</text>
+<rect x="594" y="773" width="152" height="19" fill="#E6E9E6"/>
+<rect x="594" y="773" width="32.810" height="19" fill="#485D9A"/>
+<text x="834" y="790" text-anchor="end" font-size="20" font-weight="700" fill="#182F3B">0.0173</text>
+<rect x="890" y="773" width="152" height="19" fill="#E6E9E6"/>
+<rect x="890" y="773" width="31.125" height="19" fill="#AE4619"/>
+<text x="1130" y="790" text-anchor="end" font-size="20" font-weight="700" fill="#182F3B">0.0164</text>
+<text x="56" y="842" text-anchor="start" font-size="22" font-weight="700" fill="#182F3B">60 px  /  30 m/s</text>
+<rect x="298" y="825" width="152" height="19" fill="#E6E9E6"/>
+<rect x="298" y="825" width="101.214" height="19" fill="#006F63"/>
+<text x="538" y="842" text-anchor="end" font-size="20" font-weight="700" fill="#182F3B">0.0533</text>
+<rect x="594" y="825" width="152" height="19" fill="#E6E9E6"/>
+<rect x="594" y="825" width="123.038" height="19" fill="#485D9A"/>
+<text x="834" y="842" text-anchor="end" font-size="20" font-weight="700" fill="#182F3B">0.0648</text>
+<rect x="890" y="825" width="152" height="19" fill="#E6E9E6"/>
+<rect x="890" y="825" width="135.366" height="19" fill="#AE4619"/>
+<text x="1130" y="842" text-anchor="end" font-size="20" font-weight="700" fill="#182F3B">0.0712</text>
+<text x="56" y="898" text-anchor="start" font-size="20" font-weight="400" fill="#495E68">Depth and swapped frames share a histogram. At 30 m/s the near layer shifts a full repeat per frame.</text>
+</g>
+</g>
+</svg>
