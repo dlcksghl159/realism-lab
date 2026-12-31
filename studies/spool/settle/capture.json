@@ -1,0 +1,69 @@
+{
+  "chromium": "145.0.7632.6",
+  "views": [
+    {
+      "view": "overhead",
+      "draws": 215,
+      "primary": 200,
+      "seats": [
+        -42,
+        36,
+        37,
+        38,
+        39,
+        40,
+        42,
+        48
+      ]
+    },
+    {
+      "view": "oblique",
+      "draws": 215,
+      "primary": 200,
+      "seats": [
+        -42,
+        36,
+        37,
+        38,
+        39,
+        40,
+        42,
+        48
+      ]
+    }
+  ],
+  "sources": {
+    "studies/spool/pin/bench.mjs": "cc440efb50f3229b1710aed70c7e80f5a6104673f94df0e3f698ae959bccdad3",
+    "studies/spool/pin/pin.mjs": "19f3eaf2dd7e06a2bf1723ce67905e588c68c30f42f9c3e79173e857b4ff431a",
+    "studies/spool/settle/before.md": "fba4db48dbcd8d4b236e3915c7bfb766ab500d142675eab3400eb9dd8c3e5f39",
+    "studies/spool/settle/capture.mjs": "1548f42d987357c8312c3a3771b6c39708f9f72feb6dc594b038272cedee9077",
+    "studies/spool/settle/replay.mjs": "01542ac90a51baa15648bc547d2070d52f7ccd95b5eba437dd097dbf2a4e8b52",
+    "web/spool/flat/bench.mjs": "10480b6d8674ec925c05f1d918ac10427a43cbf9f2a558f331f1463a1a06a1e9",
+    "web/spool/flat/fabric.mjs": "93c4c4e8721edbc903ac42e43fd9e4b9674328421cdb60ceb0e8c614a9ab4013",
+    "web/spool/flat/notions.mjs": "ef9eca5073cf93f1a01c65b29efc7ff97b164e42c0b299f0c5268946c31eb9c3",
+    "web/spool/flat/paint.mjs": "9f83b3dd53264bdc905858c821d0ba022d61d4173391f38324798ddd8726843b",
+    "web/spool/flat/reel.mjs": "f48f7dcafb18d5f006d8894604a712d4a42d24318b676e54667ce599425fcc75",
+    "web/spool/flat/room.mjs": "296f8efc88196b660b3d980aefdf5271059ccb3734870fd4094d518b017d13f6",
+    "web/spool/volume/bench.mjs": "c51061744ece686cde1a0b939e9f1f8819ef563fea87aded7fe77d4537aaca41",
+    "web/spool/volume/border.mjs": "2c9c638f810e244786b7a8ba13ec8e41eb1bec393c7183225e584dd816e4d505",
+    "web/spool/volume/cache.mjs": "2a5393370e580c8602d048a6e89c69c743ac810ca00975f5e7fdf2dffa4c2181",
+    "web/spool/volume/cloth.mjs": "80e9bed41eea0af8eb1f6f2cdbbd073f000bbe86e1293faf3acfc21c51949f3e",
+    "web/spool/volume/cues.mjs": "9d942101576a2d31ce9621b64eb018350ec6b05e231a11a04b7a44624a418cd6",
+    "web/spool/volume/form.mjs": "1661720aacd93dc965f625bc71f0da149d543f5eb2d75c9b3f8f0aa5e8833823",
+    "web/spool/volume/grain.mjs": "05c00e9df6ecba1999409b876f1fa8ddc506945c446f8367e8e540ac2a9291ea",
+    "web/spool/volume/light.mjs": "eba2944e823d6a79ff2ae169256f66f0850d507d77feb7b52e76d9f9868c3470",
+    "web/spool/volume/notions.mjs": "1387d530bdb6c4ecbf2c18234a9db2657907b93a92cd371c3c463c1f663985ec",
+    "web/spool/volume/pick.mjs": "9accd1fca7538c484621e63970c8f15ae11871ac6db04d1c6feab1e918538355",
+    "web/spool/volume/room.mjs": "008b7e9a2d864988095ca67fae3032c6688ad0a831b79e6b3e091081a32aff84",
+    "web/spool/volume/scenery.mjs": "043560be52aa06c02f5318963fde2443be204b1bf69588fadf8327a59aec8501",
+    "web/spool/volume/shears.mjs": "4c2c927e109697a276affb55276f64b89c58739fc77cbf60da94e3e1ef9d5f7d",
+    "web/spool/volume/spindle.mjs": "3e8e2916322341661660c1b768a48394c5e90261412d1088d0f6b9b9035fcb23",
+    "web/spool/volume/tailor.mjs": "df5ba8ae83dbc8fdab76d6f556ab0165cb295bc1aafa4487874847f449a21dd3"
+  },
+  "files": {
+    "motion.tsv": "fa60d18fcab51a0e190da4f3ce3181386431c2274529e8788f5cf762354ecb77",
+    "pixels.tsv": "53ce06f8cae8cd941f0b5b74292b46841b9bd7ffcbbf8519d21c186165cd1f8b",
+    "controls.tsv": "fbd70a2fe1fa4bed64e06298a1bcbcb613bc9ecbc424cc665958538f946e70b1"
+  },
+  "three": "180"
+}

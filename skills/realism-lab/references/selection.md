@@ -97,6 +97,14 @@ The helper fits an upright prop to one perspective or parallel view. World Y poi
 
 In a [3D spool test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/spool/pin/), a perfect projection still let a new pick return a point over 1 mm away in 237 of 1,040 samples. The same projected point can lie on both sides of the object.
 
+### Could the player take it back?
+
+Drag onto the stand and hold still. Branch from the same moment. On one pass release. On another pull away and cancel. The pictures before the branch must agree. Now compare the last **held** picture with an actual placement, under a fingertip and uncovered. If it already looks finished, try reserving some lift or keeping a visible handle until release.
+
+Test the proposed seated position first. Drive any descent from that result, then solve the grip at the new height. Let the drop rule see the original proposal. Watch the biggest step over the whole approach, including the first tick in range. A height tied to distance can move the jump to arrival. A clock can keep moving after the hand stops. Try an edge that the game first sees on release.
+
+In [four landings](https://github.com/dlcksghl159/realism-lab/tree/main/studies/spool/settle/), keeping the last 3 mm for release worked with either rule in the two cameras. The fast edge tied all four. Full descent matched the picture of a completed move in 12 of 36 held frames. Ask about support, permission to move and preference separately.
+
 ### Try one more tap
 
 After a rejected drag, tap the empty destination. Does the item jump? Put it back again, then try two deliberate taps with a little motion. A control that always clears the selection can fail the second test.

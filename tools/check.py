@@ -114,6 +114,7 @@ CHECKS = (
     "studies/spool/paint/check.py",
     "studies/veil/lag/check.py",
     "studies/upbeat/check.py",
+    "studies/spool/settle/check.py",
     "studies/forks/check.py",
     "studies/next-report/check.py",
     "studies/linger/check.py",
