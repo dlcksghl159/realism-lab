@@ -303,6 +303,10 @@ Realism Lab wrote [the study](studies/keepers/), [case descriptions](studies/kee
 
 [Few waves](studies/few-waves/) uses NOAA/NDBC observations from [51001](studies/few-waves/51001-sources.tsv) and [42059](studies/few-waves/42059-sources.tsv) in 2024. The public observations retain their source status. See [archive and method notes](studies/few-waves/search.md) for terms and the positive quadrature references. Selection, wave synthesis, analysis, drawing and implementation are ours. No agency endorsement is implied.
 
+## A greeting and a quiet wait
+
+[Will the raised hands read as delight?](studies/view-choice/) uses paired summary values from [DEMOS by Mingming Zhang and colleagues](https://osf.io/83fst/) and [Table S1 by Kaat Alaerts and colleagues](https://doi.org/10.1371/journal.pone.0020989.s001), both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We rearranged columns and extracted published measurements from [the workbook](studies/view-choice/method.md#source-and-credit) and [the printed table](studies/view-choice/second.md). Those pages list contributors, changes and license records. The comparisons and charts are original.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.
