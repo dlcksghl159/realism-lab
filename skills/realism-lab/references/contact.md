@@ -41,6 +41,12 @@ Use a shared prop-local handle target. Match approach direction and movement ran
 
 For an impact, align pre-contact acceleration, collision time, impulse direction, support reaction, follow-through and recovery. Compare object displacement against mass and constraints. Do not add camera shake to disguise missing resistance. Check slow motion for tunneling and regular speed for agency. Compare reduced motion and sound off. Respect the user's assets and audio permissions.
 
+### Who has the weight?
+
+On a set-down, mark support, the first fingertip opening and the last fingertip leaving on the **same take**. Let the support carry the weight while the hand finishes. Try a moving tray and a re-grab on the next tick. Compare a simultaneous release with one finger peeling away. Check what the player can see from behind the wrist and when the first drawing goes missing.
+
+In [3,528 recorded lifts](https://github.com/dlcksghl159/realism-lab/tree/main/studies/spool/fingers/), the median interval between the two release labels was 18 ms. Subtracting the two separate medians would give 53 ms. The detector starts at support and cannot establish whether contact broke earlier. Test your own timing. Keep the command separate from that last bit of acting and show its result even if a brief pose falls between frames.
+
 ### Faces, eyes and silhouettes
 
 - Lock the head pose and move a light. Inspect diffuse color, specular lobes, pore scale, ear transmission and shadow terminators separately. Check scattering length in world units. Waxy skin can arise from lost microcontrast, an oversized scatter radius or a clipped color transform. Test the join to the neck.

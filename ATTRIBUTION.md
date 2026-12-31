@@ -261,6 +261,10 @@ Realism Lab recomputed the [ratings and comparisons](studies/upbeat/) from the [
 
 [Replay paths, drawings and measurements](studies/spool/settle/) by Realism Lab. The diagram, records and text use CC BY 4.0. The code is MIT. The [study plan](studies/spool/settle/before.md) credits the studies that distinguished support contact from the release of a grip.
 
+## The table has it. Does the hand?
+
+Realism Lab analyzed [the WAY-EEG-GAL collection](https://doi.org/10.6084/m9.figshare.c.988376.v2) by Matthew David Luciw, Ewa Jarocka and Benoni Edin. The twelve source articles listed in [the manifest](studies/spool/fingers/archives.tsv) carry [CC0](https://creativecommons.org/publicdomain/zero/1.0/). [The new aggregates, diagram and writing](studies/spool/fingers/) use CC BY 4.0. Source records retain their own terms. Code by Realism Lab uses MIT.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.
