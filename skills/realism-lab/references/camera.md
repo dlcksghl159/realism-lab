@@ -118,6 +118,10 @@ console.assert(body.x0 > 0 && body.x1 < next[0] && next[0] < 1)
 The first two projection outputs are fractions of the viewport from the upper left. The third is positive eye depth. Check depth against near and far clip planes. A null result means at least one supplied point is at or behind the eye. Check homogeneous clipping for partial visibility.
 
 Use the [bench captures](https://github.com/dlcksghl159/realism-lab/blob/main/studies/moon/framing.md) to see how the first two checks can disagree. Re-evaluate on the actual UI after screen rotation and safe-area changes. Offer a steady camera if lookahead, shake or close inspection can obscure the action.
+### Is the higher tile still higher?
+
+On a rotating map, capture the approach, one turn in each direction and a half-turn. Try the same views after a cut and during the turn. Compare world lighting with a fixed screen direction for the **map**. Keep the main view consistent with actual light sources. [Check the bevel and its material](surface.md#a-bevel-reads-as-a-pit) with and without a second cue. A new shadow could reveal the drop and hide the surface that tells the player to avoid it.
+
 ## Frame two or more actors
 
 Try this when a co-op partner, ball, boss or off-hand tool leaves the picture. Start with a pair of recorded moves, including one that shifts toward the lens. Mark three things separately.

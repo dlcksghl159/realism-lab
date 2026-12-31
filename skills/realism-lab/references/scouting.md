@@ -231,6 +231,12 @@ Use this comparison for a small, defined menu. It cannot invent missing candidat
 
 Search for another discipline that must tell the same two failures apart. Translate the variables before borrowing a threshold. A camera can cut a subject off at the edge, or the roof can hide it. Synthetic driving data and pose estimation led us to [count both](https://github.com/dlcksghl159/realism-lab/blob/main/studies/awning/after.md). With the exact same visible pixels, one unmarked crane changed sides of a test when the denominator changed. None of the 96 marked kites did. Preserve that negative control. If an earlier result changes, name the new question, retain the original table and report whether the actual decision changed.
 
+### Give the favorite a bad starting position
+
+A comparison that averages over every view can nominate a poor test for the place where the player actually arrives. Fix the first frame. Keep the two competing changes and an unchanged repeat. Look at both directions. If a starting view reverses the result, show **all** the starts, preserve the original answer and say when you found the exception.
+
+In [two archives of judgments about height](https://github.com/dlcksghl159/realism-lab/tree/main/studies/raised/), a half-turn usually produced more opposite readings than a 60° turn. At one starting angle the shorter clockwise turn produced twice as many. We noticed that after seeing the results. It earns a test at the real entrance to a room. That particular lab angle has no special status in a game. [The other two candidates](https://github.com/dlcksghl159/realism-lab/tree/main/studies/raised/search.md) put sound and contrast on the list for different reasons.
+
 ## Leave a decision another person can challenge
 
 Use ordinary prose or keep a small project note. Keep unpublished material and personal details out of a public example.

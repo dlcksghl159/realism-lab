@@ -28,6 +28,12 @@ Follow one slot from material to texture to image. The [image check](evidence.md
 
 If the metal looks right up close but sparkles as the camera pulls back, freeze the light. Repeat the move first without normal detail, then with normals restored and roughness held constant. [Trace the glints](temporal.md#glittering-glints) and test [a second material](findings.md#a-bright-outlier-can-pick-the-wrong-shader) before adjusting roughness across the scene.
 
+### A bevel reads as a pit
+
+Check a known raised edge under lights from ±X and ±Y. Confirm the tangent frame, mirrored UVs and the actual height in profile. Then turn a **single finished picture**. If two people disagree about what stands proud, let each see the other angle and an unchanged repeat before naming the expected shape. A shader change cannot explain a new judgment of the same unchanged pixels.
+
+In [one comparison of published observations](https://github.com/dlcksghl159/realism-lab/tree/main/studies/raised/), the half-turn was the stronger test on average. For two particular views a 60° turn exposed more disagreements. Capture both first turns from a common approach. Try a local step or an exposed side face and check whether the viewer can still tell ice from stone at play size. Use [an overhead map](camera.md#top-down-and-touch) to test a light fixed to the screen. A lamp in a world-lit scene can make a rotating sun look wrong.
+
 ### Separate an incorrect fit from an insufficient model
 
 1. Choose a near view, a three-quarter view and a grazing view. Lock exposure and the patch on the object. At each view move a narrow light across the strongest reflection, then move it out of the plane containing the normal and viewer. Reserve a broad sky or second room for validation.

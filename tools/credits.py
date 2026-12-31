@@ -212,6 +212,10 @@ Original illustration and text in [Tap or drag?](web/travel/) by Realism Lab, CC
 
 [The five performances](studies/thimble/quiet/) and [their studio](studies/thimble/seam/) are original work by Realism Lab. The silent films, stills, measurements and text use CC BY 4.0. The [viewer](web/quiet/) and production code use MIT. Type in the viewer combines [Fraunces](docs/fonts/fraunces-license.txt), [Instrument Sans](docs/fonts/instrument-license.txt) and locally generated Reed Satin subsets of [Noto Sans CJK](docs/fonts/reed-license.txt) under SIL OFL 1.1. See [the subset recipe](tools/quiet_type.py).
 
+## A raised tile or a pit?
+
+[Map turns](studies/raised/) reanalyzes trials from [Kobayashi, Zavagno and Morikawa](https://doi.org/10.1167/jov.21.6.1), [OSF AKNJ2](https://osf.io/aknj2/), CC BY 4.0. Realism Lab filtered early responses and computed new comparisons grouped by observer and starting angle. We publish only aggregate results, the original figure and notes under CC BY 4.0, and MIT code. [Method, limits and data links](studies/raised/methods.md) · [Sources for the game comparison](studies/raised/search.md).
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

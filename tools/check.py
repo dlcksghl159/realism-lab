@@ -97,6 +97,7 @@ CHECKS = (
     "studies/spool/returns/check.py",
     "tools/travel.py",
     "studies/thimble/quiet/check.py",
+    "studies/raised/check.py",
     "studies/forks/check.py",
     "studies/next-report/check.py",
     "studies/linger/check.py",
