@@ -11,6 +11,10 @@ Follow one action from a button to its visible result in a controlled playtest. 
 - Give each touch contact its own owner and ID. Handle [capture](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture), release, [cancellation](https://developer.mozilla.org/en-US/docs/Web/API/Element/pointercancel_event) and fingers leaving the canvas. Keep movement independent of jump and look. Check reach, occlusion by a thumb, left-handed play and a controller connecting mid-gesture.
 - Let players invert each axis. Offer alternatives to holding, repeating or pressing simultaneously. Verify pause, navigation, confirm, cancel and retry on each device alone. Include disabled players when assessing usability. [Xbox input guidance](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/107)
 
+### Aim beyond the first object
+
+Place a second selectable object on the way to a distant one. Try a short sweep as well as a long one, then switch back on purpose. Keep apparent sizes fixed. With assistance off and on, log when it grabs, what it affects and when it lets go. Check the name or cue against the reticle and the action that actually fires. Repeat while looking around or moving past cover. Offer an off switch. [A stick replay](https://github.com/dlcksghl159/realism-lab/tree/main/studies/aim-path/) shows why a short step alone makes a poor signal of intent.
+
 ### When two buttons mean Right
 
 Can the player keep scrolling by moving from keyboard to gamepad? Hold Right on the key. Press Right on the pad just before the first repeat. Keep the pad down for at least two more repeats. Release the key on the pad press, then one tick later, then after the first repeat. Swap roles. Leave a one-tick gap as a separate check.
