@@ -248,6 +248,10 @@ Original [side view](web/veil/shore/) and [forward view](web/veil/harbor/), proc
 
 [Three handheld comparisons](studies/horizon/budget/) use nominations from the [Independent Games Festival](studies/horizon/portable/before.md), [Deutscher Computerspielpreis](studies/horizon/preis/before.md) and [BitSummit](studies/horizon/kyoto/before.md). The studies record store identifiers, selected category codes and the presence of individual Valve review findings. See [Valve's compatibility criteria](https://partner.steamgames.com/doc/steamhardware/compat). Game titles identify the works. No game art, review prose or software is included. Realism Lab's original chart, analysis and exercise are CC BY 4.0. Code is MIT.
 
+## Tideway
+
+The [railway controls and translations](web/veil/), original badges and [paired view](studies/veil/coast.jpg), [replay](studies/veil/trip/) and article were created for Realism Lab. The page uses the two original pier renderers and the [stripes](studies/veil/bands.md). New code is MIT. Illustrations, text and observations are CC BY 4.0. No participant records are included.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

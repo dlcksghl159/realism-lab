@@ -6,6 +6,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "build:veil": "node web/veil/build.mjs",
+    "test:veil": "node web/veil/build.mjs --check && node tests/veil-motion.mjs && node tests/veil.mjs --file",
     "build:raised": "node web/raised/build.mjs",
     "test:raised": "node web/raised/build.mjs --check && node web/raised/art/check.mjs chrome && node tests/raised.mjs --file",
     "build:travel": "python tools/travel.py --write",

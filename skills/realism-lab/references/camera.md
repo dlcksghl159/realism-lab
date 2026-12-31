@@ -64,6 +64,10 @@ Try three spacings for a repeated edge such as a road post at both walk and dash
 
 ## Which layer carries the speed?
 
+[Open Tideway offline](../scripts/veil.html) or [ride to the first pair of red posts](https://dlcksghl159.github.io/realism-lab/veil/#en/ride/front/depth/2500/4/01/20). Compare A and B. With near detail off, the deck repeats after 6 m. Hide the posts too and the images match. Then put the foreground back. In [the closer view](https://github.com/dlcksghl159/realism-lab/tree/main/studies/veil/trip/), changing to depth fog made the posts alter RGB more but luminance less. Measure the cue against what it covers before crediting it with a change in the whole frame.
+
+To test pace, show two short rides in both orders. Ask which looks faster. Include an easy difference in actual speed. To test reading, ask which post carries a signal. To test stopping, record where the view was at activation and at rest. Even a good stop can come from counting seconds or posts. The offline practice ride scores the last position drawn when Stop activates. Its timing panel measures gaps between callbacks.
+
 Record a slow pass, a normal one and a sharp acceleration. Keep pose times fixed. Try clear air, uniform haze and depth fog. Let players stop at a familiar distance and identify the next turn separately. Keep camera motion optional. Compare the cue at the expected stopping point with and without the foreground.
 
 For a side view with a fixed camera orientation, a plane at axial depth `z` moves `f × distance / z` pixels opposite the camera, with focal length `f` in pixels. A stripe that travels exactly its own repeat between samples can stand still. Log projected spacing and inspect adjacent frames around a hitch. In [this test](https://github.com/dlcksghl159/realism-lab/blob/main/studies/veil/bands.md), two variants agreed pixel for pixel every tenth frame. Two thirds of the frame differed halfway between.
