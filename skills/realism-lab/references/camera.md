@@ -52,6 +52,16 @@ Try [Kites at Dusk](../scripts/sky.html) offline. In the first flight switch fro
 
 In the [tram example](https://github.com/dlcksghl159/realism-lab/tree/main/studies/awning/), the group loss measure barely helps. It stayed fixed while the station hid eight centered marks. [Check a sign through layers](layers.md) or [record the target surface](markers.md).
 
+## Travel feels too long or too short
+
+Keep the actual world displacement, lens, collision and acceleration fixed. Record movement when the player asks to stop and at rest. Constant speed `v` over a delay `t` adds `v × t`. With changing speed integrate the actual trajectory. A late press, a long coast and a wrong forward projection need different experiments.
+
+Try three spacings for a repeated edge such as a road post at both walk and dash speed. Vary the arrival phase. In 2D test one layer of the scrolling view and keep a landmark in another layer. In 3D compare near edges and distant scale cues. Check what survives on a small screen. Extra contrast and the number of repetitions can change together.
+
+- Ask someone to stop at a remembered mark. In a separate trip move them a fixed distance and ask them to place a marker afterward. Keep each response method. When one task uses braking and the other uses a cursor, check both controls on a visible target first.
+- If the route has equal costs for reciprocal mistakes, compare `abs(ln(perceived / actual))` for positive distances. Check the signed value too. If the job is landing safely, count overshoots, undershoots and clearance in game units. Keep missing responses and zero travel separate.
+- In [one headset dataset](https://github.com/dlcksghl159/realism-lab/tree/main/studies/veil/stars/) the middle density beat the sparse one on mean stopping error at the slowest speed and lost at the fastest. The endpoints alone missed that reversal. The files and plot labels have [limitations](https://github.com/dlcksghl159/realism-lab/tree/main/studies/veil/stars/method.md). Use this to choose tests. Derive actual spacing from your scene.
+
 ## Read the sign before the turn
 
 Set the last useful **start** of an action, then change the rule to require its **finish**. Mark the interval when a cue fits, clears blockers and still conveys its meaning. An earlier view can buy useful time even if the camera loses the sign by the deadline. Test someone arriving mid-sequence.
