@@ -216,6 +216,12 @@ python scripts/assignments.py scripts/assignments.tsv --budget 3
 
 Use this small tool for **binary**, equally weighted checks when each unknown result can vary freely. It cannot rank the harm to players, forecast prevalence or compare different inspection costs. [Three published choices](https://github.com/dlcksghl159/realism-lab/tree/main/studies/horizon/budget/) show why a high hit count can still leave the decision open.
 
+### What counts as the same fault?
+
+Before looking at the next patch, name the control, trigger and result. For a menu that closes on focus loss, record whether the menu vanished **and** which tool the next click uses. A close can cancel a preview or silently commit it. Ask what the author intended. Preserve an intentional choice.
+
+Have a second reader match later reports with your proposed tests hidden. Keep borderline matches in their own list. In [a review of 20 repairs](https://github.com/dlcksghl159/realism-lab/tree/main/studies/patch-notes/again/), a second patch added zero confirmed follow-ups. Counting an unintended action as the same fault as a menu staying open would add one. With no confirmed match, the quality of the proposed tests is still unknown. Look for a failing and a passing example where the intended outcome is recorded.
+
 ## When the last slot is tied
 
 A team has time for three checks. One list favors what needed repairs in earlier builds. A second list favors features that just changed. Before opening the next build, write the **actual action** for each check and name what would count as a hit. Reserve any routine checks, agree on the budget and retain candidates with no evidence. Mark time and risk separately if checks cost very different amounts.

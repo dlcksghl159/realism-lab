@@ -1,0 +1,3 @@
+case	anchor	release	line	condition	literal	with_test	reason
+padding	T1.06	13.2	14	The clear button takes part in width synchronization	new	missed	The test at 200% scale leaves width synchronization unspecified. The connection to this button is unconfirmed.
+toolbar	T2.15	13.4	4	A toolbar dropdown loses focus and must leave the chosen option unchanged	new	missed	The Tab test checks closure alone. It leaves the toolbar location and the resulting selection unchecked.
