@@ -82,6 +82,7 @@ CHECKS = (
     "studies/palette-roles/check.py",
     "studies/thimble/windows/check.py",
     "studies/thimble/critique/check.py",
+    "studies/thimble/player/check.py",
     "studies/forks/check.py",
     "studies/next-report/check.py",
     "studies/linger/check.py",

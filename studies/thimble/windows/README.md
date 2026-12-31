@@ -6,7 +6,7 @@ Thimble jumps from a wide stride into a landing. At 24 pixels a dot on each sole
 
 ![Frames 10 and 12 at 24 and 48 pixels. The lower quarter changes in seven places at 24 and 32 places at 48.](pair.svg)
 
-[Study plan](../reading/transfer.md) · [Earlier marker result](../reading/method.md) · [Methods and offline check](method.md) · [All measurements](matches.tsv)
+[**Play the two orders**](https://dlcksghl159.github.io/realism-lab/step/) · [Offline copy and controls](../player/) · [Study plan](../reading/transfer.md) · [Earlier marker result](../reading/method.md) · [Methods and offline check](method.md) · [All measurements](matches.tsv)
 
 ## Which way did the drawings play?
 

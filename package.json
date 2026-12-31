@@ -95,6 +95,7 @@
     "test:flight-frames": "node tests/flight-frames.mjs",
     "test:flight": "node web/build-reed.mjs --check && node tests/flight.mjs",
     "test:model": "node web/build-reed.mjs --check && node tests/reed-model.mjs",
+    "test:step": "node studies/thimble/player/browser.cjs",
     "test:ink": "node tests/ink.mjs",
     "test:arcade": "node tests/arcade.mjs",
     "test:look": "node tests/look.mjs && node studies/look/score.mjs && python -S studies/look/verify.py",

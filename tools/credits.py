@@ -156,6 +156,10 @@ We drew the [gauges](studies/steam-gauge/) and [mountain trams](studies/palette-
 
 [Starting points](studies/starting-points/questions.md) and [Thimble’s critique](studies/thimble/critique/sources.md) link the accounts, papers and documentation behind each group of questions. We made the exercises, summaries, selections and diagram with AI assistance. The four editorial readings are by AI assistants. They are separate from the published research with human observers. Code is MIT. Our articles, figures and records are CC BY 4.0. The source material belongs to its respective authors.
 
+## Thimble’s step
+
+[The viewer](studies/thimble/player/) repacks our own [small drawings](studies/thimble/windows/) without a remote dependency. The original art, comparisons, text and nine language editions are CC BY 4.0. Code is MIT. We used AI assistance for art, programming, analysis and translation. The deck contains no participant data.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

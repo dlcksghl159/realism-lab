@@ -6,6 +6,7 @@ A tailor’s apprentice with a thimble for a hat, a needle in his pack and a pro
 
 Start with [what fits in 48 pixels](cloth/). Zoom in on the eye. Now pick a material you would protect in a smaller drawing. It is surprisingly easy to improve the average and lose that detail.
 
+- **[Play the step](https://dlcksghl159.github.io/realism-lab/step/)** · Move the mouse to the left. Point the nose right. Which way do the drawings run? [Take the trial offline](player/).
 - **[Which drawing should you keep?](reading/)** · Try a wide stride and a crossing. Can four cards play both ways? [See how sixteen studies change the question](reading/sources.md).
 - **[What did the dots miss?](windows/)** · Both boots stay in the same two cells while seven places in the outline change. Reverse all six drawings. Now watch just four ticks.
 - **[Make the toy](studio/)** · The geometry, wool, lights and motion are procedural. Render your own pose in Blender.
