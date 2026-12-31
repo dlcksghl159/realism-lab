@@ -137,6 +137,8 @@ Stage a small mistake and a recovery. Keep the outcome, contact and timing. Chan
 
 Try the gesture at sprite size with another viewer who has not seen the close shot. If two versions have identical silhouettes, look for the cue inside them. If all the words you hear are about waiting, check input separately. [How we picked that comparison](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/critique/).
 
+**Split the gesture before asking for a bigger one.** Make a square of four takes. Keep or turn the head. Tap or cover the work. Keep the repair and its timing. Try one angle at the bench and one from above. In [a felt tailor’s workroom](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/seam/), the version with *both* hands covering the seam still showed more thread from above. The nod in the other take hid it. Changing just the hands never reversed the count. Ask which surface is in the way before asking for a different performance.
+
 ## Time the hand and draw the stroke
 
 A pen can touch the right spot on a flat board and arrive early as soon as the camera turns. Decide which clock owns the contact. A finger touching a rune needs a shared time in object space. A flat progress scan can instead require constant screen speed.

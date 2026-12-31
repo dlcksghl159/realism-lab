@@ -68,6 +68,8 @@ Save one condition before tuning. Try the opposite order. If every proposed succ
 
 In [one twelve-card comparison](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/critique/) the two art readers picked a slipped stitch. The two looking for a repeatable check picked a thread pull. All four AI readers chose the pull somewhere. Even the two who picked the same three in the same order wanted to try different body movements first. Save both readings. Readers choosing questions cannot tell you what a player actually saw.
 
+**Film the combinations you did not propose.** If a take changes two gestures, keep both original takes and swap just one gesture. In [five takes of the same repair](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/seam/), raising the camera reversed which take showed more thread. Holding the head turn fixed removed every reversal. This changed the question from “should the hand move away?” to “which part should stay visible as the head turns?” The audience can still prefer a take that hides the thread.
+
 ### Start with a decision someone wants to keep
 
 Find a first-hand explanation of a technique that breaks the rule you are about to enforce. Cover the purpose for a first reading. Write a check and what action it would recommend. Restore the brief. Does that change what you would protect? Can your test separate a deliberate exception from a broken version that produces the same number?

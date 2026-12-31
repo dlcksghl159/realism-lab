@@ -13,6 +13,12 @@ A glove should hold a lever and miss its guard. A visor should turn past the che
 
 For two [hands sharing a handle](animation.md#pass-a-handle-between-two-characters), include poses before and after the overlap. A feasible grip at each instant can require one hand to slide across the handle.
 
+### When the wrist reaches and the cuff catches
+
+Start with a marker near the actual grip. Subtract its **rotated offset** from the target to find the wrist. For two links of length `u` and `v`, let `d` be the shoulder-to-wrist distance. Check `|u−v| < d < u+v` before choosing a bend. The elbow lies on a circle centered `x = (u²−v²+d²)/(2d)` from the shoulder along the reach. Its radius is `sqrt(u²−x²)`. Pick a [stable direction](animation.md#when-the-elbow-flips) in that plane.
+
+Hold the grip through the whole test. Try changing the bend first. Check the obstacle above the arm as well as the one below it. In [the sewing shot](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/seam/#what-the-toy-is-touching), lifting the sleeve to clear the work put it through the face. Changing the bench, shoulder rest and scarf made space for the original action. For a fixed work surface, try a footstool, a step or a different reach. Retest where the player stands and what the camera can see.
+
 ## Turn through an opening
 
 Find one command that clips a post and another that almost does. Keep the center path and vary only the start of rotation. At each instant intersect the object's **current edges** with the opening plane. Measure only those intersections against the posts, then repeat across the wall thickness. Also track initial overlap. A wide silhouette can be outside the wall when it reaches maximum width.
