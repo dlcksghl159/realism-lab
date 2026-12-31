@@ -9,6 +9,12 @@ Try this for a blank patch on a feathered wing, grass growing through a ground c
 3. Flood the empty area from the image bounds in the second draw. Pixels that touch that area are part of the exterior. An enclosed pocket may be a hole you need to close or useful space between the legs. Check whether a previously enclosed area now connects to the outside. Closed loops can open with a single missing sample.
 4. Check a grazing side view, the most folded and extended poses and the view halfway through the movement. Repeat at another resolution or subpixel offset with the real low-detail mesh. Judge first at playing speed and then inspect stills. Check shadow, depth prepass, reflection, selection and export separately.
 
+### One hole on the wrong side
+
+For a cutout that identifies a token, draw a plain pair with left and right openings. Add the same grain and shrink both through the same offsets. Flood from outside. Mark each remaining pocket and ask whether it still overlaps the intended gap on the correct side. Repeat with the actual game background, outline and camera motion. Count opposite-side pockets separately from the total.
+
+In [a test of engraved signs](https://github.com/dlcksghl159/realism-lab/tree/main/studies/outside/cut/), the intended hole joined the background while a groove on the far side closed. A count of one passed. Extra clearance sometimes restored the opening alongside new gaps. At eight pixels the plain pair matched exactly. Draw a small alternative before adjusting the filter again.
+
 ## Use the smallest repair that holds up
 
 - If two surfaces occupy the same intended position, assign ownership of that area. Remove duplicate faces, change the overlap or anchor one surface to the same moving points. A high-resolution normal map cannot fix depth order.

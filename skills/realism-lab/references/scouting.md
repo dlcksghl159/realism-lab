@@ -154,6 +154,12 @@ Two studies can disagree about the best moment in a stride. Write down what the 
 
 Match the job in your build. If a character should keep aiming left during a retreat, test the very first visible face separately from how the feet step. If the character is hard to follow in a crowd, keep those pixels fixed and reverse only the nearby figures. Count decisions that follow the neighbors. A capture can verify that you held the target constant. It takes a person to tell you where they thought it was going.
 
+### Change whose work you search
+
+Look for the person who makes a detail and the one who has to ship it. Try their local words for a failure, a shortcut and its cost. Locate the original production account. Treat translations and reposts as one source. Look for the same decision under another name in your existing checks.
+
+In [five production examples](https://github.com/dlcksghl159/realism-lab/tree/main/studies/outside/), a missing mark led to a type designer’s preview settings. A cutout led to a print artist’s account of grain. Each yielded a small paired experiment. A punch that looks as if it landed after cancellation already had [a test](play.md). Reuse it and try changing the first recovery drawing alone.
+
 ## Decide whether a lead earns a test
 
 - **Find an existing exercise.** Search by the symptom and mechanism independently. Would it change the same decision for the same player, device and moment? If so, reuse it. A new language, title, engine or citation alone need not mean a new experiment.

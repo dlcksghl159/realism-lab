@@ -233,6 +233,10 @@ Original analysis, short examples and diagrams by Realism Lab in [three reviews]
 
 Original [side view](web/veil/shore/) and [forward view](web/veil/harbor/), procedural paintings, geometry, diagrams and [measurements](studies/veil/bands.md) by Realism Lab. The comparison cites work by Pretto and colleagues and Sudkamp and Souto. No art or trials from those experiments were used. New code under MIT and artwork and text under CC BY 4.0.
 
+## An opening in a stamp
+
+[Five questions from production practice](studies/outside/) cites the original written accounts. [The stamp comparison](studies/outside/cut/) uses independent geometric emblems and invented cuts. It contains no third-party graphics. New text, charts and artwork by Realism Lab under CC BY 4.0. Code under MIT.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.
