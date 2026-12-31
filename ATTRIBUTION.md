@@ -173,6 +173,10 @@ The [second film comparison](studies/web-film/second/) uses Realism Lab’s own 
 
 The [elbow study](studies/thimble/elbows/) builds on the original [workshop and toy](studies/thimble/seam/). Realism Lab made the drawing, sections, tables and article with AI assistance under CC BY 4.0. Scripts including the [angle helper](skills/realism-lab/scripts/elbow.mjs) are MIT. The [method](studies/thimble/elbows/method.md) covers the proxy shapes and measured surfaces.
 
+## Picking up a spool
+
+The [proposed study](studies/spool/plan.md), [three readings and local search record](studies/spool/prior.md) and the [follow-up on a missing task](studies/spool/recovery.md) are original Realism Lab work with AI assistance under CC BY 4.0. Outside studies and production accounts are linked for reference and retain their own terms.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

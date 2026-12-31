@@ -70,6 +70,12 @@ In [one twelve-card comparison](https://github.com/dlcksghl159/realism-lab/tree/
 
 **Film the combinations you did not propose.** If a take changes two gestures, keep both original takes and swap just one gesture. In [five takes of the same repair](https://github.com/dlcksghl159/realism-lab/tree/main/studies/thimble/seam/), raising the camera reversed which take showed more thread. Holding the head turn fixed removed every reversal. This changed the question from “should the hand move away?” to “which part should stay visible as the head turns?” The audience can still prefer a take that hides the thread.
 
+### Start one action earlier
+
+Write down what someone has already done to reach the moment in your brief. Look for a reason another person could never reach it. Then skip the animation, return after a distraction and try the next action. Keep one control that works through the whole sequence. Include the input method and any setting the player would already have to know about.
+
+In [three readings](https://github.com/dlcksghl159/realism-lab/blob/main/studies/spool/prior.md) every AI reader ended up suggesting a contact shadow. All three had searched for one. Shared words and the premise of an already successful drop can narrow the search long before anyone ranks ideas. Keep the original picks. Ask how you would choose if the person could never pick up the object, or could land it but missed what happened next.
+
 ### Start with a decision someone wants to keep
 
 Find a first-hand explanation of a technique that breaks the rule you are about to enforce. Cover the purpose for a first reading. Write a check and what action it would recommend. Restore the brief. Does that change what you would protect? Can your test separate a deliberate exception from a broken version that produces the same number?

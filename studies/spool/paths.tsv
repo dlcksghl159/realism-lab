@@ -1,0 +1,12 @@
+reader	tool	requests
+1	notes.py --limit 2	wooden spool | weightless | carry | contact shadow
+1	browse.mjs	"lift" "shadow" | "spool" | "drag" "release" | --read surface:99 --near 0
+1	Select-String	^##|weightless|float|spool|carry|pick up
+1	Select-String	^##|weightless|spool|floating|contact shadow
+1	Select-String	^## An empty box corner|^## One shadow can become four|^## Pick the next measurement|^## When a correct press
+2	notes.py --limit 3	weightless | carry | contact shadow | pick up
+2	browse.mjs	"contact" "shadow" | "drag" "lift" | "spool" | "grip" "release" | "weightless" | "carry" "drop"
+2	browse.mjs --read	surface:99 --near 1 | pixels:5 --near 0 | miniatures:5 --near 0 | contact:38 --near 1 | animation:5 --near 0 | selection:5 --near 0
+3	notes.py --limit 3	thread spool | feels weightless | pick up and put down | contact shadow | drag and drop | weightless
+3	browse.mjs	"contact" "shadow" | "drag" "release" | "weightless" | "spool" | "grip" "release" | "pick up" "object"
+3	Select-String -Path references/diagnosis.md	weightless
