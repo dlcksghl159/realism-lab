@@ -90,6 +90,10 @@ Use `fixed` and `moving` for the mean negative product of spatial slope and time
 
 In [two offshore samples](https://github.com/dlcksghl159/realism-lab/tree/main/studies/swell/) camera travel created opposite signs at the two scales on 19 and 39 dates. Giving the low and high frequencies separate directions recovered fewer than half the reversals at rest on either coast. Changing blur or the sign margin changed the counts. Check your game's own movement and filters.
 
+### A cheaper wave set
+
+Compare the filtered motion at a width that neither version was tuned to. Keep a diagonal camera move in the test. At 0, 4 and 12 m a [21-wave fit](https://github.com/dlcksghl159/realism-lab/tree/main/studies/few-waves/) reproduced the motion score of 156 waves. At 2 m the score changed from −0.315 to −0.163. The sign survived. The gap exceeded the tolerance in the study. Try a slower run, then watch a fixed post for repeated patterns. Save the change in height over time too. A good fit for average motion can lose the spacing between crests.
+
 ## Put a marker on a moving crest
 
 For one wave along X, let `k = 2π / wavelength`, `θ = k p − ω t + phase` and use `x = p − (s/k) sin θ`, `y = A cos θ`. A vertex tagged `p` moves sideways. A fixed post at `x` needs the inverse. Start at `p = x` and repeat `p = x + (s/k) sin θ(p)` with `|s| < 1`. For residual `r = p − (s/k) sin θ(p) − x`, a height error bound is `|A k r| / (1 − |s|)`. Stop against the required precision with an iteration cap and a bracketed fallback. Match phase time, displacement and the mesh diagonal. On a coarse mesh query the drawn triangle for visual contact. Keep the simulation’s support model explicit. [Test a post and crossing waves](https://github.com/dlcksghl159/realism-lab/tree/main/studies/ripples/).

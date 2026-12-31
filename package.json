@@ -7,6 +7,7 @@
   "type": "module",
   "scripts": {
     "test:pin": "node studies/spool/pin/check.mjs && node studies/spool/pin/picture.mjs && node studies/spool/pin/mesh.mjs",
+    "test:few-waves": "node studies/few-waves/proof.mjs && node studies/few-waves/replay.mjs 51001 && node studies/few-waves/replay.mjs 42059 && node studies/few-waves/levels.mjs",
     "test:encounter": "node studies/swell/encounter.mjs",
     "build:footing": "node web/thimble/stage/build.mjs",
     "test:footing": "node web/thimble/stage/build.mjs --check && node web/thimble/stage/check.mjs --file",

@@ -295,6 +295,10 @@ Realism Lab wrote [the study](studies/keepers/), [case descriptions](studies/kee
 
 [Borrow](studies/borrow/) links public Godot reports in its [sample](studies/borrow/candidates/proposals.tsv), with [selection sources](studies/borrow/search.md). It uses original paraphrases, diagrams, tasks and synthetic readings. No reported game files, screenshots or code ship here. The excerpts in the retrieval record come from this project's guides and studies.
 
+## A smaller water mesh
+
+[Few waves](studies/few-waves/) uses NOAA/NDBC observations from [51001](studies/few-waves/51001-sources.tsv) and [42059](studies/few-waves/42059-sources.tsv) in 2024. The public observations retain their source status. See [archive and method notes](studies/few-waves/search.md) for terms and the positive quadrature references. Selection, wave synthesis, analysis, drawing and implementation are ours. No agency endorsement is implied.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.
