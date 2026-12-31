@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 454" role="img" aria-labelledby="title desc">
+<title id="title">What changed on the second launch?</title>
+<desc id="desc">Four views of a blue arrow at launch. Both builds agree on the first shot. When the same arrow is reused, only the altered build shows a black circle on the target before the arrow arrives.</desc>
+<defs>
+  <pattern id="tiles" patternUnits="userSpaceOnUse" width="26" height="26">
+    <rect width="26" height="26" fill="#e9eee6"/>
+    <path d="M0 26V0H26" fill="none" stroke="#c9d5c7" stroke-width="2"/>
+  </pattern>
+  <g id="shot">
+    <rect width="364" height="104" fill="url(#tiles)"/>
+    <path d="M14 52H48m-25-8h13m-9 16h17" stroke="#7f9eae" stroke-width="3"/>
+    <path d="M46 42H63L73 51V53L63 62H46L54 52Z" fill="#3892cb"/>
+    <path d="M58 52H102" stroke="#205c91" stroke-width="6"/>
+    <path d="m85 38 31 14-31 14 6-14Z" fill="#165a97"/>
+    <path d="M124 52H290" stroke="#728b86" stroke-width="2" stroke-dasharray="4 8"/>
+    <rect x="286" y="26" width="52" height="52" fill="#dd4e3b"/>
+    <rect x="293" y="33" width="38" height="38" fill="none" stroke="#ffc0ac" stroke-width="2"/>
+    <path d="M312 43V61m-9-9H321" stroke="#fff7dd" stroke-width="3"/>
+    <rect x=".75" y=".75" width="362.5" height="102.5" fill="none" stroke="#afc1b4" stroke-width="1.5"/>
+  </g>
+</defs>
+<rect width="960" height="454" fill="#faf8f0"/>
+<g font-family="Arial, sans-serif" fill="#143838">
+  <text x="32" y="45" font-size="29" font-weight="bold">The arrow flies. When does the hit appear?</text>
+  <text x="32" y="77" font-size="18">Pause at launch, before the arrow could reach the red tile.</text>
+  <g font-size="18" font-weight="bold">
+    <text x="172" y="125">First shot</text>
+    <text x="564" y="125">Same arrow, used again</text>
+    <text x="32" y="196">Working</text>
+    <text x="32" y="326">Altered</text>
+  </g>
+  <use href="#shot" x="172" y="140"/>
+  <use href="#shot" x="564" y="140"/>
+  <use href="#shot" x="172" y="270"/>
+  <use href="#shot" x="564" y="270"/>
+  <circle cx="876" cy="322" r="17" fill="#10151a"/>
+  <path d="M876 350V408H827" stroke="#a8382a" stroke-width="2" fill="none"/>
+  <text x="810" y="415" text-anchor="end" fill="#98372a" font-weight="bold" font-size="19">The mark from the last hit appears too early.</text>
+  <text x="32" y="415" fill="#416059" font-size="16">Illustrative frames</text>
+</g>
+</svg>

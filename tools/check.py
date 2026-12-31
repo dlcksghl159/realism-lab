@@ -122,6 +122,7 @@ CHECKS = (
     "studies/swell/chart.py",
     "studies/blink/check.py",
     "studies/keepers/check.py",
+    "studies/borrow/check.py",
     "studies/forks/check.py",
     "studies/next-report/check.py",
     "studies/linger/check.py",

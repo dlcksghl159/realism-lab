@@ -120,6 +120,8 @@ The shortest selection can be fragile. Check a nearby release, an interrupted ac
 
 Compare the same case with the project alone and a brief note. If all succeed, report the tie. Look for a failure that survives the strongest existing test. In [54 game repairs](https://github.com/dlcksghl159/realism-lab/blob/main/studies/lookalikes/results.md), every condition matched the requested behavior. Two reports also identified a flash that outlived the game timer. Keep the original scores, show that family separately and test a contrasting effect that **should** continue. Then try to make the original result fail with an ordinary player action outside the replay.
 
+Separate finding a passage from using it. In [nine bilingual examples](https://github.com/dlcksghl159/realism-lab/tree/main/studies/borrow/), every AI reader chose the right test from four checks, including those with no passage. None of the selected excerpts won both evidence votes. Ask the next reader to write a test from scratch. For a reused arrow, a check that the arrow flies can miss the old impact flashing on the target. Ask for the frame to save and the part of that frame to inspect.
+
 ### Did the advice help?
 
 Save the first proposal. Compare a fresh look, ordinary advice and the guide on the same tasks. Include a working exception. Ask for the required result separately from the predicted behavior. A good way to challenge an effect can still leave it intact. After running the test, check which parts someone would actually change.

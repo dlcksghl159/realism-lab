@@ -291,6 +291,10 @@ The [painted courier, curved model, lighting, portraits and comparison](studies/
 
 Realism Lab wrote [the study](studies/keepers/), [case descriptions](studies/keepers/handoff/), example and scoring protocol, with AI responses as recorded in the experiment. These materials use CC BY 4.0. The checker is MIT. The [pilot](studies/keepers/pilot.md) credits the OpenTTD and osu! framework contributors. The authors of the [pinned game tests](https://github.com/ppy/osu/blob/fbbb469a0f91864804a1bd2b1f39a03b020a8add/osu.Game.Tests/Visual/Gameplay/TestSceneGameplayMenuOverlay.cs) retain their respective rights. The lab distributes observations and comparisons, with no game code or assets.
 
+## A second reading
+
+[Borrow](studies/borrow/) links public Godot reports in its [sample](studies/borrow/candidates/proposals.tsv), with [selection sources](studies/borrow/search.md). It uses original paraphrases, diagrams, tasks and synthetic readings. No reported game files, screenshots or code ship here. The excerpts in the retrieval record come from this project's guides and studies.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.
