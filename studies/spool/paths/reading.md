@@ -32,6 +32,10 @@ The [additional audit](audit.py) keeps counts by session in memory to reselect e
 
 For each drag that crossed a given limit we recorded the first logged crossing at that limit and the difference from the first crossing of 6. The [onset table](onset.tsv) uses nearest ranks, indexing from one at the ceiling of 0.5 or 0.9 times the count. A zero difference can include separate events with the same timestamp. Never-crossing trials remain in the total. They have no assigned delay. This check and the [artificial substitutions](substitute.py) were added after the main analysis. For the latter the paired subset provides peak bins only. Each hypothetical edit applies to a separate table, keeping that table’s two task totals fixed.
 
+## Which motion should we seek next?
+
+[Look for a requested return in another task](../returns/before.md). The first job concerned a tap or a drag. A person tracing a shape can have a reason to return deliberately. That lets us test the observation method on a different job, with different units.
+
 ## Reproduce
 
 From this directory with Python 3.10 or later, no packages required.
