@@ -115,6 +115,12 @@ Trigger two distant labels together. Reuse a slot at a third origin while the ca
 
 In [Thimble Post](https://dlcksghl159.github.io/realism-lab/postman/), pause halfway through a label. Look for 15 art pixels of rise and 75% opacity. A fade in place fails. Deliver an old completion after reuse and check the new number survives. See the [LÖVE and Unity sketches](https://github.com/dlcksghl159/realism-lab/tree/main/studies/postman/).
 
+## Read a trail after a turn
+
+Hide the moving object behind a post. Let it reappear for a single frame. Repeat with a recent change of direction and check whether the trail sticks out past the edge that hits first. If you clear old strokes, keep the actual age of the surviving span. A short trail can mean a fresh turn as well as a slow object.
+
+Check two drawings in succession. In [a pair of throws](https://github.com/dlcksghl159/realism-lab/tree/main/studies/flight-marks/), identical final pictures conceal contact times 87.5 ms apart. Revealing an earlier pose separates them. Ask for a timed press, a speed judgment and a preference separately.
+
 ## Check the pose that owns the effect
 
 If a body stops halfway through a tick, a foot scheduled to land at its end can still be above the floor. Sample heel and ball from the **solved skeleton**, in the support's space, at the event and through the hold. Check the next release too. If a new step starts immediately, one pose at the previous plant can keep the effect attached. Compare knee travel, joint limits and the next stride before adopting it. A moving deck needs a deck-relative anchor. A landing on deforming ground needs a surface query at release.

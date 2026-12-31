@@ -330,6 +330,10 @@ Realism Lab wrote [the study](studies/keepers/), [case descriptions](studies/kee
 
 [Two drops a quarter millimetre apart](studies/spool/lag/) reuses our [original spool](studies/spool/) and [camera solver](studies/tracking/). The [plan and reading](studies/spool/lag/before.md) links to the game developer account and damping references. The tests, diagram, implementation and derivation are ours.
 
+## When the glove closes
+
+[Flight marks](studies/flight-marks/) uses our original felt ball, glove, pixel art, movement rules and measurements. The [research notes](studies/flight-marks/search.md) link to studies of motion lines and interception, production examples and a radar comparison. No outside recordings, drawings, stimuli or participant records are included.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.
