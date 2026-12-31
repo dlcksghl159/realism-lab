@@ -163,12 +163,23 @@ async function timeChecks() {
       return c.getContext('2d').getImageData(0, 0, c.width, c.height).data
     }
     const diff = (a, b) => a.reduce((n, x, i) => n + Number(x !== b[i]), 0)
+    const glyphs = (name) => {
+      for (const node of document.querySelectorAll('use')) {
+        const link = node.getAttribute('href')
+        verify('missing icon ' + link, link && one(link)?.tagName === 'symbol')
+        if (node.ownerSVGElement.getBoundingClientRect().width > 0)
+          verify('empty icon ' + link, node.getBBox().width > 0 && node.getBBox().height > 0)
+      }
+      verify('transport ' + name, one('#play use').getAttribute('href') === '#i-' + name)
+    }
+    glyphs('play')
     const pose = picture()
     verify('first', document.documentElement.lang === 'ko' && tick() === 28 && !active())
     sel('take', 'U')
     verify('new drawing', diff(pose, picture()) > 100)
     click('play')
     advance(0)
+    glyphs('pause')
     verify('start at ready', active() && tick() === -12)
     advance(200)
     verify('launch', tick() === 0)
@@ -192,6 +203,7 @@ async function timeChecks() {
     advance(1)
     verify('landing', tick() === 60)
     advance(800)
+    glyphs('again')
     verify('end', tick() === 72 && !active() && el('next').disabled)
     click('play')
     advance(0)
@@ -246,6 +258,7 @@ async function timeChecks() {
       sel('cut', i)
       advance(0)
       advance(450)
+      glyphs('pause')
       verify('same frame', tick() === 15)
       played.push(picture())
       if (i === 1) {
@@ -255,6 +268,7 @@ async function timeChecks() {
         advance(0)
       }
       advance(1000)
+      glyphs('again')
       verify('played ' + i, !active() && tick() === 72)
       verify('withhold', el('blind').innerText.indexOf('Original') === -1)
     }
