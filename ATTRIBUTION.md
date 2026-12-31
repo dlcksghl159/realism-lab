@@ -221,6 +221,10 @@ Original analysis, short examples and diagrams by Realism Lab in [three reviews]
 
 [Would you know where to stop?](studies/veil/stars/) is a new analysis by Realism Lab using the [public research files](https://github.com/ambikabansal/Virtual-Environments/tree/c9a4acd6acf976178a270b2bbef4b616498a1772/Data_Density) linked by A. Bansal, M. McManus and L. R. Harris in [PLOS ONE, 2026](https://doi.org/10.1371/journal.pone.0333039). See the [filtering and coding notes](studies/veil/stars/method.md). The article uses CC BY. The authors’ files and analysis code are not redistributed. New text and chart by Realism Lab under CC BY 4.0. New code under MIT.
 
+## The interruption at a crossing
+
+[The hit you hear when the sound stops](studies/two-edges/) reanalyzes [Experiments 1 and 4](https://osf.io/3jngc/) by H. S. Meyerhoff and S. Suzuki, [paper and authors](https://pubmed.ncbi.nlm.nih.gov/30475053/). The analysis uses [aggregate counts](studies/two-edges/method.md). The authors’ archives, task programs, diagrams and participant records remain at source. New code by Realism Lab under MIT. New text and illustration under CC BY 4.0.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

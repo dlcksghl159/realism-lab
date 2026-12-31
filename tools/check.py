@@ -101,6 +101,7 @@ CHECKS = (
     "studies/raised/board/check.py",
     "studies/skipped/check.py",
     "studies/veil/stars/check.py",
+    "studies/two-edges/check.py",
     "studies/forks/check.py",
     "studies/next-report/check.py",
     "studies/linger/check.py",

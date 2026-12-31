@@ -58,6 +58,12 @@ Compare a timestamp on the simulation clock to a timestamp on the output clock o
 
 Use the [hearing guide](hearing.md) for direction, occlusion and a second way of conveying a critical cue. Let players reduce vibration, disable loud repetitions and keep an alternative for important information.
 
+## Two places share one voice
+
+Send the same effect from each side separately, then both together. Swap their order across the repeat limit. Record accepted events, voice ownership, left and right output and what remains of the background. Global duplicate suppression can silence one side. A shared gain envelope can still move twice. Keep the gain driver running in an effect-muted control. See [the four sound controls](feedback.md#a-hit-that-nobody-played).
+
+Ask which side changed and what happened on each. Keep both answers on one row per attempt. The same success rate on the left and right could mean “both or neither” or “only one each time.” Check on a mono route as well.
+
 ## Separate a late effect from a late input
 
 Play one scheduled sound at a visible mark. Trigger the same effect with a tap. Keep contact, light and sound on a common recording. Log receipt and the shared cue in game time. A lead that fixes playback can leave the tap late. In [these constructed timelines](https://github.com/dlcksghl159/realism-lab/tree/main/studies/clock-routes/), adding 8 ms to sound looks identical on the recording to adding 8 ms before receipt while advancing the picture by 8 ms.

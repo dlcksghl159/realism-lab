@@ -129,6 +129,14 @@ Use a single writer per connected device. Keep each layer’s absolute end. For 
 
 Start a second drag on the same widget before the first cleanup finishes. Let only the current device owner and request revision stop it. Record submissions, any driver writes and measured response separately. Check disabled and reduced vibration. Keep a non-tactile path to the same information.
 
+## A hit that nobody played
+
+Two identical objects cross. Run a known pass and a known collision with a mark on one object. Repeat without it. Freeze the path, frame sequence and every unrelated sound. Log first contact, full visual overlap if any and the first visible clue to identity.
+
+Compare silence, an uninterrupted background, a brief effect on its own and a gap in the background. Next, play the effect over the background with and without the usual gain changes. Mute just the effect output while leaving its control signal active. Measure both edges of the change after the mix. A gain dip or frequency cut can leave sound present.
+
+Ask which object left on which side. Count claimed hits on passes, missed collisions and unsure answers. In [two published experiments we recounted](https://github.com/dlcksghl159/realism-lab/tree/main/studies/two-edges/), a gap alone drew more bounce reports from ambiguous motion. A change in the answers leaves open whether players could tell the events apart.
+
 ## Split alignment from waiting
 
 On one confirmed impact, log the first displayed change `V`, audible onset `A` after leading silence and physical vibration `H` if observable. Use one calibrated timeline. Label queue submissions, forecasts and device observations separately. Compare `A − V`, `H − V`, the spread across channels and the wait from input to the first response. Count missing channels independently. A vanishing spark and a lasting dent have different first visible frames after a drop.
