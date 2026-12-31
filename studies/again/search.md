@@ -29,9 +29,21 @@ We searched in English, Japanese, Korean and Chinese. Useful searches included `
 
 The pinned Defold tree puts category folders directly at the root. Its README shows another leading directory in a contribution example. We look for the actual project file anywhere in the tree. Individual examples can carry their own notices. Our results identify directories and locations in text. We distribute our checks and judgments. No game, art or script from either collection is bundled.
 
-Save the public [Godot tree](https://api.github.com/repos/godotengine/godot-demo-projects/git/trees/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e?recursive=1) and [Defold tree](https://api.github.com/repos/defold/examples/git/trees/8c6af7541c9ca10bed5481f82dda3d0a40fd7c39?recursive=1) as local JSON. Run from the repository root with Python 3.10 or later. Skip `--tree` for the offline replay once the rosters are published. Add `--write` with a tree to regenerate the selected roster.
+Save the public [Godot tree](https://api.github.com/repos/godotengine/godot-demo-projects/git/trees/ebf07882450a666e44dd9c3f50462543606d19ad?recursive=1) and [Defold tree](https://api.github.com/repos/defold/examples/git/trees/403bdaa02bc73068dd8999c1dd645b5a742a92a2?recursive=1) as local JSON. These links use the tree IDs. The earlier URLs used the commit IDs and returned those IDs in the response header. Both sets of entries matched exactly. The original script requires the tree IDs and stopped before scoring on its first run. Run from the repository root with Python 3.10 or later. Skip `--tree` for the offline replay once the rosters are published. Add `--write` with a tree to regenerate the selected roster.
 
 ```sh
 python -B -S studies/again/frame.py G --tree godot.json
 python -B -S studies/again/frame.py D --tree defold.json
+```
+
+## First reading
+
+The [Godot roster](G.tsv) contains 140 directories. Fifteen names from each route gave us **34 distinct openings**. All three picked just one in common. In the remaining 106 directories, 54 names produced no search signal at all. We drew 12 of those and 24 of the other 52. This makes 70 packets to read in two different orders.
+
+[Packet preparation](packets.py) reads the same tree and a private cache of pinned source as text. It fetched all 198 eligible scripts. One project reached the character limit. Both readers receive the same material. One starts from `north.txt` and one from `south.txt`. The packets contain keys and numbered lines. The directory list and scores are outside their instructions. Readings are AI judgments. Seeing a familiar codebase or inferring a topic from an identifier is possible.
+
+To prepare local copies with network access, put `godot.json` in your working directory and run this from the repository root. Keep the source packets private and preserve the upstream notices. Once cached the same command works without `--fetch`.
+
+```sh
+python -B -S studies/again/packets.py G godot.json .local/frame-audit --fetch
 ```
