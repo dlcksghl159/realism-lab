@@ -276,6 +276,10 @@ Realism Lab analyzed [the WAY-EEG-GAL collection](https://doi.org/10.6084/m9.fig
 
 Realism Lab wrote [the analysis, example and masked comparisons](studies/patch-notes/again/) under CC BY 4.0. Check code uses MIT. [Eight pinned release sections](studies/patch-notes/again/sections.tsv) credit the OpenTTD and Battle for Wesnoth contributors. The source release text remains with its authors.
 
+## A courier above the snow
+
+Realism Lab drew [the rooftop crossing](web/upbeat/roof/) and created [the clearance comparison](studies/upbeat/line/) with original poses, rules and markers. Code including [the pose clock](skills/realism-lab/scripts/retime.mjs) uses MIT. The illustration, writing and measurements use CC BY 4.0. [Timing references and math](studies/upbeat/line/math.md) credit the related work.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

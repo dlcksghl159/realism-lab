@@ -74,6 +74,17 @@ If the animation has `a` ticks up and `b` down, dividing them by playback multip
 
 Track a foot, the pelvis, the head and the collision body separately. A pose can tuck early while the center of mass continues to rise. Test a short release, low ceiling and moving ledge. Check the takeoff cue once, the foot on the correct support and the first accepted input after landing.
 
+Use [the pose clock](../scripts/retime.mjs) for a clip with a known apex. A [one-second crossing](https://github.com/dlcksghl159/realism-lab/tree/main/studies/upbeat/line/) put the marker on the wrong side of a line on both legs, even with smooth timing and a perfect landing. Compare at the same instant, then sample a fraction of a tick late. Check the largest gap as well as how often the answer changes.
+
+```js
+const clock = jumpClock(60, 'U', 'cubic')
+const u = tick / clock.ticks
+const pose = clock.at(u) // sample the gesture here
+const height = 584 * u * (1 - u) // keep the reference point on the game's arc
+```
+
+Use `N` for unchanged playback, `U` for a quicker rise and `D` for the reverse. For a reach, use `poseClock([[0,0], [0.3,0.4], [1,1]], 'rational')` with [playback, source] fractions. Inspect `minSpeed` and `maxSpeed`. The cubic keeps speed one at the marks but can reverse when the source interval is less than a third as long as its playback interval. The helper refuses a stall or reversal. A rational quadratic can keep time moving. Check the fastest part for a skipped pose.
+
 ## Camera
 
 For near-plane casts, static coverage, recoil and recovery, use the [camera checks](camera.md).
