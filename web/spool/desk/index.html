@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f2e5">
+<meta name="description" content="">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23104140'/%3E%3Ccircle cx='16' cy='16' r='12' fill='%23f9ddac'/%3E%3Ccircle cx='16' cy='16' r='7' stroke='%23ae4124' fill='none'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23261d19'/%3E%3Cpath d='M21 14h9v4h-9l2-2z' fill='%23e7331a'/%3E%3C/svg%3E">
+<title>Spool · Realism Lab</title>
+<style>/* style */</style>
+</head>
+<body>
+<!-- notices -->
+<svg aria-hidden="true" width="0" height="0" class="library" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 9.5a8.5 8.5 0 1 1 1 7"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M9 15l6-6M9 8l3.6-3.6a5 5 0 0 1 7 7L16 15m-1 1-3.6 3.6a5 5 0 0 1-7-7L8 9"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9.3 9a2.7 2.7 0 1 1 4.6 2c-1.2 1.1-1.9 1.3-1.9 3m0 3v.15"/></symbol>
+    <symbol id="i-lang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.1" ry="9.3"/><path d="M3.5 9.1h17m-17 5.8h17"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-3d" viewBox="0 0 24 24"><path d="M3.4 7 12 2l8.6 5v10L12 22l-8.6-5ZM3.4 7 12 12l8.6-5M12 12v10"/></symbol>
+    <symbol id="i-2d" viewBox="0 0 24 24"><rect x="3.3" y="3.3" width="17.4" height="17.4" rx="2"/><path d="M9.2 3.8v16.4M14.8 3.8v16.4M3.8 9.2h16.4M3.8 14.8h16.4" stroke-width="1.1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5.3 5.3L20 6.7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V3h6M3 15v6h6M15 3h6v6m-6 12h6v-6"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M3 9h6V3M3 15h6v6M15 3v6h6m-6 12v-6h6"/></symbol>
+    <symbol id="i-trial" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9m3.7 3L12 3l3-2"/><circle cx="9.5" cy="14.5" r="6.8"/><circle cx="9.5" cy="14.5" r="1.8"/><path d="M9.5 7.9v3"/></symbol>
+    <symbol id="i-lift" viewBox="0 0 24 24"><path d="M4 20h16M12 16V3M7 8l5-5 5 5"/></symbol>
+    <symbol id="i-angle" viewBox="0 0 24 24"><path d="M10.5 3.7A8.5 8.5 0 1 0 20.35 14M7 1.5l3.5 2.2L8 7.1m7-3.2.6.3m3 2.2.3.4m1.2 2.9.1.6"/><circle cx="12" cy="12" r="1.65"/></symbol>
+    <symbol id="i-options" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2.4"/><circle cx="16" cy="17" r="2.4"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 32 32"><path d="M11 16V6a2.2 2.2 0 0 1 4.4 0v8-2.5a2.2 2.2 0 0 1 4.4 0v3.2-1.8a2.2 2.2 0 0 1 4.4 0V16v-1.3a2.2 2.2 0 0 1 4.4 0v4.2q-.2 5-4 10H13q-1-2.8-8-8.9c-2-2 0-5.3 2.6-3.7l3.4 2.1Z"/><path d="M5 6a8.2 8.2 0 0 1 16.2 0" stroke-dasharray="1.2 3"/></symbol>
+    <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.9"/><circle cx="12" cy="12" r="2.45" fill="currentColor" stroke="none"/><path d="M12 2v3m-10 7h3m14 0h3M12 19v3"/></symbol>
+  </defs>
+</svg>
+<main>
+  <header>
+    <h1><span lang="en">Spool</span>
+      <svg class="stitch" aria-hidden="true" viewBox="0 0 235 42">
+        <path d="M1 25C42 6 57 36 111 22S134 0 130 11c-6 16 19 29 44 14 12-7 3-13-1-7-3 5 4 10 13 4" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/>
+        <path d="M230 1 186 23q-14 7-15 3t13-8Z" fill="#8d744c"/>
+        <path d="M230 1 176 24" stroke="#e2cf9a" stroke-width="1"/>
+        <path d="M174 25l8-3" stroke="#fff4dc" stroke-width="1.65" stroke-linecap="round"/>
+        <path d="M174 24q-7 5-13 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </h1>
+    <div class="views" role="group" data-label="view">
+      <button id="volume" data-view="3d" data-tip="volume"><svg class="icon"><use href="#i-3d"/></svg>3D</button>
+      <button id="flat" data-view="2d" data-tip="flat"><svg class="icon"><use href="#i-2d"/></svg>2D</button>
+    </div>
+    <div class="tools">
+      <button id="help" data-tip="help"><svg class="icon"><use href="#i-help"/></svg><span data-t="help"></span></button>
+      <button id="reset" data-tip="reset"><svg class="icon"><use href="#i-reset"/></svg><span data-t="reset"></span></button>
+      <button id="share" data-tip="share"><svg class="icon"><use href="#i-link"/></svg><span data-t="share"></span></button>
+      <label class="language">
+        <svg class="icon"><use href="#i-lang"/></svg>
+        <select id="lang" data-label="language"><!-- languages --></select>
+        <span id="name"></span>
+        <svg class="icon arrow"><use href="#i-down"/></svg>
+      </label>
+    </div>
+  </header>
+  <p id="offline" role="status" data-t="offline" hidden></p>
+  <div class="desk">
+    <section class="game" data-label="board">
+      <div class="frame">
+        <div id="stage" role="button" tabindex="0" data-label="board" aria-describedby="keys hand hint spoken" aria-pressed="false">
+          <svg id="overlay" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <g id="stem"><path id="stemline"/></g>
+            <g id="landing"><path id="foot"/></g>
+            <g id="aim"><use href="#ring" class="outline"/><path id="ring"/></g>
+            <g id="tether"><use href="#thread" class="outline"/><path id="thread"/></g>
+            <g id="check"><circle r="12.5"/><path d="M-6 0l4 4 8-9"/></g>
+            <g id="needle">
+              <defs><path id="sight" d="M0-14v7m0 14v7m-14-14h7m14 0h7M9 0A9 9 0 1 0-9 0A9 9 0 1 0 9 0"/></defs>
+              <use href="#sight" class="outline"/><use href="#sight"/>
+            </g>
+            <g id="pin"><circle r="4.4"/></g>
+          </svg>
+        </div>
+        <p id="loading" data-t="loading"></p>
+        <button id="fullscreen" data-tip="fullscreen"><svg class="icon"><use href="#i-full"/></svg></button>
+      </div>
+      <div class="caption">
+        <svg aria-hidden="true" id="action"><use href="#i-hand"/></svg>
+        <div class="message" role="status" aria-atomic="true">
+          <p id="hand"></p>
+          <p id="hint"></p>
+        </div>
+        <dl>
+          <div><dt data-t="gap"></dt><dd id="gap"></dd></div>
+          <div><dt data-t="height"></dt><dd id="height"></dd></div>
+          <div><dt id="distanceLabel"></dt><dd id="distance"></dd></div>
+        </dl>
+      </div>
+      <p id="spoken" class="sr" role="status" aria-atomic="true"></p>
+    </section>
+    <section class="controls" data-label="holdBy">
+      <h2 id="question" data-t="holdBy"></h2>
+      <div class="tracking" role="group" aria-labelledby="question">
+        <button id="grip" data-mode="grip">
+          <svg class="swatch" viewBox="0 0 58 42" aria-hidden="true"><circle cx="34" cy="21" r="17"/><circle cx="34" cy="21" r="13"/><circle cx="34" cy="21" r="3"/><path d="M38 19h13v4H38l1.5-2z"/><use href="#i-dot" x="9" y="3" width="26" height="26"/></svg>
+          <span data-t="grip"></span>
+        </button>
+        <button id="center" data-mode="center">
+          <svg class="swatch" viewBox="0 0 58 42" aria-hidden="true"><circle cx="29" cy="21" r="17"/><circle cx="29" cy="21" r="13"/><path d="M33 19h13v4H33l1.5-2z"/><use href="#i-dot" x="16" y="8" width="26" height="26"/></svg>
+          <span data-t="center"></span>
+        </button>
+      </div>
+      <button id="trial"><svg class="icon"><use href="#i-trial"/></svg><span id="trialText"></span></button>
+      <div class="adjust">
+        <label for="lift" class="slider">
+          <span><svg class="icon"><use href="#i-lift"/></svg><span data-t="lift"></span><b id="liftValue"></b></span>
+          <input type="range" min="0" max="20" value="12" id="lift" data-label="lift">
+        </label>
+        <label for="angle" class="slider">
+          <span><svg class="icon"><use href="#i-angle"/></svg><span data-t="angle"></span><b id="turnValue"></b></span>
+          <input type="range" min="-180" max="180" value="25" id="angle" data-label="angle">
+        </label>
+      </div>
+      <fieldset class="shadows">
+        <legend data-t="shadows"></legend>
+        <div class="light">
+          <label class="tick"><input type="checkbox" id="contact"><svg class="icon"><use href="#i-check"/></svg><span data-t="contact"></span></label>
+          <label class="tick"><input type="checkbox" id="cast"><svg class="icon"><use href="#i-check"/></svg><span data-t="cast"></span></label>
+        </div>
+      </fieldset>
+      <details id="extra">
+        <summary><svg class="icon"><use href="#i-options"/></svg><span data-t="extra"></span><svg class="icon arrow"><use href="#i-down"/></svg></summary>
+        <label><span data-t="gesture"></span>
+          <span class="pick">
+            <select id="method" data-label="gesture"><option value="both" data-t="both"></option><option value="tap" data-t="tap"></option><option value="drag" data-t="drag"></option></select>
+            <span id="methodName" aria-hidden="true"></span><svg class="icon arrow" aria-hidden="true"><use href="#i-down"/></svg>
+          </span>
+        </label>
+        <label><span data-t="approach"></span>
+          <span class="pick">
+            <select id="approach" data-label="approach"><option value="reserve" data-t="reserve"></option><option value="distance" data-t="byDistance"></option><option value="hover" data-t="hover"></option><option value="seat" data-t="seat"></option></select>
+            <span id="approachName" aria-hidden="true"></span><svg class="icon arrow" aria-hidden="true"><use href="#i-down"/></svg>
+          </span>
+        </label>
+        <p id="note"></p>
+        <p id="reduced" data-t="reducedNote" hidden></p>
+        <label class="tick"><input type="checkbox" id="guides"><svg class="icon"><use href="#i-check"/></svg><span data-t="guides"></span></label>
+      </details>
+    </section>
+  </div>
+  <footer aria-hidden="true"><span></span><svg class="icon"><use href="#i-dot"/></svg><span lang="en">Realism Lab</span><span></span></footer>
+</main>
+<div class="notice" id="sharing" hidden>
+  <label id="notice" for="url" role="status"></label>
+  <input id="url" readonly hidden>
+  <button id="dismiss" data-tip="close"><svg class="icon"><use href="#i-close"/></svg></button>
+</div>
+<dialog id="instructions" aria-labelledby="guide">
+  <div class="guideHeading"><h2 id="guide" data-t="help"></h2><button id="close" data-tip="close" autofocus><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <h3 data-t="move"></h3>
+  <p data-t="moveNote"></p>
+  <p data-t="tapNote"></p>
+  <h3 data-t="watch"></h3>
+  <p data-t="watchNote"></p>
+  <p data-t="shadowNote"></p>
+  <h3 data-t="keyboard"></h3>
+  <p data-t="keys" id="keys"></p>
+  <p data-t="moreKeys" id="moreKeys"></p>
+</dialog>
+<script>/* app */</script>
+</body>
+</html>

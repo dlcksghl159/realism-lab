@@ -175,6 +175,8 @@ The [elbow study](studies/thimble/elbows/) builds on the original [workshop and 
 
 ## Picking up a spool
 
+[Spool](web/spool/desk/) and its [portable copy](skills/realism-lab/scripts/spool.html) package the original drawing and room with new interface art, writing and translations under CC BY 4.0. Our code uses MIT. The page embeds Three.js r180 under MIT, Fraunces and Instrument Sans under their respective SIL Open Font Licenses. All three notices are embedded in both copies. [How the comparisons came together](studies/spool/) includes an original account of the research and the [plan to test easing](studies/spool/lag/before.md).
+
 The [proposed study](studies/spool/plan.md), [three readings and local search record](studies/spool/prior.md) and the [follow-up on a missing task](studies/spool/recovery.md) are original Realism Lab work with AI assistance under CC BY 4.0. Outside studies and production accounts are linked for reference and retain their own terms.
 
 ## One tap after a drag

@@ -178,6 +178,7 @@ CONTENTS = (
     "scripts/footing.html",
     "scripts/current.html",
     "scripts/chime.html",
+    "scripts/spool.html",
     "scripts/frame.mjs",
     "scripts/frames.py",
     "scripts/focus.mjs",

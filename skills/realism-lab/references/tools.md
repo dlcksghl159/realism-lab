@@ -84,6 +84,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/raised.html`](../scripts/raised.html) | [Turn a relief](surface.md#a-bevel-reads-as-a-pit), compare frozen and relit views, then try a step. See opposite shapes give the same pixels | Browser, offline in nine languages |
 | [`scripts/travel.html`](../scripts/travel.html) | [Try to drag the pin back to its start](selection.md#is-the-smallest-move-in-the-test). Keep the same path and change how you judge the release | Browser, offline in nine languages |
 | [`scripts/retime.mjs`](../scripts/retime.mjs) | [Retime a gesture](play.md#trade-time-across-a-jump), lock the landing and inspect playback speeds between any pair of marks | JavaScript module |
+| [`scripts/spool.html`](../scripts/spool.html) | [Hold the paper label](selection.md#keep-the-point-that-was-grabbed) through a turn. Try a drop at the edge, a cancelled drag and a second tap | Browser, offline in nine languages |
 | [`scripts/pin.mjs`](../scripts/pin.mjs) | [Keep a point under the pointer](selection.md#keep-the-point-that-was-grabbed) as a prop rises and turns, then check the gap at the table limit | JavaScript module |
 | [`scripts/pickup.mjs`](../scripts/pickup.mjs) | [Check a tap and a drag together, including the next press](selection.md#try-one-more-tap) | JavaScript module |
 | [`scripts/selection.mjs`](../scripts/selection.mjs) | [Measure visible edges and commit a tap once](selection.md) | JavaScript module |

@@ -78,6 +78,8 @@ This recognizer owns one pointer. Feed all delivered motion samples, including c
 
 ### Keep the point that was grabbed
 
+Open [Spool offline](../scripts/spool.html) and **Try a quarter turn**. In [this 3D example](https://dlcksghl159.github.io/realism-lab/spool/#en/3d/center/turn), switching from Center to Grip brings the gold dot back under the crosshair. Raise the lift to 20 mm to see the table stop. In the [overhead view](https://dlcksghl159.github.io/realism-lab/spool/#en/2d/grip/turn) turn off both shadows and change only the height. If the picture cannot show a lift, check the actual state before changing the light.
+
 Pick up a small off-center detail. Keep the finger still. Lift and turn the item. The item's center may need to move. If you constrain only the center, the paper under the finger can slip. Repeating the hit test each frame can pick a different face. Keep the original local point until the gesture ends.
 
 ```js
