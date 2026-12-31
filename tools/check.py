@@ -125,7 +125,7 @@ CHECKS = (
     "studies/borrow/check.py",
     "studies/few-waves/check.py",
     "studies/view-choice/both.py",
-    "studies/again/check.py",
+    "studies/again/both.py",
     "studies/aim-path/both.py",
     "studies/spool/lag/check.py",
     "studies/flight-marks/check.py",

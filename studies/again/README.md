@@ -4,6 +4,8 @@ A message offers to bring a window forward in five seconds. Two seconds later yo
 
 In [a Godot example](https://github.com/godotengine/godot-demo-projects/blob/64e8cd6dd1495acf1dfa1461d632b9b18abeab0e/misc/os_test/actions.gd#L51-L64), two buttons can set the window title. Each schedules an operation and restores the original title. We found that example by opening a directory that scored **zero in every search**.
 
+**Update.** [We read the remaining 146 directories](all.md). The three searches together missed 53 of 66 Godot leads and 51 of 67 Defold leads. Compare [all the ways to fill the last tied places](lottery.svg) with a random draw of 15.
+
 [What we would test in a game](observations.md) · [Plan locked before ranking](https://github.com/dlcksghl159/realism-lab/blob/f364fde8d30b944b2e2bfdf5ab75d8ad8bd2358f/studies/again/before.md) · [Two lists of sources](search.md)
 
 ## A budget of fifteen examples

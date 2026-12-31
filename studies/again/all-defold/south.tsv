@@ -1,0 +1,96 @@
+key	vote	sites	response	reason	check
+P064	Y	S01:6-8,S01:14-24	Upward bullet flight	Each press launches a bullet with its own travel time and removal callback.	Press space again after half a second and watch which bullets remain 1.25 seconds after the first shot.
+P011	Y	S01:3-5,S01:9-16,S02:1-6	Camera tracking moving target	A tap can attach the camera to a moving object and another can detach it while preserving its world position.	With tracking off, tap to follow then tap again midcourse and watch whether the camera moves through the next turnaround.
+P052	Y	S01:21-27,S01:35-37,S01:45-51	Welded block launch	A tap sets both travel and spin velocities on one block of the welded cluster.	Tap again as the cluster turns and compare the spin and trajectory on the next physics step.
+P039	N	S01:19-40,S01:43-53	Directional movement with coasting	Movement accelerates and slows from continuous direction input without a discrete activation.	-
+P076	N	S01:23-36	Automatic progress display	Elapsed time cycles three progress indicators without any player input.	-
+P028	N	S01:32-39,S01:41-73	Interpolated block motion	Rendering follows physics samples without a player control event.	-
+P021	N	S01:5-19,S01:22-25	Cycling panel resize	Startup initiates the size changes and each completion advances the cycle automatically.	-
+P051	N	S01:36-71,S01:85-105,S01:123-128	First-person camera movement	Clicks and Escape immediately change mouse capture while the view responds to continuous steering.	-
+P044	N	S01:24-46	Blocks pulled toward pointer	The controller continually directs forces toward touch coordinates without distinguishing a new press or gesture.	-
+P032	N	S01:39-60,S02:52-63,S03:8-21	Timed balls and overlap display	A recurring timer creates balls and sensor overlaps drive the display without player activation.	-
+P082	N	S01:7-11	Looping vertical motion	The vertical animation begins during initialization with no input handler.	-
+P065	N	S01:6-14	Text label editing	Typing or deleting updates the label immediately with no later response.	-
+P066	Y	S03:3-20,S03:29-41,S03:44-53,S01:27-41,S01:47-58	Enemy ship descent	Releasing a number key spawns a moving ship that can be removed by damage or by leaving the screen.	Release 1 then 2 before the first ship is hit and watch whether both continue moving on the next frame.
+P091	Y	S02:10-27,S02:40-52,S02:55-59	Animated model batches	The direct key press adds up to a hundred models and starts a looping animation on each successful creation.	Press the spawn key again during the first batch's animation and watch for an additional moving group on the next frame.
+P087	N	S01:6-12,S01:15-24	Continuous directional travel	Directional actions supply velocity for one frame at a time with no separate movement trigger.	-
+P074	N	-	-	The packet contains no eligible scripts.	-
+P090	Y	S02:6,S02:23-37,S02:40-43	Eased camera rotation	Dragging changes the target angles and the camera continues approaching them after release.	Make a second opposite drag before the view settles and check the direction of rotation on the following frame.
+P043	Y	S01:10-15,S01:18-22,S01:26-35	Swinging jointed weights	A tap redirects gravity on two jointed weights whose changing positions are drawn every frame.	Tap again during the sideways swing and check whether the paths bend downward before the next turning point.
+P054	Y	S01:5-10	Upward cube motion	Each press applies an upward impulse to the same body, affecting its subsequent motion.	Tap again during ascent and compare the upward displacement on the next physics step with the previous step.
+P092	N	S01:11-17,S02:10-18,S02:24-36	Orbiting character and label	Startup animations drive the character and its label tracks the resulting motion automatically.	-
+P045	N	S01:12-23	Interface texture swap	A click changes the assigned texture immediately without a transition or deferred restoration.	-
+P017	Y	S01:6-10,S01:19-27	Running character animation	Each number press changes the character image and starts a running sequence on the same sprite.	Press 1 then 2 midway through a stride and check which character takes the next step.
+P056	N	S01:10-18,S01:21-25	Pointer ray display	The line follows current pointer coordinates with no discrete trigger or continuing transition.	-
+P013	Y	S01:2-4,S01:23-37,S01:44-47	Smooth camera zoom	Wheel steps shift the desired distance and each frame moves the camera partway toward it.	Scroll up once then down once before settling and watch whether the camera reverses on the next frame.
+P075	Y	S01:9,S01:50,S01:53-55,S01:80-99,S02:4-6,S02:12-15	Selected character animation	Button presses request looping clips on the same model and dimming the selection only changes its color.	Choose dancing then walking during a dance step and observe which motion plays at the next footfall.
+P014	Y	S01:154-158,S01:162-173,S01:278,S01:289-305,S03:28-31,S03:113-118,S03:151-163,S03:171-184,S03:213-230	Knight turning animation	A standing direction change starts a turn and a guard postpones further transitions until the clip completes.	From the initial stance press left then right midturn and check which way the knight faces when the first turn ends.
+P081	N	S01:82-90,S01:95-99,S01:110-118	Repeated paired ball drops	Initialization and a repeating timer control the drops without player input.	-
+P027	Y	S01:6-10	Horizontal glide toward click	Each press cancels position animation before starting a new glide lasting 1.2 seconds.	Click right then left halfway through the glide and check the position 1.2 seconds after the first click.
+P088	U	S01:9-12,S01:16-21	Spawn and possible collision removal	Clicks create objects but the script does not establish whether they move into the hazard that deletes colliders.	-
+P034	N	S01:1-3	Looping horizontal movement	The motion starts automatically at initialization with no player activation.	-
+P068	N	S01:1-6,S01:13-22	Level title change	Releasing a number key synchronously reads the selected title and writes it to the label.	-
+P047	N	S01:4-16	Alternating axis movement	The movement sequence begins at startup and animation callbacks alternate its direction automatically.	-
+P055	Y	S01:1-3,S01:6-8,S01:10-17	Glide to tapped position	A movement flag blocks new taps until the half-second glide finishes and clears the flag.	Tap elsewhere after a quarter second and check whether the object reaches the first target at half a second.
+P023	N	S01:50-55,S01:124-142,S01:148-164	Pointer overlap highlighting	Highlighting reflects the current pointer position and overlap results without a distinct action starting a transition.	-
+P062	Y	S01:23-32,S01:35-52,S02:22-25,S02:36-40,S02:63-68	Restarted transform animations	Arrow presses select a new easing curve and reset each configured transform before replaying its motion.	Press left then right midway through the outward motion and check whether the demos return to their starting transforms immediately.
+P001	Y	S01:35-54,S01:56-65,S01:73-80,S02:36-54,S02:74-81	Ball motion after reset	The active physics handler removes its previous ball before creating another with the configured velocity and spin.	Tap again while the replacement ball moves and check on the next physics step for a fresh ball near the spawner and any surviving earlier ball.
+P036	N	S01:6-13,S01:16-23	Pointer facing rotation	Pointer movement sets the orientation directly without a separate press or animated turn.	-
+P048	N	S01:32-38,S01:41-54,S01:57-70	Animated text and emoji	Font preparation starts the scaling effect and elapsed time advances the emoji independently of controls.	-
+P093	Y	S01:5-11,S01:15-21,S01:25-39	Changing projectile stream	Each press changes the prototype used by subsequent timed shots that fly for 1.5 seconds.	Press space again after one new shot launches and check the next firing tick for a different projectile alongside the earlier one.
+P024	Y	S01:10-17,S01:23-30,S01:44-51,S01:59-66,S02:10-17,S02:43-50,S02:58-65	Reversing motorized arm	Each tap reverses the motor driving the arm around its pivot under the active physics version.	Tap again before the arm completes a revolution and compare its direction with the label after the next quarter turn.
+P053	N	S01:1-4	Two smoke effects	Both particle effects start automatically during initialization.	-
+P058	N	-	-	No eligible script was supplied for this project.	-
+P077	Y	S01:43-50	Resumed walking animation	Releasing the decal control starts a walking loop and pressing again requests the placement pose.	Press the decal control again midway through a stride and check if the character still takes the next step.
+P042	Y	S01:1-5,S01:7-10,S01:13-20	Cycling model animations	Each press advances the selection and starts a looping model animation, wrapping after three choices.	Press again during the pulse and check which motion plays when the pulse would repeat.
+P018	N	S01:1-3	Looping sprite rotation	The rotation loops from startup without a player trigger.	-
+P010	N	S01:6-10,S01:20-24,S02:8-17	Shrinking health bars	A recurring timer reduces all three health values and requests bar updates without a player action.	-
+P079	N	-	-	The packet has no eligible scripts.	-
+P026	N	S01:1-12,S01:16-28	Delayed menu reveal	Startup and loading callbacks schedule the screen change without handling any player activation.	-
+P040	N	S01:1-8	Pulsing interface colors	Initialization starts all color and opacity changes without player input.	-
+P057	N	S01:1-6	Sprite size labels	Startup reads dimensions and fills two labels once with no control event.	-
+P030	N	S01:1-3	Automatic particle playback	The particle effect starts during initialization and no input restarts it.	-
+P029	N	S01:14-35,S02:20-39	Outline and fill changes	Each button directly changes a material value without a timed transition or later reset.	-
+P094	N	S01:1-9	Material time updates	The material receives elapsed time every frame independently of player controls.	-
+P038	Y	S01:31-48,S01:51-58,S01:84-92,S02:27-44,S02:47-54,S02:80-88	Rolling ball reset	Each tap replaces the moving ball and cancels the old timer before starting another 2.5-second interval.	Tap again one second later and check whether the ball resets at the first deadline or 2.5 seconds after the second tap.
+P069	Y	S01:5-11	Spinning carrot disappearance	Each tap creates its own spinning carrot and deletes it at the end of a one-second rotation.	Tap a different spot half a second later and check which carrots remain one second after the first tap.
+P084	N	S01:1-7	Animated sprite tints	All tint changes and loops begin at initialization without player activation.	-
+P008	N	S01:8-20	Hover label change	Entering or leaving the button changes the label immediately with no continuing animation or delay.	-
+P033	Y	S01:2-4,S01:22-36,S01:39-42,S01:59-68,S01:72-81	Firework launch and burst	A click launches a trail that bursts and frees its slot after cleanup, with eight simultaneous fireworks allowed.	With seven active, click twice before cleanup and check whether a ninth trail appears before the first slot frees.
+P080	N	S01:1-16	Circular object motion	Elapsed time alone determines the object's position around the circle.	-
+P020	Y	S01:28-44,S01:52-57,S01:60-75,S01:78-83	Reversing rail slider	A tap reverses a motor that continues moving the slider along a bounded diagonal rail.	Tap again midway along the rail and check whether the displayed travel direction and motion reverse before the next limit.
+P078	N	S01:24-28,S01:31-43	Score accumulation during hold	The score increases only while one touch is held and releasing ends that response before the next press.	-
+P012	Y	S02:2-4,S02:23-37,S02:44-47	Interpolated camera zoom	Wheel events adjust a target distance that the view approaches over several frames.	Scroll up then down before the camera settles and watch for a reversal on the following frame.
+P083	N	S01:13-22,S01:26-30	Touch duration display	Releasing the touch stops the running duration and records it before another press can begin.	-
+P009	N	S01:15-21,S01:24-40	Dragging interface boxes	The selected box follows touch coordinates directly and loses its drag state upon release.	-
+P071	N	S01:1-10,S01:13-18	Particle timer cancellation	The timer starts automatically and a tap only cancels it and immediately changes the label.	-
+P007	N	S01:11-15	Panned collision sound	A collision starts the sound without an explicit player control path.	-
+P025	N	S01:1-3	Music playback	Audio starts during initialization with no input handler.	-
+P073	Y	S01:11-14,S01:41-52,S01:55-67,S01:86-90	Particle effect replacement	Each touch release clears the active particles and restarts both emitters with the alternate appearance.	Release a second tap while particles remain and look for remnants of the first effect as the new particles appear.
+P006	N	S01:34-42,S01:45-59	Curved text animation	Font preparation and elapsed time animate both text paths without a discrete user event.	-
+P085	Y	S01:1-5,S01:10-17,S01:20-25	Sword slash and guard recovery	A slash press starts a single upper-body attack whose completion blends the character back into guard.	Press slash halfway through the first swing and check for guard or a second swing at the original recovery time.
+P031	N	S01:5-13	Button label change	Tap location immediately determines the label text without any subsequent display change.	-
+P015	N	S01:1-3	Startup particle effect	Initialization is the only trigger for the particle effect.	-
+P061	N	S01:12-23	Interface font swap	Each press switches the font assignment immediately without animating or scheduling a change.	-
+P070	N	S01:1-12	Sprite visibility during travel	Motion starts on load and sensor entry or exit changes visibility without player activation.	-
+P003	N	S01:1-4	Looping bunny movement	Startup alone initiates the horizontal animation.	-
+P049	Y	S01:41-44,S01:48-57,S01:99-107,S01:113-118,S01:132-135,S02:27-33,S02:37-51,S02:58-62,S02:86-88	Deferred box replacement	Reset schedules a new grid after deleting survivors and blocks further requests until spawning is confirmed.	Click reset and press the reset key before the grid returns, then check for another replacement immediately after the first grid appears.
+P046	N	S01:14-24	Cycling seconds display	A timer started at initialization updates the number and dial with no player input.	-
+P041	Y	S01:2-4,S01:23-37,S01:44-47	Gradual camera zoom	Wheel events change the target offset while frame updates gradually adjust the camera distance.	Scroll up twice before the first zoom settles and compare the final framing with a single step.
+P005	N	S01:5-8	Profiling overlay toggle	A tap only toggles a system display with no scripted transition or delayed consequence.	-
+P037	Y	S02:7-25,S02:29-45,S02:51-61,S02:109-125,S02:140-148	Descending enemy ships	Number key releases add individually tracked ships whose motion continues until removal.	Release 1 then 3 during the first descent and check for both ships moving independently on the next frame.
+P050	Y	S02:32-41,S02:47-54,S02:71-79	Camera glide to target	A press over a detected target cancels prior camera movement and starts a half-second glide toward the hit point.	Move over another target and click halfway through the first glide, then check camera framing at the first half-second deadline.
+P022	N	S01:12-23	Interface material toggle	Clicking swaps the assigned material in one operation with no continuing response shown.	-
+P004	Y	S01:19-32,S01:44-51,S01:54-57	Bouncing bunny batches	A release below the height threshold adds up to a thousand bouncing sprites and stops if creation fails.	Release a second tap in the same area during the first descent and check the count and new arrivals one second later.
+P072	Y	S01:28-33,S01:36-47	Blue sprite color pulse	After the first update a tap starts a color cycle and a shared flag blocks more taps until a completion callback runs.	Tap again as the sprites turn blue and check whether their initial colors return on the original schedule.
+P067	Y	S01:2-4,S01:23-37,S01:44-47	Smoothed camera zoom	The wheel adjusts a target while the camera interpolates toward that distance across frames.	Scroll down then up before the first movement settles and check the direction of travel on the next frame.
+P035	Y	S02:19-35,S02:93-116,S03:135-149,S01:34-47,S01:63-73,S02:64-80,S01:14-30,S03:85-99	Language text reveal	A language selection temporarily releases input focus while fonts load and restores it after displaying the new text.	Choose Arabic then Japanese while the text is blank and check the language and alignment when text first reappears.
+P095	Y	S01:2-10,S01:19-28,S01:49-60,S01:64-69	Footstep flash and sound	Resuming the walk produces frame events that play footsteps and restart a fading label independently of the playback toggle.	From pause, tap to resume then tap again at the first flash and check the label opacity 0.6 seconds after that flash.
+P086	N	S01:40-49,S01:64-75,S01:83-86	Atlas image replacement	A click reads and applies replacement pixels in one operation without a delayed visual change.	-
+P016	Y	S02:6-8,S02:14-24,S01:15-19	Bullet flight and removal	Each press launches a separate projectile that disappears at the end of its flight or on contact.	Fire again after half a second and, on a clear path, check which shots remain 1.25 seconds after the first press.
+P089	Y	S02:40-45,S02:50-56,S02:80-82	Shield color recovery	Releases that hit the visible shield lower its current life and start a seven-second recovery.	Hit the shield again after four seconds and compare its color with full strength seven seconds after the first hit.
+P060	Y	S01:1,S01:7-13	Glide toward touch point	A touch event starts a finite position animation whose travel time depends on the distance from the current position.	Tap a distant point then tap behind the object halfway there and check its location at the original arrival time.
+P059	N	S01:1-9	Random number display	Initialization generates and displays random values once with no player action.	-
+P019	Y	S01:21-29,S01:77-91,S01:99-109,S01:115-118,S01:131-141,S01:148-154,S01:185-204	Spring motion toward tapped target	Touch sets a persistent target that two differently damped bodies continue approaching after the tap.	Tap the opposite side while the softer body is still trailing and compare both paths as the stiffer body reaches the new point.
+P002	Y	S01:6-10,S01:15-18,S01:31-32	Deferred counter increment	A tap requests an asynchronous timer callback that increments the visible counter in addition to regular ticks.	Send two taps before the first callback runs and count the increments at the next display update before the regular tick.
+P063	Y	S01:4,S01:7-16	Sprite playback speed change	Each click cancels the cursor animation and restarts it from zero with the next duration.	Click twice half a second apart and check the displayed sprite frame when the first one-second loop would have wrapped.
