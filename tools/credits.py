@@ -244,6 +244,10 @@ Original [side view](web/veil/shore/) and [forward view](web/veil/harbor/), proc
 
 [Five questions from production practice](studies/outside/) cites the original written accounts. [The stamp comparison](studies/outside/cut/) uses independent geometric emblems and invented cuts. It contains no third-party graphics. New text, charts and artwork by Realism Lab under CC BY 4.0. Code under MIT.
 
+## Which screen check gets a slot?
+
+[Three handheld comparisons](studies/horizon/budget/) use nominations from the [Independent Games Festival](studies/horizon/portable/before.md), [Deutscher Computerspielpreis](studies/horizon/preis/before.md) and [BitSummit](studies/horizon/kyoto/before.md). The studies record store identifiers, selected category codes and the presence of individual Valve review findings. See [Valve's compatibility criteria](https://partner.steamgames.com/doc/steamhardware/compat). Game titles identify the works. No game art, review prose or software is included. Realism Lab's original chart, analysis and exercise are CC BY 4.0. Code is MIT.
+
 ## From a symptom to a test
 
 The [lookup study](studies/find-it/) links to [18 first-hand reports](studies/find-it/sources.md). Each observation credits its source. We wrote the search examples, controls, chart and test procedures for the study. The requests, choices and judgments use AI assistance. We include no third-party posts or screenshots. The original writing and chart are CC BY 4.0. The code is MIT.

@@ -6,6 +6,8 @@ A search for blur would have found plenty of advice. Our own thirty search group
 
 [Start with the measurements](icons/) · [Browse the map](matrix.md) · [Inspect the sample](audit.tsv) · [Read the selection method](design.md) · [Run it offline](#reproduce)
 
+For a limited set of checks, [find out whether the observations could change your choice](budget/) before collecting them. Three award lists gave us three different reasons to adjust the search.
+
 ## Five questions we took beyond the index
 
 | What sent us looking | What we tried | When the easy answer failed |

@@ -126,6 +126,8 @@ CONTENTS = (
     "scripts/slices.tsv",
     "scripts/moments.mjs",
     "scripts/setting-pairs.mjs",
+    "scripts/assignments.py",
+    "scripts/assignments.tsv",
     "scripts/shortlist.py",
     "scripts/shortlist.tsv",
     "scripts/shortlist-hits.tsv",

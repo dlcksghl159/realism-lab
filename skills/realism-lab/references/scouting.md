@@ -196,6 +196,26 @@ Use 1–16 distinct rows, 2–8 columns and nonempty strings. The optional secon
 
 In the [kite test](https://github.com/dlcksghl159/realism-lab/tree/main/studies/presets/), the default and four single changes missed a difference that every minimum set exposed. With an earlier shutter, three minimum sets missed **every** improved shot. Keep an extra replay for the particular interaction you suspect.
 
+## Could the result change the choice?
+
+If each case gets one check, write down a proposed choice and each rival's choice **before** opening the answers. Count the cases where they differ. They score identically on all the others even if nobody knows the outcome. A design can look varied while every rule checks the same thing.
+
+Suppose you ask whether the text fits or the button matches on each device. You need the new rule to find strictly more problems after ignoring any one game. If all departures from always checking type come from different menus of **one title**, that title alone can erase the advantage. Try another game where the rules make different predictions. Keep any ordinary controls you need to measure failure rates.
+
+Run [assignments.py](../scripts/assignments.py) from the skill folder with Python 3.10 or later.
+
+```sh
+python scripts/assignments.py scripts/assignments.tsv --omit 1 --cases
+python scripts/assignments.py scripts/assignments.tsv --budget 3
+```
+
+- Use a tab-separated [plan](../scripts/assignments.tsv). Give each `case` a unique ID and each `group` a shared risk, such as one game. `choice` contains your proposed question. Each remaining named column contains a rival’s question. The same question must have the same name within the case.
+- Optionally supply `--results file.tsv` with columns `case`, `question` and `result`. One point means the question uncovered the agreed problem. Use `0` for an observed pass and `?` or no row for unknown. Do not count a missing review as a pass.
+- Margins are counts, one point per problem found and at most one per case. `--omit 1` checks the worst margin after removing up to one entire group. Use `--omit 0` for the full comparison. A positive lower bound holds for every possible filling of the unknowns. A nonpositive upper bound rules out a strict lead under the stated comparison.
+- `--budget 3` tries opening three whole cases with unresolved disagreements. It assumes every unknown answer in those cases turns out as favorably as possible and the rest turn out as badly as possible. Even a positive best margin is only a possibility. A tie between sets is reported. The first set follows file order. For very large searches, inspect `--cases`.
+
+Use this small tool for **binary**, equally weighted checks when each unknown result can vary freely. It cannot rank the harm to players, forecast prevalence or compare different inspection costs. [Three published choices](https://github.com/dlcksghl159/realism-lab/tree/main/studies/horizon/budget/) show why a high hit count can still leave the decision open.
+
 ## When the last slot is tied
 
 A team has time for three checks. One list favors what needed repairs in earlier builds. A second list favors features that just changed. Before opening the next build, write the **actual action** for each check and name what would count as a hit. Reserve any routine checks, agree on the budget and retain candidates with no evidence. Mark time and risk separately if checks cost very different amounts.
