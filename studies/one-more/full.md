@@ -1,0 +1,3 @@
+The main comparison is complete. One follow-up before changing the guide. The same three initial sets will go to three fresh AI readers in the same case orders. Each can read the complete Realism Lab skill as of 88ceeb12fa5a263f5e35decee7e9eed3d3545fac, within an allowance of SKILL.md, six reference documents and six local searches. No access to the repository studies, experimental data or runner. Preserve the predictions and choices as before. Count the sources actually consulted. Keep this separate because the reader has more material and tools.
+
+The editor has seen all proposals and results from the three main conditions. We do not show those comparisons or outcomes to the new readers.

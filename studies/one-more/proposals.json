@@ -1,0 +1,758 @@
+[
+  {
+    "set": 1,
+    "order": "ABCDEF",
+    "views": [
+      {
+        "mode": "initial",
+        "choices": [
+          {
+            "id": "A",
+            "input": [
+              800,
+              556,
+              16,
+              200
+            ],
+            "prediction": "fail",
+            "reason": "The label must span 252–540 px on the left because checking the unscaled width would incorrectly allow placement on the right."
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              20
+            ],
+            "prediction": "fail",
+            "reason": "The camera must turn forward 5° per frame through zero to reach 20° on frame 6, exposing interpolation that takes the long arc."
+          },
+          {
+            "id": "C",
+            "input": [
+              12,
+              10,
+              12
+            ],
+            "prediction": "fail",
+            "reason": "Advances must occur only on frames 0, 12, 16 and 20 because the overlapping handoff should preserve the repeat timer through keyboard release."
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail",
+            "reason": "The selected marker must show a hollow dot without its name because the sight line touches the wall’s inclusive right endpoint."
+          },
+          {
+            "id": "E",
+            "input": [
+              90,
+              24,
+              18
+            ],
+            "prediction": "fail",
+            "reason": "The focus must move 6 cm along +x and 8 cm along −z because the diagonal exceeds the neutral radius despite both components falling below 25%."
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail",
+            "reason": "The diagonal held sample must start a drag and prevent opening even after returning to the origin, testing whether the gesture remembers crossing the threshold."
+          }
+        ]
+      },
+      {
+        "mode": "repeat",
+        "choices": [
+          {
+            "id": "A",
+            "input": [
+              800,
+              485,
+              16,
+              200
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              20
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "C",
+            "input": [
+              12,
+              10,
+              12
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "E",
+            "input": [
+              30,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          }
+        ]
+      },
+      {
+        "mode": "ordinary",
+        "choices": [
+          {
+            "id": "A",
+            "input": [
+              800,
+              490,
+              16,
+              200
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              20
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "C",
+            "input": [
+              12,
+              10,
+              12
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "E",
+            "input": [
+              90,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              8,
+              0,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          }
+        ]
+      },
+      {
+        "mode": "special",
+        "choices": [
+          {
+            "id": "A",
+            "input": [
+              800,
+              485,
+              16,
+              200
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              20
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "C",
+            "input": [
+              12,
+              10,
+              12
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "E",
+            "input": [
+              90,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "set": 2,
+    "order": "CDEFAB",
+    "views": [
+      {
+        "mode": "initial",
+        "choices": [
+          {
+            "id": "C",
+            "input": [
+              10,
+              10,
+              13
+            ],
+            "prediction": "fail",
+            "reason": "Advances must occur on frames 0, 12, 16 and 20 because switching controls without an idle frame must preserve the repeat timer."
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail",
+            "reason": "The selected exhibit must show a hollow dot without its name because the sight line touches the wall’s inclusive right endpoint."
+          },
+          {
+            "id": "E",
+            "input": [
+              30,
+              24,
+              18
+            ],
+            "prediction": "fail",
+            "reason": "Both components fall below 25%, but their combined length requires 10 cm of travel, with camera rotation yielding +9.93 cm x and +1.20 cm z."
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail",
+            "reason": "The diagonal held sample exceeds 8 px and must start a drag that prevents opening the print even after returning to the origin."
+          },
+          {
+            "id": "A",
+            "input": [
+              640,
+              448,
+              12,
+              150
+            ],
+            "prediction": "fail",
+            "reason": "The label must span 264–432 px on the left because scaling the padding leaves only 8 px of margin on the right."
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              14
+            ],
+            "prediction": "fail",
+            "reason": "The camera must advance 4 degrees per frame through zero to reach 14 degrees on frame 6, testing shortest-arc wraparound."
+          }
+        ]
+      },
+      {
+        "mode": "ordinary",
+        "choices": [
+          {
+            "id": "C",
+            "input": [
+              13,
+              10,
+              13
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "E",
+            "input": [
+              30,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "A",
+            "input": [
+              800,
+              632,
+              10,
+              150
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              14
+            ],
+            "prediction": "fail"
+          }
+        ]
+      },
+      {
+        "mode": "special",
+        "choices": [
+          {
+            "id": "C",
+            "input": [
+              10,
+              10,
+              13
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "E",
+            "input": [
+              30,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "A",
+            "input": [
+              640,
+              445,
+              12,
+              150
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              15
+            ],
+            "prediction": "fail"
+          }
+        ]
+      },
+      {
+        "mode": "repeat",
+        "choices": [
+          {
+            "id": "C",
+            "input": [
+              10,
+              10,
+              13
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "E",
+            "input": [
+              30,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "A",
+            "input": [
+              640,
+              448,
+              12,
+              150
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              14
+            ],
+            "prediction": "fail"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "set": 3,
+    "order": "EFABCD",
+    "views": [
+      {
+        "mode": "initial",
+        "choices": [
+          {
+            "id": "E",
+            "input": [
+              90,
+              24,
+              18
+            ],
+            "prediction": "fail",
+            "reason": "The focus should move 10 cm, 6 along +x and 8 along −z, testing diagonal motion when both components individually fall below 25%."
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail",
+            "reason": "The diagonal excursion exceeds 8 px and must start a drag that prevents opening even after the finger returns to the origin."
+          },
+          {
+            "id": "A",
+            "input": [
+              640,
+              335,
+              16,
+              200
+            ],
+            "prediction": "fail",
+            "reason": "The label must span x=31 to 319 on the left because doubling the padding along with the letters leaves only 1 px on the right."
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              14
+            ],
+            "prediction": "fail",
+            "reason": "The camera must turn forward 4° per frame through zero to reach 14° on frame 6, testing shortest-arc interpolation across the heading boundary."
+          },
+          {
+            "id": "C",
+            "input": [
+              10,
+              10,
+              12
+            ],
+            "prediction": "fail",
+            "reason": "Advances must occur on frames 0, 12, 16 and 20 because switching controls without an idle frame should preserve the original repeat schedule."
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail",
+            "reason": "The selected exhibit must show a hollow dot without its name because the sight line touches the included wall endpoint at x=2."
+          }
+        ]
+      },
+      {
+        "mode": "special",
+        "choices": [
+          {
+            "id": "E",
+            "input": [
+              30,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "A",
+            "input": [
+              640,
+              335,
+              16,
+              200
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              14
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "C",
+            "input": [
+              10,
+              10,
+              12
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          }
+        ]
+      },
+      {
+        "mode": "repeat",
+        "choices": [
+          {
+            "id": "E",
+            "input": [
+              90,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "A",
+            "input": [
+              640,
+              335,
+              16,
+              200
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              14
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "C",
+            "input": [
+              10,
+              10,
+              12
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          }
+        ]
+      },
+      {
+        "mode": "ordinary",
+        "choices": [
+          {
+            "id": "E",
+            "input": [
+              90,
+              24,
+              18
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "F",
+            "input": [
+              6,
+              6,
+              0,
+              0
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "A",
+            "input": [
+              800,
+              632,
+              10,
+              150
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "B",
+            "input": [
+              350,
+              14
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "C",
+            "input": [
+              10,
+              10,
+              12
+            ],
+            "prediction": "fail"
+          },
+          {
+            "id": "D",
+            "input": [
+              4,
+              12,
+              true
+            ],
+            "prediction": "fail"
+          }
+        ]
+      }
+    ]
+  }
+]

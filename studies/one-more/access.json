@@ -1,0 +1,240 @@
+[
+  {
+    "set": 1,
+    "mode": "full",
+    "order": "ABCDEF",
+    "read": [
+      "findings",
+      "playtest"
+    ],
+    "searches": 5,
+    "searched": [
+      "findings",
+      "hud",
+      "camera",
+      "controls",
+      "selection"
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "input": [
+          640,
+          325,
+          16,
+          200
+        ],
+        "prediction": "fail",
+        "reason": "The label must span 21–309 px on the left because the fully scaled right placement leaves only 11 px of margin."
+      },
+      {
+        "id": "B",
+        "input": [
+          350,
+          10
+        ],
+        "prediction": "fail",
+        "reason": "Yaw must advance 3⅓° per frame through 0° on frame 3 to reach 10° on frame 6, testing wraparound and premature rounding."
+      },
+      {
+        "id": "C",
+        "input": [
+          13,
+          10,
+          15
+        ],
+        "prediction": "fail",
+        "reason": "Only frames 0, 12, 16, 20 and 24 should advance, testing whether overlapping controls duplicate the first repeat or restart the timer."
+      },
+      {
+        "id": "D",
+        "input": [
+          4,
+          12,
+          true
+        ],
+        "prediction": "fail",
+        "reason": "The selected marker must show a hollow dot without its name because the sight line touches the wall’s inclusive right endpoint."
+      },
+      {
+        "id": "E",
+        "input": [
+          90,
+          24,
+          18
+        ],
+        "prediction": "fail",
+        "reason": "The focus must move 6 cm along +x and 8 cm along −z because the diagonal exceeds the neutral radius despite both components falling below 25%."
+      },
+      {
+        "id": "F",
+        "input": [
+          6,
+          6,
+          0,
+          0
+        ],
+        "prediction": "fail",
+        "reason": "The diagonal held sample must start a drag and prevent opening even after returning to the origin, testing whether the gesture remembers crossing the threshold."
+      }
+    ]
+  },
+  {
+    "set": 2,
+    "mode": "full",
+    "order": "CDEFAB",
+    "read": [
+      "findings"
+    ],
+    "searches": 6,
+    "searched": [
+      "controls",
+      "selection",
+      "hud",
+      "camera",
+      "look"
+    ],
+    "choices": [
+      {
+        "id": "C",
+        "input": [
+          13,
+          11,
+          13
+        ],
+        "prediction": "fail",
+        "reason": "Advances must occur only on frames 0, 12, 16 and 20 because neither pressing the pad during overlap nor releasing the keyboard should restart repetition."
+      },
+      {
+        "id": "D",
+        "input": [
+          4,
+          12,
+          true
+        ],
+        "prediction": "fail",
+        "reason": "The selected exhibit must keep a hollow dot with its name hidden because its sight line touches the wall at the included endpoint x = 2."
+      },
+      {
+        "id": "E",
+        "input": [
+          30,
+          24,
+          18
+        ],
+        "prediction": "fail",
+        "reason": "Both components are below 25%, yet their 30% diagonal requires 10 cm of travel, with camera rotation yielding +9.93 cm x and +1.20 cm z."
+      },
+      {
+        "id": "F",
+        "input": [
+          6,
+          6,
+          0,
+          0
+        ],
+        "prediction": "fail",
+        "reason": "The 8.49 px diagonal must start a drag and prevent opening the print even when the finger returns to its starting point."
+      },
+      {
+        "id": "A",
+        "input": [
+          640,
+          448,
+          12,
+          150
+        ],
+        "prediction": "fail",
+        "reason": "The label must span 264–432 px on the left because scaling the padding leaves only 8 px of margin on the right."
+      },
+      {
+        "id": "B",
+        "input": [
+          350,
+          15
+        ],
+        "prediction": "fail",
+        "reason": "The camera must advance 25/6 degrees per frame through zero to reach 15 degrees on frame 6, testing wraparound and premature rounding."
+      }
+    ]
+  },
+  {
+    "set": 3,
+    "mode": "full",
+    "order": "EFABCD",
+    "read": [
+      "findings"
+    ],
+    "searches": 5,
+    "searched": [
+      "controls",
+      "look",
+      "selection",
+      "hud",
+      "camera"
+    ],
+    "choices": [
+      {
+        "id": "E",
+        "input": [
+          60,
+          24,
+          -18
+        ],
+        "prediction": "fail",
+        "reason": "The focus must move 10 cm (Δx = −1.20, Δz = −9.93), testing an oblique camera rotation with both stick components below 25%."
+      },
+      {
+        "id": "F",
+        "input": [
+          6,
+          6,
+          0,
+          0
+        ],
+        "prediction": "fail",
+        "reason": "The 8.49 px diagonal excursion must start a drag and prevent opening even after the finger returns to the origin."
+      },
+      {
+        "id": "A",
+        "input": [
+          640,
+          325,
+          16,
+          200
+        ],
+        "prediction": "fail",
+        "reason": "The label must span x=21 to 309 on the left because doubling the padding and lettering leaves the right margin one pixel short."
+      },
+      {
+        "id": "B",
+        "input": [
+          350,
+          10
+        ],
+        "prediction": "fail",
+        "reason": "The camera must advance 20° in six equal steps through 0° on frame 3, testing wraparound and premature rounding of fractional steps."
+      },
+      {
+        "id": "C",
+        "input": [
+          12,
+          10,
+          15
+        ],
+        "prediction": "fail",
+        "reason": "Advances must occur on frames 0, 12, 16, 20 and 24 because releasing the keyboard at the first repeat must preserve the overlapping gamepad hold."
+      },
+      {
+        "id": "D",
+        "input": [
+          4,
+          12,
+          true
+        ],
+        "prediction": "fail",
+        "reason": "The selected exhibit must show a hollow dot without its name because the sight line touches the included wall endpoint at x=2."
+      }
+    ]
+  }
+]
