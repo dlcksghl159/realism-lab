@@ -200,6 +200,10 @@ Realism Lab made the [motion study, strips, figure and records](studies/thimble/
 
 The [six exercises, reviews and drawing](studies/one-more/) and the additional [timing comparison](studies/one-more/clocks.md) use AI assistance. Code is MIT licensed. The original data, art and text are CC BY 4.0, Realism Lab contributors. The [pilot plan](studies/one-more/before.md), [source discussion](studies/one-more/reading.md), [ordinary QA sheet](studies/one-more/ordinary.md) and [existing guide excerpt](studies/one-more/special.md) are original Realism Lab material with AI assistance, CC BY 4.0. External publications retain their respective rights.
 
+## Tap or drag?
+
+Original illustration and text in [Tap or drag?](web/travel/) by Realism Lab, CC BY 4.0. Its offline copy includes six aggregate values adapted from [Findlater and Zhang’s movement data](https://github.com/leahkf/mouseandtouchinput/tree/376fbd0640d99f1ae89d6384a42d51966e4a04f5) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [our processing and exclusions](studies/spool/paths/reading.md). The simulated paths are invented. Player inputs stay in the page. The code uses MIT.
+
 ## A swipe can finish near its start
 
 [Return study](studies/spool/returns/) and figure by Realism Lab, CC BY 4.0. Source data © 2025 FUTO, [swipe.futo.org](https://huggingface.co/datasets/futo-org/swipe.futo.org/tree/d71bf5fd7f45b3e7c2ed2d76a21b0dbd3b4ba566) under the [MIT License](studies/spool/returns/FUTO-LICENSE.txt). This repository includes aggregate counts, original analysis code under MIT and the source notice. [Search notes](studies/spool/returns/search.md) credit the studies consulted.

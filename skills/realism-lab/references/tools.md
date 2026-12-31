@@ -73,6 +73,7 @@ Resolve `scripts/` from the [skill root](../SKILL.md), one directory above this 
 | [`scripts/turns.mjs`](../scripts/turns.mjs), [`checkpoint.mjs`](../scripts/checkpoint.mjs) | [Undo a turn, test a late save and recover a local session](history.md) | JavaScript modules, IndexedDB for the optional browser adapter |
 | [`scripts/carriage.mjs`](../scripts/carriage.mjs) | [Fit supports and pivots to a curved route](miniatures.md#fit-the-supports) | JavaScript module |
 | [`scripts/puzzle.mjs`](../scripts/puzzle.mjs) | [Find shortest openings, trapped paths and lessons a player can skip](levels.md#audit-a-small-decision-graph) | JavaScript module |
+| [`scripts/travel.html`](../scripts/travel.html) | [Try to drag the pin back to its start](selection.md#is-the-smallest-move-in-the-test). Keep the same path and change how you judge the release | Browser, offline in nine languages |
 | [`scripts/pickup.mjs`](../scripts/pickup.mjs) | [Check a tap and a drag together, including the next press](selection.md#try-one-more-tap) | JavaScript module |
 | [`scripts/selection.mjs`](../scripts/selection.mjs) | [Measure visible edges and commit a tap once](selection.md) | JavaScript module |
 | [`scripts/visible.mjs`](../scripts/visible.mjs), [`visible_id.gd`](../scripts/visible_id.gd), [`VisibleId.cs`](../scripts/VisibleId.cs), [`visible_id.hpp`](../scripts/visible_id.hpp) | [Query a visible ID patch for the requested pose](visible.md) | JavaScript, Godot 4.8, C# or C++17 |

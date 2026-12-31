@@ -1,0 +1,1546 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4e9">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23004e4c' d='M16 16Q-5 -6 3 17L9 19Q5 33 16 24Q27 33 23 19L29 17Q37 -6 16 16Z'/%3E%3Ccircle cx='16' cy='17' r='4' fill='%23fa9448'/%3E%3C/svg%3E">
+  <title>Tap or drag? · Realism Lab</title>
+  <style>
+    :root {
+      --paper: #f8f4e9;
+      --ink: #152f32;
+      --dim: #536361;
+      --rule: #b9beb3;
+      --weak: #d4d4c8;
+      --teal: #005b54;
+      --rust: #a9391c;
+      --tint: #e3eee5;
+      --serif: Georgia, 'Palatino Linotype', Palatino, 'Noto Serif CJK KR', 'Yu Mincho', serif;
+      font: 100% / 1.45 'Segoe UI', 'Avenir Next', 'Trebuchet MS', 'Malgun Gothic', 'Yu Gothic', sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-variant-numeric: tabular-nums;
+    }
+    * { box-sizing: border-box }
+    html:lang(ko) { word-break: keep-all }
+    :is(p, th) { hyphens: auto }
+    body {
+      margin: 0 auto;
+      width: min(73rem, 91%);
+      overflow-wrap: anywhere;
+    }
+    h1, h2, p, fieldset, legend, figure { margin: 0; padding: 0; border: 0 }
+    a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: .2em }
+    :is(a, button, summary, select, input):focus-visible, .choice input:focus-visible + span {
+      outline: 3px solid var(--rust);
+      outline-offset: 3px;
+    }
+    button, select, input, summary {
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      min-width: 0;
+      touch-action: manipulation;
+    }
+    button, select, input {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      border-radius: 0;
+      background: transparent;
+      max-width: 100%;
+      min-height: 44px;
+    }
+    svg { display: block }
+    .icon {
+      width: 1.25rem;
+      height: 1.25rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+      pointer-events: none;
+    }
+    .hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      min-height: 0;
+      clip-path: inset(50%);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .row, button, .choice > span {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .3rem .7rem;
+    }
+    .row { justify-content: space-between }
+    button { font-weight: 650; justify-content: center; gap: .4rem }
+    button:hover, summary:hover, select:hover, a:hover { color: var(--rust) }
+    .select { position: relative; max-width: 100%; min-width: 0 }
+    .select .icon { position: absolute; right: .25rem; top: calc(50% - .625rem) }
+    header { padding-block: 1rem; border-bottom: 1px solid var(--ink) }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      font: bold 1.27rem var(--serif);
+      letter-spacing: -.025em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand svg { width: 1.8rem; height: 2.1rem; flex: none }
+    .lang .globe { left: 0 }
+    .opening {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .6rem 2.2rem;
+      padding-block: clamp(1.2rem, 2.6vw, 2.2rem);
+    }
+    h1 {
+      font: 500 clamp(2.65rem, 5.45vw, 5rem) / 1.05 var(--serif);
+      letter-spacing: -.055em;
+      text-wrap: balance;
+    }
+    h1 em { color: var(--teal) }
+    :lang(ko) h1, :lang(ja) h1, :lang(zh) h1 { font-weight: 600; line-height: 1.16 }
+    :lang(ko) h1 em, :lang(ja) h1 em, :lang(zh) h1 em { font-style: normal }
+    .opening p {
+      max-width: 32em;
+      flex: 1 1 18rem;
+      color: var(--dim);
+      font-size: clamp(1.05rem, 1.5vw, 1.29rem);
+      text-wrap: pretty;
+    }
+    main { container-type: inline-size }
+    .spread {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(21rem, 1fr);
+      gap: 1.1rem clamp(1.4rem, 4vw, 3.8rem);
+    }
+    .station, .readings, fieldset { min-width: 0 }
+    .station { display: flex; flex-direction: column }
+    .tabbar { justify-content: start; gap: .45rem 1rem }
+    .goals { display: flex; flex: 1 auto; min-width: 0; gap: .35rem }
+    .goals button {
+      min-width: 0;
+      flex: 1;
+      padding: .45rem;
+      font-size: .96rem;
+      border: 1px solid #8c9c94;
+      border-radius: .25rem;
+    }
+    .goals button:hover { border-color: var(--rust) }
+    .goals button[aria-pressed=true] { background: var(--teal); color: white; border-color: var(--teal) }
+    #hint { margin: .7rem 0 .85rem }
+    #mat {
+      --size: clamp(116px, 17vw, 210px);
+      --mark: 61%;
+      min-height: clamp(315px, 30vw, 405px);
+      flex: none;
+      isolation: isolate;
+      overflow: hidden;
+      position: relative;
+      background: #112d41;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    #cloth { position: absolute; width: 100%; height: 100%; pointer-events: none }
+    #work { position: absolute; top: var(--mark); left: 50% }
+    #moth {
+      position: absolute;
+      width: var(--size);
+      max-width: none;
+      aspect-ratio: 1.25;
+      min-height: 0;
+      bottom: 0;
+      left: calc(-.5 * var(--size));
+      cursor: grab;
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
+      border-radius: 40% 40% 45% 45%;
+      z-index: 2;
+      --light: #ffc964;
+      --middle: #f66a31;
+      --dark: #9c1d20;
+      --edge: #641328;
+      --stone: #147a78;
+    }
+    #moth.cool {
+      --light: #a5ffd2;
+      --middle: #2ebfb0;
+      --dark: #006279;
+      --edge: #162e63;
+      --stone: #c33929;
+    }
+    #moth:focus-visible {
+      outline-color: white;
+      outline-offset: 7px;
+      outline-style: dashed;
+    }
+    #moth svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      filter: drop-shadow(0px 3px 1px #001826cf) drop-shadow(2px 7px 6px #0008);
+    }
+    #moth:active, #moth.held { cursor: grabbing }
+    #moth:hover svg { filter: drop-shadow(0 0 1px #fff8c7) drop-shadow(1px 6px 5px #0009) }
+    #moth.held svg { filter: drop-shadow(0 0 2px #fff1b1) drop-shadow(0 0 7px #fff4a888) }
+    #moth.lift svg { filter: drop-shadow(0 0 1px #fff) drop-shadow(5px 10px 5px #000c) }
+    #stitch { position: absolute; top: -10px; left: -11px; pointer-events: none }
+    #pinpoint {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: #002434;
+      box-shadow: 0 0 0 1px #001824;
+      left: calc(50% - 4px);
+      bottom: -4px;
+    }
+    .marked #pinpoint { box-shadow: 0 0 0 2px #ffcc42, 0 0 0 3px #3a2815 }
+    #moth.held #pinpoint { background: #ff6825 }
+    .outcome {
+      padding: .6rem 0;
+      border-bottom: 1px solid var(--rule);
+      gap: 0 .4rem;
+    }
+    #source, .tag {
+      display: block;
+      color: var(--dim);
+      font-size: .79rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .075em;
+    }
+    #positions { text-transform: none }
+    #outcome { color: var(--teal); font-size: 1.125rem }
+    #outcome.warn { color: var(--rust) }
+    .quiet { color: var(--teal); font-size: .92rem }
+    .advice { color: var(--dim); font-size: .93rem; margin-top: .7rem }
+    .readings { display: flex; flex-direction: column }
+    .readings h2, #aim, .limit label, legend, .mode > label { font-weight: 660; font-size: 1.025rem }
+    .limit { min-height: 44px }
+    #units { font: bold 1.5rem var(--serif); font-variant-numeric: lining-nums tabular-nums }
+    .tune {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding-bottom: .65rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .tune button { min-width: 44px; position: relative; color: var(--teal) }
+    .tune button::after { content: ""; position: absolute; inset: 4px; border: 1px solid #8c9c94; border-radius: 50% }
+    .tune button:hover { color: var(--rust) }
+    .tune button:hover::after { border-color: currentColor }
+    .tune button:disabled { opacity: .42; cursor: default }
+    #limit {
+      flex: 1;
+      background: linear-gradient(to right, var(--teal) var(--fill, 37.5%), #95a39c 0) left center / 100% 5px no-repeat;
+      color: var(--teal);
+    }
+    #limit::-webkit-slider-thumb {
+      appearance: none;
+      background: currentColor;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 3px solid var(--paper);
+      box-shadow: 0 0 0 1px currentColor;
+    }
+    #limit::-moz-range-thumb {
+      background: currentColor;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 3px solid var(--paper);
+      box-shadow: 0 0 0 1px currentColor;
+    }
+    .graphHead { margin-top: .35rem }
+    #chart { position: relative; margin-block: .85rem 1rem; margin-left: 3.55rem }
+    #plot { width: 100%; height: clamp(6rem, 8vw, 8rem); overflow: visible }
+    #plot line, #plot path { stroke-width: 1.35; fill: none }
+    #plot .grid { stroke: var(--weak); stroke-width: 1 }
+    #plot .axis { stroke: #89958e }
+    #plot #trail, #plot #direct { stroke: var(--teal); stroke-linejoin: round; stroke-width: 2.6 }
+    #plot #area { fill: #00625314; stroke: none }
+    #plot #observed { stroke: var(--teal); stroke-linecap: round; stroke-width: 4 }
+    #plot.end #observed { opacity: .5 }
+    #plot #first { stroke: var(--rust); stroke-width: 2.25; fill: none }
+    #plot #threshold { stroke: var(--rust); stroke-dasharray: 4 3 }
+    #points { fill: var(--teal); stroke: var(--paper); stroke-width: 1.5 }
+    #plot.end #trail { opacity: .55; stroke-width: 1.8; stroke-dasharray: 3 4 }
+    #plot.end #direct { stroke: var(--rust) }
+    #plot.end #start, #plot.end #end { fill: var(--rust) }
+    #plot:not(.end) #direct { display: none }
+    .y, .times {
+      font-size: .83rem;
+      line-height: 1.2;
+      color: var(--dim);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .y { position: absolute; top: 0; right: calc(100% + .45rem); transform: translateY(-50%) }
+    #tick { color: var(--rust); font-weight: bold }
+    .times { margin-top: .6rem }
+    .judge { margin-top: auto }
+    .judge legend { margin-bottom: .45rem }
+    .choice { display: block; position: relative; border-top: 1px solid var(--rule); cursor: pointer }
+    .choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; z-index: 1 }
+    .choice > span {
+      min-height: 48px;
+      padding: .55rem .6rem;
+      gap: .3rem .55rem;
+      flex-wrap: wrap;
+      border-left: 3px solid transparent;
+    }
+    .choice input:checked + span { background: var(--tint); color: var(--teal); border-left-color: currentColor }
+    .choice:hover > span { background: #cce1d7 }
+    .choice > span::before {
+      content: "";
+      width: .9em;
+      height: .9em;
+      border: 1.5px solid currentColor;
+      border-radius: 50%;
+      flex: none;
+    }
+    .choice input:checked + span::before { background: radial-gradient(circle, currentColor 43%, transparent 47%) }
+    .method { flex: 1 0 5em; font-weight: 600 }
+    .verdict { text-align: end; min-width: 4rem }
+    .judge { border-bottom: 1px solid var(--rule) }
+    .cross { margin-top: .8rem }
+    .cross b { color: var(--teal) }
+    .cross .seen::before {
+      display: inline-block;
+      content: "";
+      width: .5em;
+      height: .5em;
+      margin-right: .45em;
+      border: 2px solid var(--rust);
+      border-radius: 50%;
+    }
+    .mode { margin-top: .55rem }
+    .mode .select { border: 1px solid #8c9c94; border-radius: .25rem }
+    details { margin-top: 1.8rem; margin-bottom: 2.3rem; border-block: 1px solid var(--ink) }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+      list-style: none;
+      font: bold clamp(1.15rem, 2.1vw, 1.55rem) var(--serif);
+      letter-spacing: -.02em;
+    }
+    summary::-webkit-details-marker { display: none }
+    summary::after { content: "+"; font: 1.5rem / 1 sans-serif }
+    details[open] summary::after { content: "−" }
+    .research {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+      gap: 1rem 3rem;
+      margin: .2rem 0 1.7rem;
+    }
+    .research p + p { margin-top: .7rem }
+    .credit { font-size: .9rem; color: var(--dim) }
+    .legend, .letter { display: none }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; align-self: start; font-size: .95rem }
+    td, th { text-align: end; padding: .35em .3em; border-bottom: 1px solid var(--weak) }
+    th:first-child { text-align: start; width: 23% }
+    thead th { vertical-align: bottom; line-height: 1.25 }
+    td { background: linear-gradient(to right, #8ac3af77 var(--w), transparent 0) 0 50% / 100% 67% no-repeat }
+    td + td { background-image: linear-gradient(to right, #f4bea577 var(--w), transparent 0) }
+    @media (min-width: 53.01rem) and (max-height: 850px) {
+      header { padding-block: .4rem }
+      .opening { padding-block: 1.15rem }
+      h1 { font-size: clamp(2.6rem, 4.8vw, 4rem) }
+      #mat { min-height: clamp(300px, 44vh, 360px) }
+      #plot { height: 5.75rem }
+      .graphHead, .mode { margin-top: .2rem }
+      .cross, .advice { margin-top: .55rem }
+      .tune { padding-bottom: .2rem }
+      .choice > span { min-height: 46px }
+      details { margin-top: 1.2rem }
+    }
+    @container (max-width: 48rem) {
+      .spread { grid-template-columns: minmax(0, 1fr) }
+      .readings { border-top: 1px solid var(--ink); padding-top: .45rem }
+      .goals { flex-basis: 100% }
+    }
+    @media (max-width: 53rem) {
+      body { max-width: 39rem }
+      .opening { gap: .5rem }
+      .opening p { flex: 1 0 100% }
+      .spread { grid-template-columns: minmax(0, 1fr) }
+      #mat { min-height: clamp(195px, 58vw, 315px); --size: clamp(104px, 36vw, 172px); --mark: 65% }
+      .readings { border-top: 1px solid var(--ink); padding-top: .45rem }
+      .tabbar { gap: .5rem }
+      .choice > span { min-height: 52px }
+    }
+    @media (max-width: 31rem) {
+      header { padding-block: .4rem }
+      .brand { font-size: 1.13rem; gap: .25rem }
+      .brand svg { width: 1.45rem }
+      .opening { padding-block: 1.1rem }
+      h1 { font-size: clamp(2.25rem, 10vw, 3.5rem) }
+      #hint { margin-block: .6rem }
+      .goals { flex-basis: 100%; gap: .25rem }
+      #aim { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+      .goals button { padding: .35rem; gap: .25rem }
+      .goals svg { height: 1.1rem; width: 1.1rem }
+      #outcome { font-size: 1rem }
+      .advice { font-size: .89rem; margin-top: .55rem }
+      .verdict { min-width: 3.25rem }
+      .choice > span { padding-inline: .4rem }
+    }
+    @media (max-width: 22rem) {
+      body { width: 93% }
+      header.row { gap: 0 .3rem }
+      .goals button { font-size: .92rem }
+      .goals svg { display: none }
+      .tune { gap: .4rem }
+      .choice > span { gap: .3rem; font-size: .94rem }
+      .limit, .mode, .graphHead { gap: .1rem .35rem }
+      #units { font-size: 1.15rem }
+      #mat { --size: min(104px, 50vw) }
+      #plot { height: 6rem }
+    }
+    @container (max-width: 21rem) {
+      .goals button { flex: 1 1 auto }
+      .goals svg { display: none }
+      .method { flex-basis: 4.5em }
+    }
+    @container (max-width: 17rem) {
+      .legend { display: block; margin-bottom: .55rem }
+      .letter { display: inline }
+      thead [data-t] {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+      }
+      td, th { padding-inline: .12em }
+    }
+    @container (max-width: 15rem) {
+      .goals { flex-direction: column; gap: .2rem }
+      .goals button { justify-content: start; flex-wrap: nowrap }
+      .goals svg { display: block }
+      .choice > span { display: grid; grid-template-columns: auto 1fr auto }
+      .method { grid-column: 2 / -1 }
+      .method + span { grid-column: 2 }
+      .verdict { min-width: 0 }
+      .tune .icon { width: 24px }
+    }
+    /* Preserve the native menu while allowing long selected labels to wrap. */
+    .select select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      opacity: 0;
+    }
+    .select .face {
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+      min-height: 44px;
+      padding: .35rem 2rem .35rem .75rem;
+    }
+    .lang .face { padding-inline: 1.7rem 1.75rem; font-weight: 650; font-size: .94rem }
+    .select:focus-within { outline: 3px solid var(--rust); outline-offset: 3px }
+    .select:hover { color: var(--rust) }
+    @media (forced-colors: active) {
+      .goals button[aria-pressed=true], .choice input:checked + span { outline: 2px solid Highlight; outline-offset: -4px }
+      #limit { appearance: auto }
+      #moth, #stitch, #cloth, #pinpoint, #plot { forced-color-adjust: none }
+      #chart { forced-color-adjust: none; background: var(--paper); color: var(--ink); box-shadow: -3.5rem 0 var(--paper) }
+    }
+  </style>
+</head>
+<body>
+  <svg class="hidden" aria-hidden="true">
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="m4 5 0 6 6 0M4 11a8.2 8.2 0 1 1 2 6"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  </svg>
+  <header class="row">
+    <a class="brand" id="brand" href="https://dlcksghl159.github.io/realism-lab/">
+      <svg aria-hidden="true" viewBox="0 0 36 36">
+        <path d="M18 0 32 18 18 36 4 18z" fill="#005b54"/>
+        <path d="M18 5v26m-9-13h18" stroke="#fff5df" stroke-width="1.3"/>
+        <circle cx="18" cy="18" r="4.5" stroke="#fff5df" fill="#c64b25"/>
+      </svg>Realism Lab
+    </a>
+    <div class="select lang">
+      <svg class="icon globe" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.6" ry="9.5"/><path d="M3 12h18"/></svg>
+      <select autocomplete="off" id="lang" aria-label="Language">
+        <option lang="en" value="en">English</option>
+        <option lang="ko" value="ko">한국어</option>
+        <option lang="ja" value="ja">日本語</option>
+        <option lang="zh-Hans" value="zh-Hans">简体中文</option>
+        <option lang="zh-Hant" value="zh-Hant">繁體中文</option>
+        <option lang="fr" value="fr">Français</option>
+        <option lang="de" value="de">Deutsch</option>
+        <option lang="es" value="es">Español</option>
+        <option lang="pt-BR" value="pt-BR">Português (Brasil)</option>
+      </select>
+      <span class="face" aria-hidden="true" id="languageName">English</span>
+      <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+    </div>
+  </header>
+  <main>
+    <div class="opening">
+      <h1><span id="title">Tap or </span><em id="accent">drag?</em></h1>
+      <p data-t="intro">Tap the moth to change its color. Drag it to move the pin. Try a short trip out and back.</p>
+    </div>
+    <noscript>Turn on JavaScript to try the pin.</noscript>
+    <div class="spread">
+      <section class="station" aria-labelledby="aim">
+        <div class="row tabbar">
+          <h2 id="aim" data-t="aim"></h2>
+          <div class="goals" role="group" aria-labelledby="aim">
+            <button id="tap" type="button" aria-pressed="false" data-goal="tap">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
+              <span data-t="tap"></span>
+            </button>
+            <button id="nudge" type="button" aria-pressed="false" data-goal="nudge">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6v12M7 12h14m-5-5 5 5-5 5"/></svg>
+              <span data-t="nudge"></span>
+            </button>
+            <button id="back" type="button" aria-pressed="true" data-goal="back">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h11a5.5 5.5 0 1 1 0 11H3m4-4-4 4 4 4"/></svg>
+              <span data-t="back"></span>
+            </button>
+          </div>
+        </div>
+        <p id="hint"></p>
+        <div id="mat">
+        <svg id="cloth" aria-hidden="true" viewBox="0 0 780 440" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="twill" width="6" height="6" patternUnits="userSpaceOnUse">
+              <path d="M-1 1L1-1M-1 4L4-1M-1 7L7-1M2 7L7 2M5 7L7 5" stroke="#97c5c8" opacity=".09" stroke-width="1.3"/>
+              <path d="M0 2H6M0 5H6" stroke="#010f27" opacity=".17"/>
+            </pattern>
+            <pattern id="paperGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <rect width="20" height="20" fill="#d6b68c"/>
+              <path d="M20 0H0V20" stroke="#644323" opacity=".33" fill="none"/>
+              <path d="M0 10H20M10 0V20" stroke="#fff1cb" opacity=".45" fill="none"/>
+            </pattern>
+            <radialGradient id="wool" cx=".48" cy=".41" r=".71">
+              <stop stop-color="#35596a"/>
+              <stop offset=".58" stop-color="#1a3f54"/>
+              <stop offset="1" stop-color="#081829"/>
+            </radialGradient>
+            <linearGradient id="lapel" x2=".87" y2=".34">
+              <stop stop-color="#0c1b2a"/>
+              <stop offset=".38" stop-color="#265064"/>
+              <stop offset=".75" stop-color="#386173"/>
+              <stop offset="1" stop-color="#10253a"/>
+            </linearGradient>
+            <linearGradient id="pipe">
+              <stop stop-color="#493b29"/>
+              <stop offset=".25" stop-color="#b27c40"/>
+              <stop offset=".55" stop-color="#e5c776"/>
+              <stop offset=".85" stop-color="#987748"/>
+              <stop offset="1" stop-color="#493b29"/>
+            </linearGradient>
+            <linearGradient id="brass">
+              <stop stop-color="#856143"/>
+              <stop offset=".35" stop-color="#f4d899"/>
+              <stop offset=".63" stop-color="#98643b"/>
+              <stop offset="1" stop-color="#fbdd9d"/>
+            </linearGradient>
+            <linearGradient id="chalk" x2=".94" y2=".32">
+              <stop stop-color="#c6d6d0" stop-opacity=".38"/>
+              <stop offset=".4" stop-color="#c6d6d0" stop-opacity=".02"/>
+              <stop offset="1" stop-color="#c6d6d0" stop-opacity=".59"/>
+            </linearGradient>
+            <linearGradient id="thread" x2=".9" y2=".6">
+              <stop stop-color="#ffb880"/>
+              <stop offset=".54" stop-color="#db604e"/>
+              <stop offset=".79" stop-color="#ff9862"/>
+              <stop offset="1" stop-color="#be5138"/>
+            </linearGradient>
+            <linearGradient id="tape" x2=".4" y2="1">
+              <stop stop-color="#a36732"/>
+              <stop offset=".15" stop-color="#f6c872"/>
+              <stop offset=".65" stop-color="#dfad5d"/>
+              <stop offset="1" stop-color="#936337"/>
+            </linearGradient>
+            <pattern id="ticks" width="34" height="42" patternUnits="userSpaceOnUse">
+              <path d="M0 0V21M17 0V13M0 42V22M17 42V29" stroke="#583b28" stroke-width="1.4"/>
+              <path d="M4.25 0V8M8.5 0V10M12.75 0V8M21.25 0V8M25.5 0V10M29.75 0V8M4.25 42V34M8.5 42V32M12.75 42V34M21.25 42V34M25.5 42V32M29.75 42V34" stroke="#583b28"/>
+            </pattern>
+            <path id="cut" d="M-20 22L86-12H629Q680 96 800 136V468H-20Z"/>
+            <path id="facing" d="M-15 -20H233L121 73L178 86L-32 450Z"/>
+            <path id="gimp" d="M218-14L98 78L163 92L-30 424"/>
+            <path id="collar" d="M0 414L184 80L136 66L232-14"/>
+            <path id="pocket" d="M506 456L545 314L811 376L800 466Z"/>
+            <path id="baste" d="M-48 342Q119 254 280 263Q429 274 557 259Q711 241 808 184"/>
+            <path id="silk" d="M-8 382C56 455 156 411 163 375C171 336 129 342 133 375C137 416 264 428 294 376S240 335 229 379Q222 404 267 418Q336 454 388 470"/>
+            <g id="rosette">
+              <path d="M0 0Q-12-8-8-20Q3-15 0 0M0-3Q6-17 15-13Q14-4 0-3" fill="#a88f60" opacity=".75"/>
+              <path d="M-5-30Q6-23-4-14Q-12-19-5-30Z" fill="#daa35e"/>
+              <path d="M0 0L-5-20" stroke="#e6bb7b"/>
+            </g>
+            <g id="pearl">
+              <circle cy="3" r="17.5" fill="#041321"/>
+              <circle cy="1.4" r="17" fill="#725741"/>
+              <circle r="17" fill="#e4cf9d"/>
+              <circle r="13" fill="url(#brass)" stroke="#ffefc9" stroke-width="1.6"/>
+              <circle r="11.5" fill="#fbdfaa"/>
+              <path d="M-11-10Q0-19 10-11" stroke="white" stroke-width="1.8" fill="none"/>
+              <g fill="#384456">
+                <circle cx="-4" cy="-4" r="2.8"/><circle cx="4" cy="-4" r="2.8"/>
+                <circle cx="-4" cy="4" r="2.8"/><circle cx="4" cy="4" r="2.8"/>
+              </g>
+              <path d="M-4-4L4 4M-4 4L4-4" stroke="#446278" stroke-linecap="round" stroke-width="3"/>
+            </g>
+          </defs>
+          <rect width="780" height="440" fill="url(#paperGrid)"/>
+          <path d="M646-22Q719 90 815 91M654-16L772 26M708 38L765-16" stroke="#764332" fill="none" opacity=".8"/>
+          <path d="M685-25Q728 54 797 69" stroke="#764332" stroke-dasharray="5 4" fill="none"/>
+          <use href="#cut" x="5" fill="#725a41"/>
+          <use href="#cut" fill="url(#wool)"/>
+          <use href="#cut" fill="url(#twill)"/>
+          <g fill="none">
+            <path d="M606-10Q650 108 800 157" stroke="#041525" stroke-width="13" opacity=".72"/>
+            <path d="M607-13Q651 104 800 155" stroke="#6e8b90" stroke-width="5"/>
+            <path d="M607-11Q651 104 800 157" stroke="#264960" stroke-width="4"/>
+            <path d="M598-10Q646 117 800 167" stroke="#acac9e" stroke-width="1.6" stroke-dasharray="6 5"/>
+            <path d="M110 420L308-16M173 409L331-10M501-13L604 380M515-15L747 336" stroke="url(#chalk)" stroke-width="1.8"/>
+            <path d="M120 420L307-12M507-13L643 474" stroke="url(#chalk)" stroke-dasharray="11 4 2 4"/>
+            <path d="M315 31H452M315 34H452M457 34L441 24M315 32L328 41M486 84L525 68L506 57ZM142 278L168 267L163 287Z" stroke="#fbebd2" opacity=".31" stroke-width="1.4"/>
+            <use href="#baste" stroke="#132938" stroke-width="3" transform="translate(0 2)" stroke-dasharray="10 7"/>
+            <use href="#baste" stroke="#cfbd90" stroke-width="2" stroke-dasharray="10 7" opacity=".78"/>
+            <path d="M84 285Q399 307 757 198" stroke="#b4d2ce" stroke-dasharray="2 4" opacity=".35"/>
+            <path d="M521 315L548 299L792 352" stroke="#adbcbc" stroke-width="2" opacity=".45"/>
+            <path d="M545 279L568 312M528 306L581 289" stroke="#e6debc" opacity=".71" stroke-width="1.7"/>
+          </g>
+          <use href="#facing" transform="translate(10 6)" fill="#061522" opacity=".61"/>
+          <use href="#facing" fill="url(#lapel)" stroke="#031627" stroke-width="2"/>
+          <use href="#facing" fill="url(#twill)"/>
+          <g fill="none">
+            <use href="#gimp" stroke="#081926" stroke-width="4" transform="translate(1 2)"/>
+            <use href="#gimp" stroke="url(#pipe)" stroke-width="4"/>
+            <use href="#gimp" stroke="#fcd390" stroke-width="1.5" stroke-dasharray="2 3"/>
+            <use href="#gimp" x="-10" stroke="#bfc9b4" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <use href="#collar" stroke="#000916" stroke-width="1.3"/>
+            <path d="M-15 310L106 107L67 91L196-23" stroke="#90a6a4" stroke-width="1.6"/>
+          </g>
+          <g transform="translate(36 254) rotate(31)">
+            <use href="#rosette"/><use href="#rosette" y="-34"/><use href="#rosette" y="-68"/>
+            <use href="#rosette" y="-102"/><use href="#rosette" y="-136"/>
+          </g>
+          <use href="#pocket" x="-4" y="4" fill="#081621"/>
+          <use href="#pocket" fill="url(#lapel)"/>
+          <use href="#pocket" fill="url(#twill)"/>
+          <path d="M520 451L554 329L802 386" stroke="#d2b98c" stroke-width="1.8" stroke-dasharray="6 4" fill="none"/>
+          <path d="M539 347L783 404" stroke="#071a2a" stroke-width="4"/>
+          <path d="M539 346L783 403" stroke="#668a91" stroke-width="2"/>
+          <use href="#pearl" transform="translate(630 343) rotate(18)"/>
+          <g fill="none">
+            <use href="#silk" y="2.3" stroke="#011523" stroke-width="3.2"/>
+            <use href="#silk" stroke="url(#thread)" stroke-width="2.6"/>
+            <use href="#silk" y="-.8" stroke="#ffe5ba" stroke-width=".5" opacity=".8" stroke-dasharray="3 1"/>
+          </g>
+          <path d="M165 375L245 307L162 372Q159 376 165 375Z" fill="#041522"/>
+          <path d="M165 372L247 301L162 369Q159 375 165 372Z" fill="#e1ddc8"/>
+          <path d="M164 370L170 365" stroke="#465864" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M163 370Q167 370 167 359" fill="none" stroke="url(#thread)" stroke-width="2"/>
+          <g transform="translate(549 -12) rotate(25)">
+            <rect width="339" height="48" fill="#141112" opacity=".49" y="3" rx="3"/>
+            <rect width="339" height="44" fill="url(#tape)" stroke="#6e4420" rx="2"/>
+            <rect width="338" height="42" y="1" fill="url(#ticks)"/>
+            <rect x="-3" y="-.5" width="19" height="45" fill="url(#brass)" stroke="#6d472a" rx="3"/>
+            <circle r="3" cx="6" cy="22" fill="#453128" stroke="#ffecac"/>
+          </g>
+        </svg>
+        <div id="work">
+          <svg id="stitch" aria-hidden="true" width="36" height="20" viewBox="0 0 36 20">
+            <path d="M1 10H35M11 5V15M20 0V20" stroke="#0b1826" stroke-width="3.5"/>
+            <path d="M1 10H35M11 5V15M20 0V20" stroke="#ede3bc" stroke-width="1.35"/>
+            <circle cx="20" cy="10" r="4" stroke="#001826" stroke-width="1.5" fill="#ffcd49"/>
+          </svg>
+          <button id="moth" type="button" aria-describedby="hint keys" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 250 200">
+              <defs>
+                <linearGradient id="gold" x1=".24" y1="0" x2=".74" y2=".96">
+                  <stop stop-color="#fff5b8"/>
+                  <stop offset=".18" stop-color="#f6cc71"/>
+                  <stop offset=".35" stop-color="#b37420"/>
+                  <stop offset=".5" stop-color="#fff0a8"/>
+                  <stop offset=".72" stop-color="#de9b3b"/>
+                  <stop offset=".88" stop-color="#915221"/>
+                  <stop offset="1" stop-color="#ffe599"/>
+                </linearGradient>
+                <linearGradient id="needle">
+                  <stop stop-color="#704636"/><stop offset=".35" stop-color="#ffeeb1"/>
+                  <stop offset=".62" stop-color="#ffcf74"/><stop offset="1" stop-color="#9f702d"/>
+                </linearGradient>
+                <linearGradient id="enamel" x1=".2" y1="0" x2=".9" y2=".85">
+                  <stop style="stop-color:var(--light)"/>
+                  <stop offset=".37" style="stop-color:var(--middle)"/>
+                  <stop offset=".88" style="stop-color:var(--dark)"/>
+                  <stop offset="1" style="stop-color:var(--edge)"/>
+                </linearGradient>
+                <linearGradient id="tail" x1=".5" y1="1" x2=".55" y2="0">
+                  <stop style="stop-color:var(--light)"/>
+                  <stop offset=".27" style="stop-color:var(--middle)"/>
+                  <stop offset=".73" style="stop-color:var(--dark)"/>
+                  <stop offset="1" style="stop-color:var(--edge)"/>
+                </linearGradient>
+                <linearGradient id="glaze" x1="0" y1="0" x2=".28" y2=".94">
+                  <stop stop-color="#fffcef" stop-opacity=".65"/>
+                  <stop offset=".5" stop-color="#fffcef" stop-opacity="0"/>
+                </linearGradient>
+                <radialGradient id="onyx" cx=".3" cy=".3" r=".8">
+                  <stop style="stop-color:var(--stone)"/><stop offset=".55" stop-color="#0d3040"/><stop offset="1" stop-color="#071728"/>
+                </radialGradient>
+                <circle id="rivet" r="3.7" fill="#fff4c5" stroke="#b7863e" stroke-width="1"/>
+                <g id="wing" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M122 92Q104 148 83 154Q66 158 50 138Q31 121 43 93L109 73Z" stroke="#78421e" stroke-width="5" fill="#543225"/>
+                  <path d="M122 91Q104 146 83 152Q66 156 50 136Q31 119 43 91L109 71Z" fill="url(#onyx)" stroke="url(#gold)" stroke-width="4"/>
+                  <path d="M43 92Q43 112 57 124Q73 141 89 133Q100 127 113 92Z" fill="url(#tail)" stroke="#ffda80" stroke-width="1.8"/>
+                  <path d="M52 111L113 89L71 127M92 131L114 91" stroke="#fac973" stroke-width="1.5" fill="none"/>
+                  <path d="M38 102Q63 106 103 90L64 100L40 92Z" fill="#040613" opacity=".5"/>
+                  <circle cx="77" cy="113" r="13" stroke="url(#gold)" stroke-width="3" fill="url(#onyx)"/>
+                  <path d="M72 117Q77 115 82 107Q84 115 72 117Z" stroke="#ffe69a" fill="#fff7d7"/>
+                  <path d="M78 148L75 136L85 144L92 136" fill="none" stroke="#deac45" stroke-width="1.4"/>
+                  <use href="#rivet" x="55" y="130"/>
+                  <use href="#rivet" x="65" y="138"/>
+                  <path d="M123 79C94 55 31 14 12 24C-6 33 15 78 20 85Q33 108 70 101L119 92Z" fill="#66351f" stroke="#a8762b" stroke-width="5"/>
+                  <path d="M123 77C94 53 31 12 12 22C-6 31 15 76 20 83Q33 106 70 99L119 90Z" fill="url(#onyx)" stroke="url(#gold)" stroke-width="4"/>
+                  <path d="M121 77Q68 38 31 32Q39 69 65 91L117 89Z" fill="url(#enamel)" stroke="#ffdc85" stroke-width="2.3"/>
+                  <path d="M29 57Q43 84 58 91Q35 95 27 78Q20 57 17 41Z" fill="url(#tail)" stroke="#eab451" stroke-width="1.8"/>
+                  <path d="M38 41L111 81L45 64M76 89L114 84M93 58L64 63L56 81" stroke="#ffdc85" stroke-width="1.7" fill="none"/>
+                  <path d="M100 67L117 79L112 89L86 91Q101 82 100 67Z" style="fill:var(--edge)" opacity=".65"/>
+                  <path d="M64 58Q84 49 93 73Q72 84 64 58Z" stroke="url(#gold)" fill="url(#onyx)" stroke-width="3"/>
+                  <ellipse cx="77.7" cy="65" rx="5.7" ry="3.1" fill="#fff4c9" transform="rotate(26 77.7 65)"/>
+                  <path d="M37 34Q61 39 91 61Q70 45 50 54Z" fill="url(#glaze)"/>
+                  <path d="M9 32Q22 9 74 43Q43 28 20 40L13 49Z" fill="url(#glaze)"/>
+                  <path d="M15 26Q28 21 47 30M29 88Q37 96 46 96" stroke="#fff9cb" stroke-width="1.7" fill="none"/>
+                  <path d="M17 46Q17 55 11 58M35 62L19 68M43 76L26 80M55 86L46 94" fill="none" stroke="#e8bb57" stroke-width="1.6"/>
+                  <use href="#rivet" x="19" y="33"/>
+                  <use href="#rivet" x="26" y="45"/>
+                  <path d="M116 61Q111 25 79 18" fill="none" stroke="#613916" stroke-width="3.6"/>
+                  <path d="M117 61Q111 24 79 17M111 39L87 37M106 32L86 28M111 37L108 23M104 28L99 15M98 24L83 22M95 23L91 13" fill="none" stroke="url(#gold)" stroke-width="2.4"/>
+                  <circle r="4" cx="79" cy="17" fill="url(#gold)"/>
+                </g>
+              </defs>
+              <path d="M121 111L125 200L129 111Z" fill="url(#needle)" stroke="#281a15"/>
+              <path d="M124 138L125 195" stroke="#fff6c7" stroke-width="1.2"/>
+              <use href="#wing"/>
+              <use href="#wing" transform="translate(250) scale(-1 1)"/>
+              <path d="M116 83Q113 131 125 143Q137 131 134 83Z" stroke="url(#gold)" fill="url(#onyx)" stroke-width="3.4"/>
+              <path d="M116 109Q125 116 134 109M117 119Q125 125 133 119M120 130Q125 134 130 130" stroke="#ffc966" stroke-width="2.5" fill="none"/>
+              <circle cx="125" cy="57" r="10.2" stroke="url(#gold)" stroke-width="3.3" fill="url(#onyx)"/>
+              <path d="M125 61Q98 74 125 108Q152 74 125 61Z" fill="url(#onyx)" stroke="url(#gold)" stroke-width="3.2"/>
+              <path d="M125 68L132 80L125 95L118 80Z" fill="url(#tail)" stroke="#ffda72" stroke-width="1.6"/>
+              <path d="M125 71L125 87L121 80Z" fill="white" opacity=".78"/>
+              <circle r="2.7" cx="122" cy="54" fill="#fffcdb"/>
+            </svg>
+            <span id="pinpoint"></span>
+          </button>
+        </div>
+        </div>
+        <div class="row outcome">
+          <div>
+            <span id="source"><span id="kind"></span><span id="positions"></span></span>
+            <strong id="outcome"></strong>
+          </div>
+          <button id="reset" class="quiet" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#again"/></svg>
+            <span data-t="reset"></span>
+          </button>
+        </div>
+        <p class="advice" id="keys" data-t="keys"></p>
+      </section>
+      <section class="readings" aria-labelledby="tolerance">
+        <div class="row limit">
+          <label id="tolerance" data-t="tolerance" for="limit"></label>
+          <b id="units">6 CSS px</b>
+        </div>
+        <div class="tune">
+          <button type="button" id="less"><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+          <input autocomplete="off" type="range" min="0" max="16" step="1" value="6" id="limit">
+          <button type="button" id="more"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+        </div>
+        <div class="row graphHead">
+          <h2 data-t="distance"></h2>
+          <button type="button" class="quiet" id="example">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5M3 12h5M3 17h5M13 6l8 6-8 6Z"/></svg>
+            <span id="exampleText"></span>
+          </button>
+        </div>
+        <figure id="chart" aria-hidden="true">
+          <svg id="plot">
+            <path class="grid" d="" id="grid"/>
+            <line class="axis" x1="0" x2="100%" y1="100%" y2="100%"/>
+            <path id="area"/>
+            <line id="threshold" x1="0" x2="100%"/>
+            <path id="trail"/>
+            <path id="observed"/>
+            <path id="direct"/>
+            <g id="points"><circle id="peak" r="5"/><circle id="start" r="4"/><circle id="end" r="5"/></g>
+            <circle id="first" r="8"/>
+          </svg>
+          <span class="y" id="max"></span>
+          <span class="y" id="tick"></span>
+          <div class="row times"><span>0 ms</span><span id="time"></span></div>
+        </figure>
+        <fieldset class="judge">
+          <legend data-t="judge"></legend>
+          <label class="choice">
+            <input autocomplete="off" type="radio" name="rule" value="peak" checked>
+            <span><span class="method" data-t="peak"></span><span id="peakPx"></span><b id="peakAction" class="verdict"></b></span>
+          </label>
+          <label class="choice">
+            <input autocomplete="off" type="radio" name="rule" value="end">
+            <span><span class="method" data-t="end"></span><span id="endPx"></span><b id="endAction" class="verdict"></b></span>
+          </label>
+        </fieldset>
+        <div class="row cross"><span id="crossLabel"></span><b id="when"></b></div>
+        <div class="row mode">
+          <label for="mode" data-t="allow"></label>
+          <div class="select">
+            <select autocomplete="off" id="mode">
+              <option value="both" data-t="both"></option>
+              <option value="tap" data-t="tapOnly"></option>
+              <option value="drag" data-t="dragOnly"></option>
+            </select>
+            <span class="face" aria-hidden="true" id="modeName"></span>
+            <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+          </div>
+        </div>
+        <p id="note" class="advice"></p>
+      </section>
+    </div>
+    <p role="status" class="hidden" id="announcement" aria-atomic="true"></p>
+    <details id="archive">
+      <summary data-t="archive"></summary>
+      <div class="research">
+        <div>
+          <p class="tag" data-t="study"></p>
+          <p><strong data-t="finding"></strong></p>
+          <p data-t="sample"></p>
+          <p data-t="scope"></p>
+          <p class="credit">
+            Leah Findlater &amp; Lotus Zhang ·
+            <a href="https://doi.org/10.1145/3373625.3417031" lang="en">Input Accessibility</a>, ASSETS 2020 ·
+            <a href="https://github.com/leahkf/mouseandtouchinput/tree/376fbd0640d99f1ae89d6384a42d51966e4a04f5" data-t="data"></a>
+            · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>
+            <a href="https://github.com/dlcksghl159/realism-lab/tree/main/studies/spool/paths/" data-t="credit"></a>
+          </p>
+        </div>
+        <div>
+          <div class="legend" aria-hidden="true">
+            <strong>A</strong> · <span data-t="unit"></span><br>
+            <strong>B</strong> · <span data-t="points"></span><br>
+            <strong>C</strong> · <span data-t="extra"></span>
+          </div>
+          <table>
+            <caption class="hidden" data-t="study"></caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="letter" aria-hidden="true">A</span><span data-t="unit"></span></th>
+                <th scope="col"><span class="letter" aria-hidden="true">B</span><span data-t="points"></span></th>
+                <th scope="col"><span class="letter" aria-hidden="true">C</span><span data-t="extra"></span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </main>
+  <script>
+  'use strict'
+  const strings = {
+    en: {
+      title: 'Tap or ', accent: 'drag?', language: 'Language',
+      intro: 'Tap the moth to change its color. Drag it to move the pin. Can you bring it back without changing its color?',
+      aim: 'My aim', tap: 'Tap', nudge: 'Nudge', back: 'Return', drag: 'Drag',
+      hintTap: 'Tap the moth. Try letting your finger slip a little.',
+      hintNudge: 'Move the pin tip 9 px right. Land within 3 px of the gold dot.',
+      hintBack: 'Drag toward the gold dot 9 px to the right. Return within 3 px of the start.',
+      pin: 'Moth pin', reset: 'Reset pin',
+      keys: 'Focus the moth. Space picks up or drops it. Arrow keys move 1 px. Esc cancels.',
+      tolerance: 'Tap tolerance', less: 'Decrease tolerance', more: 'Increase tolerance',
+      distance: 'Distance from press', example: 'Load example', next: 'Next example', judge: 'Decide by',
+      peak: 'Farthest point', end: 'Release only', current: 'Now',
+      crossing: 'First sample over {n} px', onUp: 'at release', none: 'Never',
+      allow: 'Allow', both: 'Both actions', tapOnly: 'Taps only', dragOnly: 'Drags only',
+      demo: 'Simulation', live: 'Your gesture', keyboard: 'Your keys',
+      ready: 'Ready', pressed: 'Pressed', moving: 'Dragging', wait: 'Waiting for release',
+      recolor: 'Tap · Color changed', placed: 'Drag · Near the dot', returned: 'Drag · Back near the start',
+      moved: 'Drag · Pin moved', blockedTap: 'Tap disabled · No change', blockedDrag: 'Drag disabled · No change',
+      outside: 'Off the fabric · Cancelled', leave: 'Release here to cancel', cancel: 'Cancelled · Try again',
+      normal: 'A press exactly at the limit still counts as a tap. Adjust the tolerance to replay the same path.',
+      differ: 'The gesture crossed the limit and came back. Switch between the two readings to see the effect.',
+      same: 'A small slip and a deliberate return can leave identical samples. Distance alone cannot tell which one you meant.',
+      late: 'The first sample over the limit arrived at release. The game saw no earlier chance to start the drag.',
+      miss: 'The motion stayed within the limit. Lower it to keep a short drag.',
+      slip: 'The tap went past the limit. Raise it to keep this tap, then check the shortest drag.',
+      stop: 'The disabled action leaves the pin alone. Allow both actions to compare.',
+      archive: 'What does a wider tolerance cost?',
+      study: 'Touch archive · Block 1',
+      finding: 'Raising the limit from 48 to 64 turns one fewer pointing trial into a drag. Median extra time climbs from 67 to 83 ms.',
+      sample: 'We counted how many of 10,871 pointing trials would start a drag. For each of 10,464 drag trials, we timed the first sample over each limit relative to crossing 6, including release.',
+      scope: 'Archive units have no known conversion to CSS px. The tasks describe what people were asked to do. Intent and display delay remain unknown.',
+      data: 'Data', credit: 'Selection and analysis by Realism Lab',
+      unit: 'Limit', points: 'Points read as drags', extra: 'Median extra time'
+    },
+    ko: {
+      title: '탭일까, ', accent: '드래그일까?', language: '언어',
+      intro: '나방을 탭하면 색이 바뀌고 드래그하면 핀이 움직여요. 색을 그대로 두고 핀을 제자리로 돌려놓을 수 있나요?',
+      aim: '내 목표', tap: '탭', nudge: '살짝 이동', back: '돌아오기', drag: '드래그',
+      hintTap: '나방을 탭해 보세요. 손가락이 조금 미끄러져도 괜찮을까요?',
+      hintNudge: '핀 끝을 오른쪽으로 9 px 옮겨 금색 점에서 3 px 안에 놓으세요.',
+      hintBack: '오른쪽 9 px에 있는 금색 점 쪽으로 끌었다가 출발점에서 3 px 안으로 돌아오세요.',
+      pin: '나방 모양 핀', reset: '핀 초기화',
+      keys: '나방에 초점을 맞추세요. 스페이스바로 집거나 놓고 방향키로 1 px씩 움직여요. Esc로 취소해요.',
+      tolerance: '탭 허용 거리', less: '허용 거리 줄이기', more: '허용 거리 늘리기',
+      distance: '누른 곳에서의 거리', example: '예시 보기', next: '다음 예시', judge: '판정 기준',
+      peak: '최대 거리', end: '놓을 때 거리만', current: '현재',
+      crossing: '{n} px를 처음 넘은 시점', onUp: '놓을 때', none: '넘지 않음',
+      allow: '허용할 동작', both: '둘 다', tapOnly: '탭만', dragOnly: '드래그만',
+      demo: '가상 예시', live: '내 동작', keyboard: '내 키 입력',
+      ready: '준비 완료', pressed: '누르는 중', moving: '드래그 중', wait: '놓을 때까지 대기 중',
+      recolor: '탭 · 색이 바뀌었어요', placed: '드래그 · 금색 점에 도착했어요', returned: '드래그 · 출발점 근처로 돌아왔어요',
+      moved: '드래그 · 핀을 옮겼어요', blockedTap: '탭 꺼짐 · 변화 없음', blockedDrag: '드래그 꺼짐 · 변화 없음',
+      outside: '천을 벗어나 취소했어요', leave: '여기서 놓으면 취소돼요', cancel: '취소했어요 · 다시 해 보세요',
+      normal: '허용 거리까지는 탭으로 판정해요. 거리를 바꾸면 같은 동작을 다시 판정해요.',
+      differ: '허용 거리를 넘었다가 돌아왔어요. 판정 기준을 바꾸면 무엇이 달라질까요?',
+      same: '살짝 미끄러져도 일부러 돌아와도 같은 기록이 남을 수 있어요. 거리만으로는 의도를 알 수 없어요.',
+      late: '놓을 때 처음으로 허용 거리를 넘은 기록이 들어왔어요. 그전에 드래그를 시작할 단서가 없었어요.',
+      miss: '허용 거리 안에서 움직였어요. 짧은 드래그를 살리려면 거리를 줄여 보세요.',
+      slip: '탭할 때 허용 거리를 넘었어요. 거리를 늘린 뒤 가장 짧은 드래그도 해 보세요.',
+      stop: '꺼 둔 동작은 핀에 영향을 주지 않아요. 두 동작을 모두 허용하고 비교해 보세요.',
+      archive: '탭 허용 거리를 늘리면 얼마나 더 기다릴까?',
+      study: '터치 실험 기록 · 블록 1',
+      finding: '기준을 48에서 64로 올리면 드래그로 판정한 포인팅 시도가 한 건 줄어요. 추가 시간의 중앙값은 67 ms에서 83 ms로 늘어요.',
+      sample: '포인팅 10,871건 중 몇 건이 드래그로 판정되는지 셌어요. 드래그 10,464건은 각각 처음으로 6을 넘은 때부터 각 기준을 처음 넘은 때까지의 시간 차를 구했어요. 놓을 때의 기록도 포함했어요.',
+      scope: '이 기록의 거리 단위를 CSS px로 환산할 근거는 없어요. 과제로 주어진 동작은 알 수 있지만 각 시도의 의도와 화면 표시 지연은 알 수 없어요.',
+      data: '원자료', credit: '자료 선별 및 분석 · Realism Lab (영문)',
+      unit: '기준', points: '드래그로 판정한 포인팅', extra: '추가 시간 중앙값'
+    },
+    ja: {
+      title: 'タップ？ ', accent: 'ドラッグ？', language: '言語',
+      intro: '蛾をタップすると色が変わり、ドラッグするとピンが動きます。色を変えずに元の位置に戻せますか？',
+      aim: '試す操作', tap: 'タップ', nudge: '少し移動', back: '往復', drag: 'ドラッグ',
+      hintTap: '蛾をタップしてみましょう。指が少し滑るとどうなりますか？',
+      hintNudge: 'ピンの先を右に 9 px 動かし、金色の点から 3 px 以内で離します。',
+      hintBack: '右に 9 px 離れた金色の点に向かってドラッグし、始点から 3 px 以内に戻します。',
+      pin: '蛾のピン', reset: 'ピンを戻す',
+      keys: '蛾にフォーカスを合わせます。スペースでつかむ・離す、矢印キーで 1 px ずつ移動、Esc でキャンセル。',
+      tolerance: 'タップの許容距離', less: '許容距離を短くする', more: '許容距離を長くする',
+      distance: '押した位置からの距離', example: '例を見る', next: '次の例', judge: '判定に使う距離',
+      peak: '最大距離', end: '離した時だけ', current: '現在',
+      crossing: '初めて {n} px を超えた時点', onUp: '離した時', none: '超えず',
+      allow: '許可する操作', both: '両方', tapOnly: 'タップのみ', dragOnly: 'ドラッグのみ',
+      demo: '架空の例', live: 'あなたの操作', keyboard: 'あなたのキー入力',
+      ready: '準備完了', pressed: '押しています', moving: 'ドラッグ中', wait: '離すまで待機中',
+      recolor: 'タップ · 色が変わりました', placed: 'ドラッグ · 金色の点に到着', returned: 'ドラッグ · 始点の近くに戻りました',
+      moved: 'ドラッグ · ピンが移動しました', blockedTap: 'タップ無効 · 変更なし', blockedDrag: 'ドラッグ無効 · 変更なし',
+      outside: '布の外なのでキャンセル', leave: 'ここで離すとキャンセル', cancel: 'キャンセルしました · 再挑戦できます',
+      normal: 'ちょうど許容距離ならタップです。許容距離を変えると、同じ軌跡で判定を試せます。',
+      differ: '許容距離を超えてから戻りました。判定に使う距離を切り替えて比べましょう。',
+      same: '指が少し滑った時と意図的に戻した時に、同じ記録が残ることがあります。距離だけでは意図を区別できません。',
+      late: '許容距離を超えた最初の記録は離した時でした。それまではドラッグ開始の手がかりがありませんでした。',
+      miss: '動きが許容距離に収まりました。短いドラッグも拾うには許容距離を短くします。',
+      slip: 'タップが許容距離を超えました。許容距離を長くして、最短のドラッグも試しましょう。',
+      stop: '無効にした操作ではピンは変化しません。両方を許可して比べましょう。',
+      archive: '許容距離を長くすると、どれくらい待つ？',
+      study: 'タッチ操作の記録 · ブロック 1',
+      finding: '基準を 48 から 64 に上げると、ドラッグと判定されるポインティング試行が 1 件減ります。追加時間の中央値は 67 ms から 83 ms に伸びます。',
+      sample: 'ポインティング 10,871 試行のうちドラッグと判定される件数を数えました。ドラッグ 10,464 試行では、初めて 6 を超えた時刻と各基準を初めて超えた時刻の差を試行ごとに求めました。離した時の記録も含みます。',
+      scope: 'この記録の単位を CSS px に換算する根拠はありません。課題から指示内容は分かりますが、各操作の意図や表示の遅れは分かりません。',
+      data: '元データ', credit: '資料の選別と分析 · Realism Lab（英語）',
+      unit: '基準', points: 'ドラッグ判定のポインティング', extra: '追加時間の中央値'
+    },
+    'zh-Hans': {
+      title: '轻点还是', accent: '拖动？', language: '语言',
+      intro: '轻点飞蛾可以换颜色，拖动它可以移动别针。你能把别针移回原位，同时保持颜色不变吗？',
+      aim: '我的目标', tap: '轻点', nudge: '微调', back: '往返', drag: '拖动',
+      hintTap: '轻点飞蛾，试试看手指稍微滑动会怎样。',
+      hintNudge: '把针尖向右移动 9 px，在离金色圆点 3 px 以内松开。',
+      hintBack: '朝右侧 9 px 处的金色圆点拖动，再回到离起点 3 px 以内。',
+      pin: '飞蛾别针', reset: '重置别针',
+      keys: '将焦点移到飞蛾上。按空格键拿起或放下，按方向键每次移动 1 px，按 Esc 取消。',
+      tolerance: '轻点容许距离', less: '减小容许距离', more: '增大容许距离',
+      distance: '离按下位置的距离', example: '载入示例', next: '下一个示例', judge: '判定依据',
+      peak: '最远距离', end: '仅松开时的距离', current: '当前',
+      crossing: '首次记录到超过 {n} px', onUp: '松开时', none: '未超过',
+      allow: '允许的操作', both: '两者都允许', tapOnly: '仅轻点', dragOnly: '仅拖动',
+      demo: '模拟示例', live: '你的手势', keyboard: '你的按键',
+      ready: '就绪', pressed: '已按下', moving: '拖动中', wait: '等待松开',
+      recolor: '轻点 · 已换色', placed: '拖动 · 靠近金色圆点', returned: '拖动 · 回到起点附近',
+      moved: '拖动 · 别针已移动', blockedTap: '轻点已禁用 · 无变化', blockedDrag: '拖动已禁用 · 无变化',
+      outside: '超出布料范围 · 已取消', leave: '在这里松开即可取消', cancel: '已取消 · 再试一次',
+      normal: '刚好达到容许距离仍算轻点。调整容许距离，看看同一条轨迹会怎样判定。',
+      differ: '移动距离超过界限后又回来了。切换两种判定依据，看看结果有何不同。',
+      same: '手指轻微滑动和主动往返可能留下完全相同的记录。单凭距离无法判断意图。',
+      late: '直到松开时才首次记录到距离超出界限。游戏之前没有收到启动拖动的信号。',
+      miss: '移动距离在容许范围内。减小容许距离，试着识别短距离拖动。',
+      slip: '这次轻点超出了容许距离。增大容许距离，再试试最短的拖动。',
+      stop: '已禁用的操作不会改变别针。允许两种操作后再比较。',
+      archive: '放宽容许距离要多等多久？',
+      study: '触控实验记录 · 区块 1',
+      finding: '界限从 48 提高到 64 时，判为拖动的指向试验少了 1 次。额外时间的中位数从 67 ms 增至 83 ms。',
+      sample: '我们统计了 10,871 次指向试验中有多少会判为拖动。对 10,464 次拖动试验，逐次计算首次记录到超过各界限的时间与首次超过 6 的时间之差，包括松开时的记录。',
+      scope: '原始记录的距离单位没有已知的 CSS px 换算方法。任务说明只表明参与者接到的指示。每次操作的意图和显示延迟仍然未知。',
+      data: '原始数据', credit: '数据筛选与分析 · Realism Lab（英文）',
+      unit: '界限', points: '判为拖动的指向次数', extra: '额外时间中位数'
+    },
+    'zh-Hant': {
+      title: '輕點還是', accent: '拖曳？', language: '語言',
+      intro: '輕點飛蛾可以換顏色，拖曳牠可以移動別針。你能讓別針回到原位，同時保持顏色不變嗎？',
+      aim: '我的目標', tap: '輕點', nudge: '微調', back: '往返', drag: '拖曳',
+      hintTap: '輕點飛蛾，試試看手指稍微滑動會怎樣。',
+      hintNudge: '將針尖向右移動 9 px，在距離金色圓點 3 px 以內放開。',
+      hintBack: '朝右方 9 px 處的金色圓點拖曳，再回到距離起點 3 px 以內。',
+      pin: '飛蛾別針', reset: '重設別針',
+      keys: '將焦點移到飛蛾上。按空白鍵拿起或放下，按方向鍵每次移動 1 px，按 Esc 取消。',
+      tolerance: '輕點容許距離', less: '縮短容許距離', more: '加長容許距離',
+      distance: '與按下位置的距離', example: '載入範例', next: '下一個範例', judge: '判定依據',
+      peak: '最遠距離', end: '只看放開時的距離', current: '目前',
+      crossing: '首次記錄到超過 {n} px', onUp: '放開時', none: '未超過',
+      allow: '允許的操作', both: '兩者都允許', tapOnly: '僅輕點', dragOnly: '僅拖曳',
+      demo: '模擬範例', live: '你的手勢', keyboard: '你的按鍵',
+      ready: '就緒', pressed: '已按下', moving: '拖曳中', wait: '等待放開',
+      recolor: '輕點 · 已換色', placed: '拖曳 · 靠近金色圓點', returned: '拖曳 · 回到起點附近',
+      moved: '拖曳 · 別針已移動', blockedTap: '輕點已停用 · 沒有變化', blockedDrag: '拖曳已停用 · 沒有變化',
+      outside: '超出布料範圍 · 已取消', leave: '在這裡放開即可取消', cancel: '已取消 · 再試一次',
+      normal: '剛好達到容許距離仍算輕點。調整容許距離，看看同一條軌跡會怎麼判定。',
+      differ: '移動距離超過界線後又回來了。切換兩種判定依據，看看結果有何不同。',
+      same: '手指輕微滑動與刻意往返可能留下完全相同的紀錄。單憑距離無法判斷意圖。',
+      late: '直到放開時才首次記錄到距離超出界線。遊戲先前沒有收到啟動拖曳的訊號。',
+      miss: '移動距離在容許範圍內。縮短容許距離，試著辨識短距離拖曳。',
+      slip: '這次輕點超出了容許距離。加長容許距離，再試試最短的拖曳。',
+      stop: '停用的操作不會改變別針。允許兩種操作後再比較。',
+      archive: '放寬容許距離要多等多久？',
+      study: '觸控實驗紀錄 · 區塊 1',
+      finding: '界線從 48 提高到 64 時，判為拖曳的指向試驗少了 1 次。額外時間的中位數從 67 ms 增至 83 ms。',
+      sample: '我們統計了 10,871 次指向試驗中有多少會判為拖曳。針對 10,464 次拖曳試驗，逐次計算首次記錄到超過各界線的時間與首次超過 6 的時間差，包括放開時的紀錄。',
+      scope: '原始紀錄的距離單位沒有已知的 CSS px 換算方式。工作說明只指出參與者接到的指示。每次操作的意圖與顯示延遲仍然未知。',
+      data: '原始資料', credit: '資料篩選與分析 · Realism Lab（英文）',
+      unit: '界線', points: '判為拖曳的指向次數', extra: '額外時間中位數'
+    },
+    fr: {
+      title: 'Toucher ou ', accent: 'glisser ?', language: 'Langue',
+      intro: 'Touchez le papillon de nuit pour changer sa couleur. Faites-le glisser pour déplacer la broche. Pouvez-vous revenir au départ en gardant la même couleur ?',
+      aim: 'Mon geste', tap: 'Toucher', nudge: 'Décaler', back: 'Aller-retour', drag: 'Glisser',
+      hintTap: 'Touchez le papillon. Essayez en laissant votre doigt glisser un peu.',
+      hintNudge: 'Décalez la pointe de 9 px vers la droite. Visez le point doré à 3 px près.',
+      hintBack: 'Glissez vers le point doré, à 9 px à droite. Revenez à 3 px près du départ avant de relâcher.',
+      pin: 'Broche papillon', reset: 'Recentrer',
+      keys: 'Sélectionnez le papillon au clavier. Espace le saisit ou le pose. Les flèches le déplacent de 1 px. Échap annule.',
+      tolerance: 'Tolérance du toucher', less: 'Réduire la tolérance', more: 'Augmenter la tolérance',
+      distance: 'Distance au départ', example: 'Voir un exemple', next: 'Exemple suivant', judge: 'Critère de décision',
+      peak: 'Distance maximale', end: 'Au lâcher seul', current: 'Maintenant',
+      crossing: 'Premier relevé au-delà de {n} px', onUp: 'au lâcher', none: 'Jamais',
+      allow: 'Gestes permis', both: 'Les deux', tapOnly: 'Toucher seul', dragOnly: 'Glisser seul',
+      demo: 'Simulation', live: 'Votre geste', keyboard: 'Votre clavier',
+      ready: 'À vous de jouer', pressed: 'Appui', moving: 'Glissement en cours', wait: 'En attente du lâcher',
+      recolor: 'Toucher · Couleur modifiée', placed: 'Glisser · Près du point', returned: 'Glisser · Près du départ',
+      moved: 'Glisser · Broche déplacée', blockedTap: 'Toucher désactivé · Aucun effet', blockedDrag: 'Glisser désactivé · Aucun effet',
+      outside: 'Hors du tissu · Geste annulé', leave: 'Relâchez ici pour annuler', cancel: 'Geste annulé · Réessayez',
+      normal: 'À la limite exacte, le geste reste un toucher. Ajustez la tolérance pour rejouer le même trajet.',
+      differ: 'La broche a franchi la limite puis est revenue. Changez de critère et observez la différence.',
+      same: 'Une légère glissade et un aller-retour volontaire peuvent laisser des traces identiques. La distance seule ne révèle pas votre intention.',
+      late: 'Le premier dépassement a été enregistré au lâcher. Le jeu ne pouvait pas détecter le glissement plus tôt.',
+      miss: 'Le geste est resté dans la limite. Réduisez la tolérance pour détecter un glissement court.',
+      slip: 'Le toucher a dépassé la limite. Augmentez la tolérance puis testez votre plus court glissement.',
+      stop: 'Un geste désactivé laisse la broche intacte. Autorisez les deux gestes pour comparer.',
+      archive: 'Combien de temps coûte une tolérance plus large ?',
+      study: 'Données tactiles · Bloc 1',
+      finding: 'En passant de 48 à 64, on classe un pointage de moins comme glissement. Le délai supplémentaire médian passe de 67 à 83 ms.',
+      sample: 'Sur 10 871 essais de pointage, nous avons compté ceux qui déclencheraient un glissement. Pour chacun des 10 464 essais de glissement, nous avons mesuré le temps entre le premier dépassement de 6 et celui de chaque limite, lâcher inclus.',
+      scope: 'La conversion des unités enregistrées en pixels CSS est inconnue. Les consignes décrivent la tâche demandée. L’intention et le délai d’affichage restent inconnus.',
+      data: 'Données', credit: 'Sélection et analyse par Realism Lab (en anglais)',
+      unit: 'Limite', points: 'Pointages lus comme glissements', extra: 'Délai supplémentaire médian'
+    },
+    de: {
+      title: 'Tippen oder ', accent: 'ziehen?', language: 'Sprache',
+      intro: 'Tippe auf den Falter, um seine Farbe zu ändern. Ziehe ihn, um die Nadel zu versetzen. Schaffst du es zurück, ohne die Farbe zu ändern?',
+      aim: 'Mein Ziel', tap: 'Tippen', nudge: 'Versetzen', back: 'Zurück', drag: 'Ziehen',
+      hintTap: 'Tippe auf den Falter. Lass den Finger dabei ein wenig verrutschen.',
+      hintNudge: 'Bewege die Spitze 9 px nach rechts. Triff den goldenen Punkt bis auf 3 px.',
+      hintBack: 'Ziehe zum goldenen Punkt 9 px rechts. Kehre vor dem Loslassen bis auf 3 px zum Start zurück.',
+      pin: 'Falternadel', reset: 'Zur Mitte',
+      keys: 'Gib dem Falter den Fokus. Die Leertaste greift ihn oder lässt ihn los. Pfeiltasten bewegen ihn um 1 px. Esc bricht ab.',
+      tolerance: 'Toleranz beim Tippen', less: 'Toleranz verringern', more: 'Toleranz erhöhen',
+      distance: 'Abstand zum Start', example: 'Beispiel laden', next: 'Nächstes Beispiel', judge: 'Was zählt?',
+      peak: 'Größter Abstand', end: 'Nur beim Loslassen', current: 'Jetzt',
+      crossing: 'Erster Messwert über {n} px', onUp: 'beim Loslassen', none: 'Nie',
+      allow: 'Erlaubt', both: 'Beide Gesten', tapOnly: 'Nur tippen', dragOnly: 'Nur ziehen',
+      demo: 'Simulation', live: 'Deine Geste', keyboard: 'Deine Tasten',
+      ready: 'Bereit', pressed: 'Gedrückt', moving: 'Wird gezogen', wait: 'Warte auf Loslassen',
+      recolor: 'Tippen · Farbe geändert', placed: 'Ziehen · Punkt getroffen', returned: 'Ziehen · Zurück am Start',
+      moved: 'Ziehen · Nadel versetzt', blockedTap: 'Tippen aus · Keine Änderung', blockedDrag: 'Ziehen aus · Keine Änderung',
+      outside: 'Außerhalb des Stoffs · Abgebrochen', leave: 'Hier loslassen zum Abbrechen', cancel: 'Abgebrochen · Versuch es erneut',
+      normal: 'Genau auf der Grenze zählt die Geste als Tippen. Ändere die Toleranz für einen neuen Test mit derselben Bewegung.',
+      differ: 'Die Nadel hat die Grenze überschritten und ist zurückgekehrt. Wechsle das Kriterium und beobachte den Effekt.',
+      same: 'Ein kleiner Ausrutscher und eine gewollte Rückkehr können identische Messwerte liefern. Der Abstand allein verrät keine Absicht.',
+      late: 'Erst beim Loslassen lag ein Messwert über der Grenze. Vorher konnte das Spiel kein Ziehen erkennen.',
+      miss: 'Die Geste blieb innerhalb der Grenze. Verringere die Toleranz für kurze Ziehbewegungen.',
+      slip: 'Beim Tippen hast du die Grenze überschritten. Erhöhe die Toleranz und teste dann deine kürzeste Ziehbewegung.',
+      stop: 'Die gesperrte Geste hat keine Wirkung. Erlaube beide Gesten zum Vergleich.',
+      archive: 'Wie viel Zeit kostet mehr Toleranz?',
+      study: 'Touchdaten · Block 1',
+      finding: 'Steigt die Grenze von 48 auf 64, zählt ein Zeigeversuch weniger als Ziehen. Der Median der Zusatzzeit steigt von 67 auf 83 ms.',
+      sample: 'Wir zählten, wie viele der 10.871 Zeigeversuche ein Ziehen auslösen würden. Für jeden der 10.464 Ziehversuche maßen wir die Zeit vom ersten Messwert über 6 bis zum ersten Wert über der jeweiligen Grenze, einschließlich Loslassen.',
+      scope: 'Für die Einheiten des Archivs ist keine Umrechnung in CSS-Pixel bekannt. Die Aufgaben beschreiben den Auftrag. Absicht und Anzeigeverzögerung bleiben offen.',
+      data: 'Daten', credit: 'Auswahl und Auswertung durch Realism Lab (Englisch)',
+      unit: 'Grenze', points: 'Als Ziehen gewertete Zeigeversuche', extra: 'Mediane Zusatzzeit'
+    },
+    es: {
+      title: '¿Tocar o ', accent: 'arrastrar?', language: 'Idioma',
+      intro: 'Toca la polilla para cambiar su color. Arrástrala para mover el broche. ¿Puedes volver al inicio sin cambiar el color?',
+      aim: 'Mi objetivo', tap: 'Toque', nudge: 'Ajuste', back: 'Ida y vuelta', drag: 'Arrastre',
+      hintTap: 'Toca la polilla. Deja que el dedo se deslice un poco.',
+      hintNudge: 'Mueve la punta 9 px a la derecha. Apunta al punto dorado con un margen de 3 px.',
+      hintBack: 'Arrastra hacia el punto dorado, 9 px a la derecha. Vuelve al inicio con un margen de 3 px antes de soltar.',
+      pin: 'Broche de polilla', reset: 'Centrar broche',
+      keys: 'Pon el foco en la polilla. Espacio la toma o la suelta. Las flechas la mueven 1 px. Esc cancela.',
+      tolerance: 'Tolerancia al toque', less: 'Reducir tolerancia', more: 'Aumentar tolerancia',
+      distance: 'Distancia al inicio', example: 'Ver ejemplo', next: 'Siguiente ejemplo', judge: 'Decidir según',
+      peak: 'Distancia máxima', end: 'Solo al soltar', current: 'Ahora',
+      crossing: 'Primera muestra sobre {n} px', onUp: 'al soltar', none: 'Nunca',
+      allow: 'Permitir', both: 'Ambos gestos', tapOnly: 'Solo toques', dragOnly: 'Solo arrastres',
+      demo: 'Simulación', live: 'Tu gesto', keyboard: 'Tus teclas',
+      ready: 'Listo', pressed: 'Pulsado', moving: 'Arrastrando', wait: 'Esperando a que sueltes',
+      recolor: 'Toque · Cambió el color', placed: 'Arrastre · Cerca del punto', returned: 'Arrastre · Cerca del inicio',
+      moved: 'Arrastre · Se movió el broche', blockedTap: 'Toque desactivado · Sin cambios', blockedDrag: 'Arrastre desactivado · Sin cambios',
+      outside: 'Fuera de la tela · Cancelado', leave: 'Suelta aquí para cancelar', cancel: 'Cancelado · Inténtalo de nuevo',
+      normal: 'Justo en el límite aún cuenta como toque. Ajusta la tolerancia para probar el mismo recorrido.',
+      differ: 'El broche cruzó el límite y volvió. Cambia el criterio para ver el efecto.',
+      same: 'Un pequeño desliz y un regreso intencional pueden dejar muestras idénticas. La distancia por sí sola no revela tu intención.',
+      late: 'La primera muestra que superó el límite llegó al soltar. El juego no pudo detectar el arrastre antes.',
+      miss: 'El gesto se mantuvo dentro del límite. Bájalo para detectar un arrastre corto.',
+      slip: 'El toque superó el límite. Súbelo para conservar el toque y prueba después tu arrastre más corto.',
+      stop: 'El gesto desactivado no afecta al broche. Permite ambos gestos para comparar.',
+      archive: '¿Cuánto tiempo cuesta ampliar la tolerancia?',
+      study: 'Archivo de gestos táctiles · Bloque 1',
+      finding: 'Al subir el límite de 48 a 64, se interpreta un intento menos de señalar como arrastre. La mediana del tiempo extra sube de 67 a 83 ms.',
+      sample: 'Contamos cuántos de los 10.871 intentos de señalar iniciarían un arrastre. En cada uno de los 10.464 arrastres medimos el tiempo entre la primera muestra por encima de 6 y la primera por encima de cada límite. Incluimos la muestra al soltar.',
+      scope: 'Se desconoce cómo convertir las unidades del archivo a píxeles CSS. Las tareas describen las instrucciones. La intención y la demora de la pantalla siguen sin conocerse.',
+      data: 'Datos', credit: 'Selección y análisis de Realism Lab (en inglés)',
+      unit: 'Límite', points: 'Intentos de señalar leídos como arrastres', extra: 'Mediana del tiempo extra'
+    },
+    'pt-BR': {
+      title: 'Tocar ou ', accent: 'arrastar?', language: 'Idioma',
+      intro: 'Toque na mariposa para mudar a cor. Arraste para mover o broche. Consegue voltar ao início sem mudar a cor?',
+      aim: 'Meu objetivo', tap: 'Toque', nudge: 'Ajuste', back: 'Ida e volta', drag: 'Arrasto',
+      hintTap: 'Toque na mariposa. Experimente deixar o dedo deslizar um pouco.',
+      hintNudge: 'Mova a ponta 9 px para a direita. Mire no ponto dourado com uma margem de 3 px.',
+      hintBack: 'Arraste em direção ao ponto dourado, 9 px à direita. Volte ao início com uma margem de 3 px antes de soltar.',
+      pin: 'Broche de mariposa', reset: 'Centralizar',
+      keys: 'Coloque o foco na mariposa. Espaço pega ou solta o broche. As setas movem 1 px. Esc cancela.',
+      tolerance: 'Tolerância ao toque', less: 'Reduzir tolerância', more: 'Aumentar tolerância',
+      distance: 'Distância do início', example: 'Ver exemplo', next: 'Próximo exemplo', judge: 'Decidir pela distância',
+      peak: 'Máxima', end: 'Só ao soltar', current: 'Agora',
+      crossing: 'Primeira amostra acima de {n} px', onUp: 'ao soltar', none: 'Nunca',
+      allow: 'Permitir', both: 'Ambos os gestos', tapOnly: 'Só toques', dragOnly: 'Só arrastos',
+      demo: 'Simulação', live: 'Seu gesto', keyboard: 'Suas teclas',
+      ready: 'Tudo pronto', pressed: 'Pressionado', moving: 'Arrastando', wait: 'Aguardando soltar',
+      recolor: 'Toque · Cor alterada', placed: 'Arrasto · Perto do ponto', returned: 'Arrasto · De volta ao início',
+      moved: 'Arrasto · Broche movido', blockedTap: 'Toque desativado · Sem alteração', blockedDrag: 'Arrasto desativado · Sem alteração',
+      outside: 'Fora do tecido · Cancelado', leave: 'Solte aqui para cancelar', cancel: 'Cancelado · Tente novamente',
+      normal: 'No limite exato, o gesto ainda conta como toque. Ajuste a tolerância para testar o mesmo trajeto.',
+      differ: 'O broche ultrapassou o limite e voltou. Troque o critério para ver o efeito.',
+      same: 'Um pequeno deslize e uma volta intencional podem deixar registros idênticos. A distância por si só não revela sua intenção.',
+      late: 'A primeira amostra acima do limite chegou ao soltar. O jogo não pôde detectar o arrasto antes.',
+      miss: 'O gesto ficou dentro do limite. Reduza a tolerância para detectar um arrasto curto.',
+      slip: 'O toque ultrapassou o limite. Aumente a tolerância para manter o toque e teste seu arrasto mais curto.',
+      stop: 'O gesto desativado não afeta o broche. Permita os dois gestos para comparar.',
+      archive: 'Quanto tempo custa aumentar a tolerância?',
+      study: 'Arquivo de gestos de toque · Bloco 1',
+      finding: 'Ao subir o limite de 48 para 64, uma tentativa a menos de apontar conta como arrasto. A mediana do tempo extra passa de 67 para 83 ms.',
+      sample: 'Contamos quantas das 10.871 tentativas de apontar iniciariam um arrasto. Em cada uma das 10.464 tentativas de arrasto, medimos o tempo entre a primeira amostra acima de 6 e a primeira acima de cada limite, incluindo a amostra ao soltar.',
+      scope: 'Não há conversão conhecida das unidades do arquivo para pixels CSS. As tarefas descrevem o que foi pedido. A intenção e o atraso na exibição continuam desconhecidos.',
+      data: 'Dados', credit: 'Seleção e análise pelo Realism Lab (em inglês)',
+      unit: 'Limite', points: 'Tentativas de apontar lidas como arrastos', extra: 'Mediana do tempo extra'
+    }
+  }
+
+  const $ = id => document.getElementById(id)
+  const moth = $('moth')
+  const mat = $('mat')
+  const limit = $('limit')
+  const mode = $('mode')
+  const rules = document.querySelectorAll('input[name="rule"]')
+  const goals = document.querySelectorAll('[data-goal]')
+  const blank = () => ({x: 0, y: 0, cool: false})
+  let pose = blank()
+  let held = null
+  let trial = null
+  let goal = 'back'
+  let lang, words, format
+
+  // Calculated from the touch block 1 rows in studies/spool/paths/{rates,onset}.tsv.
+  // Threshold in archive units, pointing trials above it, median per-drag ms relative to 6.
+  const archive = [[6, 1047, 0], [12, 302, 17], [24, 60, 35], [32, 47, 49], [48, 42, 67], [64, 41, 83]]
+  for (const [cut, count, ms] of archive) {
+    const row = document.querySelector('tbody').insertRow()
+    const label = document.createElement('th')
+    label.scope = 'row'
+    label.textContent = cut
+    row.append(label)
+    for (const [number, max, unit] of [[count, 1047, ''], [ms, 83, ' ms']]) {
+      const cell = row.insertCell()
+      cell.style.setProperty('--w', (100 * number / max) + '%')
+      cell.textContent = number + unit
+    }
+  }
+
+  // Invented horizontal paths and times. Each starts at (0, 0).
+  const examples = {
+    tap: [[[2, 130]], [[9, 70], [2, 160]]],
+    nudge: [[[4, 50], [9, 110], [9, 170]], [[9, 170]]],
+    back: [[[9, 70], [2, 160]], [[2, 130]]]
+  }
+  const over = (distance, r) => distance > r + 1e-9
+  const classify = distance => over(distance, limit.valueAsNumber) ? 'drag' : 'tap'
+  const keyRule = () => rules[0].checked ? 'peak' : 'end'
+  const px = d => {
+    const r = limit.valueAsNumber
+    const near = Math.round(100 * d) === 100 * r && over(d, r)
+    return (near ? '>' : '') + format.format(d) + ' px'
+  }
+  const ms = t => Math.round(t) + ' ms'
+  const set = (id, text) => {
+    const node = $(id)
+    if (node.textContent !== text) node.textContent = text
+  }
+
+  function newTrial(source) {
+    const first = {d: 0, t: 0}
+    trial = {
+      from: pose, source, goal, dx: 0, dy: 0,
+      peak: first, last: first, samples: [first], crossings: []
+    }
+  }
+
+  function observe(dx, dy, t, up = false) {
+    const p = {d: Math.hypot(dx, dy), t: Math.max(trial.last.t, t), up}
+    trial.dx = dx
+    trial.dy = dy
+    trial.last = p
+    if (p.d > trial.peak.d) {
+      trial.peak = p
+      // Keep exact first crossings even for a hold too long to draw every point.
+      for (let r = 0; r <= Number(limit.max); ++r) {
+        if (over(p.d, r)) trial.crossings[r] ??= p
+      }
+    }
+    trial.samples.push(p)
+    if (trial.samples.length > 512) {
+      const old = trial.samples
+      const kept = [old[0]]
+      for (let i = 1; i + 3 < old.length - 1; i += 4) {
+        const group = old.slice(i, i + 4)
+        const ordered = [...group].sort((a, b) => a.d - b.d)
+        kept.push(...group.filter(p => p === ordered[0] || p === ordered[3]))
+      }
+      kept.push(...old.slice(-4))
+      trial.samples = kept
+    }
+  }
+
+  function example(index = 0, announce = true) {
+    cancel()
+    pose = blank()
+    newTrial('demo')
+    trial.index = index
+    const path = examples[goal][index]
+    path.forEach(([dx, t], i) => observe(dx, 0, t, i === path.length - 1))
+    render(announce)
+  }
+
+  function draw() {
+    const w = $('plot').clientWidth
+    const h = $('plot').clientHeight
+    const r = limit.valueAsNumber
+    const scale = 4 * Math.ceil(Math.max(12, r * 1.22, (trial?.peak?.d ?? 0) * 1.12) / 4)
+    const duration = trial?.last?.t ?? 0
+    const y = d => h - h * d / scale
+    const x = t => duration ? w * t / duration : 0
+    const place = (id, p) => {
+      const dot = $(id)
+      dot.style.display = p ? '' : 'none'
+      if (p) {
+        dot.setAttribute('cx', x(p.t))
+        dot.setAttribute('cy', y(p.d))
+      }
+    }
+    const path = points => points?.map(p => x(p.t) + ',' + y(p.d)).join(' L')
+    const points = trial?.samples
+    const trace = points ? 'M' + path(points) : ''
+    $('plot').classList.toggle('end', keyRule() === 'end')
+    $('grid').setAttribute('d', [0, .25, .5, .75, 1].map(n => 'M' + (n * w) + ',0 V' + h).join(' '))
+    $('trail').setAttribute('d', trace)
+    const dots = points?.map(p => 'M' + x(p.t) + ',' + y(p.d) + 'h0').join(' ') ?? ''
+    $('observed').setAttribute('d', dots)
+    $('direct').setAttribute('d', points ? 'M' + path([points[0], trial.last]) : '')
+    $('area').setAttribute('d', points ? trace + ' V' + h + ' H0Z' : '')
+    $('threshold').setAttribute('y1', y(r))
+    $('threshold').setAttribute('y2', y(r))
+    $('tick').style.top = y(r) + 'px'
+    set('max', y(r) < $('tick').offsetHeight + 5 || scale >= 10000 ? '' : px(scale))
+    set('tick', px(r))
+    place('first', trial?.crossings?.[r])
+    place('peak', points && trial.peak)
+    place('start', points?.[0])
+    place('end', points && trial.last)
+    set('time', points ? ms(duration) : '—')
+  }
+
+  function constrain(x, y) {
+    const offset = $('work').offsetTop
+    const side = Math.max(0, (mat.clientWidth - moth.offsetWidth) / 2 - 7)
+    return {
+      x: Math.min(side, Math.max(-side, x)),
+      y: Math.max(moth.offsetHeight - offset + 5, Math.min(mat.clientHeight - offset - 12, y))
+    }
+  }
+
+  // The chosen rule controls the pin. Both distance tests remain visible even if
+  // a method is disabled. Every replay starts with this press's original pose.
+  function outcome() {
+    if (!trial) return {label: 'ready'}
+    if (trial.cancelled) return {label: 'cancel', warn: true}
+    const from = trial.from
+    const action = classify(keyRule() === 'peak' ? trial.peak.d : trial.last.d)
+    const off = mode.value !== 'both' && mode.value !== action
+    pose = from
+    if (held && keyRule() === 'end') return {label: 'wait'}
+    if (held && action === 'tap') return {label: 'pressed'}
+    if (off) return {label: action === 'tap' ? 'blockedTap' : 'blockedDrag', warn: true}
+    if (action === 'tap') {
+      pose = {...from, cool: !from.cool}
+      return {label: 'recolor', warn: trial.goal !== 'tap'}
+    }
+    const x = from.x + trial.dx
+    const y = from.y + trial.dy
+    const next = constrain(x, y)
+    const outside = next.x !== x || next.y !== y
+    if (!held && outside) return {label: 'outside', warn: true}
+    pose = {...next, cool: from.cool}
+    if (held) return {label: outside ? 'leave' : 'moving', warn: outside, lift: true}
+    const mark = Math.hypot(trial.dx - 9, trial.dy) <= 3
+    const returned = trial.last.d <= 3
+    return {
+      label: mark ? 'placed' : returned ? 'returned' : 'moved',
+      warn: trial.goal === 'nudge' ? !mark : trial.goal === 'back' ? !returned : true
+    }
+  }
+
+  function render(announce = false) {
+    const r = limit.valueAsNumber
+    set('units', r + ' CSS px')
+    limit.setAttribute('aria-valuetext', $('units').textContent)
+    limit.style.setProperty('--fill', (100 * r / Number(limit.max)) + '%')
+    $('less').disabled = r === 0
+    $('more').disabled = r === Number(limit.max)
+    goals.forEach(button => button.setAttribute('aria-pressed', button.dataset.goal === goal))
+    set('hint', {tap: words.hintTap, nudge: words.hintNudge, back: words.hintBack}[goal])
+    const result = outcome()
+    const origin = trial?.from ?? pose
+    $('work').style.transform = 'translate(' + origin.x + 'px,' + origin.y + 'px)'
+    moth.style.transform = 'translate(' + (pose.x - origin.x) + 'px,' + (pose.y - origin.y) + 'px)'
+    moth.classList.toggle('held', !!held)
+    moth.classList.toggle('lift', !!result.lift)
+    moth.classList.toggle('cool', pose.cool)
+    moth.classList.toggle('marked', Math.hypot(pose.x - origin.x - 9, pose.y - origin.y) <= 3)
+    moth.setAttribute('aria-pressed', !!held)
+    const sample = trial?.source === 'demo'
+    set('exampleText', sample ? words.next : words.example)
+    const source = trial ? words[trial.source] : ''
+    const path = sample ? ' · 0 → ' + examples[goal][trial.index].map(([dx]) => dx).join(' → ') + ' px' : ''
+    set('kind', source)
+    set('positions', path)
+    set('modeName', mode.selectedOptions[0].textContent)
+    set('outcome', words[result.label])
+    $('outcome').classList.toggle('warn', !!result.warn)
+    const has = !!trial?.samples
+    const peak = has && classify(trial.peak.d)
+    const end = has && classify(trial.last.d)
+    set('peakPx', has ? px(trial.peak.d) : '—')
+    set('endPx', has && !held ? px(trial.last.d) : '—')
+    set('peakAction', has ? words[peak] : '—')
+    set('endAction', has && !held ? words[end] : '—')
+    const first = trial?.crossings?.[r]
+    set('crossLabel', words.crossing.replace('{n}', r))
+    $('crossLabel').classList.toggle('seen', !!first)
+    set('when', first ? ms(first.t) + (first.up ? ' · ' + words.onUp : '') : has && !held ? words.none : '—')
+    let note = 'normal'
+    if (has && !held) {
+      if (result.label.startsWith('blocked')) note = 'stop'
+      else if (sample && trial.index === 1 && goal !== 'nudge') note = 'same'
+      else if (peak !== end) note = 'differ'
+      else if (first?.up) note = 'late'
+      else if (peak === 'tap' && trial.goal !== 'tap') note = 'miss'
+      else if (peak === 'drag' && trial.goal === 'tap') note = 'slip'
+    }
+    set('note', words[note])
+    draw()
+    if (announce) {
+      let message = [source, words[result.label]]
+      if (held) message.push(words.current, px(trial.last.d))
+      else if (has) message.push(words.peak, px(trial.peak.d), words[peak],
+        words.end, px(trial.last.d), words[end], $('crossLabel').textContent, $('when').textContent)
+      set('announcement', message.filter(Boolean).join(' · '))
+    }
+  }
+
+  function start(id, time, x = 0, y = 0) {
+    if (held) return
+    held = {id, time, x, y}
+    newTrial(id === 'keys' ? 'keyboard' : 'live')
+    render(id === 'keys')
+  }
+
+  function release() {
+    const id = held.id
+    held = null
+    if (id !== 'keys' && moth.hasPointerCapture(id)) moth.releasePointerCapture(id)
+    render(true)
+  }
+
+  function cancel(id) {
+    if (!held || (id !== undefined && held.id !== id)) return
+    pose = trial.from
+    trial = {cancelled: true, source: trial.source, from: pose}
+    release()
+  }
+
+  function pointer(event, up) {
+    if (held?.id !== event.pointerId) return
+    // Some browsers report additional samples in a single pointermove.
+    for (const p of event.getCoalescedEvents?.() ?? []) {
+      observe(p.clientX - held.x, p.clientY - held.y, p.timeStamp - held.time)
+    }
+    observe(event.clientX - held.x, event.clientY - held.y, event.timeStamp - held.time, up)
+    if (up) release()
+    else render()
+  }
+
+  moth.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || held || !e.isPrimary) return
+    e.preventDefault()
+    moth.focus({preventScroll: true})
+    start(e.pointerId, e.timeStamp, e.clientX, e.clientY)
+    try { moth.setPointerCapture(e.pointerId) }
+    catch { cancel(e.pointerId) }
+  })
+  moth.addEventListener('pointermove', e => pointer(e, false))
+  moth.addEventListener('pointerup', e => pointer(e, true))
+  moth.addEventListener('pointercancel', e => cancel(e.pointerId))
+  moth.addEventListener('lostpointercapture', e => cancel(e.pointerId))
+  moth.addEventListener('contextmenu', e => e.preventDefault())
+
+  function toggle(time) {
+    if (!held) start('keys', time)
+    else if (held.id === 'keys') {
+      observe(trial.dx, trial.dy, time - held.time, true)
+      release()
+    }
+  }
+
+  const arrows = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}
+  moth.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault()
+      if (!e.repeat) toggle(e.timeStamp)
+    } else if (held?.id === 'keys' && arrows[e.key]) {
+      e.preventDefault()
+      const [dx, dy] = arrows[e.key]
+      observe(trial.dx + dx, trial.dy + dy, e.timeStamp - held.time)
+      render(true)
+    }
+  })
+  // Assistive technology can activate the native button without a pointer.
+  moth.addEventListener('click', e => {
+    if (e.detail === 0 && !e.pointerType) toggle(e.timeStamp)
+  })
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cancel() })
+  moth.addEventListener('blur', () => cancel())
+  window.addEventListener('blur', () => cancel())
+  window.addEventListener('pagehide', () => cancel())
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancel() })
+
+  $('reset').addEventListener('click', () => {
+    cancel()
+    trial = null
+    pose = blank()
+    render(true)
+  })
+  goals.forEach(button => button.addEventListener('click', () => {
+    goal = button.dataset.goal
+    example()
+  }))
+  $('example').addEventListener('click', () => example(trial?.index === 0 ? 1 : 0))
+  function adjust(delta = 0) {
+    cancel()
+    limit.valueAsNumber += delta
+    render(true)
+  }
+  $('less').addEventListener('click', () => adjust(-1))
+  $('more').addEventListener('click', () => adjust(1))
+  limit.addEventListener('input', () => adjust())
+  mode.addEventListener('change', () => adjust())
+  rules.forEach(input => input.addEventListener('change', () => adjust()))
+
+  function layout() {
+    cancel()
+    if (trial) Object.assign(trial.from, constrain(trial.from.x, trial.from.y))
+    render()
+  }
+  function language() {
+    cancel()
+    const tag = location.hash.slice(1).toLowerCase()
+    lang = Object.keys(strings).find(key => key.toLowerCase() === tag) || 'en'
+    words = strings[lang]
+    format = new Intl.NumberFormat(lang, {maximumFractionDigits: 2})
+    document.documentElement.lang = lang
+    document.title = words.title + words.accent + ' · Realism Lab'
+    $('lang').value = lang
+    set('languageName', $('lang').selectedOptions[0].textContent)
+    $('brand').href = 'https://dlcksghl159.github.io/realism-lab/' + (lang === 'en' ? '' : 'index.' + lang + '.html')
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = words[el.dataset.t] })
+    for (const [id, name] of [['lang', 'language'], ['moth', 'pin'], ['less', 'less'], ['more', 'more']]) {
+      $(id).setAttribute('aria-label', words[name])
+    }
+    set('title', words.title)
+    set('accent', words.accent)
+    layout()
+  }
+  $('lang').addEventListener('change', () => { location.hash = $('lang').value })
+  window.addEventListener('hashchange', language)
+  window.addEventListener('resize', layout)
+  limit.value = limit.defaultValue
+  mode.value = 'both'
+  rules[0].checked = true
+  language()
+  example(0, false)
+  </script>
+</body>
+</html>

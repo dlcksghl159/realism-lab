@@ -6,6 +6,8 @@ For a game where tracing a loop can complete an action, try two inputs with matc
 
 ![The first and second collections show a larger share of returns for prompted ABA sequences than ABC.](home.svg)
 
+[Try a tap and a return on a pin](https://dlcksghl159.github.io/realism-lab/travel/). The example uses its own units and invented paths.
+
 [How we chose the task](search.md) records the discarded leads, the missing comparison and three ways to try the same motion in a game.
 
 ## The planned comparison

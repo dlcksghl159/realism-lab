@@ -6,6 +6,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "build:travel": "python tools/travel.py --write",
+    "test:travel": "python tools/travel.py && node web/travel/check.mjs chrome skills/realism-lab/scripts/travel.html",
     "build:quiet": "node web/quiet/build.mjs",
     "test:quiet": "node web/quiet/build.mjs --check && node tests/quiet.mjs && node tests/quiet-media.mjs",
     "build:prompts": "node web/build-prompts.mjs && node web/build-guide.mjs && npm run build:home",

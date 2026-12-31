@@ -104,6 +104,8 @@ console.assert(hand.finish(seat).method === 'tap')
 
 ### Is the smallest move in the test?
 
+**[Try the pin offline](../scripts/travel.html)** or [open it online](https://dlcksghl159.github.io/realism-lab/travel/). In Return, switch between the farthest point and release only. Watch the pin and the color. Set the limit to 9, then try the Nudge that first moves on release. Keep your own action small and try it with a finger near a screen edge. A press cue, the first travel beyond the limit and the first frame that actually moves can have three different times.
+
 Before choosing a drag limit, try the shortest deliberate adjustment, a return to the start and a small slip on a tap. Repeat on each device. Give a prompt press response, then measure **the first visible change** and the first point beyond the limit, including whether that point arrives only on release. Count wrong actions separately from waiting. If the two intended actions can follow the same path, give them separate handles or modes.
 
 In [82,194 published attempts](https://github.com/dlcksghl159/realism-lab/tree/main/studies/spool/paths/), almost every drag ended more than 128 recorded units from its start. Waiting for 48 units looked good on the touch task. A nine-unit adjustment can never start at that setting. Six hypothetical short returns changed the best limit in each group. Check your own coordinates, sampling and task mix.
